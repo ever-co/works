@@ -3043,6 +3043,69 @@
                 "back": "Agentes",
                 "description": "Agentes ya preparados que puedes poner en marcha con un clic. Haz clic en «Usar plantilla» para abrir la creación de un agente con el contenido ya rellenado."
             },
+            "promptPreview": {
+                "open": "Ver el prompt",
+                "title": "Vista previa del prompt",
+                "close": "Cerrar",
+                "loading": "Preparando el prompt…",
+                "failed": "No se pudo preparar la vista previa. Espera un momento e inténtalo de nuevo.",
+                "retry": "Reintentar",
+                "nothingSent": "No se envió nada",
+                "intro": "Esto es lo que «Ejecutar ahora» enviaría al modelo en este momento. No se inició ninguna ejecución ni se gastó presupuesto.",
+                "unsaved": "Los cambios que aún no has guardado no están incluidos.",
+                "size": "Tokens: {count, number}",
+                "model": {
+                    "title": "Modelo",
+                    "provider": "Proveedor",
+                    "model": "Modelo",
+                    "providerDefault": "el predeterminado del proveedor",
+                    "cost": "Primera llamada, solo entrada",
+                    "costAbout": "unos {cost}",
+                    "costUnknown": "desconocido",
+                    "none": "No hay ningún proveedor de IA configurado, así que una ejecución fallaría.",
+                    "connect": "Configurar un proveedor de IA"
+                },
+                "parts": {
+                    "title": "Tamaño: unos {count, number} tokens",
+                    "cutFromStart": "Todas las partes juntas eran demasiado largas ({before, number} tokens). El texto perdió su comienzo y ahora tiene {after, number} tokens.",
+                    "shortened": "Acortado: tiene {count, number} tokens y se omitió su comienzo.",
+                    "factsLater": "Los datos guardados que coinciden con la ejecución se añaden cuando esta empieza.",
+                    "message": "Mensaje",
+                    "toolDescriptions": "Descripciones de las herramientas",
+                    "names": {
+                        "identity": "Identidad (SOUL.md)",
+                        "role": "Rol (AGENTS.md)",
+                        "capabilities": "Capacidades",
+                        "operating-loop": "Ciclo de trabajo (HEARTBEAT.md)",
+                        "tools": "Notas sobre herramientas y permisos (TOOLS.md)",
+                        "skills": "Habilidades",
+                        "scope-advanced-prompts": "Prompts del Work",
+                        "scope-context": "Misión, idea o Work del agente",
+                        "recent-activity": "Actividad reciente",
+                        "recent-runs": "Ejecuciones recientes",
+                        "output-contract": "Forma de la respuesta",
+                        "company-vision": "Visión de la empresa",
+                        "memory-facts": "Datos guardados",
+                        "files": "Archivos"
+                    }
+                },
+                "skills": {
+                    "title": "Habilidades",
+                    "none": "Este agente no tiene habilidades.",
+                    "included": "Incluida",
+                    "noRoom": "Omitida: no queda espacio en el límite del agente para habilidades.",
+                    "noTools": "Omitida: el agente no puede usar las herramientas que necesita esta habilidad."
+                },
+                "tools": {
+                    "title": "Herramientas ({count, number})",
+                    "none": "Este agente no puede usar ninguna herramienta.",
+                    "later": "Las herramientas de los servidores conectados se añaden cuando empieza la ejecución."
+                },
+                "text": {
+                    "system": "Instrucciones para el modelo",
+                    "user": "Mensaje para el modelo"
+                }
+            },
             "find": {
                 "label": "Buscar un Agente",
                 "status": "Estado",

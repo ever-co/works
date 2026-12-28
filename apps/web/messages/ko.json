@@ -3012,6 +3012,69 @@
                 "back": "에이전트",
                 "description": "클릭 한 번으로 바로 만들 수 있도록 미리 준비된 에이전트 구성입니다. “템플릿 사용”을 클릭하면 내용이 미리 채워진 상태로 새로 만들기 화면이 열립니다."
             },
+            "promptPreview": {
+                "open": "프롬프트 보기",
+                "title": "프롬프트 미리보기",
+                "close": "닫기",
+                "loading": "프롬프트를 만드는 중…",
+                "failed": "미리보기를 만들지 못했습니다. 잠시 기다린 뒤 다시 시도하세요.",
+                "retry": "다시 시도",
+                "nothingSent": "아무것도 전송되지 않았습니다",
+                "intro": "지금 이 순간 \"지금 실행\"이 모델에 보낼 내용입니다. 실행이 시작되지 않았고 예산도 사용되지 않았습니다.",
+                "unsaved": "아직 저장하지 않은 변경 사항은 포함되지 않습니다.",
+                "size": "토큰 {count, number}개",
+                "model": {
+                    "title": "모델",
+                    "provider": "제공자",
+                    "model": "모델",
+                    "providerDefault": "제공자의 기본값",
+                    "cost": "첫 호출, 입력만",
+                    "costAbout": "약 {cost}",
+                    "costUnknown": "알 수 없음",
+                    "none": "AI 제공자가 설정되지 않아 실행이 실패합니다.",
+                    "connect": "AI 제공자 설정"
+                },
+                "parts": {
+                    "title": "크기: 토큰 약 {count, number}개",
+                    "cutFromStart": "모든 부분을 합친 길이가 너무 길었습니다(토큰 {before, number}개). 텍스트의 앞부분이 잘려 이제 토큰이 {after, number}개입니다.",
+                    "shortened": "줄임: 이 부분은 토큰이 {count, number}개이며 앞부분이 빠졌습니다.",
+                    "factsLater": "실행에 맞는 저장된 사실은 실행이 시작될 때 추가됩니다.",
+                    "message": "메시지",
+                    "toolDescriptions": "도구 설명",
+                    "names": {
+                        "identity": "정체성 (SOUL.md)",
+                        "role": "역할 (AGENTS.md)",
+                        "capabilities": "기능",
+                        "operating-loop": "작업 순환 (HEARTBEAT.md)",
+                        "tools": "도구 메모와 권한 (TOOLS.md)",
+                        "skills": "스킬",
+                        "scope-advanced-prompts": "Work의 프롬프트",
+                        "scope-context": "에이전트의 미션, 아이디어 또는 Work",
+                        "recent-activity": "최근 활동",
+                        "recent-runs": "최근 실행",
+                        "output-contract": "답변 형식",
+                        "company-vision": "회사 비전",
+                        "memory-facts": "저장된 사실",
+                        "files": "파일"
+                    }
+                },
+                "skills": {
+                    "title": "스킬",
+                    "none": "이 에이전트에는 스킬이 없습니다.",
+                    "included": "포함됨",
+                    "noRoom": "제외됨: 에이전트의 스킬 한도에 남은 자리가 없습니다.",
+                    "noTools": "제외됨: 이 스킬에 필요한 도구를 에이전트가 사용할 수 없습니다."
+                },
+                "tools": {
+                    "title": "도구 ({count, number})",
+                    "none": "이 에이전트는 어떤 도구도 사용할 수 없습니다.",
+                    "later": "연결된 서버의 도구는 실행이 시작될 때 추가됩니다."
+                },
+                "text": {
+                    "system": "모델에 주는 지침",
+                    "user": "모델에 주는 메시지"
+                }
+            },
             "find": {
                 "label": "에이전트 찾기",
                 "status": "상태",

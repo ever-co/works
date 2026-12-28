@@ -3012,6 +3012,69 @@
                 "back": "Agenten",
                 "description": "Kant-en-klare agenten die je met één klik opzet. Klik op ‘Gebruik sjabloon’ om het aanmaken van een nieuwe agent te openen met de inhoud al ingevuld."
             },
+            "promptPreview": {
+                "open": "Prompt bekijken",
+                "title": "Voorbeeld van de prompt",
+                "close": "Sluiten",
+                "loading": "Prompt wordt samengesteld…",
+                "failed": "Het voorbeeld kon niet worden gemaakt. Wacht even en probeer het opnieuw.",
+                "retry": "Opnieuw proberen",
+                "nothingSent": "Er is niets verzonden",
+                "intro": "Dit zou “Nu uitvoeren” op dit moment naar het model sturen. Er is geen run gestart en geen budget gebruikt.",
+                "unsaved": "Wijzigingen die je nog niet hebt opgeslagen, staan er niet in.",
+                "size": "Tokens: {count, number}",
+                "model": {
+                    "title": "Model",
+                    "provider": "Provider",
+                    "model": "Model",
+                    "providerDefault": "de standaard van de provider",
+                    "cost": "Eerste aanroep, alleen invoer",
+                    "costAbout": "ongeveer {cost}",
+                    "costUnknown": "onbekend",
+                    "none": "Er is geen AI-provider ingesteld, dus een run zou mislukken.",
+                    "connect": "Een AI-provider instellen"
+                },
+                "parts": {
+                    "title": "Grootte: ongeveer {count, number} tokens",
+                    "cutFromStart": "Alle delen samen waren te lang ({before, number} tokens). De tekst is zijn begin kwijt en telt nu {after, number} tokens.",
+                    "shortened": "Ingekort: dit deel telt {count, number} tokens, het begin is weggelaten.",
+                    "factsLater": "Opgeslagen feiten die bij de run passen, komen erbij zodra die start.",
+                    "message": "Bericht",
+                    "toolDescriptions": "Beschrijvingen van de tools",
+                    "names": {
+                        "identity": "Identiteit (SOUL.md)",
+                        "role": "Rol (AGENTS.md)",
+                        "capabilities": "Mogelijkheden",
+                        "operating-loop": "Werkcyclus (HEARTBEAT.md)",
+                        "tools": "Notities over tools en machtigingen (TOOLS.md)",
+                        "skills": "Vaardigheden",
+                        "scope-advanced-prompts": "Prompts van het Work",
+                        "scope-context": "Missie, idee of Work van de agent",
+                        "recent-activity": "Recente activiteit",
+                        "recent-runs": "Recente runs",
+                        "output-contract": "Vorm van het antwoord",
+                        "company-vision": "Visie van het bedrijf",
+                        "memory-facts": "Opgeslagen feiten",
+                        "files": "Bestanden"
+                    }
+                },
+                "skills": {
+                    "title": "Vaardigheden",
+                    "none": "Deze agent heeft geen vaardigheden.",
+                    "included": "Opgenomen",
+                    "noRoom": "Weggelaten: er is geen ruimte meer binnen de limiet van de agent voor vaardigheden.",
+                    "noTools": "Weggelaten: de agent mag de tools niet gebruiken die deze vaardigheid nodig heeft."
+                },
+                "tools": {
+                    "title": "Tools ({count, number})",
+                    "none": "Deze agent mag geen tools gebruiken.",
+                    "later": "Tools van verbonden servers komen erbij zodra de run start."
+                },
+                "text": {
+                    "system": "Instructies voor het model",
+                    "user": "Bericht voor het model"
+                }
+            },
             "find": {
                 "label": "Agent zoeken",
                 "status": "Status",

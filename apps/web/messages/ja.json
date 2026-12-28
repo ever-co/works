@@ -3012,6 +3012,69 @@
                 "back": "エージェント",
                 "description": "ワンクリックで使い始められる、あらかじめ用意されたエージェントのひな形です。「テンプレートを使用」をクリックすると、内容が入力された状態で新規作成画面が開きます。"
             },
+            "promptPreview": {
+                "open": "プロンプトを確認",
+                "title": "プロンプトのプレビュー",
+                "close": "閉じる",
+                "loading": "プロンプトを作成しています…",
+                "failed": "プレビューを作成できませんでした。少し待ってからもう一度お試しください。",
+                "retry": "もう一度試す",
+                "nothingSent": "何も送信されていません",
+                "intro": "「今すぐ実行」が現時点でモデルに送る内容です。実行は開始されておらず、予算も使われていません。",
+                "unsaved": "まだ保存していない変更は含まれません。",
+                "size": "{count, number} トークン",
+                "model": {
+                    "title": "モデル",
+                    "provider": "プロバイダー",
+                    "model": "モデル",
+                    "providerDefault": "プロバイダーの既定",
+                    "cost": "最初の呼び出し、入力のみ",
+                    "costAbout": "約 {cost}",
+                    "costUnknown": "不明",
+                    "none": "AI プロバイダーが設定されていないため、実行は失敗します。",
+                    "connect": "AI プロバイダーを設定"
+                },
+                "parts": {
+                    "title": "サイズ: 約 {count, number} トークン",
+                    "cutFromStart": "全体が長すぎました ({before, number} トークン)。テキストは先頭が削られ、現在 {after, number} トークンです。",
+                    "shortened": "短縮済み: この部分は {count, number} トークンあり、先頭が省かれています。",
+                    "factsLater": "実行に合う保存済みの事実は、実行の開始時に追加されます。",
+                    "message": "メッセージ",
+                    "toolDescriptions": "ツールの説明",
+                    "names": {
+                        "identity": "アイデンティティ (SOUL.md)",
+                        "role": "役割 (AGENTS.md)",
+                        "capabilities": "機能",
+                        "operating-loop": "作業の流れ (HEARTBEAT.md)",
+                        "tools": "ツールのメモと権限 (TOOLS.md)",
+                        "skills": "スキル",
+                        "scope-advanced-prompts": "Work のプロンプト",
+                        "scope-context": "エージェントのミッション、アイデアまたは Work",
+                        "recent-activity": "最近のアクティビティ",
+                        "recent-runs": "最近の実行",
+                        "output-contract": "回答の形式",
+                        "company-vision": "会社のビジョン",
+                        "memory-facts": "保存済みの事実",
+                        "files": "ファイル"
+                    }
+                },
+                "skills": {
+                    "title": "スキル",
+                    "none": "このエージェントにはスキルがありません。",
+                    "included": "含まれています",
+                    "noRoom": "省略: エージェントのスキル上限に空きがありません。",
+                    "noTools": "省略: このスキルに必要なツールをエージェントが使えません。"
+                },
+                "tools": {
+                    "title": "ツール ({count, number})",
+                    "none": "このエージェントはツールを使えません。",
+                    "later": "接続済みサーバーのツールは、実行の開始時に追加されます。"
+                },
+                "text": {
+                    "system": "モデルへの指示",
+                    "user": "モデルへのメッセージ"
+                }
+            },
             "find": {
                 "label": "エージェントを探す",
                 "status": "ステータス",

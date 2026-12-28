@@ -180,6 +180,9 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/agents/:id/run-now': {
         exempt: 'Starts a run (agent_runs); run state is runtime, not the agent DTO.',
     },
+    'POST /api/agents/:id/dry-run': {
+        exempt: 'Read-only: shows what run-now would send, starts and stores nothing.',
+    },
     'POST /api/agents/:id/runs/:runId/cancel': {
         exempt: 'Writes agent_runs (runtime), not the agent aggregate.',
     },

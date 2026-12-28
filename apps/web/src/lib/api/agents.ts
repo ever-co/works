@@ -4,6 +4,7 @@ import {
     type AgentCapabilitiesPayload,
     type AgentHeldWorkDto,
     type AgentIdentityDto,
+    type AgentPromptPreview,
     type AgentStatusDto,
     type MergePolicyOverride,
     type RecordListView,
@@ -954,6 +955,16 @@ export const agentsAPI = {
     async runNow(id: string): Promise<{ outcome: string; runId?: string; reason?: string }> {
         return serverMutation({
             endpoint: `/agents/${id}/run-now`,
+            data: {},
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /** What run-now would send. Calls no model and starts no run. */
+    async previewPrompt(id: string): Promise<AgentPromptPreview> {
+        return serverMutation({
+            endpoint: `/agents/${id}/dry-run`,
             data: {},
             method: 'POST',
             wrapInData: false,

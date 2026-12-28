@@ -48,6 +48,7 @@ import { AgentExportService } from './agent-export.service';
 import { ContextBudgetService } from './context-budget.service';
 import { PromptAssemblerService } from './prompt-assembler.service';
 import { AgentRunService } from './agent-run.service';
+import { AgentPromptPreviewService } from './agent-prompt-preview.service';
 import { RunScopeDescriptionService } from './run-scope-description.service';
 import { RunDispatchGateService } from './run-dispatch-gate.service';
 import { RunSteeringService } from './run-steering.service';
@@ -216,6 +217,7 @@ import {
         VisionContextService,
         RunScopeDescriptionService,
         AgentRunService,
+        AgentPromptPreviewService,
         // Wave 4 M2 — concurrency choke point for run dispatch. The
         // AGENT_TASK_EXECUTE_DISPATCHER it drains through is @Optional()
         // and bound by the api-side @Global() TasksModule.
@@ -297,6 +299,7 @@ import {
         PromptAssemblerService,
         ContextBudgetService,
         AgentRunService,
+        AgentPromptPreviewService,
         RunDispatchGateService,
         AppWorkBudgetService,
         RunSteeringService,

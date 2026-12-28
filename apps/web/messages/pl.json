@@ -3012,6 +3012,69 @@
                 "back": "Agenci",
                 "description": "Gotowe wzorce agentów, które utworzysz jednym kliknięciem. Kliknij „Użyj szablonu”, aby otworzyć tworzenie nowego agenta z już wypełnioną treścią."
             },
+            "promptPreview": {
+                "open": "Podgląd promptu",
+                "title": "Podgląd promptu",
+                "close": "Zamknij",
+                "loading": "Składanie promptu…",
+                "failed": "Nie udało się przygotować podglądu. Odczekaj chwilę i spróbuj ponownie.",
+                "retry": "Spróbuj ponownie",
+                "nothingSent": "Nic nie zostało wysłane",
+                "intro": "To właśnie „Uruchom teraz” wysłałoby w tej chwili do modelu. Nie rozpoczęto żadnego uruchomienia i nie zużyto budżetu.",
+                "unsaved": "Niezapisane jeszcze zmiany nie są uwzględnione.",
+                "size": "Tokeny: {count, number}",
+                "model": {
+                    "title": "Model",
+                    "provider": "Dostawca",
+                    "model": "Model",
+                    "providerDefault": "domyślny model dostawcy",
+                    "cost": "Pierwsze wywołanie, samo wejście",
+                    "costAbout": "około {cost}",
+                    "costUnknown": "nieznany",
+                    "none": "Nie skonfigurowano dostawcy AI, więc uruchomienie by się nie powiodło.",
+                    "connect": "Skonfiguruj dostawcę AI"
+                },
+                "parts": {
+                    "title": "Rozmiar w tokenach: około {count, number}",
+                    "cutFromStart": "Wszystkie części razem były za długie (tokeny: {before, number}). Tekst stracił początek i ma teraz tokenów: {after, number}.",
+                    "shortened": "Skrócono: cała część ma tokenów: {count, number}, jej początek pominięto.",
+                    "factsLater": "Zapisane fakty pasujące do uruchomienia są dodawane, gdy się ono zaczyna.",
+                    "message": "Wiadomość",
+                    "toolDescriptions": "Opisy narzędzi",
+                    "names": {
+                        "identity": "Tożsamość (SOUL.md)",
+                        "role": "Rola (AGENTS.md)",
+                        "capabilities": "Możliwości",
+                        "operating-loop": "Pętla pracy (HEARTBEAT.md)",
+                        "tools": "Uwagi o narzędziach i uprawnienia (TOOLS.md)",
+                        "skills": "Umiejętności",
+                        "scope-advanced-prompts": "Prompty Worka",
+                        "scope-context": "Misja, pomysł lub Work agenta",
+                        "recent-activity": "Ostatnia aktywność",
+                        "recent-runs": "Ostatnie uruchomienia",
+                        "output-contract": "Forma odpowiedzi",
+                        "company-vision": "Wizja firmy",
+                        "memory-facts": "Zapisane fakty",
+                        "files": "Pliki"
+                    }
+                },
+                "skills": {
+                    "title": "Umiejętności",
+                    "none": "Ten agent nie ma umiejętności.",
+                    "included": "Uwzględniona",
+                    "noRoom": "Pominięta: w limicie agenta na umiejętności nie ma już miejsca.",
+                    "noTools": "Pominięta: agent nie może używać narzędzi, których wymaga ta umiejętność."
+                },
+                "tools": {
+                    "title": "Narzędzia ({count, number})",
+                    "none": "Ten agent nie może używać żadnych narzędzi.",
+                    "later": "Narzędzia połączonych serwerów są dodawane, gdy zaczyna się uruchomienie."
+                },
+                "text": {
+                    "system": "Instrukcje dla modelu",
+                    "user": "Wiadomość do modelu"
+                }
+            },
             "find": {
                 "label": "Znajdź Agenta",
                 "status": "Status",

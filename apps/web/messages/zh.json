@@ -3012,6 +3012,69 @@
                 "back": "智能体",
                 "description": "预先配置好的智能体，点击一下即可创建。点击“使用模板”会打开新建流程，内容已预先填好。"
             },
+            "promptPreview": {
+                "open": "预览提示词",
+                "title": "提示词预览",
+                "close": "关闭",
+                "loading": "正在生成提示词…",
+                "failed": "无法生成预览。请稍等片刻后重试。",
+                "retry": "重试",
+                "nothingSent": "未发送任何内容",
+                "intro": "这是此刻“立即运行”会发送给模型的内容。没有启动运行，也没有使用预算。",
+                "unsaved": "尚未保存的更改不包含在内。",
+                "size": "{count, number} 个令牌",
+                "model": {
+                    "title": "模型",
+                    "provider": "提供商",
+                    "model": "模型",
+                    "providerDefault": "提供商的默认模型",
+                    "cost": "首次调用，仅输入",
+                    "costAbout": "约 {cost}",
+                    "costUnknown": "未知",
+                    "none": "尚未设置 AI 提供商，因此运行会失败。",
+                    "connect": "设置 AI 提供商"
+                },
+                "parts": {
+                    "title": "大小：约 {count, number} 个令牌",
+                    "cutFromStart": "所有部分加在一起过长（{before, number} 个令牌）。文本的开头已被截去，现在有 {after, number} 个令牌。",
+                    "shortened": "已缩短：此部分有 {count, number} 个令牌，开头已省略。",
+                    "factsLater": "与运行匹配的已保存事实会在运行开始时加入。",
+                    "message": "消息",
+                    "toolDescriptions": "工具说明",
+                    "names": {
+                        "identity": "身份 (SOUL.md)",
+                        "role": "角色 (AGENTS.md)",
+                        "capabilities": "能力",
+                        "operating-loop": "工作循环 (HEARTBEAT.md)",
+                        "tools": "工具备注和权限 (TOOLS.md)",
+                        "skills": "技能",
+                        "scope-advanced-prompts": "Work 的提示词",
+                        "scope-context": "智能体的使命、想法或 Work",
+                        "recent-activity": "最近活动",
+                        "recent-runs": "最近运行",
+                        "output-contract": "回答的形式",
+                        "company-vision": "公司愿景",
+                        "memory-facts": "已保存的事实",
+                        "files": "文件"
+                    }
+                },
+                "skills": {
+                    "title": "技能",
+                    "none": "此智能体没有技能。",
+                    "included": "已包含",
+                    "noRoom": "已略去：智能体的技能上限内没有剩余空间。",
+                    "noTools": "已略去：智能体不能使用此技能所需的工具。"
+                },
+                "tools": {
+                    "title": "工具 ({count, number})",
+                    "none": "此智能体不能使用任何工具。",
+                    "later": "已连接服务器的工具会在运行开始时加入。"
+                },
+                "text": {
+                    "system": "给模型的指令",
+                    "user": "给模型的消息"
+                }
+            },
             "find": {
                 "label": "查找智能体",
                 "status": "状态",

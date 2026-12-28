@@ -3256,6 +3256,69 @@
                 "back": "Agents",
                 "description": "Pre-built Agent shapes you can spin up in a click. Click “Use template” to open the New flow with the body pre-filled."
             },
+            "promptPreview": {
+                "open": "Preview prompt",
+                "title": "Prompt preview",
+                "close": "Close",
+                "loading": "Building the prompt…",
+                "failed": "The preview could not be built. Wait a moment and try again.",
+                "retry": "Try again",
+                "nothingSent": "Nothing was sent",
+                "intro": "This is what Run now would send to the model at this moment. No run was started and no budget was used.",
+                "unsaved": "Changes you have not saved yet are not included.",
+                "size": "{count, number} tokens",
+                "model": {
+                    "title": "Model",
+                    "provider": "Provider",
+                    "model": "Model",
+                    "providerDefault": "the provider's default",
+                    "cost": "First call, input only",
+                    "costAbout": "about {cost}",
+                    "costUnknown": "unknown",
+                    "none": "No AI provider is set up, so a run would fail.",
+                    "connect": "Set up an AI provider"
+                },
+                "parts": {
+                    "title": "Size: about {count, number} tokens",
+                    "cutFromStart": "All parts together were too long ({before, number} tokens). The text lost its beginning and now has {after, number} tokens.",
+                    "shortened": "Shortened: it has {count, number} tokens, and its beginning is left out.",
+                    "factsLater": "Memory facts that match the run are added when it starts.",
+                    "message": "Message",
+                    "toolDescriptions": "Descriptions of the tools",
+                    "names": {
+                        "identity": "Identity (SOUL.md)",
+                        "role": "Role (AGENTS.md)",
+                        "capabilities": "Capabilities",
+                        "operating-loop": "Operating loop (HEARTBEAT.md)",
+                        "tools": "Tool notes and permissions (TOOLS.md)",
+                        "skills": "Skills",
+                        "scope-advanced-prompts": "Prompts of the Work",
+                        "scope-context": "Mission, Idea or Work of the Agent",
+                        "recent-activity": "Recent activity",
+                        "recent-runs": "Recent runs",
+                        "output-contract": "Form of the answer",
+                        "company-vision": "Company vision",
+                        "memory-facts": "Memory facts",
+                        "files": "Files"
+                    }
+                },
+                "skills": {
+                    "title": "Skills",
+                    "none": "This Agent has no Skills.",
+                    "included": "Included",
+                    "noRoom": "Left out: no room left in the Agent's limit for Skills.",
+                    "noTools": "Left out: the Agent may not use the tools this Skill needs."
+                },
+                "tools": {
+                    "title": "Tools ({count, number})",
+                    "none": "This Agent may not use any tools.",
+                    "later": "Tools of connected servers are added when the run starts."
+                },
+                "text": {
+                    "system": "Instructions for the model",
+                    "user": "Message for the model"
+                }
+            },
             "find": {
                 "label": "Find an Agent",
                 "status": "Status",

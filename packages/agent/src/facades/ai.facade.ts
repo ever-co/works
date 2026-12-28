@@ -174,6 +174,14 @@ function toPromptJsonSchema(schema: z.ZodType): Record<string, unknown> {
     }) as Record<string, unknown>;
 }
 
+/** What {@link AiFacadeService.describeChatModel} answers. */
+export interface ChatModelChoice {
+    providerId: string;
+    providerName: string;
+    /** `null` when nothing names a model: the provider then picks its own default. */
+    modelId: string | null;
+}
+
 @Injectable()
 export class AiFacadeService extends BaseFacadeService implements IAiFacade {
     protected readonly logger = new Logger(AiFacadeService.name);
@@ -741,10 +749,27 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
         }
     }
 
-    async createChatCompletion(
-        options: ChatCompletionOptions,
+    /**
+     * The provider and the model {@link createChatCompletion} would use for this
+     * call, without making it: nothing is sent, counted or recorded. Throws like
+     * the call itself when no provider is set up.
+     */
+    async describeChatModel(
+        options: Pick<ChatCompletionOptions, 'model'>,
         facadeOptions: FacadeOptions,
-    ): Promise<ChatCompletionResponse> {
+    ): Promise<ChatModelChoice> {
+        const { plugin, effectiveModel } = await this.chooseChatModel(options, facadeOptions);
+        return {
+            providerId: plugin.id,
+            providerName: plugin.providerName,
+            modelId: effectiveModel ?? null,
+        };
+    }
+
+    private async chooseChatModel(
+        options: Pick<ChatCompletionOptions, 'model'>,
+        facadeOptions: FacadeOptions,
+    ) {
         const routingHints = options as unknown as AiRoutingOptions;
         const route = await this.planModelRoute(facadeOptions, {
             providerId: facadeOptions.providerOverride,
@@ -779,6 +804,17 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
         const effectiveModel = demo
             ? pickFreeModel(requestedModel, settings, routingHints.complexity)
             : requestedModel;
+
+        return { route, demo, plugin, settings, account, effectiveModel };
+    }
+
+    async createChatCompletion(
+        options: ChatCompletionOptions,
+        facadeOptions: FacadeOptions,
+    ): Promise<ChatCompletionResponse> {
+        const routingHints = options as unknown as AiRoutingOptions;
+        const { route, demo, plugin, settings, account, effectiveModel } =
+            await this.chooseChatModel(options, facadeOptions);
 
         if (demo) await this.consumeDemoQuota(facadeOptions, 'interactive');
         await this.enforceBudget(
