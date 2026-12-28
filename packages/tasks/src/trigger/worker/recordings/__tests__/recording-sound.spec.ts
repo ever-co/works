@@ -10,10 +10,11 @@ vi.mock('@ever-works/agent/config', () => ({
 import { RecordingProblemError, extractSound } from '../recording-sound';
 
 /** ffmpeg as it ends: with an exit code, stopped from outside (null), or not there at all. */
-function ffmpegEndsWith(end: number | null | NodeJS.ErrnoException): void {
+function ffmpegEndsWith(end: number | null | NodeJS.ErrnoException, said = ''): void {
     h.spawn.mockImplementation(() => {
         const child = Object.assign(new EventEmitter(), { stderr: new EventEmitter() });
         setImmediate(() => {
+            child.stderr.emit('data', Buffer.from(said));
             if (end instanceof Error) child.emit('error', end);
             else child.emit('close', end);
         });
@@ -37,10 +38,21 @@ describe('extractSound', () => {
         expect(args.join(' ')).toContain('-ac 1 -ar 16000 -b:a 32k /tmp/sound.mp3');
     });
 
-    it('names a file without sound', async () => {
-        ffmpegEndsWith(1);
+    it('names a file without sound, and keeps what ffmpeg said about it', async () => {
+        ffmpegEndsWith(1, "Stream map '0:a:0' matches no streams.");
 
-        await expect(extractSound('in', 'out')).rejects.toMatchObject({ problem: 'no-sound' });
+        await expect(extractSound('in', 'out')).rejects.toMatchObject({
+            problem: 'no-sound',
+            message: expect.stringContaining('matches no streams'),
+        });
+    });
+
+    it('does not blame the recording when the disk of the worker is full', async () => {
+        ffmpegEndsWith(1, 'Error writing trailer: No space left on device');
+
+        const error = await extractSound('in', 'out').catch((e: unknown) => e);
+        expect(error).not.toBeInstanceOf(RecordingProblemError);
+        expect(String(error)).toContain('No space left on device');
     });
 
     it('names a worker without ffmpeg', async () => {

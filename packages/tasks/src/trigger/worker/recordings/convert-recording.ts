@@ -55,6 +55,7 @@ export async function convertRecording(
                 return { status: 'skipped', reason: 'upload-gone', workId, uploadId };
             if (!(error instanceof RecordingProblemError)) throw error;
             const { problem } = error;
+            logger.warn(error.message, { workId, uploadId });
             await jobsOf(appContext).failRecording(workId, uploadId, problem);
             return { status: 'failed', reason: problem, workId, uploadId };
         }
