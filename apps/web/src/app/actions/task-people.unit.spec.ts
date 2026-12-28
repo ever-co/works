@@ -56,13 +56,27 @@ describe('listPeopleToAddAction', () => {
     it('offers the people of the Organization, and asks once for a few Agents', async () => {
         givenAgents(2);
         listOrganizationPeople.mockResolvedValue([
-            { id: 'omar', username: 'Omar', email: 'omar@example.com', avatar: null },
+            {
+                id: 'omar',
+                username: 'omar-haddad',
+                displayName: 'Omar Haddad',
+                email: 'omar@example.com',
+                avatar: null,
+            },
+            { id: 'lena', username: 'lena', displayName: null, email: null, avatar: null },
         ]);
 
         await expect(listPeopleToAddAction('org-1')).resolves.toEqual({
             ok: true,
             people: [
-                { type: 'user', id: 'omar', name: 'Omar', detail: 'omar@example.com' },
+                {
+                    type: 'user',
+                    id: 'omar',
+                    name: 'Omar Haddad',
+                    detail: 'omar@example.com',
+                    username: 'omar-haddad',
+                },
+                { type: 'user', id: 'lena', name: 'lena', detail: null, username: 'lena' },
                 { type: 'agent', id: 'agent-2', name: 'Agent 2', detail: null },
             ],
         });

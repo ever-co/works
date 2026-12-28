@@ -125,6 +125,8 @@ export interface TeamsOrganization {
 export interface OrgUser {
     id: string;
     username: string;
+    /** The name the person chose for others to see. Null = show the username. */
+    displayName?: string | null;
     email: string | null;
     avatar: string | null;
 }
