@@ -2265,6 +2265,18 @@
                     "mergePolicy": "Chính sách hợp nhất",
                     "mergePolicyHint": "Agent này có được hợp nhất các pull request do chính nó mở hay không, và với điều kiện nào."
                 },
+                "modelPanel": {
+                    "title": "Mô hình AI",
+                    "follow": "Dùng mặc định của không gian làm việc",
+                    "followModel": "{model} của {provider}",
+                    "followNone": "Chưa đặt mô hình mặc định. Mỗi nhà cung cấp AI dùng mô hình trong cài đặt riêng của mình.",
+                    "inWork": "Trong Work có nhà cung cấp AI riêng, nhà cung cấp đó sẽ trả lời.",
+                    "own": "Chọn cho Agent này",
+                    "ownHint": "Agent giữ lựa chọn này khi mặc định của không gian làm việc thay đổi.",
+                    "nothingChosen": "Khi chưa chọn gì, Agent này dùng mặc định của không gian làm việc.",
+                    "readError": "Không đọc được mặc định của không gian làm việc. Cài đặt của Agent này vẫn giữ nguyên.",
+                    "retry": "Thử lại"
+                },
                 "cadence": {
                     "manual": "Thủ công",
                     "manualHint": "Chỉ chạy khi bạn kích hoạt",

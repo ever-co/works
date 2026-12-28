@@ -2265,6 +2265,18 @@
                     "mergePolicy": "Zasady scalania",
                     "mergePolicyHint": "Czy ten agent może scalać otwierane przez siebie pull requesty i na jakich warunkach."
                 },
+                "modelPanel": {
+                    "title": "Model AI",
+                    "follow": "Użyj domyślnego modelu obszaru roboczego",
+                    "followModel": "{model} od {provider}",
+                    "followNone": "Nie ustawiono modelu domyślnego. Każdy dostawca AI używa modelu z własnych ustawień.",
+                    "inWork": "W Work z własnym dostawcą AI odpowiada ten dostawca.",
+                    "own": "Wybierz dla tego agenta",
+                    "ownHint": "Zachowuje ten wybór, gdy zmieni się domyślny model obszaru roboczego.",
+                    "nothingChosen": "Dopóki nic nie wybrano, ten agent używa domyślnego modelu obszaru roboczego.",
+                    "readError": "Nie udało się odczytać domyślnego modelu obszaru roboczego. Ten agent zachowuje swoje ustawienia.",
+                    "retry": "Spróbuj ponownie"
+                },
                 "cadence": {
                     "manual": "Ręcznie",
                     "manualHint": "Działa tylko wtedy, gdy go uruchomisz",

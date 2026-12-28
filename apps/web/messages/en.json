@@ -2571,6 +2571,18 @@
                     "mergePolicy": "Merge policy",
                     "mergePolicyHint": "Whether this Agent may land the pull requests it opens, and under what conditions."
                 },
+                "modelPanel": {
+                    "title": "AI model",
+                    "follow": "Use the workspace default",
+                    "followModel": "{model} from {provider}",
+                    "followNone": "No default is set. Each AI provider uses the model in its own settings.",
+                    "inWork": "In a Work with its own AI provider, that provider answers.",
+                    "own": "Choose for this agent",
+                    "ownHint": "It keeps this choice when the workspace default changes.",
+                    "nothingChosen": "While nothing is chosen, this agent uses the workspace default.",
+                    "readError": "The workspace default couldn’t be read. This agent keeps its settings.",
+                    "retry": "Try again"
+                },
                 "cadence": {
                     "manual": "Manual",
                     "manualHint": "Only runs when you trigger it",

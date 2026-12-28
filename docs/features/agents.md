@@ -28,7 +28,7 @@ Every Agent carries:
 
 - **An identity** — a `name`, an optional `title`, and a `capabilities` description that says what it's for.
 - **A scope** — exactly one of **Tenant**, **Mission**, **Idea**, or **Work**. Scope decides where the Agent shows up and what it's allowed to act on.
-- **A provider + model** — defaults to your account default; override per Agent.
+- **A provider + model** — follows the workspace's [default model](./settings-map.md#one-default-model-for-all-your-agents) until you choose one for this Agent. The **Settings** tab shows which of the two applies and lets you switch back.
 - **A heartbeat** — an optional cron cadence so the Agent wakes up and decides what to do next, even with nothing assigned.
 - **A budget** — a per-Agent spend cap (hourly / daily / weekly / monthly / unlimited). Its owner sets or removes it on the **Budgets** tab or with `PUT /api/agents/:id/budget`.
 - **A permission set** — granular flags (`canAssignTasks`, `canEditAgentFiles`, `canCommitToRepo`, `canCreateAgents`, `canCallExternalTools`, …) that gate what tools the Agent may call. Every flag defaults to `false`.
@@ -220,7 +220,7 @@ Over the API, `GET /api/agents/:id/export` returns the full envelope and `?porta
 2. Pick a template, or **Start from scratch**.
 3. Pick a scope: your whole Workspace (Tenant) for a company-wide role, or one Mission, Idea or Work.
 4. Give it a name and an optional title, then **Create Agent**. It starts in `draft`.
-5. On the **Settings** tab, describe its capabilities, pick a provider and model (or keep your account default), optionally set a heartbeat cadence, then click **Activate**.
+5. On the **Settings** tab, describe its capabilities, pick a provider and model (or keep the workspace default), optionally set a heartbeat cadence, then click **Activate**.
 
 You can also drive everything from the **platform chat** — _"Create a CEO agent for my company mission and run it daily."_ The chat's generated tool registry covers the Agent surface directly, with these tools and no others:
 

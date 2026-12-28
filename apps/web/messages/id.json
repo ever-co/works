@@ -2265,6 +2265,18 @@
                     "mergePolicy": "Kebijakan merge",
                     "mergePolicyHint": "Menentukan apakah agen ini boleh me-merge pull request yang dibukanya, dan dengan syarat apa."
                 },
+                "modelPanel": {
+                    "title": "Model AI",
+                    "follow": "Pakai default ruang kerja",
+                    "followModel": "{model} dari {provider}",
+                    "followNone": "Belum ada default. Setiap penyedia AI memakai model di pengaturannya sendiri.",
+                    "inWork": "Di Work yang punya penyedia AI sendiri, penyedia itulah yang menjawab.",
+                    "own": "Pilih untuk agen ini",
+                    "ownHint": "Agen ini tetap memakai pilihan ini saat default ruang kerja berubah.",
+                    "nothingChosen": "Selama belum ada yang dipilih, agen ini memakai default ruang kerja.",
+                    "readError": "Default ruang kerja tidak dapat dibaca. Pengaturan agen ini tetap sama.",
+                    "retry": "Coba lagi"
+                },
                 "cadence": {
                     "manual": "Manual",
                     "manualHint": "Hanya berjalan saat Anda memicunya",

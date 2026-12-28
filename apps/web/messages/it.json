@@ -2265,6 +2265,18 @@
                     "mergePolicy": "Criteri di unione",
                     "mergePolicyHint": "Indica se questo agente può unire le pull request che apre e a quali condizioni."
                 },
+                "modelPanel": {
+                    "title": "Modello di IA",
+                    "follow": "Usa il modello predefinito dell’area di lavoro",
+                    "followModel": "{model} di {provider}",
+                    "followNone": "Non è impostato alcun modello predefinito. Ogni provider di IA usa il modello delle proprie impostazioni.",
+                    "inWork": "In un Work con un proprio provider di IA risponde quel provider.",
+                    "own": "Scegli per questo agente",
+                    "ownHint": "Mantiene questa scelta quando cambia il modello predefinito dell’area di lavoro.",
+                    "nothingChosen": "Finché non scegli nulla, questo agente usa il modello predefinito dell’area di lavoro.",
+                    "readError": "Non è stato possibile leggere il modello predefinito dell’area di lavoro. Questo agente mantiene le sue impostazioni.",
+                    "retry": "Riprova"
+                },
                 "cadence": {
                     "manual": "Manuale",
                     "manualHint": "Viene eseguito solo quando lo avvii tu",

@@ -2265,6 +2265,18 @@
                     "mergePolicy": "合并策略",
                     "mergePolicyHint": "此智能体是否可以合并自己创建的拉取请求，以及需要满足哪些条件。"
                 },
+                "modelPanel": {
+                    "title": "AI 模型",
+                    "follow": "使用工作区默认模型",
+                    "followModel": "{provider} 的 {model}",
+                    "followNone": "尚未设置默认模型。每个 AI 提供商使用其自身设置中的模型。",
+                    "inWork": "如果 Work 有自己的 AI 提供商，则由该提供商回答。",
+                    "own": "为此智能体单独选择",
+                    "ownHint": "工作区默认模型更改时，它仍保留此选择。",
+                    "nothingChosen": "在未选择任何内容时，此智能体使用工作区默认模型。",
+                    "readError": "无法读取工作区默认模型。此智能体的设置保持不变。",
+                    "retry": "重试"
+                },
                 "cadence": {
                     "manual": "手动",
                     "manualHint": "仅在您触发时运行",
