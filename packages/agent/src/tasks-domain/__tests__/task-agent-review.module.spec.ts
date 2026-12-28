@@ -160,6 +160,8 @@ describe('TasksDomainModule — the reviewer agent stage is wired', () => {
         const notice = moduleRef.get(AgentReviewNotRunNotice) as unknown as Record<string, unknown>;
         expect(notice.notifications).toBe(moduleRef.get(TaskNotificationService));
         expect({ runs: notice.runs instanceof AgentRunRepository }).toEqual({ runs: true });
+        const told = moduleRef.get(TaskNotificationService) as unknown as Record<string, unknown>;
+        expect({ agents: told.agents instanceof AgentRepository }).toEqual({ agents: true });
         await moduleRef.close();
     });
 
