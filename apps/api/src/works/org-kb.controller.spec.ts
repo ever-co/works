@@ -98,6 +98,22 @@ describe('OrgKbController', () => {
             expect(options).toEqual({ baseContentHash: hash });
         });
 
+        it('refuses a fingerprint that is none before anything is written', async () => {
+            const edit = controller.updateOrgDocument(
+                auth,
+                'o-1',
+                'd1',
+                { body: 'New address' },
+                undefined,
+                'not-a-fingerprint',
+            );
+            await expect(edit).rejects.toMatchObject({
+                status: 400,
+                response: { code: 'KbBaseContentHashInvalid' },
+            });
+            expect(kb.editOrgDocument).not.toHaveBeenCalled();
+        });
+
         it("puts an edit that is not a person's session back to review", async () => {
             const key = { userId: 'u-1', authMethod: 'api-key' } as unknown as AuthenticatedUser;
             await controller.updateOrgDocument(key, 'o-1', 'd1', { body: 'New address' });
