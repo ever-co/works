@@ -100,6 +100,7 @@ describe('the review of a person', () => {
         dependencies[1] = { findByTaskId: async () => [] };
         dependencies[2] = reviewers;
         dependencies[3] = approvers;
+        dependencies[7] = transitions;
         dependencies[8] = activityLog;
         dependencies[11] = notifications;
         dependencies[19] = new UserRepository(repo(User));
