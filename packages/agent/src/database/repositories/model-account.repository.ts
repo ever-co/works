@@ -216,6 +216,14 @@ export class ModelAccountRepository {
         await this.repository.update({ id }, patch);
     }
 
+    /** Pass this account over until `cooldownUntil`. Its health and position stay. */
+    async startCooldown(
+        id: string,
+        cooldown: { cooldownReason: string; cooldownUntil: Date },
+    ): Promise<void> {
+        await this.repository.update({ id }, cooldown);
+    }
+
     /**
      * Enabled accounts whose last check is older than `cutoff` (or never ran),
      * never-checked first, then oldest first. NULLS FIRST is explicit: an

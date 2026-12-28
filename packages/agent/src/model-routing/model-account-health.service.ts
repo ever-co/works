@@ -9,7 +9,11 @@ import {
     ModelProviderCatalogService,
     type ModelProviderDescriptor,
 } from './model-provider-catalog.service';
-import { isCredentialRejection } from './model-routing.signals';
+import {
+    accountCooldownMs,
+    isCredentialRejection,
+    type AccountRefusal,
+} from './model-routing.signals';
 
 /** The answer to "does this credential work with this provider right now?". */
 export interface ModelCredentialCheck {
@@ -157,6 +161,22 @@ export class ModelAccountHealthService {
      */
     async applyLiveRejection(accountId: string, now: Date = new Date()): Promise<void> {
         await this.accounts.updateHealth(accountId, { health: 'invalid', lastCheckedAt: now });
+    }
+
+    /**
+     * A live call saw the provider refuse this account for now (no money left,
+     * too many requests): calls pass it over until the cooldown ends. The key is
+     * good, so its health stays as it is.
+     */
+    async applyCooldown(
+        accountId: string,
+        refusal: AccountRefusal,
+        now: Date = new Date(),
+    ): Promise<void> {
+        await this.accounts.startCooldown(accountId, {
+            cooldownReason: refusal.reason,
+            cooldownUntil: new Date(now.getTime() + accountCooldownMs(refusal)),
+        });
     }
 
     private async settingsFor(

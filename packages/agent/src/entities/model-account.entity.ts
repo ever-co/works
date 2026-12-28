@@ -131,7 +131,7 @@ export class ModelAccount {
     @PortableDateColumn({ nullable: true })
     lastUsedAt?: Date | null;
 
-    /** rate_limited | credential | transient. NULL = no cooldown. */
+    /** rate_limited | balance | credential | transient. NULL = no cooldown. */
     @Column({ type: 'varchar', length: 24, nullable: true })
     cooldownReason?: string | null;
 
