@@ -5439,6 +5439,55 @@
                 "cut": "These have more times than fit here, so only the first ones are shown: {names}",
                 "eventDriven": "Schedules that run on an event and have no time here: {count}",
                 "degraded": "Their times are missing here, or marked as unknown."
+            },
+            "pauseAll": {
+                "button": "Pause everything",
+                "buttonOfAgent": "Pause all schedules of {agent}",
+                "title": "Pause every schedule in this workspace?",
+                "titleOfAgent": "Pause all schedules of {agent}?",
+                "titleOfUnnamedAgent": "Pause all schedules of this agent?",
+                "nothingDeleted": "Nothing is deleted. Times, instructions and options stay as they are.",
+                "counting": "Counting the schedules…",
+                "countFailed": "The schedules could not be counted. Nothing was changed.",
+                "willPause": "{count, plural, one {# schedule will be paused.} other {# schedules will be paused.}}",
+                "withHeartbeat": "The heartbeat of the agent is one of them.",
+                "withHeartbeats": "Heartbeats of agents are among them.",
+                "withMissions": "{count, plural, one {# mission is paused as a whole and raises no new ideas.} other {# missions are paused as a whole and raise no new ideas.}}",
+                "leftOut": "{count, plural, one {# schedule stays on. It is managed elsewhere, or you may not pause it.} other {# schedules stay on. They are managed elsewhere, or you may not pause them.}}",
+                "undoHint": "You can undo this for 15 minutes.",
+                "runsGoOn": "{count, plural, one {# run is going on or waiting. It is not stopped.} other {# runs are going on or waiting. They are not stopped.}}",
+                "showRuns": "Show these runs",
+                "unreadStayOn": "They stay on. Try again in a moment to pause them too.",
+                "nothingOn": "No schedule is on that you can pause here.",
+                "tooMany": "One pause covers up to {limit} schedules. You have {count}. Pause them agent by agent.",
+                "tooManyOfAgent": "One pause covers up to {limit} schedules. This agent has {count}. Pause them one by one in the list.",
+                "chooseAgent": "Choose an agent",
+                "typeWord": "Type {word} to confirm",
+                "cancel": "Cancel",
+                "confirm": "{count, plural, one {Pause # schedule} other {Pause # schedules}}",
+                "confirmWaiting": "Pause",
+                "failed": "The schedules could not be paused. Check the list and try again.",
+                "rateLimited": "That was too often. Wait a minute and try again.",
+                "done": "{count, plural, one {# schedule is paused.} other {# schedules are paused.}}",
+                "doneLeftOut": "{count, plural, one {# stays on. The list shows which.} other {# stay on. The list shows which.}}",
+                "paused": "{count, plural, one {# schedule was paused at {time}.} other {# schedules were paused at {time}.}}",
+                "pausedOfAgent": "{count, plural, one {# schedule of {agent} was paused at {time}.} other {# schedules of {agent} were paused at {time}.}}",
+                "undoUntil": "You can undo it until {time}.",
+                "undoOver": "The time to undo it is over. Resume the schedules one by one.",
+                "undo": "Undo",
+                "undoing": "Undoing…",
+                "showPaused": "Show the paused schedules",
+                "close": "Close",
+                "undone": "{count, plural, one {# schedule is on again.} other {# schedules are on again.}}",
+                "undonePartly": "Resumed {restored} of {total}.",
+                "undoLeftAlone": {
+                    "changed": "{count, plural, one {# was changed after the pause and was left alone.} other {# were changed after the pause and were left alone.}}",
+                    "removed": "{count, plural, one {# no longer exists.} other {# no longer exist.}}",
+                    "failed": "{count, plural, one {# could not be resumed.} other {# could not be resumed.}}"
+                },
+                "undoFailed": "The schedules could not be resumed. Try again.",
+                "undoLater": "Some schedules cannot be read right now. Try to undo again in a moment.",
+                "alreadyUndone": "This pause was already undone."
             }
         },
         "activity": {
@@ -5767,6 +5816,11 @@
                     "unfiled": "{title}: Taken out of its folder",
                     "exported": "{title}: Exported",
                     "linksUpdated": "{title}: Links updated in {count, plural, one {# document} other {# documents}}"
+                },
+                "schedules": {
+                    "pausedTogether": "{count, plural, one {Paused # schedule of the workspace} other {Paused # schedules of the workspace}}",
+                    "pausedTogetherOfAgent": "{count, plural, one {Paused # schedule of {agent}} other {Paused # schedules of {agent}}}",
+                    "resumedTogether": "Resumed {restored} of {total} schedules that were paused together"
                 }
             },
             "pagination": {

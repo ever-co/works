@@ -5105,6 +5105,11 @@
                     "unfiled": "{title}: 未分類に移動",
                     "exported": "{title}: エクスポート",
                     "linksUpdated": "{title}: {count, plural, other {# 件のドキュメント}}のリンクを更新"
+                },
+                "schedules": {
+                    "pausedTogether": "{count, plural, other {ワークスペースのスケジュール # 件を一時停止}}",
+                    "pausedTogetherOfAgent": "{count, plural, other {{agent} のスケジュール # 件を一時停止}}",
+                    "resumedTogether": "まとめて一時停止した {total} 件のスケジュールのうち {restored} 件を再開"
                 }
             },
             "pagination": {
@@ -14774,6 +14779,55 @@
                 "cut": "回数が多く収まりきらないため、最初の分だけを表示しています: {names}",
                 "eventDriven": "イベントで起動し、ここに時刻がないスケジュール: {count} 件",
                 "degraded": "これらの時刻はここに表示されないか、不明と表示されます。"
+            },
+            "pauseAll": {
+                "button": "すべて一時停止",
+                "buttonOfAgent": "{agent} のスケジュールをすべて一時停止",
+                "title": "このワークスペースのスケジュールをすべて一時停止しますか？",
+                "titleOfAgent": "{agent} のスケジュールをすべて一時停止しますか？",
+                "titleOfUnnamedAgent": "このエージェントのスケジュールをすべて一時停止しますか？",
+                "nothingDeleted": "何も削除されません。時刻、指示、オプションはそのまま残ります。",
+                "counting": "スケジュールを数えています…",
+                "countFailed": "スケジュールを数えられませんでした。何も変更されていません。",
+                "willPause": "{count, plural, other {# 件のスケジュールを一時停止します。}}",
+                "withHeartbeat": "エージェントのハートビートも含まれます。",
+                "withHeartbeats": "エージェントのハートビートも含まれます。",
+                "withMissions": "{count, plural, other {# 件のミッションは全体が一時停止し、新しいアイデアを出さなくなります。}}",
+                "leftOut": "{count, plural, other {# 件のスケジュールは有効のままです。別の場所で管理されているか、一時停止する権限がありません。}}",
+                "undoHint": "15 分以内なら元に戻せます。",
+                "runsGoOn": "{count, plural, other {# 件の実行が進行中または待機中です。これらは停止しません。}}",
+                "showRuns": "これらの実行を表示",
+                "unreadStayOn": "これらは有効のままです。しばらくしてからもう一度試すと、これらも一時停止できます。",
+                "nothingOn": "ここで一時停止できる有効なスケジュールはありません。",
+                "tooMany": "一度に一時停止できるスケジュールは {limit} 件までです。現在 {count} 件あります。エージェントごとに一時停止してください。",
+                "tooManyOfAgent": "一度に一時停止できるスケジュールは {limit} 件までです。このエージェントには {count} 件あります。一覧で 1 件ずつ一時停止してください。",
+                "chooseAgent": "エージェントを選択",
+                "typeWord": "確認のため {word} と入力してください",
+                "cancel": "キャンセル",
+                "confirm": "{count, plural, other {# 件のスケジュールを一時停止}}",
+                "confirmWaiting": "一時停止",
+                "failed": "スケジュールを一時停止できませんでした。一覧を確認して、もう一度お試しください。",
+                "rateLimited": "回数が多すぎます。1 分待ってからもう一度お試しください。",
+                "done": "{count, plural, other {# 件のスケジュールを一時停止しました。}}",
+                "doneLeftOut": "{count, plural, other {# 件は有効のままです。一覧で確認できます。}}",
+                "paused": "{count, plural, other {{time} に # 件のスケジュールを一時停止しました。}}",
+                "pausedOfAgent": "{count, plural, other {{time} に {agent} のスケジュール # 件を一時停止しました。}}",
+                "undoUntil": "{time} まで元に戻せます。",
+                "undoOver": "元に戻せる時間が過ぎました。スケジュールを 1 件ずつ再開してください。",
+                "undo": "元に戻す",
+                "undoing": "元に戻しています…",
+                "showPaused": "一時停止中のスケジュールを表示",
+                "close": "閉じる",
+                "undone": "{count, plural, other {# 件のスケジュールが再び有効になりました。}}",
+                "undonePartly": "{total} 件中 {restored} 件を再開しました。",
+                "undoLeftAlone": {
+                    "changed": "{count, plural, other {# 件は一時停止後に変更されたため、そのままにしました。}}",
+                    "removed": "{count, plural, other {# 件はすでに存在しません。}}",
+                    "failed": "{count, plural, other {# 件は再開できませんでした。}}"
+                },
+                "undoFailed": "スケジュールを再開できませんでした。もう一度お試しください。",
+                "undoLater": "現在読み込めないスケジュールがあります。しばらくしてからもう一度元に戻してください。",
+                "alreadyUndone": "この一時停止はすでに元に戻されています。"
             }
         },
         "triggers": {

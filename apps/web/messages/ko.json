@@ -5105,6 +5105,11 @@
                     "unfiled": "{title}: 미분류로 이동됨",
                     "exported": "{title}: 내보냄",
                     "linksUpdated": "{title}: 문서 {count, plural, other {#개}}의 링크 업데이트됨"
+                },
+                "schedules": {
+                    "pausedTogether": "{count, plural, other {워크스페이스의 일정 #개를 일시중지함}}",
+                    "pausedTogetherOfAgent": "{count, plural, other {{agent}의 일정 #개를 일시중지함}}",
+                    "resumedTogether": "함께 일시중지한 일정 {total}개 중 {restored}개를 재개함"
                 }
             },
             "pagination": {
@@ -14774,6 +14779,55 @@
                 "cut": "횟수가 많아 다 표시할 수 없으므로 처음 부분만 표시합니다: {names}",
                 "eventDriven": "이벤트로 실행되어 여기에 시간이 없는 일정: {count}개",
                 "degraded": "해당 시간은 여기에 없거나 알 수 없음으로 표시됩니다."
+            },
+            "pauseAll": {
+                "button": "모두 일시중지",
+                "buttonOfAgent": "{agent}의 모든 일정 일시중지",
+                "title": "이 워크스페이스의 모든 일정을 일시중지할까요?",
+                "titleOfAgent": "{agent}의 모든 일정을 일시중지할까요?",
+                "titleOfUnnamedAgent": "이 에이전트의 모든 일정을 일시중지할까요?",
+                "nothingDeleted": "아무것도 삭제되지 않습니다. 시간, 지침, 옵션은 그대로 유지됩니다.",
+                "counting": "일정을 세는 중…",
+                "countFailed": "일정을 셀 수 없습니다. 변경된 것은 없습니다.",
+                "willPause": "{count, plural, other {일정 #개가 일시중지됩니다.}}",
+                "withHeartbeat": "에이전트의 하트비트도 포함됩니다.",
+                "withHeartbeats": "에이전트의 하트비트도 포함됩니다.",
+                "withMissions": "{count, plural, other {미션 #개가 전체 일시중지되어 새 아이디어를 내지 않습니다.}}",
+                "leftOut": "{count, plural, other {일정 #개는 계속 켜져 있습니다. 다른 곳에서 관리되거나 일시중지할 권한이 없습니다.}}",
+                "undoHint": "15분 동안 실행 취소할 수 있습니다.",
+                "runsGoOn": "{count, plural, other {실행 #개가 진행 중이거나 대기 중입니다. 이 실행은 중지되지 않습니다.}}",
+                "showRuns": "이 실행 보기",
+                "unreadStayOn": "이 일정은 계속 켜져 있습니다. 잠시 후 다시 시도하면 함께 일시중지할 수 있습니다.",
+                "nothingOn": "여기에서 일시중지할 수 있는 켜진 일정이 없습니다.",
+                "tooMany": "한 번에 일정 {limit}개까지 일시중지할 수 있습니다. 현재 {count}개가 있습니다. 에이전트별로 일시중지하세요.",
+                "tooManyOfAgent": "한 번에 일정 {limit}개까지 일시중지할 수 있습니다. 이 에이전트에는 {count}개가 있습니다. 목록에서 하나씩 일시중지하세요.",
+                "chooseAgent": "에이전트 선택",
+                "typeWord": "확인하려면 {word} 입력",
+                "cancel": "취소",
+                "confirm": "{count, plural, other {일정 #개 일시중지}}",
+                "confirmWaiting": "일시중지",
+                "failed": "일정을 일시중지할 수 없습니다. 목록을 확인하고 다시 시도하세요.",
+                "rateLimited": "너무 자주 시도했습니다. 1분 후 다시 시도하세요.",
+                "done": "{count, plural, other {일정 #개를 일시중지했습니다.}}",
+                "doneLeftOut": "{count, plural, other {#개는 계속 켜져 있습니다. 목록에서 확인할 수 있습니다.}}",
+                "paused": "{count, plural, other {{time}에 일정 #개를 일시중지했습니다.}}",
+                "pausedOfAgent": "{count, plural, other {{time}에 {agent}의 일정 #개를 일시중지했습니다.}}",
+                "undoUntil": "{time}까지 실행 취소할 수 있습니다.",
+                "undoOver": "실행 취소할 수 있는 시간이 지났습니다. 일정을 하나씩 재개하세요.",
+                "undo": "실행 취소",
+                "undoing": "실행 취소 중…",
+                "showPaused": "일시중지된 일정 보기",
+                "close": "닫기",
+                "undone": "{count, plural, other {일정 #개가 다시 켜졌습니다.}}",
+                "undonePartly": "{total}개 중 {restored}개를 재개했습니다.",
+                "undoLeftAlone": {
+                    "changed": "{count, plural, other {#개는 일시중지 후 변경되어 그대로 두었습니다.}}",
+                    "removed": "{count, plural, other {#개는 더 이상 없습니다.}}",
+                    "failed": "{count, plural, other {#개는 재개할 수 없었습니다.}}"
+                },
+                "undoFailed": "일정을 재개할 수 없습니다. 다시 시도하세요.",
+                "undoLater": "지금 읽을 수 없는 일정이 있습니다. 잠시 후 다시 실행 취소하세요.",
+                "alreadyUndone": "이 일시중지는 이미 실행 취소되었습니다."
             }
         },
         "triggers": {

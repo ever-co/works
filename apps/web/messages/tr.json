@@ -5105,6 +5105,11 @@
                     "unfiled": "{title}: Klasörden çıkarıldı",
                     "exported": "{title}: Dışa aktarıldı",
                     "linksUpdated": "{title}: {count, plural, one {# belgedeki} other {# belgedeki}} bağlantılar güncellendi"
+                },
+                "schedules": {
+                    "pausedTogether": "{count, plural, one {Çalışma alanının # zamanlaması duraklatıldı} other {Çalışma alanının # zamanlaması duraklatıldı}}",
+                    "pausedTogetherOfAgent": "{count, plural, one {{agent} ajanının # zamanlaması duraklatıldı} other {{agent} ajanının # zamanlaması duraklatıldı}}",
+                    "resumedTogether": "Birlikte duraklatılan {total} zamanlamadan {restored} tanesi sürdürüldü"
                 }
             },
             "pagination": {
@@ -14774,6 +14779,55 @@
                 "cut": "Bunların zamanları buraya sığmıyor, bu yüzden yalnızca ilkleri gösteriliyor: {names}",
                 "eventDriven": "Bir olayla tetiklenen ve burada zamanı olmayan zamanlamalar: {count}",
                 "degraded": "Zamanları burada eksik ya da bilinmiyor olarak işaretli."
+            },
+            "pauseAll": {
+                "button": "Her şeyi duraklat",
+                "buttonOfAgent": "{agent} ajanının tüm zamanlamalarını duraklat",
+                "title": "Bu çalışma alanındaki tüm zamanlamalar duraklatılsın mı?",
+                "titleOfAgent": "{agent} ajanının tüm zamanlamaları duraklatılsın mı?",
+                "titleOfUnnamedAgent": "Bu ajanın tüm zamanlamaları duraklatılsın mı?",
+                "nothingDeleted": "Hiçbir şey silinmez. Saatler, talimatlar ve seçenekler olduğu gibi kalır.",
+                "counting": "Zamanlamalar sayılıyor…",
+                "countFailed": "Zamanlamalar sayılamadı. Hiçbir şey değiştirilmedi.",
+                "willPause": "{count, plural, one {# zamanlama duraklatılacak.} other {# zamanlama duraklatılacak.}}",
+                "withHeartbeat": "Ajanın sinyali de bunlardan biri.",
+                "withHeartbeats": "Aralarında ajan sinyalleri de var.",
+                "withMissions": "{count, plural, one {# misyon tamamen duraklatılır ve yeni fikir getirmez.} other {# misyon tamamen duraklatılır ve yeni fikir getirmez.}}",
+                "leftOut": "{count, plural, one {# zamanlama açık kalır. Başka bir yerden yönetiliyor ya da onu duraklatma yetkiniz yok.} other {# zamanlama açık kalır. Başka bir yerden yönetiliyorlar ya da onları duraklatma yetkiniz yok.}}",
+                "undoHint": "Bunu 15 dakika boyunca geri alabilirsiniz.",
+                "runsGoOn": "{count, plural, one {# çalıştırma sürüyor veya bekliyor. Durdurulmaz.} other {# çalıştırma sürüyor veya bekliyor. Durdurulmazlar.}}",
+                "showRuns": "Bu çalıştırmaları göster",
+                "unreadStayOn": "Bunlar açık kalır. Onları da duraklatmak için birazdan yeniden deneyin.",
+                "nothingOn": "Burada duraklatabileceğiniz açık bir zamanlama yok.",
+                "tooMany": "Bir duraklatma en fazla {limit} zamanlamayı kapsar. Sizde {count} var. Ajan ajan duraklatın.",
+                "tooManyOfAgent": "Bir duraklatma en fazla {limit} zamanlamayı kapsar. Bu ajanda {count} var. Listeden tek tek duraklatın.",
+                "chooseAgent": "Bir ajan seçin",
+                "typeWord": "Onaylamak için {word} yazın",
+                "cancel": "İptal",
+                "confirm": "{count, plural, one {# zamanlamayı duraklat} other {# zamanlamayı duraklat}}",
+                "confirmWaiting": "Duraklat",
+                "failed": "Zamanlamalar duraklatılamadı. Listeyi kontrol edip yeniden deneyin.",
+                "rateLimited": "Çok sık denendi. Bir dakika bekleyip yeniden deneyin.",
+                "done": "{count, plural, one {# zamanlama duraklatıldı.} other {# zamanlama duraklatıldı.}}",
+                "doneLeftOut": "{count, plural, one {# tanesi açık kaldı. Liste hangisi olduğunu gösterir.} other {# tanesi açık kaldı. Liste hangileri olduğunu gösterir.}}",
+                "paused": "{count, plural, one {# zamanlama saat {time} itibarıyla duraklatıldı.} other {# zamanlama saat {time} itibarıyla duraklatıldı.}}",
+                "pausedOfAgent": "{count, plural, one {{agent} ajanının # zamanlaması saat {time} itibarıyla duraklatıldı.} other {{agent} ajanının # zamanlaması saat {time} itibarıyla duraklatıldı.}}",
+                "undoUntil": "Saat {time} olana kadar geri alabilirsiniz.",
+                "undoOver": "Geri alma süresi doldu. Zamanlamaları tek tek sürdürün.",
+                "undo": "Geri al",
+                "undoing": "Geri alınıyor…",
+                "showPaused": "Duraklatılan zamanlamaları göster",
+                "close": "Kapat",
+                "undone": "{count, plural, one {# zamanlama yeniden açık.} other {# zamanlama yeniden açık.}}",
+                "undonePartly": "{total} zamanlamadan {restored} tanesi sürdürüldü.",
+                "undoLeftAlone": {
+                    "changed": "{count, plural, one {# tanesi duraklatmadan sonra değiştirildi ve ona dokunulmadı.} other {# tanesi duraklatmadan sonra değiştirildi ve onlara dokunulmadı.}}",
+                    "removed": "{count, plural, one {# tanesi artık yok.} other {# tanesi artık yok.}}",
+                    "failed": "{count, plural, one {# tanesi sürdürülemedi.} other {# tanesi sürdürülemedi.}}"
+                },
+                "undoFailed": "Zamanlamalar sürdürülemedi. Yeniden deneyin.",
+                "undoLater": "Bazı zamanlamalar şu anda okunamıyor. Birazdan yeniden geri almayı deneyin.",
+                "alreadyUndone": "Bu duraklatma zaten geri alındı."
             }
         },
         "triggers": {

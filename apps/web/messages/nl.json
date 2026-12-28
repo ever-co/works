@@ -5105,6 +5105,11 @@
                     "unfiled": "{title}: Uit de map gehaald",
                     "exported": "{title}: Geëxporteerd",
                     "linksUpdated": "{title}: Links bijgewerkt in {count, plural, one {# document} other {# documenten}}"
+                },
+                "schedules": {
+                    "pausedTogether": "{count, plural, one {# planning van de werkruimte gepauzeerd} other {# planningen van de werkruimte gepauzeerd}}",
+                    "pausedTogetherOfAgent": "{count, plural, one {# planning van {agent} gepauzeerd} other {# planningen van {agent} gepauzeerd}}",
+                    "resumedTogether": "{restored} van {total} samen gepauzeerde planningen hervat"
                 }
             },
             "pagination": {
@@ -14774,6 +14779,55 @@
                 "cut": "Deze hebben meer tijdstippen dan hier passen, dus alleen de eerste staan er: {names}",
                 "eventDriven": "Planningen die bij een gebeurtenis starten en hier geen tijdstip hebben: {count}",
                 "degraded": "Hun tijdstippen ontbreken hier of staan als onbekend gemarkeerd."
+            },
+            "pauseAll": {
+                "button": "Alles pauzeren",
+                "buttonOfAgent": "Alle planningen van {agent} pauzeren",
+                "title": "Alle planningen van deze werkruimte pauzeren?",
+                "titleOfAgent": "Alle planningen van {agent} pauzeren?",
+                "titleOfUnnamedAgent": "Alle planningen van deze agent pauzeren?",
+                "nothingDeleted": "Er wordt niets verwijderd. Tijden, instructies en opties blijven zoals ze zijn.",
+                "counting": "Planningen tellen…",
+                "countFailed": "De planningen konden niet worden geteld. Er is niets gewijzigd.",
+                "willPause": "{count, plural, one {# planning wordt gepauzeerd.} other {# planningen worden gepauzeerd.}}",
+                "withHeartbeat": "De heartbeat van de agent is er een van.",
+                "withHeartbeats": "Er zitten heartbeats van agents bij.",
+                "withMissions": "{count, plural, one {# missie wordt in haar geheel gepauzeerd en brengt geen nieuwe ideeën.} other {# missies worden in hun geheel gepauzeerd en brengen geen nieuwe ideeën.}}",
+                "leftOut": "{count, plural, one {# planning blijft aan. Die wordt ergens anders beheerd, of je mag die niet pauzeren.} other {# planningen blijven aan. Die worden ergens anders beheerd, of je mag ze niet pauzeren.}}",
+                "undoHint": "Je kunt dit 15 minuten lang ongedaan maken.",
+                "runsGoOn": "{count, plural, one {# run is bezig of wacht. Die wordt niet gestopt.} other {# runs zijn bezig of wachten. Die worden niet gestopt.}}",
+                "showRuns": "Deze runs tonen",
+                "unreadStayOn": "Ze blijven aan. Probeer het zo nog eens om ze ook te pauzeren.",
+                "nothingOn": "Er staat geen planning aan die je hier kunt pauzeren.",
+                "tooMany": "Eén pauze geldt voor hoogstens {limit} planningen. Je hebt er {count}. Pauzeer ze agent voor agent.",
+                "tooManyOfAgent": "Eén pauze geldt voor hoogstens {limit} planningen. Deze agent heeft er {count}. Pauzeer ze een voor een in de lijst.",
+                "chooseAgent": "Kies een agent",
+                "typeWord": "Typ {word} om te bevestigen",
+                "cancel": "Annuleren",
+                "confirm": "{count, plural, one {# planning pauzeren} other {# planningen pauzeren}}",
+                "confirmWaiting": "Pauzeren",
+                "failed": "De planningen konden niet worden gepauzeerd. Bekijk de lijst en probeer het opnieuw.",
+                "rateLimited": "Dat was te vaak. Wacht een minuut en probeer het opnieuw.",
+                "done": "{count, plural, one {# planning is gepauzeerd.} other {# planningen zijn gepauzeerd.}}",
+                "doneLeftOut": "{count, plural, one {# blijft aan. De lijst toont welke.} other {# blijven aan. De lijst toont welke.}}",
+                "paused": "{count, plural, one {# planning is om {time} gepauzeerd.} other {# planningen zijn om {time} gepauzeerd.}}",
+                "pausedOfAgent": "{count, plural, one {# planning van {agent} is om {time} gepauzeerd.} other {# planningen van {agent} zijn om {time} gepauzeerd.}}",
+                "undoUntil": "Je kunt dit tot {time} ongedaan maken.",
+                "undoOver": "De tijd om dit ongedaan te maken is voorbij. Hervat de planningen een voor een.",
+                "undo": "Ongedaan maken",
+                "undoing": "Bezig met ongedaan maken…",
+                "showPaused": "Gepauzeerde planningen tonen",
+                "close": "Sluiten",
+                "undone": "{count, plural, one {# planning staat weer aan.} other {# planningen staan weer aan.}}",
+                "undonePartly": "{restored} van {total} hervat.",
+                "undoLeftAlone": {
+                    "changed": "{count, plural, one {# is na de pauze gewijzigd en is niet aangeraakt.} other {# zijn na de pauze gewijzigd en zijn niet aangeraakt.}}",
+                    "removed": "{count, plural, one {# bestaat niet meer.} other {# bestaan niet meer.}}",
+                    "failed": "{count, plural, one {# kon niet worden hervat.} other {# konden niet worden hervat.}}"
+                },
+                "undoFailed": "De planningen konden niet worden hervat. Probeer het opnieuw.",
+                "undoLater": "Sommige planningen zijn nu niet te lezen. Probeer het zo nog eens.",
+                "alreadyUndone": "Deze pauze is al ongedaan gemaakt."
             }
         },
         "triggers": {

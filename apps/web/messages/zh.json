@@ -5105,6 +5105,11 @@
                     "unfiled": "{title}：已从文件夹中移出",
                     "exported": "{title}：已导出",
                     "linksUpdated": "{title}：已更新 {count, plural, other {# 个文档}}中的链接"
+                },
+                "schedules": {
+                    "pausedTogether": "{count, plural, other {已暂停工作区的 # 个计划任务}}",
+                    "pausedTogetherOfAgent": "{count, plural, other {已暂停 {agent} 的 # 个计划任务}}",
+                    "resumedTogether": "已恢复一起暂停的 {total} 个计划任务中的 {restored} 个"
                 }
             },
             "pagination": {
@@ -14774,6 +14779,55 @@
                 "cut": "以下计划任务的次数超出显示范围，因此只显示最前面的：{names}",
                 "eventDriven": "由事件触发、在此没有时间的计划任务：{count}",
                 "degraded": "它们的时间在此缺失，或标记为未知。"
+            },
+            "pauseAll": {
+                "button": "全部暂停",
+                "buttonOfAgent": "暂停 {agent} 的所有计划任务",
+                "title": "暂停此工作区的所有计划任务？",
+                "titleOfAgent": "暂停 {agent} 的所有计划任务？",
+                "titleOfUnnamedAgent": "暂停此智能体的所有计划任务？",
+                "nothingDeleted": "不会删除任何内容。时间、指令和选项保持不变。",
+                "counting": "正在统计计划任务…",
+                "countFailed": "无法统计计划任务。未做任何更改。",
+                "willPause": "{count, plural, other {将暂停 # 个计划任务。}}",
+                "withHeartbeat": "其中包括该智能体的心跳。",
+                "withHeartbeats": "其中包括智能体的心跳。",
+                "withMissions": "{count, plural, other {# 个使命会整体暂停，不再提出新想法。}}",
+                "leftOut": "{count, plural, other {# 个计划任务保持开启。它们在别处管理，或者你无权暂停。}}",
+                "undoHint": "15 分钟内可以撤销。",
+                "runsGoOn": "{count, plural, other {有 # 次运行正在进行或等待中，不会被停止。}}",
+                "showRuns": "显示这些运行",
+                "unreadStayOn": "它们保持开启。请稍后重试，以便将它们一并暂停。",
+                "nothingOn": "这里没有你可以暂停的已开启计划任务。",
+                "tooMany": "一次最多可暂停 {limit} 个计划任务。你有 {count} 个。请按智能体逐个暂停。",
+                "tooManyOfAgent": "一次最多可暂停 {limit} 个计划任务。此智能体有 {count} 个。请在列表中逐个暂停。",
+                "chooseAgent": "选择智能体",
+                "typeWord": "输入 {word} 以确认",
+                "cancel": "取消",
+                "confirm": "{count, plural, other {暂停 # 个计划任务}}",
+                "confirmWaiting": "暂停",
+                "failed": "无法暂停计划任务。请查看列表后重试。",
+                "rateLimited": "操作过于频繁。请等待一分钟后重试。",
+                "done": "{count, plural, other {已暂停 # 个计划任务。}}",
+                "doneLeftOut": "{count, plural, other {# 个保持开启。列表中可以看到是哪些。}}",
+                "paused": "{count, plural, other {已于 {time} 暂停 # 个计划任务。}}",
+                "pausedOfAgent": "{count, plural, other {已于 {time} 暂停 {agent} 的 # 个计划任务。}}",
+                "undoUntil": "{time} 之前可以撤销。",
+                "undoOver": "撤销时间已过。请逐个恢复计划任务。",
+                "undo": "撤销",
+                "undoing": "正在撤销…",
+                "showPaused": "显示已暂停的计划任务",
+                "close": "关闭",
+                "undone": "{count, plural, other {# 个计划任务已重新开启。}}",
+                "undonePartly": "已恢复 {total} 个中的 {restored} 个。",
+                "undoLeftAlone": {
+                    "changed": "{count, plural, other {# 个在暂停后被更改过，保持原样。}}",
+                    "removed": "{count, plural, other {# 个已不存在。}}",
+                    "failed": "{count, plural, other {# 个无法恢复。}}"
+                },
+                "undoFailed": "无法恢复计划任务。请重试。",
+                "undoLater": "部分计划任务目前无法读取。请稍后再次撤销。",
+                "alreadyUndone": "此次暂停已撤销。"
             }
         },
         "triggers": {

@@ -5105,6 +5105,11 @@
                     "unfiled": "{title}: Removido da pasta",
                     "exported": "{title}: Exportado",
                     "linksUpdated": "{title}: Links atualizados em {count, plural, one {# documento} other {# documentos}}"
+                },
+                "schedules": {
+                    "pausedTogether": "{count, plural, one {# agendamento do espaço de trabalho pausado} other {# agendamentos do espaço de trabalho pausados}}",
+                    "pausedTogetherOfAgent": "{count, plural, one {# agendamento de {agent} pausado} other {# agendamentos de {agent} pausados}}",
+                    "resumedTogether": "{restored} de {total} agendamentos pausados juntos foram retomados"
                 }
             },
             "pagination": {
@@ -14774,6 +14779,55 @@
                 "cut": "Estes têm mais horários do que cabem aqui, por isso só os primeiros aparecem: {names}",
                 "eventDriven": "Agendamentos que disparam com um evento e não têm horário aqui: {count}",
                 "degraded": "Os horários deles faltam aqui ou aparecem como desconhecidos."
+            },
+            "pauseAll": {
+                "button": "Pausar tudo",
+                "buttonOfAgent": "Pausar todos os agendamentos de {agent}",
+                "title": "Pausar todos os agendamentos deste espaço de trabalho?",
+                "titleOfAgent": "Pausar todos os agendamentos de {agent}?",
+                "titleOfUnnamedAgent": "Pausar todos os agendamentos deste agente?",
+                "nothingDeleted": "Nada é excluído. Horários, instruções e opções continuam como estão.",
+                "counting": "Contando os agendamentos…",
+                "countFailed": "Não foi possível contar os agendamentos. Nada foi alterado.",
+                "willPause": "{count, plural, one {# agendamento será pausado.} other {# agendamentos serão pausados.}}",
+                "withHeartbeat": "O heartbeat do agente é um deles.",
+                "withHeartbeats": "Há heartbeats de agentes entre eles.",
+                "withMissions": "{count, plural, one {# missão é pausada por inteiro e não traz novas ideias.} other {# missões são pausadas por inteiro e não trazem novas ideias.}}",
+                "leftOut": "{count, plural, one {# agendamento continua ativo. Ele é gerenciado em outro lugar ou você não pode pausá-lo.} other {# agendamentos continuam ativos. Eles são gerenciados em outro lugar ou você não pode pausá-los.}}",
+                "undoHint": "Você pode desfazer isto por 15 minutos.",
+                "runsGoOn": "{count, plural, one {# execução está em andamento ou aguardando. Ela não é interrompida.} other {# execuções estão em andamento ou aguardando. Elas não são interrompidas.}}",
+                "showRuns": "Mostrar estas execuções",
+                "unreadStayOn": "Eles continuam ativos. Tente de novo em instantes para pausá-los também.",
+                "nothingOn": "Não há agendamento ativo que você possa pausar aqui.",
+                "tooMany": "Uma pausa abrange até {limit} agendamentos. Você tem {count}. Pause-os agente por agente.",
+                "tooManyOfAgent": "Uma pausa abrange até {limit} agendamentos. Este agente tem {count}. Pause-os um por um na lista.",
+                "chooseAgent": "Escolher um agente",
+                "typeWord": "Digite {word} para confirmar",
+                "cancel": "Cancelar",
+                "confirm": "{count, plural, one {Pausar # agendamento} other {Pausar # agendamentos}}",
+                "confirmWaiting": "Pausar",
+                "failed": "Não foi possível pausar os agendamentos. Confira a lista e tente de novo.",
+                "rateLimited": "Foram tentativas demais. Espere um minuto e tente de novo.",
+                "done": "{count, plural, one {# agendamento está pausado.} other {# agendamentos estão pausados.}}",
+                "doneLeftOut": "{count, plural, one {# continua ativo. A lista mostra qual.} other {# continuam ativos. A lista mostra quais.}}",
+                "paused": "{count, plural, one {# agendamento foi pausado às {time}.} other {# agendamentos foram pausados às {time}.}}",
+                "pausedOfAgent": "{count, plural, one {# agendamento de {agent} foi pausado às {time}.} other {# agendamentos de {agent} foram pausados às {time}.}}",
+                "undoUntil": "Você pode desfazer até {time}.",
+                "undoOver": "O tempo para desfazer acabou. Retome os agendamentos um por um.",
+                "undo": "Desfazer",
+                "undoing": "Desfazendo…",
+                "showPaused": "Mostrar os agendamentos pausados",
+                "close": "Fechar",
+                "undone": "{count, plural, one {# agendamento está ativo de novo.} other {# agendamentos estão ativos de novo.}}",
+                "undonePartly": "{restored} de {total} retomados.",
+                "undoLeftAlone": {
+                    "changed": "{count, plural, one {# foi alterado depois da pausa e não foi tocado.} other {# foram alterados depois da pausa e não foram tocados.}}",
+                    "removed": "{count, plural, one {# não existe mais.} other {# não existem mais.}}",
+                    "failed": "{count, plural, one {# não pôde ser retomado.} other {# não puderam ser retomados.}}"
+                },
+                "undoFailed": "Não foi possível retomar os agendamentos. Tente de novo.",
+                "undoLater": "Alguns agendamentos não podem ser lidos agora. Tente desfazer de novo em instantes.",
+                "alreadyUndone": "Esta pausa já foi desfeita."
             }
         },
         "triggers": {
