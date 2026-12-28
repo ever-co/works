@@ -194,6 +194,17 @@ describe('AgentRunService: activity of a run', () => {
         expect(rows[0]).toMatchObject({ tenantId: 'tenant-1', organizationId: 'org-1' });
     });
 
+    it('does not say that a run finished when the person cancelled it meanwhile', async () => {
+        dispatch.mockImplementation(async () => {
+            runs.findById.mockResolvedValue({ triggerKind: 'task', status: 'cancelled' });
+            return answer;
+        });
+
+        await makeService().execute({ ...run, kind: 'task', taskId: 't1' });
+
+        expect(types()).toEqual([ActivityActionType.AGENT_RUN_STARTED]);
+    });
+
     it('never lets the activity list stop a run', async () => {
         runs.findById.mockRejectedValue(new Error('database gone'));
 

@@ -3105,6 +3105,8 @@ export class AgentRunService {
             return;
         }
         if (!agent) return;
+        // Cancelled while the last answer was on its way: the person stopped it, it did not finish.
+        if (run?.status === 'cancelled') return;
         if (failed) {
             await this.logRunEntry(context, agent, run, 'failed', { errorMessage });
             return;
