@@ -11616,6 +11616,45 @@
                         }
                     }
                 },
+                "history": {
+                    "title": "Lịch sử triển khai",
+                    "description": "Các lần triển khai gần đây của trang web này, mới nhất ở trên.",
+                    "loading": "Đang tải các lần triển khai…",
+                    "empty": "Chưa có lần triển khai nào được ghi lại cho trang web này.",
+                    "loadFailed": "Không tải được các lần triển khai. Trang web của bạn không bị ảnh hưởng.",
+                    "tryAgain": "Thử lại",
+                    "showMore": "Hiện thêm",
+                    "results": {
+                        "online": "Đã lên mạng",
+                        "failed": "Thất bại",
+                        "timedOut": "Hết thời gian",
+                        "canceled": "Đã hủy",
+                        "inProgress": "Đang chạy",
+                        "unknown": "Không rõ kết quả"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}, cụm riêng",
+                        "sharedCluster": "{provider}, cụm dùng chung của Ever Works",
+                        "internalCluster": "{provider}, cụm nội bộ của Ever Works",
+                        "ownAccount": "{provider}, tài khoản riêng",
+                        "platformAccount": "{provider}, tài khoản của Ever Works"
+                    },
+                    "starts": {
+                        "person": "Do {name} bắt đầu",
+                        "byHand": "Bắt đầu thủ công",
+                        "schedule": "Bắt đầu theo lịch",
+                        "contentChange": "Bắt đầu sau khi nội dung thay đổi",
+                        "templateUpdate": "Bắt đầu sau khi cập nhật mẫu"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub không bắt đầu bản dựng của trang web. Hãy kiểm tra kết nối GitHub rồi triển khai lại.",
+                        "reported": "Lần triển khai kết thúc với lỗi. Nội dung được báo:",
+                        "noReason": "Lần triển khai kết thúc với lỗi mà không có lý do được báo. Nhật ký bản dựng nằm trong mục Actions của kho lưu trữ trang web trên GitHub.",
+                        "timedOut": "Nền tảng ngừng chờ trước khi trang web trả lời. Có thể trang đã lên mạng sau đó: hãy mở để kiểm tra hoặc triển khai lại.",
+                        "canceled": "Đã dừng, hoặc được thay bằng một lần triển khai mới hơn.",
+                        "unknown": "Không ghi lại được lần triển khai này kết thúc ra sao. Hãy mở trang web để kiểm tra hoặc triển khai lại."
+                    }
+                },
                 "noProviderAlert": {
                     "title": "Không có Nhà cung cấp Triển khai",
                     "description": "Chọn nhà cung cấp triển khai để triển khai Work của bạn.",

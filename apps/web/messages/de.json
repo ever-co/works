@@ -11901,6 +11901,45 @@
                         }
                     }
                 },
+                "history": {
+                    "title": "Verlauf der Bereitstellungen",
+                    "description": "Die letzten Bereitstellungen dieser Website, die neueste zuerst.",
+                    "loading": "Bereitstellungen werden geladen…",
+                    "empty": "Für diese Website sind noch keine Bereitstellungen erfasst.",
+                    "loadFailed": "Die Bereitstellungen konnten nicht geladen werden. Ihre Website ist davon nicht betroffen.",
+                    "tryAgain": "Erneut versuchen",
+                    "showMore": "Mehr anzeigen",
+                    "results": {
+                        "online": "Online gegangen",
+                        "failed": "Fehlgeschlagen",
+                        "timedOut": "Zeit überschritten",
+                        "canceled": "Abgebrochen",
+                        "inProgress": "Läuft",
+                        "unknown": "Ergebnis unbekannt"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}, eigener Cluster",
+                        "sharedCluster": "{provider}, gemeinsamer Cluster von Ever Works",
+                        "internalCluster": "{provider}, interner Cluster von Ever Works",
+                        "ownAccount": "{provider}, eigenes Konto",
+                        "platformAccount": "{provider}, Konto von Ever Works"
+                    },
+                    "starts": {
+                        "person": "Gestartet von {name}",
+                        "byHand": "Von Hand gestartet",
+                        "schedule": "Durch einen Zeitplan gestartet",
+                        "contentChange": "Nach einer Änderung der Inhalte gestartet",
+                        "templateUpdate": "Nach einer Aktualisierung der Vorlage gestartet"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub hat den Build der Website nicht gestartet. Prüfen Sie Ihre GitHub-Verbindung und stellen Sie die Website dann erneut bereit.",
+                        "reported": "Die Bereitstellung endete mit einem Fehler. Gemeldet wurde:",
+                        "noReason": "Die Bereitstellung endete mit einem Fehler, ein Grund wurde nicht gemeldet. Das Build-Protokoll finden Sie unter Actions im Website-Repository auf GitHub.",
+                        "timedOut": "Die Plattform hat aufgehört zu warten, bevor die Website antwortete. Vielleicht ging sie später noch online: Öffnen Sie sie zur Kontrolle oder stellen Sie sie erneut bereit.",
+                        "canceled": "Angehalten oder durch eine neuere Bereitstellung ersetzt.",
+                        "unknown": "Wie diese Bereitstellung endete, wurde nicht erfasst. Öffnen Sie die Website zur Kontrolle oder stellen Sie sie erneut bereit."
+                    }
+                },
                 "noProviderAlert": {
                     "title": "Kein Bereitstellungsanbieter",
                     "description": "Wählen Sie einen Bereitstellungsanbieter aus, um Ihr Work bereitzustellen.",

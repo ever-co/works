@@ -11616,6 +11616,45 @@
                         }
                     }
                 },
+                "history": {
+                    "title": "デプロイの履歴",
+                    "description": "このウェブサイトの最近のデプロイです。新しい順に表示しています。",
+                    "loading": "デプロイを読み込んでいます…",
+                    "empty": "このウェブサイトのデプロイはまだ記録されていません。",
+                    "loadFailed": "デプロイを読み込めませんでした。ウェブサイトへの影響はありません。",
+                    "tryAgain": "もう一度試す",
+                    "showMore": "さらに表示",
+                    "results": {
+                        "online": "公開されました",
+                        "failed": "失敗",
+                        "timedOut": "時間切れ",
+                        "canceled": "キャンセル",
+                        "inProgress": "進行中",
+                        "unknown": "結果不明"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}（自分のクラスター）",
+                        "sharedCluster": "{provider}（Ever Works の共有クラスター）",
+                        "internalCluster": "{provider}（Ever Works の内部クラスター）",
+                        "ownAccount": "{provider}（自分のアカウント）",
+                        "platformAccount": "{provider}（Ever Works のアカウント）"
+                    },
+                    "starts": {
+                        "person": "開始した人: {name}",
+                        "byHand": "手動で開始",
+                        "schedule": "スケジュールで開始",
+                        "contentChange": "コンテンツの変更後に開始",
+                        "templateUpdate": "テンプレートの更新後に開始"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub がウェブサイトのビルドを開始しませんでした。GitHub との接続を確認してから、もう一度デプロイしてください。",
+                        "reported": "デプロイはエラーで終了しました。報告された内容:",
+                        "noReason": "デプロイはエラーで終了しましたが、理由は報告されていません。ビルドのログは GitHub のウェブサイト用リポジトリの Actions にあります。",
+                        "timedOut": "ウェブサイトが応答する前に、プラットフォームが待機を終了しました。後から公開された可能性があります。ウェブサイトを開いて確認するか、もう一度デプロイしてください。",
+                        "canceled": "停止されたか、新しいデプロイに置き換えられました。",
+                        "unknown": "このデプロイがどう終わったかは記録されていません。ウェブサイトを開いて確認するか、もう一度デプロイしてください。"
+                    }
+                },
                 "noProviderAlert": {
                     "title": "デプロイプロバイダーがありません",
                     "description": "Work をデプロイするには、デプロイプロバイダーを選択してください。",

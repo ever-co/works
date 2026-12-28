@@ -11616,6 +11616,45 @@
                         }
                     }
                 },
+                "history": {
+                    "title": "Historia wdrożeń",
+                    "description": "Ostatnie wdrożenia tej strony, od najnowszego.",
+                    "loading": "Wczytywanie wdrożeń…",
+                    "empty": "Nie zapisano jeszcze żadnych wdrożeń tej strony.",
+                    "loadFailed": "Nie udało się wczytać wdrożeń. Nie ma to wpływu na Twoją stronę.",
+                    "tryAgain": "Spróbuj ponownie",
+                    "showMore": "Pokaż więcej",
+                    "results": {
+                        "online": "Opublikowano",
+                        "failed": "Niepowodzenie",
+                        "timedOut": "Przekroczono czas",
+                        "canceled": "Anulowano",
+                        "inProgress": "W toku",
+                        "unknown": "Wynik nieznany"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}, własny klaster",
+                        "sharedCluster": "{provider}, wspólny klaster Ever Works",
+                        "internalCluster": "{provider}, wewnętrzny klaster Ever Works",
+                        "ownAccount": "{provider}, własne konto",
+                        "platformAccount": "{provider}, konto Ever Works"
+                    },
+                    "starts": {
+                        "person": "Uruchomione przez: {name}",
+                        "byHand": "Uruchomione ręcznie",
+                        "schedule": "Uruchomione przez harmonogram",
+                        "contentChange": "Uruchomione po zmianie treści",
+                        "templateUpdate": "Uruchomione po aktualizacji szablonu"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub nie rozpoczął budowania strony. Sprawdź połączenie z GitHubem, a potem wdróż ponownie.",
+                        "reported": "Wdrożenie zakończyło się błędem. Zgłoszono:",
+                        "noReason": "Wdrożenie zakończyło się błędem i nie podano przyczyny. Dziennik budowania znajdziesz w zakładce Actions w repozytorium strony na GitHubie.",
+                        "timedOut": "Platforma przestała czekać, zanim strona odpowiedziała. Mogła zostać opublikowana później: otwórz ją, aby sprawdzić, albo wdróż ponownie.",
+                        "canceled": "Zatrzymane albo zastąpione nowszym wdrożeniem.",
+                        "unknown": "Nie zapisano, jak zakończyło się to wdrożenie. Otwórz stronę, aby ją sprawdzić, albo wdróż ponownie."
+                    }
+                },
                 "noProviderAlert": {
                     "title": "Brak dostawcy wdrożenia",
                     "description": "Wybierz dostawcę wdrożenia, aby wdrożyć swój Work.",

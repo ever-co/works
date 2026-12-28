@@ -150,6 +150,17 @@ export class WorkDeployment {
     @Column({ type: 'uuid', nullable: true })
     triggeredByUserId?: string | null;
 
+    /**
+     * The person who asked for a website deploy. A Work deploys with its owner's
+     * credentials whoever on the team asks, and `triggeredByUserId` is that owner.
+     *
+     * `null` on deploys the platform started by itself, on rows written before the column
+     * existed (not known, never guessed) and on App Work rows, where `triggeredByUserId`
+     * already is the person.
+     */
+    @Column({ type: 'uuid', nullable: true })
+    requestedByUserId?: string | null;
+
     @Column({ type: 'uuid', nullable: true })
     codeUpdateId?: string | null;
 

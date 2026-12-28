@@ -12302,6 +12302,45 @@
                         }
                     }
                 },
+                "history": {
+                    "title": "Deployment history",
+                    "description": "The last deployments of this website, newest first.",
+                    "loading": "Loading the deployments…",
+                    "empty": "No deployments are recorded for this website yet.",
+                    "loadFailed": "The deployments could not be loaded. Your website is not affected.",
+                    "tryAgain": "Try again",
+                    "showMore": "Show more",
+                    "results": {
+                        "online": "Went online",
+                        "failed": "Failed",
+                        "timedOut": "Timed out",
+                        "canceled": "Canceled",
+                        "inProgress": "In progress",
+                        "unknown": "Result unknown"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}, own cluster",
+                        "sharedCluster": "{provider}, shared cluster of Ever Works",
+                        "internalCluster": "{provider}, internal cluster of Ever Works",
+                        "ownAccount": "{provider}, own account",
+                        "platformAccount": "{provider}, account of Ever Works"
+                    },
+                    "starts": {
+                        "person": "Started by {name}",
+                        "byHand": "Started by hand",
+                        "schedule": "Started by a schedule",
+                        "contentChange": "Started after a content change",
+                        "templateUpdate": "Started after a template update"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub did not start the build of the website. Check your GitHub connection, then deploy again.",
+                        "reported": "The deployment ended with an error. This was reported:",
+                        "noReason": "The deployment ended with an error, and no reason was reported. The build log is under Actions in the website repository on GitHub.",
+                        "timedOut": "The platform stopped waiting before the website answered. It may have gone online later: open it to check, or deploy again.",
+                        "canceled": "Stopped, or replaced by a newer deployment.",
+                        "unknown": "How this deployment ended was not recorded. Open the website to check it, or deploy again."
+                    }
+                },
                 "noProviderAlert": {
                     "title": "No Deployment Provider",
                     "description": "Select a deployment provider to deploy your Work.",

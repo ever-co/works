@@ -11901,6 +11901,45 @@
                         }
                     }
                 },
+                "history": {
+                    "title": "Historique des déploiements",
+                    "description": "Les derniers déploiements de ce site web, du plus récent au plus ancien.",
+                    "loading": "Chargement des déploiements…",
+                    "empty": "Aucun déploiement n’est encore enregistré pour ce site web.",
+                    "loadFailed": "Impossible de charger les déploiements. Votre site web n’est pas concerné.",
+                    "tryAgain": "Réessayer",
+                    "showMore": "Afficher plus",
+                    "results": {
+                        "online": "Mis en ligne",
+                        "failed": "Échec",
+                        "timedOut": "Délai dépassé",
+                        "canceled": "Annulé",
+                        "inProgress": "En cours",
+                        "unknown": "Résultat inconnu"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}, cluster personnel",
+                        "sharedCluster": "{provider}, cluster partagé d’Ever Works",
+                        "internalCluster": "{provider}, cluster interne d’Ever Works",
+                        "ownAccount": "{provider}, compte personnel",
+                        "platformAccount": "{provider}, compte d’Ever Works"
+                    },
+                    "starts": {
+                        "person": "Lancé par {name}",
+                        "byHand": "Lancé à la main",
+                        "schedule": "Lancé par une planification",
+                        "contentChange": "Lancé après une modification du contenu",
+                        "templateUpdate": "Lancé après une mise à jour du modèle"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub n’a pas lancé le build du site web. Vérifiez votre connexion à GitHub, puis déployez à nouveau.",
+                        "reported": "Le déploiement s’est terminé par une erreur. Voici ce qui a été signalé :",
+                        "noReason": "Le déploiement s’est terminé par une erreur, sans raison signalée. Le journal du build se trouve sous Actions dans le dépôt du site web sur GitHub.",
+                        "timedOut": "La plateforme a cessé d’attendre avant que le site web réponde. Il a peut-être été mis en ligne plus tard : ouvrez-le pour vérifier, ou déployez à nouveau.",
+                        "canceled": "Arrêté, ou remplacé par un déploiement plus récent.",
+                        "unknown": "La fin de ce déploiement n’a pas été enregistrée. Ouvrez le site web pour vérifier, ou déployez à nouveau."
+                    }
+                },
                 "noProviderAlert": {
                     "title": "Aucun fournisseur de déploiement",
                     "description": "Sélectionnez un fournisseur de déploiement pour déployer votre Work.",

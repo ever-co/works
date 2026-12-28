@@ -11616,6 +11616,45 @@
                         }
                     }
                 },
+                "history": {
+                    "title": "Riwayat penyebaran",
+                    "description": "Penyebaran terakhir situs web ini, yang terbaru di atas.",
+                    "loading": "Memuat penyebaran…",
+                    "empty": "Belum ada penyebaran yang tercatat untuk situs web ini.",
+                    "loadFailed": "Penyebaran tidak dapat dimuat. Situs web Anda tidak terpengaruh.",
+                    "tryAgain": "Coba lagi",
+                    "showMore": "Tampilkan lebih banyak",
+                    "results": {
+                        "online": "Berhasil daring",
+                        "failed": "Gagal",
+                        "timedOut": "Waktu habis",
+                        "canceled": "Dibatalkan",
+                        "inProgress": "Sedang berjalan",
+                        "unknown": "Hasil tidak diketahui"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}, klaster sendiri",
+                        "sharedCluster": "{provider}, klaster bersama Ever Works",
+                        "internalCluster": "{provider}, klaster internal Ever Works",
+                        "ownAccount": "{provider}, akun sendiri",
+                        "platformAccount": "{provider}, akun Ever Works"
+                    },
+                    "starts": {
+                        "person": "Dimulai oleh {name}",
+                        "byHand": "Dimulai secara manual",
+                        "schedule": "Dimulai oleh jadwal",
+                        "contentChange": "Dimulai setelah perubahan konten",
+                        "templateUpdate": "Dimulai setelah pembaruan templat"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub tidak memulai build situs web. Periksa koneksi GitHub Anda, lalu sebarkan lagi.",
+                        "reported": "Penyebaran berakhir dengan kesalahan. Yang dilaporkan:",
+                        "noReason": "Penyebaran berakhir dengan kesalahan tanpa alasan yang dilaporkan. Log build ada di Actions pada repositori situs web di GitHub.",
+                        "timedOut": "Platform berhenti menunggu sebelum situs web menjawab. Situs mungkin daring setelahnya: buka untuk memeriksa, atau sebarkan lagi.",
+                        "canceled": "Dihentikan, atau digantikan oleh penyebaran yang lebih baru.",
+                        "unknown": "Akhir penyebaran ini tidak tercatat. Buka situs web untuk memeriksanya, atau sebarkan lagi."
+                    }
+                },
                 "noProviderAlert": {
                     "title": "Tidak Ada Penyedia Penyebaran",
                     "description": "Pilih penyedia penyebaran untuk menyebarkan Work Anda.",

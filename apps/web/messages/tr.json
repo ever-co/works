@@ -11616,6 +11616,45 @@
                         }
                     }
                 },
+                "history": {
+                    "title": "Dağıtım geçmişi",
+                    "description": "Bu web sitesinin son dağıtımları, en yenisi başta.",
+                    "loading": "Dağıtımlar yükleniyor…",
+                    "empty": "Bu web sitesi için henüz kayıtlı dağıtım yok.",
+                    "loadFailed": "Dağıtımlar yüklenemedi. Web siteniz bundan etkilenmez.",
+                    "tryAgain": "Tekrar dene",
+                    "showMore": "Daha fazla göster",
+                    "results": {
+                        "online": "Yayına alındı",
+                        "failed": "Başarısız",
+                        "timedOut": "Zaman aşımı",
+                        "canceled": "İptal edildi",
+                        "inProgress": "Sürüyor",
+                        "unknown": "Sonuç bilinmiyor"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}, kendi kümesi",
+                        "sharedCluster": "{provider}, Ever Works’ün paylaşılan kümesi",
+                        "internalCluster": "{provider}, Ever Works’ün iç kümesi",
+                        "ownAccount": "{provider}, kendi hesabı",
+                        "platformAccount": "{provider}, Ever Works’ün hesabı"
+                    },
+                    "starts": {
+                        "person": "Başlatan: {name}",
+                        "byHand": "Elle başlatıldı",
+                        "schedule": "Zamanlama ile başlatıldı",
+                        "contentChange": "İçerik değişikliğinden sonra başlatıldı",
+                        "templateUpdate": "Şablon güncellemesinden sonra başlatıldı"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub, web sitesinin derlemesini başlatmadı. GitHub bağlantınızı kontrol edin, ardından yeniden dağıtın.",
+                        "reported": "Dağıtım bir hatayla sona erdi. Bildirilen:",
+                        "noReason": "Dağıtım bir hatayla sona erdi ve neden bildirilmedi. Derleme günlüğü, web sitesinin GitHub deposunda Actions altındadır.",
+                        "timedOut": "Platform, web sitesi yanıt vermeden beklemeyi bıraktı. Site daha sonra yayına alınmış olabilir: kontrol etmek için açın veya yeniden dağıtın.",
+                        "canceled": "Durduruldu veya daha yeni bir dağıtımla değiştirildi.",
+                        "unknown": "Bu dağıtımın nasıl sona erdiği kaydedilmedi. Kontrol etmek için web sitesini açın veya yeniden dağıtın."
+                    }
+                },
                 "noProviderAlert": {
                     "title": "Dağıtım Sağlayıcısı Yok",
                     "description": "Work'ünüzü dağıtmak için bir dağıtım sağlayıcısı seçin.",

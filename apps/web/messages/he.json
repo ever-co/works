@@ -11901,6 +11901,45 @@
                         }
                     }
                 },
+                "history": {
+                    "title": "היסטוריית הפריסות",
+                    "description": "הפריסות האחרונות של אתר זה, מהחדשה לישנה.",
+                    "loading": "הפריסות נטענות…",
+                    "empty": "עדיין לא נרשמו פריסות לאתר זה.",
+                    "loadFailed": "לא ניתן היה לטעון את הפריסות. האתר שלך לא הושפע.",
+                    "tryAgain": "נסה שוב",
+                    "showMore": "הצג עוד",
+                    "results": {
+                        "online": "עלה לאוויר",
+                        "failed": "נכשלה",
+                        "timedOut": "הזמן עבר",
+                        "canceled": "בוטלה",
+                        "inProgress": "בתהליך",
+                        "unknown": "התוצאה אינה ידועה"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}, אשכול פרטי",
+                        "sharedCluster": "{provider}, האשכול המשותף של Ever Works",
+                        "internalCluster": "{provider}, האשכול הפנימי של Ever Works",
+                        "ownAccount": "{provider}, חשבון פרטי",
+                        "platformAccount": "{provider}, החשבון של Ever Works"
+                    },
+                    "starts": {
+                        "person": "התחילה על ידי {name}",
+                        "byHand": "התחילה ידנית",
+                        "schedule": "התחילה לפי תזמון",
+                        "contentChange": "התחילה אחרי שינוי בתוכן",
+                        "templateUpdate": "התחילה אחרי עדכון התבנית"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub לא התחיל את בניית האתר. בדוק את החיבור שלך ל-GitHub ואז פרוס שוב.",
+                        "reported": "הפריסה הסתיימה בשגיאה. זה מה שדווח:",
+                        "noReason": "הפריסה הסתיימה בשגיאה ולא דווחה סיבה. יומן הבנייה נמצא תחת Actions במאגר האתר ב-GitHub.",
+                        "timedOut": "הפלטפורמה הפסיקה להמתין לפני שהאתר הגיב. ייתכן שהוא עלה לאוויר מאוחר יותר: פתח אותו כדי לבדוק, או פרוס שוב.",
+                        "canceled": "נעצרה, או הוחלפה בפריסה חדשה יותר.",
+                        "unknown": "לא נרשם איך הפריסה הזאת הסתיימה. פתח את האתר כדי לבדוק אותו, או פרוס שוב."
+                    }
+                },
                 "noProviderAlert": {
                     "title": "אין ספק פריסה",
                     "description": "בחר ספק פריסה כדי לפרוס את ה-Work שלך.",

@@ -11616,6 +11616,45 @@
                         }
                     }
                 },
+                "history": {
+                    "title": "部署历史",
+                    "description": "此网站最近的部署，最新的在前。",
+                    "loading": "正在加载部署…",
+                    "empty": "此网站还没有部署记录。",
+                    "loadFailed": "无法加载部署记录。您的网站不受影响。",
+                    "tryAgain": "重试",
+                    "showMore": "显示更多",
+                    "results": {
+                        "online": "已上线",
+                        "failed": "失败",
+                        "timedOut": "超时",
+                        "canceled": "已取消",
+                        "inProgress": "进行中",
+                        "unknown": "结果未知"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}，自有集群",
+                        "sharedCluster": "{provider}，Ever Works 共享集群",
+                        "internalCluster": "{provider}，Ever Works 内部集群",
+                        "ownAccount": "{provider}，自有账户",
+                        "platformAccount": "{provider}，Ever Works 账户"
+                    },
+                    "starts": {
+                        "person": "由 {name} 启动",
+                        "byHand": "手动启动",
+                        "schedule": "按计划启动",
+                        "contentChange": "内容更改后启动",
+                        "templateUpdate": "模板更新后启动"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub 没有开始构建网站。请检查您的 GitHub 连接，然后重新部署。",
+                        "reported": "部署因错误而结束。报告的内容：",
+                        "noReason": "部署因错误而结束，没有报告原因。构建日志位于 GitHub 上网站仓库的 Actions 中。",
+                        "timedOut": "网站响应之前，平台停止了等待。网站可能在之后上线：请打开网站查看，或重新部署。",
+                        "canceled": "已停止，或被更新的部署取代。",
+                        "unknown": "没有记录此次部署的结果。请打开网站查看，或重新部署。"
+                    }
+                },
                 "noProviderAlert": {
                     "title": "无部署提供商",
                     "description": "选择部署提供商来部署您的 Work。",
