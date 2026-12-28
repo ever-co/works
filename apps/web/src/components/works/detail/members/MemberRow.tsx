@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { LogOut } from 'lucide-react';
 import { WorkMember, AssignableMemberRole } from '@/lib/api';
 import { WorkMemberRole } from '@/lib/api/enums';
 import { Button } from '@/components/ui/button';
@@ -15,21 +16,35 @@ import {
     DialogFooter,
 } from '@/components/ui/dialog';
 import { updateMemberRole, removeMember } from '@/app/actions/dashboard/members';
+import { LeaveWorkDialog } from './LeaveWorkDialog';
 import { toast } from 'sonner';
 
 interface MemberRowProps {
     workId: string;
     member: WorkMember;
     canManage: boolean;
+    /** Set on the signed-in person's own row: they leave the Work instead of removing somebody. */
+    ownWorkName?: string;
     onRemoved: () => void;
     onUpdated: (member: WorkMember) => void;
 }
 
-export function MemberRow({ workId, member, canManage, onRemoved, onUpdated }: MemberRowProps) {
+export function MemberRow({
+    workId,
+    member,
+    canManage,
+    ownWorkName,
+    onRemoved,
+    onUpdated,
+}: MemberRowProps) {
     const t = useTranslations('dashboard.workDetail.members');
+    const tLeave = useTranslations('dashboard.workDetail.leave');
+    const isOwnRow = ownWorkName !== undefined;
+    const canRemove = canManage && !isOwnRow;
     const [isUpdating, setIsUpdating] = useState(false);
     const [isRemoving, setIsRemoving] = useState(false);
     const [confirmRemoveOpen, setConfirmRemoveOpen] = useState(false);
+    const [leaveOpen, setLeaveOpen] = useState(false);
 
     const handleRoleChange = async (newRole: AssignableMemberRole) => {
         if (newRole === member.role) return;
@@ -115,7 +130,20 @@ export function MemberRow({ workId, member, canManage, onRemoved, onUpdated }: M
                             {t(`roles.${member.role}`)}
                         </span>
                     )}
-                    {canManage && (
+                    {isOwnRow && (
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setLeaveOpen(true)}
+                            aria-label={tLeave('action')}
+                            title={tLeave('action')}
+                            className="gap-2 text-danger hover:text-danger hover:bg-danger/10"
+                        >
+                            <LogOut className="w-4 h-4 rtl:-scale-x-100" />
+                            <span className="hidden sm:inline">{tLeave('action')}</span>
+                        </Button>
+                    )}
+                    {canRemove && (
                         <Button
                             variant="ghost"
                             size="icon"
@@ -165,6 +193,15 @@ export function MemberRow({ workId, member, canManage, onRemoved, onUpdated }: M
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
+
+            {isOwnRow && (
+                <LeaveWorkDialog
+                    workId={workId}
+                    workName={ownWorkName}
+                    open={leaveOpen}
+                    onOpenChange={setLeaveOpen}
+                />
+            )}
         </>
     );
 }

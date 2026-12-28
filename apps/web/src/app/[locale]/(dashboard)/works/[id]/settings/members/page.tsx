@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { workAPI, membersAPI, invitationsAPI } from '@/lib/api';
 import type { WorkInvitation } from '@/lib/api/invitations';
 import { MembersPage } from '@/components/works/detail/members/MembersPage';
+import { getAuthFromCookie } from '@/lib/auth';
 import { canManageMembers, isOwner } from '@/lib/permissions';
 import { notFound } from 'next/navigation';
 
@@ -43,6 +44,8 @@ export default async function WorkSettingsMembersPage({ params }: Params) {
         invitations = [];
     }
 
+    const user = await getAuthFromCookie();
+
     return (
         <MembersPage
             work={work}
@@ -50,6 +53,7 @@ export default async function WorkSettingsMembersPage({ params }: Params) {
             owner={membersRes.owner}
             invitations={invitations}
             currentUserIsOwner={isOwner(work.userRole)}
+            currentUserId={user?.id}
         />
     );
 }
