@@ -22,7 +22,11 @@ import type {
  * Exported so the reservation is assertable from a spec rather than
  * being an invisible literal inside `getCatalog`.
  */
-export const COMMUNICATION_PLUGIN_IDS: readonly string[] = ['slack-connector', 'discord-connector'];
+export const COMMUNICATION_PLUGIN_IDS: readonly string[] = [
+    'slack-connector',
+    'discord-connector',
+    'discord-channel',
+];
 
 /**
  * Builds the catalog payload the web wizard renders:
