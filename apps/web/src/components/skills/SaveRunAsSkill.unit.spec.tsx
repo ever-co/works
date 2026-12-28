@@ -102,7 +102,9 @@ it('stops asking after two minutes and lets the person look again', async () => 
     vi.mocked(skillCaptureStatusAction).mockResolvedValue(DRAFTING);
     show(DRAFTING);
 
-    await act(() => vi.advanceTimersByTimeAsync(300_000));
+    for (let look = 0; look < 30; look += 1) {
+        await act(() => vi.advanceTimersByTimeAsync(5_000));
+    }
 
     expect(skillCaptureStatusAction).toHaveBeenCalledTimes(24);
     fireEvent.click(screen.getByRole('button', { name: 'lookAgain' }));
