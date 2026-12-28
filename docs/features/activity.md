@@ -134,6 +134,10 @@ The menu at the end of each row has **Run now**, **Pause**, **Resume**, **Edit**
 A **Work schedule** runs, pauses and resumes here just as on the Work's own schedule page, for everyone who may change that Work. A **Data sync** has **Run now** only: how often it runs is set on the Work. While the whole Work is paused, both wait until you resume the Work.
 :::
 
+:::note The same schedules as times
+`GET /api/schedules/calendar?from=…&to=…` answers when each schedule runs between two moments, up to 92 days apart, and what became of the times that are past: **ran**, **failed**, **did not run** or **unknown**. It takes the same filters as the list. A time counts as missed only when its source would have left a record; a Mission leaves none, so its quiet times are unknown. Times are drawn from the cadence the schedule has today. For Work schedules and data syncs the past shows the runs on record. At most 500 times per schedule and 2,000 per answer come back, and `truncated` names every schedule that did not fit.
+:::
+
 ### Inbound triggers
 
 Below the schedules list is the **Inbound triggers** panel — signed webhooks that spawn a Task when something external fires them. Here you can create a trigger, pause or resume it, rotate its signing secret, and delete it. Creating one gives you the webhook URL, the signing secret, and a ready-to-run signed-request example.
