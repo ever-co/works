@@ -59,7 +59,8 @@ export async function deploy(workId: string, teamScope?: string) {
                 success: false,
                 data: null,
                 error: t(`startRefused.${refusalKey}`),
-                canTryAgain: true,
+                // A template without a start file for the provider will not have one next time.
+                canTryAgain: refusalKey !== 'startFileUnknown',
             };
         }
         return {

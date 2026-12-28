@@ -12799,7 +12799,8 @@
                         "saveSettingsBeforeDeploymentFailed": "Einstellungen konnten vor der Bereitstellung nicht gespeichert werden",
                         "updateSuccess": "Repository erfolgreich aktualisiert",
                         "updateFailed": "Repository konnte nicht aktualisiert werden",
-                        "updateError": "Beim Aktualisieren des Repositories ist ein Fehler aufgetreten"
+                        "updateError": "Beim Aktualisieren des Repositories ist ein Fehler aufgetreten",
+                        "startFileAdded": "Die Startdatei für {provider} wurde dem Repository der Website hinzugefügt."
                     },
                     "info": {
                         "deployInfo": "Die Bereitstellung dauert in der Regel 1-3 Minuten. Sie erhalten eine URL, sobald sie abgeschlossen ist.",
@@ -19365,7 +19366,9 @@
                 "rateLimit": "GitHub begrenzt gerade die Anfragen und hat den Build nicht gestartet. Versuchen Sie es in ein paar Minuten erneut. Ihre Seiten wurden nicht verändert.",
                 "unavailable": "GitHub hat nicht wie erwartet geantwortet und den Build nicht gestartet. Versuchen Sie es in ein paar Minuten erneut. Ihre Seiten wurden nicht verändert.",
                 "workflowNotFound": "GitHub findet den Bereitstellungs-Workflow dieses Repositorys nicht. Prüfen Sie, ob Actions eingeschaltet sind und ob der Workflow im Standardbranch liegt, und versuchen Sie es dann erneut. Ihre Seiten wurden nicht verändert.",
-                "workflowRejected": "GitHub nimmt den Bereitstellungs-Workflow dieses Repositorys nicht an. Öffnen Sie dort den Tab „Actions“, um den Grund zu sehen, und versuchen Sie es dann erneut. Ihre Seiten wurden nicht verändert."
+                "workflowRejected": "GitHub nimmt den Bereitstellungs-Workflow dieses Repositorys nicht an. Öffnen Sie dort den Tab „Actions“, um den Grund zu sehen, und versuchen Sie es dann erneut. Ihre Seiten wurden nicht verändert.",
+                "startFileNotAdded": "Der Build wurde nicht gestartet: Die Startdatei dieses Hosting-Anbieters konnte dem Repository der Website nicht hinzugefügt werden. Prüfen Sie, ob das verbundene Konto in den Branch und die Workflows schreiben darf und ob der Branch nicht geschützt ist. Ihre Seiten wurden nicht verändert.",
+                "startFileUnknown": "Der Build wurde nicht gestartet: Die Vorlage dieser Website hat keine Startdatei für diesen Hosting-Anbieter. Wählen Sie einen anderen Anbieter oder eine andere Vorlage. Ihre Seiten wurden nicht verändert."
             },
             "updateRepositoryFailed": "Repository-Aktualisierung fehlgeschlagen",
             "updateSettingsFailed": "Work-Vorlageneinstellungen konnten nicht aktualisiert werden",
