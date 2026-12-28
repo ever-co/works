@@ -79,6 +79,13 @@ describe('NeedsYouBlock', () => {
         expect(within(withoutChoices).getByRole('link', { name: 'Open' })).toBeInTheDocument();
     });
 
+    it('shows the whole title next to its choices, and one line of it without', () => {
+        render(ui(block([decision(), NO_CHOICES])));
+
+        expect(screen.getByText('Publish the September notes')).not.toHaveClass('truncate');
+        expect(screen.getByText('Which tone for the blog?')).toHaveClass('truncate');
+    });
+
     it('says it is answering, then takes the row and its count away', async () => {
         let finish: (value: unknown) => void = () => undefined;
         answer.mockReturnValue(new Promise((resolve) => (finish = resolve)));

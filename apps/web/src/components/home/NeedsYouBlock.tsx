@@ -199,8 +199,9 @@ function DecisionRow({ row, onAnswered }: DecisionRowProps) {
             <span
                 dir="auto"
                 className={cn(
-                    'min-w-0 flex-1 truncate text-sm text-text dark:text-text-dark',
-                    hasOptions && 'min-w-[min(100%,16rem)]',
+                    'flex-1 text-sm text-text dark:text-text-dark',
+                    // Whoever answers here has to be able to read the whole question.
+                    hasOptions ? 'min-w-[min(100%,16rem)] break-words' : 'min-w-0 truncate',
                 )}
             >
                 {row.title}
