@@ -1,6 +1,7 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import type { ConversationMentionCandidate } from '@ever-works/contracts';
 import { ownershipScopeOf } from '../database/ownership-scope';
+import { TaskRepository } from '../database/repositories/task.repository';
 import { UserRepository } from '../database/repositories/user.repository';
 import type { Agent } from '../entities/agent.entity';
 import type { Task } from '../entities/task.entity';
@@ -10,7 +11,6 @@ import {
     type TaskReader,
 } from '../record-visibility/record-access-policy.service';
 import { personDisplayName } from './task-chat-author-names';
-import { TasksService } from './tasks.service';
 
 /** Somebody to pick after an `@` in a Task's chat; the message carries their `slug`. */
 export type TaskMentionCandidate = ConversationMentionCandidate;
@@ -72,7 +72,7 @@ export function mentionedNames(body: string): string[] {
 @Injectable()
 export class TaskMentionPeopleService {
     constructor(
-        private readonly tasks: TasksService,
+        private readonly tasks: TaskRepository,
         private readonly users: UserRepository,
         private readonly accessPolicy: RecordAccessPolicy,
     ) {}
@@ -131,13 +131,16 @@ export class TaskMentionPeopleService {
         return person;
     }
 
+    /** The rule by which the chat itself opens to its readers, asked for this person. */
     private async mayRead(personId: string, task: Task): Promise<boolean> {
-        try {
-            await this.tasks.getReadable(personId, task.id, ownershipScopeOf(task));
-            return true;
-        } catch (error) {
-            if (error instanceof NotFoundException) return false;
-            throw error;
-        }
+        if (task.userId === personId) return true;
+        const scope = ownershipScopeOf(task);
+        if (!scope.organizationId) return false;
+        const reader = await this.accessPolicy.contextFor(
+            { kind: 'user', userId: personId },
+            scope,
+        );
+        const visible = await this.tasks.findVisibleById(task.id, reader, scope);
+        return visible !== null;
     }
 }

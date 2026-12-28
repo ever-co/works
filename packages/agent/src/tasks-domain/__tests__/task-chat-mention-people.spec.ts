@@ -1,7 +1,8 @@
-import { NotFoundException } from '@nestjs/common';
 import type { Task } from '../../entities/task.entity';
 import type { TaskChatMessage } from '../../entities/task-chat-message.entity';
+import type { RecordAccessContext } from '../../record-visibility/record-access.types';
 import type { RecordAccessPolicy } from '../../record-visibility/record-access-policy.service';
+import type { TaskRepository } from '../../database/repositories/task.repository';
 import type { UserRepository } from '../../database/repositories/user.repository';
 import { TaskChatService } from '../task-chat.service';
 import {
@@ -9,7 +10,6 @@ import {
     mentionedNames,
     type MentionableAgent,
 } from '../task-mention-people.service';
-import type { TasksService } from '../tasks.service';
 
 const MARIE = 'u-marie';
 const PAUL = 'u-paul';
@@ -31,11 +31,12 @@ const PEOPLE = [
 /** Olga has an account and may not read this Task. */
 const READERS = [MARIE, PAUL, 'u-left'];
 
-function mentionPeople(): TaskMentionPeopleService {
+function mentionPeople(task: Task = TASK): TaskMentionPeopleService {
     const tasks = {
-        getReadable: jest.fn(async (userId: string) => {
-            if (READERS.includes(userId)) return TASK;
-            throw new NotFoundException('Task t1 not found.');
+        findVisibleById: jest.fn(async (_id: string, context: RecordAccessContext) => {
+            const { principal } = context;
+            const isReader = principal.kind === 'user' && READERS.includes(principal.userId);
+            return isReader ? task : null;
         }),
     };
     const users = {
@@ -45,9 +46,10 @@ function mentionPeople(): TaskMentionPeopleService {
     };
     const policy = {
         findTaskReaders: jest.fn(async () => [PEOPLE[1], PEOPLE[3]]),
+        contextFor: jest.fn(async (principal: RecordAccessContext['principal']) => ({ principal })),
     };
     return new TaskMentionPeopleService(
-        tasks as unknown as TasksService,
+        tasks as unknown as TaskRepository,
         users as unknown as UserRepository,
         policy as unknown as RecordAccessPolicy,
     );
@@ -174,6 +176,16 @@ describe('mentioning a person in a Task chat', () => {
 
         await edit('Can you check this today, @paul?');
         expect(notifications.emit).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('who can be mentioned', () => {
+    it('is only the owner on a Task without an Organization', async () => {
+        const personal = { ...TASK, organizationId: null } as Task;
+
+        const mentioned = await mentionPeople(personal).mentionedIn('@marie @paul', personal);
+
+        expect([...mentioned.keys()]).toEqual(['marie']);
     });
 });
 
