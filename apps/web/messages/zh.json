@@ -18265,6 +18265,40 @@
                 "title": "合并策略",
                 "subtitle": "决定智能体能否在此组织中合并自己创建的拉取请求。其下的 Work 和智能体仍可单独覆盖任意字段。"
             },
+            "agentEmail": {
+                "title": "智能体邮件",
+                "subtitle": "此组织的智能体如何发送电子邮件。有自己设置的智能体会保留其设置。",
+                "readOnly": "只有此组织的管理员可以更改这些规则。",
+                "loadFailed": "无法加载邮件规则。",
+                "retry": "重试",
+                "modePlatform": "按平台设置：{mode}",
+                "mode": {
+                    "draft-review": "先存为草稿供审核",
+                    "auto-send": "自动发送"
+                },
+                "modeDraftReview": "先存为草稿供审核：在有人批准之前不会发送任何内容",
+                "modeAutoSend": "自动发送：智能体在以下限额内自行发送",
+                "autoSendConfirm": "关闭审批关卡？所有没有自己设置的智能体都将发送事先无人阅读的电子邮件，包括发给从未联系过的人。发送限额仍然适用。",
+                "limitsHint": "留空则沿用平台的设置。0 表示无限额。为单个智能体设置的限额优先于此处的限额。",
+                "perAgent": "每个智能体",
+                "perAccount": "同一个人的所有智能体合计",
+                "perAccountHint": "统计从一个人的账户在所有组织中发送的每封电子邮件。",
+                "monthlySends": "每 30 天的发送数",
+                "platformLimit": "平台：{limit, number}",
+                "platformNoLimit": "平台：无限额",
+                "noLimit": "无限额",
+                "saveFailed": "无法保存规则。您输入的内容仍在这里，请重试。",
+                "forbidden": "只有此组织的管理员可以更改这些规则。未保存任何内容。",
+                "agents": {
+                    "title": "您在此组织中的智能体",
+                    "hint": "其他成员的智能体也遵循这些规则，但不在此处列出。",
+                    "loadFailed": "无法加载您的智能体。",
+                    "empty": "您在此组织中没有智能体。",
+                    "followsRules": "遵循这些规则",
+                    "ownMode": "自己的审批设置：{mode}",
+                    "ownModeAndLimits": "自己的审批设置：{mode}。有自己的限额。"
+                }
+            },
             "members": {
                 "title": "成员",
                 "subtitle": "邀请他人加入此组织，并管理谁拥有访问权限。",

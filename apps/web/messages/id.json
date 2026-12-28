@@ -18265,6 +18265,40 @@
                 "title": "Kebijakan merge",
                 "subtitle": "Menentukan apakah agen boleh me-merge pull request yang mereka buka di Organisasi ini. Works dan Agen di bawahnya tetap dapat mengganti nilai kolom mana pun secara terpisah."
             },
+            "agentEmail": {
+                "title": "Email agen",
+                "subtitle": "Cara agen di organisasi ini mengirim email. Agen yang punya pengaturan sendiri tetap memakainya.",
+                "readOnly": "Hanya administrator organisasi ini yang dapat mengubah aturan ini.",
+                "loadFailed": "Aturan email tidak dapat dimuat.",
+                "retry": "Coba lagi",
+                "modePlatform": "Sesuai pengaturan platform: {mode}",
+                "mode": {
+                    "draft-review": "Draf untuk ditinjau",
+                    "auto-send": "Kirim otomatis"
+                },
+                "modeDraftReview": "Draf untuk ditinjau: tidak ada yang dikirim sampai seseorang menyetujuinya",
+                "modeAutoSend": "Kirim otomatis: agen mengirim sendiri, dalam batas di bawah",
+                "autoSendConfirm": "Matikan langkah persetujuan? Setiap agen tanpa pengaturan sendiri akan mengirim email yang belum dibaca siapa pun, juga kepada orang yang belum pernah disuratinya. Batas pengiriman tetap berlaku.",
+                "limitsHint": "Kosongkan kolom untuk memakai nilai dari platform. 0 berarti tanpa batas. Batas yang diatur untuk satu agen mengalahkan batas di sini.",
+                "perAgent": "Untuk setiap agen",
+                "perAccount": "Untuk semua agen milik satu orang",
+                "perAccountHint": "Menghitung setiap email yang dikirim dari akun satu orang, di semua organisasi.",
+                "monthlySends": "Pengiriman per 30 hari",
+                "platformLimit": "Platform: {limit, number}",
+                "platformNoLimit": "Platform: tanpa batas",
+                "noLimit": "Tanpa batas",
+                "saveFailed": "Aturan tidak dapat disimpan. Isian Anda masih ada di sini, silakan coba lagi.",
+                "forbidden": "Hanya administrator organisasi ini yang dapat mengubah aturan ini. Tidak ada yang disimpan.",
+                "agents": {
+                    "title": "Agen Anda di organisasi ini",
+                    "hint": "Agen milik anggota lain juga mengikuti aturan ini, tetapi tidak tercantum di sini.",
+                    "loadFailed": "Agen Anda tidak dapat dimuat.",
+                    "empty": "Anda tidak memiliki agen di organisasi ini.",
+                    "followsRules": "Mengikuti aturan ini",
+                    "ownMode": "Pengaturan persetujuan sendiri: {mode}",
+                    "ownModeAndLimits": "Pengaturan persetujuan sendiri: {mode}. Batas sendiri."
+                }
+            },
             "members": {
                 "title": "Anggota",
                 "subtitle": "Undang orang ke organisasi ini dan kelola siapa saja yang memiliki akses.",

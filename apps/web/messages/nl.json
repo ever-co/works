@@ -18265,6 +18265,40 @@
                 "title": "Mergebeleid",
                 "subtitle": "Bepaalt of agenten de pull requests die ze in deze organisatie openen, mogen samenvoegen. Onderliggende Works en agenten kunnen nog steeds elk afzonderlijk veld overschrijven."
             },
+            "agentEmail": {
+                "title": "E-mail van agenten",
+                "subtitle": "Hoe de agenten van deze organisatie e-mail verzenden. Een agent met eigen instellingen houdt die.",
+                "readOnly": "Alleen een beheerder van deze organisatie kan deze regels wijzigen.",
+                "loadFailed": "De e-mailregels konden niet worden geladen.",
+                "retry": "Opnieuw proberen",
+                "modePlatform": "Zoals ingesteld door het platform: {mode}",
+                "mode": {
+                    "draft-review": "Concept ter beoordeling",
+                    "auto-send": "Automatisch verzenden"
+                },
+                "modeDraftReview": "Concept ter beoordeling: er wordt niets verzonden totdat iemand het goedkeurt",
+                "modeAutoSend": "Automatisch verzenden: agenten verzenden zelfstandig, binnen de limieten hieronder",
+                "autoSendConfirm": "De goedkeuringsstap uitschakelen? Elke agent zonder eigen instellingen verzendt dan e-mail die niemand eerst heeft gelezen, ook naar mensen aan wie hij nog nooit heeft geschreven. De verzendlimieten blijven gelden.",
+                "limitsHint": "Laat een veld leeg om de waarde van het platform te houden. 0 betekent geen limiet. Een limiet voor één agent gaat voor op de limiet hier.",
+                "perAgent": "Voor elke agent",
+                "perAccount": "Voor alle agenten van één persoon samen",
+                "perAccountHint": "Telt elke e-mail die vanuit het account van één persoon wordt verzonden, in alle organisaties.",
+                "monthlySends": "Verzonden e-mails per 30 dagen",
+                "platformLimit": "Platform: {limit, number}",
+                "platformNoLimit": "Platform: geen limiet",
+                "noLimit": "Geen limiet",
+                "saveFailed": "De regels konden niet worden opgeslagen. Wat je hebt ingevuld staat er nog, probeer het opnieuw.",
+                "forbidden": "Alleen een beheerder van deze organisatie kan deze regels wijzigen. Er is niets opgeslagen.",
+                "agents": {
+                    "title": "Jouw agenten in deze organisatie",
+                    "hint": "Agenten van andere leden volgen deze regels ook, maar staan niet in deze lijst.",
+                    "loadFailed": "Je agenten konden niet worden geladen.",
+                    "empty": "Je hebt geen agenten in deze organisatie.",
+                    "followsRules": "Volgt deze regels",
+                    "ownMode": "Eigen goedkeuringsinstelling: {mode}",
+                    "ownModeAndLimits": "Eigen goedkeuringsinstelling: {mode}. Eigen limieten."
+                }
+            },
             "members": {
                 "title": "Leden",
                 "subtitle": "Nodig mensen uit voor deze organisatie en beheer wie toegang heeft.",

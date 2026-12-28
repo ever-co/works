@@ -18265,6 +18265,40 @@
                 "title": "Criteri di unione",
                 "subtitle": "Stabilisce se gli agenti possono unire le pull request che aprono in questa organizzazione. I Works e gli agenti sottostanti possono comunque sovrascrivere ogni singolo campo."
             },
+            "agentEmail": {
+                "title": "Email degli agenti",
+                "subtitle": "Come gli agenti di questa organizzazione inviano le email. Un agente con impostazioni proprie le mantiene.",
+                "readOnly": "Solo un amministratore di questa organizzazione può modificare queste regole.",
+                "loadFailed": "Impossibile caricare le regole per le email.",
+                "retry": "Riprova",
+                "modePlatform": "Come stabilito dalla piattaforma: {mode}",
+                "mode": {
+                    "draft-review": "Bozza da rivedere",
+                    "auto-send": "Invio automatico"
+                },
+                "modeDraftReview": "Bozza da rivedere: non viene inviato nulla finché una persona non lo approva",
+                "modeAutoSend": "Invio automatico: gli agenti inviano da soli, entro i limiti qui sotto",
+                "autoSendConfirm": "Disattivare il passaggio di approvazione? Ogni agente senza impostazioni proprie invierà email che nessuno ha letto prima, anche a persone a cui non ha mai scritto. I limiti di invio restano validi.",
+                "limitsHint": "Lascia vuoto un campo per mantenere il valore della piattaforma. 0 significa nessun limite. Un limite impostato per un singolo agente prevale su quello indicato qui.",
+                "perAgent": "Per ogni agente",
+                "perAccount": "Per tutti gli agenti di una stessa persona",
+                "perAccountHint": "Conta ogni email inviata dall'account di una persona, in tutte le organizzazioni.",
+                "monthlySends": "Invii ogni 30 giorni",
+                "platformLimit": "Piattaforma: {limit, number}",
+                "platformNoLimit": "Piattaforma: nessun limite",
+                "noLimit": "Nessun limite",
+                "saveFailed": "Impossibile salvare le regole. Quello che hai inserito è ancora qui, riprova.",
+                "forbidden": "Solo un amministratore di questa organizzazione può modificare queste regole. Non è stato salvato nulla.",
+                "agents": {
+                    "title": "I tuoi agenti in questa organizzazione",
+                    "hint": "Anche gli agenti degli altri membri seguono queste regole, ma non sono elencati qui.",
+                    "loadFailed": "Impossibile caricare i tuoi agenti.",
+                    "empty": "Non hai agenti in questa organizzazione.",
+                    "followsRules": "Segue queste regole",
+                    "ownMode": "Impostazione di approvazione propria: {mode}",
+                    "ownModeAndLimits": "Impostazione di approvazione propria: {mode}. Limiti propri."
+                }
+            },
             "members": {
                 "title": "Membri",
                 "subtitle": "Invita persone in questa organizzazione e gestisci chi ha accesso.",

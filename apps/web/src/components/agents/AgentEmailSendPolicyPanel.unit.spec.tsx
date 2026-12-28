@@ -162,6 +162,18 @@ describe('AgentEmailSendPolicyPanel', () => {
         expect(autoSend).toBeChecked();
     });
 
+    it('saves auto-send only after the yes', async () => {
+        renderPanel(
+            policy({ meter: { ...policy().meter, mode: 'draft-review', modeSource: 'inbox' } }),
+        );
+        fireEvent.click(screen.getByRole('radio', { name: 'policy.modeAutoSend' }));
+        fireEvent.click(screen.getByRole('button', { name: 'policy.turnItOff' }));
+        fireEvent.click(screen.getByRole('button', { name: 'policy.save' }));
+
+        await waitFor(() => expect(saveMock).toHaveBeenCalledTimes(1));
+        expect(saveMock.mock.calls[0][1]).toMatchObject({ mode: 'auto-send' });
+    });
+
     it('refuses to save a limit that is not a whole number', () => {
         renderPanel();
         fireEvent.change(screen.getByTestId('email-cap-burstSendCap'), { target: { value: '-2' } });

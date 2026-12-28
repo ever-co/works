@@ -18264,6 +18264,40 @@
                 "title": "Política de fusión",
                 "subtitle": "Define si los agentes pueden fusionar los pull requests que abren en esta organización. Los Works y agentes que dependen de ella pueden seguir anulando cualquier campo por separado."
             },
+            "agentEmail": {
+                "title": "Correo de los agentes",
+                "subtitle": "Cómo envían correos los agentes de esta organización. Un agente con ajustes propios los conserva.",
+                "readOnly": "Solo un administrador de esta organización puede cambiar estas reglas.",
+                "loadFailed": "No se pudieron cargar las reglas de correo.",
+                "retry": "Reintentar",
+                "modePlatform": "Según la plataforma: {mode}",
+                "mode": {
+                    "draft-review": "Borrador para revisar",
+                    "auto-send": "Envío automático"
+                },
+                "modeDraftReview": "Borrador para revisar: no se envía nada hasta que una persona lo apruebe",
+                "modeAutoSend": "Envío automático: los agentes envían por su cuenta, dentro de los límites de abajo",
+                "autoSendConfirm": "¿Desactivar el paso de aprobación? Cada agente sin ajustes propios enviará correos que nadie ha leído antes, también a personas a las que nunca ha escrito. Los límites de envío siguen vigentes.",
+                "limitsHint": "Deja un campo vacío para mantener lo que fija la plataforma. 0 significa sin límite. Un límite puesto a un solo agente prevalece sobre el de aquí.",
+                "perAgent": "Para cada agente",
+                "perAccount": "Para todos los agentes de una misma persona",
+                "perAccountHint": "Cuenta cada correo enviado desde la cuenta de una persona, en todas las organizaciones.",
+                "monthlySends": "Envíos cada 30 días",
+                "platformLimit": "Plataforma: {limit, number}",
+                "platformNoLimit": "Plataforma: sin límite",
+                "noLimit": "Sin límite",
+                "saveFailed": "No se pudieron guardar las reglas. Lo que has escrito sigue aquí, inténtalo de nuevo.",
+                "forbidden": "Solo un administrador de esta organización puede cambiar estas reglas. No se guardó nada.",
+                "agents": {
+                    "title": "Tus agentes en esta organización",
+                    "hint": "Los agentes de otros miembros también siguen estas reglas, pero no aparecen aquí.",
+                    "loadFailed": "No se pudieron cargar tus agentes.",
+                    "empty": "No tienes agentes en esta organización.",
+                    "followsRules": "Sigue estas reglas",
+                    "ownMode": "Ajuste de aprobación propio: {mode}",
+                    "ownModeAndLimits": "Ajuste de aprobación propio: {mode}. Límites propios."
+                }
+            },
             "members": {
                 "title": "Miembros",
                 "subtitle": "Invita a personas a esta organización y gestiona quién tiene acceso.",

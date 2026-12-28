@@ -304,7 +304,17 @@ Mail you write yourself from the Inbox is never held, since you are the one appr
 - **A blank field inherits, and `0` means no limit.** Once an Agent has settings of its own, a per-Agent limit that nothing sets uses the recommended number.
 - **A send over a limit is refused** with `429`, naming the limit. When the 24-hour limit is reached, the panel shows the inbox as paused and the time it resumes on its own.
 
-An organization admin changes the organization's default mode and limits with `PATCH /api/email/organization/send-policy` (`defaultMode`, `caps`); `null` puts a field back to the deployment default.
+### Rules for a whole organization
+
+**Settings → Organization → Agent email** holds the default for every Agent of the organization: whether mail waits for approval, and all six limits. Sofia runs nine Agents. She chooses **Draft for review**, enters 200 under _For all agents of one person together_ and saves once, and all nine follow.
+
+- An empty field keeps what the deployment sets and shows that number. `0` means no limit.
+- The two limits _for all agents of one person together_ count everything sent from the account that owns the Agents, in all its organizations. Agents of another member count for that member.
+- **Auto-send** chosen here also ends the hold on mail to someone an Agent has never written to. Leave the choice on _As set by the platform_ to keep it.
+- An Agent with settings of its own keeps its own approval mode, and each limit it sets. The list under the form shows which of your Agents follow the rules and which have their own.
+- Members who may not change the rules see them read-only.
+
+The API does the same: `GET /api/email/organization/send-policy` answers the rules, what the deployment sets and whether you may change them (`canManage`). `PATCH` changes only the fields you send (`defaultMode`, `caps`); `null` puts a field back to the deployment default.
 
 ### Deployment settings
 

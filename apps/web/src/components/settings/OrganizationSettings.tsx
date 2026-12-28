@@ -12,6 +12,7 @@ import { MergePolicyCard } from '@/components/policy/MergePolicyCard';
 import { ToolAccessCard } from '@/components/policy/ToolAccessCard';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { useOrganizations } from '@/lib/hooks/use-organizations';
+import { OrganizationAgentEmailSection } from './OrganizationAgentEmailSection';
 import { OrganizationMembersSection } from './OrganizationMembersSection';
 import { CompanySiSettings } from './CompanySiSettings';
 
@@ -286,6 +287,15 @@ export function OrganizationSettings() {
                             title={tTools('title')}
                             subtitle={tTools('organizationSubtitle')}
                             testIdPrefix="organization-tool-access"
+                        />
+                    ) : null}
+
+                    {/* Agent e-mail (AW-05): the organization scope of the sending
+                        policy. An Agent's own settings still win over it. */}
+                    {selectedOrg ? (
+                        <OrganizationAgentEmailSection
+                            key={selectedOrg.id}
+                            organizationSlug={selectedOrg.slug}
                         />
                     ) : null}
 

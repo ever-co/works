@@ -22,7 +22,7 @@ vi.mock('../constants', () => ({
     WEB_URL: 'https://app.example',
 }));
 
-import { getLoginDefaultWorkspaceHref, serverFetch } from './server-api';
+import { getLoginDefaultWorkspaceHref, serverFetch, serverMutation } from './server-api';
 
 describe('serverFetch workspace scope transport', () => {
     beforeEach(() => {
@@ -69,6 +69,35 @@ describe('serverFetch workspace scope transport', () => {
         await expect(serverFetch('/me/missions', { method: 'POST', body: '{}' })).rejects.toThrow(
             'Invalid workspace scope',
         );
+        expect(fetch).not.toHaveBeenCalled();
+    });
+
+    it('asks for the Organization the person chose on the page, not the one of its address', async () => {
+        headersMock.mockResolvedValue(
+            new Headers({ host: 'app.example', [BROWSER_WORKSPACE_SCOPE_HEADER]: 'org:ever' }),
+        );
+
+        await serverMutation({
+            endpoint: '/email/organization/send-policy',
+            method: 'PATCH',
+            data: { defaultMode: 'draft-review' },
+            wrapInData: false,
+            organizationSlug: 'yo-inc',
+        });
+
+        const init = vi.mocked(fetch).mock.calls[0][1];
+        expect(new Headers(init?.headers).get(API_SCOPE_HEADER)).toBe('yo-inc');
+        expect(init).not.toHaveProperty('organizationSlug');
+    });
+
+    it('sends nothing for a chosen Organization without a valid name', async () => {
+        headersMock.mockResolvedValue(
+            new Headers({ host: 'app.example', [BROWSER_WORKSPACE_SCOPE_HEADER]: 'org:ever' }),
+        );
+
+        await expect(
+            serverFetch('/email/organization/send-policy', { organizationSlug: '' }),
+        ).rejects.toThrow('Invalid workspace scope');
         expect(fetch).not.toHaveBeenCalled();
     });
 

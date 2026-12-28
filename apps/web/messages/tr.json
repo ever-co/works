@@ -18265,6 +18265,40 @@
                 "title": "Birleştirme politikası",
                 "subtitle": "Ajanların bu kuruluşta açtıkları pull request'leri birleştirip birleştiremeyeceğini belirler. Kuruluşun altındaki Works ve ajanlar yine de her bir alanı ayrı ayrı geçersiz kılabilir."
             },
+            "agentEmail": {
+                "title": "Ajan e-postaları",
+                "subtitle": "Bu kuruluşun ajanlarının nasıl e-posta gönderdiği. Kendi ayarları olan bir ajan onları korur.",
+                "readOnly": "Bu kuralları yalnızca bu kuruluşun bir yöneticisi değiştirebilir.",
+                "loadFailed": "E-posta kuralları yüklenemedi.",
+                "retry": "Tekrar dene",
+                "modePlatform": "Platformun ayarladığı gibi: {mode}",
+                "mode": {
+                    "draft-review": "İnceleme için taslak",
+                    "auto-send": "Otomatik gönderim"
+                },
+                "modeDraftReview": "İnceleme için taslak: bir kişi onaylayana kadar hiçbir şey gönderilmez",
+                "modeAutoSend": "Otomatik gönderim: ajanlar aşağıdaki sınırlar içinde kendi başlarına gönderir",
+                "autoSendConfirm": "Onay adımı kapatılsın mı? Kendi ayarları olmayan her ajan, önceden kimsenin okumadığı e-postalar gönderecek; daha önce hiç yazmadığı kişilere de. Gönderim sınırları geçerli olmaya devam eder.",
+                "limitsHint": "Platformun belirlediği değeri korumak için alanı boş bırakın. 0, sınır yok demektir. Tek bir ajan için belirlenen sınır, buradakinden önceliklidir.",
+                "perAgent": "Her ajan için",
+                "perAccount": "Bir kişinin tüm ajanları için toplam",
+                "perAccountHint": "Bir kişinin hesabından tüm kuruluşlarda gönderilen her e-postayı sayar.",
+                "monthlySends": "30 günde gönderim",
+                "platformLimit": "Platform: {limit, number}",
+                "platformNoLimit": "Platform: sınır yok",
+                "noLimit": "Sınır yok",
+                "saveFailed": "Kurallar kaydedilemedi. Girdikleriniz hâlâ burada, lütfen tekrar deneyin.",
+                "forbidden": "Bu kuralları yalnızca bu kuruluşun bir yöneticisi değiştirebilir. Hiçbir şey kaydedilmedi.",
+                "agents": {
+                    "title": "Bu kuruluştaki ajanlarınız",
+                    "hint": "Diğer üyelerin ajanları da bu kurallara uyar, ancak bu listede yer almaz.",
+                    "loadFailed": "Ajanlarınız yüklenemedi.",
+                    "empty": "Bu kuruluşta ajanınız yok.",
+                    "followsRules": "Bu kurallara uyuyor",
+                    "ownMode": "Kendi onay ayarı: {mode}",
+                    "ownModeAndLimits": "Kendi onay ayarı: {mode}. Kendi sınırları."
+                }
+            },
             "members": {
                 "title": "Üyeler",
                 "subtitle": "Bu kuruluşa kişi davet edin ve erişimi olanları yönetin.",
