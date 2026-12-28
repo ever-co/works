@@ -64,6 +64,10 @@ export function CommunityPrStatusPanel({
             return;
         }
         if (nextStatus?.problem) return;
+        if (itemsAdded === null) {
+            toast.warning(t('noAnswer'));
+            return;
+        }
         if (itemsAdded) {
             toast.success(t('itemsAdded', { count: itemsAdded }));
             return;

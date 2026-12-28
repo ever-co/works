@@ -84,6 +84,19 @@ describe('CommunityPrStatusPanel', () => {
         expect(toast.success).not.toHaveBeenCalled();
     });
 
+    it('does not say that nothing was new when the answer of the check was lost', async () => {
+        readStatus.mockResolvedValueOnce(status());
+        readStatus.mockResolvedValueOnce(status({ lastCheckedAt: '2026-05-08T13:00:00.000Z' }));
+        checkNow.mockResolvedValue(null);
+        renderPanel();
+        await screen.findByText('12');
+
+        fireEvent.click(checkButton()!);
+
+        await waitFor(() => expect(toast.warning).toHaveBeenCalled());
+        expect(toast.success).not.toHaveBeenCalled();
+    });
+
     it('explains what stopped the last check', async () => {
         readStatus.mockResolvedValue(
             status({ problem: { reason: 'git_connection', message: null } }),
