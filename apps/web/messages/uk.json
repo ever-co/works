@@ -9429,6 +9429,10 @@
                     "addImage": "Додати зображення",
                     "removeImage": "Вилучити зображення {url}"
                 },
+                "collectionField": {
+                    "label": "Колекція",
+                    "none": "Без колекції"
+                },
                 "loadingMore": "Завантаження ще... ({current} з {total})",
                 "addModal": {
                     "title": "Додати новий елемент",

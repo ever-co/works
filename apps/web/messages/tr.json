@@ -9429,6 +9429,10 @@
                     "addImage": "Görsel ekle",
                     "removeImage": "{url} görselini kaldır"
                 },
+                "collectionField": {
+                    "label": "Koleksiyon",
+                    "none": "Koleksiyon yok"
+                },
                 "loadingMore": "Daha fazlası yükleniyor... ({current}/{total})",
                 "addModal": {
                     "title": "Yeni Öğe Ekle",

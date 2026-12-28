@@ -43,6 +43,7 @@ export const AddItemModal = memo(function AddItemModal({
         brand: '',
         brand_logo_url: '',
         images: [],
+        collection: '',
         markdown: '',
     });
 
@@ -79,6 +80,7 @@ export const AddItemModal = memo(function AddItemModal({
                         brand: formData.brand || undefined,
                         brand_logo_url: formData.brand_logo_url || undefined,
                         images: filledList(formData.images),
+                        collection: formData.collection || undefined,
                         markdown: formData.markdown.trim() ? formData.markdown : undefined,
                         // Pass the create_pull_request flag to the backend
                         create_pull_request: updateWithPR,
@@ -89,8 +91,9 @@ export const AddItemModal = memo(function AddItemModal({
                     if (result.status === 'success') {
                         toast.success(result.message || t('success'));
 
-                        // If we have the item data, add it to the list immediately
-                        if (result.item && onItemAdded) {
+                        // An item in a pull request is not in the Work before the merge
+                        const waitsForMerge = Boolean(result.pr_number) && !result.auto_merged;
+                        if (result.item && onItemAdded && !waitsForMerge) {
                             onItemAdded(result.item);
                         }
 
@@ -109,6 +112,7 @@ export const AddItemModal = memo(function AddItemModal({
                             brand: '',
                             brand_logo_url: '',
                             images: [],
+                            collection: '',
                             markdown: '',
                         });
                     } else {

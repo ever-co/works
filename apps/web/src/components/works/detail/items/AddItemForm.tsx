@@ -10,6 +10,7 @@ import { Loader2, Link2 } from 'lucide-react';
 import { extractItemDetails, captureScreenshot } from '@/app/actions/dashboard/items';
 import { toast } from 'sonner';
 import { CategoriesField } from './CategoriesField';
+import { CollectionField } from './CollectionField';
 import { ImagesField } from './ImagesField';
 import { useItemsContext } from './ItemsContext';
 import { ScreenshotProviderDialog } from './ScreenshotProviderDialog';
@@ -29,6 +30,8 @@ export interface ItemFormData {
     brand: string;
     brand_logo_url: string;
     images: string[];
+    /** Id of the collection, empty for none. */
+    collection: string;
     markdown: string;
 }
 
@@ -327,6 +330,12 @@ export const AddItemForm = memo(function AddItemForm({
                     selectedCategories={formData.categories}
                     onAddCategory={handleAddCategory}
                     onRemoveCategory={handleRemoveCategory}
+                    isPending={isPending}
+                />
+
+                <CollectionField
+                    value={formData.collection}
+                    onChange={(collection) => setFormData({ ...formData, collection })}
                     isPending={isPending}
                 />
 

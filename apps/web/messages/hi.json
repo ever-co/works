@@ -9429,6 +9429,10 @@
                     "addImage": "चित्र जोड़ें",
                     "removeImage": "चित्र {url} हटाएँ"
                 },
+                "collectionField": {
+                    "label": "संग्रह",
+                    "none": "कोई संग्रह नहीं"
+                },
                 "loadingMore": "और लोड हो रहा है... ({current}/{total})",
                 "addModal": {
                     "title": "नया आइटम जोड़ें",

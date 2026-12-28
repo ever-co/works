@@ -16,6 +16,8 @@ export interface UpdateItemDto {
 	brand_logo_url?: string;
 	/** Addresses of all images the item should have. An empty list takes all of them away. */
 	images?: string[];
+	/** Id of the collection the item is put in. An empty text takes it out of its collection. */
+	collection?: string;
 	/** Source URL */
 	source_url?: string;
 	/** Whether item is featured */

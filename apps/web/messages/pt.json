@@ -9429,6 +9429,10 @@
                     "addImage": "Adicionar imagem",
                     "removeImage": "Remover a imagem {url}"
                 },
+                "collectionField": {
+                    "label": "Coleção",
+                    "none": "Sem coleção"
+                },
                 "loadingMore": "Carregando mais... ({current} de {total})",
                 "addModal": {
                     "title": "Adicionar Novo Item",

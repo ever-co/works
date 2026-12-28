@@ -9695,6 +9695,10 @@
                     "addImage": "Добавяне на изображение",
                     "removeImage": "Премахване на изображението {url}"
                 },
+                "collectionField": {
+                    "label": "Колекция",
+                    "none": "Без колекция"
+                },
                 "loadingMore": "Зареждане на още... ({current} от {total})",
                 "addModal": {
                     "title": "Добави нов елемент",

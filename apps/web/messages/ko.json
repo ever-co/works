@@ -9429,6 +9429,10 @@
                     "addImage": "이미지 추가",
                     "removeImage": "이미지 {url} 제거"
                 },
+                "collectionField": {
+                    "label": "컬렉션",
+                    "none": "컬렉션 없음"
+                },
                 "loadingMore": "더 로딩 중... ({total}개 중 {current}개)",
                 "addModal": {
                     "title": "새 항목 추가",

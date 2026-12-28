@@ -9695,6 +9695,10 @@
                     "addImage": "Ajouter une image",
                     "removeImage": "Retirer l’image {url}"
                 },
+                "collectionField": {
+                    "label": "Collection",
+                    "none": "Aucune collection"
+                },
                 "loadingMore": "Chargement supplémentaire... ({current} sur {total})",
                 "addModal": {
                     "title": "Ajouter un nouvel élément",

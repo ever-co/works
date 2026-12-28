@@ -9429,6 +9429,10 @@
                     "addImage": "Afbeelding toevoegen",
                     "removeImage": "Afbeelding {url} verwijderen"
                 },
+                "collectionField": {
+                    "label": "Verzameling",
+                    "none": "Geen verzameling"
+                },
                 "loadingMore": "Meer laden… ({current} van {total})",
                 "addModal": {
                     "title": "Nieuw item toevoegen",

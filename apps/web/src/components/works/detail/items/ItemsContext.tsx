@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext } from 'react';
-import type { ProviderOption } from '@/lib/api/types-only';
+import type { Collection, ProviderOption } from '@/lib/api/types-only';
 
 interface ItemsContextType {
     workId: string;
@@ -9,6 +9,8 @@ interface ItemsContextType {
     workWebsite?: string;
     /** The categories of the Work an item can be put in, as its items store them. */
     categoryChoices?: string[];
+    /** The collections of the Work, which an item can be put in. */
+    collections?: Collection[];
     screenshotAvailable: boolean;
     screenshotProviders: ProviderOption[];
     activeScreenshotProvider?: ProviderOption | null;

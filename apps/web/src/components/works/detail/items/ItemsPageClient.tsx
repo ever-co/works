@@ -11,6 +11,7 @@ import {
 import { ItemsList, type ItemsChange } from './ItemsList';
 import { ItemsListSkeleton } from './ItemsListSkeleton';
 import { AddItemModal } from './AddItemModal';
+import { withAddedItem } from './added-item';
 import { ItemsExportButton } from './ItemsExportButton';
 import { ItemsImportButton } from './ItemsImportButton';
 import { Button } from '@/components/ui/button';
@@ -22,7 +23,7 @@ import { useWorkDetail, useWorkPermissions } from '../WorkDetailContext';
 import { revealInStrip } from '../shared/reveal-in-strip';
 import { CategoriesTab } from './CategoriesTab';
 import { TagsTab } from './TagsTab';
-import { CollectionsTab } from './CollectionsTab';
+import { CollectionsTab, type CollectionsChange } from './CollectionsTab';
 import { SourceValidationSettingsCard } from './SourceValidationSettingsCard';
 import { ItemsEmptyState } from './ItemsEmptyState';
 import { ItemsLoadFailed } from './ItemsLoadFailed';
@@ -161,15 +162,30 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
     // If no categories exist, provide some defaults
     const finalCategories = categoryNames.length > 0 ? categoryNames : [];
 
-    // Callback to add item to the list immediately
-    const handleItemAdded = useCallback((newItem: ItemData) => {
-        if (addItemRef.current) {
-            addItemRef.current(newItem);
-        }
+    // Callback to add item to the list immediately. Another tab, or a Work without items, has no list.
+    const handleItemAdded = useCallback(
+        (newItem: ItemData) => {
+            if (addItemRef.current) {
+                addItemRef.current(newItem);
+                return;
+            }
+            handleItemsChange((previous) => withAddedItem(previous, newItem));
+        },
+        [handleItemsChange],
+    );
+
+    const handleCollectionsChange = useCallback((change: CollectionsChange) => {
+        setLoaded((previous) => {
+            if (!previous) {
+                return previous;
+            }
+            return { ...previous, collections: change(previous.collections) };
+        });
     }, []);
 
     const loadedItems = loaded?.items;
     const loadedCategories = loaded?.categories;
+    const loadedCollections = loaded?.collections;
     const categoryChoices = useMemo(
         () => getCategoryChoices(loadedItems ?? [], loadedCategories ?? []),
         [loadedItems, loadedCategories],
@@ -181,6 +197,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
             canEdit: permissions.canEdit,
             workWebsite: work.website,
             categoryChoices,
+            collections: loadedCollections,
             screenshotAvailable,
             screenshotProviders,
             activeScreenshotProvider,
@@ -191,6 +208,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
             permissions.canEdit,
             work.website,
             categoryChoices,
+            loadedCollections,
             screenshotAvailable,
             screenshotProviders,
         ],
@@ -336,6 +354,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
                     key={loaded?.workId ?? 'pending'}
                     workId={workId}
                     initialCollections={initialCollections}
+                    onCollectionsChange={handleCollectionsChange}
                     items={items ?? []}
                     canEdit={permissions.canEdit}
                 />
