@@ -25,4 +25,15 @@ describe('Composer: no answer', () => {
         expect(message).toHaveValue('Dear Marie, here is the offer.');
         expect(subject).toHaveValue('Offer');
     });
+
+    it('brings the sentence above the fields into view', async () => {
+        const scrolled = vi.fn();
+        Element.prototype.scrollIntoView = scrolled;
+        sendAgentEmailAction.mockRejectedValue(new TypeError('Failed to fetch'));
+        const { container } = render(<Composer agentId="agent-1" />);
+        fireEvent.submit(container.querySelector('form')!);
+
+        const sentence = await screen.findByText('noAnswerToChange');
+        expect(scrolled.mock.contexts).toEqual([sentence]);
+    });
 });

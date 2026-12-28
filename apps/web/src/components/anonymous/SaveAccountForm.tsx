@@ -20,6 +20,7 @@ import { timeLeft } from '@/lib/anonymous/time-left';
 import type { SaveAccountOAuthError } from '@/lib/anonymous/save-account-oauth';
 import { OAuthProvider } from '@/lib/api/enums';
 import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useMessageInView } from '@/lib/hooks/use-message-in-view';
 import { useEarlyInput } from '@/lib/hooks/use-early-input';
 import { useMounted } from '@/lib/hooks/use-mounted';
 import { isLostAnswer } from '@/lib/lost-answer';
@@ -90,6 +91,7 @@ export function SaveAccountForm({
             oauthError.provider === OAuthProvider.GITHUB ? tSocial('github') : tSocial('google');
         return { general: t(`errors.oauth.${oauthError.error}`, { provider }) };
     });
+    const generalErrorRef = useMessageInView<HTMLDivElement>(errors.general);
 
     const termsUnavailable = termsDocuments.length === 0;
     const typedUsername = username.trim();
@@ -268,8 +270,9 @@ export function SaveAccountForm({
                 >
                     {errors.general && (
                         <div
+                            ref={generalErrorRef}
                             role="alert"
-                            className="rounded-lg border border-danger/20 bg-danger/10 px-4 py-3 text-sm text-danger"
+                            className="scroll-mt-20 rounded-lg border border-danger/20 bg-danger/10 px-4 py-3 text-sm text-danger"
                         >
                             {errors.general}
                         </div>
