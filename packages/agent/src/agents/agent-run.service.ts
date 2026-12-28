@@ -1116,10 +1116,10 @@ export class AgentRunService {
         /** The run's own spend cap stopped the loop before its next model call. */
         runBudgetReached?: boolean;
         errorMessage?: string;
-        /** Set when a spending cap refused the call that failed. */
-        budgetStop?: BudgetExceededDetails;
         outcome: AgentRunOutcome;
         iterations: number;
+        /** Set when a spending cap refused the call that failed. */
+        budgetStop?: BudgetExceededDetails;
     }> {
         const TOOL_LOOP_MAX_ITERATIONS = 10;
         const abort = createAgentRunAbortSource({
@@ -1565,9 +1565,9 @@ export class AgentRunService {
             return {
                 errored: true,
                 errorMessage,
-                budgetStop: err instanceof BudgetExceededException ? err.details : undefined,
                 outcome: { errored: true, errorMessage },
                 iterations,
+                budgetStop: err instanceof BudgetExceededException ? err.details : undefined,
             };
         } finally {
             // Session detail (Feature K) — persist the touched-file list on
