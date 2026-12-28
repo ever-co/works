@@ -12,8 +12,15 @@ type CollectionFieldProps = {
     isPending: boolean;
 };
 
-function isSameId(left: string, right: string): boolean {
-    return left.trim().toLowerCase() === right.trim().toLowerCase();
+/** A file edited by hand can hold a number, or nothing, where the id of a collection belongs. */
+function comparableId(id: unknown): string {
+    return String(id ?? '')
+        .trim()
+        .toLowerCase();
+}
+
+function isSameId(left: unknown, right: unknown): boolean {
+    return comparableId(left) === comparableId(right);
 }
 
 /** The collections to choose from. One the item is in stays a choice after the Work lost it. */
