@@ -3,6 +3,7 @@ import { FleetJobCompletedEvent } from '@ever-works/agent/events';
 import { TaskStatus, TaskWorkspaceService } from '@ever-works/agent/tasks-domain';
 import type { FleetAgentTaskResult, FleetJobView } from '@ever-works/contracts';
 import { FleetAgentTaskReconcilerService } from '../fleet-agent-task-reconciler.service';
+import { cpuMsAsync } from '../../../test/cpu-time';
 
 /**
  * Review of #3145 — what a fleet run's pull request is built from, end to end:
@@ -283,6 +284,14 @@ describe('FleetAgentTaskReconcilerService → TaskWorkspaceService — the pull 
         const { body } = opened();
         expect(body).toContain('Added the map page.');
         expect(body).not.toMatch(/city in Europe|half of the list price/i);
+    });
+
+    it('looks for the facts in linear time, whatever the Task itself says', async () => {
+        const instructions = '<memory_facts>\n'.repeat(10_000);
+        const ceilingMs = 200;
+        const report = () => complete('Added the map page.', instructions);
+        expect(await cpuMsAsync(report, ceilingMs)).toBeLessThan(ceilingMs);
+        expect(opened().body).toContain('Added the map page.');
     });
 
     it('fails closed — a Mission that cannot be read means nothing of the summary is posted', async () => {

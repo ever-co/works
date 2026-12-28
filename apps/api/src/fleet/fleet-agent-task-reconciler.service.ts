@@ -1876,16 +1876,29 @@ function plannedNotAdmitted(job: FleetJobView): Array<{ id: string; required: bo
     });
 }
 
-/** The fence `MemoryFactRecallService` puts around the facts; its first line stands alone. */
-const MEMORY_FACTS_BLOCK = /<memory_facts>\n([\s\S]*?)\n<\/memory_facts>/g;
+/**
+ * The fence `MemoryFactRecallService` puts around the facts; its first line stands alone.
+ * Looked for as plain text: the Task's own text is in the instructions too, and a pattern would
+ * search it from every opening tag somebody wrote there.
+ */
+const MEMORY_FACTS_START = '<memory_facts>\n';
+const MEMORY_FACTS_END = '\n</memory_facts>';
 
 /** The saved facts the job's instructions carry, a line each. */
 function memoryFactsGivenTo(job: FleetJobView): string[] {
     const payload = job.payload as Partial<FleetAgentTaskPayload> | null | undefined;
     const instructions: unknown = payload?.execution?.instructions;
     if (typeof instructions !== 'string') return [];
-    const blocks = [...instructions.matchAll(MEMORY_FACTS_BLOCK)];
-    return blocks.flatMap((block) => block[1].split('\n'));
+    const blocks: string[] = [];
+    let start = instructions.indexOf(MEMORY_FACTS_START);
+    while (start !== -1) {
+        const from = start + MEMORY_FACTS_START.length;
+        const end = instructions.indexOf(MEMORY_FACTS_END, from);
+        if (end === -1) break;
+        blocks.push(instructions.slice(from, end));
+        start = instructions.indexOf(MEMORY_FACTS_START, end);
+    }
+    return blocks.flatMap((block) => block.split('\n'));
 }
 
 /**
