@@ -20,6 +20,7 @@ import {
 } from '../entities/agent-action-proposal.entity';
 import { Agent } from '../entities/agent.entity';
 import { approvalDecisionIsFinal } from './final-decision';
+import { isWaitingHeldAction, type HeldActionColumns } from './held-action';
 import { requiresIndividualDecision } from './individual-decision';
 // Leaf token file — no runtime graph (see inbox-producer.port.ts).
 import { INBOX_PRODUCER, type InboxProducer } from '../inbox/inbox-producer.port';
@@ -62,6 +63,8 @@ export interface CreateAgentActionProposalInput {
      * exactly as before.
      */
     humanDecisionRequired?: boolean;
+    /** An action the trust ladder stopped: its approval carries it out. PLATFORM-SUPPLIED ONLY. */
+    held?: HeldActionColumns;
 }
 
 export interface ListAgentActionProposalsFilter {
@@ -204,6 +207,8 @@ export class AgentApprovalsService {
             decidedVia: null,
             createdAt: now,
             updatedAt: now,
+            ...(input.held ?? {}),
+            executionState: input.held ? 'pending' : 'not_required',
         });
         if (decision === 'auto_approve' && !input.humanDecisionRequired) {
             // Auto-decided rows keep decidedById null — no human made
@@ -217,6 +222,7 @@ export class AgentApprovalsService {
             row.status = 'rejected';
             row.decidedAt = now;
             row.decidedVia = 'guardrail';
+            if (input.held) row.executionState = 'discarded';
         }
         const saved = await this.proposals.save(row);
         // Inbox mirror — PENDING proposals only (a guardrail-decided row
@@ -517,6 +523,8 @@ export class AgentApprovalsService {
         decision: 'approved' | 'rejected',
         now: Date = new Date(),
     ): Promise<boolean> {
+        const isThrownAway = decision === 'rejected' && isWaitingHeldAction(row);
+        const executionState = isThrownAway ? 'discarded' : row.executionState;
         const result = await this.proposals.update(
             { id: row.id, userId, status: 'pending' },
             {
@@ -525,9 +533,11 @@ export class AgentApprovalsService {
                 decidedAt: now,
                 decidedVia: 'user',
                 updatedAt: now,
+                ...(isThrownAway ? { executionState } : {}),
             },
         );
         if ((result.affected ?? 0) === 0) return false;
+        row.executionState = executionState;
         row.status = decision;
         row.decidedById = userId;
         row.decidedAt = now;
