@@ -55,10 +55,10 @@ works work remove-item recipes --item old-bakery --yes
 
 A short name is unique per account, and a Work shared with you comes from another account. When two of your Works have the same short name, the command stops, names both ids, and you use the id.
 
-| Option        | Commands                                          | What it does                                                                                                                                     |
-| ------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `-y`, `--yes` | every command above except `status`, and `create` | Skips the confirmation. `create`, `generate` and `submit-item` then ask nothing at all; the others still ask for a choice without a usual answer |
-| `--json`      | every command above, `create` and `list`          | Prints one JSON object on standard output and asks nothing                                                                                       |
+| Option        | Commands                                                   | What it does                                                                                                                                               |
+| ------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-y`, `--yes` | every command above except `status`, `create` and `import` | Skips the confirmation. `create`, `import`, `generate` and `submit-item` then ask nothing at all; the others still ask for a choice without a usual answer |
+| `--json`      | every command above, `create`, `import` and `list`         | Prints one JSON object on standard output and asks nothing                                                                                                 |
 
 With `--json` a success is `{ "ok": true, "data": ... }` and a refusal is `{ "ok": false, "error": { "code", "hint", "details" } }`, the same shape as the `fleet` commands. Progress goes to standard error.
 
@@ -128,6 +128,50 @@ Creates a Work from questions, from options, or from both: only what you leave o
 A slug that is taken ends a script with exit code `1` and names a free one to try. No second Work is created.
 
 On success it prints the Work's name, slug, owner, description and address in the web application; with `--json` also its id. The Work is created with `POST /api/works`.
+
+### `works work import`
+
+Makes a Work from a repository you already have. The address is the only thing it needs:
+
+```bash
+works work import https://github.com/acme/tools-data
+```
+
+```text
+Found:
+  Repository: acme/tools-data (public)
+  Kind: Data repository
+  Items: 42
+  Categories: 6
+  New repositories: under paul
+
+Its items, categories and tags are copied into new repositories. The repository itself does not change.
+```
+
+Then it asks for the name of the Work, with one made from the repository as the usual answer, and for a confirmation. Nothing is created before that. At the end it prints the id and the address of the new Work. A copy goes on in the background: follow it with `works work status <id>`.
+
+| What is found                       | What happens                                                            |
+| ----------------------------------- | ----------------------------------------------------------------------- |
+| Data repository                     | Items, categories and tags are copied into new repositories             |
+| List in a README                    | AI reads the list, adds to it and writes new repositories               |
+| Work settings in `.works/works.yml` | AI generates a Work from the settings in the file                       |
+| Only another README                 | You decide whether to read it as a list. With `--yes` the command stops |
+| None of these                       | The command stops and says so                                           |
+
+| Option                | What it does                                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--name <name>`       | Display name, 2 to 100 characters. Otherwise the name in `.works/works.yml`, or one made from the repository                               |
+| `--link`              | Uses the data repository as it is: nothing is copied, and later changes go to that repository. You need write access to it                 |
+| `--owner <login>`     | Your account at the git provider or one of its organizations, for the new repositories. Your account otherwise. Not together with `--link` |
+| `--git-provider <id>` | Needed only when several git providers are connected and nobody is asked                                                                   |
+| `-y`, `--yes`         | Asks nothing and imports what was found                                                                                                    |
+| `--json`              | Prints `{ "id", "name", "sourceType", "status", "address", "organization" }`. `status` is `importing` or `linked`. Needs `--yes`           |
+
+`--link` also takes the address of the README repository of a list: when a data repository with the same name lies beside it, that one is linked.
+
+Unlike an import in the web application, the command does not offer the weekly run that brings in later changes of a list, and it never starts one.
+
+More about each kind of import: [Work Import](../features/work-import.md).
 
 ### `works work list`
 

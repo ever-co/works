@@ -124,6 +124,22 @@ works work create [--name <name>] [--slug <slug>] [--description <text>] [--git-
 3. Asks for the name, URL slug and description, then the owner: your personal account or an organization of the git provider.
 4. Creates the Work (`POST /api/works`). When the slug is taken, it offers an incremented slug, a slug you type, or cancel.
 
+### Import
+
+Make a Work from a repository you already have.
+
+```bash
+works work import <repository> [--name <name>] [--link] [--owner <login>] [--git-provider <id>] [--yes] [--json]
+```
+
+**What it does:**
+
+1. Reads the repository (`POST /api/works/import/analyze`) and shows its kind, the number of items and categories, and names that are already taken.
+2. Asks for the name, with one made from the repository as the usual answer, then for a confirmation. Nothing is created before that.
+3. Starts the import (`POST /api/works/import`) and prints the id and the address of the new Work.
+
+With `--link` the data repository is used as it is instead of being copied. See [`works work import`](./work-commands.md#works-work-import).
+
 ### List
 
 List the Works you own or that are shared with you.
