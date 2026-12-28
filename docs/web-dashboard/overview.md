@@ -104,7 +104,7 @@ Pages are located under `app/[locale]/` and are organized into two route groups:
 | `/settings/integrations/webhooks`          | Outbound webhooks and their deliveries                   |
 | `/settings/integrations/ever-gauzy`        | Ever Gauzy connection                                    |
 | `/settings/connections`                    | External MCP servers for agents                          |
-| `/settings/models`                         | Accounts with AI providers and the order agents use them |
+| `/settings/models`                         | AI provider accounts, their order and the default model  |
 | `/settings/repositories`                   | Repository registry for agents                           |
 | `/settings/agent-plugins`                  | Agent Plugins packages                                   |
 | `/settings/ever-platform`                  | Ever Platform connection and licence                     |

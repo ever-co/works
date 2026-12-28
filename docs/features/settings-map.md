@@ -32,7 +32,7 @@ pinned at the bottom.
 | **Environments**    | Named, publishable runtime recipes — pip and npm packages plus a networking posture — that you assign to an Agent. See [Environments](./environments.md).                                                                                                                                                |
 | **Connections**     | External MCP servers your Agents may call as tools. Auth header values are stored encrypted and never shown again. See [MCP Connections](./mcp-connections.md).                                                                                                                                          |
 | **Agent Plugins**   | Packages in the open Agent Plugins format that add skills and MCP servers to this workspace. See [Agent Plugins](./agent-plugins.md).                                                                                                                                                                    |
-| **Models**          | This workspace's accounts with AI providers: which key is used first, which one takes its place, and which one is broken. See [below](#several-accounts-for-one-ai-provider).                                                                                                                            |
+| **Models**          | This workspace's accounts with AI providers: which key is used first, which one takes its place, and which one is broken. Also the default model of your Agents. See [below](#several-accounts-for-one-ai-provider).                                                                                     |
 | **Digest**          | Scheduled activity briefings and their cadence. The personal digest and the organization digest are separate settings — turning one on never changes the other.                                                                                                                                          |
 | **Ever Platform**   | This installation's connection to Ever Platform and its anonymous usage statistics. Listed while the API has that module; only a platform administrator can change anything there. See [Anonymous usage statistics](../ever-platform/anonymous-statistics.md).                                           |
 | **Notifications**   | The event × channel preference grid, plus the optional Novu inbox embed. Each switch saves as soon as you change it, with quiet hours and **Reset to recommended** on the same page. See [Notifications](./notifications.md).                                                                            |
@@ -99,6 +99,16 @@ key was refused, the next calls use the one below it; the row marked **Used firs
 
 A key set for a Work itself still wins for that Work. Without a working account, calls use the key in the provider's
 own settings under **Plugins**, as before.
+
+### One default model for all your Agents
+
+**Default model**, at the end of the same page, is the AI provider and model for every Agent that has none of its own.
+Choose both and click **Save default**; Agents use it from their next run. A model you type yourself is saved too, with
+a note when the provider doesn't list it. **Use the providers' own settings** removes the default, and each provider
+uses the model in its own settings under **Plugins** again.
+
+An Agent with its own provider or model keeps it, and in a Work with its own AI provider that provider answers. Changing
+the default takes the same right as changing the accounts; everybody else in the workspace sees the value.
 
 ## The Plugins section
 
