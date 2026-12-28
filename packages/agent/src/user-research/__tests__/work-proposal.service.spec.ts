@@ -228,6 +228,16 @@ describe('WorkProposalService for a person who turned research off', () => {
         expect(prompt).toContain('Teach beginners to bake bread');
     });
 
+    it('leaves what was found earlier out of the Ideas for a Mission', async () => {
+        const { service, aiFacade } = makeService({ drafts, user: { userResearchOptOut: true } });
+
+        const result = await service.generate('u1', missionRun);
+
+        expect(result.status).toBe('generated');
+        const prompt = aiFacade.askJson.mock.calls[0][0] as string;
+        expect(prompt).not.toContain('Developer tools founder');
+    });
+
     it('still skips a Mission while a person who left research on has no profile yet', async () => {
         const { service } = makeService({ drafts, user: { inferredInterests: null } });
 

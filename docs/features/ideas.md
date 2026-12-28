@@ -91,7 +91,7 @@ Refreshes pull from your account's research context, **not** from any individual
 
 To suggest Ideas, the platform searches the web for your name, your email address and the accounts you sign in with. If you don't want that, turn off **Suggest Ideas from public information about me** in Settings → **Work Agent** → **Auto-generate Ideas** (`/settings/work-agent#idea-research`). The switch saves at once.
 
-While it is off, nothing is looked up and no new Ideas are suggested, on the schedule or with **Suggest more**, which then explains why and links to the switch. Ideas you write yourself and Ideas from your Missions keep coming: a Mission works from its own text when there is no profile of you. Ideas you already have stay, and so does what was found about you before.
+While it is off, nothing is looked up and no new Ideas are suggested, on the schedule or with **Suggest more**, which then explains why and links to the switch. Ideas you write yourself and Ideas from your Missions keep coming: a Mission then works from its own text and not from what was found about you. Ideas you already have stay. What was found about you before is kept too, but it is not used until you turn the switch on again. A search that is still running when you turn it off keeps nothing of what it finds.
 
 Over the API the switch is `PUT /api/me/work-proposals/preferences` with `{ "optOut": true }`. `POST /api/me/work-proposals/refresh` then answers `{ "status": "research-off" }`, and `GET /api/me/work-proposals/status` gives `research-off` as the reason why no refresh is possible.
 
