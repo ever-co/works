@@ -123,6 +123,22 @@ describe('settings: a connection lost while a form is saved', () => {
         expect(await screen.findByText(noAnswer)).toBeInTheDocument();
     });
 
+    it('keeps the deliveries on the screen when reading them again got no answer', async () => {
+        const delivery = { id: 'd-1', event: 'task.created', status: 'delivered', attempts: 1 };
+        const deliveries = [{ ...delivery, createdAt: SAVED_AT }];
+        webhooks.listWebhookDeliveries.mockResolvedValueOnce({ success: true, deliveries });
+        webhooks.listWebhookDeliveries.mockRejectedValueOnce(lostConnection());
+        webhooks.testWebhook.mockResolvedValue({ success: true, result: { ok: true } });
+        webhooks.listWebhooks.mockResolvedValue({ success: true, subscriptions: [] });
+        open(<WebhooksSettings initialSubscriptions={[savedWebhook()]} organizations={[]} />);
+        press('Deliveries');
+        await screen.findByText('task.created');
+        press('Test');
+
+        expect(await screen.findByText(noAnswer)).toBeInTheDocument();
+        expect(screen.getByText('task.created')).toBeInTheDocument();
+    });
+
     it('keeps the Environment that was typed', async () => {
         environments.createEnvironmentAction.mockRejectedValue(lostConnection());
         open(<EnvironmentsSettings initialEnvironments={[]} loadError={null} />);

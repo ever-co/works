@@ -466,13 +466,15 @@ function DeliveriesPanel({
         }));
     }
 
-    if (error) return <p className="text-sm text-red-600">{error}</p>;
+    const hasDeliveries = deliveries !== null && deliveries.length > 0;
+    if (error && !hasDeliveries) return <p className="text-sm text-red-600">{error}</p>;
     if (deliveries === null) return <p className="text-sm text-muted-foreground">{t('loading')}</p>;
     if (deliveries.length === 0) {
         return <p className="text-sm text-muted-foreground">{t('noDeliveries')}</p>;
     }
     return (
         <table className="w-full text-xs">
+            {error && <caption className="pb-1 text-start text-sm text-red-600">{error}</caption>}
             <thead>
                 <tr className="text-start">
                     <th className="py-1">{t('dEvent')}</th>
