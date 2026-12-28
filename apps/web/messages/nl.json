@@ -4853,6 +4853,8 @@
                     "scheduleDeleted": "Schema verwijderd",
                     "schedulePaused": "Schema gepauzeerd",
                     "scheduleAutoPaused": "Schema gepauzeerd na fouten",
+                    "scheduleDuplicated": "Schema gedupliceerd",
+                    "scheduleReassigned": "Schema opnieuw toegewezen",
                     "scheduleResumed": "Schema hervat",
                     "export": "Exporteren",
                     "settingsUpdated": "Instellingen bijgewerkt",
@@ -14569,6 +14571,7 @@
                 "edit": "Bewerken",
                 "duplicate": "Dupliceren",
                 "reassign": "Toewijzen aan een andere agent…",
+                "moveToComputer": "Verplaatsen naar een andere computer…",
                 "openTask": "Taak openen",
                 "openAgent": "Agent openen",
                 "openMission": "Missie openen",
@@ -14590,7 +14593,8 @@
                 "noAuthoredForm": "Deze planning heeft geen zelfgemaakte versie om te kopiëren of te verplaatsen",
                 "notAvailableYet": "Nog niet beschikbaar voor deze planning",
                 "nodeOffline": "De computer is offline",
-                "consentMissing": "De computer is niet gestart met --manage"
+                "consentMissing": "De computer is niet gestart met --manage",
+                "runsOnComputer": "Hij draait als sessie op een computer en blijft daarom bij de agent van die computer"
             },
             "nextReasons": {
                 "paused": "Gepauzeerd: de frequentie blijft bewaard",
@@ -14668,6 +14672,23 @@
                 "openMissionInstead": "Missie openen",
                 "confirm": "Missie pauzeren",
                 "cancel": "Annuleren"
+            },
+            "duplicateCopy": {
+                "done": "Gekopieerd als \"{name}\". De kopie blijft gepauzeerd tot je hem hervat.",
+                "open": "Kopie openen",
+                "failed": "Deze planning kon niet worden gekopieerd. Er is niets gewijzigd."
+            },
+            "reassignDialog": {
+                "title": "\"{name}\" opnieuw toewijzen",
+                "body": "De agent die je kiest voert deze planning vanaf nu uit en vervangt de vorige agent. De instructies, de frequentie en de volgende uitvoering blijven gelijk.",
+                "current": "Huidige agent: {agent}",
+                "label": "Nieuwe agent",
+                "choose": "Kies een agent",
+                "confirm": "Opnieuw toewijzen",
+                "cancel": "Annuleren",
+                "done": "Opnieuw toegewezen. De frequentie en instructies blijven bewaard.",
+                "failed": "Deze planning kon niet opnieuw worden toegewezen. Er is niets gewijzigd.",
+                "archived": "Deze agent is gearchiveerd. Kies een andere."
             },
             "degraded": {
                 "sourceFailed": "Sommige planningen konden niet worden geladen: {sources}. Al het andere wordt weergegeven.",

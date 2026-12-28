@@ -4906,6 +4906,7 @@
                 "edit": "Bearbeiten",
                 "duplicate": "Duplizieren",
                 "reassign": "Einem anderen Agenten zuweisen…",
+                "moveToComputer": "Auf einen anderen Computer verschieben…",
                 "openTask": "Aufgabe öffnen",
                 "openAgent": "Agenten öffnen",
                 "openMission": "Mission öffnen",
@@ -4927,7 +4928,8 @@
                 "noAuthoredForm": "Für diesen Zeitplan gibt es keine selbst erstellte Fassung, die sich kopieren oder verschieben lässt",
                 "notAvailableYet": "Für diesen Zeitplan noch nicht verfügbar",
                 "nodeOffline": "Der Computer ist offline",
-                "consentMissing": "Der Computer wurde nicht mit --manage gestartet"
+                "consentMissing": "Der Computer wurde nicht mit --manage gestartet",
+                "runsOnComputer": "Er läuft als Sitzung auf einem Computer und bleibt deshalb beim Agenten dieses Computers"
             },
             "nextReasons": {
                 "paused": "Pausiert: Das Intervall bleibt erhalten",
@@ -5005,6 +5007,23 @@
                 "openMissionInstead": "Mission öffnen",
                 "confirm": "Mission pausieren",
                 "cancel": "Abbrechen"
+            },
+            "duplicateCopy": {
+                "done": "Kopiert als „{name}“. Die Kopie ist pausiert, bis du sie fortsetzt.",
+                "open": "Kopie öffnen",
+                "failed": "Dieser Zeitplan konnte nicht kopiert werden. Es wurde nichts geändert."
+            },
+            "reassignDialog": {
+                "title": "„{name}“ neu zuweisen",
+                "body": "Der gewählte Agent führt diesen Zeitplan ab jetzt aus und ersetzt den bisherigen. Anweisungen, Intervall und nächste Ausführung bleiben gleich.",
+                "current": "Aktueller Agent: {agent}",
+                "label": "Neuer Agent",
+                "choose": "Agent auswählen",
+                "confirm": "Neu zuweisen",
+                "cancel": "Abbrechen",
+                "done": "Neu zugewiesen. Intervall und Anweisungen bleiben erhalten.",
+                "failed": "Dieser Zeitplan konnte nicht neu zugewiesen werden. Es wurde nichts geändert.",
+                "archived": "Dieser Agent ist archiviert. Wähle einen anderen."
             },
             "degraded": {
                 "sourceFailed": "Einige Zeitpläne konnten nicht geladen werden: {sources}. Alles andere wird angezeigt.",
@@ -5100,6 +5119,8 @@
                     "scheduleDeleted": "Zeitplan gelöscht",
                     "schedulePaused": "Zeitplan pausiert",
                     "scheduleAutoPaused": "Zeitplan nach Fehlern pausiert",
+                    "scheduleDuplicated": "Zeitplan dupliziert",
+                    "scheduleReassigned": "Zeitplan neu zugewiesen",
                     "scheduleResumed": "Zeitplan fortgesetzt",
                     "export": "Export",
                     "settingsUpdated": "Einstellungen aktualisiert",

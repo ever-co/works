@@ -4853,6 +4853,8 @@
                     "scheduleDeleted": "スケジュール削除",
                     "schedulePaused": "スケジュール一時停止",
                     "scheduleAutoPaused": "失敗によるスケジュール一時停止",
+                    "scheduleDuplicated": "スケジュール複製",
+                    "scheduleReassigned": "スケジュール再割り当て",
                     "scheduleResumed": "スケジュール再開",
                     "export": "エクスポート",
                     "settingsUpdated": "設定更新",
@@ -14569,6 +14571,7 @@
                 "edit": "編集",
                 "duplicate": "複製",
                 "reassign": "別のエージェントに割り当て直す…",
+                "moveToComputer": "別のコンピューターに移動…",
                 "openTask": "タスクを開く",
                 "openAgent": "エージェントを開く",
                 "openMission": "ミッションを開く",
@@ -14590,7 +14593,8 @@
                 "noAuthoredForm": "このスケジュールには、複製や移動ができる定義がありません",
                 "notAvailableYet": "このスケジュールではまだ利用できません",
                 "nodeOffline": "コンピューターがオフラインです",
-                "consentMissing": "コンピューターが --manage 付きで起動されていません"
+                "consentMissing": "コンピューターが --manage 付きで起動されていません",
+                "runsOnComputer": "コンピューター上のセッションとして実行されるため、そのコンピューターのエージェントのままです"
             },
             "nextReasons": {
                 "paused": "一時停止中: 間隔は保持されます",
@@ -14668,6 +14672,23 @@
                 "openMissionInstead": "ミッションを開く",
                 "confirm": "ミッションを一時停止",
                 "cancel": "キャンセル"
+            },
+            "duplicateCopy": {
+                "done": "「{name}」としてコピーしました。コピーは再開するまで一時停止のままです。",
+                "open": "コピーを開く",
+                "failed": "このスケジュールをコピーできませんでした。何も変更されていません。"
+            },
+            "reassignDialog": {
+                "title": "「{name}」を割り当て直す",
+                "body": "選んだエージェントが今後このスケジュールを実行し、これまでのエージェントと入れ替わります。指示、間隔、次回の実行は変わりません。",
+                "current": "現在のエージェント: {agent}",
+                "label": "新しいエージェント",
+                "choose": "エージェントを選択",
+                "confirm": "割り当て直す",
+                "cancel": "キャンセル",
+                "done": "割り当て直しました。間隔と指示は保持されます。",
+                "failed": "このスケジュールを割り当て直せませんでした。何も変更されていません。",
+                "archived": "このエージェントはアーカイブされています。別のエージェントを選んでください。"
             },
             "degraded": {
                 "sourceFailed": "一部のスケジュールを読み込めませんでした: {sources}。それ以外はすべて表示されています。",

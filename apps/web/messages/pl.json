@@ -4853,6 +4853,8 @@
                     "scheduleDeleted": "Harmonogram usunięty",
                     "schedulePaused": "Harmonogram wstrzymany",
                     "scheduleAutoPaused": "Harmonogram wstrzymany po niepowodzeniach",
+                    "scheduleDuplicated": "Harmonogram zduplikowany",
+                    "scheduleReassigned": "Harmonogram przypisany ponownie",
                     "scheduleResumed": "Harmonogram wznowiony",
                     "export": "Eksport",
                     "settingsUpdated": "Ustawienia zaktualizowane",
@@ -14569,6 +14571,7 @@
                 "edit": "Edytuj",
                 "duplicate": "Duplikuj",
                 "reassign": "Przypisz innemu agentowi…",
+                "moveToComputer": "Przenieś na inny komputer…",
                 "openTask": "Otwórz zadanie",
                 "openAgent": "Otwórz agenta",
                 "openMission": "Otwórz misję",
@@ -14590,7 +14593,8 @@
                 "noAuthoredForm": "Ten harmonogram nie ma własnego opisu, który można skopiować lub przenieść",
                 "notAvailableYet": "Jeszcze niedostępne dla tego harmonogramu",
                 "nodeOffline": "Komputer jest rozłączony",
-                "consentMissing": "Komputer uruchomiono bez --manage"
+                "consentMissing": "Komputer uruchomiono bez --manage",
+                "runsOnComputer": "Działa jako sesja na komputerze, więc pozostaje przy agencie tego komputera"
             },
             "nextReasons": {
                 "paused": "Wstrzymany: interwał jest zachowany",
@@ -14668,6 +14672,23 @@
                 "openMissionInstead": "Otwórz misję",
                 "confirm": "Wstrzymaj misję",
                 "cancel": "Anuluj"
+            },
+            "duplicateCopy": {
+                "done": "Skopiowano jako „{name}”. Kopia jest wstrzymana, dopóki jej nie wznowisz.",
+                "open": "Otwórz kopię",
+                "failed": "Nie udało się skopiować tego harmonogramu. Nic się nie zmieniło."
+            },
+            "reassignDialog": {
+                "title": "Przypisz ponownie „{name}”",
+                "body": "Wybrany agent od teraz wykonuje ten harmonogram i zastępuje dotychczasowego. Instrukcje, interwał i następne uruchomienie pozostają bez zmian.",
+                "current": "Obecny agent: {agent}",
+                "label": "Nowy agent",
+                "choose": "Wybierz agenta",
+                "confirm": "Przypisz ponownie",
+                "cancel": "Anuluj",
+                "done": "Przypisano ponownie. Interwał i instrukcje są zachowane.",
+                "failed": "Nie udało się ponownie przypisać tego harmonogramu. Nic się nie zmieniło.",
+                "archived": "Ten agent jest zarchiwizowany. Wybierz innego."
             },
             "degraded": {
                 "sourceFailed": "Nie udało się załadować niektórych harmonogramów: {sources}. Wszystko inne jest wyświetlone.",

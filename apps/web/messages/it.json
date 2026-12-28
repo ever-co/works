@@ -4853,6 +4853,8 @@
                     "scheduleDeleted": "Programma Eliminato",
                     "schedulePaused": "Programma Sospeso",
                     "scheduleAutoPaused": "Programma Sospeso Dopo Errori",
+                    "scheduleDuplicated": "Programma Duplicato",
+                    "scheduleReassigned": "Programma Riassegnato",
                     "scheduleResumed": "Programma Ripreso",
                     "export": "Esportazione",
                     "settingsUpdated": "Impostazioni Aggiornate",
@@ -14569,6 +14571,7 @@
                 "edit": "Modifica",
                 "duplicate": "Duplica",
                 "reassign": "Riassegna a un altro agente…",
+                "moveToComputer": "Sposta su un altro computer…",
                 "openTask": "Apri il task",
                 "openAgent": "Apri l’agente",
                 "openMission": "Apri la missione",
@@ -14590,7 +14593,8 @@
                 "noAuthoredForm": "Questa pianificazione non è stata creata a mano, quindi non c’è nulla da copiare o spostare",
                 "notAvailableYet": "Non ancora disponibile per questa pianificazione",
                 "nodeOffline": "Il computer è offline",
-                "consentMissing": "Il computer non è stato avviato con --manage"
+                "consentMissing": "Il computer non è stato avviato con --manage",
+                "runsOnComputer": "Viene eseguita come sessione su un computer, quindi resta con l’agente di quel computer"
             },
             "nextReasons": {
                 "paused": "In pausa: la cadenza viene mantenuta",
@@ -14668,6 +14672,23 @@
                 "openMissionInstead": "Apri la missione",
                 "confirm": "Metti in pausa la missione",
                 "cancel": "Annulla"
+            },
+            "duplicateCopy": {
+                "done": "Copiata come \"{name}\". La copia resta in pausa finché non la riprendi.",
+                "open": "Apri la copia",
+                "failed": "Impossibile copiare questa pianificazione. Non è stato modificato nulla."
+            },
+            "reassignDialog": {
+                "title": "Riassegna \"{name}\"",
+                "body": "L’agente che scegli esegue questa pianificazione da ora in poi e sostituisce quello precedente. Istruzioni, cadenza e prossima esecuzione restano uguali.",
+                "current": "Agente attuale: {agent}",
+                "label": "Nuovo agente",
+                "choose": "Scegli un agente",
+                "confirm": "Riassegna",
+                "cancel": "Annulla",
+                "done": "Riassegnata. La cadenza e le istruzioni vengono mantenute.",
+                "failed": "Impossibile riassegnare questa pianificazione. Non è stato modificato nulla.",
+                "archived": "Questo agente è archiviato. Scegline un altro."
             },
             "degraded": {
                 "sourceFailed": "Impossibile caricare alcune pianificazioni: {sources}. Tutto il resto è visualizzato.",
