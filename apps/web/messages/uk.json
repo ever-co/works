@@ -3693,6 +3693,10 @@
                     "runNotStarted": "Запуск з агентом не розпочався",
                     "assigneeAdded": "Додано виконавця",
                     "assigneeRemoved": "Видалено виконавця",
+                    "askedToReview": "Запитано перевірку: {name}",
+                    "askedToApprove": "Запитано затвердження: {name}",
+                    "reviewAsked": "Запитано перевірку",
+                    "approvalAsked": "Запитано затвердження",
                     "blockerAdded": "Заблоковано іншим завданням",
                     "blockerRemoved": "Більше не заблоковано іншим завданням",
                     "reviewerRemoved": "Видалено рецензента",
@@ -3703,6 +3707,11 @@
                     "commented": "Додано коментар",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "Завдання"
+                },
+                "actor": {
+                    "agent": "Агент",
+                    "unnamed": "Хтось",
+                    "platform": "Автоматично"
                 }
             },
             "templates": {

@@ -3724,6 +3724,10 @@
                     "runNotStarted": "הרצה עם סוכן לא התחילה",
                     "assigneeAdded": "נוסף אחראי",
                     "assigneeRemoved": "הוסר אחראי",
+                    "askedToReview": "התבקשה סקירה מ{name}",
+                    "askedToApprove": "התבקש אישור מ{name}",
+                    "reviewAsked": "התבקשה סקירה",
+                    "approvalAsked": "התבקש אישור",
                     "blockerAdded": "חסומה על ידי משימה אחרת",
                     "blockerRemoved": "כבר לא חסומה על ידי משימה אחרת",
                     "reviewerRemoved": "הוסר סוקר",
@@ -3734,6 +3738,11 @@
                     "commented": "נוספה תגובה",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "משימה"
+                },
+                "actor": {
+                    "agent": "סוכן",
+                    "unnamed": "מישהו",
+                    "platform": "אוטומטי"
                 }
             },
             "templates": {

@@ -3693,6 +3693,10 @@
                     "runNotStarted": "エージェントでの実行は開始されませんでした",
                     "assigneeAdded": "担当者を追加",
                     "assigneeRemoved": "担当者を削除",
+                    "askedToReview": "{name} にレビューを依頼",
+                    "askedToApprove": "{name} に承認を依頼",
+                    "reviewAsked": "レビューを依頼",
+                    "approvalAsked": "承認を依頼",
                     "blockerAdded": "別のタスクでブロック中",
                     "blockerRemoved": "別のタスクによるブロックを解除",
                     "reviewerRemoved": "レビュアーを削除",
@@ -3703,6 +3707,11 @@
                     "commented": "コメントを追加",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "タスク"
+                },
+                "actor": {
+                    "agent": "エージェント",
+                    "unnamed": "だれか",
+                    "platform": "自動"
                 }
             },
             "templates": {

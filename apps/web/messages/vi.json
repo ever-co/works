@@ -3693,6 +3693,10 @@
                     "runNotStarted": "Không bắt đầu chạy với một Agent",
                     "assigneeAdded": "Đã thêm người phụ trách",
                     "assigneeRemoved": "Đã gỡ người phụ trách",
+                    "askedToReview": "Đã nhờ {name} xem xét",
+                    "askedToApprove": "Đã nhờ {name} phê duyệt",
+                    "reviewAsked": "Đã nhờ xem xét",
+                    "approvalAsked": "Đã nhờ phê duyệt",
                     "blockerAdded": "Bị chặn bởi một Task khác",
                     "blockerRemoved": "Không còn bị chặn bởi Task khác",
                     "reviewerRemoved": "Đã gỡ người xem xét",
@@ -3703,6 +3707,11 @@
                     "commented": "Đã thêm bình luận",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "Một Task"
+                },
+                "actor": {
+                    "agent": "Một Agent",
+                    "unnamed": "Ai đó",
+                    "platform": "Tự động"
                 }
             },
             "templates": {

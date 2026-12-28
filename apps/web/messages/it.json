@@ -3693,6 +3693,10 @@
                     "runNotStarted": "Esecuzione con un agente non avviata",
                     "assigneeAdded": "Assegnatario aggiunto",
                     "assigneeRemoved": "Assegnatario rimosso",
+                    "askedToReview": "Revisione chiesta a {name}",
+                    "askedToApprove": "Approvazione chiesta a {name}",
+                    "reviewAsked": "Revisione richiesta",
+                    "approvalAsked": "Approvazione richiesta",
                     "blockerAdded": "Bloccato da un altro task",
                     "blockerRemoved": "Non più bloccato da un altro task",
                     "reviewerRemoved": "Revisore rimosso",
@@ -3703,6 +3707,11 @@
                     "commented": "Commento aggiunto",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "Un task"
+                },
+                "actor": {
+                    "agent": "Un agente",
+                    "unnamed": "Qualcuno",
+                    "platform": "Automatico"
                 }
             },
             "templates": {

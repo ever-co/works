@@ -3724,6 +3724,10 @@
                     "runNotStarted": "Изпълнение с агент не започна",
                     "assigneeAdded": "Добавен изпълнител",
                     "assigneeRemoved": "Премахнат изпълнител",
+                    "askedToReview": "Поискана е рецензия от {name}",
+                    "askedToApprove": "Поискано е одобрение от {name}",
+                    "reviewAsked": "Поискана е рецензия",
+                    "approvalAsked": "Поискано е одобрение",
                     "blockerAdded": "Блокирана от друга задача",
                     "blockerRemoved": "Вече не е блокирана от друга задача",
                     "reviewerRemoved": "Премахнат рецензент",
@@ -3734,6 +3738,11 @@
                     "commented": "Добавен коментар",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "Задача"
+                },
+                "actor": {
+                    "agent": "Агент",
+                    "unnamed": "Някой",
+                    "platform": "Автоматично"
                 }
             },
             "templates": {

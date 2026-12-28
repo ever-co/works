@@ -3693,6 +3693,10 @@
                     "runNotStarted": "에이전트 실행이 시작되지 않음",
                     "assigneeAdded": "담당자 추가됨",
                     "assigneeRemoved": "담당자 제거됨",
+                    "askedToReview": "{name}에게 검토 요청됨",
+                    "askedToApprove": "{name}에게 승인 요청됨",
+                    "reviewAsked": "검토 요청됨",
+                    "approvalAsked": "승인 요청됨",
                     "blockerAdded": "다른 작업에 의해 차단됨",
                     "blockerRemoved": "더 이상 다른 작업에 의해 차단되지 않음",
                     "reviewerRemoved": "검토자 제거됨",
@@ -3703,6 +3707,11 @@
                     "commented": "댓글 추가됨",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "작업"
+                },
+                "actor": {
+                    "agent": "에이전트",
+                    "unnamed": "누군가",
+                    "platform": "자동"
                 }
             },
             "templates": {

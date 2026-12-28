@@ -3693,6 +3693,10 @@
                     "runNotStarted": "Запуск с агентом не начался",
                     "assigneeAdded": "Добавлен исполнитель",
                     "assigneeRemoved": "Удален исполнитель",
+                    "askedToReview": "Запрошена проверка: {name}",
+                    "askedToApprove": "Запрошено утверждение: {name}",
+                    "reviewAsked": "Запрошена проверка",
+                    "approvalAsked": "Запрошено утверждение",
                     "blockerAdded": "Заблокирована другой задачей",
                     "blockerRemoved": "Больше не заблокирована другой задачей",
                     "reviewerRemoved": "Удален рецензент",
@@ -3703,6 +3707,11 @@
                     "commented": "Добавлен комментарий",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "Задача"
+                },
+                "actor": {
+                    "agent": "Агент",
+                    "unnamed": "Кто-то",
+                    "platform": "Автоматически"
                 }
             },
             "templates": {

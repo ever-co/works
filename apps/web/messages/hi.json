@@ -3693,6 +3693,10 @@
                     "runNotStarted": "एजेंट के साथ रन शुरू नहीं हुआ",
                     "assigneeAdded": "असाइनी जोड़ा गया",
                     "assigneeRemoved": "असाइनी हटाया गया",
+                    "askedToReview": "{name} से समीक्षा करने को कहा गया",
+                    "askedToApprove": "{name} से स्वीकृति देने को कहा गया",
+                    "reviewAsked": "समीक्षा मांगी गई",
+                    "approvalAsked": "स्वीकृति मांगी गई",
                     "blockerAdded": "किसी दूसरे टास्क से रुका हुआ",
                     "blockerRemoved": "अब किसी दूसरे टास्क से रुका हुआ नहीं",
                     "reviewerRemoved": "समीक्षक हटाया गया",
@@ -3703,6 +3707,11 @@
                     "commented": "टिप्पणी जोड़ी गई",
                     "line": "<task>{name}</task>: {what}",
                     "unnamedTask": "एक टास्क"
+                },
+                "actor": {
+                    "agent": "एक एजेंट",
+                    "unnamed": "किसी ने",
+                    "platform": "अपने-आप"
                 }
             },
             "templates": {
