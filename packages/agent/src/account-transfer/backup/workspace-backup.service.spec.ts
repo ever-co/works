@@ -4,6 +4,7 @@ import {
     type WorkspaceBackupRepository,
     type WorkspaceBackupScope,
 } from '../../database/repositories/workspace-backup.repository';
+import type { TenantRepository } from '../../database/repositories/tenant.repository';
 import type { BackupStorage } from './backup-storage';
 import {
     WorkspaceBackupService,
@@ -42,6 +43,7 @@ function build(
         withStorage?: boolean;
         listRows?: unknown[];
         oldestReady?: Date | null;
+        findTenant?: jest.Mock;
     } = {},
 ) {
     const repository = {
@@ -100,10 +102,63 @@ function build(
         dispatcher,
         activity,
         notifier,
+        options.findTenant
+            ? ({ findById: options.findTenant } as unknown as TenantRepository)
+            : undefined,
     );
 
     return { service, repository, storage, dispatcher, activity, notifier };
 }
+
+describe('WorkspaceBackupService owner eligibility (spec FR-10, S-8)', () => {
+    it('keeps the personal workspace available before tenant creation', async () => {
+        const { service } = build();
+        await expect(service.isWorkspaceOwner({ userId: 'u1' })).resolves.toBe(true);
+        await expect(
+            service.isWorkspaceOwner({ userId: 'u1', tenantId: null, organizationId: null }),
+        ).resolves.toBe(true);
+    });
+
+    it('checks the current tenant owner for both organization and personal requests', async () => {
+        const findTenant = jest.fn().mockResolvedValue({ id: 't1', ownerUserId: 'u1' });
+        const { service } = build({ findTenant });
+        await expect(service.isWorkspaceOwner(SCOPE)).resolves.toBe(true);
+        await expect(service.isWorkspaceOwner({ ...SCOPE, organizationId: null })).resolves.toBe(
+            true,
+        );
+        expect(findTenant).toHaveBeenCalledWith('t1');
+        findTenant.mockResolvedValue({ id: 't1', ownerUserId: 'another' });
+        await expect(service.isWorkspaceOwner(SCOPE)).resolves.toBe(false);
+    });
+
+    it('requires a tenant reader when a tenant is selected', async () => {
+        const { service } = build();
+        await expect(service.isWorkspaceOwner(SCOPE)).resolves.toBe(false);
+    });
+
+    it.each([
+        { reason: 'missing', tenant: null },
+        { reason: 'unrelated', tenant: { id: 't2', ownerUserId: 'u1' } },
+    ])('refuses a tenant record that is $reason', async ({ tenant }) => {
+        const { service } = build({ findTenant: jest.fn().mockResolvedValue(tenant) });
+        await expect(service.isWorkspaceOwner(SCOPE)).resolves.toBe(false);
+    });
+
+    it('refuses an unavailable tenant lookup', async () => {
+        const findTenant = jest.fn().mockRejectedValue(new Error('Unavailable'));
+        const { service } = build({ findTenant });
+        await expect(service.isWorkspaceOwner(SCOPE)).resolves.toBe(false);
+    });
+
+    it('does not treat incomplete scope as a personal workspace', async () => {
+        const findTenant = jest.fn();
+        const { service } = build({ findTenant });
+        await expect(service.isWorkspaceOwner({ ...SCOPE, tenantId: null })).resolves.toBe(false);
+        await expect(service.isWorkspaceOwner({ ...SCOPE, tenantId: '' })).resolves.toBe(false);
+        await expect(service.isWorkspaceOwner({ userId: '' })).resolves.toBe(false);
+        expect(findTenant).not.toHaveBeenCalled();
+    });
+});
 
 describe('WorkspaceBackupService — one at a time (spec FR-3, S-9)', () => {
     it('adopts the running backup instead of starting a second', async () => {
