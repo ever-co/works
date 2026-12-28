@@ -2,19 +2,17 @@
 
 import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import type { SkillCaptureStatus } from '@ever-works/contracts';
 import {
     ArrowLeft,
     Bot,
     Briefcase,
     Building2,
-    Check,
-    ChevronDown,
     FileText,
     Lightbulb,
     Link2,
     Paperclip,
     Plus,
-    Search,
     Slash,
     Sparkles,
     Target,
@@ -27,7 +25,9 @@ import { Input } from '@/components/ui/input';
 import { NumberInput } from '@/components/ui/number-input';
 import { Select } from '@/components/ui/select';
 import { SkillMarkdownEditor } from '@/components/skills/SkillMarkdownEditor';
+import { SkillBindingTargetPicker } from '@/components/skills/SkillBindingTargetPicker';
 import { SkillReadinessPanel } from '@/components/skills/SkillReadinessPanel';
+import { SkillReviewBanner, isSkillWritten } from '@/components/skills/SkillReviewBanner';
 import { useBindingTargetNames } from '@/components/skills/use-binding-target-names';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
@@ -44,7 +44,6 @@ import {
     deleteBindingAction,
     deleteSkillAction,
     deleteSkillFileAction,
-    loadBindingTargetOptionsAction,
     saveSkillCommandAction,
     updateSkillAction,
     type SkillCommandRefusal,
@@ -86,13 +85,18 @@ export function SkillDetailClient({
     skill,
     initialBindings,
     initialFiles = [],
+    captureStatus = null,
 }: {
     skill: Skill;
     initialBindings: SkillBinding[];
     initialFiles?: SkillFile[];
+    /** Where the draft stands, for a Skill that waits for a review. */
+    captureStatus?: SkillCaptureStatus | null;
 }) {
     const t = useTranslations('dashboard.skillsPage.detail');
     const OwnerTypeIcon = TARGET_TYPE_ICONS[skill.ownerType];
+    const awaitsReview = skill.reviewState === 'proposed';
+    const isWritten = !awaitsReview || isSkillWritten(captureStatus);
 
     return (
         <div className="max-w-screen-2xl mx-auto p-6 space-y-6">
@@ -142,13 +146,25 @@ export function SkillDetailClient({
                 </div>
             </header>
 
-            {/* Skills shelf — readiness, requirements and provenance, added
-                above every pre-existing section; nothing below moves. */}
-            <SkillReadinessPanel skill={skill} />
-            <InvocationSlugSection skill={skill} />
-            <BodyEditor skill={skill} />
-            <FilesSection skillId={skill.id} initialFiles={initialFiles} />
-            <BindingsPanel skillId={skill.id} initialBindings={initialBindings} />
+            {awaitsReview ? (
+                <SkillReviewBanner
+                    skill={skill}
+                    isAttached={initialBindings.length > 0}
+                    initialStatus={captureStatus}
+                />
+            ) : null}
+            {/* A draft that is still being written has nothing to edit yet. */}
+            {isWritten ? (
+                <>
+                    {/* Skills shelf — readiness, requirements and provenance, added
+                        above every pre-existing section; nothing below moves. */}
+                    <SkillReadinessPanel key={skill.reviewState ?? 'live'} skill={skill} />
+                    <InvocationSlugSection skill={skill} />
+                    <BodyEditor skill={skill} />
+                    <FilesSection skillId={skill.id} initialFiles={initialFiles} />
+                    <BindingsPanel skillId={skill.id} initialBindings={initialBindings} />
+                </>
+            ) : null}
             <DangerZone skillId={skill.id} />
         </div>
     );
@@ -788,222 +804,6 @@ function BindingsPanel({
                 </p>
             )}
         </section>
-    );
-}
-
-/**
- * FU-8 — searchable target picker. Replaces the raw UUID textbox with
- * a combobox that loads the user's own entities for the chosen
- * targetType: one input that shows the selected option and filters
- * the dropdown as you type (arrow keys + Enter to pick, Escape to
- * close). Tenant scope auto-fills (no picker needed); agent /
- * mission / idea / work load via the existing list endpoints.
- *
- * Falls back to a plain text input when the list endpoint isn't
- * available or returns nothing — operators with paginated lists
- * larger than the first page can still paste a UUID directly.
- */
-function SkillBindingTargetPicker({
-    targetType,
-    value,
-    onChange,
-}: {
-    targetType: SkillBindingTargetType;
-    value: string;
-    onChange: (v: string) => void;
-}) {
-    type Option = { id: string; label: string };
-    const t = useTranslations('dashboard.skillsPage.detail.picker');
-    const [options, setOptions] = useState<Option[]>([]);
-    const [loading, setLoading] = useState(false);
-    const [loadFailed, setLoadFailed] = useState(false);
-    const [open, setOpen] = useState(false);
-    const [query, setQuery] = useState('');
-    const [activeIndex, setActiveIndex] = useState(0);
-    const listRef = useRef<HTMLUListElement | null>(null);
-    // FU-8 review fix (greptile P2): stash `onChange` in a ref so the
-    // effect doesn't re-fire (or worse, infinite-loop) when a parent
-    // passes an inline arrow function. The effect should only re-run
-    // on `targetType` changes — the callback identity is incidental.
-    const onChangeRef = useRef(onChange);
-    useEffect(() => {
-        onChangeRef.current = onChange;
-    }, [onChange]);
-
-    useEffect(() => {
-        setOpen(false);
-        setQuery('');
-        setActiveIndex(0);
-        if (targetType === 'tenant') {
-            setOptions([]);
-            onChangeRef.current('');
-            return;
-        }
-        let cancelled = false;
-        setLoading(true);
-        setLoadFailed(false);
-        void (async () => {
-            try {
-                // FU-8 post-CI fix: route through a server action
-                // instead of importing the server-only API clients
-                // (`agentsAPI` / `missionsAPI` / `workProposalsAPI` /
-                // `workAPI`) directly. Importing them here pulls
-                // `import 'server-only'` into the client bundle and
-                // breaks the Next.js build.
-                const next = await loadBindingTargetOptionsAction(targetType);
-                if (!cancelled) setOptions(next);
-            } catch {
-                if (!cancelled) setLoadFailed(true);
-            } finally {
-                if (!cancelled) setLoading(false);
-            }
-        })();
-        return () => {
-            cancelled = true;
-        };
-    }, [targetType]);
-
-    // Keep the keyboard-highlighted option visible while arrowing
-    // through a list longer than the dropdown's max height.
-    useEffect(() => {
-        listRef.current
-            ?.querySelector('[data-active="true"]')
-            ?.scrollIntoView({ block: 'nearest' });
-    }, [activeIndex, open]);
-
-    if (targetType === 'tenant') {
-        return (
-            <div className="flex items-center gap-1.5 h-8 px-2 rounded-lg border border-border/40 dark:border-border-dark/40 bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 text-xs text-text-muted">
-                <Building2 className="w-3.5 h-3.5 shrink-0" />
-                {t('workspaceWide')}
-            </div>
-        );
-    }
-
-    if (loadFailed || (!loading && options.length === 0)) {
-        return (
-            <Input
-                id="skill-binding-target"
-                variant="form"
-                type="text"
-                value={value}
-                onChange={(e) => onChange(e.target.value)}
-                placeholder={loadFailed ? t('pasteUuid') : t('noOptionsPasteUuid')}
-                autoComplete="off"
-                spellCheck={false}
-                className="h-8 px-2 text-xs font-mono"
-                data-testid="skill-binding-target-picker"
-            />
-        );
-    }
-
-    const normalized = query.trim().toLowerCase();
-    const filtered =
-        normalized.length === 0
-            ? options
-            : options.filter((o) => o.label.toLowerCase().includes(normalized));
-    const selected = options.find((o) => o.id === value);
-
-    const select = (o: Option) => {
-        onChange(o.id);
-        setOpen(false);
-        setQuery('');
-    };
-
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === 'ArrowDown') {
-            e.preventDefault();
-            if (!open) setOpen(true);
-            else setActiveIndex((i) => Math.min(i + 1, filtered.length - 1));
-        } else if (e.key === 'ArrowUp') {
-            e.preventDefault();
-            setActiveIndex((i) => Math.max(i - 1, 0));
-        } else if (e.key === 'Enter') {
-            if (open && filtered[activeIndex]) {
-                e.preventDefault();
-                select(filtered[activeIndex]);
-            }
-        } else if (e.key === 'Escape') {
-            setOpen(false);
-        }
-    };
-
-    return (
-        <div
-            className="relative"
-            onBlur={(e) => {
-                if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
-            }}
-        >
-            <Search className="absolute start-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
-            <Input
-                id="skill-binding-target"
-                variant="form"
-                type="text"
-                role="combobox"
-                aria-expanded={open}
-                aria-controls="skill-binding-target-listbox"
-                aria-autocomplete="list"
-                autoComplete="off"
-                spellCheck={false}
-                value={open ? query : (selected?.label ?? '')}
-                onFocus={() => {
-                    setOpen(true);
-                    setQuery('');
-                    setActiveIndex(0);
-                }}
-                onChange={(e) => {
-                    setQuery(e.target.value);
-                    setOpen(true);
-                    setActiveIndex(0);
-                }}
-                onKeyDown={handleKeyDown}
-                placeholder={selected ? selected.label : t('searchPlaceholder')}
-                className="h-8 ps-7 pe-7 text-xs"
-                data-testid="skill-binding-target-picker"
-            />
-            <ChevronDown
-                className={`absolute end-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none transition-transform ${open ? 'rotate-180' : ''}`}
-            />
-            {open && (
-                <ul
-                    id="skill-binding-target-listbox"
-                    role="listbox"
-                    ref={listRef}
-                    className="absolute z-50 mt-1 w-full max-h-56 overflow-auto rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark shadow-lg p-1"
-                >
-                    {loading ? (
-                        <li className="px-2 py-1.5 text-xs text-text-muted">{t('loading')}</li>
-                    ) : filtered.length === 0 ? (
-                        <li className="px-2 py-1.5 text-xs text-text-muted">{t('noMatches')}</li>
-                    ) : (
-                        filtered.map((o, i) => (
-                            <li key={o.id} role="option" aria-selected={o.id === value}>
-                                <button
-                                    type="button"
-                                    data-active={i === activeIndex}
-                                    onMouseDown={(e) => e.preventDefault()}
-                                    onClick={() => select(o)}
-                                    onMouseEnter={() => setActiveIndex(i)}
-                                    className={`w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-md text-start text-xs transition-colors ${
-                                        i === activeIndex
-                                            ? 'bg-surface-secondary dark:bg-surface-secondary-dark text-text dark:text-text-dark'
-                                            : 'text-text-secondary dark:text-text-secondary-dark'
-                                    }`}
-                                >
-                                    <span dir="auto" className="truncate">
-                                        {o.label}
-                                    </span>
-                                    {o.id === value && (
-                                        <Check className="w-3.5 h-3.5 shrink-0 text-success" />
-                                    )}
-                                </button>
-                            </li>
-                        ))
-                    )}
-                </ul>
-            )}
-        </div>
     );
 }
 

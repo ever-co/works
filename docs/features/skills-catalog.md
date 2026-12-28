@@ -248,10 +248,21 @@ A run that went well can become a Skill, so the next run repeats it. The
 text is drafted from what the run did, and **no run uses it before a
 person has read and accepted it**.
 
+1. Open the run under **Agents → Activity** and choose **Save this as a
+   Skill**. A form asks what to attach it to, and takes an optional title and
+   one thing to stress.
+2. The draft is written in the background, in about a minute. The run page
+   then shows **View the Skill from this run**.
+3. The Skill's page says **Needs your review**. Read the text, correct it, then
+   choose **Accept** or **Discard**. When nothing uses the Skill yet, the page
+   offers to attach it in the same step.
+
+Good to know:
+
 - Only a run that finished cleanly can be saved, and only by the person it
   belongs to. One run gives one Skill: asking again answers with the same one.
 - The draft is attached to the Agent of the run unless you name something
-  else. You can also give it a title and one thing it should stress.
+  else.
 - What the run saw is treated as untrusted text. Secrets, e-mail addresses,
   phone numbers and similar personal data are taken out before the text is
   drafted, and the draft is checked again before it is stored.

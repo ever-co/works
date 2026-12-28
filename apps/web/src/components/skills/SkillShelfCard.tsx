@@ -35,6 +35,7 @@ export function SkillShelfCard({ skill }: { skill: Skill }) {
     const t = useTranslations('dashboard.skillsPage.shelf');
     const tr = useTranslations('dashboard.skillsPage.readiness');
     const tc = useTranslations('dashboard.skillsPage');
+    const tCapture = useTranslations('dashboard.skillsPage.capture');
 
     const [enabled, setEnabled] = useState(!skill.disabledAt);
     const [readiness, setReadiness] = useState({
@@ -108,6 +109,14 @@ export function SkillShelfCard({ skill }: { skill: Skill }) {
                 className="underline underline-offset-2"
             >
                 {tr('fixAttach')}
+            </Link>
+        ) : shownState === 'needs_review' ? (
+            <Link
+                href={ROUTES.DASHBOARD_SKILL(skill.id)}
+                data-testid="skill-card-review"
+                className="underline underline-offset-2"
+            >
+                {tCapture('reviewLink')}
             </Link>
         ) : shownState === 'unknown' ||
           shownState === 'check_failed' ||
