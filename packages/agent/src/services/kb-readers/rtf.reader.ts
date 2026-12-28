@@ -144,12 +144,14 @@ function unicodeOf(code: number): string {
     return String.fromCharCode(code < 0 ? code + 65536 : code);
 }
 
-/** `\bin` is followed by that many raw bytes, which may look like anything. */
+/** `\bin` is followed by that many raw bytes, which may look like anything. `\\bin` is text. */
 function withoutBinaries(rtf: string): string {
-    const start = /\\bin(\d+) ?/g;
+    const start = /\\(?:\\|bin(\d+) ?)/g;
     let kept = '';
     let position = 0;
     for (let found = start.exec(rtf); found; found = start.exec(rtf)) {
+        const isBackslash = found[1] === undefined;
+        if (isBackslash) continue;
         kept += rtf.slice(position, found.index);
         position = start.lastIndex + Number(found[1]);
         start.lastIndex = position;

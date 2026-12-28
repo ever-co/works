@@ -175,6 +175,13 @@ describe('KnowledgeBaseBufferExtractorService: files of free office programs, bo
         expect(text).toBe(`Hours\n\nopen${spaces}late`);
     });
 
+    it('leaves out the raw bytes of an RTF file, and keeps a path that looks like them', async () => {
+        const rtf = String.raw`{\rtf1 Scan {\pict\bin3 }}}} in C:\\bin3 tools.}`;
+        await expect(read(Buffer.from(rtf, 'latin1'), 'application/rtf')).resolves.toBe(
+            String.raw`Scan  in C:\bin3 tools.`,
+        );
+    });
+
     it('stops reading an RTF file that goes on far past what a document keeps', async () => {
         const long = Buffer.from(`{\\rtf1 ${'word '.repeat(2_000_000)}}`, 'latin1');
         await expect(read(long, 'application/rtf')).resolves.toContain('<!-- truncated:');
