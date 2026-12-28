@@ -405,7 +405,9 @@ problem names its cause, and comes through even while a notification without a c
 `work_generation_finished` and `agent_run_finished` are **off** until you switch on In-app, Email or one
 of your channels for them in **Settings → Notifications**. Until then they write nothing, not even in
 the bell: the same runs are already in the Live Feed and on the Work or Agent. The Agent event covers
-runs an Agent works on by itself; its answers in a chat stay in that chat.
+runs an Agent works on by itself; its answers in a chat stay in that chat. A run that ends with a question
+for you is not finished: you get the question (`inbox_question`), and `agent_run_finished` when the run
+that takes your answer is done.
 
 `work_published` comes once for each deployment, when the site of a Work is live, and names its address.
 The owner of the Work gets it, and the person who started the deployment. A preview says nothing, and
