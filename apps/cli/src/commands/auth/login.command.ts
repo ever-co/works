@@ -6,6 +6,7 @@ import { getApiService, type UserProfile } from '../../services/api.service';
 import { keepOrganization } from '../../services/organization-scope';
 import { CredentialsService } from './credentials.service';
 import { performOAuthFlow } from './oauth.service';
+import { printOrganizationAfterSignIn } from './organization-notice';
 
 async function checkExistingLogin(): Promise<boolean> {
     const existingCredentials = await CredentialsService.get();
@@ -28,12 +29,6 @@ async function checkExistingLogin(): Promise<boolean> {
         }
     }
     return true;
-}
-
-function printOrganization(organization: string | undefined): void {
-    if (organization) {
-        console.log(chalk.gray(`You keep working in the organization "${organization}".`));
-    }
 }
 
 async function manualLogin(apiUrl: string): Promise<void> {
@@ -98,7 +93,7 @@ async function manualLogin(apiUrl: string): Promise<void> {
 
     const displayName = credentials.email || credentials.username || 'User';
     console.log(chalk.green(`\n✓ Successfully logged in as ${chalk.bold(displayName)}!`));
-    printOrganization(credentials.organization);
+    printOrganizationAfterSignIn(previousCredentials, credentials);
 }
 
 async function oauthLogin(apiUrl: string): Promise<void> {
@@ -130,7 +125,7 @@ async function oauthLogin(apiUrl: string): Promise<void> {
 
         const displayName = credentials.email || credentials.username || 'User';
         console.log(chalk.green(`\n✓ Successfully logged in as ${chalk.bold(displayName)}!`));
-        printOrganization(credentials.organization);
+        printOrganizationAfterSignIn(previousCredentials, credentials);
     } catch (error) {
         // If profile fetch fails, still save the token but without email
         const unverifiedCredentials = CredentialsService.createWithExpiry(sessionToken, apiUrl);
@@ -142,16 +137,7 @@ async function oauthLogin(apiUrl: string): Promise<void> {
         console.log(
             chalk.yellow('⚠ Could not fetch user profile, but authentication was successful.'),
         );
-        printOrganization(credentials.organization);
-        // A token without an e-mail does not say who signed in, so the choice could not be kept.
-        const lostOrganization = credentials.email ? undefined : previousCredentials?.organization;
-        if (lostOrganization) {
-            console.log(
-                chalk.yellow(
-                    `  You work in your personal workspace now. "works org use ${lostOrganization}" takes you back to "${lostOrganization}".`,
-                ),
-            );
-        }
+        printOrganizationAfterSignIn(previousCredentials, credentials);
     }
 }
 

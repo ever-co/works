@@ -1,5 +1,6 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
+import { readCount, readOffset } from '../../utils/count-option';
 import { oneLine } from '../../utils/plain-text';
 import { runPlatformCommand } from '../../utils/platform-command';
 import { addJsonOption, CommandRefusal, type ScriptOptions } from '../../utils/script-command';
@@ -18,6 +19,7 @@ import {
 } from './tasks';
 
 const VIEWS = ['mine', 'shared', 'organization'];
+const MAX_LIMIT = 200;
 
 interface ListOptions extends ScriptOptions {
     status?: string;
@@ -44,6 +46,8 @@ async function listTasks(options: ListOptions): Promise<TaskPage> {
     const status = readList(options.status, (word) => readStatus('--status', word));
     const priority = readList(options.priority, readPriority);
     const view = readView(options.view);
+    const limit = readCount(options.limit, '--limit', MAX_LIMIT);
+    const offset = readOffset(options.offset);
     let workId: string | undefined;
     if (options.work) {
         workId = await resolveWorkId(options.work);
@@ -60,8 +64,8 @@ async function listTasks(options: ListOptions): Promise<TaskPage> {
         missionId: options.mission,
         search: options.search,
         view,
-        limit: options.limit,
-        offset: options.offset,
+        limit,
+        offset,
         includeRun: true,
     });
 }

@@ -1,3 +1,4 @@
+import { loadAllPages } from '../../services/all-pages';
 import { CommandRefusal } from '../../utils/script-command';
 import { fleetRequest } from '../fleet/fleet-client';
 import { FLEET_CLI_UUID } from '../fleet/fleet-output';
@@ -23,24 +24,6 @@ export interface AgentPage {
     meta: { total: number; limit: number; offset: number };
 }
 
-const PAGE_SIZE = 200;
-
-export async function loadAllAgents(): Promise<Agent[]> {
-    const agents: Agent[] = [];
-    while (true) {
-        const page = await fleetRequest<AgentPage>({
-            method: 'GET',
-            path: '/agents',
-            query: { limit: PAGE_SIZE, offset: agents.length },
-        });
-        agents.push(...page.data);
-        const isLastPage = page.data.length === 0 || agents.length >= page.meta.total;
-        if (isLastPage) {
-            return agents;
-        }
-    }
-}
-
 export async function loadAgent(id: string): Promise<Agent> {
     return fleetRequest<Agent>({ method: 'GET', path: `/agents/${id}` });
 }
@@ -51,7 +34,7 @@ export async function findAgent(reference: string): Promise<Agent> {
     if (FLEET_CLI_UUID.test(name)) {
         return loadAgent(name);
     }
-    const agents = await loadAllAgents();
+    const agents = await loadAllPages<Agent>('/agents');
     const matches = agents.filter(
         (agent) => agent.name.toLowerCase() === name || agent.slug.toLowerCase() === name,
     );
