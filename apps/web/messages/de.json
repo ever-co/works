@@ -8175,7 +8175,8 @@
                     "deploy": "Work bereitstellen",
                     "tasks": "Aufgaben für dieses Work",
                     "pullRequests": "Offene Pull Requests in den Repositories dieses Works, mit der Prüfung durch den Agenten",
-                    "builds": "Aus Ihrem Repository gebaute Container-Images"
+                    "builds": "Aus Ihrem Repository gebaute Container-Images",
+                    "homePage": "Text der Startseite bearbeiten"
                 },
                 "tasks": "Aufgaben",
                 "posts": "Beiträge",
@@ -8183,7 +8184,8 @@
                 "articles": "Artikel",
                 "products": "Produkte",
                 "pullRequests": "Pull Requests",
-                "builds": "Builds"
+                "builds": "Builds",
+                "homePage": "Startseite"
             },
             "members": {
                 "title": "Teammitglieder",
@@ -12213,6 +12215,139 @@
                 "bodyNoAgent": "Ein Agent arbeitet daran. Ein Agentenlauf startet; Läufe werden Ihrem Workspace berechnet.",
                 "start": "Starten",
                 "cancel": "Abbrechen"
+            },
+            "homePage": {
+                "title": "Startseite",
+                "subtitle": "Der Text der Startseite und der Seite „Über uns“ dieser Website.",
+                "loading": "Text der Startseite wird geladen…",
+                "readOnly": "Sie können diesen Text lesen, aber nicht ändern. Bitten Sie einen Verwalter dieses Works um die Rolle „Bearbeiter“.",
+                "createPullRequest": "Pull Request erstellen",
+                "createPullRequestHelp": "Ihre Änderung wartet in einem Pull Request. Die Website bleibt unverändert, bis Sie ihn mergen.",
+                "save": "Speichern",
+                "propose": "Als Pull Request speichern",
+                "saved": "Gespeichert. Eine veröffentlichte Website zeigt den neuen Text nach dem nächsten Build.",
+                "pullRequest": {
+                    "opened": "Ihre Änderung ist in Pull Request #{number}. Diese Seite zeigt den veröffentlichten Text, bis Sie ihn mergen.",
+                    "view": "Pull Request öffnen"
+                },
+                "sections": {
+                    "site": "Website",
+                    "hero": "Seitenanfang",
+                    "features": "Funktionen",
+                    "steps": "Schritte",
+                    "testimonials": "Kundenstimmen",
+                    "pricing": "Tarife",
+                    "faq": "Fragen und Antworten",
+                    "finalCta": "Abschließende Handlungsaufforderung",
+                    "about": "Seite „Über uns“"
+                },
+                "entries": {
+                    "feature": "Funktion {number}",
+                    "step": "Schritt {number}",
+                    "testimonial": "Kundenstimme {number}",
+                    "plan": "Tarif {number}",
+                    "question": "Frage {number}",
+                    "value": "Wert {number}"
+                },
+                "actions": {
+                    "moveUp": "{name} nach oben verschieben",
+                    "moveDown": "{name} nach unten verschieben",
+                    "remove": "{name} entfernen",
+                    "add": {
+                        "feature": "Funktion hinzufügen",
+                        "step": "Schritt hinzufügen",
+                        "testimonial": "Kundenstimme hinzufügen",
+                        "plan": "Tarif hinzufügen",
+                        "question": "Frage hinzufügen",
+                        "value": "Wert hinzufügen"
+                    }
+                },
+                "fields": {
+                    "siteName": "Name der Website",
+                    "tagline": "Slogan",
+                    "siteDescription": "Beschreibung",
+                    "siteAuthor": "Autor",
+                    "badge": "Badge",
+                    "headline": "Überschrift",
+                    "highlight": "Hervorgehobener Teil",
+                    "subtitle": "Untertitel",
+                    "primaryButton": "Hauptschaltfläche",
+                    "secondaryButton": "Zweite Schaltfläche",
+                    "buttonLabel": "Text der Schaltfläche",
+                    "buttonLink": "Link",
+                    "eyebrow": "Kleine Überschrift",
+                    "title": "Titel",
+                    "description": "Beschreibung",
+                    "icon": "Symbol",
+                    "quote": "Zitat",
+                    "quoteAuthor": "Name",
+                    "role": "Funktion",
+                    "planName": "Name des Tarifs",
+                    "price": "Preis",
+                    "period": "Abrechnungszeitraum",
+                    "planFeatures": "Enthaltene Leistungen",
+                    "planButton": "Schaltfläche",
+                    "highlighted": "Diesen Tarif hervorheben",
+                    "question": "Frage",
+                    "answer": "Antwort",
+                    "aboutText": "Text"
+                },
+                "help": {
+                    "siteDescription": "Ein oder zwei Sätze über die Website, für Suchmaschinen und geteilte Links.",
+                    "badge": "Eine kurze Zeile über der Überschrift. Leer lassen, um sie auszublenden.",
+                    "highlight": "Der Teil der Überschrift, der hervorsticht.",
+                    "secondaryButton": "Lassen Sie beide Felder leer, um nur eine Schaltfläche zu zeigen.",
+                    "eyebrow": "Eine kurze Zeile über dem Titel.",
+                    "period": "Zum Beispiel: pro Monat.",
+                    "planFeatures": "Eine pro Zeile.",
+                    "planButton": "Lassen Sie beide Felder leer, um die übliche Schaltfläche der Website zu verwenden.",
+                    "aboutText": "Lassen Sie zwischen Absätzen eine Zeile frei."
+                },
+                "icons": {
+                    "none": "Kein Symbol",
+                    "Zap": "Blitz",
+                    "ShieldCheck": "Schild",
+                    "Sparkles": "Funkeln",
+                    "BarChart3": "Diagramm",
+                    "Puzzle": "Puzzleteil",
+                    "Headphones": "Kopfhörer"
+                },
+                "problems": {
+                    "required": "Füllen Sie dieses Feld aus.",
+                    "buttonIncomplete": "Geben Sie den Text der Schaltfläche und den Link ein.",
+                    "unsafeLink": "Geben Sie eine Seite der Website ein, zum Beispiel /contact, oder eine Adresse, die mit https:// beginnt."
+                },
+                "empty": {
+                    "title": "Noch kein Text für die Startseite",
+                    "body": "Generieren Sie zuerst die Website. Danach erscheint ihr Text hier und kann bearbeitet werden.",
+                    "generate": "Zum Tab „Worker“"
+                },
+                "failed": {
+                    "title": "Der Text der Startseite konnte nicht geladen werden",
+                    "retry": "Erneut versuchen"
+                },
+                "leave": {
+                    "title": "Ohne Speichern verlassen?",
+                    "body": "Ihre Änderungen am Text der Startseite sind nicht gespeichert.",
+                    "stay": "Auf dieser Seite bleiben",
+                    "leave": "Ohne Speichern verlassen"
+                },
+                "conflict": {
+                    "title": "Der Text wurde geändert, seit Sie ihn geöffnet haben",
+                    "body": "Jemand anderes hat ihn gespeichert oder ein Lauf hat ihn neu geschrieben. Von Ihnen wurde nichts gespeichert. Kopieren Sie Ihren Text, um ihn zu behalten, laden Sie dann die andere Version und ergänzen Sie dort Ihre Änderungen.",
+                    "keepEditing": "Weiter bearbeiten",
+                    "copyMine": "Meinen Text kopieren",
+                    "copied": "Ihr Text ist kopiert.",
+                    "copyFailed": "Ihr Text konnte nicht kopiert werden. Markieren und kopieren Sie ihn im Formular.",
+                    "loadTheirs": "Andere Version laden"
+                },
+                "errors": {
+                    "unreadable": "Die Datei site.yml im Daten-Repository ist kein gültiges YAML. Korrigieren Sie die Datei und versuchen Sie es erneut.",
+                    "notGenerated": "Es gibt noch keinen Text für die Startseite. Generieren Sie zuerst die Website.",
+                    "invalid": "Einer der Texte ist zu lang oder ein Link ist nicht erlaubt. Korrigieren Sie das und speichern Sie erneut.",
+                    "withheld": "Es wurde kein Pull Request geöffnet, weil die Prüfungen dieses Works nicht bestanden wurden. Ihre Änderung liegt im Branch {branch} des Daten-Repositorys.",
+                    "noAnswer": "Es kam keine Antwort, daher ist Ihr Text vielleicht nicht gespeichert. Speichern Sie ihn erneut."
+                }
             }
         },
         "newPage": {

@@ -7934,7 +7934,8 @@
                     "deploy": "Work deployen",
                     "tasks": "Taken voor dit Work",
                     "pullRequests": "Openstaande pull requests in de repositories van dit Work, met de review van de agent",
-                    "builds": "Container-images gebouwd vanuit je repository"
+                    "builds": "Container-images gebouwd vanuit je repository",
+                    "homePage": "De tekst van de startpagina bewerken"
                 },
                 "tasks": "Taken",
                 "posts": "Berichten",
@@ -7942,7 +7943,8 @@
                 "articles": "Artikelen",
                 "products": "Producten",
                 "pullRequests": "Pull requests",
-                "builds": "Builds"
+                "builds": "Builds",
+                "homePage": "Startpagina"
             },
             "members": {
                 "title": "Teamleden",
@@ -11972,6 +11974,139 @@
                 "bodyNoAgent": "Een agent gaat ermee aan de slag. Er start een agentrun; runs worden aan je workspace gefactureerd.",
                 "start": "Starten",
                 "cancel": "Annuleren"
+            },
+            "homePage": {
+                "title": "Startpagina",
+                "subtitle": "De tekst op de startpagina en de pagina Over ons van deze site.",
+                "loading": "Tekst van de startpagina laden…",
+                "readOnly": "U kunt deze tekst lezen, maar niet wijzigen. Vraag een beheerder van dit Work om de rol Redacteur.",
+                "createPullRequest": "Pull request maken",
+                "createPullRequestHelp": "Uw wijziging wacht in een pull request. De site blijft zoals hij is tot u die samenvoegt.",
+                "save": "Opslaan",
+                "propose": "Opslaan als pull request",
+                "saved": "Opgeslagen. Een gepubliceerde site toont de nieuwe tekst na de volgende build.",
+                "pullRequest": {
+                    "opened": "Uw wijziging staat in pull request #{number}. Deze pagina toont de gepubliceerde tekst tot u die samenvoegt.",
+                    "view": "Pull request openen"
+                },
+                "sections": {
+                    "site": "Site",
+                    "hero": "Bovenkant van de pagina",
+                    "features": "Functies",
+                    "steps": "Stappen",
+                    "testimonials": "Klantervaringen",
+                    "pricing": "Abonnementen",
+                    "faq": "Vragen en antwoorden",
+                    "finalCta": "Afsluitende oproep tot actie",
+                    "about": "Pagina Over ons"
+                },
+                "entries": {
+                    "feature": "Functie {number}",
+                    "step": "Stap {number}",
+                    "testimonial": "Klantervaring {number}",
+                    "plan": "Abonnement {number}",
+                    "question": "Vraag {number}",
+                    "value": "Waarde {number}"
+                },
+                "actions": {
+                    "moveUp": "{name} omhoog verplaatsen",
+                    "moveDown": "{name} omlaag verplaatsen",
+                    "remove": "{name} verwijderen",
+                    "add": {
+                        "feature": "Functie toevoegen",
+                        "step": "Stap toevoegen",
+                        "testimonial": "Klantervaring toevoegen",
+                        "plan": "Abonnement toevoegen",
+                        "question": "Vraag toevoegen",
+                        "value": "Waarde toevoegen"
+                    }
+                },
+                "fields": {
+                    "siteName": "Naam van de site",
+                    "tagline": "Slogan",
+                    "siteDescription": "Beschrijving",
+                    "siteAuthor": "Auteur",
+                    "badge": "Badge",
+                    "headline": "Kop",
+                    "highlight": "Gemarkeerd deel",
+                    "subtitle": "Ondertitel",
+                    "primaryButton": "Hoofdknop",
+                    "secondaryButton": "Tweede knop",
+                    "buttonLabel": "Tekst van de knop",
+                    "buttonLink": "Link",
+                    "eyebrow": "Kleine kop",
+                    "title": "Titel",
+                    "description": "Beschrijving",
+                    "icon": "Pictogram",
+                    "quote": "Citaat",
+                    "quoteAuthor": "Naam",
+                    "role": "Functietitel",
+                    "planName": "Naam van het abonnement",
+                    "price": "Prijs",
+                    "period": "Factureringsperiode",
+                    "planFeatures": "Wat is inbegrepen",
+                    "planButton": "Knop",
+                    "highlighted": "Dit abonnement uitlichten",
+                    "question": "Vraag",
+                    "answer": "Antwoord",
+                    "aboutText": "Tekst"
+                },
+                "help": {
+                    "siteDescription": "Een of twee zinnen over de site, voor zoekmachines en gedeelde links.",
+                    "badge": "Een korte regel boven de kop. Laat leeg om deze te verbergen.",
+                    "highlight": "Het deel van de kop dat opvalt.",
+                    "secondaryButton": "Laat beide velden leeg om maar één knop te tonen.",
+                    "eyebrow": "Een korte regel boven de titel.",
+                    "period": "Bijvoorbeeld: per maand.",
+                    "planFeatures": "Eén per regel.",
+                    "planButton": "Laat beide velden leeg om de gebruikelijke knop van de site te gebruiken.",
+                    "aboutText": "Laat een lege regel tussen alinea’s."
+                },
+                "icons": {
+                    "none": "Geen pictogram",
+                    "Zap": "Bliksem",
+                    "ShieldCheck": "Schild",
+                    "Sparkles": "Fonkeling",
+                    "BarChart3": "Grafiek",
+                    "Puzzle": "Puzzelstuk",
+                    "Headphones": "Koptelefoon"
+                },
+                "problems": {
+                    "required": "Vul dit in.",
+                    "buttonIncomplete": "Vul zowel de tekst van de knop als de link in.",
+                    "unsafeLink": "Vul een pagina van de site in, zoals /contact, of een adres dat begint met https://."
+                },
+                "empty": {
+                    "title": "Nog geen tekst voor de startpagina",
+                    "body": "Genereer eerst de site. Daarna verschijnt de tekst hier, klaar om te bewerken.",
+                    "generate": "Naar het tabblad Worker"
+                },
+                "failed": {
+                    "title": "De tekst van de startpagina kon niet worden geladen",
+                    "retry": "Opnieuw proberen"
+                },
+                "leave": {
+                    "title": "Verlaten zonder op te slaan?",
+                    "body": "Uw wijzigingen in de tekst van de startpagina zijn niet opgeslagen.",
+                    "stay": "Op deze pagina blijven",
+                    "leave": "Verlaten zonder op te slaan"
+                },
+                "conflict": {
+                    "title": "De tekst is gewijzigd sinds u hem opende",
+                    "body": "Iemand anders heeft hem opgeslagen of een run heeft hem opnieuw geschreven. Van u is niets opgeslagen. Kopieer uw tekst om hem te bewaren, laad daarna de andere versie en voeg uw wijzigingen daaraan toe.",
+                    "keepEditing": "Verder bewerken",
+                    "copyMine": "Mijn tekst kopiëren",
+                    "copied": "Uw tekst is gekopieerd.",
+                    "copyFailed": "Uw tekst kon niet worden gekopieerd. Selecteer hem in het formulier en kopieer hem daar.",
+                    "loadTheirs": "Andere versie laden"
+                },
+                "errors": {
+                    "unreadable": "Het bestand site.yml in de datarepository is geen geldige YAML. Corrigeer het bestand en probeer het opnieuw.",
+                    "notGenerated": "Er is nog geen tekst voor de startpagina. Genereer eerst de site.",
+                    "invalid": "Een van de teksten is te lang of een link is niet toegestaan. Corrigeer dit en sla opnieuw op.",
+                    "withheld": "Er is geen pull request geopend omdat de controles van dit Work niet zijn geslaagd. Uw wijziging staat op de branch {branch} van de datarepository.",
+                    "noAnswer": "Er kwam geen antwoord, dus uw tekst is misschien niet opgeslagen. Sla hem opnieuw op."
+                }
             }
         },
         "newPage": {

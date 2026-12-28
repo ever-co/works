@@ -8175,7 +8175,8 @@
                     "deploy": "Déployer le Work",
                     "tasks": "Tâches de ce Work",
                     "pullRequests": "Pull Requests ouvertes dans les dépôts de ce Work, avec la revue de l'agent",
-                    "builds": "Images de conteneur construites à partir de votre dépôt"
+                    "builds": "Images de conteneur construites à partir de votre dépôt",
+                    "homePage": "Modifier le texte de la page d’accueil"
                 },
                 "tasks": "Tâches",
                 "posts": "Articles",
@@ -8183,7 +8184,8 @@
                 "articles": "Articles",
                 "products": "Produits",
                 "pullRequests": "Pull Requests",
-                "builds": "Builds"
+                "builds": "Builds",
+                "homePage": "Page d’accueil"
             },
             "members": {
                 "title": "Membres de l'équipe",
@@ -12213,6 +12215,139 @@
                 "bodyNoAgent": "Un agent va s'en charger. Une exécution d'agent va démarrer ; les exécutions sont facturées à votre espace de travail.",
                 "start": "Démarrer",
                 "cancel": "Annuler"
+            },
+            "homePage": {
+                "title": "Page d’accueil",
+                "subtitle": "Le texte de la page d’accueil et de la page « À propos » de ce site.",
+                "loading": "Chargement du texte de la page d’accueil…",
+                "readOnly": "Vous pouvez lire ce texte, mais pas le modifier. Demandez le rôle Éditeur à un gestionnaire de ce Work.",
+                "createPullRequest": "Créer une demande de tirage",
+                "createPullRequestHelp": "Votre modification attend dans une demande de tirage. Le site reste tel quel jusqu’à sa fusion.",
+                "save": "Enregistrer",
+                "propose": "Enregistrer comme demande de tirage",
+                "saved": "Enregistré. Le site publié affichera le nouveau texte après sa prochaine construction.",
+                "pullRequest": {
+                    "opened": "Votre modification est dans la demande de tirage nº {number}. Cette page affiche le texte publié jusqu’à sa fusion.",
+                    "view": "Ouvrir la demande de tirage"
+                },
+                "sections": {
+                    "site": "Site",
+                    "hero": "Haut de la page",
+                    "features": "Fonctionnalités",
+                    "steps": "Étapes",
+                    "testimonials": "Témoignages",
+                    "pricing": "Offres",
+                    "faq": "Questions et réponses",
+                    "finalCta": "Appel à l’action final",
+                    "about": "Page « À propos »"
+                },
+                "entries": {
+                    "feature": "Fonctionnalité {number}",
+                    "step": "Étape {number}",
+                    "testimonial": "Témoignage {number}",
+                    "plan": "Offre {number}",
+                    "question": "Question {number}",
+                    "value": "Valeur {number}"
+                },
+                "actions": {
+                    "moveUp": "Monter {name}",
+                    "moveDown": "Descendre {name}",
+                    "remove": "Retirer {name}",
+                    "add": {
+                        "feature": "Ajouter une fonctionnalité",
+                        "step": "Ajouter une étape",
+                        "testimonial": "Ajouter un témoignage",
+                        "plan": "Ajouter une offre",
+                        "question": "Ajouter une question",
+                        "value": "Ajouter une valeur"
+                    }
+                },
+                "fields": {
+                    "siteName": "Nom du site",
+                    "tagline": "Slogan",
+                    "siteDescription": "Description",
+                    "siteAuthor": "Auteur",
+                    "badge": "Badge",
+                    "headline": "Titre principal",
+                    "highlight": "Partie mise en avant",
+                    "subtitle": "Sous-titre",
+                    "primaryButton": "Bouton principal",
+                    "secondaryButton": "Second bouton",
+                    "buttonLabel": "Texte du bouton",
+                    "buttonLink": "Lien",
+                    "eyebrow": "Petit titre",
+                    "title": "Titre",
+                    "description": "Description",
+                    "icon": "Icône",
+                    "quote": "Citation",
+                    "quoteAuthor": "Nom",
+                    "role": "Fonction",
+                    "planName": "Nom de l’offre",
+                    "price": "Prix",
+                    "period": "Période de facturation",
+                    "planFeatures": "Ce qui est inclus",
+                    "planButton": "Bouton",
+                    "highlighted": "Mettre cette offre en avant",
+                    "question": "Question",
+                    "answer": "Réponse",
+                    "aboutText": "Texte"
+                },
+                "help": {
+                    "siteDescription": "Une ou deux phrases sur le site, pour les moteurs de recherche et les liens partagés.",
+                    "badge": "Une courte ligne au-dessus du titre principal. Laissez-la vide pour la masquer.",
+                    "highlight": "La partie du titre principal qui ressort.",
+                    "secondaryButton": "Laissez les deux champs vides pour n’afficher qu’un bouton.",
+                    "eyebrow": "Une courte ligne au-dessus du titre.",
+                    "period": "Par exemple : par mois.",
+                    "planFeatures": "Un élément par ligne.",
+                    "planButton": "Laissez les deux champs vides pour utiliser le bouton habituel du site.",
+                    "aboutText": "Laissez une ligne vide entre les paragraphes."
+                },
+                "icons": {
+                    "none": "Aucune icône",
+                    "Zap": "Éclair",
+                    "ShieldCheck": "Bouclier",
+                    "Sparkles": "Étincelles",
+                    "BarChart3": "Graphique",
+                    "Puzzle": "Pièce de puzzle",
+                    "Headphones": "Casque audio"
+                },
+                "problems": {
+                    "required": "Remplissez ce champ.",
+                    "buttonIncomplete": "Saisissez à la fois le texte du bouton et le lien.",
+                    "unsafeLink": "Saisissez une page du site, comme /contact, ou une adresse qui commence par https://."
+                },
+                "empty": {
+                    "title": "Pas encore de texte pour la page d’accueil",
+                    "body": "Générez d’abord le site. Son texte apparaîtra ensuite ici, prêt à être modifié.",
+                    "generate": "Aller à l’onglet Worker"
+                },
+                "failed": {
+                    "title": "Le texte de la page d’accueil n’a pas pu être chargé",
+                    "retry": "Réessayer"
+                },
+                "leave": {
+                    "title": "Quitter sans enregistrer ?",
+                    "body": "Vos modifications du texte de la page d’accueil ne sont pas enregistrées.",
+                    "stay": "Rester sur cette page",
+                    "leave": "Quitter sans enregistrer"
+                },
+                "conflict": {
+                    "title": "Le texte a changé depuis que vous l’avez ouvert",
+                    "body": "Quelqu’un d’autre l’a enregistré, ou une exécution l’a réécrit. Rien de votre texte n’a été enregistré. Copiez-le pour le garder, puis chargez l’autre version et ajoutez-y vos modifications.",
+                    "keepEditing": "Continuer la modification",
+                    "copyMine": "Copier mon texte",
+                    "copied": "Votre texte est copié.",
+                    "copyFailed": "Votre texte n’a pas pu être copié. Sélectionnez-le dans le formulaire et copiez-le à cet endroit.",
+                    "loadTheirs": "Charger l’autre version"
+                },
+                "errors": {
+                    "unreadable": "Le fichier site.yml du dépôt de données n’est pas un YAML valide. Corrigez le fichier, puis réessayez.",
+                    "notGenerated": "Il n’y a pas encore de texte pour la page d’accueil. Générez d’abord le site.",
+                    "invalid": "L’un des textes est trop long ou un lien n’est pas autorisé. Corrigez-le et enregistrez de nouveau.",
+                    "withheld": "Aucune demande de tirage n’a été ouverte, car les vérifications de ce Work ont échoué. Votre modification est sur la branche {branch} du dépôt de données.",
+                    "noAnswer": "Aucune réponse n’est arrivée : votre texte n’est peut-être pas enregistré. Enregistrez-le de nouveau."
+                }
             }
         },
         "newPage": {

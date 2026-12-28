@@ -7934,7 +7934,8 @@
                     "deploy": "Distribuisci Work",
                     "tasks": "Task di questo Work",
                     "pullRequests": "Pull Request aperte nei repository di questo Work, con la revisione dell'agente",
-                    "builds": "Immagini container compilate dal tuo repository"
+                    "builds": "Immagini container compilate dal tuo repository",
+                    "homePage": "Modifica il testo della pagina iniziale"
                 },
                 "tasks": "Task",
                 "posts": "Articoli",
@@ -7942,7 +7943,8 @@
                 "articles": "Articoli",
                 "products": "Prodotti",
                 "pullRequests": "Pull Request",
-                "builds": "Build"
+                "builds": "Build",
+                "homePage": "Pagina iniziale"
             },
             "members": {
                 "title": "Membri del team",
@@ -11972,6 +11974,139 @@
                 "bodyNoAgent": "Se ne occuperà un agente. Verrà avviata un'esecuzione dell'agente; le esecuzioni sono addebitate al tuo spazio di lavoro.",
                 "start": "Avvia",
                 "cancel": "Annulla"
+            },
+            "homePage": {
+                "title": "Pagina iniziale",
+                "subtitle": "Il testo della pagina iniziale e della pagina «Chi siamo» di questo sito.",
+                "loading": "Caricamento del testo della pagina iniziale…",
+                "readOnly": "Puoi leggere questo testo, ma non modificarlo. Chiedi il ruolo di Editore a un gestore di questo Work.",
+                "createPullRequest": "Crea Pull Request",
+                "createPullRequestHelp": "La tua modifica attende in una pull request. Il sito resta com’è finché non la unisci.",
+                "save": "Salva",
+                "propose": "Salva come pull request",
+                "saved": "Salvato. Il sito pubblicato mostrerà il nuovo testo dopo la prossima build.",
+                "pullRequest": {
+                    "opened": "La tua modifica è nella pull request n. {number}. Questa pagina mostra il testo pubblicato finché non la unisci.",
+                    "view": "Apri la pull request"
+                },
+                "sections": {
+                    "site": "Sito",
+                    "hero": "Parte alta della pagina",
+                    "features": "Funzionalità",
+                    "steps": "Passaggi",
+                    "testimonials": "Testimonianze",
+                    "pricing": "Piani",
+                    "faq": "Domande e risposte",
+                    "finalCta": "Invito all’azione finale",
+                    "about": "Pagina «Chi siamo»"
+                },
+                "entries": {
+                    "feature": "Funzionalità {number}",
+                    "step": "Passaggio {number}",
+                    "testimonial": "Testimonianza {number}",
+                    "plan": "Piano {number}",
+                    "question": "Domanda {number}",
+                    "value": "Valore {number}"
+                },
+                "actions": {
+                    "moveUp": "Sposta su {name}",
+                    "moveDown": "Sposta giù {name}",
+                    "remove": "Rimuovi {name}",
+                    "add": {
+                        "feature": "Aggiungi una funzionalità",
+                        "step": "Aggiungi un passaggio",
+                        "testimonial": "Aggiungi una testimonianza",
+                        "plan": "Aggiungi un piano",
+                        "question": "Aggiungi una domanda",
+                        "value": "Aggiungi un valore"
+                    }
+                },
+                "fields": {
+                    "siteName": "Nome del sito",
+                    "tagline": "Slogan",
+                    "siteDescription": "Descrizione",
+                    "siteAuthor": "Autore",
+                    "badge": "Etichetta",
+                    "headline": "Titolo principale",
+                    "highlight": "Parte evidenziata",
+                    "subtitle": "Sottotitolo",
+                    "primaryButton": "Pulsante principale",
+                    "secondaryButton": "Secondo pulsante",
+                    "buttonLabel": "Testo del pulsante",
+                    "buttonLink": "Link",
+                    "eyebrow": "Titoletto",
+                    "title": "Titolo",
+                    "description": "Descrizione",
+                    "icon": "Icona",
+                    "quote": "Citazione",
+                    "quoteAuthor": "Nome",
+                    "role": "Ruolo",
+                    "planName": "Nome del piano",
+                    "price": "Prezzo",
+                    "period": "Periodo di fatturazione",
+                    "planFeatures": "Che cosa include",
+                    "planButton": "Pulsante",
+                    "highlighted": "Metti in evidenza questo piano",
+                    "question": "Domanda",
+                    "answer": "Risposta",
+                    "aboutText": "Testo"
+                },
+                "help": {
+                    "siteDescription": "Una o due frasi sul sito, per i motori di ricerca e i link condivisi.",
+                    "badge": "Una riga breve sopra il titolo principale. Lasciala vuota per nasconderla.",
+                    "highlight": "La parte del titolo principale che risalta.",
+                    "secondaryButton": "Lascia vuoti entrambi i campi per mostrare un solo pulsante.",
+                    "eyebrow": "Una riga breve sopra il titolo.",
+                    "period": "Per esempio: al mese.",
+                    "planFeatures": "Una per riga.",
+                    "planButton": "Lascia vuoti entrambi i campi per usare il pulsante abituale del sito.",
+                    "aboutText": "Lascia una riga vuota tra i paragrafi."
+                },
+                "icons": {
+                    "none": "Nessuna icona",
+                    "Zap": "Fulmine",
+                    "ShieldCheck": "Scudo",
+                    "Sparkles": "Scintille",
+                    "BarChart3": "Grafico",
+                    "Puzzle": "Pezzo di puzzle",
+                    "Headphones": "Cuffie"
+                },
+                "problems": {
+                    "required": "Compila questo campo.",
+                    "buttonIncomplete": "Inserisci sia il testo del pulsante sia il link.",
+                    "unsafeLink": "Inserisci una pagina del sito, come /contact, o un indirizzo che inizia con https://."
+                },
+                "empty": {
+                    "title": "Non c’è ancora un testo per la pagina iniziale",
+                    "body": "Genera prima il sito. Il suo testo comparirà qui, pronto da modificare.",
+                    "generate": "Vai alla scheda Worker"
+                },
+                "failed": {
+                    "title": "Impossibile caricare il testo della pagina iniziale",
+                    "retry": "Riprova"
+                },
+                "leave": {
+                    "title": "Uscire senza salvare?",
+                    "body": "Le tue modifiche al testo della pagina iniziale non sono salvate.",
+                    "stay": "Resta in questa pagina",
+                    "leave": "Esci senza salvare"
+                },
+                "conflict": {
+                    "title": "Il testo è cambiato da quando l’hai aperto",
+                    "body": "Qualcun altro lo ha salvato oppure un’esecuzione lo ha riscritto. Non è stato salvato nulla di tuo. Copia il tuo testo per conservarlo, poi carica l’altra versione e aggiungi lì le tue modifiche.",
+                    "keepEditing": "Continua a modificare",
+                    "copyMine": "Copia il mio testo",
+                    "copied": "Il tuo testo è stato copiato.",
+                    "copyFailed": "Impossibile copiare il tuo testo. Selezionalo nel modulo e copialo da lì.",
+                    "loadTheirs": "Carica l’altra versione"
+                },
+                "errors": {
+                    "unreadable": "Il file site.yml nel repository dei dati non è un YAML valido. Correggi il file, poi riprova.",
+                    "notGenerated": "Non c’è ancora un testo per la pagina iniziale. Genera prima il sito.",
+                    "invalid": "Uno dei testi è troppo lungo oppure un link non è consentito. Correggilo e salva di nuovo.",
+                    "withheld": "Nessuna pull request è stata aperta perché i controlli di questo Work non sono stati superati. La tua modifica è sul branch {branch} del repository dei dati.",
+                    "noAnswer": "Non è arrivata alcuna risposta, quindi il tuo testo potrebbe non essere salvato. Salvalo di nuovo."
+                }
             }
         },
         "newPage": {

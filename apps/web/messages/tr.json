@@ -7934,7 +7934,8 @@
                     "deploy": "Work'i dağıt",
                     "tasks": "Bu Work için görevler",
                     "pullRequests": "Bu Work'ün depolarındaki açık Pull Request'ler, ajanın incelemesiyle",
-                    "builds": "Deponuzdan derlenen container imajları"
+                    "builds": "Deponuzdan derlenen container imajları",
+                    "homePage": "Ana sayfanın metnini düzenleyin"
                 },
                 "tasks": "Görevler",
                 "posts": "Gönderiler",
@@ -7942,7 +7943,8 @@
                 "articles": "Makaleler",
                 "products": "Ürünler",
                 "pullRequests": "Pull Request'ler",
-                "builds": "Derlemeler"
+                "builds": "Derlemeler",
+                "homePage": "Ana sayfa"
             },
             "members": {
                 "title": "Takım Üyeleri",
@@ -11972,6 +11974,139 @@
                 "bodyNoAgent": "Bir ajan bunun üzerinde çalışacak. Bir ajan çalıştırması başlayacak; çalıştırmalar çalışma alanınıza faturalandırılır.",
                 "start": "Başlat",
                 "cancel": "İptal"
+            },
+            "homePage": {
+                "title": "Ana sayfa",
+                "subtitle": "Bu sitenin ana sayfasındaki ve Hakkında sayfasındaki metin.",
+                "loading": "Ana sayfa metni yükleniyor…",
+                "readOnly": "Bu metni okuyabilirsiniz ama değiştiremezsiniz. Bu Work'ün bir yöneticisinden Editör rolünü isteyin.",
+                "createPullRequest": "Pull Request Oluştur",
+                "createPullRequestHelp": "Değişikliğiniz bir pull request içinde bekler. Siz birleştirene kadar site olduğu gibi kalır.",
+                "save": "Kaydet",
+                "propose": "Pull request olarak kaydet",
+                "saved": "Kaydedildi. Yayındaki site yeni metni bir sonraki derlemeden sonra gösterir.",
+                "pullRequest": {
+                    "opened": "Değişikliğiniz #{number} numaralı pull request içinde. Siz birleştirene kadar bu sayfa yayındaki metni gösterir.",
+                    "view": "Pull request'i aç"
+                },
+                "sections": {
+                    "site": "Site",
+                    "hero": "Sayfanın üst kısmı",
+                    "features": "Özellikler",
+                    "steps": "Adımlar",
+                    "testimonials": "Referanslar",
+                    "pricing": "Planlar",
+                    "faq": "Sorular ve yanıtlar",
+                    "finalCta": "Kapanış eylem çağrısı",
+                    "about": "Hakkında sayfası"
+                },
+                "entries": {
+                    "feature": "Özellik {number}",
+                    "step": "Adım {number}",
+                    "testimonial": "Referans {number}",
+                    "plan": "Plan {number}",
+                    "question": "Soru {number}",
+                    "value": "Değer {number}"
+                },
+                "actions": {
+                    "moveUp": "Yukarı taşı: {name}",
+                    "moveDown": "Aşağı taşı: {name}",
+                    "remove": "Kaldır: {name}",
+                    "add": {
+                        "feature": "Özellik ekle",
+                        "step": "Adım ekle",
+                        "testimonial": "Referans ekle",
+                        "plan": "Plan ekle",
+                        "question": "Soru ekle",
+                        "value": "Değer ekle"
+                    }
+                },
+                "fields": {
+                    "siteName": "Site adı",
+                    "tagline": "Slogan",
+                    "siteDescription": "Açıklama",
+                    "siteAuthor": "Yazar",
+                    "badge": "Rozet",
+                    "headline": "Ana başlık",
+                    "highlight": "Vurgulanan bölüm",
+                    "subtitle": "Alt başlık",
+                    "primaryButton": "Ana düğme",
+                    "secondaryButton": "İkinci düğme",
+                    "buttonLabel": "Düğme metni",
+                    "buttonLink": "Bağlantı",
+                    "eyebrow": "Küçük başlık",
+                    "title": "Başlık",
+                    "description": "Açıklama",
+                    "icon": "Simge",
+                    "quote": "Alıntı",
+                    "quoteAuthor": "Ad",
+                    "role": "Görev",
+                    "planName": "Plan adı",
+                    "price": "Fiyat",
+                    "period": "Faturalandırma dönemi",
+                    "planFeatures": "Neler dahil",
+                    "planButton": "Düğme",
+                    "highlighted": "Bu planı öne çıkar",
+                    "question": "Soru",
+                    "answer": "Yanıt",
+                    "aboutText": "Metin"
+                },
+                "help": {
+                    "siteDescription": "Arama motorları ve paylaşılan bağlantılar için site hakkında bir iki cümle.",
+                    "badge": "Ana başlığın üstünde kısa bir satır. Gizlemek için boş bırakın.",
+                    "highlight": "Ana başlığın öne çıkan bölümü.",
+                    "secondaryButton": "Yalnızca bir düğme göstermek için iki alanı da boş bırakın.",
+                    "eyebrow": "Başlığın üstünde kısa bir satır.",
+                    "period": "Örneğin: aylık.",
+                    "planFeatures": "Her satıra bir tane.",
+                    "planButton": "Sitenin olağan düğmesini kullanmak için iki alanı da boş bırakın.",
+                    "aboutText": "Paragraflar arasında boş bir satır bırakın."
+                },
+                "icons": {
+                    "none": "Simge yok",
+                    "Zap": "Şimşek",
+                    "ShieldCheck": "Kalkan",
+                    "Sparkles": "Parıltılar",
+                    "BarChart3": "Grafik",
+                    "Puzzle": "Yapboz parçası",
+                    "Headphones": "Kulaklık"
+                },
+                "problems": {
+                    "required": "Bu alanı doldurun.",
+                    "buttonIncomplete": "Hem düğme metnini hem de bağlantıyı girin.",
+                    "unsafeLink": "/contact gibi bir site sayfası ya da https:// ile başlayan bir adres girin."
+                },
+                "empty": {
+                    "title": "Henüz ana sayfa metni yok",
+                    "body": "Önce siteyi oluşturun. Metni daha sonra burada düzenlemeye hazır olarak görünür.",
+                    "generate": "Worker sekmesine git"
+                },
+                "failed": {
+                    "title": "Ana sayfa metni yüklenemedi",
+                    "retry": "Yeniden dene"
+                },
+                "leave": {
+                    "title": "Kaydetmeden çıkılsın mı?",
+                    "body": "Ana sayfa metnindeki değişiklikleriniz kaydedilmedi.",
+                    "stay": "Bu sayfada kal",
+                    "leave": "Kaydetmeden çık"
+                },
+                "conflict": {
+                    "title": "Siz açtıktan sonra metin değişti",
+                    "body": "Başka biri kaydetti ya da bir çalıştırma yeniden yazdı. Sizin metninizden hiçbir şey kaydedilmedi. Metninizi saklamak için kopyalayın, ardından diğer sürümü yükleyip değişikliklerinizi ona ekleyin.",
+                    "keepEditing": "Düzenlemeye devam et",
+                    "copyMine": "Metnimi kopyala",
+                    "copied": "Metniniz kopyalandı.",
+                    "copyFailed": "Metniniz kopyalanamadı. Formda seçip oradan kopyalayın.",
+                    "loadTheirs": "Diğer sürümü yükle"
+                },
+                "errors": {
+                    "unreadable": "Veri deposundaki site.yml dosyası geçerli bir YAML değil. Dosyayı düzeltin, sonra yeniden deneyin.",
+                    "notGenerated": "Henüz ana sayfa metni yok. Önce siteyi oluşturun.",
+                    "invalid": "Metinlerden biri çok uzun ya da bir bağlantıya izin verilmiyor. Düzeltip yeniden kaydedin.",
+                    "withheld": "Bu Work'ün denetimleri geçmediği için pull request açılmadı. Değişikliğiniz veri deposunun {branch} dalında.",
+                    "noAnswer": "Yanıt gelmedi, bu yüzden metniniz kaydedilmemiş olabilir. Yeniden kaydedin."
+                }
             }
         },
         "newPage": {

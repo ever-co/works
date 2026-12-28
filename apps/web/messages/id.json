@@ -7934,7 +7934,8 @@
                     "deploy": "Sebarkan Work",
                     "tasks": "Tugas untuk Work ini",
                     "pullRequests": "Pull Request terbuka di repositori Work ini, dengan tinjauan agen",
-                    "builds": "Image kontainer yang di-build dari repositori Anda"
+                    "builds": "Image kontainer yang di-build dari repositori Anda",
+                    "homePage": "Edit teks beranda"
                 },
                 "tasks": "Tugas",
                 "posts": "Postingan",
@@ -7942,7 +7943,8 @@
                 "articles": "Artikel",
                 "products": "Produk",
                 "pullRequests": "Pull Request",
-                "builds": "Build"
+                "builds": "Build",
+                "homePage": "Beranda"
             },
             "members": {
                 "title": "Anggota Tim",
@@ -11972,6 +11974,139 @@
                 "bodyNoAgent": "Seorang agen akan mengerjakannya. Sebuah eksekusi agen akan dimulai; eksekusi ditagihkan ke ruang kerja Anda.",
                 "start": "Mulai",
                 "cancel": "Batal"
+            },
+            "homePage": {
+                "title": "Beranda",
+                "subtitle": "Teks di beranda dan halaman Tentang situs ini.",
+                "loading": "Memuat teks beranda…",
+                "readOnly": "Anda dapat membaca teks ini, tetapi tidak dapat mengubahnya. Minta peran Editor kepada manajer Work ini.",
+                "createPullRequest": "Buat Pull Request",
+                "createPullRequestHelp": "Perubahan Anda menunggu dalam pull request. Situs tetap seperti semula sampai Anda menggabungkannya.",
+                "save": "Simpan",
+                "propose": "Simpan sebagai pull request",
+                "saved": "Tersimpan. Situs yang sudah terbit menampilkan teks baru setelah build berikutnya.",
+                "pullRequest": {
+                    "opened": "Perubahan Anda ada di pull request #{number}. Halaman ini menampilkan teks yang terbit sampai Anda menggabungkannya.",
+                    "view": "Buka pull request"
+                },
+                "sections": {
+                    "site": "Situs",
+                    "hero": "Bagian atas halaman",
+                    "features": "Fitur",
+                    "steps": "Langkah",
+                    "testimonials": "Testimoni",
+                    "pricing": "Paket",
+                    "faq": "Pertanyaan dan jawaban",
+                    "finalCta": "Ajakan bertindak penutup",
+                    "about": "Halaman Tentang"
+                },
+                "entries": {
+                    "feature": "Fitur {number}",
+                    "step": "Langkah {number}",
+                    "testimonial": "Testimoni {number}",
+                    "plan": "Paket {number}",
+                    "question": "Pertanyaan {number}",
+                    "value": "Nilai {number}"
+                },
+                "actions": {
+                    "moveUp": "Pindahkan {name} ke atas",
+                    "moveDown": "Pindahkan {name} ke bawah",
+                    "remove": "Hapus {name}",
+                    "add": {
+                        "feature": "Tambah fitur",
+                        "step": "Tambah langkah",
+                        "testimonial": "Tambah testimoni",
+                        "plan": "Tambah paket",
+                        "question": "Tambah pertanyaan",
+                        "value": "Tambah nilai"
+                    }
+                },
+                "fields": {
+                    "siteName": "Nama situs",
+                    "tagline": "Slogan",
+                    "siteDescription": "Deskripsi",
+                    "siteAuthor": "Penulis",
+                    "badge": "Lencana",
+                    "headline": "Judul utama",
+                    "highlight": "Bagian yang disorot",
+                    "subtitle": "Subjudul",
+                    "primaryButton": "Tombol utama",
+                    "secondaryButton": "Tombol kedua",
+                    "buttonLabel": "Teks tombol",
+                    "buttonLink": "Tautan",
+                    "eyebrow": "Judul kecil",
+                    "title": "Judul",
+                    "description": "Deskripsi",
+                    "icon": "Ikon",
+                    "quote": "Kutipan",
+                    "quoteAuthor": "Nama",
+                    "role": "Jabatan",
+                    "planName": "Nama paket",
+                    "price": "Harga",
+                    "period": "Periode penagihan",
+                    "planFeatures": "Yang termasuk",
+                    "planButton": "Tombol",
+                    "highlighted": "Sorot paket ini",
+                    "question": "Pertanyaan",
+                    "answer": "Jawaban",
+                    "aboutText": "Teks"
+                },
+                "help": {
+                    "siteDescription": "Satu atau dua kalimat tentang situs, untuk mesin pencari dan tautan yang dibagikan.",
+                    "badge": "Baris pendek di atas judul utama. Kosongkan untuk menyembunyikannya.",
+                    "highlight": "Bagian judul utama yang menonjol.",
+                    "secondaryButton": "Kosongkan kedua kolom untuk menampilkan satu tombol saja.",
+                    "eyebrow": "Baris pendek di atas judul.",
+                    "period": "Contoh: per bulan.",
+                    "planFeatures": "Satu per baris.",
+                    "planButton": "Kosongkan kedua kolom untuk memakai tombol situs yang biasa.",
+                    "aboutText": "Beri satu baris kosong di antara paragraf."
+                },
+                "icons": {
+                    "none": "Tanpa ikon",
+                    "Zap": "Kilat",
+                    "ShieldCheck": "Perisai",
+                    "Sparkles": "Kilauan",
+                    "BarChart3": "Grafik",
+                    "Puzzle": "Keping puzzle",
+                    "Headphones": "Headphone"
+                },
+                "problems": {
+                    "required": "Isi kolom ini.",
+                    "buttonIncomplete": "Isi teks tombol dan tautannya.",
+                    "unsafeLink": "Isi halaman situs, seperti /contact, atau alamat yang diawali https://."
+                },
+                "empty": {
+                    "title": "Belum ada teks beranda",
+                    "body": "Buat dulu situsnya. Setelah itu teksnya muncul di sini dan siap diedit.",
+                    "generate": "Buka tab Worker"
+                },
+                "failed": {
+                    "title": "Teks beranda tidak dapat dimuat",
+                    "retry": "Coba lagi"
+                },
+                "leave": {
+                    "title": "Keluar tanpa menyimpan?",
+                    "body": "Perubahan Anda pada teks beranda belum disimpan.",
+                    "stay": "Tetap di halaman ini",
+                    "leave": "Keluar tanpa menyimpan"
+                },
+                "conflict": {
+                    "title": "Teks berubah sejak Anda membukanya",
+                    "body": "Orang lain menyimpannya, atau sebuah proses menulisnya ulang. Teks Anda tidak ada yang tersimpan. Salin teks Anda agar tidak hilang, lalu muat versi yang lain dan tambahkan perubahan Anda di sana.",
+                    "keepEditing": "Lanjutkan mengedit",
+                    "copyMine": "Salin teks saya",
+                    "copied": "Teks Anda tersalin.",
+                    "copyFailed": "Teks Anda tidak dapat disalin. Pilih teksnya di formulir dan salin dari sana.",
+                    "loadTheirs": "Muat versi yang lain"
+                },
+                "errors": {
+                    "unreadable": "Berkas site.yml di repositori data bukan YAML yang valid. Perbaiki berkasnya, lalu coba lagi.",
+                    "notGenerated": "Belum ada teks beranda. Buat dulu situsnya.",
+                    "invalid": "Salah satu teks terlalu panjang, atau ada tautan yang tidak diizinkan. Perbaiki, lalu simpan lagi.",
+                    "withheld": "Tidak ada pull request yang dibuka karena pemeriksaan Work ini tidak lolos. Perubahan Anda ada di cabang {branch} pada repositori data.",
+                    "noAnswer": "Tidak ada jawaban, jadi teks Anda mungkin belum tersimpan. Simpan lagi."
+                }
             }
         },
         "newPage": {

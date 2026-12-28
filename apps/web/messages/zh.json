@@ -7934,7 +7934,8 @@
                     "deploy": "部署 Work",
                     "tasks": "此 Work 的任务",
                     "pullRequests": "此 Work 各仓库中打开的拉取请求，附带智能体的审查",
-                    "builds": "从您的仓库构建的容器镜像"
+                    "builds": "从您的仓库构建的容器镜像",
+                    "homePage": "编辑首页文字"
                 },
                 "tasks": "任务",
                 "posts": "文章",
@@ -7942,7 +7943,8 @@
                 "articles": "文章",
                 "products": "商品",
                 "pullRequests": "拉取请求",
-                "builds": "构建"
+                "builds": "构建",
+                "homePage": "首页"
             },
             "members": {
                 "title": "团队成员",
@@ -11972,6 +11974,139 @@
                 "bodyNoAgent": "一个智能体将处理此变更。将启动一次智能体运行；运行费用计入你的工作区。",
                 "start": "开始",
                 "cancel": "取消"
+            },
+            "homePage": {
+                "title": "首页",
+                "subtitle": "此网站首页和“关于”页面上的文字。",
+                "loading": "正在加载首页文字…",
+                "readOnly": "你可以阅读这些文字，但不能修改。请向此 Work 的管理员申请编辑者角色。",
+                "createPullRequest": "创建拉取请求",
+                "createPullRequestHelp": "你的更改会保留在拉取请求中。在你合并之前，网站保持不变。",
+                "save": "保存",
+                "propose": "保存为拉取请求",
+                "saved": "已保存。已发布的网站将在下一次构建后显示新文字。",
+                "pullRequest": {
+                    "opened": "你的更改在拉取请求 #{number} 中。在你合并之前，此页面显示已发布的文字。",
+                    "view": "打开拉取请求"
+                },
+                "sections": {
+                    "site": "网站",
+                    "hero": "页面顶部",
+                    "features": "功能",
+                    "steps": "步骤",
+                    "testimonials": "客户评价",
+                    "pricing": "方案",
+                    "faq": "问题与解答",
+                    "finalCta": "结尾行动号召",
+                    "about": "“关于”页面"
+                },
+                "entries": {
+                    "feature": "功能 {number}",
+                    "step": "步骤 {number}",
+                    "testimonial": "评价 {number}",
+                    "plan": "方案 {number}",
+                    "question": "问题 {number}",
+                    "value": "价值观 {number}"
+                },
+                "actions": {
+                    "moveUp": "上移{name}",
+                    "moveDown": "下移{name}",
+                    "remove": "移除{name}",
+                    "add": {
+                        "feature": "添加功能",
+                        "step": "添加步骤",
+                        "testimonial": "添加评价",
+                        "plan": "添加方案",
+                        "question": "添加问题",
+                        "value": "添加价值观"
+                    }
+                },
+                "fields": {
+                    "siteName": "网站名称",
+                    "tagline": "标语",
+                    "siteDescription": "描述",
+                    "siteAuthor": "作者",
+                    "badge": "徽标文字",
+                    "headline": "主标题",
+                    "highlight": "突出显示的部分",
+                    "subtitle": "副标题",
+                    "primaryButton": "主按钮",
+                    "secondaryButton": "第二个按钮",
+                    "buttonLabel": "按钮文字",
+                    "buttonLink": "链接",
+                    "eyebrow": "小标题",
+                    "title": "标题",
+                    "description": "描述",
+                    "icon": "图标",
+                    "quote": "引语",
+                    "quoteAuthor": "姓名",
+                    "role": "职位",
+                    "planName": "方案名称",
+                    "price": "价格",
+                    "period": "计费周期",
+                    "planFeatures": "包含内容",
+                    "planButton": "按钮",
+                    "highlighted": "突出显示此方案",
+                    "question": "问题",
+                    "answer": "回答",
+                    "aboutText": "正文"
+                },
+                "help": {
+                    "siteDescription": "用一两句话介绍网站，供搜索引擎和分享链接使用。",
+                    "badge": "主标题上方的一行短文字。留空即可隐藏。",
+                    "highlight": "主标题中突出显示的部分。",
+                    "secondaryButton": "两个字段都留空，则只显示一个按钮。",
+                    "eyebrow": "标题上方的一行短文字。",
+                    "period": "例如：每月。",
+                    "planFeatures": "每行一项。",
+                    "planButton": "两个字段都留空，则使用网站的常用按钮。",
+                    "aboutText": "段落之间请留一个空行。"
+                },
+                "icons": {
+                    "none": "无图标",
+                    "Zap": "闪电",
+                    "ShieldCheck": "盾牌",
+                    "Sparkles": "星光",
+                    "BarChart3": "图表",
+                    "Puzzle": "拼图块",
+                    "Headphones": "耳机"
+                },
+                "problems": {
+                    "required": "请填写此项。",
+                    "buttonIncomplete": "请同时填写按钮文字和链接。",
+                    "unsafeLink": "请输入网站的页面，例如 /contact，或以 https:// 开头的地址。"
+                },
+                "empty": {
+                    "title": "还没有首页文字",
+                    "body": "请先生成网站。之后文字会显示在这里，供你编辑。",
+                    "generate": "前往 Worker 标签页"
+                },
+                "failed": {
+                    "title": "无法加载首页文字",
+                    "retry": "重试"
+                },
+                "leave": {
+                    "title": "不保存就离开吗？",
+                    "body": "你对首页文字的更改尚未保存。",
+                    "stay": "留在此页面",
+                    "leave": "不保存并离开"
+                },
+                "conflict": {
+                    "title": "你打开之后，文字已被更改",
+                    "body": "其他人保存了文字，或者某次运行重新写入了文字。你的内容没有保存。请先复制你的文字以便保留，然后加载对方的版本并在其中添加你的更改。",
+                    "keepEditing": "继续编辑",
+                    "copyMine": "复制我的文字",
+                    "copied": "你的文字已复制。",
+                    "copyFailed": "无法复制你的文字。请在表单中选中并复制。",
+                    "loadTheirs": "加载对方的版本"
+                },
+                "errors": {
+                    "unreadable": "数据仓库中的 site.yml 文件不是有效的 YAML。请修正该文件，然后重试。",
+                    "notGenerated": "还没有首页文字。请先生成网站。",
+                    "invalid": "有一段文字太长，或者有不允许的链接。请修正后再次保存。",
+                    "withheld": "此 Work 的检查未通过，因此没有打开拉取请求。你的更改位于数据仓库的 {branch} 分支。",
+                    "noAnswer": "没有收到回应，你的文字可能没有保存。请再次保存。"
+                }
             }
         },
         "newPage": {
