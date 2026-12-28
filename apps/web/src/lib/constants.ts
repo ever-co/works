@@ -367,6 +367,7 @@ export const ROUTES = {
     DASHBOARD_SETTINGS_BILLING: '/settings/billing',
     // Payment-method management (billing PRD §3.3, audit B10 + B25).
     DASHBOARD_SETTINGS_PAYMENT_METHOD: '/settings/billing/payment-method',
+    DASHBOARD_SETTINGS_PRICE_LIST: '/settings/billing/price-list',
     DASHBOARD_USAGE: '/settings/usage',
     // Costs dashboard — a tab of the Usage & Credits page, not its own
     // route, so the settings nav keeps ONE entry for the whole surface.
