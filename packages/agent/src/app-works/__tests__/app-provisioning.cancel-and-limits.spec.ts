@@ -320,7 +320,7 @@ describe('POST provision/cancel — AppProvisioningService.cancel', () => {
             'owner',
             't-open',
             'cancelled',
-            {},
+            { actorUserId: 'editor' },
             expect.anything(),
         );
         // Runs first, then the Task.

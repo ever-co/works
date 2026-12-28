@@ -730,7 +730,8 @@ export class AppProvisioningService implements AppProvisioningCapability {
 
         const cancelledRunIds = await this.cancelLiveRuns(work, open);
         try {
-            await this.tasks.transition(work.userId, open.id, TaskStatus.CANCELLED, {}, scope);
+            const mover = { actorUserId: input.userId };
+            await this.tasks.transition(work.userId, open.id, TaskStatus.CANCELLED, mover, scope);
         } catch (error) {
             return {
                 ...cancelRefusal(
