@@ -12,6 +12,12 @@ const AGENT = '22222222-2222-4222-8222-222222222222';
 const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;
 const START = new Date('2026-12-28T09:00:00.000Z');
+const REAL_TIMERS: Array<'nextTick' | 'setImmediate' | 'setTimeout' | 'clearTimeout'> = [
+    'nextTick',
+    'setImmediate',
+    'setTimeout',
+    'clearTimeout',
+];
 const LONG_TEXT = 'I answer customers in one short, friendly paragraph. '.repeat(8);
 
 /** One Agent row with the compare-and-set of the real repository. */
@@ -47,7 +53,6 @@ describe('AgentFileService: earlier versions of a file', () => {
     const wait = (ms: number) => jest.setSystemTime(Date.now() + ms);
 
     beforeEach(async () => {
-        jest.useFakeTimers({ now: START, doNotFake: ['nextTick', 'setImmediate', 'setTimeout'] });
         dataSource = new DataSource({
             type: 'better-sqlite3',
             database: ':memory:',
@@ -56,6 +61,8 @@ describe('AgentFileService: earlier versions of a file', () => {
         });
         await dataSource.initialize();
         await dataSource.query('PRAGMA foreign_keys = OFF');
+        // After the tables: TypeORM knows a date column by the real `Date`.
+        jest.useFakeTimers({ now: START, doNotFake: REAL_TIMERS });
         const agents = agentsWith({
             soulMd: LONG_TEXT,
             contentHash: 'before',
