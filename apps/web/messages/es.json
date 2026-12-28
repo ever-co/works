@@ -17767,7 +17767,7 @@
                 "inviteSent": "Invitación enviada a {email}.",
                 "addedDirectly": "{email} ya tenía una cuenta aquí, así que se ha añadido directamente.",
                 "tenantWideNote": "Las personas que invites pueden ver todas las organizaciones de este espacio de trabajo, no solo esta.",
-                "membersHeading": "Miembros",
+                "membersHeading": "Miembros actuales",
                 "pendingHeading": "Invitaciones pendientes",
                 "loading": "Cargando…",
                 "noMembers": "Aún no hay miembros.",

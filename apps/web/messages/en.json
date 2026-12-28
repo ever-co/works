@@ -17945,7 +17945,7 @@
                 "inviteSent": "Invitation sent to {email}.",
                 "addedDirectly": "{email} already had an account here, so they were added straight away.",
                 "tenantWideNote": "People you invite can see every organization in this workspace, not just this one.",
-                "membersHeading": "Members",
+                "membersHeading": "Current members",
                 "pendingHeading": "Pending invitations",
                 "loading": "Loading…",
                 "noMembers": "No members yet.",

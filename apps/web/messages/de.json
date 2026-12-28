@@ -17767,7 +17767,7 @@
                 "inviteSent": "Einladung an {email} gesendet.",
                 "addedDirectly": "{email} hatte hier bereits ein Konto und wurde deshalb direkt hinzugefügt.",
                 "tenantWideNote": "Eingeladene Personen können alle Organisationen in diesem Arbeitsbereich sehen, nicht nur diese.",
-                "membersHeading": "Mitglieder",
+                "membersHeading": "Aktuelle Mitglieder",
                 "pendingHeading": "Ausstehende Einladungen",
                 "loading": "Wird geladen…",
                 "noMembers": "Noch keine Mitglieder.",

@@ -17768,7 +17768,7 @@
                 "inviteSent": "Zaproszenie wysłano na adres {email}.",
                 "addedDirectly": "Dla adresu {email} istniało już tutaj konto, więc ta osoba została dodana od razu.",
                 "tenantWideNote": "Zaproszone osoby widzą wszystkie organizacje w tym obszarze roboczym, nie tylko tę.",
-                "membersHeading": "Członkowie",
+                "membersHeading": "Obecni członkowie",
                 "pendingHeading": "Oczekujące zaproszenia",
                 "loading": "Wczytywanie…",
                 "noMembers": "Nie ma jeszcze członków.",

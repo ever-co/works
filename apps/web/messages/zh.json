@@ -17768,7 +17768,7 @@
                 "inviteSent": "邀请已发送至 {email}。",
                 "addedDirectly": "{email} 在此已有账户，因此已直接添加。",
                 "tenantWideNote": "您邀请的人可以看到此工作区中的所有组织，而不仅仅是这一个。",
-                "membersHeading": "成员",
+                "membersHeading": "当前成员",
                 "pendingHeading": "待处理的邀请",
                 "loading": "加载中…",
                 "noMembers": "还没有成员。",

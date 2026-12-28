@@ -17768,7 +17768,7 @@
                 "inviteSent": "Uitnodiging verstuurd naar {email}.",
                 "addedDirectly": "{email} had hier al een account en is daarom meteen toegevoegd.",
                 "tenantWideNote": "Mensen die je uitnodigt, kunnen elke organisatie in deze werkruimte zien, niet alleen deze.",
-                "membersHeading": "Leden",
+                "membersHeading": "Huidige leden",
                 "pendingHeading": "Openstaande uitnodigingen",
                 "loading": "Laden…",
                 "noMembers": "Nog geen leden.",

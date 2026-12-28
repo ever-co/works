@@ -17768,7 +17768,7 @@
                 "inviteSent": "Invito inviato a {email}.",
                 "addedDirectly": "{email} aveva già un account qui, quindi l'aggiunta è stata immediata.",
                 "tenantWideNote": "Le persone che inviti possono vedere tutte le organizzazioni di questo spazio di lavoro, non solo questa.",
-                "membersHeading": "Membri",
+                "membersHeading": "Membri attuali",
                 "pendingHeading": "Inviti in sospeso",
                 "loading": "Caricamento…",
                 "noMembers": "Ancora nessun membro.",

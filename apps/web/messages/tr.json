@@ -17768,7 +17768,7 @@
                 "inviteSent": "Davet {email} adresine gönderildi.",
                 "addedDirectly": "{email} adresinin burada zaten bir hesabı vardı, bu nedenle doğrudan eklendi.",
                 "tenantWideNote": "Davet ettiğiniz kişiler yalnızca bu kuruluşu değil, bu çalışma alanındaki tüm kuruluşları görebilir.",
-                "membersHeading": "Üyeler",
+                "membersHeading": "Mevcut üyeler",
                 "pendingHeading": "Bekleyen davetler",
                 "loading": "Yükleniyor…",
                 "noMembers": "Henüz üye yok.",

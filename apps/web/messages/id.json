@@ -17768,7 +17768,7 @@
                 "inviteSent": "Undangan dikirim ke {email}.",
                 "addedDirectly": "{email} sudah memiliki akun di sini, jadi langsung ditambahkan.",
                 "tenantWideNote": "Orang yang Anda undang dapat melihat semua organisasi di ruang kerja ini, bukan hanya organisasi ini.",
-                "membersHeading": "Anggota",
+                "membersHeading": "Anggota saat ini",
                 "pendingHeading": "Undangan tertunda",
                 "loading": "Memuat…",
                 "noMembers": "Belum ada anggota.",

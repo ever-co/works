@@ -17768,7 +17768,7 @@
                 "inviteSent": "Đã gửi lời mời đến {email}.",
                 "addedDirectly": "{email} đã có tài khoản tại đây nên được thêm ngay.",
                 "tenantWideNote": "Những người bạn mời có thể thấy mọi tổ chức trong không gian làm việc này, không chỉ tổ chức này.",
-                "membersHeading": "Thành viên",
+                "membersHeading": "Thành viên hiện tại",
                 "pendingHeading": "Lời mời đang chờ",
                 "loading": "Đang tải…",
                 "noMembers": "Chưa có thành viên nào.",
