@@ -1,6 +1,7 @@
 import 'server-only';
 import type {
     AgentCapabilitiesPayload,
+    AgentRunTimeLimitDefaults,
     MergePolicyOverride,
     RecordListView,
 } from '@ever-works/contracts';
@@ -155,6 +156,10 @@ export interface Agent {
     recurringTasks?: { activeCount: number; nextRunAt: string | null };
     errorCount: number;
     pauseAfterFailures: number;
+    /** How long a run may take, in seconds; null = the default applies. */
+    maxRunDurationSeconds?: number | null;
+    /** What applies without an own limit; absent on an API that has no such limit yet. */
+    runTimeLimitDefaults?: AgentRunTimeLimitDefaults;
     avatarMode: AgentAvatarMode;
     avatarIcon: string | null;
     avatarImageUploadId: string | null;
@@ -255,6 +260,8 @@ export interface UpdateAgentInput {
     mergePolicy?: MergePolicyOverride | null;
     /** Capabilities tab — init script; `null` (or blank) clears it. */
     initScript?: string | null;
+    /** 60 to 14400 seconds; `null` goes back to the default. */
+    maxRunDurationSeconds?: number | null;
 }
 
 export interface AgentFileBody {
