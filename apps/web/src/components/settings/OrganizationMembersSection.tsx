@@ -11,12 +11,16 @@ import {
     revokeOrgInvitationAction,
     type InviteErrorCode,
 } from '@/app/actions/dashboard/org-members';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer, type LostAnswer } from '@/lib/lost-answer';
 import type { OrgInvitation, OrgMember } from '@/lib/api/org-members';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 
 interface Props {
     organizationId: string;
 }
+
+type Roster = Awaited<ReturnType<typeof listOrgMembersAction>>;
 
 /**
  * Invite people into an Organization, and manage who is already in it.
@@ -35,18 +39,31 @@ interface Props {
 export function OrganizationMembersSection({ organizationId }: Props) {
     const t = useTranslations('organizations.settings.members');
     const tRequired = useTranslations('anonymousAccount.required');
+    const tErrors = useTranslations('errors.global');
+    const answerOf = useAnswerOf();
     const [pending, startTransition] = useTransition();
     const [email, setEmail] = useState('');
     const [members, setMembers] = useState<OrgMember[]>([]);
     const [invitations, setInvitations] = useState<OrgInvitation[]>([]);
     const [loading, setLoading] = useState(true);
+    const [rosterProblem, setRosterProblem] = useState<string | null>(null);
+
+    const readRoster = () => answerOf(listOrgMembersAction(organizationId), { canRepeat: true });
+
+    const showRoster = (data: Roster | LostAnswer) => {
+        setLoading(false);
+        if (isLostAnswer(data)) {
+            setRosterProblem(data.error);
+            return;
+        }
+        setRosterProblem(null);
+        setMembers(data.members);
+        setInvitations(data.invitations);
+    };
 
     const refresh = () => {
         startTransition(async () => {
-            const data = await listOrgMembersAction(organizationId);
-            setMembers(data.members);
-            setInvitations(data.invitations);
-            setLoading(false);
+            showRoster(await readRoster());
         });
     };
 
@@ -66,13 +83,12 @@ export function OrganizationMembersSection({ organizationId }: Props) {
         setLoading(true);
         setMembers([]);
         setInvitations([]);
+        setRosterProblem(null);
 
         startTransition(async () => {
-            const data = await listOrgMembersAction(organizationId);
+            const data = await readRoster();
             if (cancelled) return;
-            setMembers(data.members);
-            setInvitations(data.invitations);
-            setLoading(false);
+            showRoster(data);
         });
 
         return () => {
@@ -85,8 +101,10 @@ export function OrganizationMembersSection({ organizationId }: Props) {
         const trimmed = email.trim();
         if (!trimmed || pending) return;
         startTransition(async () => {
-            const result = await inviteToOrganizationAction(organizationId, trimmed);
-            if (result.status === 'sent') {
+            const result = await answerOf(inviteToOrganizationAction(organizationId, trimmed));
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+            } else if (result.status === 'sent') {
                 toast.success(t('inviteSent', { email: trimmed }));
                 setEmail('');
             } else if (result.code === 'user_added_directly') {
@@ -103,6 +121,8 @@ export function OrganizationMembersSection({ organizationId }: Props) {
     };
 
     const pendingInvites = invitations.filter((i) => i.status === 'pending');
+    const hasMembers = !loading && members.length > 0;
+    const isRosterEmpty = !loading && !rosterProblem && members.length === 0;
 
     return (
         <section className="space-y-4" data-testid="org-members-section">
@@ -143,11 +163,22 @@ export function OrganizationMembersSection({ organizationId }: Props) {
 
             <div>
                 <h4 className="text-sm font-medium mb-2">{t('membersHeading')}</h4>
-                {loading ? (
-                    <p className="text-sm text-text-secondary">{t('loading')}</p>
-                ) : members.length === 0 ? (
-                    <p className="text-sm text-text-secondary">{t('noMembers')}</p>
-                ) : (
+                {loading && <p className="text-sm text-text-secondary">{t('loading')}</p>}
+                {rosterProblem && (
+                    <div role="alert" className="text-sm text-danger">
+                        {rosterProblem}{' '}
+                        <button
+                            type="button"
+                            onClick={refresh}
+                            disabled={pending}
+                            className="underline disabled:opacity-50"
+                        >
+                            {tErrors('tryAgain')}
+                        </button>
+                    </div>
+                )}
+                {isRosterEmpty && <p className="text-sm text-text-secondary">{t('noMembers')}</p>}
+                {hasMembers && (
                     <ul className="divide-y divide-border" data-testid="org-members-list">
                         {members.map((m) => (
                             <li key={m.id} className="flex items-center justify-between py-2">
