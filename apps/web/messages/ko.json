@@ -1439,6 +1439,15 @@
             "sessionSource": {
                 "badge": "세션에서",
                 "open": "세션 열기"
+            },
+            "linked": {
+                "mark": "링크에서 열림",
+                "answered": "이 결정은 {date}에 답변되었습니다.",
+                "decisionGone": "이 결정은 더 이상 여기에 없습니다.",
+                "decisionFailed": "이 결정을 불러오지 못했습니다.",
+                "messageGone": "이 메시지는 더 이상 여기에 없습니다.",
+                "messageFailed": "이 메시지를 불러오지 못했습니다.",
+                "show": "표시"
             }
         },
         "title": "대시보드",

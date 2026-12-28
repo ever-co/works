@@ -1439,6 +1439,15 @@
             "sessionSource": {
                 "badge": "Từ một phiên",
                 "open": "Mở phiên"
+            },
+            "linked": {
+                "mark": "Mở từ liên kết của bạn",
+                "answered": "Quyết định này đã được trả lời vào {date}.",
+                "decisionGone": "Quyết định này không còn ở đây nữa.",
+                "decisionFailed": "Không thể tải quyết định này.",
+                "messageGone": "Tin nhắn này không còn ở đây nữa.",
+                "messageFailed": "Không thể tải tin nhắn này.",
+                "show": "Hiển thị"
             }
         },
         "title": "Bảng điều khiển",

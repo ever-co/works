@@ -1439,6 +1439,15 @@
             "sessionSource": {
                 "badge": "Dari sesi",
                 "open": "Buka sesi"
+            },
+            "linked": {
+                "mark": "Dibuka dari tautan Anda",
+                "answered": "Keputusan ini dijawab pada {date}.",
+                "decisionGone": "Keputusan ini sudah tidak ada di sini.",
+                "decisionFailed": "Keputusan ini tidak dapat dimuat.",
+                "messageGone": "Pesan ini sudah tidak ada di sini.",
+                "messageFailed": "Pesan ini tidak dapat dimuat.",
+                "show": "Tampilkan"
             }
         },
         "title": "Dasbor",

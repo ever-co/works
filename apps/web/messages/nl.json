@@ -1439,6 +1439,15 @@
             "sessionSource": {
                 "badge": "Uit een sessie",
                 "open": "Sessie openen"
+            },
+            "linked": {
+                "mark": "Geopend via je link",
+                "answered": "Deze beslissing is beantwoord op {date}.",
+                "decisionGone": "Deze beslissing is hier niet meer.",
+                "decisionFailed": "Deze beslissing kon niet worden geladen.",
+                "messageGone": "Dit bericht is hier niet meer.",
+                "messageFailed": "Dit bericht kon niet worden geladen.",
+                "show": "Tonen"
             }
         },
         "title": "Dashboard",

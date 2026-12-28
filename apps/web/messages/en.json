@@ -1653,6 +1653,15 @@
             "sessionSource": {
                 "badge": "From a session",
                 "open": "Open session"
+            },
+            "linked": {
+                "mark": "Opened from your link",
+                "answered": "This decision was answered on {date}.",
+                "decisionGone": "This decision is not here any more.",
+                "decisionFailed": "This decision could not be loaded.",
+                "messageGone": "This message is not here any more.",
+                "messageFailed": "This message could not be loaded.",
+                "show": "Show it"
             }
         },
         "connectGithub": {

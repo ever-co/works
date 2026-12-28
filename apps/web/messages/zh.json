@@ -1439,6 +1439,15 @@
             "sessionSource": {
                 "badge": "来自会话",
                 "open": "打开会话"
+            },
+            "linked": {
+                "mark": "从你的链接打开",
+                "answered": "此决策已于 {date} 得到回答。",
+                "decisionGone": "此决策已不在这里。",
+                "decisionFailed": "无法加载此决策。",
+                "messageGone": "此消息已不在这里。",
+                "messageFailed": "无法加载此消息。",
+                "show": "显示"
             }
         },
         "title": "仪表板",

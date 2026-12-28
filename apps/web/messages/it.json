@@ -1439,6 +1439,15 @@
             "sessionSource": {
                 "badge": "Da una sessione",
                 "open": "Apri la sessione"
+            },
+            "linked": {
+                "mark": "Aperto dal tuo link",
+                "answered": "A questa decisione è stata data risposta il {date}.",
+                "decisionGone": "Questa decisione non è più qui.",
+                "decisionFailed": "Impossibile caricare questa decisione.",
+                "messageGone": "Questo messaggio non è più qui.",
+                "messageFailed": "Impossibile caricare questo messaggio.",
+                "show": "Mostra"
             }
         },
         "title": "Cruscotto",

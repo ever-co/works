@@ -1439,6 +1439,15 @@
             "sessionSource": {
                 "badge": "Z sesji",
                 "open": "Otwórz sesję"
+            },
+            "linked": {
+                "mark": "Otwarto z Twojego linku",
+                "answered": "Na tę decyzję odpowiedziano {date}.",
+                "decisionGone": "Tej decyzji już tu nie ma.",
+                "decisionFailed": "Nie udało się wczytać tej decyzji.",
+                "messageGone": "Tej wiadomości już tu nie ma.",
+                "messageFailed": "Nie udało się wczytać tej wiadomości.",
+                "show": "Pokaż"
             }
         },
         "title": "Pulpit",

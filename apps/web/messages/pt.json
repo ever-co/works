@@ -1439,6 +1439,15 @@
             "sessionSource": {
                 "badge": "De uma sessão",
                 "open": "Abrir sessão"
+            },
+            "linked": {
+                "mark": "Aberto pelo seu link",
+                "answered": "Esta decisão foi respondida em {date}.",
+                "decisionGone": "Esta decisão não está mais aqui.",
+                "decisionFailed": "Não foi possível carregar esta decisão.",
+                "messageGone": "Esta mensagem não está mais aqui.",
+                "messageFailed": "Não foi possível carregar esta mensagem.",
+                "show": "Mostrar"
             }
         },
         "title": "Painel",

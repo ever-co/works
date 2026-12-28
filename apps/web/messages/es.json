@@ -1439,6 +1439,15 @@
             "sessionSource": {
                 "badge": "Desde una sesión",
                 "open": "Abrir sesión"
+            },
+            "linked": {
+                "mark": "Abierto desde tu enlace",
+                "answered": "Esta decisión se respondió el {date}.",
+                "decisionGone": "Esta decisión ya no está aquí.",
+                "decisionFailed": "No se pudo cargar esta decisión.",
+                "messageGone": "Este mensaje ya no está aquí.",
+                "messageFailed": "No se pudo cargar este mensaje.",
+                "show": "Mostrar"
             }
         },
         "title": "Tablero",

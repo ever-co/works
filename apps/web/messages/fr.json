@@ -1439,6 +1439,15 @@
             "sessionSource": {
                 "badge": "Depuis une session",
                 "open": "Ouvrir la session"
+            },
+            "linked": {
+                "mark": "Ouvert depuis votre lien",
+                "answered": "Cette décision a reçu une réponse le {date}.",
+                "decisionGone": "Cette décision n'est plus ici.",
+                "decisionFailed": "Impossible de charger cette décision.",
+                "messageGone": "Ce message n'est plus ici.",
+                "messageFailed": "Impossible de charger ce message.",
+                "show": "Afficher"
             }
         },
         "title": "Tableau de bord",
