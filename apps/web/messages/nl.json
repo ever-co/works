@@ -17543,6 +17543,12 @@
                 "showAll": "Alle meldingen tonen"
             }
         },
+        "mutedNotifications": {
+            "filter": "Gedempt",
+            "badge": "Gedempt",
+            "explain": "Deze kwamen binnen terwijl In de app uit stond voor hun gebeurtenis.",
+            "empty": "Geen gedempte meldingen. Een melding komt hier terecht als In de app uit staat voor de gebeurtenis."
+        },
         "getSetUp": {
             "title": "Aan de slag",
             "done": "Klaar",
@@ -18638,6 +18644,19 @@
             "announce": {
                 "saved": "Opgeslagen",
                 "failed": "{event} kon niet worden opgeslagen"
+            },
+            "testEmail": {
+                "button": "Stuur jezelf een testmail →",
+                "sending": "Verzenden…",
+                "sent": "Verzonden. Kijk bij {address}.",
+                "throttled": "Je kunt elke {minutes} minuten {max} testmails versturen. Probeer het over {wait, plural, one {# minuut} other {# minuten}} opnieuw.",
+                "failed": {
+                    "notConfigured": "Verzenden is niet gelukt: e-mail is niet ingesteld in deze werkruimte. Vraag je beheerder om het in te stellen.",
+                    "noAddress": "Verzenden is niet gelukt: je account heeft nog geen e-mailadres.",
+                    "addressUnverified": "Verzenden is niet gelukt: je e-mailadres is nog niet geverifieerd. Verifieer het en probeer het opnieuw.",
+                    "refused": "Verzenden is niet gelukt: de maildienst heeft het bericht niet aangenomen. Probeer het over een paar minuten opnieuw.",
+                    "serverProblem": "Verzenden is niet gelukt: er was een probleem op de server. Probeer het opnieuw."
+                }
             }
         },
         "inbox": {

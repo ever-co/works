@@ -282,6 +282,7 @@ describe('NotificationMatrixService', () => {
             urgentBypassesQuietHours: false,
         });
         expect(matrix.email.profileBudgetAlerts).toBe(false);
+        expect(matrix.email.hasAddress).toBe(false);
         expect(matrix.limits).toEqual({ maxTargets: 20, maxColumns: 6 });
         expect(matrix.budgets).toEqual([]);
     });

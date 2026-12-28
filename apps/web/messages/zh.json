@@ -17543,6 +17543,12 @@
                 "showAll": "显示所有通知"
             }
         },
+        "mutedNotifications": {
+            "filter": "已静音",
+            "badge": "已静音",
+            "explain": "这些通知到达时，其事件的“应用内”处于关闭状态。",
+            "empty": "没有已静音的通知。当某个事件的“应用内”关闭时，其通知会出现在这里。"
+        },
         "getSetUp": {
             "title": "开始设置",
             "done": "已完成",
@@ -18638,6 +18644,19 @@
             "announce": {
                 "saved": "已保存",
                 "failed": "无法保存 {event}"
+            },
+            "testEmail": {
+                "button": "给自己发送一封测试邮件 →",
+                "sending": "正在发送…",
+                "sent": "已发送。请查看 {address}。",
+                "throttled": "每 {minutes} 分钟最多可发送 {max} 封测试邮件。请在 {wait, plural, other {# 分钟}}后重试。",
+                "failed": {
+                    "notConfigured": "发送失败：此工作区未配置电子邮件。请联系管理员进行配置。",
+                    "noAddress": "发送失败：您的账户还没有电子邮件地址。",
+                    "addressUnverified": "发送失败：您的电子邮件地址尚未验证。请先验证，然后重试。",
+                    "refused": "发送失败：邮件服务未接受此邮件。请几分钟后重试。",
+                    "serverProblem": "发送失败：服务器出现问题。请重试。"
+                }
             }
         },
         "inbox": {

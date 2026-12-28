@@ -9,7 +9,7 @@ import { NotificationEmailSenderService } from './notification-email-sender.serv
 describe('NotificationEmailSenderService', () => {
     const ORIGINAL_PROVIDER = process.env.MAILER_PROVIDER;
     let users: { findById: jest.Mock };
-    let mail: { sendNotificationEmail: jest.Mock };
+    let mail: { sendNotificationEmail: jest.Mock; canDeliver: jest.Mock };
     let eventTypes: { findByKey: jest.Mock };
     let service: NotificationEmailSenderService;
 
@@ -32,7 +32,10 @@ describe('NotificationEmailSenderService', () => {
                 username: 'owner',
             }),
         };
-        mail = { sendNotificationEmail: jest.fn().mockResolvedValue(true) };
+        mail = {
+            sendNotificationEmail: jest.fn().mockResolvedValue(true),
+            canDeliver: jest.fn().mockReturnValue(true),
+        };
         eventTypes = {
             findByKey: jest.fn().mockResolvedValue({ title: 'Agent needs a decision' }),
         };
@@ -119,6 +122,77 @@ describe('NotificationEmailSenderService', () => {
     it('lets a transport error propagate so the delivery is retried', async () => {
         mail.sendNotificationEmail.mockRejectedValue(new Error('SMTP 421'));
         await expect(service.deliver(input)).rejects.toThrow('SMTP 421');
+    });
+
+    describe('sendTest', () => {
+        it('sends one strict test email to the stored address, in the language of the account', async () => {
+            users.findById.mockResolvedValue({
+                id: 'user-1',
+                email: 'owner@example.com',
+                emailVerified: true,
+                username: 'owner',
+                locale: 'de',
+            });
+
+            await expect(service.sendTest('user-1')).resolves.toEqual({
+                status: 'sent',
+                address: 'owner@example.com',
+                error: null,
+            });
+            expect(mail.sendNotificationEmail).toHaveBeenCalledTimes(1);
+            expect(mail.sendNotificationEmail).toHaveBeenCalledWith(
+                'owner@example.com',
+                'owner',
+                expect.objectContaining({
+                    title: 'Test-E-Mail',
+                    actionUrl: '/settings/notifications',
+                    locale: 'de',
+                }),
+                { strict: true },
+            );
+        });
+
+        it('says that a refused email was not sent, and keeps the address out of the log', async () => {
+            const warn = jest.fn();
+            (service as unknown as { logger: { warn: jest.Mock } }).logger.warn = warn;
+            mail.sendNotificationEmail.mockRejectedValue(
+                new Error('550 no mailbox owner@example.com'),
+            );
+
+            await expect(service.sendTest('user-1')).resolves.toEqual({
+                status: 'failed',
+                address: 'owner@example.com',
+                error: 'refused',
+            });
+            expect(warn).toHaveBeenCalledTimes(1);
+            expect(warn.mock.calls[0][0]).not.toContain('owner@example.com');
+        });
+
+        it.each([
+            [{ email: null, emailVerified: false }, true, null, 'no-address'],
+            [
+                { email: 'a@example.com', emailVerified: false },
+                true,
+                'a@example.com',
+                'address-unverified',
+            ],
+            [
+                { email: 'a@example.com', emailVerified: true },
+                false,
+                'a@example.com',
+                'not-configured',
+            ],
+        ])('sends nothing for %j with a working mailer %s', async (user, works, address, error) => {
+            users.findById.mockResolvedValue({ id: 'user-1', ...user });
+            mail.canDeliver.mockReturnValue(works);
+
+            await expect(service.sendTest('user-1')).resolves.toEqual({
+                status: 'failed',
+                address,
+                error,
+            });
+            expect(mail.sendNotificationEmail).not.toHaveBeenCalled();
+        });
     });
 
     it('never logs the recipient address', async () => {

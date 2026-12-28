@@ -17543,6 +17543,12 @@
                 "showAll": "Tüm bildirimleri göster"
             }
         },
+        "mutedNotifications": {
+            "filter": "Sessize alınanlar",
+            "badge": "Sessiz",
+            "explain": "Bunlar, olayları için “Uygulama içi” kapalıyken geldi.",
+            "empty": "Sessize alınan bildirim yok. Bir olay için “Uygulama içi” kapalıysa bildirimi buraya gelir."
+        },
         "getSetUp": {
             "title": "İlk adımlar",
             "done": "Tamam",
@@ -18638,6 +18644,19 @@
             "announce": {
                 "saved": "Kaydedildi",
                 "failed": "{event} kaydedilemedi"
+            },
+            "testEmail": {
+                "button": "Kendinize bir test e-postası gönderin →",
+                "sending": "Gönderiliyor…",
+                "sent": "Gönderildi. {address} adresini kontrol edin.",
+                "throttled": "Her {minutes} dakikada {max} test e-postası gönderebilirsiniz. {wait, plural, one {# dakika} other {# dakika}} sonra tekrar deneyin.",
+                "failed": {
+                    "notConfigured": "Gönderilemedi: Bu çalışma alanında e-posta yapılandırılmamış. Yöneticinizden yapılandırmasını isteyin.",
+                    "noAddress": "Gönderilemedi: Hesabınızda henüz bir e-posta adresi yok.",
+                    "addressUnverified": "Gönderilemedi: E-posta adresiniz henüz doğrulanmadı. Önce doğrulayın, sonra tekrar deneyin.",
+                    "refused": "Gönderilemedi: E-posta hizmeti iletiyi kabul etmedi. Birkaç dakika sonra tekrar deneyin.",
+                    "serverProblem": "Gönderilemedi: Sunucuda bir sorun oluştu. Tekrar deneyin."
+                }
             }
         },
         "inbox": {

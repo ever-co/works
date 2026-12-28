@@ -17543,6 +17543,12 @@
                 "showAll": "Hiển thị tất cả thông báo"
             }
         },
+        "mutedNotifications": {
+            "filter": "Đã tắt tiếng",
+            "badge": "Đã tắt tiếng",
+            "explain": "Các thông báo này đến khi “Trong ứng dụng” đang tắt cho sự kiện của chúng.",
+            "empty": "Không có thông báo nào bị tắt tiếng. Thông báo vào đây khi “Trong ứng dụng” đang tắt cho sự kiện của nó."
+        },
         "getSetUp": {
             "title": "Những bước đầu tiên",
             "done": "Xong",
@@ -18638,6 +18644,19 @@
             "announce": {
                 "saved": "Đã lưu",
                 "failed": "Không lưu được {event}"
+            },
+            "testEmail": {
+                "button": "Gửi cho chính bạn một email thử →",
+                "sending": "Đang gửi…",
+                "sent": "Đã gửi. Hãy kiểm tra {address}.",
+                "throttled": "Bạn có thể gửi {max} email thử mỗi {minutes} phút. Thử lại sau {wait, plural, other {# phút}}.",
+                "failed": {
+                    "notConfigured": "Không gửi được: email chưa được cấu hình trong không gian làm việc này. Hãy nhờ quản trị viên cấu hình.",
+                    "noAddress": "Không gửi được: tài khoản của bạn chưa có địa chỉ email.",
+                    "addressUnverified": "Không gửi được: địa chỉ email của bạn chưa được xác minh. Hãy xác minh rồi thử lại.",
+                    "refused": "Không gửi được: dịch vụ thư không nhận thư này. Thử lại sau vài phút.",
+                    "serverProblem": "Không gửi được: máy chủ gặp sự cố. Hãy thử lại."
+                }
             }
         },
         "inbox": {

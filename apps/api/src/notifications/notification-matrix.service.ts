@@ -107,6 +107,7 @@ export class NotificationMatrixService {
             email: {
                 availability,
                 profileBudgetAlerts: user?.emailBudgetAlerts !== false,
+                hasAddress: Boolean(user?.email),
             },
             budgets: [],
             limits: {

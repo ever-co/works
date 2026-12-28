@@ -17542,6 +17542,12 @@
                 "showAll": "Mostrar todas las notificaciones"
             }
         },
+        "mutedNotifications": {
+            "filter": "Silenciadas",
+            "badge": "Silenciada",
+            "explain": "Llegaron mientras «En la aplicación» estaba desactivado para su evento.",
+            "empty": "No hay notificaciones silenciadas. Una notificación llega aquí cuando «En la aplicación» está desactivado para su evento."
+        },
         "getSetUp": {
             "title": "Primeros pasos",
             "done": "Hecho",
@@ -18637,6 +18643,19 @@
             "announce": {
                 "saved": "Guardado",
                 "failed": "No se pudo guardar {event}"
+            },
+            "testEmail": {
+                "button": "Enviarte un correo de prueba →",
+                "sending": "Enviando…",
+                "sent": "Enviado. Revisa {address}.",
+                "throttled": "Puedes enviar {max} correos de prueba cada {minutes} minutos. Inténtalo de nuevo en {wait, plural, one {# minuto} other {# minutos}}.",
+                "failed": {
+                    "notConfigured": "No se pudo enviar: el correo electrónico no está configurado en este espacio de trabajo. Pide a tu administrador que lo configure.",
+                    "noAddress": "No se pudo enviar: tu cuenta aún no tiene una dirección de correo electrónico.",
+                    "addressUnverified": "No se pudo enviar: tu dirección de correo electrónico aún no está verificada. Verifícala e inténtalo de nuevo.",
+                    "refused": "No se pudo enviar: el servicio de correo no aceptó el mensaje. Inténtalo de nuevo en unos minutos.",
+                    "serverProblem": "No se pudo enviar: el servidor tuvo un problema. Inténtalo de nuevo."
+                }
             }
         },
         "inbox": {

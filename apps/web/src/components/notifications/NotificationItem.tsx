@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, X } from 'lucide-react';
+import { BellOff, Check, X } from 'lucide-react';
 import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { TextArrow } from '@/components/ui/text-arrow';
 import type { Notification } from '@/lib/api/notifications';
@@ -14,6 +14,7 @@ export function NotificationItem({
     onNavigate,
     dismissLabel,
     markReadLabel,
+    mutedLabel,
     showFullMessage = false,
 }: {
     notification: Notification;
@@ -23,12 +24,15 @@ export function NotificationItem({
     dismissLabel: string;
     /** Adds a button that marks the row read without following its link. */
     markReadLabel?: string;
+    /** Marks a notification that was written while In-app was off for its event. */
+    mutedLabel?: string;
     /** The bell cuts a message after two lines; the page of all notifications does not. */
     showFullMessage?: boolean;
 }) {
     const styles = NOTIFICATION_TYPE_STYLES[notification.type];
     const relativeTimeText = useRelativeTimeText();
     const TypeIcon = styles.icon;
+    const isMarkedMuted = Boolean(mutedLabel) && notification.isSilent === true;
     const offersMarkRead = Boolean(markReadLabel) && !notification.isRead;
 
     const handleClick = () => {
@@ -106,8 +110,14 @@ export function NotificationItem({
                         {notification.message}
                     </p>
                     <div className="flex items-center justify-between mt-2">
-                        <span className="text-xs text-text-muted dark:text-text-muted-dark">
+                        <span className="flex items-center gap-2 text-xs text-text-muted dark:text-text-muted-dark">
                             {relativeTimeText(notification.createdAt)}
+                            {isMarkedMuted && (
+                                <span className="inline-flex items-center gap-1">
+                                    <BellOff className="h-3 w-3" aria-hidden="true" />
+                                    {mutedLabel}
+                                </span>
+                            )}
                         </span>
                         {notification.actionUrl && notification.actionLabel && (
                             // Its click reaches the row, which marks it read and opens the link.

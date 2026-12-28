@@ -17543,6 +17543,12 @@
                 "showAll": "Pokaż wszystkie powiadomienia"
             }
         },
+        "mutedNotifications": {
+            "filter": "Wyciszone",
+            "badge": "Wyciszone",
+            "explain": "Te powiadomienia przyszły, gdy opcja „W aplikacji” była wyłączona dla ich zdarzenia.",
+            "empty": "Brak wyciszonych powiadomień. Powiadomienie trafia tutaj, gdy opcja „W aplikacji” jest wyłączona dla jego zdarzenia."
+        },
         "getSetUp": {
             "title": "Pierwsze kroki",
             "done": "Gotowe",
@@ -18638,6 +18644,19 @@
             "announce": {
                 "saved": "Zapisano",
                 "failed": "Nie udało się zapisać: {event}"
+            },
+            "testEmail": {
+                "button": "Wyślij do siebie testowy e-mail →",
+                "sending": "Wysyłanie…",
+                "sent": "Wysłano. Sprawdź {address}.",
+                "throttled": "Możesz wysłać {max} testowe e-maile co {minutes} minut. Spróbuj ponownie za {wait, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}}.",
+                "failed": {
+                    "notConfigured": "Nie udało się wysłać: e-mail nie jest skonfigurowany w tym obszarze roboczym. Poproś administratora o konfigurację.",
+                    "noAddress": "Nie udało się wysłać: Twoje konto nie ma jeszcze adresu e-mail.",
+                    "addressUnverified": "Nie udało się wysłać: Twój adres e-mail nie jest jeszcze zweryfikowany. Zweryfikuj go i spróbuj ponownie.",
+                    "refused": "Nie udało się wysłać: usługa pocztowa nie przyjęła wiadomości. Spróbuj ponownie za kilka minut.",
+                    "serverProblem": "Nie udało się wysłać: wystąpił problem z serwerem. Spróbuj ponownie."
+                }
             }
         },
         "inbox": {

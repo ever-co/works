@@ -403,6 +403,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/notifications",
+			"file": "apps/web/src/app/[locale]/(dashboard)/notifications/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/onboarding",
 			"file": "apps/web/src/app/[locale]/onboarding/page.tsx",
 			"source": "router"

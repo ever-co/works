@@ -2,11 +2,17 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import type { NotificationMatrixDto } from '@ever-works/contracts';
+import {
+    NOTIFICATION_TEST_EMAIL_THROTTLED,
+    type NotificationMatrixDto,
+    type NotificationTestEmailFailure,
+} from '@ever-works/contracts';
 import { getAuthFromCookie } from '@/lib/auth';
+import { minutesUntil } from '@/lib/agent-email-policy';
 import { ROUTES } from '@/lib/constants';
 import { notificationPreferencesAPI } from '@/lib/api/notification-preferences';
 import { rememberSavedTimeZone } from '@/lib/remember-saved-time-zone';
+import { ApiResponseError } from '@/lib/api/server-api';
 
 /**
  * AW-13 — server actions behind Settings -> Notifications (the notification
@@ -36,6 +42,11 @@ export interface NotificationMatrixActionResult<T = undefined> {
     data?: T;
     error?: string;
 }
+
+export type TestEmailOutcome =
+    | { status: 'sent'; address: string }
+    | { status: 'failed'; reason: NotificationTestEmailFailure | 'server-problem' }
+    | { status: 'throttled'; minutes: number };
 
 /** Refetch the whole matrix (used when the page regains focus). */
 export async function loadNotificationMatrix(): Promise<
@@ -165,4 +176,28 @@ export async function unmuteNotificationCategory(
     } catch (error) {
         return { success: false, error: errorMessage(error, 'Failed to unmute') };
     }
+}
+
+/** Send the signed-in person one test email. The API picks the address and counts the tries. */
+export async function sendTestNotificationEmail(): Promise<TestEmailOutcome> {
+    await ensureAuth();
+    try {
+        const result = await notificationPreferencesAPI.sendTestEmail();
+        if (result.status === 'sent' && result.address) {
+            return { status: 'sent', address: result.address };
+        }
+        return { status: 'failed', reason: result.error ?? 'server-problem' };
+    } catch (error) {
+        const seconds = secondsUntilNextTestEmail(error);
+        if (seconds !== null) return { status: 'throttled', minutes: minutesUntil(seconds) };
+        return { status: 'failed', reason: 'server-problem' };
+    }
+}
+
+/** Null when the error is anything but the limit on test emails. */
+function secondsUntilNextTestEmail(error: unknown): number | null {
+    if (!(error instanceof ApiResponseError)) return null;
+    if (error.code !== NOTIFICATION_TEST_EMAIL_THROTTLED) return null;
+    const seconds = error.details?.retryAfterSeconds;
+    return typeof seconds === 'number' ? seconds : 0;
 }

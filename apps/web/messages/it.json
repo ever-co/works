@@ -17543,6 +17543,12 @@
                 "showAll": "Mostra tutte le notifiche"
             }
         },
+        "mutedNotifications": {
+            "filter": "Silenziate",
+            "badge": "Silenziata",
+            "explain": "Sono arrivate mentre «Nell'app» era disattivato per il loro evento.",
+            "empty": "Nessuna notifica silenziata. Una notifica finisce qui quando «Nell'app» è disattivato per il suo evento."
+        },
         "getSetUp": {
             "title": "Primi passi",
             "done": "Fatto",
@@ -18638,6 +18644,19 @@
             "announce": {
                 "saved": "Salvato",
                 "failed": "Impossibile salvare {event}"
+            },
+            "testEmail": {
+                "button": "Inviati un'email di prova →",
+                "sending": "Invio in corso…",
+                "sent": "Inviata. Controlla {address}.",
+                "throttled": "Puoi inviare {max} email di prova ogni {minutes} minuti. Riprova tra {wait, plural, one {# minuto} other {# minuti}}.",
+                "failed": {
+                    "notConfigured": "Invio non riuscito: l'email non è configurata in questo spazio di lavoro. Chiedi all'amministratore di configurarla.",
+                    "noAddress": "Invio non riuscito: il tuo account non ha ancora un indirizzo email.",
+                    "addressUnverified": "Invio non riuscito: il tuo indirizzo email non è ancora verificato. Verificalo e poi riprova.",
+                    "refused": "Invio non riuscito: il servizio di posta non ha accettato il messaggio. Riprova tra qualche minuto.",
+                    "serverProblem": "Invio non riuscito: si è verificato un problema sul server. Riprova."
+                }
             }
         },
         "inbox": {

@@ -17591,6 +17591,12 @@
                 "showAll": "Show all notifications"
             }
         },
+        "mutedNotifications": {
+            "filter": "Muted",
+            "badge": "Muted",
+            "explain": "These arrived while In-app was switched off for their event.",
+            "empty": "No muted notifications. A notification goes here when In-app is off for its event."
+        },
         "getSetUp": {
             "title": "Get set up",
             "done": "Done",
@@ -18815,6 +18821,19 @@
             "announce": {
                 "saved": "Saved",
                 "failed": "Couldn't save {event}"
+            },
+            "testEmail": {
+                "button": "Send yourself a test email →",
+                "sending": "Sending…",
+                "sent": "Sent. Check {address}.",
+                "throttled": "You can send {max} test emails every {minutes} minutes. Try again in {wait, plural, one {# minute} other {# minutes}}.",
+                "failed": {
+                    "notConfigured": "Couldn't send: email isn't set up on this workspace. Ask your administrator to set it up.",
+                    "noAddress": "Couldn't send: your account has no email address yet.",
+                    "addressUnverified": "Couldn't send: your email address isn't verified yet. Verify it, then try again.",
+                    "refused": "Couldn't send: the mail service didn't accept the message. Try again in a few minutes.",
+                    "serverProblem": "Couldn't send: the server had a problem. Try again."
+                }
             }
         },
         "inbox": {

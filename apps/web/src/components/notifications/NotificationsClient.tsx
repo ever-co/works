@@ -14,9 +14,13 @@ import { cn } from '@/lib/utils/cn';
 import { NotificationItem } from './NotificationItem';
 import {
     NOTIFICATION_CATEGORIES,
+    SHOWN_NOTIFICATIONS,
     notificationsHref,
+    shownIn,
+    viewShowing,
     type NotificationsPage,
     type NotificationsView,
+    type ShownNotifications,
 } from './notifications-view';
 import { isSafeNavTarget } from './safe-nav-target';
 import { useNotificationList } from './use-notification-list';
@@ -39,18 +43,32 @@ export function NotificationsClient({
 }: NotificationsClientProps) {
     const t = useTranslations('dashboard.notificationsPage');
     const tBell = useTranslations('dashboard.header.notifications');
+    const tMuted = useTranslations('dashboard.mutedNotifications');
     const tCommon = useTranslations('common.ui');
     const router = useRouter();
     const [isChangingView, startViewChange] = useTransition();
     const list = useNotificationList(view, initialPage, initialUnreadCount);
 
-    const isFiltered = view.unreadOnly || view.category !== null;
+    const shown = shownIn(view);
+    const isMutedView = shown === 'muted';
+    const isFiltered = shown !== 'all' || view.category !== null;
     const isFirstReadPending = list.firstRead === 'loading';
     const hasFailed = list.firstRead !== 'idle';
     const isEmpty = !hasFailed && list.rows.length === 0 && !list.hasOlder;
     const isLoadingOlder = list.olderRead === 'loading';
     const unreadCount = list.unreadCount ?? 0;
     const hasUnread = unreadCount > 0 || list.rows.some((row) => !row.isRead);
+
+    const filterLabel = (filter: ShownNotifications): string => {
+        if (filter === 'muted') return tMuted('filter');
+        return t(`filter.${filter}`);
+    };
+
+    const emptyText = (): string => {
+        if (isMutedView) return tMuted('empty');
+        if (isFiltered) return t('empty.filtered');
+        return t('empty.all');
+    };
 
     const openView = (next: NotificationsView) => {
         startViewChange(() => router.push(notificationsHref(next)));
@@ -113,14 +131,14 @@ export function NotificationsClient({
                     aria-label={t('filter.label')}
                     className="flex items-center gap-0.5 rounded-lg border border-border bg-surface p-0.5 dark:border-border-dark dark:bg-surface-dark"
                 >
-                    {[false, true].map((unreadOnly) => {
-                        const isChosen = view.unreadOnly === unreadOnly;
+                    {SHOWN_NOTIFICATIONS.map((filter) => {
+                        const isChosen = shown === filter;
                         return (
                             <button
-                                key={String(unreadOnly)}
+                                key={filter}
                                 type="button"
                                 aria-pressed={isChosen}
-                                onClick={() => openView({ ...view, unreadOnly })}
+                                onClick={() => openView(viewShowing(filter, view.category))}
                                 className={cn(
                                     'cursor-pointer rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors',
                                     isChosen
@@ -128,7 +146,7 @@ export function NotificationsClient({
                                         : 'text-text-muted hover:text-text-secondary dark:text-text-muted-dark dark:hover:text-text-secondary-dark',
                                 )}
                             >
-                                {unreadOnly ? t('filter.unread') : t('filter.all')}
+                                {filterLabel(filter)}
                             </button>
                         );
                     })}
@@ -154,6 +172,12 @@ export function NotificationsClient({
                     {tBell('settingsLink')}
                 </Link>
             </div>
+
+            {isMutedView && list.rows.length > 0 && (
+                <p className="mb-3 text-sm text-text-secondary dark:text-text-secondary-dark">
+                    {tMuted('explain')}
+                </p>
+            )}
 
             <section
                 aria-label={t('title')}
@@ -188,7 +212,7 @@ export function NotificationsClient({
                             aria-hidden="true"
                         />
                         <p className="text-sm text-text-muted dark:text-text-muted-dark">
-                            {isFiltered ? t('empty.filtered') : t('empty.all')}
+                            {emptyText()}
                         </p>
                         {isFiltered && (
                             <Button
@@ -213,6 +237,7 @@ export function NotificationsClient({
                                 onNavigate={openLink}
                                 dismissLabel={tCommon('dismiss')}
                                 markReadLabel={t('markRead')}
+                                mutedLabel={tMuted('badge')}
                                 showFullMessage
                             />
                         ))}
