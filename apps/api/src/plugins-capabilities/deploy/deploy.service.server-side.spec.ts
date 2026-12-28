@@ -866,6 +866,43 @@ describe('DeployService — server-side deploy for managed cluster tiers', () =>
         expect(config.options.gitSha).not.toContain('abcdef');
     });
 
+    it('managed tier → an earlier commit is deployed by its own image', async () => {
+        const plugin = managedPlugin();
+        const { service } = buildService({
+            plugin,
+            settings: { clusterSource: 'k8s-works-shared' },
+        });
+
+        await service.deploy('work-1', 'user-1', { commitSha: 'b'.repeat(40) });
+
+        expect(plugin.deploy.mock.calls[0][0].options.imageCommit).toBe('b'.repeat(40));
+    });
+
+    it('managed tier → the commit is recorded only when the image is the one of that commit', async () => {
+        const newest = 'c'.repeat(40);
+        const plugin = managedPlugin();
+        const { service, gitFacade, deploymentRepository } = buildService({
+            plugin,
+            settings: { clusterSource: 'k8s-works-shared' },
+        });
+        const update = jest.fn().mockResolvedValue(undefined);
+        Object.assign(gitFacade, { getLatestCommit: jest.fn().mockResolvedValue({ sha: newest }) });
+        Object.assign(deploymentRepository, { update });
+
+        await service.deploy('work-1', 'user-1');
+        expect(plugin.deploy.mock.calls[0][0].options.branchCommit).toBe(newest);
+        expect(update).not.toHaveBeenCalled();
+
+        plugin.deploy.mockResolvedValue({
+            status: 'deploying',
+            id: 'd',
+            createdAt: 't',
+            commitSha: newest,
+        });
+        await service.deploy('work-1', 'user-1');
+        expect(update).toHaveBeenCalledWith('deployment-1', { commitSha: newest });
+    });
+
     it('managed tier → plugin error marks the deployment terminal and reports failure', async () => {
         const plugin = managedPlugin();
         plugin.deploy.mockResolvedValue({
