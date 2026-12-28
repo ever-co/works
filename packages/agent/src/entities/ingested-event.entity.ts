@@ -89,7 +89,6 @@ export class IngestedEvent {
     @PortableDateColumn({ nullable: true })
     processedAt?: Date | null;
 
-    /** sha256 hex over (userId, source, sourceEventId). */
     /**
      * True for an item from before the reading position that a person brought in later. It is kept in
      * Activity and Memory like any other, but it starts no trigger and files no Task.
@@ -97,6 +96,7 @@ export class IngestedEvent {
     @Column({ type: 'boolean', default: false })
     isHistory: boolean;
 
+    /** sha256 hex over (userId, source, sourceEventId). */
     @Column({ type: 'varchar', length: 64 })
     dedupeKey: string;
 
