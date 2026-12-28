@@ -33,6 +33,7 @@ vi.mock('../../../services/api.service', () => ({
     GenerationMethod: { CREATE_UPDATE: 'create-update', RECREATE: 'recreate' },
 }));
 vi.mock('../../../utils/terminal', () => ({ canAsk: () => false }));
+vi.mock('../../../utils/wait', () => ({ wait: vi.fn(async () => undefined) }));
 
 import { deleteCommand } from '../delete';
 import { deployCommand } from '../deploy';
@@ -135,6 +136,49 @@ describe('a Work command in a script', () => {
         const waited = await run(statusCommand, ['recipes', '--json', '--wait']);
         expect(waited.code).toBe(1);
         expect(waited.output.error.hint).toBe('No answer from the model.');
+    });
+
+    describe('while it waits for a generation', () => {
+        const withStatus = (status: string) => ({
+            work: { id: 'work-1', slug: 'recipes', name: 'Recipes', generateStatus: { status } },
+        });
+
+        it('goes on when the API does not answer for a moment', async () => {
+            api.getWork
+                .mockResolvedValueOnce(withStatus('generating'))
+                .mockRejectedValueOnce(new Error('timeout of 30000ms exceeded'))
+                .mockRejectedValueOnce({ response: { status: 502 } })
+                .mockResolvedValueOnce(withStatus('generated'));
+
+            const { code, output } = await run(statusCommand, ['recipes', '--json', '--wait']);
+
+            expect(code).toBe(0);
+            expect(output.data.generationStatus).toBe('generated');
+        });
+
+        it('stops at once when it may no longer read the Work', async () => {
+            const refusal = { response: { status: 403 }, message: 'Forbidden' };
+            api.getWork
+                .mockReset()
+                .mockResolvedValueOnce(withStatus('generating'))
+                .mockRejectedValue(refusal);
+
+            const { code } = await run(statusCommand, ['recipes', '--json', '--wait']);
+
+            expect(code).toBe(1);
+            expect(api.getWork).toHaveBeenCalledTimes(2);
+        });
+
+        it.each([
+            { args: ['recipes', '--wait'], code: 130 },
+            { args: ['recipes'], code: 0 },
+        ])('ends with $code after Ctrl+C on $args', async ({ args, code }) => {
+            const listen = vi.spyOn(process, 'on').mockImplementation(() => process);
+            await run(statusCommand, args);
+            const interrupt = listen.mock.calls.find(([event]) => event === 'SIGINT')![1];
+
+            expect(() => interrupt()).toThrow(`exit ${code}`);
+        });
     });
 
     describe('that deploys', () => {

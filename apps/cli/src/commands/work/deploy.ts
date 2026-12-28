@@ -19,12 +19,11 @@ import {
     type ScriptOptions,
 } from '../../utils/script-command';
 import { canAsk } from '../../utils/terminal';
-import { wait } from '../../utils/wait';
 import { loadDeployProviders } from './deploy-providers';
 import { addWorkArgument, ensureDone, runOnWork, runStep, type WorkContext } from './open-work';
+import { watchWork } from './watch-work';
 import { GenerateStatusType, WorkPromptService, type Work } from './work-prompt.service';
 
-const POLL_INTERVAL = 5000;
 const MAX_UNATTENDED_WAIT = 30 * 60 * 1000;
 
 interface DeployOptions extends ScriptOptions {
@@ -348,8 +347,7 @@ function waitingText(work: Work): string {
 async function followDeployment(work: Work, spinner: Ora, isUnattended: boolean): Promise<Work> {
     const STOP_STATES = ['READY', 'ERROR', 'CANCELED', 'TIMEOUT'];
     const startedAt = Date.now();
-    while (true) {
-        const { work: current } = await getApiService().getWork(work.id);
+    return watchWork<Work>(work.id, (current) => {
         const hasEnded =
             !isDeploying(current) && STOP_STATES.includes(current.deploymentState as string);
         if (hasEnded) {
@@ -364,8 +362,8 @@ async function followDeployment(work: Work, spinner: Ora, isUnattended: boolean)
             );
         }
         spinner.text = waitingText(current);
-        await wait(POLL_INTERVAL);
-    }
+        return null;
+    });
 }
 
 const FAILED_ENDS = {
