@@ -49,6 +49,7 @@ import { Sparkline } from './Sparkline';
 import { GoalDodPanel } from './GoalDodPanel';
 import { GoalLimitsDialog, type GoalAgentOption } from './GoalLimitsDialog';
 import { GoalOrchestratorLog } from './GoalOrchestratorLog';
+import { GoalCheckNotice } from './GoalCheckNotice';
 import { GoalMetricSourceNotice } from './GoalMetricSourceNotice';
 import { GoalWorkSection } from './GoalWorkSection';
 import { GoalSessionsPanel } from './GoalSessionsPanel';
@@ -186,6 +187,17 @@ export function GoalDetailClient({
                       : null,
         }));
     }, []);
+    // A failed check answers with an error only, so what it left on the Goal comes with the refresh.
+    const [loaded, setLoaded] = useState<Goal>(initial);
+    if (loaded !== initial) {
+        setLoaded(initial);
+        setGoalState((prev) => ({
+            ...prev,
+            lastCheckedAt: initial.lastCheckedAt,
+            lastCheckError: initial.lastCheckError,
+            failedChecks: initial.failedChecks,
+        }));
+    }
     const [tab, setTab] = useState<GoalTab>('dod');
     const [limitsOpen, setLimitsOpen] = useState(false);
     const [editOpen, setEditOpen] = useState(false);
@@ -261,6 +273,8 @@ export function GoalDetailClient({
                 router.refresh();
             } catch (err) {
                 toast.error(readableErrorMessage(err, t('toasts.evaluateError')));
+                // The failed check is kept on the Goal, and the page says why it failed.
+                router.refresh();
             }
         });
     };
@@ -573,6 +587,7 @@ export function GoalDetailClient({
             </div>
 
             <GoalMetricSourceNotice goal={goal} source={metricSource} />
+            <GoalCheckNotice goal={goal} source={metricSource} canEdit={canEdit} />
 
             {/* Tab strip */}
             <div
@@ -734,6 +749,13 @@ export function GoalDetailClient({
                                         '—'
                                     )}
                                 </DetailRow>
+                                {goal.lastCheckedAt ? (
+                                    <DetailRow label={t('details.lastGoodCheck')}>
+                                        <time dateTime={goal.lastCheckedAt}>
+                                            {dateTimeText(goal.lastCheckedAt, DAY_AND_TIME)}
+                                        </time>
+                                    </DetailRow>
+                                ) : null}
                                 <DetailRow label={t('details.deadline')}>
                                     {goal.deadline ? (
                                         <time dateTime={goal.deadline}>

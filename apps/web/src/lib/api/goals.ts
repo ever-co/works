@@ -1,6 +1,7 @@
 import 'server-only';
 import {
     isWorkMetricsSourceProblem,
+    type GoalCheckProblem,
     type RecordListView,
     type WorkMetricsSourceProblem,
     type WorkMetricsSourceStatus,
@@ -109,6 +110,11 @@ export interface Goal {
     baselineValue: number | null;
     currentValue: number | null;
     currentValueAt: string | null;
+    /** When the source last gave the number; `null` when it never did, or nothing is read. */
+    lastCheckedAt?: string | null;
+    /** Why the last check failed; `null` after a good one. */
+    lastCheckError?: GoalCheckProblem | null;
+    failedChecks?: number;
     deadline: string | null;
     checkFrequencyMinutes: number;
     nextCheckAt: string | null;
