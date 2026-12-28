@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { useState } from 'react';
-import type { ModelSelection } from '@ever-works/contracts';
+import type { ModelProviderView, ModelSelection } from '@ever-works/contracts';
 import en from '../../../messages/en.json';
 
 const router = vi.hoisted(() => ({ refresh: vi.fn() }));
@@ -29,9 +29,10 @@ interface ShownProps {
     stored: AgentModelPair;
     workspaceModel?: ModelSelection | null;
     belongsToWork?: boolean;
+    modelProviders?: ModelProviderView[];
 }
 
-function Shown({ stored, workspaceModel, belongsToWork = false }: ShownProps) {
+function Shown({ stored, workspaceModel, belongsToWork = false, modelProviders }: ShownProps) {
     const [pair, setPair] = useState(stored);
     const change = (next: AgentModelPair) => {
         changed(next);
@@ -45,6 +46,8 @@ function Shown({ stored, workspaceModel, belongsToWork = false }: ShownProps) {
                 providers={PROVIDERS}
                 workspaceModel={workspaceModel}
                 belongsToWork={belongsToWork}
+                modelProviders={modelProviders}
+                canManageModels
             />
         </NextIntlClientProvider>
     );
@@ -62,6 +65,28 @@ describe('AgentModelPanel', () => {
         expect(screen.getByText('big-model from Provider A')).toBeTruthy();
         expect(screen.queryByTestId('agent-ai-provider')).toBeNull();
         expect(screen.queryByText(texts.inWork)).toBeNull();
+    });
+
+    it('warns when the AI provider the Agent uses has no key', () => {
+        const withoutKey: ModelProviderView = {
+            providerPluginId: 'provider-a',
+            providerName: 'Provider A',
+            credentialFields: [],
+            acceptsAccounts: true,
+            accountCount: 0,
+            isUsable: false,
+        };
+        const shown = <Shown stored={OWN} workspaceModel={WORKSPACE_MODEL} />;
+        const { rerender } = render(shown);
+        expect(screen.queryByTestId('model-key-notice')).toBeNull();
+
+        rerender(
+            <Shown stored={OWN} workspaceModel={WORKSPACE_MODEL} modelProviders={[withoutKey]} />,
+        );
+        // Its own choice is another provider, the workspace's is the one without a key.
+        expect(screen.queryByTestId('model-key-notice')).toBeNull();
+        fireEvent.click(follow());
+        expect(screen.getByTestId('model-key-notice').textContent).toContain('Provider A');
     });
 
     it('says that the provider decides when the workspace has no default', () => {
