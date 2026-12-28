@@ -36,6 +36,8 @@ import { toast } from 'sonner';
 import type { ComparisonData, ComparisonResult } from '@/lib/api/work';
 import type { ProviderOption } from '@/lib/api/types-only';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { buildPublicComparisonUrl, formatComparisonDate } from '@/lib/utils/comparison';
 import { ProviderSelector } from '@/components/works/detail/generator/ProviderSelector';
 import {
@@ -96,6 +98,7 @@ export function ComparisonsPageClient({
     const locale = useLocale();
     const [comparisons, setComparisons] = useState<ComparisonData[]>(initialComparisons);
     const [isPending, startTransition] = useTransition();
+    const answerOf = useAnswerOf();
     const [selectedItemA, setSelectedItemA] = useState('');
     const [selectedItemB, setSelectedItemB] = useState('');
     const [queryA, setQueryA] = useState('');
@@ -194,7 +197,11 @@ export function ComparisonsPageClient({
 
     const handleGenerateNext = () => {
         startTransition(async () => {
-            const result = await generateNextComparison(workId);
+            const result = await answerOf(generateNextComparison(workId));
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
 
             if (result.status === 'success') {
                 toast.success(result.message);
@@ -219,7 +226,13 @@ export function ComparisonsPageClient({
         }
 
         startTransition(async () => {
-            const result = await generateManualComparison(workId, selectedItemA, selectedItemB);
+            const result = await answerOf(
+                generateManualComparison(workId, selectedItemA, selectedItemB),
+            );
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
 
             if (result.status === 'success') {
                 toast.success(result.message);
@@ -238,7 +251,11 @@ export function ComparisonsPageClient({
         setDeleteSlug(null);
 
         startTransition(async () => {
-            const result = await deleteComparison(workId, slug);
+            const result = await answerOf(deleteComparison(workId, slug));
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
 
             if (result.status === 'success') {
                 toast.success(t('toast.deleted'));
@@ -257,7 +274,14 @@ export function ComparisonsPageClient({
     };
 
     const handleGenerateAllClick = async () => {
-        const { count } = await getRemainingComparisonCount(workId);
+        const remaining = await answerOf(getRemainingComparisonCount(workId), {
+            canRepeat: true,
+        });
+        if (isLostAnswer(remaining)) {
+            toast.error(remaining.error);
+            return;
+        }
+        const { count } = remaining;
         if (count === 0) {
             toast.info(t('toast.noRemaining'));
             return;
@@ -276,9 +300,14 @@ export function ComparisonsPageClient({
         let errors = 0;
         let consecutiveErrors = 0;
         let isAlreadyRunning = false;
+        let lostAnswer: string | null = null;
 
         while (!cancelRef.current) {
-            const result = await generateNextComparison(workId);
+            const result = await answerOf(generateNextComparison(workId));
+            if (isLostAnswer(result)) {
+                lostAnswer = result.error;
+                break;
+            }
 
             if (result.status === 'success') {
                 completed++;
@@ -300,6 +329,15 @@ export function ComparisonsPageClient({
 
         setIsGeneratingAll(false);
 
+        if (lostAnswer) {
+            toast.error(lostAnswer);
+            // `refreshComparisons` reloads the page when it fails, and without a connection that
+            // would leave the person with no page at all.
+            const updated = await answerOf(listComparisons(workId), { canRepeat: true });
+            if (!isLostAnswer(updated)) setComparisons(updated);
+            return;
+        }
+
         if (isAlreadyRunning) {
             toast.info(t('toast.alreadyRunning'));
         } else if (cancelRef.current) {
@@ -309,7 +347,7 @@ export function ComparisonsPageClient({
         }
 
         await refreshComparisons();
-    }, [workId, refreshComparisons, remainingCount, t]);
+    }, [answerOf, workId, refreshComparisons, remainingCount, t]);
 
     const handleStopGenerateAll = () => {
         cancelRef.current = true;
@@ -339,11 +377,14 @@ export function ComparisonsPageClient({
     const handleSaveAiConfig = async () => {
         setIsSavingAiConfig(true);
         try {
-            const result = await saveComparisonAiConfig(workId, {
-                provider: aiProvider || null,
-                model: aiModel || null,
-                extendedAnalysis,
-            });
+            const result = await answerOf(
+                saveComparisonAiConfig(workId, {
+                    provider: aiProvider || null,
+                    model: aiModel || null,
+                    extendedAnalysis,
+                }),
+                { canRepeat: true },
+            );
             if (result.success) {
                 toast.success(t('toast.aiConfigSaved'));
             } else {
