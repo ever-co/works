@@ -166,6 +166,25 @@ The role enum that _does_ grant and restrict things is `WorkMemberRole` — Owne
 Every `/api/organizations/:orgId/…` route answers `404` for an unknown ID and for an ID that exists in someone else's workspace. That is deliberate: a probe cannot tell the two apart, so other people's Organization IDs stay opaque.
 :::
 
+## Settings → Sharing
+
+**`/settings/sharing`** publishes a read-only view of the Organization's Task board at one link. Whoever opens the link needs no account.
+
+1. Open **Settings → Sharing** and press **Preview as a visitor** to see exactly what would be public. The preview counts no visit.
+2. Press **Turn on sharing** and confirm. From then on anyone with the link can read the titles and labels of your Tasks, the names of your Agents and your recent activity.
+3. Press **Copy** and send the link. The page refreshes itself every 20 seconds.
+
+Visitors never see chat, decisions, runs, receipts, costs, email, Memory, settings or who a person is. A Task title is published as you wrote it, so keep private things out of it.
+
+| Control              | What it does                                                                                                                 |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Regenerate link**  | Makes a new link. The old one stops working at once, for everybody who has it.                                               |
+| **Turn off sharing** | Closes the page but keeps the link: it works again when you turn sharing on.                                                 |
+| **Task board**       | Takes the board off the page. As it is the only section today, the link then says it is no longer active.                    |
+| **Search engines**   | Blocked by default. When allowed, the page can appear in search results, and a search engine may keep a copy of what it saw. |
+
+Under the link you see when it was made or last regenerated, how often it was opened and when it was opened last. Only the workspace owner can change any of this or see the link; a member sees whether sharing is on. A link that was turned off, replaced or never existed shows the same "no longer active" page.
+
 ## Tenant vs. Organization
 
 Underneath the Organization there is a second, internal primitive: the **Tenant**. The Tenant is the account container — one per user, created lazily the first time you make an Organization — and it is what every business row is ultimately scoped by; the Organization is the user-facing workspace you name, share and switch between, and one Tenant can hold several. You will never see the word "Tenant" in the product, and there is nothing to configure: it exists so that access, billing seats and data isolation have a single stable boundary while your Organizations come and go. The full model — scope tiers, the ownership guard, the backfill that runs when you create your first Organization — is documented in [Teams & Organizations](../advanced/teams-and-organizations.md) and [Multi-Tenancy & Isolation](../advanced/multi-tenancy.md).
@@ -272,27 +291,32 @@ Self-hosted installs have a platform-admin flag for cross-user operations such a
 
 Everything needs a session token or an API key unless marked public.
 
-| Method   | Path                                          | What it does                                                                                  |
-| -------- | --------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `POST`   | `/api/organizations`                          | Create an Organization (`name`, optional `slug`, optional `vision`)                           |
-| `GET`    | `/api/organizations`                          | List your Organizations, newest first                                                         |
-| `GET`    | `/api/organizations/check-slug?value=`        | **Public**, 30/min — slug availability                                                        |
-| `GET`    | `/api/organizations/:slug`                    | Fetch one by slug                                                                             |
-| `PATCH`  | `/api/organizations/:id`                      | Update `displayName`, `legalName`, `countryCode`, `vision`, `mergePolicy`, `connectionPolicy` |
-| `POST`   | `/api/organizations/:id/upgrade-from-account` | Move your existing rows in — first-Organization only, else `409`                              |
-| `POST`   | `/api/organizations/register-company`         | Register a Company (`name`, optional `legalName`, `countryCode`, `slug`)                      |
-| `POST`   | `/api/organizations/import-company`           | Import a prebuilt company, 5/min (`templateSlug`, optional `name`)                            |
-| `GET`    | `/api/org-templates`                          | The prebuilt-company catalog; `[]` when unreachable                                           |
-| `GET`    | `/api/organizations/:orgId/members`           | The roster                                                                                    |
-| `DELETE` | `/api/organizations/:orgId/members/:userId`   | Remove a member (never the owner; the dashboard offers no Remove on your own row)             |
-| `PATCH`  | `/api/organizations/:orgId/members/:userId`   | Change a member's role (`admin` or `member`), workspace owner only                            |
-| `GET`    | `/api/organizations/:orgId/invitations`       | Invitations issued for this Organization                                                      |
-| `POST`   | `/api/organizations/:orgId/invitations`       | Invite by email, 10/min — the token is never returned                                         |
-| `DELETE` | `/api/organizations/:orgId/invitations/:id`   | Revoke a pending invitation                                                                   |
-| `POST`   | `/api/org-invite/preview`                     | **Public**, 10/min — read an invitation without consuming it                                  |
-| `POST`   | `/api/org-invite/accept`                      | Redeem it as the signed-in user                                                               |
-| `GET`    | `/api/users/me/scope`                         | The workspace you land in on login                                                            |
-| `POST`   | `/api/users/me/scope`                         | Set it (`organizationSlug`)                                                                   |
+| Method   | Path                                               | What it does                                                                                  |
+| -------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `POST`   | `/api/organizations`                               | Create an Organization (`name`, optional `slug`, optional `vision`)                           |
+| `GET`    | `/api/organizations`                               | List your Organizations, newest first                                                         |
+| `GET`    | `/api/organizations/check-slug?value=`             | **Public**, 30/min — slug availability                                                        |
+| `GET`    | `/api/organizations/:slug`                         | Fetch one by slug                                                                             |
+| `PATCH`  | `/api/organizations/:id`                           | Update `displayName`, `legalName`, `countryCode`, `vision`, `mergePolicy`, `connectionPolicy` |
+| `POST`   | `/api/organizations/:id/upgrade-from-account`      | Move your existing rows in — first-Organization only, else `409`                              |
+| `POST`   | `/api/organizations/register-company`              | Register a Company (`name`, optional `legalName`, `countryCode`, `slug`)                      |
+| `POST`   | `/api/organizations/import-company`                | Import a prebuilt company, 5/min (`templateSlug`, optional `name`)                            |
+| `GET`    | `/api/org-templates`                               | The prebuilt-company catalog; `[]` when unreachable                                           |
+| `GET`    | `/api/organizations/:orgId/members`                | The roster                                                                                    |
+| `DELETE` | `/api/organizations/:orgId/members/:userId`        | Remove a member (never the owner; the dashboard offers no Remove on your own row)             |
+| `PATCH`  | `/api/organizations/:orgId/members/:userId`        | Change a member's role (`admin` or `member`), workspace owner only                            |
+| `GET`    | `/api/organizations/:orgId/invitations`            | Invitations issued for this Organization                                                      |
+| `POST`   | `/api/organizations/:orgId/invitations`            | Invite by email, 10/min — the token is never returned                                         |
+| `DELETE` | `/api/organizations/:orgId/invitations/:id`        | Revoke a pending invitation                                                                   |
+| `POST`   | `/api/org-invite/preview`                          | **Public**, 10/min — read an invitation without consuming it                                  |
+| `POST`   | `/api/org-invite/accept`                           | Redeem it as the signed-in user                                                               |
+| `GET`    | `/api/organizations/:orgId/shared-view`            | The sharing settings; the link itself for the owner only                                      |
+| `POST`   | `/api/organizations/:orgId/shared-view`            | Turn sharing on, owner only                                                                   |
+| `PATCH`  | `/api/organizations/:orgId/shared-view`            | Turn it off (`status: paused`), choose `sections`, set `searchIndexable`, owner only          |
+| `POST`   | `/api/organizations/:orgId/shared-view/regenerate` | Replace the link, 10/min, owner only                                                          |
+| `DELETE` | `/api/organizations/:orgId/shared-view`            | Delete the published view with its link and counters, owner only                              |
+| `GET`    | `/api/users/me/scope`                              | The workspace you land in on login                                                            |
+| `POST`   | `/api/users/me/scope`                              | Set it (`organizationSlug`)                                                                   |
 
 Two of these are `POST` for what is really a read — the invitation preview and accept — so the token stays out of URLs, request logs and error-tracking payloads.
 

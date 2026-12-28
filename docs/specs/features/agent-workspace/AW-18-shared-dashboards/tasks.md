@@ -302,7 +302,7 @@ Ships FR-1…FR-24 and FR-34…FR-49. The Knowledge toggle renders disabled unti
 
 ### Web
 
-- [ ] **T17**. Add the routes and make the share route public.
+- [x] **T17**. Add the routes and make the share route public.
     - In `apps/web/src/lib/constants.ts`: add
       `DASHBOARD_SETTINGS_SHARING: '/settings/sharing'`, `SHARE_VIEW: '/share/:token'`
       and a `shareView(token)` href helper; add `ROUTES.SHARE_VIEW` to `PUBLIC_ROUTES`
@@ -347,23 +347,27 @@ Ships FR-1…FR-24 and FR-34…FR-49. The Knowledge toggle renders disabled unti
     - **Done when**: a blocked view returns the header (API) and the meta (page); an indexable view returns
       neither; and `/robots.txt` is byte-identical whatever any Shared view's setting is.
 
-- [ ] **T20**. Build Settings → Sharing.
+- [x] **T20**. Build Settings → Sharing.
     - Create `apps/web/src/app/[locale]/(dashboard)/settings/sharing/page.tsx`,
-      `apps/web/src/components/settings/SharingSettings.tsx`, and
-      `apps/web/src/app/actions/shared-view.ts` (`getSharedView`, `createSharedView`,
-      `regenerateSharedViewLink`, `updateSharedView`, `deleteSharedView`,
-      `getKnowledgeClassCounts`).
+      `apps/web/src/components/settings/SharingSettings.tsx` with its parts in
+      `components/settings/sharing/`, and `apps/web/src/app/actions/shared-view.ts`
+      (`getSharedView`, `createSharedView`, `regenerateSharedViewLink`, `updateSharedView`,
+      `previewSharedView`). Deleting the view has no control in `spec.md` §6 and stays an API
+      route; the class counts come with the knowledge section (P3).
     - Add the `Sharing` entry after `Organization` in
       `apps/web/src/app/[locale]/(dashboard)/settings/settings-layout-client.tsx`.
     - Render all states from `spec.md` §6.2–§6.4, including the non-owner read-only state
-      and all three confirmation dialogs with their exact copy.
+      and a confirmation before turning on, turning off, regenerating, and allowing or
+      blocking search engines. The first one says that Task titles become readable by anyone
+      with the link.
     - The Knowledge toggle renders disabled with the existing "coming soon" treatment
       until P3.
     - **Test**: `apps/web/src/components/settings/SharingSettings.unit.spec.tsx` —
       non-owner never receives the link in props; every destructive action is behind a
       confirmation.
 
-- [ ] **T21**. Add the P1 i18n keys.
+- [ ] **T21**. Add the P1 i18n keys. (`dashboard.sharing` and `share` are in all 21 files; the
+      `notifications-v2` keys are not.)
     - Add the `dashboard.sharing` and top-level `share` namespaces to
       `apps/web/messages/en.json` exactly as listed in
       [`plan.md` §8.1 and §8.3](./plan.md#8-i18n), plus
