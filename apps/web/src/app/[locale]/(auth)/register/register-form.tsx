@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/lib/constants';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { OAuthProvider } from '@/lib/api/enums';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useEarlyInput } from '@/lib/hooks/use-early-input';
 import { useMounted } from '@/lib/hooks/use-mounted';
 import type { TermsAcceptanceDocument } from '@/lib/api/types-only';
@@ -57,6 +58,7 @@ export default function RegisterForm({
     // would otherwise have read after.
     const tv = useTranslations('validation.auth');
     const [isPending, startTransition] = useTransition();
+    const answerOf = useAnswerOf();
     const router = useRouter();
 
     const [formData, setFormData] = useState({
@@ -189,7 +191,7 @@ export default function RegisterForm({
         }
 
         startTransition(async () => {
-            const response = await registerAction(
+            const registration = registerAction(
                 formData.name,
                 formData.email,
                 formData.password,
@@ -203,6 +205,8 @@ export default function RegisterForm({
                     locale,
                 })),
             );
+            // When the account was created after all, a second try answers that the address is taken.
+            const response = await answerOf(registration, { canRepeat: true });
 
             if (response && !response.success) {
                 setErrors({ general: response.error || t('errors.generic') });
