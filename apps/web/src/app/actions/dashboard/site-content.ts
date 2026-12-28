@@ -1,5 +1,6 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import {
@@ -72,6 +73,11 @@ export async function saveSiteContent(
     await requireUser();
     try {
         const saved = await siteContentAPI.save(workId, request);
+        const isPublished = saved.changed && !saved.pullRequest;
+        if (isPublished) {
+            // The Back button shows a visited page as it was: with the old copy and its old version.
+            revalidatePath(ROUTES.DASHBOARD_WORK_HOME_PAGE(workId));
+        }
         return { status: 'saved', saved };
     } catch (error) {
         if (codeOf(error) === CODES.CHANGED_MEANWHILE) {
