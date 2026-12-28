@@ -10436,6 +10436,7 @@
                         "deploySuccess": "Bereitstellung erfolgreich gestartet",
                         "deployPending": "Bereitstellung wird in die Warteschlange gestellt und startet bald",
                         "deployFailed": "Bereitstellung fehlgeschlagen",
+                        "deployTryAgain": "Erneut versuchen",
                         "deployError": "Bei der Bereitstellung ist ein Fehler aufgetreten",
                         "saveSettingsFailed": "Einstellungen konnten nicht gespeichert werden",
                         "saveSettingsBeforeDeploymentFailed": "Einstellungen konnten vor der Bereitstellung nicht gespeichert werden",
@@ -16069,6 +16070,13 @@
         },
         "deploy": {
             "deployFailed": "Bereitstellung fehlgeschlagen",
+            "startRefused": {
+                "permission": "GitHub hat den Build nicht gestartet: Das verbundene Konto darf in diesem Repository keine Workflows ausführen. Prüfen Sie die GitHub-Verbindung und ob Actions für das Repository eingeschaltet sind, und versuchen Sie es dann erneut. Ihre Seiten wurden nicht verändert.",
+                "rateLimit": "GitHub begrenzt gerade die Anfragen und hat den Build nicht gestartet. Versuchen Sie es in ein paar Minuten erneut. Ihre Seiten wurden nicht verändert.",
+                "unavailable": "GitHub hat nicht wie erwartet geantwortet und den Build nicht gestartet. Versuchen Sie es in ein paar Minuten erneut. Ihre Seiten wurden nicht verändert.",
+                "workflowNotFound": "GitHub findet den Bereitstellungs-Workflow dieses Repositorys nicht. Prüfen Sie, ob Actions eingeschaltet sind und ob der Workflow im Standardbranch liegt, und versuchen Sie es dann erneut. Ihre Seiten wurden nicht verändert.",
+                "workflowRejected": "GitHub nimmt den Bereitstellungs-Workflow dieses Repositorys nicht an. Öffnen Sie dort den Tab „Actions“, um den Grund zu sehen, und versuchen Sie es dann erneut. Ihre Seiten wurden nicht verändert."
+            },
             "updateRepositoryFailed": "Repository-Aktualisierung fehlgeschlagen",
             "updateSettingsFailed": "Work-Vorlageneinstellungen konnten nicht aktualisiert werden"
         }

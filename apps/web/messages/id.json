@@ -10195,6 +10195,7 @@
                         "deploySuccess": "Penyebaran dimulai dengan sukses",
                         "deployPending": "Penyebaran sedang antri dan akan segera dimulai",
                         "deployFailed": "Gagal menyebarkan",
+                        "deployTryAgain": "Coba lagi",
                         "deployError": "Terjadi kesalahan selama penyebaran",
                         "saveSettingsFailed": "Gagal menyimpan pengaturan",
                         "saveSettingsBeforeDeploymentFailed": "Gagal menyimpan pengaturan sebelum penyebaran",
@@ -16070,6 +16071,13 @@
         },
         "deploy": {
             "deployFailed": "Gagal menyebarkan",
+            "startRefused": {
+                "permission": "GitHub tidak memulai build: akun yang terhubung tidak boleh menjalankan workflow di repositori ini. Periksa koneksi GitHub dan pastikan Actions aktif untuk repositori ini, lalu coba lagi. Halaman Anda tidak berubah.",
+                "rateLimit": "GitHub sedang membatasi permintaan dan tidak memulai build. Coba lagi dalam beberapa menit. Halaman Anda tidak berubah.",
+                "unavailable": "GitHub tidak menjawab seperti yang diharapkan dan tidak memulai build. Coba lagi dalam beberapa menit. Halaman Anda tidak berubah.",
+                "workflowNotFound": "GitHub tidak menemukan workflow penyebaran repositori ini. Pastikan Actions aktif dan workflow ada di branch default, lalu coba lagi. Halaman Anda tidak berubah.",
+                "workflowRejected": "GitHub tidak menerima workflow penyebaran repositori ini. Buka tab Actions untuk melihat alasannya, lalu coba lagi. Halaman Anda tidak berubah."
+            },
             "updateRepositoryFailed": "Gagal memperbarui repositori",
             "updateSettingsFailed": "Gagal memperbarui pengaturan template Work"
         }

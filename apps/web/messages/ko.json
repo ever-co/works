@@ -10195,6 +10195,7 @@
                         "deploySuccess": "배포가 성공적으로 시작되었습니다",
                         "deployPending": "배포가 대기열에 추가되었으며 곧 시작됩니다",
                         "deployFailed": "배포 실패",
+                        "deployTryAgain": "다시 시도",
                         "deployError": "배포 중 오류가 발생했습니다",
                         "saveSettingsFailed": "설정 저장 실패",
                         "saveSettingsBeforeDeploymentFailed": "배포 전에 설정 저장 실패",
@@ -16070,6 +16071,13 @@
         },
         "deploy": {
             "deployFailed": "배포 실패",
+            "startRefused": {
+                "permission": "GitHub에서 빌드를 시작하지 않았습니다. 연결된 계정에 이 저장소의 워크플로를 실행할 권한이 없습니다. GitHub 연결과 저장소의 Actions가 켜져 있는지 확인한 후 다시 시도하세요. 페이지는 변경되지 않았습니다.",
+                "rateLimit": "GitHub에서 현재 요청 수를 제한하고 있어 빌드를 시작하지 않았습니다. 몇 분 후에 다시 시도하세요. 페이지는 변경되지 않았습니다.",
+                "unavailable": "GitHub에서 예상한 응답이 없어 빌드가 시작되지 않았습니다. 몇 분 후에 다시 시도하세요. 페이지는 변경되지 않았습니다.",
+                "workflowNotFound": "GitHub에서 이 저장소의 배포 워크플로를 찾지 못합니다. Actions가 켜져 있고 기본 브랜치에 워크플로가 있는지 확인한 후 다시 시도하세요. 페이지는 변경되지 않았습니다.",
+                "workflowRejected": "GitHub에서 이 저장소의 배포 워크플로를 받아들이지 않습니다. 저장소의 Actions 탭에서 이유를 확인한 후 다시 시도하세요. 페이지는 변경되지 않았습니다."
+            },
             "updateRepositoryFailed": "리포지토리 업데이트 실패",
             "updateSettingsFailed": "Work 템플릿 설정 업데이트 실패"
         }

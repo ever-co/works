@@ -10195,6 +10195,7 @@
                         "deploySuccess": "Deployment succesvol gestart",
                         "deployPending": "Deployment staat in de wachtrij en start binnenkort",
                         "deployFailed": "Deployen mislukt",
+                        "deployTryAgain": "Opnieuw proberen",
                         "deployError": "Er is een fout opgetreden tijdens het deployen",
                         "saveSettingsFailed": "Instellingen opslaan mislukt",
                         "saveSettingsBeforeDeploymentFailed": "Instellingen opslaan vóór het deployen mislukt",
@@ -16070,6 +16071,13 @@
         },
         "deploy": {
             "deployFailed": "Deployen mislukt",
+            "startRefused": {
+                "permission": "GitHub heeft de build niet gestart: het gekoppelde account mag geen workflows uitvoeren in deze repository. Controleer de GitHub-koppeling en of Actions voor de repository aanstaat, en probeer het dan opnieuw. Je pagina's zijn niet gewijzigd.",
+                "rateLimit": "GitHub beperkt op dit moment het aantal verzoeken en heeft de build niet gestart. Probeer het over een paar minuten opnieuw. Je pagina's zijn niet gewijzigd.",
+                "unavailable": "GitHub antwoordde niet zoals verwacht en heeft de build niet gestart. Probeer het over een paar minuten opnieuw. Je pagina's zijn niet gewijzigd.",
+                "workflowNotFound": "GitHub vindt de deploy-workflow van deze repository niet. Controleer of Actions aanstaat en of de workflow in de standaardbranch staat, en probeer het dan opnieuw. Je pagina's zijn niet gewijzigd.",
+                "workflowRejected": "GitHub accepteert de deploy-workflow van deze repository niet. Open het tabblad Actions om te zien waarom, en probeer het dan opnieuw. Je pagina's zijn niet gewijzigd."
+            },
             "updateRepositoryFailed": "Repository bijwerken mislukt",
             "updateSettingsFailed": "Work-sjablooninstellingen bijwerken mislukt"
         }

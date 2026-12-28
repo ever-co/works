@@ -10195,6 +10195,7 @@
                         "deploySuccess": "Dağıtım başarıyla başlatıldı",
                         "deployPending": "Dağıtım kuyruğa alındı ve kısa süre sonra başlayacak",
                         "deployFailed": "Dağıtım başarısız",
+                        "deployTryAgain": "Tekrar dene",
                         "deployError": "Dağıtım sırasında bir hata oluştu",
                         "saveSettingsFailed": "Ayarlar kaydedilemedi",
                         "saveSettingsBeforeDeploymentFailed": "Dağıtım öncesi ayarlar kaydedilemedi",
@@ -16070,6 +16071,13 @@
         },
         "deploy": {
             "deployFailed": "Dağıtım başarısız",
+            "startRefused": {
+                "permission": "GitHub derlemeyi başlatmadı: bağlı hesabın bu depoda iş akışı çalıştırma izni yok. GitHub bağlantısını ve depoda Actions özelliğinin açık olduğunu kontrol edip tekrar deneyin. Sayfalarınız değişmedi.",
+                "rateLimit": "GitHub şu anda istek sayısını sınırlıyor ve derlemeyi başlatmadı. Birkaç dakika sonra tekrar deneyin. Sayfalarınız değişmedi.",
+                "unavailable": "GitHub beklendiği gibi yanıt vermedi ve derlemeyi başlatmadı. Birkaç dakika sonra tekrar deneyin. Sayfalarınız değişmedi.",
+                "workflowNotFound": "GitHub bu deponun dağıtım iş akışını bulamıyor. Actions özelliğinin açık olduğunu ve iş akışının varsayılan dalda bulunduğunu kontrol edip tekrar deneyin. Sayfalarınız değişmedi.",
+                "workflowRejected": "GitHub bu deponun dağıtım iş akışını kabul etmiyor. Nedenini görmek için Actions sekmesini açın, sonra tekrar deneyin. Sayfalarınız değişmedi."
+            },
             "updateRepositoryFailed": "Depo güncellenemedi",
             "updateSettingsFailed": "Work şablonu ayarları güncellenemedi"
         }

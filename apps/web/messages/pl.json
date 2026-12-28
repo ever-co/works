@@ -10195,6 +10195,7 @@
                         "deploySuccess": "Wdrożenie rozpoczęte pomyślnie",
                         "deployPending": "Wdrożenie jest w kolejce i wkrótce rozpocznie się",
                         "deployFailed": "Nie udało się wdrożyć",
+                        "deployTryAgain": "Spróbuj ponownie",
                         "deployError": "Wystąpił błąd podczas wdrożenia",
                         "saveSettingsFailed": "Nie udało się zapisać ustawień",
                         "saveSettingsBeforeDeploymentFailed": "Nie udało się zapisać ustawień przed wdrożeniem",
@@ -16070,6 +16071,13 @@
         },
         "deploy": {
             "deployFailed": "Nie udało się wdrożyć",
+            "startRefused": {
+                "permission": "GitHub nie rozpoczął budowania: połączone konto nie może uruchamiać workflow w tym repozytorium. Sprawdź połączenie z GitHubem i to, czy Actions są włączone w repozytorium, a potem spróbuj ponownie. Twoje strony nie zostały zmienione.",
+                "rateLimit": "GitHub ogranicza teraz liczbę żądań i nie rozpoczął budowania. Spróbuj ponownie za kilka minut. Twoje strony nie zostały zmienione.",
+                "unavailable": "GitHub nie odpowiedział zgodnie z oczekiwaniami i nie rozpoczął budowania. Spróbuj ponownie za kilka minut. Twoje strony nie zostały zmienione.",
+                "workflowNotFound": "GitHub nie znajduje workflow wdrożenia w tym repozytorium. Sprawdź, czy Actions są włączone i czy workflow jest w gałęzi domyślnej, a potem spróbuj ponownie. Twoje strony nie zostały zmienione.",
+                "workflowRejected": "GitHub nie przyjmuje workflow wdrożenia z tego repozytorium. Otwórz kartę Actions, aby zobaczyć przyczynę, a potem spróbuj ponownie. Twoje strony nie zostały zmienione."
+            },
             "updateRepositoryFailed": "Nie udało się zaktualizować repozytorium",
             "updateSettingsFailed": "Nie udało się zaktualizować ustawień szablonu Work"
         }

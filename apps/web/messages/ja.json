@@ -10195,6 +10195,7 @@
                         "deploySuccess": "デプロイが正常に開始されました",
                         "deployPending": "デプロイがキューに入れられ、間もなく開始されます",
                         "deployFailed": "デプロイに失敗しました",
+                        "deployTryAgain": "再試行",
                         "deployError": "デプロイ中にエラーが発生しました",
                         "saveSettingsFailed": "設定の保存に失敗しました",
                         "saveSettingsBeforeDeploymentFailed": "デプロイ前の設定保存に失敗しました",
@@ -16070,6 +16071,13 @@
         },
         "deploy": {
             "deployFailed": "デプロイに失敗しました",
+            "startRefused": {
+                "permission": "GitHub はビルドを開始しませんでした。接続中のアカウントには、このリポジトリでワークフローを実行する権限がありません。GitHub の接続と、リポジトリで Actions が有効になっていることを確認してから、もう一度お試しください。ページは変更されていません。",
+                "rateLimit": "GitHub が現在リクエスト数を制限しているため、ビルドは開始されませんでした。数分後にもう一度お試しください。ページは変更されていません。",
+                "unavailable": "GitHub から想定どおりの応答がなく、ビルドは開始されませんでした。数分後にもう一度お試しください。ページは変更されていません。",
+                "workflowNotFound": "GitHub がこのリポジトリのデプロイ用ワークフローを見つけられません。Actions が有効で、デフォルトブランチにワークフローがあることを確認してから、もう一度お試しください。ページは変更されていません。",
+                "workflowRejected": "GitHub がこのリポジトリのデプロイ用ワークフローを受け付けません。リポジトリの Actions タブで理由を確認してから、もう一度お試しください。ページは変更されていません。"
+            },
             "updateRepositoryFailed": "リポジトリの更新に失敗しました",
             "updateSettingsFailed": "Work テンプレート設定の更新に失敗しました"
         }
