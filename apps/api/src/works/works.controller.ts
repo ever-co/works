@@ -10,6 +10,7 @@ import {
     Inject,
     NotFoundException,
     Param,
+    ParseUUIDPipe,
     Patch,
     Post,
     Put,
@@ -418,6 +419,12 @@ export class WorksController {
         description:
             'Only Works of this kind (exact persisted kind, e.g. `project`). An unknown kind answers 400.',
     })
+    @ApiQuery({
+        name: 'organizationId',
+        required: false,
+        description:
+            'Only the Works of this Organization, among the ones you may open. Anything but an id answers 400.',
+    })
     @ApiResponse({
         status: 200,
         description:
@@ -432,6 +439,7 @@ export class WorksController {
         @Query('kind') kind?: string,
         // Appended LAST so positional callers (specs) keep their meaning.
         @Req() req?: MachinePrincipalRequest,
+        @Query('organizationId', new ParseUUIDPipe({ optional: true })) organizationId?: string,
     ) {
         const kindFilter = kind?.trim().toLowerCase() || undefined;
         if (kindFilter && !(WORK_KINDS as readonly string[]).includes(kindFilter)) {
@@ -448,6 +456,7 @@ export class WorksController {
         // Works of the Organization it was minted for (`null` = personal
         // scope). Every other credential lists exactly what it always did.
         const pin = fleetRunOrganizationPin(req);
+        const askedFor = organizationId ? { organizationId } : {};
 
         return this.workQueryService.getWorks(
             {
@@ -455,6 +464,8 @@ export class WorksController {
                 offset: parsedOffset && !isNaN(parsedOffset) ? parsedOffset : undefined,
                 search: search || undefined,
                 kind: kindFilter,
+                ...askedFor,
+                // The pin of a run token wins over what its request asks for.
                 ...(pin ? { organizationId: pin.organizationId } : {}),
             },
             user,
