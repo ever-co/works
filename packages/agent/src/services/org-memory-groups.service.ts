@@ -20,8 +20,6 @@ export interface OrgMemoryGroups {
     teams: OrgMemoryGroup[];
 }
 
-const MAX_MISSIONS = 500;
-
 interface WorkLink {
     groupId: string;
     workId: string;
@@ -75,7 +73,6 @@ export class OrgMemoryGroupsService {
             userId,
             scope,
             view: 'organization',
-            take: MAX_MISSIONS,
             refine: (query, alias) => {
                 const links = query
                     .subQuery()

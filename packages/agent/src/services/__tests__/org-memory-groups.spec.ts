@@ -22,6 +22,7 @@ const COLLEAGUE = '22222222-2222-4222-8222-222222222222';
 const TENANT = '99999999-9999-4999-8999-999999999999';
 const ORG = '55555555-5555-4555-8555-555555555555';
 const OTHER_ORG = '66666666-6666-4666-8666-666666666666';
+const LARGE_ORG = '77777777-7777-4777-8777-777777777777';
 const SITE = '44444444-4444-4444-8444-444444444441';
 const BLOG = '44444444-4444-4444-8444-444444444442';
 const SHOP = '44444444-4444-4444-8444-444444444443';
@@ -149,6 +150,38 @@ describe('OrgMemoryGroupsService', () => {
         expect(groups.missions[0].workIds.sort()).toEqual([SITE, BLOG]);
         expect(groups.teams.map((team) => team.label)).toEqual(['Growth']);
         expect(groups.teams[0].workIds).toEqual([SHOP]);
+    });
+
+    it('leaves no Mission of a large organization out', async () => {
+        const missions = dataSource.getRepository(Mission);
+        const saved = await missions.save(
+            Array.from({ length: 501 }, (_, index) =>
+                missions.create({
+                    userId: LEAD,
+                    tenantId: TENANT,
+                    organizationId: LARGE_ORG,
+                    title: `Mission ${index}`,
+                    description: 'One of many',
+                    type: MissionType.ONE_SHOT,
+                    status: MissionStatus.ACTIVE,
+                }),
+            ),
+            { chunk: 100 },
+        );
+        const links = dataSource.getRepository(MissionWork);
+        await links.save(
+            saved.map(({ id }) =>
+                links.create({ missionId: id, workId: SITE, userId: LEAD, relation: 'improves' }),
+            ),
+            { chunk: 100 },
+        );
+
+        const groups = await service.forOrganization(LEAD, {
+            tenantId: TENANT,
+            organizationId: LARGE_ORG,
+        });
+
+        expect(groups.missions).toHaveLength(501);
     });
 });
 
