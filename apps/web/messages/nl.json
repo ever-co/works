@@ -16517,6 +16517,54 @@
                 "saveFailed": "Kon het mergebeleid niet opslaan."
             }
         },
+        "toolAccessCard": {
+            "title": "Toegang tot tools",
+            "workSubtitle": "Welke tools je agenten in dit Work mogen gebruiken. Een tool die je hier blokkeert, is geblokkeerd voor al je agenten erin, ook voor nieuwe. Agenten van andere leden houden hun eigen regels.",
+            "organizationSubtitle": "Welke tools je agenten in deze organisatie mogen gebruiken. Een tool die je hier blokkeert, is geblokkeerd voor al je agenten erin, ook voor nieuwe, en geen Work of agent kan die weer inschakelen. Agenten van andere leden houden hun eigen regels.",
+            "summary": {
+                "loading": "Tools worden geladen…",
+                "none": "Er is geen tool geblokkeerd.",
+                "blocked": "Geblokkeerde tools: {blocked, number} van {total, number}"
+            },
+            "search": "Tools zoeken",
+            "blockedOnly": "Alleen geblokkeerd",
+            "noMatch": "Geen tool komt overeen. Pas de zoekopdracht of het filter aan.",
+            "groupBlocked": "Geblokkeerd: {blocked, number} van {total, number}",
+            "allowTool": "{tool} toestaan",
+            "blockedHere": "Hier geblokkeerd",
+            "blockedByRule": "Geblokkeerd door een regel hieronder",
+            "blockedAbove": {
+                "default": "Geblokkeerd op een hoger niveau",
+                "tenant": "Geblokkeerd door de werkruimte",
+                "organization": "Geblokkeerd door de organisatie"
+            },
+            "rules": {
+                "title": "Regels op naam",
+                "hint": "Blokkeert tools die niet in de lijst staan, zoals die van een verbonden MCP-server. Een naam die eindigt op * blokkeert elke tool die zo begint.",
+                "inputLabel": "Naam van de tool die je wilt blokkeren",
+                "block": "Blokkeren",
+                "remove": "Regel {rule} verwijderen",
+                "invalid": "Gebruik alleen letters, cijfers en _ . : - met één * aan het eind als je elke tool bedoelt die zo begint.",
+                "allowsNothing": "Dit niveau staat geen enkele tool toe. Schakel een tool in om die toe te staan.",
+                "allowsOnly": "Dit niveau staat alleen toe: {rules}"
+            },
+            "levels": {
+                "hint": "Wat je agenten mogen doen via elke provider die toegangsniveaus biedt.",
+                "blockedByRule": "Geblokkeerd door een bestaande regel: {rules}. Een toegangsniveau verwijdert nooit een regel die je hier hebt toegevoegd. Schakel de tool weer in om dit niveau te gebruiken."
+            },
+            "appliesNext": "Een wijziging geldt vanaf de volgende run van elke agent.",
+            "clear": {
+                "button": "Alle regels van dit niveau verwijderen",
+                "question": "Dit verwijdert alle regels en toegangsniveaus die hier zijn ingesteld. Je agenten mogen daarna elke tool gebruiken die geen ander niveau blokkeert.",
+                "confirm": "Regels verwijderen",
+                "cancel": "Annuleren"
+            },
+            "errors": {
+                "loadFailed": "De tools konden niet worden geladen.",
+                "tryAgain": "Opnieuw proberen",
+                "saveFailed": "De wijziging is niet opgeslagen. Probeer het opnieuw."
+            }
+        },
         "meetingsPage": {
             "title": "Vergaderingen",
             "subtitle": "Alle vergaderingen die het platform heeft vastgelegd, nieuwste eerst. Voeg een transcript toe en het wordt samengevat, onthouden en in je activiteitenfeed geplaatst.",

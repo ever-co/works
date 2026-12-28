@@ -16517,6 +16517,54 @@
                 "saveFailed": "Nie udało się zapisać zasad scalania."
             }
         },
+        "toolAccessCard": {
+            "title": "Dostęp do narzędzi",
+            "workSubtitle": "Których narzędzi Twoi agenci mogą używać w tym Work. Narzędzie zablokowane tutaj jest zablokowane dla wszystkich Twoich agentów w tym Work, także nowych. Agenci innych członków zachowują własne reguły.",
+            "organizationSubtitle": "Których narzędzi Twoi agenci mogą używać w tej organizacji. Narzędzie zablokowane tutaj jest zablokowane dla wszystkich Twoich agentów w tej organizacji, także nowych, i żaden Work ani agent nie może go ponownie włączyć. Agenci innych członków zachowują własne reguły.",
+            "summary": {
+                "loading": "Wczytywanie narzędzi…",
+                "none": "Żadne narzędzie nie jest zablokowane.",
+                "blocked": "Zablokowane narzędzia: {blocked, number} z {total, number}"
+            },
+            "search": "Szukaj narzędzi",
+            "blockedOnly": "Tylko zablokowane",
+            "noMatch": "Żadne narzędzie nie pasuje. Zmień wyszukiwanie lub filtr.",
+            "groupBlocked": "Zablokowane: {blocked, number} z {total, number}",
+            "allowTool": "Zezwól na {tool}",
+            "blockedHere": "Zablokowane tutaj",
+            "blockedByRule": "Zablokowane przez regułę poniżej",
+            "blockedAbove": {
+                "default": "Zablokowane na wyższym poziomie",
+                "tenant": "Zablokowane przez obszar roboczy",
+                "organization": "Zablokowane przez organizację"
+            },
+            "rules": {
+                "title": "Reguły według nazwy",
+                "hint": "Blokuje narzędzia, których nie ma na liście, na przykład te z połączonego serwera MCP. Nazwa zakończona znakiem * blokuje każde narzędzie, które tak się zaczyna.",
+                "inputLabel": "Nazwa narzędzia do zablokowania",
+                "block": "Zablokuj",
+                "remove": "Usuń regułę {rule}",
+                "invalid": "Użyj tylko liter, cyfr i znaków _ . : - oraz jednego * na końcu, jeśli chodzi o każde narzędzie, które tak się zaczyna.",
+                "allowsNothing": "Ten poziom nie zezwala na żadne narzędzie. Włącz narzędzie, aby na nie zezwolić.",
+                "allowsOnly": "Ten poziom zezwala tylko na: {rules}"
+            },
+            "levels": {
+                "hint": "Co Twoi agenci mogą robić za pośrednictwem każdego dostawcy, który oferuje poziomy dostępu.",
+                "blockedByRule": "Zablokowane przez istniejącą regułę: {rules}. Poziom dostępu nigdy nie usuwa reguły dodanej tutaj przez Ciebie. Włącz narzędzie ponownie, aby używać tego poziomu."
+            },
+            "appliesNext": "Zmiana obowiązuje od następnego uruchomienia każdego agenta.",
+            "clear": {
+                "button": "Usuń wszystkie reguły ustawione tutaj",
+                "question": "To usuwa wszystkie reguły i poziomy dostępu ustawione tutaj. Twoi agenci będą mogli wtedy używać każdego narzędzia, którego nie blokuje żaden inny poziom.",
+                "confirm": "Usuń reguły",
+                "cancel": "Anuluj"
+            },
+            "errors": {
+                "loadFailed": "Nie udało się wczytać narzędzi.",
+                "tryAgain": "Spróbuj ponownie",
+                "saveFailed": "Zmiana nie została zapisana. Spróbuj ponownie."
+            }
+        },
         "meetingsPage": {
             "title": "Spotkania",
             "subtitle": "Wszystkie spotkania zarejestrowane przez platformę, od najnowszych. Dołącz transkrypcję, a zostanie podsumowana, zapamiętana i opublikowana w Twoim strumieniu aktywności.",

@@ -16547,6 +16547,54 @@
                 "saveFailed": "Die Merge-Richtlinie konnte nicht gespeichert werden."
             }
         },
+        "toolAccessCard": {
+            "title": "Zugriff auf Werkzeuge",
+            "workSubtitle": "Welche Werkzeuge Ihre Agenten in diesem Work benutzen dürfen. Ein hier blockiertes Werkzeug ist für alle Ihre Agenten darin blockiert, auch für neue. Für Agenten anderer Mitglieder gelten deren eigene Regeln.",
+            "organizationSubtitle": "Welche Werkzeuge Ihre Agenten in dieser Organisation benutzen dürfen. Ein hier blockiertes Werkzeug ist für alle Ihre Agenten darin blockiert, auch für neue, und kein Work und kein Agent kann es wieder einschalten. Für Agenten anderer Mitglieder gelten deren eigene Regeln.",
+            "summary": {
+                "loading": "Werkzeuge werden geladen…",
+                "none": "Kein Werkzeug ist blockiert.",
+                "blocked": "Blockierte Werkzeuge: {blocked, number} von {total, number}"
+            },
+            "search": "Werkzeuge suchen",
+            "blockedOnly": "Nur blockierte",
+            "noMatch": "Kein Werkzeug passt. Ändern Sie die Suche oder den Filter.",
+            "groupBlocked": "Blockiert: {blocked, number} von {total, number}",
+            "allowTool": "{tool} erlauben",
+            "blockedHere": "Hier blockiert",
+            "blockedByRule": "Durch eine Regel unten blockiert",
+            "blockedAbove": {
+                "default": "Auf einer höheren Ebene blockiert",
+                "tenant": "Durch den Arbeitsbereich blockiert",
+                "organization": "Durch die Organisation blockiert"
+            },
+            "rules": {
+                "title": "Regeln nach Namen",
+                "hint": "Blockiert Werkzeuge, die nicht in der Liste stehen, zum Beispiel die eines verbundenen MCP-Servers. Ein Name, der mit * endet, blockiert jedes Werkzeug, das so beginnt.",
+                "inputLabel": "Name des Werkzeugs, das blockiert werden soll",
+                "block": "Blockieren",
+                "remove": "Regel {rule} entfernen",
+                "invalid": "Verwenden Sie nur Buchstaben, Ziffern und _ . : - sowie ein * am Ende, wenn jedes Werkzeug gemeint ist, das so beginnt.",
+                "allowsNothing": "Diese Ebene erlaubt gar kein Werkzeug. Schalten Sie ein Werkzeug ein, um es zu erlauben.",
+                "allowsOnly": "Diese Ebene erlaubt nur: {rules}"
+            },
+            "levels": {
+                "hint": "Was Ihre Agenten über jeden Anbieter mit Zugriffsstufen tun dürfen.",
+                "blockedByRule": "Durch eine bestehende Regel blockiert: {rules}. Eine Zugriffsstufe entfernt nie eine Regel, die Sie hier hinzugefügt haben. Schalten Sie das Werkzeug wieder ein, um diese Stufe zu nutzen."
+            },
+            "appliesNext": "Eine Änderung gilt ab dem nächsten Lauf jedes Agenten.",
+            "clear": {
+                "button": "Alle hier gesetzten Regeln entfernen",
+                "question": "Das entfernt alle hier gesetzten Regeln und Zugriffsstufen. Ihre Agenten dürfen danach jedes Werkzeug benutzen, das keine andere Ebene blockiert.",
+                "confirm": "Regeln entfernen",
+                "cancel": "Abbrechen"
+            },
+            "errors": {
+                "loadFailed": "Die Werkzeuge konnten nicht geladen werden.",
+                "tryAgain": "Erneut versuchen",
+                "saveFailed": "Die Änderung wurde nicht gespeichert. Versuchen Sie es noch einmal."
+            }
+        },
         "meetingsPage": {
             "title": "Meetings",
             "subtitle": "Alle Meetings, die die Plattform erfasst hat, das neueste zuerst. Hängen Sie ein Transkript an, und es wird zusammengefasst, gemerkt und in Ihrem Aktivitäts-Feed veröffentlicht.",

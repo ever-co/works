@@ -20,6 +20,7 @@ import { TaskIsolationSettings } from './TaskIsolationSettings';
 import { DefaultAgentSettings } from './DefaultAgentSettings';
 import { QualityGatesSettings } from './QualityGatesSettings';
 import { MergePolicySettings } from './MergePolicySettings';
+import { ToolAccessSettings } from './ToolAccessSettings';
 import { ExternalRefsSettings } from './ExternalRefsSettings';
 import { DirectoryChatSettings } from './DirectoryChatSettings';
 import { canConfigureDirectoryChat, isRepositoryWorkKind } from '@ever-works/contracts';
@@ -82,6 +83,9 @@ export function SettingsForm({
 
                 {/* Wave 3 D4 — merge policy (may agents land their own PRs) */}
                 <MergePolicySettings />
+
+                {/* The tools every Agent of this Work may use */}
+                <ToolAccessSettings />
 
                 {/* Advanced Prompts Settings */}
                 <AdvancedPromptsSettings workId={work.id} />

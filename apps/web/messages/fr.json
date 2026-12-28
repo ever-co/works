@@ -16547,6 +16547,54 @@
                 "saveFailed": "Impossible d'enregistrer la politique de fusion."
             }
         },
+        "toolAccessCard": {
+            "title": "Accès aux outils",
+            "workSubtitle": "Les outils que vos agents peuvent utiliser dans ce Work. Un outil bloqué ici l'est pour tous les agents que vous y avez, y compris les nouveaux. Les agents des autres membres gardent leurs propres règles.",
+            "organizationSubtitle": "Les outils que vos agents peuvent utiliser dans cette organisation. Un outil bloqué ici l'est pour tous les agents que vous y avez, y compris les nouveaux, et aucun Work ni agent ne peut le réactiver. Les agents des autres membres gardent leurs propres règles.",
+            "summary": {
+                "loading": "Chargement des outils…",
+                "none": "Aucun outil n'est bloqué.",
+                "blocked": "Outils bloqués : {blocked, number} sur {total, number}"
+            },
+            "search": "Rechercher un outil",
+            "blockedOnly": "Bloqués uniquement",
+            "noMatch": "Aucun outil ne correspond. Modifiez la recherche ou le filtre.",
+            "groupBlocked": "Bloqués : {blocked, number} sur {total, number}",
+            "allowTool": "Autoriser {tool}",
+            "blockedHere": "Bloqué ici",
+            "blockedByRule": "Bloqué par une règle ci-dessous",
+            "blockedAbove": {
+                "default": "Bloqué à un niveau supérieur",
+                "tenant": "Bloqué par l'espace de travail",
+                "organization": "Bloqué par l'organisation"
+            },
+            "rules": {
+                "title": "Règles par nom",
+                "hint": "Bloque des outils absents de la liste, comme ceux d'un serveur MCP connecté. Un nom qui se termine par * bloque tous les outils qui commencent ainsi.",
+                "inputLabel": "Nom de l'outil à bloquer",
+                "block": "Bloquer",
+                "remove": "Supprimer la règle {rule}",
+                "invalid": "Utilisez uniquement des lettres, des chiffres et _ . : - avec un seul * à la fin pour viser tous les outils qui commencent ainsi.",
+                "allowsNothing": "Ce niveau n'autorise aucun outil. Activez un outil pour l'autoriser.",
+                "allowsOnly": "Ce niveau autorise uniquement : {rules}"
+            },
+            "levels": {
+                "hint": "Ce que vos agents peuvent faire via chaque fournisseur qui propose des niveaux d'accès.",
+                "blockedByRule": "Bloqué par une règle existante : {rules}. Un niveau d'accès ne supprime jamais une règle que vous avez ajoutée ici. Réactivez l'outil pour utiliser ce niveau."
+            },
+            "appliesNext": "Une modification compte à partir de la prochaine exécution de chaque agent.",
+            "clear": {
+                "button": "Supprimer toutes les règles définies ici",
+                "question": "Toutes les règles et tous les niveaux d'accès définis ici seront supprimés. Vos agents pourront alors utiliser tout outil qu'aucun autre niveau ne bloque.",
+                "confirm": "Supprimer les règles",
+                "cancel": "Annuler"
+            },
+            "errors": {
+                "loadFailed": "Les outils n'ont pas pu être chargés.",
+                "tryAgain": "Réessayer",
+                "saveFailed": "La modification n'a pas été enregistrée. Réessayez."
+            }
+        },
         "meetingsPage": {
             "title": "Réunions",
             "subtitle": "Toutes les réunions enregistrées par la plateforme, de la plus récente à la plus ancienne. Joignez une transcription : elle est résumée, mémorisée et publiée dans votre fil d’activité.",
