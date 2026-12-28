@@ -59,6 +59,12 @@ describe('AttentionSection: schedules that stopped', () => {
         );
     });
 
+    it('claims no failures when their count is gone', () => {
+        draw([stopped('news', 'failures', 0)]);
+        expect(screen.getByText('“news” is paused, and its last run failed')).toBeInTheDocument();
+        expect(screen.queryByText(/0 failures/)).toBeNull();
+    });
+
     it('links to the paused schedules only when some of them have no card', () => {
         draw([stopped('prices', 'plan')], 1);
         expect(screen.queryByTestId('attention-all-paused')).toBeNull();

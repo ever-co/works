@@ -75,8 +75,13 @@ const STOP_COPY: Partial<Record<ScheduleStopReason, string>> = {
 const PAUSED_SCHEDULES_HREF = `${ROUTES.DASHBOARD_ACTIVITY_SCHEDULES}&status=paused`;
 
 function subtitleKeyOf(item: AttentionItem): string {
-    const stopKey = item.stop ? STOP_COPY[item.stop.reason] : undefined;
-    return stopKey ?? KIND_COPY[item.kind].subtitleKey;
+    const kindKey = KIND_COPY[item.kind].subtitleKey;
+    const stop = item.stop;
+    if (!stop) return kindKey;
+    // The count can be cleared while the pause stays, and "0 failures" is no reason.
+    const lacksCount = stop.reason === 'failures' && !stop.failures;
+    if (lacksCount) return kindKey;
+    return STOP_COPY[stop.reason] ?? kindKey;
 }
 
 /** Help centre (AW-25) — the manual article that explains each kind of attention item. */
