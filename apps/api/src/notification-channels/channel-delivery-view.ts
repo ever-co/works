@@ -23,10 +23,24 @@ const SHORTEST_MASKED_VALUE = 6;
 
 const MASK = '•••';
 
-/** The path and the query of a webhook address are its password, the host is not. */
-const WEB_ADDRESS = /(https?:\/\/)(?:[^\s/?#@"'<>]*@)?([^\s/?#"'<>]+)[/?#][^\s"'<>]*/gi;
+/** Scheme, sign-in part, host, and what follows the host. */
+const WEB_ADDRESS = /(https?:\/\/)([^\s/?#@"'<>]*@)?([^\s/?#@"'<>]+)([/?#][^\s"'<>]*)?/gi;
 
 const BOT_TOKEN = /\d{6,}:[A-Za-z0-9_-]{20,}/g;
+
+/** The path and the query of a webhook address are its password, the host is not. */
+function maskedAddress(
+    _address: string,
+    scheme: string,
+    _signIn: string | undefined,
+    host: string,
+    rest = '',
+): string {
+    const separator = rest.slice(0, 1);
+    const namesOnlyTheHost = rest === separator;
+    if (namesOnlyTheHost) return `${scheme}${host}${separator}`;
+    return `${scheme}${host}${separator}${MASK}`;
+}
 
 function pathOf(address: string): string {
     if (!URL.canParse(address)) return '';
@@ -52,7 +66,7 @@ export function deliveryErrorText(
     targetConfig: Record<string, unknown> | null | undefined,
 ): string | null {
     if (!message) return null;
-    const withoutAddresses = message.replace(WEB_ADDRESS, `$1$2/${MASK}`);
+    const withoutAddresses = message.replace(WEB_ADDRESS, maskedAddress);
     const withoutTokens = withoutAddresses.replace(BOT_TOKEN, MASK);
     const masked = valuesToMask(targetConfig).reduce(
         (text, value) => text.replaceAll(value, MASK),

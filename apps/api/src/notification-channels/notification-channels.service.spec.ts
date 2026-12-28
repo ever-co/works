@@ -95,6 +95,7 @@ describe('NotificationChannelsService', () => {
             'POST https://hooks.example.com/services/old-part?key=old-key: 404',
             'old-',
         ],
+        ['a sign-in part', 'POST https://omar:old-pass@hooks.example.com failed', 'old-pass'],
         ['a bot token', `request to /bot${BOT_TOKEN}/sendMessage failed`, 'sample-bot-token'],
     ])('keeps %s out of the reason', async (_case, errorMessage, secret) => {
         deliveries.findRecentByChannel.mockResolvedValue([failedAttempt(errorMessage)]);
@@ -103,6 +104,15 @@ describe('NotificationChannelsService', () => {
 
         expect(attempt.error).not.toContain(secret);
         expect(attempt.error).toMatch(/404|failed/);
+    });
+
+    it('keeps an address in the reason that names only a host', async () => {
+        const reason = 'webhookUrl must start with https://hooks.example.com/ (404)';
+        deliveries.findRecentByChannel.mockResolvedValue([failedAttempt(reason)]);
+
+        const [attempt] = await service.listDeliveries(OWNER, 'ch-1');
+
+        expect(attempt.error).toBe(reason);
     });
 
     it('lists paused channels with the last attempt of each, the oldest channel first', async () => {
