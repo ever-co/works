@@ -15,8 +15,8 @@ describe('Composer: no answer', () => {
     it('keeps the message that was typed', async () => {
         sendAgentEmailAction.mockRejectedValue(new TypeError('Failed to fetch'));
         const { container } = render(<Composer agentId="agent-1" />);
-        const message = container.querySelector('textarea')!;
-        const subject = container.querySelectorAll('input')[2];
+        const message = screen.getByLabelText('message');
+        const subject = screen.getByLabelText('subject');
         fireEvent.change(subject, { target: { value: 'Offer' } });
         fireEvent.change(message, { target: { value: 'Dear Marie, here is the offer.' } });
         fireEvent.submit(container.querySelector('form')!);
