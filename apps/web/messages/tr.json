@@ -2161,6 +2161,18 @@
                     "mergePolicy": "Birleştirme politikası",
                     "mergePolicyHint": "Bu ajanın açtığı pull request’leri birleştirip birleştiremeyeceğini ve bunun koşullarını belirler."
                 },
+                "modelPanel": {
+                    "title": "Yapay zekâ modeli",
+                    "follow": "Çalışma alanının varsayılanını kullan",
+                    "followModel": "{provider}: {model}",
+                    "followNone": "Varsayılan ayarlanmamış. Her yapay zekâ sağlayıcısı kendi ayarlarındaki modeli kullanır.",
+                    "inWork": "Kendi yapay zekâ sağlayıcısı olan bir Work’te o sağlayıcı yanıt verir.",
+                    "own": "Bu ajan için seç",
+                    "ownHint": "Çalışma alanının varsayılanı değiştiğinde bu seçim korunur.",
+                    "nothingChosen": "Hiçbir şey seçilmediği sürece bu ajan çalışma alanının varsayılanını kullanır.",
+                    "readError": "Çalışma alanının varsayılanı okunamadı. Bu ajanın ayarları olduğu gibi kaldı.",
+                    "retry": "Tekrar dene"
+                },
                 "cadence": {
                     "manual": "Manuel",
                     "manualHint": "Yalnızca siz tetiklediğinizde çalışır",

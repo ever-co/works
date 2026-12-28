@@ -2161,6 +2161,18 @@
                     "mergePolicy": "Mergebeleid",
                     "mergePolicyHint": "Of deze agent de pull requests die hij opent mag samenvoegen, en onder welke voorwaarden."
                 },
+                "modelPanel": {
+                    "title": "AI-model",
+                    "follow": "De standaard van de werkruimte gebruiken",
+                    "followModel": "{model} van {provider}",
+                    "followNone": "Er is geen standaard ingesteld. Elke AI-provider gebruikt het model uit de eigen instellingen.",
+                    "inWork": "In een Work met een eigen AI-provider antwoordt die provider.",
+                    "own": "Voor deze agent kiezen",
+                    "ownHint": "De agent houdt deze keuze als de standaard van de werkruimte verandert.",
+                    "nothingChosen": "Zolang er niets is gekozen, gebruikt deze agent de standaard van de werkruimte.",
+                    "readError": "De standaard van de werkruimte kon niet worden gelezen. Deze agent houdt zijn instellingen.",
+                    "retry": "Opnieuw proberen"
+                },
                 "cadence": {
                     "manual": "Handmatig",
                     "manualHint": "Draait alleen als jij hem start",

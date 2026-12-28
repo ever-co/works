@@ -2161,6 +2161,18 @@
                     "mergePolicy": "Política de merge",
                     "mergePolicyHint": "Se este agente pode fazer merge dos pull requests que abre e em quais condições."
                 },
+                "modelPanel": {
+                    "title": "Modelo de IA",
+                    "follow": "Usar o padrão do espaço de trabalho",
+                    "followModel": "{model} de {provider}",
+                    "followNone": "Nenhum padrão foi definido. Cada provedor de IA usa o modelo das próprias configurações.",
+                    "inWork": "Em um Work com provedor de IA próprio, quem responde é esse provedor.",
+                    "own": "Escolher para este agente",
+                    "ownHint": "Ele mantém essa escolha quando o padrão do espaço de trabalho muda.",
+                    "nothingChosen": "Enquanto nada for escolhido, este agente usa o padrão do espaço de trabalho.",
+                    "readError": "Não foi possível ler o padrão do espaço de trabalho. Este agente mantém as configurações dele.",
+                    "retry": "Tentar novamente"
+                },
                 "cadence": {
                     "manual": "Manual",
                     "manualHint": "Só é executado quando você o aciona",

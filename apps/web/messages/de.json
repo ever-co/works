@@ -2216,6 +2216,18 @@
                     "mergePolicy": "Merge-Richtlinie",
                     "mergePolicyHint": "Ob dieser Agent die von ihm geöffneten Pull Requests zusammenführen darf und unter welchen Bedingungen."
                 },
+                "modelPanel": {
+                    "title": "KI-Modell",
+                    "follow": "Standard des Arbeitsbereichs nutzen",
+                    "followModel": "{model} von {provider}",
+                    "followNone": "Es ist kein Standard festgelegt. Jeder KI-Anbieter nutzt das Modell aus seinen eigenen Einstellungen.",
+                    "inWork": "In einem Work mit eigenem KI-Anbieter antwortet dieser Anbieter.",
+                    "own": "Für diesen Agenten auswählen",
+                    "ownHint": "Er behält diese Auswahl, wenn sich der Standard des Arbeitsbereichs ändert.",
+                    "nothingChosen": "Solange nichts ausgewählt ist, nutzt dieser Agent den Standard des Arbeitsbereichs.",
+                    "readError": "Der Standard des Arbeitsbereichs konnte nicht gelesen werden. Dieser Agent behält seine Einstellungen.",
+                    "retry": "Erneut versuchen"
+                },
                 "cadence": {
                     "manual": "Manuell",
                     "manualHint": "Läuft nur, wenn Sie ihn starten",

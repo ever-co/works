@@ -2216,6 +2216,18 @@
                     "mergePolicy": "Politique de fusion",
                     "mergePolicyHint": "Indique si cet agent peut fusionner les pull requests qu'il ouvre, et à quelles conditions."
                 },
+                "modelPanel": {
+                    "title": "Modèle d’IA",
+                    "follow": "Utiliser le modèle par défaut de l’espace de travail",
+                    "followModel": "{model} de {provider}",
+                    "followNone": "Aucun modèle par défaut n’est défini. Chaque fournisseur d’IA utilise le modèle de ses propres paramètres.",
+                    "inWork": "Dans un Work qui a son propre fournisseur d’IA, c’est ce fournisseur qui répond.",
+                    "own": "Choisir pour cet agent",
+                    "ownHint": "Il garde ce choix quand le modèle par défaut de l’espace de travail change.",
+                    "nothingChosen": "Tant que rien n’est choisi, cet agent utilise le modèle par défaut de l’espace de travail.",
+                    "readError": "Le modèle par défaut de l’espace de travail n’a pas pu être lu. Cet agent garde ses paramètres.",
+                    "retry": "Réessayer"
+                },
                 "cadence": {
                     "manual": "Manuelle",
                     "manualHint": "S'exécute uniquement quand vous le lancez",
