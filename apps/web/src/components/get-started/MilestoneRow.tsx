@@ -72,7 +72,7 @@ export function MilestoneRow({
             {isDone ? <span className="shrink-0 text-xs text-success">{t('done')}</span> : null}
 
             {isDone ? null : (
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2 ps-7 @xl/main:ps-0">
                     {isSkipped ? <Remark>{t('notForMe')}</Remark> : null}
                     {record.unknown ? <Remark>{t('couldNotCheck')}</Remark> : null}
                     {isPending ? action : null}
