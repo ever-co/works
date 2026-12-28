@@ -10141,6 +10141,45 @@
                         }
                     }
                 },
+                "history": {
+                    "title": "Cronologia delle distribuzioni",
+                    "description": "Le ultime distribuzioni di questo sito web, dalla più recente.",
+                    "loading": "Caricamento delle distribuzioni…",
+                    "empty": "Per questo sito web non è ancora registrata alcuna distribuzione.",
+                    "loadFailed": "Impossibile caricare le distribuzioni. Il tuo sito web non ne risente.",
+                    "tryAgain": "Riprova",
+                    "showMore": "Mostra altro",
+                    "results": {
+                        "online": "Andata online",
+                        "failed": "Non riuscita",
+                        "timedOut": "Tempo scaduto",
+                        "canceled": "Annullata",
+                        "inProgress": "In corso",
+                        "unknown": "Esito sconosciuto"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}, cluster proprio",
+                        "sharedCluster": "{provider}, cluster condiviso di Ever Works",
+                        "internalCluster": "{provider}, cluster interno di Ever Works",
+                        "ownAccount": "{provider}, account proprio",
+                        "platformAccount": "{provider}, account di Ever Works"
+                    },
+                    "starts": {
+                        "person": "Avviata da {name}",
+                        "byHand": "Avviata a mano",
+                        "schedule": "Avviata da una pianificazione",
+                        "contentChange": "Avviata dopo una modifica dei contenuti",
+                        "templateUpdate": "Avviata dopo un aggiornamento del modello"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub non ha avviato la build del sito web. Controlla la connessione a GitHub, poi distribuisci di nuovo.",
+                        "reported": "La distribuzione è terminata con un errore. È stato segnalato:",
+                        "noReason": "La distribuzione è terminata con un errore, senza un motivo segnalato. Il log della build si trova in Actions, nel repository del sito web su GitHub.",
+                        "timedOut": "La piattaforma ha smesso di attendere prima che il sito web rispondesse. Potrebbe essere andato online più tardi: aprilo per controllare o distribuisci di nuovo.",
+                        "canceled": "Interrotta, o sostituita da una distribuzione più recente.",
+                        "unknown": "L’esito di questa distribuzione non è stato registrato. Apri il sito web per controllare o distribuisci di nuovo."
+                    }
+                },
                 "noProviderAlert": {
                     "title": "Nessun Provider di Distribuzione",
                     "description": "Seleziona un provider di distribuzione per distribuire il tuo Work.",

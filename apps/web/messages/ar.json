@@ -10382,6 +10382,45 @@
                         }
                     }
                 },
+                "history": {
+                    "title": "سجل عمليات النشر",
+                    "description": "آخر عمليات نشر هذا الموقع، الأحدث أولاً.",
+                    "loading": "جارٍ تحميل عمليات النشر…",
+                    "empty": "لا توجد عمليات نشر مسجلة لهذا الموقع بعد.",
+                    "loadFailed": "تعذر تحميل عمليات النشر. لم يتأثر موقعك.",
+                    "tryAgain": "إعادة المحاولة",
+                    "showMore": "عرض المزيد",
+                    "results": {
+                        "online": "أصبح متاحًا",
+                        "failed": "فشل",
+                        "timedOut": "انتهت المهلة",
+                        "canceled": "أُلغي",
+                        "inProgress": "قيد التنفيذ",
+                        "unknown": "النتيجة غير معروفة"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}، مجموعة خاصة",
+                        "sharedCluster": "{provider}، المجموعة المشتركة لدى Ever Works",
+                        "internalCluster": "{provider}، المجموعة الداخلية لدى Ever Works",
+                        "ownAccount": "{provider}، حساب خاص",
+                        "platformAccount": "{provider}، حساب Ever Works"
+                    },
+                    "starts": {
+                        "person": "بدأه {name}",
+                        "byHand": "بدأ يدويًا",
+                        "schedule": "بدأ وفق جدول",
+                        "contentChange": "بدأ بعد تغيير في المحتوى",
+                        "templateUpdate": "بدأ بعد تحديث القالب"
+                    },
+                    "notes": {
+                        "buildNotStarted": "لم يبدأ GitHub بناء الموقع. تحقق من اتصالك بـ GitHub ثم انشر مرة أخرى.",
+                        "reported": "انتهى النشر بخطأ. ما ورد في البلاغ:",
+                        "noReason": "انتهى النشر بخطأ دون ذكر السبب. تجد سجل البناء ضمن Actions في مستودع الموقع على GitHub.",
+                        "timedOut": "توقفت المنصة عن الانتظار قبل أن يستجيب الموقع. ربما أصبح متاحًا لاحقًا: افتحه للتحقق، أو انشر مرة أخرى.",
+                        "canceled": "أُوقف، أو حلّ محله نشر أحدث.",
+                        "unknown": "لم تُسجَّل نهاية هذا النشر. افتح الموقع للتحقق منه، أو انشر مرة أخرى."
+                    }
+                },
                 "noProviderAlert": {
                     "title": "لا يوجد مزود نشر",
                     "description": "حدد مزود نشر لنشر الـ Work الخاص بك.",

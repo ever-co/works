@@ -10141,6 +10141,45 @@
                         }
                     }
                 },
+                "history": {
+                    "title": "Histórico de implantações",
+                    "description": "As últimas implantações deste site, da mais recente para a mais antiga.",
+                    "loading": "Carregando as implantações…",
+                    "empty": "Ainda não há implantações registradas para este site.",
+                    "loadFailed": "Não foi possível carregar as implantações. Seu site não foi afetado.",
+                    "tryAgain": "Tentar novamente",
+                    "showMore": "Mostrar mais",
+                    "results": {
+                        "online": "Entrou no ar",
+                        "failed": "Falhou",
+                        "timedOut": "Tempo esgotado",
+                        "canceled": "Cancelada",
+                        "inProgress": "Em andamento",
+                        "unknown": "Resultado desconhecido"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}, cluster próprio",
+                        "sharedCluster": "{provider}, cluster compartilhado da Ever Works",
+                        "internalCluster": "{provider}, cluster interno da Ever Works",
+                        "ownAccount": "{provider}, conta própria",
+                        "platformAccount": "{provider}, conta da Ever Works"
+                    },
+                    "starts": {
+                        "person": "Iniciada por {name}",
+                        "byHand": "Iniciada manualmente",
+                        "schedule": "Iniciada por um agendamento",
+                        "contentChange": "Iniciada após uma mudança no conteúdo",
+                        "templateUpdate": "Iniciada após uma atualização do modelo"
+                    },
+                    "notes": {
+                        "buildNotStarted": "O GitHub não iniciou o build do site. Verifique sua conexão com o GitHub e implante novamente.",
+                        "reported": "A implantação terminou com um erro. Isto foi informado:",
+                        "noReason": "A implantação terminou com um erro, e nenhum motivo foi informado. O log do build está em Actions, no repositório do site no GitHub.",
+                        "timedOut": "A plataforma parou de esperar antes que o site respondesse. Ele pode ter entrado no ar depois: abra-o para conferir ou implante novamente.",
+                        "canceled": "Interrompida ou substituída por uma implantação mais recente.",
+                        "unknown": "O fim desta implantação não foi registrado. Abra o site para conferir ou implante novamente."
+                    }
+                },
                 "noProviderAlert": {
                     "title": "Nenhum Provedor de Implantação",
                     "description": "Selecione um provedor de implantação para implantar o seu Work.",

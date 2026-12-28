@@ -10382,6 +10382,45 @@
                         }
                     }
                 },
+                "history": {
+                    "title": "Historial de despliegues",
+                    "description": "Los últimos despliegues de este sitio web, del más reciente al más antiguo.",
+                    "loading": "Cargando los despliegues…",
+                    "empty": "Todavía no hay despliegues registrados de este sitio web.",
+                    "loadFailed": "No se pudieron cargar los despliegues. Tu sitio web no se ve afectado.",
+                    "tryAgain": "Intentar de nuevo",
+                    "showMore": "Mostrar más",
+                    "results": {
+                        "online": "Publicado",
+                        "failed": "Fallido",
+                        "timedOut": "Tiempo agotado",
+                        "canceled": "Cancelado",
+                        "inProgress": "En curso",
+                        "unknown": "Resultado desconocido"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}, clúster propio",
+                        "sharedCluster": "{provider}, clúster compartido de Ever Works",
+                        "internalCluster": "{provider}, clúster interno de Ever Works",
+                        "ownAccount": "{provider}, cuenta propia",
+                        "platformAccount": "{provider}, cuenta de Ever Works"
+                    },
+                    "starts": {
+                        "person": "Iniciado por {name}",
+                        "byHand": "Iniciado a mano",
+                        "schedule": "Iniciado por una programación",
+                        "contentChange": "Iniciado tras un cambio de contenido",
+                        "templateUpdate": "Iniciado tras una actualización de la plantilla"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub no inició la compilación del sitio web. Revisa tu conexión con GitHub y vuelve a desplegar.",
+                        "reported": "El despliegue terminó con un error. Esto es lo que se notificó:",
+                        "noReason": "El despliegue terminó con un error y no se notificó ningún motivo. El registro de la compilación está en Actions, en el repositorio del sitio web en GitHub.",
+                        "timedOut": "La plataforma dejó de esperar antes de que el sitio web respondiera. Puede que se publicara más tarde: ábrelo para comprobarlo o vuelve a desplegar.",
+                        "canceled": "Detenido, o sustituido por un despliegue más reciente.",
+                        "unknown": "No se registró cómo terminó este despliegue. Abre el sitio web para comprobarlo o vuelve a desplegar."
+                    }
+                },
                 "noProviderAlert": {
                     "title": "Sin Proveedor de Despliegue",
                     "description": "Selecciona un proveedor de despliegue para desplegar tu Work.",

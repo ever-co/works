@@ -10141,6 +10141,45 @@
                         }
                     }
                 },
+                "history": {
+                    "title": "Geschiedenis van deployments",
+                    "description": "De laatste deployments van deze website, de nieuwste eerst.",
+                    "loading": "Deployments laden…",
+                    "empty": "Er zijn nog geen deployments vastgelegd voor deze website.",
+                    "loadFailed": "De deployments konden niet worden geladen. Je website heeft hier geen last van.",
+                    "tryAgain": "Opnieuw proberen",
+                    "showMore": "Meer tonen",
+                    "results": {
+                        "online": "Online gegaan",
+                        "failed": "Mislukt",
+                        "timedOut": "Duurde te lang",
+                        "canceled": "Geannuleerd",
+                        "inProgress": "Bezig",
+                        "unknown": "Resultaat onbekend"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}, eigen cluster",
+                        "sharedCluster": "{provider}, gedeeld cluster van Ever Works",
+                        "internalCluster": "{provider}, intern cluster van Ever Works",
+                        "ownAccount": "{provider}, eigen account",
+                        "platformAccount": "{provider}, account van Ever Works"
+                    },
+                    "starts": {
+                        "person": "Gestart door {name}",
+                        "byHand": "Handmatig gestart",
+                        "schedule": "Gestart door een planning",
+                        "contentChange": "Gestart na een wijziging van de inhoud",
+                        "templateUpdate": "Gestart na een update van de template"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub heeft de build van de website niet gestart. Controleer je GitHub-koppeling en deploy daarna opnieuw.",
+                        "reported": "De deployment eindigde met een fout. Dit werd gemeld:",
+                        "noReason": "De deployment eindigde met een fout, zonder gemelde reden. Het buildlogboek staat onder Actions in de websiterepository op GitHub.",
+                        "timedOut": "Het platform stopte met wachten voordat de website antwoordde. Misschien ging die later alsnog online: open de website om te kijken, of deploy opnieuw.",
+                        "canceled": "Gestopt, of vervangen door een nieuwere deployment.",
+                        "unknown": "Hoe deze deployment eindigde, is niet vastgelegd. Open de website om te kijken, of deploy opnieuw."
+                    }
+                },
                 "noProviderAlert": {
                     "title": "Geen deploy-provider",
                     "description": "Selecteer een deploy-provider om je Work te deployen.",
