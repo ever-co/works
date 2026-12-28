@@ -381,6 +381,37 @@ describe('ScheduleOccurrenceService', () => {
         });
     });
 
+    it.each([
+        { cadence: 'every_3_hours', next: '2026-09-16T15:00:00.000Z', times: 8, first: '00:00' },
+        { cadence: 'daily', next: '2026-09-17T08:20:00.000Z', times: 1, first: '08:20' },
+    ])('goes to a day centuries ahead at once for $cadence', async (row) => {
+        const work = await repo(Work).save({
+            userId: USER,
+            name: 'Garden guide',
+            slug: 'garden-guide',
+            description: 'Plants',
+            syncIntervalMinutes: 5,
+            lastPolledAt: new Date('2026-09-16T11:57:00.000Z'),
+        } as Work);
+        await repo(WorkSchedule).save({
+            workId: work.id,
+            userId: USER,
+            cadence: row.cadence,
+            status: 'active',
+            nextRunAt: new Date(row.next),
+        } as WorkSchedule);
+        const from = new Date('9000-09-10T00:00:00.000Z');
+        const to = new Date('9000-09-11T00:00:00.000Z');
+
+        const updates = await read({ from, to }, { sourceType: 'work_schedule' });
+        expect(updates.outcomes).toHaveLength(row.times);
+        expect(updates.outcomes[0]).toBe(`09-10T${row.first} upcoming`);
+
+        const syncs = await read({ from, to }, { sourceType: 'data_sync' });
+        expect(syncs.outcomes).toHaveLength(288);
+        expect(syncs.outcomes[0]).toBe('09-10T00:02 upcoming');
+    });
+
     it('stops at 500 times of one schedule and at 2,000 in all, and the rare ones come first', async () => {
         for (let index = 0; index < 5; index += 1) {
             await saveAgent({
@@ -463,6 +494,10 @@ describe('ScheduleOccurrenceService', () => {
             },
         });
         await expect(service.getCalendar(SCOPE, { from, to: from })).rejects.toMatchObject({
+            response: { code: 'CALENDAR_RANGE_INVALID' },
+        });
+        const noDay = new Date('2026-W38-1');
+        await expect(service.getCalendar(SCOPE, { from: noDay, to: from })).rejects.toMatchObject({
             response: { code: 'CALENDAR_RANGE_INVALID' },
         });
         expect(spy).not.toHaveBeenCalled();
