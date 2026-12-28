@@ -22,6 +22,8 @@ import {
     DialogClose,
 } from '@/components/ui/dialog';
 import { GenerateStatusType } from '@/lib/api/enums';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { useWorkPermissions } from '../WorkDetailContext';
 import { TriangleAlertIcon } from 'lucide-react';
 import { getWorkCapabilities, isRepositoryWorkKind } from '@ever-works/contracts';
@@ -89,6 +91,7 @@ function RepositoryBoxDescription({ text, fullName }: { text: string; fullName: 
 export function DeleteComponent({ work }: { work: Work }) {
     const permissions = useWorkPermissions();
     const t = useTranslations('dashboard.workDetail.settings');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
     const [showDeleteDialog, setShowDeleteDialog] = useState(false);
@@ -162,8 +165,8 @@ export function DeleteComponent({ work }: { work: Work }) {
             return;
         }
         let cancelled = false;
-        void getAppDeleteTarget(work.id).then((result) => {
-            if (cancelled) {
+        void answerOf(getAppDeleteTarget(work.id), { canRepeat: true }).then((result) => {
+            if (cancelled || isLostAnswer(result)) {
                 return;
             }
             setAppTarget(result.success ? (result.target ?? 'none') : 'none');
@@ -171,7 +174,7 @@ export function DeleteComponent({ work }: { work: Work }) {
         return () => {
             cancelled = true;
         };
-    }, [showDeleteDialog, isAppWork, appTarget, work.id]);
+    }, [answerOf, showDeleteDialog, isAppWork, appTarget, work.id]);
 
     // APW-06 T59 (lane aw-safety, 2026-10-26) — what deleting removes, keeps and (with stored
     // data) destroys, read once when the dialog opens for an App Work. `undefined` = loading,
@@ -184,7 +187,7 @@ export function DeleteComponent({ work }: { work: Work }) {
             return;
         }
         let cancelled = false;
-        void getAppDeletionPreview(work.id).then((result) => {
+        void answerOf(getAppDeletionPreview(work.id), { canRepeat: true }).then((result) => {
             if (cancelled) {
                 return;
             }
@@ -193,7 +196,7 @@ export function DeleteComponent({ work }: { work: Work }) {
         return () => {
             cancelled = true;
         };
-    }, [showDeleteDialog, isAppWork, appPreview, work.id]);
+    }, [answerOf, showDeleteDialog, isAppWork, appPreview, work.id]);
 
     const appOffersStoredData = isAppWork && appTarget !== null && appTarget !== 'none';
     const appTargetLabel =
@@ -249,7 +252,7 @@ export function DeleteComponent({ work }: { work: Work }) {
             : deleteOptions;
 
         startTransition(async () => {
-            const result = await deleteWork(work.id, payload);
+            const result = await answerOf(deleteWork(work.id, payload));
 
             if (result.success) {
                 const message = result.message || t('deleteSuccess');
