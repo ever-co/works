@@ -457,6 +457,16 @@ Type `@` in the chat of a Task and pick a name: people who can already read this
 - An **Agent** you mention answers in the chat.
 - A name of somebody who cannot read the Task stays plain text, and that person is not told. Share the Task with them first.
 
+### Sending files in the chat {#files-in-the-chat}
+
+On a Task that is filed under a Work you can send files with a message: pick them with the paperclip, drop them on the message field or paste a screenshot. A file needs no text beside it. Its name and size stand below the message, a picture shows small, and everybody who can view the Work opens it with a click.
+
+- The files are stored with the Work, under the same rules as the **Attachments** of the Task: adding one takes the right to edit the Work, and the same sizes and types are allowed. They do not appear in the list of attachments.
+- When a file is refused, it stays above the button with the reason and is not sent. When the message itself cannot be sent, its text and files stay, so you can send it again.
+- An Agent you mention, also one that is at work on the Task right now, and an Agent that waits for your answer are told the name, type and size of each file, and open the ones they need [in the same way](#files-for-the-agent). A file that is gone is still named to them.
+- A question of an Agent is answered by a text, not by a file alone.
+- In the API, `attachments` of `POST /api/tasks/:id/chat` takes the ids of uploads of that Work.
+
 ### Correcting your message
 
 For 5 minutes after you sent it, your own message has **Edit** below it. Change the text and press **Save**: the message then says _edited_, and its files stay. When the 5 minutes run out while you type, your text stays in the field, so you can copy it into a new message. A correction starts nothing: an Agent you add while correcting does not answer, mention it in a new message. In the API it is `PATCH /api/task-chat-messages/:id`.
@@ -479,7 +489,7 @@ An Agent that works on the Task is told the name, type and size of each file att
 
 - It reads the text of PDF, Word, Excel, PowerPoint, CSV, HTML, Markdown, JSON, YAML, XML and plain text files, up to 25 MB each. A long file comes in parts of 20,000 characters. Of a document, table or page with more than 1 MB of text it gets the beginning, and the last part says that the rest is missing.
 - A picture or a scan has no text to read. The Agent says so: paste the part that matters into the description or the chat.
-- It opens the files of the Task it works on only while the person the run belongs to can see the Task and view its Work.
+- It opens the files of the Task it works on, and those sent in its chat, only while the person the run belongs to can see the Task and view its Work.
 - It is also told of the files of the Task's [Mission](./missions.md#attachments) and Idea, and of the ones on its own page, and opens them in the same way.
 - A run on one of your own computers still gets the names only.
 
