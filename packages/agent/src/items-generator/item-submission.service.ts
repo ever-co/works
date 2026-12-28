@@ -247,8 +247,9 @@ function isSameItem(existing: ItemData, sent: ItemData): boolean {
 
 /**
  * The item to write in the place of `existing`. What the submission left out stays, and so does
- * what a submission cannot carry (the collection, the price, the relations, the badges and any key
- * a template added). The health of a source that changed starts again, as in an update.
+ * what a submission did not name or cannot carry (the collection, the price, the relations, the
+ * badges and any key a template added). The health of a source that changed starts again, as in an
+ * update.
  */
 function withFieldsOf(
     existing: ItemData,
