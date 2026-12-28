@@ -30,6 +30,7 @@ export function AgentFileVersionsDialog({
     currentText,
     open,
     onOpenChange,
+    saveTyped,
     onRestore,
 }: {
     agentId: string;
@@ -37,6 +38,8 @@ export function AgentFileVersionsDialog({
     currentText: string;
     open: boolean;
     onOpenChange: (open: boolean) => void;
+    /** Saves what is typed, so the list has it and the text before it can be restored. */
+    saveTyped: () => Promise<void>;
     onRestore: (versionId: string) => Promise<RestoreOutcome>;
 }) {
     const t = useTranslations('dashboard.agentsPage.instructionVersions');
@@ -69,8 +72,8 @@ export function AgentFileVersionsDialog({
     );
 
     useEffect(() => {
-        if (open) void load(0);
-    }, [open, load]);
+        if (open) void saveTyped().then(() => load(0));
+    }, [open, load, saveTyped]);
 
     const restore = async (version: AgentFileVersion) => {
         setRestoringId(version.id);

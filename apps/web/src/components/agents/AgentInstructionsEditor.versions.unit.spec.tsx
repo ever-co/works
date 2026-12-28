@@ -16,6 +16,7 @@ const { server } = vi.hoisted(() => ({
         saves: [] as Array<{ name: string; body: string }>,
         keptAside: [] as string[],
         refuseWrites: false,
+        savesBeforeList: 0,
     },
 }));
 
@@ -49,30 +50,33 @@ vi.mock('@/app/actions/agent-file-versions', () => ({
         server.keptAside.push(body);
         return { ok: true, data: {} };
     }),
-    listAgentFileVersionsAction: vi.fn(async () => ({
-        ok: true,
-        data: {
-            data: [
-                {
-                    id: 'v2',
-                    savedAt: '2026-01-02T12:00:00.000Z',
-                    characters: 5,
-                    authorKind: 'user',
-                    byYou: true,
-                    current: true,
-                },
-                {
-                    id: 'v1',
-                    savedAt: '2026-01-01T12:00:00.000Z',
-                    characters: 9,
-                    authorKind: 'agent',
-                    byYou: false,
-                    current: false,
-                },
-            ],
-            meta: { total: 2, limit: 20, offset: 0 },
-        },
-    })),
+    listAgentFileVersionsAction: vi.fn(async () => {
+        server.savesBeforeList = server.saves.length;
+        return {
+            ok: true,
+            data: {
+                data: [
+                    {
+                        id: 'v2',
+                        savedAt: '2026-01-02T12:00:00.000Z',
+                        characters: 5,
+                        authorKind: 'user',
+                        byYou: true,
+                        current: true,
+                    },
+                    {
+                        id: 'v1',
+                        savedAt: '2026-01-01T12:00:00.000Z',
+                        characters: 9,
+                        authorKind: 'agent',
+                        byYou: false,
+                        current: false,
+                    },
+                ],
+                meta: { total: 2, limit: 20, offset: 0 },
+            },
+        };
+    }),
     readAgentFileVersionAction: vi.fn(async () => ({ ok: true, data: { body: 'Old soul.' } })),
     restoreAgentFileVersionAction: vi.fn(async (_agentId: string, name: AgentFileName) => {
         changeOnServer(name, 'Old soul.');
@@ -122,6 +126,7 @@ beforeEach(() => {
     server.saves = [];
     server.keptAside = [];
     server.refuseWrites = false;
+    server.savesBeforeList = 0;
 });
 
 afterEach(cleanup);
@@ -214,6 +219,7 @@ describe('AgentInstructionsEditor', () => {
         fireEvent.click(button('Earlier versions'));
 
         expect(await screen.findByText(/The Agent/)).toBeTruthy();
+        expect(server.savesBeforeList).toBe(1);
         fireEvent.click(button('Show changes'));
         expect(await screen.findByText('Old soul.')).toBeTruthy();
 
