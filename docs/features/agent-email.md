@@ -216,7 +216,7 @@ Every Agent has a mail surface at `/agents/:id/inbox`, reached from its **Inbox*
 | `/agents/:id/inbox/:messageId` | One message: subject, direction, timestamp, the plugin it came through, delivery status, From / To / Cc, the body, and a **Reply** button.                                                                                     |
 | `/agents/:id/inbox/compose`    | The composer.                                                                                                                                                                                                                  |
 
-The list loads the 50 most recent messages server-side. With none, it says: _"No messages yet. Assign an inbound email address to this agent under Settings → Integrations → Emails to start receiving mail."_ The assignment itself is made in the **Addresses** panel on this tab, below the list.
+The list opens with the 50 most recent messages and says how many there are in all. **Load older emails** adds 50 more below. **All**, **Received** and **Sent** choose the direction. New mail still arrives at the top, and the older messages you loaded stay. On a phone each message is a card. With no message, the list says: _"No messages yet. Assign an inbound email address to this agent under Settings → Integrations → Emails to start receiving mail."_ The assignment itself is made in the **Addresses** panel on this tab, below the list.
 
 A message detail view renders an HTML body inside a **sandboxed iframe** and otherwise falls back to plain text. Inbound `from`, `subject` and body fields are attacker-controlled by definition, so they are only ever rendered as escaped text or inside that sandbox — never as raw markup.
 
@@ -333,7 +333,7 @@ Setting an `EMAIL_SEND_CAP_*` variable turns that limit on for every account. `0
 | `DELETE` | `/api/email/addresses/:id`                    | Bearer    | Remove an address (`204`).                                       |
 | `POST`   | `/api/email/addresses/:id/verify`             | Bearer    | Send the verification mail.                                      |
 | `GET`    | `/api/email/verify/:token`                    | Public    | Confirm an address. 24 h token, 10 req/min.                      |
-| `GET`    | `/api/email/messages?agentId=&limit=&offset=` | Bearer    | List an Agent's messages. Default 50, capped at 100.             |
+| `GET`    | `/api/email/messages?agentId=&limit=&offset=` | Bearer    | List an Agent's messages. Default 50, at most 100. See below.    |
 | `GET`    | `/api/email/messages/stream?agentId=`         | Bearer    | SSE stream of new inbound messages.                              |
 | `GET`    | `/api/email/messages/:id`                     | Bearer    | One message, scoped to you.                                      |
 | `POST`   | `/api/email/messages`                         | Bearer    | Compose + send from an Agent's outbound address (`201`).         |
@@ -350,6 +350,8 @@ Setting an `EMAIL_SEND_CAP_*` variable turns that limit on for every account. `0
 | `PATCH`  | `/api/email/organization/send-policy`         | Bearer    | Change it (organization admin).                                  |
 | `POST`   | `/api/email/inbound/:pluginId`                | Signature | Provider inbound webhook (`202`, 600 req/min per client).        |
 | `POST`   | `/api/email/events/:pluginId`                 | Signature | Provider delivery-event webhook (`202`, 600 req/min per client). |
+
+The message list also takes `direction=inbound` or `direction=outbound`, and `includeTotal=true` to add `total`, the number of all the messages that match. A list of one direction always carries it. Without either, the answer holds the messages alone.
 
 ## Why email, not just tasks?
 
