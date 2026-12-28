@@ -81,6 +81,8 @@ export const AGENT_ENTITY_NAMES: ReadonlyArray<string> = [
     'ComposioTriggerSubscription',
     // Agent computers — live views of an Agent's Node
     'ComputerSession',
+    // Earlier versions of the instruction files (AW-07)
+    'ContextFileRevision',
     'Conversation',
     'ConversationMessage',
     // Named Conversations — a person or an Agent taking part in one
