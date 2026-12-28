@@ -69,6 +69,27 @@ describe('Public text boundaries', () => {
         },
     );
 
+    it.each(['\ud800', '\udfff'])(
+        'withholds a malformed direct projection without changing a signed summary (%j)',
+        (unit) => {
+            const item = { slug: 'clock', title: 'Clock', description: 'x'.repeat(599) + unit };
+            const summary = Object.freeze({ slug: item.slug, version: 1, text: 'Current' });
+
+            expect(withSummaries([item], [])).toEqual([]);
+            expect(withSummaries([item], [summary])).toEqual([]);
+
+            const valid = { ...item, description: 'Public' };
+            const badTitle = { ...valid, title: 'Before' + unit + 'After' };
+            expect(withSummaries([badTitle], [summary])).toEqual([]);
+            const malformed = { ...summary, text: 'Before' + unit + 'After' };
+            expect(withSummaries([valid], [malformed])).toEqual([]);
+            const correction = { ...summary, correctedAt: 1, text: item.description };
+            expect(withSummaries([valid], [correction])).toEqual([]);
+            expect(withSummaries([valid], [{ ...correction, text: 'x'.repeat(601) }])).toEqual([]);
+            expect(summary.text).toBe('Current');
+        },
+    );
+
     it('preserves a complete correction without including the previous description', () => {
         const item = { slug: 'clock', title: 'Clock', description: 'Superseded' };
         const text = 'x'.repeat(598) + globe;
