@@ -51,10 +51,10 @@ async function systemMessageOf(
         {
             findByAgent: jest.fn().mockResolvedValue([]),
             findById: jest.fn().mockResolvedValue({ status: 'running' }),
-            markFailed: jest.fn(),
-            markCompleted: jest.fn(),
-            addTokens: jest.fn(),
-            mergeFilesTouched: jest.fn(),
+            markFailed: jest.fn().mockResolvedValue(undefined),
+            markCompleted: jest.fn().mockResolvedValue(undefined),
+            addTokens: jest.fn().mockResolvedValue(undefined),
+            mergeFilesTouched: jest.fn().mockResolvedValue(undefined),
             takeSteeringSignals: jest
                 .fn()
                 .mockResolvedValue({ pendingInput: [], interruptRequested: false }),
