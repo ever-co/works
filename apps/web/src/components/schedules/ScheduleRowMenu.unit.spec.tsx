@@ -399,6 +399,28 @@ describe('ScheduleRowMenu', () => {
         expect(onChanged).toHaveBeenCalled();
     });
 
+    it.each([
+        ['a paused Agent', 'agent-paused', 'dashboard.queuedReason.agentPaused'],
+        ['other runs', 'concurrency-limit', `${T}.runNow.parkedToast`],
+        ['a reason without words', 'some-new-reason', `${T}.runNow.parkedToast`],
+    ])('says that a run waits for %s', async (_what, queuedReason, sentence) => {
+        const result = {
+            kind: 'run' as const,
+            scheduleId: 'recurring_task:t-1',
+            runIds: ['run-1'],
+            parked: true,
+            queuedReason,
+            taskId: 'i-1',
+            nextRunAt: null,
+        };
+        vi.mocked(runScheduleNow).mockResolvedValue({ ok: true, result });
+        render(<ScheduleRowMenu schedule={overLimitTask()} />);
+        await openMenu('Quality loop');
+        fireEvent.click(screen.getByTestId('schedule-control-runNow'));
+
+        await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith(sentence));
+    });
+
     /** FL-13 (12bf1cc10, FR-25) — a Command schedule on a computer, which runs on a real machine. */
     function nodeSchedule(): ScheduleEntry {
         return schedule(

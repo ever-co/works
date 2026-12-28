@@ -18,6 +18,7 @@ import {
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Link } from '@/i18n/navigation';
+import { queuedReasonKey } from '@/lib/runs/queued-reason';
 import { cn } from '@/lib/utils/cn';
 import { pauseSchedule } from '@/app/actions/dashboard/schedules';
 import { runScheduleNowAskingPastLimit } from './run-schedule-now';
@@ -124,6 +125,7 @@ export function ScheduleRowMenu({
     onChanged?: (updated?: ScheduleEntry) => void;
 }) {
     const t = useTranslations('dashboard.schedules');
+    const tQueued = useTranslations('dashboard.queuedReason');
     const { announceWorkRun, explainResumeRefusal } = useWorkScheduleMessages(schedule);
     const isWorkUpdate = schedule.sourceType === 'work_schedule';
     const resumeThisSchedule = useResumeSchedule(
@@ -154,6 +156,12 @@ export function ScheduleRowMenu({
         }
         if (result.parked && result.queuedReason === 'insufficient-credits') {
             toast.error(t('runNow.creditsToast'));
+            return;
+        }
+        const reason = queuedReasonKey(result.queuedReason);
+        const isBehindOtherRuns = reason === 'concurrency' || reason === 'other';
+        if (result.parked && !isBehindOtherRuns) {
+            toast.success(tQueued(reason));
             return;
         }
         toast.success(result.parked ? t('runNow.parkedToast') : t('runNow.queuedToast'));
