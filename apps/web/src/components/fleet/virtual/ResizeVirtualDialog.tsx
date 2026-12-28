@@ -15,6 +15,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { sizeText } from '@/lib/utils/size-text';
+import { useFleetAnswerOf } from '../use-fleet-answer-of';
 
 /**
  * Virtual computers, phase 3 (FL-16, spec §5.5, FR-38) — **Resize…** for a
@@ -46,6 +47,7 @@ export function ResizeVirtualDialog({
     const [nextCpus, setNextCpus] = useState(cpus);
     const [nextMemory, setNextMemory] = useState(memoryGiB);
     const [pending, startTransition] = useTransition();
+    const answerOf = useFleetAnswerOf();
 
     useEffect(() => {
         if (open) {
@@ -57,10 +59,11 @@ export function ResizeVirtualDialog({
     const unchanged = nextCpus === cpus && nextMemory === memoryGiB;
     const apply = () =>
         startTransition(async () => {
-            const result = await resizeFleetVirtualAction(hostNodeId, childNodeId, {
+            const answer = resizeFleetVirtualAction(hostNodeId, childNodeId, {
                 cpus: nextCpus as 2 | 4 | 8,
                 memoryGiB: nextMemory as 4 | 8 | 16,
             });
+            const result = await answerOf(answer);
             if (result.ok) {
                 toast.success(t('started', { name }));
                 onDone();

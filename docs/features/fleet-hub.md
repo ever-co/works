@@ -75,6 +75,12 @@ Defaults: **View** is Organization members; every other family is **Only me**. *
 
 **Machine settings** (owner only) opens the same panel as **Details** on the Computers tab: capability tags, resource limits, the daily cost ceiling, the node's lifecycle and its credential.
 
+### When the connection is lost
+
+If no answer comes back while you save a setting, create a computer or act on one, the form or the dialog stays open with
+what you typed. A message says what to do: try again, or first check whether the change is already there. Ever Works never
+sends the change a second time by itself.
+
 ## Who sees a computer
 
 Every decision is made by the server, from your role on the computer:

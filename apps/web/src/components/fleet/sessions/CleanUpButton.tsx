@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { deleteCheckoutAction } from '@/app/actions/fleet-checkouts';
 import { Button } from '@/components/ui/button';
+import { useCheckoutAnswerOf } from '../use-fleet-answer-of';
 import { sessionGitErrorTitleKey } from './session-git.shared';
 
 /**
@@ -37,14 +38,16 @@ export function CleanUpButton({
     } | null>(null);
     const [typed, setTyped] = useState('');
     const [done, setDone] = useState(false);
+    const answerOf = useCheckoutAnswerOf();
 
     const run = async (body: { confirm?: boolean; confirmName?: string }) => {
         setBusy(true);
-        const result = await deleteCheckoutAction(
+        const answer = deleteCheckoutAction(
             checkoutId,
             { mode: 'delete', ...body },
             { cleanUp: true },
         );
+        const result = await answerOf(answer);
         setBusy(false);
         if (result.success) {
             setConfirm(null);

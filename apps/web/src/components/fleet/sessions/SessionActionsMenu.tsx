@@ -15,6 +15,7 @@ import { SHORTCUT_PRIORITY } from '@/lib/keyboard/shortcut-registry';
 import { useShortcut } from '@/lib/hooks/use-shortcut';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
+import { useCheckoutAnswerOf } from '../use-fleet-answer-of';
 import { OpenPullRequestDialog } from './OpenPullRequestDialog';
 import { SessionActionSheet } from './SessionActionSheet';
 import {
@@ -71,9 +72,12 @@ export function SessionActionsMenu({
     const [hiddenNote, setHiddenNote] = useState<string | null>(null);
     const [opensAtButton, setOpensAtButton] = useState(true);
     const containerRef = useRef<HTMLDivElement | null>(null);
+    const answerOf = useCheckoutAnswerOf();
 
     const load = useCallback(async () => {
-        const result = await getSessionActionsAction(session.id);
+        const result = await answerOf(getSessionActionsAction(session.id), {
+            canRepeat: true,
+        });
         if (result.success) {
             setData(result.data);
             setLoadError(null);
@@ -82,7 +86,7 @@ export function SessionActionsMenu({
                 `${tErrors(sessionGitErrorTitleKey(result.code))}${result.hint ? ` — ${result.hint}` : ''}`,
             );
         }
-    }, [session.id, tErrors]);
+    }, [session.id, tErrors, answerOf]);
 
     useLayoutEffect(() => {
         if (!open) return;

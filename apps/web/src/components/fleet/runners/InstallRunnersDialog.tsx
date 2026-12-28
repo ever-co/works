@@ -35,6 +35,7 @@ import {
 } from '@/components/ui/dialog';
 import { NumberInput } from '@/components/ui/number-input';
 import { rootRequiredFrom } from '../machine/machine-actions.shared';
+import { useFleetAnswerOf } from '../use-fleet-answer-of';
 import { GrantAccessCard } from './GrantAccessCard';
 import {
     clampInstallCount,
@@ -196,6 +197,7 @@ export function InstallRunnersDialog({
     const [error, setError] = useState<FleetLinkError | null>(null);
     const [reloadKey, setReloadKey] = useState(0);
     const [pending, startTransition] = useTransition();
+    const answerOf = useFleetAnswerOf();
     // P2 (FR-26): the App's permission on the organisation picked, asked when one is picked.
     const [permission, setPermission] = useState<FleetActionsRunnersPermissionView | null>(null);
     const [checkingPermission, setCheckingPermission] = useState(false);
@@ -210,7 +212,8 @@ export function InstallRunnersDialog({
         setLoading(true);
         setLoadError(null);
         setError(null);
-        void fleetActionsRunnerOptionsAction(nodeId).then((result) => {
+        const load = answerOf(fleetActionsRunnerOptionsAction(nodeId), { canRepeat: true });
+        void load.then((result) => {
             if (!live) return;
             setLoading(false);
             if (result.ok) {
@@ -226,7 +229,7 @@ export function InstallRunnersDialog({
         return () => {
             live = false;
         };
-    }, [open, nodeId, reloadKey, existingNamesRef]);
+    }, [open, nodeId, reloadKey, existingNamesRef, answerOf]);
 
     const name = options?.nodeName ?? computer;
     const fit = options ? runnersThatFit(options) : 0;
@@ -325,9 +328,11 @@ export function InstallRunnersDialog({
         if (!canInstall || !target) return;
         setError(null);
         startTransition(async () => {
-            const result = await installFleetActionsRunnersAction(
-                nodeId,
-                installRequestFrom(form, target, labels.labels),
+            const result = await answerOf(
+                installFleetActionsRunnersAction(
+                    nodeId,
+                    installRequestFrom(form, target, labels.labels),
+                ),
             );
             if (result.ok) {
                 toast.success(t('started', { count: form.count }));
