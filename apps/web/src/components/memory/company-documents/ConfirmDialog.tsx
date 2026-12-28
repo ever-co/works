@@ -50,7 +50,7 @@ export function ConfirmDialog({
                     <DialogFooter>
                         <Button
                             type="button"
-                            variant="secondary"
+                            variant="ghost"
                             size="sm"
                             disabled={busy}
                             onClick={cancel}

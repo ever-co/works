@@ -321,9 +321,6 @@ export function MemoryShell({
                     </div>
                 </div>
                 <div className="flex items-center gap-2 flex-wrap">
-                    {organization?.canEdit ? (
-                        <NewCompanyDocumentButton organizationId={organization.id} />
-                    ) : null}
                     <div
                         data-testid="memory-view-toggle"
                         role="group"
@@ -375,6 +372,9 @@ export function MemoryShell({
                             {t('consolidation.action')}
                         </button>
                     )}
+                    {organization?.canEdit ? (
+                        <NewCompanyDocumentButton organizationId={organization.id} />
+                    ) : null}
                 </div>
             </div>
 

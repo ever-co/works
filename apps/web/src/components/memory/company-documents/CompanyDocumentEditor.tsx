@@ -39,6 +39,9 @@ type Step = 'save' | 'publish' | 'archive' | 'restore' | 'delete';
 
 const TEXT_ROWS = 16;
 
+/** Beside the one filled button of the form: visible as a button, but second to it. */
+const QUIET = 'border border-border dark:border-border-dark';
+
 /**
  * Edits one company document. A save hands the text to every Work of the
  * company, so it happens when the person says so, never while they type; what
@@ -183,7 +186,13 @@ export function CompanyDocumentEditor({ organizationId, document }: CompanyDocum
                     testId="company-document-kept"
                     tone="warning"
                     actions={
-                        <Button type="button" variant="secondary" size="sm" onClick={discardKept}>
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            className={QUIET}
+                            onClick={discardKept}
+                        >
                             {t('discardKept')}
                         </Button>
                     }
@@ -233,8 +242,9 @@ export function CompanyDocumentEditor({ organizationId, document }: CompanyDocum
                         <>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant="ghost"
                                 size="sm"
+                                className={QUIET}
                                 disabled={isBusy}
                                 onClick={showTheirText}
                             >
@@ -242,8 +252,9 @@ export function CompanyDocumentEditor({ organizationId, document }: CompanyDocum
                             </Button>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant="ghost"
                                 size="sm"
+                                className={QUIET}
                                 disabled={isBusy}
                                 onClick={saveMyText}
                             >
@@ -268,7 +279,8 @@ export function CompanyDocumentEditor({ organizationId, document }: CompanyDocum
             <div className="flex flex-wrap items-center gap-2">
                 <Button
                     type="submit"
-                    variant={isDraft ? 'secondary' : 'primary'}
+                    variant={isDraft ? 'ghost' : 'primary'}
+                    className={isDraft ? QUIET : undefined}
                     loading={step === 'save'}
                     disabled={!canSave}
                     data-testid="company-document-save"
@@ -299,7 +311,8 @@ export function CompanyDocumentEditor({ organizationId, document }: CompanyDocum
                     {isArchived ? (
                         <Button
                             type="button"
-                            variant="secondary"
+                            variant="ghost"
+                            className={QUIET}
                             loading={step === 'restore'}
                             disabled={isBusy}
                             data-testid="company-document-restore"
@@ -315,7 +328,8 @@ export function CompanyDocumentEditor({ organizationId, document }: CompanyDocum
                     ) : (
                         <Button
                             type="button"
-                            variant="secondary"
+                            variant="ghost"
+                            className={QUIET}
                             disabled={isBusy}
                             data-testid="company-document-archive"
                             onClick={() => setConfirming('archive')}

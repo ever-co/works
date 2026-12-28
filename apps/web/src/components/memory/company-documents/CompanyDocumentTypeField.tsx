@@ -29,8 +29,11 @@ export function CompanyDocumentTypeField({
         ? KB_ORG_INHERITABLE_CLASSES
         : [value, ...KB_ORG_INHERITABLE_CLASSES];
     return (
-        <div className="flex flex-col gap-1.5">
-            <label htmlFor={fieldId} className="text-sm font-medium text-text dark:text-text-dark">
+        <div>
+            <label
+                htmlFor={fieldId}
+                className="mb-2 block text-xs font-medium text-text dark:text-text-dark"
+            >
                 {t('typeLabel')}
             </label>
             <Select
@@ -47,7 +50,7 @@ export function CompanyDocumentTypeField({
                     </option>
                 ))}
             </Select>
-            <p className="text-xs text-text-muted dark:text-text-muted-dark">
+            <p className="mt-1.5 text-xs text-text-muted dark:text-text-muted-dark">
                 {isInherited ? t('typeInherited') : t('stateMemoryOnly')}
             </p>
         </div>

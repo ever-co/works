@@ -20,6 +20,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { COMPANY_DOCUMENT_LIMITS } from '@/lib/kb/company-document';
+import { cn } from '@/lib/utils/cn';
 import { CompanyDocumentTypeField } from './CompanyDocumentTypeField';
 
 /** "New company document" on the Memory page: type, title and description, then the editor opens. */
@@ -28,15 +29,19 @@ export function NewCompanyDocumentButton({ organizationId }: { organizationId: s
     const [open, setOpen] = useState(false);
     return (
         <>
-            <Button
+            <button
                 type="button"
-                variant="secondary"
                 data-testid="new-company-document"
                 onClick={() => setOpen(true)}
+                className={cn(
+                    'inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm transition-colors',
+                    'bg-card dark:bg-card-primary-dark border-card-border dark:border-white/9',
+                    'text-text dark:text-text-dark hover:border-border-secondary dark:hover:border-white/20',
+                )}
             >
                 <FilePlus2 className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 {t('new')}
-            </Button>
+            </button>
             {open ? (
                 <NewCompanyDocumentDialog
                     organizationId={organizationId}
@@ -126,7 +131,7 @@ function NewCompanyDocumentDialog({
                     <DialogFooter>
                         <Button
                             type="button"
-                            variant="secondary"
+                            variant="ghost"
                             size="sm"
                             disabled={busy}
                             onClick={close}
