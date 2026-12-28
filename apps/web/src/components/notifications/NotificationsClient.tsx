@@ -13,9 +13,13 @@ import { cn } from '@/lib/utils/cn';
 import { NotificationItem } from './NotificationItem';
 import {
     NOTIFICATION_CATEGORIES,
+    SHOWN_NOTIFICATIONS,
     notificationsHref,
+    shownIn,
+    viewShowing,
     type NotificationsPage,
     type NotificationsView,
+    type ShownNotifications,
 } from './notifications-view';
 import { isSafeNavTarget } from './safe-nav-target';
 import { useNotificationList } from './use-notification-list';
@@ -37,16 +41,30 @@ export function NotificationsClient({
 }: NotificationsClientProps) {
     const t = useTranslations('dashboard.notificationsPage');
     const tBell = useTranslations('dashboard.header.notifications');
+    const tMuted = useTranslations('dashboard.mutedNotifications');
     const tCommon = useTranslations('common.ui');
     const router = useRouter();
     const [isChangingView, startViewChange] = useTransition();
     const list = useNotificationList(view, initialPage, initialUnreadCount);
 
-    const isFiltered = view.unreadOnly || view.category !== null;
+    const shown = shownIn(view);
+    const isMutedView = shown === 'muted';
+    const isFiltered = shown !== 'all' || view.category !== null;
     const isFirstReadPending = list.firstRead === 'loading';
     const hasFailed = list.firstRead !== 'idle';
     const isEmpty = !hasFailed && list.rows.length === 0 && !list.hasOlder;
     const isLoadingOlder = list.olderRead === 'loading';
+
+    const filterLabel = (filter: ShownNotifications): string => {
+        if (filter === 'muted') return tMuted('filter');
+        return t(`filter.${filter}`);
+    };
+
+    const emptyText = (): string => {
+        if (isMutedView) return tMuted('empty');
+        if (isFiltered) return t('empty.filtered');
+        return t('empty.all');
+    };
 
     const openView = (next: NotificationsView) => {
         startViewChange(() => router.push(notificationsHref(next)));
@@ -106,15 +124,15 @@ export function NotificationsClient({
                     aria-label={t('filter.label')}
                     className="flex items-center gap-2"
                 >
-                    {[false, true].map((unreadOnly) => (
+                    {SHOWN_NOTIFICATIONS.map((filter) => (
                         <Button
-                            key={String(unreadOnly)}
+                            key={filter}
                             size="sm"
-                            variant={view.unreadOnly === unreadOnly ? 'primary' : 'secondary'}
-                            aria-pressed={view.unreadOnly === unreadOnly}
-                            onClick={() => openView({ ...view, unreadOnly })}
+                            variant={shown === filter ? 'primary' : 'secondary'}
+                            aria-pressed={shown === filter}
+                            onClick={() => openView(viewShowing(filter, view.category))}
                         >
-                            {unreadOnly ? t('filter.unread') : t('filter.all')}
+                            {filterLabel(filter)}
                         </Button>
                     ))}
                 </div>
@@ -139,6 +157,12 @@ export function NotificationsClient({
                     {tBell('settingsLink')}
                 </Link>
             </div>
+
+            {isMutedView && list.rows.length > 0 && (
+                <p className="mb-3 text-sm text-text-secondary dark:text-text-secondary-dark">
+                    {tMuted('explain')}
+                </p>
+            )}
 
             <section
                 aria-label={t('title')}
@@ -173,7 +197,7 @@ export function NotificationsClient({
                             aria-hidden="true"
                         />
                         <p className="text-sm text-text-muted dark:text-text-muted-dark">
-                            {isFiltered ? t('empty.filtered') : t('empty.all')}
+                            {emptyText()}
                         </p>
                         {isFiltered && (
                             <Button
@@ -198,6 +222,7 @@ export function NotificationsClient({
                                 onNavigate={openLink}
                                 dismissLabel={tCommon('dismiss')}
                                 markReadLabel={t('markRead')}
+                                mutedLabel={tMuted('badge')}
                                 showFullMessage
                             />
                         ))}

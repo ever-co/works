@@ -4,7 +4,13 @@ import type { Notification } from '@/lib/api/notifications';
 import type { NotificationsView } from './notifications-view';
 
 const push = vi.fn();
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+const unreadNumber = vi.fn();
+vi.mock('next-intl', () => ({
+    useTranslations: () => (key: string, values?: { count?: number }) => {
+        if (key === 'unreadCount') unreadNumber(values?.count);
+        return key;
+    },
+}));
 vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ push }),
     Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
@@ -25,7 +31,11 @@ vi.mock('@/app/actions/notifications', () => ({
 }));
 
 import { NotificationsClient } from './NotificationsClient';
-import { toNotificationsPage } from './notifications-view';
+import {
+    notificationsQuery,
+    parseNotificationsView,
+    toNotificationsPage,
+} from './notifications-view';
 
 const EVERYTHING: NotificationsView = { unreadOnly: false, category: null };
 
@@ -139,5 +149,24 @@ describe('NotificationsClient', () => {
         expect(screen.getByText('empty.filtered')).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'filter.unread' }));
         expect(push).toHaveBeenCalledWith('/notifications?show=unread&category=task');
+    });
+
+    it('finds the muted notifications under a filter of their own and keeps the unread number', async () => {
+        renderList({ unreadOnly: false, category: 'task' }, []);
+        fireEvent.click(screen.getByRole('button', { name: 'filter' }));
+        expect(push).toHaveBeenCalledWith('/notifications?show=muted&category=task');
+        cleanup();
+
+        const view = parseNotificationsView({ show: 'muted' });
+        expect(notificationsQuery(view, 0)).toEqual({ limit: 51, offset: 0, silentOnly: true });
+        const muted = notices(1, 2).map((row) => ({ ...row, isSilent: true }));
+        renderList(view, muted);
+        expect(screen.getAllByText('badge')).toHaveLength(2);
+
+        fireEvent.click(screen.getAllByRole('button', { name: 'markRead' })[0]);
+        await waitFor(() =>
+            expect(screen.getAllByRole('button', { name: 'markRead' })).toHaveLength(1),
+        );
+        expect(unreadNumber).toHaveBeenLastCalledWith(60);
     });
 });

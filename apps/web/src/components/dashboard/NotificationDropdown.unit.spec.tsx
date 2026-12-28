@@ -1,15 +1,18 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, waitFor } from '@testing-library/react';
 
-vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
-}));
+vi.mock('next-intl', () => {
+    // One function for every render, as next-intl gives: the list is read again when it changes.
+    const translate = (key: string) => key;
+    return { useTranslations: () => translate };
+});
 
 vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ push: vi.fn() }),
 }));
 
 vi.mock('@/lib/api/notifications', () => ({}));
+vi.mock('@/components/ui/show-datetime', () => ({ useRelativeTimeText: () => () => 'earlier' }));
 
 const toastWarning = vi.fn();
 const toastError = vi.fn();
@@ -251,6 +254,40 @@ describe('NotificationDropdown — EW-602 auto-toast', () => {
         fireEvent.click(container.querySelector('button') as HTMLButtonElement);
 
         expect(getByText('openAll').closest('a')?.getAttribute('href')).toBe('/notifications');
+        unmount();
+    });
+
+    it('shows the muted notifications on demand, marked as muted, and leaves the unread number alone', async () => {
+        getUnreadNotificationCount.mockResolvedValue({ success: true, count: 2 });
+        markNotificationAsRead.mockResolvedValue({ success: true });
+        const loud = makeNotif({ id: 'loud', category: 'generation', title: 'Generation failed' });
+        const muted = makeNotif({
+            id: 'muted',
+            category: 'agent',
+            title: 'Agent run finished',
+            isSilent: true,
+        });
+        getNotifications.mockImplementation(async (query: { silentOnly?: boolean }) => ({
+            success: true,
+            notifications: query.silentOnly ? [muted] : [loud],
+        }));
+        const { container, getByRole, findByText, queryByText, unmount } = render(
+            <NotificationDropdown />,
+        );
+
+        fireEvent.click(container.querySelector('button') as HTMLButtonElement);
+        expect(await findByText('Generation failed')).toBeTruthy();
+        expect(queryByText('badge')).toBeNull();
+        expect(getNotifications).toHaveBeenLastCalledWith({ limit: 20 });
+
+        fireEvent.click(getByRole('button', { name: 'filter' }));
+        fireEvent.click(await findByText('Agent run finished'));
+        await waitFor(() => expect(markNotificationAsRead).toHaveBeenCalledWith('muted'));
+
+        expect(getNotifications).toHaveBeenCalledWith({ limit: 20, silentOnly: true });
+        expect(await findByText('badge')).toBeTruthy();
+        expect(queryByText('Generation failed')).toBeNull();
+        expect(container.querySelector('button')?.textContent).toContain('2');
         unmount();
     });
 

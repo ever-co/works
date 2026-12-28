@@ -7,6 +7,7 @@ import {
     type ActionResult,
 } from '@/app/actions/notifications';
 import type { Notification } from '@/lib/api/notifications';
+import { countsAsUnread } from './counts-as-unread';
 import { announceNotificationsChanged } from './notifications-changed';
 import {
     notificationsQuery,
@@ -119,7 +120,7 @@ export function useNotificationList(
             setRows((current) =>
                 current.map((known) => (known.id === row.id ? { ...known, isRead: true } : known)),
             );
-            setUnreadCount((count) => Math.max(0, count - 1));
+            if (countsAsUnread(row)) setUnreadCount((count) => Math.max(0, count - 1));
         });
 
     const dismiss = (row: Notification): Promise<boolean> =>
@@ -127,7 +128,7 @@ export function useNotificationList(
             const wasInServerList = !view.unreadOnly || !row.isRead;
             if (wasInServerList) nextOffset.current -= 1;
             setRows((current) => current.filter((known) => known.id !== row.id));
-            if (!row.isRead) setUnreadCount((count) => Math.max(0, count - 1));
+            if (countsAsUnread(row)) setUnreadCount((count) => Math.max(0, count - 1));
         });
 
     const markAllRead = async (): Promise<boolean> => {
