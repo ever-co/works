@@ -80,6 +80,8 @@ export interface ModelChainEntry {
 export interface ModelSelection {
 	providerPluginId: string | null;
 	modelId: string | null;
+	/** Workspace and schedule only: the id was not in the provider's visible catalogue at save time. */
+	unverified?: boolean;
 }
 
 /**
