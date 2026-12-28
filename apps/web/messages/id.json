@@ -1459,6 +1459,10 @@
                 "transient-plugin": "Waktu plugin habis",
                 "permanent-invalid-input": "Masukan tidak valid",
                 "permanent-unknown": "Gagal membangun"
+            },
+            "researchOff": {
+                "note": "Tidak ada Ide baru yang disarankan karena Anda mematikan pencarian informasi tentang Anda.",
+                "link": "Ubah pengaturan ini"
             }
         },
         "missionsPreview": {
@@ -5520,6 +5524,17 @@
                     "canceled": "Dibatalkan",
                     "rejected": "Ditolak",
                     "failed": "Gagal"
+                },
+                "ideaResearch": {
+                    "label": "Sarankan Ide dari informasi publik tentang saya",
+                    "description": "Kami mencari nama Anda, alamat email Anda, dan akun yang Anda pakai untuk masuk di web, lalu menyarankan Ide yang cocok dengan temuan kami. Matikan ini dan kami berhenti mencari. Ide yang Anda tulis sendiri dan Ide dari Misi Anda tetap datang.",
+                    "off": "Selama ini mati, tidak ada Ide baru yang disarankan, jadi dua angka di atas tidak berpengaruh.",
+                    "loadFailed": "Pengaturan ini tidak dapat dimuat. Muat ulang halaman untuk melihat dan mengubahnya.",
+                    "toasts": {
+                        "turnedOn": "Kami kembali menyarankan Ide dari informasi publik tentang Anda.",
+                        "turnedOff": "Kami tidak lagi mencari informasi tentang Anda.",
+                        "error": "Pengaturan tidak tersimpan. Coba lagi."
+                    }
                 }
             },
             "data": {

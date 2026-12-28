@@ -1459,6 +1459,10 @@
                 "transient-plugin": "Wtyczka przekroczyła limit czasu",
                 "permanent-invalid-input": "Nieprawidłowe dane wejściowe",
                 "permanent-unknown": "Budowa nieudana"
+            },
+            "researchOff": {
+                "note": "Nie proponujemy nowych Pomysłów, ponieważ wyłączono wyszukiwanie informacji o Tobie.",
+                "link": "Zmień to ustawienie"
             }
         },
         "missionsPreview": {
@@ -5520,6 +5524,17 @@
                     "canceled": "Anulowane",
                     "rejected": "Odrzucone",
                     "failed": "Nieudane"
+                },
+                "ideaResearch": {
+                    "label": "Proponuj Pomysły na podstawie publicznych informacji o mnie",
+                    "description": "Szukamy w internecie Twojego imienia i nazwiska, adresu e-mail oraz kont, którymi się logujesz, i proponujemy Pomysły pasujące do tego, co znajdziemy. Wyłącz to, a przestaniemy szukać. Pomysły, które piszesz samodzielnie, i Pomysły z Twoich Misji nadal będą się pojawiać.",
+                    "off": "Gdy to jest wyłączone, nie proponujemy nowych Pomysłów, więc dwie liczby powyżej nie mają wpływu.",
+                    "loadFailed": "Nie udało się wczytać tego ustawienia. Odśwież stronę, aby je zobaczyć i zmienić.",
+                    "toasts": {
+                        "turnedOn": "Znów proponujemy Pomysły na podstawie publicznych informacji o Tobie.",
+                        "turnedOff": "Nie szukamy już informacji o Tobie.",
+                        "error": "Ustawienie nie zostało zapisane. Spróbuj ponownie."
+                    }
                 }
             },
             "data": {

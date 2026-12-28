@@ -1459,6 +1459,10 @@
                 "transient-plugin": "Tempo limite del plugin superato",
                 "permanent-invalid-input": "Input non valido",
                 "permanent-unknown": "Build fallita"
+            },
+            "researchOff": {
+                "note": "Non vengono suggerite nuove Idee perché hai disattivato la ricerca di informazioni su di te.",
+                "link": "Cambia questa impostazione"
             }
         },
         "missionsPreview": {
@@ -5520,6 +5524,17 @@
                     "canceled": "Annullata",
                     "rejected": "Rifiutata",
                     "failed": "Non riuscita"
+                },
+                "ideaResearch": {
+                    "label": "Suggerisci Idee da informazioni pubbliche su di me",
+                    "description": "Cerchiamo sul web il tuo nome, il tuo indirizzo email e gli account con cui accedi, e suggeriamo Idee adatte a ciò che troviamo. Disattiva l’opzione e smettiamo di cercare. Le Idee che scrivi tu e quelle delle tue Missioni continuano ad arrivare.",
+                    "off": "Finché è disattivato non vengono suggerite nuove Idee, quindi i due numeri qui sopra non hanno effetto.",
+                    "loadFailed": "Impossibile caricare questa impostazione. Ricarica la pagina per vederla e modificarla.",
+                    "toasts": {
+                        "turnedOn": "Suggeriamo di nuovo Idee da informazioni pubbliche su di te.",
+                        "turnedOff": "Non cerchiamo più informazioni su di te.",
+                        "error": "L’impostazione non è stata salvata. Riprova."
+                    }
                 }
             },
             "data": {

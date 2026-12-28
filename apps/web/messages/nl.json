@@ -1459,6 +1459,10 @@
                 "transient-plugin": "Tijdslimiet van plug-in overschreden",
                 "permanent-invalid-input": "Ongeldige invoer",
                 "permanent-unknown": "Build mislukt"
+            },
+            "researchOff": {
+                "note": "Er worden geen nieuwe Ideeën voorgesteld, omdat je het zoeken naar informatie over jou hebt uitgezet.",
+                "link": "Deze instelling wijzigen"
             }
         },
         "missionsPreview": {
@@ -5520,6 +5524,17 @@
                     "canceled": "Geannuleerd",
                     "rejected": "Geweigerd",
                     "failed": "Mislukt"
+                },
+                "ideaResearch": {
+                    "label": "Ideeën voorstellen op basis van openbare informatie over mij",
+                    "description": "We zoeken op internet naar je naam, je e-mailadres en de accounts waarmee je inlogt, en stellen Ideeën voor die passen bij wat we vinden. Zet dit uit en we stoppen met zoeken. Ideeën die je zelf schrijft en Ideeën uit je Missies blijven komen.",
+                    "off": "Zolang dit uit staat worden er geen nieuwe Ideeën voorgesteld. De twee getallen hierboven hebben dan geen effect.",
+                    "loadFailed": "Deze instelling kon niet worden geladen. Laad de pagina opnieuw om de instelling te zien en te wijzigen.",
+                    "toasts": {
+                        "turnedOn": "We stellen weer Ideeën voor op basis van openbare informatie over jou.",
+                        "turnedOff": "We zoeken geen informatie meer over jou.",
+                        "error": "De instelling is niet opgeslagen. Probeer het opnieuw."
+                    }
                 }
             },
             "data": {

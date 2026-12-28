@@ -1672,6 +1672,10 @@
                 "transient-plugin": "Plugin timeout",
                 "permanent-invalid-input": "Invalid input",
                 "permanent-unknown": "Build failed"
+            },
+            "researchOff": {
+                "note": "No new Ideas are suggested, because you turned off the research about you.",
+                "link": "Change this setting"
             }
         },
         "missionsPreview": {
@@ -6091,6 +6095,17 @@
                     "canceled": "Canceled",
                     "rejected": "Rejected",
                     "failed": "Failed"
+                },
+                "ideaResearch": {
+                    "label": "Suggest Ideas from public information about me",
+                    "description": "We search the web for your name, your email address and the accounts you sign in with, and suggest Ideas that fit what we find. Turn this off and we stop looking. Ideas you write yourself and Ideas from your Missions keep coming.",
+                    "off": "No new Ideas are suggested while this is off, so the two numbers above have no effect.",
+                    "loadFailed": "This setting could not be loaded. Reload the page to see and change it.",
+                    "toasts": {
+                        "turnedOn": "We suggest Ideas from public information about you again.",
+                        "turnedOff": "We no longer look up information about you.",
+                        "error": "The setting was not saved. Try again."
+                    }
                 }
             },
             "data": {

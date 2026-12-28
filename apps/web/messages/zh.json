@@ -1459,6 +1459,10 @@
                 "transient-plugin": "插件超时",
                 "permanent-invalid-input": "输入无效",
                 "permanent-unknown": "构建失败"
+            },
+            "researchOff": {
+                "note": "由于您关闭了对您信息的搜索，系统不再推荐新的想法。",
+                "link": "更改此设置"
             }
         },
         "missionsPreview": {
@@ -5520,6 +5524,17 @@
                     "canceled": "已取消",
                     "rejected": "已拒绝",
                     "failed": "失败"
+                },
+                "ideaResearch": {
+                    "label": "根据关于我的公开信息推荐想法",
+                    "description": "我们会在网上搜索您的姓名、电子邮件地址和您用来登录的账号，并推荐与搜索结果相符的想法。关闭后，我们就不再搜索。您自己写的想法和来自使命的想法不受影响。",
+                    "off": "关闭期间不会推荐新的想法，因此上面的两个数字不起作用。",
+                    "loadFailed": "无法加载此设置。请重新加载页面以查看和更改。",
+                    "toasts": {
+                        "turnedOn": "我们重新开始根据关于您的公开信息推荐想法。",
+                        "turnedOff": "我们不再搜索关于您的信息。",
+                        "error": "设置未保存。请重试。"
+                    }
                 }
             },
             "data": {

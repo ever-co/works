@@ -1459,6 +1459,10 @@
                 "transient-plugin": "Tempo esgotado no plugin",
                 "permanent-invalid-input": "Entrada inválida",
                 "permanent-unknown": "Falha na construção"
+            },
+            "researchOff": {
+                "note": "Nenhuma Ideia nova é sugerida porque você desativou a pesquisa de informações sobre você.",
+                "link": "Alterar esta configuração"
             }
         },
         "missionsPreview": {
@@ -5520,6 +5524,17 @@
                     "canceled": "Cancelada",
                     "rejected": "Rejeitada",
                     "failed": "Malsucedida"
+                },
+                "ideaResearch": {
+                    "label": "Sugerir Ideias a partir de informações públicas sobre mim",
+                    "description": "Pesquisamos na web o seu nome, o seu endereço de e-mail e as contas com que você entra, e sugerimos Ideias que combinam com o que encontramos. Desative isto e paramos de pesquisar. As Ideias que você escreve e as Ideias das suas Missões continuam chegando.",
+                    "off": "Enquanto isto estiver desativado, nenhuma Ideia nova é sugerida, então os dois números acima não têm efeito.",
+                    "loadFailed": "Não foi possível carregar esta configuração. Recarregue a página para vê-la e alterá-la.",
+                    "toasts": {
+                        "turnedOn": "Voltamos a sugerir Ideias a partir de informações públicas sobre você.",
+                        "turnedOff": "Não pesquisamos mais informações sobre você.",
+                        "error": "A configuração não foi salva. Tente novamente."
+                    }
                 }
             },
             "data": {

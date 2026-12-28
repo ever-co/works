@@ -61,6 +61,7 @@ const Switch = React.forwardRef<HTMLDivElement, SwitchProps>(
                     role="switch"
                     data-testid={dataTestId}
                     aria-checked={checked}
+                    aria-label={label}
                     disabled={disabled}
                     onClick={handleClick}
                     onKeyDown={handleKeyDown}
