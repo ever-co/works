@@ -11406,11 +11406,14 @@
                 "inherited": {
                     "bannerLabel": "Hinweis zu geerbtem Dokument",
                     "bannerTitle": "Von der Organisation geerbt",
-                    "bannerDescription": "Dieses Dokument gehört Ihrer Organisation und ist hier schreibgeschützt. Lokal überschreiben, um eine bearbeitbare Kopie in dieses Work zu forken.",
-                    "overrideCta": "Lokal überschreiben",
-                    "overrideCtaBusy": "Wird geforkt…",
+                    "bannerDescription": "Dieses Dokument gehört Ihrer Organisation und kann hier nur gelesen werden. Überschreiben Sie es, um eine eigene Fassung für dieses Work zu schreiben.",
+                    "overrideCta": "In diesem Work überschreiben",
+                    "overrideCtaBusy": "Wird kopiert…",
                     "overrideCtaPendingTooltip": "Verfügbar, sobald die Überschreibungsaktion in Zeile 38d ausgeliefert ist",
-                    "overrideErrorFallback": "Das geerbte Dokument konnte nicht geforkt werden. Versuchen Sie es erneut oder laden Sie die Seite neu."
+                    "overrideErrorFallback": "Das Dokument konnte nicht in dieses Work kopiert werden. Versuchen Sie es erneut oder laden Sie die Seite neu.",
+                    "viewerDescription": "Dieses Dokument gehört Ihrer Organisation und kann hier nur gelesen werden.",
+                    "badge": "Geerbt",
+                    "loadFailed": "Die Dokumente Ihrer Organisation konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen."
                 },
                 "status": {
                     "draft": "Entwurf",

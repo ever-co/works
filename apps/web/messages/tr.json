@@ -11140,11 +11140,14 @@
                 "inherited": {
                     "bannerLabel": "Devralınan belge bildirimi",
                     "bannerTitle": "Kuruluştan devralındı",
-                    "bannerDescription": "Bu belge kuruluşunuza aittir ve burada salt okunurdur. Bu Work içine düzenlenebilir bir kopya çatallamak için yerel olarak geçersiz kılın.",
-                    "overrideCta": "Yerel olarak geçersiz kıl",
-                    "overrideCtaBusy": "Çatallanıyor…",
+                    "bannerDescription": "Bu belge kuruluşunuza aittir ve burada yalnızca okunabilir. Bu Work için kendi sürümünüzü yazmak üzere belgeyi geçersiz kılın.",
+                    "overrideCta": "Bu Work içinde geçersiz kıl",
+                    "overrideCtaBusy": "Kopyalanıyor…",
                     "overrideCtaPendingTooltip": "38d satırında geçersiz kılma eylemi gönderildiğinde kullanılabilir",
-                    "overrideErrorFallback": "Devralınan belge çatallanamadı. Tekrar deneyin veya sayfayı yenileyin."
+                    "overrideErrorFallback": "Belge bu Work içine kopyalanamadı. Yeniden deneyin veya sayfayı yenileyin.",
+                    "viewerDescription": "Bu belge kuruluşunuza aittir ve burada yalnızca okunabilir.",
+                    "badge": "Devralındı",
+                    "loadFailed": "Kuruluşunuzun belgeleri yüklenemedi. Yeniden denemek için sayfayı yenileyin."
                 },
                 "status": {
                     "draft": "Taslak",

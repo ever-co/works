@@ -11140,11 +11140,14 @@
                 "inherited": {
                     "bannerLabel": "継承ドキュメントの通知",
                     "bannerTitle": "組織から継承",
-                    "bannerDescription": "このドキュメントは組織が所有しており、ここでは読み取り専用です。この Work に編集可能なコピーをフォークするには、ローカルでオーバーライドしてください。",
-                    "overrideCta": "ローカルでオーバーライド",
-                    "overrideCtaBusy": "フォーク中…",
+                    "bannerDescription": "このドキュメントは組織のもので、ここでは読み取り専用です。上書きすると、この Work 用に独自の内容を書けます。",
+                    "overrideCta": "この Work で上書き",
+                    "overrideCtaBusy": "コピー中…",
                     "overrideCtaPendingTooltip": "行 38d でオーバーライドアクションが出荷されると利用可能になります",
-                    "overrideErrorFallback": "継承ドキュメントをフォークできませんでした。再試行するかページを再読み込みしてください。"
+                    "overrideErrorFallback": "ドキュメントをこの Work にコピーできませんでした。もう一度試すか、ページを再読み込みしてください。",
+                    "viewerDescription": "このドキュメントは組織のもので、ここでは読み取り専用です。",
+                    "badge": "継承",
+                    "loadFailed": "組織のドキュメントを読み込めませんでした。ページを再読み込みしてもう一度お試しください。"
                 },
                 "status": {
                     "draft": "ドラフト",

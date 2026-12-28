@@ -250,11 +250,11 @@ organization. The pattern:
       the org already has. The `ever-works kb` CLI commands are
       Work-scoped only — there is no org-scope CLI verb today.
 2. Every Work in the org gets that doc in an **Inherited from
-   organization** section of its KB tree, each row labelled
-   _Inherited (read-only)_. Opening one shows an "Inherited from
-   organization" banner and the document is read-only in that Work,
-   with an **Override locally** action beside it. Agents pull it on
-   every relevant run.
+   organization** section of its KB tree, each row with an
+   **Inherited** badge. Opening one shows an "Inherited from
+   organization" banner and the document is read-only in that Work.
+   People who may edit the Work get **Override in this Work** beside it.
+   Agents pull it on every relevant run.
 3. A Work can **override** the inherited doc by creating a doc with
    the same path at the Work scope. The Work-scoped version wins for
    that Work; the org-scoped version still applies everywhere else.

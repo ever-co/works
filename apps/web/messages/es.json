@@ -11406,11 +11406,14 @@
                 "inherited": {
                     "bannerLabel": "Aviso de documento heredado",
                     "bannerTitle": "Heredado de la organización",
-                    "bannerDescription": "Este documento es propiedad de tu organización y es de solo lectura aquí. Sobrescribe localmente para bifurcar una copia editable en este Work.",
-                    "overrideCta": "Sobrescribir localmente",
-                    "overrideCtaBusy": "Bifurcando…",
+                    "bannerDescription": "Este documento es de tu organización y aquí es de solo lectura. Sobrescríbelo para escribir tu propia versión para este Work.",
+                    "overrideCta": "Sobrescribir en este Work",
+                    "overrideCtaBusy": "Copiando…",
                     "overrideCtaPendingTooltip": "Disponible cuando se lance la acción de sobrescritura en la fila 38d",
-                    "overrideErrorFallback": "No se pudo bifurcar el documento heredado. Inténtalo de nuevo o recarga la página."
+                    "overrideErrorFallback": "No se pudo copiar el documento en este Work. Inténtalo de nuevo o recarga la página.",
+                    "viewerDescription": "Este documento es de tu organización y aquí es de solo lectura.",
+                    "badge": "Heredado",
+                    "loadFailed": "No se pudieron cargar los documentos de tu organización. Recarga la página para intentarlo de nuevo."
                 },
                 "status": {
                     "draft": "Borrador",

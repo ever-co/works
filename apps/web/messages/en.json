@@ -11734,11 +11734,14 @@
                 "inherited": {
                     "bannerLabel": "Inherited document notice",
                     "bannerTitle": "Inherited from organization",
-                    "bannerDescription": "This document is owned by your organization and is read-only here. Override locally to fork an editable copy into this Work.",
-                    "overrideCta": "Override locally",
-                    "overrideCtaBusy": "Forking…",
+                    "bannerDescription": "This document belongs to your organization and is read only here. Override it to write your own version for this Work.",
+                    "overrideCta": "Override in this Work",
+                    "overrideCtaBusy": "Copying…",
                     "overrideCtaPendingTooltip": "Available once the override action ships in row 38d",
-                    "overrideErrorFallback": "Could not fork the inherited document. Try again, or refresh the page."
+                    "overrideErrorFallback": "The document could not be copied into this Work. Try again, or reload the page.",
+                    "viewerDescription": "This document belongs to your organization and is read only here.",
+                    "badge": "Inherited",
+                    "loadFailed": "Your organization's documents could not be loaded. Reload the page to try again."
                 },
                 "status": {
                     "draft": "Draft",

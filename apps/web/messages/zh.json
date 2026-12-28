@@ -11140,11 +11140,14 @@
                 "inherited": {
                     "bannerLabel": "继承文档通知",
                     "bannerTitle": "继承自组织",
-                    "bannerDescription": "此文档由您的组织拥有,此处为只读。本地覆盖可在此 Work 中创建可编辑的副本。",
-                    "overrideCta": "本地覆盖",
-                    "overrideCtaBusy": "分叉中…",
+                    "bannerDescription": "此文档归您的组织所有，在此处为只读。覆盖它即可为此 Work 编写自己的版本。",
+                    "overrideCta": "在此 Work 中覆盖",
+                    "overrideCtaBusy": "正在复制…",
                     "overrideCtaPendingTooltip": "当 38d 行的覆盖操作发布后可用",
-                    "overrideErrorFallback": "无法分叉继承的文档。请重试或刷新页面。"
+                    "overrideErrorFallback": "无法将文档复制到此 Work。请重试或重新加载页面。",
+                    "viewerDescription": "此文档归您的组织所有，在此处为只读。",
+                    "badge": "已继承",
+                    "loadFailed": "无法加载您组织的文档。请重新加载页面重试。"
                 },
                 "status": {
                     "draft": "草稿",

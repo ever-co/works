@@ -11140,11 +11140,14 @@
                 "inherited": {
                     "bannerLabel": "Aviso de documento herdado",
                     "bannerTitle": "Herdado da organização",
-                    "bannerDescription": "Este documento pertence à sua organização e é somente leitura aqui. Substitua localmente para criar uma cópia editável neste Work.",
-                    "overrideCta": "Substituir localmente",
-                    "overrideCtaBusy": "Criando fork…",
+                    "bannerDescription": "Este documento é da sua organização e aqui é somente leitura. Substitua-o para escrever sua própria versão para este Work.",
+                    "overrideCta": "Substituir neste Work",
+                    "overrideCtaBusy": "Copiando…",
                     "overrideCtaPendingTooltip": "Disponível quando a ação de substituição for lançada na linha 38d",
-                    "overrideErrorFallback": "Não foi possível criar um fork do documento herdado. Tente novamente ou atualize a página."
+                    "overrideErrorFallback": "Não foi possível copiar o documento para este Work. Tente novamente ou recarregue a página.",
+                    "viewerDescription": "Este documento é da sua organização e aqui é somente leitura.",
+                    "badge": "Herdado",
+                    "loadFailed": "Não foi possível carregar os documentos da sua organização. Recarregue a página para tentar novamente."
                 },
                 "status": {
                     "draft": "Rascunho",

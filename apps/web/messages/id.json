@@ -11140,11 +11140,14 @@
                 "inherited": {
                     "bannerLabel": "Pemberitahuan dokumen warisan",
                     "bannerTitle": "Diwarisi dari organisasi",
-                    "bannerDescription": "Dokumen ini dimiliki oleh organisasi Anda dan hanya-baca di sini. Ganti secara lokal untuk membuat salinan yang dapat diedit di Work ini.",
-                    "overrideCta": "Ganti secara lokal",
-                    "overrideCtaBusy": "Mem-fork…",
+                    "bannerDescription": "Dokumen ini milik organisasi Anda dan hanya dapat dibaca di sini. Timpa dokumen ini untuk menulis versi Anda sendiri bagi Work ini.",
+                    "overrideCta": "Timpa di Work ini",
+                    "overrideCtaBusy": "Menyalin…",
                     "overrideCtaPendingTooltip": "Tersedia setelah aksi pengganti dikirim di baris 38d",
-                    "overrideErrorFallback": "Tidak dapat mem-fork dokumen warisan. Coba lagi atau muat ulang halaman."
+                    "overrideErrorFallback": "Dokumen tidak dapat disalin ke Work ini. Coba lagi atau muat ulang halaman.",
+                    "viewerDescription": "Dokumen ini milik organisasi Anda dan hanya dapat dibaca di sini.",
+                    "badge": "Diwarisi",
+                    "loadFailed": "Dokumen organisasi Anda tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi."
                 },
                 "status": {
                     "draft": "Draf",
