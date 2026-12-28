@@ -138,6 +138,11 @@ export function DeployForm({
                     } else if (result.data.status === 'success') {
                         toast.success(t('form.messages.deploySuccess'));
                     }
+                    if (result.data.addedStartFiles?.length) {
+                        toast.info(
+                            t('form.messages.startFileAdded', { provider: deployProviderName }),
+                        );
+                    }
                 } else if (result.canTryAgain) {
                     refusedStartToast.current = toast.error(result.error, {
                         duration: REFUSED_START_TOAST_MS,

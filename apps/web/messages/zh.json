@@ -12166,7 +12166,8 @@
                         "saveSettingsBeforeDeploymentFailed": "部署前保存设置失败",
                         "updateSuccess": "仓库已成功更新",
                         "updateFailed": "更新仓库失败",
-                        "updateError": "更新仓库时发生错误"
+                        "updateError": "更新仓库时发生错误",
+                        "startFileAdded": "已将 {provider} 的启动文件添加到网站的代码仓库。"
                     },
                     "info": {
                         "deployInfo": "部署通常需要 1-3 分钟。完成后您将收到 URL。",
@@ -18909,7 +18910,9 @@
                 "rateLimit": "GitHub 目前正在限制请求数量，未启动构建。请过几分钟再试。您的页面没有任何更改。",
                 "unavailable": "GitHub 未按预期响应，未启动构建。请过几分钟再试。您的页面没有任何更改。",
                 "workflowNotFound": "GitHub 找不到此仓库的部署工作流。请确认已启用 Actions，且默认分支中包含该工作流，然后重试。您的页面没有任何更改。",
-                "workflowRejected": "GitHub 不接受此仓库的部署工作流。请打开仓库的 Actions 选项卡查看原因，然后重试。您的页面没有任何更改。"
+                "workflowRejected": "GitHub 不接受此仓库的部署工作流。请打开仓库的 Actions 选项卡查看原因，然后重试。您的页面没有任何更改。",
+                "startFileNotAdded": "构建没有启动：无法将此托管服务商的启动文件添加到网站的代码仓库。请检查已连接的账户是否可以写入该分支及其工作流，以及该分支是否受保护。您的页面没有更改。",
+                "startFileUnknown": "构建没有启动：此网站的模板没有适用于此托管服务商的启动文件。请选择其他服务商或其他模板。您的页面没有更改。"
             },
             "updateRepositoryFailed": "更新仓库失败",
             "updateSettingsFailed": "更新 Work 模板设置失败",

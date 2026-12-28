@@ -12166,7 +12166,8 @@
                         "saveSettingsBeforeDeploymentFailed": "Thất bại trong lưu cài đặt trước triển khai",
                         "updateSuccess": "Kho lưu trữ được cập nhật thành công",
                         "updateFailed": "Thất bại trong cập nhật kho lưu trữ",
-                        "updateError": "Đã xảy ra lỗi khi cập nhật kho lưu trữ"
+                        "updateError": "Đã xảy ra lỗi khi cập nhật kho lưu trữ",
+                        "startFileAdded": "Tệp khởi chạy cho {provider} đã được thêm vào kho lưu trữ của trang web."
                     },
                     "info": {
                         "deployInfo": "Triển khai thường mất 1-3 phút. Bạn sẽ nhận được URL khi hoàn tất.",
@@ -18909,7 +18910,9 @@
                 "rateLimit": "GitHub hiện đang giới hạn số yêu cầu và chưa bắt đầu bản dựng. Hãy thử lại sau vài phút. Các trang của bạn không bị thay đổi.",
                 "unavailable": "GitHub không phản hồi như mong đợi và chưa bắt đầu bản dựng. Hãy thử lại sau vài phút. Các trang của bạn không bị thay đổi.",
                 "workflowNotFound": "GitHub không tìm thấy workflow triển khai của kho lưu trữ này. Hãy kiểm tra xem Actions đã được bật và nhánh mặc định có workflow chưa, rồi thử lại. Các trang của bạn không bị thay đổi.",
-                "workflowRejected": "GitHub không chấp nhận workflow triển khai của kho lưu trữ này. Hãy mở thẻ Actions để xem lý do, rồi thử lại. Các trang của bạn không bị thay đổi."
+                "workflowRejected": "GitHub không chấp nhận workflow triển khai của kho lưu trữ này. Hãy mở thẻ Actions để xem lý do, rồi thử lại. Các trang của bạn không bị thay đổi.",
+                "startFileNotAdded": "Bản dựng chưa bắt đầu: không thể thêm tệp khởi chạy của nhà cung cấp lưu trữ này vào kho lưu trữ của trang web. Hãy kiểm tra xem tài khoản đã kết nối có quyền ghi vào nhánh và quy trình làm việc hay không, và nhánh có bị bảo vệ không. Các trang của bạn không bị thay đổi.",
+                "startFileUnknown": "Bản dựng chưa bắt đầu: mẫu của trang web này không có tệp khởi chạy cho nhà cung cấp lưu trữ này. Hãy chọn nhà cung cấp khác hoặc mẫu khác. Các trang của bạn không bị thay đổi."
             },
             "updateRepositoryFailed": "Cập nhật kho lưu trữ thất bại",
             "updateSettingsFailed": "Cập nhật cài đặt mẫu Work thất bại",

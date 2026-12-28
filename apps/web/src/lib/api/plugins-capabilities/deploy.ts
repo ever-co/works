@@ -36,6 +36,8 @@ export type DeployWebsiteResponseDto = APIResponse<{
     owner: string;
     repository: string;
     message: string;
+    /** The start files of the hosting provider this start added to the website's repository. */
+    addedStartFiles?: readonly string[];
 }>;
 
 export type DeploymentTeam = {

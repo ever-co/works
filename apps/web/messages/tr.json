@@ -12166,7 +12166,8 @@
                         "saveSettingsBeforeDeploymentFailed": "Dağıtım öncesi ayarlar kaydedilemedi",
                         "updateSuccess": "Depo başarıyla güncellendi",
                         "updateFailed": "Depo güncellenemedi",
-                        "updateError": "Depo güncellenirken bir hata oluştu"
+                        "updateError": "Depo güncellenirken bir hata oluştu",
+                        "startFileAdded": "{provider} için başlatma dosyası web sitesinin deposuna eklendi."
                     },
                     "info": {
                         "deployInfo": "Dağıtım genellikle 1-3 dakika sürer. Tamamlandığında bir URL alacaksınız.",
@@ -18909,7 +18910,9 @@
                 "rateLimit": "GitHub şu anda istek sayısını sınırlıyor ve derlemeyi başlatmadı. Birkaç dakika sonra tekrar deneyin. Sayfalarınız değişmedi.",
                 "unavailable": "GitHub beklendiği gibi yanıt vermedi ve derlemeyi başlatmadı. Birkaç dakika sonra tekrar deneyin. Sayfalarınız değişmedi.",
                 "workflowNotFound": "GitHub bu deponun dağıtım iş akışını bulamıyor. Actions özelliğinin açık olduğunu ve iş akışının varsayılan dalda bulunduğunu kontrol edip tekrar deneyin. Sayfalarınız değişmedi.",
-                "workflowRejected": "GitHub bu deponun dağıtım iş akışını kabul etmiyor. Nedenini görmek için Actions sekmesini açın, sonra tekrar deneyin. Sayfalarınız değişmedi."
+                "workflowRejected": "GitHub bu deponun dağıtım iş akışını kabul etmiyor. Nedenini görmek için Actions sekmesini açın, sonra tekrar deneyin. Sayfalarınız değişmedi.",
+                "startFileNotAdded": "Derleme başlamadı: bu barındırma sağlayıcısının başlatma dosyası web sitesinin deposuna eklenemedi. Bağlı hesabın dala ve iş akışlarına yazabildiğini ve dalın korumalı olmadığını kontrol edin. Sayfalarınız değiştirilmedi.",
+                "startFileUnknown": "Derleme başlamadı: bu web sitesinin şablonunda bu barındırma sağlayıcısı için bir başlatma dosyası yok. Başka bir sağlayıcı veya başka bir şablon seçin. Sayfalarınız değiştirilmedi."
             },
             "updateRepositoryFailed": "Depo güncellenemedi",
             "updateSettingsFailed": "Work şablonu ayarları güncellenemedi",

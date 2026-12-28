@@ -31,12 +31,24 @@ describe('deploy: a start GitHub refused', () => {
         ['unavailable', 'startRefused.unavailable'],
         ['workflow-not-found', 'startRefused.workflowNotFound'],
         ['workflow-rejected', 'startRefused.workflowRejected'],
+        ['start-file-not-added', 'startRefused.startFileNotAdded'],
     ])('says "%s" in the language of the page and offers another try', async (reason, text) => {
         api.deploy.mockRejectedValue(apiError('DEPLOY_START_REFUSED', { reason }));
 
         const result = await deploy('work-1');
 
         expect(result).toEqual({ success: false, data: null, error: text, canTryAgain: true });
+    });
+
+    it('offers no other try when the template has no start file for the provider', async () => {
+        api.deploy.mockRejectedValue(
+            apiError('DEPLOY_START_REFUSED', { reason: 'start-file-unknown' }),
+        );
+
+        await expect(deploy('work-1')).resolves.toMatchObject({
+            error: 'startRefused.startFileUnknown',
+            canTryAgain: false,
+        });
     });
 
     it.each([

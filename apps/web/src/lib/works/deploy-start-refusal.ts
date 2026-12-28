@@ -8,6 +8,8 @@ const TEXT_KEYS = {
     unavailable: 'unavailable',
     'workflow-not-found': 'workflowNotFound',
     'workflow-rejected': 'workflowRejected',
+    'start-file-not-added': 'startFileNotAdded',
+    'start-file-unknown': 'startFileUnknown',
 } as const;
 
 export type DeployStartRefusalKey = (typeof TEXT_KEYS)[keyof typeof TEXT_KEYS];
