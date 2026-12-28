@@ -86,7 +86,7 @@ describe('AgentsList without an Agent to show', () => {
     });
 
     it('says that nobody shared one, without asking for a first Agent', () => {
-        render(<AgentsList agents={[]} isSharedView />);
+        render(<AgentsList agents={[]} view="shared" />);
 
         expect(screen.getByText('emptyShared.title')).toBeInTheDocument();
         expect(screen.getByText('emptyShared.subtitle')).toBeInTheDocument();
@@ -94,7 +94,7 @@ describe('AgentsList without an Agent to show', () => {
     });
 
     it('does not say that nobody shared one when the list could not be read', () => {
-        render(<AgentsList agents={[]} isSharedView loadFailed />);
+        render(<AgentsList agents={[]} view="shared" loadFailed />);
 
         expect(screen.getByRole('alert')).toBeInTheDocument();
         expect(screen.queryByText('emptyShared.title')).toBeNull();

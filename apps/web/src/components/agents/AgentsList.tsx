@@ -21,6 +21,7 @@ import { PageHeader } from '@/components/common/PageHeader';
 import { PageListLoadFailed } from '@/components/common/ListLoadFailed';
 import type { Agent } from '@/lib/api/agents';
 import type { AstTemplateEntry } from '@/lib/api/agent-templates';
+import type { RecordListView } from '@/lib/record-visibility';
 
 /**
  * Agents catalog page client. Brings the Agents page to parity with
@@ -67,8 +68,8 @@ export interface AgentsListProps {
     agents: Agent[];
     /** True when `agents` is empty because it could not be read. */
     loadFailed?: boolean;
-    /** The list holds only what others shared, so an empty one says nothing about the person's own. */
-    isSharedView?: boolean;
+    /** The tab the Agents were read for. An empty "Shared with me" says nothing about the person's own. */
+    view?: RecordListView;
     /** Catalog templates for the chips + `View All` panel. */
     templates?: ReadonlyArray<AstTemplateEntry>;
     /** The user's own templates ("Your templates" section). */
@@ -92,7 +93,7 @@ function NothingSharedNote() {
 export function AgentsList({
     agents,
     loadFailed = false,
-    isSharedView = false,
+    view = 'mine',
     templates = [],
     userTemplates = [],
 }: AgentsListProps) {
@@ -111,8 +112,8 @@ export function AgentsList({
     const { statuses, isLoading: isLoadingStatuses } = useAgentStatusPolling(agentIds);
     const statusWhileMissing = isLoadingStatuses ? null : undefined;
     const isEmpty = agents.length === 0 && !loadFailed;
-    const hasNoAgents = isEmpty && !isSharedView;
-    const hasNothingShared = isEmpty && isSharedView;
+    const hasNoAgents = isEmpty && view !== 'shared';
+    const hasNothingShared = isEmpty && view === 'shared';
 
     const submit = () => {
         const description = prompt.trim();
