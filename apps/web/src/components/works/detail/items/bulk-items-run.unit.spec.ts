@@ -47,7 +47,7 @@ describe('changing several items', () => {
     });
 
     it('stops when a call gets no answer and names every item that was not changed', async () => {
-        const call = vi.fn().mockRejectedValue(new Error('Failed to fetch'));
+        const call = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'));
         const { run, onGroupDone } = setUp(call);
 
         const failures = await run;
