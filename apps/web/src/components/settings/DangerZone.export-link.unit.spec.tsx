@@ -48,7 +48,10 @@ describe('the data export in the Danger Zone', () => {
     it.each(localeNames())('does not announce the export as a future one in %s', (locale) => {
         const { dashboard } = localeMessages(locale);
         const { action } = dashboard.dangerZone.export;
+        const { exportTitle } = dashboard.settings.data;
 
         expect(action).not.toMatch(/[(（]/);
+        // Named like the export it leads to, so no other notice can hide in it either.
+        expect(action.toLowerCase()).toBe(exportTitle.toLowerCase());
     });
 });
