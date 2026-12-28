@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import type { HomeHideableBlockId, HomeSummaryDto } from '@ever-works/contracts';
+import type { HiddenHomeBlocksChange } from '@/app/actions/dashboard/home-preferences';
 
 import messages from '../../../messages/en.json';
 
@@ -57,8 +58,9 @@ interface HomeProps {
 /** The page as the server renders it: a saved choice comes back as its next props. */
 function Home({ hiddenBlocks, summary = SUMMARY, attentionItems = [] }: HomeProps) {
     const [stored, setStored] = useState(hiddenBlocks);
-    updateHomePreferencesAction.mockImplementation(async (wanted: HomeHideableBlockId[]) => {
-        setStored(wanted);
+    updateHomePreferencesAction.mockImplementation(async (change: HiddenHomeBlocksChange) => {
+        const { hide = [], show = [] } = change;
+        setStored((now) => [...(now ?? []), ...hide].filter((id) => !show.includes(id)));
         return true;
     });
     return (
@@ -103,7 +105,7 @@ describe('hiding blocks of Home', () => {
         await hideThroughMenu('Today');
 
         await waitFor(() => expect(block('today')).toBeNull());
-        expect(updateHomePreferencesAction).toHaveBeenCalledWith(['today']);
+        expect(updateHomePreferencesAction).toHaveBeenCalledWith({ hide: ['today'] });
         await waitFor(() =>
             expect(toast.success).toHaveBeenCalledWith(
                 '“Today” is hidden. You can bring it back at the end of the page.',
@@ -119,15 +121,15 @@ describe('hiding blocks of Home', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'Show “Today”' }));
         await waitFor(() => expect(block('today')).toBeInTheDocument());
-        expect(updateHomePreferencesAction).toHaveBeenLastCalledWith([
-            'workingNow',
-            'recentActivity',
-        ]);
+        expect(updateHomePreferencesAction).toHaveBeenLastCalledWith({ show: ['today'] });
+        expect(block('workingNow')).toBeNull();
 
         fireEvent.click(await screen.findByRole('button', { name: 'Show all' }));
         await waitFor(() => expect(block('recentActivity')).toBeInTheDocument());
         expect(block('workingNow')).toBeInTheDocument();
-        expect(updateHomePreferencesAction).toHaveBeenLastCalledWith([]);
+        expect(updateHomePreferencesAction).toHaveBeenLastCalledWith({
+            show: ['workingNow', 'recentActivity'],
+        });
         await waitFor(() => expect(screen.queryByTestId('home-hidden-blocks')).toBeNull());
     });
 
