@@ -30,6 +30,8 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer, type LostAnswer } from '@/lib/lost-answer';
 
 /** The public page that explains the report, the schema and how to verify it. */
 export const USAGE_STATISTICS_DOCS_URL =
@@ -165,6 +167,7 @@ function OperatorView({
     initialLast: InstanceStatsReportView | null;
 }) {
     const t = useTranslations('dashboard.settings.everPlatform.statistics');
+    const answerOf = useAnswerOf();
     const format = useFormatter();
     const [status, setStatus] = useState(initialStatus);
     const [last, setLast] = useState(initialLast);
@@ -172,14 +175,18 @@ function OperatorView({
     const [resetOpen, setResetOpen] = useState(false);
     const [isPending, startTransition] = useTransition();
 
-    const fail = (code: InstanceStatsActionCode): void => {
-        toast.error(t(`errors.${code}`));
+    const fail = (answer: LostAnswer | { code: InstanceStatsActionCode }): void => {
+        if (isLostAnswer(answer)) {
+            toast.error(answer.error);
+            return;
+        }
+        toast.error(t(`errors.${answer.code}`));
     };
 
     const refresh = async () => {
         const [nextStatus, nextLast] = await Promise.all([
-            getInstanceStatsStatusAction(),
-            getInstanceStatsLastAction(),
+            answerOf(getInstanceStatsStatusAction(), { canRepeat: true }),
+            answerOf(getInstanceStatsLastAction(), { canRepeat: true }),
         ]);
         if (nextStatus.success && isInstanceStatsOperatorStatus(nextStatus.data))
             setStatus(nextStatus.data);
@@ -188,9 +195,11 @@ function OperatorView({
 
     const toggle = (enabled: boolean) =>
         startTransition(async () => {
-            const result = await setInstanceStatsEnabledAction(enabled);
+            const result = await answerOf(setInstanceStatsEnabledAction(enabled), {
+                canRepeat: true,
+            });
             if (!result.success) {
-                fail(result.code);
+                fail(result);
                 return;
             }
             toast.success(enabled ? t('toggle.turnedOn') : t('toggle.turnedOff'));
@@ -199,9 +208,9 @@ function OperatorView({
 
     const sendNow = () =>
         startTransition(async () => {
-            const result = await sendInstanceStatsNowAction();
+            const result = await answerOf(sendInstanceStatsNowAction());
             if (!result.success) {
-                fail(result.code);
+                fail(result);
                 return;
             }
             const first = result.data[0];
@@ -212,9 +221,9 @@ function OperatorView({
 
     const showPreview = () =>
         startTransition(async () => {
-            const result = await previewInstanceStatsAction();
+            const result = await answerOf(previewInstanceStatsAction(), { canRepeat: true });
             if (!result.success) {
-                fail(result.code);
+                fail(result);
                 return;
             }
             setPreview(result.data);
@@ -222,10 +231,10 @@ function OperatorView({
 
     const resetIdentity = () =>
         startTransition(async () => {
-            const result = await resetInstanceStatsIdentityAction();
+            const result = await answerOf(resetInstanceStatsIdentityAction());
             setResetOpen(false);
             if (!result.success) {
-                fail(result.code);
+                fail(result);
                 return;
             }
             toast.success(t('reset.done'));
