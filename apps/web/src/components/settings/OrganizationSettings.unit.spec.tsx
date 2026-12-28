@@ -14,6 +14,10 @@ vi.mock('@/i18n/navigation', () => ({
         React.createElement('a', rest as Record<string, unknown>, children),
 }));
 
+vi.mock('./OrganizationAgentEmailSection', () => ({
+    OrganizationAgentEmailSection: () => null,
+}));
+
 vi.mock('./OrganizationMembersSection', () => ({
     OrganizationMembersSection: () => null,
 }));

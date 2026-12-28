@@ -11,6 +11,7 @@ import { ShowDateTime } from '@/components/ui/show-datetime';
 import { MergePolicyCard } from '@/components/policy/MergePolicyCard';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { useOrganizations } from '@/lib/hooks/use-organizations';
+import { OrganizationAgentEmailSection } from './OrganizationAgentEmailSection';
 import { OrganizationMembersSection } from './OrganizationMembersSection';
 import { CompanySiSettings } from './CompanySiSettings';
 
@@ -270,6 +271,15 @@ export function OrganizationSettings() {
                             title={t('mergePolicy.title')}
                             subtitle={t('mergePolicy.subtitle')}
                             testIdPrefix="organization-merge-policy"
+                        />
+                    ) : null}
+
+                    {/* Agent e-mail (AW-05): the organization scope of the sending
+                        policy. An Agent's own settings still win over it. */}
+                    {selectedOrg ? (
+                        <OrganizationAgentEmailSection
+                            key={selectedOrg.id}
+                            organizationSlug={selectedOrg.slug}
                         />
                     ) : null}
 
