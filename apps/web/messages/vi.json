@@ -15826,6 +15826,40 @@
             "empty": "Danh sách còn trống. Hãy thêm một gói ở trên.",
             "confirmRemove": "Xóa \"{name}\" khỏi danh sách plugin được phép?",
             "changeFailed": "Không thể thay đổi danh sách plugin được phép. Vui lòng thử lại."
+        },
+        "notificationsPage": {
+            "title": "Thông báo",
+            "subtitle": "Mọi thông báo gửi đến bạn, mới nhất trước.",
+            "openAll": "Tất cả thông báo",
+            "filter": {
+                "label": "Hiển thị",
+                "all": "Tất cả",
+                "unread": "Chưa đọc"
+            },
+            "category": {
+                "label": "Danh mục",
+                "all": "Tất cả danh mục",
+                "generation": "Tạo nội dung",
+                "agent": "Agent",
+                "task": "Task",
+                "ai_credits": "Tín dụng AI",
+                "subscription": "Gói đăng ký",
+                "security": "Bảo mật",
+                "digest": "Bản tin tổng hợp",
+                "system": "Hệ thống"
+            },
+            "markRead": "Đánh dấu là đã đọc",
+            "showOlder": "Hiển thị cũ hơn",
+            "loadFailed": "Không tải được thông báo của bạn. Hãy kiểm tra kết nối rồi thử lại.",
+            "olderFailed": "Không tải được các thông báo cũ hơn. Hãy thử lại.",
+            "tryAgain": "Thử lại",
+            "markReadFailed": "Không thể đánh dấu thông báo là đã đọc. Hãy thử lại.",
+            "markAllReadFailed": "Không thể đánh dấu tất cả thông báo là đã đọc. Hãy thử lại.",
+            "empty": {
+                "all": "Chưa có thông báo nào.",
+                "filtered": "Không có thông báo nào khớp với bộ lọc này.",
+                "showAll": "Hiển thị tất cả thông báo"
+            }
         }
     },
     "layout": {

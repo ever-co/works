@@ -15826,6 +15826,40 @@
             "empty": "De lijst is nog leeg. Voeg hierboven een pakket toe.",
             "confirmRemove": "\"{name}\" uit de lijst met toegestane plug-ins verwijderen?",
             "changeFailed": "De lijst met toegestane plug-ins kon niet worden gewijzigd. Probeer het opnieuw."
+        },
+        "notificationsPage": {
+            "title": "Meldingen",
+            "subtitle": "Alles waarover je een melding kreeg, nieuwste eerst.",
+            "openAll": "Alle meldingen",
+            "filter": {
+                "label": "Tonen",
+                "all": "Alle",
+                "unread": "Ongelezen"
+            },
+            "category": {
+                "label": "Categorie",
+                "all": "Alle categorieën",
+                "generation": "Generatie",
+                "agent": "Agenten",
+                "task": "Taken",
+                "ai_credits": "AI-credits",
+                "subscription": "Abonnement",
+                "security": "Beveiliging",
+                "digest": "Activiteitenoverzichten",
+                "system": "Systeem"
+            },
+            "markRead": "Markeren als gelezen",
+            "showOlder": "Oudere tonen",
+            "loadFailed": "Je meldingen konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
+            "olderFailed": "Oudere meldingen konden niet worden geladen. Probeer het opnieuw.",
+            "tryAgain": "Opnieuw proberen",
+            "markReadFailed": "De melding kon niet als gelezen worden gemarkeerd. Probeer het opnieuw.",
+            "markAllReadFailed": "De meldingen konden niet als gelezen worden gemarkeerd. Probeer het opnieuw.",
+            "empty": {
+                "all": "Nog geen meldingen.",
+                "filtered": "Geen meldingen voor dit filter.",
+                "showAll": "Alle meldingen tonen"
+            }
         }
     },
     "layout": {

@@ -15825,6 +15825,40 @@
             "empty": "La lista aún está vacía. Añade un paquete arriba.",
             "confirmRemove": "¿Quitar «{name}» de la lista de complementos permitidos?",
             "changeFailed": "No se pudo cambiar la lista de complementos permitidos. Vuelve a intentarlo."
+        },
+        "notificationsPage": {
+            "title": "Notificaciones",
+            "subtitle": "Todo lo que se te ha notificado, lo más reciente primero.",
+            "openAll": "Todas las notificaciones",
+            "filter": {
+                "label": "Mostrar",
+                "all": "Todas",
+                "unread": "Sin leer"
+            },
+            "category": {
+                "label": "Categoría",
+                "all": "Todas las categorías",
+                "generation": "Generación",
+                "agent": "Agentes",
+                "task": "Tareas",
+                "ai_credits": "Créditos de IA",
+                "subscription": "Suscripción",
+                "security": "Seguridad",
+                "digest": "Resúmenes",
+                "system": "Sistema"
+            },
+            "markRead": "Marcar como leída",
+            "showOlder": "Mostrar anteriores",
+            "loadFailed": "No se pudieron cargar tus notificaciones. Comprueba tu conexión e inténtalo de nuevo.",
+            "olderFailed": "No se pudieron cargar las notificaciones anteriores. Inténtalo de nuevo.",
+            "tryAgain": "Intentar de nuevo",
+            "markReadFailed": "No se pudo marcar la notificación como leída. Inténtalo de nuevo.",
+            "markAllReadFailed": "No se pudieron marcar las notificaciones como leídas. Inténtalo de nuevo.",
+            "empty": {
+                "all": "Todavía no hay notificaciones.",
+                "filtered": "Ninguna notificación coincide con este filtro.",
+                "showAll": "Mostrar todas las notificaciones"
+            }
         }
     },
     "layout": {

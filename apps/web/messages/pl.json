@@ -15826,6 +15826,40 @@
             "empty": "Lista jest jeszcze pusta. Dodaj pakiet powyżej.",
             "confirmRemove": "Usunąć „{name}” z listy dozwolonych wtyczek?",
             "changeFailed": "Nie udało się zmienić listy dozwolonych wtyczek. Spróbuj ponownie."
+        },
+        "notificationsPage": {
+            "title": "Powiadomienia",
+            "subtitle": "Wszystkie Twoje powiadomienia, od najnowszych.",
+            "openAll": "Wszystkie powiadomienia",
+            "filter": {
+                "label": "Pokaż",
+                "all": "Wszystkie",
+                "unread": "Nieprzeczytane"
+            },
+            "category": {
+                "label": "Kategoria",
+                "all": "Wszystkie kategorie",
+                "generation": "Generowanie",
+                "agent": "Agenci",
+                "task": "Zadania",
+                "ai_credits": "Kredyty AI",
+                "subscription": "Subskrypcja",
+                "security": "Bezpieczeństwo",
+                "digest": "Podsumowania aktywności",
+                "system": "System"
+            },
+            "markRead": "Oznacz jako przeczytane",
+            "showOlder": "Pokaż starsze",
+            "loadFailed": "Nie udało się załadować powiadomień. Sprawdź połączenie i spróbuj ponownie.",
+            "olderFailed": "Nie udało się załadować starszych powiadomień. Spróbuj ponownie.",
+            "tryAgain": "Spróbuj ponownie",
+            "markReadFailed": "Nie udało się oznaczyć powiadomienia jako przeczytanego. Spróbuj ponownie.",
+            "markAllReadFailed": "Nie udało się oznaczyć powiadomień jako przeczytanych. Spróbuj ponownie.",
+            "empty": {
+                "all": "Nie ma jeszcze powiadomień.",
+                "filtered": "Żadne powiadomienie nie pasuje do tego filtra.",
+                "showAll": "Pokaż wszystkie powiadomienia"
+            }
         }
     },
     "layout": {

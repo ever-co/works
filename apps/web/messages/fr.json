@@ -15825,6 +15825,40 @@
             "empty": "La liste est encore vide. Ajoutez un paquet ci-dessus.",
             "confirmRemove": "Retirer « {name} » de la liste des plugins autorisés ?",
             "changeFailed": "La liste des plugins autorisés n'a pas pu être modifiée. Veuillez réessayer."
+        },
+        "notificationsPage": {
+            "title": "Notifications",
+            "subtitle": "Tout ce qui vous a été notifié, le plus récent en premier.",
+            "openAll": "Toutes les notifications",
+            "filter": {
+                "label": "Afficher",
+                "all": "Toutes",
+                "unread": "Non lues"
+            },
+            "category": {
+                "label": "Catégorie",
+                "all": "Toutes les catégories",
+                "generation": "Génération",
+                "agent": "Agents",
+                "task": "Tâches",
+                "ai_credits": "Crédits IA",
+                "subscription": "Abonnement",
+                "security": "Sécurité",
+                "digest": "Résumés",
+                "system": "Système"
+            },
+            "markRead": "Marquer comme lue",
+            "showOlder": "Afficher les plus anciennes",
+            "loadFailed": "Vos notifications n’ont pas pu être chargées. Vérifiez votre connexion, puis réessayez.",
+            "olderFailed": "Les notifications plus anciennes n’ont pas pu être chargées. Réessayez.",
+            "tryAgain": "Réessayer",
+            "markReadFailed": "La notification n’a pas pu être marquée comme lue. Réessayez.",
+            "markAllReadFailed": "Les notifications n’ont pas pu être marquées comme lues. Réessayez.",
+            "empty": {
+                "all": "Aucune notification pour le moment.",
+                "filtered": "Aucune notification ne correspond à ce filtre.",
+                "showAll": "Afficher toutes les notifications"
+            }
         }
     },
     "layout": {

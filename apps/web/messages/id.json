@@ -15826,6 +15826,40 @@
             "empty": "Daftar masih kosong. Tambahkan paket di atas.",
             "confirmRemove": "Hapus \"{name}\" dari daftar plugin yang diizinkan?",
             "changeFailed": "Daftar plugin yang diizinkan tidak dapat diubah. Silakan coba lagi."
+        },
+        "notificationsPage": {
+            "title": "Pemberitahuan",
+            "subtitle": "Semua pemberitahuan untuk Anda, yang terbaru lebih dulu.",
+            "openAll": "Semua pemberitahuan",
+            "filter": {
+                "label": "Tampilkan",
+                "all": "Semua",
+                "unread": "Belum dibaca"
+            },
+            "category": {
+                "label": "Kategori",
+                "all": "Semua kategori",
+                "generation": "Pembuatan",
+                "agent": "Agen",
+                "task": "Tugas",
+                "ai_credits": "Kredit AI",
+                "subscription": "Langganan",
+                "security": "Keamanan",
+                "digest": "Ringkasan",
+                "system": "Sistem"
+            },
+            "markRead": "Tandai sudah dibaca",
+            "showOlder": "Tampilkan yang lebih lama",
+            "loadFailed": "Pemberitahuan Anda tidak dapat dimuat. Periksa koneksi Anda, lalu coba lagi.",
+            "olderFailed": "Pemberitahuan yang lebih lama tidak dapat dimuat. Coba lagi.",
+            "tryAgain": "Coba lagi",
+            "markReadFailed": "Pemberitahuan tidak dapat ditandai sudah dibaca. Coba lagi.",
+            "markAllReadFailed": "Semua pemberitahuan tidak dapat ditandai sudah dibaca. Coba lagi.",
+            "empty": {
+                "all": "Belum ada pemberitahuan.",
+                "filtered": "Tidak ada pemberitahuan yang cocok dengan filter ini.",
+                "showAll": "Tampilkan semua pemberitahuan"
+            }
         }
     },
     "layout": {
