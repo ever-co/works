@@ -1906,6 +1906,7 @@
                 "archiveFailed": "Belge arşivlenemedi. Tekrar deneyin.",
                 "restoredToast": "\"{title}\" şuraya geri yüklendi: {folder}.",
                 "restoredToUnfiledToast": "\"{title}\" Klasörsüz görünümüne geri yüklendi, çünkü klasörü artık yok.",
+                "restoredAsDraft": "Taslak olarak geri yüklendi.",
                 "restoreFailed": "Belge geri yüklenemedi. Tekrar deneyin.",
                 "archivedTitle": "Arşivlenenler",
                 "archivedSubtitle": "Arşivlenen belgeler geçmişlerini korur ve ortalığı kalabalıklaştırmaz. İstediğiniz zaman geri yükleyin: o zamana kadar ajanlar bunları okumaz.",
@@ -1945,8 +1946,7 @@
                 "noManageFolders": "Paylaşılan klasörleri değiştirmek için kuruluş yöneticisi erişimine ihtiyacınız var.",
                 "noEditAccessFile": "Belgenin klasörünü değiştirmek için bu Work üzerinde düzenleme erişimine ihtiyacınız var.",
                 "noEditAccessArchive": "Belgeyi arşivlemek için bu Work üzerinde düzenleme erişimine ihtiyacınız var.",
-                "noEditAccessRestore": "Belgeyi geri yüklemek için bu Work üzerinde düzenleme erişimine ihtiyacınız var.",
-                "restoredAsDraft": "Taslak olarak geri yüklendi."
+                "noEditAccessRestore": "Belgeyi geri yüklemek için bu Work üzerinde düzenleme erişimine ihtiyacınız var."
             },
             "meetings": {
                 "hint": "Toplantılar, platformun en çok şey öğrendiği kaynaklardan biridir: her döküm ve özet doğrudan Memory’ye aktarılır."

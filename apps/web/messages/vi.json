@@ -1906,6 +1906,7 @@
                 "archiveFailed": "Không thể lưu trữ tài liệu. Hãy thử lại.",
                 "restoredToast": "Đã khôi phục \"{title}\" vào {folder}.",
                 "restoredToUnfiledToast": "Đã khôi phục \"{title}\" vào Chưa xếp thư mục vì thư mục cũ không còn tồn tại.",
+                "restoredAsDraft": "Đã khôi phục dưới dạng bản nháp.",
                 "restoreFailed": "Không thể khôi phục tài liệu. Hãy thử lại.",
                 "archivedTitle": "Đã lưu trữ",
                 "archivedSubtitle": "Tài liệu đã lưu trữ vẫn giữ lịch sử và không làm vướng mắt bạn. Khôi phục bất cứ lúc nào: cho đến khi đó, các Agent sẽ không đọc chúng.",
@@ -1945,8 +1946,7 @@
                 "noManageFolders": "Bạn cần quyền quản trị tổ chức để thay đổi thư mục dùng chung.",
                 "noEditAccessFile": "Bạn cần quyền chỉnh sửa Work này để đổi thư mục của tài liệu.",
                 "noEditAccessArchive": "Bạn cần quyền chỉnh sửa Work này để lưu trữ tài liệu.",
-                "noEditAccessRestore": "Bạn cần quyền chỉnh sửa Work này để khôi phục tài liệu.",
-                "restoredAsDraft": "Đã khôi phục dưới dạng bản nháp."
+                "noEditAccessRestore": "Bạn cần quyền chỉnh sửa Work này để khôi phục tài liệu."
             },
             "meetings": {
                 "hint": "Cuộc họp là một trong những nguồn giúp nền tảng học được nhiều nhất: mọi bản ghi lời và bản tóm tắt đều được đưa thẳng vào Memory."

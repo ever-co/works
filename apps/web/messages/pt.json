@@ -1906,6 +1906,7 @@
                 "archiveFailed": "Não foi possível arquivar o documento. Tente novamente.",
                 "restoredToast": "\"{title}\" restaurado em {folder}.",
                 "restoredToUnfiledToast": "\"{title}\" restaurado em Sem pasta: a pasta original não existe mais.",
+                "restoredAsDraft": "Restaurado como rascunho.",
                 "restoreFailed": "Não foi possível restaurar o documento. Tente novamente.",
                 "archivedTitle": "Arquivados",
                 "archivedSubtitle": "Os documentos arquivados mantêm o histórico e não atrapalham. Restaure quando quiser: até lá, os agentes deixam de lê-los.",
@@ -1945,8 +1946,7 @@
                 "noManageFolders": "Você precisa de acesso de administrador da organização para alterar as pastas compartilhadas.",
                 "noEditAccessFile": "Você precisa de acesso de edição a este Work para mudar a pasta do documento.",
                 "noEditAccessArchive": "Você precisa de acesso de edição a este Work para arquivar o documento.",
-                "noEditAccessRestore": "Você precisa de acesso de edição a este Work para restaurar o documento.",
-                "restoredAsDraft": "Restaurado como rascunho."
+                "noEditAccessRestore": "Você precisa de acesso de edição a este Work para restaurar o documento."
             },
             "meetings": {
                 "hint": "As reuniões são uma das fontes mais ricas de aprendizado da plataforma: cada transcrição e cada resumo vai direto para a Memory."

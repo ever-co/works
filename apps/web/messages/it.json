@@ -1906,6 +1906,7 @@
                 "archiveFailed": "Impossibile archiviare il documento. Riprova.",
                 "restoredToast": "«{title}» ripristinato in {folder}.",
                 "restoredToUnfiledToast": "«{title}» ripristinato in «Senza cartella»: la sua cartella non esiste più.",
+                "restoredAsDraft": "Ripristinato come bozza.",
                 "restoreFailed": "Impossibile ripristinare il documento. Riprova.",
                 "archivedTitle": "Archiviati",
                 "archivedSubtitle": "I documenti archiviati conservano la cronologia e non intralciano. Puoi ripristinarli in qualsiasi momento: fino ad allora gli agenti non li leggono più.",
@@ -1945,8 +1946,7 @@
                 "noManageFolders": "Ti serve l’accesso amministratore all’organizzazione per modificare le cartelle condivise.",
                 "noEditAccessFile": "Ti serve l’accesso in modifica a questo Work per cambiare la cartella del documento.",
                 "noEditAccessArchive": "Ti serve l’accesso in modifica a questo Work per archiviare il documento.",
-                "noEditAccessRestore": "Ti serve l’accesso in modifica a questo Work per ripristinare il documento.",
-                "restoredAsDraft": "Ripristinato come bozza."
+                "noEditAccessRestore": "Ti serve l’accesso in modifica a questo Work per ripristinare il documento."
             },
             "meetings": {
                 "hint": "Le riunioni sono una delle fonti più ricche da cui la piattaforma impara: ogni trascrizione e ogni riepilogo confluiscono direttamente in Memory."

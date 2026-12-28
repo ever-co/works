@@ -1937,6 +1937,7 @@
                 "archiveFailed": "Das Dokument konnte nicht archiviert werden. Versuchen Sie es erneut.",
                 "restoredToast": "„{title}“ in {folder} wiederhergestellt.",
                 "restoredToUnfiledToast": "„{title}“ unter „Ohne Ordner“ wiederhergestellt, da der ursprüngliche Ordner nicht mehr existiert.",
+                "restoredAsDraft": "Als Entwurf wiederhergestellt.",
                 "restoreFailed": "Das Dokument konnte nicht wiederhergestellt werden. Versuchen Sie es erneut.",
                 "archivedTitle": "Archiviert",
                 "archivedSubtitle": "Archivierte Dokumente behalten ihren Verlauf und stehen nicht im Weg. Sie können sie jederzeit wiederherstellen, bis dahin lesen Agenten sie nicht mehr.",
@@ -1976,8 +1977,7 @@
                 "noManageFolders": "Sie benötigen Admin-Zugriff auf die Organisation, um gemeinsame Ordner zu ändern.",
                 "noEditAccessFile": "Sie benötigen Bearbeitungszugriff auf dieses Work, um die Ablage dieses Dokuments zu ändern.",
                 "noEditAccessArchive": "Sie benötigen Bearbeitungszugriff auf dieses Work, um das Dokument zu archivieren.",
-                "noEditAccessRestore": "Sie benötigen Bearbeitungszugriff auf dieses Work, um das Dokument wiederherzustellen.",
-                "restoredAsDraft": "Als Entwurf wiederhergestellt."
+                "noEditAccessRestore": "Sie benötigen Bearbeitungszugriff auf dieses Work, um das Dokument wiederherzustellen."
             },
             "meetings": {
                 "hint": "Aus Meetings lernt die Plattform besonders viel: Jedes Transkript und jede Zusammenfassung fließt direkt in Memory ein."

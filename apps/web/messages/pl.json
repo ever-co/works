@@ -1906,6 +1906,7 @@
                 "archiveFailed": "Nie udało się zarchiwizować dokumentu. Spróbuj ponownie.",
                 "restoredToast": "Przywrócono „{title}” do {folder}.",
                 "restoredToUnfiledToast": "Przywrócono „{title}” do „Bez folderu”: jego folder już nie istnieje.",
+                "restoredAsDraft": "Przywrócono jako szkic.",
                 "restoreFailed": "Nie udało się przywrócić dokumentu. Spróbuj ponownie.",
                 "archivedTitle": "Zarchiwizowane",
                 "archivedSubtitle": "Zarchiwizowane dokumenty zachowują historię i nie przeszkadzają. Możesz je przywrócić w dowolnej chwili, a do tego czasu agenci ich nie czytają.",
@@ -1945,8 +1946,7 @@
                 "noManageFolders": "Aby zmieniać wspólne foldery, potrzebujesz uprawnień administratora organizacji.",
                 "noEditAccessFile": "Aby zmienić folder dokumentu, potrzebujesz uprawnień do edycji tego Work.",
                 "noEditAccessArchive": "Aby zarchiwizować dokument, potrzebujesz uprawnień do edycji tego Work.",
-                "noEditAccessRestore": "Aby przywrócić dokument, potrzebujesz uprawnień do edycji tego Work.",
-                "restoredAsDraft": "Przywrócono jako szkic."
+                "noEditAccessRestore": "Aby przywrócić dokument, potrzebujesz uprawnień do edycji tego Work."
             },
             "meetings": {
                 "hint": "Spotkania to jedno z najbogatszych źródeł wiedzy dla platformy: każda transkrypcja i każde podsumowanie trafiają prosto do Pamięci."

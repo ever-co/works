@@ -1906,6 +1906,7 @@
                 "archiveFailed": "Tidak dapat mengarsipkan dokumen. Coba lagi.",
                 "restoredToast": "\"{title}\" dipulihkan ke {folder}.",
                 "restoredToUnfiledToast": "\"{title}\" dipulihkan ke Tanpa folder karena foldernya sudah tidak ada.",
+                "restoredAsDraft": "Dipulihkan sebagai draf.",
                 "restoreFailed": "Tidak dapat memulihkan dokumen. Coba lagi.",
                 "archivedTitle": "Diarsipkan",
                 "archivedSubtitle": "Dokumen yang diarsipkan tetap menyimpan riwayatnya tanpa memenuhi tampilan. Pulihkan kapan saja: sampai saat itu, agen tidak membacanya.",
@@ -1945,8 +1946,7 @@
                 "noManageFolders": "Anda memerlukan akses admin organisasi untuk mengubah folder bersama.",
                 "noEditAccessFile": "Anda memerlukan akses edit ke Work ini untuk mengubah folder dokumennya.",
                 "noEditAccessArchive": "Anda memerlukan akses edit ke Work ini untuk mengarsipkan dokumennya.",
-                "noEditAccessRestore": "Anda memerlukan akses edit ke Work ini untuk memulihkan dokumennya.",
-                "restoredAsDraft": "Dipulihkan sebagai draf."
+                "noEditAccessRestore": "Anda memerlukan akses edit ke Work ini untuk memulihkan dokumennya."
             },
             "meetings": {
                 "hint": "Rapat adalah salah satu sumber belajar terkaya bagi platform: setiap transkrip dan ringkasan langsung masuk ke Memory."

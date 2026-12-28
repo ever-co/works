@@ -1906,6 +1906,7 @@
                 "archiveFailed": "문서를 보관하지 못했습니다. 다시 시도하세요.",
                 "restoredToast": "\"{title}\" 문서를 {folder}(으)로 복원했습니다.",
                 "restoredToUnfiledToast": "\"{title}\" 문서를 미분류로 복원했습니다. 원래 폴더가 더 이상 존재하지 않습니다.",
+                "restoredAsDraft": "초안으로 복원했습니다.",
                 "restoreFailed": "문서를 복원하지 못했습니다. 다시 시도하세요.",
                 "archivedTitle": "보관됨",
                 "archivedSubtitle": "보관된 문서는 기록을 그대로 유지하면서 눈에 띄지 않는 곳에 있습니다. 언제든지 복원할 수 있으며, 복원하기 전까지 에이전트는 읽지 않습니다.",
@@ -1945,8 +1946,7 @@
                 "noManageFolders": "공유 폴더를 변경하려면 조직 관리자 권한이 필요합니다.",
                 "noEditAccessFile": "문서가 들어 있는 폴더를 바꾸려면 이 Work에 대한 편집 권한이 필요합니다.",
                 "noEditAccessArchive": "문서를 보관하려면 이 Work에 대한 편집 권한이 필요합니다.",
-                "noEditAccessRestore": "문서를 복원하려면 이 Work에 대한 편집 권한이 필요합니다.",
-                "restoredAsDraft": "초안으로 복원했습니다."
+                "noEditAccessRestore": "문서를 복원하려면 이 Work에 대한 편집 권한이 필요합니다."
             },
             "meetings": {
                 "hint": "회의는 플랫폼이 학습하는 가장 풍부한 정보원 중 하나입니다. 모든 녹취록과 요약이 메모리에 바로 저장됩니다."

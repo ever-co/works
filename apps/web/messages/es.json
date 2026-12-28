@@ -1937,6 +1937,7 @@
                 "archiveFailed": "No se pudo archivar el documento. Inténtalo de nuevo.",
                 "restoredToast": "«{title}» restaurado en {folder}.",
                 "restoredToUnfiledToast": "«{title}» restaurado en «Sin carpeta»: su carpeta ya no existe.",
+                "restoredAsDraft": "Restaurado como borrador.",
                 "restoreFailed": "No se pudo restaurar el documento. Inténtalo de nuevo.",
                 "archivedTitle": "Archivados",
                 "archivedSubtitle": "Los documentos archivados conservan su historial y no estorban. Restáuralos cuando quieras; hasta entonces, los agentes dejan de leerlos.",
@@ -1976,8 +1977,7 @@
                 "noManageFolders": "Necesitas acceso de administrador de la organización para cambiar las carpetas compartidas.",
                 "noEditAccessFile": "Necesitas acceso de edición a este Work para cambiar el documento de carpeta.",
                 "noEditAccessArchive": "Necesitas acceso de edición a este Work para archivar el documento.",
-                "noEditAccessRestore": "Necesitas acceso de edición a este Work para restaurar el documento.",
-                "restoredAsDraft": "Restaurado como borrador."
+                "noEditAccessRestore": "Necesitas acceso de edición a este Work para restaurar el documento."
             },
             "meetings": {
                 "hint": "Las reuniones son una de las fuentes más ricas de las que aprende la plataforma: cada transcripción y cada resumen pasan directamente a Memory."

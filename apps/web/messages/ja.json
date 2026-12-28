@@ -1906,6 +1906,7 @@
                 "archiveFailed": "ドキュメントをアーカイブできませんでした。もう一度お試しください。",
                 "restoredToast": "「{title}」を {folder} に復元しました。",
                 "restoredToUnfiledToast": "「{title}」を未分類に復元しました。元のフォルダーはもう存在しません。",
+                "restoredAsDraft": "ドラフトとして復元しました。",
                 "restoreFailed": "ドキュメントを復元できませんでした。もう一度お試しください。",
                 "archivedTitle": "アーカイブ済み",
                 "archivedSubtitle": "アーカイブしたドキュメントは履歴を残したまま、邪魔にならない場所に置かれます。いつでも復元でき、復元するまでエージェントは読み取りません。",
@@ -1945,8 +1946,7 @@
                 "noManageFolders": "共有フォルダーを変更するには、組織の管理者権限が必要です。",
                 "noEditAccessFile": "格納先のフォルダーを変更するには、この Work の編集権限が必要です。",
                 "noEditAccessArchive": "アーカイブするには、この Work の編集権限が必要です。",
-                "noEditAccessRestore": "復元するには、この Work の編集権限が必要です。",
-                "restoredAsDraft": "ドラフトとして復元しました。"
+                "noEditAccessRestore": "復元するには、この Work の編集権限が必要です。"
             },
             "meetings": {
                 "hint": "ミーティングは、プラットフォームが学習するうえで特に豊富な情報源です。文字起こしと要約はすべて、そのままメモリに取り込まれます。"

@@ -1906,6 +1906,7 @@
                 "archiveFailed": "Het document kon niet worden gearchiveerd. Probeer het opnieuw.",
                 "restoredToast": "\"{title}\" teruggezet in {folder}.",
                 "restoredToUnfiledToast": "\"{title}\" teruggezet in \"Zonder map\", want de oorspronkelijke map bestaat niet meer.",
+                "restoredAsDraft": "Teruggezet als concept.",
                 "restoreFailed": "Het document kon niet worden hersteld. Probeer het opnieuw.",
                 "archivedTitle": "Gearchiveerd",
                 "archivedSubtitle": "Gearchiveerde documenten behouden hun geschiedenis en staan niet in de weg. Je kunt ze altijd herstellen; tot die tijd lezen agenten ze niet meer.",
@@ -1945,8 +1946,7 @@
                 "noManageFolders": "Je hebt beheerdersrechten voor de organisatie nodig om gedeelde mappen te wijzigen.",
                 "noEditAccessFile": "Je hebt bewerkrechten voor dit Work nodig om te wijzigen waar het document is opgeborgen.",
                 "noEditAccessArchive": "Je hebt bewerkrechten voor dit Work nodig om het document te archiveren.",
-                "noEditAccessRestore": "Je hebt bewerkrechten voor dit Work nodig om het document te herstellen.",
-                "restoredAsDraft": "Teruggezet als concept."
+                "noEditAccessRestore": "Je hebt bewerkrechten voor dit Work nodig om het document te herstellen."
             },
             "meetings": {
                 "hint": "Vergaderingen behoren tot de rijkste bronnen waar het platform van leert: elk transcript en elke samenvatting gaat rechtstreeks naar Memory."

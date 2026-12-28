@@ -2153,6 +2153,7 @@
                 "archiveFailed": "Couldn't archive the document — try again.",
                 "restoredToast": "Restored \"{title}\" to {folder}.",
                 "restoredToUnfiledToast": "Restored \"{title}\" to Unfiled — its folder no longer exists.",
+                "restoredAsDraft": "Restored as a draft.",
                 "restoreFailed": "Couldn't restore the document — try again.",
                 "archivedTitle": "Archived",
                 "archivedSubtitle": "Archived documents keep their history and stay out of the way. Restore any time — agents stop reading them until you do.",
@@ -2192,8 +2193,7 @@
                 "noManageFolders": "You need organization admin access to change shared folders.",
                 "noEditAccessFile": "You need edit access to this Work to change how it is filed.",
                 "noEditAccessArchive": "You need edit access to this Work to archive it.",
-                "noEditAccessRestore": "You need edit access to this Work to restore it.",
-                "restoredAsDraft": "Restored as a draft."
+                "noEditAccessRestore": "You need edit access to this Work to restore it."
             },
             "companyDocument": {
                 "heading": "Company document",

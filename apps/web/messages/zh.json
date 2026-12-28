@@ -1906,6 +1906,7 @@
                 "archiveFailed": "无法归档文档，请重试。",
                 "restoredToast": "已将“{title}”恢复到 {folder}。",
                 "restoredToUnfiledToast": "已将“{title}”恢复到“无文件夹”，因为原文件夹已不存在。",
+                "restoredAsDraft": "已恢复为草稿。",
                 "restoreFailed": "无法恢复文档，请重试。",
                 "archivedTitle": "已归档",
                 "archivedSubtitle": "已归档的文档会保留历史记录，且不会碍事。您可以随时恢复；在此之前，智能体不会读取它们。",
@@ -1945,8 +1946,7 @@
                 "noManageFolders": "您需要组织管理员权限才能更改共享文件夹。",
                 "noEditAccessFile": "您需要此 Work 的编辑权限才能更改文档所在的文件夹。",
                 "noEditAccessArchive": "您需要此 Work 的编辑权限才能归档文档。",
-                "noEditAccessRestore": "您需要此 Work 的编辑权限才能恢复文档。",
-                "restoredAsDraft": "已恢复为草稿。"
+                "noEditAccessRestore": "您需要此 Work 的编辑权限才能恢复文档。"
             },
             "meetings": {
                 "hint": "会议是平台最丰富的学习来源之一：每份转录和摘要都会直接存入记忆。"
