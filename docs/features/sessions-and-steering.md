@@ -79,7 +79,7 @@ Steering and a terminal answer different questions. Steering hands the Agent a m
 `POST /api/agents/:id/assign-task` says so out loud:
 
 ```
-202 { "runId": "…", "queued": true, "queuedReason": "concurrency-limit" }
+202 { "runId": "…", "assigned": true, "queued": true, "queuedReason": "concurrency-limit" }
 ```
 
 ### The queued reasons
