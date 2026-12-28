@@ -17687,6 +17687,14 @@
                 "title": "Company SI",
                 "clear": "Cancella domanda e risposta",
                 "expired": "Questa risposta non è più disponibile. Ripeti la domanda per verificare l'accesso attuale.",
+                "removed": {
+                    "access": "Questa risposta è stata rimossa perché sono cambiati i permessi di accesso.",
+                    "projects": "Questa risposta è stata rimossa perché utilizzava dati sui progetti che Ever SI non invia più a Ever Works.",
+                    "tasks": "Questa risposta è stata rimossa perché utilizzava dati sulle attività che Ever SI non invia più a Ever Works.",
+                    "documents": "Questa risposta è stata rimossa perché utilizzava dati sui documenti che Ever SI non invia più a Ever Works.",
+                    "messages": "Questa risposta è stata rimossa perché utilizzava dati sui messaggi che Ever SI non invia più a Ever Works.",
+                    "employees": "Questa risposta è stata rimossa perché utilizzava dati sui dipendenti che Ever SI non invia più a Ever Works."
+                },
                 "connection": {
                     "title": "Connessione alla directory",
                     "manage": "Gestisci accesso",

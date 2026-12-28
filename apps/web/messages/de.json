@@ -17686,6 +17686,14 @@
                 "title": "Company SI",
                 "clear": "Frage und Antwort löschen",
                 "expired": "Diese Antwort ist nicht mehr verfügbar. Fragen Sie erneut, um den aktuellen Zugriff zu prüfen.",
+                "removed": {
+                    "access": "Diese Antwort wurde entfernt, weil sich die Zugriffsrechte geändert haben.",
+                    "projects": "Diese Antwort wurde entfernt, weil sie auf Projektdaten beruhte, die Ever SI nicht mehr an Ever Works sendet.",
+                    "tasks": "Diese Antwort wurde entfernt, weil sie auf Aufgabendaten beruhte, die Ever SI nicht mehr an Ever Works sendet.",
+                    "documents": "Diese Antwort wurde entfernt, weil sie auf Dokumentdaten beruhte, die Ever SI nicht mehr an Ever Works sendet.",
+                    "messages": "Diese Antwort wurde entfernt, weil sie auf Nachrichtendaten beruhte, die Ever SI nicht mehr an Ever Works sendet.",
+                    "employees": "Diese Antwort wurde entfernt, weil sie auf Mitarbeiterdaten beruhte, die Ever SI nicht mehr an Ever Works sendet."
+                },
                 "connection": {
                     "title": "Verzeichnisverbindung",
                     "manage": "Zugriff verwalten",

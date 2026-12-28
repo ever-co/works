@@ -17686,6 +17686,14 @@
                 "title": "Company SI",
                 "clear": "Effacer la question et la réponse",
                 "expired": "Cette réponse n'est plus disponible. Posez de nouveau la question pour vérifier l'accès actuel.",
+                "removed": {
+                    "access": "Cette réponse a été supprimée en raison d’une modification des droits d’accès.",
+                    "projects": "Cette réponse a été supprimée car elle utilisait des données sur les projets qu’Ever SI n’envoie plus à Ever Works.",
+                    "tasks": "Cette réponse a été supprimée car elle utilisait des données sur les tâches qu’Ever SI n’envoie plus à Ever Works.",
+                    "documents": "Cette réponse a été supprimée car elle utilisait des données sur les documents qu’Ever SI n’envoie plus à Ever Works.",
+                    "messages": "Cette réponse a été supprimée car elle utilisait des données sur les messages qu’Ever SI n’envoie plus à Ever Works.",
+                    "employees": "Cette réponse a été supprimée car elle utilisait des données sur les employés qu’Ever SI n’envoie plus à Ever Works."
+                },
                 "connection": {
                     "title": "Connexion à l'annuaire",
                     "manage": "Gérer l'accès",

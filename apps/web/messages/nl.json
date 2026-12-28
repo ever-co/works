@@ -17687,6 +17687,14 @@
                 "title": "Company SI",
                 "clear": "Vraag en antwoord wissen",
                 "expired": "Dit antwoord is niet meer beschikbaar. Stel de vraag opnieuw om de huidige toegang te controleren.",
+                "removed": {
+                    "access": "Dit antwoord is verwijderd omdat de toegangsrechten zijn gewijzigd.",
+                    "projects": "Dit antwoord is verwijderd omdat het projectgegevens gebruikte die Ever SI niet meer naar Ever Works stuurt.",
+                    "tasks": "Dit antwoord is verwijderd omdat het taakgegevens gebruikte die Ever SI niet meer naar Ever Works stuurt.",
+                    "documents": "Dit antwoord is verwijderd omdat het documentgegevens gebruikte die Ever SI niet meer naar Ever Works stuurt.",
+                    "messages": "Dit antwoord is verwijderd omdat het berichtgegevens gebruikte die Ever SI niet meer naar Ever Works stuurt.",
+                    "employees": "Dit antwoord is verwijderd omdat het medewerkersgegevens gebruikte die Ever SI niet meer naar Ever Works stuurt."
+                },
                 "connection": {
                     "title": "Directoryverbinding",
                     "manage": "Toegang beheren",

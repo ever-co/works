@@ -17687,6 +17687,14 @@
                 "title": "Company SI",
                 "clear": "Xóa câu hỏi và câu trả lời",
                 "expired": "Câu trả lời này không còn khả dụng. Hãy hỏi lại để kiểm tra quyền truy cập hiện tại.",
+                "removed": {
+                    "access": "Câu trả lời này đã bị xóa do quyền truy cập thay đổi.",
+                    "projects": "Câu trả lời này đã bị xóa vì sử dụng dữ liệu dự án mà Ever SI không còn gửi cho Ever Works.",
+                    "tasks": "Câu trả lời này đã bị xóa vì sử dụng dữ liệu nhiệm vụ mà Ever SI không còn gửi cho Ever Works.",
+                    "documents": "Câu trả lời này đã bị xóa vì sử dụng dữ liệu tài liệu mà Ever SI không còn gửi cho Ever Works.",
+                    "messages": "Câu trả lời này đã bị xóa vì sử dụng dữ liệu tin nhắn mà Ever SI không còn gửi cho Ever Works.",
+                    "employees": "Câu trả lời này đã bị xóa vì sử dụng dữ liệu nhân viên mà Ever SI không còn gửi cho Ever Works."
+                },
                 "connection": {
                     "title": "Kết nối danh bạ",
                     "manage": "Quản lý quyền truy cập",
