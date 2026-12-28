@@ -11,6 +11,7 @@ import {
     Inbox,
     Library,
     Loader2,
+    MailOpen,
     MoreHorizontal,
     Pencil,
     Trash2,
@@ -26,6 +27,7 @@ import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 import { folderErrorKey } from './library-client';
 import { RowMenuItem } from './LibraryDocumentRow';
+import { UnreadDot } from './ReadStateBadge';
 
 /** What the shelf is showing. */
 export type LibrarySelection =
@@ -40,6 +42,8 @@ export interface LibraryFolderRailProps {
     onCreateFolder: (name: string, parentId: string | null) => Promise<void>;
     onRenameFolder: (folderId: string, name: string) => Promise<void>;
     onDeleteFolder: (folderId: string) => Promise<void>;
+    /** Mark the folder and everything below it as read, for this person. */
+    onMarkFolderRead?: (folderId: string) => void;
     /** Bumped by the parent to open the top-level New folder dialog. */
     createRequest?: number;
 }
@@ -51,13 +55,16 @@ type NameDialog =
 /**
  * The library's folder rail: All documents, the shared folder tree with
  * document counts, Unfiled, and the Archived view — plus New folder and a
- * per-folder menu (Rename…, New subfolder…, Delete folder…).
+ * per-folder menu (Mark folder as read, Rename…, New subfolder…, Delete
+ * folder…). A dot says that something in the folder or below it is new or
+ * changed for this person; Shift+A on a folder marks it as read.
  *
  * Folder writes need organization admin access; everyone else sees the same
- * controls disabled with the reason. The 5-level depth cap disables New
- * subfolder at the deepest level, and the 500-folder cap disables New folder
- * with a note. Deleting a folder never deletes a document — they move to
- * Unfiled, which the confirmation says in so many words.
+ * controls disabled with the reason. Marking as read is personal, so it does
+ * not. The 5-level depth cap disables New subfolder at the deepest level, and
+ * the 500-folder cap disables New folder with a note. Deleting a folder never
+ * deletes a document — they move to Unfiled, which the confirmation says in so
+ * many words.
  */
 export function LibraryFolderRail({
     tree,
@@ -68,6 +75,7 @@ export function LibraryFolderRail({
     onCreateFolder,
     onRenameFolder,
     onDeleteFolder,
+    onMarkFolderRead,
     createRequest = 0,
 }: LibraryFolderRailProps) {
     const t = useTranslations('dashboard.memoryPage.library');
@@ -147,6 +155,12 @@ export function LibraryFolderRail({
                         event.preventDefault();
                         setMenuFor(node.id);
                     }}
+                    onKeyDown={(event) => {
+                        const isShortcut = event.shiftKey && event.key.toLowerCase() === 'a';
+                        if (!isShortcut || !node.hasUnread || !onMarkFolderRead) return;
+                        event.preventDefault();
+                        onMarkFolderRead(node.id);
+                    }}
                 >
                     {node.children.length > 0 ? (
                         <button
@@ -176,6 +190,7 @@ export function LibraryFolderRail({
                         }
                         label={node.name}
                         count={node.subtreeDocumentCount}
+                        hasUnread={node.hasUnread}
                         onClick={() => onSelect({ kind: 'folder', id: node.id })}
                     />
                     <button
@@ -193,6 +208,19 @@ export function LibraryFolderRail({
                     </button>
                     {menuFor === node.id ? (
                         <FolderMenu onClose={() => setMenuFor(null)}>
+                            {onMarkFolderRead ? (
+                                <RowMenuItem
+                                    testId={`library-folder-mark-read-${node.id}`}
+                                    icon={<MailOpen className="h-3.5 w-3.5" aria-hidden="true" />}
+                                    label={t('markFolderRead')}
+                                    disabled={!node.hasUnread}
+                                    disabledReason={t('nothingUnread')}
+                                    onClick={() => {
+                                        setMenuFor(null);
+                                        onMarkFolderRead(node.id);
+                                    }}
+                                />
+                            ) : null}
                             <RowMenuItem
                                 testId={`library-folder-rename-${node.id}`}
                                 icon={<Pencil className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -291,6 +319,7 @@ export function LibraryFolderRail({
                         icon={<Library className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />}
                         label={t('allDocuments')}
                         count={tree?.documentCount ?? 0}
+                        hasUnread={tree?.hasUnread}
                         onClick={() => onSelect({ kind: 'all' })}
                     />
                     {tree && tree.folders.length > 0 ? (
@@ -302,6 +331,7 @@ export function LibraryFolderRail({
                         icon={<Inbox className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />}
                         label={t('unfiled')}
                         count={tree?.unfiled.documentCount ?? 0}
+                        hasUnread={tree?.unfiled.hasUnread}
                         onClick={() => onSelect({ kind: 'unfiled' })}
                     />
                     <p className="mt-3 px-2 text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
@@ -423,6 +453,7 @@ function RailButton({
     icon,
     label,
     count,
+    hasUnread = false,
     onClick,
 }: {
     testId: string;
@@ -430,6 +461,7 @@ function RailButton({
     icon: ReactNode;
     label: string;
     count: number;
+    hasUnread?: boolean;
     onClick: () => void;
 }) {
     return (
@@ -449,7 +481,8 @@ function RailButton({
             <span dir={directionOfText(label)} className="truncate">
                 {label}
             </span>
-            <span className="ms-auto shrink-0 text-xs text-text-muted dark:text-text-muted-dark">
+            <UnreadDot visible={hasUnread} className="ms-auto" />
+            <span className="shrink-0 text-xs text-text-muted dark:text-text-muted-dark">
                 {count}
             </span>
         </button>
