@@ -35,6 +35,17 @@ const SHARED_RULES = [
     'Do not use emojis.',
 ];
 
+/** What every call does with the documents of the Work, asked only when there are some. */
+const DOCUMENTS_TASK = `## Documents of this Work
+
+The owner also stored the documents in the kb-tagged block at the end of this message. They belong to the brief: a fact, name, term or price they state counts as stated in the brief. Use it wherever your text speaks about it, exactly as it is written there, and keep to the tone and the limits they set. What neither the brief nor the documents say stays unsaid: do not make it up. The text is published, so leave out what a document marks as internal or confidential, and do not mention the documents themselves.`;
+
+/** A prompt with the documents of the Work behind it; without documents the prompt as it is. */
+export function withWorkDocuments(prompt: string, documents: string | undefined): string {
+    if (!documents) return prompt;
+    return `${prompt}\n\n${DOCUMENTS_TASK}\n\n${documents}`;
+}
+
 function brief(context: SitePromptContext): string {
     const lines = [`Brief: ${context.prompt.trim()}`];
     if (context.workName?.trim())
