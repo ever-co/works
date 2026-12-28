@@ -255,13 +255,16 @@ export class NotificationService {
         }
     }
 
-    /** One notification, in the app and on the channels the person chose for its event. */
+    /**
+     * One notification, in the app and on the channels the person chose for its
+     * event. Answers whether the person sees a new one in the app.
+     */
     private async tell(
         dto: CreateNotificationDto & { eventKey: string },
         urgent: boolean,
-    ): Promise<void> {
+    ): Promise<boolean> {
         const inApp = await this.writeInApp(dto);
-        if (!inApp.created) return;
+        if (!inApp.created) return false;
         await this.dispatchFanout({
             userId: dto.userId,
             eventKey: dto.eventKey,
@@ -271,6 +274,7 @@ export class NotificationService {
             actionLabel: dto.actionLabel,
             urgent,
         });
+        return !inApp.notification.isSilent;
     }
 
     /**
@@ -1051,6 +1055,8 @@ export class NotificationService {
      * out, as in {@link notifyAgentRunFinished}.
      *
      * `runId`: the run that did it, when known.
+     *
+     * Answers whether the person sees a new notification in the app.
      */
     async notifyAgentTaskCompleted(args: {
         userId: string;
@@ -1058,14 +1064,14 @@ export class NotificationService {
         taskTitle: string;
         waitsForReview: boolean;
         runId?: string | null;
-    }): Promise<void> {
+    }): Promise<boolean> {
         const title = this.sanitizeLabel(args.taskTitle);
         let message = `An Agent finished the Task "${title}".`;
         if (args.waitsForReview) {
             message = `An Agent finished its work on the Task "${title}". It is ready for your review.`;
         }
         const deduplicationKey = args.runId ? agentTaskCompletedKey(args.runId) : undefined;
-        await this.tell(
+        return this.tell(
             {
                 eventKey: 'agent_task_completed',
                 userId: args.userId,

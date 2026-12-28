@@ -18,7 +18,7 @@ const TASK = {
 describe('AgentTaskNoticeService', () => {
     function build(run: Record<string, unknown> = {}) {
         const notifications = {
-            notifyAgentTaskCompleted: jest.fn().mockResolvedValue(undefined),
+            notifyAgentTaskCompleted: jest.fn().mockResolvedValue(true),
             notifyAgentRunFinished: jest.fn().mockResolvedValue(undefined),
         };
         const runs = {
@@ -59,6 +59,13 @@ describe('AgentTaskNoticeService', () => {
     it('answers false when the owner could not be told', async () => {
         const { service, notifications } = build();
         notifications.notifyAgentTaskCompleted.mockRejectedValue(new Error('no database'));
+
+        await expect(service.tellHandover(TASK)).resolves.toBe(false);
+    });
+
+    it('answers false when the owner sees no new notification', async () => {
+        const { service, notifications } = build();
+        notifications.notifyAgentTaskCompleted.mockResolvedValue(false);
 
         await expect(service.tellHandover(TASK)).resolves.toBe(false);
     });

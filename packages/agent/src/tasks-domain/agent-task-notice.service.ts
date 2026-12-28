@@ -34,20 +34,22 @@ export class AgentTaskNoticeService {
         @Optional() private readonly notifications?: NotificationService,
     ) {}
 
-    /** Answers whether the owner was told. */
+    /**
+     * Answers whether the owner sees a new notification about it. Without one
+     * (In-app is off for the event) the owner keeps what a watcher gets.
+     */
     async tellHandover(task: Task): Promise<boolean> {
         if (!this.notifications) {
             return false;
         }
         try {
-            await this.notifications.notifyAgentTaskCompleted({
+            return await this.notifications.notifyAgentTaskCompleted({
                 userId: task.userId,
                 taskId: task.id,
                 taskTitle: task.title,
                 waitsForReview: task.status === TaskStatus.IN_REVIEW,
                 runId: task.latestRunId,
             });
-            return true;
         } catch (error) {
             this.logger.warn(`Failed to tell that an Agent finished task ${task.id}: ${error}`);
             return false;

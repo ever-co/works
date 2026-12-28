@@ -826,6 +826,27 @@ describe('NotificationService', () => {
             ]);
         });
 
+        it('answers whether the person sees a new notification about the Task', async () => {
+            const { service, repository } = build();
+            const isInAppSelected = jest.fn().mockResolvedValue(true);
+            Object.assign(service, { subscriptionResolver: { isInAppSelected } });
+            const task = {
+                userId: 'u',
+                taskId: 't-1',
+                taskTitle: 'Fix login',
+                waitsForReview: true,
+                runId: 'run-1',
+            };
+
+            await expect(service.notifyAgentTaskCompleted(task)).resolves.toBe(true);
+
+            isInAppSelected.mockResolvedValue(false);
+            await expect(service.notifyAgentTaskCompleted(task)).resolves.toBe(false);
+
+            repository.findByDeduplicationKey.mockResolvedValue({ id: 'n0', isDismissed: false });
+            await expect(service.notifyAgentTaskCompleted(task)).resolves.toBe(false);
+        });
+
         it('gives the reason a Task failed', async () => {
             const { service, repository } = build();
 
