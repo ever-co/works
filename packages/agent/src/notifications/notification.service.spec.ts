@@ -212,6 +212,25 @@ describe('NotificationService', () => {
             expect(repository.findByDeduplicationKey).toHaveBeenCalledTimes(2);
         });
 
+        it('answers a dismissed notice again on better-sqlite3 instead of failing', async () => {
+            const dismissed = { id: 'n-dismissed', isDismissed: true };
+            const { service } = makeService({
+                findByDeduplicationKey: jest.fn().mockResolvedValue(dismissed),
+                create: jest.fn().mockRejectedValue({ code: 'SQLITE_CONSTRAINT_UNIQUE' }),
+            });
+
+            const result = await service.create({
+                userId: 'u1',
+                type: NotificationType.INFO,
+                category: NotificationCategory.SYSTEM,
+                title: 't',
+                message: 'm',
+                deduplicationKey: 'dk-dismissed',
+            } as any);
+
+            expect(result).toBe(dismissed);
+        });
+
         it('rethrows the original error when the post-error refetch returns null', async () => {
             const err = { code: '23505', message: 'duplicate key' };
             const { service } = makeService({
