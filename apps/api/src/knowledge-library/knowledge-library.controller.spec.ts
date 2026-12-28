@@ -23,6 +23,9 @@ import {
     ExportKnowledgeDocumentQueryDto,
     FileKnowledgeDocumentsDto,
     KnowledgeLibraryQueryDto,
+    MarkKnowledgeDocumentReadDto,
+    MarkKnowledgeFolderReadDto,
+    UndoKnowledgeFolderReadDto,
 } from './dto/knowledge-library.dto';
 
 const DOC_ID = '6f1c2a4e-3b7d-4c9a-8e21-0000000000d1';
@@ -64,6 +67,12 @@ describe('KnowledgeLibraryController', () => {
                 filename: 'voice.md',
                 content: '---\ntitle: Voice\n---\n\nBody\n',
             }),
+            markRead: jest.fn().mockResolvedValue({ documentId: DOC_ID, readState: 'read' }),
+            markUnread: jest.fn().mockResolvedValue({ documentId: DOC_ID, readState: 'updated' }),
+            pin: jest.fn().mockResolvedValue({ documentId: DOC_ID }),
+            unpin: jest.fn().mockResolvedValue({ documentId: DOC_ID, pinnedAt: null }),
+            markFolderRead: jest.fn().mockResolvedValue({ marked: 0, undo: [] }),
+            undoFolderRead: jest.fn().mockResolvedValue({ restored: 0 }),
         };
         membership = {
             ensureMember: jest.fn().mockResolvedValue({ id: 'o-1' }),
@@ -96,6 +105,12 @@ describe('KnowledgeLibraryController', () => {
                 'archive',
                 'unarchive',
                 'export',
+                'markRead',
+                'markUnread',
+                'pin',
+                'unpin',
+                'markFolderRead',
+                'undoFolderRead',
             ] as const) {
                 expect(
                     Reflect.getMetadata('isPublic', KnowledgeLibraryController.prototype[method]),
@@ -111,6 +126,12 @@ describe('KnowledgeLibraryController', () => {
             ['archive', 'documents/:docId/archive', RequestMethod.POST],
             ['unarchive', 'documents/:docId/unarchive', RequestMethod.POST],
             ['export', 'documents/:docId/export', RequestMethod.GET],
+            ['markRead', 'documents/:docId/read', RequestMethod.POST],
+            ['markUnread', 'documents/:docId/unread', RequestMethod.POST],
+            ['pin', 'documents/:docId/pin', RequestMethod.POST],
+            ['unpin', 'documents/:docId/pin', RequestMethod.DELETE],
+            ['markFolderRead', 'read-all', RequestMethod.POST],
+            ['undoFolderRead', 'read-all/undo', RequestMethod.POST],
         ] as const)('%s → %s', (method, path, verb) => {
             const handler = KnowledgeLibraryController.prototype[method];
             expect(Reflect.getMetadata(PATH_METADATA, handler)).toBe(path);
@@ -122,6 +143,12 @@ describe('KnowledgeLibraryController', () => {
             ['archive', 60],
             ['unarchive', 60],
             ['export', 10],
+            ['markRead', 120],
+            ['markUnread', 120],
+            ['pin', 120],
+            ['unpin', 120],
+            ['markFolderRead', 60],
+            ['undoFolderRead', 120],
         ] as const)('%s is throttled to %i requests per minute', (method, limit) => {
             const handler = KnowledgeLibraryController.prototype[method];
             expect(Reflect.getMetadata('THROTTLER:LIMITlong', handler)).toBe(limit);
@@ -201,6 +228,43 @@ describe('KnowledgeLibraryController', () => {
                 NotFoundException,
             );
             expect(library.unarchive).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('read state and pins', () => {
+        const actor = { userId: 'u-1', organizationId: 'o-1', canManageOrganization: false };
+
+        beforeEach(() => {
+            // A plain member: these actions need no right to curate anything.
+            membership.ensureAdmin.mockRejectedValue(new NotFoundException());
+        });
+
+        it('marks and pins for the signed-in person, in the Organization in scope', async () => {
+            await controller.markRead(auth, DOC_ID, { revision: 3 });
+            await controller.markUnread(auth, DOC_ID);
+            await controller.pin(auth, DOC_ID);
+            await controller.unpin(auth, DOC_ID);
+            await controller.markFolderRead(auth, { folderId: 'unfiled' });
+            await controller.undoFolderRead(auth, { entries: [] });
+
+            expect(library.markRead).toHaveBeenCalledWith(actor, DOC_ID, 3);
+            expect(library.markUnread).toHaveBeenCalledWith(actor, DOC_ID);
+            expect(library.pin).toHaveBeenCalledWith(actor, DOC_ID);
+            expect(library.unpin).toHaveBeenCalledWith(actor, DOC_ID);
+            expect(library.markFolderRead).toHaveBeenCalledWith(actor, 'unfiled');
+            expect(library.undoFolderRead).toHaveBeenCalledWith(actor, []);
+        });
+
+        it('refuses a non-member with 404 before any mark is written', async () => {
+            membership.ensureMember.mockRejectedValue(new NotFoundException());
+            await expect(controller.markRead(auth, DOC_ID, {})).rejects.toBeInstanceOf(
+                NotFoundException,
+            );
+            await expect(controller.markFolderRead(auth, {})).rejects.toBeInstanceOf(
+                NotFoundException,
+            );
+            expect(library.markRead).not.toHaveBeenCalled();
+            expect(library.markFolderRead).not.toHaveBeenCalled();
         });
     });
 
@@ -289,6 +353,32 @@ describe('KnowledgeLibraryController', () => {
                     folderId: 'nope',
                 }),
             ).toEqual(['folderId']);
+        });
+
+        it('takes a revision that exists, a folder id or "unfiled", or nothing at all', async () => {
+            expect(await errorsOf(MarkKnowledgeDocumentReadDto, {})).toEqual([]);
+            expect(await errorsOf(MarkKnowledgeDocumentReadDto, { revision: 4 })).toEqual([]);
+            expect(await errorsOf(MarkKnowledgeDocumentReadDto, { revision: 0 })).toEqual([
+                'revision',
+            ]);
+            expect(await errorsOf(MarkKnowledgeFolderReadDto, {})).toEqual([]);
+            expect(await errorsOf(MarkKnowledgeFolderReadDto, { folderId: null })).toEqual([]);
+            expect(await errorsOf(MarkKnowledgeFolderReadDto, { folderId: FOLDER_ID })).toEqual([]);
+            expect(await errorsOf(MarkKnowledgeFolderReadDto, { folderId: 'root' })).toEqual([
+                'folderId',
+            ]);
+        });
+
+        it('undoes 1 to 200 marks, each with the revision before it or null', async () => {
+            const entry = { documentId: DOC_ID, markedRevision: 2, previousRevision: null };
+            const undo = (entries: unknown[]) => errorsOf(UndoKnowledgeFolderReadDto, { entries });
+
+            expect(await undo([entry, { ...entry, previousRevision: 0 }])).toEqual([]);
+            expect(await undo(Array.from({ length: 200 }, () => entry))).toEqual([]);
+            expect(await undo(Array.from({ length: 201 }, () => entry))).toEqual(['entries']);
+            expect(await undo([])).toEqual(['entries']);
+            expect(await undo([{ ...entry, documentId: 'nope' }])).toEqual(['entries']);
+            expect(await undo([{ documentId: DOC_ID, markedRevision: 2 }])).toEqual(['entries']);
         });
 
         it('exports Markdown only', async () => {
