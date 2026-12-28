@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { Bot, CalendarClock, Clock, HeartPulse, Monitor, Moon, TriangleAlert } from 'lucide-react';
@@ -7,15 +8,20 @@ import { AgentAttachmentsPanel } from '@/components/agents/AgentAttachmentsPanel
 import { AgentGuardrailsCard } from '@/components/agents/AgentGuardrailsCard';
 import { AgentIdentityCard } from '@/components/agents/AgentIdentityCard';
 import { AgentLifecycleBadge } from '@/components/agents/AgentLifecycleBadge';
+import { AgentOverviewLoading } from '@/components/agents/AgentOverviewCard';
+import { AgentRecentTasks } from '@/components/agents/AgentRecentTasks';
+import { AgentRunActivity } from '@/components/agents/AgentRunActivity';
 import { AgentSessionsBlock } from '@/components/agents/AgentSessionsBlock';
 import {
     AGENT_SCOPE_KEY,
     agentLastRunStatusKey,
     hasHeartbeatCadence,
 } from '@/components/agents/agent-card.shared';
+import { AssignTaskButton } from '@/components/agents/AssignTaskButton';
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { MessageAgentButton } from '@/components/ai/conversations/ConversationEntryButtons';
 import { Button } from '@/components/ui/button';
+import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
 import { isFleetEnabled } from '@/lib/fleet-flags';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
@@ -73,10 +79,14 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
     // Server-fetch the attachment edges so the client panel can hydrate
     // with the existing list. Defensive `.catch` so a missing migration
     // on a stale env doesn't 500 the whole page.
-    const [attachments, identity] = await Promise.all([
+    const [attachments, identity, viewer] = await Promise.all([
         agentsAPI.listAttachments(id).catch(() => []),
         agentsAPI.getIdentity(id).catch(() => null),
+        getAuthFromCookie(),
     ]);
+    // An Agent shared with the viewer is readable, but its runs and Tasks are its owner's.
+    const isOwner = viewer?.id === agent.userId;
+    const canAssignTask = isOwner && agent.status !== 'archived';
 
     const t = await getTranslations('dashboard.agentsPage.overview');
     const tCard = await getTranslations('dashboard.agentsPage.card');
@@ -153,16 +163,23 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
         </>
     );
     const messageTarget = { id: agent.id, name: agent.name, status: agent.status };
+    const assignableAgent = {
+        id: agent.id,
+        name: agent.name,
+        isPaused: agent.status === 'paused',
+    };
+    const heroActions = (
+        <>
+            {canAssignTask ? <AssignTaskButton agent={assignableAgent} /> : null}
+            <MessageAgentButton agent={messageTarget} />
+        </>
+    );
 
     return (
         <div className="p-6 space-y-4 max-w-screen-2xl mx-auto">
             {/* Overview hero */}
             {identity ? (
-                <AgentIdentityCard
-                    initial={identity}
-                    avatar={avatar}
-                    actions={<MessageAgentButton agent={messageTarget} />}
-                >
+                <AgentIdentityCard initial={identity} avatar={avatar} actions={heroActions}>
                     {facts}
                 </AgentIdentityCard>
             ) : (
@@ -179,7 +196,9 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                                 </h2>
                                 <AgentLifecycleBadge status={agent.status} />
                                 {/* Opens a Conversation with this Agent in the docked panel, in place. */}
-                                <MessageAgentButton agent={messageTarget} className="ms-auto" />
+                                <div className="ms-auto flex flex-wrap items-center gap-2">
+                                    {heroActions}
+                                </div>
                             </div>
                             <p
                                 dir="auto"
@@ -237,6 +256,17 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                     </div>
                 </div>
             </section>
+
+            {isOwner ? (
+                <div className="grid gap-4 @4xl/main:grid-cols-2">
+                    <Suspense fallback={<AgentOverviewLoading />}>
+                        <AgentRecentTasks agentId={id} />
+                    </Suspense>
+                    <Suspense fallback={<AgentOverviewLoading />}>
+                        <AgentRunActivity agentId={id} />
+                    </Suspense>
+                </div>
+            ) : null}
 
             {/* Capabilities */}
             <section className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-5">
