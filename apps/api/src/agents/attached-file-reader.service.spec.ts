@@ -209,7 +209,11 @@ describe('AttachedFileReaderService', () => {
         });
 
         it('keeps them out of a run on an App Work', async () => {
-            await expect(reader.filesOf({ ...taskRun, isAppWorkRun: true })).resolves.toEqual([]);
+            uploads['task-1'] = [upload('logo', 'logo.pdf')];
+
+            const files = await reader.filesOf({ ...taskRun, isAppWorkRun: true });
+
+            expect(files.map((file) => file.filename)).toEqual(['logo.pdf']);
         });
     });
 
