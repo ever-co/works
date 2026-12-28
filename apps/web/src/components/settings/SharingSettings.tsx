@@ -65,13 +65,13 @@ function NoOrganization() {
     );
 }
 
-/** Always names the workspace: the person who shares must see whose board becomes public. */
 interface OrganizationChoiceProps {
     organizations: TeamsOrganization[];
     organizationId: string;
     onChoose: (organizationId: string) => void;
 }
 
+/** Always names the workspace: the person who shares must see whose board becomes public. */
 function OrganizationChoice({ organizations, organizationId, onChoose }: OrganizationChoiceProps) {
     const t = useTranslations('organizations.settings');
     const [only] = organizations;
