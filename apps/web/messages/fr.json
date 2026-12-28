@@ -1512,6 +1512,10 @@
                 "transient-plugin": "Délai du plugin dépassé",
                 "permanent-invalid-input": "Entrée non valide",
                 "permanent-unknown": "Échec de la construction"
+            },
+            "researchOff": {
+                "note": "Aucune nouvelle Idée n’est suggérée, car vous avez désactivé la recherche d’informations sur vous.",
+                "link": "Modifier ce réglage"
             }
         },
         "missionsPreview": {
@@ -6709,6 +6713,17 @@
                     "canceled": "Annulée",
                     "rejected": "Rejetée",
                     "failed": "Échouée"
+                },
+                "ideaResearch": {
+                    "label": "Suggérer des Idées à partir d’informations publiques sur moi",
+                    "description": "Nous cherchons sur le web votre nom, votre adresse e-mail et les comptes avec lesquels vous vous connectez, puis nous suggérons des Idées qui correspondent à ce que nous trouvons. Désactivez cette option et nous arrêtons de chercher. Les Idées que vous écrivez et celles de vos Missions continuent d’arriver.",
+                    "off": "Tant que cette option est désactivée, aucune nouvelle Idée n’est suggérée : les deux nombres ci-dessus n’ont donc aucun effet.",
+                    "loadFailed": "Ce réglage n’a pas pu être chargé. Rechargez la page pour le voir et le modifier.",
+                    "toasts": {
+                        "turnedOn": "Nous suggérons de nouveau des Idées à partir d’informations publiques sur vous.",
+                        "turnedOff": "Nous ne cherchons plus d’informations sur vous.",
+                        "error": "Le réglage n’a pas été enregistré. Réessayez."
+                    }
                 }
             },
             "data": {

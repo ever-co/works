@@ -1512,6 +1512,10 @@
                 "transient-plugin": "Zeitüberschreitung beim Plugin",
                 "permanent-invalid-input": "Ungültige Eingabe",
                 "permanent-unknown": "Build fehlgeschlagen"
+            },
+            "researchOff": {
+                "note": "Es werden keine neuen Ideen vorgeschlagen, weil Sie die Suche nach Informationen über Sie ausgeschaltet haben.",
+                "link": "Diese Einstellung ändern"
             }
         },
         "missionsPreview": {
@@ -6709,6 +6713,17 @@
                     "canceled": "Abgebrochen",
                     "rejected": "Abgelehnt",
                     "failed": "Fehlgeschlagen"
+                },
+                "ideaResearch": {
+                    "label": "Ideen aus öffentlichen Informationen über mich vorschlagen",
+                    "description": "Wir suchen im Internet nach Ihrem Namen, Ihrer E-Mail-Adresse und den Konten, mit denen Sie sich anmelden, und schlagen Ideen vor, die zu dem Gefundenen passen. Schalten Sie das aus, suchen wir nicht mehr. Ideen, die Sie selbst schreiben, und Ideen aus Ihren Missionen kommen weiter.",
+                    "off": "Solange das aus ist, werden keine neuen Ideen vorgeschlagen. Die beiden Zahlen oben haben dann keine Wirkung.",
+                    "loadFailed": "Diese Einstellung konnte nicht geladen werden. Laden Sie die Seite neu, um sie zu sehen und zu ändern.",
+                    "toasts": {
+                        "turnedOn": "Wir schlagen wieder Ideen aus öffentlichen Informationen über Sie vor.",
+                        "turnedOff": "Wir suchen keine Informationen mehr über Sie.",
+                        "error": "Die Einstellung wurde nicht gespeichert. Versuchen Sie es erneut."
+                    }
                 }
             },
             "data": {

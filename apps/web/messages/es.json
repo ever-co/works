@@ -1512,6 +1512,10 @@
                 "transient-plugin": "Tiempo de espera del complemento agotado",
                 "permanent-invalid-input": "Entrada no válida",
                 "permanent-unknown": "Construcción fallida"
+            },
+            "researchOff": {
+                "note": "No se sugieren Ideas nuevas porque desactivaste la búsqueda de información sobre ti.",
+                "link": "Cambiar este ajuste"
             }
         },
         "missionsPreview": {
@@ -6709,6 +6713,17 @@
                     "canceled": "Cancelada",
                     "rejected": "Rechazada",
                     "failed": "Fallida"
+                },
+                "ideaResearch": {
+                    "label": "Sugerir Ideas a partir de información pública sobre mí",
+                    "description": "Buscamos en la web tu nombre, tu correo electrónico y las cuentas con las que inicias sesión, y sugerimos Ideas que encajan con lo que encontramos. Desactívalo y dejamos de buscar. Las Ideas que escribes tú y las Ideas de tus Misiones siguen llegando.",
+                    "off": "Mientras esté desactivado no se sugieren Ideas nuevas, así que los dos números de arriba no tienen efecto.",
+                    "loadFailed": "No se pudo cargar este ajuste. Vuelve a cargar la página para verlo y cambiarlo.",
+                    "toasts": {
+                        "turnedOn": "Volvemos a sugerir Ideas a partir de información pública sobre ti.",
+                        "turnedOff": "Ya no buscamos información sobre ti.",
+                        "error": "El ajuste no se guardó. Inténtalo de nuevo."
+                    }
                 }
             },
             "data": {

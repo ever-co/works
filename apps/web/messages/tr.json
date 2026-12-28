@@ -1512,6 +1512,10 @@
                 "transient-plugin": "Eklenti zaman aşımı",
                 "permanent-invalid-input": "Geçersiz girdi",
                 "permanent-unknown": "Yapım başarısız"
+            },
+            "researchOff": {
+                "note": "Hakkınızdaki bilgi aramasını kapattığınız için yeni Fikir önerilmiyor.",
+                "link": "Bu ayarı değiştir"
             }
         },
         "missionsPreview": {
@@ -6424,6 +6428,17 @@
                     "canceled": "İptal edildi",
                     "rejected": "Reddedildi",
                     "failed": "Başarısız"
+                },
+                "ideaResearch": {
+                    "label": "Hakkımdaki herkese açık bilgilerden Fikir öner",
+                    "description": "Adınızı, e-posta adresinizi ve oturum açtığınız hesapları web’de arar, bulduklarımıza uyan Fikirler öneririz. Bunu kapatırsanız aramayı bırakırız. Kendi yazdığınız Fikirler ve Misyonlarınızdan gelen Fikirler gelmeye devam eder.",
+                    "off": "Bu kapalıyken yeni Fikir önerilmez, bu yüzden yukarıdaki iki sayının etkisi olmaz.",
+                    "loadFailed": "Bu ayar yüklenemedi. Görmek ve değiştirmek için sayfayı yenileyin.",
+                    "toasts": {
+                        "turnedOn": "Hakkınızdaki herkese açık bilgilerden yeniden Fikir öneriyoruz.",
+                        "turnedOff": "Artık hakkınızda bilgi aramıyoruz.",
+                        "error": "Ayar kaydedilmedi. Yeniden deneyin."
+                    }
                 }
             },
             "data": {

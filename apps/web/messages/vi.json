@@ -1512,6 +1512,10 @@
                 "transient-plugin": "Plugin hết thời gian chờ",
                 "permanent-invalid-input": "Dữ liệu nhập không hợp lệ",
                 "permanent-unknown": "Dựng thất bại"
+            },
+            "researchOff": {
+                "note": "Không có Ý tưởng mới nào được gợi ý vì bạn đã tắt việc tìm thông tin về bạn.",
+                "link": "Thay đổi cài đặt này"
             }
         },
         "missionsPreview": {
@@ -6424,6 +6428,17 @@
                     "canceled": "Đã hủy",
                     "rejected": "Bị từ chối",
                     "failed": "Thất bại"
+                },
+                "ideaResearch": {
+                    "label": "Gợi ý Ý tưởng từ thông tin công khai về tôi",
+                    "description": "Chúng tôi tìm trên web tên, địa chỉ email và các tài khoản bạn dùng để đăng nhập, rồi gợi ý những Ý tưởng phù hợp với kết quả tìm được. Tắt mục này và chúng tôi ngừng tìm. Ý tưởng bạn tự viết và Ý tưởng từ các Sứ mệnh của bạn vẫn tiếp tục có.",
+                    "off": "Khi mục này tắt, không có Ý tưởng mới nào được gợi ý, nên hai con số ở trên không có tác dụng.",
+                    "loadFailed": "Không tải được cài đặt này. Tải lại trang để xem và thay đổi.",
+                    "toasts": {
+                        "turnedOn": "Chúng tôi lại gợi ý Ý tưởng từ thông tin công khai về bạn.",
+                        "turnedOff": "Chúng tôi không còn tìm thông tin về bạn nữa.",
+                        "error": "Cài đặt chưa được lưu. Hãy thử lại."
+                    }
                 }
             },
             "data": {

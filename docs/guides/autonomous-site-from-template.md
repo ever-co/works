@@ -170,7 +170,7 @@ Each block saves on its own **Save** button, and each has a **Use default** butt
 
 :::note There is no separate "Ideas cadence" picker
 
-**Run every N minutes** above is the only schedule for Idea generation. The account-level preference endpoint (`GET` / `PUT /api/me/work-proposals/preferences`) is an **opt-out switch** — `optOut`, plus an email-notification alias — not a second cadence control. Mission-specific Ideas come from the Mission's own cron, not from this preference.
+**Run every N minutes** above is the only schedule for Idea generation. The switch **Suggest Ideas from public information about me** in the same block (over the API, `optOut` in `GET` / `PUT /api/me/work-proposals/preferences`) turns the suggestions off altogether; see [Turn off the research about you](../features/ideas.md#turn-off-the-research-about-you). It is not a second cadence control. Mission-specific Ideas come from the Mission's own cron, not from this preference.
 :::
 
 ### What still lands on you
