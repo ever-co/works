@@ -77,6 +77,7 @@ export * from './utils/error-classification.utils';
 export * from './utils/error.utils';
 export * from './utils/generation-notice.utils';
 export * from './types/trigger-context.types';
+export * from './types/scheduled-run-skip.types';
 export type { SourceValidationSettingsDto } from '@ever-works/contracts/api';
 export * from './workflows.service';
 export * from './workflows.module';

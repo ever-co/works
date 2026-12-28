@@ -136,6 +136,7 @@ import {
     DEFAULT_TRIGGER_CONTEXT,
     type ScheduleRunOutcome,
 } from './types/trigger-context.types';
+import type { ScheduledRunSkip } from './types/scheduled-run-skip.types';
 
 export type UpdateItemsGeneratorOptions = {
     workId: string;
@@ -1139,64 +1140,32 @@ Only include image URLs that are absolute URLs (starting with http).`;
         let user: User | null = null;
         let work: Work | null = null;
         try {
-            user =
-                (schedule.user as User) ||
-                (await this.userRepository.findByIdForScheduledRun(schedule.userId));
+            user = await this.loadScheduleUser(schedule);
 
             if (!user) {
                 throw new NotFoundException('User not found for scheduled update');
             }
 
-            work = (schedule.work as Work) || (await this.workRepository.findById(schedule.workId));
+            work = await this.loadScheduleWork(schedule);
 
-            // Work pause — a paused Work starts nothing new. The slot is skipped
-            // (not failed): it moves on at its own cadence and counts no failure.
-            if (isWorkPaused(work)) {
+            // The slot is skipped (not failed): it moves on at its own cadence and counts no
+            // failure. This also clears the run markers a paused schedule would keep.
+            const skip = await this.reasonNotToRun(schedule, user, work);
+            if (skip) {
                 await this.workScheduleService.finalizeScheduleRun(schedule.id, {
                     status: 'skipped',
-                    reason: 'Work is paused',
+                    reason: skip.record,
                 });
                 return {
                     slug: work?.slug ?? schedule.workId,
                     status: 'skipped',
-                    message: 'Work is paused',
-                };
-            }
-
-            // Enforce plan limits (e.g. if user downgraded)
-            const allowed = await this.workScheduleService.validateRunEntitlement(schedule, user);
-            if (!allowed) {
-                // validateRunEntitlement pauses the schedule, but doesn't clear
-                // lastRunStatus from GENERATING or scheduledFor — finalize explicitly.
-                await this.workScheduleService.finalizeScheduleRun(schedule.id, {
-                    status: 'skipped',
-                    reason: 'Entitlement check failed — schedule paused',
-                });
-                return {
-                    slug: schedule.work?.slug ?? schedule.workId,
-                    status: 'skipped',
-                    message: 'Entitlement check failed — schedule paused',
+                    message: skip.record,
                 };
             }
 
             // Handle sync for works imported from a separate source repository.
-            if (work?.sourceRepository && supportsWorkSourceSync(work.sourceRepository.type)) {
+            if (work && this.runsAsSourceSync(work)) {
                 return await this.runScheduledSync(work, user, schedule);
-            }
-
-            // Like a paused Work: the account's own cap is its owner's decision, not a failure.
-            const accountBudget = await this.accountBudgetGuard?.summarize(user.id);
-            if (accountBudget?.blocked) {
-                const reason = toAccountBudgetExceeded(accountBudget).message;
-                await this.workScheduleService.finalizeScheduleRun(schedule.id, {
-                    status: 'skipped',
-                    reason,
-                });
-                return {
-                    slug: work?.slug ?? schedule.workId,
-                    status: 'skipped',
-                    message: reason,
-                };
             }
 
             const updateDto: UpdateItemsGeneratorDto = {
@@ -1229,6 +1198,80 @@ Only include image URLs that are absolute URLs (starting with http).`;
             await this.tellScheduledRunFailed(error, user, work);
             throw error;
         }
+    }
+
+    /**
+     * Why "Run now" would start nothing, asked before the person gets an answer. The run asks
+     * the same again. A check that breaks answers null: the run meets the same error, records it
+     * and tells the person, as it always did.
+     */
+    async skipOfManualRun(schedule: WorkSchedule): Promise<ScheduledRunSkip | null> {
+        try {
+            const user = await this.loadScheduleUser(schedule);
+            if (!user) return null;
+            const work = await this.loadScheduleWork(schedule);
+            return await this.reasonNotToRun(schedule, user, work);
+        } catch (error) {
+            this.logger.warn(
+                `Could not check whether schedule ${schedule.id} may run: ${
+                    error instanceof Error ? error.message : String(error)
+                }`,
+            );
+            return null;
+        }
+    }
+
+    private async loadScheduleUser(schedule: WorkSchedule): Promise<User | null> {
+        const loaded = schedule.user as User | undefined;
+        return loaded || (await this.userRepository.findByIdForScheduledRun(schedule.userId));
+    }
+
+    private async loadScheduleWork(schedule: WorkSchedule): Promise<Work | null> {
+        const loaded = schedule.work as Work | undefined;
+        return loaded || (await this.workRepository.findById(schedule.workId));
+    }
+
+    private runsAsSourceSync(work: Work | null): boolean {
+        return Boolean(
+            work?.sourceRepository && supportsWorkSourceSync(work.sourceRepository.type),
+        );
+    }
+
+    /** A plan that no longer covers the schedule also pauses it, see `validateRunEntitlement`. */
+    private async reasonNotToRun(
+        schedule: WorkSchedule,
+        user: User,
+        work: Work | null,
+    ): Promise<ScheduledRunSkip | null> {
+        if (isWorkPaused(work)) {
+            return {
+                reason: 'work_paused',
+                record: 'Work is paused',
+                message: 'Not started: this Work is paused.',
+            };
+        }
+
+        const isCovered = await this.workScheduleService.validateRunEntitlement(schedule, user);
+        if (!isCovered) {
+            return {
+                reason: 'plan',
+                record: 'Entitlement check failed — schedule paused',
+                message: 'Not started: the plan does not cover this schedule. It is paused now.',
+            };
+        }
+
+        // A source sync calls no paid model, so the account's cap does not stop it.
+        if (this.runsAsSourceSync(work)) return null;
+
+        const accountBudget = await this.accountBudgetGuard?.summarize(user.id);
+        if (!accountBudget?.blocked) return null;
+        // The amounts belong to the owner of the schedule and stay out of `message`: another
+        // member of the Work may have pressed the button.
+        return {
+            reason: 'account_cap',
+            record: toAccountBudgetExceeded(accountBudget).message,
+            message: 'Not started: the spending cap of the account is reached for this month.',
+        };
     }
 
     /**
