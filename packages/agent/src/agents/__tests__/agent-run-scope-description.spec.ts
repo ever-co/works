@@ -1,5 +1,6 @@
 import { AgentRunService } from '../agent-run.service';
 import { PromptAssemblerService } from '../prompt-assembler.service';
+import { RunScopeDescriptionService } from '../run-scope-description.service';
 import {
     AgentAvatarMode,
     AgentIdleBehavior,
@@ -114,6 +115,30 @@ describe('AgentRunService: what the run is about', () => {
             `<scope-context>\n${DESCRIPTION}\n</scope-context>`,
         );
         expect(describeScope).toHaveBeenCalledWith(expect.objectContaining({ id: 'a1' }), null);
+    });
+
+    it('keeps the marks and the line of ids when every text is as long as it can be', async () => {
+        const longest = 'n'.repeat(200);
+        const row = { title: longest, name: longest, description: 'd'.repeat(5_000) };
+        const rows = { findOne: jest.fn().mockResolvedValue(row) } as any;
+        const task = { missionId: 'mission-1', ideaId: 'idea-1', workId: 'work-1' };
+        const service = makeService();
+        Object.assign(service, {
+            runTasks: { findById: jest.fn().mockResolvedValue(task) },
+            scopeDescriptions: new RunScopeDescriptionService(rows, rows, rows),
+        });
+        const sent = `Task TASK-1234567890A: ${'t'.repeat(200)}\nStatus: in_progress\nPriority: urgent`;
+
+        const result = await service.execute({
+            ...run,
+            kind: 'chat',
+            taskId: 't1',
+            immediateInput: 'How is it going?',
+            scopeContext: sent,
+        });
+
+        expect(result.prompt?.systemMessage).toContain(`<scope-context>\n${sent}`);
+        expect(result.prompt?.truncations).toEqual([]);
     });
 
     it('leaves the prompt as it was when there is nothing to say', async () => {

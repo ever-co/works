@@ -26,10 +26,12 @@ const CHARS_PER_TOKEN = 4;
 
 /**
  * How the facts that aren't pinned were looked for. `none`: the run brought no
- * text to compare. `timeout`: the search was too slow, so only pinned facts go in.
- * `later`: a preview, which does not search.
+ * text to compare. `nothing-saved`: there is no such fact to look for. `timeout`:
+ * the search was too slow, so only pinned facts go in. `later`: a preview, which
+ * does not search.
  */
-export type MemoryFactMatching = 'meaning' | 'exact-words' | 'none' | 'timeout' | 'later';
+export type MemoryFactMatching =
+    'meaning' | 'exact-words' | 'none' | 'nothing-saved' | 'timeout' | 'later';
 
 export interface MemoryFactRecallInput {
     agent: Pick<Agent, 'id' | 'userId' | 'tenantId' | 'organizationId'>;
@@ -119,15 +121,23 @@ export class MemoryFactRecallService {
         deadline: Promise<never>,
     ): Promise<RunFacts> {
         const ownership = ownershipScopeOf(input.agent);
-        const pinned = await Promise.race([
-            this.facts.listForRun(input.agent.userId, ownership, input.agent.id, {
-                pinned: true,
-                limit: MEMORY_FACT_PINNED_MAX,
-            }),
+        const [pinned, others] = await Promise.race([
+            Promise.all([
+                this.facts.listForRun(input.agent.userId, ownership, input.agent.id, {
+                    pinned: true,
+                    limit: MEMORY_FACT_PINNED_MAX,
+                }),
+                this.facts.listForRun(input.agent.userId, ownership, input.agent.id, {
+                    pinned: false,
+                    limit: 1,
+                }),
+            ]),
             deadline,
         ]);
         const query = (input.query ?? '').trim().slice(0, QUERY_MAX_CHARS);
         if (!query) return { pinned, matched: [], matching: 'none' };
+        // Comparing meanings is a paid call to the person's AI provider: none for an empty list.
+        if (others.length === 0) return { pinned, matched: [], matching: 'nothing-saved' };
         if (input.pinnedOnly) return { pinned, matched: [], matching: 'later' };
         try {
             const found = await Promise.race([
@@ -285,6 +295,8 @@ function emptyNote(matching: MemoryFactMatching): string {
     switch (matching) {
         case 'none':
             return 'No fact is pinned in this workspace, and this run has no text to look for others with.';
+        case 'nothing-saved':
+            return 'No fact is saved for this Agent yet.';
         case 'timeout':
             return 'No fact is pinned in this workspace, and the other facts could not be searched in time.';
         case 'exact-words':

@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { AgentIdleBehavior, type Agent } from '../entities/agent.entity';
 import type { AgentRun } from '../entities/agent-run.entity';
+import { ownershipScopeOf, type OwnershipScope } from '../database/ownership-scope';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { AgentRunRepository } from '../database/repositories/agent-run.repository';
 import { AgentRunLogRepository } from '../database/repositories/agent-run-log.repository';
@@ -3245,6 +3246,7 @@ export class AgentRunService {
                     ? ActivityActionType.AGENT_HEARTBEAT_FAILED
                     : ActivityActionType.AGENT_HEARTBEAT_COMPLETED,
                 status: failed ? ActivityStatus.FAILED : ActivityStatus.COMPLETED,
+                ownership: agent ? ownershipScopeOf(agent) : undefined,
                 details: {
                     runId: context.runId,
                     ...(failed ? { errorMessage } : { summary }),
@@ -3253,6 +3255,8 @@ export class AgentRunService {
             return;
         }
         if (!agent) return;
+        // Cancelled while the last answer was on its way: the person stopped it, it did not finish.
+        if (run?.status === 'cancelled') return;
         if (failed) {
             await this.logRunEntry(context, agent, run, 'failed', { errorMessage });
             return;
@@ -3327,6 +3331,8 @@ export class AgentRunService {
         // Activity status summary cards. Defaults to COMPLETED so every
         // existing caller is unchanged.
         status?: ActivityStatus;
+        /** AW-04 FR-55: a worker has no request that says whose Organization this is. */
+        ownership?: OwnershipScope;
     }): Promise<void> {
         if (!this.activityLog) return;
         try {
@@ -3337,6 +3343,7 @@ export class AgentRunService {
             const resourceId = args.skillId ?? args.agentId;
             await this.activityLog.log({
                 userId: args.userId,
+                ...(args.ownership ?? {}),
                 action: args.actionType,
                 actionType: args.actionType,
                 status: args.status ?? ActivityStatus.COMPLETED,
