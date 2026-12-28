@@ -85,6 +85,7 @@ export default async function CatalogPage() {
                               nodeCount: row.graph?.nodes?.length ?? 0,
                               runCount: row.runCount ?? 0,
                               lastRunAt: row.lastRunAt ?? null,
+                              activeRun: row.activeRun ?? null,
                           })),
                           total: result.data.total,
                           error: false,

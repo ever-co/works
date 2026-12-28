@@ -24,6 +24,7 @@ vi.mock('@/i18n/navigation', () => ({
 vi.mock('@/app/actions/workflows', () => ({
     runWorkflowAction: vi.fn(),
     reactivateWorkflowAction: vi.fn(),
+    stopWorkflowRunAction: vi.fn(),
 }));
 
 import { CATALOG_SEARCH_DEBOUNCE_MS, CatalogShell } from './CatalogShell';
