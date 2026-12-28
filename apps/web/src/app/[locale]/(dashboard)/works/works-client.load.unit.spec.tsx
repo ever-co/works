@@ -26,7 +26,9 @@ vi.mock('@/components/works/WorksKanbanView', () => ({
     WorksKanbanView: () => <div data-testid="board" />,
 }));
 vi.mock('@/components/works/WorkList', () => ({
-    WorkList: ({ works }: { works: Work[] }) => <div data-testid="works">{works.length}</div>,
+    WorkList: ({ initialWorks }: { initialWorks: Work[] }) => (
+        <div data-testid="works">{initialWorks.length}</div>
+    ),
 }));
 
 const FAILED = { success: false, works: [], total: 0 };
