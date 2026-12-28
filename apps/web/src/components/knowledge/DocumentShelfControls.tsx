@@ -64,6 +64,8 @@ export function DocumentShelfControls({ workId, document }: DocumentShelfControl
                     return;
                 }
                 setStatus(result.data.document.status);
+                let description: string | undefined;
+                if (result.data.document.status === 'draft') description = t('restoredAsDraft');
                 const next = await knowledgeLibraryClient
                     .getDocument(document.id)
                     .catch(() => null);
@@ -74,6 +76,7 @@ export function DocumentShelfControls({ workId, document }: DocumentShelfControl
                               title: document.title,
                               folder: formatFolderPath(next?.folderPath) ?? t('unfiled'),
                           }),
+                    { description },
                 );
             } else {
                 const result = await archiveKbDocumentAction({

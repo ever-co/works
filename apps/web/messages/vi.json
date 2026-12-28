@@ -1945,7 +1945,8 @@
                 "noManageFolders": "Bạn cần quyền quản trị tổ chức để thay đổi thư mục dùng chung.",
                 "noEditAccessFile": "Bạn cần quyền chỉnh sửa Work này để đổi thư mục của tài liệu.",
                 "noEditAccessArchive": "Bạn cần quyền chỉnh sửa Work này để lưu trữ tài liệu.",
-                "noEditAccessRestore": "Bạn cần quyền chỉnh sửa Work này để khôi phục tài liệu."
+                "noEditAccessRestore": "Bạn cần quyền chỉnh sửa Work này để khôi phục tài liệu.",
+                "restoredAsDraft": "Đã khôi phục dưới dạng bản nháp."
             },
             "meetings": {
                 "hint": "Cuộc họp là một trong những nguồn giúp nền tảng học được nhiều nhất: mọi bản ghi lời và bản tóm tắt đều được đưa thẳng vào Memory."
@@ -1986,7 +1987,9 @@
                 "errorMissing": "Tài liệu này không còn tồn tại. Hãy sao chép văn bản của bạn và tạo tài liệu mới.",
                 "errorInvalid": "Chưa lưu được. Kiểm tra tiêu đề và văn bản, rồi thử lại.",
                 "errorFailed": "Không thành công. Hãy thử lại sau giây lát.",
-                "typeInherited": "Mọi Work của công ty đều kế thừa tài liệu thuộc loại này ngay khi được xuất bản."
+                "typeInherited": "Mọi Work của công ty đều kế thừa tài liệu thuộc loại này ngay khi được xuất bản.",
+                "restoredAsDraft": "Đã khôi phục dưới dạng bản nháp.",
+                "restoredPublished": "Đã khôi phục và xuất bản."
             }
         },
         "agentsPage": {

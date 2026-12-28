@@ -2192,7 +2192,8 @@
                 "noManageFolders": "You need organization admin access to change shared folders.",
                 "noEditAccessFile": "You need edit access to this Work to change how it is filed.",
                 "noEditAccessArchive": "You need edit access to this Work to archive it.",
-                "noEditAccessRestore": "You need edit access to this Work to restore it."
+                "noEditAccessRestore": "You need edit access to this Work to restore it.",
+                "restoredAsDraft": "Restored as a draft."
             },
             "companyDocument": {
                 "heading": "Company document",
@@ -2230,7 +2231,9 @@
                 "errorMissing": "This document no longer exists. Copy your text and create a new document.",
                 "errorInvalid": "That was not saved. Check the title and the text, then try again.",
                 "errorFailed": "That did not work. Try again in a moment.",
-                "typeInherited": "Every Work of the company inherits documents of this type once they are published."
+                "typeInherited": "Every Work of the company inherits documents of this type once they are published.",
+                "restoredAsDraft": "Restored as a draft.",
+                "restoredPublished": "Restored and published."
             }
         },
         "agentsPage": {

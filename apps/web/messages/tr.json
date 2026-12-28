@@ -1945,7 +1945,8 @@
                 "noManageFolders": "Paylaşılan klasörleri değiştirmek için kuruluş yöneticisi erişimine ihtiyacınız var.",
                 "noEditAccessFile": "Belgenin klasörünü değiştirmek için bu Work üzerinde düzenleme erişimine ihtiyacınız var.",
                 "noEditAccessArchive": "Belgeyi arşivlemek için bu Work üzerinde düzenleme erişimine ihtiyacınız var.",
-                "noEditAccessRestore": "Belgeyi geri yüklemek için bu Work üzerinde düzenleme erişimine ihtiyacınız var."
+                "noEditAccessRestore": "Belgeyi geri yüklemek için bu Work üzerinde düzenleme erişimine ihtiyacınız var.",
+                "restoredAsDraft": "Taslak olarak geri yüklendi."
             },
             "meetings": {
                 "hint": "Toplantılar, platformun en çok şey öğrendiği kaynaklardan biridir: her döküm ve özet doğrudan Memory’ye aktarılır."
@@ -1986,7 +1987,9 @@
                 "errorMissing": "Bu belge artık yok. Metninizi kopyalayın ve yeni bir belge oluşturun.",
                 "errorInvalid": "Bu kaydedilmedi. Başlığı ve metni kontrol edip yeniden deneyin.",
                 "errorFailed": "Olmadı. Birazdan yeniden deneyin.",
-                "typeInherited": "Şirketin her Work'ü bu türdeki belgeleri yayımlandıkları anda devralır."
+                "typeInherited": "Şirketin her Work'ü bu türdeki belgeleri yayımlandıkları anda devralır.",
+                "restoredAsDraft": "Taslak olarak geri yüklendi.",
+                "restoredPublished": "Geri yüklendi ve yayımlandı."
             }
         },
         "agentsPage": {

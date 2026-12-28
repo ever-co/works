@@ -1945,7 +1945,8 @@
                 "noManageFolders": "Aby zmieniać wspólne foldery, potrzebujesz uprawnień administratora organizacji.",
                 "noEditAccessFile": "Aby zmienić folder dokumentu, potrzebujesz uprawnień do edycji tego Work.",
                 "noEditAccessArchive": "Aby zarchiwizować dokument, potrzebujesz uprawnień do edycji tego Work.",
-                "noEditAccessRestore": "Aby przywrócić dokument, potrzebujesz uprawnień do edycji tego Work."
+                "noEditAccessRestore": "Aby przywrócić dokument, potrzebujesz uprawnień do edycji tego Work.",
+                "restoredAsDraft": "Przywrócono jako szkic."
             },
             "meetings": {
                 "hint": "Spotkania to jedno z najbogatszych źródeł wiedzy dla platformy: każda transkrypcja i każde podsumowanie trafiają prosto do Pamięci."
@@ -1986,7 +1987,9 @@
                 "errorMissing": "Ten dokument już nie istnieje. Skopiuj swój tekst i utwórz nowy dokument.",
                 "errorInvalid": "Nie zapisano. Sprawdź tytuł i tekst, a potem spróbuj ponownie.",
                 "errorFailed": "Nie udało się. Spróbuj ponownie za chwilę.",
-                "typeInherited": "Każdy Work firmy dziedziczy dokumenty tego typu, gdy tylko zostaną opublikowane."
+                "typeInherited": "Każdy Work firmy dziedziczy dokumenty tego typu, gdy tylko zostaną opublikowane.",
+                "restoredAsDraft": "Przywrócono jako szkic.",
+                "restoredPublished": "Przywrócono i opublikowano."
             }
         },
         "agentsPage": {

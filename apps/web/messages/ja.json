@@ -1945,7 +1945,8 @@
                 "noManageFolders": "共有フォルダーを変更するには、組織の管理者権限が必要です。",
                 "noEditAccessFile": "格納先のフォルダーを変更するには、この Work の編集権限が必要です。",
                 "noEditAccessArchive": "アーカイブするには、この Work の編集権限が必要です。",
-                "noEditAccessRestore": "復元するには、この Work の編集権限が必要です。"
+                "noEditAccessRestore": "復元するには、この Work の編集権限が必要です。",
+                "restoredAsDraft": "ドラフトとして復元しました。"
             },
             "meetings": {
                 "hint": "ミーティングは、プラットフォームが学習するうえで特に豊富な情報源です。文字起こしと要約はすべて、そのままメモリに取り込まれます。"
@@ -1986,7 +1987,9 @@
                 "errorMissing": "このドキュメントはもう存在しません。本文をコピーして新しいドキュメントを作成してください。",
                 "errorInvalid": "保存されませんでした。タイトルと本文を確認して、もう一度お試しください。",
                 "errorFailed": "うまくいきませんでした。少し待ってからもう一度お試しください。",
-                "typeInherited": "このタイプのドキュメントは、公開されると会社のすべての Work に引き継がれます。"
+                "typeInherited": "このタイプのドキュメントは、公開されると会社のすべての Work に引き継がれます。",
+                "restoredAsDraft": "ドラフトとして復元しました。",
+                "restoredPublished": "復元して公開しました。"
             }
         },
         "agentsPage": {

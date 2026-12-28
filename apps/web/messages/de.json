@@ -1976,7 +1976,8 @@
                 "noManageFolders": "Sie benötigen Admin-Zugriff auf die Organisation, um gemeinsame Ordner zu ändern.",
                 "noEditAccessFile": "Sie benötigen Bearbeitungszugriff auf dieses Work, um die Ablage dieses Dokuments zu ändern.",
                 "noEditAccessArchive": "Sie benötigen Bearbeitungszugriff auf dieses Work, um das Dokument zu archivieren.",
-                "noEditAccessRestore": "Sie benötigen Bearbeitungszugriff auf dieses Work, um das Dokument wiederherzustellen."
+                "noEditAccessRestore": "Sie benötigen Bearbeitungszugriff auf dieses Work, um das Dokument wiederherzustellen.",
+                "restoredAsDraft": "Als Entwurf wiederhergestellt."
             },
             "meetings": {
                 "hint": "Aus Meetings lernt die Plattform besonders viel: Jedes Transkript und jede Zusammenfassung fließt direkt in Memory ein."
@@ -2017,7 +2018,9 @@
                 "errorMissing": "Dieses Dokument gibt es nicht mehr. Kopieren Sie Ihren Text und legen Sie ein neues Dokument an.",
                 "errorInvalid": "Das wurde nicht gespeichert. Prüfen Sie Titel und Text und versuchen Sie es erneut.",
                 "errorFailed": "Das hat nicht geklappt. Versuchen Sie es gleich noch einmal.",
-                "typeInherited": "Jedes Work der Firma übernimmt Dokumente dieses Typs, sobald sie veröffentlicht sind."
+                "typeInherited": "Jedes Work der Firma übernimmt Dokumente dieses Typs, sobald sie veröffentlicht sind.",
+                "restoredAsDraft": "Als Entwurf wiederhergestellt.",
+                "restoredPublished": "Wiederhergestellt und veröffentlicht."
             }
         },
         "agentsPage": {

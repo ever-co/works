@@ -1976,7 +1976,8 @@
                 "noManageFolders": "Vous avez besoin d’un accès administrateur à l’organisation pour modifier les dossiers partagés.",
                 "noEditAccessFile": "Vous avez besoin d’un accès en modification à ce Work pour changer le rangement de ce document.",
                 "noEditAccessArchive": "Vous avez besoin d’un accès en modification à ce Work pour archiver ce document.",
-                "noEditAccessRestore": "Vous avez besoin d’un accès en modification à ce Work pour restaurer ce document."
+                "noEditAccessRestore": "Vous avez besoin d’un accès en modification à ce Work pour restaurer ce document.",
+                "restoredAsDraft": "Restauré comme brouillon."
             },
             "meetings": {
                 "hint": "Les réunions comptent parmi les sources les plus riches pour la plateforme : chaque transcription et chaque résumé alimentent directement Memory."
@@ -2017,7 +2018,9 @@
                 "errorMissing": "Ce document n'existe plus. Copiez votre texte et créez un nouveau document.",
                 "errorInvalid": "Ce n'est pas enregistré. Vérifiez le titre et le texte, puis réessayez.",
                 "errorFailed": "Cela n'a pas fonctionné. Réessayez dans un instant.",
-                "typeInherited": "Chaque Work de l'entreprise hérite des documents de ce type dès leur publication."
+                "typeInherited": "Chaque Work de l'entreprise hérite des documents de ce type dès leur publication.",
+                "restoredAsDraft": "Restauré comme brouillon.",
+                "restoredPublished": "Restauré et publié."
             }
         },
         "agentsPage": {

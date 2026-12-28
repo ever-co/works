@@ -1945,7 +1945,8 @@
                 "noManageFolders": "Je hebt beheerdersrechten voor de organisatie nodig om gedeelde mappen te wijzigen.",
                 "noEditAccessFile": "Je hebt bewerkrechten voor dit Work nodig om te wijzigen waar het document is opgeborgen.",
                 "noEditAccessArchive": "Je hebt bewerkrechten voor dit Work nodig om het document te archiveren.",
-                "noEditAccessRestore": "Je hebt bewerkrechten voor dit Work nodig om het document te herstellen."
+                "noEditAccessRestore": "Je hebt bewerkrechten voor dit Work nodig om het document te herstellen.",
+                "restoredAsDraft": "Teruggezet als concept."
             },
             "meetings": {
                 "hint": "Vergaderingen behoren tot de rijkste bronnen waar het platform van leert: elk transcript en elke samenvatting gaat rechtstreeks naar Memory."
@@ -1986,7 +1987,9 @@
                 "errorMissing": "Dit document bestaat niet meer. Kopieer je tekst en maak een nieuw document.",
                 "errorInvalid": "Dat is niet opgeslagen. Controleer de titel en de tekst en probeer het opnieuw.",
                 "errorFailed": "Dat is niet gelukt. Probeer het zo nog eens.",
-                "typeInherited": "Elk Work van het bedrijf neemt documenten van dit type over zodra ze gepubliceerd zijn."
+                "typeInherited": "Elk Work van het bedrijf neemt documenten van dit type over zodra ze gepubliceerd zijn.",
+                "restoredAsDraft": "Teruggezet als concept.",
+                "restoredPublished": "Teruggezet en gepubliceerd."
             }
         },
         "agentsPage": {

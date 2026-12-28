@@ -1945,7 +1945,8 @@
                 "noManageFolders": "Anda memerlukan akses admin organisasi untuk mengubah folder bersama.",
                 "noEditAccessFile": "Anda memerlukan akses edit ke Work ini untuk mengubah folder dokumennya.",
                 "noEditAccessArchive": "Anda memerlukan akses edit ke Work ini untuk mengarsipkan dokumennya.",
-                "noEditAccessRestore": "Anda memerlukan akses edit ke Work ini untuk memulihkan dokumennya."
+                "noEditAccessRestore": "Anda memerlukan akses edit ke Work ini untuk memulihkan dokumennya.",
+                "restoredAsDraft": "Dipulihkan sebagai draf."
             },
             "meetings": {
                 "hint": "Rapat adalah salah satu sumber belajar terkaya bagi platform: setiap transkrip dan ringkasan langsung masuk ke Memory."
@@ -1986,7 +1987,9 @@
                 "errorMissing": "Dokumen ini sudah tidak ada. Salin teks Anda dan buat dokumen baru.",
                 "errorInvalid": "Itu tidak tersimpan. Periksa judul dan teksnya, lalu coba lagi.",
                 "errorFailed": "Itu tidak berhasil. Coba lagi sebentar lagi.",
-                "typeInherited": "Setiap Work perusahaan mewarisi dokumen tipe ini begitu diterbitkan."
+                "typeInherited": "Setiap Work perusahaan mewarisi dokumen tipe ini begitu diterbitkan.",
+                "restoredAsDraft": "Dipulihkan sebagai draf.",
+                "restoredPublished": "Dipulihkan dan diterbitkan."
             }
         },
         "agentsPage": {

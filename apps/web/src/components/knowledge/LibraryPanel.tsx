@@ -341,7 +341,10 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
                           title: doc.title,
                           folder: folderName(result.document.folderPath),
                       });
+                let description: string | undefined;
+                if (result.document.status === 'draft') description = t('restoredAsDraft');
                 toast.success(message, {
+                    description,
                     action: {
                         label: t('undo'),
                         onClick: () => void archiveRef.current?.(doc, { silent: true }),

@@ -1945,7 +1945,8 @@
                 "noManageFolders": "공유 폴더를 변경하려면 조직 관리자 권한이 필요합니다.",
                 "noEditAccessFile": "문서가 들어 있는 폴더를 바꾸려면 이 Work에 대한 편집 권한이 필요합니다.",
                 "noEditAccessArchive": "문서를 보관하려면 이 Work에 대한 편집 권한이 필요합니다.",
-                "noEditAccessRestore": "문서를 복원하려면 이 Work에 대한 편집 권한이 필요합니다."
+                "noEditAccessRestore": "문서를 복원하려면 이 Work에 대한 편집 권한이 필요합니다.",
+                "restoredAsDraft": "초안으로 복원했습니다."
             },
             "meetings": {
                 "hint": "회의는 플랫폼이 학습하는 가장 풍부한 정보원 중 하나입니다. 모든 녹취록과 요약이 메모리에 바로 저장됩니다."
@@ -1986,7 +1987,9 @@
                 "errorMissing": "이 문서는 더 이상 없습니다. 본문을 복사해 새 문서를 만드세요.",
                 "errorInvalid": "저장되지 않았습니다. 제목과 본문을 확인한 뒤 다시 시도하세요.",
                 "errorFailed": "처리하지 못했습니다. 잠시 후 다시 시도하세요.",
-                "typeInherited": "이 유형의 문서는 게시되면 회사의 모든 Work가 물려받습니다."
+                "typeInherited": "이 유형의 문서는 게시되면 회사의 모든 Work가 물려받습니다.",
+                "restoredAsDraft": "초안으로 복원했습니다.",
+                "restoredPublished": "복원하고 게시했습니다."
             }
         },
         "agentsPage": {

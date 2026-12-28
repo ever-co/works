@@ -1945,7 +1945,8 @@
                 "noManageFolders": "Você precisa de acesso de administrador da organização para alterar as pastas compartilhadas.",
                 "noEditAccessFile": "Você precisa de acesso de edição a este Work para mudar a pasta do documento.",
                 "noEditAccessArchive": "Você precisa de acesso de edição a este Work para arquivar o documento.",
-                "noEditAccessRestore": "Você precisa de acesso de edição a este Work para restaurar o documento."
+                "noEditAccessRestore": "Você precisa de acesso de edição a este Work para restaurar o documento.",
+                "restoredAsDraft": "Restaurado como rascunho."
             },
             "meetings": {
                 "hint": "As reuniões são uma das fontes mais ricas de aprendizado da plataforma: cada transcrição e cada resumo vai direto para a Memory."
@@ -1986,7 +1987,9 @@
                 "errorMissing": "Este documento não existe mais. Copie seu texto e crie um novo documento.",
                 "errorInvalid": "Isso não foi salvo. Confira o título e o texto e tente de novo.",
                 "errorFailed": "Isso não funcionou. Tente de novo em instantes.",
-                "typeInherited": "Todos os Works da empresa herdam os documentos deste tipo assim que são publicados."
+                "typeInherited": "Todos os Works da empresa herdam os documentos deste tipo assim que são publicados.",
+                "restoredAsDraft": "Restaurado como rascunho.",
+                "restoredPublished": "Restaurado e publicado."
             }
         },
         "agentsPage": {

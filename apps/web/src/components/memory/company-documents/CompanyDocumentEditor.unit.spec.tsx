@@ -107,6 +107,24 @@ describe('CompanyDocumentEditor', () => {
         expect(text()).toBe('Half a sentence');
     });
 
+    it('restores a draft as a draft, and says so', async () => {
+        open({ status: 'archived', archivedFromStatus: 'draft' });
+        click('company-document-restore');
+        expect((await screen.findByTestId('company-document-saved')).textContent).toBe(
+            'restoredAsDraft',
+        );
+        expect(save.mock.calls[0][0].changes).toEqual({ status: 'draft' });
+    });
+
+    it('restores a published document as published', async () => {
+        open({ status: 'archived' });
+        click('company-document-restore');
+        expect((await screen.findByTestId('company-document-saved')).textContent).toBe(
+            'restoredPublished',
+        );
+        expect(save.mock.calls[0][0].changes).toEqual({ status: 'active' });
+    });
+
     it('never writes over the text of somebody else without asking', async () => {
         const current = { ...DOCUMENT, body: 'From Paul.', contentHash: 'hash-paul' };
         save.mockResolvedValueOnce({ ok: false, problem: 'conflict', current });
