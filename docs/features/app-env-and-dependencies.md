@@ -53,7 +53,7 @@ Press **Import .env**, paste the contents or pick the file, then press **Preview
 
 ## Rotate a generated value
 
-**Rotate** makes a fresh value. You type the name to confirm, because some changes cannot be undone: data the app encrypted with the old value may become unreadable, and people who are signed in may have to sign in again. The app uses the new value from its next Deployment. You can rotate up to 10 times an hour.
+**Rotate** makes a fresh value. You type the name to confirm, because some changes cannot be undone: data the app encrypted with the old value may become unreadable, and people who are signed in may have to sign in again. When a version is live, Ever Works deploys it again with the new value about 30 seconds later, as after any other change. You can rotate up to 10 times an hour.
 
 ## Limits for values
 
