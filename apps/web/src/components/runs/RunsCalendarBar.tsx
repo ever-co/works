@@ -125,7 +125,10 @@ export function RunsCalendarBar({
  * formatted from the calendar dates so the label never shifts with the
  * viewer's machine timezone.
  */
-export function formatWindowLabel(window: RunLedgerWindow, locale: string): string {
+export function formatWindowLabel(
+    window: Pick<RunLedgerWindow, 'granularity' | 'anchorDate'>,
+    locale: string,
+): string {
     const anchor = new Date(`${window.anchorDate}T12:00:00.000Z`);
     if (window.granularity === 'month') {
         return new Intl.DateTimeFormat(locale, {

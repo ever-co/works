@@ -19,6 +19,25 @@ import type { FeedEntryDto } from '../feed/feed.types.js';
 export const HOME_BLOCK_IDS = ['needsYou', 'glance', 'today', 'thisWeek', 'workingNow', 'recentActivity'] as const;
 export type HomeBlockId = (typeof HOME_BLOCK_IDS)[number];
 
+/**
+ * The blocks a person may hide. `glance` is not one of them: its counters are what still says that
+ * something waits when the block that lists it is hidden.
+ */
+export const HOME_HIDEABLE_BLOCK_IDS = [
+	'needsYou',
+	'workingNow',
+	'today',
+	'thisWeek',
+	'recentActivity'
+] as const satisfies readonly HomeBlockId[];
+export type HomeHideableBlockId = (typeof HOME_HIDEABLE_BLOCK_IDS)[number];
+
+/** `GET` and `PUT /api/home/preferences`: what this person hid on Home. */
+export interface HomePreferencesDto {
+	/** In the order of {@link HOME_HIDEABLE_BLOCK_IDS}; empty when every block is shown. */
+	hiddenBlocks: HomeHideableBlockId[];
+}
+
 // ── Caps and thresholds shared by the API and the web ─────────────────────
 
 /** Decision rows previewed on Home; the header always carries the exact total. */
@@ -303,6 +322,20 @@ export function isHomeTimezone(value: unknown): value is string {
 
 export function isHomeBlockId(value: unknown): value is HomeBlockId {
 	return typeof value === 'string' && (HOME_BLOCK_IDS as readonly string[]).includes(value);
+}
+
+/**
+ * The hideable blocks named in `value`, each once and in display order. A name this version does not
+ * know is left out rather than refused, so an older or newer client never loses the rest of its choice.
+ */
+export function keepHideableHomeBlocks(value: unknown): HomeHideableBlockId[] {
+	if (!Array.isArray(value)) return [];
+	const named = new Set<unknown>(value);
+	return HOME_HIDEABLE_BLOCK_IDS.filter((id) => named.has(id));
+}
+
+export function isHideableHomeBlockId(value: unknown): value is HomeHideableBlockId {
+	return keepHideableHomeBlocks([value]).length === 1;
 }
 
 /**

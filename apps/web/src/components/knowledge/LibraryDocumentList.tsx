@@ -2,8 +2,8 @@
 
 import { Fragment, useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
-import { FolderInput, Loader2, X } from 'lucide-react';
-import { KB_LIBRARY_FILE_BATCH_MAX } from '@ever-works/contracts';
+import { Download, FolderInput, Loader2, X } from 'lucide-react';
+import { KB_EXPORT_SYNC_MAX_DOCS, KB_LIBRARY_FILE_BATCH_MAX } from '@ever-works/contracts';
 import type { KbLibraryDocumentDto } from '@/lib/api/knowledge-library-types';
 import { cn } from '@/lib/utils/cn';
 import { LibraryDocumentRow } from './LibraryDocumentRow';
@@ -16,6 +16,9 @@ export interface LibraryDocumentListProps {
     onClearSelection: () => void;
     /** Open the folder picker for the current selection. */
     onFileSelected: () => void;
+    /** Download the current selection as one `.zip`. */
+    onDownloadSelected?: () => void;
+    isDownloading?: boolean;
     onFile: (document: KbLibraryDocumentDto) => void;
     onArchive: (document: KbLibraryDocumentDto) => void;
     onExport: (document: KbLibraryDocumentDto) => void;
@@ -29,7 +32,7 @@ export interface LibraryDocumentListProps {
 }
 
 /**
- * The shelf's document rows, plus the bulk-filing bar and paging.
+ * The shelf's document rows, plus the selection bar (file, download) and paging.
  *
  * Pages load on `nextCursor`: a sentinel below the last row asks for the next
  * page as it scrolls into view, and a Load more button does the same for
@@ -45,6 +48,8 @@ export function LibraryDocumentList({
     onToggleSelect,
     onClearSelection,
     onFileSelected,
+    onDownloadSelected,
+    isDownloading = false,
     onFile,
     onArchive,
     onExport,
@@ -60,6 +65,10 @@ export function LibraryDocumentList({
     const sentinelRef = useRef<HTMLDivElement | null>(null);
     const selectedCount = selectedIds.size;
     const overLimit = selectedCount > KB_LIBRARY_FILE_BATCH_MAX;
+    const overDownloadLimit = selectedCount > KB_EXPORT_SYNC_MAX_DOCS;
+    const downloadBlocked = overDownloadLimit || isDownloading;
+    const showsDownloadLimit = Boolean(onDownloadSelected) && overDownloadLimit;
+    const DownloadIcon = isDownloading ? Loader2 : Download;
     const selectedDocs = documents.filter((doc) => selectedIds.has(doc.id));
     const selectionBlocked = selectedDocs.some((doc) => !doc.canEdit);
     const firstPinnedId = documents.find((doc) => doc.pinnedAt)?.id;
@@ -108,6 +117,28 @@ export function LibraryDocumentList({
                         <FolderInput className="h-3.5 w-3.5" aria-hidden="true" />
                         {t('fileInto')}
                     </button>
+                    {onDownloadSelected ? (
+                        <button
+                            type="button"
+                            data-testid="library-selection-download"
+                            aria-disabled={downloadBlocked}
+                            aria-busy={isDownloading}
+                            onClick={() => {
+                                if (!downloadBlocked) onDownloadSelected();
+                            }}
+                            className={cn(
+                                'inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs',
+                                'border-card-border bg-card text-text dark:border-white/9 dark:bg-card-primary-dark dark:text-text-dark',
+                                downloadBlocked && 'cursor-not-allowed opacity-50',
+                            )}
+                        >
+                            <DownloadIcon
+                                className={cn('h-3.5 w-3.5', isDownloading && 'animate-spin')}
+                                aria-hidden="true"
+                            />
+                            {t('download')}
+                        </button>
+                    ) : null}
                     <button
                         type="button"
                         data-testid="library-selection-clear"
@@ -125,6 +156,18 @@ export function LibraryDocumentList({
                         >
                             {t('fileBatchLimit', {
                                 max: KB_LIBRARY_FILE_BATCH_MAX,
+                                count: selectedCount,
+                            })}
+                        </span>
+                    ) : null}
+                    {showsDownloadLimit ? (
+                        <span
+                            data-testid="library-selection-over-download-limit"
+                            role="status"
+                            className="w-full text-xs text-text-muted dark:text-text-muted-dark"
+                        >
+                            {t('downloadLimit', {
+                                max: KB_EXPORT_SYNC_MAX_DOCS,
                                 count: selectedCount,
                             })}
                         </span>

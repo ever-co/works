@@ -28,6 +28,7 @@ import { formatGitProviderName } from '@/lib/utils/git-provider';
 import { safeWebUrl } from '@/lib/utils/safe-link';
 import { workAccount } from '@/lib/works/work-account.shared';
 import { workSiteAddress } from '@/lib/works/work-site';
+import { workKindHasRepository } from '@ever-works/contracts';
 
 interface WorkInfoProps {
     work: Work;
@@ -112,6 +113,8 @@ export function WorkInfo({ work, config }: WorkInfoProps) {
     const { repoLinks, oauthConnection } = useWorkDetail();
     const providerName = formatGitProviderName(work.gitProvider);
     const siteUrl = safeWebUrl(workSiteAddress(work));
+    // A Project has no repository, so nothing of it is stored at a provider or deployed.
+    const hasRepository = workKindHasRepository(work.kind);
 
     const userRole = work.userRole;
     const isShared = userRole && userRole !== WorkMemberRole.OWNER;
@@ -152,6 +155,7 @@ export function WorkInfo({ work, config }: WorkInfoProps) {
         },
         {
             label: t('gitProvider'),
+            active: hasRepository,
             value: (
                 <div className="flex items-center gap-2">
                     <span className="capitalize">{oauthConnection?.name || work.gitProvider}</span>
@@ -168,6 +172,7 @@ export function WorkInfo({ work, config }: WorkInfoProps) {
         },
         {
             label: t('deployProvider'),
+            active: hasRepository,
             value: work.deployProvider ? (
                 <div className="flex items-center gap-2">
                     <span className="capitalize">{work.deployProvider}</span>
@@ -197,7 +202,7 @@ export function WorkInfo({ work, config }: WorkInfoProps) {
         },
         {
             label: t('repositories'),
-            active: Boolean(repoLinks),
+            active: hasRepository && Boolean(repoLinks),
             value: (
                 <ul className="flex gap-2 flex-col list-inside">
                     <RepositoryRow

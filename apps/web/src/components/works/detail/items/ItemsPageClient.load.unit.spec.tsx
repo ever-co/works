@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 
-const { loadItemsForList, detail } = vi.hoisted(() => ({
+const { loadItemsForList, detail, permissions } = vi.hoisted(() => ({
     loadItemsForList: vi.fn(),
     detail: { work: {} as Record<string, unknown> },
+    permissions: { canEdit: true },
 }));
 
 vi.mock('next-intl', () => ({
@@ -15,9 +16,10 @@ vi.mock('@/app/actions/dashboard/items', () => ({
     checkScreenshotAvailability: () => new Promise(() => {}),
     loadItemsForList,
 }));
+vi.mock('@/app/actions/dashboard/item-runs', () => ({}));
 vi.mock('../WorkDetailContext', () => ({
     useWorkDetail: () => detail,
-    useWorkPermissions: () => ({ canEdit: true }),
+    useWorkPermissions: () => permissions,
 }));
 vi.mock('./ItemsList', () => ({
     ItemsList: ({ items }: { items: unknown[] }) => <p>{`${items.length} items`}</p>,
@@ -47,6 +49,7 @@ describe('ItemsPageClient: a list that could not be read', () => {
     beforeEach(() => {
         loadItemsForList.mockReset();
         detail.work = { id: 'w-1', itemsCount: 40 };
+        permissions.canEdit = true;
     });
 
     it('says so instead of showing an empty Work, and loads the list on "Try again"', async () => {
@@ -103,5 +106,17 @@ describe('ItemsPageClient: a list that could not be read', () => {
         render(<ItemsPageClient workId="w-1" />);
 
         expect(await screen.findByText('listLoadFailed')).toBeInTheDocument();
+    });
+
+    it('offers what can be done for all the items to people who may edit only', async () => {
+        loadItemsForList.mockResolvedValue(loaded);
+        const { unmount } = render(<ItemsPageClient workId="w-1" />);
+        expect(await screen.findByRole('button', { name: 'runs.more' })).toBeInTheDocument();
+        unmount();
+
+        permissions.canEdit = false;
+        render(<ItemsPageClient workId="w-1" />);
+        await screen.findByText('1 items');
+        expect(screen.queryByRole('button', { name: 'runs.more' })).toBeNull();
     });
 });

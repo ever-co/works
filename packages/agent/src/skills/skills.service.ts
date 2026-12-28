@@ -33,6 +33,7 @@ import { findFreeSlug } from '../utils/free-slug';
 import { hasLetterOrDigit, slugifyOrHash, slugifyText } from '../utils/text.utils';
 import { newDraftMark } from './skill-capture-mark';
 import type { SkillDraft } from './skill-capture-draft';
+import { hashCatalogContent } from './catalog-update';
 import { normalizeInvocationSlug } from './skill-invocation';
 import { skillBadRequest, skillConflict } from './skill-refusals';
 import { AgentRepository } from '../database/repositories/agent.repository';
@@ -98,6 +99,13 @@ export interface InstallFromCatalogInput {
     };
 }
 
+export interface UpdateFromCatalogInput {
+    /** The newer catalog entry, from `SkillsFacadeService.getEntry`. */
+    entry: InstallFromCatalogInput['entry'];
+    /** `contentHash` of the text the person saw when they confirmed: a later edit refuses the update. */
+    seenContentHash?: string;
+}
+
 export interface CreateBindingInput {
     skillId: string;
     targetType: SkillBindingTargetType;
@@ -107,6 +115,20 @@ export interface CreateBindingInput {
     injectIntoGenerator?: boolean;
     /** For a caller outside a request. Within one, the row belongs to the workspace of the request. */
     workspace?: { tenantId: string | null; organizationId: string | null };
+}
+
+/** What a run takes a bound Skill for. A value that is left out stays as it is. */
+export interface UpdateBindingInput {
+    priority?: number;
+    injectIntoAgent?: boolean;
+    injectIntoGenerator?: boolean;
+}
+
+export interface TargetSkillBindings {
+    /** The Skills attached to the target itself. */
+    attached: SkillBinding[];
+    /** The Skills attached to the whole account, which reach every target. */
+    inherited: SkillBinding[];
 }
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -475,6 +497,7 @@ export class SkillsService {
             contentHash: hashBody(input.entry.body),
             sourceCatalogSlug: input.entry.slug,
             sourceCatalogVersion: input.entry.version,
+            sourceContentHash: hashCatalogContent(input.entry),
             sourcePath: input.catalogProviderId,
             version: input.entry.version,
         });
@@ -488,6 +511,46 @@ export class SkillsService {
         return created;
     }
 
+    /**
+     * Replaces what the catalog wrote in an installed Skill by its newer version. What the person
+     * attached it to, its command, its files and its switch stay.
+     */
+    async updateFromCatalog(
+        userId: string,
+        id: string,
+        input: UpdateFromCatalogInput,
+    ): Promise<Skill> {
+        const { entry, seenContentHash } = input;
+        assertBody(entry.body, 'catalog body');
+        const skill = await this.getOne(userId, id);
+        const isEditedMeanwhile =
+            seenContentHash !== undefined && seenContentHash !== skill.contentHash;
+        if (isEditedMeanwhile) {
+            throw skillConflict(
+                'skill_changed_meanwhile',
+                'This Skill was changed in the meantime. Reload the page, then update it.',
+            );
+        }
+        await this.skills.updateByIdAndUser(id, userId, {
+            title: entry.title,
+            description: entry.description,
+            frontmatter: entry.frontmatter,
+            instructionsMd: entry.body,
+            contentHash: hashBody(entry.body),
+            version: entry.version,
+            sourceCatalogVersion: entry.version,
+            sourceContentHash: hashCatalogContent(entry),
+        });
+        const updated = await this.getOne(userId, id);
+        await this.logActivity({
+            userId,
+            skillId: id,
+            actionType: ActivityActionType.SKILL_INSTALLED,
+        });
+        await this.afterSkillWrite(updated);
+        return updated;
+    }
+
     // ── Bindings CRUD ─────────────────────────────────────────────
 
     async listBindings(userId: string, skillId: string): Promise<SkillBinding[]> {
@@ -495,6 +558,27 @@ export class SkillsService {
         // Security: forward userId so the repository scopes the lookup to the
         // owner in the WHERE clause (defense-in-depth vs. cross-user IDOR).
         return this.bindings.findBySkillId(skillId, userId);
+    }
+
+    /** The Skills the caller attached to one target, or 404 when the target is not theirs. */
+    async listTargetBindings(
+        userId: string,
+        targetType: SkillBindingTargetType,
+        targetId?: string,
+    ): Promise<TargetSkillBindings> {
+        if (targetType === 'tenant') {
+            const attached = await this.bindings.findByTargetAndUser(userId, 'tenant', null);
+            return { attached, inherited: [] };
+        }
+        if (!targetId) {
+            throw new BadRequestException(`targetId is required when targetType=${targetType}.`);
+        }
+        await this.assertOwnedScope(userId, targetType, targetId);
+        const [attached, inherited] = await Promise.all([
+            this.bindings.findByTargetAndUser(userId, targetType, targetId),
+            this.bindings.findByTargetAndUser(userId, 'tenant', null),
+        ]);
+        return { attached, inherited };
     }
 
     async createBinding(userId: string, input: CreateBindingInput): Promise<SkillBinding> {
@@ -523,6 +607,25 @@ export class SkillsService {
         });
         await this.refreshReadiness(userId, input.skillId);
         return binding;
+    }
+
+    async updateBinding(
+        userId: string,
+        bindingId: string,
+        input: UpdateBindingInput,
+    ): Promise<SkillBinding> {
+        const binding = await this.bindings.findByIdAndUser(bindingId, userId);
+        if (!binding) throw new NotFoundException(`Skill binding ${bindingId} not found.`);
+        const patch: UpdateBindingInput = {};
+        if (input.priority !== undefined) patch.priority = input.priority;
+        if (input.injectIntoAgent !== undefined) patch.injectIntoAgent = input.injectIntoAgent;
+        if (input.injectIntoGenerator !== undefined) {
+            patch.injectIntoGenerator = input.injectIntoGenerator;
+        }
+        if (Object.keys(patch).length === 0) return binding;
+        await this.bindings.updateByIdAndUser(bindingId, userId, patch);
+        await this.refreshReadiness(userId, binding.skillId);
+        return Object.assign(binding, patch);
     }
 
     async removeBinding(userId: string, bindingId: string): Promise<{ deleted: true }> {

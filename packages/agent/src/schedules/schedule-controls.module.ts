@@ -7,6 +7,7 @@ import { NotificationsModule } from '../notifications/notifications.module';
 import { TasksDomainModule } from '../tasks-domain/tasks.module';
 import { InboundTriggersModule } from '../triggers/inbound-triggers.module';
 import { RecurringTaskFailuresListener } from './recurring-task-failures.listener';
+import { ScheduleBreakerService } from './schedule-breaker.service';
 import { ScheduleControlService } from './schedule-control.service';
 import { ScheduleHealthService } from './schedule-health.service';
 import { SchedulesModule } from './schedules.module';
@@ -35,7 +36,12 @@ import { SchedulesModule } from './schedules.module';
         ActivityLogModule,
         NotificationsModule,
     ],
-    providers: [ScheduleControlService, ScheduleHealthService, RecurringTaskFailuresListener],
-    exports: [ScheduleControlService, ScheduleHealthService],
+    providers: [
+        ScheduleControlService,
+        ScheduleBreakerService,
+        ScheduleHealthService,
+        RecurringTaskFailuresListener,
+    ],
+    exports: [ScheduleControlService, ScheduleBreakerService, ScheduleHealthService],
 })
 export class ScheduleControlsModule {}

@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
+import type { PaletteTarget, PaletteTargetKind } from '@/lib/palette/command-targets';
 
 /**
  * Root translator — registry entries name full message paths. Declared
@@ -49,6 +50,13 @@ export interface PaletteCommandContext {
      * why the gate is `!== undefined` rather than a truthiness check on a flag.
      */
     openAppLauncher?: () => void;
+    /**
+     * Ask for the target of a command that changes data, inside the palette. Absent where there
+     * is no palette to ask in, and those commands are left out there.
+     */
+    chooseTarget?: (command: PaletteStatefulCommand) => void;
+    /** The browser has no connection: a change could not be sent. */
+    isOffline?: boolean;
 }
 
 /** An action the palette can run. Commands are code, not data. */
@@ -62,5 +70,45 @@ export interface PaletteCommand {
     suggested?: boolean;
     /** Hide the command when it does not apply to the current shell state. */
     available?: (ctx: PaletteCommandContext) => boolean;
+    /** Why the command cannot run now. Its row is then shown disabled, with this reason. */
+    blockedReason?: (ctx: PaletteCommandContext) => string | null;
+    /** The command goes on inside the palette, so running it does not close the palette. */
+    keepsPaletteOpen?: boolean;
     run: (ctx: PaletteCommandContext) => void;
+}
+
+export type PaletteStatefulCommandId =
+    | 'pauseAgent'
+    | 'resumeAgent'
+    | 'runAgent'
+    | 'pauseMission'
+    | 'resumeMission'
+    | 'runWorkSchedule'
+    | 'runTask';
+
+/** The question a command asks before it changes anything. */
+export interface PaletteConfirmation {
+    title: string;
+    /** What will happen. */
+    body: string;
+    /** The button that does it. */
+    action: string;
+}
+
+/**
+ * A command that changes data (AW-01 spec FR-23). It never acts from its row: it asks for a
+ * target, then for a yes. What it calls is in `perform-stateful.ts`.
+ */
+export interface PaletteStatefulCommand extends PaletteCommand {
+    id: PaletteStatefulCommandId;
+    /** Its label without the dots, shown above its steps. */
+    name: (t: PaletteTranslator) => string;
+    targetKind: PaletteTargetKind;
+    /** The question above the list of targets, e.g. "Which Agent?". */
+    targetQuestion: (t: PaletteTranslator) => string;
+    /** Why this target cannot be chosen, or null when it can. */
+    targetBlockedReason: (t: PaletteTranslator, target: PaletteTarget) => string | null;
+    confirmation: (t: PaletteTranslator, target: PaletteTarget) => PaletteConfirmation;
+    /** The notice after it worked. */
+    doneNotice: (t: PaletteTranslator, target: PaletteTarget) => string;
 }

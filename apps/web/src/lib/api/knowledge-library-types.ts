@@ -100,6 +100,7 @@ export const KNOWLEDGE_LIBRARY_BFF = {
     unarchive: (docId: string) => `/api/knowledge/documents/${encodeURIComponent(docId)}/unarchive`,
     exportMarkdown: (docId: string) =>
         `/api/knowledge/documents/${encodeURIComponent(docId)}/export?format=md`,
+    exportArchive: '/api/knowledge/documents/export',
     markRead: (docId: string) => `/api/knowledge/documents/${encodeURIComponent(docId)}/read`,
     markUnread: (docId: string) => `/api/knowledge/documents/${encodeURIComponent(docId)}/unread`,
     pin: (docId: string) => `/api/knowledge/documents/${encodeURIComponent(docId)}/pin`,

@@ -1,6 +1,11 @@
 import 'server-only';
-import type { RecordListView } from '@ever-works/contracts';
-import { serverFetch, serverMutation } from './server-api';
+import {
+    isWorkMetricsSourceProblem,
+    type RecordListView,
+    type WorkMetricsSourceProblem,
+    type WorkMetricsSourceStatus,
+} from '@ever-works/contracts';
+import { ApiResponseError, serverFetch, serverMutation } from './server-api';
 
 /**
  * Goals & Metrics — PR-8. Web-side mirror of the agent-side
@@ -228,6 +233,9 @@ export interface EvaluateGoalNowResult {
     goal: Goal;
 }
 
+/** The evaluation, or why the number of the Goal's Work could not be read. */
+export type EvaluateGoalNowAnswer = EvaluateGoalNowResult | { problem: WorkMetricsSourceProblem };
+
 /**
  * `POST /me/goals` body. Omitted `goalKind` = `metric`, for which every
  * metric field is REQUIRED by the API exactly as before kinds existed. A
@@ -311,6 +319,13 @@ export const goalsAPI = {
         return serverFetch<GoalMetricSample[]>(`/me/goals/${id}/samples${qs}`, { method: 'GET' });
     },
 
+    /** Whether the number of the Goal's Work can be read now; reads no metric. */
+    async metricSource(id: string): Promise<WorkMetricsSourceStatus> {
+        return serverFetch<WorkMetricsSourceStatus>(`/me/goals/${id}/metric-source`, {
+            method: 'GET',
+        });
+    },
+
     async create(input: CreateGoalInput): Promise<Goal> {
         return serverMutation<Goal>({
             endpoint: '/me/goals',
@@ -356,13 +371,23 @@ export const goalsAPI = {
         });
     },
 
-    async evaluateNow(id: string): Promise<EvaluateGoalNowResult> {
-        return serverMutation<EvaluateGoalNowResult>({
-            endpoint: `/me/goals/${id}/evaluate-now`,
-            data: {},
-            method: 'POST',
-            wrapInData: false,
-        });
+    /**
+     * A number of a Work that can't be read comes back as `problem`, not as an error: a production
+     * build hides the text of one thrown in a server action, and the page has its own words.
+     */
+    async evaluateNow(id: string): Promise<EvaluateGoalNowAnswer> {
+        try {
+            return await serverMutation<EvaluateGoalNowResult>({
+                endpoint: `/me/goals/${id}/evaluate-now`,
+                data: {},
+                method: 'POST',
+                wrapInData: false,
+            });
+        } catch (error) {
+            const code = error instanceof ApiResponseError ? error.code : undefined;
+            if (isWorkMetricsSourceProblem(code)) return { problem: code };
+            throw error;
+        }
     },
 
     // ── Autonomy layer — DoD, limits, orchestrator loop ───────────

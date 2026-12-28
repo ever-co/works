@@ -9,13 +9,8 @@ import {
     type Work,
     type WorkInputData,
 } from '@ever-works/cli-shared';
-import {
-    getApiService,
-    CreateWorkDto,
-    GitProviderConnectionInfo,
-} from '../../services/api.service';
+import { getApiService, CreateWorkDto } from '../../services/api.service';
 import { chooseOrganization } from '../../services/organization-scope';
-import { WEB_URL } from '../../utils/constants';
 import {
     addUnattendedOptions,
     asksNothing,
@@ -32,6 +27,7 @@ import {
 } from '../../utils/script-command';
 import { requireSignIn } from './open-work';
 import { idsOf } from './providers';
+import { checkOrganization, loadOrganizations, readOwner } from './work-owner';
 import { WorkPromptService } from './work-prompt.service';
 import {
     chooseDeployProvider,
@@ -41,7 +37,7 @@ import {
     type GitProviderState,
     type WorkProviders,
 } from './work-providers';
-import { describeWork } from './works';
+import { addressOf, describeWork } from './works';
 
 interface CreateOptions extends ScriptOptions {
     name?: string;
@@ -50,36 +46,6 @@ interface CreateOptions extends ScriptOptions {
     gitProvider?: string;
     deployProvider?: string;
     owner?: string;
-}
-
-/**
- * Reconcile owner/organization fields against the git connection info.
- * Ported from web: apps/web/src/app/actions/dashboard/works.ts
- */
-function checkOrganization(
-    connectionInfo: GitProviderConnectionInfo | null,
-    data: { owner?: string; organization?: boolean },
-): { organization: boolean; owner: string | undefined } {
-    if (!connectionInfo?.connected) {
-        return {
-            organization: data.organization || false,
-            owner: data.owner || undefined,
-        };
-    }
-
-    const username = connectionInfo.username;
-
-    if (!data.organization) {
-        return { organization: false, owner: username || undefined };
-    }
-
-    const owner = data.owner?.trim();
-
-    if (owner && username && owner !== username) {
-        return { organization: true, owner: owner || undefined };
-    }
-
-    return { organization: false, owner: username || undefined };
 }
 
 function readGiven(options: CreateOptions): Partial<WorkInputData> {
@@ -124,44 +90,6 @@ function findMissing(
         missing.push({ option: '--git-provider', message });
     }
     return missing;
-}
-
-/** The organizations of the connected account, or null when the provider did not tell. */
-async function loadOrganizations(gitProvider: GitProviderState): Promise<string[] | null> {
-    try {
-        const answer = await getApiService().getGitProviderOrganizations(gitProvider.id);
-        if (!answer.success) {
-            return null;
-        }
-        return (answer.organizations ?? []).map((organization) => organization.login);
-    } catch {
-        return null;
-    }
-}
-
-/** The owner named on the command line; empty for the account itself, like in the question. */
-function readOwner(
-    owner: string,
-    gitProvider: GitProviderState,
-    organizations: string[] | null,
-): string {
-    const wanted = owner.toLowerCase();
-    if (wanted === gitProvider.username?.toLowerCase()) {
-        return '';
-    }
-    if (!organizations) {
-        return owner;
-    }
-    const match = organizations.find((organization) => organization.toLowerCase() === wanted);
-    if (match) {
-        return match;
-    }
-    const known = [gitProvider.username, ...organizations].filter(Boolean).join(', ');
-    throw new CommandRefusal(
-        'invalid',
-        `--owner: your ${gitProvider.name} account has no organization "${owner}". Use one of: ${known}.`,
-        { option: '--owner' },
-    );
 }
 
 async function readWork(
@@ -251,14 +179,6 @@ async function createWithFreeSlug(
     }
 }
 
-/** Where the Work opens in the web application. */
-function addressOf(work: Work, organization: string | null): string {
-    if (organization) {
-        return `${WEB_URL}/org/${organization}/works/${work.id}`;
-    }
-    return `${WEB_URL}/works/${work.id}`;
-}
-
 function printWork(work: Work, address: string, organization: string | null, print: Print): void {
     print(chalk.green('\nWork created successfully!'));
     print(chalk.gray('Work details:'));
@@ -314,7 +234,7 @@ async function createWork(
     }
 
     const workspace = chooseOrganization(credentials.organization).slug;
-    const address = addressOf(work, workspace);
+    const address = addressOf(work.id, workspace);
     printWork(work, address, workspace, print);
     return { ...describeWork(work), address, organization: workspace };
 }

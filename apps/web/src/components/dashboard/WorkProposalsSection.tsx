@@ -1,6 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
+import {
+    useCallback,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+    useTransition,
+    type ReactNode,
+} from 'react';
 import {
     CreditCard,
     Hammer,
@@ -13,7 +21,11 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import type { WorkProposal, WorkProposalStatus } from '@/lib/api/work-proposals';
+import type {
+    WorkProposal,
+    WorkProposalsRefreshStatus,
+    WorkProposalStatus,
+} from '@/lib/api/work-proposals';
 import {
     getProposalsStatusAction,
     listProposalsAction,
@@ -45,10 +57,14 @@ const PREVIEW_CARD_LIMIT = 3;
  *  across renders rather than allocating a fresh `{}` each time. */
 const EMPTY_MATCHES: Record<string, string> = {};
 
+/** The switch a person turned off, in the block for suggested Ideas. */
+const IDEA_RESEARCH_SETTING = '/settings/work-agent#idea-research';
+
 interface WorkProposalsSectionProps {
     initialProposals: WorkProposal[];
     initiallyResearching: boolean;
     initiallyCanRefresh: boolean;
+    initialRefreshDisabledReason?: WorkProposalsRefreshStatus['refreshDisabledReason'];
     username?: string;
     autoStart?: boolean;
     /**
@@ -93,6 +109,7 @@ export function WorkProposalsSection({
     initialProposals,
     initiallyResearching,
     initiallyCanRefresh,
+    initialRefreshDisabledReason,
     username,
     autoStart = false,
     totalIdeas,
@@ -105,6 +122,10 @@ export function WorkProposalsSection({
     const [proposals, setProposals] = useState(initialProposals);
     const [researching, setResearching] = useState(initiallyResearching);
     const [canRefresh, setCanRefresh] = useState(initiallyCanRefresh);
+    const [isResearchOff, setIsResearchOff] = useState(
+        initialRefreshDisabledReason === 'research-off',
+    );
+    const [askedWhileOff, setAskedWhileOff] = useState(false);
     const [pendingRefresh, startRefreshTransition] = useTransition();
     const [refreshError, setRefreshError] = useState<string | null>(null);
     const autoStartAttempted = useRef(false);
@@ -136,6 +157,7 @@ export function WorkProposalsSection({
         setProposals(list);
         setResearching(status.researching);
         setCanRefresh(status.canRefresh);
+        setIsResearchOff(status.refreshDisabledReason === 'research-off');
         return status;
     }, []);
 
@@ -180,6 +202,10 @@ export function WorkProposalsSection({
                 setResearching(false);
             } else if (result.status === 'at-limit') {
                 setCanRefresh(false);
+                setResearching(false);
+            } else if (result.status === 'research-off') {
+                setIsResearchOff(true);
+                setAskedWhileOff(true);
                 setResearching(false);
             }
         } catch {
@@ -227,6 +253,10 @@ export function WorkProposalsSection({
     };
 
     const handleRefresh = () => {
+        if (isResearchOff) {
+            setAskedWhileOff(true);
+            return;
+        }
         setRefreshError(null);
         startRefreshTransition(async () => {
             await queueRefresh();
@@ -279,7 +309,12 @@ export function WorkProposalsSection({
 
     const showEmpty = visibleProposals.length === 0 && !researching;
     const showResearching = researching && visibleProposals.length === 0;
-    const showRefreshButton = canRefresh || researching;
+    // Without Ideas the empty card says it already, so there is nothing left to press.
+    const explainsWhenPressed = isResearchOff && !showEmpty;
+    const showRefreshButton = canRefresh || researching || explainsWhenPressed;
+    const showResearchOffNote = askedWhileOff && explainsWhenPressed;
+    let emptySubtitle: ReactNode = t('empty.subtitle');
+    if (isResearchOff) emptySubtitle = <ResearchOffText />;
 
     return (
         <section aria-labelledby="work-proposals-heading">
@@ -503,6 +538,15 @@ export function WorkProposalsSection({
                 <p className="mb-3 text-sm text-red-500 dark:text-red-400">{refreshError}</p>
             )}
 
+            {showResearchOffNote && (
+                <p
+                    role="status"
+                    className="mb-3 text-sm text-text-secondary dark:text-text-secondary-dark"
+                >
+                    <ResearchOffText />
+                </p>
+            )}
+
             {showResearching && (
                 <div className="rounded-lg p-5 bg-card dark:bg-card-primary-dark/70 border border-card-border dark:border-white/9 text-sm text-text-secondary dark:text-text-secondary-dark">
                     <div className="flex items-center gap-2">
@@ -523,7 +567,7 @@ export function WorkProposalsSection({
             {!showResearching && showEmpty && (
                 <div className="rounded-lg p-5 bg-card dark:bg-card-primary-dark/70 border border-card-border dark:border-white/9 text-sm text-text-secondary dark:text-text-secondary-dark">
                     <p>{t('empty.title')}</p>
-                    <p className="mt-1 text-xs">{t('empty.subtitle')}</p>
+                    <p className="mt-1 text-xs">{emptySubtitle}</p>
                 </div>
             )}
 
@@ -540,5 +584,18 @@ export function WorkProposalsSection({
                 </div>
             )}
         </section>
+    );
+}
+
+/** Why nothing new is suggested, and where to change it. */
+function ResearchOffText() {
+    const t = useTranslations('dashboard.proposals.researchOff');
+    return (
+        <>
+            {t('note')}{' '}
+            <Link href={IDEA_RESEARCH_SETTING} className="font-medium text-primary hover:underline">
+                {t('link')}
+            </Link>
+        </>
     );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef, useEffect, useState } from 'react';
+import { forwardRef, useEffect, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { Search, X } from 'lucide-react';
 import {
@@ -34,8 +34,10 @@ export const RunsFilters = forwardRef<
         filters: RunLedgerFilters;
         agents: RunsAgentOption[];
         onChange: (next: RunLedgerFilters) => void;
+        /** What can be done with the filtered runs, at the end of the bar. */
+        action?: ReactNode;
     }
->(function RunsFilters({ filters, agents, onChange }, searchRef) {
+>(function RunsFilters({ filters, agents, onChange, action }, searchRef) {
     const t = useTranslations('dashboard.runsPage.filters');
     const tTrigger = useTranslations('dashboard.runsPage.trigger');
     const tOutcome = useTranslations('dashboard.runsPage.outcome');
@@ -172,6 +174,8 @@ export const RunsFilters = forwardRef<
                     </Button>
                 </>
             )}
+
+            {action && <div className="sm:ms-auto">{action}</div>}
         </div>
     );
 });

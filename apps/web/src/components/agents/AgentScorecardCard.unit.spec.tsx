@@ -149,3 +149,66 @@ describe('AgentScorecardCard: its numbers', () => {
         expect(screen.queryByTestId('number-choice')).toBeNull();
     });
 });
+
+describe('AgentScorecardCard: numbers the platform counts', () => {
+    const MERGED: AgentScorecardMetric = {
+        ...RATING,
+        key: 'merged',
+        label: 'Merged',
+        target: 10,
+        current: 9,
+        period: 'monthly',
+        countedFrom: 'prs-merged',
+    };
+    const count = localeMessages('en').dashboard.agentsPage.scorecardCount;
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        updateAgentAction.mockImplementation(async (_id, input) => input);
+    });
+
+    it('says next to the number that nobody typed it', () => {
+        openCard('en', [MERGED]);
+        const row = screen.getByTestId('scorecard-metric-merged');
+        expect(row).toHaveTextContent(`9 / 10 · Monthly · ${count.counted}`);
+    });
+
+    it('says that a count is not available instead of showing 0', () => {
+        openCard('en', [{ ...MERGED, floor: 2, current: null }]);
+        const row = screen.getByTestId('scorecard-metric-merged');
+        expect(row).toHaveTextContent('– / 10');
+        expect(within(row).getByText(count.unavailable)).toBeInTheDocument();
+        expect(row).toHaveTextContent(count.unavailableHint);
+        expect(row).not.toHaveTextContent('Critical');
+    });
+
+    it('has no field to type the number of a counted metric', async () => {
+        const { edit, save, texts } = openCard('en');
+        await edit();
+        const source = screen.getByRole('combobox', { name: count.source });
+        expect(source).toHaveDisplayValue(count.byHand);
+
+        await userEvent.selectOptions(source, count.tasksDone);
+        expect(screen.queryByRole('textbox', { name: texts.fields.current })).toBeNull();
+        await save();
+
+        await waitFor(() => expect(updateAgentAction).toHaveBeenCalledTimes(1));
+        expect(savedMetrics()).toEqual([{ ...RATING, current: null, countedFrom: 'tasks-done' }]);
+    });
+
+    it('starts from the counted number when it is typed by hand again', async () => {
+        const { edit, save, field } = openCard('en', [MERGED]);
+        await edit();
+        await userEvent.selectOptions(
+            screen.getByRole('combobox', { name: count.source }),
+            count.byHand,
+        );
+        expect(field('current')).toHaveDisplayValue('9');
+        await save();
+
+        await waitFor(() => expect(updateAgentAction).toHaveBeenCalledTimes(1));
+        const [saved] = savedMetrics();
+        expect(saved.current).toBe(9);
+        expect(saved).not.toHaveProperty('countedFrom');
+    });
+});

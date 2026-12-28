@@ -165,6 +165,27 @@ describe('RunnerActionsMenu', () => {
         expect(toast.success).toHaveBeenCalledWith('Removing build-01-1…');
     });
 
+    it('keeps the dialog and the typed name when the connection is lost, and removes nothing twice', async () => {
+        remove.mockRejectedValue(new TypeError('Failed to fetch'));
+        const onChanged = menu(runner());
+        fireEvent.click(screen.getByRole('button', { name: 'More for build-01-1' }));
+        fireEvent.click(await screen.findByText('Remove runner…'));
+        fireEvent.change(await screen.findByTestId('fleet-machine-confirm-name'), {
+            target: { value: 'build-01-1' },
+        });
+        fireEvent.click(screen.getByTestId('fleet-machine-confirm'));
+
+        await waitFor(() =>
+            expect(toast.error).toHaveBeenCalledWith(
+                'The server did not answer. Check whether your change is there before you try again.',
+            ),
+        );
+        await waitFor(() => expect(screen.getByTestId('fleet-machine-confirm')).toBeEnabled());
+        expect(screen.getByTestId('fleet-machine-confirm-name')).toHaveValue('build-01-1');
+        expect(remove).toHaveBeenCalledTimes(1);
+        expect(onChanged).not.toHaveBeenCalled();
+    });
+
     it('is disabled with the reason outside the machines audience', () => {
         render(
             <RunnerActionsMenu

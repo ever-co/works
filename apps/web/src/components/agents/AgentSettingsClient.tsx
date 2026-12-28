@@ -1,7 +1,7 @@
 'use client';
 
 import { RecordVisibilityPanel } from '@/components/record-visibility';
-import { useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import {
     Archive,
@@ -39,6 +39,7 @@ import { ArchiveAgentDialog } from '@/components/agents/ArchiveAgentDialog';
 import { DeleteAgentDialog } from '@/components/agents/DeleteAgentDialog';
 import { ExportAgentButton } from '@/components/agents/ExportAgentButton';
 import { RunAgentNowButton } from '@/components/agents/RunAgentNowButton';
+import { AgentPromptPreviewButton } from '@/components/agents/AgentPromptPreviewButton';
 import { AGENT_STATUS_KEY } from '@/components/agents/agent-card.shared';
 import { AGENT_PERMISSION_KEYS } from '@/components/agents/agent-permissions.shared';
 import { canPauseAgent, canResumeAgent } from '@/components/agents/agent-status-actions';
@@ -154,6 +155,8 @@ export function AgentSettingsClient({
         [environments],
     );
     const [agent, setAgent] = useState(initialAgent);
+    // The search box can pause or resume this Agent and then refresh the page.
+    useEffect(() => setAgent(initialAgent), [initialAgent]);
     const [isSaving, startSaving] = useTransition();
     const [isChangingStatus, startChangingStatus] = useTransition();
     const [name, setName] = useState(agent.name);
@@ -420,6 +423,7 @@ export function AgentSettingsClient({
                         ) : null}
                         <RunAgentNowButton agentId={agent.id} status={agent.status} />
                         <ExportAgentButton agentId={agent.id} slug={agent.slug} />
+                        <AgentPromptPreviewButton agentId={agent.id} />
                         {/* Archive is reversible (the archived tab restores
                             it), so it stays a secondary control and only
                             Delete carries the danger treatment — otherwise

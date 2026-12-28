@@ -8,6 +8,7 @@ import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { useChatPanel } from '@/lib/hooks/use-chat-panel';
 import { RegisterCompanyDialog } from '@/components/organizations/RegisterCompanyDialog';
+import { CreateProjectButton } from '@/components/works/CreateProjectButton';
 import { NewMissionForm, type NewMissionFormTemplate } from '@/components/missions/NewMissionForm';
 import { templateTakesAppWork } from '@/components/missions/BuildOnAppTemplateFields';
 import { createMissionAction } from '@/app/actions/dashboard/missions';
@@ -74,6 +75,8 @@ export interface NewPageClientProps {
      * `[]` → everything enabled (fail-open).
      */
     disabledKinds?: string[];
+    /** Whether this installation creates Projects; only then the way to one is there. */
+    projectWorksEnabled?: boolean;
 }
 
 const PROMPT_INPUT_ID = 'new-prompt';
@@ -85,8 +88,10 @@ export function NewPageClient({
     missionTemplate = null,
     missionTemplateDescription = '',
     disabledKinds = [],
+    projectWorksEnabled = false,
 }: NewPageClientProps) {
     const t = useTranslations('dashboard.newPage');
+    const tProject = useTranslations('dashboard.workCreation.project');
     const router = useRouter();
 
     // EW-662 Phase 10 — Company chip is a special chip whose submit
@@ -213,6 +218,17 @@ export function NewPageClient({
                     </div>
                 }
             />
+
+            {/* A Project is filled in by hand, never written from a prompt, so it is
+                a button beside the chips and not one of them. */}
+            {projectWorksEnabled && (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border/60 dark:border-border-dark/60 bg-surface/60 dark:bg-surface-dark/60 px-4 py-3">
+                    <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
+                        {tProject('hint')}
+                    </p>
+                    <CreateProjectButton />
+                </div>
+            )}
 
             {/* EW-662 Phase 10 — Register-Company dialog. Opens when the
                 user submits the Company chip or lands on

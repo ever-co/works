@@ -262,6 +262,10 @@ An App Work appears in the [App Launcher](./app-launcher.md) as soon as it is **
 
 - [App Builds & Deployments](./app-runtime.md) — build strategies, deploy targets, addresses and what the cluster receives.
 - [App Blueprints](./app-blueprints.md) — ready-made App specs, and the `ever-works/templates` listing.
+- [Automatic set-up](./app-provisioner.md) — an agent writes the App spec when no Blueprint matches.
+- [Builds](./app-builds.md) — reading the Builds tab.
+- [Values, databases and mail](./app-env-and-dependencies.md) — the Environment and Dependencies cards.
+- [When something goes wrong with an app](./app-works-trouble.md) — every message and what to do next.
 - [App Launcher](./app-launcher.md) — the top-bar tiles live App Works appear in.
 - [Work Kinds & Capabilities](./work-kinds.md) — the `app` row, and the fail-closed chip.
 - [Creating a Work](./creating-a-work.md) — every other way to create a Work.

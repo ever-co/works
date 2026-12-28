@@ -1,13 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 
 /**
  * The Dashboard tab's Idle behavior tile names each value the API stores
  * (`propose`, `noop`, `observe`) and shows any other stored value as written.
+ * Only its owner can give the Agent a Task and sees its Tasks and runs.
  */
 
-const { getAgent, page } = vi.hoisted(() => ({
+const { getAgent, getViewer, page } = vi.hoisted(() => ({
     getAgent: vi.fn(),
+    getViewer: vi.fn(),
     page: { locale: 'en' },
 }));
 
@@ -29,12 +33,28 @@ vi.mock('next-intl/server', async () => {
     };
 });
 vi.mock('@/lib/api/agents', () => ({
-    agentsAPI: { get: getAgent, listAttachments: vi.fn().mockResolvedValue([]) },
+    agentsAPI: {
+        get: getAgent,
+        getIdentity: vi.fn().mockResolvedValue(null),
+        listAttachments: vi.fn().mockResolvedValue([]),
+    },
 }));
+vi.mock('@/lib/auth', () => ({ getAuthFromCookie: getViewer }));
 vi.mock('@/lib/fleet-flags', () => ({ isFleetEnabled: () => false }));
 vi.mock('@/components/agents/AgentAttachmentsPanel', () => ({ AgentAttachmentsPanel: () => null }));
 vi.mock('@/components/agents/AgentGuardrailsCard', () => ({ AgentGuardrailsCard: () => null }));
+vi.mock('@/components/agents/AgentIdentityCard', () => ({ AgentIdentityCard: () => null }));
+vi.mock('@/components/agents/AgentOverviewCard', () => ({ AgentOverviewLoading: () => null }));
+vi.mock('@/components/agents/AgentRecentTasks', () => ({
+    AgentRecentTasks: () => <div data-testid="recent-tasks" />,
+}));
+vi.mock('@/components/agents/AgentRunActivity', () => ({
+    AgentRunActivity: () => <div data-testid="run-activity" />,
+}));
 vi.mock('@/components/agents/AgentSessionsBlock', () => ({ AgentSessionsBlock: () => null }));
+vi.mock('@/components/agents/AssignTaskButton', () => ({
+    AssignTaskButton: () => <button data-testid="assign-task" />,
+}));
 vi.mock('@/components/ui/show-datetime', () => ({ ShowDateTime: () => null }));
 vi.mock('@/components/ai/conversations/ConversationEntryButtons', () => ({
     MessageAgentButton: () => null,
@@ -47,6 +67,7 @@ import AgentDashboardPage from './page';
 function agent(idleBehavior: string, overrides: Record<string, unknown> = {}) {
     return {
         id: 'agent-1',
+        userId: 'owner-1',
         name: 'Researcher',
         slug: 'researcher',
         title: null,
@@ -67,8 +88,17 @@ function agent(idleBehavior: string, overrides: Record<string, unknown> = {}) {
     };
 }
 
+async function renderDashboard() {
+    const dashboard = await AgentDashboardPage({ params: Promise.resolve({ id: 'agent-1' }) });
+    render(
+        <NextIntlClientProvider locale={page.locale} messages={localeMessages(page.locale)}>
+            {dashboard}
+        </NextIntlClientProvider>,
+    );
+}
+
 async function idleBehaviorTile(): Promise<HTMLElement> {
-    render(await AgentDashboardPage({ params: Promise.resolve({ id: 'agent-1' }) }));
+    await renderDashboard();
     const tile = screen.getByText('Idle behavior').parentElement?.parentElement;
     if (!tile) throw new Error('The Idle behavior tile is not rendered');
     return tile;
@@ -110,6 +140,30 @@ describe('Agent Dashboard tab — Idle behavior tile', () => {
     });
 });
 
+describe('Agent Dashboard tab: who can give the Agent a Task', () => {
+    const PARTS = ['assign-task', 'recent-tasks', 'run-activity'];
+
+    async function shownParts(viewerId: string, status = 'active'): Promise<string[]> {
+        page.locale = 'en';
+        getViewer.mockResolvedValue({ id: viewerId });
+        getAgent.mockResolvedValue(agent('propose', { status }));
+        await renderDashboard();
+        return PARTS.filter((part) => screen.queryByTestId(part) !== null);
+    }
+
+    it('shows its owner the button, the Tasks and the runs', async () => {
+        expect(await shownParts('owner-1')).toEqual(PARTS);
+    });
+
+    it('shows none of them to a person the Agent is shared with', async () => {
+        expect(await shownParts('somebody-else')).toEqual([]);
+    });
+
+    it('offers no Task for an archived Agent', async () => {
+        expect(await shownParts('owner-1', 'archived')).toEqual(['recent-tasks', 'run-activity']);
+    });
+});
+
 describe('Agent Dashboard tab in the language of the page', () => {
     const failing = {
         status: 'active',
@@ -122,7 +176,7 @@ describe('Agent Dashboard tab in the language of the page', () => {
     async function renderPage(locale: string, overrides: Record<string, unknown>) {
         page.locale = locale;
         getAgent.mockResolvedValue(agent('propose', overrides));
-        render(await AgentDashboardPage({ params: Promise.resolve({ id: 'agent-1' }) }));
+        await renderDashboard();
     }
 
     it('counts one error and several failures with the right form of each', async () => {

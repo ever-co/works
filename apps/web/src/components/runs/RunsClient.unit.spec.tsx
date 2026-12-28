@@ -547,6 +547,24 @@ describe('RunsClient', () => {
         expect(getRunsAction.mock.calls[0][0]).toMatchObject({ cursor: '1789290000000_x' });
     });
 
+    it('downloads the window and filters of the moment, not the ones it was opened with', async () => {
+        const fetchMock = vi.fn(async () => Response.json({}, { status: 400 }));
+        vi.stubGlobal('fetch', fetchMock);
+        renderClient();
+
+        fireEvent.change(screen.getByTestId('runs-filter-outcome'), {
+            target: { value: 'failed' },
+        });
+        await userEvent.click(screen.getByTestId('runs-granularity-month'));
+        await userEvent.click(screen.getByTestId('runs-export-csv'));
+        vi.unstubAllGlobals();
+
+        expect(fetchMock).toHaveBeenCalledWith(
+            '/api/runs/export?granularity=month&date=2026-09-08&timezone=UTC&status=failed',
+            expect.anything(),
+        );
+    });
+
     it('refreshes every 5 seconds only while the window includes now and a run is open', async () => {
         vi.useFakeTimers({ shouldAdvanceTime: true });
         vi.setSystemTime(new Date('2026-09-08T12:00:00.000Z'));

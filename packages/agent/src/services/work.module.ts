@@ -51,9 +51,11 @@ import { WebhookSecretService } from './webhook-secret.service';
 import { WorkRuntimeEnvService } from './work-runtime-env.service';
 import { ZeroFrictionFunnelService } from './zero-friction-funnel.service';
 import { DeployReadyPollerService } from './deploy-ready-poller.service';
+import { WorkPublishedNoticeService } from './work-published-notice.service';
 import { ItemHealthService } from './item-health.service';
 import { ItemSourceValidationSchedulerService } from './item-source-validation-scheduler.service';
 import { ItemRelationsFillService } from './item-relations-fill.service';
+import { ItemPicturesCaptureService } from './item-pictures-capture.service';
 import { DistributedTaskLockService } from '../cache/distributed-task-lock.service';
 import { PluginOperationsService } from '../plugins/services/plugin-operations.service';
 import { SettingsSchemaValidatorService } from '../plugins/services/settings-schema-validator.service';
@@ -144,8 +146,9 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         ItemHealthService,
         ItemSourceValidationSchedulerService,
         ItemRelationsFillService,
-        // One relations fill per Work at a time, across API replicas (a row in
-        // `cache_entries`). Internal: not exported.
+        ItemPicturesCaptureService,
+        // One relations fill and one picture capture per Work at a time, across API
+        // replicas (a row in `cache_entries`). Internal: not exported.
         DistributedTaskLockService,
         RepositoryManagementService,
         GeneratorFormSchemaService,
@@ -164,6 +167,8 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         WebhookSecretService,
         WorkRuntimeEnvService,
         ZeroFrictionFunnelService,
+        // Tells the owner of a Work that its site is live.
+        WorkPublishedNoticeService,
         DeployReadyPollerService,
         // EW-614 — `EverWorksGitProvider` creates the per-Work repository in
         // the platform GitHub org (`ever-works-cloud`) using a server-held
@@ -220,6 +225,7 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         ItemHealthService,
         ItemSourceValidationSchedulerService,
         ItemRelationsFillService,
+        ItemPicturesCaptureService,
         RepositoryManagementService,
         GeneratorFormSchemaService,
         WorksConfigImportPlannerService,

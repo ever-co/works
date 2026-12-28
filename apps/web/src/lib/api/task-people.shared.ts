@@ -35,4 +35,6 @@ export interface TaskPersonToAdd {
     name: string;
     /** Tells two people with the same name apart. */
     detail: string | null;
+    /** The short name of a person who is shown by another one: a search finds them by both. */
+    username?: string;
 }

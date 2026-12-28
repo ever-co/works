@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type KeyboardEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { ArrowRight, Pin } from 'lucide-react';
+import { ArrowRight, Link2, Pin } from 'lucide-react';
 import { isSafeInAppPath, type ChangelogEntryDto } from '@ever-works/contracts/api';
 import { cn } from '@/lib/utils/cn';
 
@@ -19,6 +19,10 @@ interface ChangelogEntryCardProps {
      * unregisters it when it becomes read or unmounts. Must be stable.
      */
     trackEntry?: (slug: string, element: Element | null) => void;
+    /** Copies the link to this entry. Without it the card has no copy button. */
+    onCopyLink?: (entry: ChangelogEntryDto) => void;
+    /** Rings the card a link was opened for. */
+    highlighted?: boolean;
 }
 
 const KIND_STYLES: Record<ChangelogEntryDto['kind'], string> = {
@@ -69,6 +73,8 @@ export function ChangelogEntryCard({
     onFollowCta,
     onCardKeyDown,
     trackEntry,
+    onCopyLink,
+    highlighted = false,
 }: ChangelogEntryCardProps) {
     const t = useTranslations('dashboard.whatsNew');
     const locale = useLocale();
@@ -113,12 +119,14 @@ export function ChangelogEntryCard({
             data-testid="whats-new-entry"
             data-slug={entry.slug}
             data-read={isRead ? 'true' : 'false'}
+            data-highlighted={highlighted ? 'true' : undefined}
             onKeyDown={handleKeyDown}
             className={cn(
                 'rounded-lg border p-4 outline-none transition-colors',
                 'border-border dark:border-border-dark',
                 'bg-white dark:bg-surface-dark',
                 'focus-visible:ring-2 focus-visible:ring-primary/60',
+                highlighted && 'border-primary bg-primary/5 dark:border-primary dark:bg-primary/10',
             )}
         >
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
@@ -151,6 +159,22 @@ export function ChangelogEntryCard({
                 >
                     {formatPublishedAt(entry.publishedAt, locale)}
                 </time>
+                {onCopyLink && (
+                    <button
+                        type="button"
+                        onClick={() => onCopyLink(entry)}
+                        aria-label={t('page.copyLink')}
+                        title={t('page.copyLink')}
+                        data-testid="whats-new-entry-copy-link"
+                        className={cn(
+                            '-my-1 rounded-md p-1.5 transition-colors',
+                            'text-text-muted hover:bg-surface hover:text-text',
+                            'dark:text-text-muted-dark dark:hover:bg-surface-secondary-dark dark:hover:text-text-dark',
+                        )}
+                    >
+                        <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                )}
             </div>
 
             <h3

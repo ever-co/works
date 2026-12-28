@@ -28,6 +28,8 @@ import {
     SkillRepository,
     SkillsService,
     SkillTagRepository,
+    changedSinceInstall,
+    skillConflict,
     type ListSkillsFilter,
     type Skill,
 } from '@ever-works/agent/skills';
@@ -46,6 +48,7 @@ import { CurrentUser } from '../auth/decorators/user.decorator';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 import { UploadsService } from '../uploads/uploads.service';
 import { ScopeContextService } from '../scope/scope-context.service';
+import { SkillCatalogUpdatesService, type NewerVersions } from './skill-catalog-updates.service';
 import { SkillFileContentReaderService } from './skill-file-content-reader.service';
 import {
     CreateSkillBindingDto,
@@ -55,13 +58,16 @@ import {
     ListSkillsQueryDto,
     ListSkillTagsQueryDto,
     UpdateSkillDto,
+    UpdateSkillFromCatalogDto,
     UploadSkillFileDto,
 } from './dto/skill.dto';
 import type {
+    SkillDetailDto,
     SkillReadinessDto,
     SkillShelfRowDto,
     SkillSwitchDto,
     SkillTagFacetsDto,
+    SkillUpdateDto,
 } from './dto/skill-shelf.dto';
 import { provenanceOf, resolveSkillProvenanceSources } from './skill-provenance';
 
@@ -104,6 +110,9 @@ export class SkillsController {
         // last + `@Optional()` for the same reason as above; unbound, every
         // shelf query is the user-scoped one it was before.
         @Optional() private readonly scopeContext?: ScopeContextService,
+        // Newer catalog versions. Appended last + `@Optional()` as above;
+        // unbound, no Skill reports an update.
+        @Optional() private readonly catalogUpdates?: SkillCatalogUpdatesService,
     ) {}
 
     @Get('catalog')
@@ -178,7 +187,7 @@ export class SkillsController {
             ownershipScope,
         );
         const ids = rows.map((row) => row.id);
-        const [tagsBySkill, bindingCounts, counts] = await Promise.all([
+        const [tagsBySkill, bindingCounts, counts, newerVersions] = await Promise.all([
             this.skillTags?.findBySkillIds(ids, auth.userId) ?? new Map<string, string[]>(),
             this.skillBindings?.countBySkillIds(ids, auth.userId) ?? new Map<string, number>(),
             this.skills.countsByCardState(
@@ -189,6 +198,7 @@ export class SkillsController {
                 },
                 ownershipScope,
             ),
+            this.newerVersions(auth.userId, rows),
         ]);
         const data: SkillShelfRowDto[] = rows.map((row) =>
             Object.assign(row, {
@@ -196,6 +206,7 @@ export class SkillsController {
                 cardState: deriveSkillCardState(row),
                 provenance: provenanceOf(row, provenanceSources),
                 boundTargetCount: bindingCounts.get(row.id) ?? 0,
+                ...updateDto(newerVersions.get(row.id)),
             }),
         );
         this.recheckVisibleInBackground(rows);
@@ -251,12 +262,19 @@ export class SkillsController {
     @Get(':id')
     @ApiOperation({ summary: 'Get one Skill.' })
     @HttpCode(HttpStatus.OK)
-    async getOne(@CurrentUser() auth: AuthenticatedUser, @Param('id', ParseUUIDPipe) id: string) {
+    async getOne(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+    ): Promise<SkillDetailDto> {
         const skill = await this.skills.findByIdAndUser(id, auth.userId);
         if (!skill) {
             throw new NotFoundException(`Skill ${id} not found.`);
         }
-        return skill;
+        const newerVersions = await this.newerVersions(auth.userId, [skill]);
+        return Object.assign(skill, {
+            ...updateDto(newerVersions.get(skill.id)),
+            changedSinceInstall: changedSinceInstall(skill),
+        });
     }
 
     // ── Phase 9 — write paths ────────────────────────────────────
@@ -306,6 +324,31 @@ export class SkillsController {
                 invocationSlug: body.invocationSlug,
             }),
         );
+    }
+
+    @Post(':id/update-from-catalog')
+    @ApiOperation({
+        summary: 'Replace an installed Skill by the newer version its catalog has. Bindings stay.',
+    })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 60, ttl: 60_000 } })
+    async updateFromCatalog(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Body() body: UpdateSkillFromCatalogDto,
+    ): Promise<Skill> {
+        const skill = await this.service.getOne(auth.userId, id);
+        const entry = await this.catalogUpdates?.findNewerEntry(auth.userId, skill);
+        if (!entry) {
+            throw skillConflict(
+                'skill_up_to_date',
+                'The catalog has no newer version of this Skill right now.',
+            );
+        }
+        return this.service.updateFromCatalog(auth.userId, id, {
+            entry,
+            seenContentHash: body.seenContentHash ?? undefined,
+        });
     }
 
     @Delete(':id')
@@ -599,6 +642,11 @@ export class SkillsController {
             .catch(() => undefined);
     }
 
+    private async newerVersions(userId: string, skills: Skill[]): Promise<NewerVersions> {
+        if (!this.catalogUpdates) return new Map();
+        return this.catalogUpdates.findNewerVersions(userId, skills);
+    }
+
     /**
      * Skills shelf — the request's active workspace, as the ownership scope
      * every shelf read and write is narrowed to (FR-57: another workspace's
@@ -637,6 +685,13 @@ function readinessDto(skill: Skill): SkillReadinessDto {
         readinessDetail: skill.readinessDetail ?? null,
         readinessCheckedAt: skill.readinessCheckedAt ?? null,
         cardState: deriveSkillCardState(skill),
+    };
+}
+
+function updateDto(newerVersion: string | undefined): SkillUpdateDto {
+    return {
+        updateAvailable: newerVersion !== undefined,
+        latestCatalogVersion: newerVersion ?? null,
     };
 }
 

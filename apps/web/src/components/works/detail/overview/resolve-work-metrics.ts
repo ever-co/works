@@ -1,9 +1,13 @@
-import type { WorkMetricId, WorkMetricValue } from '@ever-works/contracts';
+import {
+    isServerWorkMetricId,
+    type WorkMetricId,
+    type WorkMetricValue,
+} from '@ever-works/contracts';
 
 /**
- * The counts the Work detail page already has in hand.
+ * What the Work detail page already has in hand.
  *
- * These ride on the Work payload as denormalized columns refreshed by
+ * The counts ride on the Work payload as denormalized columns refreshed by
  * `DataGeneratorService.refreshDataCache`, so resolving them costs nothing —
  * no extra request, no loading state.
  */
@@ -16,6 +20,8 @@ export interface WorkMetricInputs {
     readonly hasDeployment: boolean;
     readonly generationStatusLabel: string;
     readonly deployStatusLabel: string;
+    /** The answer of `GET /works/:id/metrics`; `null` when it could not be read. */
+    readonly serverMetrics: readonly WorkMetricValue[] | null;
 }
 
 /**
@@ -32,18 +38,14 @@ const PROVIDER_BACKED: ReadonlySet<WorkMetricId> = new Set<WorkMetricId>([
     'conversions',
 ]);
 
-/**
- * Metrics that are a cheap `COUNT(*)` server-side but are not carried on the
- * Work payload. Until `GET /works/:id/metrics` lands they resolve to
- * `not_configured` rather than rendering a wrong number.
- */
-const SERVER_RESOLVED: ReadonlySet<WorkMetricId> = new Set<WorkMetricId>([
-    'registered-users',
-    'team-members',
-    'agents',
-    'open-tasks',
-    'works-owned',
-]);
+/** A number the server did not answer is unknown, so its tile must not read as `0`. */
+function resolveServerMetric(
+    id: WorkMetricId,
+    answer: readonly WorkMetricValue[] | null,
+): WorkMetricValue {
+    const value = answer?.find((metric) => metric.id === id);
+    return value ?? { id, state: 'error', reason: 'readFailed' };
+}
 
 function daysSince(iso: string): number {
     const created = new Date(iso).getTime();
@@ -60,14 +62,11 @@ function daysSince(iso: string): number {
  * cannot be computed.
  */
 export function resolveWorkMetric(id: WorkMetricId, inputs: WorkMetricInputs): WorkMetricValue {
-    // Both groups report `not_configured` today, for different reasons:
-    // provider-backed metrics need an analytics plugin connected to the
-    // Work, server-resolved metrics need `GET /works/:id/metrics` (not yet
-    // shipped). The distinction is kept as two sets rather than collapsed
-    // into one, because only the provider group will keep this state once
-    // the endpoint lands — the server-resolved group becomes `ok`.
-    if (PROVIDER_BACKED.has(id) || SERVER_RESOLVED.has(id)) {
+    if (PROVIDER_BACKED.has(id)) {
         return { id, state: 'not_configured' };
+    }
+    if (isServerWorkMetricId(id)) {
+        return resolveServerMetric(id, inputs.serverMetrics);
     }
 
     switch (id) {

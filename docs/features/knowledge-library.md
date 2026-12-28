@@ -76,7 +76,7 @@ Pin the documents you use most and they stay at the top of your shelf, under **P
 Shared folders are visible to everyone in the organization. Organization admins create and change them; everyone else sees the same controls, disabled, with the reason.
 
 - **New folder** at the bottom of the rail creates a top-level folder.
-- Each folder's **⋯** menu (or a right-click) offers **Rename…**, **New subfolder…** and **Delete folder…**.
+- Each folder's **⋯** menu (or a right-click) offers **Rename…**, **New subfolder…** and **Delete folder…**. **Mark folder as read** and **Download folder** are there too, for everyone.
 - Folder names are 1–120 characters, and two folders side by side cannot share a name, even with different capitalization.
 - Folders nest at most **5** levels deep, and an organization can hold at most **500** of them. The Library tells you when you reach either limit instead of silently doing something else.
 - **Deleting a folder never deletes a document.** Every document in the folder and its subfolders moves to Unfiled.
@@ -109,6 +109,16 @@ An archived document:
 
 **Export as Markdown** (in a row's **⋯** menu, or in the Archived view) downloads one document as `<slug>.md`. The file starts with the document's metadata — title, description, class, tags, status, source, Work, folder and revision — as YAML front matter, followed by the body. Exporting needs only view access.
 
+To hand over several documents at once, download them as one `.zip`:
+
+- **A selection:** tick the documents and choose **Download** in the bar that appears.
+- **A folder:** choose **Download folder** in the folder's **⋯** menu. Its subfolders come with it; archived documents do not.
+
+For example, Eva sends the twelve onboarding documents to a new office: she opens the menu of the `Onboarding` folder, chooses **Download folder** and gets `Onboarding.zip`. The folders inside are the shared folders, and each document is the same `<slug>.md` file as above. When two documents of a folder have the same name, the second one becomes `<slug>-2.md`.
+
+- One download holds up to **25** documents and **200 MB**. Over that, the Library says so: open the folder and select the documents you need.
+- Access is checked for every document. One that you cannot open, that was deleted in the meantime or whose text cannot be read does not stop the download: it is named in `MISSING.txt` inside the file, and a message tells you how many are missing.
+
 ## In the Work's workbench
 
 You do not have to leave a Work to curate its documents. In the Knowledge Base workbench at `/works/:id/kb`:
@@ -126,7 +136,7 @@ Filing, archiving, restoring, exporting, and creating, renaming or deleting a sh
 
 - **Showing only unread or only pinned documents**, and sorting unread documents first.
 - **Referencing a document with `#`** from any composer, so an agent reads it for that request.
-- **Exporting a whole folder or a selection** as a `.zip`, and **PDF** export.
+- **Exporting more than 25 documents at once**, prepared in the background, and **PDF** export.
 
 ## API reference
 
@@ -139,6 +149,7 @@ Filing, archiving, restoring, exporting, and creating, renaming or deleting a sh
 | `POST`   | `/api/knowledge/documents/:docId/archive`               | Archive a document                                                                                |
 | `POST`   | `/api/knowledge/documents/:docId/unarchive`             | Restore an archived document to its folder                                                        |
 | `GET`    | `/api/knowledge/documents/:docId/export?format=md`      | Download one document as Markdown with YAML front matter                                          |
+| `POST`   | `/api/knowledge/documents/export`                       | Download up to 25 documents (`documentIds`) or one shared folder (`folderId`) as a `.zip`         |
 | `POST`   | `/api/knowledge/documents/:docId/read`                  | Mark a document as read for yourself, at the `revision` you saw (the current one when omitted)    |
 | `POST`   | `/api/knowledge/documents/:docId/unread`                | Mark a document as unread for yourself                                                            |
 | `POST`   | `/api/knowledge/documents/:docId/pin`                   | Pin a document to the top of your own shelf (`DELETE` unpins it)                                  |
@@ -149,5 +160,7 @@ Filing, archiving, restoring, exporting, and creating, renaming or deleting a sh
 | `PATCH`  | `/api/memory/files/folders/:id`                         | Rename or move a shared folder                                                                    |
 | `DELETE` | `/api/memory/files/folders/:id`                         | Delete a shared folder (its documents move to Unfiled)                                            |
 | `POST`   | `/api/works/:id/kb/documents/:docId/unarchive`          | Restore an archived document from inside its Work                                                 |
+
+The `.zip` answer carries `X-Export-Missing`, the number of documents named in its `MISSING.txt`. It is refused with `ExportTooManyDocuments`, `ExportTooLarge` or `ExportEmptyFolder` (422), or `ExportNothingReadable` (404) when no document could be included, and takes 10 requests per minute per person.
 
 Every `/api/knowledge` call works on the organization in your session scope; a document outside it is reported as not found. Each document carries your own `readState` (`new`, `updated` or `read`) and `pinnedAt`; the first page of `/library` also lists your pinned documents that match the same filters in `pinned`, and `/tree` carries `hasUnread` per folder and the exact `unreadCount`.

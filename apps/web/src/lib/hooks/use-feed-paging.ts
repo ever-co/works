@@ -97,6 +97,8 @@ interface UseFeedPagingOptions {
 
 export interface FeedPaging {
     entries: FeedEntryDto[];
+    /** The newest answer for the top of the feed, with how far the person has seen it. */
+    head: FeedPageDto | null;
     status: FeedPagingStatus;
     hasMore: boolean;
     loadingOlder: boolean;
@@ -124,6 +126,7 @@ export function useFeedPaging({
     const [pagesLoaded, setPagesLoaded] = useState<number>(initialPage ? 1 : 0);
     const [loadingOlder, setLoadingOlder] = useState(false);
     const [olderFailed, setOlderFailed] = useState(false);
+    const [head, setHead] = useState<FeedPageDto | null>(initialPage ?? null);
 
     const fetchRef = useRef(fetchPage);
     // Declared before the loading effect below, so it always sees the latest fetcher.
@@ -167,6 +170,7 @@ export function useFeedPaging({
             setStatus('error');
             return;
         }
+        setHead(result.data);
         setEntries(appendFeedEntries([], result.data.items));
         setCursor(result.data.nextCursor);
         setHasMore(result.data.hasMore && result.data.nextCursor !== null);
@@ -226,6 +230,7 @@ export function useFeedPaging({
                     .catch(() => ({ success: false, error: 'load-failed' }) as FeedFetchResult);
             const result = await fetchSafely(null);
             if (generation !== generationRef.current || !result.success) return;
+            setHead(result.data);
             if (status === 'error') {
                 // The feed recovered on its own: show the fresh first page.
                 setEntries(appendFeedEntries([], result.data.items));
@@ -310,6 +315,7 @@ export function useFeedPaging({
 
     return {
         entries,
+        head,
         status,
         hasMore: hasMore && !reachedCap,
         loadingOlder,

@@ -1422,6 +1422,18 @@
                     "allArchived": "{count, plural, other {Đã lưu trữ # quyết định.}}",
                     "allSkipped": "{count, plural, other {# quyết định không còn mở nên được giữ nguyên.}}",
                     "allFailed": "Các quyết định chưa được lưu trữ. Hãy thử lại."
+                },
+                "undo": {
+                    "undo": "Hoàn tác",
+                    "hint": "Bạn có thể rút lại câu trả lời này trong 10 phút, miễn là công việc theo đó chưa bắt đầu. Những gì đã làm vẫn giữ nguyên.",
+                    "acted": "{agent} đã hành động theo câu trả lời này. Hoàn tác không thể lấy lại những gì đã gửi hoặc đã chi.",
+                    "actedUnnamed": "Câu trả lời này đã được thực hiện. Hoàn tác không thể lấy lại những gì đã gửi hoặc đã chi.",
+                    "window": "Đã hết 10 phút để hoàn tác.",
+                    "notUndoable": "Không thể rút lại câu trả lời này nữa. Hãy tải lại trang để xem tình trạng hiện tại.",
+                    "failed": "Câu trả lời của bạn chưa được rút lại. Hãy thử lại.",
+                    "openRun": "Mở lượt chạy",
+                    "done": "Đã rút lại câu trả lời. Quyết định lại đang mở.",
+                    "withdrawn": "Bạn đã rút lại câu trả lời này"
                 }
             },
             "sessionSource": {
@@ -1500,6 +1512,10 @@
                 "transient-plugin": "Plugin hết thời gian chờ",
                 "permanent-invalid-input": "Dữ liệu nhập không hợp lệ",
                 "permanent-unknown": "Dựng thất bại"
+            },
+            "researchOff": {
+                "note": "Không có Ý tưởng mới nào được gợi ý vì bạn đã tắt việc tìm thông tin về bạn.",
+                "link": "Thay đổi cài đặt này"
             }
         },
         "missionsPreview": {
@@ -1703,6 +1719,8 @@
             "filters": {
                 "type": "Loại",
                 "work": "Work",
+                "mission": "Sứ mệnh",
+                "team": "Nhóm",
                 "source": "Nguồn",
                 "status": "Trạng thái",
                 "clearAll": "Xóa tất cả"
@@ -1915,6 +1933,18 @@
                 "export": "Xuất",
                 "exportMarkdown": "Xuất dưới dạng Markdown",
                 "exportFailed": "Không thể xuất tài liệu. Hãy thử lại.",
+                "download": "Tải xuống",
+                "downloadFolder": "Tải thư mục xuống",
+                "downloadLimit": "Bạn có thể tải xuống tối đa {max} tài liệu cùng lúc. Đã chọn {count}.",
+                "downloadFolderLimit": "Thư mục này có {count} tài liệu. Bạn có thể tải xuống tối đa {max} tài liệu cùng lúc: hãy mở thư mục và chọn những tài liệu bạn cần.",
+                "downloadFolderEmpty": "Thư mục này không có tài liệu nào để tải xuống.",
+                "downloadRunning": "Một lượt tải xuống khác đang được chuẩn bị.",
+                "downloadMissing": "{count, plural, other {# tài liệu không có trong tệp tải xuống. Tệp MISSING.txt bên trong cho biết lý do.}}",
+                "downloadTooMany": "Bạn có thể tải xuống tối đa {max} tài liệu cùng lúc. Hãy chọn ít hơn rồi thử lại.",
+                "downloadTooLarge": "Tổng dung lượng các tài liệu này lớn hơn {megabytes} MB. Hãy chọn ít hơn rồi thử lại.",
+                "downloadNothing": "Không thể tải xuống tài liệu nào trong số này. Chúng đã bị xóa hoặc bạn không có quyền truy cập.",
+                "downloadTooOften": "Quá nhiều lượt tải xuống trong thời gian ngắn. Hãy thử lại sau một phút.",
+                "downloadFailed": "Không thể tải tài liệu xuống. Hãy thử lại.",
                 "archive": "Lưu trữ",
                 "restore": "Khôi phục",
                 "undo": "Hoàn tác",
@@ -2669,6 +2699,53 @@
                 "capabilities": "Khả năng",
                 "capabilitiesEmpty": "Chưa đặt khả năng nào."
             },
+            "work": {
+                "assignTask": "Giao Task",
+                "assignTitle": "Giao Task cho {agent}",
+                "assignExplainer": "Chọn một Task đang mở hoặc nhập tiêu đề cho Task mới. Agent bắt đầu ngay.",
+                "assignExplainerPaused": "Chọn một Task đang mở hoặc nhập tiêu đề cho Task mới. Agent đang tạm dừng nên Task sẽ chờ đến khi bạn cho chạy tiếp.",
+                "search": "Tìm Task hoặc nhập tiêu đề mới",
+                "openTasks": "Task đang mở",
+                "newTask": "Task mới: {title}",
+                "loading": "Đang tải Task…",
+                "loadFailed": "Không thể tải các Task.",
+                "noOpenTasks": "Bạn không có Task nào đang mở. Nhập tiêu đề để tạo.",
+                "noMatch": "Không có Task đang mở nào khớp.",
+                "moreTasks": "Còn nhiều Task đang mở hơn số hiển thị ở đây. Nhập một phần tiêu đề để tìm các Task khác.",
+                "confirm": "Giao và bắt đầu",
+                "confirmPaused": "Giao",
+                "cancel": "Hủy",
+                "close": "Đóng",
+                "tryAgain": "Thử lại",
+                "openTask": "Mở Task",
+                "outcome": {
+                    "started": "{agent} đã nhận Task này và bắt đầu ngay bây giờ.",
+                    "waitsForResume": "{agent} đã nhận Task này và sẽ bắt đầu khi bạn cho Agent chạy tiếp.",
+                    "waitsForPlace": "{agent} đã nhận Task này và sẽ bắt đầu ngay khi một lần chạy khác kết thúc.",
+                    "notStarted": "{agent} đã nhận Task này nhưng không thể bắt đầu chạy. Hãy mở Task để chạy từ đó.",
+                    "waits": "{agent} đã nhận Task này nhưng lần chạy phải chờ. Hãy mở Task để theo dõi."
+                },
+                "refusal": {
+                    "notFound": "Không tìm thấy Task này, hoặc nó không phải của bạn. Hãy chọn Task khác.",
+                    "createFailed": "Không thể tạo Task. Hãy thử lại.",
+                    "createdNotAssigned": "Task đã được tạo nhưng không thể giao cho Agent này. Hãy thử lại.",
+                    "failed": "Không thể giao Task. Hãy thử lại."
+                },
+                "recentTitle": "Task gần đây",
+                "recentEmpty": "Agent này chưa có Task nào. Hãy giao một Task bằng “Giao Task”.",
+                "recentFailed": "Không thể tải các Task.",
+                "runsTitle": "Các lần chạy trong 30 ngày qua",
+                "allRuns": "Tất cả lần chạy",
+                "runsOfDay": "Lần chạy: {runs}. Thất bại: {failures}.",
+                "runsOther": "Không thất bại",
+                "runsFailedWord": "Thất bại",
+                "runsEmpty": "Không có lần chạy nào trong 30 ngày qua.",
+                "runsFailed": "Không thể tải các lần chạy.",
+                "runsIncomplete": "Có nhiều lần chạy hơn mức đếm được ở đây, nên những ngày mới nhất có thể chưa đầy đủ.",
+                "runsTable": "Hiển thị dạng bảng",
+                "runsDay": "Ngày",
+                "runsCount": "Lần chạy"
+            },
             "identity": {
                 "workingOn": "Đang làm",
                 "notes": "Ghi chú",
@@ -3007,10 +3084,84 @@
                 "removeMetric": "Xóa {label}",
                 "removeUnnamedMetric": "Xóa chỉ số"
             },
+            "scorecardCount": {
+                "source": "Đếm từ",
+                "byHand": "Nhập tay",
+                "runsCompleted": "Lượt chạy đã hoàn thành",
+                "tasksDone": "Task đã hoàn thành",
+                "prsMerged": "Pull request đã hợp nhất",
+                "counted": "Tự động đếm",
+                "hint": "Số này được đếm cho tuần, tháng hoặc quý hiện tại.",
+                "unavailable": "Không có thông tin",
+                "unavailableHint": "Không đếm được số này. Hãy tải lại trang để thử lại."
+            },
             "templatesPage": {
                 "title": "Mẫu Agent",
                 "back": "Agent",
                 "description": "Các Agent dựng sẵn mà bạn có thể tạo chỉ với một cú nhấp. Nhấp vào “Sử dụng mẫu” để mở quy trình tạo mới với nội dung đã được điền sẵn."
+            },
+            "promptPreview": {
+                "open": "Xem prompt",
+                "title": "Xem trước prompt",
+                "close": "Đóng",
+                "loading": "Đang tạo prompt…",
+                "failed": "Không tạo được bản xem trước. Hãy đợi một lát rồi thử lại.",
+                "retry": "Thử lại",
+                "nothingSent": "Chưa gửi gì cả",
+                "intro": "Đây là nội dung mà “Chạy ngay” sẽ gửi cho mô hình vào lúc này. Không có lượt chạy nào bắt đầu và không dùng ngân sách.",
+                "unsaved": "Những thay đổi bạn chưa lưu không nằm trong bản này.",
+                "size": "{count, number} token",
+                "model": {
+                    "title": "Mô hình",
+                    "provider": "Nhà cung cấp",
+                    "model": "Mô hình",
+                    "providerDefault": "mặc định của nhà cung cấp",
+                    "cost": "Lần gọi đầu tiên, chỉ đầu vào",
+                    "costAbout": "khoảng {cost}",
+                    "costUnknown": "không xác định",
+                    "none": "Chưa thiết lập nhà cung cấp AI nào nên lượt chạy sẽ thất bại.",
+                    "connect": "Thiết lập nhà cung cấp AI"
+                },
+                "parts": {
+                    "title": "Kích thước: khoảng {count, number} token",
+                    "cutFromStart": "Tất cả các phần gộp lại quá dài ({before, number} token). Văn bản đã mất phần đầu và hiện có {after, number} token.",
+                    "shortened": "Đã rút ngắn: phần này có {count, number} token và phần đầu bị lược bỏ.",
+                    "factsLater": "Các dữ kiện đã lưu phù hợp với lượt chạy được thêm vào khi lượt chạy bắt đầu.",
+                    "message": "Tin nhắn",
+                    "toolDescriptions": "Mô tả các công cụ",
+                    "names": {
+                        "identity": "Danh tính (SOUL.md)",
+                        "role": "Vai trò (AGENTS.md)",
+                        "capabilities": "Khả năng",
+                        "operating-loop": "Chu trình làm việc (HEARTBEAT.md)",
+                        "tools": "Ghi chú về công cụ và quyền (TOOLS.md)",
+                        "skills": "Skill",
+                        "scope-advanced-prompts": "Prompt của Work",
+                        "scope-context": "Sứ mệnh, ý tưởng hoặc Work của Agent",
+                        "recent-activity": "Hoạt động gần đây",
+                        "recent-runs": "Các lượt chạy gần đây",
+                        "output-contract": "Dạng câu trả lời",
+                        "company-vision": "Tầm nhìn công ty",
+                        "memory-facts": "Dữ kiện đã lưu",
+                        "files": "Tệp"
+                    }
+                },
+                "skills": {
+                    "title": "Skill",
+                    "none": "Agent này không có Skill nào.",
+                    "included": "Có đưa vào",
+                    "noRoom": "Bị lược bỏ: không còn chỗ trong giới hạn Skill của Agent.",
+                    "noTools": "Bị lược bỏ: Agent không được dùng các công cụ mà Skill này cần."
+                },
+                "tools": {
+                    "title": "Công cụ ({count, number})",
+                    "none": "Agent này không được dùng công cụ nào.",
+                    "later": "Công cụ của các máy chủ đã kết nối được thêm vào khi lượt chạy bắt đầu."
+                },
+                "text": {
+                    "system": "Chỉ dẫn cho mô hình",
+                    "user": "Tin nhắn cho mô hình"
+                }
             },
             "find": {
                 "label": "Tìm Agent",
@@ -3140,6 +3291,11 @@
                 "revertTitle": "Bỏ bậc của “{category}” cho {agent}?",
                 "revertBack": "Cài đặt của không gian làm việc, {rung}, lại áp dụng cho {agent} ngay lập tức.",
                 "revertFree": "{agent} sẽ làm loại việc này mà không hỏi bạn."
+            },
+            "ofWork": {
+                "notice": "Agent của {work}",
+                "empty": "Không có Agent nào của {work} ở đây. Hãy thử tab khác.",
+                "showAll": "Hiển thị tất cả Agent"
             }
         },
         "runsPage": {
@@ -3196,6 +3352,17 @@
                 "notMeasured": "Không được đo cho lượt chạy nào trong khoảng thời gian này",
                 "unsettled": "{count, plural, other {# lượt chạy}} chưa thể xác định chi phí",
                 "filterHint": "Chỉ hiển thị các lượt chạy này"
+            },
+            "export": {
+                "button": "Tải xuống CSV",
+                "busy": "Đang chuẩn bị CSV…",
+                "hint": "Tải xuống mọi lượt chạy của {window} dưới dạng tệp CSV",
+                "hintFiltered": "Tải xuống các lượt chạy của {window} khớp với bộ lọc của bạn dưới dạng tệp CSV",
+                "nothing": "Không có lượt chạy nào để tải xuống",
+                "done": "Tệp đã tải xuống có mọi lượt chạy của {window}",
+                "doneFiltered": "Tệp đã tải xuống có các lượt chạy của {window} khớp với bộ lọc của bạn",
+                "tooManyRuns": "Có hơn {limit, number} lượt chạy. Hãy chọn khoảng thời gian ngắn hơn hoặc bộ lọc hẹp hơn rồi thử lại.",
+                "failed": "Chúng tôi không thể tạo tệp CSV. Các lượt chạy và bộ lọc của bạn không thay đổi. Hãy thử lại sau giây lát."
             },
             "filters": {
                 "label": "Bộ lọc",
@@ -4165,7 +4332,8 @@
                 "runBudgetReached": "Đã dừng ở hạn mức {cap} cho một lượt chạy. Hãy tiếp tục lượt chạy để làm tiếp với cùng hạn mức.",
                 "runBudgetReachedNotSaved": "Đã dừng ở hạn mức {cap} cho một lượt chạy. Không thể lưu các thay đổi của lượt chạy này trên nhánh của Task này. Hãy tiếp tục lượt chạy để làm tiếp với cùng hạn mức.",
                 "answerRoutingFailed": "Đã lưu, nhưng không thể gửi đến lượt chạy làm câu trả lời cho câu hỏi. Hãy xem câu hỏi trong Hộp thư đến và trả lời ở đó nếu câu hỏi vẫn còn mở.",
-                "answerTooLong": "Đã lưu, nhưng không gửi làm câu trả lời cho câu hỏi: nội dung dài hơn {limit} ký tự. Hãy rút ngắn rồi gửi lại, hoặc trả lời trong Hộp thư đến."
+                "answerTooLong": "Đã lưu, nhưng không gửi làm câu trả lời cho câu hỏi: nội dung dài hơn {limit} ký tự. Hãy rút ngắn rồi gửi lại, hoặc trả lời trong Hộp thư đến.",
+                "answerWithdrawn": "Câu trả lời trước cho \"{question}\" đã được rút lại. Đang chờ câu trả lời mới."
             },
             "changesSheet": {
                 "title": "Thay đổi",
@@ -4493,7 +4661,7 @@
                 "emptyBrowse": "Duyệt danh mục",
                 "emptyNew": "Skill mới",
                 "emptyFromRun": "Lưu từ một lượt chạy",
-                "emptyFromRunTooltip": "Khả dụng khi một lượt chạy hoàn tất.",
+                "emptyFromRunTooltip": "Hiển thị các lượt chạy đã kết thúc. Hãy mở một lượt và lưu thành Skill.",
                 "noResultsTagged": "Không có Skill nào khớp với “{query}” trong “{tags}”.",
                 "noResultsTagsOnly": "Không có Skill nào có đủ mọi thẻ trong “{tags}”.",
                 "noResultsPlain": "Không có Skill nào khớp với “{query}”.",
@@ -4569,6 +4737,98 @@
             "templatesPage": {
                 "title": "Mẫu Skill",
                 "description": "Nội dung Skill dùng lại được (quy ước, tài liệu tham khảo, hướng dẫn phong cách) mà Agent của bạn có thể đưa vào qua ràng buộc."
+            },
+            "capture": {
+                "action": "Lưu thành Skill",
+                "view": "Xem Skill từ lượt chạy này",
+                "unavailableOpen": "Có thể dùng khi lượt chạy này kết thúc.",
+                "unavailableFailed": "Chỉ lượt chạy kết thúc không lỗi mới có thể thành Skill.",
+                "dialogBody": "Bản nháp được viết từ những gì {agentName} đã làm trong lượt chạy này: các bước và những gì trục trặc giữa chừng. Không lượt chạy nào dùng bản này trước khi bạn chấp nhận.",
+                "attachLabel": "Gắn vào",
+                "attachThisAgent": "{agentName} (Agent này)",
+                "titleLabel": "Tiêu đề (không bắt buộc)",
+                "titlePlaceholder": "Để trống thì bản nháp tự có tiêu đề",
+                "emphasisLabel": "Có điều gì cần nhấn mạnh không? (không bắt buộc)",
+                "emphasisPlaceholder": "Ví dụ: luôn kiểm tra ngày trước",
+                "submit": "Soạn nháp Skill",
+                "startFailed": "Không thể bắt đầu bản nháp. Hãy thử lại.",
+                "tooMany": "Đã có 10 bản nháp trong một giờ. Hãy thử lại sau.",
+                "drafting": "Đang soạn nháp. Việc này mất khoảng một phút.",
+                "draftingSlow": "Bản nháp mất nhiều thời gian hơn bình thường.",
+                "lookAgain": "Kiểm tra lại",
+                "outcomeNothingUsable": "Lượt chạy này không có đủ nội dung để tạo Skill. Hãy thử một lượt chạy mà Agent đã làm việc từ đầu đến cuối.",
+                "outcomeRejected": "Bản nháp có nội dung mà Skill không được chứa nên không được lưu. Bạn có thể thử lại.",
+                "outcomeFailed": "Không thể viết bản nháp. Hãy thử lại.",
+                "reviewBody": "Hãy đọc và sửa Skill bên dưới. Không lượt chạy nào dùng Skill này cho đến khi bạn chấp nhận.",
+                "reviewLink": "Duyệt Skill",
+                "writingTitle": "Vẫn đang được viết",
+                "writingBody": "Nội dung sẽ hiện ở đây ngay khi sẵn sàng.",
+                "accept": "Chấp nhận",
+                "acceptUnattached": "Chưa có gì dùng Skill này nên không lượt chạy nào lấy đến nó. Hãy gắn ngay bây giờ hoặc để sau.",
+                "attachAndAccept": "Gắn và chấp nhận",
+                "acceptWithout": "Chấp nhận mà không gắn",
+                "accepted": "Skill đã được chấp nhận.",
+                "acceptFailed": "Không thể chấp nhận Skill. Hãy thử lại.",
+                "stillDrafting": "Skill vẫn đang được viết. Hãy thử lại sau một phút.",
+                "discard": "Bỏ",
+                "discardQuestion": "Bỏ bản nháp này? Bản nháp sẽ bị xóa vĩnh viễn. Lượt chạy gốc vẫn còn.",
+                "discardConfirm": "Bỏ bản nháp",
+                "keep": "Giữ lại",
+                "discardFailed": "Không thể bỏ bản nháp. Hãy thử lại.",
+                "cancel": "Hủy"
+            },
+            "update": {
+                "badge": "Có bản cập nhật",
+                "badgeHint": "Danh mục có phiên bản {version}",
+                "notice": "Danh mục có phiên bản {version} của Skill này. Bạn đang dùng {installed}.",
+                "open": "Cập nhật lên {version}",
+                "title": "Cập nhật {skill} lên phiên bản {version}?",
+                "description": "Phiên bản mới thay thế tiêu đề, mô tả, các trường đầu tệp và hướng dẫn. Những nơi Skill được gắn, lệnh và tệp của Skill vẫn giữ nguyên.",
+                "changed": "Bạn đã thay đổi Skill này sau khi cài đặt. Bản cập nhật sẽ thay thế các thay đổi của bạn. Để giữ lại, hãy hủy và sao chép văn bản của bạn trước.",
+                "maybeChanged": "Nếu bạn đã thay đổi Skill này sau khi cài đặt, bản cập nhật sẽ thay thế các thay đổi của bạn. Để giữ lại, hãy hủy và sao chép văn bản của bạn trước.",
+                "cancel": "Hủy",
+                "confirm": "Cập nhật",
+                "updated": "{skill} hiện ở phiên bản {version}.",
+                "failed": "Chưa cập nhật được Skill. Hãy thử lại.",
+                "changedMeanwhile": "Skill này đã được thay đổi trong lúc đó. Hãy tải lại trang rồi cập nhật.",
+                "upToDate": "Hiện danh mục không có phiên bản mới hơn. Hãy tải lại trang để xem trạng thái hiện tại."
+            }
+        },
+        "skillPackage": {
+            "button": "Tải xuống dưới dạng gói",
+            "title": "Tải Skill xuống dưới dạng gói",
+            "description": "Một tệp zip gồm các Skill bạn chọn: hướng dẫn và tệp của chúng. Các công cụ hỗ trợ tiêu chuẩn Agent Plugins có thể cài đặt tệp này.",
+            "nameLabel": "Tên gói",
+            "nameHint": "Chữ thường, chữ số, dấu gạch nối và dấu chấm.",
+            "nameRefused": "Gói không thể có tên này. Hãy dùng chữ thường, chữ số, dấu gạch nối và dấu chấm.",
+            "useName": "Dùng {name}",
+            "skillsLabel": "Skill",
+            "search": "Tìm kiếm Skill",
+            "chosen": "Số Skill đã chọn: {count}",
+            "chooseAll": "Chọn tất cả",
+            "clearAll": "Bỏ chọn",
+            "noMatch": "Không có Skill nào khớp với tìm kiếm này.",
+            "tooMany": "Một gói chứa tối đa {max} Skill. Hãy chọn ít hơn.",
+            "packedAs": "Tên trong gói: {name}",
+            "openSkill": "Mở Skill",
+            "loading": "Đang tải các Skill của bạn…",
+            "loadFailed": "Không thể tải các Skill của bạn.",
+            "tryAgain": "Thử lại",
+            "empty": "Không gian làm việc này chưa có Skill nào. Hãy tạo một Skill trước.",
+            "newSkill": "Skill mới",
+            "skillsRefused": "Một số Skill chưa thể đưa vào gói. Hãy sửa hoặc bỏ chúng ra.",
+            "tooLarge": "Tệp của các Skill này cộng lại lớn hơn {max} MB. Hãy chọn ít Skill hơn.",
+            "failed": "Không thể tạo gói. Hãy thử lại.",
+            "done": "Đã tải xuống {name}.",
+            "cancel": "Hủy",
+            "download": "Tải gói xuống",
+            "problem": {
+                "nameRefused": "Không thể dùng tên {name} trong gói.",
+                "nameRepeated": "Một Skill khác đã chọn có tên {name} rồi.",
+                "descriptionMissing": "Skill này không có mô tả, mà gói thì cần. Hãy mở Skill và thêm mô tả.",
+                "descriptionTooLong": "Mô tả dài hơn {max} ký tự. Hãy mở Skill và rút ngắn.",
+                "toolsUnusable": "Các công cụ được phép này có dấu cách mà gói không lưu được: {tools}",
+                "fileUnreadable": "Không còn đọc được các tệp này: {files}. Hãy mở Skill và tải chúng lên lại, hoặc xóa chúng."
             }
         },
         "templatesPage": {
@@ -5449,6 +5709,17 @@
             "error": {
                 "title": "Không thể tải các bản cập nhật.",
                 "retry": "Thử lại"
+            },
+            "page": {
+                "subtitle": "Mọi thứ chúng tôi đã phát hành, mới nhất trước.",
+                "seeAll": "Xem tất cả bản cập nhật",
+                "copyLink": "Sao chép liên kết đến bản cập nhật này",
+                "linkCopied": "Đã sao chép liên kết",
+                "copyFailed": "Không thể sao chép liên kết",
+                "loadMore": "Tải thêm",
+                "capReached": "Đó là {count} bản cập nhật gần nhất.",
+                "releaseNotes": "Đọc ghi chú phát hành",
+                "unavailable": "Bản cập nhật đó không có trong phiên bản này."
             }
         },
         "helpCenter": {
@@ -5832,6 +6103,11 @@
                     "unfiled": "{title}: Đã đưa ra khỏi thư mục",
                     "exported": "{title}: Đã xuất",
                     "linksUpdated": "{title}: Đã cập nhật liên kết trong {count, plural, other {# tài liệu}}"
+                },
+                "schedules": {
+                    "pausedTogether": "{count, plural, other {Đã tạm dừng # lịch trình của không gian làm việc}}",
+                    "pausedTogetherOfAgent": "{count, plural, other {Đã tạm dừng # lịch trình của {agent}}}",
+                    "resumedTogether": "Đã tiếp tục {restored} trên {total} lịch trình được tạm dừng cùng lúc"
                 }
             },
             "pagination": {
@@ -5882,7 +6158,9 @@
                 "clearFilters": "Xóa bộ lọc",
                 "agentLimit": "Bạn có thể theo dõi tối đa 20 Agent cùng lúc. Bỏ chọn một Agent để thêm Agent khác.",
                 "agentsGroup": "Lọc theo Agent",
-                "kindsGroup": "Lọc theo loại"
+                "kindsGroup": "Lọc theo loại",
+                "away": "Trong lúc bạn vắng mặt",
+                "clearAway": "Bỏ bộ lọc “Trong lúc bạn vắng mặt”"
             },
             "agentPicker": {
                 "title": "Theo dõi Agent",
@@ -6000,6 +6278,34 @@
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {đã xếp hàng đợi tạo} in_progress {đã bắt đầu tạo} failed {không thể tạo} cancelled {đã dừng tạo} other {đã tạo xong}} {hasWork, select, yes {“{work}”} other {một Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> đã đồng bộ {hasSubject, select, yes {thư mục Memory “{subject}”} other {một thư mục Memory}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> đã chấp nhận {hasVersion, select, yes {một tệp spec ứng dụng phiên bản {version}} other {một tệp spec ứng dụng mới hơn}} đúng như được đọc{hasWork, select, yes { cho “{work}”} other {}}"
+            },
+            "seen": {
+                "new": "Mới",
+                "newCount": "Mới · {count}",
+                "markAll": "Đánh dấu tất cả là đã xem",
+                "markAllFailed": "Không thể đánh dấu bảng tin là đã xem. Hãy thử lại.",
+                "stoppedHere": "Bạn đã dừng ở đây",
+                "tabLabel": "{view}, {count} mục mới"
+            },
+            "away": {
+                "title": "Trong lúc bạn vắng mặt",
+                "close": "Đóng phần tóm tắt này",
+                "failed": "Không thể đếm những gì đã xảy ra trong lúc bạn vắng mặt. Bảng tin bên dưới vẫn đầy đủ.",
+                "retry": "Thử lại",
+                "duration": "Bạn đã vắng mặt {duration}.",
+                "countsGroup": "Hiển thị những gì đã xảy ra",
+                "agentsGroup": "Hiển thị theo Agent",
+                "total": "{count, plural, other {# mục}}",
+                "kinds": {
+                    "work": "{count, plural, other {# cập nhật công việc}}",
+                    "decision": "{count, plural, other {# quyết định}}",
+                    "delivery": "{count, plural, other {# lần bàn giao}}",
+                    "problem": "{count, plural, other {# sự cố}}",
+                    "system": "{count, plural, other {# thay đổi hệ thống}}"
+                },
+                "otherAgents": "{count, plural, other {và # Agent khác}}",
+                "onlyLastDays": "Chỉ tính {count, plural, other {# ngày}} gần nhất.",
+                "onlyNewest": "Chỉ tính {count, plural, other {# mục}} mới nhất."
             }
         },
         "works": {
@@ -6057,7 +6363,18 @@
                     "cancelled": "Đã hủy"
                 }
             },
-            "add": "Thêm"
+            "add": "Thêm",
+            "kindFilter": {
+                "all": "Mọi loại",
+                "empty": "Bạn không có Work nào thuộc loại “{kind}” ở đây.",
+                "emptySearch": "Không có Work nào thuộc loại “{kind}” khớp với tìm kiếm của bạn.",
+                "showAll": "Hiện mọi loại"
+            },
+            "ofOrganization": {
+                "notice": "Works của {organization}",
+                "noticeUnnamed": "Works của một Tổ chức",
+                "showAll": "Hiển thị tất cả Works"
+            }
         },
         "settings": {
             "title": "Cài đặt",
@@ -6255,6 +6572,17 @@
                     "canceled": "Đã hủy",
                     "rejected": "Bị từ chối",
                     "failed": "Thất bại"
+                },
+                "ideaResearch": {
+                    "label": "Gợi ý Ý tưởng từ thông tin công khai về tôi",
+                    "description": "Chúng tôi tìm trên web tên, địa chỉ email và các tài khoản bạn dùng để đăng nhập, rồi gợi ý những Ý tưởng phù hợp với kết quả tìm được. Tắt mục này và chúng tôi ngừng tìm. Ý tưởng bạn tự viết và Ý tưởng từ các Sứ mệnh của bạn vẫn tiếp tục có.",
+                    "off": "Khi mục này tắt, không có Ý tưởng mới nào được gợi ý, nên hai con số ở trên không có tác dụng.",
+                    "loadFailed": "Không tải được cài đặt này. Tải lại trang để xem và thay đổi.",
+                    "toasts": {
+                        "turnedOn": "Chúng tôi lại gợi ý Ý tưởng từ thông tin công khai về bạn.",
+                        "turnedOff": "Chúng tôi không còn tìm thông tin về bạn nữa.",
+                        "error": "Cài đặt chưa được lưu. Hãy thử lại."
+                    }
                 }
             },
             "data": {
@@ -7143,6 +7471,54 @@
                 "noAnswer": {
                     "nothingChanged": "Hiện không thể kết nối với hệ thống thanh toán. Chưa có gì thay đổi. Hãy thử lại sau vài phút.",
                     "mayHaveChanged": "Hệ thống thanh toán không phản hồi kịp. Thay đổi có thể vẫn đã được thực hiện, vì vậy hãy kiểm tra trang thanh toán của bạn trước khi thử lại."
+                }
+            },
+            "creditPriceList": {
+                "title": "Bảng giá",
+                "subtitle": "Một tín dụng mua được gì và mỗi loại lệnh gọi tốn bao nhiêu. Không thể mua gì ở đây.",
+                "link": "Xem một tín dụng mua được gì",
+                "loadError": "Không thể tải bảng giá.",
+                "version": "Phiên bản {version}, có hiệu lực từ {date}",
+                "versionOnly": "Phiên bản {version}",
+                "rateTitle": "Giá trị của một tín dụng",
+                "daily": "Miễn phí mỗi ngày: {credits}",
+                "dailyHint": "Số tín dụng này được cộng vào số dư của bạn mỗi ngày và không hết hạn.",
+                "packsTitle": "Gói tín dụng",
+                "pricesTitle": "Mỗi loại lệnh gọi tốn bao nhiêu",
+                "reference": "Các mức giá cố định bên dưới chỉ để tham khảo, không phải số tiền bị tính. Mỗi lần chạy được tính theo chi phí thực tế của nhà cung cấp, quy đổi thành tín dụng.",
+                "charged": "Bạn bị tính đúng các mức giá cố định bên dưới. Kết quả từ bộ nhớ đệm hoặc lệnh gọi thất bại không tốn gì.",
+                "conversion": "Khi nhà cung cấp tính {amount} cho một lệnh gọi, {credits} sẽ được dùng.",
+                "conversionWithMargin": "Khi nhà cung cấp tính {amount} cho một lệnh gọi, {credits} sẽ được dùng, đã gồm {margin}% phí dịch vụ.",
+                "providerCost": "Theo mức nhà cung cấp tính",
+                "ownAccounts": "Lệnh gọi bằng khóa của bạn hoặc trên máy tính của bạn không bao giờ tốn tín dụng.",
+                "earlierVersions": "Lệnh gọi thực hiện ở phiên bản trước giữ nguyên giá lúc đó.",
+                "modelCosts": "Xem mỗi mô hình đã tốn của bạn bao nhiêu",
+                "searchLabel": "Tìm trong bảng giá",
+                "noMatch": "Không có mục nào trong bảng giá khớp với “{query}”.",
+                "clearSearch": "Xóa tìm kiếm",
+                "retry": "Thử lại",
+                "credits": "{count, plural, other {# tín dụng}}",
+                "groups": {
+                    "research": "Nghiên cứu",
+                    "data": "Dữ liệu",
+                    "tools": "Công cụ",
+                    "models": "Mô hình",
+                    "hosting": "Lưu trữ web",
+                    "other": "Khác"
+                },
+                "calls": {
+                    "webSearch": "Tìm kiếm web",
+                    "pageContent": "Đọc một trang",
+                    "screenshot": "Ảnh chụp màn hình",
+                    "metrics": "Đọc số liệu từ dịch vụ đã kết nối",
+                    "toolCall": "Dùng công cụ đã kết nối",
+                    "managedModels": "Mô hình do nền tảng cung cấp"
+                },
+                "per": {
+                    "query": "mỗi lần tìm",
+                    "page": "mỗi trang",
+                    "capture": "mỗi ảnh chụp",
+                    "call": "mỗi lệnh gọi"
                 }
             },
             "usage": {
@@ -9214,6 +9590,7 @@
                 "schedule": "Lịch trình",
                 "history": "Lịch sử",
                 "comparisons": "So sánh",
+                "skills": "Skill",
                 "plugins": "Plugin",
                 "deploy": "Triển khai",
                 "members": "Thành viên",
@@ -9513,6 +9890,9 @@
                     "notConfigured": "Kết nối phân tích để xem mục này",
                     "notDeployed": "Triển khai để xem mục này",
                     "notGenerated": "Tạo nội dung để xem mục này",
+                    "readFailed": "Không đọc được. Hãy tải lại trang",
+                    "organizationMissing": "Công ty này chưa có Tổ chức",
+                    "keptBySite": "Trang web của bạn tự lưu người dùng. Xem hoạt động",
                     "unavailable": "Không khả dụng"
                 }
             },
@@ -9860,6 +10240,39 @@
                     "failed": "Không thể thay đổi: {count}. Các mục này vẫn đang được chọn nên bạn có thể thử lại.",
                     "notChanged": "Các mục không thể thay đổi: {count}"
                 },
+                "runs": {
+                    "more": "Xem thêm",
+                    "close": "Đóng",
+                    "busy": "Chưa bắt đầu: việc này đang chạy cho Work này rồi, hoặc Work đang được tạo. Hãy thử lại khi việc đó kết thúc.",
+                    "openActivity": "Mở Hoạt động",
+                    "noScreenshotPlugin": "Work này chưa bật plugin chụp ảnh màn hình nào nên không thể lấy hình ảnh. Hãy bật một plugin trong mục Plugin rồi thử lại.",
+                    "openPlugins": "Mở Plugin",
+                    "notStarted": "Việc này chưa bắt đầu.",
+                    "started": "Đã bắt đầu. Hoạt động sẽ hiển thị kết quả khi kết thúc."
+                },
+                "pictures": {
+                    "title": "Lấy hình ảnh còn thiếu",
+                    "description": "Chụp ảnh màn hình trang web của từng mục chưa có hình ảnh và lưu vào mục đó. Hình ảnh đã có được giữ nguyên.",
+                    "noneMissing": "Mọi mục có URL nguồn đều đã có hình ảnh.",
+                    "start": "Lấy hình ảnh còn thiếu ({count})",
+                    "running": "Đang lấy hình ảnh. Nếu có nhiều mục thì sẽ mất một lúc. Bạn có thể đóng cửa sổ này và tiếp tục làm việc.",
+                    "menuRunning": "Đang lấy hình ảnh...",
+                    "saved": "Mục có hình ảnh mới: {count}",
+                    "noneSaved": "Không có hình ảnh nào được thêm.",
+                    "failed": "Mục không lấy được hình ảnh: {count}",
+                    "stoppedEarly": "Đã dừng trước khi xong vì thất bại ở nhiều mục liên tiếp. Hãy kiểm tra plugin chụp ảnh màn hình trong mục Plugin hoặc thử lại sau.",
+                    "broken": "Việc lấy hình ảnh bị gián đoạn. Hình ảnh đã lưu trước đó vẫn nằm trong các mục.",
+                    "show": "Hiển thị hình ảnh"
+                },
+                "links": {
+                    "title": "Tìm liên kết giữa các mục",
+                    "description": "Đọc trang web của từng mục và thêm liên kết đến các sản phẩm khác được nhắc đến, như sản phẩm thay thế và tích hợp. Liên kết đã có được giữ nguyên.",
+                    "which": "Những mục nào",
+                    "onlyMissing": "Chỉ các mục chưa có liên kết ({count})",
+                    "all": "Tất cả các mục ({count})",
+                    "credits": "AI đọc từng trang. Việc này dùng tín dụng AI.",
+                    "start": "Tìm liên kết ({count})"
+                },
                 "editDetails": {
                     "title": "Sửa chi tiết",
                     "description": "Sửa tên, nội dung, danh mục, liên kết, thương hiệu hoặc hình ảnh. Địa chỉ của trang giữ nguyên nên các liên kết đến trang vẫn hoạt động.",
@@ -9959,8 +10372,8 @@
                 },
                 "price": {
                     "label": "Giá (Không bắt buộc)",
-                    "placeholder": "$24.00",
-                    "help": "Hiển thị đúng như bạn viết, ví dụ $24.00. Cũng có thể ghi “Price on request”. Tối đa 40 ký tự.",
+                    "placeholder": "{amount}",
+                    "help": "Hiển thị đúng như bạn viết, ví dụ {amount}. Cũng có thể ghi “Price on request”. Tối đa 40 ký tự.",
                     "edit": "Sửa giá",
                     "editDescription": "Cửa hàng hiển thị giá này ở sản phẩm. Để trống để bỏ giá."
                 },
@@ -11062,6 +11475,30 @@
                 "communityPrDisabled": "Xử lý PR cộng đồng đã tắt",
                 "communityPrSettingsUpdated": "Cài đặt PR cộng đồng cập nhật",
                 "communityPrUpdateFailed": "Cập nhật cài đặt PR cộng đồng thất bại",
+                "communityPrStatus": {
+                    "loading": "Đang đọc lần kiểm tra gần nhất…",
+                    "loadFailed": "Không tải được lần kiểm tra gần nhất.",
+                    "retry": "Thử lại",
+                    "lastCheck": "Lần kiểm tra gần nhất",
+                    "neverChecked": "Chưa kiểm tra lần nào. Các pull request đang mở được kiểm tra mỗi giờ.",
+                    "paused": "Work này đang tạm dừng, nên việc kiểm tra mỗi giờ sẽ chờ đến khi bạn tiếp tục.",
+                    "added": "Số mục đã thêm đến nay",
+                    "repository": "Kho mã",
+                    "applyingOff": "Việc thêm mục từ pull request đang tắt trên bản cài đặt này. Các pull request vẫn mở để bạn xem xét và không có gì được thêm. Người vận hành bản cài đặt có thể bật lên.",
+                    "checkNow": "Kiểm tra ngay",
+                    "checking": "Đang kiểm tra…",
+                    "itemsAdded": "{count, plural, other {Đã thêm # mục}}",
+                    "nothingNew": "Đã kiểm tra. Không có gì mới để thêm.",
+                    "noAnswer": "Việc kiểm tra chưa phản hồi. Có thể nó vẫn đang chạy, hãy quay lại đây sau vài phút.",
+                    "problem": {
+                        "title": "Lần kiểm tra gần nhất gặp sự cố",
+                        "gitConnection": "Kết nối Git của chủ sở hữu Work này không có hoặc đã hết hạn. Chủ sở hữu kết nối lại trong phần cài đặt tài khoản, sau đó bạn có thể kiểm tra lại.",
+                        "repositoryAccess": "Không tìm thấy kho mã, hoặc tài khoản Git đã kết nối không được ghi vào đó. Hãy xem lại tên kho và quyền của tài khoản, rồi kiểm tra lại.",
+                        "aiCredits": "Nhà cung cấp AI đã hết tín dụng hoặc tạm thời không nhận thêm yêu cầu. Hãy nạp tín dụng hoặc chọn nhà cung cấp khác, rồi kiểm tra lại.",
+                        "aiProvider": "Nhà cung cấp AI không chấp nhận khóa của mình. Hãy xem lại khóa trong phần cài đặt plugin, rồi kiểm tra lại.",
+                        "unknown": "Đã xảy ra lỗi trong lúc kiểm tra. Hãy kiểm tra lại sau vài phút. Nội dung lỗi:"
+                    }
+                },
                 "websiteConfig": {
                     "title": "Cấu hình Trang web",
                     "subtitle": "Tùy chỉnh giao diện và hành vi của trang web Work của bạn",
@@ -11538,6 +11975,45 @@
                             "title": "Không rõ trạng thái",
                             "message": "Chưa có lần triển khai nào gần đây."
                         }
+                    }
+                },
+                "history": {
+                    "title": "Lịch sử triển khai",
+                    "description": "Các lần triển khai gần đây của trang web này, mới nhất ở trên.",
+                    "loading": "Đang tải các lần triển khai…",
+                    "empty": "Chưa có lần triển khai nào được ghi lại cho trang web này.",
+                    "loadFailed": "Không tải được các lần triển khai. Trang web của bạn không bị ảnh hưởng.",
+                    "tryAgain": "Thử lại",
+                    "showMore": "Hiện thêm",
+                    "results": {
+                        "online": "Đã lên mạng",
+                        "failed": "Thất bại",
+                        "timedOut": "Hết thời gian",
+                        "canceled": "Đã hủy",
+                        "inProgress": "Đang chạy",
+                        "unknown": "Không rõ kết quả"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}, cụm riêng",
+                        "sharedCluster": "{provider}, cụm dùng chung của Ever Works",
+                        "internalCluster": "{provider}, cụm nội bộ của Ever Works",
+                        "ownAccount": "{provider}, tài khoản riêng",
+                        "platformAccount": "{provider}, tài khoản của Ever Works"
+                    },
+                    "starts": {
+                        "person": "Do {name} bắt đầu",
+                        "byHand": "Bắt đầu thủ công",
+                        "schedule": "Bắt đầu theo lịch",
+                        "contentChange": "Bắt đầu sau khi nội dung thay đổi",
+                        "templateUpdate": "Bắt đầu sau khi cập nhật mẫu"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub không bắt đầu bản dựng của trang web. Hãy kiểm tra kết nối GitHub rồi triển khai lại.",
+                        "reported": "Lần triển khai kết thúc với lỗi. Nội dung được báo:",
+                        "noReason": "Lần triển khai kết thúc với lỗi mà không có lý do được báo. Nhật ký bản dựng nằm trong mục Actions của kho lưu trữ trang web trên GitHub.",
+                        "timedOut": "Nền tảng ngừng chờ trước khi trang web trả lời. Có thể trang đã lên mạng sau đó: hãy mở để kiểm tra hoặc triển khai lại.",
+                        "canceled": "Đã dừng, hoặc được thay bằng một lần triển khai mới hơn.",
+                        "unknown": "Không ghi lại được lần triển khai này kết thúc ra sao. Hãy mở trang web để kiểm tra hoặc triển khai lại."
                     }
                 },
                 "noProviderAlert": {
@@ -12299,6 +12775,30 @@
                         "documentTitle": "Phong cách viết",
                         "outline": "## Ngữ pháp và thì\n\n## Định dạng\n"
                     }
+                },
+                "companyDocuments": {
+                    "title": "Tài liệu công ty",
+                    "lead": "Tổ chức của bạn xuất bản các tài liệu này cho mọi Work. Hãy chọn Work này sẽ dùng chúng thế nào.",
+                    "count": "{count, plural, =0 {Không có tài liệu công ty} other {# tài liệu công ty}}",
+                    "modes": {
+                        "inherit": "Dùng tài liệu công ty",
+                        "override": "Chỉ tài liệu của Work này",
+                        "disabled": "Không dùng tài liệu nào"
+                    },
+                    "explain": {
+                        "inherit": "AI đọc tài liệu của công ty sau tài liệu của Work này. Tài liệu của Work này ở cùng địa chỉ sẽ thay cho tài liệu của công ty.",
+                        "override": "AI chỉ đọc các tài liệu loại này của Work này.",
+                        "disabled": "AI không tự động nhận tài liệu loại này, kể cả tài liệu của Work này."
+                    },
+                    "explainSeo": {
+                        "inherit": "Tài liệu của công ty hiển thị trong danh sách của Work này. AI không tự động nhận chúng.",
+                        "override": "Ở đây chỉ hiển thị tài liệu của riêng Work này."
+                    },
+                    "readOnly": "Chỉ những người có thể chỉnh sửa Work này mới thay đổi được mục này.",
+                    "saved": "Đã lưu",
+                    "loadFailed": "Không tải được các cài đặt này. Hãy tải lại trang để thử lại.",
+                    "errorForbidden": "Bạn không còn chỉnh sửa được Work này nên không có gì thay đổi. Hãy yêu cầu chủ sở hữu cấp quyền.",
+                    "errorFailed": "Chưa lưu được và không có gì thay đổi. Hãy thử lại sau giây lát."
                 }
             },
             "runsSummary": {
@@ -14329,6 +14829,21 @@
                     "notSelectable": "Chưa khả dụng",
                     "fallbackNote": "Đang hiển thị các Blueprint App tìm thấy trên GitHub — danh mục tuyển chọn hiện không khả dụng."
                 }
+            },
+            "project": {
+                "open": "Tạo dự án",
+                "hint": "Chỉ có công việc và con người? Dự án không cần kho mã hay trang web.",
+                "title": "Tạo dự án",
+                "subtitle": "Một dự án gồm các Task, mục tiêu và một nhóm. Dự án không có kho mã và không có trang web.",
+                "nameLabel": "Tên dự án",
+                "namePlaceholder": "Chuyển văn phòng",
+                "descriptionLabel": "Mô tả (không bắt buộc)",
+                "descriptionPlaceholder": "Cần làm gì, và khi nào phải xong",
+                "submit": "Tạo dự án",
+                "submitting": "Đang tạo dự án…",
+                "success": "Đã tạo dự án “{name}”",
+                "failed": "Không thể tạo dự án. Nội dung bạn nhập vẫn còn đây: hãy thử lại.",
+                "unavailable": "Dự án đang bị tắt trên bản cài đặt này. Hãy nhờ quản trị viên bật lên."
             }
         },
         "gitProvider": {
@@ -14869,6 +15384,31 @@
                 "lockedWhileRunning": "Tạm dừng vòng lặp để đổi Work.",
                 "saved": "Đã lưu Work",
                 "saveError": "Không thể đổi Work"
+            },
+            "workMetrics": {
+                "source": "Số liệu của Work",
+                "countedBy": "Được đếm bởi",
+                "openPlugins": "Mở plugin của Work",
+                "analyticsNotConnected": {
+                    "title": "Kết nối phân tích để đo chuyển đổi",
+                    "body": "Mục tiêu này đếm số chuyển đổi của Work. Hãy bật trên Work một plugin số liệu có đếm chuyển đổi và điền phần cài đặt của plugin đó. Cho đến lúc đó Mục tiêu chưa có số liệu và không có gì được ghi lại."
+                },
+                "windowNotSupported": {
+                    "title": "Không thể đo khoảng thời gian này",
+                    "body": "{provider} đếm chuyển đổi theo: {windows}. Mục tiêu này dùng “{window}”. Hãy tạo Mục tiêu mới với một trong các khoảng thời gian đếm được."
+                },
+                "workMissing": {
+                    "title": "Chọn Work cần đo",
+                    "body": "Mục tiêu này đo một Work nhưng chưa chọn Work nào. Hãy mở thẻ Nhật ký tiến độ và chọn Work."
+                },
+                "workUnavailable": {
+                    "title": "Không thể mở Work của Mục tiêu này",
+                    "body": "Work đã bị xóa hoặc bạn không còn quyền truy cập. Mục tiêu giữ nguyên lịch sử và không nhận số liệu mới."
+                },
+                "metricUnknown": {
+                    "title": "Work không có số liệu này",
+                    "body": "Không có số liệu nào tên là “{metric}”. Mục tiêu có thể đo Agent, Task đang mở, ngày hoạt động và chuyển đổi của một Work. Hãy tạo Mục tiêu mới với một trong số đó."
+                }
             }
         },
         "sidebar": {
@@ -15959,6 +16499,34 @@
             },
             "noBlueprintsForKind": "Chưa có blueprint nào cho loại Work này."
         },
+        "workSkills": {
+            "title": "Skill",
+            "subtitle": "Chọn các Skill mà Work này tuân theo. Chúng áp dụng cho những lượt chạy bạn bắt đầu hoặc lên lịch, và cho các Agent của Work này.",
+            "subtitleAgentsOnly": "Chọn các Skill mà Agent của Work này tuân theo.",
+            "attachLabel": "Gắn một Skill",
+            "attachPlaceholder": "Chọn từ thư viện của bạn",
+            "attach": "Gắn",
+            "attaching": "Đang gắn…",
+            "attachFailed": "Chưa gắn được Skill. Hãy thử lại.",
+            "libraryEmpty": "Thư viện của bạn chưa có Skill nào. Hãy cài đặt hoặc viết một Skill rồi gắn ở đây.",
+            "allAttached": "Mọi Skill trong thư viện của bạn đã được gắn vào Work này.",
+            "openLibrary": "Mở các Skill của bạn",
+            "empty": "Chưa có Skill nào được gắn vào Work này.",
+            "generation": "Tạo nội dung",
+            "agents": "Agent của Work này",
+            "allAgents": "Tất cả Agent",
+            "switchName": "{use}: {skill}",
+            "detach": "Gỡ",
+            "detachSkill": "Gỡ {skill}",
+            "detachFailed": "Chưa gỡ được Skill. Hãy thử lại.",
+            "changeFailed": "Chưa lưu được thay đổi. Hãy thử lại.",
+            "switchedOff": "Đang tắt nên không lượt chạy nào dùng Skill này. Mở Skill để bật.",
+            "waitingForReview": "Đang chờ bạn xem xét nên chưa lượt chạy nào dùng Skill này. Mở Skill để xem xét.",
+            "accountTitle": "Gắn với toàn bộ tài khoản của bạn",
+            "accountHint": "Các Skill này cũng áp dụng cho Work này. Mở một Skill để gỡ.",
+            "loadFailed": "Chưa tải được các Skill của Work này. Hãy thử lại.",
+            "tryAgain": "Thử lại"
+        },
         "workPlugins": {
             "title": "Plugin của Work",
             "subtitle": "Cấu hình plugin cho Work này",
@@ -16388,6 +16956,104 @@
                 "resumeRefused": "Không thể tiếp tục “{name}”. Trang lịch trình của nó cho biết còn thiếu gì.",
                 "planLimit": "Gói của bạn không cho phép thêm Work có lịch trình. Hãy tạm dừng một Work khác hoặc đổi gói.",
                 "openSchedule": "Mở lịch trình của nó"
+            },
+            "calendar": {
+                "layout": {
+                    "label": "Cách hiển thị lịch trình",
+                    "list": "Danh sách",
+                    "calendar": "Lịch"
+                },
+                "loading": "Đang tải lịch…",
+                "failedTitle": "Không tải được lịch",
+                "failedBody": "Không có gì bị thay đổi và danh sách vẫn hoạt động. Hãy thử lại sau giây lát.",
+                "emptyWeek": "Không có gì chạy trong tuần này",
+                "emptyMonth": "Không có gì chạy trong tháng này",
+                "nextAt": "Thời điểm dự kiến tiếp theo là {when}.",
+                "nothingNext": "Không lịch trình nào có thời điểm sắp tới.",
+                "jump": "Đi tới đó",
+                "times": "{count, plural, other {# lần}}",
+                "more": "+{count} mục nữa",
+                "fewer": "Hiện ít hơn",
+                "wholeDay": "Cả ngày",
+                "hour": "Giờ",
+                "week": "Tuần",
+                "weekOf": "Tuần từ {day}",
+                "chipName": "{schedule}, {when}, {outcome}",
+                "outcomes": {
+                    "upcoming": "Dự kiến",
+                    "paused": "Tạm dừng",
+                    "running": "Đang chạy",
+                    "ran": "Đã chạy",
+                    "failed": "Thất bại",
+                    "didNotRun": "Không chạy",
+                    "unknown": "Không rõ"
+                },
+                "reasons": {
+                    "pausedAtTheTime": "Lịch trình đang tạm dừng.",
+                    "noAgent": "Task đã được tạo nhưng không có Agent nào để chạy.",
+                    "tooManyOpen": "Đã bỏ qua: quá nhiều Task của lịch trình này vẫn đang mở.",
+                    "cancelled": "Lượt chạy đã bị hủy.",
+                    "computerOffline": "Máy tính đang ngoại tuyến.",
+                    "stillRunning": "Lượt chạy trước đó vẫn chưa xong.",
+                    "syncSkipped": "Lần đồng bộ đã bị bỏ qua. Hoạt động cho biết lý do."
+                },
+                "unknownBody": "Không có ghi nhận nào cho biết nó đã chạy hay chưa.",
+                "plannedFor": "Dự kiến lúc {when}",
+                "openSchedule": "Mở lịch trình",
+                "openRun": "Mở lượt chạy",
+                "openRecord": "Xem nó đã làm gì",
+                "cut": "Các lịch trình này có nhiều thời điểm hơn chỗ hiển thị, nên chỉ những lần đầu được hiện: {names}",
+                "eventDriven": "Lịch trình kích hoạt theo sự kiện và không có thời điểm ở đây: {count}",
+                "degraded": "Thời điểm của chúng bị thiếu ở đây hoặc được đánh dấu là không rõ."
+            },
+            "pauseAll": {
+                "button": "Tạm dừng tất cả",
+                "buttonOfAgent": "Tạm dừng mọi lịch trình của {agent}",
+                "title": "Tạm dừng mọi lịch trình trong không gian làm việc này?",
+                "titleOfAgent": "Tạm dừng mọi lịch trình của {agent}?",
+                "titleOfUnnamedAgent": "Tạm dừng mọi lịch trình của Agent này?",
+                "nothingDeleted": "Không có gì bị xóa. Thời gian, hướng dẫn và tùy chọn giữ nguyên.",
+                "counting": "Đang đếm lịch trình…",
+                "countFailed": "Không đếm được lịch trình. Chưa có gì thay đổi.",
+                "willPause": "{count, plural, other {# lịch trình sẽ được tạm dừng.}}",
+                "withHeartbeat": "Trong đó có nhịp của Agent.",
+                "withHeartbeats": "Trong đó có nhịp của các Agent.",
+                "withMissions": "{count, plural, other {# sứ mệnh bị tạm dừng toàn bộ và không đưa ra ý tưởng mới.}}",
+                "leftOut": "{count, plural, other {# lịch trình vẫn bật vì được quản lý ở nơi khác hoặc bạn không được phép tạm dừng.}}",
+                "undoHint": "Bạn có thể hoàn tác trong 15 phút.",
+                "runsGoOn": "{count, plural, other {# lượt chạy đang diễn ra hoặc đang chờ và sẽ không bị dừng.}}",
+                "showRuns": "Hiện các lượt chạy này",
+                "unreadStayOn": "Chúng vẫn bật. Hãy thử lại sau giây lát để tạm dừng cả chúng.",
+                "nothingOn": "Không có lịch trình nào đang bật mà bạn có thể tạm dừng ở đây.",
+                "tooMany": "Mỗi lần chỉ tạm dừng được tối đa {limit} lịch trình. Bạn có {count}. Hãy tạm dừng theo từng Agent.",
+                "tooManyOfAgent": "Mỗi lần chỉ tạm dừng được tối đa {limit} lịch trình. Agent này có {count}. Hãy tạm dừng từng lịch trình trong danh sách.",
+                "chooseAgent": "Chọn một Agent",
+                "typeWord": "Nhập {word} để xác nhận",
+                "cancel": "Hủy",
+                "confirm": "{count, plural, other {Tạm dừng # lịch trình}}",
+                "confirmWaiting": "Tạm dừng",
+                "failed": "Không tạm dừng được các lịch trình. Hãy kiểm tra danh sách rồi thử lại.",
+                "rateLimited": "Quá nhiều lần. Hãy đợi một phút rồi thử lại.",
+                "done": "{count, plural, other {# lịch trình đã tạm dừng.}}",
+                "doneLeftOut": "{count, plural, other {# vẫn bật. Danh sách cho biết lịch trình nào.}}",
+                "paused": "{count, plural, other {# lịch trình đã tạm dừng lúc {time}.}}",
+                "pausedOfAgent": "{count, plural, other {# lịch trình của {agent} đã tạm dừng lúc {time}.}}",
+                "undoUntil": "Bạn có thể hoàn tác đến {time}.",
+                "undoOver": "Đã hết thời gian hoàn tác. Hãy tiếp tục từng lịch trình một.",
+                "undo": "Hoàn tác",
+                "undoing": "Đang hoàn tác…",
+                "showPaused": "Hiện các lịch trình đã tạm dừng",
+                "close": "Đóng",
+                "undone": "{count, plural, other {# lịch trình đã bật lại.}}",
+                "undonePartly": "Đã tiếp tục {restored} trên {total}.",
+                "undoLeftAlone": {
+                    "changed": "{count, plural, other {# đã thay đổi sau khi tạm dừng và được giữ nguyên.}}",
+                    "removed": "{count, plural, other {# không còn tồn tại.}}",
+                    "failed": "{count, plural, other {# không tiếp tục được.}}"
+                },
+                "undoFailed": "Không tiếp tục được các lịch trình. Hãy thử lại.",
+                "undoLater": "Hiện không đọc được một số lịch trình. Hãy thử hoàn tác lại sau giây lát.",
+                "alreadyUndone": "Lần tạm dừng này đã được hoàn tác."
             }
         },
         "triggers": {
@@ -17324,6 +17990,16 @@
                     "recentActivity": "hoạt động gần đây"
                 }
             },
+            "hideBlocks": {
+                "options": "Tùy chọn cho “{block}”",
+                "hide": "Ẩn mục này",
+                "hidden": "Đã ẩn “{block}”. Bạn có thể hiện lại ở cuối trang.",
+                "showHidden": "Hiện các mục đã ẩn ({count})",
+                "show": "Hiện",
+                "showOne": "Hiện “{block}”",
+                "showAll": "Hiện tất cả",
+                "failed": "Chưa lưu được thay đổi. Hãy thử lại."
+            },
             "summaryError": {
                 "title": "Không thể tải báo cáo buổi sáng của bạn.",
                 "body": "Mọi thứ vẫn đang chạy, chỉ là màn hình này hiện không hiển thị được.",
@@ -17564,6 +18240,79 @@
                 "filterGroup": "Lọc theo nhóm",
                 "removeFilter": "Bỏ bộ lọc",
                 "close": "Đóng"
+            },
+            "stateful": {
+                "commands": {
+                    "pauseAgent": "Tạm dừng Agent",
+                    "resumeAgent": "Tiếp tục Agent",
+                    "runAgent": "Chạy Agent ngay",
+                    "pauseMission": "Tạm dừng Sứ mệnh",
+                    "resumeMission": "Tiếp tục Sứ mệnh",
+                    "runWorkSchedule": "Chạy lịch trình của Work ngay",
+                    "runTask": "Chạy Task"
+                },
+                "aliases": {
+                    "pauseAgent": "dừng agent, ngưng agent, treo agent",
+                    "resumeAgent": "mở lại agent, cho agent chạy tiếp, bỏ tạm dừng agent",
+                    "runAgent": "khởi động agent, bắt đầu agent, kích hoạt lần chạy agent",
+                    "pauseMission": "dừng sứ mệnh, ngưng sứ mệnh, treo sứ mệnh",
+                    "resumeMission": "mở lại sứ mệnh, cho sứ mệnh chạy tiếp, bỏ tạm dừng sứ mệnh",
+                    "runWorkSchedule": "cập nhật work ngay, bắt đầu cập nhật, tự động hóa",
+                    "runTask": "bắt đầu task, khởi động task, thực hiện task"
+                },
+                "questions": {
+                    "agent": "Agent nào?",
+                    "mission": "Sứ mệnh nào?",
+                    "work": "Work nào?",
+                    "task": "Task nào?"
+                },
+                "reasons": {
+                    "ownerOnly": "Cần quyền chủ sở hữu",
+                    "editorOnly": "Cần quyền biên tập",
+                    "alreadyPaused": "Đã tạm dừng",
+                    "notPaused": "Không tạm dừng",
+                    "notActivated": "Chưa được kích hoạt",
+                    "alreadyRunning": "Đang chạy",
+                    "resumeFirst": "Hãy tiếp tục trước",
+                    "notActive": "Không hoạt động",
+                    "completed": "Đã hoàn thành",
+                    "noSchedule": "Chưa có lịch trình",
+                    "schedulePaused": "Lịch trình đang tạm dừng",
+                    "workPaused": "Work đang tạm dừng",
+                    "offline": "Bạn đang ngoại tuyến"
+                },
+                "titles": {
+                    "pause": "Tạm dừng {name}?",
+                    "resume": "Tiếp tục {name}?",
+                    "run": "Chạy {name} ngay?",
+                    "runSchedule": "Chạy lịch trình của {name} ngay?"
+                },
+                "effects": {
+                    "pauseAgent": "Lần chạy đang diễn ra sẽ hoàn tất trước. Sau đó Agent không bắt đầu việc gì mới cho đến khi bạn cho tiếp tục.",
+                    "resumeAgent": "Agent nhận việc trở lại. Những việc đã chờ trong lúc tạm dừng sẽ bắt đầu ngay, từ việc cũ nhất.",
+                    "runAgent": "Agent bắt đầu một lần chạy ngay, bất kể lịch trình của nó. Một lần chạy có thể tốn tiền.",
+                    "pauseMission": "Sứ mệnh không bắt đầu việc gì mới cho đến khi bạn cho tiếp tục. Các Ý tưởng và Work của nó vẫn giữ nguyên.",
+                    "resumeMission": "Sứ mệnh hoạt động trở lại và tiếp tục từ chỗ đã dừng.",
+                    "runWorkSchedule": "Lần cập nhật theo lịch của Work này bắt đầu ngay. Việc này có thể tốn tiền.",
+                    "runTask": "Agent của Task này bắt đầu làm ngay. Một lần chạy có thể tốn tiền."
+                },
+                "actions": {
+                    "pause": "Tạm dừng",
+                    "resume": "Tiếp tục",
+                    "run": "Chạy ngay",
+                    "cancel": "Hủy"
+                },
+                "done": {
+                    "pause": "{name} đã tạm dừng.",
+                    "resume": "{name} đã hoạt động trở lại.",
+                    "run": "Đã bắt đầu chạy {name}.",
+                    "runSchedule": "Đã bắt đầu cập nhật {name}."
+                },
+                "refused": "Không có gì thay đổi với {name}",
+                "back": "Quay lại",
+                "choose": "Chọn",
+                "tryAgain": "Thử lại",
+                "typeToFindMore": "Chưa hiển thị hết. Nhập tên để tìm các mục còn lại."
             }
         },
         "licenceNotice": {
@@ -17864,6 +18613,7 @@
             "members": "Thành viên",
             "history": "Lịch sử",
             "comparisons": "So sánh",
+            "skills": "Skill",
             "plugins": "Plugin",
             "templates": "Mẫu",
             "catalog": "Danh mục",
@@ -17881,7 +18631,8 @@
             "help": "Trợ giúp",
             "deleteAccount": "Xóa tài khoản của bạn",
             "about": "Giới thiệu",
-            "onboarding": "Bắt đầu"
+            "onboarding": "Bắt đầu",
+            "whatsNew": "Có gì mới"
         }
     },
     "api": {
@@ -18086,6 +18837,13 @@
             "customValue": "Nhập giá trị tùy chỉnh…",
             "setValue": "Đặt",
             "whichNumber": "Ý bạn là số nào?"
+        },
+        "searchPicker": {
+            "searchByName": "Tìm theo tên…",
+            "searching": "Đang tìm kiếm…",
+            "failed": "Yêu cầu tìm kiếm không đến được máy chủ. Hãy kiểm tra kết nối rồi thử lại.",
+            "tryAgain": "Thử lại",
+            "onlyFirst": "Chỉ hiển thị {count, number} mục đầu tiên. Nhập tên để tìm các mục còn lại."
         },
         "theme": {
             "toggle": "Chuyển đổi chủ đề",

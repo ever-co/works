@@ -35,6 +35,7 @@ vi.mock('./ScreenshotProviderDialog', () => ({ ScreenshotProviderDialog: () => n
 import { AddItemModal } from './AddItemModal';
 import { ItemCard } from './ItemCard';
 import { ItemsProvider } from './ItemsContext';
+import { PriceField } from './PriceField';
 
 const mug = {
     slug: 'mug',
@@ -99,6 +100,17 @@ describe('the price of a product', () => {
         await waitFor(() => expect(onUpdate).toHaveBeenCalledWith({ price: undefined }));
         const [, change] = mocks.updateItem.mock.calls[0];
         expect(change.price).toBeNull();
+    });
+
+    it('has an example in the language of the page', () => {
+        render(
+            <NextIntlClientProvider locale="de" messages={localeMessages('de')} timeZone="UTC">
+                <PriceField value="" onChange={vi.fn()} />
+            </NextIntlClientProvider>,
+        );
+
+        expect(screen.getByPlaceholderText(/^24,00\s\$$/)).toBeTruthy();
+        expect(screen.getByText(/zum Beispiel 24,00\s\$\./)).toBeTruthy();
     });
 
     it('is nowhere on the card of any other Work', () => {

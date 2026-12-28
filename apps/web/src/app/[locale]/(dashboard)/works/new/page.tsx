@@ -22,6 +22,7 @@ import {
     type InitialWorkKind,
 } from '@/lib/work-kinds/chip-values';
 import { getDisabledWorkKinds } from '@/lib/feature-flags/work-kinds';
+import { isProjectWorksEnabled } from '@/lib/feature-flags/project-works';
 import { fetchWorkTemplateCatalog } from '@/lib/api/work-templates.server';
 import type { WorkBlueprintEntry } from '@/lib/api/work-templates';
 import type { DeployProvider } from './deploy-provider-selector';
@@ -243,7 +244,10 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
     // Fail-open: no PostHog config / errors / missing flags → everything
     // enabled. The current user id is the flag distinct id so per-user /
     // percentage rollouts work; falls back to 'anonymous' otherwise.
-    const disabledSet = await getDisabledWorkKinds(ALL_WORK_KIND_CHIP_VALUES, user.id);
+    const [disabledSet, projectWorksEnabled] = await Promise.all([
+        getDisabledWorkKinds(ALL_WORK_KIND_CHIP_VALUES, user.id),
+        isProjectWorksEnabled(),
+    ]);
     const disabledKinds = Array.from(disabledSet);
 
     // Whether this user's Works are pushed to the managed Ever Works GitHub
@@ -302,6 +306,7 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
             appBlueprintHandoff={appBlueprintHandoff}
             disabledKinds={disabledKinds}
             managedGitStorage={managedStorage.managedGitActive}
+            projectWorksEnabled={projectWorksEnabled}
             returnedFromConnect={Boolean(params.oauth_provider)}
         />
     );

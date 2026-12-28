@@ -7,6 +7,7 @@ import {
     UpdateDateColumn,
 } from 'typeorm';
 import type {
+    InboxAnswerEffect,
     InboxArchivedReason,
     InboxItemEmailMeta,
     InboxItemKind,
@@ -15,6 +16,7 @@ import type {
     InboxItemSourceMeta,
     InboxItemSourceType,
     InboxItemStatus,
+    InboxWithdrawnAnswer,
 } from '@ever-works/contracts';
 import { PortableDateColumn } from './_types';
 
@@ -163,6 +165,18 @@ export class InboxItem {
     /** Which structured option was picked, when there were options. */
     @Column({ type: 'varchar', length: 64, nullable: true })
     answerOptionId?: string | null;
+
+    /**
+     * What the recorded answer did: the run it started or reached, and whether
+     * anything can still be called back. Decides if the answer may be undone.
+     * Never holds the answer. NULL = not recorded, and then it is not undone.
+     */
+    @Column({ type: 'simple-json', nullable: true })
+    answerEffect?: InboxAnswerEffect | null;
+
+    /** The answers the owner took back, oldest first, each with who and when. NULL = none. */
+    @Column({ type: 'simple-json', nullable: true })
+    withdrawnAnswers?: InboxWithdrawnAnswer[] | null;
 
     /**
      * My Decisions — when a human first opened this item: stamped once, by

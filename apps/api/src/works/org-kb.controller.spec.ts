@@ -28,6 +28,7 @@ describe('OrgKbController', () => {
         deleteOrgDocument: jest.Mock;
         resolveInheritableDocuments: jest.Mock;
         getInheritedDocument: jest.Mock;
+        updateInheritanceSettings: jest.Mock;
     };
     let membership: { ensureMember: jest.Mock; ensureAdmin: jest.Mock };
     let ownership: { ensureCanView: jest.Mock };
@@ -43,6 +44,7 @@ describe('OrgKbController', () => {
             deleteOrgDocument: jest.fn().mockResolvedValue(true),
             resolveInheritableDocuments: jest.fn().mockResolvedValue([]),
             getInheritedDocument: jest.fn().mockResolvedValue({ body: 'x' }),
+            updateInheritanceSettings: jest.fn().mockResolvedValue({ companyDocuments: null }),
         };
         membership = {
             ensureMember: jest.fn().mockResolvedValue({ id: 'o-1', tenantId: 't-1' }),
@@ -59,6 +61,18 @@ describe('OrgKbController', () => {
     });
 
     afterEach(() => jest.restoreAllMocks());
+
+    it('lets a person choose the company documents of a Work, not a run of it', async () => {
+        const choice = { legal: 'override' as const };
+        await controller.updateInheritance(auth, 'w-1', choice);
+        expect(kb.updateInheritanceSettings).toHaveBeenCalledWith('w-1', 'u-1', choice);
+
+        kb.updateInheritanceSettings.mockClear();
+        const run = { fleetRunCredential: { jobId: 'job-1' } } as never;
+        const change = controller.updateInheritance(auth, 'w-1', choice, run);
+        await expect(change).rejects.toBeInstanceOf(ForbiddenException);
+        expect(kb.updateInheritanceSettings).not.toHaveBeenCalled();
+    });
 
     describe('one document of the Organization', () => {
         const notMine = new NotFoundException('Organization o-1 not found');

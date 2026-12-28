@@ -1,3 +1,4 @@
+import type { RunLedgerExportRow } from '@ever-works/contracts';
 import type { AgentRun } from '../entities/agent-run.entity';
 import { ledgerCursorOf, parseLedgerCursor, RunLedgerService } from './run-ledger.service';
 
@@ -17,6 +18,7 @@ describe('RunLedgerService', () => {
 
     let repo: {
         listLedgerPage: jest.Mock;
+        listLedgerExportBatch: jest.Mock;
         countLedger: jest.Mock;
         aggregateLedger: jest.Mock;
         countScheduledFailuresByAgent: jest.Mock;
@@ -58,6 +60,7 @@ describe('RunLedgerService', () => {
     beforeEach(() => {
         repo = {
             listLedgerPage: jest.fn().mockResolvedValue([]),
+            listLedgerExportBatch: jest.fn().mockResolvedValue([]),
             countLedger: jest.fn().mockResolvedValue(0),
             aggregateLedger: jest.fn().mockResolvedValue([]),
             countScheduledFailuresByAgent: jest.fn().mockResolvedValue([]),
@@ -89,6 +92,111 @@ describe('RunLedgerService', () => {
             expect(parseLedgerCursor('abc_r1')).toBeUndefined();
             expect(parseLedgerCursor('_r1')).toBeUndefined();
             expect(parseLedgerCursor(undefined)).toBeUndefined();
+        });
+    });
+
+    describe('createExport', () => {
+        const NOVEMBER = {
+            granularity: 'month',
+            date: '2026-11-15',
+            timezone: 'UTC',
+            now: new Date('2026-12-01T10:00:00.000Z'),
+        };
+
+        async function rowsOf(batches: AsyncIterable<RunLedgerExportRow[]>) {
+            const all: RunLedgerExportRow[] = [];
+            for await (const batch of batches) all.push(...batch);
+            return all;
+        }
+
+        it('reads the window, filters and scope of the list, for the asking user only', async () => {
+            const filters = { agentIds: ['a1'], statuses: ['failed' as const] };
+            repo.countLedger.mockResolvedValue(1);
+            repo.listLedgerExportBatch.mockResolvedValue([run()]);
+
+            const file = await service.createExport(USER, { ...NOVEMBER, filters }, SCOPE);
+            await rowsOf(file.batches);
+
+            const range = {
+                from: new Date('2026-11-01T00:00:00.000Z'),
+                to: new Date('2026-12-01T00:00:00.000Z'),
+            };
+            const read = expect.objectContaining(filters);
+            expect(file).toMatchObject({ firstDay: '2026-11-01', lastDay: '2026-11-30' });
+            expect(repo.countLedger).toHaveBeenCalledWith(USER, range, read, SCOPE);
+            expect(repo.listLedgerExportBatch).toHaveBeenCalledWith(
+                USER,
+                range,
+                read,
+                1_000,
+                undefined,
+                SCOPE,
+            );
+        });
+
+        it('goes on after a full batch from its last run', async () => {
+            const full = Array.from({ length: 1_000 }, (_, index) => run({ id: `r${index}` }));
+            repo.countLedger.mockResolvedValue(1_001);
+            repo.listLedgerExportBatch
+                .mockResolvedValueOnce(full)
+                .mockResolvedValueOnce([run({ id: 'last' })]);
+
+            const file = await service.createExport(USER, NOVEMBER);
+            const rows = await rowsOf(file.batches);
+
+            expect(rows).toHaveLength(1_001);
+            expect(repo.listLedgerExportBatch.mock.calls[1][4]).toEqual({
+                at: new Date('2026-09-13T09:00:00.000Z'),
+                id: 'r999',
+            });
+        });
+
+        it('refuses more than 50,000 runs without reading one', async () => {
+            repo.countLedger.mockResolvedValue(50_001);
+
+            await expect(service.createExport(USER, NOVEMBER)).rejects.toMatchObject({
+                name: 'RunLedgerExportTooLargeError',
+                reason: 'rows',
+                limit: 50_000,
+                actual: 50_001,
+            });
+            expect(repo.listLedgerExportBatch).not.toHaveBeenCalled();
+        });
+
+        it('refuses a window of 93 days without asking the database', async () => {
+            const window = service.resolveWindow(NOVEMBER);
+            jest.spyOn(service, 'resolveWindow').mockReturnValue({
+                ...window,
+                from: '2026-08-30T00:00:00.000Z',
+            });
+
+            await expect(service.createExport(USER, NOVEMBER)).rejects.toMatchObject({
+                reason: 'days',
+                limit: 92,
+                actual: 93,
+            });
+            expect(repo.countLedger).not.toHaveBeenCalled();
+        });
+
+        it('names the model and leaves what was not measured empty', async () => {
+            const models = {
+                getRunModels: jest.fn().mockResolvedValue(new Map([['r1', 'model-a']])),
+            };
+            service = new RunLedgerService(repo as never, models);
+            repo.countLedger.mockResolvedValue(3);
+            repo.listLedgerExportBatch.mockResolvedValue([
+                run({ summary: 'x'.repeat(501) }),
+                run({ id: 'r2', modelRouting: { model: 'model-b' } as AgentRun['modelRouting'] }),
+                run({ id: 'r3', costCents: null, totalTokens: undefined }),
+            ]);
+
+            const file = await service.createExport(USER, NOVEMBER);
+            const rows = await rowsOf(file.batches);
+
+            expect(models.getRunModels).toHaveBeenCalledWith(['r1', 'r2', 'r3']);
+            expect(rows.map((row) => row.modelId)).toEqual(['model-a', 'model-b', null]);
+            expect(rows[0].summary).toHaveLength(500);
+            expect(rows[2]).toMatchObject({ costCents: null, totalTokens: null });
         });
     });
 

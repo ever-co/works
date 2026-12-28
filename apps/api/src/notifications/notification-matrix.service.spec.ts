@@ -96,11 +96,12 @@ describe('NotificationMatrixService', () => {
         expect(eventTypes.findAll).toHaveBeenCalledTimes(1);
     });
 
-    it('returns all 29 core events grouped in page order, with the shipped defaults selected', async () => {
+    it('returns all 34 core events grouped in page order, with the shipped defaults selected', async () => {
         const matrix = await build().getMatrix('u1');
         // 24 → 27 in 5f9c3a5d5 (FL-05 P2): the three session events, asserted by name below;
-        // 28 with Ever Connect's `ever_platform_install_request`, 29 with `task_schedule_failing`.
-        expect(matrix.events).toHaveLength(29);
+        // 28 with Ever Connect's `ever_platform_install_request`, 29 with `task_schedule_failing`;
+        // 34 with what an Agent, a Mission and a site tell their owner.
+        expect(matrix.events).toHaveLength(34);
         const groups = matrix.events.map((e) => e.group);
         expect(groups.indexOf('signals')).toBeGreaterThan(groups.lastIndexOf('needsYou'));
         expect(groups.indexOf('routine')).toBeGreaterThan(groups.lastIndexOf('signals'));
@@ -120,6 +121,7 @@ describe('NotificationMatrixService', () => {
             alternativeSurface: 'liveFeedRunsHome',
             category: 'agents',
             muteCategory: 'agent',
+            selectedTargets: [],
         });
         const budget = matrix.events.find((e) => e.key === 'budget_threshold_warning')!;
         expect(budget).toMatchObject({ emailGovernedByProfile: true, group: 'signals' });
@@ -183,6 +185,17 @@ describe('NotificationMatrixService', () => {
         });
     });
 
+    it('shows an event that is off by default as on once somebody chose a target for it', async () => {
+        subscriptions.findByUser.mockResolvedValue([
+            { eventTypeKey: 'agent_run_finished', channelIds: ['ch-1'], origin: 'matrix' },
+        ]);
+        resolver.loadOrgDefaultMap.mockResolvedValue({ work_generation_finished: ['ch-org'] });
+        const matrix = await build().getMatrix('u1');
+        const shown = (key: string) => matrix.events.find((e) => e.key === key)?.selectedTargets;
+        expect(shown('agent_run_finished')).toEqual(['ch-1']);
+        expect(shown('work_generation_finished')).toEqual(['in-app', 'ch-org']);
+    });
+
     it('applies an organisation default between the user and the event default', async () => {
         resolver.loadOrgDefaultMap.mockResolvedValue({ generation_error: ['in-app', 'ch-org'] });
         const matrix = await build().getMatrix('u1');
@@ -195,9 +208,7 @@ describe('NotificationMatrixService', () => {
     it('still renders when the organisation default lookup fails', async () => {
         resolver.loadOrgDefaultMap.mockRejectedValue(new Error('db'));
         const matrix = await build().getMatrix('u1');
-        // 27 core events since 5f9c3a5d5 (FL-05 P2), 28 with `ever_platform_install_request`,
-        // 29 with `task_schedule_failing`.
-        expect(matrix.events).toHaveLength(29);
+        expect(matrix.events).toHaveLength(34);
     });
 
     it('lists in-app, email, then the user’s channels newest first — disabled ones greyed, labels from the registry', async () => {

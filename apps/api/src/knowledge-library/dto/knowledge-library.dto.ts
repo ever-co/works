@@ -17,6 +17,7 @@ import {
 } from 'class-validator';
 import {
     KB_DOCUMENT_CLASSES,
+    KB_EXPORT_MAX_DOCS,
     KB_LIBRARY_ARCHIVED_FILTERS,
     KB_LIBRARY_FILE_BATCH_MAX,
     KB_LIBRARY_PAGE_SIZE_MAX,
@@ -146,6 +147,22 @@ export class UndoKnowledgeFolderReadDto {
     @ValidateNested({ each: true })
     @Type(() => KnowledgeReadMarkUndoDto)
     entries: KnowledgeReadMarkUndoDto[];
+}
+
+/** Body of `POST /api/knowledge/documents/export`: the documents, or one folder. */
+export class ExportKnowledgeDocumentsDto {
+    /** The service refuses a list over the one-download limit with a sentence for the person. */
+    @IsOptional()
+    @IsArray()
+    @ArrayMinSize(1)
+    @ArrayMaxSize(KB_EXPORT_MAX_DOCS)
+    @IsUUID(undefined, { each: true })
+    documentIds?: string[];
+
+    /** A shared folder, with its subfolders. */
+    @IsOptional()
+    @IsUUID()
+    folderId?: string;
 }
 
 /** Query of `GET /api/knowledge/documents/:docId/export`. */

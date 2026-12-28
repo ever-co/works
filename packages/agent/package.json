@@ -173,6 +173,10 @@
             "types": "./dist/campaigns/index.d.ts",
             "default": "./dist/campaigns/index.js"
         },
+        "./work-metrics": {
+            "types": "./dist/work-metrics/index.d.ts",
+            "default": "./dist/work-metrics/index.js"
+        },
         "./agent-approvals": {
             "types": "./dist/agent-approvals/index.d.ts",
             "default": "./dist/agent-approvals/index.js"

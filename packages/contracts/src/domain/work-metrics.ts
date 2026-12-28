@@ -111,9 +111,20 @@ export type WorkMetricState =
 	/** Resolution failed. Never fatal — the tile degrades, the page renders. */
 	| 'error';
 
+/** Why the server has no number for a metric it was asked for. */
+export type WorkMetricUnavailableReason =
+	/** The count could not be read this time. Reading again may work. */
+	| 'readFailed'
+	/** A company Work that no Organization is linked to has no Works to count. */
+	| 'organizationMissing'
+	/** The site stores its own users; the platform never receives their number. */
+	| 'keptBySite';
+
 export interface WorkMetricValue {
 	readonly id: WorkMetricId;
 	readonly state: WorkMetricState;
+	/** Why there is no value. Only the server sets it, and never together with `ok`. */
+	readonly reason?: WorkMetricUnavailableReason;
 	/** Present only when `state === 'ok'`. */
 	readonly value?: number | string;
 	/**
@@ -226,4 +237,80 @@ export const WORK_METRIC_DEFINITIONS: Record<WorkMetricId, WorkMetricDefinition>
 /** Definition lookup that tolerates an unknown id from a newer server. */
 export function getWorkMetricDefinition(id: string): WorkMetricDefinition | undefined {
 	return WORK_METRIC_DEFINITIONS[id as WorkMetricId];
+}
+
+/**
+ * Source id under which a Goal reads the numbers of one Work. It is built into the platform, so
+ * it is not a plugin: `metricSource.pluginId` carries it, `metricSource.params.workId` names the
+ * Work.
+ */
+export const WORK_METRICS_SOURCE_ID = 'work-metrics';
+
+/** The numbers of a Work a Goal can read through {@link WORK_METRICS_SOURCE_ID}. */
+export const WORK_METRICS_SOURCE_METRIC_IDS = [
+	'agents',
+	'open-tasks',
+	'days-active',
+	'conversions'
+] as const satisfies readonly WorkMetricId[];
+
+export type WorkMetricsSourceMetricId = (typeof WORK_METRICS_SOURCE_METRIC_IDS)[number];
+
+/** Why a Goal's Work number can't be read. Also the `code` of the refused evaluation. */
+export const WORK_METRICS_SOURCE_PROBLEMS = [
+	/** The metric needs analytics and no plugin that counts it is connected to the Work. */
+	'analyticsNotConnected',
+	/** The connected plugin counts the metric, but not over the Goal's window. */
+	'windowNotSupported',
+	/** Neither the metric source nor the Goal names a Work. */
+	'workMissing',
+	/** The Work was deleted, or the Goal's owner can no longer see it. */
+	'workUnavailable',
+	/** The metric id is not one of {@link WORK_METRICS_SOURCE_METRIC_IDS}. */
+	'metricUnknown'
+] as const;
+
+export type WorkMetricsSourceProblem = (typeof WORK_METRICS_SOURCE_PROBLEMS)[number];
+
+/** Whether a Goal can read its number now, without reading it. */
+export interface WorkMetricsSourceStatus {
+	/** `notChecked`: the Goal reads a plugin directly, which only an evaluation can tell. */
+	readonly state: 'ready' | 'notChecked' | WorkMetricsSourceProblem;
+	readonly workId: string | null;
+	/** The analytics plugin the number comes from; `null` when the platform counts it itself. */
+	readonly providerName: string | null;
+	/** The windows that plugin offers; empty when the platform counts the number itself. */
+	readonly supportedWindows: readonly string[];
+}
+
+export function isWorkMetricsSourceMetricId(id: string): id is WorkMetricsSourceMetricId {
+	return (WORK_METRICS_SOURCE_METRIC_IDS as readonly string[]).includes(id);
+}
+
+export function isWorkMetricsSourceProblem(code: unknown): code is WorkMetricsSourceProblem {
+	return (WORK_METRICS_SOURCE_PROBLEMS as readonly unknown[]).includes(code);
+}
+
+/** The metrics `GET /api/works/:id/metrics` answers for. Every other tile is resolved by its reader. */
+export const SERVER_WORK_METRIC_IDS = [
+	'registered-users',
+	'team-members',
+	'agents',
+	'open-tasks',
+	'works-owned'
+] as const satisfies readonly WorkMetricId[];
+
+export type ServerWorkMetricId = (typeof SERVER_WORK_METRIC_IDS)[number];
+
+export function isServerWorkMetricId(id: string): id is ServerWorkMetricId {
+	return (SERVER_WORK_METRIC_IDS as readonly string[]).includes(id);
+}
+
+/** Answer of `GET /api/works/:id/metrics`. */
+export interface WorkMetricsResponse {
+	readonly workId: string;
+	/** One value for each {@link SERVER_WORK_METRIC_IDS} metric this kind of Work shows, in its order. */
+	readonly metrics: readonly WorkMetricValue[];
+	/** The Organization whose Works `works-owned` counts; `null` when that metric has no number. */
+	readonly organizationId: string | null;
 }

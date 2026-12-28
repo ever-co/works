@@ -438,6 +438,11 @@ tokens }`. Apply the same helper in
       Create `packages/agent/src/services/__tests__/knowledge-export.service.spec.ts`.
       **Done:** the caps in [spec §4.6](./spec.md#46-export) each produce the exact message from
       [spec §6.8](./spec.md#68-export-dialog).
+      **Built so far:** the part up to 25 documents, answered at once:
+      `KnowledgeLibraryService.exportArchive` with `kb-archive-export.ts` next to it (folder tree,
+      equal names, `MISSING.txt`, view access per document, the 200 MB cap). It reads the stored
+      body, as the single export does. Over 25 documents it is refused with a sentence that says to
+      choose fewer; the dispatch above that is open.
 
 - [ ] **T51 · Dispatcher symbol and binding**
       Add `KNOWLEDGE_EXPORT_DISPATCHER` to `packages/agent/src/tasks/_tasks-symbols.ts`; create
@@ -463,6 +468,8 @@ tokens }`. Apply the same helper in
       `packages/agent/src/notifications/notification.service.ts` with a link expiring after
       `KB_EXPORT_LINK_TTL_HOURS`. Create the BFF routes
       `apps/web/src/app/api/knowledge/export/route.ts` and `export/[jobId]/route.ts`.
+      **Built so far:** `POST api/knowledge/documents/export` and its BFF route for the part of T50
+      that is answered at once. The background endpoint, the poll and the notification are open.
       **Done:** an expired link returns the exact `exportLinkExpired` copy; a missing storage plugin
       returns `503` naming the missing **capability**, never a plugin id.
 
@@ -470,6 +477,9 @@ tokens }`. Apply the same helper in
       Create `apps/web/src/components/knowledge/LibraryExportDialog.tsx` implementing
       [spec §6.8](./spec.md#68-export-dialog), including the queued / ready / partial toasts and the
       two over-cap messages.
+      **Built so far:** no dialog: **Download** in the selection bar and **Download folder** in the
+      folder menu start the download at once. The dialog belongs to the options that need one
+      (format, archived documents, original files, a background export).
       **Done:** all six export states render with the exact copy.
 
 - [ ] **T55 · Document-render capability**

@@ -164,33 +164,40 @@ export interface AgentTarget {
  */
 export type AgentScorecardPeriod = 'weekly' | 'monthly' | 'quarterly';
 
+/** What the platform can count for one scorecard metric by itself. */
+export type AgentScorecardSource = 'runs-completed' | 'tasks-done' | 'prs-merged';
+
 /**
- * One quantified goal on an Agent's scorecard (Agent Scorecards
- * increment 1 — data model + manual editing + display). Stored as a
+ * One quantified goal on an Agent's scorecard. Stored as a
  * `simple-json` array on `agents.scorecard`.
  *
  * - `key`     — kebab-case identifier, unique within the scorecard
  *               (stable handle for testids / future automation).
  * - `label`   — human-readable metric name (<= 80 chars).
  * - `target`  — the goal value for the period.
- * - `current` — the latest measured value (manually edited in this
- *               increment; auto-updating from run output is a follow-up).
+ * - `current` — the latest measured value. Typed by a person, unless
+ *               `countedFrom` is set: then it is stored as `null` and
+ *               counted on every read, and `null` in an answer means the
+ *               count could not be read.
  * - `floor`   — optional minimum acceptable value; below it the metric
  *               reads as critical.
  * - `stretch` — optional stretch goal; at/above it the metric reads as
  *               exceeded.
  * - `unit`    — optional display unit ("PRs", "%", "$"...).
  * - `period`  — weekly | monthly | quarterly.
+ * - `countedFrom` — optional; what the platform counts for this metric.
+ *               Absent or null = a person types `current`.
  */
 export interface AgentScorecardMetric {
     key: string;
     label: string;
     target: number;
-    current: number;
+    current: number | null;
     floor?: number | null;
     stretch?: number | null;
     unit?: string | null;
     period: AgentScorecardPeriod;
+    countedFrom?: AgentScorecardSource | null;
 }
 
 /**

@@ -48,6 +48,20 @@ describe('DeployReadyPollerService.pollOnce', () => {
         return { service, workRepository, funnel, fetchImpl };
     };
 
+    it('hands a site that came up late to the published notice, once', async () => {
+        const work = { id: 'w-1', slug: 'my-site', deploymentState: 'TIMEOUT' };
+        const httpFetch = jest.fn().mockResolvedValue({ status: 200 }) as unknown as typeof fetch;
+        const { service, workRepository } = buildService([work], httpFetch);
+        const onSiteAnswers = jest.fn().mockResolvedValue(undefined);
+        Object.assign(service, { publishedNotice: { onSiteAnswers } });
+
+        await service.pollOnce({ fetch: httpFetch, now: () => NOW, domain: 'ever.works' });
+        workRepository.markDeploymentReadyIfCurrent.mockResolvedValue(false);
+        await service.pollOnce({ fetch: httpFetch, now: () => NOW, domain: 'ever.works' });
+
+        expect(onSiteAnswers.mock.calls).toEqual([['w-1', 'https://my-site.ever.works']]);
+    });
+
     it('marks a healthy work as READY and emits deploy_ready funnel event', async () => {
         const work = {
             id: 'w-1',

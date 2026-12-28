@@ -3,7 +3,7 @@
 import { CalendarClock, Check, CircleAlert, PauseCircle } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import type { HomeScheduleKind, HomeScheduleRow, HomeToday } from '@ever-works/contracts';
-import { HomeBlockShell } from '@/components/home/HomeBlockShell';
+import { HomeBlockShell, type HomeBlockState } from '@/components/home/HomeBlockShell';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import type { SoonRunItem } from './dashboard-signals.types';
@@ -42,6 +42,8 @@ interface SoonSectionProps {
     today?: HomeToday | null;
     /** The Today panel's schedule read failed; renders its error card. */
     failed?: boolean;
+    /** The Today panel was not read yet; renders its skeleton. */
+    loading?: boolean;
     /** The timezone the day was computed in; times render on that wall clock. */
     timeZone?: string;
     onRetry?: () => void;
@@ -52,14 +54,16 @@ export function SoonSection({
     total = 0,
     today,
     failed = false,
+    loading = false,
     timeZone,
     onRetry,
 }: SoonSectionProps) {
-    if (today !== undefined || failed) {
+    if (today !== undefined || failed || loading) {
         return (
             <SoonToday
                 today={today ?? null}
                 failed={failed}
+                loading={loading}
                 timeZone={timeZone}
                 onRetry={onRetry}
             />
@@ -172,6 +176,14 @@ const TODAY_KIND_KEY: Record<HomeScheduleKind, string> = {
     app_upstream_sync: 'appUpstreamSync',
 };
 
+function todayState(today: HomeToday | null, failed: boolean, loading: boolean): HomeBlockState {
+    if (loading) return 'loading';
+    if (failed || !today) return 'failed';
+    const nothingToday = today.ran.length === 0 && today.dueTotal === 0;
+    if (nothingToday) return 'empty';
+    return 'ready';
+}
+
 /**
  * Home (AW-19) — the Today panel: the rows that already fired today, dimmed
  * with a tick, above a rule; then the rows still due before the end of the
@@ -181,23 +193,20 @@ const TODAY_KIND_KEY: Record<HomeScheduleKind, string> = {
 function SoonToday({
     today,
     failed,
+    loading,
     timeZone,
     onRetry,
 }: {
     today: HomeToday | null;
     failed: boolean;
+    loading: boolean;
     timeZone?: string;
     onRetry?: () => void;
 }) {
     const t = useTranslations('dashboard.soon');
     const tBlock = useTranslations('dashboard.home.block');
     const remaining = today ? Math.max(0, today.dueTotal - today.due.length) : 0;
-    const state =
-        failed || !today
-            ? 'failed'
-            : today.ran.length === 0 && today.dueTotal === 0
-              ? 'empty'
-              : 'ready';
+    const state = todayState(today, failed, loading);
 
     return (
         <HomeBlockShell

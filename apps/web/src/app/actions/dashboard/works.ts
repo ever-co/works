@@ -1183,6 +1183,8 @@ interface GetWorksParams {
     offset?: number;
     /** APW-08 T40 — only Works of this kind (the API's `?kind=`; an unknown kind is a 400). */
     kind?: string;
+    /** Only the Works of this Organization. */
+    organizationId?: string;
 }
 
 export async function getWorks(params: GetWorksParams = {}) {
@@ -1201,6 +1203,7 @@ export async function getWorks(params: GetWorksParams = {}) {
             limit: params.limit || 20,
             offset: params.offset || 0,
             ...(params.kind ? { kind: params.kind } : {}),
+            organizationId: params.organizationId,
         });
 
         return {

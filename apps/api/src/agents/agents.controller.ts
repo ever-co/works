@@ -22,7 +22,7 @@ import {
     Req,
     ServiceUnavailableException,
 } from '@nestjs/common';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import {
     AgentFileService,
@@ -35,6 +35,7 @@ import {
     AgentScheduleDispatcherService,
     AGENT_HEARTBEAT_TRIGGER,
     AgentsService,
+    AgentScorecardService,
     AgentExportService,
     AgentScope,
     AgentStatus,
@@ -91,6 +92,7 @@ import {
 } from '../auth/machine-principal';
 import { ScopeContextService } from '../scope';
 import {
+    AGENT_BROWSER_TZ_DESCRIPTION,
     AddAgentAttachmentDto,
     AgentStatusQueryDto,
     AgentTargetBodyDto,
@@ -128,8 +130,9 @@ import type { AgentRun, AgentRunLog } from '@ever-works/agent/entities';
  *   POST   /api/agents/:id/targets  assign an Agent to a Mission/Idea/Work
  *   DELETE /api/agents/:id/targets/:targetType/:targetId   unassign it
  *
- * Runtime endpoints (`/run-now`, `/dry-run`, `/export`, `/import`,
- * `/files/:name`, `/runs`, `/skills`, `/budget`) land in later phases.
+ * Runtime endpoints (`/run-now`, `/export`, `/import`, `/files/:name`,
+ * `/runs`, `/skills`, `/budget`) land in later phases. `/dry-run` has its own
+ * controller, `AgentPromptPreviewController`.
  *
  * Rate limits per `agents/plan.md §7.1`:
  *   - POST     /agents         30/min/user
@@ -374,7 +377,21 @@ export class AgentsController {
         private readonly identity?: AgentIdentityService,
         @Optional()
         private readonly contextBudget?: ContextBudgetService,
+        // Counts the scorecard metrics the platform counts by itself.
+        // Trailing + Optional for the same positional-spec reason; unbound,
+        // such a metric is answered as "not available".
+        @Optional()
+        private readonly scorecards?: AgentScorecardService,
     ) {}
+
+    private async withScorecardCounts(
+        auth: AuthenticatedUser,
+        agents: AgentDto[],
+        browserTimezone?: string,
+    ): Promise<AgentDto[]> {
+        if (!this.scorecards) return agents;
+        return this.scorecards.withCounts(auth.userId, agents, browserTimezone);
+    }
 
     @Get()
     @ApiOperation({ summary: 'List my Agents (filter by scope/status/target/search)' })
@@ -402,7 +419,8 @@ export class AgentsController {
             },
             this.scopeContext?.getScope(),
         );
-        return { data: rows, meta: { total, limit, offset } };
+        const data = await this.withScorecardCounts(auth, rows, query.browserTz);
+        return { data, meta: { total, limit, offset } };
     }
 
     @Post()
@@ -802,26 +820,36 @@ export class AgentsController {
 
     @Get(':id')
     @ApiOperation({ summary: 'Get one Agent' })
+    @ApiQuery({ name: 'browserTz', required: false, description: AGENT_BROWSER_TZ_DESCRIPTION })
     @HttpCode(HttpStatus.OK)
     async getOne(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
+        @Query('browserTz') browserTimezone?: string,
     ): Promise<AgentDto> {
         // Record visibility (EW-P1-3): READ through the access policy; every other
         // route keeps the owner-only `service.getOne` gate.
-        return this.service.getReadable(auth.userId, id, this.scopeContext?.getScope());
+        const agent = await this.service.getReadable(
+            auth.userId,
+            id,
+            this.scopeContext?.getScope(),
+        );
+        const [counted] = await this.withScorecardCounts(auth, [agent], browserTimezone);
+        return counted;
     }
 
     @Patch(':id')
     @ApiOperation({ summary: 'Update Agent fields (partial)' })
+    @ApiQuery({ name: 'browserTz', required: false, description: AGENT_BROWSER_TZ_DESCRIPTION })
     @HttpCode(HttpStatus.OK)
     @Throttle({ long: { limit: 30, ttl: 60_000 } })
     async update(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
         @Body() body: UpdateAgentDto,
+        @Query('browserTz') browserTimezone?: string,
     ): Promise<AgentDto> {
-        return this.service.update(
+        const updated = await this.service.update(
             auth.userId,
             id,
             {
@@ -856,6 +884,8 @@ export class AgentsController {
             },
             this.scopeContext?.getScope(),
         );
+        const [counted] = await this.withScorecardCounts(auth, [updated], browserTimezone);
+        return counted;
     }
 
     /**

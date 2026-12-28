@@ -1,11 +1,13 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { useSearchParams } from 'next/navigation';
+import type { WorkKind } from '@ever-works/contracts';
 import { Work } from '@/lib/api/work';
 import { WorkList } from '@/components/works/WorkList';
 import { WorksKanbanView } from '@/components/works/WorksKanbanView';
 import { WorksCreateComposer } from '@/components/works/WorksCreateComposer';
+import { WorkKindFilter } from '@/components/works/WorkKindFilter';
 import { ViewModeSwitch, type ViewMode } from '@/components/works/ViewModeSwitch';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ListLoadFailed, NOT_KNOWN } from '@/components/common/ListLoadFailed';
@@ -14,6 +16,12 @@ import { useRouter } from '@/i18n/navigation';
 import { getWorks } from '@/app/actions/dashboard/works';
 import { getWorkStats } from '@/app/actions/dashboard/works';
 import { cn } from '@/lib/utils/cn';
+import {
+    WORK_KIND_FILTER_PARAM,
+    readWorkKindFilter,
+    withWorkKindFilter,
+    workKindFilterChoices,
+} from '@/lib/work-kinds/kind-filter';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { FolderKanban } from 'lucide-react';
@@ -38,7 +46,15 @@ interface WorksClientProps {
     initialStats: WorkStats | null;
     /** Work kinds whose flag resolved to disabled (APW-01 T23 — hides the App chip). */
     disabledKinds?: string[];
+    /** The type `initialWorks` was read for; `null` when it holds every type. */
+    initialKind?: WorkKind | null;
+    /** Whether this installation creates Projects; only then the filter offers them. */
+    projectWorksEnabled?: boolean;
+    /** Set while the list shows the Works of one Organization only. */
+    organizationId?: string;
 }
+
+const NO_KINDS: readonly string[] = [];
 
 export default function WorksClient({
     initialWorks,
@@ -46,10 +62,14 @@ export default function WorksClient({
     initialLoadFailed = false,
     initialStats,
     disabledKinds,
+    initialKind = null,
+    projectWorksEnabled = false,
+    organizationId,
 }: WorksClientProps) {
     const router = useRouter();
     const searchParams = useSearchParams();
     const t = useTranslations('dashboard.works');
+    const tKind = useTranslations('dashboard.workKind');
     const locale = useLocale();
     const [works, setWorks] = useState<Work[]>(initialWorks);
     const [total, setTotal] = useState(totalWorks);
@@ -96,19 +116,24 @@ export default function WorksClient({
 
     // Request tracking to ignore stale responses
     const requestIdRef = useRef(0);
-    const isInitialMount = useRef(true);
+    const kind = readWorkKindFilter(searchParams.get(WORK_KIND_FILTER_PARAM));
+    // What the list on screen was read for: `initialWorks` answers the first search.
+    const listed = useRef({ query: '', kind: initialKind });
 
     const performSearch = useCallback(
         async (query: string, currentPage: number) => {
             // Increment request ID to track this specific request
             const currentRequestId = ++requestIdRef.current;
 
+            listed.current = { query, kind };
             setLoading(true);
             try {
                 const response = await getWorks({
                     search: query || undefined,
+                    kind: kind ?? undefined,
                     limit: itemsPerPage,
                     offset: (currentPage - 1) * itemsPerPage,
+                    organizationId,
                 });
 
                 // Only update state if this is still the latest request
@@ -133,7 +158,7 @@ export default function WorksClient({
                 }
             }
         },
-        [itemsPerPage, t],
+        [itemsPerPage, kind, organizationId, t],
     );
 
     const refreshStats = useCallback(async () => {
@@ -158,8 +183,10 @@ export default function WorksClient({
             try {
                 const response = await getWorks({
                     search: query || undefined,
+                    kind: kind ?? undefined,
                     limit: KANBAN_LIMIT,
                     offset: 0,
+                    organizationId,
                 });
                 if (currentRequestId !== kanbanRequestIdRef.current) return;
 
@@ -179,7 +206,7 @@ export default function WorksClient({
                 }
             }
         },
-        [t],
+        [kind, organizationId, t],
     );
 
     // Debounce search query
@@ -191,20 +218,18 @@ export default function WorksClient({
         return () => clearTimeout(timer);
     }, [searchQuery]);
 
-    // Perform search when debounced query changes
+    // Perform search when the debounced query or the type changes
     useEffect(() => {
-        // Skip initial mount to avoid duplicate fetch
-        if (isInitialMount.current) {
-            isInitialMount.current = false;
-            return;
-        }
-
+        const isNewKind = listed.current.kind !== kind;
+        const isNewQuery = listed.current.query !== debouncedQuery;
         // Search when query is empty (to reset) or has MIN_SEARCH_CHARS+ characters
-        if (debouncedQuery === '' || debouncedQuery.length >= MIN_SEARCH_CHARS) {
-            setPage(1); // Reset to first page on new search
-            performSearch(debouncedQuery, 1);
-        }
-    }, [debouncedQuery, performSearch]);
+        const isSearchable = debouncedQuery === '' || debouncedQuery.length >= MIN_SEARCH_CHARS;
+        const isSearchNeeded = isNewKind || (isNewQuery && isSearchable);
+        if (!isSearchNeeded) return;
+
+        setPage(1); // Reset to first page on new search
+        performSearch(debouncedQuery, 1);
+    }, [debouncedQuery, kind, performSearch]);
 
     useEffect(() => {
         if (viewMode === 'kanban') {
@@ -216,6 +241,22 @@ export default function WorksClient({
         setPage(newPage);
         performSearch(debouncedQuery, newPage);
     };
+
+    // The address holds the type, so a reload, a bookmark and "back" show the same list.
+    const showKind = (next: WorkKind | null) => {
+        const address = withWorkKindFilter(window.location.href, next);
+        window.history.replaceState({}, '', address);
+    };
+
+    const kindChoices = useMemo(
+        () =>
+            workKindFilterChoices({
+                disabledKinds: disabledKinds ?? NO_KINDS,
+                projectWorksEnabled,
+                selected: kind,
+            }),
+        [disabledKinds, projectWorksEnabled, kind],
+    );
 
     const isKanban = viewMode === 'kanban';
 
@@ -243,6 +284,10 @@ export default function WorksClient({
     const totalPages = Math.ceil(total / itemsPerPage);
     const hasWorks = works.length > 0;
     const showsLoadFailed = loadFailed || (isKanban && hasWorks && kanbanFailed);
+    const isEmpty = !loading && !hasWorks && !loadFailed;
+    const showsNoWorks = isEmpty && kind === null;
+    let noneOfKindText: 'kindFilter.empty' | 'kindFilter.emptySearch' = 'kindFilter.empty';
+    if (searchQuery) noneOfKindText = 'kindFilter.emptySearch';
     const isBoardUnknown = kanbanFailed && kanbanWorks.length === 0;
     const summaryCards = [
         {
@@ -309,11 +354,14 @@ export default function WorksClient({
                 the manual/import flows that previously lived behind
                 that single CTA. Same shape as `/missions` and
                 `/ideas`. */}
-            <WorksCreateComposer {...(disabledKinds ? { disabledKinds } : {})} />
+            <WorksCreateComposer
+                {...(disabledKinds ? { disabledKinds } : {})}
+                projectWorksEnabled={projectWorksEnabled}
+            />
 
-            {/* Search bar */}
-            <div className="mb-8">
-                <div className="relative">
+            {/* Search bar + type filter */}
+            <div className="mb-8 flex flex-col gap-2 @lg/main:flex-row @lg/main:items-center">
+                <div className="relative flex-1">
                     <input
                         ref={searchInputRef}
                         type="text"
@@ -343,6 +391,12 @@ export default function WorksClient({
                         />
                     </svg>
                 </div>
+                <WorkKindFilter
+                    value={kind}
+                    kinds={kindChoices}
+                    onChange={showKind}
+                    className="w-full @lg/main:w-52"
+                />
             </div>
 
             {/* Work Count + View Mode Switch */}
@@ -452,7 +506,7 @@ export default function WorksClient({
                     )}
                 </>
             ) : (
-                !loadFailed && (
+                showsNoWorks && (
                     <EmptyState
                         title={t('empty.notFound.title')}
                         description={
@@ -469,6 +523,16 @@ export default function WorksClient({
                         helpTarget={searchQuery ? undefined : 'creating-a-work'}
                     />
                 )
+            )}
+            {isEmpty && kind && (
+                <EmptyState
+                    title={t('empty.notFound.title')}
+                    description={t(noneOfKindText, { kind: tKind(kind) })}
+                    action={{
+                        label: t('kindFilter.showAll'),
+                        onClick: () => showKind(null),
+                    }}
+                />
             )}
         </div>
     );

@@ -78,7 +78,7 @@ export function validateRecurrenceCron(
 }
 
 /** The zone to evaluate a cadence in, or null for UTC (also for an unknown zone). */
-function cadenceTimeZone(timezone: string | null | undefined): string | null {
+export function cadenceTimeZone(timezone: string | null | undefined): string | null {
     if (!timezone || timezone === 'UTC' || timezone === 'Etc/UTC') return null;
     try {
         new Intl.DateTimeFormat('en-US', { timeZone: timezone });

@@ -220,9 +220,9 @@ test.describe('Notification preferences — delivery gate, per-type, persistence
         expect(keys.indexOf('agent_run_finished')).toBeLessThan(
             keys.indexOf('ai_credits_depleted'),
         );
-        // Each core event ships an in-app default + a correct urgent flag.
+        // The run event waits for the person's choice; the urgent flags are correct.
         const byKey = new Map(eventTypes.map((e) => [e.key, e]));
-        expect(byKey.get('agent_run_finished')!.defaultChannels).toContain('in-app');
+        expect(byKey.get('agent_run_finished')!.defaultChannels).toEqual([]);
         expect(byKey.get('agent_run_finished')!.urgent).toBe(false);
         expect(byKey.get('ai_credits_depleted')!.urgent).toBe(true);
         expect(byKey.get('git_auth_expired')!.urgent).toBe(true);

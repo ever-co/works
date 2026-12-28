@@ -26,7 +26,9 @@ import {
     AgentIdleBehavior,
     AgentScope,
     AgentStatus,
+    SCORECARD_SOURCES,
     type AgentGuardrails,
+    type AgentScorecardSource,
 } from '@ever-works/agent/agents';
 import {
     AGENT_ACTION_PROPOSAL_ACTION_TYPES,
@@ -60,6 +62,10 @@ import { SentFileName } from '../../common/sent-file-name.decorator';
  */
 const AGENT_LANE_PATTERN = /^[a-z0-9][a-z0-9-]{0,31}$/;
 
+/** `browserTz` on the routes that answer an Agent with its counted scorecard. */
+export const AGENT_BROWSER_TZ_DESCRIPTION =
+    "The browser's own IANA timezone, used for the counted scorecard metrics only when the profile has no timezone. An unknown zone is ignored, never refused.";
+
 /**
  * Permissions partial sent on create/update — every flag optional;
  * unset = inherit conservative default (all false).
@@ -76,7 +82,7 @@ export class AgentPermissionsDto {
 }
 
 /**
- * Agent Scorecards increment 1 — one quantified goal on an Agent's
+ * Agent Scorecards — one quantified goal on an Agent's
  * scorecard. Mirrors `AgentScorecardMetric` on the agent entity; the
  * service re-validates via `validateScorecard` (defense-in-depth for
  * non-HTTP callers).
@@ -100,9 +106,18 @@ export class AgentScorecardMetricDto {
     @IsNumber()
     target: number;
 
-    @ApiProperty()
+    @ApiProperty({
+        type: Number,
+        nullable: true,
+        description:
+            'The latest value. Ignored when `countedFrom` is set, and may be null then: the platform counts it. In an answer, null means the count could not be read.',
+    })
+    @ValidateIf((metric: AgentScorecardMetricDto) => {
+        const isCounted = metric.countedFrom != null;
+        return !isCounted || metric.current != null;
+    })
     @IsNumber()
-    current: number;
+    current: number | null;
 
     @ApiProperty({ required: false, nullable: true })
     @IsOptional()
@@ -123,6 +138,17 @@ export class AgentScorecardMetricDto {
     @ApiProperty({ enum: ['weekly', 'monthly', 'quarterly'] })
     @IsIn(['weekly', 'monthly', 'quarterly'])
     period: 'weekly' | 'monthly' | 'quarterly';
+
+    @ApiProperty({
+        required: false,
+        nullable: true,
+        enum: SCORECARD_SOURCES,
+        description:
+            'What the platform counts for this metric in the current week, month or quarter. Omitted or null = `current` is typed by a person.',
+    })
+    @IsOptional()
+    @IsIn(SCORECARD_SOURCES)
+    countedFrom?: AgentScorecardSource | null;
 }
 
 export class AgentTargetDto {
@@ -646,6 +672,12 @@ export class ListAgentsQueryDto {
     @IsInt()
     @Min(0)
     offset?: number;
+
+    @ApiProperty({ required: false, maxLength: 64, description: AGENT_BROWSER_TZ_DESCRIPTION })
+    @IsOptional()
+    @IsString()
+    @MaxLength(64)
+    browserTz?: string;
 }
 
 /**

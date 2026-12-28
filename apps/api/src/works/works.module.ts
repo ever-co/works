@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { WorkSiController, WorkSiVisitorController } from './work-si.controller';
 import { DistributedTaskLockService } from '@ever-works/agent/cache';
-import { KnowledgeBaseModule, WorkModule } from '@ever-works/agent/services';
+import { KnowledgeBaseModule, OrgMemoryGroupsModule, WorkModule } from '@ever-works/agent/services';
 import { DatabaseModule } from '@ever-works/agent/database';
 import { AuthModule } from '@src/auth';
 import { CacheEntryRepository } from '@ever-works/agent/cache';
@@ -51,6 +51,7 @@ import { AppEnvModule } from '@ever-works/agent/app-env';
 // The same static module `TriggerInternalModule` and `AppDeployRequestModule` import, so the routes, the
 // Deploy preflight and the worker relays share ONE service and one row store.
 import { AppDependenciesModule } from '@ever-works/agent/app-dependencies';
+import { WorkMetricsModule } from '@ever-works/agent/work-metrics';
 
 // Controllers
 import { WorksController } from './works.controller';
@@ -71,6 +72,7 @@ import { UpstreamPrStatusCronService } from './upstream-pr-status-cron.service';
 import { WorkAppOpsController } from './work-app-ops.controller';
 import { WorkEvolveController } from './work-evolve.controller';
 import { WorkCostController } from './work-cost.controller';
+import { WorkMetricsController } from './work-metrics.controller';
 import { UpstreamPullRequestsModule } from '@ever-works/agent/upstream-pull-requests';
 import { WorkAppSpecController } from './work-app-spec.controller';
 import { WorkAppEnvController } from './work-app-env.controller';
@@ -109,6 +111,7 @@ import { ExistingWebsiteLinkService } from './existing-website-link.service';
 
 // Tasks
 import { WorkCleanupService } from './tasks/work-cleanup.service';
+import { WorkItemsSavedListener } from './tasks/work-items-saved.listener';
 import { WebsiteTemplateSchedulerService } from './tasks/website-template-scheduler.service';
 import { CommunityPrSchedulerService } from './tasks/community-pr-scheduler.service';
 import { ComparisonSchedulerService } from './tasks/comparison-scheduler.service';
@@ -135,6 +138,8 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         ItemsGeneratorModule,
         ActivityFeedModule,
         KnowledgeBaseModule,
+        // The Missions and Teams the Memory page can be narrowed to.
+        OrgMemoryGroupsModule,
         // Provides OrganizationMembershipService — the reusable
         // tenant-ownership guard OrgKbController uses to authorize its
         // raw `/api/organizations/:orgId/...` routes.
@@ -182,6 +187,8 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         // APW-09 (lane aw-ai) — `UpstreamPullRequestOpenService` for
         // `POST /api/works/:id/upstream-pr`. The same module instance `ApiModule` imports.
         UpstreamPullRequestsModule,
+        // `WorkMetricsService` for `GET /api/works/:id/metrics`.
+        WorkMetricsModule,
     ],
     providers: [
         CacheEntryRepository,
@@ -204,6 +211,7 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         WorksTemplateCatalogService,
         ExistingWebsiteLinkService,
         WorkCleanupService,
+        WorkItemsSavedListener,
         WebsiteTemplateSchedulerService,
         CommunityPrSchedulerService,
         ComparisonSchedulerService,
@@ -285,6 +293,8 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         // APW-08 T56 (lane B2) — `GET /api/works/:id/cost`: the month's spend against the Work's
         // own budget. PluginUsageRepository + WorkBudgetRepository come from DatabaseModule.
         WorkCostController,
+        // `GET /api/works/:id/metrics`: the numbers on the Overview tiles.
+        WorkMetricsController,
         // Wave 4 M3 — per-Work AgentRun summary counts.
         WorkRunsController,
         // Wave 7 feature h (v1) — open PRs across the Work's repos.

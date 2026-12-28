@@ -498,6 +498,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/settings/billing/price-list",
+			"file": "apps/web/src/app/[locale]/(dashboard)/settings/billing/price-list/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/settings/connections",
 			"file": "apps/web/src/app/[locale]/(dashboard)/settings/connections/page.tsx",
 			"source": "router"
@@ -713,6 +718,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/whats-new",
+			"file": "apps/web/src/app/[locale]/(dashboard)/whats-new/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/works",
 			"file": "apps/web/src/app/[locale]/(dashboard)/works/page.tsx",
 			"source": "router"
@@ -765,6 +775,11 @@
 		{
 			"path": "/:locale/works/:id/generator/schedule",
 			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/generator/schedule/page.tsx",
+			"source": "router"
+		},
+		{
+			"path": "/:locale/works/:id/home-page",
+			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/home-page/page.tsx",
 			"source": "router"
 		},
 		{
@@ -828,6 +843,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/works/:id/skills",
+			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/skills/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/works/:id/tasks",
 			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/tasks/page.tsx",
 			"source": "router"
@@ -845,6 +865,11 @@
 		{
 			"path": "/:locale/works/new/campaign",
 			"file": "apps/web/src/app/[locale]/(dashboard)/works/new/campaign/page.tsx",
+			"source": "router"
+		},
+		{
+			"path": "/:locale/works/new/project",
+			"file": "apps/web/src/app/[locale]/(dashboard)/works/new/project/page.tsx",
 			"source": "router"
 		}
 	],

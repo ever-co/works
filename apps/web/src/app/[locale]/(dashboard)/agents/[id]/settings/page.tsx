@@ -10,6 +10,7 @@ import {
 } from '@/components/agents/AgentSettingsClient';
 import { AgentReposCard } from '@/components/agents/AgentReposCard';
 import { repoConnectionsAPI } from '@/lib/api/repo-connections';
+import { requestBrowserTimezone } from '@/lib/request-browser-timezone';
 import type { Agent } from '@/lib/api/agents';
 import type { Team } from '@/lib/api/teams';
 import type { ModelSelection } from '@ever-works/contracts';
@@ -26,7 +27,7 @@ async function readWorkspaceModel(): Promise<ModelSelection | null | undefined> 
 
 export default async function AgentSettingsPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
-    const agent = await agentsAPI.get(id);
+    const agent = await agentsAPI.get(id, await requestBrowserTimezone());
     if (!agent) notFound();
 
     // Teams & Companies spec §4.3 — Organization card context. Active-org
