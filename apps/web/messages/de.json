@@ -15501,6 +15501,7 @@
                 },
                 "nextCheckPrefix": "Nächste Prüfung:",
                 "windowPrefix": "Zeitraum:",
+                "lastCheckFailed": "Letzte Prüfung fehlgeschlagen",
                 "window": {
                     "day": "Täglich",
                     "week": "Wöchentlich",
@@ -15641,9 +15642,27 @@
                 "checkFrequency": "Prüffrequenz",
                 "minutes": "{count} min",
                 "nextCheck": "Nächste Prüfung",
+                "lastGoodCheck": "Letzte erfolgreiche Prüfung",
                 "deadline": "Frist",
                 "noDeadline": "Ohne Frist",
                 "lastObserved": "Zuletzt gemessen"
+            },
+            "check": {
+                "failed": "Die letzte Prüfung ist fehlgeschlagen.",
+                "lastGood": "Letzte erfolgreiche Prüfung: {date}. Die Zahl kann veraltet sein.",
+                "neverGood": "Bisher ist keine Prüfung gelungen.",
+                "openSource": "Einstellungen der Quelle öffnen",
+                "openPlugins": "Plugins öffnen",
+                "openUsage": "Nutzung und Limits öffnen",
+                "reasons": {
+                    "keyRefused": "Die Quelle hat den Schlüssel abgelehnt. Geben Sie einen neuen ein.",
+                    "notReachable": "Die Quelle war nicht erreichbar.",
+                    "numberMissing": "Die Quelle kennt diese Zahl nicht. Prüfen Sie die Metrik dieses Ziels.",
+                    "capReached": "Das Ausgabenlimit ist erreicht, deshalb wurde die Quelle nicht gefragt.",
+                    "notConnected": "Die Quelle ist nicht installiert oder ausgeschaltet.",
+                    "settingsMissing": "Eine Einstellung der Quelle fehlt oder ist falsch.",
+                    "noAnswer": "Die Quelle hat keine brauchbare Antwort gegeben."
+                }
             },
             "outcome": {
                 "hint": "Wie dieses Ziel ausgegangen ist. Die Auswertung setzt das Ergebnis automatisch, Sie können es jederzeit ändern.",

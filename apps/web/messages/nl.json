@@ -15119,6 +15119,7 @@
                 },
                 "nextCheckPrefix": "Volgende controle:",
                 "windowPrefix": "Periode:",
+                "lastCheckFailed": "Laatste controle mislukt",
                 "window": {
                     "day": "Dagelijks",
                     "week": "Wekelijks",
@@ -15259,9 +15260,27 @@
                 "checkFrequency": "Controlefrequentie",
                 "minutes": "{count} min",
                 "nextCheck": "Volgende controle",
+                "lastGoodCheck": "Laatste geslaagde controle",
                 "deadline": "Deadline",
                 "noDeadline": "Geen deadline",
                 "lastObserved": "Laatst gemeten"
+            },
+            "check": {
+                "failed": "De laatste controle is mislukt.",
+                "lastGood": "Laatste geslaagde controle: {date}. Het cijfer kan verouderd zijn.",
+                "neverGood": "Er is nog geen controle geslaagd.",
+                "openSource": "Instellingen van de bron openen",
+                "openPlugins": "Plug-ins openen",
+                "openUsage": "Gebruik en limieten openen",
+                "reasons": {
+                    "keyRefused": "De bron weigerde de sleutel. Voer een nieuwe in.",
+                    "notReachable": "De bron was niet bereikbaar.",
+                    "numberMissing": "De bron heeft dit cijfer niet. Controleer de metriek van dit doel.",
+                    "capReached": "De uitgavenlimiet is bereikt, dus de bron is niet gevraagd.",
+                    "notConnected": "De bron is niet geïnstalleerd of staat uit.",
+                    "settingsMissing": "Een instelling van de bron ontbreekt of is onjuist.",
+                    "noAnswer": "De bron gaf geen bruikbaar antwoord."
+                }
             },
             "outcome": {
                 "hint": "Hoe dit doel is afgelopen. De evaluatie stelt het resultaat automatisch in, en je kunt het altijd aanpassen.",

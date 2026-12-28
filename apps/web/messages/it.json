@@ -15119,6 +15119,7 @@
                 },
                 "nextCheckPrefix": "Prossimo controllo:",
                 "windowPrefix": "Periodo:",
+                "lastCheckFailed": "Ultimo controllo non riuscito",
                 "window": {
                     "day": "Quotidiano",
                     "week": "Settimanale",
@@ -15259,9 +15260,27 @@
                 "checkFrequency": "Frequenza dei controlli",
                 "minutes": "{count} min",
                 "nextCheck": "Prossimo controllo",
+                "lastGoodCheck": "Ultimo controllo riuscito",
                 "deadline": "Scadenza",
                 "noDeadline": "Senza scadenza",
                 "lastObserved": "Ultima misurazione"
+            },
+            "check": {
+                "failed": "L’ultimo controllo non è riuscito.",
+                "lastGood": "Ultimo controllo riuscito: {date}. Il numero potrebbe essere vecchio.",
+                "neverGood": "Nessun controllo è ancora riuscito.",
+                "openSource": "Apri le impostazioni della fonte",
+                "openPlugins": "Apri Plugin",
+                "openUsage": "Apri utilizzo e limiti",
+                "reasons": {
+                    "keyRefused": "La fonte ha rifiutato la chiave. Inseriscine una nuova.",
+                    "notReachable": "Non è stato possibile raggiungere la fonte.",
+                    "numberMissing": "La fonte non ha questo numero. Controlla la metrica di questo obiettivo.",
+                    "capReached": "Il limite di spesa è raggiunto, quindi la fonte non è stata interrogata.",
+                    "notConnected": "La fonte non è installata o è disattivata.",
+                    "settingsMissing": "Un’impostazione della fonte manca o è errata.",
+                    "noAnswer": "La fonte non ha dato una risposta utilizzabile."
+                }
             },
             "outcome": {
                 "hint": "Come si è concluso questo obiettivo. L’esito viene impostato automaticamente dalla valutazione e puoi sempre modificarlo.",

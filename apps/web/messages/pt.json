@@ -15119,6 +15119,7 @@
                 },
                 "nextCheckPrefix": "Próxima verificação:",
                 "windowPrefix": "Período:",
+                "lastCheckFailed": "A última verificação falhou",
                 "window": {
                     "day": "Diário",
                     "week": "Semanal",
@@ -15259,9 +15260,27 @@
                 "checkFrequency": "Frequência de verificação",
                 "minutes": "{count} min",
                 "nextCheck": "Próxima verificação",
+                "lastGoodCheck": "Última verificação bem-sucedida",
                 "deadline": "Prazo",
                 "noDeadline": "Sem prazo",
                 "lastObserved": "Última medição"
+            },
+            "check": {
+                "failed": "A última verificação falhou.",
+                "lastGood": "Última verificação bem-sucedida: {date}. O número pode estar desatualizado.",
+                "neverGood": "Nenhuma verificação funcionou até agora.",
+                "openSource": "Abrir as configurações da fonte",
+                "openPlugins": "Abrir Plugins",
+                "openUsage": "Abrir uso e limites",
+                "reasons": {
+                    "keyRefused": "A fonte recusou a chave. Insira uma nova.",
+                    "notReachable": "Não foi possível acessar a fonte.",
+                    "numberMissing": "A fonte não tem esse número. Confira a métrica deste objetivo.",
+                    "capReached": "O limite de gastos foi atingido, por isso a fonte não foi consultada.",
+                    "notConnected": "A fonte não está instalada ou está desativada.",
+                    "settingsMissing": "Falta uma configuração da fonte ou ela está errada.",
+                    "noAnswer": "A fonte não deu uma resposta utilizável."
+                }
             },
             "outcome": {
                 "hint": "Como este objetivo terminou. Definido automaticamente pela avaliação, e você sempre pode alterá-lo.",

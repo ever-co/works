@@ -15119,6 +15119,7 @@
                 },
                 "nextCheckPrefix": "Pemeriksaan berikutnya:",
                 "windowPrefix": "Rentang waktu:",
+                "lastCheckFailed": "Pemeriksaan terakhir gagal",
                 "window": {
                     "day": "Harian",
                     "week": "Mingguan",
@@ -15259,9 +15260,27 @@
                 "checkFrequency": "Frekuensi pemeriksaan",
                 "minutes": "{count} mnt",
                 "nextCheck": "Pemeriksaan berikutnya",
+                "lastGoodCheck": "Pemeriksaan berhasil terakhir",
                 "deadline": "Tenggat",
                 "noDeadline": "Tanpa tenggat",
                 "lastObserved": "Pengukuran terakhir"
+            },
+            "check": {
+                "failed": "Pemeriksaan terakhir gagal.",
+                "lastGood": "Pemeriksaan berhasil terakhir: {date}. Angkanya mungkin sudah lama.",
+                "neverGood": "Belum ada pemeriksaan yang berhasil.",
+                "openSource": "Buka pengaturan sumber",
+                "openPlugins": "Buka Plugin",
+                "openUsage": "Buka penggunaan dan batas",
+                "reasons": {
+                    "keyRefused": "Sumber menolak kuncinya. Masukkan yang baru.",
+                    "notReachable": "Sumber tidak dapat dihubungi.",
+                    "numberMissing": "Sumber tidak memiliki angka itu. Periksa metrik Sasaran ini.",
+                    "capReached": "Batas pengeluaran sudah tercapai, jadi sumber tidak ditanyai.",
+                    "notConnected": "Sumber belum terpasang atau dimatikan.",
+                    "settingsMissing": "Ada pengaturan sumber yang kosong atau salah.",
+                    "noAnswer": "Sumber tidak memberi jawaban yang dapat dipakai."
+                }
             },
             "outcome": {
                 "hint": "Bagaimana Sasaran ini berakhir. Ditetapkan otomatis oleh evaluasi, dan selalu dapat Anda ubah.",

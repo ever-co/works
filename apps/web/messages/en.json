@@ -15926,6 +15926,7 @@
                 },
                 "nextCheckPrefix": "Next check:",
                 "windowPrefix": "Window:",
+                "lastCheckFailed": "Last check failed",
                 "window": {
                     "day": "Daily",
                     "week": "Weekly",
@@ -16066,9 +16067,27 @@
                 "checkFrequency": "Check frequency",
                 "minutes": "{count} min",
                 "nextCheck": "Next check",
+                "lastGoodCheck": "Last good check",
                 "deadline": "Deadline",
                 "noDeadline": "Open-ended",
                 "lastObserved": "Last observed"
+            },
+            "check": {
+                "failed": "The last check failed.",
+                "lastGood": "Last good check: {date}. The number may be old.",
+                "neverGood": "No check has worked yet.",
+                "openSource": "Open the source's settings",
+                "openPlugins": "Open Plugins",
+                "openUsage": "Open usage and limits",
+                "reasons": {
+                    "keyRefused": "The source refused the key. Enter a new one.",
+                    "notReachable": "The source could not be reached.",
+                    "numberMissing": "The source has no such number. Check the metric of this Goal.",
+                    "capReached": "The spending limit is reached, so the source was not asked.",
+                    "notConnected": "The source is not installed, or it is switched off.",
+                    "settingsMissing": "A setting of the source is missing or wrong.",
+                    "noAnswer": "The source gave no usable answer."
+                }
             },
             "outcome": {
                 "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
