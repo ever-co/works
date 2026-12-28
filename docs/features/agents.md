@@ -238,7 +238,7 @@ To rehearse what an Agent does, and not only what it reads: leave its [guardrail
 
 - **Import under a new name** (the default) adds "(imported)" to the name.
 - **Import nothing** leaves everything as it is.
-- **Replace that Agent** overwrites its name, title, instructions and settings. It keeps its assignments and its budget.
+- **Replace that Agent** overwrites its name, title, instructions and settings. It keeps its assignments and its budget. A full envelope from the API that names assignments sets them, and the teams of those Missions, Ideas and Works follow.
 
 A new Agent starts as a draft and does nothing until you activate it. Its permissions start switched off, whatever they were before, and the preview lists the ones it had. A spending cap, skills and assignments do not come along.
 

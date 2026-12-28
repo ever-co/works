@@ -46,6 +46,7 @@ import { assertNoInjectionTokens } from '../utils/content-policy';
 import type { AgentDto } from './types';
 import { toAgentDto } from './types';
 import { computeNextHeartbeat, isScheduledCadence } from './heartbeat-cron';
+import { membershipRowsOf } from './agent-target-memberships';
 
 // Security: per-file byte cap for imported instruction bodies. Mirrors
 // the 64 KB `MAX_FILE_BYTES` limit enforced on the live-edit path
@@ -73,6 +74,9 @@ export const SCHEDULE_TOO_LONG_NOT_IMPORTED_WARNING =
 
 export const SCHEDULE_TOO_LONG_KEPT_WARNING =
     'The schedule was not imported because it is longer than 64 characters. The Agent keeps the one it had.';
+
+export const MEMBERSHIPS_NOT_SAVED_WARNING =
+    'The teams of the Missions, Ideas and Works the Agent belongs to were not updated. Import the file again and replace the Agent.';
 
 /** The longest schedule an Agent stores, as a save allows. */
 const CADENCE_MAX_LENGTH = 64;
@@ -307,6 +311,9 @@ export interface AgentImportOptions {
     onConflict?: AgentImportConflictMode;
 }
 
+/** A part of the envelope an import could not use. */
+export type AgentImportPart = 'schedule' | 'memberships';
+
 export interface AgentImportResult {
     created: AgentDto;
     conflictResolution: 'none' | 'skipped' | 'overwritten' | 'renamed';
@@ -314,6 +321,8 @@ export interface AgentImportResult {
     finalSlug: string;
     /** Parts of the envelope left out of the imported Agent, one sentence each. */
     warnings: string[];
+    /** The same parts by name, for a client that words them itself. */
+    leftOut: AgentImportPart[];
 }
 
 /** The five instruction files as an envelope carries them. */
@@ -574,6 +583,10 @@ export class AgentExportService {
             heartbeatCadence = null;
         }
         const warnings: string[] = [];
+        const leftOut: AgentImportPart[] = [];
+        if (scheduleLeftOut) {
+            leftOut.push('schedule');
+        }
 
         if (conflict) {
             if (mode === 'skip') {
@@ -597,6 +610,15 @@ export class AgentExportService {
                 if (refusal !== null) {
                     warnings.push(SCHEDULE_KEPT_WARNINGS[refusal]);
                 }
+                // As on a save: a file that says nothing about them leaves them alone.
+                const fileHasTargets = envelope.runtime.targets !== undefined;
+                if (fileHasTargets) {
+                    const saved = await this.saveMemberships(conflict.id, envelope.runtime.targets);
+                    if (!saved) {
+                        warnings.push(MEMBERSHIPS_NOT_SAVED_WARNING);
+                        leftOut.push('memberships');
+                    }
+                }
                 conflictResolution = 'overwritten';
                 const refreshed = (await this.agents.findByIdAndUser(
                     conflict.id,
@@ -614,6 +636,7 @@ export class AgentExportService {
                     originalSlug,
                     finalSlug: originalSlug,
                     warnings,
+                    leftOut,
                 };
             } else {
                 // rename
@@ -696,16 +719,11 @@ export class AgentExportService {
             envelope.runtime.targets &&
             envelope.runtime.targets.length > 0
         ) {
-            await this.memberships
-                .replaceForAgent(
-                    created.id,
-                    envelope.runtime.targets
-                        .filter((t) => t.type !== 'wildcard')
-                        .map((t) => ({ targetType: t.type, targetId: t.id ?? null })),
-                )
-                .catch((err) => {
-                    this.logger.warn(`Could not materialize memberships on import: ${err}`);
-                });
+            const saved = await this.saveMemberships(created.id, envelope.runtime.targets);
+            if (!saved) {
+                warnings.push(MEMBERSHIPS_NOT_SAVED_WARNING);
+                leftOut.push('memberships');
+            }
         }
 
         await this.logActivity({
@@ -720,6 +738,7 @@ export class AgentExportService {
             originalSlug,
             finalSlug,
             warnings,
+            leftOut,
         };
     }
 
@@ -867,6 +886,25 @@ export class AgentExportService {
         });
         if (ownedCount === 0) {
             throw new NotFoundException(`${label} not found.`);
+        }
+    }
+
+    /**
+     * Put the Agent into the teams its targets name. Answers whether that worked: the Agent is
+     * imported by then, so a failure is said with the result and undoes nothing.
+     */
+    private async saveMemberships(
+        agentId: string,
+        targets: AgentTarget[] | null | undefined,
+    ): Promise<boolean> {
+        try {
+            await this.memberships.replaceForAgent(agentId, membershipRowsOf(targets));
+            return true;
+        } catch (err) {
+            this.logger.warn(
+                `Could not save the memberships of agent=${agentId} on import: ${err}`,
+            );
+            return false;
         }
     }
 
