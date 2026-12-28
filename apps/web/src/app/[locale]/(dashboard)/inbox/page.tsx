@@ -101,8 +101,8 @@ function isListed(rows: ReadonlyArray<{ id: string }>, id: string): boolean {
  * whose whole job is telling the human what is blocked.
  *
  * `?id=` is the deep link the bell's "Open inbox" action and the channel
- * notifications carry; the client selects that row when it is in the
- * fetched page and falls back to the newest message otherwise.
+ * notifications carry. When the fetched page does not hold that row, it is
+ * read by itself, and the client shows it on top or says why it cannot.
  *
  * `?view=decisions` is My Decisions: the same items read as a ranked
  * decision queue, with its own tabs (`?tab=open|answered|archived`) and

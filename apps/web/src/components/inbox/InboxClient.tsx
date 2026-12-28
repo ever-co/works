@@ -180,7 +180,11 @@ export function InboxClient({
         const isLinkDone = selectedId !== undefined && doneIdsRef.current.has(selectedId);
         const openLink = isLinkDone ? null : linked;
         const openLinkId = isLinkDone ? undefined : selectedId;
-        const nextLinkedItem = shownMessage(openLink);
+        const heldLinkedItem = linkedItem?.id === openLinkId ? linkedItem : null;
+        // A read that failed says nothing about the message on screen: it stays, with the reply
+        // somebody is writing to it.
+        const isUnread = openLink?.state === 'failed' && heldLinkedItem !== null;
+        const nextLinkedItem = isUnread ? heldLinkedItem : shownMessage(openLink);
         const nextListed = withLinkedItem(items, nextLinkedItem);
 
         setRows(items);
@@ -197,6 +201,8 @@ export function InboxClient({
             if (isOnTheLink) return messageToOpen(nextListed, openLinkId);
             return nextListed[0]?.id ?? null;
         });
+        // `linkedItem` is read, not tracked: only a new answer of the server re-syncs.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [items, selectedId, linked]);
 
     const listed = useMemo(() => withLinkedItem(rows, linkedItem), [rows, linkedItem]);
