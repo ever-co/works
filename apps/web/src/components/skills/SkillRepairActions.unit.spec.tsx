@@ -165,6 +165,22 @@ it('leads from each missing item to its row, and says who sets what the person c
     expect((ask as HTMLButtonElement).disabled).toBe(false);
 });
 
+it('counts what is missing the way the badge does, without what fits and is met', async () => {
+    const requirements = [
+        ...MISSING.requirements,
+        { kind: 'tool' as const, id: 'readTask', status: 'met' as const },
+    ];
+    show('missing_requirements', { ...MISSING, requirements, truncated: true, truncatedCount: 5 });
+
+    fireEvent.click(screen.getByTestId('skill-repair-here'));
+
+    expect(await screen.findByText('missingCount(2)')).toBeTruthy();
+    expect(within(screen.getByTestId('skill-repair-items')).getAllByRole('listitem')).toHaveLength(
+        3,
+    );
+    expect(screen.queryByText('truncated(5)')).toBeNull();
+});
+
 it('hands the repair to the Agent the Skill reaches, by name', async () => {
     const repaired = { ...READY, cardState: 'missing_requirements', openRepair: OPEN_REPAIR };
     vi.mocked(repairSkillAction).mockResolvedValue({

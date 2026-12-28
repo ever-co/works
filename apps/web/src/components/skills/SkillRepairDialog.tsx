@@ -28,8 +28,10 @@ import { ROUTES } from '@/lib/constants';
 import {
     SKILL_CARD_STATE_BODY_KEYS,
     SKILL_REQUIREMENT_KIND_KEYS,
+    hiddenUnmetRequirementCount,
     isSkillMuted,
     isSkillUnattached,
+    missingRequirementCount,
     skillRequirementFixLabelKey,
     skillRequirementRowHref,
     skillRequirementStatusKey,
@@ -171,9 +173,9 @@ function ProblemText({
     const t = useTranslations('dashboard.skillsPage.repair');
     const tReadiness = useTranslations('dashboard.skillsPage.readiness');
     if (isSkillMuted(state, detail)) return tReadiness('needsSetupMuted');
-    const unmetCount = unmetSkillRequirements(detail).length;
-    if (state === 'missing_requirements' && unmetCount > 0) {
-        return t('missingCount', { count: unmetCount + (detail?.truncatedCount ?? 0) });
+    const missingCount = missingRequirementCount(detail);
+    if (state === 'missing_requirements' && missingCount > 0) {
+        return t('missingCount', { count: missingCount });
     }
     return tReadiness(SKILL_CARD_STATE_BODY_KEYS[state]);
 }
@@ -181,6 +183,7 @@ function ProblemText({
 function MissingItems({ detail }: { detail: SkillReadinessDetail | null }) {
     const tReadiness = useTranslations('dashboard.skillsPage.readiness');
     const unmet = unmetSkillRequirements(detail);
+    const hiddenCount = hiddenUnmetRequirementCount(detail);
     if (unmet.length === 0) return null;
     return (
         <ul
@@ -190,9 +193,9 @@ function MissingItems({ detail }: { detail: SkillReadinessDetail | null }) {
             {unmet.map((requirement) => (
                 <MissingItem key={`${requirement.kind}:${requirement.id}`} item={requirement} />
             ))}
-            {detail?.truncated ? (
+            {hiddenCount > 0 ? (
                 <li className={`py-2 ${NOTE_CLASS}`}>
-                    {tReadiness('truncated', { count: detail.truncatedCount ?? 0 })}
+                    {tReadiness('truncated', { count: hiddenCount })}
                 </li>
             ) : null}
         </ul>

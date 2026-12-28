@@ -116,6 +116,25 @@ export function unmetSkillRequirements(
     return (detail?.requirements ?? []).filter((requirement) => requirement.status !== 'met');
 }
 
+/** How many requirements are missing: the number the badge and the repair dialog both show. */
+export function missingRequirementCount(detail: SkillReadinessDetail | null | undefined): number {
+    const requirements = detail?.requirements ?? [];
+    return requirements.filter((requirement) => requirement.status === 'missing').length;
+}
+
+/**
+ * How many requirements that did not fit can still ask something of a person. The met ones come
+ * last, so once one of them is shown nothing else was cut.
+ */
+export function hiddenUnmetRequirementCount(
+    detail: SkillReadinessDetail | null | undefined,
+): number {
+    const shownCount = detail?.requirements.length ?? 0;
+    const isEveryShownOneUnmet = unmetSkillRequirements(detail).length === shownCount;
+    if (!isEveryShownOneUnmet) return 0;
+    return detail?.truncatedCount ?? 0;
+}
+
 /**
  * Where a person fixes a requirement, as an in-app route — or null when there
  * is no screen for it (credentials are set by an operator). Built from the
