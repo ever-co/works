@@ -90,7 +90,7 @@ Cap resolution priority:
 2. **Your account default** (`missionDefaultOutstandingCap` setting).
 3. **Platform default** of 20.
 
-Set the cap on the Mission detail page under **Settings**. The current count vs cap shows live on the page so you can see why a tick was a no-op.
+Set the cap on the Mission detail page under **Settings**. The current count vs cap shows live on the page so you can see why a tick was a no-op. Only the Mission's owner can change these settings, or run, pause, complete, clone and delete the Mission: somebody else who may open it sees the values without those buttons.
 
 ## Output
 
