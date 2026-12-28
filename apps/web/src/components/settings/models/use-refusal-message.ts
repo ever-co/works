@@ -19,6 +19,8 @@ export function useRefusalMessage() {
         switch (key) {
             case 'keyRefused':
                 return t('errors.keyRefused', { provider });
+            case 'keyNotChecked':
+                return t('errors.keyNotChecked', { provider });
             case 'duplicateName':
                 return t('errors.duplicateName', { name: context.accountName });
             case 'limitProvider':

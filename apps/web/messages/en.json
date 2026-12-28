@@ -9102,7 +9102,9 @@
                     "pause": "Pause",
                     "resume": "Resume",
                     "remove": "Remove",
-                    "cancel": "Cancel"
+                    "cancel": "Cancel",
+                    "saveUnchecked": "Save anyway",
+                    "tryAgain": "Try again"
                 },
                 "empty": {
                     "title": "No provider accounts yet",
@@ -9179,17 +9181,20 @@
                     "checkWorking": "{name} works.",
                     "checkRefused": "{provider} refused the key of {name}. Replace the key to use this account again.",
                     "checkExpired": "The key of {name} has expired. Replace the key to use this account again.",
-                    "checkUnknown": "{provider} couldn't be checked right now. Try again in a few minutes."
+                    "checkUnknown": "{provider} couldn't be checked right now. Try again in a few minutes.",
+                    "addedUnchecked": "{name} is added. Its key isn't checked yet: {provider} is asked again later.",
+                    "replacedUnchecked": "Key replaced. It isn't checked yet: {provider} is asked again later."
                 },
                 "errors": {
-                    "keyRefused": "{provider} didn't accept this key or couldn't be reached. Nothing was saved. Check the key and try again.",
+                    "keyRefused": "{provider} didn't accept this key. Nothing was saved. Check the key and try again.",
                     "duplicateName": "You already have an account called {name}. Choose another name.",
                     "staleOrder": "Someone changed the order in the meantime. The list is up to date again, so repeat your change.",
                     "accountGone": "This account was removed in the meantime.",
                     "missingKey": "Enter the key.",
                     "missingName": "Give the account a name.",
                     "providerGone": "This provider is no longer installed.",
-                    "generic": "That didn't work. Try again."
+                    "generic": "That didn't work. Try again.",
+                    "keyNotChecked": "{provider} couldn't check this key right now. Nothing was saved. Try again, or save it anyway: it is checked again later."
                 }
             },
             "modelDefaults": {

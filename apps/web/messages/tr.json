@@ -8316,7 +8316,9 @@
                     "pause": "Duraklat",
                     "resume": "Sürdür",
                     "remove": "Kaldır",
-                    "cancel": "İptal"
+                    "cancel": "İptal",
+                    "saveUnchecked": "Yine de kaydet",
+                    "tryAgain": "Tekrar dene"
                 },
                 "empty": {
                     "title": "Henüz sağlayıcı hesabı yok",
@@ -8393,17 +8395,20 @@
                     "checkWorking": "{name} çalışıyor.",
                     "checkRefused": "{provider}, {name} hesabının anahtarını reddetti. Bu hesabı yeniden kullanmak için anahtarı değiştirin.",
                     "checkExpired": "{name} hesabının anahtarının süresi doldu. Bu hesabı yeniden kullanmak için anahtarı değiştirin.",
-                    "checkUnknown": "{provider} şu anda denetlenemedi. Birkaç dakika sonra tekrar deneyin."
+                    "checkUnknown": "{provider} şu anda denetlenemedi. Birkaç dakika sonra tekrar deneyin.",
+                    "addedUnchecked": "{name} eklendi. Anahtarı henüz denetlenmedi: {provider} daha sonra yeniden sorgulanacak.",
+                    "replacedUnchecked": "Anahtar değiştirildi. Henüz denetlenmedi: {provider} daha sonra yeniden sorgulanacak."
                 },
                 "errors": {
-                    "keyRefused": "{provider} bu anahtarı kabul etmedi veya yanıt vermedi. Hiçbir şey kaydedilmedi. Anahtarı kontrol edip tekrar deneyin.",
+                    "keyRefused": "{provider} bu anahtarı kabul etmedi. Hiçbir şey kaydedilmedi. Anahtarı kontrol edip tekrar deneyin.",
                     "duplicateName": "{name} adlı bir hesabınız zaten var. Başka bir ad seçin.",
                     "staleOrder": "Bu arada biri sırayı değiştirdi. Liste yeniden güncel, değişikliğinizi tekrarlayın.",
                     "accountGone": "Bu hesap bu arada kaldırıldı.",
                     "missingKey": "Anahtarı girin.",
                     "missingName": "Hesaba bir ad verin.",
                     "providerGone": "Bu sağlayıcı artık yüklü değil.",
-                    "generic": "Bu işe yaramadı. Tekrar deneyin."
+                    "generic": "Bu işe yaramadı. Tekrar deneyin.",
+                    "keyNotChecked": "{provider} bu anahtarı şu anda denetleyemedi. Hiçbir şey kaydedilmedi. Tekrar deneyin veya yine de kaydedin: anahtar daha sonra yeniden denetlenir."
                 }
             },
             "modelDefaults": {

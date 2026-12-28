@@ -8316,7 +8316,9 @@
                     "pause": "Pauzeren",
                     "resume": "Hervatten",
                     "remove": "Verwijderen",
-                    "cancel": "Annuleren"
+                    "cancel": "Annuleren",
+                    "saveUnchecked": "Toch opslaan",
+                    "tryAgain": "Opnieuw proberen"
                 },
                 "empty": {
                     "title": "Nog geen accounts bij providers",
@@ -8393,17 +8395,20 @@
                     "checkWorking": "{name} werkt.",
                     "checkRefused": "{provider} heeft de sleutel van {name} geweigerd. Vervang de sleutel om dit account weer te gebruiken.",
                     "checkExpired": "De sleutel van {name} is verlopen. Vervang de sleutel om dit account weer te gebruiken.",
-                    "checkUnknown": "{provider} kon nu niet worden gecontroleerd. Probeer het over een paar minuten opnieuw."
+                    "checkUnknown": "{provider} kon nu niet worden gecontroleerd. Probeer het over een paar minuten opnieuw.",
+                    "addedUnchecked": "{name} is toegevoegd. De sleutel is nog niet gecontroleerd: {provider} wordt het later opnieuw gevraagd.",
+                    "replacedUnchecked": "Sleutel vervangen. Hij is nog niet gecontroleerd: {provider} wordt het later opnieuw gevraagd."
                 },
                 "errors": {
-                    "keyRefused": "{provider} heeft deze sleutel niet geaccepteerd of was niet bereikbaar. Er is niets opgeslagen. Controleer de sleutel en probeer het opnieuw.",
+                    "keyRefused": "{provider} heeft deze sleutel niet geaccepteerd. Er is niets opgeslagen. Controleer de sleutel en probeer het opnieuw.",
                     "duplicateName": "Je hebt al een account met de naam {name}. Kies een andere naam.",
                     "staleOrder": "Iemand heeft de volgorde intussen gewijzigd. De lijst is weer actueel, dus herhaal je wijziging.",
                     "accountGone": "Dit account is intussen verwijderd.",
                     "missingKey": "Voer de sleutel in.",
                     "missingName": "Geef het account een naam.",
                     "providerGone": "Deze provider is niet meer geïnstalleerd.",
-                    "generic": "Dat is niet gelukt. Probeer het opnieuw."
+                    "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+                    "keyNotChecked": "{provider} kon deze sleutel nu niet controleren. Er is niets opgeslagen. Probeer het opnieuw of sla hem toch op: hij wordt later nog eens gecontroleerd."
                 }
             },
             "modelDefaults": {
