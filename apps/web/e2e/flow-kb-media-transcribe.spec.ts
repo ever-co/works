@@ -5,8 +5,8 @@ import { seedKbBinaryDoc } from './helpers/kb-fixtures';
 
 /**
  * EW-643 Phase 3 slice 2c — A28/A29 acceptance: KB media uploads
- * (video / audio) flow through the ffmpeg-backed normalize task and
- * the Whisper transcribe task and land as a `WorkKnowledgeDocument`
+ * (video / audio) flow through the Whisper transcribe task, a format it
+ * does not read (`.mov`) through ffmpeg first, and land as a `WorkKnowledgeDocument`
  * whose `metadata.transcribedFromUploadId` points back at the upload.
  *
  * GATE — these scenarios require BOTH a real ffmpeg binary AND a real
@@ -156,15 +156,15 @@ test.describe('KB media → transcript (A28-A29)', () => {
         });
         expect(workId).toBeTruthy();
 
-        // 1 KB synthetic "video/mp4" buffer. The ingest pipeline only
+        // 1 KB synthetic "video/quicktime" buffer. The ingest pipeline only
         // gates on the reported MIME family — ffmpeg will fail to decode
         // these bytes in environments without real fixtures, hence the
         // KB_E2E_FFMPEG gate above (operators wire a real fixture path
         // via KB_E2E_VIDEO_FIXTURE when running locally).
         const fixtureBytes = Buffer.alloc(1024, 0x00);
         const seeded = await seedKbBinaryDoc(request, token, workId, {
-            filename: `mediatranscribe-${id}.mp4`,
-            mimeType: 'video/mp4',
+            filename: `mediatranscribe-${id}.mov`,
+            mimeType: 'video/quicktime',
             body: fixtureBytes,
         });
         expect(seeded.uploadId, 'upload row created').toBeTruthy();
@@ -180,7 +180,7 @@ test.describe('KB media → transcript (A28-A29)', () => {
         expect(transcript.class).toMatch(/research|freeform/);
     });
 
-    test('A29 — audio upload normalizes via ffmpeg and lands a transcript doc', async ({
+    test('A29 — a small MP3 goes to the provider as it is and lands a transcript doc', async ({
         request,
     }) => {
         test.setTimeout(POLL_DEADLINE_MS + 60_000);
@@ -199,11 +199,6 @@ test.describe('KB media → transcript (A28-A29)', () => {
             body: fixtureBytes,
         });
         expect(seeded.uploadId).toBeTruthy();
-
-        const normalized = await waitForNormalized(request, token, workId, seeded.uploadId);
-        const meta = (normalized.metadata ?? {}) as Record<string, unknown>;
-        expect(typeof meta.normalizedStoragePath).toBe('string');
-        expect(typeof meta.normalizedMimeType).toBe('string');
 
         const transcript = await waitForTranscriptDoc(request, token, workId, seeded.uploadId);
         const tMeta = (transcript.metadata ?? {}) as Record<string, unknown>;
