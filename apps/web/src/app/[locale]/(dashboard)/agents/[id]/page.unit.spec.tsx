@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 
@@ -179,6 +179,15 @@ describe('Agent Dashboard tab in the language of the page', () => {
 
         const tile = screen.getByText('Last run').parentElement?.parentElement;
         expect(tile).toHaveTextContent('2026-12-26T08:00:00.000Z');
+    });
+
+    it('warns with its icon only while runs are failing', async () => {
+        await renderPage('en', {});
+        expect(document.querySelector('.lucide-triangle-alert')).toBeNull();
+        cleanup();
+
+        await renderPage('en', failing);
+        expect(document.querySelector('.lucide-triangle-alert')).not.toBeNull();
     });
 
     it('writes nothing in English on a German page', async () => {
