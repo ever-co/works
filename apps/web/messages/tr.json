@@ -4684,6 +4684,11 @@
                     "title": "Sistem",
                     "operational": "Tüm sistemler çalışıyor",
                     "environment": "Ortam"
+                },
+                "setUp": {
+                    "action": "Ever Works'ü kur",
+                    "description": "Gizlemiş olsanız da ilk adımları ana sayfada yeniden gösterir.",
+                    "failed": "İlk adımlar geri getirilemedi. Tekrar deneyin."
                 }
             }
         },
@@ -15826,6 +15831,51 @@
             "empty": "Liste henüz boş. Yukarıdan bir paket ekleyin.",
             "confirmRemove": "\"{name}\" izin verilen eklentiler listesinden kaldırılsın mı?",
             "changeFailed": "İzin verilen eklentiler listesi değiştirilemedi. Lütfen yeniden deneyin."
+        },
+        "getSetUp": {
+            "title": "İlk adımlar",
+            "done": "Tamam",
+            "notForMe": "Bana göre değil",
+            "undo": "Geri al",
+            "couldNotCheck": "Kontrol edilemedi",
+            "waitingOnAdmin": "Bir yönetici bekleniyor",
+            "close": "Kapat",
+            "hide": "Gizle",
+            "hidden": "Gizlendi. Yardım bölümünden geri getirebilirsiniz.",
+            "actionFailed": "Olmadı. Tekrar deneyin.",
+            "counter": "{done}/{total}",
+            "counterSkipped": "{done}/{total} · {skipped} atlandı",
+            "allDone": "Hepsi tamam",
+            "completedLine": "Güzel, her şey hazır.",
+            "dismiss": "Kapat",
+            "failedLabel": "Kurulum ilerlemeniz",
+            "milestones": {
+                "connectProvider": {
+                    "title": "Yapay zekâ sağlayıcınızı bağlayın",
+                    "sub": "Ajanlarınız düşünebilsin diye.",
+                    "action": "Sağlayıcı bağla"
+                },
+                "meetAgents": {
+                    "title": "Ajanlarınızla tanışın",
+                    "sub": "Yaptığınız işe göre küçük bir ekip.",
+                    "action": "Ajanlarımı kur"
+                },
+                "shipTask": {
+                    "title": "İlk görevinizi tamamlayın",
+                    "sub": "Bir ajana küçük bir iş verin ve bittiğini görün.",
+                    "action": "Görev oluştur"
+                },
+                "resolveDecision": {
+                    "title": "İlk kararınızı yanıtlayın",
+                    "sub": "Ajanlarınız riskli bir şey yapmadan önce sorar.",
+                    "action": "Kararları aç"
+                },
+                "scheduleJob": {
+                    "title": "Bir işi zamanlayın",
+                    "sub": "Siz olmadan da bir şey çalışsın diye.",
+                    "action": "Zamanlamaları aç"
+                }
+            }
         }
     },
     "layout": {

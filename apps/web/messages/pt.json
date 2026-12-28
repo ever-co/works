@@ -4684,6 +4684,11 @@
                     "title": "Sistema",
                     "operational": "Todos os sistemas operacionais",
                     "environment": "Ambiente"
+                },
+                "setUp": {
+                    "action": "Configurar o Ever Works",
+                    "description": "Mostra os primeiros passos no Início de novo, mesmo depois de ocultados.",
+                    "failed": "Não foi possível trazer os primeiros passos de volta. Tente novamente."
                 }
             }
         },
@@ -15826,6 +15831,51 @@
             "empty": "A lista ainda está vazia. Adicione um pacote acima.",
             "confirmRemove": "Remover \"{name}\" da lista de plugins permitidos?",
             "changeFailed": "Não foi possível alterar a lista de plugins permitidos. Tente novamente."
+        },
+        "getSetUp": {
+            "title": "Primeiros passos",
+            "done": "Feito",
+            "notForMe": "Não é para mim",
+            "undo": "Desfazer",
+            "couldNotCheck": "Não foi possível verificar",
+            "waitingOnAdmin": "Aguardando um administrador",
+            "close": "Fechar",
+            "hide": "Ocultar",
+            "hidden": "Oculto. Você pode trazer de volta pela Ajuda.",
+            "actionFailed": "Não funcionou. Tente novamente.",
+            "counter": "{done} de {total}",
+            "counterSkipped": "{done} de {total} · {skipped} ignorados",
+            "allDone": "Tudo feito",
+            "completedLine": "Muito bem, está tudo pronto.",
+            "dismiss": "Fechar",
+            "failedLabel": "o progresso da sua configuração",
+            "milestones": {
+                "connectProvider": {
+                    "title": "Conecte seu provedor de IA",
+                    "sub": "Para que seus agentes possam pensar.",
+                    "action": "Conectar um provedor"
+                },
+                "meetAgents": {
+                    "title": "Conheça seus agentes",
+                    "sub": "Uma equipe pequena, de acordo com o que você faz.",
+                    "action": "Configurar meus agentes"
+                },
+                "shipTask": {
+                    "title": "Conclua sua primeira tarefa",
+                    "sub": "Dê algo pequeno a um agente e veja o resultado pronto.",
+                    "action": "Criar uma tarefa"
+                },
+                "resolveDecision": {
+                    "title": "Responda à sua primeira decisão",
+                    "sub": "Seus agentes perguntam antes de fazer algo arriscado.",
+                    "action": "Abrir decisões"
+                },
+                "scheduleJob": {
+                    "title": "Agende um trabalho",
+                    "sub": "Para que algo rode sem você.",
+                    "action": "Abrir agendamentos"
+                }
+            }
         }
     },
     "layout": {

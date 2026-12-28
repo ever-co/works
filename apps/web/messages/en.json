@@ -4929,6 +4929,11 @@
                     "title": "System",
                     "operational": "All systems operational",
                     "environment": "Environment"
+                },
+                "setUp": {
+                    "action": "Set up Ever Works",
+                    "description": "Show the first steps on Home again, also after you hid them.",
+                    "failed": "Couldn't bring the first steps back. Try again."
                 }
             }
         },
@@ -15874,6 +15879,51 @@
             "empty": "No allowlist entries yet. Add a package above.",
             "confirmRemove": "Remove \"{name}\" from the allowlist?",
             "changeFailed": "The allowlist couldn't be changed. Please try again."
+        },
+        "getSetUp": {
+            "title": "Get set up",
+            "done": "Done",
+            "notForMe": "Not for me",
+            "undo": "Undo",
+            "couldNotCheck": "Couldn't check",
+            "waitingOnAdmin": "Waiting on an admin",
+            "close": "Close",
+            "hide": "Hide this",
+            "hidden": "Hidden. You can bring it back from Help.",
+            "actionFailed": "That didn't work. Try again.",
+            "counter": "{done} of {total}",
+            "counterSkipped": "{done} of {total} · {skipped} skipped",
+            "allDone": "All done",
+            "completedLine": "Nice, you're set up.",
+            "dismiss": "Dismiss",
+            "failedLabel": "your setup progress",
+            "milestones": {
+                "connectProvider": {
+                    "title": "Connect your AI provider",
+                    "sub": "So your agents can think.",
+                    "action": "Connect a provider"
+                },
+                "meetAgents": {
+                    "title": "Meet your agents",
+                    "sub": "A small team, based on what you do.",
+                    "action": "Set up my agents"
+                },
+                "shipTask": {
+                    "title": "Ship your first task",
+                    "sub": "Give an agent something small and see it finished.",
+                    "action": "Create a task"
+                },
+                "resolveDecision": {
+                    "title": "Answer your first decision",
+                    "sub": "Your agents ask before anything risky.",
+                    "action": "Open decisions"
+                },
+                "scheduleJob": {
+                    "title": "Put one job on a schedule",
+                    "sub": "So something runs without you.",
+                    "action": "Open schedules"
+                }
+            }
         }
     },
     "anonymousAccount": {
