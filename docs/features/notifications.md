@@ -158,10 +158,11 @@ inbox, the channel _delivers_ Ever Works events into a Novu workflow.
 ## Channels: delivery beyond the dashboard
 
 **Settings → Channels** (`/settings/integrations/channels`) is the registry of places Ever Works can
-push a notification. The page lists your channels with **Name**, **Provider**, **Verified**, and a
-per-row **Test**, **Edit**, **Pause**, **Recent deliveries** and **Remove**; **Add channel** opens
-the wizard. Paused channels stay in the list with a **Paused** badge. A channel whose last message
-did not arrive says **Last message failed** under its name.
+push a notification. The page lists your channels with **Name**, **Provider**, **Last message** (how
+long ago one went out, a test included), and a per-row **Test**, **Edit**, **Pause**, **Recent
+deliveries** and **Remove**; **Add channel** opens the wizard. Paused channels stay in the list with
+a **Paused** badge. A channel whose last message did not arrive says **Last message failed** under
+its name.
 
 ### The five providers
 

@@ -17980,10 +17980,11 @@
             "columns": {
                 "name": "नाम",
                 "provider": "प्रदाता",
-                "verified": "सत्यापित"
+                "lastMessage": "पिछला संदेश"
             },
             "paused": "रोका गया",
             "lastFailed": "पिछला संदेश नहीं पहुँचा",
+            "noMessageYet": "अभी कोई नहीं",
             "actions": {
                 "test": "जाँचें",
                 "testing": "जाँच हो रही है…",

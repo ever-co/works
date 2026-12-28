@@ -17980,10 +17980,11 @@
             "columns": {
                 "name": "Nazwa",
                 "provider": "Dostawca",
-                "verified": "Zweryfikowany"
+                "lastMessage": "Ostatnia wiadomość"
             },
             "paused": "Wstrzymany",
             "lastFailed": "Ostatnia wiadomość nie dotarła",
+            "noMessageYet": "Jeszcze żadnej",
             "actions": {
                 "test": "Testuj",
                 "testing": "Testowanie…",

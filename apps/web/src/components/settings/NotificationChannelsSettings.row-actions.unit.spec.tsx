@@ -226,6 +226,31 @@ describe('what can be done with a channel after it was added', () => {
         expect(screen.queryByText('Last message failed')).toBeNull();
     });
 
+    it('says when the last message went out, a test that arrives included', async () => {
+        const anHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+        const lastDelivery = {
+            id: 'attempt-1',
+            status: 'delivered' as const,
+            error: null,
+            createdAt: anHourAgo,
+        };
+        actions.sendNotificationChannelTest.mockResolvedValue({
+            success: true,
+            status: 'delivered',
+        });
+        renderPage([TEAM_CHANNEL, { ...TEAM_CHANNEL, id: 'channel-2', lastDelivery }]);
+
+        expect(screen.getByRole('columnheader', { name: 'Last message' })).toBeVisible();
+        const [, withoutMessage, withMessage] = screen.getAllByRole('row');
+        expect(within(withoutMessage).getByText('None yet')).toBeVisible();
+        expect(within(withMessage).getByText('1 hour ago')).toBeVisible();
+
+        fireEvent.click(within(withoutMessage).getByRole('button', { name: 'Test' }));
+
+        expect(await within(withoutMessage).findByText(/^(now|\d+ seconds? ago)$/)).toBeVisible();
+        expect(within(withoutMessage).queryByText('None yet')).toBeNull();
+    });
+
     it('gives the actions a line of their own below the name where the table is narrow', async () => {
         actions.sendNotificationChannelTest.mockResolvedValue({
             success: false,

@@ -18157,10 +18157,11 @@
             "columns": {
                 "name": "Name",
                 "provider": "Provider",
-                "verified": "Verified"
+                "lastMessage": "Last message"
             },
             "paused": "Paused",
             "lastFailed": "Last message failed",
+            "noMessageYet": "None yet",
             "actions": {
                 "test": "Test",
                 "testing": "Testing…",

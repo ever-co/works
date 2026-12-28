@@ -17980,10 +17980,11 @@
             "columns": {
                 "name": "名前",
                 "provider": "プロバイダー",
-                "verified": "検証済み"
+                "lastMessage": "最後のメッセージ"
             },
             "paused": "一時停止中",
             "lastFailed": "最後のメッセージは配信できませんでした",
+            "noMessageYet": "まだありません",
             "actions": {
                 "test": "テスト",
                 "testing": "テスト中…",

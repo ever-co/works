@@ -24,3 +24,9 @@ export function failuresFirst(
     const others = deliveries.filter((delivery) => !isFailure(delivery));
     return [...failed, ...others];
 }
+
+/** A test that arrived is the last message of its channel until the page is read again. */
+export function deliveredTest(): NotificationChannelDelivery {
+    const createdAt = new Date().toISOString();
+    return { id: `test-${createdAt}`, status: 'delivered', error: null, createdAt };
+}

@@ -17979,10 +17979,11 @@
             "columns": {
                 "name": "Име",
                 "provider": "Доставчик",
-                "verified": "Потвърден"
+                "lastMessage": "Последно съобщение"
             },
             "paused": "На пауза",
             "lastFailed": "Последното съобщение не беше доставено",
+            "noMessageYet": "Още няма",
             "actions": {
                 "test": "Тест",
                 "testing": "Тестване…",

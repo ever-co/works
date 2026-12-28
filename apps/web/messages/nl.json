@@ -17980,10 +17980,11 @@
             "columns": {
                 "name": "Naam",
                 "provider": "Provider",
-                "verified": "Geverifieerd"
+                "lastMessage": "Laatste bericht"
             },
             "paused": "Gepauzeerd",
             "lastFailed": "Laatste bericht mislukt",
+            "noMessageYet": "Nog geen",
             "actions": {
                 "test": "Testen",
                 "testing": "Bezig met testen…",

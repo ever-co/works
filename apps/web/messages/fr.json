@@ -17979,10 +17979,11 @@
             "columns": {
                 "name": "Nom",
                 "provider": "Fournisseur",
-                "verified": "Vérifié"
+                "lastMessage": "Dernier message"
             },
             "paused": "En pause",
             "lastFailed": "Échec du dernier message",
+            "noMessageYet": "Aucun pour l’instant",
             "actions": {
                 "test": "Tester",
                 "testing": "Test en cours…",

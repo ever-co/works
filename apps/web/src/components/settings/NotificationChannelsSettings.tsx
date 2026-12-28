@@ -10,10 +10,11 @@ import {
     pauseNotificationChannel,
     type ChannelTestResult,
 } from '@/app/actions/notification-channels';
+import { ChannelLastMessage } from './ChannelLastMessage';
 import { EditNotificationChannelDialog } from './EditNotificationChannelDialog';
 import { NotificationChannelDeliveriesDialog } from './NotificationChannelDeliveriesDialog';
 import { NotificationChannelFields } from './NotificationChannelFields';
-import { isFailure } from './notification-channel-deliveries';
+import { deliveredTest, isFailure } from './notification-channel-deliveries';
 import { isNameTaken } from './notification-channel-names';
 import { PROVIDERS, providerLabel, type ProviderDef } from './notification-channel-providers';
 
@@ -112,8 +113,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
         startTransition(async () => {
             const result = await sendNotificationChannelTest(id);
             setTestResults((prev) => ({ ...prev, [id]: toTestState(result) }));
-            // The failure that came with the page is no longer the last message.
-            if (result.success) changeChannel(id, { lastDelivery: null });
+            if (result.success) changeChannel(id, { lastDelivery: deliveredTest() });
             setPendingTestIds((prev) => withId(prev, id, false));
         });
     }
@@ -200,7 +200,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                             <tr className={`border-b ${NARROW_ROW}`}>
                                 <th className="py-2 pe-4 text-start">{t('columns.name')}</th>
                                 <th className="py-2 pe-4 text-start">{t('columns.provider')}</th>
-                                <th className="py-2 pe-4 text-start">{t('columns.verified')}</th>
+                                <th className="py-2 pe-4 text-start">{t('columns.lastMessage')}</th>
                                 <th className="py-2 @max-2xl:hidden"></th>
                             </tr>
                         </thead>
@@ -233,7 +233,9 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                                             )}
                                         </td>
                                         <td className="py-2 pe-4">{providerLabel(c.pluginId)}</td>
-                                        <td className="py-2 pe-4">{c.verified ? '✓' : '—'}</td>
+                                        <td className="py-2 pe-4">
+                                            <ChannelLastMessage delivery={c.lastDelivery} />
+                                        </td>
                                         <td className={`py-2 text-end ${NARROW_ACTIONS}`}>
                                             <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 @max-2xl:justify-start @max-2xl:text-start">
                                                 {rowError && (
