@@ -347,7 +347,7 @@ export class SkillsController {
         }
         return this.service.updateFromCatalog(auth.userId, id, {
             entry,
-            seenContentHash: body.seenContentHash,
+            seenContentHash: body.seenContentHash ?? undefined,
         });
     }
 
