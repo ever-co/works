@@ -3450,6 +3450,15 @@
                 "failed": "Tugas tidak dapat dikembalikan. Teks Anda masih ada di sini. Coba lagi.",
                 "cancel": "Batal"
             },
+            "chatEdit": {
+                "field": "Pesan Anda",
+                "hint": "Anda dapat mengubah pesan hingga 5 menit setelah mengirimnya.",
+                "timeOver": "Waktu 5 menit untuk mengubah pesan ini sudah habis. Salin teks Anda dan kirim sebagai pesan baru.",
+                "saveFailed": "Perubahan tidak dapat disimpan. Teks Anda masih ada di sini. Coba lagi.",
+                "action": "Ubah",
+                "save": "Simpan",
+                "cancel": "Batal"
+            },
             "recurring": {
                 "section": "Jadwal berulang",
                 "promoteToRecurring": "Naikkan ke berulang",

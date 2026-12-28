@@ -3450,6 +3450,15 @@
                 "failed": "Görev geri gönderilemedi. Metniniz hâlâ burada. Yeniden deneyin.",
                 "cancel": "İptal"
             },
+            "chatEdit": {
+                "field": "Mesajınız",
+                "hint": "Bir mesajı gönderdikten sonra 5 dakika boyunca değiştirebilirsiniz.",
+                "timeOver": "Bu mesajı değiştirmek için olan 5 dakika doldu. Metninizi kopyalayıp yeni bir mesaj olarak gönderin.",
+                "saveFailed": "Değişiklik kaydedilemedi. Metniniz hâlâ burada. Tekrar deneyin.",
+                "action": "Düzenle",
+                "save": "Kaydet",
+                "cancel": "İptal"
+            },
             "recurring": {
                 "section": "Tekrarlayan zamanlama",
                 "promoteToRecurring": "Tekrarlayan yükselt",

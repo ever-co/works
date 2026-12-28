@@ -722,15 +722,28 @@ export async function postTaskChatAction(taskId: string, body: string): Promise<
     return message;
 }
 
+/** `message` is the API's own reason for a refusal, empty when it gave none. */
+export type EditTaskChatResult =
+    { ok: true; edited: TaskChatMessage } | { ok: false; message: string };
+
+/** Change your own message in a Task's chat: a refusal comes back as a value. */
 export async function editTaskChatAction(
     messageId: string,
     body: string,
-): Promise<TaskChatMessage> {
+): Promise<EditTaskChatResult> {
     // Security: verify session server-side before mutating data
     const user = await getAuthFromCookie();
     if (!user) redirect(ROUTES.AUTH_LOGIN);
 
-    return tasksAPI.editChat(messageId, body);
+    try {
+        const edited = await tasksAPI.editChat(messageId, body);
+        revalidatePath(`/tasks/${edited.taskId}`);
+        return { ok: true, edited };
+    } catch (err) {
+        if (err instanceof ApiResponseError) return { ok: false, message: err.message };
+        console.error('editing a task chat message failed', err);
+        return { ok: false, message: '' };
+    }
 }
 
 /** People and Agents to mention in a Task's chat; `null` when they could not be read. */

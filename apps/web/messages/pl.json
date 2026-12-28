@@ -3450,6 +3450,15 @@
                 "failed": "Nie udało się zwrócić zadania. Twój tekst nadal tu jest. Spróbuj ponownie.",
                 "cancel": "Anuluj"
             },
+            "chatEdit": {
+                "field": "Twoja wiadomość",
+                "hint": "Wiadomość możesz zmienić przez 5 minut od wysłania.",
+                "timeOver": "Minęło 5 minut, w których można było zmienić tę wiadomość. Skopiuj tekst i wyślij go jako nową wiadomość.",
+                "saveFailed": "Nie udało się zapisać zmiany. Twój tekst nadal tu jest. Spróbuj ponownie.",
+                "action": "Edytuj",
+                "save": "Zapisz",
+                "cancel": "Anuluj"
+            },
             "recurring": {
                 "section": "Cykliczne harmonogramy",
                 "promoteToRecurring": "Promuj do cyklicznego",

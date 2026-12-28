@@ -3450,6 +3450,15 @@
                 "failed": "Não foi possível devolver a tarefa. Seu texto continua aqui. Tente de novo.",
                 "cancel": "Cancelar"
             },
+            "chatEdit": {
+                "field": "Sua mensagem",
+                "hint": "Você pode alterar uma mensagem por 5 minutos depois de enviá-la.",
+                "timeOver": "Os 5 minutos para alterar esta mensagem acabaram. Copie seu texto e envie-o como uma nova mensagem.",
+                "saveFailed": "Não foi possível salvar a alteração. Seu texto continua aqui. Tente de novo.",
+                "action": "Editar",
+                "save": "Salvar",
+                "cancel": "Cancelar"
+            },
             "recurring": {
                 "section": "Agenda recorrente",
                 "promoteToRecurring": "Promover para recorrente",

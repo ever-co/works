@@ -3481,6 +3481,15 @@
                 "failed": "La Tâche n’a pas pu être renvoyée. Votre texte est toujours là. Réessayez.",
                 "cancel": "Annuler"
             },
+            "chatEdit": {
+                "field": "Votre message",
+                "hint": "Vous pouvez modifier un message pendant 5 minutes après son envoi.",
+                "timeOver": "Les 5 minutes pour modifier ce message sont passées. Copiez votre texte et envoyez-le comme nouveau message.",
+                "saveFailed": "La modification n’a pas pu être enregistrée. Votre texte est toujours là. Réessayez.",
+                "action": "Modifier",
+                "save": "Enregistrer",
+                "cancel": "Annuler"
+            },
             "recurring": {
                 "section": "Calendrier récurrent",
                 "promoteToRecurring": "Promouvoir en récurrent",
