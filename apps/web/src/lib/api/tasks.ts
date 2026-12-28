@@ -950,6 +950,15 @@ export interface TaskActivityRow {
     summary: string;
     details?: Record<string, unknown> | null;
     createdAt: string;
+    /** Who did it. Absent from an API that does not name them yet. */
+    actor?: TaskActivityActor | null;
+}
+
+/** Who did what a row of a Task's activity says. */
+export interface TaskActivityActor {
+    kind: 'agent' | 'user' | 'external' | 'system';
+    /** `null` when there is no name to show. */
+    name: string | null;
 }
 
 export interface TaskAttachmentRow {

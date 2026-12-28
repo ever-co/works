@@ -37,6 +37,9 @@ export function useTaskActivityText(): (row: TaskActivityRowInput) => string | n
         if (phrase.key === 'moved') {
             return t('moved', { from: statusLabel(phrase.from), to: statusLabel(phrase.to) });
         }
+        if (phrase.key === 'askedToReview' || phrase.key === 'askedToApprove') {
+            return t(phrase.key, { name: phrase.name });
+        }
         return t(phrase.key);
     };
 
