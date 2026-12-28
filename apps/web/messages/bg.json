@@ -2611,6 +2611,7 @@
                 "stoppedByThePlatform": "Спрян от платформата",
                 "blockedOnSchedule": "Спрян от своя график",
                 "notStarted": "Не е стартиран",
+                "archived": "Архивиран",
                 "workingSince": "Започна {time}.",
                 "workingNow": "Има изпълнение в ход.",
                 "idleNext": "Следващо изпълнение {time}.",

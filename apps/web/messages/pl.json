@@ -2580,6 +2580,7 @@
                 "stoppedByThePlatform": "Zatrzymany przez platformę",
                 "blockedOnSchedule": "Zatrzymany przez swój harmonogram",
                 "notStarted": "Nieuruchomiony",
+                "archived": "Zarchiwizowany",
                 "workingSince": "Rozpoczęto {time}.",
                 "workingNow": "Trwa uruchomienie.",
                 "idleNext": "Następne uruchomienie {time}.",

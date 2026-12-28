@@ -2580,6 +2580,7 @@
                 "stoppedByThePlatform": "Dihentikan oleh platform",
                 "blockedOnSchedule": "Berhenti karena jadwalnya",
                 "notStarted": "Belum dimulai",
+                "archived": "Diarsipkan",
                 "workingSince": "Dimulai {time}.",
                 "workingNow": "Ada proses yang sedang berjalan.",
                 "idleNext": "Proses berikutnya {time}.",

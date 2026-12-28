@@ -2580,6 +2580,7 @@
                 "stoppedByThePlatform": "Platform tarafından durduruldu",
                 "blockedOnSchedule": "Kendi takvimi nedeniyle durdu",
                 "notStarted": "Başlatılmadı",
+                "archived": "Arşivlendi",
                 "workingSince": "Başlangıç: {time}.",
                 "workingNow": "Bir çalıştırma sürüyor.",
                 "idleNext": "Sonraki çalıştırma {time}.",

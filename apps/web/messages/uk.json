@@ -2580,6 +2580,7 @@
                 "stoppedByThePlatform": "Зупинений платформою",
                 "blockedOnSchedule": "Зупинений власним розкладом",
                 "notStarted": "Не запущений",
+                "archived": "Архівовано",
                 "workingSince": "Розпочато {time}.",
                 "workingNow": "Триває запуск.",
                 "idleNext": "Наступний запуск {time}.",

@@ -2580,6 +2580,7 @@
                 "stoppedByThePlatform": "已被平台停止",
                 "blockedOnSchedule": "因其计划停止",
                 "notStarted": "未开始",
+                "archived": "已归档",
                 "workingSince": "开始于{time}。",
                 "workingNow": "有一个运行正在进行。",
                 "idleNext": "下次运行:{time}。",

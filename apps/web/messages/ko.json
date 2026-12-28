@@ -2580,6 +2580,7 @@
                 "stoppedByThePlatform": "플랫폼이 중지함",
                 "blockedOnSchedule": "일정 때문에 멈춤",
                 "notStarted": "시작되지 않음",
+                "archived": "보관됨",
                 "workingSince": "시작: {time}.",
                 "workingNow": "실행이 진행 중입니다.",
                 "idleNext": "다음 실행: {time}.",

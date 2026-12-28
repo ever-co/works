@@ -2580,6 +2580,7 @@
                 "stoppedByThePlatform": "Gestopt door het platform",
                 "blockedOnSchedule": "Gestopt door zijn planning",
                 "notStarted": "Niet gestart",
+                "archived": "Gearchiveerd",
                 "workingSince": "Gestart {time}.",
                 "workingNow": "Er loopt een run.",
                 "idleNext": "Volgende run {time}.",

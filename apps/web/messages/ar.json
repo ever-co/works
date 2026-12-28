@@ -2611,6 +2611,7 @@
                 "stoppedByThePlatform": "أوقفته المنصة",
                 "blockedOnSchedule": "أوقفه جدوله الزمني",
                 "notStarted": "لم يبدأ",
+                "archived": "مؤرشف",
                 "workingSince": "بدأ {time}.",
                 "workingNow": "هناك تشغيل جارٍ.",
                 "idleNext": "التشغيل التالي {time}.",
