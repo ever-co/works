@@ -120,6 +120,16 @@ license and source attributed:
   installed versions against the catalog and reports the Skills whose
   version changed.
 
+### Updating an installed Skill
+
+When the catalog has a newer version of a Skill you installed, its card shows
+**Update available** and its page offers the update. Nothing changes until you
+confirm. The new version replaces the title, the description, the header fields
+and the instructions; what the Skill is attached to, its command, its files and
+its switch stay. If you changed the Skill after you installed it, the
+confirmation says that your changes will be replaced. For a Skill installed
+before this was recorded, it says so in case you did.
+
 ### `autoEnable`
 
 The plugin's `package.json` declares it under an `everworks.plugin`
