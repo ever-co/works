@@ -2871,6 +2871,8 @@
                 "count": "{count, plural, one {# item} other {# items}}",
                 "explainer": "When you resume, these start in this order. Nothing is lost.",
                 "limit": "One resume starts the {count} oldest. The rest wait for the next one.",
+                "leftTitle": "Still waiting after the last resume",
+                "leftExplainer": "A resume starts only as many as may run at once. Pause {name} and resume it to start the next ones.",
                 "kindTask": "Task",
                 "kindChat": "Chat reply",
                 "kindEmail": "Email",

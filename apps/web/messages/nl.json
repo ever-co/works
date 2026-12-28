@@ -2627,6 +2627,8 @@
                 "count": "{count, plural, one {# item} other {# items}}",
                 "explainer": "Als je hervat, starten deze in deze volgorde. Er gaat niets verloren.",
                 "limit": "Eén keer hervatten start de {count} oudste. De rest wacht op de volgende keer.",
+                "leftTitle": "Wacht nog na de laatste keer hervatten",
+                "leftExplainer": "Hervatten start er maar zoveel als er tegelijk mogen lopen. Pauzeer {name} en hervat hem om de volgende te starten.",
                 "kindTask": "Taak",
                 "kindChat": "Chatantwoord",
                 "kindEmail": "E-mail",

@@ -2627,6 +2627,8 @@
                 "count": "{count, plural, other {# 项}}",
                 "explainer": "恢复后，它们会按此顺序开始。不会丢失任何内容。",
                 "limit": "每次恢复会启动最早的 {count} 项。其余的等待下一次。",
+                "leftTitle": "上次恢复后仍在等待的内容",
+                "leftExplainer": "恢复只会启动可以同时运行的数量。请暂停 {name} 再恢复，以启动后面的内容。",
                 "kindTask": "任务",
                 "kindChat": "聊天回复",
                 "kindEmail": "电子邮件",
