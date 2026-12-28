@@ -67,6 +67,21 @@ describe('WorkScheduleCard, an update that does not start', () => {
         expect(router.push).not.toHaveBeenCalled();
     });
 
+    it('starts it again on the next press when the plan switched it off at once', async () => {
+        const notStarted = { reason: 'plan', text: 'Nicht gestartet' };
+        updateWorkSchedule.mockResolvedValue({ success: true, notStarted });
+        renderCard({ ...ACTIVE, status: WorkScheduleStatus.PAUSED });
+        fireEvent.click(screen.getByTitle(text('actions.startAutomation')));
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Nicht gestartet'));
+        expect(toast.success).not.toHaveBeenCalled();
+
+        const start = await screen.findByTitle(text('actions.startAutomation'));
+        await waitFor(() => expect(start).toBeEnabled());
+        fireEvent.click(start);
+        await waitFor(() => expect(updateWorkSchedule).toHaveBeenCalledTimes(2));
+        expect(updateWorkSchedule.mock.calls[1][1]).toMatchObject({ enable: true });
+    });
+
     it('keeps the typed limit when the connection drops while saving', async () => {
         updateWorkSchedule.mockRejectedValue(new TypeError('Failed to fetch'));
         renderCard();

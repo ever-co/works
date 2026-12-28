@@ -339,18 +339,17 @@ function ScheduleFormContent({
                 return;
             }
 
-            const nextForm = { ...form, enable: !form.enable };
-            setForm(nextForm);
-
             const notStarted = isLostAnswer(result) ? undefined : result.notStarted;
             if (notStarted) {
                 // The plan switched the schedule off again; otherwise it stays on.
                 const isOn = notStarted.reason !== 'plan';
+                setForm({ ...form, enable: isOn });
                 if (isOn) toast.success(t('success.started'));
                 toast.error(notStarted.text);
                 router.refresh();
                 return;
             }
+            setForm({ ...form, enable: !form.enable });
             toast.success(form.enable ? t('success.stopped') : t('success.started'));
 
             if (!form.enable) {
