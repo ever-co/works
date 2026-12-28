@@ -145,6 +145,8 @@ Send the token as `Authorization: Bearer ew_rly_…`. It expires on its own; a r
 | `GET`  | `/api/auth/profile/fresh` | Get fresh profile from database |
 | `PUT`  | `/api/auth/profile`       | Update profile information      |
 
+`GET /api/auth/profile/fresh` carries `hasPassword`: `false` when the account has no password to change, as after signing up with GitHub. `POST /api/auth/forgot-password` then mails the link that sets one.
+
 `PUT /api/auth/profile` takes an optional `locale`, the language of the emails sent to the caller: `en`, `ar`, `bg`, `de`, `es`, `fr`, `he`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `uk`, `vi` or `zh`. Any other value answers `400`. A client can also send the language in the `x-ever-locale` header when it registers or signs in. See [Languages](./mail.md#languages).
 
 ## Password Management

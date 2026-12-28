@@ -125,6 +125,12 @@ Once it succeeds you are sent back to sign-in with a "Password reset successful"
 `/reset-password` without a valid token, the page says the link is invalid and offers **Request New
 Reset Link** instead of an unusable form.
 
+## Setting a password when you signed up another way
+
+An account made with GitHub, Google or Ever ID has no password. **Settings → Security** says so and offers **Send me a link**. The link goes to the email address of your account and works for one hour. Choose a password on the page it opens, then sign in again: setting a password signs you out everywhere. Your other way to sign in keeps working.
+
+The same button sits in the **Change Password** form, for when you do not know your current password.
+
 ## If you lost a device
 
 Open **Settings → Security** on another device and look under **Where you are signed in**. It names every browser and app that is signed in to your account, with the date you signed in there and when it was last used. **Sign out** ends one of them at once, and **Sign out everywhere else** ends all but the one you are using. If somebody else may know your password, change it on the same page: changing it alone signs nobody out.
