@@ -5,6 +5,8 @@ vi.mock('next-intl', () => ({
     useTranslations: (ns: string) => (key: string, values?: Record<string, unknown>) =>
         values ? `${ns}.${key}(${JSON.stringify(values)})` : `${ns}.${key}`,
 }));
+// `Button` pulls in the locale-aware Link.
+vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('@/app/actions/dashboard/schedules', () => ({ resumeSchedule: vi.fn() }));
 
