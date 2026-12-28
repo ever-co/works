@@ -131,6 +131,12 @@ A Deployment is carried out by a worker that talks to the cluster, never by the 
 
 **Today:** the deploy route evaluates the preconditions above and, when they pass, dispatches the Deployment. The worker re-checks them when it picks the Deployment up, skipping the isolated-worker step only for the Deployment that holds the App Work's deploy lock, and then applies it to the cluster.
 
+## Is the app up?
+
+The App Work's **Overview** answers this at the top, in the **App status** card: the state (Live, Degraded, Down, Can't reach your cluster, Paused), the app's address, when the cluster was last checked, how many copies of each component are ready, and the **Source** link when the license asks for one. The card turns red when the app is down, and names a component that ran out of memory in the last 24 hours. An app that was never deployed shows one line and the way to the **Deploy** tab, where the full picture and every action are.
+
+The card is read when the page loads. Everyone who can open the App Work sees it; the link to the Deploy tab is shown to members who can deploy.
+
 ## Addresses
 
 A running App Work publishes one **primary** address, chosen in this order:
