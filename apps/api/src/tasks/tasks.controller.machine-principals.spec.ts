@@ -94,6 +94,7 @@ function build(opts: { permissions?: Record<string, Record<string, boolean>> } =
         removeApprover: jest.fn().mockResolvedValue({ deleted: true }),
         decideApproval: jest.fn().mockResolvedValue({ id: 'p1', state: 'approved' }),
         answerReview: jest.fn().mockResolvedValue({ id: 'p1', state: 'approved' }),
+        retryAgentReview: jest.fn().mockResolvedValue({ id: 'p1', state: 'pending' }),
         getOne: jest.fn().mockResolvedValue({ id: TASK_ID, userId: USER_ID }),
         getReadable: jest.fn().mockResolvedValue({ id: TASK_ID, visibility: 'team' }),
     };
@@ -492,6 +493,33 @@ describe('a review is answered by the person asked, in the app', () => {
         expect(await problems({ state: 'requested-changes' })).toHaveLength(1);
         expect(await problems({ state: 'requested-changes', feedback: '  ' })).toHaveLength(1);
         expect(await problems({ state: 'pending' })).toHaveLength(1);
+    });
+});
+
+describe('an Agent is asked to review again by a person, in the app', () => {
+    const reviewId = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
+
+    it('refuses a personal key, an integration, a fleet run and a call an AI relays', async () => {
+        const { controller, service } = build();
+        const relayed = { headers: { 'x-ever-works-relay': 'mcp' } } as never;
+
+        for (const auth of [personalKey, integration, { userId: USER_ID } as never]) {
+            await expect(controller.retryAgentReview(auth, TASK_ID, reviewId)).rejects.toThrow();
+        }
+        for (const request of [runToken, relayed]) {
+            await expect(
+                controller.retryAgentReview(session, TASK_ID, reviewId, request),
+            ).rejects.toBeInstanceOf(ForbiddenException);
+        }
+        expect(service.retryAgentReview).not.toHaveBeenCalled();
+    });
+
+    it('passes the question on under the id of the person', async () => {
+        const { controller, service } = build();
+
+        await controller.retryAgentReview(session, TASK_ID, reviewId, {});
+
+        expect(service.retryAgentReview).toHaveBeenCalledWith(USER_ID, TASK_ID, reviewId, scope);
     });
 });
 

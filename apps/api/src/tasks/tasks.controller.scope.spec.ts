@@ -77,6 +77,7 @@ describe('TasksController — board-run active scope', () => {
             removeApprover: jest.fn().mockResolvedValue({}),
             decideApproval: jest.fn().mockResolvedValue({}),
             answerReview: jest.fn().mockResolvedValue({}),
+            retryAgentReview: jest.fn().mockResolvedValue({}),
             listPeople: jest.fn().mockResolvedValue({}),
             addBlocker: jest.fn().mockResolvedValue({}),
             removeBlocker: jest.fn().mockResolvedValue({ deleted: true }),
@@ -216,6 +217,7 @@ describe('TasksController — board-run active scope', () => {
         await controller.removeApprover(auth, taskId, assigneeId);
         await controller.decideApproval(auth, taskId, { decision: 'approved' });
         await controller.answerReview(auth, taskId, { state: 'approved' });
+        await controller.retryAgentReview(auth, taskId, relatedTaskId);
         await controller.listPeople(auth, taskId);
         await controller.addBlocker(auth, taskId, { blockedByTaskId: relatedTaskId });
         await controller.removeBlocker(auth, taskId, relatedTaskId);
@@ -255,6 +257,7 @@ describe('TasksController — board-run active scope', () => {
             'removeApprover',
             'decideApproval',
             'answerReview',
+            'retryAgentReview',
             'listPeople',
             'addBlocker',
             'removeBlocker',
