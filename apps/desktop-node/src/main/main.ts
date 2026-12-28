@@ -380,6 +380,7 @@ function bootstrap(): void {
 			await pauseNode(config, io, paused);
 			void beatNow();
 		},
+		platformStatus: () => status.platformStatus,
 		logger
 	});
 
@@ -790,6 +791,7 @@ function bootstrap(): void {
 			if (stored) {
 				logger.info(`Resuming node ${stored.nodeId} → ${stored.apiUrl}`);
 				if (pausedByOperator) {
+					pauseRecord.startPaused();
 					logger.info('Work is still paused on this computer. Press "Resume work" to take jobs again.');
 				}
 				connect();

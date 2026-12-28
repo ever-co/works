@@ -13,7 +13,7 @@ const ENROLLED: NodeConfig = {
 	enrolledAt: '2026-12-28T10:00:00.000Z'
 };
 
-function setup(tellPlatform: (paused: boolean) => Promise<void>) {
+function setup(tellPlatform: (paused: boolean) => Promise<void>, platformStatus: () => string | null = () => 'online') {
 	let stored: NodeConfig | null = { ...ENROLLED };
 	const file = createNodeConfigFile({
 		load: async () => stored,
@@ -27,6 +27,7 @@ function setup(tellPlatform: (paused: boolean) => Promise<void>) {
 			await file.change((current) => ({ ...current, paused }));
 		},
 		tellPlatform,
+		platformStatus,
 		logger
 	});
 	return { pause, file, logger, config: () => stored };
@@ -67,6 +68,37 @@ describe('a pause that lasts', () => {
 		pause.forget();
 		await pause.retry();
 		expect(tellPlatform).toHaveBeenCalledTimes(1);
+	});
+
+	it('is told after a restart when the platform did not hear of it before', async () => {
+		const tellPlatform = vi.fn().mockResolvedValue(undefined);
+		const { pause } = setup(tellPlatform);
+		pause.startPaused();
+		await pause.retry();
+		await pause.retry();
+		expect(tellPlatform.mock.calls).toEqual([[true]]);
+	});
+
+	it('is not told again after a restart when Fleet already shows it', async () => {
+		const tellPlatform = vi.fn().mockResolvedValue(undefined);
+		const { pause } = setup(tellPlatform, () => 'paused');
+		pause.startPaused();
+		await pause.retry();
+		expect(tellPlatform).not.toHaveBeenCalled();
+	});
+
+	it('leaves a computer that is disabled in Fleet disabled, and is told once it is enabled', async () => {
+		let platformStatus = 'disabled';
+		const tellPlatform = vi.fn().mockResolvedValue(undefined);
+		const { pause, config } = setup(tellPlatform, () => platformStatus);
+		await pause.record(true);
+		await pause.retry();
+		expect(config()?.paused).toBe(true);
+		expect(tellPlatform).not.toHaveBeenCalled();
+
+		platformStatus = 'online';
+		await pause.retry();
+		expect(tellPlatform.mock.calls).toEqual([[true]]);
 	});
 });
 

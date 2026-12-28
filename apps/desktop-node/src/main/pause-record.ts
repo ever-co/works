@@ -8,6 +8,8 @@ export interface PauseRecordDeps {
 	save(paused: boolean): Promise<void>;
 	/** `POST /api/fleet/pause` with this node's own credential. */
 	tellPlatform(paused: boolean): Promise<void>;
+	/** This node's status in the answer to the last accepted heartbeat; null while there is none. */
+	platformStatus(): string | null;
 	logger: { warn(message: string): void; redact(message: string): string };
 }
 
@@ -16,6 +18,8 @@ export interface PauseRecord {
 	record(paused: boolean): Promise<void>;
 	/** After an accepted heartbeat: tell the platform what it could not be told before. */
 	retry(): Promise<void>;
+	/** The app starts with a saved pause, which the platform may not have heard of before the restart. */
+	startPaused(): void;
 	/** The enrollment is gone or replaced: what waits belongs to the old one. */
 	forget(): void;
 }
@@ -57,6 +61,10 @@ export function createPauseRecord(deps: PauseRecordDeps): PauseRecord {
 	/** The error when the platform could not be told; the choice then waits for `retry`. */
 	const tell = async (paused: boolean, press: number): Promise<unknown> => {
 		try {
+			if (paused && deps.platformStatus() === 'disabled') {
+				// "Paused" would replace "disabled" in Fleet, so it waits until the owner enables this computer.
+				throw new Error('this computer is disabled in Fleet');
+			}
 			await deps.tellPlatform(paused);
 			return null;
 		} catch (error) {
@@ -100,8 +108,14 @@ export function createPauseRecord(deps: PauseRecordDeps): PauseRecord {
 				if (press !== newest) {
 					return;
 				}
-				await tell(paused, press);
+				const alreadyKnown = paused && deps.platformStatus() === 'paused';
+				if (!alreadyKnown) {
+					await tell(paused, press);
+				}
 			});
+		},
+		startPaused: () => {
+			untold = true;
 		},
 		forget: () => {
 			newest += 1;
