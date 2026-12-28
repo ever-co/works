@@ -20,6 +20,14 @@ export const KB_COMPANY_PROMPT_CLASSES: ReadonlyArray<KbDocumentClass> =
  */
 export const KB_COMPANY_PROMPT_MAX_CHARS = 8_000;
 
+/** Whether a document is one of the organization itself, not one of a Work. */
+export function isCompanyDocument({
+    workId,
+    organizationId,
+}: Pick<KbDocumentBodyDto, 'workId' | 'organizationId'>): boolean {
+    return !workId && Boolean(organizationId);
+}
+
 function isAccepted(document: WorkKnowledgeDocument): boolean {
     return document.reviewState !== KbReviewState.PROPOSED;
 }
@@ -51,7 +59,7 @@ export function mergeInheritableDocuments(
  * A version of the Work that a consolidation replaced is in no prompt, so it does not stand in for
  * the organization's. The other way round, a consolidation looks at all Works at once: a document of
  * the organization can be replaced by one of another Work, which this Work never reads. It stays out
- * only when this prompt has its replacement.
+ * only when this prompt has its replacement, or the Work's own version in place of the replacement.
  */
 export function companyDocumentsForPrompt(
     organizationDocuments: ReadonlyArray<WorkKnowledgeDocument>,
@@ -61,11 +69,12 @@ export function companyDocumentsForPrompt(
     const workVersions = workDocuments.filter((document) => !isReplaced(document));
     const merged = mergeInheritableDocuments(organizationDocuments, workVersions);
     const inherited = merged.filter((document) => !document.workId);
-    const readIds = new Set([...inherited, ...ownDocuments].map((document) => document.id));
+    const currentTexts = [...organizationDocuments, ...ownDocuments];
+    const currentIds = new Set(currentTexts.map((document) => document.id));
 
     const current = inherited.filter((document) => {
         const replacementId = document.consolidation?.supersededById;
-        const hasReplacement = replacementId !== undefined && readIds.has(replacementId);
+        const hasReplacement = replacementId !== undefined && currentIds.has(replacementId);
         return !isReplaced(document) || !hasReplacement;
     });
     return KB_COMPANY_PROMPT_CLASSES.flatMap((documentClass) =>
@@ -75,7 +84,8 @@ export function companyDocumentsForPrompt(
 
 /**
  * Cuts `documents` to `maxChars` together. The short ones are kept whole first, so that one long
- * text cannot push out a disclaimer; the order stays as it is.
+ * text cannot push out a disclaimer. What comes after the text that was cut is left out; the order
+ * stays as it is.
  */
 export function fitCompanyDocuments(
     documents: ReadonlyArray<KbDocumentBodyDto>,

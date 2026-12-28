@@ -57,6 +57,7 @@ import {
 import {
     companyDocumentsForPrompt,
     fitCompanyDocuments,
+    isCompanyDocument,
     KB_COMPANY_PROMPT_CLASSES,
     mergeInheritableDocuments,
 } from './kb-company-documents';
@@ -1194,9 +1195,14 @@ export class KnowledgeBaseService {
         // question. Fire-and-forget by construction: `logRetrieval`
         // swallows everything, so the eval loop can never slow down or
         // fail a prompt assembly.
+        //
+        // Without the organization's documents: every prompt of every Work carries them, so one
+        // published disclaimer would make each question count as answered, and it would head the
+        // list of documents nobody cites.
+        const injected = [...alwaysInjected, ...decisions, ...queryRetrieved];
         void this.logRetrieval(workId, {
             query: trimmedQuery.length > 0 ? trimmedQuery : null,
-            documents: [...alwaysInjected, ...decisions, ...queryRetrieved],
+            documents: injected.filter((doc) => !isCompanyDocument(doc)),
             consumerKind: opts.consumerKind ?? null,
         });
 

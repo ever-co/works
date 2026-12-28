@@ -53,6 +53,7 @@ describe('KnowledgeBaseService: the documents of the organization in a prompt', 
             return { work: workRow(id) };
         },
     };
+    const retrievalLogRepository = { record: jest.fn(async () => undefined) };
 
     type Stored = Partial<WorkKnowledgeDocument> & { path: string; text?: string };
 
@@ -92,7 +93,7 @@ describe('KnowledgeBaseService: the documents of the organization in a prompt', 
             new (KnowledgeBaseService as unknown as new (...a: unknown[]) => KnowledgeBaseService)(
                 new WorkKnowledgeDocumentRepository(documents),
             ),
-            { workRepository, ownershipService },
+            { workRepository, ownershipService, retrievalLogRepository },
         );
     });
 
@@ -155,6 +156,15 @@ describe('KnowledgeBaseService: the documents of the organization in a prompt', 
             expect(await readBy(SHOP)).toEqual(['New']);
         });
 
+        it('does not bring the old text back when the Work has its own version of the new one', async () => {
+            const current = await store({ path: 'legal/new.md', organizationId: ORG, text: 'New' });
+            const consolidation = replacedBy(current);
+            await store({ path: 'legal/old.md', organizationId: ORG, consolidation, text: 'Old' });
+            await store({ path: 'legal/new.md', workId: SHOP, text: 'New for the shop' });
+
+            expect(await readBy(SHOP)).toEqual(['New for the shop']);
+        });
+
         it('keeps a text whose replacement belongs to another Work', async () => {
             const elsewhere = await store({ path: 'legal/terms.md', workId: OTHER_WORK });
             await store({
@@ -178,6 +188,19 @@ describe('KnowledgeBaseService: the documents of the organization in a prompt', 
 
             expect(await readBy(SHOP)).toEqual(['Company terms']);
         });
+    });
+
+    it('leaves a question open when only company documents were there to answer it', async () => {
+        await store({ path: 'legal/terms.md', organizationId: ORG, text: 'Company terms' });
+        jest.spyOn(kb, 'semanticSearch').mockResolvedValue([]);
+        const query = 'How do we ship to Norway?';
+        retrievalLogRepository.record.mockClear();
+        await kb.resolveContext(SHOP, { query });
+        await new Promise(setImmediate);
+
+        expect(retrievalLogRepository.record).toHaveBeenCalledWith(
+            expect.objectContaining({ queryText: query, resultCount: 0, documentIds: [] }),
+        );
     });
 
     it('cuts one long company text and keeps the short ones whole', async () => {

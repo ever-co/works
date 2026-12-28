@@ -242,7 +242,10 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
         events: ['kb.document.created'],
     },
     'POST /api/organizations/:orgId/kb/documents': { events: ['kb.document.created'] },
-    'PATCH /api/organizations/:orgId/kb/documents/:docId': { events: ['kb.document.updated'] },
+    // A `status` that archives or restores the document records that instead.
+    'PATCH /api/organizations/:orgId/kb/documents/:docId': {
+        events: ['kb.document.updated', 'kb.document.archived', 'kb.document.unarchived'],
+    },
     'DELETE /api/organizations/:orgId/kb/documents/:docId': { events: ['kb.document.deleted'] },
     'PATCH /api/knowledge/documents/file': { events: ['kb.document.moved'] },
     'POST /api/knowledge/documents/:docId/archive': { events: ['kb.document.archived'] },
