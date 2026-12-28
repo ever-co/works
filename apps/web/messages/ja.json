@@ -5673,6 +5673,7 @@
                     "notOwner": "バックアップを作成またはダウンロードできるのは、ワークスペースのオーナーだけです。",
                     "earlierBackupsHeading": "以前のバックアップ",
                     "showAllHistory": "すべて表示 ({count, number})",
+                    "onlyNewestShown": "ここには最新のバックアップ {count, number} 件のみを表示しています。",
                     "expiredRow": "{date} に期限切れ",
                     "deletedRow": "{date} に削除",
                     "cancelledRow": "キャンセル済み",

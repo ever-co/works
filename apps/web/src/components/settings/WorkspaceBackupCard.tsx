@@ -276,6 +276,7 @@ function Backups({ overview, controls }: BackupsProps) {
     );
     const { retentionDays, domainCount } = overview.limits;
     const hasNone = overview.backup === null && overview.history.length === 0;
+    const cutAfter = overview.hasOlderHistory ? overview.history.length : null;
     const spoken = useSpokenState(running, controls.finished);
 
     const runningId = running?.id ?? null;
@@ -355,6 +356,7 @@ function Backups({ overview, controls }: BackupsProps) {
             </div>
             <WorkspaceBackupHistory
                 backups={earlier}
+                cutAfter={cutAfter}
                 onDownload={download}
                 onShowCoverage={setCoverageOf}
             />

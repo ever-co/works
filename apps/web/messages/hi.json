@@ -5673,6 +5673,7 @@
                     "notOwner": "केवल वर्कस्पेस का मालिक बैकअप बना या डाउनलोड कर सकता है।",
                     "earlierBackupsHeading": "पिछले बैकअप",
                     "showAllHistory": "सभी दिखाएँ ({count, number})",
+                    "onlyNewestShown": "यहाँ केवल सबसे नए बैकअप दिखाए जाते हैं: {count, number}।",
                     "expiredRow": "{date} को समय समाप्त",
                     "deletedRow": "{date} को हटाया गया",
                     "cancelledRow": "रद्द किया गया",

@@ -51,6 +51,8 @@ function RowFacts({ backup }: { backup: WorkspaceBackup }) {
 
 interface WorkspaceBackupHistoryProps {
     backups: readonly WorkspaceBackup[];
+    /** How many backups were read, when there are older ones that were not. */
+    cutAfter: number | null;
     onDownload: (id: string) => Promise<void>;
     onShowCoverage: (backup: WorkspaceBackup) => void;
 }
@@ -58,6 +60,7 @@ interface WorkspaceBackupHistoryProps {
 /** Earlier backups. A row stays after its file is gone: the backup was still taken that day. */
 export function WorkspaceBackupHistory({
     backups,
+    cutAfter,
     onDownload,
     onShowCoverage,
 }: WorkspaceBackupHistoryProps) {
@@ -130,6 +133,11 @@ export function WorkspaceBackupHistory({
                 <Button variant="ghost" size="sm" onClick={() => setIsExpanded(true)}>
                     {t('showAllHistory', { count: backups.length })}
                 </Button>
+            )}
+            {cutAfter !== null && (
+                <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                    {t('onlyNewestShown', { count: cutAfter })}
+                </p>
             )}
         </div>
     );

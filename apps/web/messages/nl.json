@@ -5673,6 +5673,7 @@
                     "notOwner": "Alleen de eigenaar van de werkruimte kan een back-up maken of downloaden.",
                     "earlierBackupsHeading": "Eerdere back-ups",
                     "showAllHistory": "Alles tonen ({count, number})",
+                    "onlyNewestShown": "Alleen de nieuwste back-ups staan hier: {count, number}.",
                     "expiredRow": "Verlopen op {date}",
                     "deletedRow": "Verwijderd op {date}",
                     "cancelledRow": "Geannuleerd",

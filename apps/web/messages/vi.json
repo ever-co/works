@@ -5673,6 +5673,7 @@
                     "notOwner": "Chỉ chủ sở hữu không gian làm việc mới có thể tạo hoặc tải bản sao lưu.",
                     "earlierBackupsHeading": "Các bản sao lưu trước",
                     "showAllHistory": "Hiện tất cả ({count, number})",
+                    "onlyNewestShown": "Ở đây chỉ hiển thị các bản sao lưu mới nhất: {count, number}.",
                     "expiredRow": "Hết hạn {date}",
                     "deletedRow": "Đã xóa {date}",
                     "cancelledRow": "Đã hủy",

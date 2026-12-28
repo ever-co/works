@@ -5914,6 +5914,7 @@
                     "notOwner": "يمكن لمالك مساحة العمل فقط إنشاء نسخة احتياطية أو تنزيلها.",
                     "earlierBackupsHeading": "النسخ الاحتياطية السابقة",
                     "showAllHistory": "عرض الكل ({count, number})",
+                    "onlyNewestShown": "تُعرض هنا أحدث النسخ الاحتياطية فقط: {count, number}.",
                     "expiredRow": "انتهت صلاحيتها في {date}",
                     "deletedRow": "حُذفت في {date}",
                     "cancelledRow": "أُلغيت",

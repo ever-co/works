@@ -5914,6 +5914,7 @@
                     "notOwner": "רק הבעלים של סביבת העבודה יכולים ליצור או להוריד גיבוי.",
                     "earlierBackupsHeading": "גיבויים קודמים",
                     "showAllHistory": "הצגת הכול ({count, number})",
+                    "onlyNewestShown": "כאן מוצגים רק הגיבויים החדשים ביותר: {count, number}.",
                     "expiredRow": "פג בתאריך {date}",
                     "deletedRow": "נמחק בתאריך {date}",
                     "cancelledRow": "בוטל",

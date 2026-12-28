@@ -5673,6 +5673,7 @@
                     "notOwner": "เฉพาะเจ้าของพื้นที่ทำงานเท่านั้นที่สร้างหรือดาวน์โหลดข้อมูลสำรองได้",
                     "earlierBackupsHeading": "ข้อมูลสำรองก่อนหน้า",
                     "showAllHistory": "แสดงทั้งหมด ({count, number})",
+                    "onlyNewestShown": "ที่นี่แสดงเฉพาะข้อมูลสำรองล่าสุด: {count, number}",
                     "expiredRow": "หมดอายุเมื่อ {date}",
                     "deletedRow": "ลบเมื่อ {date}",
                     "cancelledRow": "ยกเลิกแล้ว",

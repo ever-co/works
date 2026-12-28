@@ -38,7 +38,8 @@ Open **Settings > Data**. The **Workspace backup** card sits above the JSON expo
    came out whole, and what a restore would be able to put back.
 
 **Delete now** removes the file from the servers before its time is up. The backup stays in
-**Earlier backups**, so you can still see when it was taken and what it covered. When some sections
+**Earlier backups**, so you can still see when it was taken and what it covered. The card lists the
+20 newest backups and says so when there are older ones. When some sections
 or files could not be written, the card names them. When the daily allowance is used up, it says
 when the next backup can start.
 

@@ -5914,6 +5914,7 @@
                     "notOwner": "Nur der Inhaber des Arbeitsbereichs kann ein Backup erstellen oder herunterladen.",
                     "earlierBackupsHeading": "Frühere Backups",
                     "showAllHistory": "Alle anzeigen ({count, number})",
+                    "onlyNewestShown": "Hier stehen nur die neuesten Backups: {count, number}.",
                     "expiredRow": "Abgelaufen am {date}",
                     "deletedRow": "Gelöscht am {date}",
                     "cancelledRow": "Abgebrochen",

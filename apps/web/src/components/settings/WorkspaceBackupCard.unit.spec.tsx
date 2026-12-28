@@ -178,6 +178,22 @@ describe('a finished workspace backup', () => {
         expect(await button('Try again')).toBeTruthy();
     });
 
+    it('says that older backups are not listed when the list is cut', async () => {
+        const history = ['b1', 'b2', 'b3', 'b4', 'b5'].map((id) => aBackup({ id }));
+        openCard({ history, hasOlderHistory: true });
+
+        fireEvent.click(await button('Show all (4)'));
+
+        expect(screen.getByText('Only the newest backups are shown here: 5.')).toBeTruthy();
+    });
+
+    it('does not speak of older backups when all of them are listed', async () => {
+        openCard({ history: [aBackup(), aBackup({ id: 'old' })] });
+
+        await screen.findByText('Earlier backups');
+        expect(screen.queryByText(/^Only the newest backups/)).toBeNull();
+    });
+
     it.each(['de', 'fr', 'ar', 'ja'])('fills every text it shows in %s', async (locale) => {
         const missing = vi.spyOn(console, 'error').mockImplementation(() => {});
         openCard({ history: [aBackup(), aBackup({ id: 'old', status: 'expired' })] }, locale);

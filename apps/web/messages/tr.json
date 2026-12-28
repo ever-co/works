@@ -5673,6 +5673,7 @@
                     "notOwner": "Yalnızca çalışma alanı sahibi yedek oluşturabilir veya indirebilir.",
                     "earlierBackupsHeading": "Önceki yedekler",
                     "showAllHistory": "Tümünü göster ({count, number})",
+                    "onlyNewestShown": "Burada yalnızca en yeni yedekler gösterilir: {count, number}.",
                     "expiredRow": "Süresi doldu: {date}",
                     "deletedRow": "Silindi: {date}",
                     "cancelledRow": "İptal edildi",

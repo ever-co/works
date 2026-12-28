@@ -5673,6 +5673,7 @@
                     "notOwner": "Tylko właściciel obszaru roboczego może utworzyć lub pobrać kopię zapasową.",
                     "earlierBackupsHeading": "Wcześniejsze kopie",
                     "showAllHistory": "Pokaż wszystkie ({count, number})",
+                    "onlyNewestShown": "Tutaj widać tylko najnowsze kopie: {count, number}.",
                     "expiredRow": "Wygasła {date}",
                     "deletedRow": "Usunięta {date}",
                     "cancelledRow": "Anulowana",

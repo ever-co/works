@@ -5914,6 +5914,7 @@
                     "notOwner": "Seul le propriétaire de l’espace de travail peut créer ou télécharger une sauvegarde.",
                     "earlierBackupsHeading": "Sauvegardes précédentes",
                     "showAllHistory": "Tout afficher ({count, number})",
+                    "onlyNewestShown": "Seules les sauvegardes les plus récentes s’affichent ici : {count, number}.",
                     "expiredRow": "Expirée le {date}",
                     "deletedRow": "Supprimée le {date}",
                     "cancelledRow": "Annulée",

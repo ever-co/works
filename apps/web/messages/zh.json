@@ -5673,6 +5673,7 @@
                     "notOwner": "只有工作区所有者可以创建或下载备份。",
                     "earlierBackupsHeading": "以前的备份",
                     "showAllHistory": "显示全部（{count, number}）",
+                    "onlyNewestShown": "此处仅显示最新的 {count, number} 个备份。",
                     "expiredRow": "已于 {date} 过期",
                     "deletedRow": "已于 {date} 删除",
                     "cancelledRow": "已取消",

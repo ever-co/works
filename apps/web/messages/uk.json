@@ -5673,6 +5673,7 @@
                     "notOwner": "Створити або завантажити резервну копію може лише власник робочого простору.",
                     "earlierBackupsHeading": "Попередні копії",
                     "showAllHistory": "Показати всі ({count, number})",
+                    "onlyNewestShown": "Тут показано лише найновіші копії: {count, number}.",
                     "expiredRow": "Термін минув {date}",
                     "deletedRow": "Видалено {date}",
                     "cancelledRow": "Скасовано",

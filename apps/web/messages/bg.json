@@ -5914,6 +5914,7 @@
                     "notOwner": "Само собственикът на работното пространство може да създава или изтегля резервно копие.",
                     "earlierBackupsHeading": "Предишни копия",
                     "showAllHistory": "Показване на всички ({count, number})",
+                    "onlyNewestShown": "Тук се показват само най-новите копия: {count, number}.",
                     "expiredRow": "Изтекло на {date}",
                     "deletedRow": "Изтрито на {date}",
                     "cancelledRow": "Отменено",

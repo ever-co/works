@@ -5673,6 +5673,7 @@
                     "notOwner": "Hanya pemilik ruang kerja yang dapat membuat atau mengunduh cadangan.",
                     "earlierBackupsHeading": "Cadangan sebelumnya",
                     "showAllHistory": "Tampilkan semua ({count, number})",
+                    "onlyNewestShown": "Hanya cadangan terbaru yang ditampilkan di sini: {count, number}.",
                     "expiredRow": "Kedaluwarsa {date}",
                     "deletedRow": "Dihapus {date}",
                     "cancelledRow": "Dibatalkan",

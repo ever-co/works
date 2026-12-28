@@ -5673,6 +5673,7 @@
                     "notOwner": "Создать или скачать резервную копию может только владелец рабочего пространства.",
                     "earlierBackupsHeading": "Предыдущие копии",
                     "showAllHistory": "Показать все ({count, number})",
+                    "onlyNewestShown": "Здесь показаны только последние копии: {count, number}.",
                     "expiredRow": "Срок истёк {date}",
                     "deletedRow": "Удалена {date}",
                     "cancelledRow": "Отменена",

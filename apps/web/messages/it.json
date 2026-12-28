@@ -5673,6 +5673,7 @@
                     "notOwner": "Solo il proprietario dello spazio di lavoro può creare o scaricare un backup.",
                     "earlierBackupsHeading": "Backup precedenti",
                     "showAllHistory": "Mostra tutti ({count, number})",
+                    "onlyNewestShown": "Qui sono mostrati solo i backup più recenti: {count, number}.",
                     "expiredRow": "Scaduto il {date}",
                     "deletedRow": "Eliminato il {date}",
                     "cancelledRow": "Annullato",
