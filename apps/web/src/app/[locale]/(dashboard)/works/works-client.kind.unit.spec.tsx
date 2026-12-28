@@ -160,6 +160,17 @@ describe('the type filter of the Works page', () => {
         expect(screen.getByLabelText('type')).toHaveValue('project');
     });
 
+    it('searches for the words the address was opened with', async () => {
+        openPageAt('/works?q=office&kind=project');
+        renderPage({ initialKind: 'project' });
+
+        expect(await screen.findByText('Office move')).toBeInTheDocument();
+        expect(getWorks).toHaveBeenCalledWith(
+            expect.objectContaining({ kind: 'project', search: 'office' }),
+        );
+        expect(window.location.search).toBe('?kind=project');
+    });
+
     it('says that this type has no Works, and shows every type again on request', async () => {
         openPageAt('/works?kind=blog');
         getWorks.mockResolvedValue({ success: true, works: GARDEN, total: 40 });
