@@ -3121,6 +3121,7 @@
             "subtitle": "Éléments de travail traçables assignés à des personnes ou des Agents.",
             "empty": {
                 "title": "Aucune Tâche pour l'instant.",
+                "noneLoaded": "{status} : aucune parmi les {count, number} Tâches chargées jusqu'ici.",
                 "subtitle": "Les Tâches seront disponibles dans une phase ultérieure du déploiement Agents/Skills/Tasks. La page est réservée pour que la route de navigation de la barre latérale soit résolue."
             },
             "scopedSection": {

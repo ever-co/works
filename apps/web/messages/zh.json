@@ -3090,6 +3090,7 @@
             "subtitle": "分配给人员或智能体的可追踪工作项。",
             "empty": {
                 "title": "还没有任务。",
+                "noneLoaded": "{status}：已加载的 {count, number} 个任务中没有。",
                 "subtitle": "任务将在智能体/技能/任务推出的后期阶段提供。该页面已保留，以便侧边栏导航路由能够解析。"
             },
             "scopedSection": {
