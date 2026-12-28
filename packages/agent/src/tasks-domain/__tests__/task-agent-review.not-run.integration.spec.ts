@@ -48,7 +48,11 @@ describe('a review by an Agent that did not run', () => {
     const create = jest.fn();
     const savedMaxRuns = process.env.TASK_AGENT_REVIEW_MAX_RUNS;
 
-    const ledger = () => reviews.listForTask(task.id);
+    // By slot: two reviews of the same second have no order of their own in this database.
+    const ledger = async () => {
+        const rows = await reviews.listForTask(task.id);
+        return rows.sort((a, b) => Number(a.slot) - Number(b.slot));
+    };
     const critic = async () => (await tasks.listPeople(GRETA, task.id)).approvers[0];
     const askAgain = (reviewId: string) => tasks.retryAgentReview(GRETA, task.id, reviewId);
     const endRun = async (status: string, errorMessage: string | null = null) => {
