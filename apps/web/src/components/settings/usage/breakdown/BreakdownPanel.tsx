@@ -26,7 +26,7 @@ function LoadError({ text, onRetry }: { text: string; onRetry: () => void }) {
             className="flex flex-wrap items-center gap-2 rounded-lg border border-warning/40 bg-warning/5 p-3 text-sm text-text dark:text-text-dark"
         >
             <AlertCircle className="h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
-            <span className="min-w-0 flex-1">{text}</span>
+            <span className="min-w-0 flex-1 basis-40">{text}</span>
             <Button variant="secondary" size="sm" onClick={onRetry}>
                 {t('error.retry')}
             </Button>
@@ -69,9 +69,9 @@ export function BreakdownPanel({
             className="min-w-0 space-y-3 rounded-lg border border-border p-5 dark:border-border-dark"
         >
             <h3 className="text-sm font-semibold text-text dark:text-text-dark">{title}</h3>
-            {failed && <LoadError text={errorText} onRetry={onRetry} />}
             {loading && !hasData && <Skeleton label={t('loading')} />}
             {hasData && children}
+            {failed && <LoadError text={errorText} onRetry={onRetry} />}
         </section>
     );
 }

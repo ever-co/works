@@ -114,7 +114,7 @@ routing rules, per-Agent assignment — is described in
 
 **Settings → Models** (`/settings/models`) holds the accounts of the workspace you are in, grouped by AI provider and
 numbered in the order they are used. Agents use the first account that works. When it is paused, has expired or its
-key was refused, the next calls use the one below it; the row marked **Used first** is the one that answers now.
+key was refused, the next calls use the one below it; the row marked **Used for the next call** is the one that answers now.
 
 - **Add account** asks for a name and the provider's own secret fields, and checks the key with the provider before
   anything is saved. A stored key is never shown again, to anyone.

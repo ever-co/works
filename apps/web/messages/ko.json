@@ -8334,7 +8334,7 @@
                     "workspace": "이 워크스페이스의 제공자 계정이 최대 개수에 도달했습니다: {limit, number}. 하나를 제거한 후 추가하세요."
                 },
                 "row": {
-                    "inUse": "먼저 사용",
+                    "inUse": "다음 호출에 사용",
                     "checked": "확인: {when}",
                     "used": "마지막 사용: {when}",
                     "neverUsed": "사용한 적 없음",

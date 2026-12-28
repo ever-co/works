@@ -8334,7 +8334,7 @@
                     "workspace": "Không gian làm việc này đã có số tài khoản nhà cung cấp tối đa: {limit, number}. Hãy gỡ một tài khoản trước khi thêm tài khoản khác."
                 },
                 "row": {
-                    "inUse": "Được dùng trước",
+                    "inUse": "Dùng cho lệnh gọi tiếp theo",
                     "checked": "Đã kiểm tra {when}",
                     "used": "Dùng lần cuối {when}",
                     "neverUsed": "Chưa dùng lần nào",

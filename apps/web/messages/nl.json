@@ -8334,7 +8334,7 @@
                     "workspace": "Deze werkruimte heeft het maximale aantal accounts bij providers: {limit, number}. Verwijder er een voordat je een nieuw account toevoegt."
                 },
                 "row": {
-                    "inUse": "Wordt eerst gebruikt",
+                    "inUse": "Wordt gebruikt voor de volgende aanroep",
                     "checked": "Gecontroleerd {when}",
                     "used": "Laatst gebruikt {when}",
                     "neverUsed": "Nooit gebruikt",
