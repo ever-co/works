@@ -84,8 +84,10 @@ export function AgentSafetyTab({
         const grantId = reverting?.grantId;
         if (!reverting || !grantId) return;
         setNote(null);
-        await change(reverting.category, () => revertSafetyRungAction(grantId, agentId));
-        setReverting(null);
+        const isSaved = await change(reverting.category, () =>
+            revertSafetyRungAction(grantId, agentId),
+        );
+        if (isSaved) setReverting(null);
     };
 
     return (

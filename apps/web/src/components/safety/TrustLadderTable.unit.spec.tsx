@@ -137,6 +137,24 @@ describe('TrustLadderTable', () => {
         expect(setRung).toHaveBeenCalledWith(expect.objectContaining({ rung: 'ask' }));
     });
 
+    it('keeps the question open when the new rung was not saved', async () => {
+        setRung.mockRejectedValueOnce(new Error('Failed to fetch'));
+        show();
+        await click(cell('publish.external-ask'));
+        await click(screen.getByTestId('rung-dialog-confirm'));
+
+        expect(toast.error).toHaveBeenCalled();
+        expect(screen.getByTestId('rung-dialog')).toBeInTheDocument();
+
+        setRung.mockResolvedValueOnce({
+            success: true,
+            data: ladderOf({ ...publish, rung: 'ask' }, browse, money),
+            error: null,
+        });
+        await click(screen.getByTestId('rung-dialog-confirm'));
+        expect(screen.queryByTestId('rung-dialog')).toBeNull();
+    });
+
     it('wants the name typed before anything goes to Auto', async () => {
         show();
         await click(cell('read.external-auto'));

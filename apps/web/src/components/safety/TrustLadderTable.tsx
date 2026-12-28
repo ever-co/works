@@ -86,15 +86,15 @@ export function TrustLadderTable({
 
     const promote = async () => {
         if (!promotion) return;
-        await setRung(promotion.entry.category, promotion.rung);
-        setPromotion(null);
+        const isSaved = await setRung(promotion.entry.category, promotion.rung);
+        if (isSaved) setPromotion(null);
     };
 
     const goBack = async () => {
         const grantId = goingBack?.grantId;
         if (!goingBack || !grantId) return;
-        await change(goingBack.category, () => revertSafetyRungAction(grantId));
-        setGoingBack(null);
+        const isSaved = await change(goingBack.category, () => revertSafetyRungAction(grantId));
+        if (isSaved) setGoingBack(null);
     };
 
     return (

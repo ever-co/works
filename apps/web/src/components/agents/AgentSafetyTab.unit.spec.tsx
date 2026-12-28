@@ -170,6 +170,19 @@ describe('AgentSafetyTab', () => {
         expect(screen.queryByTestId('rung-dialog')).toBeNull();
     });
 
+    it('keeps the typed name when taking the rung back did not work', async () => {
+        revertRung.mockResolvedValueOnce({ success: false, data: null, error: 'Try again.' });
+        show({ ladder: ladderOf(commands, narrowedPublish) });
+        await click(screen.getByTestId('revert-publish.external'));
+        fireEvent.change(screen.getByTestId('rung-dialog-name'), {
+            target: { value: 'Publish or merge' },
+        });
+        await click(screen.getByTestId('rung-dialog-confirm'));
+
+        expect(screen.getByTestId('rung-dialog-name')).toHaveValue('Publish or merge');
+        expect(screen.getByTestId('rung-dialog-confirm')).toBeEnabled();
+    });
+
     it('needs no typing when the workspace rung holds the agent again', async () => {
         const enforced = { ...publish, decidedBy: 'workspace' as const, enforced: true };
         show({
