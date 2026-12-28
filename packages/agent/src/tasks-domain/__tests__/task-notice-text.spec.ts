@@ -1,5 +1,6 @@
 import type { NotificationTextValue } from '@ever-works/contracts';
 import { NOTIFICATION_TEXTS } from '../../notifications/notification-texts';
+import { taskNoticeText } from '../task-notice-text';
 import {
     TaskNotificationService,
     type TaskNotificationEvent,
@@ -65,6 +66,23 @@ describe('the sentences of the Task notifications', () => {
                 status: { phrase: 'statusInReview' },
             },
         });
+    });
+
+    it('are left out where the stored English says something else', () => {
+        const stored = {
+            title: 'T-7 waits for your approval',
+            message: 'It waits for your review.',
+        };
+
+        const text = taskNoticeText('task_approval_requested', CONTEXT, 'Nova', stored);
+
+        expect(text).toMatchObject({ title: 'taskApproval', message: undefined });
+    });
+
+    it('are none for an event they do not know', () => {
+        const event = 'task_from_the_future' as TaskNotificationEvent;
+
+        expect(taskNoticeText(event, CONTEXT, 'Nova', { title: '', message: '' })).toBeUndefined();
     });
 
     it('keep a status they do not know, and call nobody by a phrase', async () => {

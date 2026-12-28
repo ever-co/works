@@ -137,7 +137,7 @@ export class TaskNotificationService {
         const message = this.formatMessage(event, context, actor);
         const title = this.formatTitle(event, context);
         const namedActor = actor === UNKNOWN_ACTOR ? null : actor;
-        const text = taskNoticeText(event, context, namedActor);
+        const text = taskNoticeText(event, context, namedActor, { title, message });
         const type = TYPE_BY_EVENT[event];
         // Review-fix C7: the dedup key must be unique per FIRING of an
         // event, not per event-type. With the old `task:<id>:<event>`

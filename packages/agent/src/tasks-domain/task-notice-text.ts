@@ -1,6 +1,7 @@
 import type { NotificationText, NotificationTextValue } from '@ever-works/contracts';
 import {
     phrase,
+    writeNotification,
     type NotificationPhrase,
     type NotificationSentences,
 } from '../notifications/notification-texts';
@@ -9,7 +10,8 @@ import type { TaskNotificationContext, TaskNotificationEvent } from './task-noti
 /** The title and the message of an event carry the same key. */
 type TaskSentence = NotificationSentences['title'] & NonNullable<NotificationSentences['message']>;
 
-const SENTENCES: Readonly<Record<TaskNotificationEvent, TaskSentence>> = {
+/** An event without a sentence here stays in English. */
+const SENTENCES: Readonly<Partial<Record<TaskNotificationEvent, TaskSentence>>> = {
     task_assigned: 'taskAssigned',
     task_mentioned: 'taskMentioned',
     task_status_changed: 'taskMoved',
@@ -39,25 +41,63 @@ function statusValue(status: string | undefined): NotificationTextValue {
     return status ?? '?';
 }
 
-/** `actor` is null for somebody without a name to show. */
+function rawStatus(status: string | undefined): NotificationTextValue {
+    return status ?? '?';
+}
+
+function valuesOf(
+    context: TaskNotificationContext,
+    actor: NotificationTextValue,
+    writeStatus: (status: string | undefined) => NotificationTextValue,
+): NonNullable<NotificationText['values']> {
+    return {
+        slug: context.taskSlug,
+        task: context.taskTitle,
+        actor,
+        from: writeStatus(context.fromStatus),
+        to: writeStatus(context.toStatus),
+        status: writeStatus(context.toStatus),
+        days: { number: Number(context.extra?.days ?? 0) },
+    };
+}
+
+function keyWhenSame(
+    sentence: TaskSentence,
+    english: string,
+    stored: string,
+): TaskSentence | undefined {
+    if (english === stored) {
+        return sentence;
+    }
+    return undefined;
+}
+
+/**
+ * Names a sentence only when it says what is stored in English, so that a case with words of its
+ * own is shown in English instead of with the wrong sentence. `actor` is null for somebody
+ * without a name to show.
+ */
 export function taskNoticeText(
     event: TaskNotificationEvent,
     context: TaskNotificationContext,
     actor: string | null,
-): NotificationText {
+    stored: { title: string; message: string },
+): NotificationText | undefined {
     const sentence = SENTENCES[event];
-    return {
+    if (!sentence) {
+        return undefined;
+    }
+    const shownActor = actor ?? phrase('someone');
+    const english = writeNotification({
         title: sentence,
         message: sentence,
         action: 'openTask',
-        values: {
-            slug: context.taskSlug,
-            task: context.taskTitle,
-            actor: actor ?? phrase('someone'),
-            from: statusValue(context.fromStatus),
-            to: statusValue(context.toStatus),
-            status: statusValue(context.toStatus),
-            days: { number: Number(context.extra?.days ?? 0) },
-        },
+        values: valuesOf(context, shownActor, rawStatus),
+    });
+    return {
+        title: keyWhenSame(sentence, english.title, stored.title),
+        message: keyWhenSame(sentence, english.message, stored.message),
+        action: 'openTask',
+        values: valuesOf(context, shownActor, statusValue),
     };
 }
