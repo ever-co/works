@@ -224,7 +224,7 @@ export class SchedulesController {
     @ApiOperation({
         summary: 'Copy a recurring task schedule',
         description:
-            'Copies the instructions, the cadence, the options and the assignees, not the run history. The copy is named "<name> (copy)" and starts paused. Only a recurring task can be copied (409 SCHEDULE_NOT_DUPLICABLE otherwise). 404 for a schedule that is not yours.',
+            'Copies the instructions, the cadence, the options and the assignees, not the run history. The copy has the same name with "(copy)" at the end and starts paused. Only a recurring task can be copied (409 SCHEDULE_NOT_DUPLICABLE otherwise). 404 for a schedule that is not yours.',
     })
     async duplicate(
         @CurrentUser() auth: AuthenticatedUser,

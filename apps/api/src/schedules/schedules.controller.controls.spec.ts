@@ -169,6 +169,13 @@ describe('SchedulesController — run-now / pause / resume', () => {
         await expect(controller.resume(auth, SCHEDULE_ID)).rejects.toBeInstanceOf(
             ServiceUnavailableException,
         );
+        await expect(controller.duplicate(auth, SCHEDULE_ID)).rejects.toBeInstanceOf(
+            ServiceUnavailableException,
+        );
+        const newAgent = { agentId: '33333333-3333-4333-8333-333333333333' };
+        await expect(controller.reassign(auth, SCHEDULE_ID, newAgent)).rejects.toBeInstanceOf(
+            ServiceUnavailableException,
+        );
     });
 
     it('validates the :id param with ParseScheduleIdPipe on every control', () => {

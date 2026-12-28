@@ -5012,7 +5012,7 @@
                 "cancel": "Abbrechen"
             },
             "duplicateCopy": {
-                "done": "Kopiert als „{name}“. Die Kopie ist pausiert, bis du sie fortsetzt.",
+                "done": "Kopiert als „{name}“. Die Kopie ist pausiert, bis Sie sie fortsetzen.",
                 "open": "Kopie öffnen",
                 "failed": "Dieser Zeitplan konnte nicht kopiert werden. Es wurde nichts geändert."
             },
@@ -5026,7 +5026,7 @@
                 "cancel": "Abbrechen",
                 "done": "Neu zugewiesen. Intervall und Anweisungen bleiben erhalten.",
                 "failed": "Dieser Zeitplan konnte nicht neu zugewiesen werden. Es wurde nichts geändert.",
-                "archived": "Dieser Agent ist archiviert. Wähle einen anderen."
+                "archived": "Dieser Agent ist archiviert. Wählen Sie einen anderen."
             },
             "degraded": {
                 "sourceFailed": "Einige Zeitpläne konnten nicht geladen werden: {sources}. Alles andere wird angezeigt.",
