@@ -101,13 +101,15 @@ export class EmailSendPolicyController {
     }
 
     @Get('organization/send-policy')
-    @ApiOperation({ summary: "The active organization's email sending policy" })
+    @ApiOperation({
+        summary:
+            "The active organization's email sending policy, and whether the caller may change it (`canManage`)",
+    })
     async getOrganizationPolicy(@CurrentUser() auth: AuthenticatedUser) {
         const organizationId = await this.resolveActiveOrganizationId(auth.userId, 'read');
-        return this.describeOrganization(
-            organizationId,
-            await this.policy.readOrganizationPolicy(organizationId),
-        );
+        const stored = await this.policy.readOrganizationPolicy(organizationId);
+        const canManage = await this.canManage(organizationId, auth.userId);
+        return { ...this.describeOrganization(organizationId, stored), canManage };
     }
 
     @Patch('organization/send-policy')
@@ -124,7 +126,15 @@ export class EmailSendPolicyController {
         if (body.defaultMode !== undefined) patch.defaultMode = body.defaultMode;
         if (body.caps !== undefined) patch.caps = body.caps ? { ...body.caps } : null;
         const stored = await this.policy.updateOrganizationPolicy(organizationId, patch);
-        return this.describeOrganization(organizationId, stored);
+        return { ...this.describeOrganization(organizationId, stored), canManage: true };
+    }
+
+    /** The answer the `PATCH` route would give this person, so a page can show the policy read-only. */
+    private async canManage(organizationId: string, userId: string): Promise<boolean> {
+        return this.membership.ensureAdmin(organizationId, userId).then(
+            () => true,
+            () => false,
+        );
     }
 
     private describeOrganization(organizationId: string, policy: EmailSendPolicyOverride | null) {

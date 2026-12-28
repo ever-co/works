@@ -143,10 +143,10 @@ describe('EmailSendPolicyController', () => {
         it('reads the active organization as a member, with the platform defaults beside it', async () => {
             const res = await controller.getOrganizationPolicy(auth);
             expect(membership.ensureMember).toHaveBeenCalledWith('org-1', 'user-1');
-            expect(membership.ensureAdmin).not.toHaveBeenCalled();
             expect(res).toEqual({
                 organizationId: 'org-1',
                 policy: null,
+                canManage: true,
                 platform: {
                     enforced: true,
                     caps: { inboxDailySends: 100 },
@@ -163,6 +163,14 @@ describe('EmailSendPolicyController', () => {
                         workspaceMonthlySends: 10_000,
                     },
                 },
+            });
+        });
+
+        it('lets a member who is not an admin read it, and says they may not change it', async () => {
+            membership.ensureAdmin.mockRejectedValue(new ForbiddenException());
+            await expect(controller.getOrganizationPolicy(auth)).resolves.toMatchObject({
+                organizationId: 'org-1',
+                canManage: false,
             });
         });
 
