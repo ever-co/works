@@ -9,6 +9,7 @@ import {
 import { WorkCreatedEvent } from './work-created.event';
 import { WorkStatusChangedEvent } from './work-status-changed.event';
 import { WorkGenerationCompletedEvent } from './work-generation-completed.event';
+import { WorkItemsSavedEvent } from './work-items-saved.event';
 import {
     WorksConfigSyncRequestedEvent,
     type WorksConfigSyncReason,
@@ -85,10 +86,15 @@ describe('agent/events submodule', () => {
             expect(AppSpecAppliedEvent.EVENT_NAME).toBe('app.spec.applied');
         });
 
+        it('pins WorkItemsSavedEvent → "work.items.saved"', () => {
+            expect(WorkItemsSavedEvent.EVENT_NAME).toBe('work.items.saved');
+        });
+
         it('every event-name string is unique', () => {
             const names = [
                 WorkCreatedEvent.EVENT_NAME,
                 WorkGenerationCompletedEvent.EVENT_NAME,
+                WorkItemsSavedEvent.EVENT_NAME,
                 WorksConfigSyncRequestedEvent.EVENT_NAME,
                 WorksConfigSyncFailedEvent.EVENT_NAME,
                 DeploymentDispatchedEvent.EVENT_NAME,
