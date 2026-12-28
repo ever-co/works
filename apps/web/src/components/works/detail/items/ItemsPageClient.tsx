@@ -13,6 +13,8 @@ import { ItemsListSkeleton } from './ItemsListSkeleton';
 import { AddItemModal } from './AddItemModal';
 import { ItemsExportButton } from './ItemsExportButton';
 import { ItemsImportButton } from './ItemsImportButton';
+import { ItemsMoreMenu } from './ItemsMoreMenu';
+import { useItemPicturesRun } from './use-item-pictures-run';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from 'next-intl';
@@ -75,6 +77,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
         setLoaded(null);
         setAttempt((previous) => previous + 1);
     };
+    const picturesRun = useItemPicturesRun(workId, loadAgain);
 
     useEffect(() => {
         let cancelled = false;
@@ -220,6 +223,13 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
                         <div className="flex flex-wrap items-center gap-2">
                             <ItemsExportButton workId={workId} />
                             {permissions.canEdit && <ItemsImportButton workId={workId} />}
+                            {permissions.canEdit && (
+                                <ItemsMoreMenu
+                                    workId={workId}
+                                    items={items ?? []}
+                                    picturesRun={picturesRun}
+                                />
+                            )}
                             {permissions.canEdit && (
                                 <Button
                                     variant="primary"
