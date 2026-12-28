@@ -51,11 +51,19 @@ function makeService() {
 
 describe('InboxController', () => {
     let service: ReturnType<typeof makeService>;
+    let undoAnswers: { undo: jest.Mock };
     let controller: InboxController;
 
     beforeEach(() => {
         service = makeService();
-        controller = new InboxController(service as never);
+        undoAnswers = {
+            undo: jest.fn(async () => ({
+                item: { id: 'i1', status: 'open' },
+                runCancelled: true,
+                alreadyOpen: false,
+            })),
+        };
+        controller = new InboxController(service as never, undoAnswers as never);
     });
 
     it('is mounted under the api/ prefix', () => {
@@ -410,6 +418,26 @@ describe('InboxController', () => {
             expect(methods.indexOf('previewArchiveAll')).toBeLessThan(methods.indexOf('getOne'));
             expect(methods.indexOf('archiveAll')).toBeLessThan(methods.indexOf('archive'));
         });
+    });
+
+    describe('POST /api/inbox/:id/undo', () => {
+        it('takes back the answer of the person in the session', async () => {
+            await expect(controller.undo(auth, 'i1')).resolves.toMatchObject({
+                runCancelled: true,
+            });
+            expect(undoAnswers.undo).toHaveBeenCalledWith('u1', 'i1');
+        });
+
+        it.each([['api-key'], ['assistant-relay']])(
+            'refuses a %s: only the person may withdraw their word',
+            async (authMethod) => {
+                const machine = { userId: 'u1', authMethod } as unknown as AuthenticatedUser;
+                await expect(controller.undo(machine, 'i1')).rejects.toMatchObject({
+                    status: 403,
+                });
+                expect(undoAnswers.undo).not.toHaveBeenCalled();
+            },
+        );
     });
 
     // Works-security lane 3a — answering an approval decides the proposal (the

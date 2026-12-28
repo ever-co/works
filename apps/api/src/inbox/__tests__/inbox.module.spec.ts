@@ -11,8 +11,15 @@ jest.mock('../../auth/auth.module', () => ({
 }));
 
 import { DistributedTaskLockService } from '@ever-works/agent/cache';
-import { INBOX_PRODUCER, InboxService, type InboxProducer } from '@ever-works/agent/inbox';
 import {
+    INBOX_PRODUCER,
+    INBOX_TASK_THREAD,
+    InboxService,
+    type InboxProducer,
+    type InboxTaskThread,
+} from '@ever-works/agent/inbox';
+import {
+    TaskChatService,
     TASK_QUESTION_ANSWER_PORT,
     type TaskQuestionAnswerPort,
 } from '@ever-works/agent/tasks-domain';
@@ -162,6 +169,35 @@ describe('InboxApiModule — INBOX_PRODUCER binding', () => {
         });
         expect(get).toHaveBeenCalledWith(InboxService, { strict: false });
         expect(inbox.answerParkedTaskQuestion).toHaveBeenCalledWith(input);
+    });
+
+    it('tells the Task thread about a withdrawn answer as a line of the platform', async () => {
+        const providers = Reflect.getMetadata(MODULE_METADATA.PROVIDERS, InboxApiModule) as Array<
+            Record<string, unknown>
+        >;
+        const provider = providers.find((entry) => entry?.provide === INBOX_TASK_THREAD);
+        // InboxAnswerUndoService lives in another module: an unexported token never reaches it.
+        expect(Reflect.getMetadata(MODULE_METADATA.EXPORTS, InboxApiModule)).toContain(
+            INBOX_TASK_THREAD,
+        );
+        expect(provider!.inject).toEqual([ModuleRef]);
+
+        const chat = { post: jest.fn(async () => undefined) };
+        const get = jest.fn(() => chat);
+        const thread = (provider!.useFactory as (ref: unknown) => InboxTaskThread)({ get });
+        expect(get).not.toHaveBeenCalled();
+
+        await thread.answerWithdrawn({ userId: 'u1', taskId: 't1', question: 'Use Postgres?' });
+
+        expect(get).toHaveBeenCalledWith(TaskChatService, { strict: false });
+        expect(chat.post).toHaveBeenCalledWith('u1', {
+            taskId: 't1',
+            authorType: 'system',
+            authorId: null,
+            body: 'The owner withdrew their earlier answer to "Use Postgres?".',
+            messageKey: 'deliveryPosts.answerWithdrawn',
+            messageParams: { question: 'Use Postgres?' },
+        });
     });
 
     it('the cyclic graph shape boots (this hangs with useExisting)', async () => {
