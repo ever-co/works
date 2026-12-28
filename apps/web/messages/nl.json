@@ -8557,6 +8557,9 @@
             "nothingElse": "Vandaag staat er verder niets gepland.",
             "statusPaused": "gepauzeerd",
             "statusError": "fout",
+            "outcomeFailed": "mislukt",
+            "outcomeSkipped": "overgeslagen",
+            "outcomeCancelled": "geannuleerd",
             "ranLabel": "Vandaag al uitgevoerd"
         },
         "adminUsage": {

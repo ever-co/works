@@ -8557,6 +8557,9 @@
             "nothingElse": "今天没有其他计划任务。",
             "statusPaused": "已暂停",
             "statusError": "错误",
+            "outcomeFailed": "失败",
+            "outcomeSkipped": "已跳过",
+            "outcomeCancelled": "已取消",
             "ranLabel": "今天已运行"
         },
         "adminUsage": {

@@ -8825,6 +8825,9 @@
             "nothingElse": "لا شيء آخر مجدول اليوم.",
             "statusPaused": "متوقّف مؤقتًا",
             "statusError": "خطأ",
+            "outcomeFailed": "فشل",
+            "outcomeSkipped": "تم التخطي",
+            "outcomeCancelled": "ملغى",
             "ranLabel": "ما تم تشغيله اليوم بالفعل"
         },
         "adminUsage": {

@@ -8557,6 +8557,9 @@
             "nothingElse": "Bugün için planlanmış başka bir şey yok.",
             "statusPaused": "duraklatıldı",
             "statusError": "hata",
+            "outcomeFailed": "başarısız",
+            "outcomeSkipped": "atlandı",
+            "outcomeCancelled": "iptal edildi",
             "ranLabel": "Bugün çalışmış olanlar"
         },
         "adminUsage": {

@@ -8825,6 +8825,9 @@
             "nothingElse": "Rien d'autre de planifié aujourd'hui.",
             "statusPaused": "en pause",
             "statusError": "erreur",
+            "outcomeFailed": "échouée",
+            "outcomeSkipped": "ignorée",
+            "outcomeCancelled": "annulée",
             "ranLabel": "Déjà exécuté aujourd'hui"
         },
         "adminUsage": {

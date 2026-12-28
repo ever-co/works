@@ -8557,6 +8557,9 @@
             "nothingElse": "오늘 예약된 다른 항목이 없습니다.",
             "statusPaused": "일시중지",
             "statusError": "오류",
+            "outcomeFailed": "실패",
+            "outcomeSkipped": "건너뜀",
+            "outcomeCancelled": "취소됨",
             "ranLabel": "오늘 이미 실행됨"
         },
         "adminUsage": {

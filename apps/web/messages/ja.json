@@ -8557,6 +8557,9 @@
             "nothingElse": "今日はほかに何も予定されていません。",
             "statusPaused": "一時停止",
             "statusError": "エラー",
+            "outcomeFailed": "失敗",
+            "outcomeSkipped": "スキップ",
+            "outcomeCancelled": "キャンセル済み",
             "ranLabel": "今日すでに実行済み"
         },
         "adminUsage": {

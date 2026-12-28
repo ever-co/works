@@ -8557,6 +8557,9 @@
             "nothingElse": "Nada mais agendado para hoje.",
             "statusPaused": "pausado",
             "statusError": "erro",
+            "outcomeFailed": "falhou",
+            "outcomeSkipped": "ignorada",
+            "outcomeCancelled": "cancelada",
             "ranLabel": "Já executado hoje"
         },
         "adminUsage": {

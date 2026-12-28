@@ -8557,6 +8557,9 @@
             "nothingElse": "На сегодня больше ничего не запланировано.",
             "statusPaused": "приостановлено",
             "statusError": "ошибка",
+            "outcomeFailed": "не удалось",
+            "outcomeSkipped": "пропущено",
+            "outcomeCancelled": "отменено",
             "ranLabel": "Уже выполнено сегодня"
         },
         "adminUsage": {

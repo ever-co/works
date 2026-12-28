@@ -8557,6 +8557,9 @@
             "nothingElse": "Tidak ada lagi yang dijadwalkan hari ini.",
             "statusPaused": "dijeda",
             "statusError": "kesalahan",
+            "outcomeFailed": "gagal",
+            "outcomeSkipped": "dilewati",
+            "outcomeCancelled": "dibatalkan",
             "ranLabel": "Sudah berjalan hari ini"
         },
         "adminUsage": {

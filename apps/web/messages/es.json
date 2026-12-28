@@ -8825,6 +8825,9 @@
             "nothingElse": "No hay nada más programado para hoy.",
             "statusPaused": "en pausa",
             "statusError": "error",
+            "outcomeFailed": "fallida",
+            "outcomeSkipped": "omitida",
+            "outcomeCancelled": "cancelada",
             "ranLabel": "Ya ejecutado hoy"
         },
         "adminUsage": {

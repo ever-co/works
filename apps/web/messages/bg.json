@@ -8825,6 +8825,9 @@
             "nothingElse": "Няма нищо друго планирано за днес.",
             "statusPaused": "на пауза",
             "statusError": "грешка",
+            "outcomeFailed": "неуспешно",
+            "outcomeSkipped": "пропуснато",
+            "outcomeCancelled": "отменено",
             "ranLabel": "Вече изпълнено днес"
         },
         "adminUsage": {

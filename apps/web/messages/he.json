@@ -8825,6 +8825,9 @@
             "nothingElse": "שום דבר נוסף לא מתוזמן להיום.",
             "statusPaused": "מושהה",
             "statusError": "שגיאה",
+            "outcomeFailed": "נכשלה",
+            "outcomeSkipped": "דולגה",
+            "outcomeCancelled": "בוטלה",
             "ranLabel": "כבר רצו היום"
         },
         "adminUsage": {

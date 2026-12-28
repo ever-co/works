@@ -8557,6 +8557,9 @@
             "nothingElse": "Na dziś nic więcej nie zaplanowano.",
             "statusPaused": "wstrzymany",
             "statusError": "błąd",
+            "outcomeFailed": "nieudane",
+            "outcomeSkipped": "pominięte",
+            "outcomeCancelled": "anulowane",
             "ranLabel": "Już wykonane dzisiaj"
         },
         "adminUsage": {

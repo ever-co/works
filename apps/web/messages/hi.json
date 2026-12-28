@@ -8557,6 +8557,9 @@
             "nothingElse": "आज और कुछ शेड्यूल नहीं है।",
             "statusPaused": "रोका गया",
             "statusError": "त्रुटि",
+            "outcomeFailed": "विफल",
+            "outcomeSkipped": "छोड़ा गया",
+            "outcomeCancelled": "रद्द किया गया",
             "ranLabel": "आज पहले ही चल चुके"
         },
         "adminUsage": {

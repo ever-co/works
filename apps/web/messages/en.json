@@ -9155,6 +9155,9 @@
             "nothingElse": "Nothing else scheduled today.",
             "statusPaused": "paused",
             "statusError": "error",
+            "outcomeFailed": "failed",
+            "outcomeSkipped": "skipped",
+            "outcomeCancelled": "cancelled",
             "ranLabel": "Already ran today"
         },
         "adminUsage": {

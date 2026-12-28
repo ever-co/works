@@ -8,7 +8,7 @@ import type { Task } from '@/lib/api/tasks';
 import type { WorkProposal } from '@/lib/api/work-proposals';
 import type { AccountWideUsage } from '@/lib/api/usage';
 import type { AttentionItem, SoonRunItem } from '@/components/dashboard/dashboard-signals.types';
-import { HOME_BLOCK_BUDGET_MS } from '@ever-works/contracts';
+import { HOME_BLOCK_BUDGET_MS, homeScheduleOutcome } from '@ever-works/contracts';
 
 /**
  * Dashboard blocks (spec §3) — server-side data helpers for the three
@@ -229,20 +229,6 @@ export async function getAttentionSchedules(): Promise<ScheduleEntry[]> {
     return [...byId.values()];
 }
 
-/**
- * How a scheduled run that did not work out is recorded: a Work's update says
- * `error`, a computer's Command `failed` or `timeout`, and an Agent's heartbeat
- * `failed`, `dispatch-failed` (never started) or `recovered-stuck` (gave up).
- * A skipped, cancelled or budget-refused run is not a failure.
- */
-const FAILED_RUN_STATUSES: ReadonlySet<string> = new Set([
-    'error',
-    'failed',
-    'timeout',
-    'dispatch-failed',
-    'recovered-stuck',
-]);
-
 /** The schedules the platform itself pauses after several failed runs, without saying so. */
 const PAUSED_BY_FAILURES: ReadonlySet<ScheduleEntry['sourceType']> = new Set([
     'work_schedule',
@@ -258,7 +244,7 @@ type ScheduleSignal = Pick<AttentionItem, 'kind' | 'severity'>;
  * pause that follows a failure is worth a look.
  */
 function scheduleSignal(schedule: ScheduleEntry): ScheduleSignal | null {
-    const lastRunFailed = FAILED_RUN_STATUSES.has(schedule.lastRunStatus ?? '');
+    const lastRunFailed = homeScheduleOutcome(schedule.lastRunStatus) === 'failed';
     if (schedule.status === 'paused') {
         const isPausedAfterFailure = lastRunFailed && PAUSED_BY_FAILURES.has(schedule.sourceType);
         const isAutoPaused = Boolean(schedule.failures?.autoPausedAt);

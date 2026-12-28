@@ -8557,6 +8557,9 @@
             "nothingElse": "Nient'altro in programma per oggi.",
             "statusPaused": "in pausa",
             "statusError": "errore",
+            "outcomeFailed": "non riuscita",
+            "outcomeSkipped": "saltata",
+            "outcomeCancelled": "annullata",
             "ranLabel": "Già eseguito oggi"
         },
         "adminUsage": {
