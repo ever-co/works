@@ -4436,6 +4436,11 @@
                 "subtitle": "Agenten, die zu dieser Mission gehören.",
                 "empty": "Zu dieser Mission gehören noch keine Agenten."
             },
+            "scheduleSwitch": {
+                "removesSchedule": "Beim Speichern wird der Zeitplan entfernt. Die Mission läuft dann nur noch, wenn Sie auf „Jetzt ausführen“ klicken.",
+                "notActive": "Diese Mission ist nicht aktiv. Sie folgt dem Zeitplan, sobald Sie auf „Fortsetzen“ klicken.",
+                "completed": "Diese Mission ist abgeschlossen und läuft deshalb nicht nach Zeitplan. Klonen Sie sie, um eine zu erhalten, die das tut."
+            },
             "spendHistory": {
                 "loading": "Wird geladen…",
                 "tryAgain": "Erneut versuchen",

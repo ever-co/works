@@ -4405,6 +4405,11 @@
                 "subtitle": "Bu Misyona ait Ajanlar.",
                 "empty": "Bu Misyona ait henüz Ajan yok."
             },
+            "scheduleSwitch": {
+                "removesSchedule": "Kaydettiğinizde zamanlama kaldırılır. Bundan sonra misyon yalnızca Şimdi çalıştır düğmesine bastığınızda çalışır.",
+                "notActive": "Bu misyon etkin değil. Sürdür düğmesine bastığınızda zamanlamaya uymaya başlar.",
+                "completed": "Bu misyon tamamlandığı için zamanlamaya göre çalışmaz. Zamanlamaya göre çalışan bir misyon için onu klonlayın."
+            },
             "spendHistory": {
                 "loading": "Yükleniyor…",
                 "tryAgain": "Tekrar dene",

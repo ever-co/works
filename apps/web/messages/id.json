@@ -4405,6 +4405,11 @@
                 "subtitle": "Agen yang termasuk dalam Misi ini.",
                 "empty": "Belum ada Agen dalam Misi ini."
             },
+            "scheduleSwitch": {
+                "removesSchedule": "Saat Anda menyimpan, jadwal dihapus. Setelah itu misi hanya berjalan saat Anda menekan Jalankan sekarang.",
+                "notActive": "Misi ini tidak aktif. Misi akan mengikuti jadwal setelah Anda menekan Lanjutkan.",
+                "completed": "Misi ini sudah selesai, jadi tidak berjalan sesuai jadwal. Kloning misi ini untuk mendapatkan misi yang bisa berjalan terjadwal."
+            },
             "spendHistory": {
                 "loading": "Memuat…",
                 "tryAgain": "Coba lagi",

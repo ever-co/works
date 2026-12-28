@@ -4405,6 +4405,11 @@
                 "subtitle": "Các Agent thuộc Sứ mệnh này.",
                 "empty": "Sứ mệnh này chưa có Agent nào."
             },
+            "scheduleSwitch": {
+                "removesSchedule": "Khi bạn lưu, lịch sẽ bị xóa. Sau đó sứ mệnh chỉ chạy khi bạn nhấn Chạy ngay.",
+                "notActive": "Sứ mệnh này không hoạt động. Sứ mệnh sẽ chạy theo lịch khi bạn nhấn Tiếp tục.",
+                "completed": "Sứ mệnh này đã hoàn thành nên không chạy theo lịch. Hãy nhân bản để có một sứ mệnh chạy theo lịch."
+            },
             "spendHistory": {
                 "loading": "Đang tải…",
                 "tryAgain": "Thử lại",
