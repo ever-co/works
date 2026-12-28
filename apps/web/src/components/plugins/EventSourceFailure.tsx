@@ -45,7 +45,7 @@ function unreadPartsToShow(plugin: UserPlugin): EventSourceUnreadPart[] {
 }
 
 /** "Pipedrive" for "Pipedrive Connector": the sentence is about the service. */
-function serviceName(plugin: UserPlugin): string {
+export function serviceName(plugin: UserPlugin): string {
     return plugin.name.replace(/ Connector$/, '');
 }
 
@@ -141,23 +141,35 @@ function UnreadPartsNotice({ plugin }: { plugin: UserPlugin }) {
     const [firstFailedAt] = parts.map((part) => part.firstFailedAt).sort();
     const date = dateTimeText(firstFailedAt, SHORT_DATE);
     const sinceWhen = date && t('notAllSince', { name: serviceName(plugin), date });
-    const reasons = [...new Set(parts.map((part) => part.reason))];
 
     return (
         <Notice sinceWhen={sinceWhen}>
-            {reasons.map((reason) => {
-                const names = parts
-                    .filter((part) => part.reason === reason)
-                    .map(({ part }) => part);
-                return (
-                    <WhatToDo key={reason}>
-                        {t.rich('notRead', { parts: () => <PartNames names={names} /> })}{' '}
-                        {t(WHAT_TO_DO[reason])}
-                    </WhatToDo>
-                );
-            })}
+            {namesByReason(parts).map(([reason, names]) => (
+                <WhatToDo key={reason}>
+                    <NotRead names={names} /> {t(WHAT_TO_DO[reason])}
+                </WhatToDo>
+            ))}
         </Notice>
     );
+}
+
+interface NamedPart {
+    part: string;
+    reason: EventSourceFailureReason;
+}
+
+/** What to do is the same for every part with the same reason. */
+export function namesByReason(parts: NamedPart[]): [EventSourceFailureReason, string[]][] {
+    const names = new Map<EventSourceFailureReason, string[]>();
+    for (const { part, reason } of parts) {
+        names.set(reason, [...(names.get(reason) ?? []), part]);
+    }
+    return [...names];
+}
+
+export function NotRead({ names }: { names: string[] }) {
+    const t = useTranslations('dashboard.plugins.eventSource');
+    return t.rich('notRead', { parts: () => <PartNames names={names} /> });
 }
 
 /** The names come from the settings of the source, so each one keeps its own writing direction. */

@@ -158,6 +158,20 @@ function isGoneError(err: unknown): boolean {
 	return Number(e?.status ?? e?.code) === 410;
 }
 
+/** Starts the page token of a calendar that is read by the dates of its events. */
+const BY_DATE_TOKEN = 'by-date ';
+
+/** Google wants the same dates again for the next page, so the end goes along with its token. */
+function byDateToken(until: string, pageToken: string): string {
+	return `${BY_DATE_TOKEN}${until} ${pageToken}`;
+}
+
+function readByDateToken(token: string | undefined): { until: string; pageToken: string } | undefined {
+	if (!token?.startsWith(BY_DATE_TOKEN)) return undefined;
+	const [until, ...pageToken] = token.slice(BY_DATE_TOKEN.length).split(' ');
+	return { until, pageToken: pageToken.join(' ') };
+}
+
 /**
  * Opaque pull cursor. `p` is the sweep phase, `i` the index into the
  * configured calendar list (calendar phase only), `n` the API page
@@ -236,7 +250,10 @@ export interface GoogleWorkspaceClientLike {
 	exportDoc(fileId: string): Promise<string>;
 	listCalendarEvents(params: {
 		calendarId: string;
-		updatedMin: string;
+		/** Either this, for what changed since then, or `timeMin` with `timeMax`, for what took place. */
+		updatedMin?: string;
+		timeMin?: string;
+		timeMax?: string;
 		maxResults: number;
 		pageToken?: string;
 	}): Promise<CalendarEventsPage>;
@@ -426,7 +443,9 @@ export class GoogleWorkspaceConnectorPlugin implements IConnectorPlugin, IEventS
 			listCalendarEvents: async (params) => {
 				const res = await calendar.events.list({
 					calendarId: params.calendarId,
-					updatedMin: params.updatedMin,
+					...(params.updatedMin ? { updatedMin: params.updatedMin } : {}),
+					...(params.timeMin ? { timeMin: params.timeMin } : {}),
+					...(params.timeMax ? { timeMax: params.timeMax } : {}),
 					maxResults: params.maxResults,
 					singleEvents: true,
 					showDeleted: false,
@@ -603,9 +622,10 @@ export class GoogleWorkspaceConnectorPlugin implements IConnectorPlugin, IEventS
 	 * An over-wide window costs duplicate deliveries, which the pipeline
 	 * drops — never wrong data.
 	 *
-	 * The per-phase page bound (`GOOGLE_BACKFILL_MAX_PAGES`) applies
-	 * here too: one call fetches ONE page and hands back a cursor, so a
-	 * large Drive can never turn a backfill into an unbounded crawl.
+	 * One call fetches ONE page and hands back a cursor. The caller decides how
+	 * many pages it asks for, so the page bound of the first pull
+	 * (`GOOGLE_BACKFILL_MAX_PAGES`) does not apply: it would end the sweep early
+	 * and call it complete.
 	 */
 	async backfill(input: EventSourceBackfillInput): Promise<EventSourceBackfillResult> {
 		const sinceMs = Date.parse(input.since);
@@ -621,15 +641,13 @@ export class GoogleWorkspaceConnectorPlugin implements IConnectorPlugin, IEventS
 		}
 
 		// Resume the caller's cursor, or open the sweep on the first
-		// configured surface. `f: 1` marks it as a backfill sweep so the
-		// per-phase page bound engages.
+		// configured surface.
 		const cursor =
 			input.cursor ??
 			JSON.stringify({
 				p: surfaces[0],
 				...(surfaces[0] === 'calendar' ? { i: 0 } : {}),
 				s: new Date(sinceMs).toISOString(),
-				f: 1 as const,
 				b: 0
 			} satisfies GooglePullCursor);
 
@@ -638,17 +656,14 @@ export class GoogleWorkspaceConnectorPlugin implements IConnectorPlugin, IEventS
 			cursor,
 			...(input.settings ? { settings: input.settings } : {})
 		});
-		const [failedPart] = page.failedParts ?? [];
-		if (failedPart) throw failedPart.error;
 
-		return page.nextCursor
-			? { events: page.events, nextCursor: page.nextCursor }
-			: { events: page.events, complete: true };
+		return page.nextCursor ? page : { ...page, complete: true };
 	}
 
 	/**
 	 * Google keeps the changes of a calendar for some weeks only and answers 410 to an older start. A
 	 * calendar that was away for longer is read from the start of the sweep, else it would fail for good.
+	 * When that start is too old as well, the calendar is read by the dates of its events.
 	 */
 	private async listCalendarPage(
 		client: GoogleWorkspaceClientLike,
@@ -657,6 +672,9 @@ export class GoogleWorkspaceConnectorPlugin implements IConnectorPlugin, IEventS
 		missedSince: string,
 		sweepSince: string
 	): Promise<CalendarEventsPage> {
+		const byDate = readByDateToken(pageToken);
+		if (byDate) return this.listCalendarByDate(client, calendarId, sweepSince, byDate.until, byDate.pageToken);
+
 		const request = {
 			calendarId,
 			maxResults: GOOGLE_PULL_PAGE_SIZE,
@@ -665,10 +683,30 @@ export class GoogleWorkspaceConnectorPlugin implements IConnectorPlugin, IEventS
 		try {
 			return await client.listCalendarEvents({ ...request, updatedMin: toIso(missedSince) });
 		} catch (error) {
+			if (!isGoneError(error)) throw error;
 			const isEarlierStart = Date.parse(missedSince) < Date.parse(sweepSince);
-			if (!isEarlierStart || !isGoneError(error)) throw error;
-			return client.listCalendarEvents({ ...request, updatedMin: toIso(sweepSince) });
+			if (isEarlierStart) return client.listCalendarEvents({ ...request, updatedMin: toIso(sweepSince) });
+			return this.listCalendarByDate(client, calendarId, sweepSince, new Date().toISOString());
 		}
+	}
+
+	/** What took place between two dates. Google answers this for any time in the past. */
+	private async listCalendarByDate(
+		client: GoogleWorkspaceClientLike,
+		calendarId: string,
+		since: string,
+		until: string,
+		pageToken?: string
+	): Promise<CalendarEventsPage> {
+		const page = await client.listCalendarEvents({
+			calendarId,
+			timeMin: toIso(since),
+			timeMax: until,
+			maxResults: GOOGLE_PULL_PAGE_SIZE,
+			...(pageToken ? { pageToken } : {})
+		});
+		if (!page.nextPageToken) return page;
+		return { ...page, nextPageToken: byDateToken(until, page.nextPageToken) };
 	}
 
 	/**

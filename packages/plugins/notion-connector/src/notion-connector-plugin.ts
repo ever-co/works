@@ -587,9 +587,10 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 	 * (`last_edited_time on_or_after`). An over-wide window costs
 	 * duplicate deliveries, which the pipeline drops — never wrong data.
 	 *
-	 * The per-phase page bound (`NOTION_BACKFILL_MAX_PAGES`) applies here
-	 * too: one call fetches ONE page and hands back a cursor, so a large
-	 * workspace can never turn a backfill into an unbounded crawl.
+	 * One call fetches ONE page and hands back a cursor. The caller decides how
+	 * many pages it asks for, so the page bound of the first pull
+	 * (`NOTION_BACKFILL_MAX_PAGES`) does not apply: it would end the sweep early
+	 * and call it complete.
 	 */
 	async backfill(input: EventSourceBackfillInput): Promise<EventSourceBackfillResult> {
 		const sinceMs = Date.parse(input.since);
@@ -601,8 +602,7 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 
 		// Resume the caller's cursor, or open the sweep the same way a
 		// first pull does: configured databases when present, otherwise
-		// the workspace search. `f: 1` marks it a backfill sweep so the
-		// page bound engages.
+		// the workspace search.
 		const databaseIds = resolveDatabaseIds(input.settings);
 		const cursor =
 			input.cursor ??
@@ -610,7 +610,6 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 				m: databaseIds.length > 0 ? 'db' : 'search',
 				...(databaseIds[0] ? { d: databaseIds[0] } : {}),
 				s: new Date(sinceMs).toISOString(),
-				f: 1 as const,
 				b: 0
 			} satisfies NotionPullCursor);
 
@@ -620,9 +619,7 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 			...(input.settings ? { settings: input.settings } : {})
 		});
 
-		return page.nextCursor
-			? { events: page.events, nextCursor: page.nextCursor }
-			: { events: page.events, complete: true };
+		return page.nextCursor ? page : { ...page, complete: true };
 	}
 
 	/**

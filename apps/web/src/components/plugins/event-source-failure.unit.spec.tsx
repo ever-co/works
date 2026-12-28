@@ -25,6 +25,7 @@ vi.mock('@/components/settings/PluginOAuthConnection', () => ({
     PluginOAuthConnection: () => null,
 }));
 vi.mock('./PluginReadme', () => ({ PluginReadme: () => null }));
+vi.mock('./BringInOlderItems', () => ({ BringInOlderItems: () => null }));
 
 import { PluginSettingsInline } from '@/components/settings/PluginSettingsInline';
 import { PluginCard } from './PluginCard';

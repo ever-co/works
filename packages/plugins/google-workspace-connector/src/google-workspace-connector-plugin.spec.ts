@@ -215,12 +215,26 @@ describe('GoogleWorkspaceConnectorPlugin', () => {
 			expect(res.failedParts).toBeUndefined();
 		});
 
-		it('fails when Google does not keep the start of the pull itself', async () => {
+		it('reads by the dates of the events when Google does not keep the start of the pull itself', async () => {
+			vi.useFakeTimers();
+			vi.setSystemTime(new Date('2026-07-25T12:00:00.000Z'));
+			const since = '2026-04-26T00:00:00.000Z';
 			const tooOld = Object.assign(new Error('updatedMinTooLongAgo'), { status: 410 });
-			listCalendarEventsMock.mockRejectedValueOnce(tooOld);
-			const pull = plugin.pullEvents({ since: '2026-04-01T00:00:00.000Z', settings: CALENDAR_ONLY });
-			await expect(pull).rejects.toThrow('updatedMinTooLongAgo');
-			expect(listCalendarEventsMock).toHaveBeenCalledTimes(1);
+			listCalendarEventsMock
+				.mockRejectedValueOnce(tooOld)
+				.mockResolvedValueOnce({ items: [], nextPageToken: 'page 2' })
+				.mockResolvedValueOnce({ items: [] });
+			const first = await plugin.pullEvents({ since, settings: CALENDAR_ONLY });
+
+			vi.setSystemTime(new Date('2026-07-25T12:01:00.000Z'));
+			const second = await plugin.pullEvents({ since, cursor: first.nextCursor, settings: CALENDAR_ONLY });
+
+			const byDate = { timeMin: since, timeMax: '2026-07-25T12:00:00.000Z' };
+			const [, firstPage, secondPage] = listCalendarEventsMock.mock.calls.map(([query]) => query);
+			expect(firstPage).toMatchObject(byDate);
+			expect(secondPage).toMatchObject({ ...byDate, pageToken: 'page 2' });
+			expect(secondPage.updatedMin).toBeUndefined();
+			expect(second.nextCursor).toBeUndefined();
 		});
 
 		it('reads the files it missed from where it stopped', async () => {
@@ -258,11 +272,22 @@ describe('GoogleWorkspaceConnectorPlugin', () => {
 			await expect(plugin.pullEvents({ since: '2026-07-20T00:00:00.000Z', settings })).rejects.toThrow('no');
 		});
 
-		it('fails a backfill that cannot read a part of what was asked for', async () => {
+		it('names the part a backfill cannot read, and goes on with the next one', async () => {
 			listDriveFilesMock.mockRejectedValueOnce(new Error('no'));
-			await expect(plugin.backfill({ since: '2026-07-20T00:00:00.000Z', settings: SETTINGS })).rejects.toThrow(
-				'no'
-			);
+			const since = '2026-07-20T00:00:00.000Z';
+			const first = await plugin.backfill({ since, settings: SETTINGS });
+			expect(first.failedParts?.map(({ part }) => part)).toEqual(['Google Drive']);
+			expect(first.complete).toBeUndefined();
+
+			listCalendarEventsMock.mockResolvedValueOnce({ items: [] });
+			const second = await plugin.backfill({ since, cursor: first.nextCursor, settings: SETTINGS });
+			expect(second).toEqual({ events: [], complete: true });
+		});
+
+		it('fails a backfill whose only part cannot be read', async () => {
+			listDriveFilesMock.mockRejectedValueOnce(new Error('no'));
+			const backfill = plugin.backfill({ since: '2026-07-20T00:00:00.000Z', settings: DRIVE_ONLY });
+			await expect(backfill).rejects.toThrow('no');
 		});
 
 		it('first pull with backfill off uses a now-anchored window (no history)', async () => {
@@ -550,19 +575,20 @@ describe('GoogleWorkspaceConnectorPlugin', () => {
 			expect(listDriveFilesMock).not.toHaveBeenCalled();
 		});
 
-		it('marks the sweep as a backfill so the per-phase page bound engages, and resumes', async () => {
+		it('pages on past the bound of the first pull, and resumes', async () => {
 			listDriveFilesMock.mockResolvedValue({ files: [], nextPageToken: 'more' });
 
 			const first = await plugin.backfill({ since: '2026-05-01T00:00:00.000Z', settings: DRIVE_ONLY });
-			expect(JSON.parse(first.nextCursor as string).f).toBe(1);
 			expect(first.complete).toBeUndefined();
 
-			await plugin.backfill({
+			const position = JSON.parse(first.nextCursor as string);
+			const later = await plugin.backfill({
 				since: '2026-05-01T00:00:00.000Z',
-				cursor: first.nextCursor,
+				cursor: JSON.stringify({ ...position, b: GOOGLE_BACKFILL_MAX_PAGES }),
 				settings: DRIVE_ONLY
 			});
 			expect(listDriveFilesMock.mock.calls[1][0].pageToken).toBe('more');
+			expect(later.nextCursor).toBeDefined();
 		});
 
 		it('rejects a malformed window loudly instead of sweeping something arbitrary', async () => {

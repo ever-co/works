@@ -61,7 +61,8 @@ describeAreaStrings({
         'capabilities.database': ['it', 'nl'],
         'capabilities.connector': ['nl'],
     },
-    leafCount: 228,
+    leafCount: 253,
+    numericValues: { inserted: 214, duplicates: 12, count: 3, days: 30 },
 });
 
 describeAreaStrings({

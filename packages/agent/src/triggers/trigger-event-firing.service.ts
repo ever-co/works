@@ -42,6 +42,8 @@ export class TriggerEventFiringService implements OnModuleInit {
         }
         this.eventIngest.registerKindProcessor({
             kinds: ['*'],
+            // Bringing in ninety days of issues must not start ninety days of runs.
+            skipsHistory: true,
             process: (event: IngestedEvent) => this.process(event),
         });
     }

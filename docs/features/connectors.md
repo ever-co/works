@@ -189,9 +189,33 @@ By default a connector's first sweep starts from the epoch watermark and each co
 
 The ceiling is **90 days**, shared by every connector so the answer to "how far back can I go?" is the same everywhere. Slack has no `backfillDays` setting; Discord has no ingest leg at all.
 
-:::note What is shipped, and what is not
-Linear, Notion, Jira, Zoom and Google Workspace additionally implement the capability's optional `backfill()` method — a bounded, out-of-band historical sweep with no watermark side effects, budgeted at 20 pages per run and resumable by cursor. The service that drives it exists, but **no REST route or dashboard button calls it yet**: today the reachable lever is the `backfillDays` setting, applied on a connector's first pull. Set it before the first sweep, not after.
-:::
+### Bringing in older items later
+
+`backfillDays` widens the first pull only. For everything after it there is **Bring in older items**, at the end of the connector's settings in **Settings → Connectors** and on its own page in **Plugins**.
+
+Tom connected Jira a week ago and now wants the last three months. He chooses **Last 90 days** and **Bring in older items**, and reads _"214 items added, 12 already here."_ When there is more to read, **Continue** goes on where the run stopped.
+
+|                      |                                                                                                                                                                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Connectors**       | Jira, Linear, Notion, Zoom and Google Workspace. The others say in one line that they can't bring in older items.                                                                                                                                                         |
+| **How far**          | 7, 30 or 90 days, counted in whole UTC days.                                                                                                                                                                                                                              |
+| **One run**          | At most 20 pages, and no new page after 25 seconds. One run at a time for each person and connector.                                                                                                                                                                      |
+| **Nothing twice**    | An item that is here already is only counted. The place where the regular pull reads on does not change.                                                                                                                                                                  |
+| **Triggers, Tasks**  | An item from before the reading position of the regular pull starts no Task Trigger and files no Task. It shows up in Activity and Memory, and a recording becomes a Meeting. When the recording has a transcript, your AI provider writes its summary, as for a new one. |
+| **Order**            | Older items are processed after everything new, 50 every five minutes, so a thousand of them take well over an hour to appear.                                                                                                                                            |
+| **When it stops**    | A refused key, a missing permission, a rate limit or a service that is down ends the run. What was read is kept, the text says what to do, and **Continue** goes on at the same place.                                                                                    |
+| **Read in part**     | A database, a calendar or Google Drive that can't be read is named, with what to do about it, and the run reads the rest.                                                                                                                                                 |
+| **Leaving the page** | The place is kept in the open page only. Starting again reads from the beginning and skips what is here.                                                                                                                                                                  |
+| **Google calendars** | Google keeps the changes of a calendar for a few weeks. Further back, a calendar is read by the dates of its events, not by the dates of their changes.                                                                                                                   |
+
+The same over the API:
+
+| Call                                        | Answer                                                                                                                                                                                          |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/ingest/sources/:source/backfill`  | `{ supported, running }`. `:source` is the id of the connector, for example `jira-connector`.                                                                                                   |
+| `POST /api/ingest/sources/:source/backfill` | Body `{ "days": 7 \| 30 \| 90, "cursor"?: string }`. Answers `{ inserted, duplicates, leftOut, complete, nextCursor?, stoppedBy?, unreadParts? }`. Pass `nextCursor` back with the same `days`. |
+
+It refuses with `404` when the connector is not enabled for you, `400` when it can't bring in older items, and `409` while a run is going on.
 
 ## Slack and GitHub also have dedicated receivers
 
@@ -270,7 +294,7 @@ Reference details live in [Twenty CRM API](../api/twenty-crm.md) and [Integratio
 | Nothing from Discord ever appears          | Expected. Discord is outbound only.                                                                                                                                                                  |
 | The same event appears twice               | It should not — dedupe is on `(source, sourceEventId)` per owner. Two _different accounts_ legitimately ingesting the same source event is a separate row for each, by design.                       |
 | A Slack delivery is rejected with `401`    | The receiver fails closed. Either no install is configured, the signing secret does not match, or the delivery came from a workspace no account has connected.                                       |
-| History is missing after enabling          | `backfillDays` only widens the **first** pull. Once the watermark has advanced, changing it does nothing.                                                                                            |
+| History is missing after enabling          | `backfillDays` only widens the **first** pull. Later, use [Bring in older items](#bringing-in-older-items-later).                                                                                    |
 | Only some Drive files or calendars show up | Check `surfaces`, `driveFolderIds` and `calendarIds` — the connector ingests exactly what they scope it to.                                                                                          |
 
 ## Related
