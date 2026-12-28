@@ -5334,6 +5334,7 @@
                 "profile": "个人资料",
                 "preferences": "偏好设置",
                 "organization": "组织",
+                "sharing": "共享",
                 "security": "安全",
                 "apiKeys": "API 密钥",
                 "data": "数据",
@@ -15826,6 +15827,109 @@
             "empty": "允许列表目前为空。请在上方添加软件包。",
             "confirmRemove": "要从允许列表中移除“{name}”吗？",
             "changeFailed": "无法更改允许列表。请重试。"
+        },
+        "sharing": {
+            "title": "共享",
+            "subtitle": "发布此工作区的只读视图。无需账号即可阅读。",
+            "live": "实时",
+            "noOrganization": "请先通过工作区切换器创建一个组织，然后即可共享其看板。",
+            "preview": "以访客身份预览",
+            "turnOn": "开启共享",
+            "turnOff": "关闭共享",
+            "regenerate": "重新生成链接",
+            "cancel": "取消",
+            "retry": "重试",
+            "off": {
+                "title": "共享已关闭",
+                "body": "开启后，您会得到一个链接。打开它的人都能看到您的任务看板实时更新，除非您另行设置，否则看不到其他内容。",
+                "olderLink": "您的链接已保留。开启共享后，它会再次生效。"
+            },
+            "seen": {
+                "title": "访客可以看到",
+                "board": "任务看板",
+                "agents": "智能体及其状态",
+                "recent": "最近活动"
+            },
+            "neverSeen": {
+                "title": "访客永远看不到",
+                "chat": "聊天和消息",
+                "decisions": "我的决策",
+                "runs": "运行记录、明细和费用",
+                "memory": "电子邮件、Memory 和设置",
+                "names": "任何人的姓名"
+            },
+            "link": {
+                "label": "共享链接",
+                "copy": "复制",
+                "copied": "链接已复制",
+                "copyFailed": "无法复制链接。请选中后自行复制。",
+                "replaced": "新链接已就绪，旧链接不再有效。",
+                "unreadable": "无法读取您的链接。请重新生成以获得新链接。",
+                "created": "创建于 {date}",
+                "regenerated": "重新生成于 {date}",
+                "notOpened": "尚未被打开",
+                "opened": "{count, plural, other {已打开 # 次}}",
+                "lastOpened": "上次打开：{time}"
+            },
+            "published": {
+                "title": "发布的内容",
+                "board": "任务看板",
+                "boardHelp": "列、卡片、智能体、最近活动",
+                "knowledge": "知识库",
+                "knowledgeHelp": "由您选择的文档，以列表显示并可搜索",
+                "nothing": "目前没有发布任何内容，因此您的链接会显示已失效。"
+            },
+            "search": {
+                "title": "搜索引擎",
+                "blocked": "已屏蔽",
+                "blockedHelp": "我们会告知搜索引擎不要收录。",
+                "allowed": "已允许",
+                "allowedHelp": "此页面可能出现在搜索结果中。"
+            },
+            "readOnly": {
+                "notice": "只有工作区的所有者可以更改共享设置。",
+                "on": "共享已开启。",
+                "off": "共享已关闭。",
+                "boardPublished": "任务看板已发布，知识库未发布。",
+                "nothingPublished": "目前没有发布任何内容。",
+                "searchAllowed": "已允许搜索引擎收录。",
+                "searchBlocked": "已屏蔽搜索引擎。"
+            },
+            "questions": {
+                "turnOn": {
+                    "title": "要开启共享吗？",
+                    "body": "任何拥有链接的人无需账号，即可看到您的任务标题和标签、智能体名称以及最近活动。",
+                    "olderLink": "您之前分享的链接会再次生效。"
+                },
+                "turnOff": {
+                    "title": "要关闭共享吗？",
+                    "body": "链接会立即失效，但会保留下来，开启共享后再次生效。"
+                },
+                "regenerate": {
+                    "title": "要重新生成共享链接吗？",
+                    "body": "当前链接会立即失效。通过消息、文档或电子邮件收到它的人都会看到该链接已失效。此操作无法撤销。"
+                },
+                "allowSearch": {
+                    "title": "允许搜索引擎收录此页面吗？",
+                    "body": "您的任务看板可能会开始出现在任何人的搜索结果中。",
+                    "action": "允许搜索引擎"
+                },
+                "blockSearch": {
+                    "title": "要屏蔽搜索引擎吗？",
+                    "body": "它们可能会保留已看到内容的副本。如需彻底断开，请重新生成链接。",
+                    "action": "屏蔽搜索引擎"
+                }
+            },
+            "previewBanner": {
+                "on": "预览：这就是访客看到的内容。",
+                "off": "预览：这就是访客将会看到的内容。共享已关闭。"
+            },
+            "errors": {
+                "load": "无法加载您的共享设置。",
+                "save": "无法保存更改。请重试。",
+                "preview": "无法加载预览。",
+                "outOfDate": "链接已在另一个窗口中被替换。这是当前的链接。"
+            }
         }
     },
     "layout": {

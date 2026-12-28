@@ -5334,6 +5334,7 @@
                 "profile": "Profilo",
                 "preferences": "Preferenze",
                 "organization": "Organizzazione",
+                "sharing": "Condivisione",
                 "security": "Sicurezza",
                 "apiKeys": "Chiavi API",
                 "data": "Dati",
@@ -15826,6 +15827,109 @@
             "empty": "L'elenco è ancora vuoto. Aggiungi un pacchetto qui sopra.",
             "confirmRemove": "Rimuovere \"{name}\" dall'elenco dei plugin consentiti?",
             "changeFailed": "Impossibile modificare l'elenco dei plugin consentiti. Riprova."
+        },
+        "sharing": {
+            "title": "Condivisione",
+            "subtitle": "Pubblica una vista in sola lettura di questo workspace. Per leggerla non serve un account.",
+            "live": "In diretta",
+            "noOrganization": "Crea un'organizzazione dal selettore dello spazio di lavoro, poi potrai condividere la sua bacheca.",
+            "preview": "Anteprima come visitatore",
+            "turnOn": "Attiva la condivisione",
+            "turnOff": "Disattiva la condivisione",
+            "regenerate": "Rigenera link",
+            "cancel": "Annulla",
+            "retry": "Riprova",
+            "off": {
+                "title": "La condivisione è disattivata",
+                "body": "Attivala e ricevi un link. Chi lo apre vede la tua bacheca dei task aggiornarsi in diretta, e nient'altro finché non decidi diversamente.",
+                "olderLink": "Il tuo link viene conservato. Funzionerà di nuovo quando attiverai la condivisione."
+            },
+            "seen": {
+                "title": "I visitatori vedranno",
+                "board": "Bacheca dei task",
+                "agents": "Gli agenti e il loro stato",
+                "recent": "Attività recente"
+            },
+            "neverSeen": {
+                "title": "I visitatori non vedranno mai",
+                "chat": "La chat e i messaggi",
+                "decisions": "Le mie decisioni",
+                "runs": "Le esecuzioni, le ricevute e i costi",
+                "memory": "Le email, Memory e le impostazioni",
+                "names": "Il nome di nessuno"
+            },
+            "link": {
+                "label": "Link di condivisione",
+                "copy": "Copia",
+                "copied": "Link copiato",
+                "copyFailed": "Non è stato possibile copiare il link. Selezionalo e copialo tu.",
+                "replaced": "Il nuovo link è pronto. Quello vecchio non funziona più.",
+                "unreadable": "Non è stato possibile leggere il tuo link. Rigeneralo per averne uno nuovo.",
+                "created": "Creato il {date}",
+                "regenerated": "Rigenerato il {date}",
+                "notOpened": "Non ancora aperto",
+                "opened": "{count, plural, one {Aperto # volta} other {Aperto # volte}}",
+                "lastOpened": "Ultima apertura: {time}"
+            },
+            "published": {
+                "title": "Che cosa è pubblicato",
+                "board": "Bacheca dei task",
+                "boardHelp": "Colonne, schede, agenti, attività recente",
+                "knowledge": "Biblioteca della conoscenza",
+                "knowledgeHelp": "I documenti che scegli, elencati e ricercabili",
+                "nothing": "Al momento non è pubblicato nulla, quindi il tuo link dice che non è più attivo."
+            },
+            "search": {
+                "title": "Motori di ricerca",
+                "blocked": "Bloccati",
+                "blockedHelp": "Chiediamo ai motori di ricerca di stare alla larga.",
+                "allowed": "Consentiti",
+                "allowedHelp": "Questa pagina può comparire nei risultati di ricerca."
+            },
+            "readOnly": {
+                "notice": "Solo il proprietario del workspace può modificare la condivisione.",
+                "on": "La condivisione è attiva.",
+                "off": "La condivisione è disattivata.",
+                "boardPublished": "La bacheca dei task è pubblicata, la biblioteca della conoscenza no.",
+                "nothingPublished": "Al momento non è pubblicato nulla.",
+                "searchAllowed": "I motori di ricerca sono consentiti.",
+                "searchBlocked": "I motori di ricerca sono bloccati."
+            },
+            "questions": {
+                "turnOn": {
+                    "title": "Attivare la condivisione?",
+                    "body": "Chiunque abbia il link può leggere, senza account, i titoli e le etichette dei tuoi task, i nomi dei tuoi agenti e la tua attività recente.",
+                    "olderLink": "Il link che avevi condiviso funzionerà di nuovo."
+                },
+                "turnOff": {
+                    "title": "Disattivare la condivisione?",
+                    "body": "Il link smette subito di funzionare. Viene conservato e funzionerà di nuovo quando attiverai la condivisione."
+                },
+                "regenerate": {
+                    "title": "Rigenerare il link di condivisione?",
+                    "body": "Il link attuale smette subito di funzionare. Chi lo ha ricevuto, in un messaggio, un documento o un'email, vedrà che non è più attivo. L'operazione non può essere annullata."
+                },
+                "allowSearch": {
+                    "title": "Consentire ai motori di ricerca di indicizzare questa pagina?",
+                    "body": "La tua bacheca dei task può iniziare a comparire nei risultati di ricerca, per chiunque.",
+                    "action": "Consenti i motori di ricerca"
+                },
+                "blockSearch": {
+                    "title": "Bloccare i motori di ricerca?",
+                    "body": "Possono conservare una copia di ciò che hanno già visto. Rigenera il link se vuoi un taglio netto.",
+                    "action": "Blocca i motori di ricerca"
+                }
+            },
+            "previewBanner": {
+                "on": "Anteprima: ecco che cosa vede un visitatore.",
+                "off": "Anteprima: ecco che cosa vedrà un visitatore. La condivisione è disattivata."
+            },
+            "errors": {
+                "load": "Non è stato possibile caricare le impostazioni di condivisione.",
+                "save": "Non è stato possibile salvare la modifica. Riprova.",
+                "preview": "Non è stato possibile caricare l'anteprima.",
+                "outOfDate": "Il link era già stato sostituito in un'altra finestra. Questo è quello attuale."
+            }
         }
     },
     "layout": {

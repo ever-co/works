@@ -5334,6 +5334,7 @@
                 "profile": "Profil",
                 "preferences": "Preferensi",
                 "organization": "Organisasi",
+                "sharing": "Berbagi",
                 "security": "Keamanan",
                 "apiKeys": "Kunci API",
                 "data": "Data",
@@ -15826,6 +15827,109 @@
             "empty": "Daftar masih kosong. Tambahkan paket di atas.",
             "confirmRemove": "Hapus \"{name}\" dari daftar plugin yang diizinkan?",
             "changeFailed": "Daftar plugin yang diizinkan tidak dapat diubah. Silakan coba lagi."
+        },
+        "sharing": {
+            "title": "Berbagi",
+            "subtitle": "Terbitkan tampilan hanya-baca ruang kerja ini. Tidak perlu akun untuk membacanya.",
+            "live": "Langsung",
+            "noOrganization": "Buat Organisasi dari pengalih ruang kerja, lalu Anda bisa membagikan papannya.",
+            "preview": "Pratinjau sebagai pengunjung",
+            "turnOn": "Aktifkan berbagi",
+            "turnOff": "Nonaktifkan berbagi",
+            "regenerate": "Buat ulang tautan",
+            "cancel": "Batal",
+            "retry": "Coba lagi",
+            "off": {
+                "title": "Berbagi nonaktif",
+                "body": "Aktifkan dan Anda mendapat satu tautan. Siapa pun yang membukanya melihat papan tugas Anda diperbarui secara langsung, dan tidak ada yang lain sampai Anda menentukan sebaliknya.",
+                "olderLink": "Tautan Anda disimpan. Tautan itu berfungsi lagi saat Anda mengaktifkan berbagi."
+            },
+            "seen": {
+                "title": "Pengunjung akan melihat",
+                "board": "Papan tugas",
+                "agents": "Agen dan statusnya",
+                "recent": "Aktivitas terbaru"
+            },
+            "neverSeen": {
+                "title": "Pengunjung tidak akan pernah melihat",
+                "chat": "Obrolan dan pesan",
+                "decisions": "Keputusan Saya",
+                "runs": "Eksekusi, tanda terima, dan biaya",
+                "memory": "Email, Memory, dan pengaturan",
+                "names": "Nama siapa pun"
+            },
+            "link": {
+                "label": "Tautan berbagi",
+                "copy": "Salin",
+                "copied": "Tautan disalin",
+                "copyFailed": "Tautan tidak dapat disalin. Pilih dan salin sendiri.",
+                "replaced": "Tautan baru Anda siap. Yang lama tidak berfungsi lagi.",
+                "unreadable": "Tautan Anda tidak dapat dibaca. Buat ulang untuk mendapatkan yang baru.",
+                "created": "Dibuat {date}",
+                "regenerated": "Dibuat ulang {date}",
+                "notOpened": "Belum pernah dibuka",
+                "opened": "{count, plural, other {Dibuka # kali}}",
+                "lastOpened": "Terakhir dibuka {time}"
+            },
+            "published": {
+                "title": "Yang diterbitkan",
+                "board": "Papan tugas",
+                "boardHelp": "Kolom, kartu, agen, aktivitas terbaru",
+                "knowledge": "Perpustakaan pengetahuan",
+                "knowledgeHelp": "Dokumen yang Anda pilih, dalam daftar dan bisa dicari",
+                "nothing": "Saat ini tidak ada yang diterbitkan, jadi tautan Anda menyatakan sudah tidak aktif."
+            },
+            "search": {
+                "title": "Mesin pencari",
+                "blocked": "Diblokir",
+                "blockedHelp": "Kami meminta mesin pencari untuk tidak masuk.",
+                "allowed": "Diizinkan",
+                "allowedHelp": "Halaman ini bisa muncul di hasil pencarian."
+            },
+            "readOnly": {
+                "notice": "Hanya pemilik ruang kerja yang bisa mengubah berbagi.",
+                "on": "Berbagi aktif.",
+                "off": "Berbagi nonaktif.",
+                "boardPublished": "Papan tugas diterbitkan, perpustakaan pengetahuan tidak.",
+                "nothingPublished": "Saat ini tidak ada yang diterbitkan.",
+                "searchAllowed": "Mesin pencari diizinkan.",
+                "searchBlocked": "Mesin pencari diblokir."
+            },
+            "questions": {
+                "turnOn": {
+                    "title": "Aktifkan berbagi?",
+                    "body": "Siapa pun yang memiliki tautan bisa membaca judul dan label tugas Anda, nama agen Anda, serta aktivitas terbaru Anda, tanpa akun.",
+                    "olderLink": "Tautan yang Anda bagikan sebelumnya berfungsi lagi."
+                },
+                "turnOff": {
+                    "title": "Nonaktifkan berbagi?",
+                    "body": "Tautan langsung berhenti berfungsi. Tautan itu disimpan dan berfungsi lagi saat Anda mengaktifkan berbagi."
+                },
+                "regenerate": {
+                    "title": "Buat ulang tautan berbagi?",
+                    "body": "Tautan saat ini langsung berhenti berfungsi. Siapa pun yang menerimanya, dalam pesan, dokumen, atau email, akan melihat bahwa tautan itu tidak aktif lagi. Tindakan ini tidak dapat dibatalkan."
+                },
+                "allowSearch": {
+                    "title": "Izinkan mesin pencari mengindeks halaman ini?",
+                    "body": "Papan tugas Anda bisa mulai muncul di hasil pencarian, bagi siapa pun.",
+                    "action": "Izinkan mesin pencari"
+                },
+                "blockSearch": {
+                    "title": "Blokir mesin pencari?",
+                    "body": "Mesin pencari mungkin menyimpan salinan dari yang sudah mereka lihat. Buat ulang tautan jika Anda ingin memulai dari awal.",
+                    "action": "Blokir mesin pencari"
+                }
+            },
+            "previewBanner": {
+                "on": "Pratinjau: inilah yang dilihat pengunjung.",
+                "off": "Pratinjau: inilah yang akan dilihat pengunjung. Berbagi nonaktif."
+            },
+            "errors": {
+                "load": "Pengaturan berbagi Anda tidak dapat dimuat.",
+                "save": "Perubahan tidak dapat disimpan. Coba lagi.",
+                "preview": "Pratinjau tidak dapat dimuat.",
+                "outOfDate": "Tautan sudah diganti di jendela lain. Ini tautan yang berlaku."
+            }
         }
     },
     "layout": {
