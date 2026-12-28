@@ -83,21 +83,24 @@ export interface AgentTarget {
     id: string;
 }
 
-// Agent Scorecards increment 1 — mirrors `AgentScorecardMetric` /
-// `AgentScorecardPeriod` on the agent entity. Quantified per-Agent
-// goals; `current` is manually edited in this increment (auto-update
-// from run output + the org-dashboard at-risk roll-up are follow-ups).
+// Agent Scorecards — mirrors `AgentScorecardMetric` / `AgentScorecardPeriod`
+// / `AgentScorecardSource` on the agent entity. Quantified per-Agent goals.
 export type AgentScorecardPeriod = 'weekly' | 'monthly' | 'quarterly';
+
+export type AgentScorecardSource = 'runs-completed' | 'tasks-done' | 'prs-merged';
 
 export interface AgentScorecardMetric {
     key: string;
     label: string;
     target: number;
-    current: number;
+    /** Null only for a counted metric: its count could not be read. */
+    current: number | null;
     floor?: number | null;
     stretch?: number | null;
     unit?: string | null;
     period: AgentScorecardPeriod;
+    /** What the platform counts for this metric; absent = a person types `current`. */
+    countedFrom?: AgentScorecardSource | null;
 }
 
 export interface Agent {
@@ -371,14 +374,23 @@ function buildQuery(q: ListAgentsQuery = {}): string {
     return s ? `?${s}` : '';
 }
 
+/** The zone the counted scorecard metrics fall back to when the account has none. */
+function browserTimezoneQuery(browserTimezone?: string | null): string {
+    if (!browserTimezone) return '';
+    return `?${new URLSearchParams({ browserTz: browserTimezone })}`;
+}
+
 export const agentsAPI = {
     async list(query: ListAgentsQuery = {}): Promise<ListAgentsResponse> {
         return serverFetch<ListAgentsResponse>(`/agents${buildQuery(query)}`, { method: 'GET' });
     },
 
-    async get(id: string): Promise<Agent | null> {
+    async get(id: string, browserTimezone?: string | null): Promise<Agent | null> {
         try {
-            return await serverFetch<Agent>(`/agents/${id}`, { method: 'GET' });
+            return await serverFetch<Agent>(
+                `/agents/${id}${browserTimezoneQuery(browserTimezone)}`,
+                { method: 'GET' },
+            );
         } catch {
             return null;
         }
@@ -433,9 +445,13 @@ export const agentsAPI = {
         });
     },
 
-    async update(id: string, input: UpdateAgentInput): Promise<Agent> {
+    async update(
+        id: string,
+        input: UpdateAgentInput,
+        browserTimezone?: string | null,
+    ): Promise<Agent> {
         return serverMutation<Agent>({
-            endpoint: `/agents/${id}`,
+            endpoint: `/agents/${id}${browserTimezoneQuery(browserTimezone)}`,
             data: input,
             method: 'PATCH',
             wrapInData: false,

@@ -19,6 +19,7 @@ import {
 } from '@/lib/api/agents';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
+import { requestBrowserTimezone } from '@/lib/request-browser-timezone';
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 5. Server actions that
@@ -52,10 +53,16 @@ export async function createAgentAction(input: CreateAgentInput): Promise<Agent>
 
 export async function updateAgentAction(id: string, input: UpdateAgentInput): Promise<Agent> {
     await ensureAuth();
-    const updated = await agentsAPI.update(id, input);
+    const updated = await saveAgent(id, input);
     revalidatePath('/agents');
     revalidatePath(`/agents/${id}`);
     return updated;
+}
+
+async function saveAgent(id: string, input: UpdateAgentInput): Promise<Agent> {
+    if (!input.scorecard) return agentsAPI.update(id, input);
+    // The answer carries the counted metrics, so it needs the reader's zone.
+    return agentsAPI.update(id, input, await requestBrowserTimezone());
 }
 
 /**
