@@ -69,7 +69,6 @@ import {
     canManageSeats,
     canUpgradePlan,
     estimatePaygCents,
-    formatCentsPerCredit,
     canResumeSubscription,
     formatCardExpiry,
     formatPaymentMethod,
@@ -89,6 +88,7 @@ import {
 } from '@/lib/api/billing.shared';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
+import { PaygTierList } from '@/components/settings/billing/PaygTierList';
 
 interface BillingSettingsProps {
     paymentsEnabled: boolean;
@@ -1512,34 +1512,7 @@ export function BillingSettings({
                             <p className="text-xs font-medium text-text dark:text-text-dark">
                                 {t('payg.tiersTitle')}
                             </p>
-                            <ul
-                                className="mt-1 space-y-0.5 text-xs text-text-muted dark:text-text-muted-dark"
-                                data-testid="billing-payg-tiers"
-                            >
-                                {payg.tiers.map((tier, index) => {
-                                    const from =
-                                        index === 0 ? 1 : (payg.tiers[index - 1].upTo ?? 0) + 1;
-                                    return (
-                                        <li key={`${tier.upTo ?? 'inf'}-${tier.centsPerCredit}`}>
-                                            {tier.upTo === null
-                                                ? t('payg.tierRowOpen', {
-                                                      from: countText(from),
-                                                  })
-                                                : t('payg.tierRow', {
-                                                      from: countText(from),
-                                                      to: countText(tier.upTo),
-                                                  })}
-                                            {' — '}
-                                            {t('payg.perCredit', {
-                                                rate: formatCentsPerCredit(
-                                                    tier.centsPerCredit,
-                                                    locale,
-                                                ),
-                                            })}
-                                        </li>
-                                    );
-                                })}
-                            </ul>
+                            <PaygTierList tiers={payg.tiers} testId="billing-payg-tiers" />
                             <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
                                 {t('payg.invoiceThreshold', {
                                     amount: formatCreditsAsDollars(
