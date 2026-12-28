@@ -1,13 +1,20 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { ModelProviderView, ModelSelection } from '@ever-works/contracts';
 import en from '../../../messages/en.json';
 
 const router = vi.hoisted(() => ({ refresh: vi.fn() }));
 
-vi.mock('@/i18n/navigation', () => ({ Link: () => null, useRouter: () => router }));
+vi.mock('@/i18n/navigation', () => ({
+    Link: (props: { href: string; target?: string; children: ReactNode }) => (
+        <a href={props.href} target={props.target}>
+            {props.children}
+        </a>
+    ),
+    useRouter: () => router,
+}));
 vi.mock('@/app/actions/plugins', () => ({
     fetchModels: vi.fn(async () => ({ success: true, data: [] })),
 }));
@@ -87,6 +94,11 @@ describe('AgentModelPanel', () => {
         expect(screen.queryByTestId('model-key-notice')).toBeNull();
         fireEvent.click(follow());
         expect(screen.getByTestId('model-key-notice').textContent).toContain('Provider A');
+
+        // The form still holds changes nobody saved, so the link must not leave the page.
+        const link = screen.getByRole('link', { name: 'Add a key (opens in a new tab)' });
+        expect(link.getAttribute('href')).toBe('/settings/models?add=provider-a');
+        expect(link.getAttribute('target')).toBe('_blank');
     });
 
     it('says that the provider decides when the workspace has no default', () => {
