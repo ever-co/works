@@ -13,8 +13,8 @@ const MAX_LISTED_FILES = 25;
 
 const FILES_LEADS = {
     message:
-        'The files below were sent with this message. You have the name, type and size of each, not its ' +
-        'content: when you need the content, ask for it.',
+        'The files below were sent with this message. You have the name, type and size of each. Open ' +
+        'the ones you need with the getAttachedFile tool. Without that tool, ask for the content you need.',
     task:
         'The files below belong to this Task. You have the name, type and size of each. Open the ones ' +
         'you need with the getAttachedFile tool. Without that tool, say which content you need.',
