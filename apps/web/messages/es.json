@@ -9005,7 +9005,8 @@
                     "deploy": "Desplegar Work",
                     "tasks": "Tareas de este Work",
                     "pullRequests": "Solicitudes de cambio abiertas en los repositorios de este Work, con la revisión del agente",
-                    "builds": "Imágenes de contenedor compiladas desde tu repositorio"
+                    "builds": "Imágenes de contenedor compiladas desde tu repositorio",
+                    "homePage": "Editar el texto de la página de inicio"
                 },
                 "tasks": "Tareas",
                 "posts": "Publicaciones",
@@ -9013,7 +9014,8 @@
                 "articles": "Artículos",
                 "products": "Productos",
                 "pullRequests": "Solicitudes de cambio",
-                "builds": "Compilaciones"
+                "builds": "Compilaciones",
+                "homePage": "Página de inicio"
             },
             "members": {
                 "title": "Miembros del equipo",
@@ -13094,6 +13096,139 @@
                 "bodyNoAgent": "Un agente se encargará. Se iniciará una ejecución de agente; las ejecuciones se facturan a tu espacio de trabajo.",
                 "start": "Iniciar",
                 "cancel": "Cancelar"
+            },
+            "homePage": {
+                "title": "Página de inicio",
+                "subtitle": "El texto de la página de inicio y de la página «Acerca de» de este sitio.",
+                "loading": "Cargando el texto de la página de inicio…",
+                "readOnly": "Puedes leer este texto, pero no cambiarlo. Pide el rol de Editor a un administrador de este Work.",
+                "createPullRequest": "Crear solicitud de extracción",
+                "createPullRequestHelp": "Tu cambio espera en una solicitud de extracción. El sitio no cambia hasta que la fusiones.",
+                "save": "Guardar",
+                "propose": "Guardar como solicitud de extracción",
+                "saved": "Guardado. El sitio publicado mostrará el texto nuevo después de su próxima compilación.",
+                "pullRequest": {
+                    "opened": "Tu cambio está en la solicitud de extracción n.º {number}. Esta página muestra el texto publicado hasta que la fusiones.",
+                    "view": "Abrir la solicitud de extracción"
+                },
+                "sections": {
+                    "site": "Sitio",
+                    "hero": "Parte superior de la página",
+                    "features": "Características",
+                    "steps": "Pasos",
+                    "testimonials": "Testimonios",
+                    "pricing": "Planes",
+                    "faq": "Preguntas y respuestas",
+                    "finalCta": "Llamada a la acción final",
+                    "about": "Página «Acerca de»"
+                },
+                "entries": {
+                    "feature": "Característica {number}",
+                    "step": "Paso {number}",
+                    "testimonial": "Testimonio {number}",
+                    "plan": "Plan {number}",
+                    "question": "Pregunta {number}",
+                    "value": "Valor {number}"
+                },
+                "actions": {
+                    "moveUp": "Subir {name}",
+                    "moveDown": "Bajar {name}",
+                    "remove": "Quitar {name}",
+                    "add": {
+                        "feature": "Añadir una característica",
+                        "step": "Añadir un paso",
+                        "testimonial": "Añadir un testimonio",
+                        "plan": "Añadir un plan",
+                        "question": "Añadir una pregunta",
+                        "value": "Añadir un valor"
+                    }
+                },
+                "fields": {
+                    "siteName": "Nombre del sitio",
+                    "tagline": "Eslogan",
+                    "siteDescription": "Descripción",
+                    "siteAuthor": "Autor",
+                    "badge": "Distintivo",
+                    "headline": "Titular",
+                    "highlight": "Parte destacada",
+                    "subtitle": "Subtítulo",
+                    "primaryButton": "Botón principal",
+                    "secondaryButton": "Segundo botón",
+                    "buttonLabel": "Texto del botón",
+                    "buttonLink": "Enlace",
+                    "eyebrow": "Encabezado pequeño",
+                    "title": "Título",
+                    "description": "Descripción",
+                    "icon": "Icono",
+                    "quote": "Cita",
+                    "quoteAuthor": "Nombre",
+                    "role": "Cargo",
+                    "planName": "Nombre del plan",
+                    "price": "Precio",
+                    "period": "Periodo de facturación",
+                    "planFeatures": "Qué incluye",
+                    "planButton": "Botón",
+                    "highlighted": "Destacar este plan",
+                    "question": "Pregunta",
+                    "answer": "Respuesta",
+                    "aboutText": "Texto"
+                },
+                "help": {
+                    "siteDescription": "Una o dos frases sobre el sitio, para los buscadores y los enlaces compartidos.",
+                    "badge": "Una línea corta encima del titular. Déjala vacía para ocultarla.",
+                    "highlight": "La parte del titular que resalta.",
+                    "secondaryButton": "Deja los dos campos vacíos para mostrar un solo botón.",
+                    "eyebrow": "Una línea corta encima del título.",
+                    "period": "Por ejemplo: al mes.",
+                    "planFeatures": "Una por línea.",
+                    "planButton": "Deja los dos campos vacíos para usar el botón habitual del sitio.",
+                    "aboutText": "Deja una línea vacía entre párrafos."
+                },
+                "icons": {
+                    "none": "Sin icono",
+                    "Zap": "Rayo",
+                    "ShieldCheck": "Escudo",
+                    "Sparkles": "Destellos",
+                    "BarChart3": "Gráfico",
+                    "Puzzle": "Pieza de puzle",
+                    "Headphones": "Auriculares"
+                },
+                "problems": {
+                    "required": "Rellena este campo.",
+                    "buttonIncomplete": "Escribe el texto del botón y también el enlace.",
+                    "unsafeLink": "Escribe una página del sitio, como /contact, o una dirección que empiece por https://."
+                },
+                "empty": {
+                    "title": "Todavía no hay texto de la página de inicio",
+                    "body": "Genera primero el sitio. Después, su texto aparecerá aquí, listo para editar.",
+                    "generate": "Ir a la pestaña Worker"
+                },
+                "failed": {
+                    "title": "No se pudo cargar el texto de la página de inicio",
+                    "retry": "Reintentar"
+                },
+                "leave": {
+                    "title": "¿Salir sin guardar?",
+                    "body": "Tus cambios en el texto de la página de inicio no están guardados.",
+                    "stay": "Quedarse en esta página",
+                    "leave": "Salir sin guardar"
+                },
+                "conflict": {
+                    "title": "El texto ha cambiado desde que lo abriste",
+                    "body": "Otra persona lo guardó o una ejecución volvió a escribirlo. No se guardó nada tuyo. Copia tu texto para conservarlo, carga la otra versión y añade en ella tus cambios.",
+                    "keepEditing": "Seguir editando",
+                    "copyMine": "Copiar mi texto",
+                    "copied": "Tu texto está copiado.",
+                    "copyFailed": "No se pudo copiar tu texto. Selecciónalo en el formulario y cópialo desde allí.",
+                    "loadTheirs": "Cargar la otra versión"
+                },
+                "errors": {
+                    "unreadable": "El archivo site.yml del repositorio de datos no es un YAML válido. Corrige el archivo y vuelve a intentarlo.",
+                    "notGenerated": "Todavía no hay texto de la página de inicio. Genera primero el sitio.",
+                    "invalid": "Uno de los textos es demasiado largo o un enlace no está permitido. Corrígelo y guarda de nuevo.",
+                    "withheld": "No se abrió ninguna solicitud de extracción porque las comprobaciones de este Work no se superaron. Tu cambio está en la rama {branch} del repositorio de datos.",
+                    "noAnswer": "No llegó ninguna respuesta, así que puede que tu texto no se haya guardado. Guárdalo de nuevo."
+                }
             }
         },
         "newPage": {

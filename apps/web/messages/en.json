@@ -9261,7 +9261,8 @@
                     "deploy": "Deploy Work",
                     "tasks": "Tasks for this Work",
                     "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
-                    "builds": "Container images built from your repository"
+                    "builds": "Container images built from your repository",
+                    "homePage": "Edit the text of the home page"
                 },
                 "tasks": "Tasks",
                 "posts": "Posts",
@@ -9269,7 +9270,8 @@
                 "articles": "Articles",
                 "products": "Products",
                 "pullRequests": "Pull requests",
-                "builds": "Builds"
+                "builds": "Builds",
+                "homePage": "Home page"
             },
             "members": {
                 "title": "Team Members",
@@ -13446,6 +13448,139 @@
                 "bodyNoAgent": "An agent will work on it. An agent run will start; runs are billed to your workspace.",
                 "start": "Start",
                 "cancel": "Cancel"
+            },
+            "homePage": {
+                "title": "Home page",
+                "subtitle": "The text on the home page and the About page of this site.",
+                "loading": "Loading the home page text…",
+                "readOnly": "You can read this text but not change it. Ask a manager of this Work for the Editor role.",
+                "createPullRequest": "Create Pull Request",
+                "createPullRequestHelp": "Your change waits in a pull request. The site stays as it is until you merge it.",
+                "save": "Save",
+                "propose": "Save as pull request",
+                "saved": "Saved. A live site shows the new text after its next build.",
+                "pullRequest": {
+                    "opened": "Your change is in pull request #{number}. This page shows the published text until you merge it.",
+                    "view": "Open the pull request"
+                },
+                "sections": {
+                    "site": "Site",
+                    "hero": "Top of the page",
+                    "features": "Features",
+                    "steps": "Steps",
+                    "testimonials": "Testimonials",
+                    "pricing": "Plans",
+                    "faq": "Questions and answers",
+                    "finalCta": "Closing call to action",
+                    "about": "About page"
+                },
+                "entries": {
+                    "feature": "Feature {number}",
+                    "step": "Step {number}",
+                    "testimonial": "Testimonial {number}",
+                    "plan": "Plan {number}",
+                    "question": "Question {number}",
+                    "value": "Value {number}"
+                },
+                "actions": {
+                    "moveUp": "Move {name} up",
+                    "moveDown": "Move {name} down",
+                    "remove": "Remove {name}",
+                    "add": {
+                        "feature": "Add a feature",
+                        "step": "Add a step",
+                        "testimonial": "Add a testimonial",
+                        "plan": "Add a plan",
+                        "question": "Add a question",
+                        "value": "Add a value"
+                    }
+                },
+                "fields": {
+                    "siteName": "Site name",
+                    "tagline": "Tagline",
+                    "siteDescription": "Description",
+                    "siteAuthor": "Author",
+                    "badge": "Badge",
+                    "headline": "Headline",
+                    "highlight": "Highlighted part",
+                    "subtitle": "Subtitle",
+                    "primaryButton": "Main button",
+                    "secondaryButton": "Second button",
+                    "buttonLabel": "Button text",
+                    "buttonLink": "Link",
+                    "eyebrow": "Small heading",
+                    "title": "Title",
+                    "description": "Description",
+                    "icon": "Icon",
+                    "quote": "Quote",
+                    "quoteAuthor": "Name",
+                    "role": "Role",
+                    "planName": "Plan name",
+                    "price": "Price",
+                    "period": "Billing period",
+                    "planFeatures": "What is included",
+                    "planButton": "Button",
+                    "highlighted": "Highlight this plan",
+                    "question": "Question",
+                    "answer": "Answer",
+                    "aboutText": "Text"
+                },
+                "help": {
+                    "siteDescription": "One or two sentences about the site, for search engines and shared links.",
+                    "badge": "A short line above the headline. Leave it empty to hide it.",
+                    "highlight": "The part of the headline that stands out.",
+                    "secondaryButton": "Leave both fields empty to show one button only.",
+                    "eyebrow": "A short line above the title.",
+                    "period": "For example: per month.",
+                    "planFeatures": "One per line.",
+                    "planButton": "Leave both fields empty to use the site's usual button.",
+                    "aboutText": "Leave an empty line between paragraphs."
+                },
+                "icons": {
+                    "none": "No icon",
+                    "Zap": "Lightning",
+                    "ShieldCheck": "Shield",
+                    "Sparkles": "Sparkles",
+                    "BarChart3": "Chart",
+                    "Puzzle": "Puzzle piece",
+                    "Headphones": "Headphones"
+                },
+                "problems": {
+                    "required": "Fill this in.",
+                    "buttonIncomplete": "Enter both the button text and the link.",
+                    "unsafeLink": "Enter a page of the site, such as /contact, or an address that starts with https://."
+                },
+                "empty": {
+                    "title": "No home page text yet",
+                    "body": "Generate the site first. Its text then appears here, ready to edit.",
+                    "generate": "Go to the Worker tab"
+                },
+                "failed": {
+                    "title": "The home page text could not be loaded",
+                    "retry": "Try again"
+                },
+                "leave": {
+                    "title": "Leave without saving?",
+                    "body": "Your changes to the home page text are not saved.",
+                    "stay": "Stay on this page",
+                    "leave": "Leave without saving"
+                },
+                "conflict": {
+                    "title": "The text has changed since you opened it",
+                    "body": "Somebody else saved it, or a run wrote it again. Nothing of yours was saved. Copy your text to keep it, then load their version and add your changes to it.",
+                    "keepEditing": "Keep editing",
+                    "copyMine": "Copy my text",
+                    "copied": "Your text is copied.",
+                    "copyFailed": "Your text could not be copied. Select it in the form and copy it there.",
+                    "loadTheirs": "Load their version"
+                },
+                "errors": {
+                    "unreadable": "The file site.yml in the data repository is not valid YAML. Correct the file, then try again.",
+                    "notGenerated": "There is no home page text yet. Generate the site first.",
+                    "invalid": "One of the texts is too long, or a link is not allowed. Correct it and save again.",
+                    "withheld": "No pull request was opened because the checks of this Work did not pass. Your change is on the branch {branch} of the data repository.",
+                    "noAnswer": "No answer came back, so your text may not be saved. Save it again."
+                }
             }
         },
         "newPage": {

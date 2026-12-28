@@ -8739,7 +8739,8 @@
                     "deploy": "Triển khai Work",
                     "tasks": "Task cho Work này",
                     "pullRequests": "Các pull request đang mở trong các kho của Work này, kèm đánh giá của Agent",
-                    "builds": "Các container image được dựng từ kho mã của bạn"
+                    "builds": "Các container image được dựng từ kho mã của bạn",
+                    "homePage": "Chỉnh sửa nội dung trang chủ"
                 },
                 "tasks": "Task",
                 "posts": "Bài viết",
@@ -8747,7 +8748,8 @@
                 "articles": "Bài viết",
                 "products": "Sản phẩm",
                 "pullRequests": "Pull request",
-                "builds": "Bản dựng"
+                "builds": "Bản dựng",
+                "homePage": "Trang chủ"
             },
             "members": {
                 "title": "Thành viên đội ngũ",
@@ -12828,6 +12830,139 @@
                 "bodyNoAgent": "Một Agent sẽ xử lý. Một lượt chạy Agent sẽ bắt đầu; các lượt chạy được tính phí vào không gian làm việc của bạn.",
                 "start": "Bắt đầu",
                 "cancel": "Hủy"
+            },
+            "homePage": {
+                "title": "Trang chủ",
+                "subtitle": "Nội dung chữ của trang chủ và trang Giới thiệu trên trang web này.",
+                "loading": "Đang tải nội dung trang chủ…",
+                "readOnly": "Bạn có thể đọc nội dung này nhưng không thể thay đổi. Hãy xin vai trò Biên tập từ người quản lý của Work này.",
+                "createPullRequest": "Tạo Pull Request",
+                "createPullRequestHelp": "Thay đổi của bạn chờ trong một pull request. Trang web giữ nguyên cho đến khi bạn hợp nhất.",
+                "save": "Lưu",
+                "propose": "Lưu dưới dạng pull request",
+                "saved": "Đã lưu. Trang web đang hoạt động sẽ hiển thị nội dung mới sau lần build tiếp theo.",
+                "pullRequest": {
+                    "opened": "Thay đổi của bạn nằm trong pull request #{number}. Trang này hiển thị nội dung đã xuất bản cho đến khi bạn hợp nhất.",
+                    "view": "Mở pull request"
+                },
+                "sections": {
+                    "site": "Trang web",
+                    "hero": "Phần đầu trang",
+                    "features": "Tính năng",
+                    "steps": "Các bước",
+                    "testimonials": "Lời chứng thực",
+                    "pricing": "Gói dịch vụ",
+                    "faq": "Câu hỏi và trả lời",
+                    "finalCta": "Lời kêu gọi hành động cuối trang",
+                    "about": "Trang Giới thiệu"
+                },
+                "entries": {
+                    "feature": "Tính năng {number}",
+                    "step": "Bước {number}",
+                    "testimonial": "Lời chứng thực {number}",
+                    "plan": "Gói {number}",
+                    "question": "Câu hỏi {number}",
+                    "value": "Giá trị {number}"
+                },
+                "actions": {
+                    "moveUp": "Chuyển {name} lên",
+                    "moveDown": "Chuyển {name} xuống",
+                    "remove": "Xóa {name}",
+                    "add": {
+                        "feature": "Thêm tính năng",
+                        "step": "Thêm bước",
+                        "testimonial": "Thêm lời chứng thực",
+                        "plan": "Thêm gói",
+                        "question": "Thêm câu hỏi",
+                        "value": "Thêm giá trị"
+                    }
+                },
+                "fields": {
+                    "siteName": "Tên trang web",
+                    "tagline": "Khẩu hiệu",
+                    "siteDescription": "Mô tả",
+                    "siteAuthor": "Tác giả",
+                    "badge": "Nhãn",
+                    "headline": "Tiêu đề chính",
+                    "highlight": "Phần được làm nổi bật",
+                    "subtitle": "Phụ đề",
+                    "primaryButton": "Nút chính",
+                    "secondaryButton": "Nút thứ hai",
+                    "buttonLabel": "Chữ trên nút",
+                    "buttonLink": "Liên kết",
+                    "eyebrow": "Tiêu đề nhỏ",
+                    "title": "Tiêu đề",
+                    "description": "Mô tả",
+                    "icon": "Biểu tượng",
+                    "quote": "Trích dẫn",
+                    "quoteAuthor": "Tên",
+                    "role": "Chức vụ",
+                    "planName": "Tên gói",
+                    "price": "Giá",
+                    "period": "Kỳ thanh toán",
+                    "planFeatures": "Bao gồm những gì",
+                    "planButton": "Nút",
+                    "highlighted": "Làm nổi bật gói này",
+                    "question": "Câu hỏi",
+                    "answer": "Câu trả lời",
+                    "aboutText": "Nội dung"
+                },
+                "help": {
+                    "siteDescription": "Một hoặc hai câu về trang web, dành cho công cụ tìm kiếm và liên kết được chia sẻ.",
+                    "badge": "Một dòng ngắn phía trên tiêu đề chính. Để trống để ẩn.",
+                    "highlight": "Phần nổi bật của tiêu đề chính.",
+                    "secondaryButton": "Để trống cả hai ô để chỉ hiển thị một nút.",
+                    "eyebrow": "Một dòng ngắn phía trên tiêu đề.",
+                    "period": "Ví dụ: mỗi tháng.",
+                    "planFeatures": "Mỗi dòng một mục.",
+                    "planButton": "Để trống cả hai ô để dùng nút thông thường của trang web.",
+                    "aboutText": "Để một dòng trống giữa các đoạn văn."
+                },
+                "icons": {
+                    "none": "Không có biểu tượng",
+                    "Zap": "Tia chớp",
+                    "ShieldCheck": "Khiên",
+                    "Sparkles": "Lấp lánh",
+                    "BarChart3": "Biểu đồ",
+                    "Puzzle": "Mảnh ghép",
+                    "Headphones": "Tai nghe"
+                },
+                "problems": {
+                    "required": "Hãy điền ô này.",
+                    "buttonIncomplete": "Nhập cả chữ trên nút và liên kết.",
+                    "unsafeLink": "Nhập một trang của trang web, như /contact, hoặc địa chỉ bắt đầu bằng https://."
+                },
+                "empty": {
+                    "title": "Chưa có nội dung trang chủ",
+                    "body": "Hãy tạo trang web trước. Sau đó nội dung sẽ xuất hiện ở đây để bạn chỉnh sửa.",
+                    "generate": "Đến tab Worker"
+                },
+                "failed": {
+                    "title": "Không tải được nội dung trang chủ",
+                    "retry": "Thử lại"
+                },
+                "leave": {
+                    "title": "Rời đi mà không lưu?",
+                    "body": "Các thay đổi của bạn đối với nội dung trang chủ chưa được lưu.",
+                    "stay": "Ở lại trang này",
+                    "leave": "Rời đi mà không lưu"
+                },
+                "conflict": {
+                    "title": "Nội dung đã thay đổi kể từ khi bạn mở",
+                    "body": "Người khác đã lưu hoặc một lượt chạy đã viết lại nội dung. Phần của bạn chưa được lưu. Hãy sao chép nội dung của bạn để giữ lại, rồi tải phiên bản kia và thêm thay đổi của bạn vào đó.",
+                    "keepEditing": "Tiếp tục chỉnh sửa",
+                    "copyMine": "Sao chép nội dung của tôi",
+                    "copied": "Đã sao chép nội dung của bạn.",
+                    "copyFailed": "Không sao chép được nội dung của bạn. Hãy chọn nội dung trong biểu mẫu và sao chép từ đó.",
+                    "loadTheirs": "Tải phiên bản kia"
+                },
+                "errors": {
+                    "unreadable": "Tệp site.yml trong kho dữ liệu không phải là YAML hợp lệ. Hãy sửa tệp rồi thử lại.",
+                    "notGenerated": "Chưa có nội dung trang chủ. Hãy tạo trang web trước.",
+                    "invalid": "Một đoạn nội dung quá dài hoặc có liên kết không được phép. Hãy sửa rồi lưu lại.",
+                    "withheld": "Không mở pull request nào vì các kiểm tra của Work này không đạt. Thay đổi của bạn nằm trên nhánh {branch} của kho dữ liệu.",
+                    "noAnswer": "Không nhận được phản hồi nên nội dung của bạn có thể chưa được lưu. Hãy lưu lại."
+                }
             }
         },
         "newPage": {

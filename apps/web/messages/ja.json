@@ -8739,7 +8739,8 @@
                     "deploy": "Work をデプロイ",
                     "tasks": "この Work のタスク",
                     "pullRequests": "この Work のリポジトリで開いているプルリクエストと、エージェントのレビュー",
-                    "builds": "リポジトリからビルドされたコンテナイメージ"
+                    "builds": "リポジトリからビルドされたコンテナイメージ",
+                    "homePage": "ホームページの文章を編集"
                 },
                 "tasks": "タスク",
                 "posts": "投稿",
@@ -8747,7 +8748,8 @@
                 "articles": "記事",
                 "products": "商品",
                 "pullRequests": "プルリクエスト",
-                "builds": "ビルド"
+                "builds": "ビルド",
+                "homePage": "ホームページ"
             },
             "members": {
                 "title": "チームメンバー",
@@ -12828,6 +12830,139 @@
                 "bodyNoAgent": "エージェントが対応します。エージェントの実行が始まります。実行の費用はワークスペースに請求されます。",
                 "start": "開始",
                 "cancel": "キャンセル"
+            },
+            "homePage": {
+                "title": "ホームページ",
+                "subtitle": "このサイトのホームページと「概要」ページの文章です。",
+                "loading": "ホームページの文章を読み込んでいます…",
+                "readOnly": "この文章は閲覧できますが、変更はできません。この Work の管理者に編集者の権限を依頼してください。",
+                "createPullRequest": "プルリクエストを作成",
+                "createPullRequestHelp": "変更はプルリクエストに保管されます。マージするまでサイトは変わりません。",
+                "save": "保存",
+                "propose": "プルリクエストとして保存",
+                "saved": "保存しました。公開中のサイトには、次のビルドの後に新しい文章が表示されます。",
+                "pullRequest": {
+                    "opened": "変更はプルリクエスト #{number} にあります。マージするまで、このページには公開中の文章が表示されます。",
+                    "view": "プルリクエストを開く"
+                },
+                "sections": {
+                    "site": "サイト",
+                    "hero": "ページの最上部",
+                    "features": "特長",
+                    "steps": "手順",
+                    "testimonials": "お客様の声",
+                    "pricing": "プラン",
+                    "faq": "質問と回答",
+                    "finalCta": "最後の行動喚起",
+                    "about": "「概要」ページ"
+                },
+                "entries": {
+                    "feature": "特長 {number}",
+                    "step": "手順 {number}",
+                    "testimonial": "お客様の声 {number}",
+                    "plan": "プラン {number}",
+                    "question": "質問 {number}",
+                    "value": "価値観 {number}"
+                },
+                "actions": {
+                    "moveUp": "{name} を上へ移動",
+                    "moveDown": "{name} を下へ移動",
+                    "remove": "{name} を削除",
+                    "add": {
+                        "feature": "特長を追加",
+                        "step": "手順を追加",
+                        "testimonial": "お客様の声を追加",
+                        "plan": "プランを追加",
+                        "question": "質問を追加",
+                        "value": "価値観を追加"
+                    }
+                },
+                "fields": {
+                    "siteName": "サイト名",
+                    "tagline": "キャッチフレーズ",
+                    "siteDescription": "説明",
+                    "siteAuthor": "作成者",
+                    "badge": "バッジ",
+                    "headline": "見出し",
+                    "highlight": "強調する部分",
+                    "subtitle": "サブタイトル",
+                    "primaryButton": "メインボタン",
+                    "secondaryButton": "2つ目のボタン",
+                    "buttonLabel": "ボタンの文字",
+                    "buttonLink": "リンク",
+                    "eyebrow": "小見出し",
+                    "title": "タイトル",
+                    "description": "説明",
+                    "icon": "アイコン",
+                    "quote": "引用",
+                    "quoteAuthor": "名前",
+                    "role": "役職",
+                    "planName": "プラン名",
+                    "price": "価格",
+                    "period": "請求期間",
+                    "planFeatures": "含まれる内容",
+                    "planButton": "ボタン",
+                    "highlighted": "このプランを強調する",
+                    "question": "質問",
+                    "answer": "回答",
+                    "aboutText": "本文"
+                },
+                "help": {
+                    "siteDescription": "検索エンジンや共有リンク向けの、サイトについての1、2文です。",
+                    "badge": "見出しの上に表示する短い行です。空にすると表示されません。",
+                    "highlight": "見出しの中で目立たせる部分です。",
+                    "secondaryButton": "両方の欄を空にすると、ボタンは1つだけ表示されます。",
+                    "eyebrow": "タイトルの上に表示する短い行です。",
+                    "period": "例: 月額。",
+                    "planFeatures": "1行に1つずつ入力します。",
+                    "planButton": "両方の欄を空にすると、サイトの通常のボタンが使われます。",
+                    "aboutText": "段落の間は1行空けてください。"
+                },
+                "icons": {
+                    "none": "アイコンなし",
+                    "Zap": "稲妻",
+                    "ShieldCheck": "盾",
+                    "Sparkles": "きらめき",
+                    "BarChart3": "グラフ",
+                    "Puzzle": "パズルのピース",
+                    "Headphones": "ヘッドホン"
+                },
+                "problems": {
+                    "required": "入力してください。",
+                    "buttonIncomplete": "ボタンの文字とリンクの両方を入力してください。",
+                    "unsafeLink": "/contact のようなサイト内のページ、または https:// で始まるアドレスを入力してください。"
+                },
+                "empty": {
+                    "title": "ホームページの文章はまだありません",
+                    "body": "先にサイトを生成してください。その後、文章がここに表示され、編集できるようになります。",
+                    "generate": "Worker タブへ移動"
+                },
+                "failed": {
+                    "title": "ホームページの文章を読み込めませんでした",
+                    "retry": "もう一度試す"
+                },
+                "leave": {
+                    "title": "保存せずに移動しますか？",
+                    "body": "ホームページの文章の変更は保存されていません。",
+                    "stay": "このページにとどまる",
+                    "leave": "保存せずに移動"
+                },
+                "conflict": {
+                    "title": "開いた後に文章が変更されました",
+                    "body": "ほかの人が保存したか、実行によって書き直されました。あなたの変更は保存されていません。自分の文章をコピーして残してから、相手の版を読み込み、変更を加えてください。",
+                    "keepEditing": "編集を続ける",
+                    "copyMine": "自分の文章をコピー",
+                    "copied": "文章をコピーしました。",
+                    "copyFailed": "文章をコピーできませんでした。フォームで選択してコピーしてください。",
+                    "loadTheirs": "相手の版を読み込む"
+                },
+                "errors": {
+                    "unreadable": "データリポジトリの site.yml は有効な YAML ではありません。ファイルを修正してから、もう一度お試しください。",
+                    "notGenerated": "ホームページの文章はまだありません。先にサイトを生成してください。",
+                    "invalid": "文章が長すぎるか、許可されていないリンクがあります。修正してもう一度保存してください。",
+                    "withheld": "この Work のチェックに合格しなかったため、プルリクエストは作成されませんでした。変更はデータリポジトリのブランチ {branch} にあります。",
+                    "noAnswer": "応答がなかったため、文章が保存されていない可能性があります。もう一度保存してください。"
+                }
             }
         },
         "newPage": {

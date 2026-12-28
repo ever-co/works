@@ -8739,7 +8739,8 @@
                     "deploy": "Wdróż Work",
                     "tasks": "Zadania dla tego Work",
                     "pullRequests": "Otwarte Pull Requesty w repozytoriach tego Work, z recenzją agenta",
-                    "builds": "Obrazy kontenerów zbudowane z Twojego repozytorium"
+                    "builds": "Obrazy kontenerów zbudowane z Twojego repozytorium",
+                    "homePage": "Edytuj tekst strony głównej"
                 },
                 "tasks": "Zadania",
                 "posts": "Wpisy",
@@ -8747,7 +8748,8 @@
                 "articles": "Artykuły",
                 "products": "Produkty",
                 "pullRequests": "Pull Requesty",
-                "builds": "Kompilacje"
+                "builds": "Kompilacje",
+                "homePage": "Strona główna"
             },
             "members": {
                 "title": "Członkowie zespołu",
@@ -12828,6 +12830,139 @@
                 "bodyNoAgent": "Zajmie się tym agent. Rozpocznie się uruchomienie agenta; uruchomienia są rozliczane w twoim obszarze roboczym.",
                 "start": "Rozpocznij",
                 "cancel": "Anuluj"
+            },
+            "homePage": {
+                "title": "Strona główna",
+                "subtitle": "Tekst strony głównej i strony „O nas” w tej witrynie.",
+                "loading": "Wczytywanie tekstu strony głównej…",
+                "readOnly": "Możesz przeczytać ten tekst, ale nie możesz go zmienić. Poproś menedżera tego Work o rolę Edytor.",
+                "createPullRequest": "Utwórz Pull Request",
+                "createPullRequestHelp": "Zmiana czeka w pull requeście. Witryna pozostaje bez zmian, dopóki go nie scalisz.",
+                "save": "Zapisz",
+                "propose": "Zapisz jako pull request",
+                "saved": "Zapisano. Opublikowana witryna pokaże nowy tekst po następnym buildzie.",
+                "pullRequest": {
+                    "opened": "Twoja zmiana jest w pull requeście #{number}. Ta strona pokazuje opublikowany tekst, dopóki go nie scalisz.",
+                    "view": "Otwórz pull request"
+                },
+                "sections": {
+                    "site": "Witryna",
+                    "hero": "Góra strony",
+                    "features": "Funkcje",
+                    "steps": "Kroki",
+                    "testimonials": "Opinie",
+                    "pricing": "Plany",
+                    "faq": "Pytania i odpowiedzi",
+                    "finalCta": "Końcowe wezwanie do działania",
+                    "about": "Strona „O nas”"
+                },
+                "entries": {
+                    "feature": "Funkcja {number}",
+                    "step": "Krok {number}",
+                    "testimonial": "Opinia {number}",
+                    "plan": "Plan {number}",
+                    "question": "Pytanie {number}",
+                    "value": "Wartość {number}"
+                },
+                "actions": {
+                    "moveUp": "Przesuń w górę: {name}",
+                    "moveDown": "Przesuń w dół: {name}",
+                    "remove": "Usuń: {name}",
+                    "add": {
+                        "feature": "Dodaj funkcję",
+                        "step": "Dodaj krok",
+                        "testimonial": "Dodaj opinię",
+                        "plan": "Dodaj plan",
+                        "question": "Dodaj pytanie",
+                        "value": "Dodaj wartość"
+                    }
+                },
+                "fields": {
+                    "siteName": "Nazwa witryny",
+                    "tagline": "Hasło",
+                    "siteDescription": "Opis",
+                    "siteAuthor": "Autor",
+                    "badge": "Etykieta",
+                    "headline": "Nagłówek",
+                    "highlight": "Wyróżniona część",
+                    "subtitle": "Podtytuł",
+                    "primaryButton": "Główny przycisk",
+                    "secondaryButton": "Drugi przycisk",
+                    "buttonLabel": "Tekst przycisku",
+                    "buttonLink": "Link",
+                    "eyebrow": "Mały nagłówek",
+                    "title": "Tytuł",
+                    "description": "Opis",
+                    "icon": "Ikona",
+                    "quote": "Cytat",
+                    "quoteAuthor": "Imię i nazwisko",
+                    "role": "Stanowisko",
+                    "planName": "Nazwa planu",
+                    "price": "Cena",
+                    "period": "Okres rozliczeniowy",
+                    "planFeatures": "Co zawiera",
+                    "planButton": "Przycisk",
+                    "highlighted": "Wyróżnij ten plan",
+                    "question": "Pytanie",
+                    "answer": "Odpowiedź",
+                    "aboutText": "Tekst"
+                },
+                "help": {
+                    "siteDescription": "Jedno lub dwa zdania o witrynie, dla wyszukiwarek i udostępnianych linków.",
+                    "badge": "Krótki wiersz nad nagłówkiem. Pozostaw pusty, aby go ukryć.",
+                    "highlight": "Część nagłówka, która się wyróżnia.",
+                    "secondaryButton": "Pozostaw oba pola puste, aby pokazać tylko jeden przycisk.",
+                    "eyebrow": "Krótki wiersz nad tytułem.",
+                    "period": "Na przykład: miesięcznie.",
+                    "planFeatures": "Po jednym w wierszu.",
+                    "planButton": "Pozostaw oba pola puste, aby użyć zwykłego przycisku witryny.",
+                    "aboutText": "Oddzielaj akapity pustym wierszem."
+                },
+                "icons": {
+                    "none": "Bez ikony",
+                    "Zap": "Błyskawica",
+                    "ShieldCheck": "Tarcza",
+                    "Sparkles": "Iskry",
+                    "BarChart3": "Wykres",
+                    "Puzzle": "Element układanki",
+                    "Headphones": "Słuchawki"
+                },
+                "problems": {
+                    "required": "Wypełnij to pole.",
+                    "buttonIncomplete": "Podaj zarówno tekst przycisku, jak i link.",
+                    "unsafeLink": "Podaj stronę witryny, na przykład /contact, albo adres zaczynający się od https://."
+                },
+                "empty": {
+                    "title": "Nie ma jeszcze tekstu strony głównej",
+                    "body": "Najpierw wygeneruj witrynę. Jej tekst pojawi się tutaj, gotowy do edycji.",
+                    "generate": "Przejdź do karty Worker"
+                },
+                "failed": {
+                    "title": "Nie udało się wczytać tekstu strony głównej",
+                    "retry": "Spróbuj ponownie"
+                },
+                "leave": {
+                    "title": "Wyjść bez zapisywania?",
+                    "body": "Zmiany w tekście strony głównej nie zostały zapisane.",
+                    "stay": "Zostań na tej stronie",
+                    "leave": "Wyjdź bez zapisywania"
+                },
+                "conflict": {
+                    "title": "Tekst zmienił się od czasu, gdy go otwarto",
+                    "body": "Ktoś inny go zapisał albo uruchomienie napisało go od nowa. Nic z Twojego tekstu nie zostało zapisane. Skopiuj swój tekst, aby go zachować, a potem wczytaj drugą wersję i dodaj do niej swoje zmiany.",
+                    "keepEditing": "Edytuj dalej",
+                    "copyMine": "Kopiuj mój tekst",
+                    "copied": "Tekst został skopiowany.",
+                    "copyFailed": "Nie udało się skopiować tekstu. Zaznacz go w formularzu i skopiuj stamtąd.",
+                    "loadTheirs": "Wczytaj drugą wersję"
+                },
+                "errors": {
+                    "unreadable": "Plik site.yml w repozytorium danych nie jest poprawnym plikiem YAML. Popraw plik i spróbuj ponownie.",
+                    "notGenerated": "Nie ma jeszcze tekstu strony głównej. Najpierw wygeneruj witrynę.",
+                    "invalid": "Jeden z tekstów jest za długi albo link jest niedozwolony. Popraw to i zapisz ponownie.",
+                    "withheld": "Nie otwarto pull requestu, ponieważ kontrole tego Work nie zakończyły się powodzeniem. Twoja zmiana jest w gałęzi {branch} repozytorium danych.",
+                    "noAnswer": "Nie nadeszła odpowiedź, więc tekst mógł nie zostać zapisany. Zapisz go ponownie."
+                }
             }
         },
         "newPage": {
