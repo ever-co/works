@@ -1,6 +1,6 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import type { Repository } from 'typeorm';
-import { MODEL_ROUTING_LIMITS } from '@ever-works/contracts';
+import { MODEL_ROUTING_LIMITS, isModelAccountUsable } from '@ever-works/contracts';
 import type { ModelAccountView, ModelProviderView } from '@ever-works/contracts';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ModelAccountRepository } from '../database/repositories/model-account.repository';
@@ -109,14 +109,37 @@ export class ModelAccountService {
             this.providers.listProviders(),
             this.accounts.listInWorkspace(modelWorkspaceKey(scope)),
         ]);
-        return providers.map((provider) => ({
-            providerPluginId: provider.providerPluginId,
-            providerName: provider.providerName,
-            credentialFields: provider.credentialFields,
-            acceptsAccounts: provider.credentialFields.length > 0,
-            accountCount: rows.filter((row) => row.providerPluginId === provider.providerPluginId)
-                .length,
-        }));
+        return Promise.all(
+            providers.map(async (provider) => {
+                const accounts = rows.filter(
+                    (row) => row.providerPluginId === provider.providerPluginId,
+                );
+                return {
+                    providerPluginId: provider.providerPluginId,
+                    providerName: provider.providerName,
+                    credentialFields: provider.credentialFields,
+                    acceptsAccounts: provider.credentialFields.length > 0,
+                    accountCount: accounts.length,
+                    isUsable: await this.isProviderUsable(provider, accounts, scope.userId),
+                };
+            }),
+        );
+    }
+
+    /** As a call finds its key: the first working account, then the provider's own settings. */
+    private async isProviderUsable(
+        provider: ModelProviderDescriptor,
+        accounts: readonly ModelAccount[],
+        userId: string,
+    ): Promise<boolean | null> {
+        const now = new Date();
+        const hasWorkingAccount = accounts.some((account) => {
+            const credentialExpiresAt = account.credentialExpiresAt ?? null;
+            const { health, enabled } = account;
+            return isModelAccountUsable({ health, enabled, credentialExpiresAt }, now);
+        });
+        if (hasWorkingAccount) return true;
+        return this.health.hasConfiguredCredential(provider, userId);
     }
 
     async create(
