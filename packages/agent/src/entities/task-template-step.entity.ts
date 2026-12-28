@@ -20,9 +20,10 @@ import { TaskTemplate } from './task-template.entity';
  * Agent binding is a soft hint, not a hard FK: `agentId` points at a
  * concrete Agent the owner mapped; `agentTemplateSlug` names a starter
  * agent template (`starter-planner`, …) so seeded templates can suggest
- * a role before the user has created any Agents. Instantiation only
- * assigns `agentId` (when set and reachable); the slug is display/UX
- * metadata.
+ * a role before the user has created any Agents. Instantiation assigns
+ * `agentId` when it is set and reachable. A step without one gets the
+ * Agent the person made from that ready-made one
+ * (`tasks-domain/task-template-agents.ts`).
  */
 @Entity({ name: 'task_template_steps' })
 @Index('idx_task_template_steps_template', ['templateId', 'position'])

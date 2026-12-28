@@ -107,6 +107,7 @@ export * from './task-notification.service';
 export * from './task-people';
 export * from './task-mention-people.service';
 export * from './task-templates.service';
+export * from './task-template-agents';
 export {
     Task,
     TaskPriority,
