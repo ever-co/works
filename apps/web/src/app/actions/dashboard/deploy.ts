@@ -43,6 +43,8 @@ export async function deploy(workId: string, teamScope?: string) {
             error: response.status === 'error' ? response.message : null,
         };
     } catch (error) {
+        // A deployment that did not start is in the history of the page too.
+        revalidatePath(ROUTES.DASHBOARD_WORK_DEPLOY(workId));
         console.error('Deploy error:', error);
         return {
             success: false,
