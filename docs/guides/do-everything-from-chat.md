@@ -169,10 +169,10 @@ Anything that deletes, removes, revokes, disconnects, cancels, rotates a secret,
 
 The gate lives in the tool factory, not in the model's judgement. Called without `confirmed: true`, a gated tool returns a marker **instead of touching the API** — no request is made — and the chat renders a card:
 
-1. The card is titled **Confirm this action** and reads _"&lt;what the tool does&gt; (&lt;target&gt;). This can't be undone."_ For a change to your agents it ends _"This changes what your agents can do, know or are told."_ instead, and can show the content about to be stored.
+1. The card is titled **Confirm this action** and reads _"&lt;what the tool does&gt; (&lt;target&gt;). This can't be undone."_ For a change to your agents it ends _"This changes what your agents can do, know or are told."_ instead, and can show the content about to be stored. When you ask for an item to go into a collection it ends _"You can change this again at any time."_, and shows the item, the collection it leaves and the new one.
 2. Click **Confirm**. The card collapses to a **Confirming…** spinner and sends a message naming the exact tool and target, so the model re-issues that call with `confirmed: true`. The spinner is deliberately a pending state, not a success claim — the mutation runs after the model processes the message.
 3. Click **Cancel** instead and the card collapses to **Cancelled**, having sent _"No, cancel &lt;tool&gt; — do not proceed."_ Nothing was called.
-4. Changed your mind after Confirm? There is no undo — that is the point of the card. Recover the way you would from the dashboard: recreate the entity, or restore from Git for anything that lives in your repository.
+4. Changed your mind after Confirm? There is no undo. An item goes back into its old collection when you ask for that; for anything else, recover the way you would from the dashboard: recreate the entity, or restore from Git for anything that lives in your repository.
 
 The card names the tool and its target for a reason: if two confirmations are pending at once, confirming one cannot be misread as confirming the other.
 
