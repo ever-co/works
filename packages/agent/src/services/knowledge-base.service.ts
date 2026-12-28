@@ -4282,6 +4282,9 @@ export class KnowledgeBaseService {
         const stub = await this.retryTargetOf(workId, upload);
 
         const fetched = await this.storage.getObject(upload.storagePath);
+        // Some storages only guess the type from the bytes and answer this when they can't.
+        const isUnknown = fetched.mimeType === 'application/octet-stream';
+        const storedType = isUnknown ? null : fetched.mimeType;
 
         const refreshed = await this.uploadRepository.update(upload.id, {
             extractionStatus: KbUploadExtractionStatus.RUNNING,
@@ -4296,7 +4299,7 @@ export class KnowledgeBaseService {
             file: {
                 buffer: fetched.buffer,
                 originalFilename: upload.originalFilename,
-                mimeType: fetched.mimeType ?? upload.mimeType,
+                mimeType: storedType ?? upload.mimeType,
             },
             targetClass: undefined,
             tags: upload.tags ?? undefined,

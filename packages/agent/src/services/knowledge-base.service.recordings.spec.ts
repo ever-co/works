@@ -160,7 +160,7 @@ describe('KnowledgeBaseService: a recording becomes text', () => {
         normalize.dispatchKbNormalizeMedia.mockClear();
         storage.getObject.mockResolvedValue({
             buffer: Buffer.from('picture and sound'),
-            mimeType: 'video/quicktime',
+            mimeType: 'application/octet-stream',
         });
 
         const result = await service.retryUploadExtraction(WORK_ID, 'upload-1', USER_ID);
