@@ -2699,6 +2699,51 @@
                 "title": "Ajan şablonları",
                 "back": "Ajanlar",
                 "description": "Tek tıkla oluşturabileceğiniz hazır ajanlar. Yeni ajan oluşturma akışını içeriği önceden doldurulmuş olarak açmak için “Şablonu kullan” düğmesine tıklayın."
+            },
+            "readyMade": {
+                "title": "Hazır ajanlar",
+                "description": "Tek tıklama kendi kopyanızı oluşturur. Taslak olarak başlar, harekete geçmeden önce onayınızı ister ve her şeyini değiştirebilirsiniz.",
+                "moreTemplates": "Diğer şablonlar",
+                "create": "Oluştur",
+                "createNamed": "{name} oluştur",
+                "created": "{name} taslak olarak oluşturuldu. Hazır olduğunuzda etkinleştirin.",
+                "nameTaken": "{name} adlı bir ajanınız zaten var. Bir tane daha oluşturmak için önce onun adını değiştirin.",
+                "seeYourAgents": "Ajanlarınızı görün",
+                "createFailed": "{name} oluşturulamadı. Tekrar deneyin.",
+                "loadFailed": "Hazır ajanlar yüklenemedi.",
+                "retry": "Tekrar dene",
+                "empty": "Burada henüz hazır ajan yok.",
+                "loading": "Hazır ajanlar yükleniyor…",
+                "agents": {
+                    "content-marketer": {
+                        "title": "Bültenler ve içerik",
+                        "description": "Fikirleri, notları ve kampanya özetlerini içerik Work'leriniz için bültenlere ve uzun yazılara dönüştürür. Her zaman incelemeniz için taslak olarak."
+                    },
+                    "seo-auditor": {
+                        "title": "Sitelerinizin aramadaki görünürlüğü",
+                        "description": "Site ve blog Work'lerinizin yapısını, meta verilerini, iç bağlantılarını ve eksik içeriklerini denetler, düzeltmeleri önem sırasına göre önerir."
+                    },
+                    "lead-researcher": {
+                        "title": "Potansiyel müşteri listeleri",
+                        "description": "Verdiğiniz bilgilerden ve açık kaynaklardan nitelikli potansiyel müşteri listeleri hazırlar ve güncel tutar. İletişim bilgisi asla uydurmaz."
+                    },
+                    "outreach-drafter": {
+                        "title": "Kişisel ilk temas mesajları",
+                        "description": "Her potansiyel müşteri ve kanal için 80 ila 120 kelimelik kişisel bir mesaj yazar. Onayınız olmadan hiçbir şey gönderilmez."
+                    },
+                    "social-scheduler": {
+                        "title": "Sosyal medya planlaması",
+                        "description": "Sosyal medya takviminizi planlar, her kanala uygun gönderiler yazar ve incelemeye sunar. Yalnızca siz onayladıktan sonra yayımlanır."
+                    },
+                    "competitive-analyst": {
+                        "title": "Pazar ve rakip özetleri",
+                        "description": "Seçtiğiniz şirketleri ve pazarları açık kaynaklardan izler, eğilimleri ve bulguları bağlantılarıyla düzenli olarak özetler."
+                    },
+                    "workspace-coordinator": {
+                        "title": "İşi doğru yere yönlendirir",
+                        "description": "Verdiğiniz her işi alır, ekibin hangi bölümünün sorumlu olduğunu bulur ve ona iletir. Net değilse önce size sorar."
+                    }
+                }
             }
         },
         "runsPage": {

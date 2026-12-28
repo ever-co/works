@@ -2730,6 +2730,51 @@
                 "title": "Modèles d'agents",
                 "back": "Agents",
                 "description": "Des agents prêts à l'emploi, à mettre en place en un clic. Cliquez sur « Utiliser le modèle » pour ouvrir la création d'un agent avec le contenu déjà rempli."
+            },
+            "readyMade": {
+                "title": "Agents prêts à l'emploi",
+                "description": "Un clic crée votre propre copie. Elle commence en brouillon, demande votre accord avant d'agir, et vous pouvez tout y modifier.",
+                "moreTemplates": "Autres modèles",
+                "create": "Créer",
+                "createNamed": "Créer {name}",
+                "created": "{name} est créé en brouillon. Activez-le quand vous êtes prêt.",
+                "nameTaken": "Vous avez déjà un agent nommé {name}. Renommez-le d'abord pour en créer un autre.",
+                "seeYourAgents": "Voir vos agents",
+                "createFailed": "Impossible de créer {name}. Réessayez.",
+                "loadFailed": "Impossible de charger les agents prêts à l'emploi.",
+                "retry": "Réessayer",
+                "empty": "Il n'y a pas encore d'agents prêts à l'emploi ici.",
+                "loading": "Chargement des agents prêts à l'emploi…",
+                "agents": {
+                    "content-marketer": {
+                        "title": "Newsletters et contenus",
+                        "description": "Transforme des idées, des notes et des briefs de campagne en numéros de newsletter et en longs articles pour vos Works de contenu. Toujours en brouillon, pour votre relecture."
+                    },
+                    "seo-auditor": {
+                        "title": "Visibilité de vos sites dans la recherche",
+                        "description": "Vérifie la structure, les métadonnées, les liens internes et les contenus manquants de vos Works de site et de blog, et propose des corrections par ordre d'importance."
+                    },
+                    "lead-researcher": {
+                        "title": "Listes de prospects et enrichissement",
+                        "description": "Crée et tient à jour des listes de prospects qualifiés à partir de vos indications et de sources publiques. Il n'invente jamais de coordonnées."
+                    },
+                    "outreach-drafter": {
+                        "title": "Messages de prise de contact personnels",
+                        "description": "Rédige un message personnel de 80 à 120 mots pour chaque prospect et chaque canal. Rien n'est envoyé sans votre accord."
+                    },
+                    "social-scheduler": {
+                        "title": "Planification des réseaux sociaux",
+                        "description": "Planifie votre calendrier de réseaux sociaux, écrit des publications adaptées à chaque canal et les soumet à votre relecture. Elles ne sont publiées qu'après votre accord."
+                    },
+                    "competitive-analyst": {
+                        "title": "Synthèses du marché et des concurrents",
+                        "description": "Suit les entreprises et les marchés de votre choix dans des sources publiques et résume régulièrement les tendances et les constats, avec des liens."
+                    },
+                    "workspace-coordinator": {
+                        "title": "Confie le travail au bon endroit",
+                        "description": "Prend ce que vous lui confiez, trouve quelle partie de l'équipe en est responsable et le transmet. Si ce n'est pas évident, il vous demande d'abord."
+                    }
+                }
             }
         },
         "runsPage": {

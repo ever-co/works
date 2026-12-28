@@ -2699,6 +2699,51 @@
                 "title": "智能体模板",
                 "back": "智能体",
                 "description": "预先配置好的智能体，点击一下即可创建。点击“使用模板”会打开新建流程，内容已预先填好。"
+            },
+            "readyMade": {
+                "title": "现成的智能体",
+                "description": "点击一次即可创建您自己的副本。它以草稿开始，行动前会征求您的批准，您可以更改其中的一切。",
+                "moreTemplates": "更多模板",
+                "create": "创建",
+                "createNamed": "创建 {name}",
+                "created": "{name} 已创建为草稿。准备好后即可启用。",
+                "nameTaken": "您已有名为 {name} 的智能体。请先为它改名，再创建另一个。",
+                "seeYourAgents": "查看您的智能体",
+                "createFailed": "无法创建 {name}。请重试。",
+                "loadFailed": "无法加载现成的智能体。",
+                "retry": "重试",
+                "empty": "这里还没有现成的智能体。",
+                "loading": "正在加载现成的智能体…",
+                "agents": {
+                    "content-marketer": {
+                        "title": "新闻通讯与内容",
+                        "description": "把想法、笔记和活动简介变成新闻通讯和长篇文章，供您的内容 Works 使用。始终以草稿形式交给您审阅。"
+                    },
+                    "seo-auditor": {
+                        "title": "您的网站在搜索中的可见度",
+                        "description": "检查您的网站和博客 Works 的结构、元数据、内部链接和缺少的内容，并按重要程度提出修改建议。"
+                    },
+                    "lead-researcher": {
+                        "title": "潜在客户名单与信息补充",
+                        "description": "根据您提供的信息和公开来源建立并维护合格的潜在客户名单。绝不编造联系方式。"
+                    },
+                    "outreach-drafter": {
+                        "title": "个性化联络信息",
+                        "description": "为每位潜在客户和每个渠道撰写 80 到 120 词的个性化信息。未经您批准，不会发送任何内容。"
+                    },
+                    "social-scheduler": {
+                        "title": "社交媒体规划",
+                        "description": "规划您的社交媒体日历，撰写适合各渠道的帖子并提交审阅。只有在您批准后才会发布。"
+                    },
+                    "competitive-analyst": {
+                        "title": "市场与竞争对手摘要",
+                        "description": "通过公开来源关注您选择的公司和市场，定期总结趋势和发现，并附上链接。"
+                    },
+                    "workspace-coordinator": {
+                        "title": "把工作交给合适的人",
+                        "description": "接收您交给它的任何事情，弄清由团队的哪一部分负责，然后转交。如果不明确，会先问您。"
+                    }
+                }
             }
         },
         "runsPage": {

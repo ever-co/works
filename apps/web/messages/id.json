@@ -2699,6 +2699,51 @@
                 "title": "Template agen",
                 "back": "Agen",
                 "description": "Agen siap pakai yang dapat Anda buat dengan sekali klik. Klik “Gunakan template” untuk membuka alur pembuatan agen baru dengan isi yang sudah terisi."
+            },
+            "readyMade": {
+                "title": "Agen siap pakai",
+                "description": "Satu klik membuat salinan milik Anda sendiri. Salinan itu dimulai sebagai draf, meminta persetujuan Anda sebelum bertindak, dan semuanya bisa Anda ubah.",
+                "moreTemplates": "Templat lainnya",
+                "create": "Buat",
+                "createNamed": "Buat {name}",
+                "created": "{name} dibuat sebagai draf. Aktifkan saat Anda siap.",
+                "nameTaken": "Anda sudah memiliki agen bernama {name}. Ganti dulu namanya untuk membuat satu lagi.",
+                "seeYourAgents": "Lihat agen Anda",
+                "createFailed": "{name} tidak dapat dibuat. Coba lagi.",
+                "loadFailed": "Agen siap pakai tidak dapat dimuat.",
+                "retry": "Coba lagi",
+                "empty": "Belum ada agen siap pakai di sini.",
+                "loading": "Memuat agen siap pakai…",
+                "agents": {
+                    "content-marketer": {
+                        "title": "Buletin dan konten",
+                        "description": "Mengubah ide, catatan, dan ringkasan kampanye menjadi edisi buletin dan artikel panjang untuk Works konten Anda. Selalu berupa draf untuk Anda tinjau."
+                    },
+                    "seo-auditor": {
+                        "title": "Visibilitas situs Anda di pencarian",
+                        "description": "Memeriksa struktur, metadata, tautan internal, dan konten yang kurang di Works situs dan blog Anda, lalu mengusulkan perbaikan menurut urutan kepentingan."
+                    },
+                    "lead-researcher": {
+                        "title": "Daftar calon pelanggan",
+                        "description": "Menyusun dan memelihara daftar calon pelanggan yang sesuai dari masukan Anda dan sumber publik. Tidak pernah mengarang data kontak."
+                    },
+                    "outreach-drafter": {
+                        "title": "Pesan perkenalan pribadi",
+                        "description": "Menulis pesan pribadi 80 sampai 120 kata untuk setiap calon pelanggan dan saluran. Tidak ada yang dikirim tanpa persetujuan Anda."
+                    },
+                    "social-scheduler": {
+                        "title": "Perencanaan media sosial",
+                        "description": "Merencanakan kalender media sosial Anda, menulis postingan yang cocok untuk setiap saluran, dan menyiapkannya untuk ditinjau. Baru diterbitkan setelah Anda menyetujuinya."
+                    },
+                    "competitive-analyst": {
+                        "title": "Rangkuman pasar dan pesaing",
+                        "description": "Memantau perusahaan dan pasar pilihan Anda di sumber publik dan merangkum tren serta temuan secara berkala, lengkap dengan tautan."
+                    },
+                    "workspace-coordinator": {
+                        "title": "Meneruskan pekerjaan ke tempat yang tepat",
+                        "description": "Menerima apa pun yang Anda serahkan, mencari bagian tim mana yang menanganinya, lalu meneruskannya. Jika tidak jelas, ia bertanya dulu kepada Anda."
+                    }
+                }
             }
         },
         "runsPage": {

@@ -2730,6 +2730,51 @@
                 "title": "Plantillas de agentes",
                 "back": "Agentes",
                 "description": "Agentes ya preparados que puedes poner en marcha con un clic. Haz clic en «Usar plantilla» para abrir la creación de un agente con el contenido ya rellenado."
+            },
+            "readyMade": {
+                "title": "Agentes listos para usar",
+                "description": "Un clic crea tu propia copia. Empieza como borrador, te pide aprobación antes de actuar y puedes cambiar todo en ella.",
+                "moreTemplates": "Más plantillas",
+                "create": "Crear",
+                "createNamed": "Crear {name}",
+                "created": "{name} se ha creado como borrador. Actívalo cuando quieras.",
+                "nameTaken": "Ya tienes un agente llamado {name}. Cámbiale el nombre primero para crear otro.",
+                "seeYourAgents": "Ver tus agentes",
+                "createFailed": "No se pudo crear {name}. Inténtalo de nuevo.",
+                "loadFailed": "No se pudieron cargar los agentes listos para usar.",
+                "retry": "Reintentar",
+                "empty": "Aquí todavía no hay agentes listos para usar.",
+                "loading": "Cargando los agentes listos para usar…",
+                "agents": {
+                    "content-marketer": {
+                        "title": "Boletines y contenido",
+                        "description": "Convierte ideas, notas e informes de campaña en boletines y artículos largos para tus Works de contenido. Siempre como borradores para que los revises."
+                    },
+                    "seo-auditor": {
+                        "title": "Visibilidad de tus sitios en buscadores",
+                        "description": "Revisa la estructura, los metadatos, los enlaces internos y el contenido que falta en tus Works de sitio web y blog, y propone arreglos por orden de importancia."
+                    },
+                    "lead-researcher": {
+                        "title": "Listas de contactos comerciales",
+                        "description": "Crea y mantiene listas de clientes potenciales cualificados a partir de tus datos y de fuentes públicas. Nunca inventa datos de contacto."
+                    },
+                    "outreach-drafter": {
+                        "title": "Mensajes de contacto personales",
+                        "description": "Escribe un mensaje personal de 80 a 120 palabras para cada cliente potencial y canal. No se envía nada sin tu aprobación."
+                    },
+                    "social-scheduler": {
+                        "title": "Planificación de redes sociales",
+                        "description": "Planifica tu calendario de redes sociales, escribe publicaciones adecuadas para cada canal y las deja listas para revisar. Solo se publican cuando las apruebas."
+                    },
+                    "competitive-analyst": {
+                        "title": "Resúmenes de mercado y competencia",
+                        "description": "Sigue las empresas y los mercados que elijas en fuentes públicas y resume tendencias y hallazgos con regularidad, con enlaces."
+                    },
+                    "workspace-coordinator": {
+                        "title": "Lleva el trabajo a quien corresponde",
+                        "description": "Recibe lo que le entregas, averigua qué parte del equipo se ocupa de ello y se lo pasa. Si no está claro, te pregunta primero."
+                    }
+                }
             }
         },
         "runsPage": {

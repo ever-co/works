@@ -2699,6 +2699,51 @@
                 "title": "Modelli di agenti",
                 "back": "Agenti",
                 "description": "Agenti già pronti da creare con un clic. Fai clic su «Usa modello» per aprire la creazione di un nuovo agente con il contenuto già compilato."
+            },
+            "readyMade": {
+                "title": "Agenti pronti all'uso",
+                "description": "Un clic crea la tua copia. Parte come bozza, chiede la tua approvazione prima di agire e puoi cambiare tutto.",
+                "moreTemplates": "Altri modelli",
+                "create": "Crea",
+                "createNamed": "Crea {name}",
+                "created": "{name} è stato creato come bozza. Attivalo quando vuoi.",
+                "nameTaken": "Hai già un agente di nome {name}. Rinominalo prima di crearne un altro.",
+                "seeYourAgents": "Vedi i tuoi agenti",
+                "createFailed": "Impossibile creare {name}. Riprova.",
+                "loadFailed": "Impossibile caricare gli agenti pronti all'uso.",
+                "retry": "Riprova",
+                "empty": "Qui non ci sono ancora agenti pronti all'uso.",
+                "loading": "Caricamento degli agenti pronti all'uso…",
+                "agents": {
+                    "content-marketer": {
+                        "title": "Newsletter e contenuti",
+                        "description": "Trasforma idee, note e brief di campagna in newsletter e articoli lunghi per i tuoi Work di contenuti. Sempre come bozze da rivedere."
+                    },
+                    "seo-auditor": {
+                        "title": "Visibilità dei tuoi siti nella ricerca",
+                        "description": "Controlla struttura, metadati, link interni e contenuti mancanti dei tuoi Work di siti e blog, e propone correzioni in ordine di importanza."
+                    },
+                    "lead-researcher": {
+                        "title": "Elenchi di contatti commerciali",
+                        "description": "Crea e aggiorna elenchi di potenziali clienti qualificati partendo dalle tue indicazioni e da fonti pubbliche. Non inventa mai recapiti."
+                    },
+                    "outreach-drafter": {
+                        "title": "Messaggi di contatto personali",
+                        "description": "Scrive un messaggio personale di 80-120 parole per ogni potenziale cliente e canale. Nulla viene inviato senza la tua approvazione."
+                    },
+                    "social-scheduler": {
+                        "title": "Pianificazione dei social",
+                        "description": "Pianifica il tuo calendario social, scrive post adatti a ogni canale e li mette in revisione. Vengono pubblicati solo dopo la tua approvazione."
+                    },
+                    "competitive-analyst": {
+                        "title": "Sintesi su mercato e concorrenti",
+                        "description": "Segue le aziende e i mercati che scegli nelle fonti pubbliche e riassume con regolarità tendenze e risultati, con i link."
+                    },
+                    "workspace-coordinator": {
+                        "title": "Porta il lavoro al posto giusto",
+                        "description": "Prende ciò che gli affidi, capisce quale parte del team se ne occupa e lo passa. Se non è chiaro, chiede prima a te."
+                    }
+                }
             }
         },
         "runsPage": {
