@@ -75,6 +75,11 @@ export function KbAddDocButton({
         (result: KbAddDocResult) => {
             setError(null);
             startTransition(async () => {
+                // Without the catch a lost connection takes the whole page away,
+                // and with it what the person typed.
+                const unanswered: Awaited<ReturnType<typeof createKbDocumentAction>> = {
+                    success: false,
+                };
                 const outcome = await createKbDocumentAction({
                     workId,
                     class: result.targetClass,
@@ -82,7 +87,7 @@ export function KbAddDocButton({
                     description: result.description.length > 0 ? result.description : null,
                     tags: result.tags,
                     body: starterBodyFor(starter, result.targetClass),
-                });
+                }).catch(() => unanswered);
                 if (outcome.success && outcome.data) {
                     setOpen(false);
                     onCreated?.();
