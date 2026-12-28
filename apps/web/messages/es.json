@@ -4277,7 +4277,8 @@
                 "needsAnswer": "Esperando respuesta",
                 "unavailable": "No se pudieron cargar las ejecuciones de esta Misión.",
                 "ownOnly": "Aquí solo aparecen tus propias ejecuciones.",
-                "more": "{count, plural, one {# ejecución más} other {# ejecuciones más}}"
+                "more": "{count, plural, one {# ejecución más} other {# ejecuciones más}}",
+                "moreIdeas": "Hay más Ideas en cola o en construcción. Todas están en «{section}», en esta página."
             },
             "ideas": {
                 "empty": "Esta Misión todavía no ha generado Ideas."

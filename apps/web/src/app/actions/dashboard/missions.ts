@@ -172,12 +172,15 @@ export async function getMissionLiveRunsAction(missionId: string): Promise<Missi
     if (!user) redirect(ROUTES.AUTH_LOGIN);
     const [runs, ideas] = await Promise.all([
         runsAPI.open({ filters: { missionId }, limit: MISSION_LIVE_ROWS }),
-        workProposalsAPI.list(['building', 'queued'], { missionId, limit: MISSION_LIVE_ROWS }),
+        // This list answers without a total: one Idea more than the rows tells whether there are others.
+        workProposalsAPI.list(['building', 'queued'], { missionId, limit: MISSION_LIVE_ROWS + 1 }),
     ]);
+    const shownIdeas = ideas.slice(0, MISSION_LIVE_ROWS);
     return {
         runs: runs.rows,
         runTotal: runs.total,
-        ideas: ideas.map(({ id, title, status }) => ({ id, title, status })),
+        ideas: shownIdeas.map(({ id, title, status }) => ({ id, title, status })),
+        hasMoreIdeas: ideas.length > shownIdeas.length,
     };
 }
 

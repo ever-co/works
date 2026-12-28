@@ -8,6 +8,8 @@ export interface MissionLiveRuns {
     /** Every run going on, also the ones beyond the rows in `runs`. */
     runTotal: number;
     ideas: Pick<WorkProposal, 'id' | 'title' | 'status'>[];
+    /** Other Ideas are queued or being built than the ones in `ideas`. */
+    hasMoreIdeas: boolean;
 }
 
 /** A run waiting for an answer moves only when a person acts, so it is not a reason to ask again. */
