@@ -38,6 +38,7 @@ import {
     type InboxItemKind,
     type InboxReplyOutcome,
     type InboxReplyRouted,
+    type InboxUndoOutcome,
 } from '@/lib/api/inbox.shared';
 import {
     deleteInboxItemAction,
@@ -45,11 +46,13 @@ import {
     setInboxItemReadAction,
 } from '@/app/actions/dashboard/inbox';
 import { InboxAnswerSummary } from './InboxAnswerSummary';
+import { InboxAnswerUndo } from './InboxAnswerUndo';
 import { InboxFleetSource } from './InboxFleetSource';
 import { InboxEmailHeader, InboxIntegrationSource } from './InboxIntegrationSource';
 import { InboxSessionSource } from './InboxSessionSource';
 import { InboxReplyComposer } from './InboxReplyComposer';
 import { InboxSourceFilter, InboxTabs, type InboxView } from './InboxTabs';
+import { InboxWithdrawnAnswers } from './InboxWithdrawnAnswers';
 
 export type { InboxView };
 
@@ -252,6 +255,15 @@ export function InboxClient({
         (outcome: InboxReplyOutcome) => {
             setRows((prev) => prev.map((row) => (row.id === outcome.item.id ? outcome.item : row)));
             toast.success(t(ROUTED_MESSAGE_KEY[outcome.routed] ?? ROUTED_MESSAGE_KEY.none));
+            router.refresh();
+        },
+        [router, t],
+    );
+
+    const handleUndone = useCallback(
+        ({ item }: InboxUndoOutcome) => {
+            setRows((prev) => prev.map((row) => (row.id === item.id ? item : row)));
+            toast.success(t('decisions.undo.done'));
             router.refresh();
         },
         [router, t],
@@ -463,7 +475,18 @@ export function InboxClient({
                                 {active.body}
                             </p>
 
+                            <InboxWithdrawnAnswers item={active} />
+
                             {active.status !== 'open' && <InboxAnswerSummary item={active} />}
+
+                            {active.status === 'answered' && (
+                                <InboxAnswerUndo
+                                    key={`${active.id}:${active.answeredAt}`}
+                                    item={active}
+                                    onSendingChange={handleSendingChange}
+                                    onUndone={handleUndone}
+                                />
+                            )}
 
                             {active.status === 'open' && (
                                 <InboxReplyComposer

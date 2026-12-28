@@ -32,7 +32,9 @@ import {
     type InboxDecisionCounts,
     type InboxDecisionFilters,
     type InboxDecisionTab,
+    type InboxItem,
     type InboxReplyOutcome,
+    type InboxUndoOutcome,
 } from '@/lib/api/inbox.shared';
 import {
     getInboxDecisionCountsAction,
@@ -155,7 +157,8 @@ export function InboxDecisionsClient({
             : (decisions[0]?.id ?? null),
     );
     // Decisions answered in this session keep their detail (and the line
-    // saying what happened to the work) after they leave the open queue.
+    // saying what happened to the work) after they leave the open queue, and
+    // so does one whose answer was taken back, until the queue has it again.
     const [answered, setAnswered] = useState<Record<string, InboxDecision>>({});
     const [outcomes, setOutcomes] = useState<Record<string, DecisionOutcomeKey>>({});
     const [announcement, setAnnouncement] = useState('');
@@ -329,15 +332,22 @@ export function InboxDecisionsClient({
         }
     }, []);
 
+    const keepOnScreen = useCallback(
+        (item: InboxItem): InboxDecision | null => {
+            const current = rows.find((row) => row.id === item.id) ?? answered[item.id];
+            if (!current) return null;
+            const merged: InboxDecision = { ...current, ...item, undo: item.undo ?? null };
+            setAnswered((prev) => ({ ...prev, [merged.id]: merged }));
+            setRows((prev) => prev.map((row) => (row.id === merged.id ? merged : row)));
+            return merged;
+        },
+        [answered, rows],
+    );
+
     const handleReplied = useCallback(
         (outcome: InboxReplyOutcome) => {
             const key = decisionRestartKey(outcome);
-            const current = rows.find((row) => row.id === outcome.item.id);
-            if (current) {
-                const merged: InboxDecision = { ...current, ...outcome.item };
-                setAnswered((prev) => ({ ...prev, [merged.id]: merged }));
-                setRows((prev) => prev.map((row) => (row.id === merged.id ? merged : row)));
-            }
+            const current = keepOnScreen(outcome.item);
             setOutcomes((prev) => ({ ...prev, [outcome.item.id]: key }));
             const agentName = current?.decision.agentName ?? null;
             const sentence =
@@ -352,7 +362,25 @@ export function InboxDecisionsClient({
             void refreshHeaderCounts();
             router.refresh();
         },
-        [refreshHeaderCounts, router, rows, t],
+        [keepOnScreen, refreshHeaderCounts, router, t],
+    );
+
+    const handleUndone = useCallback(
+        ({ item }: InboxUndoOutcome) => {
+            keepOnScreen(item);
+            // The line about the work restarting is no longer true.
+            setOutcomes((prev) => {
+                const next = { ...prev };
+                delete next[item.id];
+                return next;
+            });
+            const sentence = t('undo.done');
+            setAnnouncement(sentence);
+            toast.success(sentence);
+            void refreshHeaderCounts();
+            router.refresh();
+        },
+        [keepOnScreen, refreshHeaderCounts, router, t],
     );
 
     const leaveList = useCallback((id: string) => {
@@ -692,6 +720,7 @@ export function InboxDecisionsClient({
                                 }
                                 onSendingChange={handleSendingChange}
                                 onReplied={handleReplied}
+                                onUndone={handleUndone}
                                 archiving={active.id === archivingId}
                                 onSetArchived={handleSetArchived}
                             />
