@@ -65,6 +65,13 @@ describe('TaskRecurringSection, a repeating Task that is paused', () => {
         expect(note).toHaveTextContent('Last error: The model is not reachable');
     });
 
+    it('claims no failures when the count was cleared after it paused itself', () => {
+        show({ ...PAUSED_BY_FAILURES, recurrenceFailureStreak: 0, recurrenceLastError: null });
+        const note = screen.getByTestId('task-recurring-paused');
+        expect(note).toHaveTextContent(/^Paused since Aug 3, 2026/);
+        expect(screen.getByRole('button', { name: 'Resume' })).toBeInTheDocument();
+    });
+
     it('resumes and says when it runs next', async () => {
         const schedule = { nextRunAt: '2026-08-10T09:00:00.000Z' };
         resumeSchedule.mockResolvedValue({ ok: true, schedule });

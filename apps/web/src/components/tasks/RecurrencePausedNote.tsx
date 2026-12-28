@@ -12,7 +12,10 @@ export function RecurrencePausedNote({ task }: { task: Task }) {
     const dateTimeText = useDateTimeText();
     if (!task.recurrencePausedAt) return null;
 
-    if (!task.recurrenceAutoPausedAt) {
+    // A later run that worked can have cleared the count while the Task stayed paused.
+    const failures = task.recurrenceFailureStreak ?? 0;
+    const hasFailureReason = Boolean(task.recurrenceAutoPausedAt) && failures > 0;
+    if (!hasFailureReason) {
         return (
             <p
                 className="text-xs text-text-secondary dark:text-text-secondary-dark"
@@ -24,8 +27,8 @@ export function RecurrencePausedNote({ task }: { task: Task }) {
     }
 
     const headline = t('pausedAfterFailures', {
-        count: task.recurrenceFailureStreak ?? 0,
-        date: dateTimeText(task.recurrenceAutoPausedAt),
+        count: failures,
+        date: dateTimeText(task.recurrencePausedAt),
     });
     return (
         <div
