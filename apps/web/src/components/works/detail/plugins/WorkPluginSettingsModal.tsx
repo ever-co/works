@@ -21,6 +21,7 @@ import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { updateWorkPluginSettings } from '@/app/actions/plugins';
 import { RotateCcw, Save, Check } from 'lucide-react';
 import { isPluginLoadFailure, PluginSaveError } from '@/lib/plugin-save-error';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface WorkPluginSettingsModalProps {
@@ -177,7 +178,7 @@ export function WorkPluginSettingsModal({
                 return;
             }
             if (error instanceof PluginSaveError && error.isLostAnswer) {
-                setResetError(error.message);
+                setResetError(readableErrorMessage(error, t('resetError')));
                 return;
             }
             setResetError(t('resetError'));
