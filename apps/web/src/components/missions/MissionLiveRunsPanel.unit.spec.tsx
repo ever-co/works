@@ -58,7 +58,7 @@ function run(overrides: Partial<RunLedgerRow>): RunLedgerRow {
 
 function live(overrides: Partial<MissionLiveRuns> = {}): MissionLiveRuns {
     const runs = overrides.runs ?? [];
-    return { runs, runTotal: runs.length, ideas: [], ...overrides };
+    return { runs, runTotal: runs.length, ideas: [], hasMoreIdeas: false, ...overrides };
 }
 
 async function open(isOwner = true) {
@@ -184,6 +184,20 @@ describe('MissionLiveRunsPanel', () => {
         await wait(0);
         expect(screen.queryByRole('alert')).toBeNull();
         expect(screen.getByText('Write ten recipes')).toBeTruthy();
+    });
+
+    it('says where the other Ideas are when it does not list them all', async () => {
+        const idea = { id: 'idea-1', title: 'A soup finder', status: 'queued' } as const;
+        getMissionLiveRunsAction
+            .mockResolvedValueOnce(live({ ideas: [idea], hasMoreIdeas: true }))
+            .mockResolvedValueOnce(live({ ideas: [idea] }));
+        const note = /^More Ideas are queued or being built\..*“Ideas” on this page\.$/;
+
+        await open();
+        expect(screen.getByText(note)).toBeTruthy();
+
+        await wait(POLL_MS);
+        expect(screen.queryByText(note)).toBeNull();
     });
 
     it('links to the rest of the runs, and tells a colleague whose runs these are', async () => {

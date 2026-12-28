@@ -217,7 +217,7 @@ The **Live runs** box in the right-hand rail of `/missions/:id` lists what the M
 - the runs of its Tasks that are running, waiting for their turn, or waiting for your answer, with the Agent, how long it has been, and what the Agent is doing; a line opens the run;
 - its Ideas that are queued or being built; a line opens the Idea.
 
-While something moves and the tab is in front, the box refreshes every five seconds. A run that waits for your answer stays in the list, but doesn't keep the box refreshing. Past ten runs, a link opens all runs of the Mission of this month.
+While something moves and the tab is in front, the box refreshes every five seconds. A run that waits for your answer stays in the list, but doesn't keep the box refreshing. Past ten runs, a link opens all runs of the Mission of this month. Past ten Ideas, the box says that there are others, and that all of them are in the **Ideas** section of the page.
 
 The runs come from `GET /api/runs/open?missionId=&limit=` (50 by default, 200 at most), which also takes `workId`, `agentId` and `kind`: `{ rows, total, limit }`. It returns your own runs in the active Organization, whatever day they began.
 

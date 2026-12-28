@@ -4246,7 +4246,8 @@
                 "needsAnswer": "Đang chờ phản hồi",
                 "unavailable": "Không thể tải các lượt chạy của Sứ mệnh này.",
                 "ownOnly": "Ở đây chỉ liệt kê các lượt chạy của bạn.",
-                "more": "{count, plural, other {# lượt chạy khác}}"
+                "more": "{count, plural, other {# lượt chạy khác}}",
+                "moreIdeas": "Còn các Ý tưởng khác trong hàng đợi hoặc đang được dựng. Tất cả nằm trong “{section}” trên trang này."
             },
             "ideas": {
                 "empty": "Sứ mệnh này chưa tạo Ý tưởng nào."

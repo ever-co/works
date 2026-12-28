@@ -4491,7 +4491,8 @@
                 "needsAnswer": "Awaiting input",
                 "unavailable": "The runs of this Mission could not be loaded.",
                 "ownOnly": "Only your own runs are listed here.",
-                "more": "{count, plural, one {# more run} other {# more runs}}"
+                "more": "{count, plural, one {# more run} other {# more runs}}",
+                "moreIdeas": "More Ideas are queued or being built. All of them are under “{section}” on this page."
             },
             "ideas": {
                 "empty": "No Ideas spawned by this Mission yet."

@@ -4277,7 +4277,8 @@
                 "needsAnswer": "En attente d'une réponse",
                 "unavailable": "Impossible de charger les exécutions de cette Mission.",
                 "ownOnly": "Seules vos propres exécutions figurent ici.",
-                "more": "{count, plural, one {# autre exécution} other {# autres exécutions}}"
+                "more": "{count, plural, one {# autre exécution} other {# autres exécutions}}",
+                "moreIdeas": "D’autres Idées sont en file d’attente ou en construction. Elles sont toutes dans « {section} » sur cette page."
             },
             "ideas": {
                 "empty": "Aucune Idée générée par cette Mission pour le moment."

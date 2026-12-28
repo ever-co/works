@@ -136,6 +136,11 @@ function LiveRows({
                     {t('liveRuns.more', { count: hiddenRuns })}
                 </Link>
             )}
+            {live.hasMoreIdeas && (
+                <p className={cn(mutedText, 'mt-2')}>
+                    {t('liveRuns.moreIdeas', { section: t('sections.ideas') })}
+                </p>
+            )}
         </>
     );
 }
