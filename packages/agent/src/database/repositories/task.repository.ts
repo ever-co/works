@@ -6,6 +6,7 @@ import {
     type EntityManager,
     In,
     LessThanOrEqual,
+    Not,
     Repository,
     type SelectQueryBuilder,
 } from 'typeorm';
@@ -458,8 +459,19 @@ export class TaskRepository {
         context: RecordAccessContext,
         scope?: OwnershipScope,
     ): Promise<Task | null> {
-        const qb = this.repository.createQueryBuilder('task').where('task.id = :taskId', {
-            taskId: id,
+        const [task] = await this.findVisibleByIds([id], context, scope);
+        return task ?? null;
+    }
+
+    /** {@link findVisibleById} for several Tasks: the ones the reader may not see are left out. */
+    async findVisibleByIds(
+        ids: readonly string[],
+        context: RecordAccessContext,
+        scope?: OwnershipScope,
+    ): Promise<Task[]> {
+        if (ids.length === 0) return [];
+        const qb = this.repository.createQueryBuilder('task').where('task.id IN (:...taskIds)', {
+            taskIds: ids,
         });
         const predicate = visibleToPredicate({
             alias: 'task',
@@ -473,7 +485,17 @@ export class TaskRepository {
         if (scopePredicate) {
             qb.andWhere(scopePredicate.clause, scopePredicate.parameters);
         }
-        return qb.getOne();
+        return qb.getMany();
+    }
+
+    /** Those of the Tasks that are neither done nor cancelled. */
+    async findUnfinishedIds(ids: readonly string[]): Promise<string[]> {
+        if (ids.length === 0) return [];
+        const rows = await this.repository.find({
+            select: { id: true },
+            where: { id: In([...ids]), status: Not(In(TERMINAL_TASK_STATUSES)) },
+        });
+        return rows.map((row) => row.id);
     }
 
     /** The shared filter / count / order / page tail of the two list reads. */

@@ -3535,6 +3535,41 @@
                 "approvalCleared": "已批准",
                 "approvalCount": "{total} 位审批人中有 {approved} 位已批准"
             },
+            "links": {
+                "section": "关联的任务",
+                "loading": "正在加载关联任务…",
+                "unavailable": "关联任务未能加载。",
+                "retry": "重试",
+                "add": "添加关联",
+                "empty": "还没有关联任务。",
+                "hiddenBlockers": "{count, plural, other {此任务还在等待 # 个您无法打开的任务。}}",
+                "remove": "移除与 {slug} 的关联",
+                "kinds": {
+                    "blockedBy": "受阻于",
+                    "blocks": "阻塞",
+                    "related": "相关",
+                    "duplicates": "重复于",
+                    "duplicatedBy": "被重复",
+                    "followUpOf": "后续自",
+                    "followedUpBy": "后续任务"
+                },
+                "refusal": {
+                    "circle": "这两个任务会互相等待，都无法开始。请先移除反方向的关联。",
+                    "exists": "这两个任务已经关联。如需更改，请先移除该关联。",
+                    "failed": "操作未成功，没有任何更改。请重试。"
+                },
+                "dialog": {
+                    "title": "将 {slug} 关联到其他任务",
+                    "kind": "关联类型",
+                    "search": "搜索您的任务…",
+                    "loading": "正在搜索…",
+                    "loadFailed": "您的任务未能加载。请关闭此窗口后重试。",
+                    "noMatch": "没有匹配该搜索的任务。",
+                    "none": "还没有其他可关联的任务。",
+                    "more": "还有更多。请按标题或编号搜索。",
+                    "cancel": "取消"
+                }
+            },
             "activity": {
                 "section": "活动",
                 "empty": "此任务尚无活动记录。",

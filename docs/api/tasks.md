@@ -59,14 +59,15 @@ cancelled → backlog / todo  (reopen)
 A refused move or edit carries a `code` next to `statusCode`, `error` and
 `message`:
 
-| `code`                    | Status | When                                                                                                             |
-| ------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------- |
-| `TASK_MOVE_NOT_ALLOWED`   | 400    | No move leads from the Task's status to the one asked for, or somebody else moved the Task first: load it again. |
-| `TASK_NOT_PERMITTED`      | 403    | Moves only. The caller sees the Task but is not its owner, an assignee, an approver or a reviewer.               |
-| `TASK_BLOCKERS_OPEN`      | 409    | The move to `in_progress` or `done` waits for open blockers.                                                     |
-| `TASK_APPROVAL_NOT_ASKED` | 403    | Approvals only. Nobody asked the caller to approve the Task.                                                     |
-| `TASK_NOT_IN_REVIEW`      | 409    | Approvals only. The Task is not `in_review`.                                                                     |
-| `TASK_PARENT_CYCLE`       | 409    | The parent asked for in `PATCH /api/tasks/:id` is the Task itself or one of its sub-tasks.                       |
+| `code`                    | Status | When                                                                                                                |
+| ------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------- |
+| `TASK_MOVE_NOT_ALLOWED`   | 400    | No move leads from the Task's status to the one asked for, or somebody else moved the Task first: load it again.    |
+| `TASK_NOT_PERMITTED`      | 403    | Moves only. The caller sees the Task but is not its owner, an assignee, an approver or a reviewer.                  |
+| `TASK_BLOCKERS_OPEN`      | 409    | The move to `in_progress` or `done` waits for open blockers.                                                        |
+| `TASK_APPROVAL_NOT_ASKED` | 403    | Approvals only. Nobody asked the caller to approve the Task.                                                        |
+| `TASK_NOT_IN_REVIEW`      | 409    | Approvals only. The Task is not `in_review`.                                                                        |
+| `TASK_BLOCK_CYCLE`        | 409    | The blocking Task asked for in `POST /api/tasks/:id/blocks` already waits for this one, directly or through others. |
+| `TASK_PARENT_CYCLE`       | 409    | The parent asked for in `PATCH /api/tasks/:id` is the Task itself or one of its sub-tasks.                          |
 
 Other refusals have no `code`: a missing approval, for example, or the `404` that `PATCH /api/tasks/:id`
 answers to everybody but the owner.
@@ -86,6 +87,8 @@ answers to everybody but the owner.
 | POST   | `/api/tasks/:id/blocks`                | Add `{blockedByTaskId}`.                                                                         |
 | DELETE | `/api/tasks/:id/blocks/:blockId`       | Remove a blocker.                                                                                |
 | POST   | `/api/tasks/:id/relations`             | Add `{relatedTaskId, kind}` — `related` / `duplicates` / `follow-up`.                            |
+| DELETE | `/api/tasks/:id/relations/:relationId` | Remove a relation.                                                                               |
+| GET    | `/api/tasks/:id/links`                 | Blockers and relations in both directions, for everyone who may read the Task.                   |
 
 An approval belongs to the person who was asked: `POST /api/tasks/:id/approval` answers the entry of the
 signed-in person and nobody else's, also not for the Task's owner. It needs the person's own session, so an API
@@ -93,6 +96,11 @@ key, an integration, a fleet run or an assistant is refused. The answer can be c
 `in_review`. A Task that enters `in_review` sends each person who has not approved it a notification.
 
 `GET /api/tasks/:id/people` answers everyone who may read the Task. `name` is `null` for a deleted account.
+
+`GET /api/tasks/:id/links` answers `{links, hiddenBlockers, canAdd}`. A link is `{id, kind, heldByTaskId, task, canRemove}`:
+`kind` is `blocked-by`, `blocks`, `related`, `duplicates`, `duplicated-by`, `follow-up-of` or `followed-up-by`, seen from
+the Task asked for, and `heldByTaskId` is the Task whose `DELETE` route removes it. A linked Task the caller may not open
+is left out; `hiddenBlockers` counts the unfinished ones this Task waits for.
 
 ## Watching
 

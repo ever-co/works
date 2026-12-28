@@ -137,6 +137,7 @@ export function TaskDetailClient({
     fleetSection = null,
     upstreamAction = null,
     watchAction = null,
+    linksSection = null,
 }: {
     task: Task;
     /**
@@ -154,6 +155,8 @@ export function TaskDetailClient({
     upstreamAction?: ReactNode;
     /** Watch / Unwatch (spec §5.3), with its first answer read by the page (`TaskWatchSlot`). */
     watchAction?: ReactNode;
+    /** Blocked by, Blocks and Related (spec FR-21), read by the page (`TaskLinksSlot`). */
+    linksSection?: ReactNode;
     initialChat: TaskChatMessage[];
     initialAttachments?: TaskAttachmentRow[];
     initialChatError?: string | null;
@@ -594,6 +597,8 @@ export function TaskDetailClient({
                         initialMeta={initialSubtasksMeta}
                         initialError={initialSubtasksError}
                     />
+
+                    {linksSection}
 
                     {/* Run steering (Wave 4 M5) + attach action (M8) — steer /
                         interrupt / resume the Task's latest run. Renders

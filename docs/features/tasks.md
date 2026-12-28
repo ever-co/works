@@ -177,6 +177,18 @@ Two structural rules protect the tree:
 
 The checklist reads `GET /api/tasks/:id/subtasks`, which returns `{ data, meta: { total, doneCount } }` — the children together with their agent assignees and approval state in one call, rather than a request per row. To create a child from the API, `POST /api/tasks` with `parentTaskId` plus the parent's owners. A whole tree at once is what [workflow templates](#building-a-task-tree-from-a-workflow-template) instantiate.
 
+## Linked Tasks
+
+The **Linked Tasks** section on Task detail shows how the Task stands to others, grouped as **Blocked by**, **Blocks**, **Related**, **Duplicate of** / **Duplicated by** and **Follow-up of** / **Followed up by**. Each row has the other Task's code, its title (a link to its page) and its status. A link made on one Task is shown on both.
+
+The owner presses **Link a Task**, chooses the kind of link and picks one of their own Tasks. The cross at the end of a row removes the link. Everybody else who can open the Task reads the section without those controls.
+
+- **Blocked by** holds the Task back: it cannot reach **In progress** or **Done** while the other one is open (see [What can refuse a transition](#what-can-refuse-a-transition)). The other kinds are for finding your way and hold nothing back.
+- **Two Tasks cannot wait for each other**, directly or through others. The link is refused, because neither Task could start.
+- **A Task you cannot open is not named.** When one of them blocks this Task, the section says how many there are.
+
+In the API it is `GET /api/tasks/:id/links`; the routes that add and remove are in the [Tasks API](../api/tasks.md#members).
+
 ## The list, its views and its filters
 
 `/tasks` loads **50 Tasks per page**, most recently updated first, with Previous / Next below the list once there is more than one page.
@@ -376,7 +388,7 @@ Resuming a parked run — its Inbox answer, or **Resume** — replays the pendin
 :::
 
 :::warning No screen assigns a person
-The Task detail page has an **Agent** picker and nothing else. Reviewers, approvers, blockers, relations, and assignees of either kind (`user` or `agent`) exist in the data model and in the API, but no screen creates them. Add an assignee with `POST /api/tasks/:id/assignees`, passing `assigneeType` (`user` or `agent`) and `assigneeId`.
+The Task detail page has an **Agent** picker and nothing else. Reviewers, approvers and assignees of either kind (`user` or `agent`) exist in the data model and in the API, but no screen creates them. Blockers and relations have [their own section](#linked-tasks). Add an assignee with `POST /api/tasks/:id/assignees`, passing `assigneeType` (`user` or `agent`) and `assigneeId`.
 :::
 
 ## Watching a Task

@@ -346,6 +346,10 @@ export class TaskBlockRepository {
     async findBlockingTasks(blockedByTaskId: string): Promise<TaskBlock[]> {
         return this.repo.find({ where: { blockedByTaskId } });
     }
+    /** The blocks of a Task in both directions: what it waits for, and what waits for it. */
+    async findAround(taskId: string): Promise<TaskBlock[]> {
+        return this.repo.find({ where: [{ taskId }, { blockedByTaskId: taskId }] });
+    }
 
     /**
      * Review-fix I1 helper. Returns the IDs of every Task that's
@@ -357,6 +361,20 @@ export class TaskBlockRepository {
     async findTasksBlockedBy(blockerTaskId: string): Promise<string[]> {
         const rows = await this.repo.find({ where: { blockedByTaskId: blockerTaskId } });
         return rows.map((r) => r.taskId);
+    }
+
+    /** Whether `taskId` waits for `blockerTaskId`, directly or through other Tasks. */
+    async waitsFor(taskId: string, blockerTaskId: string): Promise<boolean> {
+        const seen = new Set<string>([taskId]);
+        let step = [taskId];
+        while (step.length > 0) {
+            const rows = await this.repo.find({ where: { taskId: In(step) } });
+            const blockers = new Set(rows.map((row) => row.blockedByTaskId));
+            if (blockers.has(blockerTaskId)) return true;
+            step = [...blockers].filter((id) => !seen.has(id));
+            step.forEach((id) => seen.add(id));
+        }
+        return false;
     }
     async add(
         taskId: string,
@@ -385,6 +403,10 @@ export class TaskRelationRepository {
 
     async findByTaskId(taskId: string): Promise<TaskRelation[]> {
         return this.repo.find({ where: { taskId } });
+    }
+    /** The relations of a Task in both directions: made on it, or made on another Task to it. */
+    async findAround(taskId: string): Promise<TaskRelation[]> {
+        return this.repo.find({ where: [{ taskId }, { relatedTaskId: taskId }] });
     }
     async add(
         taskId: string,

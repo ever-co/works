@@ -3780,6 +3780,41 @@
                 "approvalCleared": "Approved",
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
+            "links": {
+                "section": "Linked Tasks",
+                "loading": "Loading linked Tasks…",
+                "unavailable": "The linked Tasks did not load.",
+                "retry": "Try again",
+                "add": "Link a Task",
+                "empty": "No linked Tasks yet.",
+                "hiddenBlockers": "{count, plural, one {This Task also waits for # Task you cannot open.} other {This Task also waits for # Tasks you cannot open.}}",
+                "remove": "Remove the link to {slug}",
+                "kinds": {
+                    "blockedBy": "Blocked by",
+                    "blocks": "Blocks",
+                    "related": "Related",
+                    "duplicates": "Duplicate of",
+                    "duplicatedBy": "Duplicated by",
+                    "followUpOf": "Follow-up of",
+                    "followedUpBy": "Followed up by"
+                },
+                "refusal": {
+                    "circle": "These two Tasks would wait for each other, and neither could start. Remove the link that goes the other way first.",
+                    "exists": "These two Tasks are already linked. Remove that link first to change it.",
+                    "failed": "That did not work, and nothing changed. Try again."
+                },
+                "dialog": {
+                    "title": "Link {slug} to another Task",
+                    "kind": "Kind of link",
+                    "search": "Search your Tasks…",
+                    "loading": "Searching…",
+                    "loadFailed": "Your Tasks did not load. Close this window and try again.",
+                    "noMatch": "No Tasks match that search.",
+                    "none": "There is no other Task to link yet.",
+                    "more": "There are more. Search by title or code to find them.",
+                    "cancel": "Cancel"
+                }
+            },
             "activity": {
                 "section": "Activity",
                 "empty": "No activity recorded for this Task yet.",

@@ -3535,6 +3535,41 @@
                 "approvalCleared": "Aprovada",
                 "approvalCount": "Aprovações: {approved} de {total}"
             },
+            "links": {
+                "section": "Tarefas vinculadas",
+                "loading": "Carregando as tarefas vinculadas…",
+                "unavailable": "As tarefas vinculadas não foram carregadas.",
+                "retry": "Tentar novamente",
+                "add": "Vincular uma tarefa",
+                "empty": "Nenhuma tarefa vinculada ainda.",
+                "hiddenBlockers": "{count, plural, one {Esta tarefa também espera por # tarefa que você não pode abrir.} other {Esta tarefa também espera por # tarefas que você não pode abrir.}}",
+                "remove": "Remover o vínculo com {slug}",
+                "kinds": {
+                    "blockedBy": "Bloqueada por",
+                    "blocks": "Bloqueia",
+                    "related": "Relacionadas",
+                    "duplicates": "Duplicata de",
+                    "duplicatedBy": "Duplicada por",
+                    "followUpOf": "Continuação de",
+                    "followedUpBy": "Continua em"
+                },
+                "refusal": {
+                    "circle": "Estas duas tarefas esperariam uma pela outra e nenhuma poderia começar. Remova primeiro o vínculo no sentido contrário.",
+                    "exists": "Estas duas tarefas já estão vinculadas. Remova primeiro esse vínculo para alterá-lo.",
+                    "failed": "Isso não funcionou e nada mudou. Tente novamente."
+                },
+                "dialog": {
+                    "title": "Vincular {slug} a outra tarefa",
+                    "kind": "Tipo de vínculo",
+                    "search": "Pesquisar nas suas tarefas…",
+                    "loading": "Pesquisando…",
+                    "loadFailed": "Suas tarefas não foram carregadas. Feche esta janela e tente novamente.",
+                    "noMatch": "Nenhuma tarefa corresponde a essa busca.",
+                    "none": "Ainda não há outra tarefa para vincular.",
+                    "more": "Há mais. Pesquise por título ou código para encontrá-las.",
+                    "cancel": "Cancelar"
+                }
+            },
             "activity": {
                 "section": "Atividade",
                 "empty": "Nenhuma atividade registrada para esta Tarefa ainda.",

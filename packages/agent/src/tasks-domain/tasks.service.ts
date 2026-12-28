@@ -124,6 +124,7 @@ import {
     type TaskApprovingPerson,
     type TaskPeople,
 } from './task-people';
+import { describeTaskLinks, hiddenBlockerIds, taskLinkRows, type TaskLinks } from './task-links';
 
 /**
  * Options of {@link TasksService.create} (T17a). `withinCreate` runs right
@@ -3139,11 +3140,50 @@ export class TasksService {
         );
     }
 
+    /** The Tasks linked to one Task, in both directions, for everyone who may read it. */
+    async listLinks(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskLinks> {
+        const task = await this.getReadable(userId, taskId, ownershipScope);
+        const [blocks, relations] = await Promise.all([
+            this.blocks.findAround(taskId),
+            this.relations.findAround(taskId),
+        ]);
+        const rows = taskLinkRows(taskId, blocks, relations);
+        const otherIds = [...new Set(rows.map((row) => row.otherTaskId))];
+        const readable = await this.findReadableTasks(userId, otherIds, ownershipScope);
+        const waitingFor = await this.tasks.findUnfinishedIds(hiddenBlockerIds(rows, readable));
+        return describeTaskLinks(task, rows, readable, waitingFor.length, userId);
+    }
+
+    /** Those of the Tasks the caller may read. Without the access policy bound, their own. */
+    private async findReadableTasks(
+        userId: string,
+        ids: string[],
+        ownershipScope?: OwnershipScope,
+    ): Promise<Task[]> {
+        if (!this.accessPolicy) {
+            const own = await Promise.all(
+                ids.map((id) => this.tasks.findByIdAndUser(id, userId, ownershipScope)),
+            );
+            return own.filter((task): task is Task => task !== null);
+        }
+        const context = await this.accessPolicy.contextFor(
+            { kind: 'user', userId },
+            ownershipScope,
+        );
+        return this.tasks.findVisibleByIds(ids, context, ownershipScope);
+    }
+
     async addBlocker(
         userId: string,
         taskId: string,
         blockedByTaskId: string,
         ownershipScope?: OwnershipScope,
+        /** For a sync that writes one Task at a time and may turn a link around on the way. */
+        { allowCycle = false }: { allowCycle?: boolean } = {},
     ) {
         const task = await this.getOne(userId, taskId, ownershipScope);
         if (taskId === blockedByTaskId) {
@@ -3152,6 +3192,13 @@ export class TasksService {
         const blocker = await this.tasks.findByIdAndUser(blockedByTaskId, userId, ownershipScope);
         if (!blocker) {
             throw new BadRequestException(`Blocking Task ${blockedByTaskId} not found.`);
+        }
+        if (!allowCycle && (await this.blocks.waitsFor(blockedByTaskId, taskId))) {
+            throw taskRefusal(
+                ConflictException,
+                'TASK_BLOCK_CYCLE',
+                `${blocker.slug} already waits for ${task.slug}, so ${task.slug} cannot wait for it too.`,
+            );
         }
         // Third-pass fix: catch the unique-violation on
         // `(taskId, blockedByTaskId)` so a concurrent duplicate-add

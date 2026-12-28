@@ -3535,6 +3535,41 @@
                 "approvalCleared": "Zatwierdzone",
                 "approvalCount": "Zatwierdzenia: {approved} z {total}"
             },
+            "links": {
+                "section": "Powiązane zadania",
+                "loading": "Wczytywanie powiązanych zadań…",
+                "unavailable": "Nie udało się wczytać powiązanych zadań.",
+                "retry": "Spróbuj ponownie",
+                "add": "Powiąż zadanie",
+                "empty": "Nie ma jeszcze powiązanych zadań.",
+                "hiddenBlockers": "{count, plural, one {To zadanie czeka też na # zadanie, którego nie możesz otworzyć.} few {To zadanie czeka też na # zadania, których nie możesz otworzyć.} many {To zadanie czeka też na # zadań, których nie możesz otworzyć.} other {To zadanie czeka też na # zadania, których nie możesz otworzyć.}}",
+                "remove": "Usuń powiązanie z {slug}",
+                "kinds": {
+                    "blockedBy": "Zablokowane przez",
+                    "blocks": "Blokuje",
+                    "related": "Pokrewne",
+                    "duplicates": "Duplikat zadania",
+                    "duplicatedBy": "Ma duplikat",
+                    "followUpOf": "Kontynuacja zadania",
+                    "followedUpBy": "Kontynuowane w"
+                },
+                "refusal": {
+                    "circle": "Te dwa zadania czekałyby na siebie nawzajem i żadne nie mogłoby się zacząć. Najpierw usuń powiązanie w odwrotnym kierunku.",
+                    "exists": "Te dwa zadania są już powiązane. Najpierw usuń to powiązanie, aby je zmienić.",
+                    "failed": "Nie udało się i nic się nie zmieniło. Spróbuj ponownie."
+                },
+                "dialog": {
+                    "title": "Powiąż {slug} z innym zadaniem",
+                    "kind": "Rodzaj powiązania",
+                    "search": "Szukaj w swoich zadaniach…",
+                    "loading": "Wyszukiwanie…",
+                    "loadFailed": "Nie udało się wczytać Twoich zadań. Zamknij to okno i spróbuj ponownie.",
+                    "noMatch": "Żadne zadanie nie pasuje do tego wyszukiwania.",
+                    "none": "Nie ma jeszcze innego zadania do powiązania.",
+                    "more": "Jest ich więcej. Szukaj po tytule lub kodzie, aby je znaleźć.",
+                    "cancel": "Anuluj"
+                }
+            },
             "activity": {
                 "section": "Aktywność",
                 "empty": "Nie zarejestrowano jeszcze aktywności dla tego Zadania.",

@@ -3535,6 +3535,41 @@
                 "approvalCleared": "Đã phê duyệt",
                 "approvalCount": "{approved} trên {total} người phê duyệt đã chấp thuận"
             },
+            "links": {
+                "section": "Task liên kết",
+                "loading": "Đang tải các Task liên kết…",
+                "unavailable": "Không tải được các Task liên kết.",
+                "retry": "Thử lại",
+                "add": "Liên kết Task",
+                "empty": "Chưa có Task liên kết nào.",
+                "hiddenBlockers": "{count, plural, other {Task này còn chờ # Task mà bạn không mở được.}}",
+                "remove": "Gỡ liên kết với {slug}",
+                "kinds": {
+                    "blockedBy": "Bị chặn bởi",
+                    "blocks": "Chặn",
+                    "related": "Liên quan",
+                    "duplicates": "Trùng với",
+                    "duplicatedBy": "Bị trùng bởi",
+                    "followUpOf": "Tiếp nối của",
+                    "followedUpBy": "Được tiếp nối bởi"
+                },
+                "refusal": {
+                    "circle": "Hai Task này sẽ chờ lẫn nhau và không Task nào bắt đầu được. Hãy gỡ liên kết theo chiều ngược lại trước.",
+                    "exists": "Hai Task này đã được liên kết. Hãy gỡ liên kết đó trước để thay đổi.",
+                    "failed": "Thao tác không thành công và không có gì thay đổi. Hãy thử lại."
+                },
+                "dialog": {
+                    "title": "Liên kết {slug} với Task khác",
+                    "kind": "Loại liên kết",
+                    "search": "Tìm trong các Task của bạn…",
+                    "loading": "Đang tìm…",
+                    "loadFailed": "Không tải được các Task của bạn. Hãy đóng cửa sổ này và thử lại.",
+                    "noMatch": "Không có Task nào khớp với tìm kiếm đó.",
+                    "none": "Chưa có Task nào khác để liên kết.",
+                    "more": "Vẫn còn nữa. Hãy tìm theo tiêu đề hoặc mã để thấy chúng.",
+                    "cancel": "Hủy"
+                }
+            },
             "activity": {
                 "section": "Hoạt động",
                 "empty": "Chưa có hoạt động nào được ghi lại cho Task này.",
