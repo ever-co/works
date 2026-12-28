@@ -596,6 +596,8 @@ function BindingsPanel({
     const t = useTranslations('dashboard.skillsPage.detail');
     const tNumbers = useTranslations('dashboard.plugins');
     const [bindings, setBindings] = useState(initialBindings);
+    // A repair above attaches the Skill too, and the page is then read again.
+    useEffect(() => setBindings(initialBindings), [initialBindings]);
     const [targetType, setTargetType] = useState<SkillBindingTargetType>('tenant');
     const [targetId, setTargetId] = useState('');
     const [priority, setPriority] = useState<FieldNumber>(DEFAULT_PRIORITY);
@@ -621,7 +623,8 @@ function BindingsPanel({
                         targetId: targetType === 'tenant' ? null : targetId.trim(),
                         priority: allowedPriority(priority),
                     });
-                    setBindings((prev) => [...prev, created]);
+                    // The page may have been read again by now, with the new binding in it.
+                    setBindings((prev) => [...prev.filter((b) => b.id !== created.id), created]);
                     setTargetId('');
                 } catch (err) {
                     setError(readableErrorMessage(err, t('bindFailed')));
@@ -647,7 +650,7 @@ function BindingsPanel({
     const targetNames = useBindingTargetNames(bindings);
 
     return (
-        // `id` is the Skills shelf's "Attach it" anchor (additive).
+        // `id` is the anchor of links to the bindings.
         <section
             id="skill-bindings"
             className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-5 space-y-3 scroll-mt-6"
