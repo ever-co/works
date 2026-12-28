@@ -210,6 +210,25 @@ export async function createBindingAction(
     return res;
 }
 
+export type AttachSkillResult =
+    { success: true; binding: SkillBinding } | { success: false; reason: 'alreadyAttached' };
+
+/** Attaches a Skill. A refusal comes back as a value, like in `saveSkillCommandAction`. */
+export async function attachSkillAction(
+    skillId: string,
+    body: Parameters<typeof createBindingAction>[1],
+): Promise<AttachSkillResult> {
+    try {
+        const binding = await createBindingAction(skillId, body);
+        return { success: true, binding };
+    } catch (error) {
+        const isAttached =
+            error instanceof ApiResponseError && error.code === 'skill_already_attached';
+        if (!isAttached) throw error;
+        return { success: false, reason: 'alreadyAttached' };
+    }
+}
+
 export async function loadWorkSkillsAction(workId: string): Promise<WorkSkills> {
     return loadWorkSkills(workId);
 }
