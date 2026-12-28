@@ -7,6 +7,11 @@ const api = vi.hoisted(() => ({
     getWork: vi.fn(),
     deleteWork: vi.fn(),
     updateWork: vi.fn(),
+    checkDeployCapability: vi.fn(),
+    getDeployProviders: vi.fn(),
+    lookupExistingDeployment: vi.fn(),
+    getDeployTeamsForWork: vi.fn(),
+    deployWebsite: vi.fn(),
 }));
 
 vi.mock('inquirer', () => ({ default: { prompt } }));
@@ -27,6 +32,7 @@ vi.mock('../../../services/api.service', () => ({
 vi.mock('../../../utils/terminal', () => ({ canAsk: () => false }));
 
 import { deleteCommand } from '../delete';
+import { deployCommand } from '../deploy';
 import { statusCommand } from '../status';
 import { updateCommand } from '../update';
 
@@ -125,5 +131,33 @@ describe('a Work command in a script', () => {
         const waited = await run(statusCommand, ['recipes', '--json', '--wait']);
         expect(waited.code).toBe(1);
         expect(waited.output.error.hint).toBe('No answer from the model.');
+    });
+
+    describe('that deploys', () => {
+        beforeEach(() => {
+            const work = {
+                id: 'work-1',
+                slug: 'recipes',
+                deployProvider: 'vercel',
+                generateStatus: { status: 'generated' },
+            };
+            api.getWork.mockResolvedValue({ work });
+            api.checkDeployCapability.mockResolvedValue({ canDeploy: true });
+            api.getDeployProviders.mockResolvedValue({ providers: [] });
+            api.lookupExistingDeployment.mockResolvedValue({ found: false });
+            api.deployWebsite.mockReset();
+        });
+
+        it.each([
+            { args: ['--team', 'bakery'], method: api.getDeployTeamsForWork },
+            { args: ['--provider', 'vercel'], method: api.getDeployProviders },
+        ])('says that the list behind $args.0 could not be read', async ({ args, method }) => {
+            method.mockRejectedValue({ response: { status: 503 }, message: 'Unavailable' });
+
+            const { code } = await run(deployCommand, ['recipes', '--yes', '--json', ...args]);
+
+            expect(code).toBe(1);
+            expect(api.deployWebsite).not.toHaveBeenCalled();
+        });
     });
 });
