@@ -80,6 +80,16 @@ describe('AgentMemoryController', () => {
             expect(result.activeProvider).toEqual({ id: 'agentmemory', name: 'Agent Memory' });
         });
 
+        it('tells a provider that could not be read apart from none being set up', async () => {
+            agentMemory.getDefaultProvider.mockResolvedValueOnce(null);
+            const notSetUp = await controller.checkAvailability(auth);
+            expect(notSetUp).toEqual({ status: 'success', available: true, activeProvider: null });
+
+            agentMemory.getDefaultProvider.mockRejectedValueOnce(new Error('settings unreadable'));
+            const unreadable = await controller.checkAvailability(auth);
+            expect(unreadable).toEqual({ ...notSetUp, providerUnknown: true });
+        });
+
         it('asks for the provider of the Work given, for a person who may view it', async () => {
             await controller.checkAvailability(auth, { workId: 'work-1' });
             expect(ownership.ensureCanView).toHaveBeenCalledWith('work-1', 'user-1');

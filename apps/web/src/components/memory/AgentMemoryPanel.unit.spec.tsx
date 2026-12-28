@@ -77,6 +77,13 @@ describe('AgentMemoryPanel when the list does not come', () => {
         expect(screen.queryByTestId('agent-memory-empty')).toBeNull();
     });
 
+    it('shows a provider that could not be read as an error, not as one to set up', async () => {
+        const unreadable = { available: true, activeProvider: null, providerUnknown: true };
+        answerWith({ 'check-availability': [200, unreadable], sessions: [500, {}] });
+        expect(await shownText('agent-memory-error')).toBe(failed);
+        expect(screen.queryByTestId('agent-memory-not-set-up')).toBeNull();
+    });
+
     it('says that a provider has no list of sessions', async () => {
         const noList = { message: 'does not support listSessions', operation: 'listSessions' };
         answerWith({ 'check-availability': [200, READY], sessions: [404, noList] });

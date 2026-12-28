@@ -37,6 +37,8 @@ interface Availability {
     readonly message?: string;
     /** Null when a provider is loaded and none is set up for this person or Work. */
     readonly activeProvider?: { id?: string; name?: string } | null;
+    /** The API could not read the provider, so its null does not mean "none". */
+    readonly providerUnknown?: boolean;
 }
 
 /** Why there is no list of sessions, apart from there being none. */
@@ -103,7 +105,8 @@ export function AgentMemoryPanel({
             // otherwise the upstream call fails in a way that says nothing
             // the availability check has not already said better.
             if (!avail.available) return;
-            if (avail.activeProvider === null) {
+            const notSetUp = avail.activeProvider === null && !avail.providerUnknown;
+            if (notSetUp) {
                 setProblem('notSetUp');
                 return;
             }
