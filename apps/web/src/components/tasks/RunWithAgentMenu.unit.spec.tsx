@@ -4,6 +4,7 @@ import type { ReactElement } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../messages/en.json';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
+import { lostConnection, noAnswerToChange } from '@/lib/__tests__/lost-connection';
 import { RunWithAgentMenu } from './RunWithAgentMenu';
 import { isRunRefused, runRefusalText } from './run-refusal';
 
@@ -50,6 +51,19 @@ describe('RunWithAgentMenu', () => {
         await waitFor(() => expect(runTaskAction).toHaveBeenCalledWith('t1', null));
         expect(await screen.findByText('Run started.')).toBeTruthy();
         expect(screen.queryByTestId('task-run-agent-picker')).toBeNull();
+    });
+
+    it('says the run may have started when no answer came, and offers to look', async () => {
+        runTaskAction.mockRejectedValue(lostConnection());
+        const onLookForRun = vi.fn();
+        render(<RunWithAgentMenu taskId="t1" onLookForRun={onLookForRun} />);
+        fireEvent.click(screen.getByTestId('task-run-button'));
+
+        const line = await screen.findByRole('alert');
+        expect(line).toHaveTextContent(`${noAnswerToChange} It may have started all the same.`);
+        fireEvent.click(screen.getByRole('button', { name: 'Check now' }));
+        expect(onLookForRun).toHaveBeenCalledTimes(1);
+        expect(runTaskAction).toHaveBeenCalledTimes(1);
     });
 
     it('writes a long refusal below the buttons, where it cannot widen their row', async () => {

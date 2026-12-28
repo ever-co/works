@@ -232,6 +232,7 @@ function TaskKanbanCard({
     onPickerOpenChange: (open: boolean) => void;
 }) {
     const t = useTranslations('dashboard.tasksPage');
+    const router = useRouter();
     const dateTimeText = useDateTimeText();
     const [pending, startTransition] = useTransition();
     const [dragging, setDragging] = useState(false);
@@ -407,6 +408,7 @@ function TaskKanbanCard({
                             compact
                             open={pickerOpen}
                             onOpenChange={onPickerOpenChange}
+                            onLookForRun={() => router.refresh()}
                             messageSlot={runMessageSlot}
                         />
                     </div>

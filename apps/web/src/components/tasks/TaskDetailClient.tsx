@@ -463,7 +463,11 @@ export function TaskDetailClient({
                                     caches its candidate list on first open,
                                     so re-assigning must remount it rather
                                     than leave a stale list behind. */}
-                                <RunWithAgentMenu key={agentId ?? 'no-agent'} taskId={task.id} />
+                                <RunWithAgentMenu
+                                    key={agentId ?? 'no-agent'}
+                                    taskId={task.id}
+                                    onLookForRun={() => router.refresh()}
+                                />
                                 {fleetAction}
                                 {upstreamAction}
                                 {watchAction}

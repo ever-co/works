@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
-import { interruptAgentRunAction } from '@/app/actions/agents';
+import { lostConnection } from '@/lib/__tests__/lost-connection';
+import { interruptAgentRunAction, resumeAgentRunAction } from '@/app/actions/agents';
 import { TaskRunControls } from './TaskRunControls';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
 
@@ -214,5 +215,16 @@ describe('TaskRunControls — a refusal hidden by a production build', () => {
             'dashboard.tasksPage.detail.runControls.genericError',
         );
         confirmSpy.mockRestore();
+    });
+
+    it('does not say a Resume failed when no answer came', async () => {
+        vi.mocked(resumeAgentRunAction).mockRejectedValueOnce(lostConnection());
+        render(<TaskRunControls run={run({ status: 'completed', awaitingInput: true })} />);
+
+        fireEvent.click(screen.getByTestId('task-run-resume'));
+
+        expect((await screen.findByTestId('task-run-error')).textContent).toBe(
+            'api.errors.noAnswerToChange',
+        );
     });
 });
