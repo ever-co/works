@@ -575,7 +575,7 @@ describe('NotificationService', () => {
             expect(args.message).toBe('Generation for "Best Tools" failed: OOM');
             expect(args.actionUrl).toBe('/works/work-123');
             expect(args.actionLabel).toBe('View Work');
-            expect(args.metadata).toEqual({ workId: 'work-123', workName: 'Best Tools' });
+            expect(args.metadata).toMatchObject({ workId: 'work-123', workName: 'Best Tools' });
             expect(args.deduplicationKey).toBe('generation_error_work-123');
         });
     });
@@ -875,7 +875,7 @@ describe('NotificationService', () => {
                 taskTitle: 'Fix login',
                 runId: 'run-1',
                 agentName: 'Nova',
-                reason: 'its budget is used up',
+                reason: 'budgetUsedUp',
             });
 
             expect(repository.create).toHaveBeenCalledWith(
@@ -974,7 +974,7 @@ describe('NotificationService', () => {
             expect(args.message).toBe('Scheduled updates for "My Work" paused: Quota exhausted');
             expect(args.actionUrl).toBe('/works/w42/generator/schedule');
             expect(args.actionLabel).toBe('View Schedule');
-            expect(args.metadata).toEqual({ workId: 'w42', workName: 'My Work' });
+            expect(args.metadata).toMatchObject({ workId: 'w42', workName: 'My Work' });
             expect(args.deduplicationKey).toBe('schedule_paused_w42');
         });
     });

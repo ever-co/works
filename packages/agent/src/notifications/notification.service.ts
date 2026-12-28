@@ -1,5 +1,6 @@
 import { Injectable, Logger, BadRequestException, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
+import type { NotificationTextValue } from '@ever-works/contracts';
 import { NotificationRepository } from '@src/database/repositories/notification.repository';
 import { Notification } from '@src/entities/notification.entity';
 import {
@@ -10,6 +11,13 @@ import {
 } from '@src/entities/notification.types';
 import { sanitizeName, sanitizeDescription } from '@src/utils/sanitize.util';
 import { redactSecrets } from '@src/utils/secret-scan';
+import {
+    NOTIFICATION_TEXTS,
+    phrase,
+    writeNotification,
+    type NotificationPhrase,
+    type NotificationSentences,
+} from './notification-texts';
 import { UserNotificationSubscriptionService } from './user-notification-subscription.service';
 
 /**
@@ -42,23 +50,13 @@ export const NOTIFICATION_FANOUT_EVENT = 'notifications-v2.fanout-requested';
 /** What a Work was doing when it stopped, for the words of the notification. */
 export type GenerationOperation = 'generation' | 'import' | 'source-sync';
 
-const GENERATION_FAILURE_TEXTS: Record<
+const GENERATION_FAILURE_SENTENCES: Record<
     GenerationOperation,
-    { readonly title: string; readonly message: (workName: string) => string }
+    Pick<NotificationSentences, 'title' | 'message'>
 > = {
-    generation: {
-        title: 'Generation Failed',
-        message: (workName) => `The generation for "${workName}" stopped with an error.`,
-    },
-    import: {
-        title: 'Import Failed',
-        message: (workName) => `The import into "${workName}" stopped with an error.`,
-    },
-    'source-sync': {
-        title: 'Update Failed',
-        message: (workName) =>
-            `The scheduled update of "${workName}" from its source repository stopped with an error.`,
-    },
+    generation: { title: 'generationFailed', message: 'generationFailed' },
+    import: { title: 'importFailed', message: 'importFailed' },
+    'source-sync': { title: 'updateFailed', message: 'updateFailed' },
 };
 
 const GENERATION_FINISHED_TEXTS: Record<
@@ -81,13 +79,20 @@ const GENERATION_FINISHED_TEXTS: Record<
 };
 
 /** The causes a person can act on. Any other one is told without its raw text. */
-const MISSION_BLOCKED_CAUSES: Readonly<Record<string, string>> = {
-    ai_credits: 'the AI provider has no credits left',
-    ai_provider: 'the AI provider returned an error',
-    git_auth: 'the Git sign-in is no longer valid',
+const MISSION_BLOCKED_CAUSES: Readonly<Record<string, NotificationPhrase>> = {
+    ai_credits: 'noAiCredits',
+    ai_provider: 'aiProviderFailed',
+    git_auth: 'gitSignInExpired',
 };
 
-const MISSION_BLOCKED_OTHER_CAUSE = 'its last run failed';
+const BUDGET_TITLES = {
+    '75': 'budgetNear',
+    '90': 'budgetNear',
+    '100': 'budgetReached',
+    overage: 'budgetOverage',
+} as const;
+
+const BUDGET_PERCENT = { '75': 75, '90': 90, '100': 100, overage: 100 } as const;
 
 /** A sender writes this field: anything but a bare address is not repeated. */
 const EMAIL_ADDRESS = /^[^\s@<>()[\]\\,;:"/]{1,64}@[^\s@<>()[\]\\,;:"/]{1,255}$/;
@@ -96,8 +101,6 @@ const EMAIL_ADDRESS = /^[^\s@<>()[\]\\,;:"/]{1,64}@[^\s@<>()[\]\\,;:"/]{1,255}$/
 function agentTaskCompletedKey(runId: string): string {
     return `agent_task_completed_${runId}`;
 }
-
-const GENERATION_FAILURE_NEXT_STEP = 'Open the Work to see what happened and to try again.';
 
 /** The key of the notification that names the cause (an account problem). */
 function generationCauseKey(workId: string): string {
@@ -128,6 +131,14 @@ function mayRenew(dismissed: Notification, options: InAppOptions): boolean {
     }
     const age = Date.now() - new Date(dismissed.createdAt).getTime();
     return !options.restMs || age >= options.restMs;
+}
+
+/** An error that names no provider calls it by a phrase of our own, which has translations. */
+function providerValue(provider: string, unnamed: NotificationPhrase): NotificationTextValue {
+    if (provider === NOTIFICATION_TEXTS.phrases[unnamed]) {
+        return phrase(unnamed);
+    }
+    return provider;
 }
 
 @Injectable()
@@ -443,30 +454,36 @@ export class NotificationService {
         provider: string,
         errorMessage?: string,
     ): Promise<void> {
+        const sentences: NotificationSentences = {
+            title: 'aiCreditsDepleted',
+            action: 'addCredits',
+            values: { provider: providerValue(provider, 'aiProvider') },
+        };
+        let words = writeNotification({ ...sentences, message: 'aiCreditsDepleted' });
+        if (errorMessage) {
+            words = writeNotification(sentences, errorMessage);
+        }
         const inApp = await this.writeInApp({
             eventKey: 'ai_credits_depleted',
             userId,
             type: NotificationType.ERROR,
             category: NotificationCategory.AI_CREDITS,
-            title: 'AI Credits Depleted',
-            message:
-                errorMessage ||
-                `Your ${provider} credits have been exhausted. Please add more credits to continue.`,
+            title: words.title,
+            message: words.message,
             actionUrl: '/settings',
-            actionLabel: 'Add Credits',
+            actionLabel: words.actionLabel,
             isPersistent: true,
+            metadata: { text: words.text },
             deduplicationKey: `ai_credits_depleted_${provider.toLowerCase()}`,
         });
         await this.dispatchFanout({
             userId,
             eventKey: 'ai_credits_depleted',
             deduplicated: !inApp.created,
-            title: 'AI Credits Depleted',
-            message:
-                errorMessage ||
-                `Your ${provider} credits have been exhausted. Please add more credits to continue.`,
+            title: words.title,
+            message: words.message,
             actionUrl: '/settings',
-            actionLabel: 'Add Credits',
+            actionLabel: words.actionLabel,
             urgent: true,
         });
     }
@@ -667,17 +684,26 @@ export class NotificationService {
     ): Promise<void> {
         // Security: cap error message to 500 chars to prevent AI provider SDK
         // details (URLs, request IDs, stack traces) from leaking into stored notifications.
-        const safeError = this.sanitizeErrorMessage(errorMessage);
+        const words = writeNotification({
+            title: 'aiProviderError',
+            message: 'aiProviderError',
+            action: 'checkSettings',
+            values: {
+                provider: providerValue(provider, 'aiProvider'),
+                error: this.sanitizeErrorMessage(errorMessage),
+            },
+        });
         const inApp = await this.writeInApp(
             {
                 eventKey: 'ai_provider_error',
                 userId,
                 type: NotificationType.ERROR,
                 category: NotificationCategory.AI_CREDITS,
-                title: 'AI Provider Error',
-                message: `Error with ${provider}: ${safeError}`,
+                title: words.title,
+                message: words.message,
                 actionUrl: '/settings',
-                actionLabel: 'Check Settings',
+                actionLabel: words.actionLabel,
+                metadata: { text: words.text },
                 deduplicationKey: `ai_provider_error_${provider.toLowerCase()}`,
             },
             { renewWhenDismissed: true, restMs: PROVIDER_ERROR_REST_MS },
@@ -686,10 +712,10 @@ export class NotificationService {
             userId,
             eventKey: 'ai_provider_error',
             deduplicated: !inApp.created,
-            title: 'AI Provider Error',
-            message: `Error with ${provider}: ${safeError}`,
+            title: words.title,
+            message: words.message,
             actionUrl: '/settings',
-            actionLabel: 'Check Settings',
+            actionLabel: words.actionLabel,
             urgent: false,
         });
     }
@@ -702,19 +728,26 @@ export class NotificationService {
     ): Promise<void> {
         // Security: strip HTML from user-supplied work name (defence-in-depth vs XSS)
         // and cap error message to prevent internal detail leakage.
-        const safeName = this.sanitizeLabel(workName);
-        const safeError = this.sanitizeErrorMessage(errorMessage);
+        const words = writeNotification({
+            title: 'generationFailed',
+            message: 'generationFailedCause',
+            action: 'viewWork',
+            values: {
+                work: this.sanitizeLabel(workName),
+                error: this.sanitizeErrorMessage(errorMessage),
+            },
+        });
         const inApp = await this.writeInApp(
             {
                 eventKey: 'generation_error',
                 userId,
                 type: NotificationType.ERROR,
                 category: NotificationCategory.GENERATION,
-                title: 'Generation Failed',
-                message: `Generation for "${safeName}" failed: ${safeError}`,
+                title: words.title,
+                message: words.message,
                 actionUrl: `/works/${workId}`,
-                actionLabel: 'View Work',
-                metadata: { workId, workName },
+                actionLabel: words.actionLabel,
+                metadata: { workId, workName, text: words.text },
                 deduplicationKey: generationCauseKey(workId),
             },
             { renewWhenDismissed: true },
@@ -723,10 +756,10 @@ export class NotificationService {
             userId,
             eventKey: 'generation_error',
             deduplicated: !inApp.created,
-            title: 'Generation Failed',
-            message: `Generation for "${safeName}" failed: ${safeError}`,
+            title: words.title,
+            message: words.message,
             actionUrl: `/works/${workId}`,
-            actionLabel: 'View Work',
+            actionLabel: words.actionLabel,
             urgent: false,
         });
     }
@@ -755,9 +788,11 @@ export class NotificationService {
         );
         if (withCause && !withCause.isDismissed) return;
 
-        const texts = GENERATION_FAILURE_TEXTS[args.operation ?? 'generation'];
-        const happened = texts.message(this.sanitizeLabel(args.workName));
-        const message = `${happened} ${GENERATION_FAILURE_NEXT_STEP}`;
+        const words = writeNotification({
+            ...GENERATION_FAILURE_SENTENCES[args.operation ?? 'generation'],
+            action: 'viewWork',
+            values: { work: this.sanitizeLabel(args.workName) },
+        });
         const actionUrl = `/works/${args.workId}`;
         const inApp = await this.writeInApp(
             {
@@ -765,11 +800,11 @@ export class NotificationService {
                 userId: args.userId,
                 type: NotificationType.ERROR,
                 category: NotificationCategory.GENERATION,
-                title: texts.title,
-                message,
+                title: words.title,
+                message: words.message,
                 actionUrl,
-                actionLabel: 'View Work',
-                metadata: { workId: args.workId, workName: args.workName },
+                actionLabel: words.actionLabel,
+                metadata: { workId: args.workId, workName: args.workName, text: words.text },
                 deduplicationKey: generationFailureKey(args.workId),
             },
             { renewWhenDismissed: true },
@@ -778,10 +813,10 @@ export class NotificationService {
         await this.dispatchFanout({
             userId: args.userId,
             eventKey: 'generation_error',
-            title: texts.title,
-            message,
+            title: words.title,
+            message: words.message,
             actionUrl,
-            actionLabel: 'View Work',
+            actionLabel: words.actionLabel,
             urgent: false,
         });
     }
@@ -828,18 +863,23 @@ export class NotificationService {
         reason: string,
     ): Promise<void> {
         // Security: strip HTML from user-supplied work name (defence-in-depth vs XSS).
-        const safeName = this.sanitizeLabel(workName);
+        const words = writeNotification({
+            title: 'schedulePaused',
+            message: 'schedulePaused',
+            action: 'viewSchedule',
+            values: { work: this.sanitizeLabel(workName), reason },
+        });
         const inApp = await this.writeInApp(
             {
                 eventKey: 'schedule_paused',
                 userId,
                 type: NotificationType.WARNING,
                 category: NotificationCategory.GENERATION,
-                title: 'Schedule Paused',
-                message: `Scheduled updates for "${safeName}" paused: ${reason}`,
+                title: words.title,
+                message: words.message,
                 actionUrl: `/works/${workId}/generator/schedule`,
-                actionLabel: 'View Schedule',
-                metadata: { workId, workName },
+                actionLabel: words.actionLabel,
+                metadata: { workId, workName, text: words.text },
                 deduplicationKey: `schedule_paused_${workId}`,
             },
             { renewWhenDismissed: true },
@@ -848,10 +888,10 @@ export class NotificationService {
             userId,
             eventKey: 'schedule_paused',
             deduplicated: !inApp.created,
-            title: 'Schedule Paused',
-            message: `Scheduled updates for "${safeName}" paused: ${reason}`,
+            title: words.title,
+            message: words.message,
             actionUrl: `/works/${workId}/generator/schedule`,
-            actionLabel: 'View Schedule',
+            actionLabel: words.actionLabel,
             urgent: false,
         });
     }
@@ -871,21 +911,31 @@ export class NotificationService {
     }): Promise<void> {
         const isError = args.threshold === '100' || args.threshold === 'overage';
         // Security: strip HTML from pluginId (defence-in-depth vs XSS in notification messages).
-        const scopeLabel =
-            args.scope === 'plugin' && args.pluginId
-                ? `plugin '${this.sanitizeLabel(args.pluginId)}'`
-                : 'this Work';
-        const titleByThreshold: Record<typeof args.threshold, string> = {
-            '75': 'Budget at 75%',
-            '90': 'Budget at 90%',
-            '100': 'Budget cap reached',
-            overage: 'Budget overage in progress',
-        };
+        let sentence: NotificationSentences['message'] = 'budgetWork';
+        let scopeLabel = 'this Work';
+        const plugin = this.sanitizeLabel(args.pluginId ?? '');
+        if (args.scope === 'plugin' && plugin) {
+            sentence = 'budgetPlugin';
+            scopeLabel = `plugin '${plugin}'`;
+        }
         // Attention controls (AW-13): the threshold-to-event-key mapping lives
         // here and nowhere else. The cap (or overage past it) is urgent; the
         // 75% and 90% crossings are a warning.
         const budgetEventKey = isError ? 'budget_threshold_reached' : 'budget_threshold_warning';
-        const message = `${scopeLabel} has used ${args.currentSpendCents} / ${args.capCents} ${args.currency.toUpperCase()} cents this period.`;
+        const words = writeNotification(
+            {
+                title: BUDGET_TITLES[args.threshold],
+                message: sentence,
+                action: 'manageBudgets',
+                values: {
+                    percent: { percent: BUDGET_PERCENT[args.threshold] },
+                    plugin,
+                    spent: { cents: args.currentSpendCents, currency: args.currency },
+                    cap: { cents: args.capCents, currency: args.currency },
+                },
+            },
+            `${scopeLabel} has used ${args.currentSpendCents} / ${args.capCents} ${args.currency.toUpperCase()} cents this period.`,
+        );
         // EW-602 review fix (Codex P2 + Greptile P1): per-Work page,
         // not the per-User /settings namespace.
         const actionUrl = `/works/${args.workId}/settings/budgets-usage`;
@@ -895,10 +945,10 @@ export class NotificationService {
             userId: args.userId,
             type: isError ? NotificationType.ERROR : NotificationType.WARNING,
             category: NotificationCategory.AI_CREDITS,
-            title: titleByThreshold[args.threshold],
-            message,
+            title: words.title,
+            message: words.message,
             actionUrl,
-            actionLabel: 'Manage budgets',
+            actionLabel: words.actionLabel,
             isPersistent: isError,
             metadata: {
                 workId: args.workId,
@@ -906,16 +956,17 @@ export class NotificationService {
                 threshold: args.threshold,
                 scope: args.scope,
                 pluginId: args.pluginId,
+                text: words.text,
             },
             deduplicationKey: `budget_${args.budgetId}_${args.threshold}_${month}`,
         });
         await this.dispatchFanout({
             userId: args.userId,
             eventKey: budgetEventKey,
-            title: titleByThreshold[args.threshold],
-            message,
+            title: words.title,
+            message: words.message,
             actionUrl,
-            actionLabel: 'Manage budgets',
+            actionLabel: words.actionLabel,
             urgent: isError,
             deduplicated: !inApp.created,
         });
@@ -1030,19 +1081,30 @@ export class NotificationService {
         missionTitle: string;
         cause?: string;
     }): Promise<void> {
-        const cause = MISSION_BLOCKED_CAUSES[args.cause ?? ''] ?? MISSION_BLOCKED_OTHER_CAUSE;
-        const title = this.sanitizeLabel(args.missionTitle);
+        const words = writeNotification({
+            title: 'missionBlocked',
+            message: 'missionBlocked',
+            action: 'viewMission',
+            values: {
+                mission: this.sanitizeLabel(args.missionTitle),
+                cause: phrase(MISSION_BLOCKED_CAUSES[args.cause ?? ''] ?? 'lastRunFailed'),
+            },
+        });
         await this.tell(
             {
                 eventKey: 'mission_blocked',
                 userId: args.userId,
                 type: NotificationType.ERROR,
                 category: NotificationCategory.SYSTEM,
-                title: 'Mission Blocked',
-                message: `The Mission "${title}" stopped because ${cause}. Nothing more happens until you resume it.`,
+                title: words.title,
+                message: words.message,
                 actionUrl: `/missions/${args.missionId}`,
-                actionLabel: 'View Mission',
-                metadata: { missionId: args.missionId, missionTitle: args.missionTitle },
+                actionLabel: words.actionLabel,
+                metadata: {
+                    missionId: args.missionId,
+                    missionTitle: args.missionTitle,
+                    text: words.text,
+                },
             },
             true,
         );
@@ -1081,26 +1143,35 @@ export class NotificationService {
         deploymentId: string;
         url?: string | null;
     }): Promise<void> {
-        const workName = this.sanitizeLabel(args.workName);
-        let message = `"${workName}" is live.`;
+        let sentence: NotificationSentences['message'] = 'workPublished';
         if (args.url) {
-            message = `"${workName}" is live: ${sanitizeDescription(args.url, 300)}`;
+            sentence = 'workPublishedAt';
         }
+        const words = writeNotification({
+            title: 'workPublished',
+            message: sentence,
+            action: 'viewDeployment',
+            values: {
+                work: this.sanitizeLabel(args.workName),
+                url: sanitizeDescription(args.url ?? '', 300),
+            },
+        });
         await this.tell(
             {
                 eventKey: 'work_published',
                 userId: args.userId,
                 type: NotificationType.SUCCESS,
                 category: NotificationCategory.GENERATION,
-                title: 'Work Published',
-                message,
+                title: words.title,
+                message: words.message,
                 actionUrl: `/works/${args.workId}/deploy`,
-                actionLabel: 'View deployment',
+                actionLabel: words.actionLabel,
                 metadata: {
                     workId: args.workId,
                     workName: args.workName,
                     deploymentId: args.deploymentId,
                     url: args.url ?? null,
+                    text: words.text,
                 },
                 deduplicationKey: `work_published_${args.deploymentId}`,
             },
@@ -1123,11 +1194,16 @@ export class NotificationService {
         waitsForReview: boolean;
         runId?: string | null;
     }): Promise<boolean> {
-        const title = this.sanitizeLabel(args.taskTitle);
-        let message = `An Agent finished the Task "${title}".`;
+        let sentence: NotificationSentences['message'] = 'agentTaskCompleted';
         if (args.waitsForReview) {
-            message = `An Agent finished its work on the Task "${title}". It is ready for your review.`;
+            sentence = 'agentTaskForReview';
         }
+        const words = writeNotification({
+            title: 'agentTaskCompleted',
+            message: sentence,
+            action: 'openTask',
+            values: { task: this.sanitizeLabel(args.taskTitle) },
+        });
         const deduplicationKey = args.runId ? agentTaskCompletedKey(args.runId) : undefined;
         return this.tell(
             {
@@ -1135,11 +1211,11 @@ export class NotificationService {
                 userId: args.userId,
                 type: NotificationType.SUCCESS,
                 category: NotificationCategory.AGENT,
-                title: 'Agent Task Completed',
-                message,
+                title: words.title,
+                message: words.message,
                 actionUrl: `/tasks/${args.taskId}`,
-                actionLabel: 'Open Task',
-                metadata: { taskId: args.taskId, runId: args.runId ?? null },
+                actionLabel: words.actionLabel,
+                metadata: { taskId: args.taskId, runId: args.runId ?? null, text: words.text },
                 deduplicationKey,
             },
             false,
@@ -1147,8 +1223,8 @@ export class NotificationService {
     }
 
     /**
-     * The run of an Agent on a Task ended in an error. `reason` is one of the
-     * platform's own sentences: the raw error is on the run.
+     * The run of an Agent on a Task ended in an error. `reason` is a phrase of
+     * the platform's own: the raw error is on the run.
      */
     async notifyAgentTaskFailed(args: {
         userId: string;
@@ -1156,21 +1232,29 @@ export class NotificationService {
         taskTitle: string;
         runId: string;
         agentName: string;
-        reason: string;
+        reason: NotificationPhrase;
     }): Promise<void> {
-        const title = this.sanitizeLabel(args.taskTitle);
-        const agentName = this.sanitizeLabel(args.agentName) || 'An Agent';
+        const words = writeNotification({
+            title: 'agentTaskFailed',
+            message: 'agentTaskFailed',
+            action: 'openTask',
+            values: {
+                agent: this.sanitizeLabel(args.agentName) || phrase('anAgent'),
+                task: this.sanitizeLabel(args.taskTitle),
+                reason: phrase(args.reason),
+            },
+        });
         await this.tell(
             {
                 eventKey: 'agent_task_failed',
                 userId: args.userId,
                 type: NotificationType.ERROR,
                 category: NotificationCategory.AGENT,
-                title: 'Agent Task Failed',
-                message: `${agentName} could not finish the Task "${title}": ${args.reason}.`,
+                title: words.title,
+                message: words.message,
                 actionUrl: `/tasks/${args.taskId}`,
-                actionLabel: 'Open Task',
-                metadata: { taskId: args.taskId, runId: args.runId },
+                actionLabel: words.actionLabel,
+                metadata: { taskId: args.taskId, runId: args.runId, text: words.text },
                 deduplicationKey: `agent_task_failed_${args.runId}`,
             },
             false,
@@ -1453,26 +1537,33 @@ export class NotificationService {
     }
 
     async notifyGitAuthExpired(userId: string, provider: string): Promise<void> {
+        const words = writeNotification({
+            title: 'gitAuthExpired',
+            message: 'gitAuthExpired',
+            action: 'reconnect',
+            values: { provider: providerValue(provider, 'gitProvider') },
+        });
         const inApp = await this.writeInApp({
             eventKey: 'git_auth_expired',
             userId,
             type: NotificationType.ERROR,
             category: NotificationCategory.SECURITY,
-            title: 'Git Authentication Expired',
-            message: `Your ${provider} authentication has expired. Please reconnect.`,
+            title: words.title,
+            message: words.message,
             actionUrl: '/settings/oauth',
-            actionLabel: 'Reconnect',
+            actionLabel: words.actionLabel,
             isPersistent: true,
+            metadata: { text: words.text },
             deduplicationKey: `git_auth_expired_${provider.toLowerCase()}`,
         });
         await this.dispatchFanout({
             userId,
             eventKey: 'git_auth_expired',
             deduplicated: !inApp.created,
-            title: 'Git Authentication Expired',
-            message: `Your ${provider} authentication has expired. Please reconnect.`,
+            title: words.title,
+            message: words.message,
             actionUrl: '/settings/oauth',
-            actionLabel: 'Reconnect',
+            actionLabel: words.actionLabel,
             urgent: true,
         });
     }
