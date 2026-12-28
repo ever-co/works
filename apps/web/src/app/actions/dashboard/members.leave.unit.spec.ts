@@ -26,7 +26,10 @@ vi.mock('next-intl/server', () => ({
 const TEXTS = 'dashboard.workDetail.leave';
 
 describe('leaveWork', () => {
-    beforeEach(() => leave.mockReset());
+    // In braces: a hook that returns a function has it called after each test.
+    beforeEach(() => {
+        leave.mockReset();
+    });
 
     it('takes the person off the Work', async () => {
         leave.mockResolvedValue({ status: 'success' });
