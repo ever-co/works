@@ -52,7 +52,7 @@ describe('TaskNotificationService', () => {
             context: Record<string, unknown>,
             findById: jest.Mock,
         ): Promise<string> {
-            const naming = new TaskNotificationService(watchers, notifications, {
+            const naming = new TaskNotificationService(watchers, notifications, undefined, {
                 findById,
             } as never);
             await naming.emit('task_assigned', { ...assigned, ...context }, ['u-paul', 'u-lena']);
