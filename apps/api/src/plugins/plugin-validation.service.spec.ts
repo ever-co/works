@@ -389,6 +389,7 @@ describe('PluginValidationService', () => {
                 success: false,
                 message: 'bad',
                 modelResults: [{ name: 'm1', ok: false }],
+                details: { code: 'token_missing' },
             });
             pluginRegistry.get.mockReturnValue(
                 registered({ capabilities: ['ai-provider'], validateConnection }),
@@ -398,7 +399,11 @@ describe('PluginValidationService', () => {
             await expect(
                 service.validateUserPluginConnection('plug-1', 'u-1'),
             ).rejects.toMatchObject({
-                response: { message: 'bad', modelResults: [{ name: 'm1', ok: false }] },
+                response: {
+                    message: 'bad',
+                    modelResults: [{ name: 'm1', ok: false }],
+                    code: 'token_missing',
+                },
             });
         });
 
