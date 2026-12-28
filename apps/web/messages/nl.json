@@ -8023,6 +8023,20 @@
                     "removeFailed": "Kon lid niet verwijderen."
                 }
             },
+            "leave": {
+                "menu": "Meer acties voor dit Work",
+                "action": "Dit Work verlaten",
+                "title": "{name} verlaten?",
+                "description": "Je verliest de toegang tot dit Work en het verdwijnt uit je lijst. Er wordt niets in verwijderd. Alleen met een nieuwe uitnodiging van de eigenaar of een beheerder kom je terug.",
+                "confirm": "Work verlaten",
+                "cancel": "Annuleren",
+                "success": "Je hebt {name} verlaten.",
+                "errors": {
+                    "owner": "Je bent de eigenaar van dit Work en kunt het daarom niet verlaten. Draag het eerst over aan iemand anders.",
+                    "notMember": "Je bent geen lid meer van dit Work. Open je lijst met Works om te zien waar je nog toegang toe hebt.",
+                    "failed": "Je kon dit Work niet verlaten. Probeer het opnieuw."
+                }
+            },
             "schedule": {
                 "page": {
                     "title": "Geplande updates",

@@ -8264,6 +8264,20 @@
                     "removeFailed": "Échec de la suppression du membre."
                 }
             },
+            "leave": {
+                "menu": "Autres actions pour ce Work",
+                "action": "Quitter ce Work",
+                "title": "Quitter {name} ?",
+                "description": "Vous perdez l'accès à ce Work et il disparaît de votre liste. Rien de ce qu'il contient n'est supprimé. Seule une nouvelle invitation du propriétaire ou d'un gestionnaire vous permet de revenir.",
+                "confirm": "Quitter le Work",
+                "cancel": "Annuler",
+                "success": "Vous avez quitté {name}.",
+                "errors": {
+                    "owner": "Vous êtes le propriétaire de ce Work, vous ne pouvez donc pas le quitter. Transférez-le d'abord à une autre personne.",
+                    "notMember": "Vous n'êtes plus membre de ce Work. Ouvrez votre liste de Works pour voir ceux auxquels vous avez encore accès.",
+                    "failed": "Impossible de quitter ce Work. Veuillez réessayer."
+                }
+            },
             "schedule": {
                 "page": {
                     "title": "Mises à jour programmées",

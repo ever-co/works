@@ -8023,6 +8023,20 @@
                     "removeFailed": "Impossibile rimuovere il membro."
                 }
             },
+            "leave": {
+                "menu": "Altre azioni per questo Work",
+                "action": "Lascia questo Work",
+                "title": "Lasciare {name}?",
+                "description": "Perdi l'accesso a questo Work, che scompare dal tuo elenco. Nulla di ciò che contiene viene eliminato. Puoi tornare solo con un nuovo invito del proprietario o di un gestore.",
+                "confirm": "Lascia il Work",
+                "cancel": "Annulla",
+                "success": "Hai lasciato {name}.",
+                "errors": {
+                    "owner": "Sei il proprietario di questo Work, quindi non puoi lasciarlo. Prima cedilo a un'altra persona.",
+                    "notMember": "Non sei più membro di questo Work. Apri il tuo elenco di Works per vedere a quali hai ancora accesso.",
+                    "failed": "Impossibile lasciare questo Work. Riprova."
+                }
+            },
             "schedule": {
                 "page": {
                     "title": "Aggiornamenti programmati",

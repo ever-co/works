@@ -8264,6 +8264,20 @@
                     "removeFailed": "No se pudo eliminar al miembro."
                 }
             },
+            "leave": {
+                "menu": "Más acciones para este Work",
+                "action": "Salir de este Work",
+                "title": "¿Salir de {name}?",
+                "description": "Pierdes el acceso a este Work y desaparece de tu lista. No se elimina nada de lo que contiene. Solo puedes volver con una nueva invitación del propietario o de un administrador.",
+                "confirm": "Salir del Work",
+                "cancel": "Cancelar",
+                "success": "Has salido de {name}.",
+                "errors": {
+                    "owner": "Eres el propietario de este Work, por eso no puedes salir de él. Primero cédelo a otra persona.",
+                    "notMember": "Ya no eres miembro de este Work. Abre tu lista de Works para ver a cuáles sigues teniendo acceso.",
+                    "failed": "No se pudo salir de este Work. Inténtalo de nuevo."
+                }
+            },
             "schedule": {
                 "page": {
                     "title": "Actualizaciones programadas",

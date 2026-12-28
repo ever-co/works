@@ -8023,6 +8023,20 @@
                     "removeFailed": "Gagal menghapus anggota."
                 }
             },
+            "leave": {
+                "menu": "Tindakan lain untuk Work ini",
+                "action": "Keluar dari Work ini",
+                "title": "Keluar dari {name}?",
+                "description": "Anda kehilangan akses ke Work ini dan Work ini hilang dari daftar Anda. Tidak ada isinya yang dihapus. Anda hanya bisa kembali dengan undangan baru dari Pemilik atau seorang Manajer.",
+                "confirm": "Keluar dari Work",
+                "cancel": "Batal",
+                "success": "Anda telah keluar dari {name}.",
+                "errors": {
+                    "owner": "Anda adalah Pemilik Work ini, jadi Anda tidak dapat keluar. Alihkan dahulu kepada orang lain.",
+                    "notMember": "Anda bukan lagi anggota Work ini. Buka daftar Works Anda untuk melihat mana yang masih dapat Anda akses.",
+                    "failed": "Anda tidak dapat keluar dari Work ini. Silakan coba lagi."
+                }
+            },
             "schedule": {
                 "page": {
                     "title": "Pembaruan Terjadwal",

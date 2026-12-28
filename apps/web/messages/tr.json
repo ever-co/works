@@ -8023,6 +8023,20 @@
                     "removeFailed": "Üye kaldırılamadı."
                 }
             },
+            "leave": {
+                "menu": "Bu Work için diğer işlemler",
+                "action": "Bu Work'ten ayrıl",
+                "title": "{name} adlı Work'ten ayrılmak istiyor musunuz?",
+                "description": "Bu Work'e erişiminizi kaybedersiniz ve listenizden kaybolur. İçindeki hiçbir şey silinmez. Yalnızca sahibinin veya bir yöneticinin yeni davetiyle geri dönebilirsiniz.",
+                "confirm": "Work'ten ayrıl",
+                "cancel": "İptal",
+                "success": "{name} adlı Work'ten ayrıldınız.",
+                "errors": {
+                    "owner": "Bu Work'ün sahibi sizsiniz, bu yüzden ondan ayrılamazsınız. Önce başka birine devredin.",
+                    "notMember": "Artık bu Work'ün üyesi değilsiniz. Hangilerine hâlâ erişebildiğinizi görmek için Works listenizi açın.",
+                    "failed": "Bu Work'ten ayrılamadınız. Lütfen tekrar deneyin."
+                }
+            },
             "schedule": {
                 "page": {
                     "title": "Planlanmış Güncellemeler",
