@@ -39,6 +39,8 @@ type PlainPhraseKey =
     | 'approverRemoved'
     | 'approved'
     | 'rejected'
+    | 'reviewApproved'
+    | 'changesRequested'
     | 'instanceCreated'
     | 'commented';
 
@@ -89,6 +91,12 @@ interface AskedKind {
 const ASKED_KINDS: Record<string, AskedKind> = {
     'task.reviewer_added': { named: 'askedToReview', unnamed: 'reviewAsked' },
     'task.approver_added': { named: 'askedToApprove', unnamed: 'approvalAsked' },
+};
+
+/** The `action` of an update row that says what a reviewer answered. */
+const REVIEW_KINDS: Record<string, PlainKind> = {
+    'task.review_approved': { key: 'reviewApproved', details: ['action'] },
+    'task.review_changes_requested': { key: 'changesRequested', details: ['action'] },
 };
 const ASKED_DETAILS = [
     'action',
@@ -169,6 +177,10 @@ function updatePhrase(details: Record<string, unknown>): TaskActivityPhrase | nu
     const askedKind = ASKED_KINDS[String(details.action)];
     if (askedKind) {
         return askedPhrase(askedKind, details);
+    }
+    const reviewKind = REVIEW_KINDS[String(details.action)];
+    if (reviewKind) {
+        return plainPhrase(reviewKind, details);
     }
     if ('scheduledAt' in details) {
         return schedulePhrase(details);
