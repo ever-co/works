@@ -6,7 +6,12 @@ import type {
     TaskCheckResult,
     TaskGateJudgement,
 } from '@ever-works/contracts';
-import { isAppWorkKind } from '@ever-works/contracts';
+import {
+    effectiveRunTimeLimitSeconds,
+    isAppWorkKind,
+    runJobMaxDurationSeconds,
+    TASK_RUN_TIME_LIMIT_SECONDS,
+} from '@ever-works/contracts';
 import { AgentRepository, AgentRunRepository, WorkRepository } from '@ever-works/agent/database';
 // APW-08 T12 — the cloud pre-flight of isolated-run admission (a pure leaf, contracts only).
 import {
@@ -21,6 +26,7 @@ import {
     buildFencedTaskBrief,
     detectDoomLoop,
     fingerprintFailures,
+    type AgentRunContext,
     type DoomLoopVerdict,
     type LoopAttemptSample,
 } from '@ever-works/agent/agents';
@@ -49,6 +55,7 @@ import { TriggerInternalModule } from '../../trigger/worker/modules/trigger-inte
 import { createTriggerLogger } from '../../trigger/worker/trigger-logger';
 // Security: import assertUuid to validate Trigger.dev payload fields before any DB access
 import { assertUuid } from '../../trigger/worker/utils/assert-uuid.utils';
+import { executeWithinTimeLimit } from '../../trigger/worker/utils/run-time-limit.utils';
 
 /**
  * Security (prompt-injection hardening): chat-template control markers that
@@ -245,11 +252,12 @@ export interface AgentTaskExecutePayload {
  * once the LLM dispatch path lands. Status carries through to the
  * UI via the AgentRun row + AGENT_HEARTBEAT_* activity events.
  *
- * maxDuration = 60min per `features/task-tracking/plan.md §15`.
+ * A run stops at its Agent's own time limit, else after 60 minutes per
+ * `features/task-tracking/plan.md §15`; maxDuration only leaves room for that.
  */
 export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecutePayload>({
     id: 'agent-task-execute',
-    maxDuration: 3600,
+    maxDuration: runJobMaxDurationSeconds(TASK_RUN_TIME_LIMIT_SECONDS),
     onFailure: async ({ payload, error }) => {
         if (!payload) return;
         // Security: validate payload IDs before any DB access (defense-in-depth, mirrors agent-heartbeat)
@@ -429,6 +437,7 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 await bestEffort(() => runDenorm.recordQueued(payload.taskId, createdRunId));
             }
 
+            const claimedAt = Date.now();
             const claimed = await runs.markStarted(run.id, ctx?.run?.id ?? null);
             // Honour the CAS: markStarted returns false when the row went terminal
             // first — a user cancel, or the stuck-run sweeper reaping it. Executing
@@ -702,7 +711,7 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
             const scopeContext = taskRow
                 ? `Task scope: mission=${taskRow.missionId ?? 'none'}, idea=${taskRow.ideaId ?? 'none'}, work=${taskRow.workId ?? 'none'}`
                 : null;
-            const result = await runner.execute({
+            const context: AgentRunContext = {
                 runId: run.id,
                 agentId: agent.id,
                 userId: payload.userId,
@@ -721,7 +730,30 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 // nothing rides the queue payload (an old worker
                 // re-delivering an old payload could not carry it).
                 delegationScope: run.delegationScope ?? null,
+            };
+            const { result, reachedLimit } = await executeWithinTimeLimit({
+                runs,
+                runId: run.id,
+                claimedAt,
+                limitSeconds: effectiveRunTimeLimitSeconds(
+                    agent.maxRunDurationSeconds,
+                    TASK_RUN_TIME_LIMIT_SECONDS,
+                ),
+                execute: () => runner.execute(context),
             });
+            if (reachedLimit) {
+                await bestEffort(() =>
+                    runDenorm.recordTerminal(payload.taskId, claimedRunId, 'failed'),
+                );
+                await drainWork(taskRow.workId);
+                return {
+                    status: 'failed',
+                    reason: 'time-limit',
+                    agentId: agent.id,
+                    taskId: payload.taskId,
+                    runId: run.id,
+                };
+            }
 
             // Wave 3 M3 — the PR gate: "a red check opens no PR". After the
             // agent loop succeeds and BEFORE any terminal bookkeeping or the
