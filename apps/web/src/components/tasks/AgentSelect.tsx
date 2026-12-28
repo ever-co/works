@@ -17,6 +17,8 @@ import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /** Matches the bulk Agent read the Teams and Skills surfaces already do. */
 const AGENT_PICKER_LIMIT = 100;
+/** The one more tells whether the server has others than the ones shown. */
+const AGENT_READ_LIMIT = AGENT_PICKER_LIMIT + 1;
 
 /**
  * How an Agent's status is PRESENTED in the picker — icon + badge tone,
@@ -81,11 +83,12 @@ function toOption(agent: AgentPickerOption): ServerSearchOption {
 }
 
 function toPage(agents: readonly AgentPickerOption[]): ServerSearchPage {
-    return { options: agents.map(toOption), hasMore: agents.length >= AGENT_PICKER_LIMIT };
+    const shown = agents.slice(0, AGENT_PICKER_LIMIT);
+    return { options: shown.map(toOption), hasMore: agents.length > AGENT_PICKER_LIMIT };
 }
 
 async function searchAgents(text: string): Promise<ServerSearchPage> {
-    const agents = await listAgentOptionsAction(AGENT_PICKER_LIMIT, text);
+    const agents = await listAgentOptionsAction(AGENT_READ_LIMIT, text);
     return toPage(agents);
 }
 
@@ -138,7 +141,7 @@ export function AgentSelect({
         let cancelled = false;
         void (async () => {
             try {
-                const rows = await listAgentOptionsAction(AGENT_PICKER_LIMIT);
+                const rows = await listAgentOptionsAction(AGENT_READ_LIMIT);
                 if (!cancelled) setAgents(rows);
             } catch (err) {
                 if (!cancelled) {

@@ -31,6 +31,9 @@ describe('the options of an Agent picker', () => {
 
         await listAgentOptionsAction();
         expect(api.list).toHaveBeenLastCalledWith({ limit: 100 });
+
+        await listAgentOptionsAction(5000);
+        expect(api.list).toHaveBeenLastCalledWith({ limit: 101 });
     });
 
     it('answers one Agent with the fields a picker shows, or nothing', async () => {

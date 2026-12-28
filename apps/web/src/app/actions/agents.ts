@@ -170,6 +170,9 @@ export async function importAgentAction(
 // getBudget / runNow / cancelRun) so the AgentActivityClient /
 // AgentSkillsClient / AgentBudgetsClient client components stay clean.
 
+/** One more than a picker shows at once, so it can tell "exactly 100" from "more than 100". */
+const MOST_AGENT_OPTIONS = 101;
+
 /**
  * Options for an Agent picker (the Task detail rail's "Agent" row).
  *
@@ -184,7 +187,7 @@ export async function listAgentOptionsAction(
 ): Promise<AgentPickerOption[]> {
     await ensureAuth();
     const res = await agentsAPI.list({
-        limit: Math.min(100, limit),
+        limit: Math.min(MOST_AGENT_OPTIONS, limit),
         ...(search ? { search } : {}),
     });
     return (res.data ?? []).filter((agent) => agent.status !== 'archived').map(toPickerOption);

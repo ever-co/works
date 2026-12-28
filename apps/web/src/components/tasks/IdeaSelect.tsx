@@ -17,6 +17,8 @@ import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /** Matches the bulk read the Work and Agent pickers already do. */
 const IDEA_PICKER_LIMIT = 100;
+/** The one more tells whether the server has others than the ones shown. */
+const IDEA_READ_LIMIT = IDEA_PICKER_LIMIT + 1;
 
 /**
  * Statuses the picker offers. `dismissed` is deliberately absent: an Idea
@@ -102,12 +104,13 @@ function toOption(idea: IdeaOption): ServerSearchOption {
 }
 
 function toPage(ideas: readonly IdeaOption[]): ServerSearchPage {
-    return { options: ideas.map(toOption), hasMore: ideas.length >= IDEA_PICKER_LIMIT };
+    const shown = ideas.slice(0, IDEA_PICKER_LIMIT);
+    return { options: shown.map(toOption), hasMore: ideas.length > IDEA_PICKER_LIMIT };
 }
 
 async function searchIdeas(text: string): Promise<ServerSearchPage> {
     const ideas = await listProposalsAction(IDEA_PICKER_STATUSES, {
-        limit: IDEA_PICKER_LIMIT,
+        limit: IDEA_READ_LIMIT,
         search: text,
     });
     return toPage(ideas.map(toIdeaOption));
@@ -167,7 +170,7 @@ export function IdeaSelect({
         void (async () => {
             try {
                 const rows = await listProposalsAction(IDEA_PICKER_STATUSES, {
-                    limit: IDEA_PICKER_LIMIT,
+                    limit: IDEA_READ_LIMIT,
                 });
                 if (cancelled) return;
                 setIdeas(rows.map(toIdeaOption));

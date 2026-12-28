@@ -66,18 +66,18 @@ describe('AgentSelect', () => {
 
     it('finds an Agent past the first page', async () => {
         agents.listAgentOptionsAction.mockImplementation(async (_limit: number, text?: string) =>
-            text ? [agent('z', 'Zephyr')] : many(100, (i) => agent(`a${i}`)),
+            text ? [agent('z', 'Zephyr')] : many(101, (i) => agent(`a${i}`)),
         );
         await openPicker(picker);
         await searchAndPick('zep', 'Zephyr');
-        expect(agents.listAgentOptionsAction).toHaveBeenLastCalledWith(100, 'zep');
+        expect(agents.listAgentOptionsAction).toHaveBeenLastCalledWith(101, 'zep');
         expect(onPick).toHaveBeenCalledWith('z');
     });
 
-    it('has no search field when all Agents fit', async () => {
-        agents.listAgentOptionsAction.mockResolvedValue(many(3, (i) => agent(`a${i}`)));
+    it.each([3, 100])('has no search field when all %i Agents fit', async (count) => {
+        agents.listAgentOptionsAction.mockResolvedValue(many(count, (i) => agent(`a${i}`)));
         await openPicker(picker);
-        expect(screen.getAllByRole('option')).toHaveLength(4);
+        expect(screen.getAllByRole('option')).toHaveLength(count + 1);
         expect(screen.queryByTestId('picker-search')).toBeNull();
     });
 });
@@ -86,7 +86,7 @@ describe('IdeaSelect', () => {
     it('finds an Idea past the first page, in the statuses the picker offers', async () => {
         ideas.listProposalsAction.mockImplementation(
             async (_statuses: string[], { search }: { search?: string }) =>
-                search ? [idea('z', 'Zoo guide')] : many(100, (i) => idea(`i${i}`)),
+                search ? [idea('z', 'Zoo guide')] : many(101, (i) => idea(`i${i}`)),
         );
         await openPicker(
             <IdeaSelect value="" onValueChange={onPick} noneLabel="None" testId="picker" />,
@@ -94,8 +94,17 @@ describe('IdeaSelect', () => {
         await searchAndPick('zoo', 'Zoo guide');
         const [statuses, options] = ideas.listProposalsAction.mock.lastCall ?? [];
         expect(statuses).not.toContain('dismissed');
-        expect(options).toEqual({ limit: 100, search: 'zoo' });
+        expect(options).toEqual({ limit: 101, search: 'zoo' });
         expect(onPick).toHaveBeenCalledWith('z');
+    });
+
+    it('has no search field when there are exactly as many Ideas as one page holds', async () => {
+        ideas.listProposalsAction.mockResolvedValue(many(100, (i) => idea(`i${i}`)));
+        await openPicker(
+            <IdeaSelect value="" onValueChange={onPick} noneLabel="None" testId="picker" />,
+        );
+        expect(screen.getAllByRole('option')).toHaveLength(101);
+        expect(screen.queryByTestId('picker-search')).toBeNull();
     });
 });
 
