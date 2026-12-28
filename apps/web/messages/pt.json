@@ -17076,7 +17076,7 @@
             "hidden": "Oculto. Você pode trazer de volta pela Ajuda.",
             "actionFailed": "Não funcionou. Tente novamente.",
             "counter": "{done} de {total}",
-            "counterSkipped": "{done} de {total} · {skipped} ignorados",
+            "counterSkipped": "{done} de {total} · {skipped, plural, one {# ignorado} other {# ignorados}}",
             "allDone": "Tudo feito",
             "completedLine": "Muito bem, está tudo pronto.",
             "dismiss": "Fechar",

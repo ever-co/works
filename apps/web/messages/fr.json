@@ -17075,7 +17075,7 @@
             "hidden": "Masqué. Vous pouvez le retrouver depuis l'aide.",
             "actionFailed": "Cela n'a pas fonctionné. Réessayez.",
             "counter": "{done} sur {total}",
-            "counterSkipped": "{done} sur {total} · {skipped} ignorée(s)",
+            "counterSkipped": "{done} sur {total} · {skipped, plural, one {# ignorée} other {# ignorées}}",
             "allDone": "Tout est fait",
             "completedLine": "C'est bon, vous êtes prêt.",
             "dismiss": "Fermer",

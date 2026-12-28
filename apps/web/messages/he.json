@@ -17075,7 +17075,7 @@
             "hidden": "הוסתר. אפשר להחזיר דרך העזרה.",
             "actionFailed": "זה לא הצליח. נסו שוב.",
             "counter": "{done} מתוך {total}",
-            "counterSkipped": "{done} מתוך {total} · {skipped} דולגו",
+            "counterSkipped": "{done} מתוך {total} · {skipped, plural, one {# דולג} other {# דולגו}}",
             "allDone": "הכול בוצע",
             "completedLine": "יפה, הכול מוכן.",
             "dismiss": "סגירה",

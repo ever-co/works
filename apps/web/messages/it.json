@@ -17076,7 +17076,7 @@
             "hidden": "Nascosto. Puoi ritrovarlo dall'aiuto.",
             "actionFailed": "Non ha funzionato. Riprova.",
             "counter": "{done} di {total}",
-            "counterSkipped": "{done} di {total} · {skipped} saltati",
+            "counterSkipped": "{done} di {total} · {skipped, plural, one {# saltato} other {# saltati}}",
             "allDone": "Tutto fatto",
             "completedLine": "Bene, sei pronto.",
             "dismiss": "Chiudi",

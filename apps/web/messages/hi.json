@@ -17076,7 +17076,7 @@
             "hidden": "छिपा दिया गया। आप इसे सहायता से वापस ला सकते हैं।",
             "actionFailed": "यह नहीं हो पाया। फिर से कोशिश करें।",
             "counter": "{total} में से {done}",
-            "counterSkipped": "{total} में से {done} · {skipped} छोड़े गए",
+            "counterSkipped": "{total} में से {done} · {skipped, plural, one {# छोड़ा गया} other {# छोड़े गए}}",
             "allDone": "सब हो गया",
             "completedLine": "बढ़िया, सब तैयार है।",
             "dismiss": "बंद करें",
