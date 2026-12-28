@@ -179,6 +179,18 @@ export class EmailController {
         return this.emailService.triggerVerification(auth.userId, id);
     }
 
+    /** The address an Agent sends from when nobody names one; the composer shows it. */
+    @UseGuards(AuthSessionGuard)
+    @ApiBearerAuth('JWT-auth')
+    @Get('agents/:agentId/sender')
+    @ApiOperation({ summary: 'The address an Agent sends from by default' })
+    async getAgentSender(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('agentId') agentId: string,
+    ) {
+        return { sender: await this.emailService.getSender(auth.userId, agentId) };
+    }
+
     @UseGuards(AuthSessionGuard)
     @ApiBearerAuth('JWT-auth')
     @Get('messages')
