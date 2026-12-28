@@ -3,10 +3,18 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { taskTemplatesAPI } from '@/lib/api/task-templates';
-import type { InstantiateTemplateInput, TaskTemplateRow } from '@/lib/api/task-templates.shared';
+import { ApiResponseError } from '@/lib/api/server-api';
+import type {
+    InstantiateTemplateInput,
+    SaveTaskTemplateInput,
+    SaveTaskTemplateResult,
+    TaskTemplateRow,
+    TaskTemplateStepRefusal,
+} from '@/lib/api/task-templates.shared';
 import type { Task } from '@/lib/api/tasks';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
+import { freeWorkflowSlug } from '@/lib/tasks/workflow-template-draft.shared';
 
 /**
  * Tasks upgrades — workflow Task Template actions. Listing seeds the
@@ -37,6 +45,59 @@ export async function instantiateTaskTemplateAction(
     const result = await taskTemplatesAPI.instantiate(templateId, input);
     revalidatePath('/tasks');
     return result;
+}
+
+const STEP_REFUSALS: Record<string, TaskTemplateStepRefusal> = {
+    task_template_step_agent: 'agent',
+    task_template_step_work: 'work',
+    task_template_step_repository: 'repositories',
+};
+
+/**
+ * Saves a template. A refusal of one step comes back as a value, because the text of a thrown
+ * error doesn't reach the page in a production build.
+ */
+async function savedOrRefused(
+    save: () => Promise<TaskTemplateRow>,
+): Promise<SaveTaskTemplateResult> {
+    try {
+        const template = await save();
+        revalidatePath('/tasks/templates');
+        return { success: true, template };
+    } catch (error) {
+        if (!(error instanceof ApiResponseError)) throw error;
+        const reason = STEP_REFUSALS[error.code ?? ''];
+        const step = error.details?.step;
+        if (!reason || typeof step !== 'number') throw error;
+        return { success: false, reason, step };
+    }
+}
+
+export async function createTaskTemplateAction(
+    input: SaveTaskTemplateInput,
+): Promise<SaveTaskTemplateResult> {
+    // Security: verify session server-side before mutating data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    // Two templates may share a name, their slugs may not, and a name in another alphabet has none.
+    const { data: existing } = await taskTemplatesAPI.list();
+    const slug = freeWorkflowSlug(
+        input.name,
+        existing.map((template) => template.slug),
+    );
+    return savedOrRefused(() => taskTemplatesAPI.create({ ...input, slug }));
+}
+
+export async function updateTaskTemplateAction(
+    templateId: string,
+    input: SaveTaskTemplateInput,
+): Promise<SaveTaskTemplateResult> {
+    // Security: verify session server-side before mutating data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    return savedOrRefused(() => taskTemplatesAPI.update(templateId, input));
 }
 
 export async function deleteTaskTemplateAction(templateId: string): Promise<{ deleted: true }> {

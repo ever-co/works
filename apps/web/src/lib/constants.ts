@@ -310,6 +310,8 @@ export const ROUTES = {
     DASHBOARD_TASK: (id: string) => `/tasks/${id}`,
     // Phase 18.6 — Tasks templates browser (ADR-010 scaffold).
     DASHBOARD_TASK_TEMPLATES: '/tasks/templates',
+    DASHBOARD_TASK_TEMPLATE_NEW: '/tasks/templates/new',
+    DASHBOARD_TASK_TEMPLATE: (id: string) => `/tasks/templates/${id}`,
     // Skills
     DASHBOARD_SKILLS: '/skills',
     DASHBOARD_SKILL_NEW: '/skills/new',

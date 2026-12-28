@@ -46,6 +46,42 @@ export interface TaskTemplateRow {
  */
 export const TASK_TEMPLATE_DESCRIPTION_MAX_LENGTH = 8000;
 
+/** Limits of `CreateTaskTemplateDto` and `TaskTemplateStepDto`. */
+export const TASK_TEMPLATE_MAX_STEPS = 30;
+export const TASK_TEMPLATE_NAME_MAX_LENGTH = 200;
+export const TASK_TEMPLATE_ABOUT_MAX_LENGTH = 4000;
+export const TASK_TEMPLATE_LABEL_MAX_LENGTH = 80;
+export const TASK_TEMPLATE_STEP_TITLE_MAX_LENGTH = 200;
+export const TASK_TEMPLATE_STEP_PROMPT_MAX_LENGTH = 8000;
+
+export interface TaskTemplateStepInput {
+    title: string;
+    prompt: string | null;
+    agentId: string | null;
+    agentTemplateSlug: string | null;
+    requiresApproval: boolean;
+    /** 0-based positions of the steps this one waits for. */
+    dependsOn: number[];
+    workId: string | null;
+    extraRepos: TaskExtraRepo[] | null;
+}
+
+/** The API replaces the whole list of steps, so every step carries all of its fields. */
+export interface SaveTaskTemplateInput {
+    name: string;
+    description: string | null;
+    /** Left out when they did not change. */
+    labels?: string[];
+    steps: TaskTemplateStepInput[];
+}
+
+export type TaskTemplateStepRefusal = 'agent' | 'work' | 'repositories';
+
+export type SaveTaskTemplateResult =
+    | { success: true; template: TaskTemplateRow }
+    /** `step` is the 0-based position of the step that has to change. */
+    | { success: false; reason: TaskTemplateStepRefusal; step: number };
+
 export interface InstantiateTemplateInput {
     title: string;
     description?: string | null;
