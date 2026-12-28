@@ -199,6 +199,9 @@ export const ROUTES = {
     // documents. Sits BELOW Agents in the sidebar. Session-scoped
     // (`/memory`); the org is resolved from the active scope context.
     DASHBOARD_MEMORY: '/memory',
+    // What's new (AW-14) — every product update of this version. `?category=`
+    // shares a filtered list, `?entry=<slug>` is the link to one update.
+    DASHBOARD_WHATS_NEW: '/whats-new',
     // Meetings (Wave 8, feature a) — owner-scoped captured meetings with
     // their transcripts + AI summaries. Provider-synced recordings land
     // through the ingest spine; these routes are the human surface over
