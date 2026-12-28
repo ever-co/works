@@ -3298,6 +3298,9 @@
                 "notice": "Agenci: {work}",
                 "empty": "Nie ma tu Agentów: {work}. Sprawdź inną kartę.",
                 "showAll": "Pokaż wszystkich Agentów"
+            },
+            "readOnly": {
+                "notice": "Ten agent należy do kogoś z zespołu. Zmienić go może tylko właściciel."
             }
         },
         "runsPage": {

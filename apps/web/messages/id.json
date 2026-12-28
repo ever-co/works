@@ -3298,6 +3298,9 @@
                 "notice": "Agen dari {work}",
                 "empty": "Tidak ada Agen dari {work} di sini. Coba tab lain.",
                 "showAll": "Tampilkan semua Agen"
+            },
+            "readOnly": {
+                "notice": "Agen ini milik rekan kerja Anda. Hanya pemiliknya yang dapat mengubahnya."
             }
         },
         "runsPage": {

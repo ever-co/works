@@ -3329,6 +3329,9 @@
                 "notice": "Agentes de {work}",
                 "empty": "Aquí no hay Agentes de {work}. Prueba otra pestaña.",
                 "showAll": "Mostrar todos los Agentes"
+            },
+            "readOnly": {
+                "notice": "Este Agente es de un compañero. Solo su propietario puede cambiarlo."
             }
         },
         "runsPage": {
