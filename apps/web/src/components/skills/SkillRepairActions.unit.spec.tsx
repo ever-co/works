@@ -28,6 +28,7 @@ vi.mock('@/app/actions/agents', () => ({
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), warning: vi.fn() } }));
 
 import { toast } from 'sonner';
+import { listAgentOptionsAction } from '@/app/actions/agents';
 import { listSkillBindingsAction, repairSkillAction } from '@/app/actions/skills';
 import { SkillRepairActions } from './SkillRepairActions';
 
@@ -199,6 +200,18 @@ it('hands the repair to the Agent the Skill reaches, by name', async () => {
         restart: false,
     });
     await waitFor(() => expect(toast.success).toHaveBeenCalledWith('handedOver(Wren)'));
+});
+
+it('begins with an Agent that is not paused', async () => {
+    vi.mocked(listAgentOptionsAction).mockResolvedValueOnce([
+        { id: 'agent-1', name: 'Wren', slug: 'wren', status: 'paused' },
+        { id: 'agent-2', name: 'Mira', slug: 'mira', status: 'active' },
+    ]);
+    show('missing_requirements', MISSING);
+
+    fireEvent.click(screen.getByTestId('skill-repair-ask'));
+
+    expect(await screen.findByRole('button', { name: 'askNamed(Mira)' })).toBeTruthy();
 });
 
 it('says that the Task is there when its run did not start', async () => {

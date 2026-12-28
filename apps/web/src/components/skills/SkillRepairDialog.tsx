@@ -309,6 +309,17 @@ function MutedBindings({
     );
 }
 
+/** A paused Agent is only the first choice when every other one is paused too. */
+function agentToBeginWith(
+    options: AgentPickerOption[],
+    preferredAgentIds: string[],
+): AgentPickerOption | null {
+    const awake = options.filter((option) => option.status !== 'paused');
+    const candidates = awake.length > 0 ? awake : options;
+    const preferred = candidates.find((option) => preferredAgentIds.includes(option.id));
+    return preferred ?? candidates[0] ?? null;
+}
+
 function AskAgent({
     agent,
     preferredAgentIds = [],
@@ -317,7 +328,7 @@ function AskAgent({
     onAsk,
 }: {
     agent: AgentPickerOption | null;
-    /** The Agents the Skill reaches: the first of them is chosen to begin with. */
+    /** The Agents the Skill reaches: one of them is chosen to begin with. */
     preferredAgentIds?: string[];
     isBusy: boolean;
     onChoose: (agent: AgentPickerOption | null) => void;
@@ -330,8 +341,7 @@ function AskAgent({
 
     const onAgentsLoaded = (options: AgentPickerOption[]) => {
         setAgents(options);
-        const preferred = options.find((option) => preferredAgentIds.includes(option.id));
-        onChoose(preferred ?? options[0] ?? null);
+        onChoose(agentToBeginWith(options, preferredAgentIds));
     };
 
     const submit = (event: React.FormEvent) => {
