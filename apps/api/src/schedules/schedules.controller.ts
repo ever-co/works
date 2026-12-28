@@ -6,6 +6,7 @@ import {
     HttpStatus,
     Optional,
     Param,
+    ParseUUIDPipe,
     Post,
     Query,
     ServiceUnavailableException,
@@ -16,26 +17,34 @@ import { CurrentUser } from '../auth/decorators/user.decorator';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 import { ScopeContextService } from '../scope';
 import {
+    ScheduleBreakerService,
     ScheduleControlService,
     ScheduleOccurrenceService,
     SchedulesService,
 } from '@ever-works/agent/schedules';
 import type {
+    ScheduleBreakerScope,
+    ScheduleBulkPause,
+    ScheduleBulkPauseResult,
+    ScheduleBulkUndoResult,
     ScheduleCalendar,
     ScheduleDuplicateResult,
     ScheduleHealthSummary,
     ScheduleOwnerType,
     SchedulePage,
     SchedulePageFilters,
+    SchedulePausePreview,
     ScheduleRunNowResult,
     ScheduleSourceType,
     ScheduleView,
 } from '@ever-works/agent/schedules';
 import { ScheduleQueryDto } from './dto/schedules-query.dto';
 import {
+    DisableAllSchedulesDto,
     PauseScheduleDto,
     ReassignScheduleDto,
     RunScheduleNowDto,
+    ScheduleBreakerScopeDto,
     ScheduleCalendarQueryDto,
     SchedulePageQueryDto,
     ScheduleWorkspaceQueryDto,
@@ -54,7 +63,7 @@ import { ParseScheduleIdPipe } from './pipes/parse-schedule-id.pipe';
  * query filters by `userId`, so isolation is structural (404-never-403).
  *
  * Schedules workspace: the paged read, the health dry run and the row
- * controls. Literal segments (`page`, `calendar`, `health`) are declared before the
+ * controls. Literal segments (`page`, `calendar`, `health`, `disable-all`, `bulk`) are declared before the
  * `:id` routes, and a schedule id is validated by `ParseScheduleIdPipe`,
  * never `ParseUUIDPipe` — it is `${sourceType}:${ownerId}`.
  */
@@ -70,6 +79,7 @@ export class SchedulesController {
         // module graph without it answers 503 on the control routes only.
         @Optional() private readonly controls?: ScheduleControlService,
         @Optional() private readonly occurrences?: ScheduleOccurrenceService,
+        @Optional() private readonly breaker?: ScheduleBreakerService,
     ) {}
 
     @Get()
@@ -164,6 +174,63 @@ export class SchedulesController {
             userId: auth.userId,
             organizationId: this.scopeContext.getOrganizationId(),
         });
+    }
+
+    @Get('disable-all/preview')
+    @ApiOperation({
+        summary: 'What pausing every schedule would do',
+        description:
+            'Counts the schedules a pause of the workspace, or of one agent, would cover, the missions among them, those it leaves on, and the runs that are going on and would not be stopped. Writes nothing.',
+    })
+    async previewDisableAll(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Query() query: ScheduleBreakerScopeDto,
+    ): Promise<SchedulePausePreview> {
+        return this.requireBreaker().preview(this.context(auth), breakerScope(query));
+    }
+
+    @Post('disable-all')
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 5, ttl: 60_000 } })
+    @ApiOperation({
+        summary: 'Pause every schedule of the workspace or of one agent',
+        description:
+            'Pauses and never deletes. The workspace needs confirm="PAUSE" (400 SCHEDULE_CONFIRMATION_REQUIRED otherwise). Only schedules you may pause are touched. More than 500 answers 409 SCHEDULE_SCOPE_TOO_LARGE before anything is written, none at all 409 SCHEDULE_NOTHING_TO_PAUSE. Runs that are going on are not stopped. Can be undone for 15 minutes.',
+    })
+    async disableAll(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Body() body: DisableAllSchedulesDto,
+    ): Promise<ScheduleBulkPauseResult> {
+        return this.requireBreaker().pauseAll(this.context(auth), breakerScope(body), {
+            confirm: body.confirm,
+        });
+    }
+
+    @Get('bulk/latest')
+    @ApiOperation({
+        summary: 'The newest pause of many schedules that can still be undone',
+        description: 'Yours, in this workspace. `batch` is null when there is none.',
+    })
+    async latestBulkPause(
+        @CurrentUser() auth: AuthenticatedUser,
+    ): Promise<{ batch: ScheduleBulkPause | null }> {
+        const batch = await this.requireBreaker().latest(this.context(auth));
+        return { batch };
+    }
+
+    @Post('bulk/:bulkActionId/undo')
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 5, ttl: 60_000 } })
+    @ApiOperation({
+        summary: 'Undo a pause of many schedules',
+        description:
+            'Resumes exactly the schedules that pause stopped, for 15 minutes (409 UNDO_WINDOW_CLOSED after that, 409 ALREADY_UNDONE the second time). A schedule somebody changed since is left alone and counted in skippedReasons.',
+    })
+    async undoBulkPause(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('bulkActionId', ParseUUIDPipe) bulkActionId: string,
+    ): Promise<ScheduleBulkUndoResult> {
+        return this.requireBreaker().undo(this.context(auth), bulkActionId);
     }
 
     @Post(':id/run-now')
@@ -264,6 +331,18 @@ export class SchedulesController {
         }
         return this.controls;
     }
+
+    private requireBreaker(): ScheduleBreakerService {
+        if (!this.breaker) {
+            throw new ServiceUnavailableException('Pausing every schedule is not available.');
+        }
+        return this.breaker;
+    }
+}
+
+function breakerScope(dto: ScheduleBreakerScopeDto): ScheduleBreakerScope {
+    if (dto.scope === 'agent') return { scope: 'agent', agentId: dto.agentId };
+    return { scope: 'workspace' };
 }
 
 function pageFilters(query: ScheduleWorkspaceQueryDto): SchedulePageFilters {

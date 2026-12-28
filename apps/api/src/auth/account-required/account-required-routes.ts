@@ -132,6 +132,7 @@ export const ACCOUNT_REQUIRED_ROUTES: ReadonlyArray<AccountRequiredRoute> = [
     { method: 'PATCH', path: /^\/api\/agents\/[^/]+$/i, action: 'schedule', when: setsAgentHeartbeat },
     { method: 'POST', path: /^\/api\/agents\/[^/]+\/heartbeat\/resume$/i, action: 'schedule' },
     { method: 'POST', path: /^\/api\/schedules\/[^/]+\/resume$/i, action: 'schedule' },
+    { method: 'POST', path: /^\/api\/schedules\/bulk\/[^/]+\/undo$/i, action: 'schedule' },
     { method: 'POST', path: /^\/api\/fleet\/schedules$/i, action: 'schedule' },
     { method: 'POST', path: /^\/api\/fleet\/schedules\/[^/]+\/resume$/i, action: 'schedule' },
     { method: 'POST', path: /^\/api\/inbound-triggers$/i, action: 'schedule' },
