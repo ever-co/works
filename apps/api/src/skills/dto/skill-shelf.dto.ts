@@ -1,6 +1,7 @@
 import type { Skill } from '@ever-works/agent/skills';
 import type {
     SkillCardState,
+    SkillOpenRepair,
     SkillProvenance,
     SkillReadinessDetail,
     SkillReadinessState,
@@ -34,6 +35,8 @@ export interface SkillReadinessDto {
     readinessDetail: SkillReadinessDetail | null;
     readinessCheckedAt: Date | null;
     cardState: SkillCardState;
+    /** The unfinished Task an Agent repairs this Skill in, or `null`. */
+    openRepair?: SkillOpenRepair | null;
     /**
      * `true` when a re-check did not finish inside its budget: the previous
      * verdict is returned and the card reads "Couldn't check" until the

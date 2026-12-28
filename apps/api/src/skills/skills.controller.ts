@@ -25,6 +25,7 @@ import {
     SkillBindingRepository,
     SkillFilesService,
     SkillReadinessService,
+    SkillRepairService,
     SkillRepository,
     SkillsService,
     SkillTagRepository,
@@ -38,6 +39,7 @@ import {
     deriveSkillCardState,
     normalizeSkillTags,
     type SkillCardState,
+    type SkillOpenRepair,
 } from '@ever-works/contracts';
 import { isTextLikeMime } from '@ever-works/agent/agents';
 import { SkillsFacadeService } from '@ever-works/agent/facades';
@@ -57,6 +59,7 @@ import {
     UpdateSkillDto,
     UploadSkillFileDto,
 } from './dto/skill.dto';
+import type { SkillOpenRepairDto } from './dto/skill-repair.dto';
 import type {
     SkillReadinessDto,
     SkillShelfRowDto,
@@ -104,6 +107,9 @@ export class SkillsController {
         // last + `@Optional()` for the same reason as above; unbound, every
         // shelf query is the user-scoped one it was before.
         @Optional() private readonly scopeContext?: ScopeContextService,
+        // Open repairs. Appended last + `@Optional()` as above; unbound, no
+        // Skill reports one.
+        @Optional() private readonly repairs?: SkillRepairService,
     ) {}
 
     @Get('catalog')
@@ -178,6 +184,7 @@ export class SkillsController {
             ownershipScope,
         );
         const ids = rows.map((row) => row.id);
+        const readingRepairs = this.openRepairsOf(auth.userId, ids);
         const [tagsBySkill, bindingCounts, counts] = await Promise.all([
             this.skillTags?.findBySkillIds(ids, auth.userId) ?? new Map<string, string[]>(),
             this.skillBindings?.countBySkillIds(ids, auth.userId) ?? new Map<string, number>(),
@@ -190,8 +197,10 @@ export class SkillsController {
                 ownershipScope,
             ),
         ]);
-        const data: SkillShelfRowDto[] = rows.map((row) =>
+        const openRepairs = await readingRepairs;
+        const data: Array<SkillShelfRowDto & SkillOpenRepairDto> = rows.map((row) =>
             Object.assign(row, {
+                openRepair: openRepairs.get(row.id) ?? null,
                 tags: tagsBySkill.get(row.id) ?? [],
                 cardState: deriveSkillCardState(row),
                 provenance: provenanceOf(row, provenanceSources),
@@ -256,7 +265,8 @@ export class SkillsController {
         if (!skill) {
             throw new NotFoundException(`Skill ${id} not found.`);
         }
-        return skill;
+        if (!this.repairs) return skill;
+        return Object.assign(skill, { openRepair: await this.openRepairOf(auth.userId, id) });
     }
 
     // ── Phase 9 — write paths ────────────────────────────────────
@@ -514,7 +524,8 @@ export class SkillsController {
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
     ): Promise<SkillReadinessDto> {
-        return readinessDto(await this.service.getOne(auth.userId, id, this.ownershipScope()));
+        const skill = await this.service.getOne(auth.userId, id, this.ownershipScope());
+        return this.readinessAnswer(auth.userId, skill);
     }
 
     @Post(':id/readiness/refresh')
@@ -529,7 +540,7 @@ export class SkillsController {
         @Param('id', ParseUUIDPipe) id: string,
     ): Promise<SkillReadinessDto> {
         const skill = await this.service.getOne(auth.userId, id, this.ownershipScope());
-        if (!this.readiness) return readinessDto(skill);
+        if (!this.readiness) return this.readinessAnswer(auth.userId, skill);
 
         let timer: ReturnType<typeof setTimeout> | undefined;
         const budget = new Promise<'timeout'>((resolve) => {
@@ -541,10 +552,10 @@ export class SkillsController {
         );
         const outcome = await Promise.race([work, budget]);
         if (timer) clearTimeout(timer);
-        if (outcome === 'done') return readinessDto(skill);
+        if (outcome === 'done') return this.readinessAnswer(auth.userId, skill);
         // Over budget or failed: the previous verdict, honestly labelled.
         return {
-            ...readinessDto(skill),
+            ...(await this.readinessAnswer(auth.userId, skill)),
             cardState: stateOrUnknown(skill),
             stale: true,
         };
@@ -599,6 +610,26 @@ export class SkillsController {
             .catch(() => undefined);
     }
 
+    private async readinessAnswer(userId: string, skill: Skill): Promise<SkillReadinessDto> {
+        return {
+            ...readinessDto(skill),
+            openRepair: await this.openRepairOf(userId, skill.id),
+        };
+    }
+
+    private async openRepairOf(userId: string, skillId: string): Promise<SkillOpenRepair | null> {
+        const openRepairs = await this.openRepairsOf(userId, [skillId]);
+        return openRepairs.get(skillId) ?? null;
+    }
+
+    private async openRepairsOf(
+        userId: string,
+        skillIds: string[],
+    ): Promise<Map<string, SkillOpenRepair>> {
+        if (!this.repairs) return new Map();
+        return this.repairs.openRepairsOf(userId, skillIds, this.ownershipScope());
+    }
+
     /**
      * Skills shelf — the request's active workspace, as the ownership scope
      * every shelf read and write is narrowed to (FR-57: another workspace's
@@ -630,7 +661,7 @@ export class SkillsController {
     }
 }
 
-function readinessDto(skill: Skill): SkillReadinessDto {
+export function readinessDto(skill: Skill): SkillReadinessDto {
     return {
         id: skill.id,
         readiness: skill.readiness ?? 'unknown',
@@ -645,7 +676,7 @@ function readinessDto(skill: Skill): SkillReadinessDto {
  * "Couldn't check" (`check_failed`) — never the neutral "Not checked yet" a
  * Skill carries before anything has looked at it.
  */
-function stateOrUnknown(skill: Skill): SkillCardState {
+export function stateOrUnknown(skill: Skill): SkillCardState {
     const state = deriveSkillCardState(skill);
     return state === 'disabled' || state === 'needs_review' ? state : 'check_failed';
 }

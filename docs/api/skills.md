@@ -50,6 +50,38 @@ A refusal is a `422` with a `code`: `runNotCompleted` (the run is still open,
 failed or was cancelled), `notProposed` (the Skill waits for no review) or
 `stillDrafting` (its text is not there yet).
 
+## Repairing a Skill
+
+A Skill no run can use says why in `readiness`. One route repairs it:
+`POST /api/skills/:id/repair`, 202. (10/min)
+
+| `action`   | Body                   | What it does                                                                        |
+| ---------- | ---------------------- | ----------------------------------------------------------------------------------- |
+| `attach`   | `targetType, targetId` | Creates the binding. `targetType: "tenant"` needs no `targetId`.                    |
+| `unmute`   |                        | Switches every binding on that is muted for the runs of Agents.                     |
+| `enable`   |                        | Switches the Skill on.                                                              |
+| `recheck`  |                        | Checks the Skill again.                                                             |
+| `delegate` | `agentId`, `restart?`  | Opens one Task for that Agent, which lists everything that is missing, and runs it. |
+
+The answer is `{action, bindingId?, unmutedCount?, taskId?, runId?, runState?, readiness}`.
+`readiness` is the Skill after the repair, with `stale: true` when the check did
+not finish in time. `runState` is `started`, `queued` (no free slot yet, or the
+Agent is paused), `starting` (the answer did not wait for it) or `failed`: the
+Task is there, and it can be run from its own page.
+
+A Skill has at most one unfinished repair Task. While there is one, the Skill
+carries it as `openRepair: {taskId, taskSlug, agentId, agentName, openedAt, openedById}`
+in the list, in `GET /api/skills/:id` and in its readiness. `restart: true` cancels
+that Task and opens a new one. The Task is private to you, like the Skill.
+
+A refusal has a `code`:
+
+| Status | `code`             | Meaning                                                                             |
+| ------ | ------------------ | ----------------------------------------------------------------------------------- |
+| 409    | `bindingExists`    | It is attached there already. The body names `bindingId` and `isMuted`.             |
+| 409    | `repairInProgress` | A repair is open. The body has the fields of `openRepair`.                          |
+| 422    | `nothingToRepair`  | The Skill is ready, switched off or waits for a review. The body names `cardState`. |
+
 ## Bindings
 
 Many-to-many between Skills and targets (Agent / Work / Mission /
