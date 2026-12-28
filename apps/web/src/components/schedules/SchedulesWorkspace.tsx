@@ -1,5 +1,6 @@
 'use client';
 
+import { toast } from 'sonner';
 import { useRouter } from '@/i18n/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { Loader2 } from 'lucide-react';
@@ -15,6 +16,7 @@ import { SchedulesCreateMenu } from './SchedulesCreateMenu';
 import { SchedulesDegradedNotice } from './SchedulesDegradedNotice';
 import { SchedulesEmptyState } from './SchedulesEmptyState';
 import { SchedulesFilters } from './SchedulesFilters';
+import { answerOrNone } from './schedule-answer';
 import { ScheduleSourceChips } from './ScheduleSourceChips';
 import {
     EMPTY_SCHEDULE_FILTERS,
@@ -156,7 +158,9 @@ export function SchedulesWorkspace({
             let loaded = 0;
             try {
                 do {
-                    const response = await getSchedulePage({ ...pageParamsFor(filters), cursor });
+                    const response = await answerOrNone(
+                        getSchedulePage({ ...pageParamsFor(filters), cursor }),
+                    );
                     if (!isCurrent()) return;
                     if (!response.ok) {
                         setFailed(true);
@@ -183,7 +187,7 @@ export function SchedulesWorkspace({
     );
 
     const loadHealth = useCallback(async () => {
-        const response = await getScheduleHealth();
+        const response = await answerOrNone(getScheduleHealth());
         if (response.ok) {
             setHealth(response.summary);
             setHealthFailed(false);
@@ -253,16 +257,20 @@ export function SchedulesWorkspace({
         const request = ++generation.current;
         setLoadingMore(true);
         try {
-            const response = await getSchedulePage({
-                ...pageParamsFor(filters),
-                cursor: page.nextCursor,
-            });
+            const response = await answerOrNone(
+                getSchedulePage({
+                    ...pageParamsFor(filters),
+                    cursor: page.nextCursor,
+                }),
+            );
             if (request !== generation.current) return;
             if (response.ok) {
                 setItems((current) => [...current, ...response.page.items]);
                 setKnownAgents((known) => withAgentsFrom(known, response.page.items));
                 setPage(response.page);
                 setPagesLoaded((count) => count + 1);
+            } else {
+                toast.error(t('fetchFailed'));
             }
         } finally {
             setLoadingMore(false);

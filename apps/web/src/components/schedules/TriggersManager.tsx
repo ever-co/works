@@ -23,6 +23,7 @@ import {
     deleteInboundTriggerAction,
 } from '@/app/actions/dashboard/inbound-triggers';
 import type { InboundTriggerView, InboundTriggerWithSecret } from '@/lib/api/inbound-triggers';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { ActivityTimestamp } from '@/components/activity-log/ActivityTimestamp';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 
@@ -42,6 +43,7 @@ const NAME_PLACEHOLDER = '{name}';
  */
 export function TriggersManager({ createRef }: { createRef?: RefObject<(() => void) | null> }) {
     const t = useTranslations('dashboard.triggers');
+    const answerOf = useAnswerOf();
     const [triggers, setTriggers] = useState<InboundTriggerView[]>([]);
     const [loading, setLoading] = useState(true);
     const [createOpen, setCreateOpen] = useState(false);
@@ -71,14 +73,14 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
 
     const load = useCallback(async () => {
         setLoading(true);
-        const res = await listInboundTriggersAction();
+        const res = await answerOf(listInboundTriggersAction(), { canRepeat: true });
         if (res.success) {
             setTriggers(res.data);
         } else {
             toast.error(res.error || t('toast.loadFailed'));
         }
         setLoading(false);
-    }, [t]);
+    }, [answerOf, t]);
 
     useEffect(() => {
         void load();
@@ -93,11 +95,13 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
     const handleCreate = async () => {
         if (isSubmitting || name.trim().length === 0) return;
         setIsSubmitting(true);
-        const res = await createInboundTriggerAction({
-            name: name.trim(),
-            description: description.trim() || undefined,
-            taskTitleTemplate: taskTitleTemplate.trim() || undefined,
-        });
+        const res = await answerOf(
+            createInboundTriggerAction({
+                name: name.trim(),
+                description: description.trim() || undefined,
+                taskTitleTemplate: taskTitleTemplate.trim() || undefined,
+            }),
+        );
         setIsSubmitting(false);
         if (res.success) {
             setTriggers((prev) => [res.data.trigger, ...prev]);
@@ -113,7 +117,7 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
     const handleRotate = async (id: string) => {
         if (busyId) return;
         setBusyId(id);
-        const res = await rotateInboundTriggerSecretAction(id);
+        const res = await answerOf(rotateInboundTriggerSecretAction(id));
         setBusyId(null);
         if (res.success) {
             setTriggers((prev) => prev.map((row) => (row.id === id ? res.data.trigger : row)));
@@ -129,8 +133,8 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
         setBusyId(row.id);
         const res =
             row.status === 'active'
-                ? await pauseInboundTriggerAction(row.id)
-                : await resumeInboundTriggerAction(row.id);
+                ? await answerOf(pauseInboundTriggerAction(row.id), { canRepeat: true })
+                : await answerOf(resumeInboundTriggerAction(row.id), { canRepeat: true });
         setBusyId(null);
         if (res.success) {
             setTriggers((prev) => prev.map((r) => (r.id === row.id ? res.data : r)));
@@ -145,7 +149,7 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
         // gate on an explicit confirm so a mis-tapped trash icon can't delete.
         if (!window.confirm(t('confirmDelete'))) return;
         setBusyId(id);
-        const res = await deleteInboundTriggerAction(id);
+        const res = await answerOf(deleteInboundTriggerAction(id));
         setBusyId(null);
         if (res.success) {
             setTriggers((prev) => prev.filter((r) => r.id !== id));

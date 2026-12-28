@@ -21,7 +21,7 @@ const toastError = vi.fn();
 vi.mock('sonner', () => ({
     toast: {
         success: (...args: unknown[]) => toastSuccess(...args),
-        error: (m: string) => toastError(m),
+        error: (...args: unknown[]) => toastError(...args),
     },
 }));
 
@@ -70,6 +70,7 @@ import {
     runScheduleNow,
 } from '@/app/actions/dashboard/schedules';
 import type { ScheduleControls, ScheduleEntry } from '@/lib/api/schedules';
+import { lostConnection } from '@/lib/__tests__/lost-connection';
 
 const T = 'dashboard.schedules';
 
@@ -306,6 +307,41 @@ describe('ScheduleRowMenu', () => {
         // FL-13 (12bf1cc10): run-now now says whether the member confirmed a run on a computer.
         expect(runScheduleNow).toHaveBeenCalledWith('recurring_task:t-1', { confirm: false });
         expect(onChanged).toHaveBeenCalled();
+    });
+
+    const morningScan = () =>
+        schedule(
+            {
+                id: 'recurring_task:t-1',
+                sourceType: 'recurring_task',
+                ownerId: 't-1',
+                ownerName: 'Morning scan',
+            },
+            { runNow: true, pause: true, disabledReasons: { resume: 'notPaused' } },
+        );
+
+    it('says a run may have started when no answer came, and offers to look for it', async () => {
+        vi.mocked(runScheduleNow).mockRejectedValue(lostConnection());
+        render(<ScheduleRowMenu schedule={morningScan()} />);
+        await openMenu('Morning scan');
+        fireEvent.click(screen.getByTestId('schedule-control-runNow'));
+
+        await waitFor(() => expect(toastError).toHaveBeenCalled());
+        const [text, options] = toastError.mock.calls[0];
+        expect(text).toBe(`${T}.noAnswer`);
+        expect(options.description).toBe('common.lostStart.mayHaveStarted');
+        options.action.onClick();
+        expect(push).toHaveBeenCalledWith('/tasks/t-1');
+        expect(runScheduleNow).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not claim that nothing was changed when a pause got no answer', async () => {
+        vi.mocked(pauseSchedule).mockRejectedValue(lostConnection());
+        render(<ScheduleRowMenu schedule={morningScan()} />);
+        await openMenu('Morning scan');
+        fireEvent.click(screen.getByTestId('schedule-control-pause'));
+
+        await waitFor(() => expect(toastError).toHaveBeenCalledWith(`${T}.noAnswer`));
     });
 
     /** FL-13 (12bf1cc10, FR-25) — a Command schedule on a computer, which runs on a real machine. */
