@@ -59,6 +59,14 @@ describe('GET /api/runs/export (web route)', () => {
         expect(await response.text()).toBe('startedAt\n');
     });
 
+    it('takes the last days, the reason and the tool the list is filtered by along', async () => {
+        const query = '?windowDays=30&failureCode=timeout&tool=search.query';
+
+        await GET(request(query));
+
+        expect(fetchMock.mock.calls[0][0]).toBe(`http://api.example/runs/export${query}`);
+    });
+
     it('brings a refusal back with its code and limit', async () => {
         const refusal = {
             code: 'runs.exportTooLarge',
