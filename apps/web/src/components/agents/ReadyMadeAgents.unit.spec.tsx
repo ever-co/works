@@ -75,7 +75,9 @@ describe('ReadyMadeAgents', () => {
         expect(alert).toHaveTextContent('Content Marketer');
         expect(within(alert).getByRole('link')).toHaveAttribute('href', '/agents');
         expect(push).not.toHaveBeenCalled();
-        expect(screen.getByTestId('ready-made-create-a-newer-one')).toBeEnabled();
+        await waitFor(() =>
+            expect(screen.getByTestId('ready-made-create-a-newer-one')).toBeEnabled(),
+        );
     });
 
     it('asks to look first when no answer arrived, because the Agent may exist by now', async () => {
