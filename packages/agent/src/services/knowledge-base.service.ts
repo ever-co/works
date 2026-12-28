@@ -5621,6 +5621,16 @@ export class KnowledgeBaseService {
     }
 }
 
+/** 403 with a code, so a screen can tell a lock from a missing permission. */
+function lockedException(message: string): ForbiddenException {
+    return new ForbiddenException({
+        statusCode: 403,
+        error: 'Forbidden',
+        code: 'KbDocumentLocked',
+        message,
+    });
+}
+
 /**
  * Memory facets — collapse the single-value `class` and the multi-value
  * `classes` filters into one list for the repository.
@@ -5632,16 +5642,6 @@ export class KnowledgeBaseService {
  * answered the same contradiction differently). Returns `undefined` — not
  * `[]` — when no class filter was requested.
  */
-/** 403 with a code, so a screen can tell a lock from a missing permission. */
-function lockedException(message: string): ForbiddenException {
-    return new ForbiddenException({
-        statusCode: 403,
-        error: 'Forbidden',
-        code: 'KbDocumentLocked',
-        message,
-    });
-}
-
 function mergeClassFilters(opts: {
     class?: KbDocumentClass;
     classes?: KbDocumentClass[];
