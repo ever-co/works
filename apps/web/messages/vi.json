@@ -4618,7 +4618,13 @@
                 "saveFailed": "Không lưu được",
                 "targetRequired": "Hãy chọn đối tượng trước.",
                 "bindFailed": "Không gắn được",
-                "unbindFailed": "Không gỡ được ràng buộc"
+                "unbindFailed": "Không gỡ được ràng buộc",
+                "alreadyAttached": "Skill này đã được gắn ở đó rồi.",
+                "contentUse": "Dùng cả khi viết nội dung",
+                "contentUseTooLong": "Quá dài cho các lượt chạy viết nội dung: Skill sẽ bị bỏ qua.",
+                "attachedTimes": "{count, plural, =2 {Đã gắn hai lần} other {Đã gắn # lần}}",
+                "removeOne": "Gỡ một",
+                "bindingChangeFailed": "Chưa lưu được thay đổi. Hãy thử lại."
             },
             "tabs": {
                 "label": "Các mục của Skill",

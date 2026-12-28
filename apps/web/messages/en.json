@@ -4910,7 +4910,13 @@
                 "saveFailed": "Save failed",
                 "targetRequired": "Choose a target first.",
                 "bindFailed": "Bind failed",
-                "unbindFailed": "Unbind failed"
+                "unbindFailed": "Unbind failed",
+                "alreadyAttached": "This Skill is attached there already.",
+                "contentUse": "Also use it when content is written",
+                "contentUseTooLong": "Too long for content runs: it would be left out.",
+                "attachedTimes": "{count, plural, =2 {Attached twice} other {Attached # times}}",
+                "removeOne": "Remove one",
+                "bindingChangeFailed": "The change was not saved. Try again."
             },
             "newPage": {
                 "title": "New Skill",
