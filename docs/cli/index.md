@@ -71,9 +71,9 @@ Options:
 Commands:
   auth                Authentication commands
   org                 Choose the organization you work in (list, use)
-  work [options]      Work management commands
+  work                Work management commands
   plugins [options]   Manage plugins
-  fleet [options]     Your computers
+  fleet               Your computers
   completion <shell>  Print a shell completion script (bash, zsh or fish)
   kb [options]        Knowledge Base commands (list, get, upload, lock, unlock)
   help [command]      display help for command

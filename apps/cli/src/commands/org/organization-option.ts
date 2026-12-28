@@ -58,7 +58,13 @@ export function addOrganizationOption(
     const scopedCommands = program.commands
         .flatMap(withSubcommands)
         .filter((command) => !unscopedCommands.includes(command));
-    const extendedCommands = scopedCommands.filter((command) => !hasOwnFlag(command));
+    // A group reads the options that stand behind its commands, so it takes the flag only when
+    // every one of its commands does. It would swallow the `--org` of `runners install` otherwise.
+    const takesFlag = (command: Command) =>
+        scopedCommands.includes(command) && !hasOwnFlag(command);
+    const extendedCommands = scopedCommands.filter((command) =>
+        withSubcommands(command).every(takesFlag),
+    );
     const carriers = new Set<Command>([program, ...extendedCommands]);
 
     program.enablePositionalOptions();

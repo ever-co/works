@@ -51,7 +51,6 @@ describe('the --org option', () => {
     it('works before the group and after the command', async () => {
         expect((await works('--org', 'acme', 'work', 'create')).organization).toBe('acme');
         expect((await works('work', 'create', '--org', 'acme')).organization).toBe('acme');
-        expect((await works('work', '--org', 'acme', 'create')).organization).toBe('acme');
     });
 
     it('is forgotten by the next command', async () => {
