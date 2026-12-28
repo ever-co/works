@@ -9,6 +9,9 @@ import type { Skill } from '../entities/skill.entity';
 /** What the Agent reads. The names come from a Skill, which may be somebody else's text. */
 const NAME_MAX_CHARS = 200;
 
+/** A longer title is refused when the Task is created. */
+const TASK_TITLE_MAX_CHARS = 200;
+
 const KIND_NAMES: Record<SkillRequirementKind, string> = {
     tool: 'Tool',
     credential: 'Credential',
@@ -27,7 +30,8 @@ const REASONS: Record<SkillRequirementReason, string> = {
 };
 
 export function skillRepairTaskTitle(skill: Pick<Skill, 'title'>): string {
-    return `Fix requirements for Skill: ${oneLine(skill.title)}`;
+    const title = `Fix requirements for Skill: ${oneLine(skill.title)}`;
+    return title.slice(0, TASK_TITLE_MAX_CHARS);
 }
 
 /** Names every requirement that is not met, by its own identifier and never with a value. */
@@ -66,10 +70,13 @@ function reachLines(detail: SkillReadinessDetail | null): string[] {
 }
 
 function requirementLines(detail: SkillReadinessDetail | null): string[] {
-    const unmet = (detail?.requirements ?? []).filter((row) => row.status !== 'met');
+    const shown = detail?.requirements ?? [];
+    const unmet = shown.filter((row) => row.status !== 'met');
     const lines = unmet.map(requirementLine);
     const hiddenCount = detail?.truncatedCount ?? 0;
-    if (hiddenCount > 0) {
+    // The rows that are met come last: once one of them is shown, nothing that is missing was cut.
+    const isEveryShownRowUnmet = unmet.length === shown.length;
+    if (hiddenCount > 0 && isEveryShownRowUnmet) {
         lines.push(`More than fits here. The page of the Skill counts ${hiddenCount} more.`);
     }
     return lines;

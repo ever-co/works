@@ -204,6 +204,30 @@ describe('asking an Agent to repair a Skill', () => {
         });
     });
 
+    it('cuts the title of the Task when the Skill has a very long one', async () => {
+        const { repairs, skill, tasks } = bench();
+        skill.title = 'r'.repeat(200);
+
+        await askWren(repairs);
+
+        expect(tasks[0].title).toHaveLength(200);
+        expect(tasks[0].title.startsWith('Fix requirements for Skill: rrr')).toBe(true);
+    });
+
+    it('counts what did not fit only when it can be missing', async () => {
+        const cut = { truncated: true, truncatedCount: 5 };
+        const allMissing = bench({
+            detail: detailOf({ ...cut, requirements: detailOf().requirements.slice(0, 2) }),
+        });
+        const restIsMet = bench({ detail: detailOf(cut) });
+
+        await askWren(allMissing.repairs);
+        await askWren(restIsMet.repairs);
+
+        expect(allMissing.tasks[0].description).toContain('counts 5 more');
+        expect(restIsMet.tasks[0].description).not.toContain('counts 5 more');
+    });
+
     it('answers a second request with the Task that is open', async () => {
         const { repairs, tasks } = bench();
         await askWren(repairs);
