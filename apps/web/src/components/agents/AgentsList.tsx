@@ -76,6 +76,10 @@ export interface AgentsListProps {
     filters?: AgentsListFilters;
     /** The Agents could not be read. */
     failed?: boolean;
+    /** `agents` is all this list can show, so there is no "Load more". */
+    hasOnlyFirstPart?: boolean;
+    /** Said when a filtered list is empty: the person may well have other Agents. */
+    emptyFilterText?: string;
 }
 
 export function AgentsList({
@@ -86,6 +90,8 @@ export function AgentsList({
     view = 'mine',
     filters = NO_AGENTS_LIST_FILTERS,
     failed = false,
+    hasOnlyFirstPart = false,
+    emptyFilterText,
 }: AgentsListProps) {
     const t = useTranslations('dashboard.agentsPage');
     // The composer restarts its typing animation whenever this list changes, so it is kept stable.
@@ -221,6 +227,8 @@ export function AgentsList({
                 view={view}
                 filters={filters}
                 failed={failed}
+                hasOnlyFirstPart={hasOnlyFirstPart}
+                emptyFilterText={emptyFilterText}
             />
         </div>
     );

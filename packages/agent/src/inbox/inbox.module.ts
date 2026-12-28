@@ -8,6 +8,7 @@ import { NotificationsModule } from '../notifications/notifications.module';
 import { ActivityLogModule } from '../activity-log/activity-log.module';
 import { DomainEventsModule } from '../domain-events/domain-events.module';
 import { InboxService } from './inbox.service';
+import { InboxAnswerUndoService } from './inbox-answer-undo.service';
 import { InboxBudgetAlertListener } from './inbox-budget-alert.listener';
 
 /**
@@ -50,7 +51,12 @@ import { InboxBudgetAlertListener } from './inbox-budget-alert.listener';
         // EW-P3-1 — `inbox.item.*` domain events.
         DomainEventsModule,
     ],
-    providers: [InboxItemRepository, InboxService, InboxBudgetAlertListener],
-    exports: [InboxItemRepository, InboxService],
+    providers: [
+        InboxItemRepository,
+        InboxService,
+        InboxAnswerUndoService,
+        InboxBudgetAlertListener,
+    ],
+    exports: [InboxItemRepository, InboxService, InboxAnswerUndoService],
 })
 export class InboxModule {}

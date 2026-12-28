@@ -25,6 +25,8 @@ export * from './work-site-content.service';
 export * from './item-health.service';
 export * from './item-source-validation-scheduler.service';
 export * from './item-relations-fill.service';
+export * from './item-pictures-capture.service';
+export * from './item-pictures-report';
 export * from './generator-form-schema.service';
 export * from './works-manifest.service';
 export * from './webhook-delivery.service';
@@ -102,6 +104,9 @@ export * from './memory-fact-sweep.service';
 export * from './memory-fact-recall.service';
 export * from './agent-memory-fact-tools';
 export * from './memory-facts.module';
+// The Missions and Teams the Memory page can be narrowed to.
+export * from './org-memory-groups.service';
+export * from './org-memory-groups.module';
 // `encodeCursor` / `decodeCursor` are declared in BOTH `knowledge-library.service`
 // (base64url of a JSON `{ o }` payload) and `memory-fact.service` (base64url of an
 // `o:<n>` payload). They are different encodings, so neither can be dropped, and a

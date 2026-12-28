@@ -218,5 +218,11 @@
         "paidPlan": "ücretli planınız",
         "eventTitle": "Faturalama",
         "action": "Faturalamayı yönet"
+    },
+    "test-email": {
+        "title": "Test e-postası",
+        "message": "E-posta çalışıyor. E-posta seçeneğini açtığınız bildirimler bu adrese gelir.",
+        "reason": "Bildirim ayarlarınızdan bir test e-postası istediğiniz için bu e-postayı aldınız.",
+        "action": "Bildirim ayarlarını aç"
     }
 }

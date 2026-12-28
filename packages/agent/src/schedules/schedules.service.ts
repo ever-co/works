@@ -42,6 +42,9 @@ import {
 import { buildScheduleControls } from './schedule-controls';
 import { scheduleFailuresOf } from './recurring-task-failures';
 import { NODE_SCHEDULE_PORT, type NodeScheduleSource } from './node-schedule.port';
+import { fireOfCommandRun, fireOfSourceCheck, fireOfUpstreamSync } from './schedule-last-fire';
+import type { ScheduleTiming, TimedSchedule } from './schedule-timing';
+import { nextWorkCadenceRun } from '../services/work-schedule-cadence';
 import type {
     ScheduleHealthReason,
     ScheduleHealthSummary,
@@ -119,6 +122,8 @@ type AgentSummary = Pick<Agent, 'id' | 'name' | 'status'>;
 interface ProjectedRow {
     view: ScheduleView;
     facts: Omit<ScheduleHealthInput, 'now'>;
+    /** What the calendar needs besides the cadence. */
+    timing?: ScheduleTiming;
     /** The owner's own status when the row's status is not it (a paused heartbeat). */
     ownerStatus?: ScheduleStatus;
     /** The row reads paused because its whole Work is. */
@@ -154,6 +159,7 @@ function withWorkPause(
             nextRunReasonKey: 'paused',
         },
         facts: { ...row.facts, paused: true },
+        timing: row.timing,
         ownerStatus: row.ownerStatus ?? row.view.status,
         workPaused: true,
         workReadOnly: row.workReadOnly,
@@ -441,6 +447,28 @@ export class SchedulesService {
     async findOne(scope: ScheduleScope, id: string): Promise<ScheduleView | null> {
         const { rows } = await this.collect(scope, new Date(), 'all');
         return rows.find((row) => row.view.id === id)?.view ?? null;
+    }
+
+    /**
+     * The rows of the page read, unpaged, with what the calendar works their
+     * times out from. Same scope and same filters as {@link getPage}.
+     */
+    async getTimedSchedules(
+        scope: ScheduleScope,
+        filters: SchedulePageFilters,
+        now: Date,
+    ): Promise<{ schedules: TimedSchedule[]; degraded: ScheduleSourceType[] }> {
+        const { rows, degraded } = await this.collect(scope, now, 'all');
+        const byId = new Map(rows.map((row) => [row.view.id, row]));
+        const views = this.applyPageFilters(
+            rows.map((row) => row.view),
+            filters,
+        ).sort(compareRows);
+        const schedules = views.map((view) => {
+            const row = byId.get(view.id);
+            return { view, facts: row.facts, timing: row.timing ?? {} };
+        });
+        return { schedules, degraded };
     }
 
     private applyPageFilters(views: ScheduleView[], filters: SchedulePageFilters): ScheduleView[] {
@@ -759,6 +787,12 @@ export class SchedulesService {
                         requiresAgent: true,
                         agentResolved,
                     },
+                    timing: {
+                        nextAt: task.nextOccurrenceAt ?? null,
+                        timeZone: task.recurrenceTimezone ?? null,
+                        createdAt: task.createdAt ?? null,
+                        skippedAt: task.recurrenceSkippedAt ?? null,
+                    },
                 };
             });
             await this.attachComputerChips(scope, projected, rows);
@@ -835,6 +869,10 @@ export class SchedulesService {
                         paused: heartbeatPaused || agent.status === AgentStatus.PAUSED,
                         ownerArchived: agent.status === AgentStatus.ARCHIVED,
                     },
+                    timing: {
+                        nextAt: agent.nextHeartbeatAt ?? null,
+                        createdAt: agent.createdAt ?? null,
+                    },
                 };
             });
         } catch (error) {
@@ -907,6 +945,7 @@ export class SchedulesService {
                             paused: ws.status === WorkScheduleStatus.PAUSED,
                             ownerArchived: work?.status === 'archived',
                         },
+                        timing: { nextAt: nextWorkUpdateAt(ws), recordId: ws.id },
                     },
                     ws.work,
                 );
@@ -1011,6 +1050,7 @@ export class SchedulesService {
                         // Mission's tick is Ended, never NEVER RUNS.
                         ownerCompleted: mission.status === MissionStatus.COMPLETED,
                     },
+                    timing: { createdAt: mission.createdAt ?? null },
                 };
             });
         } catch (error) {
@@ -1060,6 +1100,10 @@ export class SchedulesService {
                             cadence: work.sourceValidationCadence ?? null,
                             paused: false,
                             ownerArchived: work.status === 'archived',
+                        },
+                        timing: {
+                            nextAt: work.sourceValidationNextRunAt ?? null,
+                            lastFire: fireOfSourceCheck(work),
                         },
                     },
                     work,
@@ -1121,6 +1165,7 @@ export class SchedulesService {
                             paused: false,
                             ownerArchived: work.status === 'archived',
                         },
+                        timing: { nextAt: nextRunAt },
                     },
                     work,
                 );
@@ -1308,6 +1353,12 @@ export class SchedulesService {
                         paused,
                         nodeNeverRuns: schedule.neverRuns?.reason ?? null,
                     },
+                    timing: {
+                        nextAt: schedule.nextRunAt ? new Date(schedule.nextRunAt) : null,
+                        timeZone: schedule.nodeTimeZone,
+                        createdAt: new Date(schedule.createdAt),
+                        lastFire: fireOfCommandRun(schedule.lastRun, view.ownerLink),
+                    },
                 };
             });
         } catch (error) {
@@ -1389,6 +1440,11 @@ export class SchedulesService {
                                 paused,
                                 ownerArchived: work.status === 'archived',
                             },
+                            timing: {
+                                nextAt: state.nextSyncAt ?? null,
+                                createdAt: work.createdAt ?? null,
+                                lastFire: fireOfUpstreamSync(state, view.ownerLink),
+                            },
                         },
                         work,
                     ),
@@ -1456,6 +1512,13 @@ export class SchedulesService {
         const message = error instanceof Error ? error.message : String(error);
         this.logger.warn(`Schedules aggregation failed for source "${source}": ${message}`);
     }
+}
+
+/** While an update of a Work runs, its next time is not stored yet: it is counted from this one. */
+function nextWorkUpdateAt(schedule: WorkSchedule): Date | null {
+    if (schedule.nextRunAt) return schedule.nextRunAt;
+    if (!schedule.scheduledFor) return null;
+    return nextWorkCadenceRun(schedule.cadence, schedule.scheduledFor);
 }
 
 /**

@@ -22,6 +22,19 @@ import type {
 
 const COMPOSIO_PLUGIN_ID = 'composio';
 
+const TRIGGER_TYPES_PAGE_SIZE = 100;
+const TRIGGER_TYPES_MAX_PAGES = 5;
+
+/** One event of the catalog, with the part of the SDK's answer that the settings page needs. */
+export interface ComposioTriggerType {
+    slug: string;
+    name?: string;
+    description?: string;
+    /** JSON Schema of what the event needs to be set up. Written by the service, not by us. */
+    config?: unknown;
+    requiresWebhookEndpointSetup?: boolean;
+}
+
 /**
  * Minimal subset of the official `@composio/core` SDK we use. Mirrors the
  * shape declared in `packages/plugins/composio/src/utils/composio-client.ts`
@@ -63,6 +76,11 @@ export interface ComposioSdkLike {
             body?: { triggerConfig?: Record<string, unknown>; connectedAccountId?: string },
         ): Promise<{ triggerId: string }>;
         delete(triggerId: string): Promise<{ triggerId: string }>;
+        listTypes(query?: {
+            toolkits?: string[];
+            limit?: number;
+            cursor?: string;
+        }): Promise<{ items: ComposioTriggerType[]; nextCursor?: string | null }>;
         verifyWebhook(params: {
             id: string;
             payload: string;
@@ -294,6 +312,32 @@ export class ComposioService {
             };
         } catch (error) {
             throw this.wrapComposioError(error, `initiate connection to ${body.toolkitSlug}`);
+        }
+    }
+
+    /** Every event of one toolkit that a trigger can wait for. */
+    async listTriggerTypes(userId: string, toolkitSlug: string): Promise<ComposioTriggerType[]> {
+        const sdk = await this.getSdk(userId);
+        const toolkits = [toolkitSlug.toLowerCase()];
+        const found: ComposioTriggerType[] = [];
+        let cursor: string | undefined;
+        try {
+            for (let page = 0; page < TRIGGER_TYPES_MAX_PAGES; page += 1) {
+                const answer = await sdk.triggers.listTypes({
+                    toolkits,
+                    limit: TRIGGER_TYPES_PAGE_SIZE,
+                    cursor,
+                });
+                found.push(...(answer.items ?? []));
+                cursor = answer.nextCursor ?? undefined;
+                if (!cursor) return found;
+            }
+            this.logger.warn(
+                `Composio has more than ${found.length} events of ${sanitizeContext(toolkitSlug)}, the rest is not listed`,
+            );
+            return found;
+        } catch (error) {
+            throw this.wrapComposioError(error, `list the events of ${toolkitSlug}`);
         }
     }
 

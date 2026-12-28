@@ -1,7 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { goalsAPI, type GoalEvent, type GoalMetricSample, type GoalSession } from '@/lib/api/goals';
+import { WORK_METRICS_SOURCE_ID, type WorkMetricsSourceStatus } from '@ever-works/contracts';
+import {
+    goalsAPI,
+    type Goal,
+    type GoalEvent,
+    type GoalMetricSample,
+    type GoalSession,
+} from '@/lib/api/goals';
 import { agentsAPI } from '@/lib/api/agents';
 import { recordVisibilityAPI } from '@/lib/api/record-visibility';
 import { GoalDetailClient, type GoalAgentOption } from '@/components/goals';
@@ -15,6 +22,12 @@ import { GoalDetailClient, type GoalAgentOption } from '@/components/goals';
  * empty sparkline state.
  */
 type Params = Promise<{ id: string; locale: string }>;
+
+/** Asked only for a Goal that measures a Work: every other source answers "not checked". */
+async function readMetricSource(goal: Goal): Promise<WorkMetricsSourceStatus | null> {
+    if (goal.metricSource?.pluginId !== WORK_METRICS_SOURCE_ID) return null;
+    return goalsAPI.metricSource(goal.id).catch(() => null);
+}
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
     const { id } = await params;
@@ -44,12 +57,13 @@ export default async function GoalDetailPage({ params }: { params: Params }) {
     // Organization / tenant scope (self-build slice AG, finding R1) — so a
     // Goal created in the UI can start its loop as soon as the scope has
     // an agent, and `no-candidate-agent` now means the scope has none.
-    const [samples, events, sessions, agents, visibility]: [
+    const [samples, events, sessions, agents, visibility, metricSource]: [
         GoalMetricSample[],
         GoalEvent[],
         GoalSession[],
         GoalAgentOption[],
         Awaited<ReturnType<typeof recordVisibilityAPI.get>>,
+        WorkMetricsSourceStatus | null,
     ] = await Promise.all([
         goalsAPI.samples(id, 200).catch(() => []),
         goalsAPI.events(id, 200).catch(() => []),
@@ -61,6 +75,7 @@ export default async function GoalDetailPage({ params }: { params: Params }) {
         // Who may change this Goal (the owner): gates the Edit action.
         // Unknown (a flaky endpoint) keeps the action, the API still refuses.
         recordVisibilityAPI.get('goal', id).catch(() => null),
+        readMetricSource(goal),
     ]);
 
     // Review of #3172 — a pin to an Agent the list does not hold is looked up
@@ -87,6 +102,7 @@ export default async function GoalDetailPage({ params }: { params: Params }) {
             sessions={sessions}
             agents={agents}
             missingAgentId={missingAgentId}
+            metricSource={metricSource}
             canEdit={visibility ? visibility.canEdit : true}
         />
     );

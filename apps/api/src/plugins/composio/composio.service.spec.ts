@@ -31,7 +31,12 @@ jest.mock('@composio/core', () => ({
     Composio: jest.fn().mockImplementation(() => ({
         toolkits: { get: jest.fn() },
         connectedAccounts: { list: jest.fn(), link: jest.fn() },
-        triggers: { create: jest.fn(), delete: jest.fn(), verifyWebhook: jest.fn() },
+        triggers: {
+            create: jest.fn(),
+            delete: jest.fn(),
+            listTypes: jest.fn(),
+            verifyWebhook: jest.fn(),
+        },
     })),
 }));
 
@@ -43,7 +48,12 @@ function buildSdkStub(): ComposioSdkLike {
     return {
         toolkits: { get: jest.fn() },
         connectedAccounts: { list: jest.fn(), link: jest.fn() },
-        triggers: { create: jest.fn(), delete: jest.fn(), verifyWebhook: jest.fn() },
+        triggers: {
+            create: jest.fn(),
+            delete: jest.fn(),
+            listTypes: jest.fn(),
+            verifyWebhook: jest.fn(),
+        },
     } as unknown as ComposioSdkLike;
 }
 
@@ -494,6 +504,41 @@ describe('ComposioService', () => {
             await expect(
                 service.createTrigger('user-1', { triggerSlug: 'X' }),
             ).rejects.toBeInstanceOf(Error);
+        });
+
+        it('listTriggerTypes reads every page of the events of one toolkit', async () => {
+            const sdk = buildSdkStub();
+            (sdk.triggers.listTypes as jest.Mock)
+                .mockResolvedValueOnce({ items: [{ slug: 'GMAIL_A' }], nextCursor: 'c2' })
+                .mockResolvedValueOnce({ items: [{ slug: 'GMAIL_B' }], nextCursor: null });
+            injectSdk(service, sdk);
+
+            const types = await service.listTriggerTypes('user-1', 'GMAIL');
+
+            expect(types.map((type) => type.slug)).toEqual(['GMAIL_A', 'GMAIL_B']);
+            expect(sdk.triggers.listTypes).toHaveBeenCalledTimes(2);
+            expect(sdk.triggers.listTypes).toHaveBeenLastCalledWith({
+                toolkits: ['gmail'],
+                limit: 100,
+                cursor: 'c2',
+            });
+        });
+
+        it('listTriggerTypes stops at 500 events and says so in the log', async () => {
+            const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+            const sdk = buildSdkStub();
+            const page = Array.from({ length: 100 }, (_value, nr) => ({ slug: `GMAIL_${nr}` }));
+            (sdk.triggers.listTypes as jest.Mock).mockResolvedValue({
+                items: page,
+                nextCursor: 'more',
+            });
+            injectSdk(service, sdk);
+
+            const types = await service.listTriggerTypes('user-1', 'GMAIL');
+
+            expect(types).toHaveLength(500);
+            expect(warn).toHaveBeenCalledWith(expect.stringContaining('more than 500 events'));
+            warn.mockRestore();
         });
 
         it('deleteTrigger returns true on success, false (swallowed) on failure', async () => {

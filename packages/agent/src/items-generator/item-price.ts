@@ -8,7 +8,7 @@ export const PRICE_NOT_VALID =
     `needs a number or a currency sign, at most ${STORE_PRICE_MAX_LENGTH} characters and no link, ` +
     `for example "$24.00". "Price on request" works too`;
 
-export const PRICE_ONLY_IN_STORE = 'price can only be set for a product of a store';
+export const PRICE_ONLY_IN_STORE = 'A price can only be set for a product of a store';
 
 /** Whether the items of this kind of Work are products with a price. */
 export function hasPrices(kind?: string | null): boolean {
@@ -46,5 +46,5 @@ export function priceProblem(
     if (priceOf(price)) {
         return undefined;
     }
-    return `price ${PRICE_NOT_VALID}`;
+    return `The price ${PRICE_NOT_VALID}`;
 }

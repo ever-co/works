@@ -62,6 +62,8 @@ export interface OrgUserView {
      * roster name the same person the same way.
      */
     username: string;
+    /** The name the person chose for others to see. Null = show the username. */
+    displayName: string | null;
     /** Nullable on `User`: OAuth and anonymous signups can carry no address. */
     email: string | null;
     /**

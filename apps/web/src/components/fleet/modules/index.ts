@@ -12,8 +12,8 @@
  *
  * Registered today: FL-03's health metrics block and its "Clear limit now"
  * command (`./fl-03-health`); FL-02's consents card (`./fl-02-link`); FL-04's
- * "New session ▾" header action (`./fl-04-sessions`); FL-10's Servers block
- * (`./fl-10-ports`); FL-12's "Run a command…" menu item and "Last command"
+ * "New session ▾" header action (`./fl-04-sessions`); FL-07's "Desktop"
+ * header action (`./fl-07-desktop`); FL-10's Servers block (`./fl-10-ports`); FL-12's "Run a command…" menu item and "Last command"
  * Overview block (`./fl-12-commands`); FL-16's "New virtual computer…" entries
  * and a virtual computer's header actions (`./fl-16-virtual`); FL-17's "New cloud
  * computer…" entry, a cloud computer's header actions and its Cloud block
@@ -23,6 +23,7 @@
 import './fl-03-health';
 import './fl-02-link';
 import './fl-04-sessions';
+import './fl-07-desktop';
 import './fl-09-runs-here';
 import './fl-10-ports';
 import './fl-12-commands';

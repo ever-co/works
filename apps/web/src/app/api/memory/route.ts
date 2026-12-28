@@ -65,7 +65,7 @@ export async function GET(request: NextRequest) {
         body ?? {
             documents: [],
             counts: { documents: 0, indexed: 0 },
-            facets: { types: [], works: [], statuses: [], sources: [] },
+            facets: { types: [], works: [], missions: [], teams: [], statuses: [], sources: [] },
         },
         { status: 200 },
     );

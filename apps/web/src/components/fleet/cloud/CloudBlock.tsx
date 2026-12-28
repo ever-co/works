@@ -9,6 +9,7 @@ import { useRouter } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { keepFleetCloudRunningAction } from '@/app/actions/fleet/cloud';
 import type { FleetOverviewBlockProps } from '../registry';
+import { useFleetAnswerOf } from '../use-fleet-answer-of';
 import { IdlePolicyEditor } from './IdlePolicyEditor';
 import {
     CLOUD_PHASE_KEYS,
@@ -88,6 +89,7 @@ export default function CloudBlock({ nodes }: FleetOverviewBlockProps) {
     const router = useRouter();
     const [editing, setEditing] = useState(false);
     const [keeping, startKeeping] = useTransition();
+    const answerOf = useFleetAnswerOf();
     const node = nodes.length === 1 ? nodes[0] : null;
     const cloud = node?.cloud ?? null;
     if (!node || !cloud) return null;
@@ -97,7 +99,9 @@ export default function CloudBlock({ nodes }: FleetOverviewBlockProps) {
     const idle = cloudIdleState(cloud);
     const keepRunning = () =>
         startKeeping(async () => {
-            const result = await keepFleetCloudRunningAction(node.id);
+            const result = await answerOf(keepFleetCloudRunningAction(node.id), {
+                canRepeat: true,
+            });
             if (result.ok) {
                 toast.success(t('block.keptRunning', { name: node.name }));
                 router.refresh();

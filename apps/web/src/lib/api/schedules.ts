@@ -179,6 +179,66 @@ export interface GetSchedulePageParams extends GetSchedulesParams {
     q?: string;
 }
 
+export type ScheduleOccurrenceOutcome =
+    'upcoming' | 'paused' | 'running' | 'ran' | 'failed' | 'did-not-run' | 'unknown';
+
+/** Translation key (under `dashboard.schedules.calendar.reasons`) per reason. */
+export type ScheduleOccurrenceReasonKey =
+    | 'pausedAtTheTime'
+    | 'noAgent'
+    | 'tooManyOpen'
+    | 'cancelled'
+    | 'computerOffline'
+    | 'stillRunning'
+    | 'syncSkipped';
+
+/** One time of one schedule. */
+export interface ScheduleOccurrence {
+    scheduleId: string;
+    expectedAt: string;
+    outcome: ScheduleOccurrenceOutcome;
+    evidence: 'run' | 'sourceRecord' | 'none';
+    runId: string | null;
+    /** Where the outcome is told when there is no run to open. */
+    link: string | null;
+    durationMs: number | null;
+    costCents: number | null;
+    reasonKey: ScheduleOccurrenceReasonKey | null;
+}
+
+export interface ScheduleCalendarEntry {
+    id: string;
+    sourceType: ScheduleSourceType;
+    name: string;
+    link: string;
+    cadenceRaw: string | null;
+    cadenceHuman: string;
+    status: ScheduleStatus;
+    agentId: string | null;
+    agentName: string | null;
+}
+
+/** `GET /api/schedules/calendar`: every time inside a window. */
+export interface ScheduleCalendar {
+    from: string;
+    to: string;
+    generatedAt: string;
+    schedules: ScheduleCalendarEntry[];
+    occurrences: ScheduleOccurrence[];
+    /** Schedules with more times than fit: only their first `shown` are here, or none. */
+    truncated: { scheduleId: string; shown: number }[];
+    neverRuns: number;
+    eventDriven: number;
+    /** The next planned time of the matching schedules, also outside the window. */
+    nextRunAt: string | null;
+    degradedSources: ScheduleSourceType[];
+}
+
+export interface GetScheduleCalendarParams extends Omit<GetSchedulePageParams, 'cursor' | 'limit'> {
+    from: string;
+    to: string;
+}
+
 export interface ScheduleHealthFlag {
     id: string;
     sourceType: ScheduleSourceType;
@@ -247,6 +307,64 @@ export interface GetSchedulesParams {
     enabledOnly?: boolean;
 }
 
+/** The filters the list and the calendar share. */
+function filterQuery(params: GetSchedulePageParams): URLSearchParams {
+    const query = new URLSearchParams();
+    if (params.sourceType) query.set('sourceType', params.sourceType);
+    if (params.entityKind) query.set('entityKind', params.entityKind);
+    if (params.enabledOnly) query.set('enabledOnly', 'true');
+    if (params.agentId) query.set('agentId', params.agentId);
+    if (params.status) query.set('status', params.status);
+    if (params.health) query.set('health', params.health);
+    if (params.q) query.set('q', params.q);
+    return query;
+}
+
+/** Everything of the workspace, or the schedules of one Agent. */
+export type ScheduleBreakerScope = { scope: 'workspace' } | { scope: 'agent'; agentId: string };
+
+/** What a pause of many schedules would do, asked before the person confirms. */
+export interface SchedulePausePreview {
+    agentName: string | null;
+    count: number;
+    includesHeartbeat: boolean;
+    /** Missions among them: each is paused as a whole. */
+    missionCount: number;
+    /** On, and staying on: steered elsewhere, or not this person's to pause. */
+    leftOutCount: number;
+    /** Going on or waiting. A pause never stops them. */
+    inFlightRunCount: number;
+    limit: number;
+    tooMany: boolean;
+    degraded: ScheduleSourceType[];
+}
+
+/** A pause of many schedules that can still be undone. */
+export interface ScheduleBulkPause {
+    bulkActionId: string;
+    scope: ScheduleBreakerScope['scope'];
+    agentId: string | null;
+    agentName: string | null;
+    pausedCount: number;
+    pausedAt: string;
+    undoUntil: string;
+    undoSecondsLeft: number;
+}
+
+export interface ScheduleBulkPauseResult extends ScheduleBulkPause {
+    includedHeartbeat: boolean;
+    inFlightRunCount: number;
+    skipped: number;
+    degraded: ScheduleSourceType[];
+}
+
+export interface ScheduleBulkUndoResult {
+    bulkActionId: string;
+    restored: number;
+    skipped: number;
+    skippedReasons: Partial<Record<'changed' | 'removed' | 'failed', number>>;
+}
+
 export const schedulesAPI = {
     getAll: async (params?: GetSchedulesParams): Promise<ScheduleEntry[]> => {
         const searchParams = new URLSearchParams();
@@ -258,18 +376,18 @@ export const schedulesAPI = {
     },
 
     getPage: async (params: GetSchedulePageParams = {}): Promise<SchedulePage> => {
-        const searchParams = new URLSearchParams();
-        if (params.sourceType) searchParams.set('sourceType', params.sourceType);
-        if (params.entityKind) searchParams.set('entityKind', params.entityKind);
-        if (params.enabledOnly) searchParams.set('enabledOnly', 'true');
+        const searchParams = filterQuery(params);
         if (params.cursor) searchParams.set('cursor', params.cursor);
         if (params.limit) searchParams.set('limit', String(params.limit));
-        if (params.agentId) searchParams.set('agentId', params.agentId);
-        if (params.status) searchParams.set('status', params.status);
-        if (params.health) searchParams.set('health', params.health);
-        if (params.q) searchParams.set('q', params.q);
         const query = searchParams.toString();
         return serverFetch<SchedulePage>(`/schedules/page${query ? `?${query}` : ''}`);
+    },
+
+    getCalendar: async (params: GetScheduleCalendarParams): Promise<ScheduleCalendar> => {
+        const searchParams = filterQuery(params);
+        searchParams.set('from', params.from);
+        searchParams.set('to', params.to);
+        return serverFetch<ScheduleCalendar>(`/schedules/calendar?${searchParams.toString()}`);
     },
 
     getHealth: async (): Promise<ScheduleHealthSummary> =>
@@ -317,4 +435,27 @@ export const schedulesAPI = {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ agentId }),
         }),
+
+    previewPauseAll: async (scope: ScheduleBreakerScope): Promise<SchedulePausePreview> => {
+        const query = new URLSearchParams(scope);
+        return serverFetch<SchedulePausePreview>(`/schedules/disable-all/preview?${query}`);
+    },
+
+    pauseAll: async (
+        body: ScheduleBreakerScope & { confirm?: string },
+    ): Promise<ScheduleBulkPauseResult> =>
+        serverFetch<ScheduleBulkPauseResult>('/schedules/disable-all', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+        }),
+
+    getLatestBulkPause: async (): Promise<{ batch: ScheduleBulkPause | null }> =>
+        serverFetch<{ batch: ScheduleBulkPause | null }>('/schedules/bulk/latest'),
+
+    undoBulkPause: async (bulkActionId: string): Promise<ScheduleBulkUndoResult> =>
+        serverFetch<ScheduleBulkUndoResult>(
+            `/schedules/bulk/${encodeURIComponent(bulkActionId)}/undo`,
+            { method: 'POST' },
+        ),
 };

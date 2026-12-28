@@ -41,14 +41,22 @@ no code and no generated site: it needs a Work that holds Tasks, Goals, Missions
   unknown kind → `400`). The count honours the filter.
 - **Web**: a `project` presentation entry (badge, lime tone, `ClipboardList` icon) and a translated
   `dashboard.workKind.project` label in all 21 locales, so a Project Work renders correctly wherever a kind badge is
-  shown. No create chip yet (a later UI slice, see tasks).
+  shown.
+- **Web, create**: `/api/config` publishes the switch as `features.projectWorksEnabled`. Only when it is on, `/new`,
+  `/works/new` and `/works` show **Create a project**, which opens `/works/new/project`: a name (100 characters at
+  most) and an optional description, then the new Project. When it is off, the page answers "not found". A button and
+  not a kind chip, because a chip hands a prompt to a generator and a Project has none. The web app sends the slug: the
+  server keeps only a-z and 0-9 of a name, so a name such as "オフィス移転" would be refused.
+- **Web, list**: a type filter on `/works`, kept in the address (`?kind=`), with search and paging. It offers `project`
+  only when the switch is on, or when the address already asks for it.
+- **Web, a Project's pages** leave out what needs a repository (`workKindHasRepository`) or a knowledge base
+  (`capabilities.kb`): those tabs, the "generate" card, the provider and repository rows, and the matching settings.
 - **Anonymous statistics** (`ever.stats.v1`): the published `works_by_kind` keys are a closed list with no `project`
   key yet, so Project Works are counted under `other` — on purpose, listed in `WORK_KINDS_WITHOUT_STATS_KEY`; the
   guard test still fails for any other new kind without a key.
 
 ## 3. Not in scope (this slice)
 
-- A create chip / form in the web app, and a kind filter control on `/works` (the API filter ships first).
 - The knowledge base on Project Works (KB documents mirror to the Work's git repository; needs a repo-less mirror
   rule first).
 - Creating Project Works from the integration API (`/integrations/v1`, EW-P1-4) — that route will call
@@ -63,4 +71,7 @@ no code and no generated site: it needs a Work that holds Tasks, Goals, Missions
 - [ ] A Task on a Project Work runs (cloud) without a workspace; a fleet run is refused "no repository to work in";
       the agent git tools refuse.
 - [ ] `GET /api/works?kind=project` lists only Project Works and counts them.
+- [ ] With the switch on, a person creates a Project from `/new`, `/works/new` or `/works` and lands on it; with the
+      switch off, none of the three shows the button.
+- [ ] `/works?kind=project` opens with the filter set, and search and paging keep it.
 - [ ] Every existing kind behaves exactly as before (capabilities, Task repository, list without `kind`).

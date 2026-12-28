@@ -64,6 +64,18 @@ describe('SkillShelfCard', () => {
     });
     afterEach(() => vi.clearAllMocks());
 
+    it('leads to the Skill when its catalog has a newer version', () => {
+        const { rerender } = render(<SkillShelfCard skill={makeSkill()} />);
+        expect(screen.queryByTestId('skill-card-update')).toBeNull();
+
+        const skill = makeSkill({ updateAvailable: true, latestCatalogVersion: '1.1.0' });
+        rerender(<SkillShelfCard skill={skill} />);
+
+        const badge = screen.getByTestId('skill-card-update');
+        expect(badge.textContent).toBe('update.badge');
+        expect(badge.getAttribute('href')).toBe('/skills/sk-1');
+    });
+
     it('renders title, tags, provenance, version, reach and test ids for the grid', () => {
         render(<SkillShelfCard skill={makeSkill()} />);
         const card = screen.getByTestId('skill-shelf-card');

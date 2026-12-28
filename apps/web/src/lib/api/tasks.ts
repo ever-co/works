@@ -358,6 +358,8 @@ export interface ListTasksQuery {
     includeDecisions?: boolean;
     /** Row order: `updatedAt` (the API default — omitted) or `createdAt` (newest first). */
     orderBy?: 'updatedAt' | 'createdAt';
+    /** Only Tasks this Agent takes part in: as assignee, reviewer, approver or own Agent. */
+    involvedAgentId?: string;
 }
 
 function buildQuery(q: ListTasksQuery = {}): string {
@@ -382,6 +384,7 @@ function buildQuery(q: ListTasksQuery = {}): string {
     if (q.includeDecisions) params.set('includeDecisions', 'true');
     if (q.view && q.view !== 'mine') params.set('view', q.view);
     if (q.orderBy === 'createdAt') params.set('orderBy', 'createdAt');
+    if (q.involvedAgentId) params.set('involvedAgentId', q.involvedAgentId);
     const s = params.toString();
     return s ? `?${s}` : '';
 }
@@ -693,6 +696,16 @@ export const tasksAPI = {
         return serverMutation<RunTaskResult>({
             endpoint: `/tasks/${id}/run`,
             data: agentId ? { agentId } : {},
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /** 409 when the Agent is an assignee of the Task already. */
+    async addAgentAssignee(id: string, agentId: string) {
+        return serverMutation<{ id: string }>({
+            endpoint: `/tasks/${id}/assignees`,
+            data: { assigneeType: 'agent', assigneeId: agentId },
             method: 'POST',
             wrapInData: false,
         });

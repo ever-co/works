@@ -21,6 +21,7 @@ import type { ScopeContextService } from '../scope';
 import { KnowledgeLibraryController } from './knowledge-library.controller';
 import {
     ExportKnowledgeDocumentQueryDto,
+    ExportKnowledgeDocumentsDto,
     FileKnowledgeDocumentsDto,
     KnowledgeLibraryQueryDto,
     MarkKnowledgeDocumentReadDto,
@@ -67,6 +68,12 @@ describe('KnowledgeLibraryController', () => {
                 filename: 'voice.md',
                 content: '---\ntitle: Voice\n---\n\nBody\n',
             }),
+            exportArchive: jest.fn().mockResolvedValue({
+                filename: 'Подборка.zip',
+                content: Buffer.from('PK'),
+                documentCount: 11,
+                missingCount: 1,
+            }),
             markRead: jest.fn().mockResolvedValue({ documentId: DOC_ID, readState: 'read' }),
             markUnread: jest.fn().mockResolvedValue({ documentId: DOC_ID, readState: 'updated' }),
             pin: jest.fn().mockResolvedValue({ documentId: DOC_ID }),
@@ -105,6 +112,7 @@ describe('KnowledgeLibraryController', () => {
                 'archive',
                 'unarchive',
                 'export',
+                'exportMany',
                 'markRead',
                 'markUnread',
                 'pin',
@@ -126,6 +134,7 @@ describe('KnowledgeLibraryController', () => {
             ['archive', 'documents/:docId/archive', RequestMethod.POST],
             ['unarchive', 'documents/:docId/unarchive', RequestMethod.POST],
             ['export', 'documents/:docId/export', RequestMethod.GET],
+            ['exportMany', 'documents/export', RequestMethod.POST],
             ['markRead', 'documents/:docId/read', RequestMethod.POST],
             ['markUnread', 'documents/:docId/unread', RequestMethod.POST],
             ['pin', 'documents/:docId/pin', RequestMethod.POST],
@@ -143,6 +152,7 @@ describe('KnowledgeLibraryController', () => {
             ['archive', 60],
             ['unarchive', 60],
             ['export', 10],
+            ['exportMany', 10],
             ['markRead', 120],
             ['markUnread', 120],
             ['pin', 120],
@@ -284,6 +294,36 @@ describe('KnowledgeLibraryController', () => {
                 Buffer.from('---\ntitle: Voice\n---\n\nBody\n', 'utf8'),
             );
         });
+
+        it('serves several documents as one archive, and says how many are missing', async () => {
+            const headers: Record<string, string | number> = {};
+            const res = {
+                setHeader: jest.fn((name: string, value: string | number) => {
+                    headers[name] = value;
+                }),
+                send: jest.fn(),
+            };
+            await controller.exportMany(auth, { folderId: FOLDER_ID }, res);
+
+            expect(library.exportArchive).toHaveBeenCalledWith(
+                { userId: 'u-1', organizationId: 'o-1', canManageOrganization: true },
+                { folderId: FOLDER_ID },
+            );
+            expect(headers['Content-Type']).toBe('application/zip');
+            expect(headers['Content-Length']).toBe(2);
+            expect(headers['Content-Disposition']).toContain("filename*=UTF-8''%D0%9F");
+            expect(headers['X-Export-Missing']).toBe(1);
+            expect(res.send).toHaveBeenCalledWith(Buffer.from('PK'));
+        });
+
+        it('answers a session without an Organization like a missing document', async () => {
+            scopeContext.getOrganizationId.mockReturnValue(null);
+            const res = { setHeader: jest.fn(), send: jest.fn() };
+            await expect(
+                controller.exportMany(auth, { documentIds: [DOC_ID] }, res),
+            ).rejects.toBeInstanceOf(NotFoundException);
+            expect(library.exportArchive).not.toHaveBeenCalled();
+        });
     });
 
     describe('validation', () => {
@@ -379,6 +419,16 @@ describe('KnowledgeLibraryController', () => {
             expect(await undo([])).toEqual(['entries']);
             expect(await undo([{ ...entry, documentId: 'nope' }])).toEqual(['entries']);
             expect(await undo([{ documentId: DOC_ID, markedRevision: 2 }])).toEqual(['entries']);
+        });
+
+        it('takes document ids or a folder id to download, and nothing that is not an id', async () => {
+            const errors = (plain: Record<string, unknown>) =>
+                errorsOf(ExportKnowledgeDocumentsDto, plain);
+            expect(await errors({ documentIds: [DOC_ID] })).toEqual([]);
+            expect(await errors({ folderId: FOLDER_ID })).toEqual([]);
+            expect(await errors({ documentIds: [] })).toEqual(['documentIds']);
+            expect(await errors({ documentIds: ['../etc'] })).toEqual(['documentIds']);
+            expect(await errors({ folderId: 'unfiled' })).toEqual(['folderId']);
         });
 
         it('exports Markdown only', async () => {

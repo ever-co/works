@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { isAppWorkKind } from '@ever-works/contracts';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
@@ -9,6 +10,8 @@ import { Loader2 } from 'lucide-react';
 import { updateCommunityPrSettings } from '@/app/actions/dashboard/works';
 import { useRouter } from '@/i18n/navigation';
 import { toast } from 'sonner';
+import { canEdit } from '@/lib/permissions';
+import { CommunityPrStatusPanel } from './CommunityPrStatusPanel';
 
 export function CommunityPrSettings() {
     const t = useTranslations('dashboard.workDetail.settings');
@@ -16,6 +19,8 @@ export function CommunityPrSettings() {
     const { work } = context;
     const router = useRouter();
     const [updatingField, setUpdatingField] = useState<'enabled' | 'autoClose' | null>(null);
+    // The check passes over App Works: their pull requests are changes of the code.
+    const isChecked = work.communityPrEnabled && !isAppWorkKind(work.kind);
 
     const handleToggleEnabled = async (enabled: boolean) => {
         setUpdatingField('enabled');
@@ -116,6 +121,14 @@ export function CommunityPrSettings() {
                             />
                         </div>
                     </div>
+                )}
+
+                {isChecked && (
+                    <CommunityPrStatusPanel
+                        workId={work.id}
+                        isPaused={Boolean(work.pausedAt)}
+                        canCheck={canEdit(work.userRole)}
+                    />
                 )}
             </div>
         </div>

@@ -82,12 +82,21 @@ export function defaultNotificationTargets(
  * shows them: the stored row when it decides the targets, else the defaults;
  * and, unless a matrix choice says otherwise, `in-app` — because the
  * notification reaches the bell whatever the list names.
+ *
+ * `offByDefault`: the event tells nobody before somebody switches it on, so
+ * with no choice and no organisation default there is no target at all.
  */
 export function effectiveNotificationTargets(
     stored: StoredNotificationChoice | null | undefined,
     orgDefault: readonly string[] | null | undefined,
     eventDefault: readonly string[] | null | undefined,
+    offByDefault = false,
 ): string[] {
+    const hasOrgDefault = (orgDefault?.length ?? 0) > 0;
+    const isChosen = storedChoiceDecidesTargets(stored) || hasOrgDefault;
+    if (offByDefault && !isChosen) {
+        return [];
+    }
     const targets = storedChoiceDecidesTargets(stored)
         ? [...(stored?.channelIds ?? [])]
         : defaultNotificationTargets(orgDefault, eventDefault);

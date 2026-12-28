@@ -1,8 +1,5 @@
-import { isAxiosError } from 'axios';
 import { fleetRequest } from '../commands/fleet/fleet-client';
-import { refusedStatus } from '../utils/platform-command';
-import { CommandRefusal } from '../utils/script-command';
-import { wait } from '../utils/wait';
+import { PatientReader } from './patient-read';
 
 /** One run of an Agent, as `GET /agents/runs/:runId/detail` describes it. */
 export interface AgentRun {
@@ -51,10 +48,7 @@ export interface RunWatcher {
     onRun(run: AgentRun): void;
 }
 
-const POLL_INTERVAL = 3000;
 const PAGE_SIZE = 200;
-/** About a minute without an answer, enough for the platform to restart. */
-const MAX_MISSED_READS = 20;
 
 async function readRun(runId: string, cursor: string | undefined): Promise<RunDetail> {
     return fleetRequest<RunDetail>({
@@ -73,15 +67,6 @@ export function hasEnded(run: AgentRun): boolean {
     return run.status !== 'queued' && run.status !== 'running';
 }
 
-/** A refusal is final; no answer, a busy platform and a restarting one are worth another try. */
-function isWorthAnotherTry(error: unknown): boolean {
-    const status = refusedStatus(error);
-    if (status === null) {
-        return isAxiosError(error);
-    }
-    return status === 429 || status >= 500;
-}
-
 /**
  * Reads a run until it ends and hands every new line to the watcher once. Stopping to watch
  * never stops the run.
@@ -91,21 +76,15 @@ export async function followRun(
     watcher: RunWatcher,
     timeoutMs: number | null = null,
 ): Promise<AgentRun> {
-    const startedAt = Date.now();
     let cursor: string | undefined;
-    let missedReads = 0;
+    const reader = new PatientReader(
+        () => readRun(runId, cursor),
+        timeoutMs,
+        'The run has not ended yet. It goes on without this command.',
+        { runId },
+    );
     while (true) {
-        let detail: RunDetail | null = null;
-        try {
-            detail = await readRun(runId, cursor);
-            missedReads = 0;
-        } catch (error) {
-            missedReads += 1;
-            if (missedReads > MAX_MISSED_READS || !isWorthAnotherTry(error)) {
-                throw error;
-            }
-        }
-
+        const detail = await reader.next();
         if (detail) {
             const { run, timeline } = detail;
             watcher.onRun(run);
@@ -120,15 +99,6 @@ export async function followRun(
                 return run;
             }
         }
-
-        const isTooLate = timeoutMs !== null && Date.now() - startedAt >= timeoutMs;
-        if (isTooLate) {
-            throw new CommandRefusal(
-                'timeout',
-                'The run has not ended yet. It goes on without this command.',
-                { runId },
-            );
-        }
-        await wait(POLL_INTERVAL);
+        await reader.pause();
     }
 }

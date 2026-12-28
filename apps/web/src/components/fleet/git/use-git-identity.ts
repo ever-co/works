@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { FleetGitIdentity } from '@ever-works/contracts';
 import { getGitIdentityAction } from '@/app/actions/fleet-task-handoff';
+import { useCheckoutAnswerOf } from '../use-fleet-answer-of';
 
 /** A computer's git identity as a card or a line reads it: loading, the identity, or why it could not be read. */
 export type GitIdentityState =
@@ -21,19 +22,22 @@ export function useGitIdentity(nodeId: string | null): {
     replace: (identity: FleetGitIdentity) => void;
 } {
     const [state, setState] = useState<GitIdentityState>({ kind: 'loading' });
+    const answerOf = useCheckoutAnswerOf();
 
     const load = useCallback(
         async (fresh: boolean) => {
             if (!nodeId) return;
             setState({ kind: 'loading' });
-            const result = await getGitIdentityAction(nodeId, fresh);
+            const result = await answerOf(getGitIdentityAction(nodeId, fresh), {
+                canRepeat: true,
+            });
             setState(
                 result.success
                     ? { kind: 'ready', identity: result.data }
                     : { kind: 'error', code: result.code, hint: result.hint },
             );
         },
-        [nodeId],
+        [nodeId, answerOf],
     );
 
     useEffect(() => {

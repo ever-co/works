@@ -3,7 +3,8 @@ import chalk from 'chalk';
 import { readCount, readOffset } from '../../utils/count-option';
 import { oneLine } from '../../utils/plain-text';
 import { runPlatformCommand } from '../../utils/platform-command';
-import { addJsonOption, CommandRefusal, type ScriptOptions } from '../../utils/script-command';
+import { addJsonOption, type ScriptOptions } from '../../utils/script-command';
+import { readView } from '../../utils/view-option';
 import { resolveAgentId } from '../agent/agents';
 import { fleetTable } from '../fleet/fleet-output';
 import { resolveWorkId } from '../work/works';
@@ -18,7 +19,6 @@ import {
     type TaskPage,
 } from './tasks';
 
-const VIEWS = ['mine', 'shared', 'organization'];
 const MAX_LIMIT = 200;
 
 interface ListOptions extends ScriptOptions {
@@ -31,15 +31,6 @@ interface ListOptions extends ScriptOptions {
     view?: string;
     limit: string;
     offset?: string;
-}
-
-function readView(view: string | undefined): string | undefined {
-    if (view !== undefined && !VIEWS.includes(view)) {
-        throw new CommandRefusal('invalid', `--view: use one of ${VIEWS.join(', ')}.`, {
-            option: '--view',
-        });
-    }
-    return view;
 }
 
 async function listTasks(options: ListOptions): Promise<TaskPage> {

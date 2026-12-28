@@ -1,26 +1,20 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Dialog, DialogPanel, DialogTitle, Transition, TransitionChild } from '@headlessui/react';
 import { X } from 'lucide-react';
-import type {
-    ChangelogCategory,
-    ChangelogEntryDto,
-    ChangelogListResponseDto,
-} from '@ever-works/contracts/api';
+import type { ChangelogCategory, ChangelogEntryDto } from '@ever-works/contracts/api';
 import { isSafeInAppPath } from '@ever-works/contracts/api';
 import { cn } from '@/lib/utils/cn';
 // Workspace-aware: an in-product call-to-action keeps the reader in the
 // Organization they are viewing.
-import { useRouter } from '@/i18n/navigation';
-import { getChangelog, markAllChangelogRead, markChangelogRead } from '@/app/actions/changelog';
-import { ChangelogList, type ChangelogListStatus } from './ChangelogList';
+import { Link, useRouter } from '@/i18n/navigation';
+import { ROUTES } from '@/lib/constants';
+import { ChangelogList } from './ChangelogList';
 import { ChangelogFilterChips } from './ChangelogFilterChips';
-import { useChangelogReadTracker } from './use-changelog-read-tracker';
-
-/** How long the inline "All caught up" confirmation stays after mark-all-read. */
-export const MARKED_ALL_CONFIRMATION_MS = 3000;
+import { ChangelogMarkAll } from './ChangelogMarkAll';
+import { useChangelogFeed } from './use-changelog-feed';
 
 interface WhatsNewPanelProps {
     open: boolean;
@@ -162,119 +156,8 @@ interface WhatsNewPanelBodyProps {
 function WhatsNewPanelBody({ onClose, unreadCount, onUnreadCountChange }: WhatsNewPanelBodyProps) {
     const t = useTranslations('dashboard.whatsNew');
     const router = useRouter();
-
     const [category, setCategory] = useState<ChangelogCategory | null>(null);
-    const [status, setStatus] = useState<ChangelogListStatus>('loading');
-    const [page, setPage] = useState<ChangelogListResponseDto | null>(null);
-    const [readSlugs, setReadSlugs] = useState<ReadonlySet<string>>(() => new Set());
-    const [markingAll, setMarkingAll] = useState(false);
-    const [markedAll, setMarkedAll] = useState(false);
-    /** Bumped by "Try again" to re-run the load for the same filter. */
-    const [attempt, setAttempt] = useState(0);
-
-    const onUnreadCountChangeRef = useRef(onUnreadCountChange);
-    useEffect(() => {
-        onUnreadCountChangeRef.current = onUnreadCountChange;
-    });
-
-    // Loads the page for the current filter. State is written only when the
-    // round trip settles, and a load superseded by a newer filter or retry is
-    // ignored. Handlers that start a load flip the list to loading themselves.
-    useEffect(() => {
-        let superseded = false;
-        getChangelog({ category: category ?? undefined })
-            // The action never throws, but the round trip to it can (a dropped
-            // connection, a server restart). Both land in the error state.
-            .catch(() => ({ success: false as const, data: undefined }))
-            .then((result) => {
-                if (superseded) {
-                    return;
-                }
-                if (!result.success || !result.data) {
-                    setPage(null);
-                    setStatus('error');
-                    // Spec S-10 — hide the badge rather than show a stale number.
-                    onUnreadCountChangeRef.current(null);
-                    return;
-                }
-                setPage(result.data);
-                setStatus('ready');
-                onUnreadCountChangeRef.current(result.data.unreadCount);
-            });
-        return () => {
-            superseded = true;
-        };
-    }, [category, attempt]);
-
-    const changeCategory = (next: ChangelogCategory | null) => {
-        if (next === category) {
-            return;
-        }
-        setStatus('loading');
-        setCategory(next);
-    };
-
-    const retry = () => {
-        setStatus('loading');
-        setAttempt((previous) => previous + 1);
-    };
-
-    useEffect(() => {
-        if (!markedAll) {
-            return undefined;
-        }
-        const timer = setTimeout(() => setMarkedAll(false), MARKED_ALL_CONFIRMATION_MS);
-        return () => clearTimeout(timer);
-    }, [markedAll]);
-
-    /**
-     * Bumped each time "Mark all as read" succeeds. Its response already
-     * accounts for every entry, so a per-entry write that was sent before it
-     * arrived carries a count that is at best equal and at worst stale — that
-     * count is dropped rather than put back on the badge.
-     */
-    const markAllGenerationRef = useRef(0);
-
-    const tracker = useChangelogReadTracker({
-        flush: async (slugs) => {
-            const generation = markAllGenerationRef.current;
-            const result = await markChangelogRead(slugs);
-            if (result.success && generation !== markAllGenerationRef.current) {
-                return { success: true };
-            }
-            return result;
-        },
-        onRead: (slugs) =>
-            setReadSlugs((previous) => {
-                const next = new Set(previous);
-                for (const slug of slugs) {
-                    next.add(slug);
-                }
-                return next;
-            }),
-        onUnreadCount: (fresh) => onUnreadCountChangeRef.current(fresh),
-    });
-
-    const handleMarkAllRead = async () => {
-        setMarkingAll(true);
-        const result = await markAllChangelogRead().catch(() => ({
-            success: false as const,
-            unreadCount: undefined,
-        }));
-        setMarkingAll(false);
-        if (!result.success) {
-            // Spec §9.2 — a refused mark-all changes nothing and is retryable.
-            setStatus('error');
-            return;
-        }
-        markAllGenerationRef.current += 1;
-        setReadSlugs(
-            (previous) =>
-                new Set([...previous, ...(page?.entries ?? []).map((entry) => entry.slug)]),
-        );
-        onUnreadCountChangeRef.current(result.unreadCount ?? 0);
-        setMarkedAll(true);
-    };
+    const feed = useChangelogFeed({ category, onUnreadCountChange });
 
     const handleFollowCta = (entry: ChangelogEntryDto) => {
         const href = entry.cta?.href;
@@ -282,54 +165,47 @@ function WhatsNewPanelBody({ onClose, unreadCount, onUnreadCountChange }: WhatsN
             return;
         }
         // Spec FR-42 — marked read immediately, flushed as the panel unmounts.
-        tracker.markRead([entry.slug]);
+        feed.markRead([entry.slug]);
         onClose();
         router.push(href);
     };
-
-    const entries = page?.entries ?? [];
-    const hasUnreadOnScreen = entries.some((entry) => !entry.isRead && !readSlugs.has(entry.slug));
 
     return (
         <div className="flex flex-1 flex-col px-6 py-4">
             <ChangelogFilterChips
                 value={category}
-                onChange={changeCategory}
-                categoriesWithEntries={page?.categoriesWithEntries ?? null}
+                onChange={setCategory}
+                categoriesWithEntries={feed.categoriesWithEntries}
             />
             <div className="mt-2 flex min-h-7 items-center justify-end">
-                {markedAll ? (
-                    <span
-                        role="status"
-                        className="text-xs text-text-secondary dark:text-text-secondary-dark"
-                    >
-                        {t('markedAllRead')}
-                    </span>
-                ) : (
-                    (unreadCount > 0 || hasUnreadOnScreen) && (
-                        <button
-                            type="button"
-                            onClick={() => void handleMarkAllRead()}
-                            disabled={markingAll}
-                            data-testid="whats-new-mark-all"
-                            className="text-xs font-medium text-primary hover:underline disabled:opacity-60 dark:text-primary-dark"
-                        >
-                            {t('markAllRead')}
-                        </button>
-                    )
-                )}
+                <ChangelogMarkAll
+                    hasUnread={unreadCount > 0 || feed.hasUnreadOnScreen}
+                    busy={feed.markingAll}
+                    confirmed={feed.markedAll}
+                    onMarkAll={() => void feed.markAllRead()}
+                />
             </div>
             <div className="mt-2">
                 <ChangelogList
-                    status={status}
-                    entries={entries}
-                    readSlugs={readSlugs}
+                    status={feed.status}
+                    entries={feed.entries}
+                    readSlugs={feed.readSlugs}
                     activeCategory={category}
-                    onRetry={retry}
-                    onClearFilter={() => changeCategory(null)}
+                    onRetry={feed.retry}
+                    onClearFilter={() => setCategory(null)}
                     onFollowCta={handleFollowCta}
-                    trackEntry={tracker.track}
+                    trackEntry={feed.trackEntry}
                 />
+            </div>
+            <div className="mt-6 flex justify-center">
+                <Link
+                    href={ROUTES.DASHBOARD_WHATS_NEW}
+                    onClick={onClose}
+                    data-testid="whats-new-see-all"
+                    className="text-sm font-medium text-primary hover:underline dark:text-primary-dark"
+                >
+                    {t('page.seeAll')}
+                </Link>
             </div>
         </div>
     );

@@ -86,13 +86,13 @@ A [Goal](../features/goals.md) is one number you want to move, checked on a sche
 
 Four first-party plugins implement the `metrics-provider` capability. All four are **read-only by contract**.
 
-| Plugin ID                  | Metric ID                                 | Windows            | Unit                          | What you configure                                                                    |
-| -------------------------- | ----------------------------------------- | ------------------ | ----------------------------- | ------------------------------------------------------------------------------------- |
-| `stripe-metrics`           | `balance_available`                       | point              | your configured currency      | A restricted read-only key (`rk_…`) with Balance: Read + Charges: Read.               |
-| `stripe-metrics`           | `gross_volume`                            | day · week · month | your configured currency      | The same key; `currency` (default `usd`) selects which charges are summed.            |
-| `posthog-metrics`          | `event_count`, `active_users`             | day · week · month | `count`                       | API host, numeric project ID, and a personal API key scoped to Query: Read.           |
-| `google-analytics-metrics` | `active_users`, `sessions`, `conversions` | day · week · month | `count`                       | GA4 property ID plus a service-account JSON key with Viewer on that property.         |
-| `custom-http-metrics`      | one per endpoint you configure            | point              | your `unit` (default `count`) | A list of GET-only JSON endpoints, each with an `id`, `label`, `url` and `valuePath`. |
+| Plugin ID                  | Metric ID                                    | Windows            | Unit                          | What you configure                                                                                                             |
+| -------------------------- | -------------------------------------------- | ------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `stripe-metrics`           | `balance_available`                          | point              | your configured currency      | A restricted read-only key (`rk_…`) with Balance: Read + Charges: Read.                                                        |
+| `stripe-metrics`           | `gross_volume`                               | day · week · month | your configured currency      | The same key; `currency` (default `usd`) selects which charges are summed.                                                     |
+| `posthog-metrics`          | `event_count`, `active_users`, `conversions` | day · week · month | `count`                       | API host, numeric project ID, and a personal API key scoped to Query: Read. `conversions` also needs the **Conversion event**. |
+| `google-analytics-metrics` | `active_users`, `sessions`, `conversions`    | day · week · month | `count`                       | GA4 property ID plus a service-account JSON key with Viewer on that property.                                                  |
+| `custom-http-metrics`      | one per endpoint you configure               | point              | your `unit` (default `count`) | A list of GET-only JSON endpoints, each with an `id`, `label`, `url` and `valuePath`.                                          |
 
 Notes that save you an afternoon:
 

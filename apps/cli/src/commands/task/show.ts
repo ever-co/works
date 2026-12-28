@@ -3,8 +3,9 @@ import chalk from 'chalk';
 import type { AgentRun } from '../../services/agent-runs';
 import { getApiService } from '../../services/api.service';
 import { webAddress } from '../../services/web-address';
+import { printMissingParts } from '../../utils/missing-parts';
 import { oneLine, plainText } from '../../utils/plain-text';
-import { refusedStatus, runPlatformCommand } from '../../utils/platform-command';
+import { orNull, runPlatformCommand } from '../../utils/platform-command';
 import { addJsonOption, type ScriptOptions } from '../../utils/script-command';
 import { loadAgent } from '../agent/agents';
 import { describeRunTotals, formatMoney } from '../agent/run-output';
@@ -50,18 +51,6 @@ interface ShowOptions extends ScriptOptions {
 }
 
 const MESSAGE_PAGE_SIZE = 200;
-
-/** A part that only the owner may read, or that the platform cannot give right now, stays empty. */
-async function orNull<T>(request: Promise<T>): Promise<T | null> {
-    try {
-        return await request;
-    } catch (error) {
-        if (refusedStatus(error) === null) {
-            throw error;
-        }
-        return null;
-    }
-}
 
 async function get<T>(path: string): Promise<T> {
     return fleetRequest<T>({ method: 'GET', path });
@@ -171,21 +160,15 @@ function factsOf(detail: TaskDetail): string[][] {
     return facts.map(([name, value]) => [chalk.gray(`${name}:`), value]);
 }
 
-/** A colleague may open the Task and still not see these, which must not read as "there are none". */
-function missingPartsOf({ task, work, agent, subtasks, spend }: TaskDetail): string[] {
-    const parts: [string, boolean][] = [
-        ['Work', Boolean(task.workId) && work === null],
-        ['Agent', Boolean(task.agentId) && agent === null],
-        ['sub-tasks', subtasks === null],
-        ['cost', spend === null],
+/** What this Task has. A colleague may open it and still not see all of it. */
+function partsOf({ task, work, agent, subtasks, spend }: TaskDetail): [string, unknown][] {
+    const parts: [string, unknown][] = [
+        ['sub-tasks', subtasks],
+        ['cost', spend],
     ];
-    return parts.filter(([, isMissing]) => isMissing).map(([name]) => name);
-}
-
-function printMissingParts(names: string[]): void {
-    if (names.length > 0) {
-        console.log(chalk.gray(`\nThe platform did not show you: ${names.join(', ')}.`));
-    }
+    if (task.agentId) parts.unshift(['Agent', agent]);
+    if (task.workId) parts.unshift(['Work', work]);
+    return parts;
 }
 
 function printSubtasks(subtasks: Task[] | null): void {
@@ -216,7 +199,7 @@ function printDetail(detail: TaskDetail): void {
         console.log(`\n${plainText(task.description)}`);
     }
     printSubtasks(detail.subtasks);
-    printMissingParts(missingPartsOf(detail));
+    printMissingParts(partsOf(detail));
     const result = lastRun?.errorMessage ?? lastRun?.summary;
     if (result) {
         console.log(chalk.bold('\nWhat the last run said'));

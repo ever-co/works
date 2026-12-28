@@ -13,12 +13,13 @@ import { HomeDecisionsBuilder } from './builders/decisions.builder';
 import { HomeRunsBuilder } from './builders/runs.builder';
 import { HomeSpendBuilder } from './builders/spend.builder';
 import { HomeTodayBuilder } from './builders/today.builder';
+import { HomePreferencesService } from './home-preferences.service';
 import { HomeSummaryService } from './home-summary.service';
 
 /**
  * Home (AW-19) — the read-only composition module behind the morning read.
  *
- * It adds no entity and no write path. Each import is the module that
+ * The summary adds no entity and no write path. Each import is the module that
  * already owns one source, and each is imported one-way (none of them
  * imports Home back):
  *
@@ -28,7 +29,8 @@ import { HomeSummaryService } from './home-summary.service';
  * - `SubscriptionsModule` + `BudgetsModule` + `WorkAgentModule` — the Costs
  *   summary, the account-wide budget summary and the cap preferences.
  * - `ActivityLogModule` — the Live Feed.
- * - `DatabaseModule` — the usage and notification-preference repositories.
+ * - `DatabaseModule` — the usage and notification-preference repositories, and
+ *   the one thing Home itself stores: which blocks a person has hidden.
  *
  * Every builder's source is injected `@Optional()`: a deployment that does
  * not wire one reports that block as unavailable instead of failing to boot
@@ -53,7 +55,8 @@ import { HomeSummaryService } from './home-summary.service';
         HomeSpendBuilder,
         HomeActivityBuilder,
         HomeSummaryService,
+        HomePreferencesService,
     ],
-    exports: [HomeSummaryService],
+    exports: [HomeSummaryService, HomePreferencesService],
 })
 export class HomeModule {}

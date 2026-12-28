@@ -7,6 +7,8 @@ import type { FleetLinkError } from '@ever-works/contracts';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { browserApiFetch } from '@/lib/api/browser-api';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { Button } from '@/components/ui/button';
 import {
     destroyFleetVirtualAction,
@@ -40,6 +42,7 @@ export default function VirtualChildActions({ node, allowed = true }: FleetCompu
         model: ConfirmDialogModel;
     } | null>(null);
     const [pending, startTransition] = useTransition();
+    const answerOf = useAnswerOf();
     const [revealOpen, setRevealOpen] = useState(false);
     const [resizeOpen, setResizeOpen] = useState(false);
     if (!isVirtualChild(node) || !node.hostNodeId) return null;
@@ -55,7 +58,11 @@ export default function VirtualChildActions({ node, allowed = true }: FleetCompu
 
     const start = () =>
         startTransition(async () => {
-            const result = await fleetVirtualPowerAction(hostNodeId, node.id, 'start');
+            const result = await answerOf(fleetVirtualPowerAction(hostNodeId, node.id, 'start'));
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
             if (result.ok) {
                 toast.success(t('power.starting', { name: node.name }));
                 router.refresh();
@@ -64,23 +71,34 @@ export default function VirtualChildActions({ node, allowed = true }: FleetCompu
 
     const retry = () =>
         startTransition(async () => {
-            const result = await retryFleetVirtualEnrollmentAction(hostNodeId, node.id);
+            const result = await answerOf(retryFleetVirtualEnrollmentAction(hostNodeId, node.id));
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
             if (result.ok) {
                 toast.success(t('power.retrying', { name: node.name }));
                 router.refresh();
             } else fail(result.error);
         });
 
+    const startAct = (act: 'stop' | 'destroy' | 'rebuild', typed: string) => {
+        if (act === 'stop') {
+            return fleetVirtualPowerAction(hostNodeId, node.id, 'stop', { confirm: true });
+        }
+        if (act === 'rebuild') return rebuildFleetVirtualAction(hostNodeId, node.id);
+        return destroyFleetVirtualAction(hostNodeId, node.id, typed);
+    };
+
     const confirm = (typed: string) => {
         const current = dialog;
         if (!current) return;
         startTransition(async () => {
-            const result =
-                current.act === 'stop'
-                    ? await fleetVirtualPowerAction(hostNodeId, node.id, 'stop', { confirm: true })
-                    : current.act === 'rebuild'
-                      ? await rebuildFleetVirtualAction(hostNodeId, node.id)
-                      : await destroyFleetVirtualAction(hostNodeId, node.id, typed);
+            const result = await answerOf(startAct(current.act, typed));
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
             if (result.ok) {
                 setDialog(null);
                 if (current.act === 'destroy') {

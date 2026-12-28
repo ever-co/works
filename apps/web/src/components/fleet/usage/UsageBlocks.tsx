@@ -13,6 +13,7 @@ import { rescanFleetUsageAction } from '@/app/actions/fleet/usage';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { useFleetAnswerOf } from '../use-fleet-answer-of';
 import { UsagePayerNote } from './UsagePayerNote';
 import { usageAge, usageCount, usageMoney, usageTokens, usageTotalTokens } from './usage.shared';
 import { usageExclusionNotes, usagePeriodKey, usagePriceListLine } from './usage-tab.shared';
@@ -174,6 +175,7 @@ function NodeRescan({ nodeId }: { nodeId: string }) {
         busy: false,
         message: null,
     });
+    const answerOf = useFleetAnswerOf();
     return (
         <span className="inline-flex items-center gap-1">
             <button
@@ -182,7 +184,8 @@ function NodeRescan({ nodeId }: { nodeId: string }) {
                 disabled={state.busy}
                 onClick={() => {
                     setState({ busy: true, message: null });
-                    void rescanFleetUsageAction(nodeId).then((result) =>
+                    const answer = answerOf(rescanFleetUsageAction(nodeId), { canRepeat: true });
+                    void answer.then((result) =>
                         setState({
                             busy: false,
                             message: result.ok

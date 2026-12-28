@@ -15,6 +15,8 @@ import {
 import { Link } from '@/i18n/navigation';
 import { connectOAuthProvider } from '@/app/actions/dashboard/oauth';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import {
     createFleetCloudAction,
     fleetCloudOptionsAction,
@@ -29,6 +31,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { useFleetAnswerOf } from '../use-fleet-answer-of';
 import {
     CLOUD_SOFTWARE_KEYS,
     changedPriceOf,
@@ -84,6 +87,8 @@ export function NewCloudComputerDialog({
     const [vpnAuthKey, setVpnAuthKey] = useState('');
     const [signingIn, setSigningIn] = useState<string | null>(null);
     const [pending, startTransition] = useTransition();
+    const answerOf = useFleetAnswerOf();
+    const signInAnswerOf = useAnswerOf();
 
     // The providers, once per opening.
     useEffect(() => {
@@ -95,7 +100,8 @@ export function NewCloudComputerDialog({
         setPriceChanged(null);
         setProviders(null);
         setVpnAuthKey('');
-        void listFleetCloudProvidersAction().then((result) => {
+        const load = answerOf(listFleetCloudProvidersAction(), { canRepeat: true });
+        void load.then((result) => {
             if (!live) return;
             const list = result.ok ? result.data.providers : [];
             setProviders(list);
@@ -106,7 +112,7 @@ export function NewCloudComputerDialog({
         return () => {
             live = false;
         };
-    }, [open]);
+    }, [open, answerOf]);
 
     // The chosen provider's regions, sizes and current prices.
     useEffect(() => {
@@ -114,7 +120,8 @@ export function NewCloudComputerDialog({
         let live = true;
         setLoading(true);
         setLoadError(null);
-        void fleetCloudOptionsAction(form.pluginId).then((result) => {
+        const load = answerOf(fleetCloudOptionsAction(form.pluginId), { canRepeat: true });
+        void load.then((result) => {
             if (!live) return;
             setLoading(false);
             if (result.ok) {
@@ -128,7 +135,7 @@ export function NewCloudComputerDialog({
         return () => {
             live = false;
         };
-    }, [open, form.pluginId, reloadKey]);
+    }, [open, form.pluginId, reloadKey, answerOf]);
 
     const configured = (providers ?? []).filter((provider) => provider.configured);
     const provider = configured.find((entry) => entry.pluginId === form.pluginId) ?? null;
@@ -166,7 +173,7 @@ export function NewCloudComputerDialog({
         if (!canCreate || !size || !options) return;
         setError(null);
         startTransition(async () => {
-            const result = await createFleetCloudAction({
+            const answer = createFleetCloudAction({
                 providerPluginId: form.pluginId,
                 name: form.name,
                 regionId: form.regionId,
@@ -181,6 +188,7 @@ export function NewCloudComputerDialog({
                     ? { vpnAuthKey: vpnAuthKey.trim() }
                     : {}),
             });
+            const result = await answerOf(answer);
             if (result.ok) {
                 setVpnAuthKey('');
                 toast.success(
@@ -209,16 +217,22 @@ export function NewCloudComputerDialog({
 
     const signIn = (pluginId: string) => {
         setSigningIn(pluginId);
-        void connectOAuthProvider(pluginId, `${ROUTES.DASHBOARD_FLEET_COMPUTERS}?add=cloud`).then(
-            (result) => {
-                if (result.success && 'url' in result && typeof result.url === 'string') {
-                    window.location.assign(result.url);
-                    return;
-                }
-                setSigningIn(null);
-                toast.error(t('create.signInFailed'));
-            },
+        const answer = connectOAuthProvider(
+            pluginId,
+            `${ROUTES.DASHBOARD_FLEET_COMPUTERS}?add=cloud`,
         );
+        void signInAnswerOf(answer, { canRepeat: true }).then((result) => {
+            if (result.success && 'url' in result && typeof result.url === 'string') {
+                window.location.assign(result.url);
+                return;
+            }
+            setSigningIn(null);
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
+            toast.error(t('create.signInFailed'));
+        });
     };
 
     const signInButtons =

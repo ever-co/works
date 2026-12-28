@@ -218,5 +218,11 @@
         "paidPlan": "de pago",
         "eventTitle": "Facturación",
         "action": "Gestionar la facturación"
+    },
+    "test-email": {
+        "title": "Correo de prueba",
+        "message": "El correo electrónico funciona. Las notificaciones para las que actives Correo electrónico llegarán a esta dirección.",
+        "reason": "Recibes este correo porque pediste un correo de prueba en la configuración de notificaciones.",
+        "action": "Abrir la configuración de notificaciones"
     }
 }

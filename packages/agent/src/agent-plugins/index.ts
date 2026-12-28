@@ -146,8 +146,23 @@ export {
     type ExportInput,
     type ExportResult,
     type ExportSkillInput,
+    type NameRefusal,
+    type PackageAttachments,
     type PackageFiles,
 } from './export.service';
+
+export {
+    MAX_PACKAGE_FILE_BYTES,
+    MAX_PACKAGE_SKILLS,
+    SkillPackageService,
+    type BuiltSkillPackage,
+    type SkillFileBytesReader,
+    type SkillPackageInput,
+    type SkillPackageProblem,
+    type SkillPackageProblemReason,
+    type SkillPackageRefusalCode,
+    type SkillPackageSelection,
+} from './skill-package.service';
 
 export {
     planWorkspaceMaterialization,

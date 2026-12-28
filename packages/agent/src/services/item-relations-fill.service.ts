@@ -5,6 +5,7 @@ import {
     Logger,
     Optional,
 } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import pMap from 'p-map';
 import type { ItemData } from '@ever-works/contracts';
 import type { FacadeOptions } from '@ever-works/plugin';
@@ -15,6 +16,7 @@ import { GenerateStatusType } from '@src/entities/types';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { DistributedTaskLockService } from '../cache/distributed-task-lock.service';
+import { WorkItemsSavedEvent } from '../events/work-items-saved.event';
 import { AiFacadeService } from '../facades/ai.facade';
 import { ContentExtractorFacadeService } from '../facades/content-extractor.facade';
 import { GitFacadeService, type GitFacadeOptions } from '../facades/git.facade';
@@ -120,6 +122,7 @@ export class ItemRelationsFillService {
         private readonly contentExtractorFacade: ContentExtractorFacadeService,
         private readonly taskLock: DistributedTaskLockService,
         @Optional() private readonly activityLog?: ActivityLogService,
+        @Optional() private readonly eventEmitter?: EventEmitter2,
     ) {}
 
     /**
@@ -260,6 +263,7 @@ export class ItemRelationsFillService {
             }
             try {
                 await this.commitAndPush(context.work, user, data.dir, saved.changedCount);
+                this.tellItemsSaved(context.work.id);
                 return saved;
             } catch (error) {
                 const canTryAgain = attempt < SAVE_ATTEMPTS && isNonFastForwardPushError(error);
@@ -271,6 +275,10 @@ export class ItemRelationsFillService {
                 await this.dropCheckout(context.work);
             }
         }
+    }
+
+    private tellItemsSaved(workId: string): void {
+        this.eventEmitter?.emit(WorkItemsSavedEvent.EVENT_NAME, new WorkItemsSavedEvent(workId));
     }
 
     private async writeRelations(

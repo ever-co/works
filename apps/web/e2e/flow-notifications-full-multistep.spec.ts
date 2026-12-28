@@ -853,6 +853,8 @@ test.describe('Notifications — registry + list contract + auth gates', () => {
         expect(eventTypes.map((e) => e.key)).toContain('agent_run_finished');
         expect(eventTypes.map((e) => e.key)).toContain('ai_credits_depleted');
 
+        // The two events that are off until the person switches them on have no default.
+        const offByDefault = ['agent_run_finished', 'work_generation_finished'];
         for (const e of eventTypes) {
             expect(typeof e.key).toBe('string');
             expect(typeof e.category).toBe('string');
@@ -860,7 +862,7 @@ test.describe('Notifications — registry + list contract + auth gates', () => {
             expect(typeof e.description).toBe('string');
             expect(typeof e.urgent).toBe('boolean');
             expect(Array.isArray(e.defaultChannels)).toBe(true);
-            expect(e.defaultChannels).toContain('in-app');
+            expect(e.defaultChannels.includes('in-app')).toBe(!offByDefault.includes(e.key));
             expect(e.source).toBe('core');
             expect(e.pluginId).toBeNull();
         }

@@ -332,7 +332,7 @@ Search the catalog, filter by category or capability, and enable or disable a pl
 
 ### Activity — `/activity`
 
-A segmented view of **Log**, **Runs**, **Live Feed** and **Schedules**, plus **Sessions** (every session on your computers) when the operator sets `FLEET_SESSIONS_ENABLED=true`. **Runs** puts every Agent run on a Day / Week / Month calendar with a receipt each, and `/runs` redirects there. The Log renders as a **Table** or a **Board**, filtered by action type, status and search, with pagination and **Export CSV**. Your view choice is remembered locally, and `?view=` (`log`, `runs`, `feed`, `schedules`, `sessions`) is a shareable link straight to one view.
+A segmented view of **Log**, **Runs**, **Live Feed** and **Schedules**, plus **Sessions** (every session on your computers) when the operator sets `FLEET_SESSIONS_ENABLED=true`. **Runs** puts every Agent run on a Day / Week / Month calendar with a receipt each and a **Download CSV** of what is filtered, and `/runs` redirects there. The Log renders as a **Table** or a **Board**, filtered by action type, status and search, with pagination and **Export CSV**. Your view choice is remembered locally, and `?view=` (`log`, `runs`, `feed`, `schedules`, `sessions`) is a shareable link straight to one view.
 
 **In depth:** [Activity](../features/activity.md).
 

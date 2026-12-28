@@ -78,6 +78,42 @@ const GENERATION_FAILURE_TEXTS: Record<
     },
 };
 
+const GENERATION_FINISHED_TEXTS: Record<
+    GenerationOperation,
+    { readonly title: string; readonly message: (workName: string) => string }
+> = {
+    generation: {
+        title: 'Generation Finished',
+        message: (workName) => `The generation for "${workName}" finished.`,
+    },
+    import: {
+        title: 'Import Finished',
+        message: (workName) => `The import into "${workName}" finished.`,
+    },
+    'source-sync': {
+        title: 'Update Finished',
+        message: (workName) =>
+            `The scheduled update of "${workName}" from its source repository finished.`,
+    },
+};
+
+/** The causes a person can act on. Any other one is told without its raw text. */
+const MISSION_BLOCKED_CAUSES: Readonly<Record<string, string>> = {
+    ai_credits: 'the AI provider has no credits left',
+    ai_provider: 'the AI provider returned an error',
+    git_auth: 'the Git sign-in is no longer valid',
+};
+
+const MISSION_BLOCKED_OTHER_CAUSE = 'its last run failed';
+
+/** A sender writes this field: anything but a bare address is not repeated. */
+const EMAIL_ADDRESS = /^[^\s@<>()[\]\\,;:"/]{1,64}@[^\s@<>()[\]\\,;:"/]{1,255}$/;
+
+/** One key per run, so a run that moves its Task twice is told once. */
+function agentTaskCompletedKey(runId: string): string {
+    return `agent_task_completed_${runId}`;
+}
+
 const GENERATION_FAILURE_NEXT_STEP = 'Open the Work to see what happened and to try again.';
 
 /** The key of the notification that names the cause (an account problem). */
@@ -239,6 +275,46 @@ export class NotificationService {
                 }
             }
             throw error;
+        }
+    }
+
+    /**
+     * One notification, in the app and on the channels the person chose for its
+     * event. Answers whether the person sees a new one in the app.
+     */
+    private async tell(
+        dto: CreateNotificationDto & { eventKey: string },
+        urgent: boolean,
+    ): Promise<boolean> {
+        const inApp = await this.writeInApp(dto);
+        if (!inApp.created) return false;
+        await this.dispatchFanout({
+            userId: dto.userId,
+            eventKey: dto.eventKey,
+            title: dto.title,
+            message: dto.message,
+            actionUrl: dto.actionUrl,
+            actionLabel: dto.actionLabel,
+            urgent,
+        });
+        return !inApp.notification.isSilent;
+    }
+
+    /**
+     * For the events that are off until the person switches them on. Without
+     * an answer the event stays off: nobody is told what they did not ask for.
+     */
+    private async isSwitchedOn(userId: string, eventKey: string): Promise<boolean> {
+        if (!this.subscriptionResolver) {
+            return false;
+        }
+        try {
+            return await this.subscriptionResolver.isSwitchedOn(userId, eventKey);
+        } catch (err) {
+            this.logger.warn(
+                `Notification choice lookup failed for user=${userId} event=${eventKey}; not told: ${String(err)}`,
+            );
+            return false;
         }
     }
 
@@ -705,6 +781,32 @@ export class NotificationService {
         await this.repository.releaseDeduplicationKey(userId, generationFailureKey(workId));
     }
 
+    /** A generation, an import or a scheduled source update succeeded. Off until switched on. */
+    async notifyWorkGenerationFinished(args: {
+        userId: string;
+        workId: string;
+        workName: string;
+        operation?: GenerationOperation;
+    }): Promise<void> {
+        const isOn = await this.isSwitchedOn(args.userId, 'work_generation_finished');
+        if (!isOn) return;
+        const texts = GENERATION_FINISHED_TEXTS[args.operation ?? 'generation'];
+        await this.tell(
+            {
+                eventKey: 'work_generation_finished',
+                userId: args.userId,
+                type: NotificationType.SUCCESS,
+                category: NotificationCategory.GENERATION,
+                title: texts.title,
+                message: texts.message(this.sanitizeLabel(args.workName)),
+                actionUrl: `/works/${args.workId}`,
+                actionLabel: 'View Work',
+                metadata: { workId: args.workId, workName: args.workName },
+            },
+            false,
+        );
+    }
+
     async notifySchedulePaused(
         userId: string,
         workId: string,
@@ -983,6 +1085,236 @@ export class NotificationService {
             actionLabel: notice.actionLabel,
             urgent: false,
         });
+    }
+
+    /**
+     * An Agent finished a run it worked on by itself. Off until switched on.
+     * The Agent's own summary stays out: it is model text, and this message
+     * can leave the platform through a channel. A run that already made the
+     * notification about its Task is not told a second time, unless In-app is
+     * off for that one.
+     */
+    async notifyAgentRunFinished(args: {
+        userId: string;
+        runId: string;
+        agentName: string;
+    }): Promise<void> {
+        const isOn = await this.isSwitchedOn(args.userId, 'agent_run_finished');
+        if (!isOn) return;
+        const aboutItsTask = await this.repository.findByDeduplicationKey(
+            args.userId,
+            agentTaskCompletedKey(args.runId),
+        );
+        if (aboutItsTask && !aboutItsTask.isSilent) return;
+        const agentName = this.sanitizeLabel(args.agentName) || 'An Agent';
+        await this.tell(
+            {
+                eventKey: 'agent_run_finished',
+                userId: args.userId,
+                type: NotificationType.SUCCESS,
+                category: NotificationCategory.AGENT,
+                title: 'Agent Run Finished',
+                message: `${agentName} finished a run. Open it to see what was done.`,
+                actionUrl: `/agents/activity/${args.runId}`,
+                actionLabel: 'View run',
+                metadata: { runId: args.runId },
+                deduplicationKey: `agent_run_finished_${args.runId}`,
+            },
+            false,
+        );
+    }
+
+    /**
+     * A failed run set the Mission to Failed, so its schedule does nothing any
+     * more. The caller tells only the run that changed the status, which makes
+     * it one notification per failure: the next one needs a resume first.
+     *
+     * `cause`: an error classification. The raw error text stays out.
+     */
+    async notifyMissionBlocked(args: {
+        userId: string;
+        missionId: string;
+        missionTitle: string;
+        cause?: string;
+    }): Promise<void> {
+        const cause = MISSION_BLOCKED_CAUSES[args.cause ?? ''] ?? MISSION_BLOCKED_OTHER_CAUSE;
+        const title = this.sanitizeLabel(args.missionTitle);
+        await this.tell(
+            {
+                eventKey: 'mission_blocked',
+                userId: args.userId,
+                type: NotificationType.ERROR,
+                category: NotificationCategory.SYSTEM,
+                title: 'Mission Blocked',
+                message: `The Mission "${title}" stopped because ${cause}. Nothing more happens until you resume it.`,
+                actionUrl: `/missions/${args.missionId}`,
+                actionLabel: 'View Mission',
+                metadata: { missionId: args.missionId, missionTitle: args.missionTitle },
+            },
+            true,
+        );
+    }
+
+    /** Somebody other than the owner completed the Mission. */
+    async notifyMissionCompleted(args: {
+        userId: string;
+        missionId: string;
+        missionTitle: string;
+        completedBy: string;
+    }): Promise<void> {
+        const title = this.sanitizeLabel(args.missionTitle);
+        const completedBy = this.sanitizeLabel(args.completedBy) || 'An integration';
+        await this.tell(
+            {
+                eventKey: 'mission_completed',
+                userId: args.userId,
+                type: NotificationType.SUCCESS,
+                category: NotificationCategory.SYSTEM,
+                title: 'Mission Completed',
+                message: `${completedBy} completed the Mission "${title}".`,
+                actionUrl: `/missions/${args.missionId}`,
+                actionLabel: 'View Mission',
+                metadata: { missionId: args.missionId, missionTitle: args.missionTitle },
+            },
+            false,
+        );
+    }
+
+    /** A site is live after a deployment. One notification per deployment. */
+    async notifyWorkPublished(args: {
+        userId: string;
+        workId: string;
+        workName: string;
+        deploymentId: string;
+        url?: string | null;
+    }): Promise<void> {
+        const workName = this.sanitizeLabel(args.workName);
+        let message = `"${workName}" is live.`;
+        if (args.url) {
+            message = `"${workName}" is live: ${sanitizeDescription(args.url, 300)}`;
+        }
+        await this.tell(
+            {
+                eventKey: 'work_published',
+                userId: args.userId,
+                type: NotificationType.SUCCESS,
+                category: NotificationCategory.GENERATION,
+                title: 'Work Published',
+                message,
+                actionUrl: `/works/${args.workId}/deploy`,
+                actionLabel: 'View deployment',
+                metadata: {
+                    workId: args.workId,
+                    workName: args.workName,
+                    deploymentId: args.deploymentId,
+                    url: args.url ?? null,
+                },
+                deduplicationKey: `work_published_${args.deploymentId}`,
+            },
+            false,
+        );
+    }
+
+    /**
+     * An Agent moved a Task to review or to done. The Agent's own words stay
+     * out, as in {@link notifyAgentRunFinished}.
+     *
+     * `runId`: the run that did it, when known.
+     *
+     * Answers whether the person sees a new notification in the app.
+     */
+    async notifyAgentTaskCompleted(args: {
+        userId: string;
+        taskId: string;
+        taskTitle: string;
+        waitsForReview: boolean;
+        runId?: string | null;
+    }): Promise<boolean> {
+        const title = this.sanitizeLabel(args.taskTitle);
+        let message = `An Agent finished the Task "${title}".`;
+        if (args.waitsForReview) {
+            message = `An Agent finished its work on the Task "${title}". It is ready for your review.`;
+        }
+        const deduplicationKey = args.runId ? agentTaskCompletedKey(args.runId) : undefined;
+        return this.tell(
+            {
+                eventKey: 'agent_task_completed',
+                userId: args.userId,
+                type: NotificationType.SUCCESS,
+                category: NotificationCategory.AGENT,
+                title: 'Agent Task Completed',
+                message,
+                actionUrl: `/tasks/${args.taskId}`,
+                actionLabel: 'Open Task',
+                metadata: { taskId: args.taskId, runId: args.runId ?? null },
+                deduplicationKey,
+            },
+            false,
+        );
+    }
+
+    /**
+     * The run of an Agent on a Task ended in an error. `reason` is one of the
+     * platform's own sentences: the raw error is on the run.
+     */
+    async notifyAgentTaskFailed(args: {
+        userId: string;
+        taskId: string;
+        taskTitle: string;
+        runId: string;
+        agentName: string;
+        reason: string;
+    }): Promise<void> {
+        const title = this.sanitizeLabel(args.taskTitle);
+        const agentName = this.sanitizeLabel(args.agentName) || 'An Agent';
+        await this.tell(
+            {
+                eventKey: 'agent_task_failed',
+                userId: args.userId,
+                type: NotificationType.ERROR,
+                category: NotificationCategory.AGENT,
+                title: 'Agent Task Failed',
+                message: `${agentName} could not finish the Task "${title}": ${args.reason}.`,
+                actionUrl: `/tasks/${args.taskId}`,
+                actionLabel: 'Open Task',
+                metadata: { taskId: args.taskId, runId: args.runId },
+                deduplicationKey: `agent_task_failed_${args.runId}`,
+            },
+            false,
+        );
+    }
+
+    /**
+     * An email arrived for an Agent. The subject stays out: a stranger wrote
+     * it, and this message can leave the platform through a channel.
+     */
+    async notifyAgentInboundEmail(args: {
+        userId: string;
+        agentId: string;
+        agentName: string;
+        emailMessageId: string;
+        from: string;
+    }): Promise<void> {
+        const agentName = this.sanitizeLabel(args.agentName) || 'one of your Agents';
+        let sender = 'an unknown sender';
+        if (EMAIL_ADDRESS.test(args.from)) {
+            sender = this.sanitizeLabel(args.from);
+        }
+        await this.tell(
+            {
+                eventKey: 'agent_inbound_email_received',
+                userId: args.userId,
+                type: NotificationType.INFO,
+                category: NotificationCategory.AGENT,
+                title: 'Agent Received an Email',
+                message: `An email from ${sender} arrived for ${agentName}.`,
+                actionUrl: `/agents/${args.agentId}/inbox/${args.emailMessageId}`,
+                actionLabel: 'Read email',
+                metadata: { agentId: args.agentId, emailMessageId: args.emailMessageId },
+                deduplicationKey: `agent_inbound_email_${args.emailMessageId}`,
+            },
+            false,
+        );
     }
 
     /**

@@ -9,6 +9,8 @@ sidebar_position: 5
 
 Work Import lets you bootstrap a new work from an existing source rather than starting from scratch. Instead of manually creating items one by one or running a generation from a blank prompt, you point the platform at a repository and it does the rest — cloning data, analyzing structure, enriching content with AI, and setting up the full work ecosystem.
 
+You can import from the web application, from the API, or from a terminal with [`works work import`](../cli/work-commands.md#works-work-import).
+
 ## Import Types at a Glance
 
 The platform supports four import types, each suited to a different starting point:

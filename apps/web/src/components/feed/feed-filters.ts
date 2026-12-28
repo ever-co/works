@@ -9,6 +9,11 @@ export interface FeedFilterState {
     agentIds: string[];
     kinds: FeedKind[];
     failedOnly: boolean;
+    /**
+     * Opaque: only the entries one away summary counted. In the URL, never in
+     * localStorage: on the next visit those entries are old news.
+     */
+    window?: string;
 }
 
 /** Query-string names. Distinct from every Activity log parameter. */
@@ -16,12 +21,14 @@ export const FEED_FILTER_PARAMS = {
     agents: 'agents',
     kinds: 'kinds',
     failed: 'failed',
+    window: 'away',
 } as const;
 
 export const FEED_FILTER_STORAGE_KEY = 'activity-feed-filters';
 
 export const EMPTY_FEED_FILTERS: FeedFilterState = { agentIds: [], kinds: [], failedOnly: false };
 
+const WINDOW = /^[A-Za-z0-9_-]{1,1024}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 interface SearchParamsLike {
@@ -52,14 +59,17 @@ export function normalizeFeedFilters(
     ].slice(0, FEED_MAX_AGENT_FILTER);
     const requested = new Set(state?.kinds ?? []);
     const kinds = FEED_KINDS.filter((kind) => requested.has(kind));
-    return { agentIds, kinds, failedOnly: state?.failedOnly === true };
+    const filters: FeedFilterState = { agentIds, kinds, failedOnly: state?.failedOnly === true };
+    if (state?.window && WINDOW.test(state.window)) filters.window = state.window;
+    return filters;
 }
 
 export function hasFeedFilterParams(params: SearchParamsLike): boolean {
     return (
         params.has(FEED_FILTER_PARAMS.agents) ||
         params.has(FEED_FILTER_PARAMS.kinds) ||
-        params.has(FEED_FILTER_PARAMS.failed)
+        params.has(FEED_FILTER_PARAMS.failed) ||
+        params.has(FEED_FILTER_PARAMS.window)
     );
 }
 
@@ -68,6 +78,7 @@ export function parseFeedFilters(params: SearchParamsLike): FeedFilterState {
         agentIds: splitList(params.get(FEED_FILTER_PARAMS.agents)),
         kinds: splitList(params.get(FEED_FILTER_PARAMS.kinds)) as FeedKind[],
         failedOnly: params.get(FEED_FILTER_PARAMS.failed) === '1',
+        window: params.get(FEED_FILTER_PARAMS.window) ?? undefined,
     });
 }
 
@@ -78,6 +89,7 @@ export function serializeFeedFilters(state: FeedFilterState): Array<[string, str
         pairs.push([FEED_FILTER_PARAMS.agents, state.agentIds.join(',')]);
     if (state.kinds.length > 0) pairs.push([FEED_FILTER_PARAMS.kinds, state.kinds.join(',')]);
     if (state.failedOnly) pairs.push([FEED_FILTER_PARAMS.failed, '1']);
+    if (state.window) pairs.push([FEED_FILTER_PARAMS.window, state.window]);
     return pairs;
 }
 
@@ -86,7 +98,8 @@ export function feedFiltersToQuery(state: FeedFilterState): string {
 }
 
 export function isFeedFiltered(state: FeedFilterState): boolean {
-    return state.agentIds.length > 0 || state.kinds.length > 0 || state.failedOnly;
+    const narrowed = state.agentIds.length > 0 || state.kinds.length > 0;
+    return narrowed || state.failedOnly || state.window !== undefined;
 }
 
 export function sameFeedFilters(a: FeedFilterState, b: FeedFilterState): boolean {
@@ -112,7 +125,8 @@ export function writeStoredFeedFilters(
     storage: Pick<Storage, 'setItem' | 'removeItem'> | undefined,
     state: FeedFilterState,
 ): void {
-    if (!storage) return;
+    // A look at one absence is momentary: the person's usual filters stay stored.
+    if (!storage || state.window) return;
     try {
         if (isFeedFiltered(state)) {
             storage.setItem(FEED_FILTER_STORAGE_KEY, JSON.stringify(state));

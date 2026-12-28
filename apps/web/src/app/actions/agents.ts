@@ -33,6 +33,7 @@ import {
     parseAgentsListFilters,
     type AgentsListFilters,
 } from '@/lib/agents-list-filters';
+import type { AgentPromptPreview } from '@ever-works/contracts';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
 
@@ -293,25 +294,42 @@ export async function listAgentPlacesAction(scope: AgentPlaceScope): Promise<Age
 // getBudget / runNow / cancelRun) so the AgentActivityClient /
 // AgentSkillsClient / AgentBudgetsClient client components stay clean.
 
+/** One more than a picker shows at once, so it can tell "exactly 100" from "more than 100". */
+const MOST_AGENT_OPTIONS = 101;
+
 /**
  * Options for an Agent picker (the Task detail rail's "Agent" row).
  *
  * A projection, not the Agent DTO: only what a dropdown row renders
  * crosses the boundary. Archived Agents are dropped — they cannot pick up
  * work, so offering one would produce a Task that never runs. Read-only,
- * so no `revalidatePath`.
+ * so no `revalidatePath`. `search` narrows the list to the Agents that match it.
  */
-export async function listAgentOptionsAction(limit = 100): Promise<AgentPickerOption[]> {
+export async function listAgentOptionsAction(
+    limit = 100,
+    search?: string,
+): Promise<AgentPickerOption[]> {
     await ensureAuth();
-    const res = await agentsAPI.list({ limit: Math.min(100, limit) });
-    return (res.data ?? [])
-        .filter((agent) => agent.status !== 'archived')
-        .map((agent) => ({
-            id: agent.id,
-            name: agent.name,
-            slug: agent.slug,
-            status: agent.status,
-        }));
+    const res = await agentsAPI.list({
+        limit: Math.min(MOST_AGENT_OPTIONS, limit),
+        ...(search ? { search } : {}),
+    });
+    return (res.data ?? []).filter((agent) => agent.status !== 'archived').map(toPickerOption);
+}
+
+function toPickerOption(agent: Agent): AgentPickerOption {
+    return { id: agent.id, name: agent.name, slug: agent.slug, status: agent.status };
+}
+
+/**
+ * The picker option of one Agent, also an archived one: a Task keeps the Agent it was given.
+ * `null` when it is gone or could not be read.
+ */
+export async function findAgentOptionAction(id: string): Promise<AgentPickerOption | null> {
+    await ensureAuth();
+    const read = await agentsAPI.lookup(id);
+    if (read.status !== 'found') return null;
+    return toPickerOption(read.agent);
 }
 
 /** Returned as data: `null` = the read failed, and the list keeps the Agents it shows. */
@@ -528,6 +546,19 @@ export async function runAgentNowAction(id: string): Promise<RunAgentNowResult> 
     } catch (err) {
         const message = err instanceof Error ? err.message : String(err);
         return { ok: false, message };
+    }
+}
+
+export type PreviewAgentPromptResult = { ok: true; preview: AgentPromptPreview } | { ok: false };
+
+/** `POST /agents/:id/dry-run`. A failure is data: the panel has its own line for it. */
+export async function previewAgentPromptAction(id: string): Promise<PreviewAgentPromptResult> {
+    await ensureAuth();
+    try {
+        const preview = await agentsAPI.previewPrompt(id);
+        return { ok: true, preview };
+    } catch {
+        return { ok: false };
     }
 }
 

@@ -3,10 +3,12 @@ import { getTranslations } from 'next-intl/server';
 import { getAuthFromCookie } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { ROUTES, GET_WORK_LIST_LIMIT } from '@/lib/constants';
+import { HiddenHomeBlocks } from '@/components/home/HiddenHomeBlocks';
+import { HomeBlocksProvider } from '@/components/home/HomeBlocksProvider';
 import DashboardClient from './dashboard-client';
 import { getSetupChecklist } from './setup-checklist-data';
 import { getWorks, getWorkStats } from '@/app/actions/dashboard/works';
-import { workProposalsAPI } from '@/lib/api/work-proposals';
+import { workProposalsAPI, type WorkProposalsRefreshStatus } from '@/lib/api/work-proposals';
 import { matchIdeasToWorks } from '@/components/ideas/idea-work-match';
 import { workAPI } from '@/lib/api/work';
 import { missionsAPI } from '@/lib/api/missions';
@@ -24,7 +26,7 @@ import { agentApprovalsAPI } from '@/lib/api/agent-approvals';
 import { composeAttentionItems, getAttentionSchedules, getTeamsTotal } from './dashboard-data';
 // Home (AW-19) — the composed morning read, plus the job-runtime health flag
 // the dashboard layout already reads (React-cache()d, so no second request).
-import { getHomeSummaryAction } from '@/app/actions/dashboard/home';
+import { readHome } from './home-read';
 // The browser's IANA timezone, written by `BrowserTimezoneCookie` on the
 // client: Home's "today" uses it when the profile has no timezone.
 import { cookies } from 'next/headers';
@@ -100,7 +102,7 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
         attentionSchedules,
         teamsTotal,
         matchCandidateWorks,
-        homeSummary,
+        home,
         jobRuntimeConfigured,
         disabledWorkKinds,
         setupChecklist,
@@ -121,7 +123,9 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
             totalIdeas: 0,
         })),
         workProposalsAPI.list(['pending']).catch(() => []),
-        workProposalsAPI.status().catch(() => ({ researching: false, canRefresh: true }) as const),
+        workProposalsAPI
+            .status()
+            .catch((): WorkProposalsRefreshStatus => ({ researching: false, canRefresh: true })),
         missionsAPI.list().catch(() => []),
         workProposalsAPI
             .list(['pending', 'queued', 'building', 'failed', 'accepted', 'dismissed'])
@@ -183,13 +187,8 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
         // Home (AW-19) — every morning block in one read, each with its own
         // status. A failed read degrades to `null`: the stack says it could
         // not load, the composer still works and everything below renders
-        // from its own fetches above.
-        // No `tz` override: the profile timezone wins when set, and the
-        // browser's zone (cookie) is only the hint for an account without one.
-        getHomeSummaryAction(null, browserTimezone).catch((error: unknown) => {
-            console.error('[dashboard] Home: GET /api/home/summary failed', error);
-            return null;
-        }),
+        // from its own fetches above. Blocks the person has hidden are not read.
+        readHome(browserTimezone),
         healthAPI.getJobRuntimeConfigured().catch(() => null),
         // Work-kind chips — the same `works-<value>` flags `/new` resolves, so
         // a kind disabled platform-wide is disabled in the Dashboard composer
@@ -229,7 +228,7 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
     // null for the Works this very card builds via `/works/new?proposal=`.
     const matchedWorkIds = matchIdeasToWorks(allIdeas, matchCandidateWorks);
 
-    return (
+    const dashboard = (
         <DashboardClient
             user={user!}
             initialWorks={worksResponse.works}
@@ -241,6 +240,7 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
             initialProposals={allIdeas}
             initiallyResearching={proposalsStatus.researching}
             initiallyCanRefresh={proposalsStatus.canRefresh}
+            initialRefreshDisabledReason={proposalsStatus.refreshDisabledReason}
             autoStartProposals={newUser === 'true' && proposals.length === 0}
             initialMissions={missions}
             initialAllIdeas={allIdeas}
@@ -259,10 +259,17 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
             teamsTotal={teamsTotal}
             attentionItems={attentionItems}
             // Home (AW-19) — the morning stack.
-            homeSummary={homeSummary}
+            homeSummary={home.summary}
             jobRuntimeConfigured={jobRuntimeConfigured}
             disabledKinds={Array.from(disabledWorkKinds)}
             setupChecklist={setupChecklist}
         />
+    );
+
+    return (
+        <HomeBlocksProvider hiddenBlocks={home.hiddenBlocks}>
+            {dashboard}
+            <HiddenHomeBlocks />
+        </HomeBlocksProvider>
     );
 }

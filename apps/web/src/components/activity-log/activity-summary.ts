@@ -1,5 +1,6 @@
 import type { ActivityLogEntry } from '@/lib/api/activity-log';
 import { knowledgeActivitySentence, type KnowledgeSummaryKey } from './knowledge-activity-text';
+import { schedulesActivitySentence, type SchedulesSummaryKey } from './schedules-activity-text';
 
 type AccountSummaryKey =
     | 'account.signedIn'
@@ -24,7 +25,11 @@ type AccountSummaryKey =
 
 type ActivitySummaryTranslator = (
     key:
-        'generation.withChanges' | 'generation.noChanges' | AccountSummaryKey | KnowledgeSummaryKey,
+        | 'generation.withChanges'
+        | 'generation.noChanges'
+        | AccountSummaryKey
+        | KnowledgeSummaryKey
+        | SchedulesSummaryKey,
     values?: {
         total?: number;
         added?: number;
@@ -35,6 +40,8 @@ type ActivitySummaryTranslator = (
         from?: string;
         to?: string;
         count?: number;
+        agent?: string;
+        restored?: number;
     },
 ) => string;
 
@@ -219,6 +226,12 @@ export function formatActivitySummary(
             to: knowledge.to,
             count: knowledge.count,
         });
+    }
+
+    const schedules = schedulesActivitySentence(activity);
+    if (schedules) {
+        const { key, ...values } = schedules;
+        return tSummary(key, values);
     }
 
     if (activity.actionType === 'generation' && activity.status === 'completed') {

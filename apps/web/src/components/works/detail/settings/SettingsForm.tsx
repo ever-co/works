@@ -23,7 +23,11 @@ import { MergePolicySettings } from './MergePolicySettings';
 import { ToolAccessSettings } from './ToolAccessSettings';
 import { ExternalRefsSettings } from './ExternalRefsSettings';
 import { DirectoryChatSettings } from './DirectoryChatSettings';
-import { canConfigureDirectoryChat, isRepositoryWorkKind } from '@ever-works/contracts';
+import {
+    canConfigureDirectoryChat,
+    isRepositoryWorkKind,
+    workKindHasRepository,
+} from '@ever-works/contracts';
 interface SettingsFormProps {
     work: Work;
     user: AuthUser;
@@ -49,6 +53,10 @@ export function SettingsForm({
     // API refuses to flip its visibility or to run community-PR intake on
     // it, so the two cards are not offered rather than shown to fail.
     const wrapsExistingRepository = isRepositoryWorkKind(work.kind);
+    // A Project has no repository: nothing to generate, publish, check or merge, so none of the
+    // cards that set how that happens.
+    const hasRepository = workKindHasRepository(work.kind);
+    const ownsRepositories = hasRepository && !wrapsExistingRepository;
 
     return (
         <SettingsProvider work={work} user={user}>
@@ -61,47 +69,47 @@ export function SettingsForm({
                 <GeneralSettings appLauncherEnabled={appLauncherEnabled} />
 
                 {/* README Configuration */}
-                <ReadmeConfiguration />
+                {hasRepository && <ReadmeConfiguration />}
 
                 {/* Repository Visibility Settings */}
-                {!wrapsExistingRepository && (
+                {ownsRepositories && (
                     <RepoVisibilitySettings initialRepositories={initialRepositories} />
                 )}
 
                 {/* Community PR Processing Settings */}
                 <ProviderRepositorySettings />
-                {!wrapsExistingRepository && <CommunityPrSettings />}
+                {ownsRepositories && <CommunityPrSettings />}
 
                 {/* Wave 2 M7 — worktree-per-Task isolation */}
-                <TaskIsolationSettings />
+                {hasRepository && <TaskIsolationSettings />}
 
                 {/* The Agent that runs this Work's new Tasks when nobody picks one */}
                 <DefaultAgentSettings />
 
                 {/* Wave 3 M6 — quality gates (acceptance-check defaults) */}
-                <QualityGatesSettings />
+                {hasRepository && <QualityGatesSettings />}
 
                 {/* Wave 3 D4 — merge policy (may agents land their own PRs) */}
-                <MergePolicySettings />
+                {hasRepository && <MergePolicySettings />}
 
                 {/* The tools every Agent of this Work may use */}
                 <ToolAccessSettings />
 
                 {/* Advanced Prompts Settings */}
-                <AdvancedPromptsSettings workId={work.id} />
+                {hasRepository && <AdvancedPromptsSettings workId={work.id} />}
 
                 {/* Website Configuration Settings */}
-                <WebsiteConfigSettings workId={work.id} />
+                {hasRepository && <WebsiteConfigSettings workId={work.id} />}
 
                 {canConfigureDirectoryChat(work.kind, work.websiteTemplateId) && (
                     <DirectoryChatSettings key={work.id} workId={work.id} />
                 )}
 
                 {/* Item Import & Export Settings (EW-533) */}
-                <ItemImportExportSettings workId={work.id} />
+                {hasRepository && <ItemImportExportSettings workId={work.id} />}
 
                 {/* Activity Feed sync mode (EW-120 dual-mode) */}
-                <ActivitySyncSettings />
+                {hasRepository && <ActivitySyncSettings />}
 
                 {/* Ingest routing claims — which external containers
                     (chat channels, tracker teams, doc databases, meetings)
@@ -109,7 +117,7 @@ export function SettingsForm({
                 <ExternalRefsSettings />
 
                 {/* Git Committer Settings */}
-                <CommitterSettings />
+                {hasRepository && <CommitterSettings />}
 
                 {/* Danger Zone */}
                 <DeleteComponent work={work} />

@@ -39,6 +39,7 @@ import { LibraryFolderRail, type LibrarySelection } from './LibraryFolderRail';
 import { LibraryRequestError, knowledgeLibraryClient } from './library-client';
 import { pinnedFirst, shelfHasUnread } from './library-read-state';
 import { takeReaderStateChange } from './reader-state-signal';
+import { useLibraryDownload } from './use-library-download';
 import { useLibraryReaderActions } from './use-library-reader-actions';
 
 /** A Work the shelf can be narrowed to. */
@@ -274,6 +275,7 @@ export function LibraryPanel({ initial, works = [], onUnreadChange }: LibraryPan
 
     const shelfRows = useMemo(() => pinnedFirst(pinned, documents), [pinned, documents]);
     const reader = useLibraryReaderActions({ setDocuments, setPinned, reloadTree: loadTree });
+    const archives = useLibraryDownload();
 
     const refresh = useCallback(async () => {
         await Promise.all([loadTree(), loadFirstPage(listQuery)]);
@@ -620,6 +622,8 @@ export function LibraryPanel({ initial, works = [], onUnreadChange }: LibraryPan
                 onFileSelected={() =>
                     openPicker(shelfRows.filter((doc) => selectedIds.has(doc.id)))
                 }
+                onDownloadSelected={() => void archives.downloadDocuments([...selectedIds])}
+                isDownloading={archives.isDownloading}
                 onFile={(doc) => openPicker([doc])}
                 onArchive={(doc) => void archive(doc)}
                 onExport={(doc) => void exportDoc(doc)}
@@ -658,6 +662,9 @@ export function LibraryPanel({ initial, works = [], onUnreadChange }: LibraryPan
                         onRenameFolder={renameFolder}
                         onDeleteFolder={deleteFolder}
                         onMarkFolderRead={(folderId) => void reader.markFolderRead(folderId)}
+                        onDownloadFolder={(folderId) => void archives.downloadFolder(folderId)}
+                        isDownloading={archives.isDownloading}
+                        downloadingFolderId={archives.downloadingFolderId}
                         createRequest={createRequest}
                     />
                 </aside>

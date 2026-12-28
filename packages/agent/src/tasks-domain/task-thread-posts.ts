@@ -62,6 +62,9 @@ export const TASK_THREAD_POST_ENGLISH = Object.freeze({
         'Stopped at the cap of {cap} for one run. Resume the run to go on with the same cap.',
     runBudgetReachedNotSaved:
         "Stopped at the cap of {cap} for one run. The changes of this run could not be saved on this Task's branch. Resume the run to go on with the same cap.",
+    // My Decisions — the owner took back an answer (`InboxAnswerUndoService`). Names the question,
+    // never the answer: the answer may be private to its owner, and everyone on the Task reads this.
+    answerWithdrawn: 'The earlier answer to "{question}" was withdrawn. It waits for a new one.',
 } as const);
 
 export type TaskThreadPostLeaf = keyof typeof TASK_THREAD_POST_ENGLISH;

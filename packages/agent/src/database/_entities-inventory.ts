@@ -45,6 +45,7 @@ import { WorkBudget } from '../entities/work-budget.entity';
 import { WorkBudgetAlertState } from '../entities/work-budget-alert-state.entity';
 import { Notification } from '../entities/notification.entity';
 import { ActivityLog } from '../entities/activity-log.entity';
+import { FeedReadState } from '../entities/feed-read-state.entity';
 import { Conversation } from '../entities/conversation.entity';
 import { ConversationMessage } from '../entities/conversation-message.entity';
 import { ConversationParticipant } from '../entities/conversation-participant.entity';
@@ -131,6 +132,7 @@ import { NotificationChannelDeliveryLog } from '../entities/notification-channel
 import { NotificationEventType } from '../entities/notification-event-type.entity';
 import { UserNotificationSubscription } from '../entities/user-notification-subscription.entity';
 import { UserNotificationPreference } from '../entities/user-notification-preference.entity';
+import { UserHomePreference } from '../entities/user-home-preference.entity';
 import { UserNotificationCategoryMute } from '../entities/user-notification-category-mute.entity';
 import { OrganizationNotificationDefault } from '../entities/organization-notification-default.entity';
 import { OrganizationOnboardingProfile } from '../entities/organization-onboarding-profile.entity';
@@ -287,6 +289,7 @@ export const ENTITIES = [
     WorkBudgetAlertState,
     Notification,
     ActivityLog,
+    FeedReadState,
     Conversation,
     ConversationMessage,
     ConversationParticipant,
@@ -413,6 +416,7 @@ export const ENTITIES = [
     NotificationEventType,
     UserNotificationSubscription,
     UserNotificationPreference,
+    UserHomePreference,
     UserNotificationCategoryMute,
     OrganizationNotificationDefault,
     // Onboarding "What do you do" answers, mirrored at org level (A53)

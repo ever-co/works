@@ -213,6 +213,8 @@ export interface UserProfile {
     registrationProvider?: string;
     /** `GET /auth/profile/fresh` only: the zone chosen in Settings, null when none was chosen. */
     timezone?: string | null;
+    /** False when the account has no password to change, as after signing up with GitHub. */
+    hasPassword?: boolean;
     /**
      * Platform demo mode: set on a demo sandbox account of a demo instance (the strip's data);
      * null for everyone else and whenever the demo is off.

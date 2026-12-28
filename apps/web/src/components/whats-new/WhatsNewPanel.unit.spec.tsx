@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { useState } from 'react';
+import { useState, type ComponentProps } from 'react';
 import type { ChangelogEntryDto, ChangelogListResponseDto } from '@ever-works/contracts/api';
 
 vi.mock('next-intl', () => ({
@@ -15,7 +15,18 @@ const navigation = vi.hoisted(() => ({ pathname: '/dashboard', push: vi.fn() }))
 const push = navigation.push;
 vi.mock('next-intl/navigation', () => ({
     createNavigation: () => ({
-        Link: () => null,
+        Link: ({ href, onClick, children, ...props }: ComponentProps<'a'>) => (
+            <a
+                {...props}
+                href={href}
+                onClick={(event) => {
+                    event.preventDefault();
+                    onClick?.(event);
+                }}
+            >
+                {children}
+            </a>
+        ),
         getPathname: vi.fn(),
         redirect: vi.fn(),
         usePathname: () => navigation.pathname,
@@ -169,6 +180,26 @@ describe('WhatsNewPanel', () => {
         render(<Harness />);
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
         expect(getChangelog).not.toHaveBeenCalled();
+    });
+
+    it('ends with a link to every update, which closes the panel', async () => {
+        render(<Harness />);
+        await openPanel();
+
+        const link = await screen.findByRole('link', { name: 'page.seeAll' });
+        expect(link).toHaveAttribute('href', '/whats-new');
+        fireEvent.click(link);
+
+        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    });
+
+    it('has no copy buttons and no months, as before the full page', async () => {
+        render(<Harness />);
+        const dialog = await openPanel();
+
+        await within(dialog).findByTestId('whats-new-entry');
+        expect(within(dialog).queryByTestId('whats-new-entry-copy-link')).not.toBeInTheDocument();
+        expect(within(dialog).queryByText('September 2026')).not.toBeInTheDocument();
     });
 
     it('renders three skeleton cards, and no text, while the first page loads', async () => {

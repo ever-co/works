@@ -1422,6 +1422,18 @@
                     "allArchived": "{count, plural, one {# karar arşivlendi.} other {# karar arşivlendi.}}",
                     "allSkipped": "{count, plural, one {# karar artık açık değildi ve olduğu gibi kaldı.} other {# karar artık açık değildi ve olduğu gibi kaldı.}}",
                     "allFailed": "Kararlar arşivlenmedi. Tekrar deneyin."
+                },
+                "undo": {
+                    "undo": "Geri al",
+                    "hint": "Üzerinde çalışma başlamadıysa bu yanıtı 10 dakika içinde geri çekebilirsiniz. Yapılmış olanlar olduğu gibi kalır.",
+                    "acted": "{agent} bu yanıta göre harekete geçti bile. Geri alma, gönderileni veya harcananı geri getirmez.",
+                    "actedUnnamed": "Bu yanıta göre zaten işlem yapıldı. Geri alma, gönderileni veya harcananı geri getirmez.",
+                    "window": "Geri almak için tanınan 10 dakika doldu.",
+                    "notUndoable": "Bu yanıt artık geri çekilemez. Son durumu görmek için sayfayı yenileyin.",
+                    "failed": "Yanıtınız geri çekilmedi. Tekrar deneyin.",
+                    "openRun": "Çalıştırmayı aç",
+                    "done": "Yanıt geri çekildi. Karar yeniden açık.",
+                    "withdrawn": "Bu yanıtı geri çektiniz"
                 }
             },
             "sessionSource": {
@@ -1500,6 +1512,10 @@
                 "transient-plugin": "Eklenti zaman aşımı",
                 "permanent-invalid-input": "Geçersiz girdi",
                 "permanent-unknown": "Yapım başarısız"
+            },
+            "researchOff": {
+                "note": "Hakkınızdaki bilgi aramasını kapattığınız için yeni Fikir önerilmiyor.",
+                "link": "Bu ayarı değiştir"
             }
         },
         "missionsPreview": {
@@ -1703,6 +1719,8 @@
             "filters": {
                 "type": "Tür",
                 "work": "Work",
+                "mission": "Misyon",
+                "team": "Ekip",
                 "source": "Kaynak",
                 "status": "Durum",
                 "clearAll": "Tümünü temizle"
@@ -1915,6 +1933,18 @@
                 "export": "Dışa aktar",
                 "exportMarkdown": "Markdown olarak dışa aktar",
                 "exportFailed": "Belge dışa aktarılamadı. Tekrar deneyin.",
+                "download": "İndir",
+                "downloadFolder": "Klasörü indir",
+                "downloadLimit": "Tek seferde en fazla {max} belge indirebilirsiniz. {count} belge seçildi.",
+                "downloadFolderLimit": "Bu klasörde {count} belge var. Tek seferde en fazla {max} belge indirebilirsiniz: klasörü açın ve ihtiyacınız olanları seçin.",
+                "downloadFolderEmpty": "Bu klasörde indirilecek belge yok.",
+                "downloadRunning": "Başka bir indirme hazırlanıyor.",
+                "downloadMissing": "{count, plural, one {# belge indirilen dosyada yok. Nedeni, içindeki MISSING.txt dosyasında yazıyor.} other {# belge indirilen dosyada yok. Nedeni, içindeki MISSING.txt dosyasında yazıyor.}}",
+                "downloadTooMany": "Tek seferde en fazla {max} belge indirebilirsiniz. Daha az belge seçip tekrar deneyin.",
+                "downloadTooLarge": "Bu belgelerin toplam boyutu {megabytes} MB sınırını aşıyor. Daha az belge seçip tekrar deneyin.",
+                "downloadNothing": "Bu belgelerin hiçbiri indirilemiyor. Silinmişler veya onlara erişiminiz yok.",
+                "downloadTooOften": "Kısa sürede çok fazla indirme yapıldı. Bir dakika sonra tekrar deneyin.",
+                "downloadFailed": "Belgeler indirilemedi. Tekrar deneyin.",
                 "archive": "Arşivle",
                 "restore": "Geri yükle",
                 "undo": "Geri al",
@@ -2669,6 +2699,53 @@
                 "capabilities": "Yetkinlikler",
                 "capabilitiesEmpty": "Henüz yetkinlik belirlenmedi."
             },
+            "work": {
+                "assignTask": "Görev ata",
+                "assignTitle": "{agent} için Görev ata",
+                "assignExplainer": "Açık bir Görev seçin veya yeni bir Görev için başlık yazın. Ajan hemen başlar.",
+                "assignExplainerPaused": "Açık bir Görev seçin veya yeni bir Görev için başlık yazın. Ajan duraklatıldı, bu yüzden Görev siz onu sürdürene kadar bekler.",
+                "search": "Görev arayın veya yeni başlık yazın",
+                "openTasks": "Açık Görevler",
+                "newTask": "Yeni Görev: {title}",
+                "loading": "Görevler yükleniyor…",
+                "loadFailed": "Görevler yüklenemedi.",
+                "noOpenTasks": "Açık Göreviniz yok. Oluşturmak için bir başlık yazın.",
+                "noMatch": "Eşleşen açık Görev yok.",
+                "moreTasks": "Burada listelenenden daha fazla açık Görev var. Diğerlerini bulmak için başlığın bir bölümünü yazın.",
+                "confirm": "Ata ve başlat",
+                "confirmPaused": "Ata",
+                "cancel": "İptal",
+                "close": "Kapat",
+                "tryAgain": "Yeniden dene",
+                "openTask": "Görevi aç",
+                "outcome": {
+                    "started": "{agent} bu Görevi aldı ve şimdi başlıyor.",
+                    "waitsForResume": "{agent} bu Görevi aldı ve siz Ajanı sürdürünce başlar.",
+                    "waitsForPlace": "{agent} bu Görevi aldı ve başka bir çalıştırma biter bitmez başlar.",
+                    "notStarted": "{agent} bu Görevi aldı ama çalıştırma başlatılamadı. Oradan çalıştırmak için Görevi açın.",
+                    "waits": "{agent} bu Görevi aldı ama çalıştırması beklemek zorunda. İzlemek için Görevi açın."
+                },
+                "refusal": {
+                    "notFound": "Bu Görev bulunamadı veya size ait değil. Başka birini seçin.",
+                    "createFailed": "Görev oluşturulamadı. Yeniden deneyin.",
+                    "createdNotAssigned": "Görev oluşturuldu ama bu Ajana verilemedi. Yeniden deneyin.",
+                    "failed": "Görev atanamadı. Yeniden deneyin."
+                },
+                "recentTitle": "Son Görevler",
+                "recentEmpty": "Bu Ajanın henüz Görevi yok. \"Görev ata\" ile bir tane verin.",
+                "recentFailed": "Görevler yüklenemedi.",
+                "runsTitle": "Son 30 gündeki çalıştırmalar",
+                "allRuns": "Tüm çalıştırmalar",
+                "runsOfDay": "Çalıştırma: {runs}. Başarısız: {failures}.",
+                "runsOther": "Başarısız olmayan",
+                "runsFailedWord": "Başarısız",
+                "runsEmpty": "Son 30 günde çalıştırma yok.",
+                "runsFailed": "Çalıştırmalar yüklenemedi.",
+                "runsIncomplete": "Burada sayılabilenden fazla çalıştırma vardı, bu yüzden en yeni günler eksik olabilir.",
+                "runsTable": "Tablo olarak göster",
+                "runsDay": "Gün",
+                "runsCount": "Çalıştırma"
+            },
             "identity": {
                 "workingOn": "Üzerinde çalıştığı",
                 "notes": "Notlar",
@@ -2884,6 +2961,19 @@
                     "question": "Yazdıklarınız silinsin mi?",
                     "keep": "Sakla"
                 },
+                "list": {
+                    "filter": "Göster",
+                    "all": "Tümü",
+                    "received": "Alınan",
+                    "sent": "Gönderilen",
+                    "shown": "{total, number} e-postadan {shown, number} tanesi gösteriliyor",
+                    "older": "Daha eski e-postaları yükle",
+                    "loading": "E-postalar yükleniyor…",
+                    "failed": "E-postalar yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+                    "retry": "Tekrar dene",
+                    "noneReceived": "Alınan e-posta yok.",
+                    "noneSent": "Gönderilen e-posta yok."
+                },
                 "errors": {
                     "recipientRequired": "En az bir alıcı gerekli.",
                     "invalidTo": "Geçersiz alıcı adresi: {address}",
@@ -2998,6 +3088,69 @@
                 "title": "Ajan şablonları",
                 "back": "Ajanlar",
                 "description": "Tek tıkla oluşturabileceğiniz hazır ajanlar. Yeni ajan oluşturma akışını içeriği önceden doldurulmuş olarak açmak için “Şablonu kullan” düğmesine tıklayın."
+            },
+            "promptPreview": {
+                "open": "İstemi önizle",
+                "title": "İstem önizlemesi",
+                "close": "Kapat",
+                "loading": "İstem hazırlanıyor…",
+                "failed": "Önizleme hazırlanamadı. Biraz bekleyip yeniden deneyin.",
+                "retry": "Yeniden dene",
+                "nothingSent": "Hiçbir şey gönderilmedi",
+                "intro": "“Şimdi çalıştır” şu anda modele bunu gönderirdi. Hiçbir çalıştırma başlatılmadı ve bütçe kullanılmadı.",
+                "unsaved": "Henüz kaydetmediğiniz değişiklikler dahil değildir.",
+                "size": "Token: {count, number}",
+                "model": {
+                    "title": "Model",
+                    "provider": "Sağlayıcı",
+                    "model": "Model",
+                    "providerDefault": "sağlayıcının varsayılanı",
+                    "cost": "İlk çağrı, yalnızca girdi",
+                    "costAbout": "yaklaşık {cost}",
+                    "costUnknown": "bilinmiyor",
+                    "none": "Bir yapay zeka sağlayıcısı ayarlanmadığı için çalıştırma başarısız olurdu.",
+                    "connect": "Yapay zeka sağlayıcısı ayarla"
+                },
+                "parts": {
+                    "title": "Boyut: yaklaşık {count, number} token",
+                    "cutFromStart": "Bütün parçalar birlikte çok uzundu ({before, number} token). Metnin başı kesildi, şimdi {after, number} token.",
+                    "shortened": "Kısaltıldı: bu parça {count, number} token, başı çıkarıldı.",
+                    "factsLater": "Çalıştırmaya uyan kayıtlı bilgiler, çalıştırma başladığında eklenir.",
+                    "message": "Mesaj",
+                    "toolDescriptions": "Araçların açıklamaları",
+                    "names": {
+                        "identity": "Kimlik (SOUL.md)",
+                        "role": "Rol (AGENTS.md)",
+                        "capabilities": "Yetkinlikler",
+                        "operating-loop": "Çalışma döngüsü (HEARTBEAT.md)",
+                        "tools": "Araç notları ve izinler (TOOLS.md)",
+                        "skills": "Yetenekler",
+                        "scope-advanced-prompts": "Work istemleri",
+                        "scope-context": "Ajanın misyonu, fikri veya Work'ü",
+                        "recent-activity": "Son etkinlik",
+                        "recent-runs": "Son çalıştırmalar",
+                        "output-contract": "Yanıtın biçimi",
+                        "company-vision": "Şirket vizyonu",
+                        "memory-facts": "Kayıtlı bilgiler",
+                        "files": "Dosyalar"
+                    }
+                },
+                "skills": {
+                    "title": "Yetenekler",
+                    "none": "Bu ajanın yeteneği yok.",
+                    "included": "Dahil",
+                    "noRoom": "Dışarıda kaldı: ajanın yetenek sınırında yer kalmadı.",
+                    "noTools": "Dışarıda kaldı: ajanın bu yeteneğin gerektirdiği araçları kullanma izni yok."
+                },
+                "tools": {
+                    "title": "Araçlar ({count, number})",
+                    "none": "Bu ajanın hiçbir aracı kullanma izni yok.",
+                    "later": "Bağlı sunucuların araçları, çalıştırma başladığında eklenir."
+                },
+                "text": {
+                    "system": "Model için talimatlar",
+                    "user": "Model için mesaj"
+                }
             },
             "find": {
                 "label": "Ajan bul",
@@ -3127,6 +3280,11 @@
                 "revertTitle": "{agent} için “{category}” basamağı geri alınsın mı?",
                 "revertBack": "Çalışma alanı ayarı ({rung}) {agent} için hemen yeniden geçerli olur.",
                 "revertFree": "{agent} bu tür işleri size sormadan yapacak."
+            },
+            "ofWork": {
+                "notice": "{work} Ajanları",
+                "empty": "Burada {work} için Ajan yok. Başka bir sekme deneyin.",
+                "showAll": "Tüm Ajanları göster"
             }
         },
         "runsPage": {
@@ -3183,6 +3341,17 @@
                 "notMeasured": "Bu zaman aralığındaki hiçbir çalıştırma için ölçülmedi",
                 "unsettled": "{count, plural, one {# çalıştırmanın} other {# çalıştırmanın}} maliyeti henüz atanamıyor",
                 "filterHint": "Yalnızca bu çalıştırmaları göster"
+            },
+            "export": {
+                "button": "CSV indir",
+                "busy": "CSV hazırlanıyor…",
+                "hint": "{window} için tüm çalıştırmaları CSV dosyası olarak indirin",
+                "hintFiltered": "{window} için filtrelerinizle eşleşen çalıştırmaları CSV dosyası olarak indirin",
+                "nothing": "İndirilecek çalıştırma yok",
+                "done": "İndirilen dosyada {window} için tüm çalıştırmalar var",
+                "doneFiltered": "İndirilen dosyada {window} için filtrelerinizle eşleşen çalıştırmalar var",
+                "tooManyRuns": "{limit, number} çalıştırmadan fazlası var. Daha kısa bir zaman aralığı veya daha dar filtreler seçip yeniden deneyin.",
+                "failed": "CSV dosyasını oluşturamadık. Çalıştırmalarınız ve filtreleriniz değişmedi. Birazdan yeniden deneyin."
             },
             "filters": {
                 "label": "Filtreler",
@@ -4154,7 +4323,8 @@
                 "runBudgetReached": "Tek çalıştırma için {cap} limitinde durduruldu. Aynı limitle devam etmek için çalıştırmayı sürdürün.",
                 "runBudgetReachedNotSaved": "Tek çalıştırma için {cap} limitinde durduruldu. Bu çalıştırmanın değişiklikleri bu Görevin dalına kaydedilemedi. Aynı limitle devam etmek için çalıştırmayı sürdürün.",
                 "answerRoutingFailed": "Kaydedildi, ancak sorunun yanıtı olarak çalıştırmaya gönderilemedi. Soruyu gelen kutusunda kontrol edin ve hâlâ açıksa orada yanıtlayın.",
-                "answerTooLong": "Kaydedildi, ancak sorunun yanıtı olarak gönderilmedi: {limit} karakterden uzun. Kısaltıp yeniden gönderin veya gelen kutusunda yanıtlayın."
+                "answerTooLong": "Kaydedildi, ancak sorunun yanıtı olarak gönderilmedi: {limit} karakterden uzun. Kısaltıp yeniden gönderin veya gelen kutusunda yanıtlayın.",
+                "answerWithdrawn": "\"{question}\" için verilen önceki yanıt geri çekildi. Yeni bir yanıt bekleniyor."
             },
             "changesSheet": {
                 "title": "Değişiklikler",
@@ -4482,7 +4652,7 @@
                 "emptyBrowse": "Kataloğa göz at",
                 "emptyNew": "Yeni Yetenek",
                 "emptyFromRun": "Bir çalıştırmadan kaydet",
-                "emptyFromRunTooltip": "Bir çalıştırma tamamlandığında kullanılabilir.",
+                "emptyFromRunTooltip": "Biten çalıştırmaları gösterir. Birini açın ve yetenek olarak kaydedin.",
                 "noResultsTagged": "“{tags}” içinde “{query}” ile eşleşen Yetenek yok.",
                 "noResultsTagsOnly": "“{tags}” etiketlerinin tümünü taşıyan Yetenek yok.",
                 "noResultsPlain": "“{query}” ile eşleşen Yetenek yok.",
@@ -4558,6 +4728,98 @@
             "templatesPage": {
                 "title": "Yetenek şablonları",
                 "description": "Ajanlarınızın bağlantılarla kullanabileceği, yeniden kullanılabilir Yetenek metinleri (kurallar, kaynaklar, stil kılavuzları)."
+            },
+            "capture": {
+                "action": "Yetenek olarak kaydet",
+                "view": "Bu çalıştırmanın yeteneğini görüntüle",
+                "unavailableOpen": "Bu çalıştırma bitince kullanılabilir.",
+                "unavailableFailed": "Yalnızca hatasız biten bir çalıştırma yeteneğe dönüşebilir.",
+                "dialogBody": "{agentName} bu çalıştırmada ne yaptıysa ondan bir taslak yazılır: adımlar ve yolda ters gidenler. Siz kabul etmeden hiçbir çalıştırma onu kullanmaz.",
+                "attachLabel": "Eklenecek hedef",
+                "attachThisAgent": "{agentName} (bu ajan)",
+                "titleLabel": "Başlık (isteğe bağlı)",
+                "titlePlaceholder": "Boş bırakılırsa taslak kendi başlığını alır",
+                "emphasisLabel": "Vurgulanacak bir şey var mı? (isteğe bağlı)",
+                "emphasisPlaceholder": "Örneğin: her zaman önce tarihi kontrol et",
+                "submit": "Yeteneği taslak olarak yaz",
+                "startFailed": "Taslak başlatılamadı. Yeniden deneyin.",
+                "tooMany": "Bir saatte 10 taslak oldu. Daha sonra yeniden deneyin.",
+                "drafting": "Taslak yazılıyor. Bu yaklaşık bir dakika sürer.",
+                "draftingSlow": "Taslak normalden uzun sürüyor.",
+                "lookAgain": "Yeniden kontrol et",
+                "outcomeNothingUsable": "Bu çalıştırmada bir yetenek için yeterince içerik yoktu. Ajanın işi baştan sona yaptığı birini deneyin.",
+                "outcomeRejected": "Taslakta bir yetenekte bulunamayacak bir şey vardı, bu yüzden kaydedilmedi. Yeniden deneyebilirsiniz.",
+                "outcomeFailed": "Taslak yazılamadı. Yeniden deneyin.",
+                "reviewBody": "Aşağıda okuyun ve düzeltin. Siz kabul edene kadar hiçbir çalıştırma onu kullanmaz.",
+                "reviewLink": "İncele",
+                "writingTitle": "Hâlâ yazılıyor",
+                "writingBody": "Metin hazır olur olmaz burada görünür.",
+                "accept": "Kabul et",
+                "acceptUnattached": "Bu yeteneği henüz hiçbir şey kullanmıyor, bu yüzden hiçbir çalıştırma onu almaz. Şimdi ekleyin veya sonra yapın.",
+                "attachAndAccept": "Ekle ve kabul et",
+                "acceptWithout": "Eklemeden kabul et",
+                "accepted": "Yetenek kabul edildi.",
+                "acceptFailed": "Yetenek kabul edilemedi. Yeniden deneyin.",
+                "stillDrafting": "Hâlâ yazılıyor. Bir dakika sonra yeniden deneyin.",
+                "discard": "Taslağı at",
+                "discardQuestion": "Bu taslak atılsın mı? Kalıcı olarak silinir. Geldiği çalıştırma kalır.",
+                "discardConfirm": "Evet, at",
+                "keep": "Kalsın",
+                "discardFailed": "Taslak atılamadı. Yeniden deneyin.",
+                "cancel": "İptal"
+            },
+            "update": {
+                "badge": "Güncelleme var",
+                "badgeHint": "Katalogda {version} sürümü var",
+                "notice": "Katalogda bu yeteneğin {version} sürümü var. Sizdeki sürüm {installed}.",
+                "open": "{version} sürümüne güncelle",
+                "title": "{skill} yeteneği {version} sürümüne güncellensin mi?",
+                "description": "Yeni sürüm başlığı, açıklamayı, üst bilgi alanlarını ve yönergeleri değiştirir. Yeteneğin bağlantıları, komutu ve dosyaları kalır.",
+                "changed": "Bu yeteneği yükledikten sonra değiştirdiniz. Güncelleme, değişikliklerinizin yerine geçer. Onları korumak için iptal edin ve önce metninizi kopyalayın.",
+                "maybeChanged": "Bu yeteneği yükledikten sonra değiştirdiyseniz güncelleme, değişikliklerinizin yerine geçer. Onları korumak için iptal edin ve önce metninizi kopyalayın.",
+                "cancel": "İptal",
+                "confirm": "Güncelle",
+                "updated": "{skill} artık {version} sürümünde.",
+                "failed": "Yetenek güncellenmedi. Yeniden deneyin.",
+                "changedMeanwhile": "Bu yetenek bu arada değiştirildi. Sayfayı yenileyin, ardından güncelleyin.",
+                "upToDate": "Katalogda şu anda daha yeni bir sürüm yok. Güncel durumu görmek için sayfayı yenileyin."
+            }
+        },
+        "skillPackage": {
+            "button": "Paket olarak indir",
+            "title": "Yetenekleri paket olarak indir",
+            "description": "Seçtiğiniz yetenekleri, talimatlarını ve dosyalarını içeren tek bir zip dosyası. Agent Plugins standardını destekleyen araçlar bu dosyayı kurabilir.",
+            "nameLabel": "Paket adı",
+            "nameHint": "Küçük harfler, rakamlar, kısa çizgiler ve noktalar.",
+            "nameRefused": "Bir pakete bu ad verilemez. Küçük harfler, rakamlar, kısa çizgiler ve noktalar kullanın.",
+            "useName": "{name} adını kullan",
+            "skillsLabel": "Yetenekler",
+            "search": "Yeteneklerde ara",
+            "chosen": "Seçilen yetenek sayısı: {count}",
+            "chooseAll": "Tümünü seç",
+            "clearAll": "Seçimi temizle",
+            "noMatch": "Bu aramayla eşleşen yetenek yok.",
+            "tooMany": "Bir pakette en fazla {max} yetenek olabilir. Daha az seçin.",
+            "packedAs": "Paketteki adı: {name}",
+            "openSkill": "Yeteneği aç",
+            "loading": "Yetenekleriniz yükleniyor…",
+            "loadFailed": "Yetenekleriniz yüklenemedi.",
+            "tryAgain": "Tekrar dene",
+            "empty": "Bu çalışma alanında henüz yetenek yok. Önce bir tane oluşturun.",
+            "newSkill": "Yeni Yetenek",
+            "skillsRefused": "Bazı yetenekler henüz pakete giremez. Onları düzeltin veya dışarıda bırakın.",
+            "tooLarge": "Bu yeteneklerin dosyaları birlikte {max} MB sınırını aşıyor. Daha az yetenek seçin.",
+            "failed": "Paket oluşturulamadı. Tekrar deneyin.",
+            "done": "{name} indirildi.",
+            "cancel": "İptal",
+            "download": "Paketi indir",
+            "problem": {
+                "nameRefused": "{name} adı bir pakette kullanılamaz.",
+                "nameRepeated": "Seçilen başka bir yeteneğin adı zaten {name}.",
+                "descriptionMissing": "Bu yeteneğin açıklaması yok, oysa bir paket için gerekli. Yeteneği açıp ekleyin.",
+                "descriptionTooLong": "Açıklama {max} karakterden uzun. Yeteneği açıp kısaltın.",
+                "toolsUnusable": "İzin verilen bu araçların adında, paketin saklayamadığı bir boşluk var: {tools}",
+                "fileUnreadable": "Bu dosyalar artık okunamıyor: {files}. Yeteneği açıp yeniden yükleyin veya kaldırın."
             }
         },
         "templatesPage": {
@@ -5438,6 +5700,17 @@
             "error": {
                 "title": "Güncellemeler yüklenemedi.",
                 "retry": "Tekrar dene"
+            },
+            "page": {
+                "subtitle": "Yayınladığımız her şey, en yenisi en üstte.",
+                "seeAll": "Tüm güncellemeleri gör",
+                "copyLink": "Bu güncellemenin bağlantısını kopyala",
+                "linkCopied": "Bağlantı kopyalandı",
+                "copyFailed": "Bağlantı kopyalanamadı",
+                "loadMore": "Daha fazla yükle",
+                "capReached": "Son {count} güncelleme bu kadar.",
+                "releaseNotes": "Sürüm notlarını oku",
+                "unavailable": "Bu güncelleme bu sürümde mevcut değil."
             }
         },
         "helpCenter": {
@@ -5821,6 +6094,11 @@
                     "unfiled": "{title}: Klasörden çıkarıldı",
                     "exported": "{title}: Dışa aktarıldı",
                     "linksUpdated": "{title}: {count, plural, one {# belgedeki} other {# belgedeki}} bağlantılar güncellendi"
+                },
+                "schedules": {
+                    "pausedTogether": "{count, plural, one {Çalışma alanının # zamanlaması duraklatıldı} other {Çalışma alanının # zamanlaması duraklatıldı}}",
+                    "pausedTogetherOfAgent": "{count, plural, one {{agent} ajanının # zamanlaması duraklatıldı} other {{agent} ajanının # zamanlaması duraklatıldı}}",
+                    "resumedTogether": "Birlikte duraklatılan {total} zamanlamadan {restored} tanesi sürdürüldü"
                 }
             },
             "pagination": {
@@ -5871,7 +6149,9 @@
                 "clearFilters": "Filtreleri temizle",
                 "agentLimit": "Aynı anda en fazla 20 ajanı izleyebilirsiniz. Yenisini eklemek için birinin seçimini kaldırın.",
                 "agentsGroup": "Ajana göre filtrele",
-                "kindsGroup": "Türe göre filtrele"
+                "kindsGroup": "Türe göre filtrele",
+                "away": "Siz yokken",
+                "clearAway": "“Siz yokken” filtresini kaldır"
             },
             "agentPicker": {
                 "title": "Ajanları izle",
@@ -5989,6 +6269,34 @@
                 "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {bir Work}} {status, select, pending {için üretim sıraya alındı} in_progress {için üretim başladı} failed {için üretim yapılamadı} cancelled {için üretim durduruldu} other {için üretim tamamlandı}}",
                 "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” Memory klasörü} other {bir Memory klasörü}} senkronize edildi",
                 "appSpecNewerAccepted": "<b>{actor}</b> ·{hasWork, select, yes { “{work}” için} other {}} {hasVersion, select, yes {{version} sürümlü bir App spec dosyası} other {daha yeni bir App spec dosyası}} okunduğu hâliyle kabul edildi"
+            },
+            "seen": {
+                "new": "Yeni",
+                "newCount": "Yeni · {count}",
+                "markAll": "Tümünü görüldü olarak işaretle",
+                "markAllFailed": "Akış görüldü olarak işaretlenemedi. Tekrar deneyin.",
+                "stoppedHere": "Burada kalmıştınız",
+                "tabLabel": "{view}, {count} yeni"
+            },
+            "away": {
+                "title": "Siz yokken",
+                "close": "Bu özeti kapat",
+                "failed": "Siz yokken olanlar sayılamadı. Aşağıdaki akış eksiksizdir.",
+                "retry": "Tekrar dene",
+                "duration": "{duration} boyunca yoktunuz.",
+                "countsGroup": "Neler olduğunu göster",
+                "agentsGroup": "Ajana göre göster",
+                "total": "{count, plural, one {# kayıt} other {# kayıt}}",
+                "kinds": {
+                    "work": "{count, plural, one {# iş güncellemesi} other {# iş güncellemesi}}",
+                    "decision": "{count, plural, one {# karar} other {# karar}}",
+                    "delivery": "{count, plural, one {# teslim} other {# teslim}}",
+                    "problem": "{count, plural, one {# sorun} other {# sorun}}",
+                    "system": "{count, plural, one {# sistem değişikliği} other {# sistem değişikliği}}"
+                },
+                "otherAgents": "{count, plural, one {ve # ajan daha} other {ve # ajan daha}}",
+                "onlyLastDays": "Yalnızca son {count, plural, one {# gün} other {# gün}} sayılır.",
+                "onlyNewest": "Yalnızca en yeni {count, plural, one {# kayıt} other {# kayıt}} sayılır."
             }
         },
         "works": {
@@ -6046,7 +6354,18 @@
                     "cancelled": "İptal edildi"
                 }
             },
-            "add": "Ekle"
+            "add": "Ekle",
+            "kindFilter": {
+                "all": "Tüm türler",
+                "empty": "Burada “{kind}” türünde Work’ünüz yok.",
+                "emptySearch": "Aramanızla eşleşen “{kind}” türünde Work yok.",
+                "showAll": "Tüm türleri göster"
+            },
+            "ofOrganization": {
+                "notice": "{organization} Works",
+                "noticeUnnamed": "Tek bir Kuruluşun Works listesi",
+                "showAll": "Tüm Works öğelerini göster"
+            }
         },
         "settings": {
             "title": "Ayarlar",
@@ -6244,6 +6563,17 @@
                     "canceled": "İptal edildi",
                     "rejected": "Reddedildi",
                     "failed": "Başarısız"
+                },
+                "ideaResearch": {
+                    "label": "Hakkımdaki herkese açık bilgilerden Fikir öner",
+                    "description": "Adınızı, e-posta adresinizi ve oturum açtığınız hesapları web’de arar, bulduklarımıza uyan Fikirler öneririz. Bunu kapatırsanız aramayı bırakırız. Kendi yazdığınız Fikirler ve Misyonlarınızdan gelen Fikirler gelmeye devam eder.",
+                    "off": "Bu kapalıyken yeni Fikir önerilmez, bu yüzden yukarıdaki iki sayının etkisi olmaz.",
+                    "loadFailed": "Bu ayar yüklenemedi. Görmek ve değiştirmek için sayfayı yenileyin.",
+                    "toasts": {
+                        "turnedOn": "Hakkınızdaki herkese açık bilgilerden yeniden Fikir öneriyoruz.",
+                        "turnedOff": "Artık hakkınızda bilgi aramıyoruz.",
+                        "error": "Ayar kaydedilmedi. Yeniden deneyin."
+                    }
                 }
             },
             "data": {
@@ -6626,6 +6956,16 @@
                         "error": "Şifre güncellenemedi",
                         "unexpectedError": "Beklenmeyen bir hata oluştu"
                     }
+                },
+                "firstPassword": {
+                    "title": "Şifre belirle",
+                    "missing": "Bu hesabın şifresi yok: başka bir yolla oturum açıyorsunuz. Şifre seçebileceğiniz bir bağlantıyı {email} adresine gönderebiliriz.",
+                    "send": "Bana bağlantı gönder",
+                    "sent": "Bağlantı {email} adresine gönderildi ve bir saat geçerli. Görmüyorsanız spam klasörünüzü kontrol edin. Şifreniz belirlenince her yerde oturumunuz kapatılır ve yeniden oturum açarsınız.",
+                    "sendAgain": "Yeniden gönder",
+                    "temporary": "Bu, şifresi olmayan geçici bir hesap. Önce hesabı kaydedin ve şifreyi orada seçin.",
+                    "demo": "Bu bir demo hesabı. Şifresi yok.",
+                    "unknownCurrent": "Mevcut şifrenizi bilmiyor musunuz veya hiç seçmediniz mi?"
                 },
                 "twoFactor": {
                     "title": "İki Faktörlü Kimlik Doğrulama",
@@ -7122,6 +7462,54 @@
                 "noAnswer": {
                     "nothingChanged": "Faturalamaya şu anda ulaşılamıyor. Hiçbir şey değiştirilmedi. Birkaç dakika sonra tekrar deneyin.",
                     "mayHaveChanged": "Faturalama zamanında yanıt vermedi. Değişiklik yine de yapılmış olabilir, bu yüzden tekrar denemeden önce faturalama sayfanızı kontrol edin."
+                }
+            },
+            "creditPriceList": {
+                "title": "Fiyat listesi",
+                "subtitle": "Bir kredinin ne satın aldığı ve her çağrı türünün ne kadar tuttuğu. Burada hiçbir şey satın alınamaz.",
+                "link": "Bir kredinin ne satın aldığını görün",
+                "loadError": "Fiyat listesi yüklenemedi.",
+                "version": "Sürüm {version}, {date} tarihinden beri geçerli",
+                "versionOnly": "Sürüm {version}",
+                "rateTitle": "Bir kredinin değeri",
+                "daily": "Her gün ücretsiz: {credits}",
+                "dailyHint": "Bu krediler her gün bakiyenize eklenir ve süresi dolmaz.",
+                "packsTitle": "Kredi paketleri",
+                "pricesTitle": "Her çağrı türünün maliyeti",
+                "reference": "Aşağıdaki sabit fiyatlar bilgi içindir, tahsil edilmez. Her çalıştırma, sağlayıcının gerçek maliyeti krediye çevrilerek ücretlendirilir.",
+                "charged": "Sizden aşağıdaki sabit fiyatlar tahsil edilir. Önbellekten gelen sonuç veya başarısız çağrı ücretsizdir.",
+                "conversion": "Bir sağlayıcı bir çağrı için {amount} aldığında {credits} harcanır.",
+                "conversionWithMargin": "Bir sağlayıcı bir çağrı için {amount} aldığında, %{margin} hizmet payı dahil {credits} harcanır.",
+                "providerCost": "Sağlayıcının aldığı tutar",
+                "ownAccounts": "Kendi anahtarlarınızla veya kendi bilgisayarlarınızda yapılan çağrılar hiç kredi harcamaz.",
+                "earlierVersions": "Önceki bir sürümde yapılan çağrılar o zamanki fiyatını korur.",
+                "modelCosts": "Her modelin size ne kadara mal olduğunu görün",
+                "searchLabel": "Fiyat listesinde ara",
+                "noMatch": "Fiyat listesinde “{query}” ile eşleşen bir şey yok.",
+                "clearSearch": "Aramayı temizle",
+                "retry": "Tekrar dene",
+                "credits": "{count, plural, one {# kredi} other {# kredi}}",
+                "groups": {
+                    "research": "Araştırma",
+                    "data": "Veri",
+                    "tools": "Araçlar",
+                    "models": "Modeller",
+                    "hosting": "Barındırma",
+                    "other": "Diğer"
+                },
+                "calls": {
+                    "webSearch": "Web araması",
+                    "pageContent": "Sayfa okuma",
+                    "screenshot": "Ekran görüntüsü",
+                    "metrics": "Bağlı bir hizmetten rakam okuma",
+                    "toolCall": "Bağlı bir aracı kullanma",
+                    "managedModels": "Platformun sunduğu modeller"
+                },
+                "per": {
+                    "query": "arama başına",
+                    "page": "sayfa başına",
+                    "capture": "ekran görüntüsü başına",
+                    "call": "çağrı başına"
                 }
             },
             "usage": {
@@ -9193,6 +9581,7 @@
                 "schedule": "Program",
                 "history": "Geçmiş",
                 "comparisons": "Karşılaştırmalar",
+                "skills": "Yetenekler",
                 "plugins": "Eklentiler",
                 "deploy": "Dağıt",
                 "members": "Üyeler",
@@ -9492,6 +9881,9 @@
                     "notConfigured": "Görmek için analitiği bağlayın",
                     "notDeployed": "Görmek için dağıtın",
                     "notGenerated": "Görmek için oluşturun",
+                    "readFailed": "Okunamadı. Sayfayı yenileyin",
+                    "organizationMissing": "Bu şirketin henüz bir Kuruluşu yok",
+                    "keptBySite": "Siteniz kullanıcılarını kendisi tutar. Etkinliğini görün",
                     "unavailable": "Kullanılamıyor"
                 }
             },
@@ -9839,6 +10231,39 @@
                     "failed": "Değiştirilemeyenler: {count}. Hâlâ seçililer, yeniden deneyebilirsiniz.",
                     "notChanged": "Değiştirilemeyen öğeler: {count}"
                 },
+                "runs": {
+                    "more": "Daha fazla",
+                    "close": "Kapat",
+                    "busy": "Başlatılmadı: bu işlem bu Work için zaten çalışıyor veya Work şu anda oluşturuluyor. Bittiğinde tekrar deneyin.",
+                    "openActivity": "Etkinliği aç",
+                    "noScreenshotPlugin": "Bu Work için açık bir ekran görüntüsü eklentisi yok, bu yüzden görseller alınamıyor. Eklentiler bölümünde birini açıp tekrar deneyin.",
+                    "openPlugins": "Eklentileri aç",
+                    "notStarted": "Bu işlem başlamadı.",
+                    "started": "Başlatıldı. Bittiğinde sonucu Etkinlik gösterir."
+                },
+                "pictures": {
+                    "title": "Eksik görselleri al",
+                    "description": "Görseli olmayan her öğenin web sayfasının ekran görüntüsünü alır ve öğeye kaydeder. Var olan görseller kalır.",
+                    "noneMissing": "Kaynak URL’si olan her öğenin görseli var.",
+                    "start": "Eksik görselleri al ({count})",
+                    "running": "Görseller alınıyor. Çok öğe varsa bu biraz sürer. Bu pencereyi kapatıp çalışmaya devam edebilirsiniz.",
+                    "menuRunning": "Görseller alınıyor...",
+                    "saved": "Yeni görseli olan öğeler: {count}",
+                    "noneSaved": "Hiç görsel eklenmedi.",
+                    "failed": "Görseli alınamayan öğeler: {count}",
+                    "stoppedEarly": "Art arda birçok öğede başarısız olduğu için bitmeden durdu. Eklentiler bölümünde ekran görüntüsü eklentinizi kontrol edin veya daha sonra tekrar deneyin.",
+                    "broken": "Görsellerin alınması yarıda kesildi. O ana kadar kaydedilen görseller öğelerinde duruyor.",
+                    "show": "Görselleri göster"
+                },
+                "links": {
+                    "title": "Öğeler arasındaki bağlantıları bul",
+                    "description": "Her öğenin web sayfasını okur ve sayfada adı geçen diğer ürünlere, örneğin alternatiflere ve entegrasyonlara bağlantı ekler. Var olan bağlantılar kalır.",
+                    "which": "Hangi öğeler",
+                    "onlyMissing": "Yalnızca bağlantısı olmayan öğeler ({count})",
+                    "all": "Tüm öğeler ({count})",
+                    "credits": "Her sayfayı bir yapay zekâ okur. Bu, yapay zekâ kredisi harcar.",
+                    "start": "Bağlantıları bul ({count})"
+                },
                 "editDetails": {
                     "title": "Ayrıntıları düzenle",
                     "description": "Adı, metni, kategorileri, bağlantıyı, markayı veya görselleri düzeltin. Sayfanın adresi aynı kalır, bu yüzden ona giden bağlantılar çalışmaya devam eder.",
@@ -9938,8 +10363,8 @@
                 },
                 "price": {
                     "label": "Fiyat (İsteğe bağlı)",
-                    "placeholder": "$24.00",
-                    "help": "Yazdığınız gibi gösterilir, örneğin $24.00. “Price on request” de olabilir. En fazla 40 karakter.",
+                    "placeholder": "{amount}",
+                    "help": "Yazdığınız gibi gösterilir, örneğin {amount}. “Price on request” de olabilir. En fazla 40 karakter.",
                     "edit": "Fiyatı düzenle",
                     "editDescription": "Mağaza bu fiyatı üründe gösterir. Fiyatı kaldırmak için boş bırakın."
                 },
@@ -10722,59 +11147,59 @@
                     },
                     "blueprint": {
                         "title": "Blueprint",
-                        "follows": "Follows the {id} Blueprint, version {version}.",
-                        "none": "This App Work follows no Blueprint.",
-                        "applyLabel": "Blueprint id",
-                        "apply": "Apply a Blueprint",
-                        "applyFailed": "The Blueprint could not be applied ({code}).",
-                        "upgradeAvailable": "Version {version} of this Blueprint is available.",
-                        "breaking": "Breaking",
-                        "reviewUpgrade": "Review upgrade",
-                        "dismiss": "Dismiss",
-                        "runPending": "Preparing the pull request…",
-                        "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
-                        "proposalApply": "Pull request #{number} applies version {version}",
-                        "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
+                        "follows": "{id} Blueprint'ini izliyor, sürüm {version}.",
+                        "none": "Bu App Work hiçbir Blueprint'i izlemiyor.",
+                        "applyLabel": "Blueprint kimliği",
+                        "apply": "Blueprint uygula",
+                        "applyFailed": "Blueprint uygulanamadı ({code}).",
+                        "upgradeAvailable": "Bu Blueprint'in {version} sürümü mevcut.",
+                        "breaking": "Uyumsuz",
+                        "reviewUpgrade": "Yükseltmeyi incele",
+                        "dismiss": "Kapat",
+                        "runPending": "Pull request hazırlanıyor…",
+                        "proposalUpgrade": "#{number} numaralı pull request {version} sürümüne yükseltiyor",
+                        "proposalApply": "#{number} numaralı pull request {version} sürümünü uyguluyor",
+                        "baseUnknown": "Uyguladığınız sürüm okunamadı; bu yüzden her fark bir çakışma sayıldı ve değerleriniz korundu.",
                         "conflicts": "{count, plural, one {# çakışma: değeriniz korundu.} other {# çakışma: değerleriniz korundu.}}",
-                        "noConflicts": "No conflicts: nothing you changed is touched.",
-                        "proposed": "the Blueprint proposes {value}",
-                        "unchanged": "Your App spec already matches the latest Blueprint version.",
-                        "runFailed": "The last Blueprint run could not open a pull request ({code}).",
+                        "noConflicts": "Çakışma yok: değiştirdiğiniz hiçbir şeye dokunulmuyor.",
+                        "proposed": "Blueprint {value} öneriyor",
+                        "unchanged": "Uygulama belirtiminiz zaten en son Blueprint sürümüyle eşleşiyor.",
+                        "runFailed": "Son Blueprint çalıştırması bir pull request açamadı ({code}).",
                         "match": {
-                            "manifest": "Listed",
-                            "alias": "Listed",
-                            "fork": "Fork of a listed app",
-                            "probe": "Unlisted",
-                            "explicit": "Chosen for this repository",
-                            "file": "From the file"
+                            "manifest": "Listede",
+                            "alias": "Listede",
+                            "fork": "Listedeki bir uygulamanın çatalı",
+                            "probe": "Listede değil",
+                            "explicit": "Bu depo için seçildi",
+                            "file": "Dosyadan"
                         },
                         "refusal": {
-                            "blueprintNotFound": "No Blueprint has that id.",
-                            "blueprintVersionNotFound": "That Blueprint version could not be found.",
-                            "blueprintAlreadyApplied": "This App Work already follows a Blueprint. Upgrade it instead.",
-                            "applyInProgress": "A Blueprint run is already in progress for this App Work.",
-                            "noBlueprint": "This App Work follows no Blueprint.",
-                            "noUpgrade": "That version is not newer than the one applied.",
-                            "notAnAppWork": "This Work is not an App Work.",
-                            "catalogUnavailable": "The Blueprint repositories cannot be read right now. Please try again later.",
-                            "dependenciesUnavailable": "Blueprint upgrades are not available on this instance.",
-                            "notFound": "This App Work could not be found.",
-                            "throttled": "Blueprint runs are limited to 5 an hour per App Work. Please try again later.",
-                            "forbidden": "You do not have permission to change this App Work.",
-                            "unknown": "Something went wrong. Please try again."
+                            "blueprintNotFound": "Bu kimliğe sahip bir Blueprint yok.",
+                            "blueprintVersionNotFound": "Bu Blueprint sürümü bulunamadı.",
+                            "blueprintAlreadyApplied": "Bu App Work zaten bir Blueprint'i izliyor. Bunun yerine onu yükseltin.",
+                            "applyInProgress": "Bu App Work için zaten bir Blueprint çalıştırması sürüyor.",
+                            "noBlueprint": "Bu App Work hiçbir Blueprint'i izlemiyor.",
+                            "noUpgrade": "Bu sürüm, uygulanan sürümden daha yeni değil.",
+                            "notAnAppWork": "Bu Work bir App Work değil.",
+                            "catalogUnavailable": "Blueprint depoları şu anda okunamıyor. Lütfen daha sonra tekrar deneyin.",
+                            "dependenciesUnavailable": "Blueprint yükseltmeleri bu örnekte kullanılamıyor.",
+                            "notFound": "Bu App Work bulunamadı.",
+                            "throttled": "Blueprint çalıştırmaları her App Work için saatte 5 ile sınırlıdır. Lütfen daha sonra tekrar deneyin.",
+                            "forbidden": "Bu App Work'ü değiştirme izniniz yok.",
+                            "unknown": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
                         },
                         "dialog": {
-                            "applyTitle": "Apply the {id} Blueprint",
-                            "applyBody": "Ever Works composes the Blueprint into this App Work’s App spec.",
-                            "upgradeTitle": "Upgrade the {id} Blueprint to {version}",
-                            "upgradeBody": "From version {from} to version {version}.",
-                            "pointPullRequest": "A pull request is opened on the App’s repository. Only .works/works.yml changes.",
-                            "pointKept": "Values you changed are kept, never overwritten. Every conflict is listed in the pull request.",
-                            "pointMerge": "Nothing takes effect until you merge the pull request.",
-                            "breaking": "This is a major version bump. Read the pull request before you merge it.",
-                            "cancel": "Cancel",
-                            "confirmApply": "Open the pull request",
-                            "confirmUpgrade": "Open the pull request"
+                            "applyTitle": "{id} Blueprint'ini uygula",
+                            "applyBody": "Ever Works, Blueprint'i bu App Work'ün uygulama belirtimine ekler.",
+                            "upgradeTitle": "{id} Blueprint'ini {version} sürümüne yükselt",
+                            "upgradeBody": "{from} sürümünden {version} sürümüne.",
+                            "pointPullRequest": "Uygulamanın deposunda bir pull request açılır. Yalnızca .works/works.yml değişir.",
+                            "pointKept": "Değiştirdiğiniz değerler korunur, asla üzerine yazılmaz. Her çakışma pull request'te listelenir.",
+                            "pointMerge": "Siz pull request'i birleştirene kadar hiçbir şey yürürlüğe girmez.",
+                            "breaking": "Bu bir ana sürüm değişikliğidir. Birleştirmeden önce pull request'i okuyun.",
+                            "cancel": "İptal",
+                            "confirmApply": "Pull request’i aç",
+                            "confirmUpgrade": "Pull request’i aç"
                         }
                     }
                 },
@@ -11041,6 +11466,30 @@
                 "communityPrDisabled": "Topluluk PR işleme devre dışı",
                 "communityPrSettingsUpdated": "Topluluk PR ayarları güncellendi",
                 "communityPrUpdateFailed": "Topluluk PR ayarları güncellenemedi",
+                "communityPrStatus": {
+                    "loading": "Son kontrol okunuyor…",
+                    "loadFailed": "Son kontrol yüklenemedi.",
+                    "retry": "Tekrar dene",
+                    "lastCheck": "Son kontrol",
+                    "neverChecked": "Henüz kontrol edilmedi. Açık çekme istekleri her saat kontrol edilir.",
+                    "paused": "Bu Work duraklatıldı. Saatlik kontrol, siz devam ettirene kadar bekler.",
+                    "added": "Şimdiye kadar eklenen öğeler",
+                    "repository": "Depo",
+                    "applyingOff": "Bu kurulumda çekme isteklerinden öğe ekleme kapalı. Çekme istekleri incelemeniz için açık kalır ve hiçbir şey eklenmez. Kurulumu yöneten kişi bunu açabilir.",
+                    "checkNow": "Şimdi kontrol et",
+                    "checking": "Kontrol ediliyor…",
+                    "itemsAdded": "{count, plural, one {# öğe eklendi} other {# öğe eklendi}}",
+                    "nothingNew": "Kontrol edildi. Eklenecek yeni bir şey yoktu.",
+                    "noAnswer": "Kontrol henüz yanıt vermedi. Hâlâ sürüyor olabilir, birkaç dakika sonra buraya yeniden bakın.",
+                    "problem": {
+                        "title": "Son kontrolde bir sorun oluştu",
+                        "gitConnection": "Bu Work'ün sahibinin Git bağlantısı yok ya da süresi dolmuş. Sahibi hesap ayarlarından yeniden bağlar, ardından tekrar kontrol edebilirsiniz.",
+                        "repositoryAccess": "Depo bulunamadı ya da bağlı Git hesabının oraya yazma izni yok. Adını ve hesabın izinlerini gözden geçirin, ardından tekrar kontrol edin.",
+                        "aiCredits": "Yapay zekâ sağlayıcısının kredisi kalmadı ya da şu anda yeni istek kabul etmiyor. Kredi ekleyin veya başka bir sağlayıcı seçin, ardından tekrar kontrol edin.",
+                        "aiProvider": "Yapay zekâ sağlayıcısı anahtarını kabul etmedi. Eklenti ayarlarındaki anahtarı gözden geçirin, ardından tekrar kontrol edin.",
+                        "unknown": "Kontrol sırasında bir hata oluştu. Birkaç dakika sonra tekrar kontrol edin. Hatanın metni:"
+                    }
+                },
                 "websiteConfig": {
                     "title": "Web Sitesi Yapılandırması",
                     "subtitle": "Work'ünüzün web sitesinin görünümünü ve davranışını özelleştirin",
@@ -11395,19 +11844,19 @@
                     "defaultsDescription": "Bu Work altındaki her görev tarafından devralınır. Aynı id’ye sahip bir görev kontrolü varsayılanı geçersiz kılar.",
                     "defaultsSave": "Varsayılan kontrolleri kaydet",
                     "appChecks": {
-                        "title": "App checks on your machines",
-                        "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
-                        "loading": "Loading the App spec checks…",
-                        "loadFailed": "The App spec checks could not be loaded. Try again later.",
-                        "empty": "This App spec declares no checks.",
-                        "required": "required",
-                        "advisory": "advisory",
-                        "admitted": "Admitted",
-                        "notAdmitted": "Not admitted",
-                        "admit": "Admit for my machines",
-                        "admitSaved": "Command admitted for your machines",
-                        "admitFailed": "The command could not be admitted",
-                        "allowListFull": "This Work already admits {max} commands, the most allowed."
+                        "title": "Makinelerinizde uygulama kontrolleri",
+                        "subtitle": "Bu uygulamanın belirtiminde bildirilen kontroller. Bir Fleet düğümü, bir kontrolü ancak siz tam komutunu makineleriniz için kabul ettikten sonra çalıştırır. O zamana kadar kontrol \"Kabul edilmedi\" olarak bildirilir ve kapı onun yüzünden asla yeşil olmaz.",
+                        "loading": "Uygulama belirtimindeki kontroller yükleniyor…",
+                        "loadFailed": "Uygulama belirtimindeki kontroller yüklenemedi. Daha sonra tekrar deneyin.",
+                        "empty": "Bu uygulama belirtimi hiçbir kontrol bildirmiyor.",
+                        "required": "zorunlu",
+                        "advisory": "tavsiye niteliğinde",
+                        "admitted": "Kabul edildi",
+                        "notAdmitted": "Kabul edilmedi",
+                        "admit": "Makinelerim için kabul et",
+                        "admitSaved": "Komut makineleriniz için kabul edildi",
+                        "admitFailed": "Komut kabul edilemedi",
+                        "allowListFull": "Bu Work zaten {max} komut kabul ediyor; izin verilen en yüksek sayı bu."
                     }
                 },
                 "externalRefs": {
@@ -11458,6 +11907,26 @@
                     "saved": "İçe ve dışa aktarma ayarları kaydedildi",
                     "saveFailed": "Ayarlar kaydedilemedi",
                     "loadFailed": "İçe ve dışa aktarma ayarları yüklenemedi"
+                },
+                "repositoryNameCheck": {
+                    "action": "Yeni ad olup olmadığını denetle",
+                    "moved": "Depo artık {current} ve bu Work onu izliyor. Önceden {previous} idi.",
+                    "reconnected": "{current} adını korudu. Bu Work artık onu kapsayan GitHub App kurulumunu kullanıyor.",
+                    "unchanged": "GitHub hâlâ {current} adını kullanıyor. Değiştirilecek bir şey yok.",
+                    "notAllowed": "Adı yalnızca bu Work’ün sahibi, yöneticisi veya düzenleyicisi denetleyebilir.",
+                    "failed": "Denetim tamamlanmadı. Lütfen birkaç dakika sonra tekrar deneyin.",
+                    "runHint": "Depo GitHub’da yeniden adlandırıldı veya taşındı mı? Bu Work onu izleyebilir.",
+                    "runAgain": "Görevi yeniden çalıştırın.",
+                    "refusals": {
+                        "workNotFound": "Bu Work artık yok. Sayfayı yeniden yükleyin.",
+                        "notGithub": "Yalnızca GitHub depoları yeni bir ada kadar izlenebilir.",
+                        "noLinkedRepository": "Bu Work’e bağlı bir GitHub deposu yok.",
+                        "repositoryNotFound": "GitHub, {previous} deposunu bu Work’ün sahibine göstermiyor. Depo silinmiş ya da sahibin GitHub hesabının erişimi yok. GitHub’da erişimi denetleyip tekrar deneyin.",
+                        "repositoryIdMismatch": "{previous} adı artık başka bir depoya ait, bu yüzden hiçbir şey değiştirilmedi. Kendi deponuzla devam etmek için yeni adresinden bir Work oluşturun.",
+                        "invalidRepositoryName": "GitHub kullanılamayan bir adla yanıt verdi, bu yüzden hiçbir şey değiştirilmedi. Lütfen daha sonra tekrar deneyin.",
+                        "installationNoLongerCovers": "Ever Works GitHub App artık {previous} deposunu kapsamıyor. Uygulamayı deponun şimdiki sahibi olan hesaba kurun, sonra yeniden denetleyin.",
+                        "lookupFailed": "Şu anda GitHub’a sorulamadı, bu yüzden hiçbir şey değiştirilmedi. Lütfen birkaç dakika sonra tekrar deneyin."
+                    }
                 }
             },
             "deploy": {
@@ -11497,6 +11966,45 @@
                             "title": "Durum bilinmiyor",
                             "message": "Henüz yakın zamanda yapılmış bir dağıtım yok."
                         }
+                    }
+                },
+                "history": {
+                    "title": "Dağıtım geçmişi",
+                    "description": "Bu web sitesinin son dağıtımları, en yenisi başta.",
+                    "loading": "Dağıtımlar yükleniyor…",
+                    "empty": "Bu web sitesi için henüz kayıtlı dağıtım yok.",
+                    "loadFailed": "Dağıtımlar yüklenemedi. Web siteniz bundan etkilenmez.",
+                    "tryAgain": "Tekrar dene",
+                    "showMore": "Daha fazla göster",
+                    "results": {
+                        "online": "Yayına alındı",
+                        "failed": "Başarısız",
+                        "timedOut": "Zaman aşımı",
+                        "canceled": "İptal edildi",
+                        "inProgress": "Sürüyor",
+                        "unknown": "Sonuç bilinmiyor"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}, kendi kümesi",
+                        "sharedCluster": "{provider}, Ever Works’ün paylaşılan kümesi",
+                        "internalCluster": "{provider}, Ever Works’ün iç kümesi",
+                        "ownAccount": "{provider}, kendi hesabı",
+                        "platformAccount": "{provider}, Ever Works’ün hesabı"
+                    },
+                    "starts": {
+                        "person": "Başlatan: {name}",
+                        "byHand": "Elle başlatıldı",
+                        "schedule": "Zamanlama ile başlatıldı",
+                        "contentChange": "İçerik değişikliğinden sonra başlatıldı",
+                        "templateUpdate": "Şablon güncellemesinden sonra başlatıldı"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub, web sitesinin derlemesini başlatmadı. GitHub bağlantınızı kontrol edin, ardından yeniden dağıtın.",
+                        "reported": "Dağıtım bir hatayla sona erdi. Bildirilen:",
+                        "noReason": "Dağıtım bir hatayla sona erdi ve neden bildirilmedi. Derleme günlüğü, web sitesinin GitHub deposunda Actions altındadır.",
+                        "timedOut": "Platform, web sitesi yanıt vermeden beklemeyi bıraktı. Site daha sonra yayına alınmış olabilir: kontrol etmek için açın veya yeniden dağıtın.",
+                        "canceled": "Durduruldu veya daha yeni bir dağıtımla değiştirildi.",
+                        "unknown": "Bu dağıtımın nasıl sona erdiği kaydedilmedi. Kontrol etmek için web sitesini açın veya yeniden dağıtın."
                     }
                 },
                 "noProviderAlert": {
@@ -12258,6 +12766,30 @@
                         "documentTitle": "Yazım tarzı",
                         "outline": "## Dil bilgisi ve zaman\n\n## Biçimlendirme\n"
                     }
+                },
+                "companyDocuments": {
+                    "title": "Şirket belgeleri",
+                    "lead": "Kuruluşunuz bu belgeleri tüm Works için yayımlar. Bu Work'ün onlarla ne yapacağını seçin.",
+                    "count": "{count, plural, =0 {Şirket belgesi yok} one {# şirket belgesi} other {# şirket belgesi}}",
+                    "modes": {
+                        "inherit": "Şirket belgelerini kullan",
+                        "override": "Yalnızca bu Work'ün belgeleri",
+                        "disabled": "Hiçbirini kullanma"
+                    },
+                    "explain": {
+                        "inherit": "Yapay zeka, bu Work'ün belgelerinden sonra şirketin belgelerini okur. Bu Work'ün aynı adresteki belgesi şirketinkinin yerini alır.",
+                        "override": "Yapay zeka bu türden yalnızca bu Work'ün belgelerini okur.",
+                        "disabled": "Bu türdeki belgeler, bu Work'ünkiler dahil, yapay zekaya otomatik olarak verilmez."
+                    },
+                    "explainSeo": {
+                        "inherit": "Şirketin belgeleri bu Work'te listelenir. Yapay zekaya otomatik olarak verilmez.",
+                        "override": "Burada yalnızca bu Work'ün kendi belgeleri listelenir."
+                    },
+                    "readOnly": "Bunu yalnızca bu Work'ü düzenleyebilen kişiler değiştirebilir.",
+                    "saved": "Kaydedildi",
+                    "loadFailed": "Bu ayarlar yüklenemedi. Yeniden denemek için sayfayı yeniden yükleyin.",
+                    "errorForbidden": "Bu Work'ü artık düzenleyemezsiniz, bu yüzden hiçbir şey değişmedi. Sahibinden erişim isteyin.",
+                    "errorFailed": "Bu kaydedilmedi ve hiçbir şey değişmedi. Birazdan yeniden deneyin."
                 }
             },
             "runsSummary": {
@@ -13004,55 +13536,55 @@
                         "failed": "Değer kaydedilemedi. Tekrar deneyin."
                     },
                     "import": {
-                        "open": "Import .env",
-                        "title": "Import a .env file",
-                        "description": "Paste the contents of a .env file, or pick one. Only names the App spec declares are imported, and generated values are never overwritten. Values are sent once and never shown again.",
-                        "pasteLabel": "Contents",
-                        "fileLabel": "Or pick a file:",
-                        "preview": "Preview changes",
+                        "open": ".env içe aktar",
+                        "title": "Bir .env dosyasını içe aktar",
+                        "description": "Bir .env dosyasının içeriğini yapıştırın veya bir dosya seçin. Yalnızca uygulama belirtiminde bildirilen adlar içe aktarılır ve oluşturulan değerlerin üzerine asla yazılmaz. Değerler bir kez gönderilir ve bir daha gösterilmez.",
+                        "pasteLabel": "İçerik",
+                        "fileLabel": "Veya bir dosya seçin:",
+                        "preview": "Değişiklikleri önizle",
                         "import": "{count, plural, =0 {İçe aktarılacak bir şey yok} one {# değişikliği içe aktar} other {# değişikliği içe aktar}}",
-                        "cancel": "Cancel",
+                        "cancel": "İptal",
                         "imported": "{count, plural, =0 {Hiçbir şey değişmedi} one {# değer içe aktarıldı} other {# değer içe aktarıldı}}",
-                        "failed": "Couldn't import: {reason}",
-                        "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
-                        "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
-                        "line": "line {line}",
+                        "failed": "İçe aktarılamadı: {reason}",
+                        "summary": "{add} yeni · {replace} değiştirildi · {remove} kaldırıldı · {refused} reddedildi",
+                        "undeclared": "Uygulama belirtimi şunları bildirmiyor: {names}. Kalanını içe aktarmak için bu satırları kaldırın.",
+                        "line": "satır {line}",
                         "actions": {
-                            "add": "will be added",
-                            "replace": "will replace the stored value",
-                            "remove": "will remove the stored value",
-                            "skipped": "skipped",
-                            "refused": "refused"
+                            "add": "eklenecek",
+                            "replace": "kayıtlı değerin yerini alacak",
+                            "remove": "kayıtlı değeri kaldıracak",
+                            "skipped": "atlandı",
+                            "refused": "reddedildi"
                         },
                         "refusals": {
-                            "undeclaredName": "Some lines name values the App spec doesn't declare. Remove them and try again.",
-                            "specUnavailable": "This app has no usable App spec yet.",
-                            "secureStorageUnavailable": "Secure storage isn't configured on this installation, so values can't be saved.",
-                            "storeUnavailable": "The environment store isn't available right now. Nothing was changed.",
-                            "tooLarge": "This file is larger than 1 MiB.",
-                            "tooMany": "This file has more lines than allowed.",
-                            "forbidden": "You need edit access to this App to import values.",
-                            "invalid": "This isn't a .env file Ever Works can read."
+                            "undeclaredName": "Bazı satırlar, uygulama belirtiminin bildirmediği değerleri adlandırıyor. Bunları kaldırıp tekrar deneyin.",
+                            "specUnavailable": "Bu uygulamanın henüz kullanılabilir bir uygulama belirtimi yok.",
+                            "secureStorageUnavailable": "Bu kurulumda güvenli depolama yapılandırılmamış; bu yüzden değerler kaydedilemiyor.",
+                            "storeUnavailable": "Ortam deposu şu anda kullanılamıyor. Hiçbir şey değiştirilmedi.",
+                            "tooLarge": "Bu dosya 1 MiB'tan büyük.",
+                            "tooMany": "Bu dosyada izin verilenden fazla satır var.",
+                            "forbidden": "Değerleri içe aktarmak için bu uygulamada düzenleme erişimine ihtiyacınız var.",
+                            "invalid": "Bu, Ever Works'ün okuyabileceği bir .env dosyası değil."
                         }
                     },
                     "rotate": {
-                        "open": "Rotate",
-                        "aria": "Rotate {name}",
-                        "title": "Rotate {name}?",
-                        "description": "Ever Works generates a fresh value. The app uses it from its next Deployment.",
-                        "warning": "Data the app encrypted or signed with the current value may become unreadable, and sessions or tokens made with it stop working. This can't be undone.",
-                        "typeToConfirm": "Type {name} to confirm",
-                        "confirm": "Rotate",
-                        "cancel": "Cancel",
-                        "rotated": "{name} rotated.",
-                        "failed": "Couldn't rotate: {reason}",
+                        "open": "Yenile",
+                        "aria": "{name} değerini yenile",
+                        "title": "{name} yenilensin mi?",
+                        "description": "Ever Works yeni bir değer oluşturur. Uygulama bunu bir sonraki Dağıtımdan itibaren kullanır.",
+                        "warning": "Uygulamanın geçerli değerle şifrelediği veya imzaladığı veriler okunamaz hâle gelebilir; onunla oluşturulan oturumlar ve belirteçler çalışmaz. Bu geri alınamaz.",
+                        "typeToConfirm": "Onaylamak için {name} yazın",
+                        "confirm": "Yenile",
+                        "cancel": "İptal",
+                        "rotated": "{name} yenilendi.",
+                        "failed": "Yenilenemedi: {reason}",
                         "refusals": {
-                            "mismatch": "The name you typed doesn't match.",
-                            "notGenerated": "This value isn't generated, so it can't be rotated.",
-                            "generatorUnavailable": "This value's generator isn't available on this installation.",
-                            "secureStorageUnavailable": "Secure storage isn't configured on this installation.",
-                            "rateLimited": "Too many rotations. Try again later.",
-                            "forbidden": "You need edit access to this App to rotate values."
+                            "mismatch": "Yazdığınız ad eşleşmiyor.",
+                            "notGenerated": "Bu değer otomatik oluşturulmuyor, bu yüzden yenilenemez.",
+                            "generatorUnavailable": "Bu değerin üreticisi bu kurulumda kullanılamıyor.",
+                            "secureStorageUnavailable": "Bu kurulumda güvenli depolama yapılandırılmamış.",
+                            "rateLimited": "Çok fazla yenileme. Daha sonra tekrar deneyin.",
+                            "forbidden": "Değerleri yenilemek için bu uygulamada düzenleme erişimine ihtiyacınız var."
                         }
                     }
                 },
@@ -13089,214 +13621,214 @@
                     },
                     "deleteDataOwnerOnly": "Bu verileri yalnızca Work sahibi silebilir.",
                     "configure": {
-                        "open": "Configure",
-                        "aria": "Configure {kind}",
-                        "title": "Configure {kind}",
-                        "description": "Choose where it runs and give its settings. Secret settings are sent once and never shown again.",
-                        "provider": "Provider",
-                        "size": "Volume size (GiB)",
-                        "sizeHint": "Leave empty to use the default size.",
-                        "sizeGrowOnly": "Currently {size} GiB. A volume can only grow.",
-                        "sizeTooSmall": "The size must be a whole number of at least {size} GiB.",
-                        "required": "required",
-                        "stored": "A value is set.",
-                        "secretStored": "A value is stored. Type a new one to replace it, or leave this empty to keep it.",
-                        "save": "Save and provision",
-                        "cancel": "Cancel",
-                        "saved": "{kind}: settings saved. A new provisioning attempt is scheduled.",
-                        "failed": "Couldn't save: {reason}",
+                        "open": "Yapılandır",
+                        "aria": "{kind} yapılandır",
+                        "title": "{kind} yapılandır",
+                        "description": "Nerede çalışacağını seçin ve ayarlarını girin. Gizli ayarlar bir kez gönderilir ve bir daha gösterilmez.",
+                        "provider": "Sağlayıcı",
+                        "size": "Birim boyutu (GiB)",
+                        "sizeHint": "Varsayılan boyutu kullanmak için boş bırakın.",
+                        "sizeGrowOnly": "Şu anda {size} GiB. Bir birim yalnızca büyüyebilir.",
+                        "sizeTooSmall": "Boyut en az {size} GiB olan bir tam sayı olmalıdır.",
+                        "required": "zorunlu",
+                        "stored": "Bir değer ayarlanmış.",
+                        "secretStored": "Kayıtlı bir değer var. Değiştirmek için yenisini yazın veya korumak için boş bırakın.",
+                        "save": "Kaydet ve hazırla",
+                        "cancel": "İptal",
+                        "saved": "{kind}: ayarlar kaydedildi. Yeni bir hazırlama denemesi zamanlandı.",
+                        "failed": "Kaydedilemedi: {reason}",
                         "refusals": {
-                            "providerNotSupported": "That provider can't serve this dependency here.",
-                            "sizeShrink": "A volume can't be made smaller.",
-                            "secureStorageUnavailable": "Secure storage isn't configured on this installation, so settings can't be saved.",
-                            "notDeclared": "The App spec doesn't declare this dependency.",
-                            "forbidden": "You need edit access to this App to configure dependencies.",
-                            "invalid": "Check the settings and try again.",
-                            "leaseHeld": "This dependency is being provisioned right now. Try again in a moment."
+                            "providerNotSupported": "Bu sağlayıcı bu bağımlılığı burada sunamıyor.",
+                            "sizeShrink": "Bir birim küçültülemez.",
+                            "secureStorageUnavailable": "Bu kurulumda güvenli depolama yapılandırılmamış; bu yüzden ayarlar kaydedilemiyor.",
+                            "notDeclared": "Uygulama belirtimi bu bağımlılığı bildirmiyor.",
+                            "forbidden": "Bağımlılıkları yapılandırmak için bu uygulamada düzenleme erişimine ihtiyacınız var.",
+                            "invalid": "Ayarları kontrol edip tekrar deneyin.",
+                            "leaseHeld": "Bu bağımlılık şu anda hazırlanıyor. Birazdan tekrar deneyin."
                         }
                     }
                 },
                 "ownerRequired": "Bunu yalnızca Work sahibi yapabilir.",
                 "ownerConfirmCluster": "Bu küme bağlantısını başka bir üye kaydetti; bu yüzden Work sahibinin onaylamak için bir kez dağıtım yapması gerekir.",
                 "live": {
-                    "title": "Running now",
-                    "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
-                    "observed": "Observed",
-                    "observedRecently": "Checked in the last few minutes",
-                    "refresh": "Refresh",
-                    "refreshIn": "Refresh in {seconds}s",
-                    "runSmoke": "Run smoke checks",
-                    "notDispatched": "No isolated worker is available to run this right now.",
-                    "refreshQueued": "Refreshing the status…",
-                    "smokeQueued": "Smoke checks started.",
-                    "refreshWait": "Refresh is allowed once every 15 seconds. Try again in {seconds}s.",
-                    "actionFailed": "Couldn't do that: {reason}",
+                    "title": "Şu anda çalışanlar",
+                    "notObserved": "Küme henüz gözlemlenmedi. Okumak için yenileyin.",
+                    "observed": "Gözlemlendi",
+                    "observedRecently": "Son birkaç dakika içinde kontrol edildi",
+                    "refresh": "Yenile",
+                    "refreshIn": "{seconds} sn sonra yenile",
+                    "runSmoke": "Smoke kontrollerini çalıştır",
+                    "notDispatched": "Şu anda bunu çalıştıracak yalıtılmış bir worker yok.",
+                    "refreshQueued": "Durum yenileniyor…",
+                    "smokeQueued": "Smoke kontrolleri başlatıldı.",
+                    "refreshWait": "Yenilemeye her 15 saniyede bir izin verilir. {seconds} sn sonra tekrar deneyin.",
+                    "actionFailed": "Bu yapılamadı: {reason}",
                     "refusals": {
-                        "notDeployed": "Nothing of this app is deployed right now.",
-                        "paused": "The app is paused. Resume it to run the smoke checks.",
-                        "deployInProgress": "A Deployment is running. Wait for it to finish.",
-                        "deleting": "This App Work is being deleted.",
-                        "forbidden": "You need permission to deploy this app to do that."
+                        "notDeployed": "Şu anda bu uygulamadan dağıtılmış hiçbir şey yok.",
+                        "paused": "Uygulama duraklatıldı. Smoke kontrollerini çalıştırmak için devam ettirin.",
+                        "deployInProgress": "Bir Dağıtım çalışıyor. Bitmesini bekleyin.",
+                        "deleting": "Bu App Work siliniyor.",
+                        "forbidden": "Bunu yapmak için bu uygulamayı dağıtma iznine ihtiyacınız var."
                     },
                     "requests": {
-                        "refresh": "Status refresh",
-                        "job": "Run of {name}",
-                        "smoke": "Smoke checks",
-                        "inFlight": "{what} — in progress",
-                        "failed": "{what} failed ({code})"
+                        "refresh": "Durum yenilemesi",
+                        "job": "{name} çalıştırması",
+                        "smoke": "Smoke kontrolleri",
+                        "inFlight": "{what}: sürüyor",
+                        "failed": "{what} başarısız oldu ({code})"
                     },
-                    "components": "Components",
-                    "smoke": "Smoke checks",
-                    "jobs": "Jobs",
-                    "cron": "Scheduled calls",
-                    "noSnapshot": "The cluster hasn't been observed yet."
+                    "components": "Bileşenler",
+                    "smoke": "Smoke kontrolleri",
+                    "jobs": "İşler",
+                    "cron": "Zamanlanmış çağrılar",
+                    "noSnapshot": "Küme henüz gözlemlenmedi."
                 },
                 "components": {
-                    "empty": "No components are running.",
-                    "caption": "Components and their replicas",
-                    "name": "Component",
-                    "ready": "Ready",
-                    "restarts": "Restarts",
-                    "lastStop": "Last stop",
-                    "logs": "Logs",
-                    "logsAria": "Logs of {name}",
+                    "empty": "Çalışan bileşen yok.",
+                    "caption": "Bileşenler ve kopyaları",
+                    "name": "Bileşen",
+                    "ready": "Hazır",
+                    "restarts": "Yeniden başlatmalar",
+                    "lastStop": "Son durma",
+                    "logs": "Günlükler",
+                    "logsAria": "{name} günlükleri",
                     "roles": {
                         "web": "web",
                         "worker": "worker"
                     },
                     "readyOf": "{ready}/{desired}",
-                    "oomRecent": "out of memory in the last 24 hours"
+                    "oomRecent": "son 24 saatte bellek yetersiz kaldı"
                 },
                 "smoke": {
-                    "none": "No smoke checks have run on this Deployment yet.",
-                    "inCluster": "Inside",
-                    "public": "Public",
-                    "hairpin": "Own address",
+                    "none": "Bu Dağıtımda henüz smoke kontrolü çalıştırılmadı.",
+                    "inCluster": "İçeriden",
+                    "public": "Genel",
+                    "hairpin": "Kendi adresi",
                     "count": "{label} {passed}/{total}",
                     "isolation": {
-                        "enforced": "Network isolation: enforced",
-                        "notEnforced": "Network isolation: not enforced",
-                        "unknown": "Network isolation: unknown"
+                        "enforced": "Ağ yalıtımı: uygulanıyor",
+                        "notEnforced": "Ağ yalıtımı: uygulanmıyor",
+                        "unknown": "Ağ yalıtımı: bilinmiyor"
                     },
                     "classifications": {
-                        "dnsNotPointing": "DNS doesn't point at the cluster yet",
-                        "tlsNotReady": "the certificate isn't ready yet",
-                        "unreachable": "unreachable",
-                        "checkFailed": "the check failed"
+                        "dnsNotPointing": "DNS henüz kümeyi göstermiyor",
+                        "tlsNotReady": "sertifika henüz hazır değil",
+                        "unreachable": "ulaşılamıyor",
+                        "checkFailed": "kontrol başarısız oldu"
                     },
-                    "httpStatus": "answered HTTP {status}",
-                    "failed": "failed"
+                    "httpStatus": "HTTP {status} yanıtını verdi",
+                    "failed": "başarısız"
                 },
                 "jobs": {
-                    "empty": "The App spec declares no jobs.",
+                    "empty": "Uygulama belirtimi hiçbir iş bildirmiyor.",
                     "when": {
-                        "preDeploy": "before each Deployment",
-                        "firstDeploy": "first Deployment only",
-                        "postDeploy": "after each Deployment"
+                        "preDeploy": "her Dağıtımdan önce",
+                        "firstDeploy": "yalnızca ilk Dağıtımda",
+                        "postDeploy": "her Dağıtımdan sonra"
                     },
                     "status": {
-                        "succeeded": "Succeeded",
-                        "failed": "Failed",
-                        "timeout": "Timed out",
-                        "running": "Running…",
-                        "queued": "Queued…"
+                        "succeeded": "Başarılı",
+                        "failed": "Başarısız",
+                        "timeout": "Zaman aşımı",
+                        "running": "Çalışıyor…",
+                        "queued": "Sırada…"
                     },
                     "lastRunWithDuration": "{status} · {seconds}s",
-                    "neverRun": "Hasn't run yet",
-                    "exitCode": "exit code {code}",
-                    "logs": "Logs",
-                    "logsAria": "Logs of the {name} job",
-                    "run": "Run now",
-                    "runAria": "Run the {name} job now",
-                    "deployInProgress": "Wait for the current Deployment to finish.",
-                    "active": "A run of this job is still going.",
-                    "notDispatched": "{name}: no isolated worker is available to run it right now.",
-                    "queued": "{name} started.",
-                    "failed": "Couldn't start the job: {reason}",
+                    "neverRun": "Henüz çalışmadı",
+                    "exitCode": "çıkış kodu {code}",
+                    "logs": "Günlükler",
+                    "logsAria": "{name} işinin günlükleri",
+                    "run": "Şimdi çalıştır",
+                    "runAria": "{name} işini şimdi çalıştır",
+                    "deployInProgress": "Geçerli Dağıtımın bitmesini bekleyin.",
+                    "active": "Bu işin bir çalıştırması hâlâ sürüyor.",
+                    "notDispatched": "{name}: şu anda onu çalıştıracak yalıtılmış bir worker yok.",
+                    "queued": "{name} başlatıldı.",
+                    "failed": "İş başlatılamadı: {reason}",
                     "refusals": {
-                        "jobActive": "A run of this job is still going. Wait for it to finish.",
-                        "deployInProgress": "Wait for the current Deployment to finish, or cancel it.",
-                        "confirmRequired": "Confirm the run first.",
-                        "notDeployed": "Nothing is deployed, so there is no live version to run the job with.",
-                        "deleting": "This App Work is being deleted.",
-                        "invalidName": "That job name isn't valid.",
-                        "forbidden": "You need permission to deploy this app to run its jobs."
+                        "jobActive": "Bu işin bir çalıştırması hâlâ sürüyor. Bitmesini bekleyin.",
+                        "deployInProgress": "Geçerli Dağıtımın bitmesini bekleyin veya onu iptal edin.",
+                        "confirmRequired": "Önce çalıştırmayı onaylayın.",
+                        "notDeployed": "Dağıtılmış hiçbir şey yok; bu yüzden işin çalıştırılacağı canlı bir sürüm yok.",
+                        "deleting": "Bu App Work siliniyor.",
+                        "invalidName": "Bu iş adı geçerli değil.",
+                        "forbidden": "Bu uygulamanın işlerini çalıştırmak için onu dağıtma iznine ihtiyacınız var."
                     },
-                    "runTitle": "Run {name} now?",
-                    "runDescription": "The job runs once, with the image and env of the live version. It can change the app's data — a migration or a seed acts on the real database.",
-                    "firstDeployWarning": "This job is meant to run only on the first Deployment. Running it again can overwrite or duplicate data.",
-                    "confirmCheckbox": "I understand this runs against the live app and its data.",
-                    "cancel": "Cancel",
-                    "runConfirm": "Run"
+                    "runTitle": "{name} şimdi çalıştırılsın mı?",
+                    "runDescription": "İş, canlı sürümün imajı ve ortamıyla bir kez çalışır. Uygulamanın verilerini değiştirebilir: bir geçiş veya ilk veri yüklemesi gerçek veritabanında çalışır.",
+                    "firstDeployWarning": "Bu iş yalnızca ilk Dağıtımda çalışmak içindir. Yeniden çalıştırmak verilerin üzerine yazabilir veya verileri çoğaltabilir.",
+                    "confirmCheckbox": "Bunun canlı uygulamayı ve verilerini etkileyeceğini anlıyorum.",
+                    "cancel": "İptal",
+                    "runConfirm": "Çalıştır"
                 },
                 "cron": {
-                    "lastRun": "last run {when}",
-                    "lastSuccess": "last success {when}",
-                    "neverRun": "hasn't run yet"
+                    "lastRun": "son çalıştırma {when}",
+                    "lastSuccess": "son başarı {when}",
+                    "neverRun": "henüz çalışmadı"
                 },
                 "logs": {
-                    "title": "Logs",
-                    "description": "The last lines of one component or job. Secret values are replaced by their names, and nothing is kept after you close this.",
-                    "noTargets": "Nothing has been observed on the cluster yet, so there are no logs to show.",
-                    "target": "Show logs of",
-                    "components": "Components",
-                    "jobs": "Jobs",
-                    "lines": "Lines",
-                    "previous": "Previous container (after a restart)",
-                    "follow": "Follow",
-                    "refresh": "Refresh",
-                    "loading": "Fetching logs…",
-                    "empty": "No containers were found.",
-                    "noOutput": "No output.",
-                    "truncated": "truncated",
-                    "redacted": "Hidden: {names}",
+                    "title": "Günlükler",
+                    "description": "Bir bileşenin veya işin son satırları. Gizli değerlerin yerine adları yazılır ve siz kapattıktan sonra hiçbir şey saklanmaz.",
+                    "noTargets": "Kümede henüz hiçbir şey gözlemlenmedi; bu yüzden gösterilecek günlük yok.",
+                    "target": "Şunun günlüklerini göster",
+                    "components": "Bileşenler",
+                    "jobs": "İşler",
+                    "lines": "Satırlar",
+                    "previous": "Önceki konteyner (yeniden başlatmadan sonra)",
+                    "follow": "Takip et",
+                    "refresh": "Yenile",
+                    "loading": "Günlükler alınıyor…",
+                    "empty": "Konteyner bulunamadı.",
+                    "noOutput": "Çıktı yok.",
+                    "truncated": "kısaltıldı",
+                    "redacted": "Gizlenen: {names}",
                     "errors": {
-                        "expired": "These logs expired. Refresh to fetch them again.",
-                        "tooMany": "Too many log requests. Wait a minute and try again.",
-                        "failed": "Couldn't fetch the logs ({code}).",
-                        "timedOut": "The cluster didn't answer in time. Try again.",
-                        "clusterUnreachable": "Ever Works couldn't reach the cluster.",
-                        "workerUnavailable": "No isolated worker is available to fetch logs right now.",
-                        "redactionUnavailable": "The logs can't be shown: the app's secret values couldn't be read to hide them.",
-                        "unsupported": "This target can't show logs.",
-                        "targetNone": "This app runs nowhere yet.",
-                        "unavailable": "Logs can't be fetched on this instance.",
-                        "deleting": "This App Work is being deleted.",
-                        "forbidden": "You need permission to deploy this app to read its logs."
+                        "expired": "Bu günlüklerin süresi doldu. Yeniden almak için yenileyin.",
+                        "tooMany": "Çok fazla günlük isteği. Bir dakika bekleyip tekrar deneyin.",
+                        "failed": "Günlükler alınamadı ({code}).",
+                        "timedOut": "Küme zamanında yanıt vermedi. Tekrar deneyin.",
+                        "clusterUnreachable": "Ever Works kümeye ulaşamadı.",
+                        "workerUnavailable": "Şu anda günlükleri alacak yalıtılmış bir worker yok.",
+                        "redactionUnavailable": "Günlükler gösterilemiyor: uygulamanın gizli değerleri, onları gizlemek için okunamadı.",
+                        "unsupported": "Bu hedef günlükleri gösteremiyor.",
+                        "targetNone": "Bu uygulama henüz hiçbir yerde çalışmıyor.",
+                        "unavailable": "Bu örnekte günlükler alınamıyor.",
+                        "deleting": "Bu App Work siliniyor.",
+                        "forbidden": "Bu uygulamanın günlüklerini okumak için onu dağıtma iznine ihtiyacınız var."
                     }
                 },
                 "history": {
-                    "title": "History",
-                    "loading": "Reading the history…",
-                    "error": "Couldn't read the history.",
-                    "empty": "No Deployments yet.",
-                    "caption": "Deployments of this app, newest first",
-                    "state": "State",
-                    "trigger": "Started by",
-                    "version": "Version",
-                    "when": "When",
+                    "title": "Geçmiş",
+                    "loading": "Geçmiş okunuyor…",
+                    "error": "Geçmiş okunamadı.",
+                    "empty": "Henüz Dağıtım yok.",
+                    "caption": "Bu uygulamanın Dağıtımları, en yeniden eskiye",
+                    "state": "Durum",
+                    "trigger": "Başlatan",
+                    "version": "Sürüm",
+                    "when": "Zaman",
                     "smoke": "Smoke",
                     "states": {
-                        "live": "Live",
-                        "failed": "Failed",
-                        "timedOut": "Timed out",
-                        "rolledBack": "Rolled back",
-                        "cancelled": "Cancelled",
-                        "skipped": "Skipped",
-                        "queued": "Queued",
-                        "inProgress": "In progress"
+                        "live": "Canlı",
+                        "failed": "Başarısız",
+                        "timedOut": "Zaman aşımı",
+                        "rolledBack": "Geri alındı",
+                        "cancelled": "İptal edildi",
+                        "skipped": "Atlandı",
+                        "queued": "Sırada",
+                        "inProgress": "Devam ediyor"
                     },
-                    "current": "current",
+                    "current": "geçerli",
                     "triggers": {
                         "manual": "Dağıt",
-                        "build": "Build",
-                        "rollback": "Rollback",
-                        "specApplied": "App spec change",
-                        "envChange": "Env change",
-                        "domainChange": "Domain change"
+                        "build": "Derleme",
+                        "rollback": "Geri alma",
+                        "specApplied": "Uygulama belirtimi değişikliği",
+                        "envChange": "Ortam değişikliği",
+                        "domainChange": "Etki alanı değişikliği"
                     },
-                    "build": "Build",
-                    "smokeCount": "{passed}/{total} passed"
+                    "build": "Derleme",
+                    "smokeCount": "{passed}/{total} geçti"
                 }
             },
             "appHealth": {
@@ -14288,6 +14820,21 @@
                     "notSelectable": "Henüz kullanılamıyor",
                     "fallbackNote": "GitHub'da bulunan App Blueprint'leri gösteriliyor — seçilmiş katalog şu anda kullanılamıyor."
                 }
+            },
+            "project": {
+                "open": "Proje oluştur",
+                "hint": "Yalnızca görevler ve kişiler mi? Bir projenin depoya da web sitesine de ihtiyacı yoktur.",
+                "title": "Proje oluştur",
+                "subtitle": "Bir projede görevler, hedefler ve bir ekip bulunur. Deposu ve web sitesi yoktur.",
+                "nameLabel": "Proje adı",
+                "namePlaceholder": "Ofis taşınması",
+                "descriptionLabel": "Açıklama (isteğe bağlı)",
+                "descriptionPlaceholder": "Ne yapılacak ve ne zamana kadar",
+                "submit": "Projeyi oluştur",
+                "submitting": "Proje oluşturuluyor…",
+                "success": "“{name}” projesi oluşturuldu",
+                "failed": "Proje oluşturulamadı. Metniniz hâlâ burada: yeniden deneyin.",
+                "unavailable": "Bu kurulumda projeler kapalı. Bir yöneticiden açmasını isteyin."
             }
         },
         "gitProvider": {
@@ -14828,6 +15375,31 @@
                 "lockedWhileRunning": "Work'ünü değiştirmek için döngüyü duraklatın.",
                 "saved": "Work kaydedildi",
                 "saveError": "Work değiştirilemedi"
+            },
+            "workMetrics": {
+                "source": "Work'ün kendi sayıları",
+                "countedBy": "Sayan",
+                "openPlugins": "Work'ün eklentilerini aç",
+                "analyticsNotConnected": {
+                    "title": "Dönüşümleri ölçmek için analitiği bağlayın",
+                    "body": "Bu Hedef, Work'ünün dönüşümlerini sayar. Work'te dönüşümleri sayan bir metrik eklentisini etkinleştirin ve ayarlarını doldurun. O zamana kadar Hedefin bir sayısı olmaz ve hiçbir şey kaydedilmez."
+                },
+                "windowNotSupported": {
+                    "title": "Bu zaman aralığı ölçülemiyor",
+                    "body": "{provider} dönüşümleri şu aralıklar için sayar: {windows}. Bu Hedef “{window}” kullanıyor. Sayılabilen aralıklardan biriyle yeni bir Hedef oluşturun."
+                },
+                "workMissing": {
+                    "title": "Ölçülecek Work'ü seçin",
+                    "body": "Bu Hedef bir Work'ü ölçer, ancak hiçbiri seçilmemiş. İlerleme günlüğü sekmesini açın ve Work'ü seçin."
+                },
+                "workUnavailable": {
+                    "title": "Bu Hedefin Work'ü açılamıyor",
+                    "body": "Silinmiş ya da artık erişiminiz yok. Hedef geçmişini korur ve yeni sayı almaz."
+                },
+                "metricUnknown": {
+                    "title": "Bir Work'te bu sayı yok",
+                    "body": "“{metric}” adında bir sayı yok. Bir Hedef, Work'ün ajanlarını, açık görevlerini, aktif günlerini ve dönüşümlerini ölçebilir. Bunlardan biriyle yeni bir Hedef oluşturun."
+                }
             }
         },
         "sidebar": {
@@ -15614,10 +16186,42 @@
                     "loading": "Composio tetikleyicileri yükleniyor…",
                     "loadFailed": "Tetikleyiciler yüklenemedi",
                     "deleteFailed": "Tetikleyici silinemedi",
-                    "empty": "Henüz tetikleyici yok. <code>POST /api/plugins/composio/triggers</code> ile bir tane oluşturun, bunun ekranı daha sonra gelecek.",
+                    "empty": "Henüz tetikleyici yok. Bir tane ekleyin; bağlı bir hesapta olanlar, örneğin yeni bir e-posta, Etkinlik sayfasına gelir.",
                     "deliveries": "Teslimatlar: {received} alındı, {rejected} reddedildi",
                     "lastFired": "son tetiklenme: {date}",
-                    "delete": "{name} tetikleyicisini sil"
+                    "delete": "{name} tetikleyicisini sil",
+                    "add": "Tetikleyici ekle",
+                    "added": "Tetikleyici eklendi. Olayları Etkinlik sayfasına gelir.",
+                    "webhookSecretMissing": "Webhook gizli anahtarı aşağıdaki ayarlara kaydedilene kadar olaylar reddedilir. Composio projenizde webhook'ları bu adrese gönderin ve gizli anahtarı oradan kopyalayın:",
+                    "dialog": {
+                        "title": "Tetikleyici ekle",
+                        "description": "Bağlı bir hesapta olanlar Etkinlik sayfasına olay olarak gelir. Bir kural bundan görev oluşturabilir.",
+                        "loadingAccounts": "Bağlı hesaplar yükleniyor…",
+                        "accountsFailed": "Bağlı hesaplar yüklenemedi.",
+                        "retry": "Tekrar dene",
+                        "noAccounts": "Henüz bağlı bir hesap yok. Önce bir hesap bağlayın, sonra tetikleyiciyi ekleyin.",
+                        "connectAccount": "Hesap bağla",
+                        "account": "Bağlı hesap",
+                        "accountPlaceholder": "Bir hesap seçin",
+                        "loadingEvents": "Olaylar yükleniyor…",
+                        "eventsFailed": "Bu hesabın olayları yüklenemedi.",
+                        "noEvents": "{toolkit} seçilebilecek bir olay sunmuyor. Başka bir hesap seçin.",
+                        "event": "Olay",
+                        "eventPlaceholder": "Bir olay seçin",
+                        "alreadyAdded": "Bu olay için zaten bir tetikleyiciniz var. Başka ayarlarla yeniden eklemek için önce onu silin.",
+                        "needsWebhookSetup": "Bu olay ancak webhook adresi hizmete kaydedildikten sonra gelir. Bunu Composio projenizde ayarlayın.",
+                        "optionalSettings": "İsteğe bağlı ayarlar",
+                        "listHint": "Her satıra bir değer.",
+                        "jsonHint": "Bu değeri JSON olarak yazın.",
+                        "noChoice": "Ayarlanmadı",
+                        "defaultChoice": "Varsayılan: {value}",
+                        "missing": "Bu alanı doldurun.",
+                        "notANumber": "Bir sayı girin.",
+                        "notJson": "Bu geçerli bir JSON değil.",
+                        "refused": "Tetikleyici eklenmedi. Alanları ve bağlı hesabı kontrol edip tekrar deneyin.",
+                        "cancel": "İptal",
+                        "save": "Tetikleyici ekle"
+                    }
                 }
             },
             "clusterSource": {
@@ -15885,6 +16489,34 @@
                 "pinnedDescription": "Bu Work, varsayılanınız daha sonra değişse bile bu şablonu kullanmaya devam edecek."
             },
             "noBlueprintsForKind": "Bu Work türü için henüz Blueprint yok."
+        },
+        "workSkills": {
+            "title": "Yetenekler",
+            "subtitle": "Bu Work’ün izleyeceği yetenekleri seçin. Başlattığınız veya zamanladığınız çalıştırmalarda ve bu Work’ün ajanlarında geçerlidir.",
+            "subtitleAgentsOnly": "Bu Work’ün ajanlarının izleyeceği yetenekleri seçin.",
+            "attachLabel": "Yetenek ekle",
+            "attachPlaceholder": "Kitaplığınızdan seçin",
+            "attach": "Ekle",
+            "attaching": "Ekleniyor…",
+            "attachFailed": "Yetenek eklenmedi. Yeniden deneyin.",
+            "libraryEmpty": "Kitaplığınızda henüz yetenek yok. Bir yetenek yükleyin veya yazın, ardından buraya ekleyin.",
+            "allAttached": "Kitaplığınızdaki tüm yetenekler bu Work’e zaten ekli.",
+            "openLibrary": "Yeteneklerinizi açın",
+            "empty": "Bu Work’e henüz yetenek eklenmedi.",
+            "generation": "Üretim",
+            "agents": "Bu Work’ün ajanları",
+            "allAgents": "Tüm ajanlar",
+            "switchName": "{use}: {skill}",
+            "detach": "Ayır",
+            "detachSkill": "{skill} yeteneğini ayır",
+            "detachFailed": "Yetenek ayrılmadı. Yeniden deneyin.",
+            "changeFailed": "Değişiklik kaydedilmedi. Yeniden deneyin.",
+            "switchedOff": "Kapalı olduğu için hiçbir çalıştırma onu kullanmıyor. Açmak için yeteneğin sayfasına gidin.",
+            "waitingForReview": "İncelemenizi beklediği için henüz hiçbir çalıştırma onu kullanmıyor. İncelemek için yeteneğin sayfasına gidin.",
+            "accountTitle": "Tüm hesabınıza ekli",
+            "accountHint": "Bu yetenekler bu Work’te de geçerlidir. Ayırmak için birini açın.",
+            "loadFailed": "Bu Work’ün yetenekleri yüklenmedi. Yeniden deneyin.",
+            "tryAgain": "Yeniden dene"
         },
         "workPlugins": {
             "title": "Work Eklentileri",
@@ -16314,6 +16946,104 @@
                 "resumeRefused": "“{name}” sürdürülemedi. Neyin eksik olduğunu zamanlama sayfası gösterir.",
                 "planLimit": "Planınız daha fazla zamanlanmış Work’e izin vermiyor. Başka birini duraklatın veya planınızı değiştirin.",
                 "openSchedule": "Zamanlamasını aç"
+            },
+            "calendar": {
+                "layout": {
+                    "label": "Zamanlamaların görünümü",
+                    "list": "Liste",
+                    "calendar": "Takvim"
+                },
+                "loading": "Takvim yükleniyor…",
+                "failedTitle": "Takvim yüklenemedi",
+                "failedBody": "Hiçbir şey değişmedi ve liste çalışmaya devam ediyor. Birazdan yeniden deneyin.",
+                "emptyWeek": "Bu hafta hiçbir şey çalışmıyor",
+                "emptyMonth": "Bu ay hiçbir şey çalışmıyor",
+                "nextAt": "Bir sonraki planlanan zaman: {when}.",
+                "nothingNext": "Hiçbir zamanlamanın yaklaşan bir zamanı yok.",
+                "jump": "Oraya git",
+                "times": "{count, plural, one {# kez} other {# kez}}",
+                "more": "+{count} tane daha",
+                "fewer": "Daha az göster",
+                "wholeDay": "Tüm gün",
+                "hour": "Saat",
+                "week": "Hafta",
+                "weekOf": "{day} haftası",
+                "chipName": "{schedule}, {when}, {outcome}",
+                "outcomes": {
+                    "upcoming": "Planlandı",
+                    "paused": "Duraklatıldı",
+                    "running": "Çalışıyor",
+                    "ran": "Çalıştı",
+                    "failed": "Başarısız",
+                    "didNotRun": "Çalışmadı",
+                    "unknown": "Bilinmiyor"
+                },
+                "reasons": {
+                    "pausedAtTheTime": "Zamanlama duraklatıldı.",
+                    "noAgent": "Görev oluşturuldu, ancak onu çalıştıracak bir ajan yoktu.",
+                    "tooManyOpen": "Atlandı: bu zamanlamanın çok fazla görevi hâlâ açıktı.",
+                    "cancelled": "Çalıştırma iptal edildi.",
+                    "computerOffline": "Bilgisayar çevrimdışıydı.",
+                    "stillRunning": "Önceki çalıştırma hâlâ sürüyordu.",
+                    "syncSkipped": "Eşitleme atlandı. Nedeni etkinlikte görünür."
+                },
+                "unknownBody": "Çalışıp çalışmadığını gösteren bir kayıt yok.",
+                "plannedFor": "Planlanan zaman: {when}",
+                "openSchedule": "Zamanlamayı aç",
+                "openRun": "Çalıştırmayı aç",
+                "openRecord": "Ne yaptığını gör",
+                "cut": "Bunların zamanları buraya sığmıyor, bu yüzden yalnızca ilkleri gösteriliyor: {names}",
+                "eventDriven": "Bir olayla tetiklenen ve burada zamanı olmayan zamanlamalar: {count}",
+                "degraded": "Zamanları burada eksik ya da bilinmiyor olarak işaretli."
+            },
+            "pauseAll": {
+                "button": "Her şeyi duraklat",
+                "buttonOfAgent": "{agent} ajanının tüm zamanlamalarını duraklat",
+                "title": "Bu çalışma alanındaki tüm zamanlamalar duraklatılsın mı?",
+                "titleOfAgent": "{agent} ajanının tüm zamanlamaları duraklatılsın mı?",
+                "titleOfUnnamedAgent": "Bu ajanın tüm zamanlamaları duraklatılsın mı?",
+                "nothingDeleted": "Hiçbir şey silinmez. Saatler, talimatlar ve seçenekler olduğu gibi kalır.",
+                "counting": "Zamanlamalar sayılıyor…",
+                "countFailed": "Zamanlamalar sayılamadı. Hiçbir şey değiştirilmedi.",
+                "willPause": "{count, plural, one {# zamanlama duraklatılacak.} other {# zamanlama duraklatılacak.}}",
+                "withHeartbeat": "Ajanın sinyali de bunlardan biri.",
+                "withHeartbeats": "Aralarında ajan sinyalleri de var.",
+                "withMissions": "{count, plural, one {# misyon tamamen duraklatılır ve yeni fikir getirmez.} other {# misyon tamamen duraklatılır ve yeni fikir getirmez.}}",
+                "leftOut": "{count, plural, one {# zamanlama açık kalır. Başka bir yerden yönetiliyor ya da onu duraklatma yetkiniz yok.} other {# zamanlama açık kalır. Başka bir yerden yönetiliyorlar ya da onları duraklatma yetkiniz yok.}}",
+                "undoHint": "Bunu 15 dakika boyunca geri alabilirsiniz.",
+                "runsGoOn": "{count, plural, one {# çalıştırma sürüyor veya bekliyor. Durdurulmaz.} other {# çalıştırma sürüyor veya bekliyor. Durdurulmazlar.}}",
+                "showRuns": "Bu çalıştırmaları göster",
+                "unreadStayOn": "Bunlar açık kalır. Onları da duraklatmak için birazdan yeniden deneyin.",
+                "nothingOn": "Burada duraklatabileceğiniz açık bir zamanlama yok.",
+                "tooMany": "Bir duraklatma en fazla {limit} zamanlamayı kapsar. Sizde {count} var. Ajan ajan duraklatın.",
+                "tooManyOfAgent": "Bir duraklatma en fazla {limit} zamanlamayı kapsar. Bu ajanda {count} var. Listeden tek tek duraklatın.",
+                "chooseAgent": "Bir ajan seçin",
+                "typeWord": "Onaylamak için {word} yazın",
+                "cancel": "İptal",
+                "confirm": "{count, plural, one {# zamanlamayı duraklat} other {# zamanlamayı duraklat}}",
+                "confirmWaiting": "Duraklat",
+                "failed": "Zamanlamalar duraklatılamadı. Listeyi kontrol edip yeniden deneyin.",
+                "rateLimited": "Çok sık denendi. Bir dakika bekleyip yeniden deneyin.",
+                "done": "{count, plural, one {# zamanlama duraklatıldı.} other {# zamanlama duraklatıldı.}}",
+                "doneLeftOut": "{count, plural, one {# tanesi açık kaldı. Liste hangisi olduğunu gösterir.} other {# tanesi açık kaldı. Liste hangileri olduğunu gösterir.}}",
+                "paused": "{count, plural, one {# zamanlama saat {time} itibarıyla duraklatıldı.} other {# zamanlama saat {time} itibarıyla duraklatıldı.}}",
+                "pausedOfAgent": "{count, plural, one {{agent} ajanının # zamanlaması saat {time} itibarıyla duraklatıldı.} other {{agent} ajanının # zamanlaması saat {time} itibarıyla duraklatıldı.}}",
+                "undoUntil": "Saat {time} olana kadar geri alabilirsiniz.",
+                "undoOver": "Geri alma süresi doldu. Zamanlamaları tek tek sürdürün.",
+                "undo": "Geri al",
+                "undoing": "Geri alınıyor…",
+                "showPaused": "Duraklatılan zamanlamaları göster",
+                "close": "Kapat",
+                "undone": "{count, plural, one {# zamanlama yeniden açık.} other {# zamanlama yeniden açık.}}",
+                "undonePartly": "{total} zamanlamadan {restored} tanesi sürdürüldü.",
+                "undoLeftAlone": {
+                    "changed": "{count, plural, one {# tanesi duraklatmadan sonra değiştirildi ve ona dokunulmadı.} other {# tanesi duraklatmadan sonra değiştirildi ve onlara dokunulmadı.}}",
+                    "removed": "{count, plural, one {# tanesi artık yok.} other {# tanesi artık yok.}}",
+                    "failed": "{count, plural, one {# tanesi sürdürülemedi.} other {# tanesi sürdürülemedi.}}"
+                },
+                "undoFailed": "Zamanlamalar sürdürülemedi. Yeniden deneyin.",
+                "undoLater": "Bazı zamanlamalar şu anda okunamıyor. Birazdan yeniden geri almayı deneyin.",
+                "alreadyUndone": "Bu duraklatma zaten geri alındı."
             }
         },
         "triggers": {
@@ -16889,6 +17619,15 @@
             "docsLink": "Kurulum kılavuzu",
             "dismiss": "Kapat"
         },
+        "modelAccountBanner": {
+            "expires": "{name}, {days, plural, =0 {bir günden kısa süre} one {# gün} other {# gün}} içinde sona eriyor.",
+            "several": "{count, plural, one {# sağlayıcı hesabı} other {# sağlayıcı hesabı}} ilginizi bekliyor.",
+            "stopped": "{name} artık çalışmıyor.",
+            "other": "{provider} çağrıları bunun yerine {next} hesabını kullanır.",
+            "noOther": "{provider} için çalışan başka hesap yok. Çağrılar, varsa sağlayıcının Eklentiler altındaki ayarlarında bulunan anahtarı kullanır.",
+            "review": "Ayarlarda incele",
+            "dismiss": "Kapat"
+        },
         "runner": {
             "label": "Çalıştırıcı",
             "ariaLabel": "Yerel çalıştırıcılar: {online} / {total} çevrimiçi",
@@ -17241,6 +17980,16 @@
                     "recentActivity": "Son etkinlik"
                 }
             },
+            "hideBlocks": {
+                "options": "“{block}” seçenekleri",
+                "hide": "Gizle",
+                "hidden": "“{block}” gizlendi. Sayfanın sonundan geri getirebilirsiniz.",
+                "showHidden": "Gizli blokları göster ({count})",
+                "show": "Göster",
+                "showOne": "“{block}” bloğunu göster",
+                "showAll": "Tümünü göster",
+                "failed": "Değişiklik kaydedilmedi. Tekrar deneyin."
+            },
             "summaryError": {
                 "title": "Sabah raporunuz yüklenemedi.",
                 "body": "Her şey çalışmaya devam ediyor, yalnızca bu ekran şu anda bunu göremiyor.",
@@ -17481,6 +18230,79 @@
                 "filterGroup": "Grubu filtrele",
                 "removeFilter": "Filtreyi kaldır",
                 "close": "Kapat"
+            },
+            "stateful": {
+                "commands": {
+                    "pauseAgent": "Ajanı duraklat",
+                    "resumeAgent": "Ajanı sürdür",
+                    "runAgent": "Ajanı şimdi çalıştır",
+                    "pauseMission": "Misyonu duraklat",
+                    "resumeMission": "Misyonu sürdür",
+                    "runWorkSchedule": "Work programını şimdi çalıştır",
+                    "runTask": "Görevi çalıştır"
+                },
+                "aliases": {
+                    "pauseAgent": "ajanı durdur, ajanı beklet, ajanı askıya al",
+                    "resumeAgent": "ajana devam et, ajanı yeniden başlat, duraklatmayı kaldır",
+                    "runAgent": "ajanı başlat, ajanı tetikle, ajanı harekete geçir",
+                    "pauseMission": "misyonu durdur, misyonu beklet, misyonu askıya al",
+                    "resumeMission": "misyona devam et, misyonu yeniden başlat, duraklatmayı kaldır",
+                    "runWorkSchedule": "work güncelle, güncellemeyi başlat, otomasyon",
+                    "runTask": "görevi başlat, görevi yürüt, göreve başla"
+                },
+                "questions": {
+                    "agent": "Hangi ajan?",
+                    "mission": "Hangi misyon?",
+                    "work": "Hangi Work?",
+                    "task": "Hangi görev?"
+                },
+                "reasons": {
+                    "ownerOnly": "Sahip erişimi gerekir",
+                    "editorOnly": "Editör erişimi gerekir",
+                    "alreadyPaused": "Zaten duraklatıldı",
+                    "notPaused": "Duraklatılmadı",
+                    "notActivated": "Henüz etkinleştirilmedi",
+                    "alreadyRunning": "Zaten çalışıyor",
+                    "resumeFirst": "Önce sürdürün",
+                    "notActive": "Etkin değil",
+                    "completed": "Zaten tamamlandı",
+                    "noSchedule": "Program yok",
+                    "schedulePaused": "Program duraklatıldı",
+                    "workPaused": "Work duraklatıldı",
+                    "offline": "Çevrimdışısınız"
+                },
+                "titles": {
+                    "pause": "{name} duraklatılsın mı?",
+                    "resume": "{name} sürdürülsün mü?",
+                    "run": "{name} şimdi çalıştırılsın mı?",
+                    "runSchedule": "{name} programı şimdi çalıştırılsın mı?"
+                },
+                "effects": {
+                    "pauseAgent": "Süren çalıştırma önce tamamlanır. Ardından siz sürdürene kadar ajan yeni bir şey başlatmaz.",
+                    "resumeAgent": "Ajan yeniden iş alır. Duraklatma sırasında bekleyenler, en eskisinden başlayarak şimdi başlar.",
+                    "runAgent": "Ajan, programı ne olursa olsun hemen bir çalıştırma başlatır. Bir çalıştırma ücretli olabilir.",
+                    "pauseMission": "Siz sürdürene kadar misyon yeni bir şey başlatmaz. Fikirleri ve Work’leri olduğu gibi kalır.",
+                    "resumeMission": "Misyon yeniden etkin olur ve kaldığı yerden devam eder.",
+                    "runWorkSchedule": "Bu Work’ün planlanmış güncellemesi hemen başlar. Ücretli olabilir.",
+                    "runTask": "Bu görevin ajanı hemen üzerinde çalışmaya başlar. Bir çalıştırma ücretli olabilir."
+                },
+                "actions": {
+                    "pause": "Duraklat",
+                    "resume": "Sürdür",
+                    "run": "Şimdi çalıştır",
+                    "cancel": "İptal"
+                },
+                "done": {
+                    "pause": "{name} duraklatıldı.",
+                    "resume": "{name} yeniden etkin.",
+                    "run": "{name} çalıştırması başladı.",
+                    "runSchedule": "{name} güncellemesi başladı."
+                },
+                "refused": "{name} için hiçbir şey değişmedi",
+                "back": "Geri",
+                "choose": "Seç",
+                "tryAgain": "Yeniden dene",
+                "typeToFindMore": "Tümü gösterilmiyor. Diğerlerini bulmak için bir ad yazın."
             }
         },
         "licenceNotice": {
@@ -17545,6 +18367,12 @@
                 "filtered": "Bu filtreyle eşleşen bildirim yok.",
                 "showAll": "Tüm bildirimleri göster"
             }
+        },
+        "mutedNotifications": {
+            "filter": "Sessize alınanlar",
+            "badge": "Sessiz",
+            "explain": "Bunlar, olayları için “Uygulama içi” kapalıyken geldi.",
+            "empty": "Sessize alınan bildirim yok. Bir olay için “Uygulama içi” kapalıysa bildirimi buraya gelir."
         },
         "getSetUp": {
             "title": "İlk adımlar",
@@ -17775,6 +18603,7 @@
             "members": "Üyeler",
             "history": "Geçmiş",
             "comparisons": "Karşılaştırmalar",
+            "skills": "Yetenekler",
             "plugins": "Eklentiler",
             "templates": "Şablonlar",
             "catalog": "Katalog",
@@ -17792,7 +18621,8 @@
             "help": "Yardım",
             "deleteAccount": "Hesabınızı Silin",
             "about": "Hakkında",
-            "onboarding": "Başlarken"
+            "onboarding": "Başlarken",
+            "whatsNew": "Yenilikler"
         }
     },
     "api": {
@@ -17997,6 +18827,13 @@
             "customValue": "Özel bir değer girin…",
             "setValue": "Ayarla",
             "whichNumber": "Hangi sayıyı kastediyorsunuz?"
+        },
+        "searchPicker": {
+            "searchByName": "Ada göre ara…",
+            "searching": "Aranıyor…",
+            "failed": "Arama sunucuya ulaşmadı. Bağlantınızı kontrol edip tekrar deneyin.",
+            "tryAgain": "Tekrar dene",
+            "onlyFirst": "Yalnızca ilk {count, number} gösteriliyor. Diğerlerini bulmak için bir ad yazın."
         },
         "theme": {
             "toggle": "Tema değiştir",
@@ -18252,6 +19089,40 @@
             "mergePolicy": {
                 "title": "Birleştirme politikası",
                 "subtitle": "Ajanların bu kuruluşta açtıkları pull request'leri birleştirip birleştiremeyeceğini belirler. Kuruluşun altındaki Works ve ajanlar yine de her bir alanı ayrı ayrı geçersiz kılabilir."
+            },
+            "agentEmail": {
+                "title": "Ajan e-postaları",
+                "subtitle": "Bu kuruluşun ajanlarının nasıl e-posta gönderdiği. Kendi ayarları olan bir ajan onları korur.",
+                "readOnly": "Bu kuralları yalnızca bu kuruluşun bir yöneticisi değiştirebilir.",
+                "loadFailed": "E-posta kuralları yüklenemedi.",
+                "retry": "Tekrar dene",
+                "modePlatform": "Platformun ayarladığı gibi: {mode}",
+                "mode": {
+                    "draft-review": "İnceleme için taslak",
+                    "auto-send": "Otomatik gönderim"
+                },
+                "modeDraftReview": "İnceleme için taslak: bir kişi onaylayana kadar hiçbir şey gönderilmez",
+                "modeAutoSend": "Otomatik gönderim: ajanlar aşağıdaki sınırlar içinde kendi başlarına gönderir",
+                "autoSendConfirm": "Onay adımı kapatılsın mı? Kendi ayarları olmayan her ajan, önceden kimsenin okumadığı e-postalar gönderecek; daha önce hiç yazmadığı kişilere de. Gönderim sınırları geçerli olmaya devam eder.",
+                "limitsHint": "Platformun belirlediği değeri korumak için alanı boş bırakın. 0, sınır yok demektir. Tek bir ajan için belirlenen sınır, buradakinden önceliklidir.",
+                "perAgent": "Her ajan için",
+                "perAccount": "Bir kişinin tüm ajanları için toplam",
+                "perAccountHint": "Bir kişinin hesabından tüm kuruluşlarda gönderilen her e-postayı sayar.",
+                "monthlySends": "30 günde gönderim",
+                "platformLimit": "Platform: {limit, number}",
+                "platformNoLimit": "Platform: sınır yok",
+                "noLimit": "Sınır yok",
+                "saveFailed": "Kurallar kaydedilemedi. Girdikleriniz hâlâ burada, lütfen tekrar deneyin.",
+                "forbidden": "Bu kuralları yalnızca bu kuruluşun bir yöneticisi değiştirebilir. Hiçbir şey kaydedilmedi.",
+                "agents": {
+                    "title": "Bu kuruluştaki ajanlarınız",
+                    "hint": "Diğer üyelerin ajanları da bu kurallara uyar, ancak bu listede yer almaz.",
+                    "loadFailed": "Ajanlarınız yüklenemedi.",
+                    "empty": "Bu kuruluşta ajanınız yok.",
+                    "followsRules": "Bu kurallara uyuyor",
+                    "ownMode": "Kendi onay ayarı: {mode}",
+                    "ownModeAndLimits": "Kendi onay ayarı: {mode}. Kendi sınırları."
+                }
             },
             "members": {
                 "title": "Üyeler",
@@ -18641,6 +19512,19 @@
             "announce": {
                 "saved": "Kaydedildi",
                 "failed": "{event} kaydedilemedi"
+            },
+            "testEmail": {
+                "button": "Kendinize bir test e-postası gönderin →",
+                "sending": "Gönderiliyor…",
+                "sent": "Gönderildi. {address} adresini kontrol edin.",
+                "throttled": "Her {minutes} dakikada {max} test e-postası gönderebilirsiniz. {wait, plural, one {# dakika} other {# dakika}} sonra tekrar deneyin.",
+                "failed": {
+                    "notConfigured": "Gönderilemedi: Bu çalışma alanında e-posta yapılandırılmamış. Yöneticinizden yapılandırmasını isteyin.",
+                    "noAddress": "Gönderilemedi: Hesabınızda henüz bir e-posta adresi yok.",
+                    "addressUnverified": "Gönderilemedi: E-posta adresiniz henüz doğrulanmadı. Önce doğrulayın, sonra tekrar deneyin.",
+                    "refused": "Gönderilemedi: E-posta hizmeti iletiyi kabul etmedi. Birkaç dakika sonra tekrar deneyin.",
+                    "serverProblem": "Gönderilemedi: Sunucuda bir sorun oluştu. Tekrar deneyin."
+                }
             }
         },
         "inbox": {

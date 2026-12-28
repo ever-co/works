@@ -10,6 +10,7 @@ vi.mock('@/app/actions/dashboard/items', () => ({
     checkScreenshotAvailability: () => new Promise(() => {}),
     loadItemsForList: () => new Promise(() => {}),
 }));
+vi.mock('@/app/actions/dashboard/item-runs', () => ({}));
 vi.mock('../WorkDetailContext', () => ({
     useWorkDetail: () => ({ work: { id: 'w-1' } }),
     useWorkPermissions: () => ({ canEdit: true }),

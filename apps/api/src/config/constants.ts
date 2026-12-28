@@ -649,6 +649,11 @@ export const config = {
         isEnabled: () => agentConfig.appLauncher.isEnabled(),
     },
 
+    /** Project Works: the switch `POST /api/works/projects` refuses on, read in one place. */
+    projectWorks: {
+        isEnabled: () => agentConfig.everWorks.projectWorks.enabled(),
+    },
+
     /** Platform demo mode: delegates to the agent accessors (one implementation). */
     demo: {
         isEnabled: () => agentConfig.demo.isEnabled(),

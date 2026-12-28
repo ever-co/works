@@ -30,6 +30,17 @@ describe('WorkInfo: a long label', () => {
     });
 });
 
+describe('WorkInfo: a Project', () => {
+    it('names no provider: it has no repository and is not deployed', () => {
+        const project = { ...WORK, kind: 'project' } as unknown as Work;
+        render(<WorkInfo work={project} config={null} />);
+
+        expect(screen.queryByText('gitProvider')).toBeNull();
+        expect(screen.queryByText('deployProvider')).toBeNull();
+        expect(screen.queryByText('repositories')).toBeNull();
+    });
+});
+
 describe('WorkInfo: the link to the published site', () => {
     const published = { ...WORK, website: 'https://gardens.example.com' };
 

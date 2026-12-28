@@ -413,7 +413,7 @@ import { DemoModule } from './demo/demo.module';
         SchedulesModule,
         // Home (AW-19) — read-only GET /api/home/summary: the morning read
         // composed from decisions, the Runs ledger, schedules, costs and the
-        // Live Feed, one status per block. Additive; no new schema.
+        // Live Feed, one status per block, and the blocks a person has hidden.
         HomeModule,
         // Workspace search (AW-01) — read-only GET /api/workspace-search
         // behind the dashboard command palette. Additive; reads existing

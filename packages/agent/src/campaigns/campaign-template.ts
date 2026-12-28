@@ -1,4 +1,8 @@
-import { WORK_KIND_CAPABILITIES, type WorkMetricId } from '@ever-works/contracts';
+import {
+    WORK_KIND_CAPABILITIES,
+    WORK_METRICS_SOURCE_ID,
+    type WorkMetricId,
+} from '@ever-works/contracts';
 import { TaskPriority, TaskStatus } from '../entities/task.entity';
 import { listAgentTemplates, type AgentTemplate } from '../agents/agent-templates';
 
@@ -30,12 +34,12 @@ export const CAMPAIGN_WORK_KIND = 'campaign';
  *
  * The Goal's `metricSource.metricId` is drawn from the campaign kind's own
  * metric list (`WORK_KIND_CAPABILITIES.campaign.metrics`) so the Goal and
- * the Work's stat tiles speak the same vocabulary. Provider-backed metrics
- * (`conversions`) report `not_configured` until an analytics provider is
- * connected to the Work — which is exactly why the Goal is created in
+ * the Work's stat tiles speak the same vocabulary. The source is built in
+ * (`MetricsFacadeService` answers it); `conversions` needs an analytics
+ * plugin connected to the Work — which is exactly why the Goal is created in
  * DRAFT and only becomes evaluable once the user activates it.
  */
-export const CAMPAIGN_GOAL_METRIC_PLUGIN_ID = 'work-metrics';
+export const CAMPAIGN_GOAL_METRIC_PLUGIN_ID = WORK_METRICS_SOURCE_ID;
 
 /** Metric ids a campaign Goal may target — the campaign kind's own set. */
 export const CAMPAIGN_GOAL_METRIC_IDS: readonly WorkMetricId[] =

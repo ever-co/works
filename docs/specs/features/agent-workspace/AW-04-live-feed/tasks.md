@@ -310,7 +310,19 @@
 
 ### Seen state and the away summary
 
-- [ ] **T30 · P2.** `FeedReadState` entity.
+> **As built (T30 to T34).** One unique index on `(userId, scopeKey)` replaces the two partial ones, as in
+> `onboarding_checklists`: MySQL has no partial indexes. The mark keeps the feed's own sort key next to the
+> timestamp, so "newer" means the same for the count and for the list. A person who never opened the feed has no
+> row and 0 unseen entries. The absence is measured from the last visit (or the last closed summary), not from the
+> newest seen entry. The first page of `GET /api/feed` carries the mark and the count, `GET /api/feed/unseen`
+> answers them alone, and the summary's opaque `window` lists exactly the entries it counted.
+>
+> **As built (T35, T36).** The Live Feed is a view of the Activity page and the Inbox is the only side menu entry
+> with a badge, so the unseen count sits on the Live Feed tab of that page. The screen calls server actions, like the
+> rest of the feed, so there are no extra web routes. Two open tabs learn each other's count from the server within
+> 30 seconds; there is no channel between them.
+
+- [x] **T30 · P2.** `FeedReadState` entity.
     - Create `packages/agent/src/entities/feed-read-state.entity.ts` per
       [plan §3.3](./plan.md#33-new-entity-feedreadstate-p2), including both partial unique indexes
       (`uq_feed_read_state_user_org` and `uq_feed_read_state_user_no_org`).
@@ -319,12 +331,12 @@
       `getOrCreate` and a monotonic `advance`.
     - **Test**: `packages/agent/src/database/repositories/feed-read-state.repository.spec.ts`.
 
-- [ ] **T31 · P2.** Migration for T30, in the same PR.
-    - `apps/api/src/migrations/1791040100000-CreateFeedReadState.ts` (AW-04 slot 01) — `CREATE TABLE`, the FK to
+- [x] **T31 · P2.** Migration for T30, in the same PR.
+    - `apps/api/src/migrations/1799240000000-CreateFeedReadState.ts` — `CREATE TABLE`, the FK to
       `users` with `ON DELETE CASCADE`, and the two partial unique indexes.
     - **Done**: forward-only; `down()` drops only the table and its indexes.
 
-- [ ] **T32 · P2.** `FeedReadStateService`.
+- [x] **T32 · P2.** `FeedReadStateService`.
     - Create `packages/agent/src/activity-log/feed-read-state.service.ts` — `getState`,
       `markSeen({ upToActivityId, upToCreatedAt })` (**monotonic**: a request to move backwards
       succeeds and does nothing), `countUnseen`, `dismissAwaySummary`.
@@ -333,7 +345,7 @@
       backwards write is a no-op; per-organization isolation; dismiss and re-arm.
     - **Done**: spec FR-21/24/25/27/34 covered.
 
-- [ ] **T33 · P2.** Away-summary service.
+- [x] **T33 · P2.** Away-summary service.
     - Create `packages/agent/src/activity-log/feed-away-summary.service.ts` — the 30-minute and
       ≥1-unseen gates, the 7-day window clamp, the 1,000-row scan cap with a `truncatedToScanCap`
       flag, counts by kind, top 5 actors plus the remainder, decisions waiting, failures, all inside
@@ -344,7 +356,7 @@
       timeout branch.
     - **Done**: spec FR-28..FR-35 covered.
 
-- [ ] **T34 · P2.** API endpoints for seen and the summary.
+- [x] **T34 · P2.** API endpoints for seen and the summary.
     - `apps/api/src/activity-log/dto/feed-seen.dto.ts` — `upToActivityId?` (`@IsUUID`),
       `upToCreatedAt?` (`@IsISO8601`), at least one required.
     - `apps/api/src/activity-log/feed.controller.ts` — add `POST /seen` (60/min),
@@ -352,7 +364,7 @@
     - Extend `apps/api/src/activity-log/feed.controller.spec.ts` with the new cases, including that
       `POST /seen` is idempotent and monotonic.
 
-- [ ] **T35 · P2.** Web plumbing for seen and the summary.
+- [x] **T35 · P2.** Web plumbing for seen and the summary.
     - Extend `apps/web/src/lib/api/feed.ts` and `apps/web/src/app/actions/feed.ts`.
     - Create the client-callable BFF routes `apps/web/src/app/api/feed/seen/route.ts` and
       `apps/web/src/app/api/feed/away-summary/dismiss/route.ts` — thin cookie-forwarding proxies,
@@ -362,7 +374,7 @@
       2 s, plus `Mark all seen` and cross-tab sync over the same `BroadcastChannel`.
     - **Test**: `apps/web/src/lib/hooks/use-feed-seen.unit.spec.ts`.
 
-- [ ] **T36 · P2.** Divider, badge and away card.
+- [x] **T36 · P2.** Divider, badge and away card.
     - Create `apps/web/src/components/feed/FeedDivider.tsx` (sticky, `role="separator"`, anchored to
       the `lastSeenAt` captured at page load and **not** moved as the watermark advances),
       `apps/web/src/components/feed/AwaySummaryCard.tsx` (all four states: normal, truncated,

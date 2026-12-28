@@ -109,6 +109,9 @@ export class APIController {
                 // That accessor is deliberately stricter than `truthy()`; the
                 // reasoning is in `config.appLauncher.isEnabled()`.
                 appLauncherEnabled: config.appLauncher.isEnabled(),
+                // EW-P2-4: the web app offers "Create a project" only where
+                // `POST /api/works/projects` accepts it.
+                projectWorksEnabled: config.projectWorks.isEnabled(),
                 // Platform demo mode. Public-safe: a boolean only.
                 demoMode: config.demo.isEnabled(),
             },

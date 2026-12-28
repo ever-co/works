@@ -3,6 +3,7 @@ import { cache } from 'react';
 import { serverFetch, serverMutation, ApiResponseError } from './server-api';
 import { encodeAddressPart } from '../utils/address-part';
 import { taxonomyEntryPath } from '../works/taxonomy-entry.shared';
+import type { WorkSourceRefreshResponse } from '../works/repository-name-check.shared';
 import {
     GenerateStatusType,
     WorkScheduleCadence,
@@ -38,6 +39,7 @@ import type {
     TaskAcceptanceCheck,
     WorkChecksPolicy,
     WorkExternalRefs,
+    WorkMetricsResponse,
     WorkRepoDeclaredCommandPolicy,
     AppDeployTargetChoice,
     AppRepositoryMode,
@@ -876,12 +878,15 @@ export const workAPI = {
         search?: string;
         /** APW-08 T40 — only Works of this kind (EW-P2-4's `?kind=`). */
         kind?: string;
+        /** Only the Works of this Organization, among the ones the person may open. */
+        organizationId?: string;
     }) => {
         const params = new URLSearchParams();
         if (options?.limit !== undefined) params.append('limit', options.limit.toString());
         if (options?.offset !== undefined) params.append('offset', options.offset.toString());
         if (options?.search) params.append('search', options.search);
         if (options?.kind) params.append('kind', options.kind);
+        if (options?.organizationId) params.append('organizationId', options.organizationId);
         const query = params.toString() ? `?${params.toString()}` : '';
 
         return serverFetch<WorksResponse>(`/works${query}`);
@@ -895,6 +900,11 @@ export const workAPI = {
     // Wave 4 M3 — per-Work AgentRun summary counts for the fleet chips.
     getRunsSummary: async (id: string) => {
         return serverFetch<WorkRunsSummary>(`/works/${id}/runs-summary`);
+    },
+
+    // The numbers on the Overview tiles that the server counts.
+    getMetrics: async (id: string) => {
+        return serverFetch<WorkMetricsResponse>(`/works/${id}/metrics`);
     },
 
     // Live slug-availability check for the create-Work form.
@@ -937,6 +947,19 @@ export const workAPI = {
     },
 
     /**
+     * `POST /api/works/projects`: a Work without a repository. Answers the Work itself.
+     * Refused with `400 project_works_disabled` while the installation has Projects off.
+     */
+    createProject: async (data: { name: string; slug?: string; description?: string }) => {
+        return serverMutation<Work>({
+            endpoint: '/works/projects',
+            data,
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /**
      * APW-01 T21 — `POST /api/works/app-source/inspect`: the create form's
      * preview of a pasted repository. Writes nothing (FR-5). Provider-side
      * refusals answer `200` with reason codes on the modes; only our own
@@ -959,6 +982,16 @@ export const workAPI = {
             endpoint: `/works/${id}`,
             data,
             method: 'PUT',
+            wrapInData: false,
+        });
+    },
+
+    /** Lets the Work follow its GitHub repository when that was renamed or moved. */
+    refreshSourceRepository: async (id: string) => {
+        return serverMutation<WorkSourceRefreshResponse>({
+            endpoint: `/works/${id}/source/refresh`,
+            data: {},
+            method: 'POST',
             wrapInData: false,
         });
     },

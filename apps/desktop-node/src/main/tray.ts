@@ -1,5 +1,5 @@
 import { Menu, Tray, nativeImage, type MenuItemConstructorOptions } from 'electron';
-import type { ConnectionStatusView, DesktopConsentsView } from '../shared/ipc-contract';
+import type { ConnectionStatusView, DesktopConsentsView, DesktopLoginStartView } from '../shared/ipc-contract';
 import { describeStatus, isLive } from '../shared/status-label';
 
 // Tiny generated 16x16 indigo square — placeholder until branded icons land
@@ -20,6 +20,8 @@ export interface TrayHandlers {
 	 * The main process saves it and restarts the connection.
 	 */
 	onToggleConsent?(key: keyof DesktopConsentsView, enabled: boolean): void;
+	/** Start the app, hidden in the tray, when the person signs in to the computer. */
+	onToggleLoginStart?(enabled: boolean): void;
 	onQuit(): void;
 }
 
@@ -29,6 +31,8 @@ export interface NodeTray {
 	update(status: ConnectionStatusView): void;
 	/** Fleet node link (FL-02 T-26) — reflect the consents in force. */
 	updateConsents?(consents: DesktopConsentsView): void;
+	/** Reflect whether the app starts with the computer. */
+	updateLoginStart?(loginStart: DesktopLoginStartView): void;
 }
 
 export function createTray(handlers: TrayHandlers): NodeTray {
@@ -37,6 +41,20 @@ export function createTray(handlers: TrayHandlers): NodeTray {
 
 	let lastStatus: ConnectionStatusView | undefined;
 	let consents: DesktopConsentsView | null = null;
+	let loginStart: DesktopLoginStartView | null = null;
+	const loginStartItems = (): MenuItemConstructorOptions[] => {
+		if (!loginStart?.supported) return [];
+		const enabled = loginStart.enabled;
+		return [
+			{
+				label: 'Start when I sign in to this computer',
+				type: 'checkbox',
+				checked: enabled,
+				click: () => handlers.onToggleLoginStart?.(!enabled)
+			},
+			{ type: 'separator' }
+		];
+	};
 	/** The three consent toggles (spec §5.5: "Each can be changed later from the tray"). */
 	const consentItems = (): MenuItemConstructorOptions[] => {
 		if (!consents || !handlers.onToggleConsent) return [];
@@ -87,6 +105,7 @@ export function createTray(handlers: TrayHandlers): NodeTray {
 				{ label: 'Resume work', enabled: paused, click: () => handlers.onResume() },
 				{ type: 'separator' },
 				...consentItems(),
+				...loginStartItems(),
 				{ label: 'Quit', click: () => handlers.onQuit() }
 			])
 		);
@@ -100,6 +119,10 @@ export function createTray(handlers: TrayHandlers): NodeTray {
 		update: render,
 		updateConsents: (next) => {
 			consents = { ...next };
+			render(lastStatus);
+		},
+		updateLoginStart: (next) => {
+			loginStart = { ...next };
 			render(lastStatus);
 		}
 	};
