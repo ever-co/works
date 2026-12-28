@@ -55,6 +55,8 @@ vi.mock('./FactsPanel', () => ({
     ),
 }));
 
+vi.mock('@/components/knowledge/LibraryPanel', () => ({ LibraryPanel: () => null }));
+
 import { MemoryShell } from './MemoryShell';
 import type { MemoryResponse } from '@/lib/api/memory-types';
 import type { MemoryFactListDto } from '@/lib/api/memory-facts-types';
@@ -82,6 +84,15 @@ describe('MemoryShell — Facts block', () => {
         render(<MemoryShell initial={initial} />);
         expect(screen.queryByTestId('memory-facts-panel')).toBeNull();
         expect(screen.getByTestId('memory-review-panel')).not.toBeNull();
+    });
+
+    it('leaves the Library for the overview when a link opens a fact', () => {
+        const { rerender } = render(
+            <MemoryShell initial={initial} facts={facts} initialView="library" />,
+        );
+        expect(screen.queryByTestId('memory-facts-panel')).toBeNull();
+        rerender(<MemoryShell initial={initial} facts={facts} linkedFactId="fact-1" />);
+        expect(screen.getByTestId('memory-facts-panel')).toBeTruthy();
     });
 
     it('renders the Facts block after the header and before the review queue', () => {
