@@ -18,6 +18,7 @@ const PAUSED = '55555555-5555-4555-8555-555555555555';
 const TWINS = ['66666666-6666-4666-8666-666666666666', '77777777-7777-4777-8777-777777777777'];
 const RUN_ID = '33333333-3333-4333-8333-333333333333';
 
+const WORK_ID = '44444444-4444-4444-8444-444444444444';
 const PAGE_SIZE = 25;
 
 const AGENTS = [
@@ -62,6 +63,23 @@ describe('works agent', () => {
 
         expect(text).toContain('paused: wrong branch');
         expect(text).toContain('stopped after failures (3)');
+    });
+
+    it('lists the Agents assigned to a Work next to the ones made for it', async () => {
+        const answers = http.get.getMockImplementation();
+        http.get.mockImplementation(async (url: string) => {
+            if (url.includes('assignedWorkId=')) {
+                return { data: { data: [AGENTS[0], AGENTS[1]], meta: { total: 2 } } };
+            }
+            if (url.includes('workId=')) {
+                return { data: { data: [AGENTS[0]], meta: { total: 1 } } };
+            }
+            return answers?.(url);
+        });
+
+        const { json } = await run(listCommand, '--work', WORK_ID, '--json');
+
+        expect(json.data).toMatchObject({ agents: [{ id: BUILDER }, { id: PAUSED }], total: 2 });
     });
 
     it('names the ids when two Agents have the same name', async () => {
