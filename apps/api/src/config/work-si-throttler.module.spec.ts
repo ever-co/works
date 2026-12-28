@@ -10,11 +10,11 @@ import { UserAwareThrottlerGuard } from './user-aware-throttler.guard';
 
 class HostedRequest {
     @RequireConfiguredThrottle()
-    handle() {
+    handle(this: void) {
         return 'accepted';
     }
 
-    local() {
+    local(this: void) {
         return 'local';
     }
 }

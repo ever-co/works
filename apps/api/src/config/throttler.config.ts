@@ -1,12 +1,14 @@
 import { Logger, SetMetadata } from '@nestjs/common';
-import type { ThrottlerModuleOptions } from '@nestjs/throttler';
+import type { ThrottlerOptions, ThrottlerStorage } from '@nestjs/throttler';
 
 export const CONFIGURED_THROTTLE = Symbol('requireConfiguredThrottle');
 export const RequireConfiguredThrottle = () => SetMetadata(CONFIGURED_THROTTLE, true);
 
-type ApiThrottlerConfig = Exclude<ThrottlerModuleOptions, unknown[]> & {
+interface ApiThrottlerConfig {
+    throttlers: ThrottlerOptions[];
+    storage?: ThrottlerStorage;
     sharedStorageRequested?: true;
-};
+}
 
 /**
  * H-17 / H-18 — distributed throttler config with optional Redis backend.
@@ -35,7 +37,7 @@ function envNum(key: string, fallback: number): number {
     return Number.isFinite(n) && n > 0 ? n : fallback;
 }
 
-export const throttlerConfig: ApiThrottlerConfig = {
+export const throttlerConfig = {
     throttlers: [
         {
             name: 'short',
@@ -53,7 +55,7 @@ export const throttlerConfig: ApiThrottlerConfig = {
             limit: envNum('THROTTLER_LONG_LIMIT', 1000),
         },
     ],
-};
+} satisfies ApiThrottlerConfig;
 
 // Record the operator's choice at boot even if the package or its constructor fails.
 export async function buildThrottlerConfig(): Promise<ApiThrottlerConfig> {
