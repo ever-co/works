@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { modelAccountsAPI } from '@/lib/api/model-accounts';
+import { modelPoliciesAPI } from '@/lib/api/model-policies';
+import { ModelDefaultsPanel } from '@/components/settings/models/ModelDefaultsPanel';
 import { ModelSettings } from '@/components/settings/models/ModelSettings';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -9,18 +11,26 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Settings → Models: the workspace's accounts per AI provider (AW-16).
+ * Settings → Models: the workspace's accounts per AI provider and its default
+ * model (AW-16).
  *
- * The two lists are read side by side and fail apart: without the providers
- * the accounts still show, and without the accounts the page says so.
+ * The three reads run side by side and fail apart: each part of the page that
+ * misses its own says so, and the others still show.
  */
 export default async function ModelsSettingsPage() {
-    const [list, providers] = await Promise.allSettled([
+    const [list, providerList, defaults] = await Promise.allSettled([
         modelAccountsAPI.list(),
         modelAccountsAPI.providers(),
+        modelPoliciesAPI.workspace(),
     ]);
+    const providers = valueOrNull(providerList);
 
-    return <ModelSettings list={valueOrNull(list)} providers={valueOrNull(providers)} />;
+    return (
+        <div className="space-y-8">
+            <ModelSettings list={valueOrNull(list)} providers={providers} />
+            <ModelDefaultsPanel defaults={valueOrNull(defaults)} providers={providers} />
+        </div>
+    );
 }
 
 function valueOrNull<T>(result: PromiseSettledResult<T>): T | null {
