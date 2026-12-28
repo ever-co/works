@@ -6010,7 +6010,19 @@
                     "tasksImported": "משימות יובאו",
                     "tasksSkipped": "משימות דולגו",
                     "warnings": "אזהרות",
-                    "errors": "שגיאות"
+                    "errors": "שגיאות",
+                    "rename": {
+                        "label": "slug חדש",
+                        "empty": "יש להזין slug עבור ה-Work החדש.",
+                        "checking": "בודק זמינות…",
+                        "available": "{slug} זמין",
+                        "taken": "{slug} כבר קיים ב-Works שלך",
+                        "useSuggestion": "השתמש ב-{suggestion}",
+                        "repeated": "{slug} כבר בשימוש על ידי Work אחר בייבוא הזה. יש לבחור אחר.",
+                        "tooLong": "ה-slug יכול להכיל לכל היותר {max} תווים. קצר אותו.",
+                        "unknown": "לא ניתן היה לבדוק את ה-slug. עדיין אפשר לייבא: אם הוא תפוס, ה-Work הזה יישאר בחוץ.",
+                        "blocked": "יש לתת slug פנוי לכל Work שמקבל slug חדש, ואז להחיל את הייבוא."
+                    }
                 },
                 "sync": {
                     "loading": "טוען סטטוס סנכרון...",

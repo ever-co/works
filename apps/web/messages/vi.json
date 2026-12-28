@@ -5744,7 +5744,19 @@
                     "tasksImported": "Task được nhập",
                     "tasksSkipped": "Task bị bỏ qua",
                     "warnings": "Cảnh báo",
-                    "errors": "Lỗi"
+                    "errors": "Lỗi",
+                    "rename": {
+                        "label": "Slug mới",
+                        "empty": "Nhập slug cho Work mới.",
+                        "checking": "Đang kiểm tra tính khả dụng…",
+                        "available": "{slug} khả dụng",
+                        "taken": "{slug} đã tồn tại trong các Works của bạn",
+                        "useSuggestion": "Dùng {suggestion}",
+                        "repeated": "{slug} đã được một Work khác trong lần nhập này sử dụng. Hãy chọn slug khác.",
+                        "tooLong": "Slug chỉ được dài tối đa {max} ký tự. Hãy rút ngắn.",
+                        "unknown": "Không thể kiểm tra slug. Bạn vẫn có thể nhập: nếu slug đã được dùng, Work này sẽ bị bỏ lại.",
+                        "blocked": "Hãy đặt slug còn trống cho mọi Work nhận slug mới, rồi áp dụng nhập."
+                    }
                 },
                 "sync": {
                     "loading": "Đang tải trạng thái đồng bộ...",

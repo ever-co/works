@@ -5744,7 +5744,19 @@
                     "tasksImported": "任务已导入",
                     "tasksSkipped": "任务已跳过",
                     "warnings": "警告",
-                    "errors": "错误"
+                    "errors": "错误",
+                    "rename": {
+                        "label": "新 slug",
+                        "empty": "请输入新 Work 的 slug。",
+                        "checking": "正在检查可用性…",
+                        "available": "{slug} 可用",
+                        "taken": "{slug} 已存在于你的 Works 中",
+                        "useSuggestion": "使用 {suggestion}",
+                        "repeated": "{slug} 已被本次导入中的另一个 Work 使用。请选择其他。",
+                        "tooLong": "slug 最多只能有 {max} 个字符，请缩短。",
+                        "unknown": "无法检查此 slug。你仍可导入：如果它已被占用，此 Work 将不会导入。",
+                        "blocked": "请为每个获得新 slug 的 Work 指定一个可用的 slug，然后应用导入。"
+                    }
                 },
                 "sync": {
                     "loading": "正在加载同步状态...",

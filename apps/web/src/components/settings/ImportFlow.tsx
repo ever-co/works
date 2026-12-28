@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition, useCallback } from 'react';
+import { useState, useTransition, useCallback, useId, useMemo } from 'react';
 import { TextArrow } from '@/components/ui/text-arrow';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
@@ -12,6 +12,7 @@ import { applyPull } from '@/app/actions/account-transfer';
 import { applyAccountImport, previewAccountImport } from '@/lib/account/account-import.client';
 import { anyImportSkipped, importPreviewCounts } from '@/lib/account/import-preview-counts';
 import { importRepositoryForecast } from '@/lib/account/import-repository-forecast';
+import { resolutionsToSend, slugsCreatedAsIs } from '@/lib/account/import-renames';
 import { importResultCounts } from '@/lib/account/import-result-counts';
 import { importOutcome, type ImportOutcome } from '@/lib/account/import-result-outcome';
 import type {
@@ -20,6 +21,8 @@ import type {
     ConflictResolution,
     ImportResult,
 } from '@/lib/api/account-transfer.types';
+import { ImportRenameField } from './ImportRenameField';
+import { useImportRenames } from './use-import-renames';
 
 interface ImportFlowProps {
     onClose: () => void;
@@ -28,6 +31,8 @@ interface ImportFlowProps {
 }
 
 type ImportStep = 'upload' | 'preview' | 'result';
+
+const NO_SLUGS: ReadonlySet<string> = new Set();
 
 export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowProps) {
     const t = useTranslations('dashboard.settings.data.import');
@@ -48,6 +53,15 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
     const [dragOver, setDragOver] = useState(false);
     // No answer came back for this file's import: it may still be running on the server.
     const [applyUnanswered, setApplyUnanswered] = useState(false);
+    const createdAsIs = useMemo(() => {
+        if (!preview) return NO_SLUGS;
+        return slugsCreatedAsIs(preview, payload);
+    }, [preview, payload]);
+    const { names, renameOf, setName, isBlocked, needsOtherName } = useImportRenames(
+        resolutions,
+        createdAsIs,
+    );
+    const otherNameId = useId();
 
     const handleFile = useCallback(
         (file: File) => {
@@ -107,7 +121,7 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
     const handleApply = () => {
         startTransition(async () => {
             try {
-                const resolutionsList = Array.from(resolutions.values());
+                const resolutionsList = resolutionsToSend(resolutions.values(), names);
                 let importResult: ImportResult | null;
 
                 if (isPullMode) {
@@ -370,6 +384,11 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                                                     {t('strategyRename')}
                                                 </option>
                                             </select>
+                                            <ImportRenameField
+                                                rename={renameOf(conflict.slug)}
+                                                isDisabled={isPending}
+                                                onChange={(name) => setName(conflict.slug, name)}
+                                            />
                                         </div>
                                     </div>
                                 ))}
@@ -427,11 +446,18 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                     </div>
                 )}
 
+                {needsOtherName && (
+                    <p id={otherNameId} className="text-xs text-warning leading-relaxed">
+                        {t('rename.blocked')}
+                    </p>
+                )}
+
                 <div className="flex gap-2.5">
                     {preview.valid && (
                         <Button
                             onClick={handleApply}
-                            disabled={isPending}
+                            disabled={isPending || isBlocked}
+                            aria-describedby={needsOtherName ? otherNameId : undefined}
                             size="sm"
                             className="h-8 px-3.5 font-medium shadow-sm hover:shadow active:scale-[0.97] transition-all duration-150"
                         >

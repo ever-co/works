@@ -186,6 +186,11 @@ When a work slug in the import file matches an existing work, you choose a resol
 | **Overwrite** | Update the existing work with the imported data        |
 | **Rename**    | Import with a new slug (e.g., `my-dir-imported`)       |
 
+With **Rename**, a **New slug** field opens below the choice, filled with `<slug>-imported`. Type
+another one if you like: it is checked while you type, and when it is taken you are offered a free
+one. **Apply Import** waits until every new slug is free and used only once in the import. When the
+check does not answer, you can still import, and a Work whose slug turns out to be taken is left out.
+
 ### Step 3: Apply
 
 Once conflicts are resolved, the import creates/updates:

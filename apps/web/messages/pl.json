@@ -5744,7 +5744,19 @@
                     "tasksImported": "Zadania zaimportowane",
                     "tasksSkipped": "Zadania pominięte",
                     "warnings": "Ostrzeżenia",
-                    "errors": "Błędy"
+                    "errors": "Błędy",
+                    "rename": {
+                        "label": "Nowy slug",
+                        "empty": "Wpisz slug dla nowego Work.",
+                        "checking": "Sprawdzanie dostępności…",
+                        "available": "{slug} jest dostępny",
+                        "taken": "{slug} już istnieje w Twoich Works",
+                        "useSuggestion": "Użyj {suggestion}",
+                        "repeated": "{slug} jest już używany przez inny Work z tego importu. Wybierz inny.",
+                        "tooLong": "Slug może mieć najwyżej {max} znaków. Skróć go.",
+                        "unknown": "Nie udało się sprawdzić sluga. Mimo to możesz importować: jeśli jest zajęty, ten Work zostanie pominięty.",
+                        "blocked": "Nadaj wolny slug każdemu Work, który dostaje nowy, a potem zastosuj import."
+                    }
                 },
                 "sync": {
                     "loading": "Ładowanie statusu synchronizacji...",

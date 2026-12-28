@@ -5744,7 +5744,19 @@
                     "tasksImported": "Task importati",
                     "tasksSkipped": "Task ignorati",
                     "warnings": "Avvisi",
-                    "errors": "Errori"
+                    "errors": "Errori",
+                    "rename": {
+                        "label": "Nuovo slug",
+                        "empty": "Inserisci uno slug per il nuovo Work.",
+                        "checking": "Verifica disponibilità…",
+                        "available": "{slug} è disponibile",
+                        "taken": "{slug} esiste già nei tuoi Works",
+                        "useSuggestion": "Usa {suggestion}",
+                        "repeated": "{slug} è già usato da un altro Work di questa importazione. Scegline un altro.",
+                        "tooLong": "Lo slug può avere al massimo {max} caratteri. Accorcialo.",
+                        "unknown": "Impossibile verificare lo slug. Puoi importare comunque: se è già in uso, questo Work resta fuori.",
+                        "blocked": "Assegna uno slug libero a ogni Work che ne riceve uno nuovo, poi applica l’importazione."
+                    }
                 },
                 "sync": {
                     "loading": "Caricamento stato sincronizzazione...",

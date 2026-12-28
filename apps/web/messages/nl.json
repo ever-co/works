@@ -5744,7 +5744,19 @@
                     "tasksImported": "Taken geïmporteerd",
                     "tasksSkipped": "Taken overgeslagen",
                     "warnings": "Waarschuwingen",
-                    "errors": "Fouten"
+                    "errors": "Fouten",
+                    "rename": {
+                        "label": "Nieuwe slug",
+                        "empty": "Vul een slug in voor de nieuwe Work.",
+                        "checking": "Beschikbaarheid controleren…",
+                        "available": "{slug} is beschikbaar",
+                        "taken": "{slug} bestaat al in je Works",
+                        "useSuggestion": "{suggestion} gebruiken",
+                        "repeated": "{slug} wordt al gebruikt door een andere Work in deze import. Kies een andere.",
+                        "tooLong": "De slug mag maximaal {max} tekens lang zijn. Maak hem korter.",
+                        "unknown": "De slug kon niet worden gecontroleerd. Je kunt toch importeren: als hij bezet is, wordt deze Work overgeslagen.",
+                        "blocked": "Geef elke Work die een nieuwe slug krijgt een vrije slug en pas daarna de import toe."
+                    }
                 },
                 "sync": {
                     "loading": "Bezig met laden synchronisatiestatus...",
