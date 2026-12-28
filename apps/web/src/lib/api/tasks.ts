@@ -657,6 +657,16 @@ export const tasksAPI = {
         });
     },
 
+    /** 409 when the Agent is an assignee of the Task already. */
+    async addAgentAssignee(id: string, agentId: string) {
+        return serverMutation<{ id: string }>({
+            endpoint: `/tasks/${id}/assignees`,
+            data: { assigneeType: 'agent', assigneeId: agentId },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
     /** Run several Tasks at once — per-item results, never all-or-nothing. */
     async runBatch(items: { taskId: string; agentId?: string | null }[]) {
         return serverMutation<{ results: RunBatchItemResult[] }>({

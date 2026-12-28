@@ -792,6 +792,22 @@ export const agentsAPI = {
         });
     },
 
+    /**
+     * Starts a run of this Agent on a Task. `queued` when the run waits: the
+     * Agent is paused, or too many runs are going on.
+     */
+    async assignTask(
+        id: string,
+        taskId: string,
+    ): Promise<{ runId: string; queued?: boolean; queuedReason?: string }> {
+        return serverMutation({
+            endpoint: `/agents/${id}/assign-task`,
+            data: { taskId },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
     async runNow(id: string): Promise<{ outcome: string; runId?: string; reason?: string }> {
         return serverMutation({
             endpoint: `/agents/${id}/run-now`,
