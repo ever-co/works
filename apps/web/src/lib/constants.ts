@@ -160,6 +160,7 @@ export const ROUTES = {
     DASHBOARD_IDEA: (id: string) => `/ideas/${id}`,
     DASHBOARD_WORKS: '/works',
     DASHBOARD_WORKS_NEW: '/works/new',
+    DASHBOARD_PROJECT_NEW: '/works/new/project',
     DASHBOARD_WORK: (id: string) => `/works/${id}`,
     DASHBOARD_WORK_ACTIVITY: (id: string) => `/works/${id}/activity`,
     // APW-02 T30 (Resolution R-8) — the ONE Upstream tab: relation, readiness,
