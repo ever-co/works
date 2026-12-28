@@ -5947,6 +5947,21 @@
                         "revokeError": "Entegrasyon anahtarı iptal edilemedi",
                         "copyError": "Panoya kopyalanamadı"
                     }
+                },
+                "assistant": {
+                    "title": "Yapay zekâ asistanınızı bağlayın",
+                    "description": "Zaten kullandığınız asistan çalışma alanınızı okuyabilir, sizin için Görevler ve Works oluşturabilir. Ona bu sunucu adresini ve API anahtarlarınızdan birini verin.",
+                    "permissions": "Sizin izinlerinizle çalışır. Onaylar uygulamada sizde kalır.",
+                    "addressLabel": "Sunucu adresi",
+                    "configLabel": "Asistanınız için yapılandırma",
+                    "keyPlaceholder": "{placeholder} yerine API anahtarlarınızdan birini yazın. Anahtar yalnızca bir kez, oluşturulurken gösterilir.",
+                    "keyFilledIn": "Yeni anahtarınız zaten yazılı. Pencereyi kapatmadan önce metni kopyalayın.",
+                    "organization": "Asistan {slug} kuruluşunda çalışır. Kişisel çalışma alanınız için {header} değerini {personal} yapın.",
+                    "personal": "Asistan kişisel çalışma alanınızda çalışır. Bir kuruluşa bağlamak için bu sayfayı o kuruluşta açın.",
+                    "copy": "Yapılandırmayı kopyala",
+                    "copied": "Kopyalandı",
+                    "copyFailed": "Kopyalanamadı. Metni seçip kendiniz kopyalayın.",
+                    "guide": "Kurulum kılavuzu"
                 }
             },
             "everGauzy": {

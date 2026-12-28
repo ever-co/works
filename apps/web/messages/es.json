@@ -6188,6 +6188,21 @@
                         "revokeError": "Error al revocar la clave de integración",
                         "copyError": "Error al copiar al portapapeles"
                     }
+                },
+                "assistant": {
+                    "title": "Conecta tu asistente de IA",
+                    "description": "El asistente que ya usas puede leer tu espacio de trabajo y crear tareas y Works por ti. Dale esta dirección del servidor y una de tus claves API.",
+                    "permissions": "Trabaja con tus permisos. Las aprobaciones siguen siendo tuyas en la aplicación.",
+                    "addressLabel": "Dirección del servidor",
+                    "configLabel": "Configuración para tu asistente",
+                    "keyPlaceholder": "Sustituye {placeholder} por una de tus claves API. Una clave se muestra una sola vez, al crearla.",
+                    "keyFilledIn": "Tu clave nueva ya está incluida. Copia el texto antes de cerrar la ventana.",
+                    "organization": "El asistente trabaja en la organización {slug}. Para tu espacio de trabajo personal, cambia el valor de {header} a {personal}.",
+                    "personal": "El asistente trabaja en tu espacio de trabajo personal. Para conectarlo a una organización, abre esta página en esa organización.",
+                    "copy": "Copiar configuración",
+                    "copied": "Copiado",
+                    "copyFailed": "No se pudo copiar. Selecciona el texto y cópialo tú.",
+                    "guide": "Guía de configuración"
                 }
             },
             "everGauzy": {

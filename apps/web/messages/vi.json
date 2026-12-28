@@ -5947,6 +5947,21 @@
                         "revokeError": "Không thể thu hồi khóa tích hợp",
                         "copyError": "Không thể sao chép vào bảng tạm"
                     }
+                },
+                "assistant": {
+                    "title": "Kết nối trợ lý AI của bạn",
+                    "description": "Trợ lý bạn đang dùng có thể đọc không gian làm việc và tạo task cùng Works cho bạn. Hãy cung cấp cho nó địa chỉ máy chủ này và một khóa API của bạn.",
+                    "permissions": "Trợ lý làm việc với quyền của bạn. Việc phê duyệt vẫn do bạn thực hiện trong ứng dụng.",
+                    "addressLabel": "Địa chỉ máy chủ",
+                    "configLabel": "Cấu hình cho trợ lý của bạn",
+                    "keyPlaceholder": "Thay {placeholder} bằng một khóa API của bạn. Khóa chỉ hiển thị một lần, khi bạn tạo nó.",
+                    "keyFilledIn": "Khóa mới của bạn đã được điền sẵn. Hãy sao chép trước khi đóng cửa sổ.",
+                    "organization": "Trợ lý làm việc trong tổ chức {slug}. Để dùng không gian làm việc cá nhân, hãy đổi giá trị của {header} thành {personal}.",
+                    "personal": "Trợ lý làm việc trong không gian làm việc cá nhân của bạn. Để kết nối với một tổ chức, hãy mở trang này trong tổ chức đó.",
+                    "copy": "Sao chép cấu hình",
+                    "copied": "Đã sao chép",
+                    "copyFailed": "Không thể sao chép. Hãy chọn văn bản và tự sao chép.",
+                    "guide": "Hướng dẫn thiết lập"
                 }
             },
             "everGauzy": {

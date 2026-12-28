@@ -5947,6 +5947,21 @@
                         "revokeError": "Errore nella revoca della chiave di integrazione",
                         "copyError": "Errore nella copia negli appunti"
                     }
+                },
+                "assistant": {
+                    "title": "Collega il tuo assistente IA",
+                    "description": "L’assistente che usi già può leggere il tuo spazio di lavoro e creare task e Works per te. Dagli questo indirizzo del server e una delle tue chiavi API.",
+                    "permissions": "Lavora con i tuoi permessi. Le approvazioni restano a te, nell’app.",
+                    "addressLabel": "Indirizzo del server",
+                    "configLabel": "Configurazione per il tuo assistente",
+                    "keyPlaceholder": "Sostituisci {placeholder} con una delle tue chiavi API. Una chiave viene mostrata una sola volta, quando la crei.",
+                    "keyFilledIn": "La tua nuova chiave è già inserita. Copia il testo prima di chiudere la finestra.",
+                    "organization": "L’assistente lavora nell’organizzazione {slug}. Per il tuo spazio di lavoro personale, cambia il valore di {header} in {personal}.",
+                    "personal": "L’assistente lavora nel tuo spazio di lavoro personale. Per collegarlo a un’organizzazione, apri questa pagina in quell’organizzazione.",
+                    "copy": "Copia configurazione",
+                    "copied": "Copiato",
+                    "copyFailed": "Impossibile copiare. Seleziona il testo e copialo tu.",
+                    "guide": "Guida alla configurazione"
                 }
             },
             "everGauzy": {

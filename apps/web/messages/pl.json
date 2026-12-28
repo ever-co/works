@@ -5947,6 +5947,21 @@
                         "revokeError": "Nie udało się unieważnić klucza integracji",
                         "copyError": "Nie udało się skopiować do schowka"
                     }
+                },
+                "assistant": {
+                    "title": "Połącz swojego asystenta AI",
+                    "description": "Asystent, z którego już korzystasz, może czytać Twoją przestrzeń roboczą oraz tworzyć dla Ciebie zadania i Works. Podaj mu ten adres serwera i jeden ze swoich kluczy API.",
+                    "permissions": "Działa z Twoimi uprawnieniami. Akceptacje pozostają po Twojej stronie w aplikacji.",
+                    "addressLabel": "Adres serwera",
+                    "configLabel": "Konfiguracja dla asystenta",
+                    "keyPlaceholder": "Zastąp {placeholder} jednym ze swoich kluczy API. Klucz jest pokazywany tylko raz, przy tworzeniu.",
+                    "keyFilledIn": "Nowy klucz jest już wpisany. Skopiuj tekst, zanim zamkniesz okno.",
+                    "organization": "Asystent działa w organizacji {slug}. Aby pracował w Twojej osobistej przestrzeni roboczej, zmień wartość {header} na {personal}.",
+                    "personal": "Asystent działa w Twojej osobistej przestrzeni roboczej. Aby połączyć go z organizacją, otwórz tę stronę w tej organizacji.",
+                    "copy": "Kopiuj konfigurację",
+                    "copied": "Skopiowano",
+                    "copyFailed": "Nie udało się skopiować. Zaznacz tekst i skopiuj go samodzielnie.",
+                    "guide": "Instrukcja konfiguracji"
                 }
             },
             "everGauzy": {

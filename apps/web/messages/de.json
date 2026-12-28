@@ -6188,6 +6188,21 @@
                         "revokeError": "Fehler beim Widerrufen des Integrationsschlüssels",
                         "copyError": "Fehler beim Kopieren in die Zwischenablage"
                     }
+                },
+                "assistant": {
+                    "title": "Verbinden Sie Ihren KI-Assistenten",
+                    "description": "Der Assistent, den Sie bereits nutzen, kann Ihren Arbeitsbereich lesen und Aufgaben und Works für Sie anlegen. Geben Sie ihm diese Serveradresse und einen Ihrer API-Schlüssel.",
+                    "permissions": "Er arbeitet mit Ihren Berechtigungen. Freigaben bleiben bei Ihnen in der App.",
+                    "addressLabel": "Serveradresse",
+                    "configLabel": "Konfiguration für Ihren Assistenten",
+                    "keyPlaceholder": "Ersetzen Sie {placeholder} durch einen Ihrer API-Schlüssel. Ein Schlüssel wird nur einmal angezeigt, beim Erstellen.",
+                    "keyFilledIn": "Ihr neuer Schlüssel ist bereits eingetragen. Kopieren Sie den Text, bevor Sie das Fenster schließen.",
+                    "organization": "Der Assistent arbeitet in der Organisation {slug}. Für Ihren persönlichen Arbeitsbereich ändern Sie den Wert von {header} in {personal}.",
+                    "personal": "Der Assistent arbeitet in Ihrem persönlichen Arbeitsbereich. Um ihn mit einer Organisation zu verbinden, öffnen Sie diese Seite in der Organisation.",
+                    "copy": "Konfiguration kopieren",
+                    "copied": "Kopiert",
+                    "copyFailed": "Kopieren nicht möglich. Markieren Sie den Text und kopieren Sie ihn selbst.",
+                    "guide": "Einrichtungsanleitung"
                 }
             },
             "everGauzy": {

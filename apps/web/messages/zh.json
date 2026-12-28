@@ -5947,6 +5947,21 @@
                         "revokeError": "撤销集成密钥失败",
                         "copyError": "复制到剪贴板失败"
                     }
+                },
+                "assistant": {
+                    "title": "连接你的 AI 助手",
+                    "description": "你正在使用的助手可以读取你的工作区，并为你创建任务和 Works。把这个服务器地址和你的一个 API 密钥提供给它。",
+                    "permissions": "它以你的权限工作。审批仍由你在应用中完成。",
+                    "addressLabel": "服务器地址",
+                    "configLabel": "助手的配置",
+                    "keyPlaceholder": "将 {placeholder} 替换为你的一个 API 密钥。密钥只在创建时显示一次。",
+                    "keyFilledIn": "你的新密钥已填好。请在关闭窗口前复制。",
+                    "organization": "助手在组织 {slug} 中工作。如需使用个人工作区，请将 {header} 的值改为 {personal}。",
+                    "personal": "助手在你的个人工作区中工作。要连接到某个组织，请在该组织中打开此页面。",
+                    "copy": "复制配置",
+                    "copied": "已复制",
+                    "copyFailed": "无法复制。请选中文本并手动复制。",
+                    "guide": "设置指南"
                 }
             },
             "everGauzy": {
