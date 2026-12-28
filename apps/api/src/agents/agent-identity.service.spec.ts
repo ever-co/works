@@ -46,13 +46,22 @@ describe('AgentIdentityService (AW-23)', () => {
     let escalations: any;
     let approvals: any;
 
-    const make = (over: { escalations?: any; approvals?: any; notes?: any; tasks?: any } = {}) =>
+    const make = (
+        over: {
+            escalations?: any;
+            approvals?: any;
+            notes?: any;
+            tasks?: any;
+            liveBlocks?: any;
+        } = {},
+    ) =>
         new AgentIdentityService(
             runs,
             'escalations' in over ? over.escalations : escalations,
             'approvals' in over ? over.approvals : approvals,
             over.notes,
             over.tasks,
+            over.liveBlocks,
         );
 
     beforeEach(() => {
@@ -82,6 +91,24 @@ describe('AgentIdentityService (AW-23)', () => {
         expect(card.status.reason).toBe('idle');
         expect(card.status.heldCount).toBe(0);
         expect(card.workingOn).toBeNull();
+    });
+
+    it('says that a spent budget stops an agent, on its page as in a list', async () => {
+        const block = { kind: 'cap', scope: 'agent' };
+        const findForAgents = jest.fn().mockResolvedValue(new Map([[agentId, block]]));
+        const service = make({ liveBlocks: { findForAgents } });
+
+        const card = await service.build(AGENT);
+        expect(card.status).toMatchObject({ reason: 'stoppedAtACap', capScope: 'agent' });
+
+        const draft = { ...AGENT, id: 'agent-2', status: 'draft' };
+        const [first, second] = await service.buildStatuses('u1', [AGENT, draft]);
+        expect(first.reason).toBe('stoppedAtACap');
+        expect(second.reason).toBe('notStarted');
+        expect(findForAgents).toHaveBeenLastCalledWith('u1', [agentId]);
+
+        findForAgents.mockRejectedValue(new Error('db down'));
+        expect((await service.build(AGENT)).status.reason).toBe('idle');
     });
 
     it('knows an agent that only ran assigned tasks has run before', async () => {
