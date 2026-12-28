@@ -38,6 +38,12 @@ export interface WhitelistEntry {
 	 * here. Off with `TASK_RESERVED_LABELS_ENFORCED=false`.
 	 */
 	reservedTaskLabels?: 'create' | 'update';
+	/**
+	 * The call leaves out the Organization of the caller's `x-ever-works-scope`
+	 * header. For a list that helps to correct that header: the API refuses
+	 * every request that names an unknown Organization.
+	 */
+	withoutCallerScope?: true;
 }
 
 /**
@@ -364,7 +370,8 @@ export const WHITELIST: WhitelistEntry[] = [
 		toolName: 'list_organizations',
 		description:
 			'List the Organizations you belong to, with their slug and name. To work inside one, put its slug in the x-ever-works-scope header of this MCP connection (@personal, or no header, is your personal workspace). The header is part of the connection settings, so a tool call cannot change it.',
-		annotations: { readOnlyHint: true }
+		annotations: { readOnlyHint: true },
+		withoutCallerScope: true
 	},
 
 	// Workspace activity (7) — `workspace-search`, `feed`, `runs` and `schedules`
