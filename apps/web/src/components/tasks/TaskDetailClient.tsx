@@ -44,6 +44,7 @@ import { TaskCostSection } from './TaskCostSection';
 import { TaskRunControls, type TaskRunOpenQuestion } from './TaskRunControls';
 import { TaskRunsHistory } from './TaskRunsHistory';
 import { RunWithAgentMenu } from './RunWithAgentMenu';
+import { TaskSendBackButton } from './TaskSendBackButton';
 import { TaskDecisionConflicts } from './TaskDecisionConflicts';
 import { TaskDeleteButton } from './TaskDeleteButton';
 import { WorkSelect } from './WorkSelect';
@@ -140,7 +141,7 @@ export function TaskDetailClient({
     peopleSection = null,
 }: {
     task: Task;
-    /** The API takes changes of the title, priority and labels from the Task's owner only. */
+    /** The Task's owner: only they may edit its title, priority and labels, or send it back. */
     canEdit?: boolean;
     /**
      * Tasks on computers (FL-15 P1) — **Fix with an agent on this computer**
@@ -412,6 +413,7 @@ export function TaskDetailClient({
     // Statuses reachable from the current one — drives which workflow
     // buttons are clickable vs. shown disabled.
     const allowedNext = new Set(NEXT_STATUS[currentStatus] ?? []);
+    const canSendBack = canEdit && currentStatus === 'in_review';
 
     return (
         <div className="max-w-screen-xl mx-auto p-6 wrap-break-word">
@@ -450,6 +452,7 @@ export function TaskDetailClient({
                                     so re-assigning must remount it rather
                                     than leave a stale list behind. */}
                                 <RunWithAgentMenu key={agentId ?? 'no-agent'} taskId={task.id} />
+                                {canSendBack && <TaskSendBackButton taskId={task.id} />}
                                 {fleetAction}
                                 {upstreamAction}
                                 {watchAction}
