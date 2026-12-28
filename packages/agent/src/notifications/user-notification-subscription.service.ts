@@ -186,6 +186,20 @@ export class UserNotificationSubscriptionService {
     }
 
     /**
+     * Did the person, or the organisation whose defaults apply to them, switch
+     * this event on? Asked by the producers of the events that are off until
+     * then (`isOffByDefault`), before they write anything.
+     */
+    async isSwitchedOn(userId: string, eventTypeKey: string): Promise<boolean> {
+        const stored = await this.subscriptions.findForEvent(userId, eventTypeKey);
+        if (storedChoiceDecidesTargets(stored)) {
+            return (stored?.channelIds?.length ?? 0) > 0;
+        }
+        const orgChannels = await this.resolveOrgDefaultChannels(userId, eventTypeKey);
+        return (orgChannels?.length ?? 0) > 0;
+    }
+
+    /**
      * Snapshot of unregistered event keys resolved by this process, with the
      * number of times each was seen (see {@link resolvePlan}).
      */

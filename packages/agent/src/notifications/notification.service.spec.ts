@@ -664,6 +664,104 @@ describe('NotificationService', () => {
         });
     });
 
+    describe('events that are off until the person switches them on', () => {
+        function build(isSwitchedOn: jest.Mock) {
+            const repository = makeRepository({
+                create: jest.fn(async (dto) => ({ id: 'n1', ...dto })),
+            });
+            const emitter = { emit: jest.fn() };
+            const resolver = {
+                isSwitchedOn,
+                isInAppSelected: jest.fn().mockResolvedValue(true),
+            };
+            const service = new NotificationService(
+                repository as any,
+                emitter as any,
+                resolver as any,
+            );
+            return { repository, emitter, service };
+        }
+
+        const finishBoth = async (service: NotificationService) => {
+            await service.notifyWorkGenerationFinished({
+                userId: 'u',
+                workId: 'work-1',
+                workName: 'Best <b>Tools</b>',
+                operation: 'import',
+            });
+            await service.notifyAgentRunFinished({
+                userId: 'u',
+                runId: 'run-1',
+                agentName: 'Nova',
+            });
+        };
+
+        it('says nothing, in the app or outside, to a person who did not choose them', async () => {
+            const { repository, emitter, service } = build(jest.fn().mockResolvedValue(false));
+
+            await finishBoth(service);
+
+            expect(repository.create).not.toHaveBeenCalled();
+            expect(emitter.emit).not.toHaveBeenCalled();
+        });
+
+        it('says nothing when the choice cannot be read', async () => {
+            const { repository, service } = build(jest.fn().mockRejectedValue(new Error('db')));
+
+            await finishBoth(service);
+
+            expect(repository.create).not.toHaveBeenCalled();
+        });
+
+        it('names the Work or the Agent and links to it once they are on', async () => {
+            const { repository, emitter, service } = build(jest.fn().mockResolvedValue(true));
+
+            await finishBoth(service);
+
+            expect(repository.create.mock.calls.map(([row]) => row)).toEqual([
+                expect.objectContaining({
+                    eventKey: 'work_generation_finished',
+                    message: 'The import into "Best bTools/b" finished.',
+                    actionUrl: '/works/work-1',
+                }),
+                expect.objectContaining({
+                    eventKey: 'agent_run_finished',
+                    message: 'Nova finished a run. Open it to see what was done.',
+                    actionUrl: '/agents/activity/run-1',
+                }),
+            ]);
+            expect(emitter.emit.mock.calls.map(([, event]) => event.eventKey)).toEqual([
+                'work_generation_finished',
+                'agent_run_finished',
+            ]);
+        });
+    });
+
+    describe('notifyMissionBlocked', () => {
+        it('names the Mission, the cause and the next step', async () => {
+            const { service, repository } = makeService({
+                create: jest.fn(async (dto) => ({ id: 'n1', ...dto })),
+            });
+            const mission = { userId: 'u', missionId: 'm-1', missionTitle: 'Grow <b>Tea</b>' };
+
+            await service.notifyMissionBlocked({ ...mission, cause: 'ai_credits' });
+            await service.notifyMissionBlocked({ ...mission, cause: 'unknown' });
+
+            expect(repository.create.mock.calls.map(([row]) => row)).toEqual([
+                expect.objectContaining({
+                    eventKey: 'mission_blocked',
+                    message:
+                        'The Mission "Grow bTea/b" stopped because the AI provider has no credits left. Nothing more happens until you resume it.',
+                    actionUrl: '/missions/m-1',
+                }),
+                expect.objectContaining({
+                    message:
+                        'The Mission "Grow bTea/b" stopped because its last run failed. Nothing more happens until you resume it.',
+                }),
+            ]);
+        });
+    });
+
     describe('notifySchedulePaused', () => {
         it('emits a WARNING notification routed to the per-work schedule page', async () => {
             const { service, repository } = makeService({
