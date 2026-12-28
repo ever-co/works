@@ -5,7 +5,7 @@ import {
     ALL_IMPORT_FIELDS,
     ARRAY_IMPORT_FIELDS,
     BOOLEAN_IMPORT_FIELDS,
-    CLEARABLE_IMPORT_FIELDS,
+    EMPTIED_IMPORT_FIELDS,
     INTEGER_IMPORT_FIELDS,
     REQUIRED_IMPORT_FIELDS,
     URL_IMPORT_FIELDS,
@@ -228,7 +228,7 @@ export class ItemImportService {
         for (const field of ALL_IMPORT_FIELDS) {
             const cell = getField(field);
             this.applyField(field, cell, data, errors, warnings);
-            if (CLEARABLE_IMPORT_FIELDS.includes(field) && isEmptyCell(cell)) {
+            if (EMPTIED_IMPORT_FIELDS.includes(field) && isEmptyCell(cell)) {
                 emptied.push(field);
             }
         }

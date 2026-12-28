@@ -15,8 +15,7 @@ function hasValue(value: unknown): boolean {
 }
 
 /** The empty cells of a row that take something away from the item. */
-function fieldsToClear(stored: ItemData, row: ImportRowData, emptied: unknown): Set<string> {
-    const named: unknown[] = Array.isArray(emptied) ? emptied : [];
+function fieldsToClear(stored: ItemData, row: ImportRowData, named: unknown[]): Set<string> {
     const values: Record<string, unknown> = { ...stored, brand_logo_url: brandLogoOf(stored) };
     const clears = CLEARABLE_IMPORT_FIELDS.filter((field) => {
         const isEmptied = named.includes(field) && row[field] === undefined;
@@ -25,19 +24,28 @@ function fieldsToClear(stored: ItemData, row: ImportRowData, emptied: unknown): 
     return new Set(clears);
 }
 
-function categoriesOf(row: ImportRowData): string[] {
+/**
+ * The categories of the item after the import. A file with the `category` column alone names the
+ * first one, and the others stay. An empty `categories` cell next to it leaves only this one.
+ */
+function categoriesOf(stored: ItemData, row: ImportRowData, named: unknown[]): string[] {
     if (row.categories && row.categories.length > 0) {
         return row.categories;
     }
-    return [row.category ?? ''];
+    const first = row.category ?? '';
+    const isOnlyOne = named.includes('categories');
+    if (isOnlyOne || !Array.isArray(stored.category)) {
+        return [first];
+    }
+    return [first, ...stored.category.slice(1).map(String)];
 }
 
 /** The details of the row as an edit of the item sends them: an empty text or list takes away. */
-function detailsOf(stored: ItemData, row: ImportRowData, cleared: Set<string>) {
+function detailsOf(stored: ItemData, row: ImportRowData, named: unknown[], cleared: Set<string>) {
     const details: Partial<UpdateItemDto> = {
         name: row.name,
         description: row.description,
-        categories: categoriesOf(row),
+        categories: categoriesOf(stored, row, named),
         brand: row.brand,
         images: row.images,
     };
@@ -66,8 +74,10 @@ export function itemAfterImport(
     emptied: unknown,
 ): MutableItemData {
     const { updated_at: _updatedAt, ...stored } = existing as StoredItem;
-    const cleared = fieldsToClear(stored, row, emptied);
-    const details = detailsAfterEdit(stored, detailsOf(stored, row, cleared) as UpdateItemDto);
+    const named: unknown[] = Array.isArray(emptied) ? emptied : [];
+    const cleared = fieldsToClear(stored, row, named);
+    const sent = detailsOf(stored, row, named, cleared) as UpdateItemDto;
+    const details = detailsAfterEdit(stored, sent);
     const item = { ...stored, ...details } as MutableItemData;
 
     if (cleared.has('tags')) {

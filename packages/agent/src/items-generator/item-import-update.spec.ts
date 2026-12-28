@@ -26,7 +26,10 @@ const TEAPOT = {
 const { updated_at: _updatedAt, ...storedTeapot } = TEAPOT as ItemData & { updated_at: string };
 
 /** The item as a file with these columns and cells leaves it, read as the wizard reads the file. */
-function importOver(columns: Record<string, string>): Record<string, unknown> {
+function importOver(
+    columns: Record<string, string>,
+    stored: ItemData = TEAPOT,
+): Record<string, unknown> {
     const required = {
         name: 'Teapot',
         description: 'Holds a litre',
@@ -39,7 +42,7 @@ function importOver(columns: Record<string, string>): Record<string, unknown> {
     const { validationResults } = service.validateRows(service.parseCSV(Buffer.from(csv)), {}, []);
     const [row] = validationResults;
     const checked = service.revalidateImportRowData(row.data, 0);
-    return { ...itemAfterImport(TEAPOT, checked.data!, row.emptied) };
+    return { ...itemAfterImport(stored, checked.data!, row.emptied) };
 }
 
 describe('an item that an import updates', () => {
@@ -70,6 +73,17 @@ describe('an item that an import updates', () => {
         expect(item.order).toBeUndefined();
         expect(item.brand).toBeUndefined();
         expect(item.brand_logo_url ?? null).toBeNull();
+    });
+
+    it('keeps the other categories when the file has only the column for one', () => {
+        const stored = { ...TEAPOT, category: ['kitchen', 'gifts'] } as ItemData;
+        const categoryAfter = (columns: Record<string, string>) =>
+            importOver(columns, stored).category;
+
+        expect(categoryAfter({})).toEqual(['kitchen', 'gifts']);
+        expect(categoryAfter({ category: 'tableware' })).toEqual(['tableware', 'gifts']);
+        expect(categoryAfter({ categories: '' })).toEqual(['kitchen']);
+        expect(categoryAfter({ categories: 'gifts;garden' })).toEqual(['gifts', 'garden']);
     });
 
     it('keeps the id of a tag that stays, next to a new one', () => {
