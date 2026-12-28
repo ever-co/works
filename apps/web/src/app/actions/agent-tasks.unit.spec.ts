@@ -103,6 +103,7 @@ describe('giving a Task to an Agent', () => {
     it('offers open Tasks only, and no repeating ones', async () => {
         mocks.list.mockResolvedValue({
             data: [TASK, { ...TASK, id: 'task-2', isRecurring: true }],
+            meta: { total: 2, limit: 20, offset: 0 },
         });
 
         const result = await searchOpenTasksAction(' pricing ');
@@ -112,6 +113,15 @@ describe('giving a Task to an Agent', () => {
             limit: 20,
             search: 'pricing',
         });
-        expect(result).toEqual({ ok: true, tasks: [TASK] });
+        expect(result).toEqual({ ok: true, tasks: [TASK], hasMore: false });
+    });
+
+    it('says when there are more open Tasks than it gives', async () => {
+        mocks.list.mockResolvedValue({
+            data: [TASK],
+            meta: { total: 21, limit: 20, offset: 0 },
+        });
+
+        expect(await searchOpenTasksAction('')).toEqual({ ok: true, tasks: [TASK], hasMore: true });
     });
 });

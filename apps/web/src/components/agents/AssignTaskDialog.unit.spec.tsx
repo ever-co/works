@@ -48,7 +48,7 @@ function type(text: string) {
 describe('Assign Task', () => {
     beforeEach(() => {
         vi.resetAllMocks();
-        mocks.search.mockResolvedValue({ ok: true, tasks: [PRICING] });
+        mocks.search.mockResolvedValue({ ok: true, tasks: [PRICING], hasMore: false });
     });
 
     it('gives an open Task to the Agent and links to it', async () => {
@@ -73,7 +73,7 @@ describe('Assign Task', () => {
 
     it('creates a Task from the typed title once, also when giving it fails first', async () => {
         const created = { ...PRICING, id: 'task-9', title: 'Compare three hosts' };
-        mocks.search.mockResolvedValue({ ok: true, tasks: [] });
+        mocks.search.mockResolvedValue({ ok: true, tasks: [], hasMore: false });
         mocks.assign.mockResolvedValueOnce({ ok: false, reason: 'createdNotAssigned', created });
         mocks.assign.mockResolvedValueOnce({ ok: true, task: created, start: 'notStarted' });
         await openDialog();
@@ -95,6 +95,17 @@ describe('Assign Task', () => {
         expect(screen.getByText(/the Task waits until you resume it/)).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Assign' })).toBeInTheDocument();
     });
+
+    it.each([[[PRICING]], [[]]])(
+        'says that a search finds the open Tasks the list has no place for',
+        async (tasks) => {
+            mocks.search.mockResolvedValue({ ok: true, tasks, hasMore: true });
+            await openDialog();
+
+            expect(await screen.findByText(/more open Tasks than are listed/)).toBeInTheDocument();
+            expect(screen.queryByText(/You have no open Tasks/)).toBeNull();
+        },
+    );
 
     it('offers to read the Tasks again after a failure', async () => {
         mocks.search.mockResolvedValueOnce({ ok: false });

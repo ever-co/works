@@ -30,7 +30,10 @@ const TITLE_MAX_LENGTH = 200;
 /** The choice that creates a Task. No Task has this id: theirs are UUIDs. */
 const NEW_TASK = 'new';
 
-type Results = { kind: 'loading' } | { kind: 'failed' } | { kind: 'ready'; tasks: OpenTask[] };
+type Results =
+    | { kind: 'loading' }
+    | { kind: 'failed' }
+    | { kind: 'ready'; tasks: OpenTask[]; hasMore: boolean };
 
 interface Outcome {
     task: AssignedTask;
@@ -126,7 +129,11 @@ function useOpenTasks(search: string): { results: Results; reload: () => void } 
                 ok: false as const,
             }));
             if (!isCurrent) return;
-            setResults(answer.ok ? { kind: 'ready', tasks: answer.tasks } : { kind: 'failed' });
+            if (!answer.ok) {
+                setResults({ kind: 'failed' });
+                return;
+            }
+            setResults({ kind: 'ready', tasks: answer.tasks, hasMore: answer.hasMore });
         };
         const timer = setTimeout(() => void load(), search ? SEARCH_DELAY_MS : 0);
         return () => {
@@ -344,6 +351,7 @@ function ResultsNote({
             </div>
         );
     }
+    if (results.hasMore) return <p className={noteClass}>{t('moreTasks')}</p>;
     if (hasTasks) return null;
     return <p className={noteClass}>{isSearching ? t('noMatch') : t('noOpenTasks')}</p>;
 }

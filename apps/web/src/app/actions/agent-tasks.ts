@@ -21,7 +21,8 @@ export interface OpenTask {
     status: TaskStatus;
 }
 
-export type OpenTasksResult = { ok: true; tasks: OpenTask[] } | { ok: false };
+/** `hasMore`: the list stops before the last open Task, a search finds the others. */
+export type OpenTasksResult = { ok: true; tasks: OpenTask[]; hasMore: boolean } | { ok: false };
 
 export type TaskChoice = { taskId: string } | { title: string };
 
@@ -60,6 +61,7 @@ export async function searchOpenTasksAction(search: string): Promise<OpenTasksRe
         return {
             ok: true,
             tasks: assignable.map(({ id, slug, title, status }) => ({ id, slug, title, status })),
+            hasMore: page.meta.total > page.data.length,
         };
     } catch {
         return { ok: false };
