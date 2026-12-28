@@ -6052,6 +6052,11 @@
                     "unfiled": "{title}: Đã đưa ra khỏi thư mục",
                     "exported": "{title}: Đã xuất",
                     "linksUpdated": "{title}: Đã cập nhật liên kết trong {count, plural, other {# tài liệu}}"
+                },
+                "schedules": {
+                    "pausedTogether": "{count, plural, other {Đã tạm dừng # lịch trình của không gian làm việc}}",
+                    "pausedTogetherOfAgent": "{count, plural, other {Đã tạm dừng # lịch trình của {agent}}}",
+                    "resumedTogether": "Đã tiếp tục {restored} trên {total} lịch trình được tạm dừng cùng lúc"
                 }
             },
             "pagination": {
@@ -16805,6 +16810,55 @@
                 "cut": "Các lịch trình này có nhiều thời điểm hơn chỗ hiển thị, nên chỉ những lần đầu được hiện: {names}",
                 "eventDriven": "Lịch trình kích hoạt theo sự kiện và không có thời điểm ở đây: {count}",
                 "degraded": "Thời điểm của chúng bị thiếu ở đây hoặc được đánh dấu là không rõ."
+            },
+            "pauseAll": {
+                "button": "Tạm dừng tất cả",
+                "buttonOfAgent": "Tạm dừng mọi lịch trình của {agent}",
+                "title": "Tạm dừng mọi lịch trình trong không gian làm việc này?",
+                "titleOfAgent": "Tạm dừng mọi lịch trình của {agent}?",
+                "titleOfUnnamedAgent": "Tạm dừng mọi lịch trình của Agent này?",
+                "nothingDeleted": "Không có gì bị xóa. Thời gian, hướng dẫn và tùy chọn giữ nguyên.",
+                "counting": "Đang đếm lịch trình…",
+                "countFailed": "Không đếm được lịch trình. Chưa có gì thay đổi.",
+                "willPause": "{count, plural, other {# lịch trình sẽ được tạm dừng.}}",
+                "withHeartbeat": "Trong đó có nhịp của Agent.",
+                "withHeartbeats": "Trong đó có nhịp của các Agent.",
+                "withMissions": "{count, plural, other {# sứ mệnh bị tạm dừng toàn bộ và không đưa ra ý tưởng mới.}}",
+                "leftOut": "{count, plural, other {# lịch trình vẫn bật vì được quản lý ở nơi khác hoặc bạn không được phép tạm dừng.}}",
+                "undoHint": "Bạn có thể hoàn tác trong 15 phút.",
+                "runsGoOn": "{count, plural, other {# lượt chạy đang diễn ra hoặc đang chờ và sẽ không bị dừng.}}",
+                "showRuns": "Hiện các lượt chạy này",
+                "unreadStayOn": "Chúng vẫn bật. Hãy thử lại sau giây lát để tạm dừng cả chúng.",
+                "nothingOn": "Không có lịch trình nào đang bật mà bạn có thể tạm dừng ở đây.",
+                "tooMany": "Mỗi lần chỉ tạm dừng được tối đa {limit} lịch trình. Bạn có {count}. Hãy tạm dừng theo từng Agent.",
+                "tooManyOfAgent": "Mỗi lần chỉ tạm dừng được tối đa {limit} lịch trình. Agent này có {count}. Hãy tạm dừng từng lịch trình trong danh sách.",
+                "chooseAgent": "Chọn một Agent",
+                "typeWord": "Nhập {word} để xác nhận",
+                "cancel": "Hủy",
+                "confirm": "{count, plural, other {Tạm dừng # lịch trình}}",
+                "confirmWaiting": "Tạm dừng",
+                "failed": "Không tạm dừng được các lịch trình. Hãy kiểm tra danh sách rồi thử lại.",
+                "rateLimited": "Quá nhiều lần. Hãy đợi một phút rồi thử lại.",
+                "done": "{count, plural, other {# lịch trình đã tạm dừng.}}",
+                "doneLeftOut": "{count, plural, other {# vẫn bật. Danh sách cho biết lịch trình nào.}}",
+                "paused": "{count, plural, other {# lịch trình đã tạm dừng lúc {time}.}}",
+                "pausedOfAgent": "{count, plural, other {# lịch trình của {agent} đã tạm dừng lúc {time}.}}",
+                "undoUntil": "Bạn có thể hoàn tác đến {time}.",
+                "undoOver": "Đã hết thời gian hoàn tác. Hãy tiếp tục từng lịch trình một.",
+                "undo": "Hoàn tác",
+                "undoing": "Đang hoàn tác…",
+                "showPaused": "Hiện các lịch trình đã tạm dừng",
+                "close": "Đóng",
+                "undone": "{count, plural, other {# lịch trình đã bật lại.}}",
+                "undonePartly": "Đã tiếp tục {restored} trên {total}.",
+                "undoLeftAlone": {
+                    "changed": "{count, plural, other {# đã thay đổi sau khi tạm dừng và được giữ nguyên.}}",
+                    "removed": "{count, plural, other {# không còn tồn tại.}}",
+                    "failed": "{count, plural, other {# không tiếp tục được.}}"
+                },
+                "undoFailed": "Không tiếp tục được các lịch trình. Hãy thử lại.",
+                "undoLater": "Hiện không đọc được một số lịch trình. Hãy thử hoàn tác lại sau giây lát.",
+                "alreadyUndone": "Lần tạm dừng này đã được hoàn tác."
             }
         },
         "triggers": {

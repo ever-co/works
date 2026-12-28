@@ -6052,6 +6052,55 @@
                 "cut": "Celles-ci ont plus d’heures que la place disponible, seules les premières sont affichées : {names}",
                 "eventDriven": "Planifications déclenchées par un événement, sans heure ici : {count}",
                 "degraded": "Leurs heures manquent ici ou sont marquées comme inconnues."
+            },
+            "pauseAll": {
+                "button": "Tout mettre en pause",
+                "buttonOfAgent": "Mettre en pause toutes les planifications de {agent}",
+                "title": "Mettre en pause toutes les planifications de cet espace de travail ?",
+                "titleOfAgent": "Mettre en pause toutes les planifications de {agent} ?",
+                "titleOfUnnamedAgent": "Mettre en pause toutes les planifications de cet agent ?",
+                "nothingDeleted": "Rien n’est supprimé. Les horaires, les instructions et les options restent tels quels.",
+                "counting": "Comptage des planifications…",
+                "countFailed": "Les planifications n’ont pas pu être comptées. Rien n’a été modifié.",
+                "willPause": "{count, plural, one {# planification sera mise en pause.} other {# planifications seront mises en pause.}}",
+                "withHeartbeat": "Le battement de l’agent en fait partie.",
+                "withHeartbeats": "Des battements d’agents en font partie.",
+                "withMissions": "{count, plural, one {# mission est mise en pause en entier et ne propose plus de nouvelles idées.} other {# missions sont mises en pause en entier et ne proposent plus de nouvelles idées.}}",
+                "leftOut": "{count, plural, one {# planification reste active. Elle est gérée ailleurs, ou vous ne pouvez pas la mettre en pause.} other {# planifications restent actives. Elles sont gérées ailleurs, ou vous ne pouvez pas les mettre en pause.}}",
+                "undoHint": "Vous pouvez annuler cette pause pendant 15 minutes.",
+                "runsGoOn": "{count, plural, one {# exécution est en cours ou en attente. Elle n’est pas arrêtée.} other {# exécutions sont en cours ou en attente. Elles ne sont pas arrêtées.}}",
+                "showRuns": "Voir ces exécutions",
+                "unreadStayOn": "Elles restent actives. Réessayez dans un instant pour les mettre aussi en pause.",
+                "nothingOn": "Aucune planification active ne peut être mise en pause ici.",
+                "tooMany": "Une pause couvre au plus {limit} planifications. Vous en avez {count}. Mettez-les en pause agent par agent.",
+                "tooManyOfAgent": "Une pause couvre au plus {limit} planifications. Cet agent en a {count}. Mettez-les en pause une par une dans la liste.",
+                "chooseAgent": "Choisir un agent",
+                "typeWord": "Saisissez {word} pour confirmer",
+                "cancel": "Annuler",
+                "confirm": "{count, plural, one {Mettre # planification en pause} other {Mettre # planifications en pause}}",
+                "confirmWaiting": "Mettre en pause",
+                "failed": "Les planifications n’ont pas pu être mises en pause. Vérifiez la liste et réessayez.",
+                "rateLimited": "Trop de tentatives. Attendez une minute et réessayez.",
+                "done": "{count, plural, one {# planification est en pause.} other {# planifications sont en pause.}}",
+                "doneLeftOut": "{count, plural, one {# reste active. La liste indique laquelle.} other {# restent actives. La liste indique lesquelles.}}",
+                "paused": "{count, plural, one {# planification a été mise en pause à {time}.} other {# planifications ont été mises en pause à {time}.}}",
+                "pausedOfAgent": "{count, plural, one {# planification de {agent} a été mise en pause à {time}.} other {# planifications de {agent} ont été mises en pause à {time}.}}",
+                "undoUntil": "Vous pouvez annuler jusqu’à {time}.",
+                "undoOver": "Le délai d’annulation est passé. Reprenez les planifications une par une.",
+                "undo": "Annuler la pause",
+                "undoing": "Annulation…",
+                "showPaused": "Voir les planifications en pause",
+                "close": "Fermer",
+                "undone": "{count, plural, one {# planification est de nouveau active.} other {# planifications sont de nouveau actives.}}",
+                "undonePartly": "{restored} sur {total} reprises.",
+                "undoLeftAlone": {
+                    "changed": "{count, plural, one {# a été modifiée après la pause et n’a pas été touchée.} other {# ont été modifiées après la pause et n’ont pas été touchées.}}",
+                    "removed": "{count, plural, one {# n’existe plus.} other {# n’existent plus.}}",
+                    "failed": "{count, plural, one {# n’a pas pu être reprise.} other {# n’ont pas pu être reprises.}}"
+                },
+                "undoFailed": "Les planifications n’ont pas pu être reprises. Réessayez.",
+                "undoLater": "Certaines planifications sont illisibles pour le moment. Réessayez l’annulation dans un instant.",
+                "alreadyUndone": "Cette pause a déjà été annulée."
             }
         },
         "activity": {
@@ -6386,6 +6435,11 @@
                     "unfiled": "{title} : Retiré du dossier",
                     "exported": "{title} : Exporté",
                     "linksUpdated": "{title} : Liens mis à jour dans {count, plural, one {# document} other {# documents}}"
+                },
+                "schedules": {
+                    "pausedTogether": "{count, plural, one {# planification de l’espace de travail mise en pause} other {# planifications de l’espace de travail mises en pause}}",
+                    "pausedTogetherOfAgent": "{count, plural, one {# planification de {agent} mise en pause} other {# planifications de {agent} mises en pause}}",
+                    "resumedTogether": "{restored} planifications reprises sur {total} mises en pause ensemble"
                 }
             },
             "pagination": {

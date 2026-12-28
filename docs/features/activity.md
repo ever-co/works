@@ -145,6 +145,14 @@ A **Work schedule** runs, pauses and resumes here just as on the Work's own sche
 
 The same answer is available from the API as `GET /api/schedules/calendar?from=…&to=…`, for up to 92 days at once.
 
+### Pause everything
+
+When something goes wrong and you cannot tell which schedule it is, **Pause everything** at the top of the view stops all of them. The question names how many schedules will be paused, whether heartbeats and whole missions are among them, how many stay on because they are managed elsewhere or are not yours to pause, and how many runs are going on. Those runs are not stopped, and a link shows them. Type `PAUSE` to go on. To pause the schedules of one agent, pick it in the agent filter and use **Pause all schedules of** that agent: one click is enough there.
+
+Nothing is deleted. For 15 minutes a line on the view says what was paused and offers **Undo**, which resumes exactly those schedules. One that somebody changed, resumed or removed in the meantime is left alone and counted. After that you resume them one by one: **Show the paused schedules** lists them. One pause covers up to 500 schedules.
+
+The API has the same in `GET /api/schedules/disable-all/preview`, `POST /api/schedules/disable-all` and `POST /api/schedules/bulk/:bulkActionId/undo`.
+
 ### Inbound triggers
 
 Below the schedules list is the **Inbound triggers** panel — signed webhooks that spawn a Task when something external fires them. Here you can create a trigger, pause or resume it, rotate its signing secret, and delete it. Creating one gives you the webhook URL, the signing secret, and a ready-to-run signed-request example.

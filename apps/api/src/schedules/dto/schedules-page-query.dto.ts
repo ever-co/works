@@ -11,12 +11,20 @@ import {
     Max,
     MaxLength,
     Min,
+    ValidateIf,
 } from 'class-validator';
-import type { ScheduleStatus } from '@ever-works/agent/schedules';
+import type {
+    SCHEDULE_PAUSE_ALL_WORD,
+    ScheduleBreakerScopeKind,
+    ScheduleStatus,
+} from '@ever-works/agent/schedules';
 import { ScheduleQueryDto } from './schedules-query.dto';
 
 const STATUSES = ['active', 'paused', 'disabled', 'error', 'ended'] as const;
 const HEALTH = ['ok', 'never-runs'] as const;
+const BREAKER_SCOPES: readonly ScheduleBreakerScopeKind[] = ['workspace', 'agent'];
+/** Written out: importing the value would load the whole agent package with this file. */
+const PAUSE_ALL_WORD: typeof SCHEDULE_PAUSE_ALL_WORD = 'PAUSE';
 
 /**
  * The filters of the Schedules page, the same for its list and its calendar.
@@ -123,6 +131,33 @@ export class PauseScheduleDto {
     @IsOptional()
     @IsBoolean()
     acknowledgeMissionPause?: boolean;
+}
+
+/** Which schedules a pause of everything covers. */
+export class ScheduleBreakerScopeDto {
+    @ApiProperty({
+        enum: BREAKER_SCOPES,
+        description: 'The whole workspace, or the schedules of one agent with its heartbeat.',
+    })
+    @IsIn(BREAKER_SCOPES)
+    scope!: ScheduleBreakerScopeKind;
+
+    @ApiPropertyOptional({ format: 'uuid', description: 'Required for the scope `agent`.' })
+    @ValidateIf((body: ScheduleBreakerScopeDto) => body.scope === 'agent')
+    @IsUUID()
+    agentId?: string;
+}
+
+/** Body of `POST /api/schedules/disable-all`. */
+export class DisableAllSchedulesDto extends ScheduleBreakerScopeDto {
+    @ApiPropertyOptional({
+        enum: [PAUSE_ALL_WORD],
+        description: 'The typed word. Required for the scope `workspace`.',
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(16)
+    confirm?: string;
 }
 
 export class ReassignScheduleDto {

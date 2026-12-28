@@ -6052,6 +6052,55 @@
                 "cut": "Diese haben mehr Zeitpunkte, als hier Platz finden, daher werden nur die ersten gezeigt: {names}",
                 "eventDriven": "Zeitpläne, die durch ein Ereignis starten und hier keinen Zeitpunkt haben: {count}",
                 "degraded": "Ihre Zeitpunkte fehlen hier oder sind als unbekannt markiert."
+            },
+            "pauseAll": {
+                "button": "Alles pausieren",
+                "buttonOfAgent": "Alle Zeitpläne von {agent} pausieren",
+                "title": "Alle Zeitpläne dieses Arbeitsbereichs pausieren?",
+                "titleOfAgent": "Alle Zeitpläne von {agent} pausieren?",
+                "titleOfUnnamedAgent": "Alle Zeitpläne dieses Agenten pausieren?",
+                "nothingDeleted": "Es wird nichts gelöscht. Zeiten, Anweisungen und Optionen bleiben, wie sie sind.",
+                "counting": "Zeitpläne werden gezählt…",
+                "countFailed": "Die Zeitpläne konnten nicht gezählt werden. Es wurde nichts geändert.",
+                "willPause": "{count, plural, one {# Zeitplan wird pausiert.} other {# Zeitpläne werden pausiert.}}",
+                "withHeartbeat": "Der Heartbeat des Agenten ist einer davon.",
+                "withHeartbeats": "Auch Heartbeats von Agenten sind darunter.",
+                "withMissions": "{count, plural, one {# Mission wird als Ganzes pausiert und bringt keine neuen Ideen hervor.} other {# Missionen werden als Ganzes pausiert und bringen keine neuen Ideen hervor.}}",
+                "leftOut": "{count, plural, one {# Zeitplan läuft weiter. Er wird an anderer Stelle verwaltet, oder Sie dürfen ihn nicht pausieren.} other {# Zeitpläne laufen weiter. Sie werden an anderer Stelle verwaltet, oder Sie dürfen sie nicht pausieren.}}",
+                "undoHint": "Sie können das 15 Minuten lang rückgängig machen.",
+                "runsGoOn": "{count, plural, one {# Ausführung läuft gerade oder wartet. Sie wird nicht angehalten.} other {# Ausführungen laufen gerade oder warten. Sie werden nicht angehalten.}}",
+                "showRuns": "Diese Ausführungen zeigen",
+                "unreadStayOn": "Sie laufen weiter. Versuchen Sie es gleich noch einmal, um auch sie zu pausieren.",
+                "nothingOn": "Es ist kein Zeitplan aktiv, den Sie hier pausieren können.",
+                "tooMany": "Eine Pause umfasst höchstens {limit} Zeitpläne. Sie haben {count}. Pausieren Sie sie Agent für Agent.",
+                "tooManyOfAgent": "Eine Pause umfasst höchstens {limit} Zeitpläne. Dieser Agent hat {count}. Pausieren Sie sie einzeln in der Liste.",
+                "chooseAgent": "Agent auswählen",
+                "typeWord": "Geben Sie zur Bestätigung {word} ein",
+                "cancel": "Abbrechen",
+                "confirm": "{count, plural, one {# Zeitplan pausieren} other {# Zeitpläne pausieren}}",
+                "confirmWaiting": "Pausieren",
+                "failed": "Die Zeitpläne konnten nicht pausiert werden. Prüfen Sie die Liste und versuchen Sie es noch einmal.",
+                "rateLimited": "Das war zu oft. Warten Sie eine Minute und versuchen Sie es noch einmal.",
+                "done": "{count, plural, one {# Zeitplan ist pausiert.} other {# Zeitpläne sind pausiert.}}",
+                "doneLeftOut": "{count, plural, one {# läuft weiter. Die Liste zeigt, welcher.} other {# laufen weiter. Die Liste zeigt, welche.}}",
+                "paused": "{count, plural, one {# Zeitplan wurde um {time} pausiert.} other {# Zeitpläne wurden um {time} pausiert.}}",
+                "pausedOfAgent": "{count, plural, one {# Zeitplan von {agent} wurde um {time} pausiert.} other {# Zeitpläne von {agent} wurden um {time} pausiert.}}",
+                "undoUntil": "Sie können das bis {time} rückgängig machen.",
+                "undoOver": "Die Zeit zum Rückgängigmachen ist vorbei. Setzen Sie die Zeitpläne einzeln fort.",
+                "undo": "Rückgängig",
+                "undoing": "Wird rückgängig gemacht…",
+                "showPaused": "Pausierte Zeitpläne zeigen",
+                "close": "Schließen",
+                "undone": "{count, plural, one {# Zeitplan ist wieder aktiv.} other {# Zeitpläne sind wieder aktiv.}}",
+                "undonePartly": "{restored} von {total} fortgesetzt.",
+                "undoLeftAlone": {
+                    "changed": "{count, plural, one {# wurde nach der Pause geändert und blieb unberührt.} other {# wurden nach der Pause geändert und blieben unberührt.}}",
+                    "removed": "{count, plural, one {# gibt es nicht mehr.} other {# gibt es nicht mehr.}}",
+                    "failed": "{count, plural, one {# konnte nicht fortgesetzt werden.} other {# konnten nicht fortgesetzt werden.}}"
+                },
+                "undoFailed": "Die Zeitpläne konnten nicht fortgesetzt werden. Versuchen Sie es noch einmal.",
+                "undoLater": "Einige Zeitpläne lassen sich gerade nicht lesen. Versuchen Sie es gleich noch einmal.",
+                "alreadyUndone": "Diese Pause wurde bereits rückgängig gemacht."
             }
         },
         "activity": {
@@ -6386,6 +6435,11 @@
                     "unfiled": "{title}: Aus dem Ordner entfernt",
                     "exported": "{title}: Exportiert",
                     "linksUpdated": "{title}: Links in {count, plural, one {# Dokument} other {# Dokumenten}} aktualisiert"
+                },
+                "schedules": {
+                    "pausedTogether": "{count, plural, one {# Zeitplan des Arbeitsbereichs pausiert} other {# Zeitpläne des Arbeitsbereichs pausiert}}",
+                    "pausedTogetherOfAgent": "{count, plural, one {# Zeitplan von {agent} pausiert} other {# Zeitpläne von {agent} pausiert}}",
+                    "resumedTogether": "{restored} von {total} gemeinsam pausierten Zeitplänen fortgesetzt"
                 }
             },
             "pagination": {

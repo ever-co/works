@@ -6052,6 +6052,11 @@
                     "unfiled": "{title}: Dikeluarkan dari folder",
                     "exported": "{title}: Diekspor",
                     "linksUpdated": "{title}: Tautan diperbarui di {count, plural, other {# dokumen}}"
+                },
+                "schedules": {
+                    "pausedTogether": "{count, plural, other {# jadwal ruang kerja dijeda}}",
+                    "pausedTogetherOfAgent": "{count, plural, other {# jadwal {agent} dijeda}}",
+                    "resumedTogether": "{restored} dari {total} jadwal yang dijeda bersama dilanjutkan"
                 }
             },
             "pagination": {
@@ -16805,6 +16810,55 @@
                 "cut": "Jadwal ini punya lebih banyak waktu daripada yang muat di sini, jadi hanya yang pertama ditampilkan: {names}",
                 "eventDriven": "Jadwal yang terpicu oleh peristiwa dan tidak punya waktu di sini: {count}",
                 "degraded": "Waktunya tidak ada di sini, atau ditandai tidak diketahui."
+            },
+            "pauseAll": {
+                "button": "Jeda semuanya",
+                "buttonOfAgent": "Jeda semua jadwal {agent}",
+                "title": "Jeda semua jadwal di ruang kerja ini?",
+                "titleOfAgent": "Jeda semua jadwal {agent}?",
+                "titleOfUnnamedAgent": "Jeda semua jadwal agen ini?",
+                "nothingDeleted": "Tidak ada yang dihapus. Waktu, instruksi, dan opsi tetap seperti semula.",
+                "counting": "Menghitung jadwal…",
+                "countFailed": "Jadwal tidak dapat dihitung. Tidak ada yang diubah.",
+                "willPause": "{count, plural, other {# jadwal akan dijeda.}}",
+                "withHeartbeat": "Heartbeat agen termasuk di dalamnya.",
+                "withHeartbeats": "Heartbeat agen termasuk di dalamnya.",
+                "withMissions": "{count, plural, other {# misi dijeda seluruhnya dan tidak memberi ide baru.}}",
+                "leftOut": "{count, plural, other {# jadwal tetap aktif. Jadwal itu dikelola di tempat lain, atau Anda tidak boleh menjedanya.}}",
+                "undoHint": "Anda dapat membatalkan ini selama 15 menit.",
+                "runsGoOn": "{count, plural, other {# eksekusi sedang berjalan atau menunggu dan tidak dihentikan.}}",
+                "showRuns": "Tampilkan eksekusi ini",
+                "unreadStayOn": "Jadwal itu tetap aktif. Coba lagi sebentar lagi untuk menjedanya juga.",
+                "nothingOn": "Tidak ada jadwal aktif yang dapat Anda jeda di sini.",
+                "tooMany": "Satu jeda mencakup paling banyak {limit} jadwal. Anda punya {count}. Jeda per agen.",
+                "tooManyOfAgent": "Satu jeda mencakup paling banyak {limit} jadwal. Agen ini punya {count}. Jeda satu per satu di daftar.",
+                "chooseAgent": "Pilih agen",
+                "typeWord": "Ketik {word} untuk konfirmasi",
+                "cancel": "Batal",
+                "confirm": "{count, plural, other {Jeda # jadwal}}",
+                "confirmWaiting": "Jeda",
+                "failed": "Jadwal tidak dapat dijeda. Periksa daftar dan coba lagi.",
+                "rateLimited": "Terlalu sering. Tunggu satu menit dan coba lagi.",
+                "done": "{count, plural, other {# jadwal dijeda.}}",
+                "doneLeftOut": "{count, plural, other {# tetap aktif. Daftar menunjukkan yang mana.}}",
+                "paused": "{count, plural, other {# jadwal dijeda pada {time}.}}",
+                "pausedOfAgent": "{count, plural, other {# jadwal {agent} dijeda pada {time}.}}",
+                "undoUntil": "Anda dapat membatalkannya hingga {time}.",
+                "undoOver": "Waktu untuk membatalkan sudah habis. Lanjutkan jadwal satu per satu.",
+                "undo": "Batalkan jeda",
+                "undoing": "Membatalkan…",
+                "showPaused": "Tampilkan jadwal yang dijeda",
+                "close": "Tutup",
+                "undone": "{count, plural, other {# jadwal aktif lagi.}}",
+                "undonePartly": "{restored} dari {total} dilanjutkan.",
+                "undoLeftAlone": {
+                    "changed": "{count, plural, other {# diubah setelah jeda dan dibiarkan.}}",
+                    "removed": "{count, plural, other {# sudah tidak ada.}}",
+                    "failed": "{count, plural, other {# tidak dapat dilanjutkan.}}"
+                },
+                "undoFailed": "Jadwal tidak dapat dilanjutkan. Coba lagi.",
+                "undoLater": "Sebagian jadwal tidak dapat dibaca saat ini. Coba batalkan lagi sebentar lagi.",
+                "alreadyUndone": "Jeda ini sudah dibatalkan."
             }
         },
         "triggers": {

@@ -11,6 +11,8 @@ export {
     type ScheduleDuplicateResult,
     type ScheduleRunNowResult,
 } from './schedule-control.service';
+export { ScheduleBreakerService } from './schedule-breaker.service';
+export * from './schedule-breaker.types';
 export {
     ScheduleHealthService,
     evaluateScheduleHealth,

@@ -6052,6 +6052,55 @@
                 "cut": "Estas tienen más horas de las que caben aquí, así que solo se muestran las primeras: {names}",
                 "eventDriven": "Programaciones que se activan con un evento y no tienen hora aquí: {count}",
                 "degraded": "Sus horas faltan aquí o aparecen como desconocidas."
+            },
+            "pauseAll": {
+                "button": "Pausar todo",
+                "buttonOfAgent": "Pausar todas las programaciones de {agent}",
+                "title": "¿Pausar todas las programaciones de este espacio de trabajo?",
+                "titleOfAgent": "¿Pausar todas las programaciones de {agent}?",
+                "titleOfUnnamedAgent": "¿Pausar todas las programaciones de este agente?",
+                "nothingDeleted": "No se elimina nada. Los horarios, las instrucciones y las opciones se quedan como están.",
+                "counting": "Contando las programaciones…",
+                "countFailed": "No se pudieron contar las programaciones. No se cambió nada.",
+                "willPause": "{count, plural, one {Se pausará # programación.} other {Se pausarán # programaciones.}}",
+                "withHeartbeat": "El latido del agente es una de ellas.",
+                "withHeartbeats": "Entre ellas hay latidos de agentes.",
+                "withMissions": "{count, plural, one {# misión se pausa entera y no propone ideas nuevas.} other {# misiones se pausan enteras y no proponen ideas nuevas.}}",
+                "leftOut": "{count, plural, one {# programación sigue activa. Se gestiona en otro lugar o no puedes pausarla.} other {# programaciones siguen activas. Se gestionan en otro lugar o no puedes pausarlas.}}",
+                "undoHint": "Puedes deshacerlo durante 15 minutos.",
+                "runsGoOn": "{count, plural, one {Hay # ejecución en curso o en espera. No se detiene.} other {Hay # ejecuciones en curso o en espera. No se detienen.}}",
+                "showRuns": "Ver estas ejecuciones",
+                "unreadStayOn": "Siguen activas. Inténtalo de nuevo en un momento para pausarlas también.",
+                "nothingOn": "No hay ninguna programación activa que puedas pausar aquí.",
+                "tooMany": "Una pausa abarca hasta {limit} programaciones. Tienes {count}. Páusalas agente por agente.",
+                "tooManyOfAgent": "Una pausa abarca hasta {limit} programaciones. Este agente tiene {count}. Páusalas una por una en la lista.",
+                "chooseAgent": "Elegir un agente",
+                "typeWord": "Escribe {word} para confirmar",
+                "cancel": "Cancelar",
+                "confirm": "{count, plural, one {Pausar # programación} other {Pausar # programaciones}}",
+                "confirmWaiting": "Pausar",
+                "failed": "No se pudieron pausar las programaciones. Revisa la lista e inténtalo de nuevo.",
+                "rateLimited": "Demasiados intentos. Espera un minuto e inténtalo de nuevo.",
+                "done": "{count, plural, one {# programación está en pausa.} other {# programaciones están en pausa.}}",
+                "doneLeftOut": "{count, plural, one {# sigue activa. La lista muestra cuál.} other {# siguen activas. La lista muestra cuáles.}}",
+                "paused": "{count, plural, one {# programación se pausó a las {time}.} other {# programaciones se pausaron a las {time}.}}",
+                "pausedOfAgent": "{count, plural, one {# programación de {agent} se pausó a las {time}.} other {# programaciones de {agent} se pausaron a las {time}.}}",
+                "undoUntil": "Puedes deshacerlo hasta las {time}.",
+                "undoOver": "Ya pasó el tiempo para deshacerlo. Reanuda las programaciones una por una.",
+                "undo": "Deshacer",
+                "undoing": "Deshaciendo…",
+                "showPaused": "Ver las programaciones en pausa",
+                "close": "Cerrar",
+                "undone": "{count, plural, one {# programación vuelve a estar activa.} other {# programaciones vuelven a estar activas.}}",
+                "undonePartly": "Se reanudaron {restored} de {total}.",
+                "undoLeftAlone": {
+                    "changed": "{count, plural, one {# cambió después de la pausa y no se tocó.} other {# cambiaron después de la pausa y no se tocaron.}}",
+                    "removed": "{count, plural, one {# ya no existe.} other {# ya no existen.}}",
+                    "failed": "{count, plural, one {# no se pudo reanudar.} other {# no se pudieron reanudar.}}"
+                },
+                "undoFailed": "No se pudieron reanudar las programaciones. Inténtalo de nuevo.",
+                "undoLater": "Algunas programaciones no se pueden leer ahora. Vuelve a deshacerlo en un momento.",
+                "alreadyUndone": "Esta pausa ya se deshizo."
             }
         },
         "activity": {
@@ -6386,6 +6435,11 @@
                     "unfiled": "{title}: Sacado de la carpeta",
                     "exported": "{title}: Exportado",
                     "linksUpdated": "{title}: Enlaces actualizados en {count, plural, one {# documento} other {# documentos}}"
+                },
+                "schedules": {
+                    "pausedTogether": "{count, plural, one {# programación del espacio de trabajo pausada} other {# programaciones del espacio de trabajo pausadas}}",
+                    "pausedTogetherOfAgent": "{count, plural, one {# programación de {agent} pausada} other {# programaciones de {agent} pausadas}}",
+                    "resumedTogether": "Se reanudaron {restored} de {total} programaciones pausadas juntas"
                 }
             },
             "pagination": {

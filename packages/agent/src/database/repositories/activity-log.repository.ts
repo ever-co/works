@@ -166,6 +166,36 @@ export class ActivityLogRepository {
         });
     }
 
+    /**
+     * The entries of one `action` a person wrote since a moment, newest first. `since` keeps the
+     * read on the `(userId, createdAt)` index.
+     */
+    async findRecentByAction(options: {
+        userId: string;
+        action: string;
+        since: Date;
+        limit: number;
+    }): Promise<ActivityLog[]> {
+        const { userId, action, since, limit } = options;
+        return this.repository.find({
+            where: { userId, action, createdAt: MoreThanOrEqual(since) },
+            order: { createdAt: 'DESC', id: 'DESC' },
+            take: limit,
+        });
+    }
+
+    /** Renames an entry only while it still has the old name, so one of two callers wins. */
+    async changeAction(options: {
+        id: string;
+        userId: string;
+        from: string;
+        to: string;
+    }): Promise<boolean> {
+        const { id, userId, from, to } = options;
+        const result = await this.repository.update({ id, userId, action: from }, { action: to });
+        return (result.affected ?? 0) > 0;
+    }
+
     async findByWorkAndIngestEventId(
         workId: string,
         ingestEventId: string,

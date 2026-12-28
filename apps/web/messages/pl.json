@@ -6052,6 +6052,11 @@
                     "unfiled": "{title}: Usunięto z folderu",
                     "exported": "{title}: Wyeksportowano",
                     "linksUpdated": "{title}: Zaktualizowano linki w {count, plural, one {# dokumencie} few {# dokumentach} many {# dokumentach} other {# dokumentu}}"
+                },
+                "schedules": {
+                    "pausedTogether": "{count, plural, one {Wstrzymano # harmonogram obszaru roboczego} few {Wstrzymano # harmonogramy obszaru roboczego} many {Wstrzymano # harmonogramów obszaru roboczego} other {Wstrzymano # harmonogramu obszaru roboczego}}",
+                    "pausedTogetherOfAgent": "{count, plural, one {Wstrzymano # harmonogram agenta {agent}} few {Wstrzymano # harmonogramy agenta {agent}} many {Wstrzymano # harmonogramów agenta {agent}} other {Wstrzymano # harmonogramu agenta {agent}}}",
+                    "resumedTogether": "Wznowiono {restored} z {total} harmonogramów wstrzymanych razem"
                 }
             },
             "pagination": {
@@ -16805,6 +16810,55 @@
                 "cut": "Te mają więcej terminów, niż się tu mieści, więc widać tylko pierwsze: {names}",
                 "eventDriven": "Harmonogramy uruchamiane zdarzeniem, bez terminu tutaj: {count}",
                 "degraded": "Ich terminów tu brakuje albo są oznaczone jako nieznane."
+            },
+            "pauseAll": {
+                "button": "Wstrzymaj wszystko",
+                "buttonOfAgent": "Wstrzymaj wszystkie harmonogramy agenta {agent}",
+                "title": "Wstrzymać wszystkie harmonogramy tego obszaru roboczego?",
+                "titleOfAgent": "Wstrzymać wszystkie harmonogramy agenta {agent}?",
+                "titleOfUnnamedAgent": "Wstrzymać wszystkie harmonogramy tego agenta?",
+                "nothingDeleted": "Nic nie zostanie usunięte. Godziny, instrukcje i opcje pozostają bez zmian.",
+                "counting": "Liczenie harmonogramów…",
+                "countFailed": "Nie udało się policzyć harmonogramów. Nic się nie zmieniło.",
+                "willPause": "{count, plural, one {Zostanie wstrzymany # harmonogram.} few {Zostaną wstrzymane # harmonogramy.} many {Zostanie wstrzymanych # harmonogramów.} other {Zostanie wstrzymane # harmonogramu.}}",
+                "withHeartbeat": "Jest wśród nich puls agenta.",
+                "withHeartbeats": "Są wśród nich pulsy agentów.",
+                "withMissions": "{count, plural, one {# misja jest wstrzymywana w całości i nie podsuwa nowych pomysłów.} few {# misje są wstrzymywane w całości i nie podsuwają nowych pomysłów.} many {# misji jest wstrzymywanych w całości i nie podsuwa nowych pomysłów.} other {# misji jest wstrzymywane w całości i nie podsuwa nowych pomysłów.}}",
+                "leftOut": "{count, plural, one {# harmonogram pozostaje włączony. Zarządza się nim gdzie indziej albo nie możesz go wstrzymać.} few {# harmonogramy pozostają włączone. Zarządza się nimi gdzie indziej albo nie możesz ich wstrzymać.} many {# harmonogramów pozostaje włączonych. Zarządza się nimi gdzie indziej albo nie możesz ich wstrzymać.} other {# harmonogramu pozostaje włączone. Zarządza się nimi gdzie indziej albo nie możesz ich wstrzymać.}}",
+                "undoHint": "Możesz to cofnąć przez 15 minut.",
+                "runsGoOn": "{count, plural, one {# uruchomienie trwa lub czeka. Nie zostanie zatrzymane.} few {# uruchomienia trwają lub czekają. Nie zostaną zatrzymane.} many {# uruchomień trwa lub czeka. Nie zostaną zatrzymane.} other {# uruchomienia trwa lub czeka. Nie zostaną zatrzymane.}}",
+                "showRuns": "Pokaż te uruchomienia",
+                "unreadStayOn": "Pozostają włączone. Spróbuj ponownie za chwilę, aby wstrzymać także je.",
+                "nothingOn": "Nie ma tu włączonego harmonogramu, który możesz wstrzymać.",
+                "tooMany": "Jednorazowo można wstrzymać najwyżej {limit} harmonogramów. Masz ich {count}. Wstrzymuj je agent po agencie.",
+                "tooManyOfAgent": "Jednorazowo można wstrzymać najwyżej {limit} harmonogramów. Ten agent ma ich {count}. Wstrzymaj je pojedynczo na liście.",
+                "chooseAgent": "Wybierz agenta",
+                "typeWord": "Wpisz {word}, aby potwierdzić",
+                "cancel": "Anuluj",
+                "confirm": "{count, plural, one {Wstrzymaj # harmonogram} few {Wstrzymaj # harmonogramy} many {Wstrzymaj # harmonogramów} other {Wstrzymaj # harmonogramu}}",
+                "confirmWaiting": "Wstrzymaj",
+                "failed": "Nie udało się wstrzymać harmonogramów. Sprawdź listę i spróbuj ponownie.",
+                "rateLimited": "Zbyt wiele prób. Odczekaj minutę i spróbuj ponownie.",
+                "done": "{count, plural, one {# harmonogram jest wstrzymany.} few {# harmonogramy są wstrzymane.} many {# harmonogramów jest wstrzymanych.} other {# harmonogramu jest wstrzymane.}}",
+                "doneLeftOut": "{count, plural, one {# pozostaje włączony. Lista pokazuje który.} few {# pozostają włączone. Lista pokazuje które.} many {# pozostaje włączonych. Lista pokazuje które.} other {# pozostaje włączone. Lista pokazuje które.}}",
+                "paused": "{count, plural, one {# harmonogram wstrzymano o {time}.} few {# harmonogramy wstrzymano o {time}.} many {# harmonogramów wstrzymano o {time}.} other {# harmonogramu wstrzymano o {time}.}}",
+                "pausedOfAgent": "{count, plural, one {# harmonogram agenta {agent} wstrzymano o {time}.} few {# harmonogramy agenta {agent} wstrzymano o {time}.} many {# harmonogramów agenta {agent} wstrzymano o {time}.} other {# harmonogramu agenta {agent} wstrzymano o {time}.}}",
+                "undoUntil": "Możesz to cofnąć do {time}.",
+                "undoOver": "Czas na cofnięcie minął. Wznów harmonogramy pojedynczo.",
+                "undo": "Cofnij",
+                "undoing": "Cofanie…",
+                "showPaused": "Pokaż wstrzymane harmonogramy",
+                "close": "Zamknij",
+                "undone": "{count, plural, one {# harmonogram znów jest włączony.} few {# harmonogramy znów są włączone.} many {# harmonogramów znów jest włączonych.} other {# harmonogramu znów jest włączone.}}",
+                "undonePartly": "Wznowiono {restored} z {total}.",
+                "undoLeftAlone": {
+                    "changed": "{count, plural, one {# zmieniono po wstrzymaniu i pozostał nietknięty.} few {# zmieniono po wstrzymaniu i pozostały nietknięte.} many {# zmieniono po wstrzymaniu i pozostały nietknięte.} other {# zmieniono po wstrzymaniu i pozostały nietknięte.}}",
+                    "removed": "{count, plural, one {# już nie istnieje.} few {# już nie istnieją.} many {# już nie istnieje.} other {# już nie istnieje.}}",
+                    "failed": "{count, plural, one {# nie udało się wznowić.} few {# nie udało się wznowić.} many {# nie udało się wznowić.} other {# nie udało się wznowić.}}"
+                },
+                "undoFailed": "Nie udało się wznowić harmonogramów. Spróbuj ponownie.",
+                "undoLater": "Niektórych harmonogramów nie można teraz odczytać. Spróbuj cofnąć za chwilę.",
+                "alreadyUndone": "To wstrzymanie już cofnięto."
             }
         },
         "triggers": {
