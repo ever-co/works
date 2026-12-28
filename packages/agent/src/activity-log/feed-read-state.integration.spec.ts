@@ -219,6 +219,31 @@ describe('Live Feed reading mark and away summary (integration)', () => {
         ).rejects.toBeInstanceOf(FeedInvalidCursorError);
     });
 
+    it('lists for an agent exactly what the summary counted for it', async () => {
+        await readOnFriday();
+        const byIvy = { actorKind: 'agent', actorAgentId: AGENT, actorLabel: 'Ivy' } as const;
+        const own = await seed(new Date(FRIDAY.getTime() + 5 * MINUTE), byIvy);
+        // Another app changed the agent: about Ivy, but not done by Ivy.
+        await seed(new Date(FRIDAY.getTime() + 6 * MINUTE), {
+            actionType: ActivityActionType.INTEGRATION_WRITE,
+            actorKind: 'external',
+            details: { resourceId: AGENT },
+        });
+
+        const response = await away.getSummary(USER, PERSONAL, MONDAY);
+        if (response.state !== 'ready') throw new Error(`Expected a summary: ${response.state}`);
+        expect(response.summary.topActors).toEqual([
+            expect.objectContaining({ agentId: AGENT, count: 1 }),
+        ]);
+
+        const query = { agentIds: [AGENT] };
+        const window = response.summary.window;
+        const counted = await feed.getPage(USER, PERSONAL, { ...query, window }, MONDAY);
+        expect(counted.items.map((entry) => entry.id)).toEqual([own.id]);
+        const everything = await feed.getPage(USER, PERSONAL, query, MONDAY);
+        expect(everything.items).toHaveLength(2);
+    });
+
     it('stays silent under 30 minutes, without news, and after it was dismissed', async () => {
         await readOnFriday();
         const early = new Date(FRIDAY.getTime() + 29 * MINUTE);

@@ -608,8 +608,14 @@ export class ActivityLogRepository {
             qb.andWhere(ownership.clause, ownership.parameters);
         }
 
-        if (options.agentIds && options.agentIds.length > 0) {
-            this.applyFeedAgentFilter(qb, options.agentIds);
+        const agentIds = options.agentIds ?? [];
+        if (agentIds.length > 0 && options.window) {
+            // An away summary counts what an agent did, never what was done to it.
+            qb.andWhere('activity.actorAgentId IN (:...feedAgentIds)', {
+                feedAgentIds: [...new Set(agentIds)],
+            });
+        } else if (agentIds.length > 0) {
+            this.applyFeedAgentFilter(qb, agentIds);
         }
 
         if (options.kindFilter && options.kindFilter.kinds.length > 0) {
