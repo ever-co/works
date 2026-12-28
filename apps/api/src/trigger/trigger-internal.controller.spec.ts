@@ -103,7 +103,9 @@ jest.mock('@ever-works/agent/tasks', () => ({}));
 jest.mock('@ever-works/agent/services', () => ({
     GenerationAdvancedPromptsService: class GenerationAdvancedPromptsService {},
     KnowledgeBaseEmbedService: class KnowledgeBaseEmbedService {},
+    KnowledgeBaseMediaNormalizeService: class KnowledgeBaseMediaNormalizeService {},
     KnowledgeBaseService: class KnowledgeBaseService {},
+    RECORDING_MAX_BYTES: 16,
     WorkOwnershipService: class WorkOwnershipService {},
     WorkScheduleDispatcherService: class WorkScheduleDispatcherService {},
     WorkScheduleService: class WorkScheduleService {},
@@ -2594,15 +2596,15 @@ describe('TriggerInternalController', () => {
             ).rejects.toThrow('Unknown remote target: KnowledgeBaseJobs');
         });
 
-        it('appends the service last, in the @Optional() tail', () => {
+        it('keeps the service in the @Optional() tail, before the later files of a recording', () => {
             const paramTypes: unknown[] =
                 Reflect.getMetadata('design:paramtypes', TriggerInternalController) ?? [];
             const optionalIndices: number[] =
                 Reflect.getMetadata('optional:paramtypes', TriggerInternalController) ?? [];
             const at = paramTypes.indexOf(KnowledgeBaseJobsService);
 
-            expect(at).toBe(paramTypes.length - 1);
-            expect(optionalIndices).toContain(at);
+            expect(paramTypes.slice(at + 1)).toEqual([KnowledgeBaseMediaNormalizeService]);
+            expect(optionalIndices).toEqual(expect.arrayContaining([at, at + 1]));
         });
     });
 
@@ -2825,6 +2827,116 @@ describe('TriggerInternalController', () => {
                     );
                 }
             });
+        });
+    });
+
+    describe('the files of a recording, over HTTP', () => {
+        const ORIGINAL = '/internal/trigger/kb-recordings/work-1/upload-1/original';
+        const SOUND = '/internal/trigger/kb-recordings/work-1/upload-1/sound';
+        const recordingFiles = { original: jest.fn(), saveSound: jest.fn() };
+        let app: INestApplication;
+
+        /** The real routes with no dependency but the last one, the recordings. */
+        @Controller('internal/trigger')
+        class RecordingsHarness extends TriggerInternalController {
+            constructor() {
+                const none = new Array(TriggerInternalController.length - 1).fill(undefined);
+                super(
+                    ...([...none, recordingFiles] as unknown as ConstructorParameters<
+                        typeof TriggerInternalController
+                    >),
+                );
+            }
+        }
+        for (const key of [
+            PARAMTYPES_METADATA,
+            SELF_DECLARED_DEPS_METADATA,
+            OPTIONAL_DEPS_METADATA,
+        ]) {
+            Reflect.defineMetadata(key, [], RecordingsHarness);
+        }
+
+        beforeEach(async () => {
+            recordingFiles.original.mockReset();
+            recordingFiles.saveSound.mockReset();
+            const moduleRef = await Test.createTestingModule({
+                controllers: [RecordingsHarness],
+            }).compile();
+            app = moduleRef.createNestApplication({ logger: false });
+            await app.init();
+        });
+        afterEach(async () => {
+            await app.close();
+        });
+
+        const askOriginal = () => request(app.getHttpServer()).get(ORIGINAL);
+        const sendSound = (sound: string) =>
+            request(app.getHttpServer())
+                .post(SOUND)
+                .set('content-type', 'audio/mpeg')
+                .set('x-trigger-secret', VALID_SECRET)
+                .send(Buffer.from(sound));
+
+        it('hands out the original byte for byte', async () => {
+            const buffer = Buffer.from([0, 255, 10, 13, 128]);
+            recordingFiles.original.mockResolvedValue({ buffer, mimeType: 'video/quicktime' });
+
+            const res = await askOriginal().set('x-trigger-secret', VALID_SECRET);
+
+            expect(res.status).toBe(200);
+            expect(res.body).toEqual(buffer);
+            expect(recordingFiles.original).toHaveBeenCalledWith('work-1', 'upload-1');
+        });
+
+        it('keeps the sound that comes back', async () => {
+            recordingFiles.saveSound.mockResolvedValue({ transcribeRunId: 'run-1' });
+
+            const res = await sendSound('sound');
+
+            expect(res.body).toEqual({ transcribeRunId: 'run-1' });
+            expect(recordingFiles.saveSound).toHaveBeenCalledWith(
+                'work-1',
+                'upload-1',
+                Buffer.from('sound'),
+                'audio/mpeg',
+            );
+        });
+
+        it('refuses a caller without the secret on both routes', async () => {
+            const asked = await askOriginal();
+            const sent = await sendSound('sound').set('x-trigger-secret', 'guess');
+
+            expect([asked.status, sent.status]).toEqual([403, 403]);
+            expect(recordingFiles.original).not.toHaveBeenCalled();
+            expect(recordingFiles.saveSound).not.toHaveBeenCalled();
+        });
+
+        it('refuses a demo worker mismatch on both routes', async () => {
+            demoEnabledMock.mockReturnValue(true);
+
+            const asked = await askOriginal().set('x-trigger-secret', VALID_SECRET);
+            const sent = await sendSound('sound');
+
+            expect([asked.status, sent.status]).toEqual([409, 409]);
+        });
+
+        it('stores no sound above the limit, no empty one, and nothing that is no sound', async () => {
+            const large = await sendSound('seventeen bytes!!');
+            const empty = await sendSound('');
+            const text = await sendSound('{}').set('content-type', 'application/json');
+
+            expect([large.status, empty.status, text.status]).toEqual([413, 400, 400]);
+            expect(recordingFiles.saveSound).not.toHaveBeenCalled();
+        });
+
+        it('answers 404 for a recording deleted meanwhile', async () => {
+            recordingFiles.original.mockResolvedValue(null);
+            recordingFiles.saveSound.mockResolvedValue(null);
+
+            const asked = await askOriginal().set('x-trigger-secret', VALID_SECRET);
+            const sent = await sendSound('sound');
+
+            expect([asked.status, sent.status]).toEqual([404, 404]);
         });
     });
 });

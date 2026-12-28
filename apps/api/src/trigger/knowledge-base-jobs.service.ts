@@ -1,7 +1,10 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import {
     KnowledgeBaseEmbedService,
+    KnowledgeBaseRecordingService,
     KnowledgeBaseReembedService,
+    RECORDING_PROBLEM_TEXT,
+    type KbRecordingOutcome,
     type KbReembedResult,
 } from '@ever-works/agent/services';
 import type {
@@ -10,6 +13,7 @@ import type {
     KbReembedModels,
     KnowledgeBaseJobs,
 } from '@ever-works/agent/tasks';
+import type { KbRecordingProblem } from '@ever-works/contracts';
 import { BackgroundCallService } from './background-call.service';
 
 /**
@@ -23,6 +27,7 @@ export class KnowledgeBaseJobsService implements KnowledgeBaseJobs {
         private readonly calls: BackgroundCallService,
         private readonly embeddings: KnowledgeBaseEmbedService,
         private readonly reembeddings: KnowledgeBaseReembedService,
+        private readonly recordings: KnowledgeBaseRecordingService,
     ) {}
 
     async embedDocument(
@@ -57,6 +62,35 @@ export class KnowledgeBaseJobsService implements KnowledgeBaseJobs {
             lockKey: `kb-reembed:${workId}`,
             run: () => this.reembeddings.reembedWork({ workId, previousModel, newModel, newDims }),
         });
+    }
+
+    async transcribeRecording(
+        workId: string,
+        uploadId: string,
+        callId: string,
+    ): Promise<BackgroundCallState<KbRecordingOutcome>> {
+        requireId(workId, 'workId');
+        requireId(uploadId, 'uploadId');
+        requireId(callId, 'callId');
+
+        return this.calls.ask({
+            callId,
+            lockKey: `kb-transcribe:${workId}:${uploadId}`,
+            run: () => this.recordings.transcribe(workId, uploadId),
+        });
+    }
+
+    async failRecording(
+        workId: string,
+        uploadId: string,
+        problem: KbRecordingProblem,
+    ): Promise<void> {
+        requireId(workId, 'workId');
+        requireId(uploadId, 'uploadId');
+        const isKnown = Object.hasOwn(RECORDING_PROBLEM_TEXT, problem);
+        if (!isKnown) throw new BadRequestException('Unknown problem');
+
+        await this.recordings.fail(workId, uploadId, problem);
     }
 }
 

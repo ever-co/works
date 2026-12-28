@@ -4,11 +4,15 @@ jest.mock('@ever-works/agent/cache', () => ({
 }));
 jest.mock('@ever-works/agent/services', () => ({
     KnowledgeBaseEmbedService: class KnowledgeBaseEmbedService {},
+    KnowledgeBaseRecordingService: class KnowledgeBaseRecordingService {},
     KnowledgeBaseReembedService: class KnowledgeBaseReembedService {},
+    RECORDING_PROBLEM_TEXT: { failed: 'The recording could not be turned into text.' },
 }));
 
+import type { KbRecordingProblem } from '@ever-works/contracts';
 import type {
     KnowledgeBaseEmbedService,
+    KnowledgeBaseRecordingService,
     KnowledgeBaseReembedService,
 } from '@ever-works/agent/services';
 import type { BackgroundCall, BackgroundCallService } from './background-call.service';
@@ -18,12 +22,17 @@ describe('KnowledgeBaseJobsService', () => {
     let asked: BackgroundCall<unknown>[];
     let embedDocument: jest.Mock;
     let reembedWork: jest.Mock;
+    let recordings: { transcribe: jest.Mock; fail: jest.Mock };
     let jobs: KnowledgeBaseJobsService;
 
     beforeEach(() => {
         asked = [];
         embedDocument = jest.fn().mockResolvedValue({ status: 'unchanged', chunkCount: 3 });
         reembedWork = jest.fn().mockResolvedValue({ documentsReembedded: 2 });
+        recordings = {
+            transcribe: jest.fn().mockResolvedValue({ status: 'completed' }),
+            fail: jest.fn().mockResolvedValue(undefined),
+        };
         const calls = {
             ask: async (call: BackgroundCall<unknown>) => {
                 asked.push(call);
@@ -34,6 +43,7 @@ describe('KnowledgeBaseJobsService', () => {
             calls as unknown as BackgroundCallService,
             { embedDocument } as unknown as KnowledgeBaseEmbedService,
             { reembedWork } as unknown as KnowledgeBaseReembedService,
+            recordings as unknown as KnowledgeBaseRecordingService,
         );
     });
 
@@ -90,5 +100,33 @@ describe('KnowledgeBaseJobsService', () => {
 
         await expect(jobs.reembedWork(workId, models, callId)).rejects.toThrow(`Missing ${name}`);
         expect(reembedWork).not.toHaveBeenCalled();
+    });
+
+    it('turns the recording of the Work named into text, one run per recording', async () => {
+        const state = await jobs.transcribeRecording('work-coffee', 'upload-call', 'attempt-1');
+
+        expect(state).toEqual({ status: 'done', result: { status: 'completed' } });
+        expect(recordings.transcribe).toHaveBeenCalledWith('work-coffee', 'upload-call');
+        expect(asked).toEqual([
+            expect.objectContaining({
+                callId: 'attempt-1',
+                lockKey: 'kb-transcribe:work-coffee:upload-call',
+            }),
+        ]);
+    });
+
+    it('settles a recording only with a problem the row can explain', async () => {
+        await jobs.failRecording('work-coffee', 'upload-call', 'failed');
+        expect(recordings.fail).toHaveBeenCalledWith('work-coffee', 'upload-call', 'failed');
+
+        recordings.fail.mockClear();
+        const unknown = 'toString' as KbRecordingProblem;
+        await expect(jobs.failRecording('work-coffee', 'upload-call', unknown)).rejects.toThrow(
+            'Unknown problem',
+        );
+        await expect(jobs.failRecording('', 'upload-call', 'failed')).rejects.toThrow(
+            'Missing workId',
+        );
+        expect(recordings.fail).not.toHaveBeenCalled();
     });
 });
