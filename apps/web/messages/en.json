@@ -15302,6 +15302,10 @@
                     "noData": "There is no data for this report yet.",
                     "needsWork": "Which Work should this report cover?"
                 }
+            },
+            "olderChats": {
+                "show": "Show older chats",
+                "failed": "Older chats could not be loaded."
             }
         },
         "plugins": {

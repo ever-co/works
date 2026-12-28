@@ -14769,6 +14769,10 @@
                     "noData": "Für diesen Bericht gibt es noch keine Daten.",
                     "needsWork": "Für welches Work soll dieser Bericht sein?"
                 }
+            },
+            "olderChats": {
+                "show": "Ältere Unterhaltungen anzeigen",
+                "failed": "Ältere Unterhaltungen konnten nicht geladen werden."
             }
         },
         "plugins": {

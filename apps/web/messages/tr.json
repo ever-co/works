@@ -14504,6 +14504,10 @@
                     "noData": "Bu rapor için henüz veri yok.",
                     "needsWork": "Bu rapor hangi Work için olsun?"
                 }
+            },
+            "olderChats": {
+                "show": "Daha eski sohbetleri göster",
+                "failed": "Daha eski sohbetler yüklenemedi."
             }
         },
         "plugins": {

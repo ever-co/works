@@ -14504,6 +14504,10 @@
                     "noData": "此报告还没有数据。",
                     "needsWork": "这份报告应针对哪个 Work？"
                 }
+            },
+            "olderChats": {
+                "show": "显示更早的对话",
+                "failed": "无法加载更早的对话。"
             }
         },
         "plugins": {
