@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import type { WorkMetricsResponse } from '@ever-works/contracts';
+import { WorkMemberRole } from '@/lib/api/enums';
 import type { Work } from '@/lib/api/types-only';
 
 const WORK = { id: 'w-1', kind: 'directory', createdAt: '2026-12-01T10:00:00.000Z' } as Work;
@@ -9,18 +11,22 @@ vi.mock('next-intl', () => ({
     useTranslations: (namespace: string) => (key: string) =>
         namespace === 'dashboard.workDetail.status' ? statusLabel.current : key,
 }));
+vi.mock('@/i18n/navigation', () => ({
+    Link: (props: React.ComponentProps<'a'>) => <a {...props} />,
+}));
 vi.mock('../WorkDetailContext', () => ({ useWorkDetail: () => ({ work: WORK }) }));
 
 import { WorkStats } from './WorkStats';
 
-function renderStats() {
+function renderStats(work: Work = WORK, serverMetrics?: WorkMetricsResponse | null) {
     render(
         <WorkStats
             categoriesCount={0}
             itemsCount={0}
             tagsCount={0}
             comparisonsCount={0}
-            work={WORK}
+            work={work}
+            serverMetrics={serverMetrics}
         />,
     );
 }
@@ -60,5 +66,57 @@ describe('WorkStats: the size of a value', () => {
         renderStats();
         const items = screen.getByTestId('work-stat-value-total-items');
         expect(items).toHaveClass('text-xl', 'sm:text-2xl');
+    });
+});
+
+describe('WorkStats: the numbers the server counts', () => {
+    const companyFor = (userRole: WorkMemberRole) =>
+        ({ ...WORK, kind: 'company', userRole }) as Work;
+    const ANSWER: WorkMetricsResponse = {
+        workId: 'w-1',
+        organizationId: 'org-1',
+        metrics: [
+            { id: 'works-owned', state: 'ok', value: 4 },
+            { id: 'team-members', state: 'ok', value: 3 },
+            { id: 'agents', state: 'ok', value: 6 },
+            { id: 'open-tasks', state: 'ok', value: 12 },
+        ],
+    };
+    const linkOf = (name: string) => screen.queryByRole('link', { name })?.getAttribute('href');
+
+    it('links each number to the list it counts', () => {
+        renderStats(companyFor(WorkMemberRole.OWNER), ANSWER);
+
+        expect(screen.getByTestId('work-stat-value-open-tasks')).toHaveTextContent('12');
+        expect(linkOf('openTasks')).toBe('/works/w-1/tasks');
+        expect(linkOf('agents')).toBe('/agents?workId=w-1');
+        expect(linkOf('teamMembers')).toBe('/works/w-1/members');
+        expect(linkOf('worksOwned')).toBe('/works?organizationId=org-1');
+    });
+
+    it('sends nobody to a page their role may not open', () => {
+        renderStats(companyFor(WorkMemberRole.VIEWER), ANSWER);
+
+        expect(screen.getByTestId('work-stat-value-team-members')).toHaveTextContent('3');
+        expect(linkOf('teamMembers')).toBeUndefined();
+    });
+
+    it('says that a number could not be read instead of showing 0', () => {
+        renderStats(companyFor(WorkMemberRole.OWNER), null);
+
+        const tile = screen.getByTestId('work-stat-tile-agents');
+        expect(tile).toHaveTextContent('states.readFailed');
+        expect(tile).not.toHaveTextContent('0');
+        expect(linkOf('agents')).toBeUndefined();
+    });
+
+    it('leads from a site that keeps its own users to its activity', () => {
+        renderStats({ ...WORK, kind: 'website', userRole: WorkMemberRole.OWNER } as Work, {
+            workId: 'w-1',
+            organizationId: null,
+            metrics: [{ id: 'registered-users', state: 'not_configured', reason: 'keptBySite' }],
+        });
+
+        expect(linkOf('states.keptBySite')).toBe('/works/w-1/activity');
     });
 });
