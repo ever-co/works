@@ -10220,8 +10220,8 @@
                 },
                 "price": {
                     "label": "Preis (optional)",
-                    "placeholder": "$24.00",
-                    "help": "Wird so angezeigt, wie Sie ihn schreiben, zum Beispiel $24.00. Auch „Price on request“ ist möglich. Höchstens 40 Zeichen.",
+                    "placeholder": "{amount}",
+                    "help": "Wird so angezeigt, wie Sie ihn schreiben, zum Beispiel {amount}. Auch „Price on request“ ist möglich. Höchstens 40 Zeichen.",
                     "edit": "Preis bearbeiten",
                     "editDescription": "Der Shop zeigt diesen Preis beim Produkt an. Lassen Sie das Feld leer, um den Preis zu entfernen."
                 },

@@ -1,4 +1,5 @@
 import type { BulkItemsAnswer, BulkItemsFailure } from '@/lib/api/types-only';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /** Each item is a commit of its own, so a larger group could keep one request open for minutes. */
 export const BULK_GROUP_SIZE = 5;
@@ -13,6 +14,8 @@ type BulkRun = {
     call: BulkCall;
     /** Called after each group, with the items of it that were changed. */
     onGroupDone: (group: string[], changed: string[]) => void;
+    /** The reason to show when a call got no answer. */
+    noAnswerText: string;
     wait?: (milliseconds: number) => Promise<void>;
 };
 
@@ -29,12 +32,15 @@ function groupsOf(slugs: readonly string[]): string[][] {
 }
 
 /** A call that never reached the server is a refusal too. */
-async function answerOf(call: BulkCall, group: string[]): Promise<BulkItemsAnswer> {
+async function answerOf(
+    call: BulkCall,
+    group: string[],
+    noAnswerText: string,
+): Promise<BulkItemsAnswer> {
     try {
         return await call(group);
     } catch (error) {
-        const refusal = error instanceof Error ? error.message : String(error);
-        return { failures: [], refusal };
+        return { failures: [], refusal: readableErrorMessage(error, noAnswerText) };
     }
 }
 
@@ -46,13 +52,14 @@ export async function runBulkItems({
     slugs,
     call,
     onGroupDone,
+    noAnswerText,
     wait = pause,
 }: BulkRun): Promise<BulkItemsFailure[]> {
     const failures: BulkItemsFailure[] = [];
     const groups = groupsOf(slugs);
     for (const [index, group] of groups.entries()) {
         const startedAt = Date.now();
-        const answer = await answerOf(call, group);
+        const answer = await answerOf(call, group, noAnswerText);
         const { refusal } = answer;
         if (refusal !== undefined) {
             const left = groups.slice(index).flat();

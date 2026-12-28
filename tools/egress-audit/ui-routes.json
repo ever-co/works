@@ -768,6 +768,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/works/:id/home-page",
+			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/home-page/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/works/:id/items",
 			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/items/page.tsx",
 			"source": "router"
