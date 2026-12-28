@@ -39,11 +39,14 @@ export function TaskSubtasksSection({
     initial = [],
     initialMeta = { total: 0, doneCount: 0 },
     initialError = null,
+    canAdd = true,
 }: {
     task: Task;
     initial?: TaskSubtaskRow[];
     initialMeta?: TaskSubtasksMeta;
     initialError?: string | null;
+    /** The API takes a new sub-task from the Task's owner only. */
+    canAdd?: boolean;
 }) {
     const t = useTranslations('dashboard.tasksPage.subtasks');
     const tStatus = useTranslations('dashboard.tasksPage.status');
@@ -54,8 +57,14 @@ export function TaskSubtasksSection({
 
     // Resolve agent chips to names. Only fetched when at least one row
     // actually carries an agent — an all-human checklist stays free.
-    const hasAgentChips = initial.some((row) => row.agentAssigneeIds.length > 0);
-    const agentNameById = useAgentNames(hasAgentChips);
+    const hasUnnamedAgents = initial.some((row) =>
+        row.agentAssigneeIds.some((agentId) => !row.agentAssigneeNames?.[agentId]),
+    );
+    const agentNameById = useAgentNames(hasUnnamedAgents);
+    const agentName = (row: TaskSubtaskRow, agentId: string) =>
+        row.agentAssigneeNames?.[agentId] ??
+        agentNameById.get(agentId) ??
+        `${agentId.slice(0, 8)}…`;
 
     const handleAdd = (e: React.FormEvent) => {
         e.preventDefault();
@@ -148,7 +157,7 @@ export function TaskSubtasksSection({
                                         data-testid="task-subtask-agent-chip"
                                     >
                                         <Bot className="w-3 h-3" aria-hidden />
-                                        {agentNameById.get(agentId) ?? `${agentId.slice(0, 8)}…`}
+                                        {agentName(row, agentId)}
                                     </span>
                                 ))}
                                 {row.requiresApproval && (
@@ -184,21 +193,23 @@ export function TaskSubtasksSection({
                 </ul>
             )}
 
-            <form onSubmit={handleAdd} className="mt-4 flex items-center gap-2">
-                <input
-                    type="text"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                    maxLength={200}
-                    placeholder={t('addPlaceholder')}
-                    disabled={pending}
-                    data-testid="task-subtask-input"
-                    className="min-w-0 flex-1 rounded-md border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark px-3 h-8 text-xs text-text dark:text-text-dark"
-                />
-                <Button type="submit" size="sm" disabled={pending || !title.trim()}>
-                    {pending ? '…' : t('add')}
-                </Button>
-            </form>
+            {canAdd && (
+                <form onSubmit={handleAdd} className="mt-4 flex items-center gap-2">
+                    <input
+                        type="text"
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
+                        maxLength={200}
+                        placeholder={t('addPlaceholder')}
+                        disabled={pending}
+                        data-testid="task-subtask-input"
+                        className="min-w-0 flex-1 rounded-md border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark px-3 h-8 text-xs text-text dark:text-text-dark"
+                    />
+                    <Button type="submit" size="sm" disabled={pending || !title.trim()}>
+                        {pending ? '…' : t('add')}
+                    </Button>
+                </form>
+            )}
             {error && (
                 <p className="text-xs text-danger mt-2" role="alert">
                     {error}
