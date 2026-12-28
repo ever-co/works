@@ -56,8 +56,10 @@ import {
     describeRunBudgetDecision,
     describeUnfinishedWork,
     escalateRunBudgetStop,
-    keepWorkOfStoppedRun,
+    keepWorkOfRun,
+    postEarlyRunEnd,
     postRunBudgetStop,
+    type EarlyRunEnd,
     type RunBudgetStop,
 } from './run-budget-stop';
 
@@ -787,7 +789,18 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 task: taskRow,
                 workspace: provisioned,
             };
-            const warnRunBudgetStop = (message: string) => triggerLogger.warn(message);
+            // What a run changed outlives it only on the Task's branch: saved before the run is
+            // recorded as ended, so the run that starts next already finds it there.
+            const keepWork = () =>
+                keepWorkOfRun(appContext, runBudgetStop, (message) => triggerLogger.warn(message));
+            const finishEarly = async (
+                end: TaskRunTerminalStatus,
+                reason: EarlyRunEnd,
+            ): Promise<void> => {
+                const work = await keepWork();
+                await finishRun(end);
+                await bestEffort(() => postEarlyRunEnd(appContext, runBudgetStop, reason, work));
+            };
 
             // Wave 3 M3 — the PR gate: "a red check opens no PR". After the
             // agent loop succeeds and BEFORE any terminal bookkeeping or the
@@ -1086,7 +1099,7 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                     // a gate that did not run must not pass anything.
                     const message = error instanceof Error ? error.message : String(error);
                     await runs.markFailed(run.id, `Quality gate execution failed: ${message}`);
-                    await finishRun('failed');
+                    await finishEarly('failed', 'failed');
                     return {
                         status: 'failed',
                         reason: 'gate-execution-failed',
@@ -1113,10 +1126,10 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                     // Red after every allowed attempt — or 'skipped' when the
                     // required policy found zero checks — or (G2) green
                     // checks whose output does not satisfy the Task's
-                    // acceptance criteria. Either way: no finalize, no PR.
-                    // The workspace and the Task's branchState stay exactly
-                    // as they are; a human reply in task chat resumes the
-                    // agent, which re-runs the checks.
+                    // acceptance criteria. Either way: no finalize, no PR, and
+                    // the Task stays where it is. What was changed is saved on
+                    // the Task's branch; a human reply in task chat resumes
+                    // the agent from there, which re-runs the checks.
                     const requiredFailed = filterRequiredGateFailures(
                         gateOutcome.results,
                         resolvedChecks,
@@ -1136,16 +1149,12 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                                 .join(', ')} — PR withheld.`;
                     let summary = gateSummary;
                     let runBudgetNote: string[] = [];
+                    const workNote = describeUnfinishedWork(await keepWork());
+                    const workLines = workNote ? ['', workNote] : [];
                     if (iterateStop === 'run-budget') {
                         const sentence = runBudgetStopSentence(runBudgetStop.capCents);
-                        const work = await keepWorkOfStoppedRun(
-                            appContext,
-                            runBudgetStop,
-                            warnRunBudgetStop,
-                        );
-                        const workNote = describeUnfinishedWork(work);
                         summary = `${sentence} ${gateSummary}`;
-                        runBudgetNote = ['', sentence, ...(workNote ? [workNote] : [])];
+                        runBudgetNote = ['', sentence];
                         // Waiting for a person, so the run can be resumed.
                         await bestEffort(() => runner.markAwaitingInput(claimedRunId, true));
                     }
@@ -1172,6 +1181,7 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                         ? [
                               `Every acceptance check passed, but the acceptance review found the task is not done after ${gateAttempts} ${attemptNoun} — no PR was opened.`,
                               ...stopNote,
+                              ...workLines,
                               '',
                               `Reviewer verdict: ${judgement?.reason || 'acceptance criteria unmet'}`,
                               ...(judgement && judgement.unmet.length > 0
@@ -1181,10 +1191,14 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                               "Close the gaps (or adjust the task's acceptance criteria), then send a message here to re-run.",
                           ].join('\n')
                         : resolvedChecks.length === 0
-                          ? 'Quality gate: no checks configured, and this Work requires acceptance checks — no PR was opened. Add checks to the Task or to the Work defaults, then send a message here to re-run.'
+                          ? [
+                                'Quality gate: no checks configured, and this Work requires acceptance checks — no PR was opened. Add checks to the Task or to the Work defaults, then send a message here to re-run.',
+                                ...workLines,
+                            ].join('\n')
                           : [
                                 `Quality gate red after ${gateAttempts} ${attemptNoun} — no PR was opened.`,
                                 ...stopNote,
+                                ...workLines,
                                 '',
                                 'Failed checks:',
                                 ...requiredFailed.map(
@@ -1324,14 +1338,18 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                     await finishRun('failed');
                     break;
                 case 'budget-blocked':
-                case 'dispatch-failed':
-                    // The run was refused or its model call failed. `AgentRunService` already
-                    // marked the row `failed`, with the reason.
+                    // Refused before it did anything. `AgentRunService` already marked the row
+                    // `failed`, with the reason.
                     await finishRun('failed');
                     break;
+                case 'dispatch-failed':
+                    // A model call failed, maybe after many good ones. The row says `failed`.
+                    await finishEarly('failed', 'failed');
+                    break;
                 case 'cancelled':
-                    // The row already says `cancelled`: a person stopped the run.
-                    await finishRun('cancelled');
+                    // The row already says `cancelled`: a person stopped the run. The work is
+                    // kept all the same, they can discard the branch.
+                    await finishEarly('cancelled', 'interrupted');
                     break;
                 case 'interrupted':
                     // Run steering (Wave 4 M5) — a human stopped the loop between
@@ -1340,16 +1358,12 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                     // `runSucceeded` is false for this status, so the gate and
                     // the PR step below are skipped by construction — an
                     // interrupted run must not be graded or shipped.
-                    await finishRun('completed');
+                    await finishEarly('completed', 'interrupted');
                     break;
                 case 'run-budget-reached': {
                     // The row is already closed, with the sentence that names the cap. What is
                     // owed is the person's side: the work kept, the thread and "Needs you" told.
-                    const work = await keepWorkOfStoppedRun(
-                        appContext,
-                        runBudgetStop,
-                        warnRunBudgetStop,
-                    );
+                    const work = await keepWork();
                     await finishRun('completed');
                     // A review run gave its review back and cannot be resumed: nothing to decide.
                     if (!reviewRun) {
