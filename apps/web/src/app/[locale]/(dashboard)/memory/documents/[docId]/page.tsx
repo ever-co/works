@@ -34,9 +34,8 @@ async function orNull<T>(request: Promise<T>): Promise<T | null> {
     }
 }
 
-const findDocument = cache(
-    (docId: string): Promise<KbLibraryDocumentDto | null> =>
-        orNull(knowledgeLibraryAPI.getDocument(docId)),
+const findDocument = cache((docId: string): Promise<KbLibraryDocumentDto | null> =>
+    orNull(knowledgeLibraryAPI.getDocument(docId)),
 );
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
