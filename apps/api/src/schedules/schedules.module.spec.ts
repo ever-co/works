@@ -23,6 +23,9 @@ jest.mock('@ever-works/agent/schedules', () => ({
 jest.mock('./schedules.controller', () => ({
     SchedulesController: class SchedulesController {},
 }));
+jest.mock('./work-schedule-control.module', () => ({
+    WorkScheduleControlModule: class WorkScheduleControlModule {},
+}));
 
 import 'reflect-metadata';
 import {
@@ -31,6 +34,7 @@ import {
 } from '@ever-works/agent/schedules';
 import { SchedulesController } from './schedules.controller';
 import { SchedulesModule } from './schedules.module';
+import { WorkScheduleControlModule } from './work-schedule-control.module';
 
 const meta = (key: string): unknown[] => Reflect.getMetadata(key, SchedulesModule) ?? [];
 
@@ -41,6 +45,10 @@ describe('api-side SchedulesModule — wiring', () => {
 
     it('imports ScheduleControlsModule — without it every control route answers 503', () => {
         expect(meta('imports')).toContain(ScheduleControlsModule);
+    });
+
+    it('imports WorkScheduleControlModule — without it the schedules of a Work answer 503', () => {
+        expect(meta('imports')).toContain(WorkScheduleControlModule);
     });
 
     it('mounts SchedulesController', () => {
