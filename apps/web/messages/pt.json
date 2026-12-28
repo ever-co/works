@@ -5729,7 +5729,7 @@
                     "local": "Meu horário local",
                     "utc": "UTC",
                     "current": "Os horários são exibidos no fuso horário {zone}.",
-                    "unset": "Nenhum fuso horário escolhido ainda: os horários são exibidos em UTC.",
+                    "unset": "Nenhum fuso horário escolhido ainda: os horários são exibidos no fuso horário deste navegador.",
                     "saveFailed": "Não foi possível salvar seu fuso horário."
                 }
             },

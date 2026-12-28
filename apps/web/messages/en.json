@@ -6300,7 +6300,7 @@
                     "local": "My local time",
                     "utc": "UTC",
                     "current": "Times are shown in {zone}.",
-                    "unset": "No time zone chosen yet — times are shown in UTC.",
+                    "unset": "No time zone chosen yet: times are shown in this browser's time zone.",
                     "saveFailed": "Couldn't save your time zone."
                 }
             },

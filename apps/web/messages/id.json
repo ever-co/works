@@ -5729,7 +5729,7 @@
                     "local": "Waktu setempat saya",
                     "utc": "UTC",
                     "current": "Waktu ditampilkan dalam {zone}.",
-                    "unset": "Belum ada zona waktu yang dipilih: waktu ditampilkan dalam UTC.",
+                    "unset": "Belum ada zona waktu yang dipilih: waktu ditampilkan dalam zona waktu browser ini.",
                     "saveFailed": "Tidak dapat menyimpan zona waktu Anda."
                 }
             },

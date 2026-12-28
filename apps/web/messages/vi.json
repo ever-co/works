@@ -5729,7 +5729,7 @@
                     "local": "Giờ địa phương của tôi",
                     "utc": "UTC",
                     "current": "Thời gian được hiển thị theo {zone}.",
-                    "unset": "Chưa chọn múi giờ: thời gian được hiển thị theo UTC.",
+                    "unset": "Chưa chọn múi giờ: thời gian được hiển thị theo múi giờ của trình duyệt này.",
                     "saveFailed": "Không thể lưu múi giờ của bạn."
                 }
             },

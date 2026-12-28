@@ -5729,7 +5729,7 @@
                     "local": "Yerel saatim",
                     "utc": "UTC",
                     "current": "Saatler {zone} saat dilimine göre gösteriliyor.",
-                    "unset": "Henüz saat dilimi seçilmedi: saatler UTC'ye göre gösteriliyor.",
+                    "unset": "Henüz saat dilimi seçilmedi: saatler bu tarayıcının saat dilimine göre gösteriliyor.",
                     "saveFailed": "Saat diliminiz kaydedilemedi."
                 }
             },

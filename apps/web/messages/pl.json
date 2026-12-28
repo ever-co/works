@@ -5729,7 +5729,7 @@
                     "local": "Mój czas lokalny",
                     "utc": "UTC",
                     "current": "Godziny są pokazywane w strefie {zone}.",
-                    "unset": "Nie wybrano jeszcze strefy czasowej: godziny są pokazywane w UTC.",
+                    "unset": "Nie wybrano jeszcze strefy czasowej: godziny są pokazywane w strefie tej przeglądarki.",
                     "saveFailed": "Nie udało się zapisać strefy czasowej."
                 }
             },

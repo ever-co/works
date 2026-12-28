@@ -5970,7 +5970,7 @@
                     "local": "Mi hora local",
                     "utc": "UTC",
                     "current": "Las horas se muestran en la zona horaria {zone}.",
-                    "unset": "Aún no has elegido una zona horaria: las horas se muestran en UTC.",
+                    "unset": "Aún no has elegido una zona horaria: las horas se muestran en la zona horaria de este navegador.",
                     "saveFailed": "No se pudo guardar tu zona horaria."
                 }
             },
