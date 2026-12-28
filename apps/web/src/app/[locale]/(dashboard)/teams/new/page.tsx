@@ -4,6 +4,7 @@ import { Users } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { teamsAPI, type Team } from '@/lib/api/teams';
 import { agentsAPI, type Agent } from '@/lib/api/agents';
+import { PageListLoadFailed } from '@/components/common/ListLoadFailed';
 import { NewTeamDialog } from '@/components/teams/NewTeamDialog';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,7 +20,15 @@ export async function generateMetadata(): Promise<Metadata> {
  * flaky API renders an option-less select instead of a 500.
  */
 export default async function NewTeamPage() {
-    const orgs = await teamsAPI.listOrganizations();
+    const orgs = await teamsAPI.findOrganizations();
+
+    if (!orgs) {
+        return (
+            <div className="p-6 max-w-screen-2xl mx-auto">
+                <PageListLoadFailed list="organizations" />
+            </div>
+        );
+    }
 
     if (orgs.length === 0) {
         const t = await getTranslations('dashboard.teamsPage');
