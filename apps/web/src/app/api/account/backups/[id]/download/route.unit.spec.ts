@@ -9,6 +9,7 @@ vi.mock('@/lib/constants', () => ({
     API_URL: 'http://api.example',
 }));
 
+import { getAuthAccessCookie } from '@/lib/auth/cookies';
 import { GET } from './route';
 
 const PATH = 'http://web.example/api/account/backups/backup-1/download';
@@ -68,6 +69,26 @@ describe('GET /api/account/backups/:id/download', () => {
         expect(response.headers.get('content-length')).toBe('9');
         expect(response.headers.get('x-checksum-sha256')).toBe('abc123');
         expect(response.headers.get('set-cookie')).toBeNull();
+    });
+
+    it('gives the file a name of its own when the API sends none', async () => {
+        fetchMock.mockResolvedValueOnce(new Response('zip-bytes', { status: 200 }));
+
+        const response = await download('?token=link-token');
+
+        expect(response.headers.get('content-disposition')).toBe(
+            'attachment; filename="everworks-backup.zip"',
+        );
+    });
+
+    it('lets the API refuse a visitor who is signed out', async () => {
+        vi.mocked(getAuthAccessCookie).mockResolvedValueOnce(undefined);
+        fetchMock.mockResolvedValueOnce(new Response('{}', { status: 401 }));
+
+        const response = await download('?token=link-token');
+
+        expect(upstream().headers.has('Authorization')).toBe(false);
+        expect(response.status).toBe(401);
     });
 
     it('passes a refusal on and never presents it as a file', async () => {
