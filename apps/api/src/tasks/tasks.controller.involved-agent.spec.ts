@@ -35,7 +35,7 @@ describe('TasksController: list of the Tasks an Agent takes part in', () => {
 
     it("narrows the caller's own list to that Agent", async () => {
         const { controller, list } = make();
-        const omitted = Array.from({ length: 19 }, () => undefined);
+        const omitted = Array.from({ length: 20 }, () => undefined);
 
         await controller.list(auth, ...(omitted as []), AGENT);
 
