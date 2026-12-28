@@ -1,6 +1,7 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
 import { INBOX_ITEM_KINDS, type InboxItemDto } from '@ever-works/contracts';
+import { readCount } from '../../utils/count-option';
 import { oneLine } from '../../utils/plain-text';
 import { runPlatformCommand } from '../../utils/platform-command';
 import { addJsonOption, CommandRefusal, type ScriptOptions } from '../../utils/script-command';
@@ -32,16 +33,6 @@ interface InboxList {
     hasMore: boolean;
 }
 
-function readLimit(limit: string): number {
-    const count = Number(limit);
-    if (!Number.isInteger(count) || count < 1) {
-        throw new CommandRefusal('invalid', '--limit must be a whole number above 0.', {
-            option: '--limit',
-        });
-    }
-    return count;
-}
-
 function checkKind(kind: string | undefined): void {
     if (kind === undefined) {
         return;
@@ -63,7 +54,7 @@ function isAskedFor(message: InboxItemDto, options: ListOptions): boolean {
 
 /** Reads page after page: the platform itself does not filter by kind or by unread. */
 async function listMessages(options: ListOptions): Promise<InboxList> {
-    const limit = readLimit(options.limit);
+    const limit = readCount(options.limit, '--limit');
     checkKind(options.kind);
     let taskId: string | undefined;
     if (options.task) {

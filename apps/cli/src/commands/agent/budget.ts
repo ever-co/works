@@ -5,22 +5,22 @@ import { fleetRequest } from '../fleet/fleet-client';
 import { resolveAgentId } from './agents';
 import { formatMoney } from './run-output';
 
-export interface AgentBudget {
+/** What an Agent or a Mission spent in a period. */
+export interface Budget {
     currentSpendCents: number;
     /** What it may spend in one period, or null without a limit. */
     capCents: number | null;
-    intervalUnit: string | null;
     periodStart: string;
     periodEnd: string;
     currency: string;
 }
 
-export async function loadBudget(agentId: string): Promise<AgentBudget> {
-    return fleetRequest<AgentBudget>({ method: 'GET', path: `/agents/${agentId}/budget` });
+export async function loadBudget(agentId: string): Promise<Budget> {
+    return fleetRequest<Budget>({ method: 'GET', path: `/agents/${agentId}/budget` });
 }
 
 /** `$4.20 of $20.00 spent, starts again on 1/1/2027`. */
-export function describeBudget(budget: AgentBudget): string {
+export function describeBudget(budget: Budget): string {
     const spent = formatMoney(budget.currentSpendCents, budget.currency);
     const start = new Date(budget.periodStart).toLocaleDateString();
     if (budget.capCents === null) {

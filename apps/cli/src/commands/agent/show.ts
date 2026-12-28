@@ -8,7 +8,7 @@ import { orNull, runPlatformCommand } from '../../utils/platform-command';
 import { addJsonOption, type ScriptOptions } from '../../utils/script-command';
 import { fleetTable } from '../fleet/fleet-output';
 import { findAgent, type Agent } from './agents';
-import { describeBudget, loadBudget, type AgentBudget } from './budget';
+import { describeBudget, loadBudget, type Budget } from './budget';
 import { loadOpenRuns } from './open-runs';
 import { countRuns } from './run-output';
 import { describeAgentState, loadStates } from './states';
@@ -19,7 +19,7 @@ interface AgentDetail {
     state: AgentStatusDto | null;
     openRuns: AgentRun[];
     /** Null for an Agent of somebody else: only the owner reads it. */
-    budget: AgentBudget | null;
+    budget: Budget | null;
 }
 
 async function loadDetail(reference: string): Promise<AgentDetail> {

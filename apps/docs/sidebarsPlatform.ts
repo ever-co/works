@@ -445,6 +445,7 @@ const sidebars: SidebarsConfig = {
 				'cli/task-commands',
 				'cli/agent-commands',
 				'cli/inbox-commands',
+				'cli/mission-and-idea-commands',
 				'cli/internal-cli',
 				'cli/plugin-commands',
 				'cli/generation-commands'
