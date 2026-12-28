@@ -202,9 +202,7 @@ describe('SkillReadinessPanel', () => {
                 })}
             />,
         );
-        expect(screen.getByRole('link', { name: 'fixAttach' }).getAttribute('href')).toBe(
-            '#skill-bindings',
-        );
+        expect(screen.getByRole('button', { name: 'fixHere' })).toBeTruthy();
         expect(screen.getByText('needsSetupMuted')).toBeTruthy();
     });
 

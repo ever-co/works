@@ -7,27 +7,31 @@ import { Gauge, RefreshCw } from 'lucide-react';
 import {
     deriveSkillCardState,
     type SkillCardState,
+    type SkillOpenRepair,
     type SkillReadinessDetail,
 } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
-import type { Skill } from '@/lib/api/skills';
+import type { Skill, SkillReadiness } from '@/lib/api/skills';
 import { refreshSkillReadiness, setSkillEnabled } from '@/lib/api/skill-shelf-client';
 import {
     SKILL_CARD_STATE_BODY_KEYS,
     SKILL_REQUIREMENT_KIND_KEYS,
+    isSkillMuted,
     skillRequirementFixHref,
     skillRequirementFixLabelKey,
     skillRequirementStatusKey,
 } from '@/lib/skill-readiness';
 import { SkillReadinessBadge } from './SkillReadinessBadge';
+import { SkillRepairActions } from './SkillRepairActions';
 
 interface PanelState {
     cardState: SkillCardState;
     detail: SkillReadinessDetail | null;
     checkedAt: string | null;
     stale: boolean;
+    openRepair: SkillOpenRepair | null;
 }
 
 /**
@@ -48,22 +52,27 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
         detail: skill.readinessDetail ?? null,
         checkedAt: skill.readinessCheckedAt ?? null,
         stale: false,
+        openRepair: skill.openRepair ?? null,
     });
     const [error, setError] = useState<string | null>(null);
     const [checking, startChecking] = useTransition();
     const [switching, startSwitching] = useTransition();
 
+    const showReadiness = (next: Omit<SkillReadiness, 'id' | 'readiness'>) => {
+        setState((current) => ({
+            cardState: next.cardState,
+            detail: next.readinessDetail,
+            checkedAt: next.readinessCheckedAt,
+            stale: Boolean(next.stale),
+            openRepair: next.openRepair === undefined ? current.openRepair : next.openRepair,
+        }));
+    };
+
     const recheck = () => {
         setError(null);
         startChecking(async () => {
             try {
-                const result = await refreshSkillReadiness(skill.id);
-                setState({
-                    cardState: result.cardState,
-                    detail: result.readinessDetail,
-                    checkedAt: result.readinessCheckedAt,
-                    stale: Boolean(result.stale),
-                });
+                showReadiness(await refreshSkillReadiness(skill.id));
             } catch {
                 setError(t('recheckFailed'));
             }
@@ -97,10 +106,7 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
     };
 
     const requirements = state.detail?.requirements ?? [];
-    const muted =
-        state.cardState === 'needs_setup' &&
-        (state.detail?.boundTargetCount ?? 0) > 0 &&
-        state.detail?.mutedBindingCount === state.detail?.boundTargetCount;
+    const muted = isSkillMuted(state.cardState, state.detail);
 
     return (
         <>
@@ -164,10 +170,6 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
                                 >
                                     {t('fixSwitchOn')}
                                 </button>
-                            ) : state.cardState === 'needs_setup' ? (
-                                <a href="#skill-bindings" className="underline underline-offset-2">
-                                    {t('fixAttach')}
-                                </a>
                             ) : null
                         }
                     />
@@ -187,6 +189,16 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
                         </p>
                     ) : null}
                 </div>
+                <SkillRepairActions
+                    skill={skill}
+                    state={state.cardState}
+                    detail={state.detail}
+                    openRepair={state.openRepair}
+                    onRepaired={showReadiness}
+                    onAlreadyOpen={(openRepair) =>
+                        setState((current) => ({ ...current, openRepair }))
+                    }
+                />
             </section>
 
             <section
