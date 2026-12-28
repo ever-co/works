@@ -97,6 +97,8 @@ export abstract class BaseAiProvider extends BasePlugin implements IAiProviderPl
 		if (this.aiOps) {
 			const result = await this.aiOps.testConnection(this.resolveConfig(settings));
 			if (result.success) return { ok: true };
+			const isUnclear = result.status === 400;
+			if (isUnclear && (await this.isModelListRefused(settings))) return { ok: false, rejected: true };
 			const reason = new Error(result.error ?? 'The connection test failed');
 			throw Object.assign(reason, { status: result.status });
 		}
@@ -104,6 +106,20 @@ export abstract class BaseAiProvider extends BasePlugin implements IAiProviderPl
 		// `isAvailable` only says no: reading the models again brings the reason.
 		await this.listModels(settings);
 		return { ok: false, rejected: false };
+	}
+
+	/**
+	 * A few providers answer 400, a wrong request, for a key they don't know, often without a readable
+	 * reason. A request for the model list has nothing that can be wrong but the key.
+	 */
+	private async isModelListRefused(settings: PluginSettings): Promise<boolean> {
+		try {
+			await this.listModels(settings);
+			return false;
+		} catch (error) {
+			const status = (error as { status?: unknown } | null)?.status;
+			return status === 400 || status === 401 || status === 403;
+		}
 	}
 
 	getCapabilities(): AiModelCapabilities {

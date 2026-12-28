@@ -160,6 +160,27 @@ describe('BaseAiProvider.checkCredential', () => {
 		await expect(provider.checkCredential({ apiKey: 'good' })).rejects.toMatchObject({ status: undefined });
 	});
 
+	it('asks for the models when a 400 leaves open whether the key or the test was wrong', async () => {
+		const provider = new TestAiProvider();
+		await provider.onLoad(context);
+		const operations = vi.mocked(AiOperations).mock.results[0].value;
+		operations.testConnection.mockResolvedValue({
+			success: false,
+			error: '400 status code (no body)',
+			status: 400
+		});
+		const listModels = vi.spyOn(provider, 'listModels');
+
+		await expect(provider.checkCredential({ apiKey: 'good' })).rejects.toMatchObject({ status: 400 });
+
+		const refusal = Object.assign(new Error('Failed to list models: 400 Bad Request'), { status: 400 });
+		listModels.mockRejectedValue(refusal);
+		await expect(provider.checkCredential({ apiKey: 'bad' })).resolves.toEqual({ ok: false, rejected: true });
+
+		listModels.mockRejectedValue(new Error('ECONNRESET'));
+		await expect(provider.checkCredential({ apiKey: 'good' })).rejects.toMatchObject({ status: 400 });
+	});
+
 	it('hands on why the models could not be read when nothing else can be asked', async () => {
 		const provider = new TestAiProvider();
 		vi.spyOn(provider, 'listModels').mockRejectedValue(new Error('ECONNRESET'));
