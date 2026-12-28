@@ -1,10 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { taskLabelsAfter, typedTaskLabels } from './task-labels.shared';
+import { hasTooLongTaskLabel, taskLabelsAfter, typedTaskLabels } from './task-labels.shared';
 
 describe('typedTaskLabels', () => {
     it('reads a line of labels separated by commas, each once and within the API cap', () => {
         expect(typedTaskLabels(' urgent, , Urgent,header ')).toEqual(['urgent', 'header']);
         expect(typedTaskLabels('x'.repeat(90))).toEqual(['x'.repeat(80)]);
+    });
+});
+
+describe('hasTooLongTaskLabel', () => {
+    it('measures each label, not the whole line', () => {
+        const longest = 'x'.repeat(80);
+        expect(hasTooLongTaskLabel(`${longest}, ${longest} `)).toBe(false);
+        expect(hasTooLongTaskLabel(`urgent, ${longest}y`)).toBe(true);
     });
 });
 
