@@ -4,7 +4,9 @@ import { InjectRepository } from '@nestjs/typeorm';
 import {
     Brackets,
     type EntityManager,
+    In,
     LessThanOrEqual,
+    Not,
     Repository,
     type SelectQueryBuilder,
 } from 'typeorm';
@@ -461,6 +463,16 @@ export class TaskRepository {
             qb.andWhere(scopePredicate.clause, scopePredicate.parameters);
         }
         return qb.getMany();
+    }
+
+    /** Those of the Tasks that are neither done nor cancelled. */
+    async findUnfinishedIds(ids: readonly string[]): Promise<string[]> {
+        if (ids.length === 0) return [];
+        const rows = await this.repository.find({
+            select: { id: true },
+            where: { id: In([...ids]), status: Not(In(TERMINAL_TASK_STATUSES)) },
+        });
+        return rows.map((row) => row.id);
     }
 
     /** The shared filter / count / order / page tail of the two list reads. */

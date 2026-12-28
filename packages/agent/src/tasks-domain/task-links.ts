@@ -26,7 +26,7 @@ export interface TaskLink {
 
 export interface TaskLinks {
     links: TaskLink[];
-    /** Tasks this one waits for that the reader may not open: counted, never named. */
+    /** Unfinished Tasks this one waits for that the reader may not open: counted, never named. */
     hiddenBlockers: number;
     /** The reader owns the Task, so links can be added to it. */
     canAdd: boolean;
@@ -87,22 +87,30 @@ function relationRow(taskId: string, relation: TaskRelation): TaskLinkRow {
     return { ...shared, kind: INCOMING_KIND[relation.kind], otherTaskId: relation.taskId };
 }
 
+/** The blocking Tasks that are not among those the reader may open. */
+export function hiddenBlockerIds(
+    rows: readonly TaskLinkRow[],
+    readable: readonly Task[],
+): string[] {
+    const readableIds = new Set(readable.map((other) => other.id));
+    return rows
+        .filter((row) => row.kind === 'blocked-by' && !readableIds.has(row.otherTaskId))
+        .map((row) => row.otherTaskId);
+}
+
 /** The links a reader sees: the ones whose other Task is among those they may open. */
 export function describeTaskLinks(
     task: Task,
     rows: readonly TaskLinkRow[],
     readable: readonly Task[],
+    hiddenBlockers: number,
     readerUserId: string,
 ): TaskLinks {
     const others = new Map(readable.map((other) => [other.id, other]));
     const links: TaskLink[] = [];
-    let hiddenBlockers = 0;
     for (const row of rows) {
         const other = others.get(row.otherTaskId);
-        if (!other) {
-            if (row.kind === 'blocked-by') hiddenBlockers += 1;
-            continue;
-        }
+        if (!other) continue;
         const holder = row.heldByTaskId === task.id ? task : other;
         links.push({
             id: row.id,
