@@ -72,9 +72,9 @@ Open the **Attached Works** panel on the Mission detail page, pick a Work, choos
 
 Over the API the same three moves are `GET /api/me/missions/:id/works`, `POST /api/me/missions/:id/works` with `{ "workId": "…", "relation": "operates" }`, and `DELETE /api/me/missions/:id/works/:workId/:relation`. Both endpoints must belong to the same owner, and deleting a Mission deletes only these relation rows — the Works survive.
 
-:::note Missions carry their own guardrail override
+:::note Missions carry their own guardrails
 
-The Mission detail page has a **Guardrails override** section. Left alone it reports _"No overrides set — using your global Work-agent guardrails"_; set anything there and it reads _"Custom guardrail overrides are active on this Mission."_ The per-Mission caps behind it — works per run, items per Work, budget per run, approval thresholds, dry-run — are documented in [Budgets & Usage](../features/budgets-and-usage.md).
+The Mission page has a **Guardrails** box. It says which guardrails the Mission's runs follow, and **Edit guardrails** sets the two that have an effect: approval before new Tasks start, and the most a run on one of your computers may spend. The other values a Mission can store are listed in [Budgets & Usage](../features/budgets-and-usage.md#per-mission-caps).
 
 :::
 

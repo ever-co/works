@@ -4246,7 +4246,8 @@
                 "needsAnswer": "Wacht op invoer",
                 "unavailable": "De runs van deze Missie konden niet worden geladen.",
                 "ownOnly": "Hier staan alleen je eigen runs.",
-                "more": "{count, plural, one {Nog # run} other {Nog # runs}}"
+                "more": "{count, plural, one {Nog # run} other {Nog # runs}}",
+                "moreIdeas": "Er staan meer Ideeën in de wachtrij of ze worden gebouwd. Je vindt ze allemaal onder “{section}” op deze pagina."
             },
             "ideas": {
                 "empty": "Deze Missie heeft nog geen Ideeën gegenereerd."

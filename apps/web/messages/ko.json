@@ -4246,7 +4246,8 @@
                 "needsAnswer": "입력 필요",
                 "unavailable": "이 미션의 실행을 불러오지 못했습니다.",
                 "ownOnly": "여기에는 본인의 실행만 표시됩니다.",
-                "more": "실행 {count, plural, other {#개 더}}"
+                "more": "실행 {count, plural, other {#개 더}}",
+                "moreIdeas": "대기열에 있거나 빌드 중인 아이디어가 더 있습니다. 모두 이 페이지의 “{section}”에 있습니다."
             },
             "ideas": {
                 "empty": "이 미션에서 생성된 아이디어가 아직 없습니다."

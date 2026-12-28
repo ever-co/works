@@ -4246,7 +4246,8 @@
                 "needsAnswer": "入力待ち",
                 "unavailable": "このミッションの実行を読み込めませんでした。",
                 "ownOnly": "ここには、ご自分の実行だけが表示されます。",
-                "more": "他 {count, plural, other {# 件の実行}}"
+                "more": "他 {count, plural, other {# 件の実行}}",
+                "moreIdeas": "ほかにも待機中またはビルド中のアイデアがあります。すべてこのページの「{section}」にあります。"
             },
             "ideas": {
                 "empty": "このミッションから生成されたアイデアはまだありません。"
