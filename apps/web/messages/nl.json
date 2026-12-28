@@ -10428,11 +10428,14 @@
                 "inherited": {
                     "bannerLabel": "Melding voor overgenomen document",
                     "bannerTitle": "Overgenomen van organisatie",
-                    "bannerDescription": "Dit document is eigendom van je organisatie en is hier alleen-lezen. Overschrijf lokaal om een bewerkbare kopie in dit Work te forken.",
-                    "overrideCta": "Lokaal overschrijven",
-                    "overrideCtaBusy": "Forken…",
+                    "bannerDescription": "Dit document is van je organisatie en kan hier alleen worden gelezen. Overschrijf het om je eigen versie voor dit Work te schrijven.",
+                    "overrideCta": "Overschrijven in dit Work",
+                    "overrideCtaBusy": "Kopiëren…",
                     "overrideCtaPendingTooltip": "Beschikbaar zodra de overschrijfactie wordt geleverd in rij 38d",
-                    "overrideErrorFallback": "Het overgenomen document kon niet worden geforkt. Probeer opnieuw of vernieuw de pagina."
+                    "overrideErrorFallback": "Het document kon niet naar dit Work worden gekopieerd. Probeer het opnieuw of laad de pagina opnieuw.",
+                    "viewerDescription": "Dit document is van je organisatie en kan hier alleen worden gelezen.",
+                    "badge": "Overgenomen",
+                    "loadFailed": "De documenten van je organisatie konden niet worden geladen. Laad de pagina opnieuw om het nog eens te proberen."
                 },
                 "status": {
                     "draft": "Concept",
@@ -10605,7 +10608,7 @@
                     "historyComingSoon": "De weergave van de Git-geschiedenis komt in de volgende kennisbankrelease."
                 },
                 "addDoc": {
-                    "button": "+ Toevoegen",
+                    "button": "Nieuw document",
                     "title": "Nieuw document maken",
                     "subtitle": "Kies een klasse, geef het document een naam, voeg een optionele beschrijving en tags toe. De editor opent na maken.",
                     "classLabel": "Klasse",
@@ -10900,6 +10903,40 @@
                     "citations": "{count}x geciteerd",
                     "total": "Keren opgehaald in de afgelopen {days} dagen: {count}",
                     "close": "Sluiten"
+                },
+                "starters": {
+                    "heading": "Schrijf op wat dit Work moet weten",
+                    "lead": "Kies een onderwerp. Het document opent met een korte opzet om in te vullen.",
+                    "brand": {
+                        "title": "Leg je merkstem vast",
+                        "text": "Hoe je wilt klinken: een paar regels en voorbeelden.",
+                        "documentTitle": "Merkstem",
+                        "outline": "## Zo klinken wij\n\n## Woorden die we gebruiken\n\n## Woorden die we vermijden\n"
+                    },
+                    "legal": {
+                        "title": "Voeg je juridische tekst toe",
+                        "text": "Teksten die precies zo moeten verschijnen, zoals een disclaimer.",
+                        "documentTitle": "Juridische tekst",
+                        "outline": "## Uitsluiting van aansprakelijkheid\n\n## Bedrijfsgegevens\n"
+                    },
+                    "personas": {
+                        "title": "Beschrijf je kopers",
+                        "text": "Voor wie je schrijft en wat zij willen weten.",
+                        "documentTitle": "Onze kopers",
+                        "outline": "## Wie ze zijn\n\n## Wat ze nodig hebben\n\n## Wat hen tegenhoudt om te kopen\n"
+                    },
+                    "glossary": {
+                        "title": "Maak een lijst van je termen",
+                        "text": "Namen en termen die altijd op dezelfde manier geschreven moeten worden.",
+                        "documentTitle": "Woordenlijst",
+                        "outline": "## Termen die we gebruiken\n\n## Termen die we vermijden\n"
+                    },
+                    "style": {
+                        "title": "Bepaal je schrijfstijl",
+                        "text": "Regels voor grammatica, werkwoordstijd en opmaak voor elke tekst.",
+                        "documentTitle": "Schrijfstijl",
+                        "outline": "## Grammatica en werkwoordstijd\n\n## Opmaak\n"
+                    }
                 }
             },
             "runsSummary": {

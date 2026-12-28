@@ -10669,11 +10669,14 @@
                 "inherited": {
                     "bannerLabel": "Hinweis zu geerbtem Dokument",
                     "bannerTitle": "Von der Organisation geerbt",
-                    "bannerDescription": "Dieses Dokument gehört Ihrer Organisation und ist hier schreibgeschützt. Lokal überschreiben, um eine bearbeitbare Kopie in dieses Work zu forken.",
-                    "overrideCta": "Lokal überschreiben",
-                    "overrideCtaBusy": "Wird geforkt…",
+                    "bannerDescription": "Dieses Dokument gehört Ihrer Organisation und kann hier nur gelesen werden. Überschreiben Sie es, um eine eigene Fassung für dieses Work zu schreiben.",
+                    "overrideCta": "In diesem Work überschreiben",
+                    "overrideCtaBusy": "Wird kopiert…",
                     "overrideCtaPendingTooltip": "Verfügbar, sobald die Überschreibungsaktion in Zeile 38d ausgeliefert ist",
-                    "overrideErrorFallback": "Das geerbte Dokument konnte nicht geforkt werden. Versuchen Sie es erneut oder laden Sie die Seite neu."
+                    "overrideErrorFallback": "Das Dokument konnte nicht in dieses Work kopiert werden. Versuchen Sie es erneut oder laden Sie die Seite neu.",
+                    "viewerDescription": "Dieses Dokument gehört Ihrer Organisation und kann hier nur gelesen werden.",
+                    "badge": "Geerbt",
+                    "loadFailed": "Die Dokumente Ihrer Organisation konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen."
                 },
                 "status": {
                     "draft": "Entwurf",
@@ -10846,7 +10849,7 @@
                     "historyComingSoon": "Die Ansicht des Git-Verlaufs kommt mit dem nächsten Update der Wissensdatenbank."
                 },
                 "addDoc": {
-                    "button": "+ Hinzufügen",
+                    "button": "Neues Dokument",
                     "title": "Neues Dokument erstellen",
                     "subtitle": "Klasse wählen, Dokument benennen, optional Beschreibung und Tags hinzufügen. Der Editor öffnet sich nach dem Erstellen.",
                     "classLabel": "Klasse",
@@ -11141,6 +11144,40 @@
                     "citations": "{count}× zitiert",
                     "total": "Abrufe in den letzten {days} Tagen: {count}",
                     "close": "Schließen"
+                },
+                "starters": {
+                    "heading": "Halten Sie fest, was dieses Work wissen soll",
+                    "lead": "Wählen Sie ein Thema. Das Dokument öffnet sich mit einer kurzen Gliederung zum Ausfüllen.",
+                    "brand": {
+                        "title": "Markenstimme festlegen",
+                        "text": "Wie Sie klingen möchten: ein paar Regeln und Beispiele.",
+                        "documentTitle": "Markenstimme",
+                        "outline": "## So klingen wir\n\n## Wörter, die wir verwenden\n\n## Wörter, die wir vermeiden\n"
+                    },
+                    "legal": {
+                        "title": "Rechtstext hinzufügen",
+                        "text": "Formulierungen, die genau so erscheinen müssen, zum Beispiel ein Haftungsausschluss.",
+                        "documentTitle": "Rechtstext",
+                        "outline": "## Haftungsausschluss\n\n## Angaben zum Unternehmen\n"
+                    },
+                    "personas": {
+                        "title": "Käufer beschreiben",
+                        "text": "Für wen Sie schreiben und was diese Menschen wissen möchten.",
+                        "documentTitle": "Unsere Käufer",
+                        "outline": "## Wer sie sind\n\n## Was sie brauchen\n\n## Was sie vom Kauf abhält\n"
+                    },
+                    "glossary": {
+                        "title": "Begriffe auflisten",
+                        "text": "Namen und Begriffe, die immer gleich geschrieben werden müssen.",
+                        "documentTitle": "Glossar",
+                        "outline": "## Begriffe, die wir verwenden\n\n## Begriffe, die wir vermeiden\n"
+                    },
+                    "style": {
+                        "title": "Schreibstil festlegen",
+                        "text": "Regeln zu Grammatik, Zeitform und Formatierung für jeden Text.",
+                        "documentTitle": "Schreibstil",
+                        "outline": "## Grammatik und Zeitform\n\n## Formatierung\n"
+                    }
                 }
             },
             "runsSummary": {

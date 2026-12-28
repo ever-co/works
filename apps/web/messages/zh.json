@@ -10428,11 +10428,14 @@
                 "inherited": {
                     "bannerLabel": "继承文档通知",
                     "bannerTitle": "继承自组织",
-                    "bannerDescription": "此文档由您的组织拥有,此处为只读。本地覆盖可在此 Work 中创建可编辑的副本。",
-                    "overrideCta": "本地覆盖",
-                    "overrideCtaBusy": "分叉中…",
+                    "bannerDescription": "此文档归您的组织所有，在此处为只读。覆盖它即可为此 Work 编写自己的版本。",
+                    "overrideCta": "在此 Work 中覆盖",
+                    "overrideCtaBusy": "正在复制…",
                     "overrideCtaPendingTooltip": "当 38d 行的覆盖操作发布后可用",
-                    "overrideErrorFallback": "无法分叉继承的文档。请重试或刷新页面。"
+                    "overrideErrorFallback": "无法将文档复制到此 Work。请重试或重新加载页面。",
+                    "viewerDescription": "此文档归您的组织所有，在此处为只读。",
+                    "badge": "已继承",
+                    "loadFailed": "无法加载您组织的文档。请重新加载页面重试。"
                 },
                 "status": {
                     "draft": "草稿",
@@ -10605,7 +10608,7 @@
                     "historyComingSoon": "Git 历史记录视图将在下一次知识库更新中推出。"
                 },
                 "addDoc": {
-                    "button": "+ 添加",
+                    "button": "新建文档",
                     "title": "创建新文档",
                     "subtitle": "选择类别，命名文档，添加可选描述和标签。创建后将打开编辑器。",
                     "classLabel": "类别",
@@ -10900,6 +10903,40 @@
                     "citations": "被引用 {count} 次",
                     "total": "最近 {days} 天内检索 {count} 次",
                     "close": "关闭"
+                },
+                "starters": {
+                    "heading": "写下这个 Work 应该了解的内容",
+                    "lead": "选择一个主题。文档打开时会带有一份简短的提纲供您填写。",
+                    "brand": {
+                        "title": "确定品牌语气",
+                        "text": "您希望如何表达：几条规则和示例。",
+                        "documentTitle": "品牌语气",
+                        "outline": "## 我们的表达方式\n\n## 我们使用的词语\n\n## 我们避免的词语\n"
+                    },
+                    "legal": {
+                        "title": "添加法律文本",
+                        "text": "必须原样出现的措辞，例如免责声明。",
+                        "documentTitle": "法律文本",
+                        "outline": "## 免责声明\n\n## 公司信息\n"
+                    },
+                    "personas": {
+                        "title": "描述您的买家",
+                        "text": "您为谁而写，以及他们想了解什么。",
+                        "documentTitle": "我们的买家",
+                        "outline": "## 他们是谁\n\n## 他们需要什么\n\n## 是什么让他们没有购买\n"
+                    },
+                    "glossary": {
+                        "title": "列出您的术语",
+                        "text": "必须始终以同一种方式书写的名称和术语。",
+                        "documentTitle": "术语表",
+                        "outline": "## 我们使用的术语\n\n## 我们避免的术语\n"
+                    },
+                    "style": {
+                        "title": "设定写作风格",
+                        "text": "适用于所有文本的语法、时态和格式规则。",
+                        "documentTitle": "写作风格",
+                        "outline": "## 语法和时态\n\n## 格式\n"
+                    }
                 }
             },
             "runsSummary": {

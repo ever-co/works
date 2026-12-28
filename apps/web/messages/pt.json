@@ -10428,11 +10428,14 @@
                 "inherited": {
                     "bannerLabel": "Aviso de documento herdado",
                     "bannerTitle": "Herdado da organização",
-                    "bannerDescription": "Este documento pertence à sua organização e é somente leitura aqui. Substitua localmente para criar uma cópia editável neste Work.",
-                    "overrideCta": "Substituir localmente",
-                    "overrideCtaBusy": "Criando fork…",
+                    "bannerDescription": "Este documento é da sua organização e aqui é somente leitura. Substitua-o para escrever sua própria versão para este Work.",
+                    "overrideCta": "Substituir neste Work",
+                    "overrideCtaBusy": "Copiando…",
                     "overrideCtaPendingTooltip": "Disponível quando a ação de substituição for lançada na linha 38d",
-                    "overrideErrorFallback": "Não foi possível criar um fork do documento herdado. Tente novamente ou atualize a página."
+                    "overrideErrorFallback": "Não foi possível copiar o documento para este Work. Tente novamente ou recarregue a página.",
+                    "viewerDescription": "Este documento é da sua organização e aqui é somente leitura.",
+                    "badge": "Herdado",
+                    "loadFailed": "Não foi possível carregar os documentos da sua organização. Recarregue a página para tentar novamente."
                 },
                 "status": {
                     "draft": "Rascunho",
@@ -10605,7 +10608,7 @@
                     "historyComingSoon": "A visualização do histórico do Git chega na próxima versão da base de conhecimento."
                 },
                 "addDoc": {
-                    "button": "+ Adicionar",
+                    "button": "Novo documento",
                     "title": "Criar um novo documento",
                     "subtitle": "Escolha uma classe, dê um nome, adicione descrição e etiquetas opcionais. O editor abre após criar.",
                     "classLabel": "Classe",
@@ -10900,6 +10903,40 @@
                     "citations": "Citado {count}x",
                     "total": "Recuperações nos últimos {days} dias: {count}",
                     "close": "Fechar"
+                },
+                "starters": {
+                    "heading": "Escreva o que este Work precisa saber",
+                    "lead": "Escolha um tema. O documento abre com um breve roteiro para preencher.",
+                    "brand": {
+                        "title": "Defina a voz da sua marca",
+                        "text": "Como você quer soar: algumas regras e exemplos.",
+                        "documentTitle": "Voz da marca",
+                        "outline": "## Como falamos\n\n## Palavras que usamos\n\n## Palavras que evitamos\n"
+                    },
+                    "legal": {
+                        "title": "Adicione seu texto jurídico",
+                        "text": "Textos que devem aparecer exatamente como foram escritos, como um aviso legal.",
+                        "documentTitle": "Texto jurídico",
+                        "outline": "## Aviso legal\n\n## Dados da empresa\n"
+                    },
+                    "personas": {
+                        "title": "Descreva seus compradores",
+                        "text": "Para quem você escreve e o que essas pessoas querem saber.",
+                        "documentTitle": "Nossos compradores",
+                        "outline": "## Quem são\n\n## Do que precisam\n\n## O que os impede de comprar\n"
+                    },
+                    "glossary": {
+                        "title": "Liste seus termos",
+                        "text": "Nomes e termos que devem ser escritos sempre da mesma forma.",
+                        "documentTitle": "Glossário",
+                        "outline": "## Termos que usamos\n\n## Termos que evitamos\n"
+                    },
+                    "style": {
+                        "title": "Defina seu estilo de escrita",
+                        "text": "Regras de gramática, tempos verbais e formatação para cada texto.",
+                        "documentTitle": "Estilo de escrita",
+                        "outline": "## Gramática e tempos verbais\n\n## Formatação\n"
+                    }
                 }
             },
             "runsSummary": {

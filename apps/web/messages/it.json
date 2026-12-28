@@ -10428,11 +10428,14 @@
                 "inherited": {
                     "bannerLabel": "Notifica documento ereditato",
                     "bannerTitle": "Ereditato dall'organizzazione",
-                    "bannerDescription": "Questo documento è di proprietà della tua organizzazione ed è di sola lettura qui. Sovrascrivi localmente per creare una copia modificabile in questo Work.",
-                    "overrideCta": "Sovrascrivi localmente",
-                    "overrideCtaBusy": "Esecuzione fork…",
+                    "bannerDescription": "Questo documento appartiene alla tua organizzazione e qui è di sola lettura. Sovrascrivilo per scrivere la tua versione per questo Work.",
+                    "overrideCta": "Sovrascrivi in questo Work",
+                    "overrideCtaBusy": "Copia in corso…",
                     "overrideCtaPendingTooltip": "Disponibile quando l'azione di sovrascrittura sarà rilasciata nella riga 38d",
-                    "overrideErrorFallback": "Impossibile creare un fork del documento ereditato. Riprova o ricarica la pagina."
+                    "overrideErrorFallback": "Non è stato possibile copiare il documento in questo Work. Riprova o ricarica la pagina.",
+                    "viewerDescription": "Questo documento appartiene alla tua organizzazione e qui è di sola lettura.",
+                    "badge": "Ereditato",
+                    "loadFailed": "Non è stato possibile caricare i documenti della tua organizzazione. Ricarica la pagina per riprovare."
                 },
                 "status": {
                     "draft": "Bozza",
@@ -10605,7 +10608,7 @@
                     "historyComingSoon": "La vista della cronologia Git arriverà con il prossimo rilascio della base di conoscenza."
                 },
                 "addDoc": {
-                    "button": "+ Aggiungi",
+                    "button": "Nuovo documento",
                     "title": "Crea un nuovo documento",
                     "subtitle": "Scegli una classe, dai un nome, aggiungi descrizione e tag facoltativi. L'editor si apre dopo la creazione.",
                     "classLabel": "Classe",
@@ -10900,6 +10903,40 @@
                     "citations": "Citato {count}×",
                     "total": "Recuperi negli ultimi {days} giorni: {count}",
                     "close": "Chiudi"
+                },
+                "starters": {
+                    "heading": "Scrivi che cosa deve sapere questo Work",
+                    "lead": "Scegli un argomento. Il documento si apre con una breve traccia da completare.",
+                    "brand": {
+                        "title": "Definisci la voce del brand",
+                        "text": "Come vuoi comunicare: poche regole ed esempi.",
+                        "documentTitle": "Voce del brand",
+                        "outline": "## Il nostro tono\n\n## Parole che usiamo\n\n## Parole che evitiamo\n"
+                    },
+                    "legal": {
+                        "title": "Aggiungi il testo legale",
+                        "text": "Frasi che devono comparire esattamente come sono scritte, ad esempio un'esclusione di responsabilità.",
+                        "documentTitle": "Testo legale",
+                        "outline": "## Esclusione di responsabilità\n\n## Dati aziendali\n"
+                    },
+                    "personas": {
+                        "title": "Descrivi i tuoi acquirenti",
+                        "text": "Per chi scrivi e che cosa vogliono sapere.",
+                        "documentTitle": "I nostri acquirenti",
+                        "outline": "## Chi sono\n\n## Di che cosa hanno bisogno\n\n## Che cosa li trattiene dall'acquisto\n"
+                    },
+                    "glossary": {
+                        "title": "Elenca i tuoi termini",
+                        "text": "Nomi e termini da scrivere sempre allo stesso modo.",
+                        "documentTitle": "Glossario",
+                        "outline": "## Termini che usiamo\n\n## Termini che evitiamo\n"
+                    },
+                    "style": {
+                        "title": "Imposta lo stile di scrittura",
+                        "text": "Regole di grammatica, tempi verbali e formattazione per ogni testo.",
+                        "documentTitle": "Stile di scrittura",
+                        "outline": "## Grammatica e tempi verbali\n\n## Formattazione\n"
+                    }
                 }
             },
             "runsSummary": {

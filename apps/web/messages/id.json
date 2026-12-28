@@ -10428,11 +10428,14 @@
                 "inherited": {
                     "bannerLabel": "Pemberitahuan dokumen warisan",
                     "bannerTitle": "Diwarisi dari organisasi",
-                    "bannerDescription": "Dokumen ini dimiliki oleh organisasi Anda dan hanya-baca di sini. Ganti secara lokal untuk membuat salinan yang dapat diedit di Work ini.",
-                    "overrideCta": "Ganti secara lokal",
-                    "overrideCtaBusy": "Mem-fork…",
+                    "bannerDescription": "Dokumen ini milik organisasi Anda dan hanya dapat dibaca di sini. Timpa dokumen ini untuk menulis versi Anda sendiri bagi Work ini.",
+                    "overrideCta": "Timpa di Work ini",
+                    "overrideCtaBusy": "Menyalin…",
                     "overrideCtaPendingTooltip": "Tersedia setelah aksi pengganti dikirim di baris 38d",
-                    "overrideErrorFallback": "Tidak dapat mem-fork dokumen warisan. Coba lagi atau muat ulang halaman."
+                    "overrideErrorFallback": "Dokumen tidak dapat disalin ke Work ini. Coba lagi atau muat ulang halaman.",
+                    "viewerDescription": "Dokumen ini milik organisasi Anda dan hanya dapat dibaca di sini.",
+                    "badge": "Diwarisi",
+                    "loadFailed": "Dokumen organisasi Anda tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi."
                 },
                 "status": {
                     "draft": "Draf",
@@ -10605,7 +10608,7 @@
                     "historyComingSoon": "Tampilan riwayat Git hadir di rilis Basis Pengetahuan berikutnya."
                 },
                 "addDoc": {
-                    "button": "+ Tambah",
+                    "button": "Dokumen baru",
                     "title": "Buat dokumen baru",
                     "subtitle": "Pilih kelas, beri nama dokumen, tambahkan deskripsi dan tag opsional. Editor akan terbuka setelah dibuat.",
                     "classLabel": "Kelas",
@@ -10900,6 +10903,40 @@
                     "citations": "Dikutip {count} kali",
                     "total": "{count} pengambilan dalam {days} hari terakhir",
                     "close": "Tutup"
+                },
+                "starters": {
+                    "heading": "Tuliskan apa yang harus diketahui Work ini",
+                    "lead": "Pilih topik. Dokumen terbuka dengan kerangka singkat untuk diisi.",
+                    "brand": {
+                        "title": "Tentukan suara merek Anda",
+                        "text": "Bagaimana Anda ingin terdengar: beberapa aturan dan contoh.",
+                        "documentTitle": "Suara merek",
+                        "outline": "## Gaya bicara kami\n\n## Kata yang kami gunakan\n\n## Kata yang kami hindari\n"
+                    },
+                    "legal": {
+                        "title": "Tambahkan teks hukum Anda",
+                        "text": "Kalimat yang harus tampil persis seperti yang ditulis, misalnya penafian.",
+                        "documentTitle": "Teks hukum",
+                        "outline": "## Penafian\n\n## Rincian perusahaan\n"
+                    },
+                    "personas": {
+                        "title": "Jelaskan pembeli Anda",
+                        "text": "Untuk siapa Anda menulis dan apa yang ingin mereka ketahui.",
+                        "documentTitle": "Pembeli kami",
+                        "outline": "## Siapa mereka\n\n## Apa yang mereka butuhkan\n\n## Apa yang menghalangi mereka membeli\n"
+                    },
+                    "glossary": {
+                        "title": "Daftarkan istilah Anda",
+                        "text": "Nama dan istilah yang harus selalu ditulis dengan cara yang sama.",
+                        "documentTitle": "Glosarium",
+                        "outline": "## Istilah yang kami gunakan\n\n## Istilah yang kami hindari\n"
+                    },
+                    "style": {
+                        "title": "Tetapkan gaya penulisan Anda",
+                        "text": "Aturan tata bahasa, kala, dan format untuk setiap teks.",
+                        "documentTitle": "Gaya penulisan",
+                        "outline": "## Tata bahasa dan kala\n\n## Format\n"
+                    }
                 }
             },
             "runsSummary": {

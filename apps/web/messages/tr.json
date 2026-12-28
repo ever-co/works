@@ -10428,11 +10428,14 @@
                 "inherited": {
                     "bannerLabel": "Devralınan belge bildirimi",
                     "bannerTitle": "Kuruluştan devralındı",
-                    "bannerDescription": "Bu belge kuruluşunuza aittir ve burada salt okunurdur. Bu Work içine düzenlenebilir bir kopya çatallamak için yerel olarak geçersiz kılın.",
-                    "overrideCta": "Yerel olarak geçersiz kıl",
-                    "overrideCtaBusy": "Çatallanıyor…",
+                    "bannerDescription": "Bu belge kuruluşunuza aittir ve burada yalnızca okunabilir. Bu Work için kendi sürümünüzü yazmak üzere belgeyi geçersiz kılın.",
+                    "overrideCta": "Bu Work içinde geçersiz kıl",
+                    "overrideCtaBusy": "Kopyalanıyor…",
                     "overrideCtaPendingTooltip": "38d satırında geçersiz kılma eylemi gönderildiğinde kullanılabilir",
-                    "overrideErrorFallback": "Devralınan belge çatallanamadı. Tekrar deneyin veya sayfayı yenileyin."
+                    "overrideErrorFallback": "Belge bu Work içine kopyalanamadı. Yeniden deneyin veya sayfayı yenileyin.",
+                    "viewerDescription": "Bu belge kuruluşunuza aittir ve burada yalnızca okunabilir.",
+                    "badge": "Devralındı",
+                    "loadFailed": "Kuruluşunuzun belgeleri yüklenemedi. Yeniden denemek için sayfayı yenileyin."
                 },
                 "status": {
                     "draft": "Taslak",
@@ -10605,7 +10608,7 @@
                     "historyComingSoon": "Git geçmişi görünümü bir sonraki Bilgi Tabanı sürümüyle geliyor."
                 },
                 "addDoc": {
-                    "button": "+ Ekle",
+                    "button": "Yeni belge",
                     "title": "Yeni belge oluştur",
                     "subtitle": "Bir sınıf seçin, belgeyi adlandırın, isteğe bağlı açıklama ve etiketler ekleyin. Oluşturduktan sonra düzenleyici açılır.",
                     "classLabel": "Sınıf",
@@ -10900,6 +10903,40 @@
                     "citations": "{count} kez atıf yapıldı",
                     "total": "Son {days} günde {count} getirme",
                     "close": "Kapat"
+                },
+                "starters": {
+                    "heading": "Bu Work'ün bilmesi gerekenleri yazın",
+                    "lead": "Bir konu seçin. Belge, doldurmanız için kısa bir taslakla açılır.",
+                    "brand": {
+                        "title": "Marka sesinizi belirleyin",
+                        "text": "Nasıl duyulmak istediğiniz: birkaç kural ve örnek.",
+                        "documentTitle": "Marka sesi",
+                        "outline": "## Nasıl konuşuyoruz\n\n## Kullandığımız kelimeler\n\n## Kaçındığımız kelimeler\n"
+                    },
+                    "legal": {
+                        "title": "Hukuki metninizi ekleyin",
+                        "text": "Sorumluluk reddi gibi, yazıldığı gibi görünmesi gereken ifadeler.",
+                        "documentTitle": "Hukuki metin",
+                        "outline": "## Sorumluluk reddi\n\n## Şirket bilgileri\n"
+                    },
+                    "personas": {
+                        "title": "Alıcılarınızı tanımlayın",
+                        "text": "Kimin için yazdığınız ve onların ne bilmek istediği.",
+                        "documentTitle": "Alıcılarımız",
+                        "outline": "## Kimler\n\n## Neye ihtiyaçları var\n\n## Satın almalarını ne engelliyor\n"
+                    },
+                    "glossary": {
+                        "title": "Terimlerinizi listeleyin",
+                        "text": "Her zaman aynı şekilde yazılması gereken adlar ve terimler.",
+                        "documentTitle": "Sözlük",
+                        "outline": "## Kullandığımız terimler\n\n## Kaçındığımız terimler\n"
+                    },
+                    "style": {
+                        "title": "Yazım tarzınızı belirleyin",
+                        "text": "Her metin için dil bilgisi, zaman ve biçimlendirme kuralları.",
+                        "documentTitle": "Yazım tarzı",
+                        "outline": "## Dil bilgisi ve zaman\n\n## Biçimlendirme\n"
+                    }
                 }
             },
             "runsSummary": {

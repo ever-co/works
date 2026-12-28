@@ -10997,11 +10997,14 @@
                 "inherited": {
                     "bannerLabel": "Inherited document notice",
                     "bannerTitle": "Inherited from organization",
-                    "bannerDescription": "This document is owned by your organization and is read-only here. Override locally to fork an editable copy into this Work.",
-                    "overrideCta": "Override locally",
-                    "overrideCtaBusy": "Forking…",
+                    "bannerDescription": "This document belongs to your organization and is read only here. Override it to write your own version for this Work.",
+                    "overrideCta": "Override in this Work",
+                    "overrideCtaBusy": "Copying…",
                     "overrideCtaPendingTooltip": "Available once the override action ships in row 38d",
-                    "overrideErrorFallback": "Could not fork the inherited document. Try again, or refresh the page."
+                    "overrideErrorFallback": "The document could not be copied into this Work. Try again, or reload the page.",
+                    "viewerDescription": "This document belongs to your organization and is read only here.",
+                    "badge": "Inherited",
+                    "loadFailed": "Your organization's documents could not be loaded. Reload the page to try again."
                 },
                 "status": {
                     "draft": "Draft",
@@ -11174,7 +11177,7 @@
                     "historyComingSoon": "Git history view ships in the next KB drop."
                 },
                 "addDoc": {
-                    "button": "+ Add",
+                    "button": "New document",
                     "title": "Create a new document",
                     "subtitle": "Pick a class, name the doc, add an optional description and tags. The editor opens after Create.",
                     "classLabel": "Class",
@@ -11469,6 +11472,40 @@
                     "citations": "Cited {count}x",
                     "total": "{count} retrievals in the last {days} days",
                     "close": "Close"
+                },
+                "starters": {
+                    "heading": "Write down what this Work should know",
+                    "lead": "Pick a topic. The document opens with a short outline to fill in.",
+                    "brand": {
+                        "title": "Define your brand voice",
+                        "text": "How you want to sound: a few rules and examples.",
+                        "documentTitle": "Brand voice",
+                        "outline": "## How we sound\n\n## Words we use\n\n## Words we avoid\n"
+                    },
+                    "legal": {
+                        "title": "Add your legal text",
+                        "text": "Wording that must appear exactly as written, such as a disclaimer.",
+                        "documentTitle": "Legal text",
+                        "outline": "## Disclaimer\n\n## Company details\n"
+                    },
+                    "personas": {
+                        "title": "Describe your buyers",
+                        "text": "Who you write for and what they want to know.",
+                        "documentTitle": "Our buyers",
+                        "outline": "## Who they are\n\n## What they need\n\n## What stops them from buying\n"
+                    },
+                    "glossary": {
+                        "title": "List your terms",
+                        "text": "Names and terms that must always be written the same way.",
+                        "documentTitle": "Glossary",
+                        "outline": "## Terms we use\n\n## Terms we avoid\n"
+                    },
+                    "style": {
+                        "title": "Set your writing style",
+                        "text": "Grammar, tense and formatting rules for every text.",
+                        "documentTitle": "Writing style",
+                        "outline": "## Grammar and tense\n\n## Formatting\n"
+                    }
                 }
             },
             "runsSummary": {

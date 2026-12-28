@@ -10428,11 +10428,14 @@
                 "inherited": {
                     "bannerLabel": "継承ドキュメントの通知",
                     "bannerTitle": "組織から継承",
-                    "bannerDescription": "このドキュメントは組織が所有しており、ここでは読み取り専用です。この Work に編集可能なコピーをフォークするには、ローカルでオーバーライドしてください。",
-                    "overrideCta": "ローカルでオーバーライド",
-                    "overrideCtaBusy": "フォーク中…",
+                    "bannerDescription": "このドキュメントは組織のもので、ここでは読み取り専用です。上書きすると、この Work 用に独自の内容を書けます。",
+                    "overrideCta": "この Work で上書き",
+                    "overrideCtaBusy": "コピー中…",
                     "overrideCtaPendingTooltip": "行 38d でオーバーライドアクションが出荷されると利用可能になります",
-                    "overrideErrorFallback": "継承ドキュメントをフォークできませんでした。再試行するかページを再読み込みしてください。"
+                    "overrideErrorFallback": "ドキュメントをこの Work にコピーできませんでした。もう一度試すか、ページを再読み込みしてください。",
+                    "viewerDescription": "このドキュメントは組織のもので、ここでは読み取り専用です。",
+                    "badge": "継承",
+                    "loadFailed": "組織のドキュメントを読み込めませんでした。ページを再読み込みしてもう一度お試しください。"
                 },
                 "status": {
                     "draft": "ドラフト",
@@ -10605,7 +10608,7 @@
                     "historyComingSoon": "Git 履歴ビューは次回のナレッジベース更新で提供されます。"
                 },
                 "addDoc": {
-                    "button": "+ 追加",
+                    "button": "新規ドキュメント",
                     "title": "新しいドキュメントを作成",
                     "subtitle": "クラスを選び、名前を付け、任意で説明とタグを追加します。作成後にエディターが開きます。",
                     "classLabel": "クラス",
@@ -10900,6 +10903,40 @@
                     "citations": "{count} 回引用",
                     "total": "過去 {days} 日間に {count} 回取得",
                     "close": "閉じる"
+                },
+                "starters": {
+                    "heading": "この Work が知っておくべきことを書き留めましょう",
+                    "lead": "テーマを選んでください。ドキュメントは、記入用の短いアウトライン付きで開きます。",
+                    "brand": {
+                        "title": "ブランドボイスを決める",
+                        "text": "どのように伝えたいか。いくつかのルールと例を書きます。",
+                        "documentTitle": "ブランドボイス",
+                        "outline": "## 私たちの話し方\n\n## 使う言葉\n\n## 避ける言葉\n"
+                    },
+                    "legal": {
+                        "title": "法的テキストを追加する",
+                        "text": "免責事項など、書かれたとおりに表示しなければならない文言です。",
+                        "documentTitle": "法的テキスト",
+                        "outline": "## 免責事項\n\n## 会社情報\n"
+                    },
+                    "personas": {
+                        "title": "購入者を説明する",
+                        "text": "誰に向けて書くのか、その人たちが何を知りたいのかを書きます。",
+                        "documentTitle": "私たちの購入者",
+                        "outline": "## どのような人か\n\n## 必要としていること\n\n## 購入をためらう理由\n"
+                    },
+                    "glossary": {
+                        "title": "用語を一覧にする",
+                        "text": "常に同じ表記で書かなければならない名称や用語です。",
+                        "documentTitle": "用語集",
+                        "outline": "## 使う用語\n\n## 避ける用語\n"
+                    },
+                    "style": {
+                        "title": "文章のスタイルを決める",
+                        "text": "すべての文章に適用する文法、時制、書式のルールです。",
+                        "documentTitle": "文章スタイル",
+                        "outline": "## 文法と時制\n\n## 書式\n"
+                    }
                 }
             },
             "runsSummary": {
