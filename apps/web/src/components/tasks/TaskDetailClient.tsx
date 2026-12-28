@@ -11,10 +11,6 @@ import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
 import { MarkdownField } from '@/components/markdown/MarkdownField';
-// Priority dot/tone — shared so the detail rail and the New Task form
-// picker cannot drift apart. Labels stay in the `tasksPage.priority`
-// i18n namespace.
-import { TASK_PRIORITY_PRESENTATION } from '@/lib/task-priorities/catalog';
 import type {
     Task,
     TaskActivityRow,
@@ -32,6 +28,8 @@ import {
 } from '@/app/actions/tasks';
 import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
 import { TaskScheduleSection } from './TaskScheduleSection';
+import { TaskTitleEditor } from './TaskTitleEditor';
+import { TaskLabelsField, TaskPriorityField } from './TaskPriorityLabelsEditor';
 import { TaskChatMessageText } from './TaskChatMessageText';
 import type { TaskChatAuthorWords } from './task-chat-author';
 import { TaskChatAuthorName } from './TaskChatAuthorName';
@@ -121,6 +119,7 @@ const NEXT_STATUS: Record<TaskStatus, TaskStatus[]> = {
  */
 export function TaskDetailClient({
     task,
+    canEdit = false,
     initialChat,
     initialAttachments = [],
     initialChatError = null,
@@ -143,6 +142,8 @@ export function TaskDetailClient({
     peopleSection = null,
 }: {
     task: Task;
+    /** The API takes changes of the title, priority and labels from the Task's owner only. */
+    canEdit?: boolean;
     /**
      * Tasks on computers (FL-15 P1) — **Fix with an agent on this computer**
      * beside Run with agent, and the **Computer** block after the run
@@ -214,7 +215,6 @@ export function TaskDetailClient({
     const dateTimeText = useDateTimeText();
     const tTasks = useTranslations('dashboard.tasksPage');
     const tStatus = useTranslations('dashboard.tasksPage.status');
-    const tPriority = useTranslations('dashboard.tasksPage.priority');
     const [messages, setMessages] = useState(initialChat);
     const [currentStatus, setCurrentStatus] = useState<TaskStatus>(task.status);
     const [draft, setDraft] = useState('');
@@ -245,7 +245,7 @@ export function TaskDetailClient({
     const [pendingIdea, startIdea] = useTransition();
     const [ideaError, setIdeaError] = useState<string | null>(null);
     const router = useRouter();
-    // Re-litigation guard (memory upgrades M6). Bumped after a
+    // Re-litigation guard (memory upgrades M6). Bumped after a title or
     // description save so the conflict check re-runs against the new
     // intent — "created OR its description is edited".
     const [conflictKey, setConflictKey] = useState(0);
@@ -421,8 +421,6 @@ export function TaskDetailClient({
     // Statuses reachable from the current one — drives which workflow
     // buttons are clickable vs. shown disabled.
     const allowedNext = new Set(NEXT_STATUS[currentStatus] ?? []);
-    const labels = task.labels ?? [];
-    const priority = TASK_PRIORITY_PRESENTATION[task.priority];
 
     return (
         <div className="max-w-screen-xl mx-auto p-6 wrap-break-word">
@@ -450,14 +448,11 @@ export function TaskDetailClient({
                             title. Buttons fill that line, but beside the title nearly all free
                             room is the title's (999 to 1), so they stay at the end. */}
                         <div className="flex flex-wrap items-start justify-between gap-3">
-                            <div
-                                data-title={task.title}
-                                className="min-w-0 flex-[999_1_auto] text-2xl font-semibold leading-tight before:invisible before:block before:h-0 before:max-w-[22rem] before:overflow-hidden before:whitespace-nowrap before:content-[attr(data-title)]"
-                            >
-                                <h1 className="w-0 min-w-full text-text dark:text-text-dark">
-                                    {task.title}
-                                </h1>
-                            </div>
+                            <TaskTitleEditor
+                                task={task}
+                                canEdit={canEdit}
+                                onSaved={() => setConflictKey((prev) => prev + 1)}
+                            />
                             <div className="relative flex grow flex-wrap items-center gap-1.5">
                                 {/* Keyed on the assignment: the picker
                                     caches its candidate list on first open,
@@ -793,28 +788,10 @@ export function TaskDetailClient({
                                 </span>
                             </DetailRow>
                             <DetailRow label={t('priority')}>
-                                <span
-                                    className={`inline-flex items-center gap-1.5 text-xs font-medium ${priority.tone}`}
-                                >
-                                    <span className={`w-2 h-2 rounded-full ${priority.dot}`} />
-                                    {tPriority(task.priority)}
-                                </span>
+                                <TaskPriorityField task={task} canEdit={canEdit} />
                             </DetailRow>
                             <DetailRow label={t('labels')}>
-                                {labels.length > 0 ? (
-                                    <div className="flex flex-wrap gap-1.5">
-                                        {labels.map((l) => (
-                                            <span
-                                                key={l}
-                                                className="text-[10px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary"
-                                            >
-                                                {l}
-                                            </span>
-                                        ))}
-                                    </div>
-                                ) : (
-                                    <span className="text-xs text-text-muted">—</span>
-                                )}
+                                <TaskLabelsField task={task} canEdit={canEdit} />
                             </DetailRow>
                             {/* Work / Mission / Idea are the three SCOPE owners and
                                 sit together; Agent (who works it) follows. All

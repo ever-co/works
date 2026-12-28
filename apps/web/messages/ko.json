@@ -3314,6 +3314,16 @@
                 "deletedAgentAuthor": "삭제된 에이전트",
                 "postFailed": "메시지를 보내지 못했습니다. 다시 시도하세요."
             },
+            "edit": {
+                "editTitle": "제목 편집",
+                "titleEmpty": "작업에는 제목이 필요합니다. 제목을 입력한 다음 저장하세요.",
+                "addLabel": "레이블 추가",
+                "removeLabel": "레이블 {label} 제거",
+                "labelExists": "레이블 “{label}”은(는) 이미 이 작업에 있습니다.",
+                "titleField": "제목",
+                "add": "추가",
+                "saveFailed": "처리되지 않았으며 변경된 내용이 없습니다. 다시 시도하세요."
+            },
             "recurring": {
                 "section": "반복 일정",
                 "promoteToRecurring": "반복으로 승격",

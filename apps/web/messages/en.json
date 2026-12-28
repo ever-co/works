@@ -3569,6 +3569,16 @@
                 "deletedAgentAuthor": "Deleted Agent",
                 "postFailed": "The message could not be sent. Try again."
             },
+            "edit": {
+                "editTitle": "Edit the title",
+                "titleEmpty": "A Task needs a title. Type one, then save.",
+                "addLabel": "Add a label",
+                "removeLabel": "Remove the label {label}",
+                "labelExists": "The label “{label}” is already on this Task.",
+                "titleField": "Title",
+                "add": "Add",
+                "saveFailed": "That did not work, and nothing changed. Try again."
+            },
             "recurring": {
                 "section": "Recurring schedule",
                 "promoteToRecurring": "Promote to recurring",

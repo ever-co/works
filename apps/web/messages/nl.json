@@ -3314,6 +3314,16 @@
                 "deletedAgentAuthor": "Verwijderde agent",
                 "postFailed": "Het bericht kon niet worden verzonden. Probeer het opnieuw."
             },
+            "edit": {
+                "editTitle": "Titel bewerken",
+                "titleEmpty": "Een Taak heeft een titel nodig. Typ er een en sla dan op.",
+                "addLabel": "Label toevoegen",
+                "removeLabel": "Label {label} verwijderen",
+                "labelExists": "Het label “{label}” staat al op deze Taak.",
+                "titleField": "Titel",
+                "add": "Toevoegen",
+                "saveFailed": "Dat is niet gelukt en er is niets veranderd. Probeer het opnieuw."
+            },
             "recurring": {
                 "section": "Terugkerend schema",
                 "promoteToRecurring": "Bevorder naar terugkerend",

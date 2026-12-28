@@ -3345,6 +3345,16 @@
                 "deletedAgentAuthor": "סוכן שנמחק",
                 "postFailed": "לא ניתן לשלוח את ההודעה. נסה שוב."
             },
+            "edit": {
+                "editTitle": "עריכת הכותרת",
+                "titleEmpty": "למשימה חייבת להיות כותרת. הקלידו כותרת ואז שמרו.",
+                "addLabel": "הוספת תווית",
+                "removeLabel": "הסרת התווית {label}",
+                "labelExists": "התווית „{label}” כבר נמצאת על המשימה הזו.",
+                "titleField": "כותרת",
+                "add": "הוסף",
+                "saveFailed": "זה לא הצליח ושום דבר לא השתנה. נסו שוב."
+            },
             "recurring": {
                 "section": "תדירות חוזרת",
                 "promoteToRecurring": "שדרג לתדירות חוזרת",

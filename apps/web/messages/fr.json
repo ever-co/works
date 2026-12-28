@@ -3345,6 +3345,16 @@
                 "deletedAgentAuthor": "Agent supprimé",
                 "postFailed": "Impossible d’envoyer le message. Réessayez."
             },
+            "edit": {
+                "editTitle": "Modifier le titre",
+                "titleEmpty": "Une Tâche a besoin d'un titre. Saisissez-en un, puis enregistrez.",
+                "addLabel": "Ajouter une étiquette",
+                "removeLabel": "Retirer l'étiquette {label}",
+                "labelExists": "Cette Tâche porte déjà l'étiquette « {label} ».",
+                "titleField": "Titre",
+                "add": "Ajouter",
+                "saveFailed": "Cela n'a pas fonctionné et rien n'a changé. Réessayez."
+            },
             "recurring": {
                 "section": "Calendrier récurrent",
                 "promoteToRecurring": "Promouvoir en récurrent",

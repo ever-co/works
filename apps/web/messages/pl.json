@@ -3314,6 +3314,16 @@
                 "deletedAgentAuthor": "Usunięty agent",
                 "postFailed": "Nie udało się wysłać wiadomości. Spróbuj ponownie."
             },
+            "edit": {
+                "editTitle": "Edytuj tytuł",
+                "titleEmpty": "Zadanie musi mieć tytuł. Wpisz go, a potem zapisz.",
+                "addLabel": "Dodaj etykietę",
+                "removeLabel": "Usuń etykietę {label}",
+                "labelExists": "Etykieta „{label}” jest już w tym zadaniu.",
+                "titleField": "Tytuł",
+                "add": "Dodaj",
+                "saveFailed": "Nie udało się i nic się nie zmieniło. Spróbuj ponownie."
+            },
             "recurring": {
                 "section": "Cykliczne harmonogramy",
                 "promoteToRecurring": "Promuj do cyklicznego",

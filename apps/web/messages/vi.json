@@ -3314,6 +3314,16 @@
                 "deletedAgentAuthor": "Agent đã bị xóa",
                 "postFailed": "Không thể gửi tin nhắn, hãy thử lại."
             },
+            "edit": {
+                "editTitle": "Sửa tiêu đề",
+                "titleEmpty": "Task cần có tiêu đề. Hãy nhập tiêu đề rồi lưu.",
+                "addLabel": "Thêm nhãn",
+                "removeLabel": "Gỡ nhãn {label}",
+                "labelExists": "Nhãn “{label}” đã có trên Task này.",
+                "titleField": "Tiêu đề",
+                "add": "Thêm",
+                "saveFailed": "Thao tác không thành công và không có gì thay đổi. Hãy thử lại."
+            },
             "recurring": {
                 "section": "Lên lịch định kỳ",
                 "promoteToRecurring": "Nâng cấp thành định kỳ",

@@ -3314,6 +3314,16 @@
                 "deletedAgentAuthor": "Agen yang dihapus",
                 "postFailed": "Pesan tidak dapat dikirim. Coba lagi."
             },
+            "edit": {
+                "editTitle": "Edit judul",
+                "titleEmpty": "Tugas memerlukan judul. Ketik judulnya, lalu simpan.",
+                "addLabel": "Tambah label",
+                "removeLabel": "Hapus label {label}",
+                "labelExists": "Label “{label}” sudah ada di Tugas ini.",
+                "titleField": "Judul",
+                "add": "Tambah",
+                "saveFailed": "Itu tidak berhasil dan tidak ada yang berubah. Coba lagi."
+            },
             "recurring": {
                 "section": "Jadwal berulang",
                 "promoteToRecurring": "Naikkan ke berulang",
