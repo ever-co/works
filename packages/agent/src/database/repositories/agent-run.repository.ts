@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { InjectRepository } from '@nestjs/typeorm';
-import { In, Repository, type SelectQueryBuilder } from 'typeorm';
+import { In, IsNull, Repository, type SelectQueryBuilder } from 'typeorm';
 import type { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 import type { GateStatus, TaskAcceptanceCheck, TaskCheckResult } from '@ever-works/contracts';
 import {
@@ -82,6 +82,23 @@ export interface RunResumeClaim {
  * for the next claimant to reconcile.
  */
 export type ResumeSuccessorSnapshot = Pick<AgentRun, 'id' | 'status' | 'startedAt'>;
+
+/**
+ * What {@link AgentRunRepository.cancelUnstarted} found: the run was cancelled
+ * before it began, it was already over without ever beginning, or it began (a
+ * run that is gone counts as begun).
+ */
+export interface UnstartedRunCancellation {
+    outcome: 'cancelled' | 'already-ended' | 'began';
+    triggerRunId: string | null;
+    workId: string | null;
+}
+
+/** A run that is over and never started: its dispatch failed, or it was cancelled in the queue. */
+export function endedWithoutStarting(run: Pick<AgentRun, 'status' | 'startedAt'>): boolean {
+    const failedOrCancelled = run.status === 'failed' || run.status === 'cancelled';
+    return failedOrCancelled && !run.startedAt;
+}
 
 /**
  * Thrown by {@link AgentRunRepository.createQueued} when it was asked to
@@ -560,6 +577,52 @@ export class AgentRunRepository {
             triggerRunId: run.triggerRunId,
             workId: run.workId ?? null,
         };
+    }
+
+    /**
+     * Cancel a run only if it never began. `markStarted` is the one writer
+     * that leaves `queued` behind and it sets `startedAt` with it, so exactly
+     * one of the two wins; a run the capacity gate parked again keeps its
+     * `startedAt` and counts as begun.
+     *
+     * The seeded `pendingInput` goes too: the fleet planner replays the answers
+     * of a Task's earlier runs from it, and this answer was taken back.
+     */
+    async cancelUnstarted(runId: string, userId: string): Promise<UnstartedRunCancellation> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(AgentRun)
+            .set({ status: 'cancelled', finishedAt: new Date(), pendingInput: null })
+            .where('id = :id', { id: runId })
+            .andWhere('userId = :userId', { userId })
+            .andWhere('status = :queued', { queued: 'queued' satisfies AgentRunStatus })
+            .andWhere('startedAt IS NULL')
+            .execute();
+        const run = await this.repository.findOne({
+            where: { id: runId, userId },
+            select: ['id', 'status', 'startedAt', 'triggerRunId', 'workId'],
+        });
+        const carried = { triggerRunId: run?.triggerRunId ?? null, workId: run?.workId ?? null };
+        if ((result.affected ?? 0) > 0) {
+            await this.afterTerminal([runId]);
+            return { outcome: 'cancelled', ...carried };
+        }
+        const neverBegan = run !== null && endedWithoutStarting(run);
+        return { outcome: neverBegan ? 'already-ended' : 'began', ...carried };
+    }
+
+    /**
+     * Which of these runs never began: still queued, or over without a start.
+     * A run that is not in the answer has begun, or is gone.
+     */
+    async findNeverBegan(runIds: readonly string[]): Promise<Set<string>> {
+        if (runIds.length === 0) return new Set();
+        const rows = await this.repository.find({
+            where: { id: In([...runIds]), startedAt: IsNull() },
+            select: ['id', 'status', 'startedAt'],
+        });
+        const waiting = rows.filter((run) => run.status === 'queued' || endedWithoutStarting(run));
+        return new Set(waiting.map((run) => run.id));
     }
 
     /**

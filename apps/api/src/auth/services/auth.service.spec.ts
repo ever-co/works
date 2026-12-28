@@ -1575,6 +1575,22 @@ describe('AuthService', () => {
             ]);
         });
 
+        it.each([
+            ['no password row', null, false],
+            ['a password row', { providerId: 'credential', password: 'hash' }, true],
+        ])('says whether the person can change a password: %s', async (_name, row, expected) => {
+            // What an account made with a social provider holds: a random one nobody knows.
+            userRepo.findById.mockResolvedValue({ id: 'u', password: 'random-hash' } as any);
+            authAccountRepo.findProviderAccountsByUserId.mockResolvedValue([] as any);
+            authAccountRepo.findProviderAccount.mockResolvedValue(row as any);
+
+            const result = await service.getUserProfile('u');
+
+            expect(authAccountRepo.findProviderAccount).toHaveBeenCalledWith('u', 'credential');
+            expect(result.hasPassword).toBe(expected);
+            expect(JSON.stringify(result)).not.toContain('hash');
+        });
+
         describe('demo block', () => {
             const demoBlock = {
                 expiresAt: '2026-11-21T08:00:00.000Z',

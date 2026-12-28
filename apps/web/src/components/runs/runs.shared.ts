@@ -12,6 +12,7 @@ import {
     type RunLedgerTriggerKind,
     type RunLedgerWindow,
 } from '@ever-works/contracts';
+import { ROUTES } from '@/lib/constants';
 import type { DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { formatMoneyCents } from '@/lib/utils/money';
 
@@ -113,6 +114,16 @@ export function buildRunsSearch(state: RunsViewState): string {
     if (filters.search) params.set('q', filters.search);
     if (state.runId) params.set('run', state.runId);
     return params.toString();
+}
+
+/** A run's receipt in the Runs ledger — the Activity page's `Runs` view. */
+export function runReceiptHref(runId: string): string {
+    return `${ROUTES.DASHBOARD_ACTIVITY_RUNS}&${buildRunsSearch({
+        granularity: 'day',
+        date: null,
+        filters: {},
+        runId,
+    })}`;
 }
 
 /** A search the API accepts: at least 2 and at most 200 characters. */

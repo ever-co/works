@@ -180,6 +180,9 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/agents/:id/run-now': {
         exempt: 'Starts a run (agent_runs); run state is runtime, not the agent DTO.',
     },
+    'POST /api/agents/:id/dry-run': {
+        exempt: 'Read-only: shows what run-now would send, starts and stores nothing.',
+    },
     'POST /api/agents/:id/runs/:runId/cancel': {
         exempt: 'Writes agent_runs (runtime), not the agent aggregate.',
     },
@@ -465,6 +468,7 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/inbox/:id/reply': {
         events: ['inbox.item.answered', 'inbox.item.updated', 'inbox.item.state_changed'],
     },
+    'POST /api/inbox/:id/undo': { events: ['inbox.item.state_changed'] },
     'PATCH /api/inbox/:id/read': { events: ['inbox.item.state_changed'] },
     'POST /api/inbox/:id/archive': { events: ['inbox.item.state_changed'] },
     'POST /api/inbox/:id/unarchive': { events: ['inbox.item.state_changed'] },

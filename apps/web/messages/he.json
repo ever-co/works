@@ -1422,6 +1422,18 @@
                     "allArchived": "{count, plural, one {החלטה אחת הועברה לארכיון.} two {שתי החלטות הועברו לארכיון.} other {# החלטות הועברו לארכיון.}}",
                     "allSkipped": "{count, plural, one {אחת כבר לא הייתה פתוחה ונשארה כפי שהיא.} two {שתיים כבר לא היו פתוחות ונשארו כפי שהן.} other {# כבר לא היו פתוחות ונשארו כפי שהן.}}",
                     "allFailed": "ההחלטות לא הועברו לארכיון. נסה שוב."
+                },
+                "undo": {
+                    "undo": "ביטול התשובה",
+                    "hint": "אפשר לחזור בך מהתשובה הזו במשך 10 דקות, כל עוד העבודה עליה לא התחילה. מה שכבר נעשה נשאר כפי שהוא.",
+                    "acted": "{agent} כבר פעל לפי התשובה. הביטול לא מחזיר מה שנשלח או הוצא.",
+                    "actedUnnamed": "כבר פעלו לפי התשובה הזו. הביטול לא מחזיר מה שנשלח או הוצא.",
+                    "window": "חלפו 10 הדקות שבהן אפשר לבטל.",
+                    "notUndoable": "אי אפשר עוד לחזור בך מהתשובה הזו. יש לטעון מחדש את הדף כדי לראות מה מצבה.",
+                    "failed": "התשובה שלך לא בוטלה. נסה שוב.",
+                    "openRun": "פתיחת ההרצה",
+                    "done": "התשובה בוטלה. ההחלטה פתוחה שוב.",
+                    "withdrawn": "ביטלת את התשובה הזו"
                 }
             },
             "sessionSource": {
@@ -1500,6 +1512,10 @@
                 "transient-plugin": "פסק זמן בתוסף",
                 "permanent-invalid-input": "קלט לא תקין",
                 "permanent-unknown": "הבנייה נכשלה"
+            },
+            "researchOff": {
+                "note": "לא מוצעים רעיונות חדשים כי כיבית את חיפוש המידע עליך.",
+                "link": "שינוי ההגדרה הזו"
             }
         },
         "missionsPreview": {
@@ -1734,6 +1750,8 @@
             "filters": {
                 "type": "סוג",
                 "work": "Work",
+                "mission": "יוזמה",
+                "team": "צוות",
                 "source": "מקור",
                 "status": "סטטוס",
                 "clearAll": "נקה הכול"
@@ -2700,6 +2718,53 @@
                 "capabilities": "יכולות",
                 "capabilitiesEmpty": "עדיין לא הוגדרו יכולות."
             },
+            "work": {
+                "assignTask": "הקצאת משימה",
+                "assignTitle": "הקצאת משימה אל {agent}",
+                "assignExplainer": "בחר משימה פתוחה או הקלד כותרת למשימה חדשה. הסוכן מתחיל בה מיד.",
+                "assignExplainerPaused": "בחר משימה פתוחה או הקלד כותרת למשימה חדשה. הסוכן מושהה, ולכן המשימה ממתינה עד שתחדש אותו.",
+                "search": "חפש משימות או הקלד כותרת חדשה",
+                "openTasks": "משימות פתוחות",
+                "newTask": "משימה חדשה: {title}",
+                "loading": "טוען משימות…",
+                "loadFailed": "לא ניתן היה לטעון את המשימות.",
+                "noOpenTasks": "אין לך משימות פתוחות. הקלד כותרת כדי ליצור אחת.",
+                "noMatch": "אין משימה פתוחה מתאימה.",
+                "moreTasks": "יש עוד משימות פתוחות שלא מוצגות כאן. הקלד חלק מהכותרת כדי למצוא אותן.",
+                "confirm": "הקצה והתחל",
+                "confirmPaused": "הקצה",
+                "cancel": "ביטול",
+                "close": "סגור",
+                "tryAgain": "נסה שוב",
+                "openTask": "פתח משימה",
+                "outcome": {
+                    "started": "המשימה הזו אצל {agent} והעבודה עליה מתחילה עכשיו.",
+                    "waitsForResume": "המשימה הזו אצל {agent} והעבודה עליה תתחיל כשתחדש את הסוכן.",
+                    "waitsForPlace": "המשימה הזו אצל {agent} והעבודה עליה תתחיל ברגע שהרצה אחרת תסתיים.",
+                    "notStarted": "המשימה הזו אצל {agent}, אבל לא ניתן היה להתחיל את ההרצה. פתח את המשימה כדי להריץ אותה משם.",
+                    "waits": "המשימה הזו אצל {agent}, אבל ההרצה שלה צריכה להמתין. פתח את המשימה כדי לעקוב אחריה."
+                },
+                "refusal": {
+                    "notFound": "המשימה לא נמצאה או אינה שלך. בחר משימה אחרת.",
+                    "createFailed": "לא ניתן היה ליצור את המשימה. נסה שוב.",
+                    "createdNotAssigned": "המשימה נוצרה, אבל לא ניתן היה להקצות אותה לסוכן הזה. נסה שוב.",
+                    "failed": "לא ניתן היה להקצות את המשימה. נסה שוב."
+                },
+                "recentTitle": "משימות אחרונות",
+                "recentEmpty": "לסוכן הזה עדיין אין משימות. תן לו אחת עם \"הקצאת משימה\".",
+                "recentFailed": "לא ניתן היה לטעון את המשימות.",
+                "runsTitle": "הרצות ב-30 הימים האחרונים",
+                "allRuns": "כל ההרצות",
+                "runsOfDay": "הרצות: {runs}. נכשלו: {failures}.",
+                "runsOther": "לא נכשלו",
+                "runsFailedWord": "נכשלו",
+                "runsEmpty": "אין הרצות ב-30 הימים האחרונים.",
+                "runsFailed": "לא ניתן היה לטעון את ההרצות.",
+                "runsIncomplete": "היו יותר הרצות ממה שאפשר לספור כאן, ולכן ייתכן שהימים האחרונים חלקיים.",
+                "runsTable": "הצג כטבלה",
+                "runsDay": "יום",
+                "runsCount": "הרצות"
+            },
             "identity": {
                 "workingOn": "עובד על",
                 "notes": "הערות",
@@ -2915,6 +2980,19 @@
                     "question": "להשליך את מה שכתבת?",
                     "keep": "השאר אותו"
                 },
+                "list": {
+                    "filter": "הצג",
+                    "all": "הכול",
+                    "received": "התקבלו",
+                    "sent": "נשלחו",
+                    "shown": "מוצגות {shown, number} מתוך {total, number}",
+                    "older": "טען הודעות ישנות יותר",
+                    "loading": "טוען הודעות…",
+                    "failed": "לא ניתן היה לטעון את ההודעות. בדוק את החיבור ונסה שוב.",
+                    "retry": "נסה שוב",
+                    "noneReceived": "אין הודעות שהתקבלו.",
+                    "noneSent": "אין הודעות שנשלחו."
+                },
                 "errors": {
                     "recipientRequired": "נדרש נמען אחד לפחות.",
                     "invalidTo": "כתובת נמען לא תקינה: {address}",
@@ -3029,6 +3107,69 @@
                 "title": "תבניות סוכנים",
                 "back": "סוכנים",
                 "description": "סוכנים מוכנים מראש שאפשר להקים בלחיצה אחת. לחץ על \"השתמש בתבנית\" כדי לפתוח את תהליך יצירת הסוכן כשהתוכן כבר מולא."
+            },
+            "promptPreview": {
+                "open": "תצוגת הפרומפט",
+                "title": "תצוגה מקדימה של הפרומפט",
+                "close": "סגירה",
+                "loading": "הפרומפט נבנה…",
+                "failed": "לא ניתן היה לבנות את התצוגה המקדימה. המתן רגע ונסה שוב.",
+                "retry": "נסה שוב",
+                "nothingSent": "דבר לא נשלח",
+                "intro": "זה מה ש\"הרץ עכשיו\" היה שולח למודל ברגע זה. לא התחילה הרצה ולא נוצל תקציב.",
+                "unsaved": "שינויים שעדיין לא שמרת אינם כלולים.",
+                "size": "טוקנים: {count, number}",
+                "model": {
+                    "title": "מודל",
+                    "provider": "ספק",
+                    "model": "מודל",
+                    "providerDefault": "ברירת המחדל של הספק",
+                    "cost": "קריאה ראשונה, קלט בלבד",
+                    "costAbout": "בערך {cost}",
+                    "costUnknown": "לא ידוע",
+                    "none": "לא הוגדר ספק בינה מלאכותית, ולכן הרצה הייתה נכשלת.",
+                    "connect": "הגדרת ספק בינה מלאכותית"
+                },
+                "parts": {
+                    "title": "גודל: כ-{count, number} טוקנים",
+                    "cutFromStart": "כל החלקים יחד היו ארוכים מדי ({before, number} טוקנים). הטקסט איבד את תחילתו ויש בו עכשיו {after, number} טוקנים.",
+                    "shortened": "קוצר: בחלק זה יש {count, number} טוקנים, ותחילתו הושמטה.",
+                    "factsLater": "עובדות שמורות שמתאימות להרצה נוספות כשהיא מתחילה.",
+                    "message": "הודעה",
+                    "toolDescriptions": "תיאורי הכלים",
+                    "names": {
+                        "identity": "זהות (SOUL.md)",
+                        "role": "תפקיד (AGENTS.md)",
+                        "capabilities": "יכולות",
+                        "operating-loop": "מחזור העבודה (HEARTBEAT.md)",
+                        "tools": "הערות על כלים והרשאות (TOOLS.md)",
+                        "skills": "מיומנויות",
+                        "scope-advanced-prompts": "הפרומפטים של ה-Work",
+                        "scope-context": "היוזמה, הרעיון או ה-Work של הסוכן",
+                        "recent-activity": "פעילות אחרונה",
+                        "recent-runs": "הרצות אחרונות",
+                        "output-contract": "צורת התשובה",
+                        "company-vision": "חזון החברה",
+                        "memory-facts": "עובדות שמורות",
+                        "files": "קבצים"
+                    }
+                },
+                "skills": {
+                    "title": "מיומנויות",
+                    "none": "לסוכן זה אין מיומנויות.",
+                    "included": "כלולה",
+                    "noRoom": "הושמטה: לא נשאר מקום במגבלת המיומנויות של הסוכן.",
+                    "noTools": "הושמטה: לסוכן אסור להשתמש בכלים שהמיומנות הזאת צריכה."
+                },
+                "tools": {
+                    "title": "כלים ({count, number})",
+                    "none": "לסוכן זה אסור להשתמש בכלים.",
+                    "later": "כלים של שרתים מחוברים נוספים כשההרצה מתחילה."
+                },
+                "text": {
+                    "system": "הוראות למודל",
+                    "user": "הודעה למודל"
+                }
             },
             "find": {
                 "label": "חיפוש סוכן",
@@ -4182,7 +4323,8 @@
                 "runBudgetReached": "ההרצה נעצרה בתקרה של {cap} להרצה אחת. כדי להמשיך עם אותה תקרה, יש לחדש את ההרצה.",
                 "runBudgetReachedNotSaved": "ההרצה נעצרה בתקרה של {cap} להרצה אחת. לא ניתן היה לשמור את השינויים של ההרצה הזו בענף של המשימה הזו. כדי להמשיך עם אותה תקרה, יש לחדש את ההרצה.",
                 "answerRoutingFailed": "נשמר, אבל לא ניתן היה לשלוח אותו להרצה כתשובה לשאלה. בדקו את השאלה בתיבת הדואר הנכנס וענו שם אם היא עדיין פתוחה.",
-                "answerTooLong": "נשמר, אבל לא נשלח כתשובה לשאלה: הוא ארוך מ-{limit} תווים. קצרו אותו ושלחו שוב, או ענו בתיבת הדואר הנכנס."
+                "answerTooLong": "נשמר, אבל לא נשלח כתשובה לשאלה: הוא ארוך מ-{limit} תווים. קצרו אותו ושלחו שוב, או ענו בתיבת הדואר הנכנס.",
+                "answerWithdrawn": "התשובה הקודמת על \"{question}\" בוטלה. ממתינים לתשובה חדשה."
             },
             "changesSheet": {
                 "title": "שינויים",
@@ -4510,7 +4652,7 @@
                 "emptyBrowse": "עיין בקטלוג",
                 "emptyNew": "מיומנות חדשה",
                 "emptyFromRun": "שמור מהרצה",
-                "emptyFromRunTooltip": "זמין לאחר שהרצה מסתיימת.",
+                "emptyFromRunTooltip": "מציג את ההרצות שהסתיימו. פתח אחת ושמור אותה כמיומנות.",
                 "noResultsTagged": "אין מיומנויות שתואמות ל-„{query}” בתוך „{tags}”.",
                 "noResultsTagsOnly": "אין מיומנויות שכוללות את כל התגיות „{tags}”.",
                 "noResultsPlain": "אין מיומנויות שתואמות ל-„{query}”.",
@@ -4586,6 +4728,98 @@
             "templatesPage": {
                 "title": "תבניות מיומנויות",
                 "description": "טקסטים של מיומנויות לשימוש חוזר (מוסכמות, חומרי עזר, מדריכי סגנון) שהסוכנים שלך יכולים לשלב באמצעות קישורים."
+            },
+            "capture": {
+                "action": "שמור כמיומנות",
+                "view": "הצג את המיומנות מהרצה זו",
+                "unavailableOpen": "יהיה זמין כשההרצה תסתיים.",
+                "unavailableFailed": "רק הרצה שהסתיימה ללא שגיאות יכולה להפוך למיומנות.",
+                "dialogBody": "טיוטה נכתבת ממה ש-{agentName} עשה בהרצה זו: השלבים ומה השתבש בדרך. שום הרצה לא תשתמש בה לפני שתאשר אותה.",
+                "attachLabel": "צרף אותה אל",
+                "attachThisAgent": "{agentName} (סוכן זה)",
+                "titleLabel": "כותרת (לא חובה)",
+                "titlePlaceholder": "אם תשאיר ריק, הטיוטה תקבל כותרת משלה",
+                "emphasisLabel": "משהו להדגיש? (לא חובה)",
+                "emphasisPlaceholder": "לדוגמה: תמיד לבדוק קודם את התאריך",
+                "submit": "נסח את המיומנות",
+                "startFailed": "לא ניתן היה להתחיל את הטיוטה. נסה שוב.",
+                "tooMany": "אלה כבר 10 טיוטות בשעה אחת. נסה שוב מאוחר יותר.",
+                "drafting": "הטיוטה נכתבת. זה לוקח כדקה.",
+                "draftingSlow": "הטיוטה לוקחת יותר זמן מהרגיל.",
+                "lookAgain": "בדוק שוב",
+                "outcomeNothingUsable": "לא היה בהרצה זו מספיק כדי ליצור מיומנות. נסה הרצה שבה הסוכן עשה את העבודה מתחילתה ועד סופה.",
+                "outcomeRejected": "הטיוטה הכילה משהו שאסור שיהיה במיומנות, ולכן היא לא נשמרה. אפשר לנסות שוב.",
+                "outcomeFailed": "לא ניתן היה לכתוב את הטיוטה. נסה שוב.",
+                "reviewBody": "קרא ותקן אותה למטה. שום הרצה לא תשתמש בה עד שתאשר אותה.",
+                "reviewLink": "בדוק אותה",
+                "writingTitle": "עדיין נכתבת",
+                "writingBody": "הטקסט יופיע כאן ברגע שיהיה מוכן.",
+                "accept": "אשר",
+                "acceptUnattached": "שום דבר עדיין לא משתמש במיומנות זו, ולכן אף הרצה לא תיקח אותה. צרף אותה עכשיו או מאוחר יותר.",
+                "attachAndAccept": "צרף ואשר",
+                "acceptWithout": "אשר בלי לצרף",
+                "accepted": "המיומנות אושרה.",
+                "acceptFailed": "לא ניתן היה לאשר את המיומנות. נסה שוב.",
+                "stillDrafting": "היא עדיין נכתבת. נסה שוב בעוד דקה.",
+                "discard": "בטל את הטיוטה",
+                "discardQuestion": "לבטל את הטיוטה הזאת? היא תימחק לצמיתות. ההרצה שממנה נוצרה תישאר.",
+                "discardConfirm": "מחק את הטיוטה",
+                "keep": "השאר אותה",
+                "discardFailed": "לא ניתן היה לבטל את הטיוטה. נסה שוב.",
+                "cancel": "ביטול"
+            },
+            "update": {
+                "badge": "יש עדכון",
+                "badgeHint": "בקטלוג יש גרסה {version}",
+                "notice": "בקטלוג יש גרסה {version} של המיומנות הזו. אצלכם מותקנת {installed}.",
+                "open": "עדכון לגרסה {version}",
+                "title": "לעדכן את {skill} לגרסה {version}?",
+                "description": "הגרסה החדשה מחליפה את הכותרת, התיאור, שדות הכותרת וההוראות. הקישורים של המיומנות, הפקודה והקבצים שלה נשארים.",
+                "changed": "שיניתם את המיומנות הזו אחרי ההתקנה. העדכון מחליף את השינויים שלכם. כדי לשמור אותם, בטלו והעתיקו קודם את הטקסט שלכם.",
+                "maybeChanged": "אם שיניתם את המיומנות הזו אחרי ההתקנה, העדכון מחליף את השינויים שלכם. כדי לשמור אותם, בטלו והעתיקו קודם את הטקסט שלכם.",
+                "cancel": "ביטול",
+                "confirm": "עדכון",
+                "updated": "{skill} עכשיו בגרסה {version}.",
+                "failed": "המיומנות לא עודכנה. נסו שוב.",
+                "changedMeanwhile": "המיומנות הזו השתנתה בינתיים. טענו מחדש את הדף ואז עדכנו אותה.",
+                "upToDate": "אין כרגע גרסה חדשה יותר בקטלוג. טענו מחדש את הדף כדי לראות את המצב הנוכחי."
+            }
+        },
+        "skillPackage": {
+            "button": "הורדה כחבילה",
+            "title": "הורדת מיומנויות כחבילה",
+            "description": "קובץ zip אחד עם המיומנויות שתבחרו: ההוראות שלהן והקבצים שלהן. כלים שתומכים בתקן Agent Plugins יכולים להתקין אותו.",
+            "nameLabel": "שם החבילה",
+            "nameHint": "אותיות לטיניות קטנות, ספרות, מקפים ונקודות.",
+            "nameRefused": "אי אפשר לתת לחבילה את השם הזה. השתמשו באותיות לטיניות קטנות, בספרות, במקפים ובנקודות.",
+            "useName": "להשתמש ב-{name}",
+            "skillsLabel": "מיומנויות",
+            "search": "חיפוש מיומנויות",
+            "chosen": "מיומנויות שנבחרו: {count}",
+            "chooseAll": "בחירת הכול",
+            "clearAll": "ניקוי הבחירה",
+            "noMatch": "אין מיומנות שמתאימה לחיפוש הזה.",
+            "tooMany": "חבילה יכולה להכיל עד {max} מיומנויות. בחרו פחות.",
+            "packedAs": "השם בחבילה: {name}",
+            "openSkill": "פתיחת המיומנות",
+            "loading": "המיומנויות שלכם נטענות…",
+            "loadFailed": "לא ניתן היה לטעון את המיומנויות שלכם.",
+            "tryAgain": "נסה שוב",
+            "empty": "אין עדיין מיומנויות בסביבת העבודה הזאת. צרו קודם אחת.",
+            "newSkill": "מיומנות חדשה",
+            "skillsRefused": "חלק מהמיומנויות עדיין לא יכולות להיכנס לחבילה. תקנו אותן או השאירו אותן בחוץ.",
+            "tooLarge": "הקבצים של המיומנויות האלה גדולים יחד מ-{max} MB. בחרו פחות מיומנויות.",
+            "failed": "לא ניתן היה ליצור את החבילה. נסו שוב.",
+            "done": "הקובץ {name} הורד.",
+            "cancel": "ביטול",
+            "download": "הורדת החבילה",
+            "problem": {
+                "nameRefused": "אי אפשר להשתמש בשם {name} בחבילה.",
+                "nameRepeated": "מיומנות אחרת שנבחרה כבר נקראת {name}.",
+                "descriptionMissing": "למיומנות הזאת אין תיאור, וחבילה צריכה תיאור. פתחו את המיומנות והוסיפו אותו.",
+                "descriptionTooLong": "התיאור ארוך מ-{max} תווים. פתחו את המיומנות וקצרו אותו.",
+                "toolsUnusable": "הכלים המותרים האלה מכילים רווח, שחבילה לא יכולה לשמור: {tools}",
+                "fileUnreadable": "אי אפשר עוד לקרוא את הקבצים האלה: {files}. פתחו את המיומנות והעלו אותם שוב, או הסירו אותם."
             }
         },
         "templatesPage": {
@@ -5769,6 +6003,55 @@
                 "resumeRefused": "לא ניתן היה לחדש את \"{name}\". דף התזמון שלו מציג מה חסר.",
                 "planLimit": "התוכנית שלך לא מאפשרת עוד Works מתוזמנים. השהה אחד אחר או שנה את התוכנית.",
                 "openSchedule": "פתח את התזמון שלו"
+            },
+            "calendar": {
+                "layout": {
+                    "label": "אופן הצגת התזמונים",
+                    "list": "רשימה",
+                    "calendar": "לוח שנה"
+                },
+                "loading": "לוח השנה נטען…",
+                "failedTitle": "לא ניתן היה לטעון את לוח השנה",
+                "failedBody": "דבר לא השתנה והרשימה עדיין פועלת. נסו שוב בעוד רגע.",
+                "emptyWeek": "שום דבר לא פועל השבוע",
+                "emptyMonth": "שום דבר לא פועל החודש",
+                "nextAt": "המועד המתוכנן הבא הוא {when}.",
+                "nothingNext": "לאף תזמון אין מועד עתידי.",
+                "jump": "מעבר לשם",
+                "times": "{count, plural, one {# פעם} two {# פעמים} other {# פעמים}}",
+                "more": "עוד {count}",
+                "fewer": "הצגת פחות",
+                "wholeDay": "כל היום",
+                "hour": "שעה",
+                "week": "שבוע",
+                "weekOf": "השבוע של {day}",
+                "chipName": "{schedule}, {when}, {outcome}",
+                "outcomes": {
+                    "upcoming": "מתוכנן",
+                    "paused": "מושהה",
+                    "running": "פועל",
+                    "ran": "פעל",
+                    "failed": "נכשל",
+                    "didNotRun": "לא פעל",
+                    "unknown": "לא ידוע"
+                },
+                "reasons": {
+                    "pausedAtTheTime": "התזמון מושהה.",
+                    "noAgent": "המשימה נוצרה, אבל לא היה סוכן שיריץ אותה.",
+                    "tooManyOpen": "דולג: יותר מדי משימות של התזמון הזה עדיין היו פתוחות.",
+                    "cancelled": "ההרצה בוטלה.",
+                    "computerOffline": "המחשב היה מנותק.",
+                    "stillRunning": "ההרצה הקודמת עדיין נמשכה.",
+                    "syncSkipped": "הסנכרון דולג. הסיבה מופיעה בפעילות."
+                },
+                "unknownBody": "אין רישום שמראה אם זה פעל.",
+                "plannedFor": "מתוכנן ל-{when}",
+                "openSchedule": "פתיחת התזמון",
+                "openRun": "פתיחת ההרצה",
+                "openRecord": "הצגת מה שנעשה",
+                "cut": "לתזמונים האלה יש יותר מועדים ממה שנכנס כאן, ולכן מוצגים רק הראשונים: {names}",
+                "eventDriven": "תזמונים שמופעלים בעקבות אירוע ואין להם מועד כאן: {count}",
+                "degraded": "המועדים שלהם חסרים כאן או מסומנים כלא ידועים."
             }
         },
         "activity": {
@@ -6526,6 +6809,17 @@
                     "canceled": "בוטלה",
                     "rejected": "נדחתה",
                     "failed": "נכשלה"
+                },
+                "ideaResearch": {
+                    "label": "הצעת רעיונות לפי מידע ציבורי עליי",
+                    "description": "אנחנו מחפשים ברשת את השם שלך, את כתובת הדוא״ל שלך ואת החשבונות שאיתם נכנסים, ומציעים רעיונות שמתאימים למה שמצאנו. אם מכבים את זה, אנחנו מפסיקים לחפש. רעיונות שכותבים לבד ורעיונות מהיוזמות שלך ממשיכים להגיע.",
+                    "off": "כל עוד זה כבוי לא מוצעים רעיונות חדשים, ולכן לשני המספרים שלמעלה אין השפעה.",
+                    "loadFailed": "לא ניתן היה לטעון את ההגדרה הזו. יש לטעון מחדש את הדף כדי לראות ולשנות אותה.",
+                    "toasts": {
+                        "turnedOn": "אנחנו שוב מציעים רעיונות לפי מידע ציבורי עליך.",
+                        "turnedOff": "אנחנו כבר לא מחפשים מידע עליך.",
+                        "error": "ההגדרה לא נשמרה. נסה שוב."
+                    }
                 }
             },
             "data": {
@@ -6908,6 +7202,16 @@
                         "error": "נכשל לעדכן סיסמה",
                         "unexpectedError": "אירעה שגיאה בלתי צפויה"
                     }
+                },
+                "firstPassword": {
+                    "title": "הגדר סיסמה",
+                    "missing": "לחשבון הזה אין סיסמה: אתה מתחבר בדרך אחרת. אפשר לשלוח אל {email} קישור שבו תבחר סיסמה.",
+                    "send": "שלח לי קישור",
+                    "sent": "הקישור בדרך אל {email} ותקף לשעה אחת. אם אינך רואה אותו, בדוק את תיקיית הספאם. לאחר הגדרת הסיסמה תנותק מכל המקומות ותתחבר מחדש.",
+                    "sendAgain": "שלח שוב",
+                    "temporary": "זהו חשבון זמני ללא סיסמה. שמור קודם את החשבון ובחר שם סיסמה.",
+                    "demo": "זהו חשבון הדגמה. אין לו סיסמה.",
+                    "unknownCurrent": "אינך יודע מהי הסיסמה הנוכחית, או שמעולם לא בחרת סיסמה?"
                 },
                 "twoFactor": {
                     "title": "אימות דו-גורמי",
@@ -9475,6 +9779,7 @@
                 "schedule": "לוח זמנים",
                 "history": "היסטוריה",
                 "comparisons": "השוואות",
+                "skills": "מיומנויות",
                 "plugins": "תוספים",
                 "deploy": "פריסה",
                 "members": "חברים",
@@ -10220,8 +10525,8 @@
                 },
                 "price": {
                     "label": "מחיר (לא חובה)",
-                    "placeholder": "$24.00",
-                    "help": "מוצג כפי שכתבתם אותו, למשל $24.00. אפשר גם “Price on request”. עד 40 תווים.",
+                    "placeholder": "{amount}",
+                    "help": "מוצג כפי שכתבתם אותו, למשל {amount}. אפשר גם “Price on request”. עד 40 תווים.",
                     "edit": "עריכת מחיר",
                     "editDescription": "החנות מציגה את המחיר הזה במוצר. השאירו ריק כדי להסיר את המחיר."
                 },
@@ -10909,7 +11214,7 @@
                         "smoke": "בדיקות עשן",
                         "checks": "בדיקות",
                         "agents": "סוכנים",
-                        "upstream": "Upstream"
+                        "upstream": "מאגר המקור"
                     },
                     "issues": {
                         "yamlSyntax": "הקובץ אינו קובץ YAML תקין.",
@@ -11004,59 +11309,59 @@
                     },
                     "blueprint": {
                         "title": "Blueprint",
-                        "follows": "Follows the {id} Blueprint, version {version}.",
-                        "none": "This App Work follows no Blueprint.",
-                        "applyLabel": "Blueprint id",
-                        "apply": "Apply a Blueprint",
-                        "applyFailed": "The Blueprint could not be applied ({code}).",
-                        "upgradeAvailable": "Version {version} of this Blueprint is available.",
-                        "breaking": "Breaking",
-                        "reviewUpgrade": "Review upgrade",
-                        "dismiss": "Dismiss",
-                        "runPending": "Preparing the pull request…",
-                        "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
-                        "proposalApply": "Pull request #{number} applies version {version}",
-                        "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
+                        "follows": "עוקב אחר ה-Blueprint ‏{id}, גרסה {version}.",
+                        "none": "App Work זה אינו עוקב אחר Blueprint.",
+                        "applyLabel": "מזהה Blueprint",
+                        "apply": "החל Blueprint",
+                        "applyFailed": "לא ניתן היה להחיל את ה-Blueprint ‏({code}).",
+                        "upgradeAvailable": "גרסה {version} של Blueprint זה זמינה.",
+                        "breaking": "לא תואם",
+                        "reviewUpgrade": "סקור את השדרוג",
+                        "dismiss": "סגור",
+                        "runPending": "מכין את בקשת המשיכה…",
+                        "proposalUpgrade": "בקשת משיכה ‎#{number} משדרגת לגרסה {version}",
+                        "proposalApply": "בקשת משיכה ‎#{number} מחילה את גרסה {version}",
+                        "baseUnknown": "לא ניתן היה לקרוא את הגרסה שהחלת, ולכן כל הבדל נחשב להתנגשות והערכים שלך נשמרו.",
                         "conflicts": "{count, plural, one {התנגשות אחת: הערך שלך נשמר.} two {שתי התנגשויות: הערכים שלך נשמרו.} other {# התנגשויות: הערכים שלך נשמרו.}}",
-                        "noConflicts": "No conflicts: nothing you changed is touched.",
-                        "proposed": "the Blueprint proposes {value}",
-                        "unchanged": "Your App spec already matches the latest Blueprint version.",
-                        "runFailed": "The last Blueprint run could not open a pull request ({code}).",
+                        "noConflicts": "אין התנגשויות: דבר ממה ששינית לא נפגע.",
+                        "proposed": "ה-Blueprint מציע {value}",
+                        "unchanged": "מפרט האפליקציה שלך כבר תואם לגרסה האחרונה של ה-Blueprint.",
+                        "runFailed": "ההרצה האחרונה של ה-Blueprint לא הצליחה לפתוח בקשת משיכה ({code}).",
                         "match": {
-                            "manifest": "Listed",
-                            "alias": "Listed",
-                            "fork": "Fork of a listed app",
-                            "probe": "Unlisted",
-                            "explicit": "Chosen for this repository",
-                            "file": "From the file"
+                            "manifest": "ברשימה",
+                            "alias": "ברשימה",
+                            "fork": "פיצול של אפליקציה מהרשימה",
+                            "probe": "לא ברשימה",
+                            "explicit": "נבחר עבור מאגר זה",
+                            "file": "מהקובץ"
                         },
                         "refusal": {
-                            "blueprintNotFound": "No Blueprint has that id.",
-                            "blueprintVersionNotFound": "That Blueprint version could not be found.",
-                            "blueprintAlreadyApplied": "This App Work already follows a Blueprint. Upgrade it instead.",
-                            "applyInProgress": "A Blueprint run is already in progress for this App Work.",
-                            "noBlueprint": "This App Work follows no Blueprint.",
-                            "noUpgrade": "That version is not newer than the one applied.",
-                            "notAnAppWork": "This Work is not an App Work.",
-                            "catalogUnavailable": "The Blueprint repositories cannot be read right now. Please try again later.",
-                            "dependenciesUnavailable": "Blueprint upgrades are not available on this instance.",
-                            "notFound": "This App Work could not be found.",
-                            "throttled": "Blueprint runs are limited to 5 an hour per App Work. Please try again later.",
-                            "forbidden": "You do not have permission to change this App Work.",
-                            "unknown": "Something went wrong. Please try again."
+                            "blueprintNotFound": "אין Blueprint עם המזהה הזה.",
+                            "blueprintVersionNotFound": "גרסת ה-Blueprint הזו לא נמצאה.",
+                            "blueprintAlreadyApplied": "App Work זה כבר עוקב אחר Blueprint. שדרג אותו במקום זאת.",
+                            "applyInProgress": "הרצת Blueprint כבר מתבצעת עבור App Work זה.",
+                            "noBlueprint": "App Work זה אינו עוקב אחר Blueprint.",
+                            "noUpgrade": "הגרסה הזו אינה חדשה מזו שהוחלה.",
+                            "notAnAppWork": "ה-Work הזה אינו App Work.",
+                            "catalogUnavailable": "לא ניתן לקרוא כרגע את מאגרי ה-Blueprint. נסה שוב מאוחר יותר.",
+                            "dependenciesUnavailable": "שדרוגי Blueprint אינם זמינים במופע זה.",
+                            "notFound": "App Work זה לא נמצא.",
+                            "throttled": "הרצות Blueprint מוגבלות ל-5 בשעה לכל App Work. נסה שוב מאוחר יותר.",
+                            "forbidden": "אין לך הרשאה לשנות את App Work זה.",
+                            "unknown": "משהו השתבש. נסה שוב."
                         },
                         "dialog": {
-                            "applyTitle": "Apply the {id} Blueprint",
-                            "applyBody": "Ever Works composes the Blueprint into this App Work’s App spec.",
-                            "upgradeTitle": "Upgrade the {id} Blueprint to {version}",
-                            "upgradeBody": "From version {from} to version {version}.",
-                            "pointPullRequest": "A pull request is opened on the App’s repository. Only .works/works.yml changes.",
-                            "pointKept": "Values you changed are kept, never overwritten. Every conflict is listed in the pull request.",
-                            "pointMerge": "Nothing takes effect until you merge the pull request.",
-                            "breaking": "This is a major version bump. Read the pull request before you merge it.",
-                            "cancel": "Cancel",
-                            "confirmApply": "Open the pull request",
-                            "confirmUpgrade": "Open the pull request"
+                            "applyTitle": "החל את ה-Blueprint ‏{id}",
+                            "applyBody": "Ever Works משלב את ה-Blueprint במפרט האפליקציה של App Work זה.",
+                            "upgradeTitle": "שדרג את ה-Blueprint ‏{id} לגרסה {version}",
+                            "upgradeBody": "מגרסה {from} לגרסה {version}.",
+                            "pointPullRequest": "נפתחת בקשת משיכה במאגר של האפליקציה. רק ‎.works/works.yml משתנה.",
+                            "pointKept": "ערכים ששינית נשמרים ולעולם אינם נדרסים. כל התנגשות מופיעה בבקשת המשיכה.",
+                            "pointMerge": "דבר אינו נכנס לתוקף עד שתמזג את בקשת המשיכה.",
+                            "breaking": "זהו שינוי של הגרסה הראשית. קרא את בקשת המשיכה לפני שתמזג אותה.",
+                            "cancel": "ביטול",
+                            "confirmApply": "פתח את בקשת המשיכה",
+                            "confirmUpgrade": "פתח את בקשת המשיכה"
                         }
                     }
                 },
@@ -11323,6 +11628,30 @@
                 "communityPrDisabled": "טיפול ב-Pull Request קהילתי מושבת",
                 "communityPrSettingsUpdated": "הגדרות Pull Request קהילתי עודכנו",
                 "communityPrUpdateFailed": "נכשל בעדכון הגדרות Pull Request קהילתי",
+                "communityPrStatus": {
+                    "loading": "קורא את הבדיקה האחרונה…",
+                    "loadFailed": "לא ניתן היה לטעון את הבדיקה האחרונה.",
+                    "retry": "נסה שוב",
+                    "lastCheck": "בדיקה אחרונה",
+                    "neverChecked": "עדיין לא נבדק. בקשות משיכה פתוחות נבדקות בכל שעה.",
+                    "paused": "ה-Work הזה מושהה, ולכן הבדיקה השעתית ממתינה עד שתחדש אותו.",
+                    "added": "פריטים שנוספו עד כה",
+                    "repository": "מאגר",
+                    "applyingOff": "הוספת פריטים מבקשות משיכה כבויה בהתקנה הזאת. בקשות המשיכה נשארות פתוחות לבדיקה שלך, ושום דבר לא נוסף. מי שמפעיל את ההתקנה יכול להדליק זאת.",
+                    "checkNow": "בדוק עכשיו",
+                    "checking": "בודק…",
+                    "itemsAdded": "{count, plural, one {נוסף פריט אחד} two {נוספו שני פריטים} other {נוספו # פריטים}}",
+                    "nothingNew": "נבדק. לא היה שום דבר חדש להוסיף.",
+                    "noAnswer": "הבדיקה עדיין לא ענתה. ייתכן שהיא עוד פועלת, לכן כדאי לחזור לכאן בעוד כמה דקות.",
+                    "problem": {
+                        "title": "בבדיקה האחרונה הייתה בעיה",
+                        "gitConnection": "חיבור ה-Git של הבעלים של ה-Work הזה חסר או שפג תוקפו. הבעלים מחבר אותו מחדש בהגדרות החשבון, ואז אפשר לבדוק שוב.",
+                        "repositoryAccess": "המאגר לא נמצא, או שלחשבון ה-Git המחובר אין הרשאת כתיבה אליו. בדוק את שמו ואת הרשאות החשבון, ואז בדוק שוב.",
+                        "aiCredits": "לספק ה-AI לא נשארו קרדיטים, או שהוא לא מקבל כרגע בקשות נוספות. הוסף קרדיטים או בחר ספק אחר, ואז בדוק שוב.",
+                        "aiProvider": "ספק ה-AI לא קיבל את המפתח שלו. בדוק את המפתח בהגדרות התוסף, ואז בדוק שוב.",
+                        "unknown": "אירעה שגיאה במהלך הבדיקה. בדוק שוב בעוד כמה דקות. נוסח השגיאה:"
+                    }
+                },
                 "websiteConfig": {
                     "title": "תצורת אתר",
                     "subtitle": "התאם אישית את המראה וההתנהגות של אתר ה-Work שלך",
@@ -11677,19 +12006,19 @@
                     "defaultsDescription": "כל משימה ב-Work הזה יורשת אותן. בדיקה של משימה עם אותו מזהה עוקפת את ברירת המחדל שלה.",
                     "defaultsSave": "שמירת בדיקות ברירת המחדל",
                     "appChecks": {
-                        "title": "App checks on your machines",
-                        "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
-                        "loading": "Loading the App spec checks…",
-                        "loadFailed": "The App spec checks could not be loaded. Try again later.",
-                        "empty": "This App spec declares no checks.",
-                        "required": "required",
-                        "advisory": "advisory",
-                        "admitted": "Admitted",
-                        "notAdmitted": "Not admitted",
-                        "admit": "Admit for my machines",
-                        "admitSaved": "Command admitted for your machines",
-                        "admitFailed": "The command could not be admitted",
-                        "allowListFull": "This Work already admits {max} commands, the most allowed."
+                        "title": "בדיקות האפליקציה במחשבים שלך",
+                        "subtitle": "הבדיקות שמפרט האפליקציה הזו מצהיר עליהן. צומת Fleet מריץ בדיקה רק לאחר שאישרת את הפקודה המדויקת שלה במחשבים שלך. עד אז היא מדווחת כ״לא התקבלה״, והשער לעולם לא יהיה ירוק בגללה.",
+                        "loading": "טוען את הבדיקות ממפרט האפליקציה…",
+                        "loadFailed": "לא ניתן היה לטעון את הבדיקות ממפרט האפליקציה. נסה שוב מאוחר יותר.",
+                        "empty": "מפרט אפליקציה זה אינו מצהיר על בדיקות.",
+                        "required": "שדה חובה",
+                        "advisory": "מייעצת",
+                        "admitted": "התקבלה",
+                        "notAdmitted": "לא התקבלה",
+                        "admit": "קבל במחשבים שלי",
+                        "admitSaved": "הפקודה התקבלה במחשבים שלך",
+                        "admitFailed": "לא ניתן היה לקבל את הפקודה",
+                        "allowListFull": "Work זה כבר מקבל {max} פקודות, המספר המרבי המותר."
                     }
                 },
                 "externalRefs": {
@@ -11740,6 +12069,26 @@
                     "saved": "הגדרות הייבוא והייצוא נשמרו",
                     "saveFailed": "לא ניתן היה לשמור את ההגדרות",
                     "loadFailed": "לא ניתן היה לטעון את הגדרות הייבוא והייצוא"
+                },
+                "repositoryNameCheck": {
+                    "action": "בדיקה אם יש שם חדש",
+                    "moved": "המאגר הוא כעת {current}, וה-Work הזה עוקב אחריו. קודם הוא היה {previous}.",
+                    "reconnected": "{current} שמר על שמו. ה-Work הזה משתמש כעת בהתקנת GitHub App שמכסה אותו.",
+                    "unchanged": "GitHub עדיין משתמש בשם {current}. אין מה לשנות.",
+                    "notAllowed": "רק בעלים, מנהל או עורך של ה-Work הזה יכולים לבדוק את השם.",
+                    "failed": "הבדיקה לא הסתיימה. נסו שוב בעוד כמה דקות.",
+                    "runHint": "האם שם המאגר שונה או שהוא הועבר ב-GitHub? ה-Work הזה יכול לעקוב אחריו.",
+                    "runAgain": "הריצו את המשימה שוב.",
+                    "refusals": {
+                        "workNotFound": "ה-Work הזה כבר לא קיים. טענו את הדף מחדש.",
+                        "notGithub": "אפשר לעקוב לשם חדש רק אחרי מאגרי GitHub.",
+                        "noLinkedRepository": "אין מאגר GitHub מקושר ל-Work הזה.",
+                        "repositoryNotFound": "GitHub לא מציג את {previous} לבעלים של ה-Work הזה. הוא נמחק, או שלחשבון GitHub של הבעלים אין גישה. בדקו את הגישה ב-GitHub ונסו שוב.",
+                        "repositoryIdMismatch": "השם {previous} שייך כעת למאגר אחר, ולכן דבר לא השתנה. כדי להמשיך עם המאגר שלכם, צרו Work מהכתובת החדשה שלו.",
+                        "invalidRepositoryName": "GitHub ענה בשם שאי אפשר להשתמש בו, ולכן דבר לא השתנה. נסו שוב מאוחר יותר.",
+                        "installationNoLongerCovers": "ה-GitHub App של Ever Works כבר לא מכסה את {previous}. התקינו אותו בחשבון שהמאגר שייך לו כעת, ובדקו שוב.",
+                        "lookupFailed": "לא ניתן היה לשאול את GitHub כרגע, ולכן דבר לא השתנה. נסו שוב בעוד כמה דקות."
+                    }
                 }
             },
             "deploy": {
@@ -11779,6 +12128,45 @@
                             "title": "סטטוס לא ידוע",
                             "message": "עדיין אין פריסות אחרונות."
                         }
+                    }
+                },
+                "history": {
+                    "title": "היסטוריית הפריסות",
+                    "description": "הפריסות האחרונות של אתר זה, מהחדשה לישנה.",
+                    "loading": "הפריסות נטענות…",
+                    "empty": "עדיין לא נרשמו פריסות לאתר זה.",
+                    "loadFailed": "לא ניתן היה לטעון את הפריסות. האתר שלך לא הושפע.",
+                    "tryAgain": "נסה שוב",
+                    "showMore": "הצג עוד",
+                    "results": {
+                        "online": "עלה לאוויר",
+                        "failed": "נכשלה",
+                        "timedOut": "הזמן עבר",
+                        "canceled": "בוטלה",
+                        "inProgress": "בתהליך",
+                        "unknown": "התוצאה אינה ידועה"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}, אשכול פרטי",
+                        "sharedCluster": "{provider}, האשכול המשותף של Ever Works",
+                        "internalCluster": "{provider}, האשכול הפנימי של Ever Works",
+                        "ownAccount": "{provider}, חשבון פרטי",
+                        "platformAccount": "{provider}, החשבון של Ever Works"
+                    },
+                    "starts": {
+                        "person": "התחילה על ידי {name}",
+                        "byHand": "התחילה ידנית",
+                        "schedule": "התחילה לפי תזמון",
+                        "contentChange": "התחילה אחרי שינוי בתוכן",
+                        "templateUpdate": "התחילה אחרי עדכון התבנית"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub לא התחיל את בניית האתר. בדוק את החיבור שלך ל-GitHub ואז פרוס שוב.",
+                        "reported": "הפריסה הסתיימה בשגיאה. זה מה שדווח:",
+                        "noReason": "הפריסה הסתיימה בשגיאה ולא דווחה סיבה. יומן הבנייה נמצא תחת Actions במאגר האתר ב-GitHub.",
+                        "timedOut": "הפלטפורמה הפסיקה להמתין לפני שהאתר הגיב. ייתכן שהוא עלה לאוויר מאוחר יותר: פתח אותו כדי לבדוק, או פרוס שוב.",
+                        "canceled": "נעצרה, או הוחלפה בפריסה חדשה יותר.",
+                        "unknown": "לא נרשם איך הפריסה הזאת הסתיימה. פתח את האתר כדי לבדוק אותו, או פרוס שוב."
                     }
                 },
                 "noProviderAlert": {
@@ -13061,7 +13449,7 @@
                     "unavailable": "חיבור אשכול עדיין אינו זמין במופע זה.",
                     "kubeconfigTooLarge": "ה-kubeconfig הזה גדול מ-64 KiB.",
                     "kubeconfigRequired": "הדבק קודם kubeconfig.",
-                    "ingressClass": "Ingress class",
+                    "ingressClass": "מחלקת Ingress",
                     "ingressDefault": "{name} (ברירת מחדל)",
                     "ingressNone": "לא נמצאה ingress class",
                     "tls": "TLS",
@@ -13286,55 +13674,55 @@
                         "failed": "לא ניתן היה לשמור את הערך. נסה שוב."
                     },
                     "import": {
-                        "open": "Import .env",
-                        "title": "Import a .env file",
-                        "description": "Paste the contents of a .env file, or pick one. Only names the App spec declares are imported, and generated values are never overwritten. Values are sent once and never shown again.",
-                        "pasteLabel": "Contents",
-                        "fileLabel": "Or pick a file:",
-                        "preview": "Preview changes",
+                        "open": "ייבוא ‎.env",
+                        "title": "ייבוא קובץ ‎.env",
+                        "description": "הדבק את התוכן של קובץ ‎.env או בחר קובץ. רק שמות שמפרט האפליקציה מצהיר עליהם מיובאים, וערכים שנוצרו אוטומטית לעולם אינם נדרסים. הערכים נשלחים פעם אחת ולא יוצגו שוב.",
+                        "pasteLabel": "תוכן",
+                        "fileLabel": "או בחר קובץ:",
+                        "preview": "תצוגה מקדימה של השינויים",
                         "import": "{count, plural, =0 {אין מה לייבא} one {ייבא שינוי אחד} two {ייבא שני שינויים} other {ייבא # שינויים}}",
-                        "cancel": "Cancel",
+                        "cancel": "ביטול",
                         "imported": "{count, plural, =0 {לא השתנה דבר} one {יובא ערך אחד} two {יובאו שני ערכים} other {יובאו # ערכים}}",
-                        "failed": "Couldn't import: {reason}",
-                        "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
-                        "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
-                        "line": "line {line}",
+                        "failed": "לא ניתן היה לייבא: {reason}",
+                        "summary": "חדשים: {add} · הוחלפו: {replace} · הוסרו: {remove} · נדחו: {refused}",
+                        "undeclared": "מפרט האפליקציה אינו מצהיר על {names}. הסר את השורות האלה כדי לייבא את השאר.",
+                        "line": "שורה {line}",
                         "actions": {
-                            "add": "will be added",
-                            "replace": "will replace the stored value",
-                            "remove": "will remove the stored value",
-                            "skipped": "skipped",
-                            "refused": "refused"
+                            "add": "יתווסף",
+                            "replace": "יחליף את הערך השמור",
+                            "remove": "יסיר את הערך השמור",
+                            "skipped": "דולג",
+                            "refused": "נדחתה"
                         },
                         "refusals": {
-                            "undeclaredName": "Some lines name values the App spec doesn't declare. Remove them and try again.",
-                            "specUnavailable": "This app has no usable App spec yet.",
-                            "secureStorageUnavailable": "Secure storage isn't configured on this installation, so values can't be saved.",
-                            "storeUnavailable": "The environment store isn't available right now. Nothing was changed.",
-                            "tooLarge": "This file is larger than 1 MiB.",
-                            "tooMany": "This file has more lines than allowed.",
-                            "forbidden": "You need edit access to this App to import values.",
-                            "invalid": "This isn't a .env file Ever Works can read."
+                            "undeclaredName": "יש שורות עם ערכים שמפרט האפליקציה אינו מצהיר עליהם. הסר אותן ונסה שוב.",
+                            "specUnavailable": "לאפליקציה הזו עדיין אין מפרט שמיש.",
+                            "secureStorageUnavailable": "אחסון מאובטח אינו מוגדר בהתקנה הזו, ולכן לא ניתן לשמור ערכים.",
+                            "storeUnavailable": "אחסון הסביבה אינו זמין כרגע. דבר לא השתנה.",
+                            "tooLarge": "קובץ זה גדול מ-1 MiB.",
+                            "tooMany": "בקובץ זה יש יותר שורות מהמותר.",
+                            "forbidden": "נדרשת לך גישת עריכה לאפליקציה הזו כדי לייבא ערכים.",
+                            "invalid": "זה אינו קובץ ‎.env ש-Ever Works יכול לקרוא."
                         }
                     },
                     "rotate": {
-                        "open": "Rotate",
-                        "aria": "Rotate {name}",
-                        "title": "Rotate {name}?",
-                        "description": "Ever Works generates a fresh value. The app uses it from its next Deployment.",
-                        "warning": "Data the app encrypted or signed with the current value may become unreadable, and sessions or tokens made with it stop working. This can't be undone.",
-                        "typeToConfirm": "Type {name} to confirm",
-                        "confirm": "Rotate",
-                        "cancel": "Cancel",
-                        "rotated": "{name} rotated.",
-                        "failed": "Couldn't rotate: {reason}",
+                        "open": "החלף",
+                        "aria": "החלף את {name}",
+                        "title": "להחליף את {name}?",
+                        "description": "Ever Works יוצר ערך חדש. האפליקציה תשתמש בו החל מהפריסה הבאה.",
+                        "warning": "נתונים שהאפליקציה הצפינה או חתמה עם הערך הנוכחי עלולים להפוך לבלתי קריאים, והפעלות או אסימונים שנוצרו איתו יפסיקו לעבוד. לא ניתן לבטל זאת.",
+                        "typeToConfirm": "הקלידו {name} לאישור",
+                        "confirm": "החלף",
+                        "cancel": "ביטול",
+                        "rotated": "{name} הוחלף.",
+                        "failed": "לא ניתן היה להחליף: {reason}",
                         "refusals": {
-                            "mismatch": "The name you typed doesn't match.",
-                            "notGenerated": "This value isn't generated, so it can't be rotated.",
-                            "generatorUnavailable": "This value's generator isn't available on this installation.",
-                            "secureStorageUnavailable": "Secure storage isn't configured on this installation.",
-                            "rateLimited": "Too many rotations. Try again later.",
-                            "forbidden": "You need edit access to this App to rotate values."
+                            "mismatch": "השם שהקלדת אינו תואם.",
+                            "notGenerated": "ערך זה אינו נוצר אוטומטית, ולכן לא ניתן להחליף אותו כך.",
+                            "generatorUnavailable": "המחולל של ערך זה אינו זמין בהתקנה הזו.",
+                            "secureStorageUnavailable": "אחסון מאובטח אינו מוגדר בהתקנה הזו.",
+                            "rateLimited": "יותר מדי רוטציות. נסה שוב מאוחר יותר.",
+                            "forbidden": "נדרשת לך גישת עריכה לאפליקציה הזו כדי להחליף ערכים."
                         }
                     }
                 },
@@ -13371,214 +13759,214 @@
                     },
                     "deleteDataOwnerOnly": "רק בעל ה-Work יכול למחוק את הנתונים האלה.",
                     "configure": {
-                        "open": "Configure",
-                        "aria": "Configure {kind}",
-                        "title": "Configure {kind}",
-                        "description": "Choose where it runs and give its settings. Secret settings are sent once and never shown again.",
-                        "provider": "Provider",
-                        "size": "Volume size (GiB)",
-                        "sizeHint": "Leave empty to use the default size.",
-                        "sizeGrowOnly": "Currently {size} GiB. A volume can only grow.",
-                        "sizeTooSmall": "The size must be a whole number of at least {size} GiB.",
-                        "required": "required",
-                        "stored": "A value is set.",
-                        "secretStored": "A value is stored. Type a new one to replace it, or leave this empty to keep it.",
-                        "save": "Save and provision",
-                        "cancel": "Cancel",
-                        "saved": "{kind}: settings saved. A new provisioning attempt is scheduled.",
-                        "failed": "Couldn't save: {reason}",
+                        "open": "הגדר",
+                        "aria": "הגדרת {kind}",
+                        "title": "הגדרת {kind}",
+                        "description": "בחר היכן זה ירוץ והזן את ההגדרות. הגדרות סודיות נשלחות פעם אחת ולא יוצגו שוב.",
+                        "provider": "ספק",
+                        "size": "גודל ה-volume ‏(GiB)",
+                        "sizeHint": "השאר ריק כדי להשתמש בגודל ברירת המחדל.",
+                        "sizeGrowOnly": "כרגע {size} GiB. ניתן רק להגדיל volume.",
+                        "sizeTooSmall": "הגודל חייב להיות מספר שלם של לפחות {size} GiB.",
+                        "required": "שדה חובה",
+                        "stored": "מוגדר ערך.",
+                        "secretStored": "קיים ערך שמור. הקלד ערך חדש כדי להחליף אותו, או השאר ריק כדי לשמור עליו.",
+                        "save": "שמור והקצה",
+                        "cancel": "ביטול",
+                        "saved": "{kind}: ההגדרות נשמרו. נקבע ניסיון הקצאה חדש.",
+                        "failed": "לא ניתן היה לשמור: {reason}",
                         "refusals": {
-                            "providerNotSupported": "That provider can't serve this dependency here.",
-                            "sizeShrink": "A volume can't be made smaller.",
-                            "secureStorageUnavailable": "Secure storage isn't configured on this installation, so settings can't be saved.",
-                            "notDeclared": "The App spec doesn't declare this dependency.",
-                            "forbidden": "You need edit access to this App to configure dependencies.",
-                            "invalid": "Check the settings and try again.",
-                            "leaseHeld": "This dependency is being provisioned right now. Try again in a moment."
+                            "providerNotSupported": "ספק זה אינו יכול לספק כאן את התלות הזו.",
+                            "sizeShrink": "לא ניתן להקטין volume.",
+                            "secureStorageUnavailable": "אחסון מאובטח אינו מוגדר בהתקנה הזו, ולכן לא ניתן לשמור הגדרות.",
+                            "notDeclared": "מפרט האפליקציה אינו מצהיר על התלות הזו.",
+                            "forbidden": "נדרשת לך גישת עריכה לאפליקציה הזו כדי להגדיר תלויות.",
+                            "invalid": "בדוק את ההגדרות ונסה שוב.",
+                            "leaseHeld": "התלות הזו מוקצית ממש עכשיו. נסה שוב בעוד רגע."
                         }
                     }
                 },
                 "ownerRequired": "רק בעל ה-Work יכול לעשות זאת.",
                 "ownerConfirmCluster": "חבר אחר שמר את חיבור האשכול הזה, ולכן בעל ה-Work צריך לפרוס פעם אחת כדי לאשר אותו.",
                 "live": {
-                    "title": "Running now",
-                    "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
-                    "observed": "Observed",
-                    "observedRecently": "Checked in the last few minutes",
-                    "refresh": "Refresh",
-                    "refreshIn": "Refresh in {seconds}s",
-                    "runSmoke": "Run smoke checks",
-                    "notDispatched": "No isolated worker is available to run this right now.",
-                    "refreshQueued": "Refreshing the status…",
-                    "smokeQueued": "Smoke checks started.",
-                    "refreshWait": "Refresh is allowed once every 15 seconds. Try again in {seconds}s.",
-                    "actionFailed": "Couldn't do that: {reason}",
+                    "title": "רץ עכשיו",
+                    "notObserved": "מצב האשכול עדיין לא נקרא. רענן כדי לקרוא אותו.",
+                    "observed": "נקרא",
+                    "observedRecently": "נבדק בדקות האחרונות",
+                    "refresh": "רענן",
+                    "refreshIn": "רענון בעוד {seconds} שנ׳",
+                    "runSmoke": "הרץ בדיקות smoke",
+                    "notDispatched": "אין כרגע worker מבודד זמין להריץ זאת.",
+                    "refreshQueued": "מרענן את המצב…",
+                    "smokeQueued": "בדיקות ה-smoke התחילו.",
+                    "refreshWait": "ניתן לרענן פעם ב-15 שניות. נסה שוב בעוד {seconds} שנ׳.",
+                    "actionFailed": "לא ניתן היה לבצע זאת: {reason}",
                     "refusals": {
-                        "notDeployed": "Nothing of this app is deployed right now.",
-                        "paused": "The app is paused. Resume it to run the smoke checks.",
-                        "deployInProgress": "A Deployment is running. Wait for it to finish.",
-                        "deleting": "This App Work is being deleted.",
-                        "forbidden": "You need permission to deploy this app to do that."
+                        "notDeployed": "דבר מהאפליקציה הזו אינו פרוס כרגע.",
+                        "paused": "האפליקציה מושהית. חדש אותה כדי להריץ את בדיקות ה-smoke.",
+                        "deployInProgress": "פריסה רצה. המתן לסיומה.",
+                        "deleting": "App Work זה נמצא בתהליך מחיקה.",
+                        "forbidden": "נדרשת לך הרשאה לפרוס את האפליקציה הזו כדי לעשות זאת."
                     },
                     "requests": {
-                        "refresh": "Status refresh",
-                        "job": "Run of {name}",
-                        "smoke": "Smoke checks",
-                        "inFlight": "{what} — in progress",
-                        "failed": "{what} failed ({code})"
+                        "refresh": "רענון המצב",
+                        "job": "הרצה של {name}",
+                        "smoke": "בדיקות smoke",
+                        "inFlight": "{what}: בתהליך",
+                        "failed": "{what}: נכשל ({code})"
                     },
-                    "components": "Components",
-                    "smoke": "Smoke checks",
+                    "components": "רכיבים",
+                    "smoke": "בדיקות smoke",
                     "jobs": "Jobs",
-                    "cron": "Scheduled calls",
-                    "noSnapshot": "The cluster hasn't been observed yet."
+                    "cron": "קריאות מתוזמנות",
+                    "noSnapshot": "מצב האשכול עדיין לא נקרא."
                 },
                 "components": {
-                    "empty": "No components are running.",
-                    "caption": "Components and their replicas",
-                    "name": "Component",
-                    "ready": "Ready",
-                    "restarts": "Restarts",
-                    "lastStop": "Last stop",
-                    "logs": "Logs",
-                    "logsAria": "Logs of {name}",
+                    "empty": "אין רכיבים שרצים.",
+                    "caption": "הרכיבים והעותקים שלהם",
+                    "name": "רכיב",
+                    "ready": "מוכן",
+                    "restarts": "הפעלות מחדש",
+                    "lastStop": "עצירה אחרונה",
+                    "logs": "יומנים",
+                    "logsAria": "היומנים של {name}",
                     "roles": {
                         "web": "web",
                         "worker": "worker"
                     },
                     "readyOf": "{ready}/{desired}",
-                    "oomRecent": "out of memory in the last 24 hours"
+                    "oomRecent": "אזל הזיכרון ב-24 השעות האחרונות"
                 },
                 "smoke": {
-                    "none": "No smoke checks have run on this Deployment yet.",
-                    "inCluster": "Inside",
-                    "public": "Public",
-                    "hairpin": "Own address",
+                    "none": "עדיין לא רצו בדיקות smoke על הפריסה הזו.",
+                    "inCluster": "מבפנים",
+                    "public": "ציבורי",
+                    "hairpin": "הכתובת העצמית",
                     "count": "{label} {passed}/{total}",
                     "isolation": {
-                        "enforced": "Network isolation: enforced",
-                        "notEnforced": "Network isolation: not enforced",
-                        "unknown": "Network isolation: unknown"
+                        "enforced": "בידוד רשת: נאכף",
+                        "notEnforced": "בידוד רשת: לא נאכף",
+                        "unknown": "בידוד רשת: לא ידוע"
                     },
                     "classifications": {
-                        "dnsNotPointing": "DNS doesn't point at the cluster yet",
-                        "tlsNotReady": "the certificate isn't ready yet",
-                        "unreachable": "unreachable",
-                        "checkFailed": "the check failed"
+                        "dnsNotPointing": "ה-DNS עדיין אינו מצביע אל האשכול",
+                        "tlsNotReady": "האישור עדיין אינו מוכן",
+                        "unreachable": "לא נגיש",
+                        "checkFailed": "הבדיקה נכשלה"
                     },
-                    "httpStatus": "answered HTTP {status}",
-                    "failed": "failed"
+                    "httpStatus": "השיב HTTP {status}",
+                    "failed": "נכשל"
                 },
                 "jobs": {
-                    "empty": "The App spec declares no jobs.",
+                    "empty": "מפרט האפליקציה אינו מצהיר על jobs.",
                     "when": {
-                        "preDeploy": "before each Deployment",
-                        "firstDeploy": "first Deployment only",
-                        "postDeploy": "after each Deployment"
+                        "preDeploy": "לפני כל פריסה",
+                        "firstDeploy": "רק בפריסה הראשונה",
+                        "postDeploy": "אחרי כל פריסה"
                     },
                     "status": {
-                        "succeeded": "Succeeded",
-                        "failed": "Failed",
-                        "timeout": "Timed out",
-                        "running": "Running…",
-                        "queued": "Queued…"
+                        "succeeded": "הצליח",
+                        "failed": "נכשל",
+                        "timeout": "פסק הזמן",
+                        "running": "רץ…",
+                        "queued": "בתור..."
                     },
                     "lastRunWithDuration": "{status} · {seconds}s",
-                    "neverRun": "Hasn't run yet",
-                    "exitCode": "exit code {code}",
-                    "logs": "Logs",
-                    "logsAria": "Logs of the {name} job",
-                    "run": "Run now",
-                    "runAria": "Run the {name} job now",
-                    "deployInProgress": "Wait for the current Deployment to finish.",
-                    "active": "A run of this job is still going.",
-                    "notDispatched": "{name}: no isolated worker is available to run it right now.",
-                    "queued": "{name} started.",
-                    "failed": "Couldn't start the job: {reason}",
+                    "neverRun": "עדיין לא רץ",
+                    "exitCode": "קוד יציאה {code}",
+                    "logs": "יומנים",
+                    "logsAria": "היומנים של ה-job ‏{name}",
+                    "run": "הרץ עכשיו",
+                    "runAria": "הרץ את ה-job ‏{name} עכשיו",
+                    "deployInProgress": "המתן לסיום הפריסה הנוכחית.",
+                    "active": "הרצה של ה-job הזה עדיין נמשכת.",
+                    "notDispatched": "{name}: אין כרגע worker מבודד זמין להריץ אותו.",
+                    "queued": "{name} התחיל.",
+                    "failed": "לא ניתן היה להפעיל את ה-job: {reason}",
                     "refusals": {
-                        "jobActive": "A run of this job is still going. Wait for it to finish.",
-                        "deployInProgress": "Wait for the current Deployment to finish, or cancel it.",
-                        "confirmRequired": "Confirm the run first.",
-                        "notDeployed": "Nothing is deployed, so there is no live version to run the job with.",
-                        "deleting": "This App Work is being deleted.",
-                        "invalidName": "That job name isn't valid.",
-                        "forbidden": "You need permission to deploy this app to run its jobs."
+                        "jobActive": "הרצה של ה-job הזה עדיין נמשכת. המתן לסיומה.",
+                        "deployInProgress": "המתן לסיום הפריסה הנוכחית, או בטל אותה.",
+                        "confirmRequired": "אשר תחילה את ההרצה.",
+                        "notDeployed": "דבר אינו פרוס, ולכן אין גרסה פעילה שאפשר להריץ איתה את ה-job.",
+                        "deleting": "App Work זה נמצא בתהליך מחיקה.",
+                        "invalidName": "שם ה-job הזה אינו תקין.",
+                        "forbidden": "נדרשת לך הרשאה לפרוס את האפליקציה הזו כדי להריץ את ה-jobs שלה."
                     },
-                    "runTitle": "Run {name} now?",
-                    "runDescription": "The job runs once, with the image and env of the live version. It can change the app's data — a migration or a seed acts on the real database.",
-                    "firstDeployWarning": "This job is meant to run only on the first Deployment. Running it again can overwrite or duplicate data.",
-                    "confirmCheckbox": "I understand this runs against the live app and its data.",
-                    "cancel": "Cancel",
-                    "runConfirm": "Run"
+                    "runTitle": "להריץ את {name} עכשיו?",
+                    "runDescription": "ה-job רץ פעם אחת, עם ה-image והסביבה של הגרסה הפעילה. הוא יכול לשנות את נתוני האפליקציה: הגירה או אכלוס ראשוני פועלים על מסד הנתונים האמיתי.",
+                    "firstDeployWarning": "ה-job הזה מיועד לרוץ רק בפריסה הראשונה. הרצה נוספת עלולה לדרוס או לשכפל נתונים.",
+                    "confirmCheckbox": "ברור לי שזה פועל על האפליקציה הפעילה ועל הנתונים שלה.",
+                    "cancel": "ביטול",
+                    "runConfirm": "הרץ"
                 },
                 "cron": {
-                    "lastRun": "last run {when}",
-                    "lastSuccess": "last success {when}",
-                    "neverRun": "hasn't run yet"
+                    "lastRun": "הרצה אחרונה {when}",
+                    "lastSuccess": "הצלחה אחרונה {when}",
+                    "neverRun": "עדיין לא רץ"
                 },
                 "logs": {
-                    "title": "Logs",
-                    "description": "The last lines of one component or job. Secret values are replaced by their names, and nothing is kept after you close this.",
-                    "noTargets": "Nothing has been observed on the cluster yet, so there are no logs to show.",
-                    "target": "Show logs of",
-                    "components": "Components",
+                    "title": "יומנים",
+                    "description": "השורות האחרונות של רכיב או job אחד. ערכים סודיים מוחלפים בשמותיהם, ודבר אינו נשמר לאחר הסגירה.",
+                    "noTargets": "עדיין לא נקרא דבר מהאשכול, ולכן אין יומנים להצגה.",
+                    "target": "הצג יומנים של",
+                    "components": "רכיבים",
                     "jobs": "Jobs",
-                    "lines": "Lines",
-                    "previous": "Previous container (after a restart)",
-                    "follow": "Follow",
-                    "refresh": "Refresh",
-                    "loading": "Fetching logs…",
-                    "empty": "No containers were found.",
-                    "noOutput": "No output.",
-                    "truncated": "truncated",
-                    "redacted": "Hidden: {names}",
+                    "lines": "שורות",
+                    "previous": "הקונטיינר הקודם (לאחר הפעלה מחדש)",
+                    "follow": "עקוב",
+                    "refresh": "רענן",
+                    "loading": "מביא יומנים…",
+                    "empty": "לא נמצאו קונטיינרים.",
+                    "noOutput": "אין פלט.",
+                    "truncated": "קוצץ",
+                    "redacted": "מוסתר: {names}",
                     "errors": {
-                        "expired": "These logs expired. Refresh to fetch them again.",
-                        "tooMany": "Too many log requests. Wait a minute and try again.",
-                        "failed": "Couldn't fetch the logs ({code}).",
-                        "timedOut": "The cluster didn't answer in time. Try again.",
-                        "clusterUnreachable": "Ever Works couldn't reach the cluster.",
-                        "workerUnavailable": "No isolated worker is available to fetch logs right now.",
-                        "redactionUnavailable": "The logs can't be shown: the app's secret values couldn't be read to hide them.",
-                        "unsupported": "This target can't show logs.",
-                        "targetNone": "This app runs nowhere yet.",
-                        "unavailable": "Logs can't be fetched on this instance.",
-                        "deleting": "This App Work is being deleted.",
-                        "forbidden": "You need permission to deploy this app to read its logs."
+                        "expired": "תוקף היומנים האלה פג. רענן כדי להביא אותם שוב.",
+                        "tooMany": "יותר מדי בקשות ליומנים. המתן דקה ונסה שוב.",
+                        "failed": "לא ניתן היה להביא את היומנים ({code}).",
+                        "timedOut": "האשכול לא השיב בזמן. נסה שוב.",
+                        "clusterUnreachable": "Ever Works לא הצליח להגיע לאשכול.",
+                        "workerUnavailable": "אין כרגע worker מבודד זמין להביא יומנים.",
+                        "redactionUnavailable": "לא ניתן להציג את היומנים: לא ניתן היה לקרוא את הערכים הסודיים של האפליקציה כדי להסתיר אותם.",
+                        "unsupported": "יעד זה אינו יכול להציג יומנים.",
+                        "targetNone": "האפליקציה הזו עדיין לא רצה בשום מקום.",
+                        "unavailable": "לא ניתן להביא יומנים במופע זה.",
+                        "deleting": "App Work זה נמצא בתהליך מחיקה.",
+                        "forbidden": "נדרשת לך הרשאה לפרוס את האפליקציה הזו כדי לקרוא את היומנים שלה."
                     }
                 },
                 "history": {
-                    "title": "History",
-                    "loading": "Reading the history…",
-                    "error": "Couldn't read the history.",
-                    "empty": "No Deployments yet.",
-                    "caption": "Deployments of this app, newest first",
-                    "state": "State",
-                    "trigger": "Started by",
-                    "version": "Version",
-                    "when": "When",
+                    "title": "היסטוריה",
+                    "loading": "קורא את ההיסטוריה…",
+                    "error": "לא ניתן היה לקרוא את ההיסטוריה.",
+                    "empty": "אין עדיין פריסות.",
+                    "caption": "הפריסות של האפליקציה הזו, מהחדשה לישנה",
+                    "state": "מצב",
+                    "trigger": "הופעל על ידי",
+                    "version": "גרסה",
+                    "when": "מתי",
                     "smoke": "Smoke",
                     "states": {
-                        "live": "Live",
-                        "failed": "Failed",
-                        "timedOut": "Timed out",
-                        "rolledBack": "Rolled back",
-                        "cancelled": "Cancelled",
-                        "skipped": "Skipped",
-                        "queued": "Queued",
-                        "inProgress": "In progress"
+                        "live": "פעיל",
+                        "failed": "נכשל",
+                        "timedOut": "פסק הזמן",
+                        "rolledBack": "הוחזרה לאחור",
+                        "cancelled": "בוטל",
+                        "skipped": "דולגה",
+                        "queued": "בתור",
+                        "inProgress": "בתהליך"
                     },
-                    "current": "current",
+                    "current": "נוכחי",
                     "triggers": {
                         "manual": "פריסה",
-                        "build": "Build",
-                        "rollback": "Rollback",
-                        "specApplied": "App spec change",
-                        "envChange": "Env change",
-                        "domainChange": "Domain change"
+                        "build": "בנייה",
+                        "rollback": "חזרה לאחור",
+                        "specApplied": "שינוי במפרט האפליקציה",
+                        "envChange": "שינוי בסביבה",
+                        "domainChange": "שינוי דומיין"
                     },
-                    "build": "Build",
-                    "smokeCount": "{passed}/{total} passed"
+                    "build": "בנייה",
+                    "smokeCount": "{passed}/{total} עברו"
                 }
             },
             "appHealth": {
@@ -15895,10 +16283,42 @@
                     "loading": "טוען טריגרים של Composio…",
                     "loadFailed": "לא ניתן היה לטעון את הטריגרים",
                     "deleteFailed": "לא ניתן היה למחוק את הטריגר",
-                    "empty": "אין עדיין טריגרים. אפשר ליצור אחד באמצעות <code>POST /api/plugins/composio/triggers</code>, מסך לכך יגיע בהמשך.",
+                    "empty": "אין עדיין טריגרים. אפשר להוסיף אחד, ואז מה שקורה בחשבון מחובר, למשל הודעת דוא\"ל חדשה, יופיע בפעילות.",
                     "deliveries": "מסירות: התקבלו {received}, נדחו {rejected}",
                     "lastFired": "הופעל לאחרונה: {date}",
-                    "delete": "מחיקת הטריגר {name}"
+                    "delete": "מחיקת הטריגר {name}",
+                    "add": "הוספת טריגר",
+                    "added": "הטריגר נוסף. האירועים שלו מופיעים בפעילות.",
+                    "webhookSecretMissing": "אירועים נדחים עד שסוד ה-Webhook נשמר בהגדרות שלמטה. בפרויקט Composio שלך יש לשלוח את ה-Webhooks לכתובת הזו ולהעתיק משם את הסוד:",
+                    "dialog": {
+                        "title": "הוספת טריגר",
+                        "description": "מה שקורה בחשבון מחובר מופיע כאירוע בפעילות. כלל יכול ליצור ממנו משימה.",
+                        "loadingAccounts": "החשבונות המחוברים נטענים…",
+                        "accountsFailed": "לא ניתן היה לטעון את החשבונות המחוברים.",
+                        "retry": "נסה שוב",
+                        "noAccounts": "אין עדיין חשבון מחובר. יש לחבר חשבון תחילה, ואז להוסיף את הטריגר.",
+                        "connectAccount": "חיבור חשבון",
+                        "account": "חשבון מחובר",
+                        "accountPlaceholder": "בחירת חשבון",
+                        "loadingEvents": "האירועים נטענים…",
+                        "eventsFailed": "לא ניתן היה לטעון את האירועים של החשבון הזה.",
+                        "noEvents": "ל-{toolkit} אין אירועים לבחירה. יש לבחור חשבון אחר.",
+                        "event": "אירוע",
+                        "eventPlaceholder": "בחירת אירוע",
+                        "alreadyAdded": "כבר יש לך טריגר לאירוע הזה. יש למחוק אותו תחילה כדי להוסיף אותו שוב עם הגדרות אחרות.",
+                        "needsWebhookSetup": "האירוע הזה מגיע רק אחרי שכתובת ה-Webhook שלו נרשמה בשירות עצמו. אפשר להגדיר זאת בפרויקט Composio שלך.",
+                        "optionalSettings": "הגדרות אופציונליות",
+                        "listHint": "ערך אחד בכל שורה.",
+                        "jsonHint": "יש לכתוב את הערך הזה כ-JSON.",
+                        "noChoice": "לא הוגדר",
+                        "defaultChoice": "ברירת מחדל: {value}",
+                        "missing": "יש למלא את השדה הזה.",
+                        "notANumber": "יש להזין מספר.",
+                        "notJson": "זה לא JSON תקין.",
+                        "refused": "הטריגר לא נוסף. יש לבדוק את השדות ואת החשבון המחובר ולנסות שוב.",
+                        "cancel": "ביטול",
+                        "save": "הוספת טריגר"
+                    }
                 }
             },
             "clusterSource": {
@@ -16166,6 +16586,34 @@
                 "pinnedDescription": "ה-Work הזה ימשיך להשתמש בתבנית זו גם אם ברירת המחדל שלך תשתנה בהמשך."
             },
             "noBlueprintsForKind": "עדיין אין Blueprints לסוג Work זה."
+        },
+        "workSkills": {
+            "title": "מיומנויות",
+            "subtitle": "בחרו את המיומנויות שה-Work הזה פועל לפיהן. הן חלות על הרצות שאתם מתחילים או מתזמנים, ועל הסוכנים של ה-Work הזה.",
+            "subtitleAgentsOnly": "בחרו את המיומנויות שהסוכנים של ה-Work הזה פועלים לפיהן.",
+            "attachLabel": "צירוף מיומנות",
+            "attachPlaceholder": "בחרו מהספרייה שלכם",
+            "attach": "צירוף",
+            "attaching": "מצרף…",
+            "attachFailed": "המיומנות לא צורפה. נסו שוב.",
+            "libraryEmpty": "אין עדיין מיומנויות בספרייה שלכם. התקינו או כתבו מיומנות, ואז צרפו אותה כאן.",
+            "allAttached": "כל המיומנויות בספרייה שלכם כבר מצורפות ל-Work הזה.",
+            "openLibrary": "פתיחת המיומנויות שלכם",
+            "empty": "עדיין לא צורפה מיומנות ל-Work הזה.",
+            "generation": "יצירה",
+            "agents": "הסוכנים של ה-Work הזה",
+            "allAgents": "כל הסוכנים",
+            "switchName": "{use}: {skill}",
+            "detach": "ניתוק",
+            "detachSkill": "ניתוק {skill}",
+            "detachFailed": "המיומנות לא נותקה. נסו שוב.",
+            "changeFailed": "השינוי לא נשמר. נסו שוב.",
+            "switchedOff": "כבויה, ולכן אף הרצה לא משתמשת בה. פתחו את המיומנות כדי להפעיל אותה.",
+            "waitingForReview": "ממתינה לבדיקה שלכם, ולכן אף הרצה עוד לא משתמשת בה. פתחו את המיומנות כדי לבדוק אותה.",
+            "accountTitle": "מצורפות לכל החשבון שלכם",
+            "accountHint": "המיומנויות האלה חלות גם על ה-Work הזה. פתחו אחת מהן כדי לנתק אותה.",
+            "loadFailed": "המיומנויות של ה-Work הזה לא נטענו. נסו שוב.",
+            "tryAgain": "ניסיון נוסף"
         },
         "workPlugins": {
             "title": "תוספי Work",
@@ -16885,6 +17333,15 @@
             "docsLink": "מדריך הגדרה",
             "dismiss": "סגור"
         },
+        "modelAccountBanner": {
+            "expires": "{name} יפוג בעוד {days, plural, =0 {פחות מיום} one {יום אחד} two {יומיים} other {# ימים}}.",
+            "several": "{count, plural, one {חשבון ספק אחד דורש} two {שני חשבונות ספקים דורשים} other {# חשבונות ספקים דורשים}} טיפול.",
+            "stopped": "{name} הפסיק לעבוד.",
+            "other": "הקריאות אל {provider} ישתמשו במקומו ב-{next}.",
+            "noOther": "אף חשבון אחר של {provider} לא עובד. הקריאות ישתמשו במפתח שבהגדרות הספק תחת ״תוספים״, אם יש כזה.",
+            "review": "בדוק בהגדרות",
+            "dismiss": "סגור"
+        },
         "runner": {
             "label": "Runner",
             "ariaLabel": "runners מקומיים: {online} מתוך {total} מחוברים",
@@ -17477,6 +17934,79 @@
                 "filterGroup": "סנן קבוצה",
                 "removeFilter": "הסר מסנן",
                 "close": "סגור"
+            },
+            "stateful": {
+                "commands": {
+                    "pauseAgent": "השהיית סוכן",
+                    "resumeAgent": "המשך סוכן",
+                    "runAgent": "הרצת סוכן עכשיו",
+                    "pauseMission": "השהיית יוזמה",
+                    "resumeMission": "המשך יוזמה",
+                    "runWorkSchedule": "הרצת לוח הזמנים של Work עכשיו",
+                    "runTask": "הרצת משימה"
+                },
+                "aliases": {
+                    "pauseAgent": "עצור סוכן, הקפא סוכן, הפסק סוכן",
+                    "resumeAgent": "חדש סוכן, הפעל סוכן מחדש, בטל השהיה של סוכן",
+                    "runAgent": "הפעל סוכן, התחל סוכן, שגר סוכן",
+                    "pauseMission": "עצור יוזמה, הקפא יוזמה, הפסק יוזמה",
+                    "resumeMission": "חדש יוזמה, הפעל יוזמה מחדש, בטל השהיה של יוזמה",
+                    "runWorkSchedule": "עדכן work עכשיו, התחל עדכון, אוטומציה",
+                    "runTask": "התחל משימה, הפעל משימה, בצע משימה"
+                },
+                "questions": {
+                    "agent": "איזה סוכן?",
+                    "mission": "איזו יוזמה?",
+                    "work": "איזה Work?",
+                    "task": "איזו משימה?"
+                },
+                "reasons": {
+                    "ownerOnly": "נדרשת גישת בעלים",
+                    "editorOnly": "נדרשת גישת עורך",
+                    "alreadyPaused": "כבר בהשהיה",
+                    "notPaused": "לא בהשהיה",
+                    "notActivated": "עוד לא הופעל",
+                    "alreadyRunning": "כבר רץ",
+                    "resumeFirst": "יש להמשיך אותו קודם",
+                    "notActive": "לא בפעילות",
+                    "completed": "כבר הושלמה",
+                    "noSchedule": "אין לוח זמנים",
+                    "schedulePaused": "לוח הזמנים בהשהיה",
+                    "workPaused": "ה-Work בהשהיה",
+                    "offline": "אין חיבור לאינטרנט"
+                },
+                "titles": {
+                    "pause": "להשהות את {name}?",
+                    "resume": "להמשיך את {name}?",
+                    "run": "להריץ את {name} עכשיו?",
+                    "runSchedule": "להריץ עכשיו את לוח הזמנים של {name}?"
+                },
+                "effects": {
+                    "pauseAgent": "הרצה בתהליך תסתיים קודם. אחריה הסוכן לא יתחיל שום דבר חדש עד שתמשיך אותו.",
+                    "resumeAgent": "הסוכן יקבל שוב עבודה. מה שהמתין בזמן ההשהיה יתחיל עכשיו, הישן ביותר קודם.",
+                    "runAgent": "הסוכן יתחיל הרצה אחת מיד, בלי קשר ללוח הזמנים שלו. הרצה עשויה לעלות כסף.",
+                    "pauseMission": "היוזמה לא תתחיל שום דבר חדש עד שתמשיך אותה. הרעיונות וה-Works שלה יישארו כפי שהם.",
+                    "resumeMission": "היוזמה תהיה שוב פעילה ותמשיך מהמקום שבו נעצרה.",
+                    "runWorkSchedule": "העדכון המתוזמן של ה-Work הזה יתחיל מיד. הוא עשוי לעלות כסף.",
+                    "runTask": "הסוכן של המשימה הזו יתחיל לעבוד עליה מיד. הרצה עשויה לעלות כסף."
+                },
+                "actions": {
+                    "pause": "השהה",
+                    "resume": "המשך",
+                    "run": "הרץ עכשיו",
+                    "cancel": "ביטול"
+                },
+                "done": {
+                    "pause": "{name} בהשהיה.",
+                    "resume": "{name} חזר לפעילות.",
+                    "run": "ההרצה של {name} התחילה.",
+                    "runSchedule": "העדכון של {name} התחיל."
+                },
+                "refused": "שום דבר לא השתנה עבור {name}",
+                "back": "חזרה",
+                "choose": "בחירה",
+                "tryAgain": "נסה שוב",
+                "typeToFindMore": "לא הכול מוצג. הקלד שם כדי למצוא את השאר."
             }
         },
         "licenceNotice": {
@@ -17777,6 +18307,7 @@
             "members": "חברים",
             "history": "היסטוריה",
             "comparisons": "השוואות",
+            "skills": "מיומנויות",
             "plugins": "תוספים",
             "templates": "תבניות",
             "catalog": "קטלוג",
@@ -18254,6 +18785,40 @@
             "mergePolicy": {
                 "title": "מדיניות מיזוג",
                 "subtitle": "קובעת אם סוכנים רשאים למזג את בקשות המשיכה שהם פותחים בארגון הזה. Works וסוכנים שתחתיו עדיין יכולים לעקוף כל שדה בנפרד."
+            },
+            "agentEmail": {
+                "title": "אימייל של סוכנים",
+                "subtitle": "כך שולחים הסוכנים של הארגון הזה אימיילים. סוכן עם הגדרות משלו שומר עליהן.",
+                "readOnly": "רק מנהל של הארגון הזה יכול לשנות את הכללים האלה.",
+                "loadFailed": "לא ניתן לטעון את כללי האימייל.",
+                "retry": "לנסות שוב",
+                "modePlatform": "כפי שהפלטפורמה קבעה: {mode}",
+                "mode": {
+                    "draft-review": "טיוטה לבדיקה",
+                    "auto-send": "שליחה אוטומטית"
+                },
+                "modeDraftReview": "טיוטה לבדיקה: שום דבר לא נשלח עד שאדם מאשר",
+                "modeAutoSend": "שליחה אוטומטית: הסוכנים שולחים בעצמם, במסגרת המגבלות שלמטה",
+                "autoSendConfirm": "לכבות את שלב האישור? כל סוכן בלי הגדרות משלו ישלח אימיילים שאיש לא קרא קודם, גם לאנשים שמעולם לא כתב להם. מגבלות השליחה ימשיכו לחול.",
+                "limitsHint": "השאירו שדה ריק כדי לשמור על מה שהפלטפורמה קבעה. 0 פירושו ללא מגבלה. מגבלה שנקבעה לסוכן יחיד גוברת על המגבלה כאן.",
+                "perAgent": "לכל סוכן",
+                "perAccount": "לכל הסוכנים של אדם אחד יחד",
+                "perAccountHint": "סופר כל אימייל שנשלח מהחשבון של אדם אחד, בכל הארגונים.",
+                "monthlySends": "שליחות ב-30 ימים",
+                "platformLimit": "פלטפורמה: {limit, number}",
+                "platformNoLimit": "פלטפורמה: ללא מגבלה",
+                "noLimit": "ללא מגבלה",
+                "saveFailed": "לא ניתן לשמור את הכללים. מה שהזנת עדיין כאן, אפשר לנסות שוב.",
+                "forbidden": "רק מנהל של הארגון הזה יכול לשנות את הכללים האלה. שום דבר לא נשמר.",
+                "agents": {
+                    "title": "הסוכנים שלך בארגון הזה",
+                    "hint": "גם הסוכנים של חברים אחרים פועלים לפי הכללים האלה, אבל הם לא מופיעים כאן.",
+                    "loadFailed": "לא ניתן לטעון את הסוכנים שלך.",
+                    "empty": "אין לך סוכנים בארגון הזה.",
+                    "followsRules": "פועל לפי הכללים האלה",
+                    "ownMode": "הגדרת אישור משלו: {mode}",
+                    "ownModeAndLimits": "הגדרת אישור משלו: {mode}. מגבלות משלו."
+                }
             },
             "members": {
                 "title": "חברים",

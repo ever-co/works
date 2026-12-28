@@ -1,4 +1,9 @@
-import { BadRequestException, NotFoundException, UnauthorizedException } from '@nestjs/common';
+import {
+    BadRequestException,
+    ConflictException,
+    NotFoundException,
+    UnauthorizedException,
+} from '@nestjs/common';
 
 // The controller is constructed directly with mocks below; stub the
 // heavy import-graph modules so loading the controller doesn't pull the
@@ -25,17 +30,21 @@ describe('ComposioTriggersController', () => {
     let triggers: jest.Mocked<
         Pick<
             ComposioTriggersService,
-            'create' | 'remove' | 'findByComposioTriggerId' | 'recordDelivery'
+            'assertEventIsFree' | 'create' | 'remove' | 'findByComposioTriggerId' | 'recordDelivery'
         >
     >;
     let composio: jest.Mocked<
-        Pick<ComposioService, 'createTrigger' | 'deleteTrigger' | 'verifyWebhook'>
+        Pick<
+            ComposioService,
+            'createTrigger' | 'deleteTrigger' | 'verifyWebhook' | 'listTriggerTypes'
+        >
     >;
     let eventIngest: jest.Mocked<Pick<EventIngestService, 'ingest'>>;
     let controller: ComposioTriggersController;
 
     beforeEach(() => {
         triggers = {
+            assertEventIsFree: jest.fn().mockResolvedValue(undefined),
             create: jest.fn(),
             remove: jest.fn(),
             findByComposioTriggerId: jest.fn(),
@@ -45,6 +54,7 @@ describe('ComposioTriggersController', () => {
             createTrigger: jest.fn(),
             deleteTrigger: jest.fn().mockResolvedValue(true),
             verifyWebhook: jest.fn(),
+            listTriggerTypes: jest.fn(),
         } as never;
         eventIngest = {
             ingest: jest
@@ -89,6 +99,104 @@ describe('ComposioTriggersController', () => {
             expect(dto.composioTriggerId).toBe('tg_real_1');
             // The vestigial per-subscription secret is never surfaced.
             expect((dto as unknown as Record<string, unknown>).webhookSecret).toBeUndefined();
+        });
+    });
+
+    describe('create, when the event already has a trigger', () => {
+        it('says so before anything is enabled on Composio', async () => {
+            triggers.assertEventIsFree.mockRejectedValue(new ConflictException());
+
+            await expect(
+                controller.create(auth, {
+                    toolkitSlug: 'GMAIL',
+                    triggerSlug: 'GMAIL_NEW_EMAIL',
+                    composioConnectedAccountId: 'ca_1',
+                }),
+            ).rejects.toBeInstanceOf(ConflictException);
+            expect(composio.createTrigger).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('create, when the row cannot be saved', () => {
+        const body = {
+            toolkitSlug: 'GMAIL',
+            triggerSlug: 'GMAIL_NEW_EMAIL',
+            composioConnectedAccountId: 'ca_1',
+        };
+        const failure = new Error('not saved');
+
+        beforeEach(() => {
+            composio.createTrigger.mockResolvedValue({ triggerId: 'tg_new' });
+            triggers.create.mockRejectedValue(failure);
+            triggers.findByComposioTriggerId.mockResolvedValue(null);
+        });
+
+        it('takes the trigger away from Composio again', async () => {
+            await expect(controller.create(auth, body)).rejects.toBe(failure);
+
+            expect(composio.deleteTrigger).toHaveBeenCalledWith('user-1', 'tg_new');
+        });
+
+        it('answers the second of two requests at once that the event has a trigger', async () => {
+            triggers.assertEventIsFree
+                .mockResolvedValueOnce(undefined)
+                .mockRejectedValueOnce(new ConflictException());
+
+            await expect(controller.create(auth, body)).rejects.toBeInstanceOf(ConflictException);
+
+            expect(composio.deleteTrigger).toHaveBeenCalledWith('user-1', 'tg_new');
+        });
+
+        it('leaves the trigger alone that the other request has saved', async () => {
+            triggers.findByComposioTriggerId.mockResolvedValue({ id: 'sub-1' } as never);
+
+            await expect(controller.create(auth, body)).rejects.toBe(failure);
+
+            expect(composio.deleteTrigger).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('trigger types', () => {
+        it('lists the events of the toolkit with the fields they need', async () => {
+            composio.listTriggerTypes.mockResolvedValue([
+                {
+                    slug: 'SLACK_RECEIVE_MESSAGE',
+                    name: 'New message',
+                    description: 'When a message is posted',
+                    requiresWebhookEndpointSetup: true,
+                    config: {
+                        properties: { channel: { type: 'string' } },
+                        required: ['channel'],
+                    },
+                },
+                { slug: 'SLACK_CHANNEL_CREATED' },
+            ]);
+
+            const { items } = await controller.listTypes(auth, ' slack ');
+
+            expect(composio.listTriggerTypes).toHaveBeenCalledWith('user-1', 'slack');
+            expect(items).toEqual([
+                {
+                    slug: 'SLACK_RECEIVE_MESSAGE',
+                    name: 'New message',
+                    description: 'When a message is posted',
+                    needsWebhookSetup: true,
+                    fields: [{ name: 'channel', label: 'channel', kind: 'text', required: true }],
+                },
+                {
+                    slug: 'SLACK_CHANNEL_CREATED',
+                    name: 'SLACK_CHANNEL_CREATED',
+                    needsWebhookSetup: false,
+                    fields: [],
+                },
+            ]);
+        });
+
+        it('asks for the toolkit when none is named', async () => {
+            await expect(controller.listTypes(auth, undefined)).rejects.toBeInstanceOf(
+                BadRequestException,
+            );
+            expect(composio.listTriggerTypes).not.toHaveBeenCalled();
         });
     });
 

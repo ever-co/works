@@ -125,9 +125,11 @@
       Trigger.dev task per Plan §7. Long-running PRs (slow data
       repos, slow AI providers) currently block a Nest worker
       thread for the duration; Trigger.dev would isolate them.
-- [ ] **T24** Surface `lastProcessedAt` / `lastError` /
-      `totalItemsAdded` in the work detail page UI so the owner
+- [x] **T24** Surface the last check, `lastError` and
+      `totalItemsAdded` in the Work's settings so the owner
       knows the pipeline is healthy without checking logs.
+      `lastProcessedAt` only moves when a PR is new, so every
+      check now also saves `lastCheckedAt`.
 - [ ] **T25** Add a "review queue" UI for items the AI extracted
       but haven't been merged yet — give owners a chance to
       reject AI-extracted items before they land in the data

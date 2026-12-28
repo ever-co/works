@@ -24,14 +24,28 @@ All routes are `@CurrentUser()`-scoped. Cross-user reads return 404.
 
 ## Installed Skills (per-user)
 
-| Method | Path                  | Description                                                                                  |
-| ------ | --------------------- | -------------------------------------------------------------------------------------------- |
-| GET    | `/api/skills`         | List my Skills (filter: ownerType / ownerId / search).                                       |
-| GET    | `/api/skills/:id`     | Get one.                                                                                     |
-| POST   | `/api/skills`         | Create a custom Skill. (30/min)                                                              |
-| PATCH  | `/api/skills/:id`     | Update body / frontmatter. (60/min — autosave-friendly)                                      |
-| DELETE | `/api/skills/:id`     | Delete (cascades to bindings). (30/min)                                                      |
-| POST   | `/api/skills/install` | Install a catalog skill at the requested scope. Body: `{slug, ownerType, ownerId}`. (60/min) |
+| Method | Path                                  | Description                                                                                          |
+| ------ | ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| GET    | `/api/skills`                         | List my Skills (filter: ownerType / ownerId / search).                                               |
+| GET    | `/api/skills/:id`                     | Get one.                                                                                             |
+| POST   | `/api/skills`                         | Create a custom Skill. (30/min)                                                                      |
+| PATCH  | `/api/skills/:id`                     | Update body / frontmatter. (60/min — autosave-friendly)                                              |
+| DELETE | `/api/skills/:id`                     | Delete (cascades to bindings). (30/min)                                                              |
+| POST   | `/api/skills/install`                 | Install a catalog skill at the requested scope. Body: `{slug, ownerType, ownerId}`. (60/min)         |
+| POST   | `/api/skills/:id/update-from-catalog` | Replace an installed Skill by the newer version of its catalog. Body: `{seenContentHash?}`. (60/min) |
+
+List rows and `GET /api/skills/:id` carry `updateAvailable` and
+`latestCatalogVersion`: whether the catalog the Skill came from has a newer
+version. When the catalog does not answer within 1.5 seconds, they say no
+update, and the next read has the answer. The versions of a catalog are kept for
+five minutes, so a new one can show that much later. One Skill also carries
+`changedSinceInstall`: `true` when it was edited after it was installed, `null`
+when that is not known.
+
+`update-from-catalog` answers 409 with the code `skill_up_to_date` when there is
+nothing newer, and with `skill_changed_meanwhile` when `seenContentHash` is not
+the Skill's current `contentHash`. Bindings, files, the command and the switch
+stay as they are.
 
 ## A Skill from a finished run
 
@@ -75,7 +89,14 @@ hand the run to an outside automation service (`activepieces`,
 | ------ | -------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | GET    | `/api/skills/:id/bindings` | List all bindings of one Skill.                                                                               |
 | POST   | `/api/skills/:id/bindings` | Create a binding. Body: `{targetType, targetId, priority?, injectIntoAgent?, injectIntoGenerator?}`. (60/min) |
+| GET    | `/api/skill-bindings`      | List your bindings on one target: `?targetType=work&targetId=…`. 404 when the target is not yours.            |
+| PATCH  | `/api/skill-bindings/:id`  | Change one binding. Body: `{priority?, injectIntoAgent?, injectIntoGenerator?}`. (60/min)                     |
 | DELETE | `/api/skill-bindings/:id`  | Remove one binding by id. (60/min)                                                                            |
+
+The list of a target answers `{data, inherited}`: `data` holds the bindings
+on the target itself, `inherited` your tenant bindings, which reach it too.
+Each row carries a short view of its Skill
+(`{id, slug, title, description, version, cardState}`), without the text.
 
 ## Notes
 

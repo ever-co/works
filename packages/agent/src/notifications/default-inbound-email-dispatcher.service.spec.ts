@@ -173,6 +173,77 @@ describe('DefaultInboundEmailDispatcher', () => {
         );
     });
 
+    describe('telling the owner', () => {
+        const notifyAgentInboundEmail = jest.fn();
+
+        async function agentOn(dispatchMode: 'task-spawn' | 'conversation') {
+            const svc = await build(true);
+            notifyAgentInboundEmail.mockReset().mockResolvedValue(undefined);
+            Object.assign(svc, {
+                notifications: { notifyAgentInboundEmail },
+                agents: { findById: jest.fn().mockResolvedValue({ id: 'agent-1', name: 'Nova' }) },
+            });
+            addresses.findById.mockResolvedValue(inboundAddress);
+            assignments.findByEmailAddress.mockResolvedValue([
+                { agentId: 'agent-1', dispatchMode },
+            ]);
+            return svc;
+        }
+
+        it.each(['task-spawn', 'conversation'] as const)(
+            'says once which Agent got mail from whom (%s)',
+            async (dispatchMode) => {
+                const svc = await agentOn(dispatchMode);
+
+                await svc.dispatch({ ...basePayload, from: 'Ada <Ada@Example.com>' });
+
+                expect(notifyAgentInboundEmail.mock.calls).toEqual([
+                    [
+                        {
+                            userId: 'u1',
+                            agentId: 'agent-1',
+                            agentName: 'Nova',
+                            emailMessageId: 'msg-1',
+                            from: 'ada@example.com',
+                        },
+                    ],
+                ]);
+            },
+        );
+
+        it('says nothing more when the Inbox already told the owner', async () => {
+            const svc = await agentOn('task-spawn');
+            taskSpawner.spawnTaskForInboundEmail.mockResolvedValue({
+                taskId: 'task-1',
+                ownerTold: true,
+            });
+
+            await svc.dispatch(basePayload);
+
+            expect(notifyAgentInboundEmail).not.toHaveBeenCalled();
+        });
+
+        it('says nothing about a mail the provider delivers a second time', async () => {
+            const svc = await agentOn('task-spawn');
+            messages.findByProviderMessageId.mockResolvedValue({ id: 'msg-1', agentId: 'agent-1' });
+
+            await svc.dispatch(basePayload);
+
+            expect(notifyAgentInboundEmail).not.toHaveBeenCalled();
+        });
+
+        it('delivers the mail when the owner cannot be told', async () => {
+            const svc = await agentOn('task-spawn');
+            notifyAgentInboundEmail.mockRejectedValue(new Error('no database'));
+            jest.spyOn(svc['logger'], 'warn').mockImplementation(() => undefined);
+
+            await expect(svc.dispatch(basePayload)).resolves.toMatchObject({
+                handled: true,
+                taskId: 'task-1',
+            });
+        });
+    });
+
     describe('texts that carry the NUL character', () => {
         const withNul = {
             ...basePayload,

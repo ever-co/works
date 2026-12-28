@@ -326,6 +326,7 @@ export function AppLauncherButton({
             footerHelper: t('footerHelper'),
             manageLink: t('manageLink'),
             emptyWorks: t('emptyWorks'),
+            allHidden: t('allHidden'),
             emptyWorksCreateApp: t('emptyWorksCreateApp'),
             emptyWorksGoToWorks: t('emptyWorksGoToWorks'),
             catalogError: t('catalogError'),

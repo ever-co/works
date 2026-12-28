@@ -66,6 +66,7 @@ The page holds four blocks:
 | **Vision**       | The Organization's long-term direction, in plain text. Up to 5000 characters.                                       |
 | **Merge policy** | Whether Agents may land their own pull requests here — see [Merge Policy](./merge-policy.md).                       |
 | **Tool access**  | Which tools the Agents you have here may use: see [Tool access](./agent-capabilities.md#tool-access-card).          |
+| **Agent email**  | Approval and send limits for every Agent here: see [Agent Email](./agent-email.md#rules-for-a-whole-organization).  |
 | **Members**      | The roster, the invite form, and the pending invitations — see [Members and invitations](#members-and-invitations). |
 
 ### The Vision field

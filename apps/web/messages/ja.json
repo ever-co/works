@@ -1422,6 +1422,18 @@
                     "allArchived": "{count, plural, other {# 件の判断をアーカイブしました。}}",
                     "allSkipped": "{count, plural, other {# 件はすでに未対応ではなかったため、そのままです。}}",
                     "allFailed": "判断をアーカイブできませんでした。もう一度お試しください。"
+                },
+                "undo": {
+                    "undo": "元に戻す",
+                    "hint": "この回答は、作業が始まっていなければ10分以内に取り消せます。すでに行われたことは元に戻りません。",
+                    "acted": "{agent}はすでにこの回答に基づいて動きました。送信したものや使った費用は元に戻せません。",
+                    "actedUnnamed": "すでにこの回答に基づく処理が行われました。送信したものや使った費用は元に戻せません。",
+                    "window": "元に戻せる10分間を過ぎました。",
+                    "notUndoable": "この回答はもう取り消せません。ページを再読み込みして現在の状態を確認してください。",
+                    "failed": "回答を取り消せませんでした。もう一度お試しください。",
+                    "openRun": "実行を開く",
+                    "done": "回答を取り消しました。判断は再び未回答になりました。",
+                    "withdrawn": "この回答を取り消しました"
                 }
             },
             "sessionSource": {
@@ -1500,6 +1512,10 @@
                 "transient-plugin": "プラグインのタイムアウト",
                 "permanent-invalid-input": "無効な入力",
                 "permanent-unknown": "ビルド失敗"
+            },
+            "researchOff": {
+                "note": "あなたに関する情報の検索をオフにしているため、新しいアイデアは提案されません。",
+                "link": "この設定を変更"
             }
         },
         "missionsPreview": {
@@ -1703,6 +1719,8 @@
             "filters": {
                 "type": "タイプ",
                 "work": "Work",
+                "mission": "ミッション",
+                "team": "チーム",
                 "source": "ソース",
                 "status": "ステータス",
                 "clearAll": "すべてクリア"
@@ -2669,6 +2687,53 @@
                 "capabilities": "機能",
                 "capabilitiesEmpty": "機能はまだ設定されていません。"
             },
+            "work": {
+                "assignTask": "タスクを割り当て",
+                "assignTitle": "{agent} にタスクを割り当て",
+                "assignExplainer": "未完了のタスクを選ぶか、新しいタスクのタイトルを入力してください。エージェントはすぐに取りかかります。",
+                "assignExplainerPaused": "未完了のタスクを選ぶか、新しいタスクのタイトルを入力してください。エージェントは一時停止中のため、再開するまでタスクは待機します。",
+                "search": "タスクを検索、または新しいタイトルを入力",
+                "openTasks": "未完了のタスク",
+                "newTask": "新しいタスク: {title}",
+                "loading": "タスクを読み込み中…",
+                "loadFailed": "タスクを読み込めませんでした。",
+                "noOpenTasks": "未完了のタスクはありません。タイトルを入力して作成してください。",
+                "noMatch": "一致する未完了のタスクはありません。",
+                "moreTasks": "ここに表示されていない未完了のタスクがほかにもあります。タイトルの一部を入力して探してください。",
+                "confirm": "割り当てて開始",
+                "confirmPaused": "割り当て",
+                "cancel": "キャンセル",
+                "close": "閉じる",
+                "tryAgain": "再試行",
+                "openTask": "タスクを開く",
+                "outcome": {
+                    "started": "{agent} がこのタスクを担当し、今から取りかかります。",
+                    "waitsForResume": "{agent} がこのタスクを担当し、エージェントを再開すると取りかかります。",
+                    "waitsForPlace": "{agent} がこのタスクを担当し、ほかの実行が終わり次第取りかかります。",
+                    "notStarted": "{agent} がこのタスクを担当していますが、実行を開始できませんでした。タスクを開いて、そこから実行してください。",
+                    "waits": "{agent} がこのタスクを担当していますが、実行は待機中です。タスクを開いて状況を確認してください。"
+                },
+                "refusal": {
+                    "notFound": "このタスクは見つからないか、あなたのものではありません。別のタスクを選択してください。",
+                    "createFailed": "タスクを作成できませんでした。もう一度お試しください。",
+                    "createdNotAssigned": "タスクは作成されましたが、このエージェントに割り当てられませんでした。もう一度お試しください。",
+                    "failed": "タスクを割り当てられませんでした。もう一度お試しください。"
+                },
+                "recentTitle": "最近のタスク",
+                "recentEmpty": "このエージェントにはまだタスクがありません。「タスクを割り当て」で渡してください。",
+                "recentFailed": "タスクを読み込めませんでした。",
+                "runsTitle": "過去 30 日間の実行",
+                "allRuns": "すべての実行",
+                "runsOfDay": "実行: {runs}。失敗: {failures}。",
+                "runsOther": "失敗なし",
+                "runsFailedWord": "失敗",
+                "runsEmpty": "過去 30 日間の実行はありません。",
+                "runsFailed": "実行を読み込めませんでした。",
+                "runsIncomplete": "ここで数えられる件数を超える実行があったため、最近の日の件数は不完全な場合があります。",
+                "runsTable": "表で表示",
+                "runsDay": "日",
+                "runsCount": "実行"
+            },
             "identity": {
                 "workingOn": "作業中の内容",
                 "notes": "メモ",
@@ -2884,6 +2949,19 @@
                     "question": "書いた内容を破棄しますか？",
                     "keep": "残す"
                 },
+                "list": {
+                    "filter": "表示",
+                    "all": "すべて",
+                    "received": "受信",
+                    "sent": "送信",
+                    "shown": "{total, number} 件中 {shown, number} 件を表示",
+                    "older": "古いメールを読み込む",
+                    "loading": "メールを読み込んでいます…",
+                    "failed": "メールを読み込めませんでした。接続を確認して、もう一度お試しください。",
+                    "retry": "もう一度試す",
+                    "noneReceived": "受信したメールはありません。",
+                    "noneSent": "送信したメールはありません。"
+                },
                 "errors": {
                     "recipientRequired": "宛先を 1 件以上入力してください。",
                     "invalidTo": "宛先のアドレスが無効です: {address}",
@@ -2998,6 +3076,69 @@
                 "title": "エージェントテンプレート",
                 "back": "エージェント",
                 "description": "ワンクリックで使い始められる、あらかじめ用意されたエージェントのひな形です。「テンプレートを使用」をクリックすると、内容が入力された状態で新規作成画面が開きます。"
+            },
+            "promptPreview": {
+                "open": "プロンプトを確認",
+                "title": "プロンプトのプレビュー",
+                "close": "閉じる",
+                "loading": "プロンプトを作成しています…",
+                "failed": "プレビューを作成できませんでした。少し待ってからもう一度お試しください。",
+                "retry": "もう一度試す",
+                "nothingSent": "何も送信されていません",
+                "intro": "「今すぐ実行」が現時点でモデルに送る内容です。実行は開始されておらず、予算も使われていません。",
+                "unsaved": "まだ保存していない変更は含まれません。",
+                "size": "{count, number} トークン",
+                "model": {
+                    "title": "モデル",
+                    "provider": "プロバイダー",
+                    "model": "モデル",
+                    "providerDefault": "プロバイダーの既定",
+                    "cost": "最初の呼び出し、入力のみ",
+                    "costAbout": "約 {cost}",
+                    "costUnknown": "不明",
+                    "none": "AI プロバイダーが設定されていないため、実行は失敗します。",
+                    "connect": "AI プロバイダーを設定"
+                },
+                "parts": {
+                    "title": "サイズ: 約 {count, number} トークン",
+                    "cutFromStart": "全体が長すぎました ({before, number} トークン)。テキストは先頭が削られ、現在 {after, number} トークンです。",
+                    "shortened": "短縮済み: この部分は {count, number} トークンあり、先頭が省かれています。",
+                    "factsLater": "実行に合う保存済みの事実は、実行の開始時に追加されます。",
+                    "message": "メッセージ",
+                    "toolDescriptions": "ツールの説明",
+                    "names": {
+                        "identity": "アイデンティティ (SOUL.md)",
+                        "role": "役割 (AGENTS.md)",
+                        "capabilities": "機能",
+                        "operating-loop": "作業の流れ (HEARTBEAT.md)",
+                        "tools": "ツールのメモと権限 (TOOLS.md)",
+                        "skills": "スキル",
+                        "scope-advanced-prompts": "Work のプロンプト",
+                        "scope-context": "エージェントのミッション、アイデアまたは Work",
+                        "recent-activity": "最近のアクティビティ",
+                        "recent-runs": "最近の実行",
+                        "output-contract": "回答の形式",
+                        "company-vision": "会社のビジョン",
+                        "memory-facts": "保存済みの事実",
+                        "files": "ファイル"
+                    }
+                },
+                "skills": {
+                    "title": "スキル",
+                    "none": "このエージェントにはスキルがありません。",
+                    "included": "含まれています",
+                    "noRoom": "省略: エージェントのスキル上限に空きがありません。",
+                    "noTools": "省略: このスキルに必要なツールをエージェントが使えません。"
+                },
+                "tools": {
+                    "title": "ツール ({count, number})",
+                    "none": "このエージェントはツールを使えません。",
+                    "later": "接続済みサーバーのツールは、実行の開始時に追加されます。"
+                },
+                "text": {
+                    "system": "モデルへの指示",
+                    "user": "モデルへのメッセージ"
+                }
             },
             "find": {
                 "label": "エージェントを探す",
@@ -4151,7 +4292,8 @@
                 "runBudgetReached": "1 回の実行の上限 {cap} に達したため停止しました。同じ上限で続けるには実行を再開してください。",
                 "runBudgetReachedNotSaved": "1 回の実行の上限 {cap} に達したため停止しました。この実行の変更をこのタスクのブランチに保存できませんでした。同じ上限で続けるには実行を再開してください。",
                 "answerRoutingFailed": "保存しましたが、質問への回答として実行に送信できませんでした。受信トレイで質問を確認し、まだ未回答の場合はそこで回答してください。",
-                "answerTooLong": "保存しましたが、{limit} 文字を超えているため、質問への回答としては送信されませんでした。短くしてもう一度送信するか、受信トレイで回答してください。"
+                "answerTooLong": "保存しましたが、{limit} 文字を超えているため、質問への回答としては送信されませんでした。短くしてもう一度送信するか、受信トレイで回答してください。",
+                "answerWithdrawn": "「{question}」への以前の回答は取り消されました。新しい回答を待っています。"
             },
             "changesSheet": {
                 "title": "変更内容",
@@ -4479,7 +4621,7 @@
                 "emptyBrowse": "カタログを見る",
                 "emptyNew": "新しいスキル",
                 "emptyFromRun": "実行から保存",
-                "emptyFromRunTooltip": "実行が完了すると利用できます。",
+                "emptyFromRunTooltip": "完了した実行を表示します。1 つ開いてスキルとして保存してください。",
                 "noResultsTagged": "「{tags}」に「{query}」と一致するスキルはありません。",
                 "noResultsTagsOnly": "「{tags}」のすべてのタグが付いたスキルはありません。",
                 "noResultsPlain": "「{query}」と一致するスキルはありません。",
@@ -4555,6 +4697,98 @@
             "templatesPage": {
                 "title": "スキルテンプレート",
                 "description": "エージェントがバインドを通じて取り込める、再利用可能なスキルの文章です（規約、参考資料、スタイルガイド）。"
+            },
+            "capture": {
+                "action": "スキルとして保存",
+                "view": "この実行のスキルを表示",
+                "unavailableOpen": "この実行が完了すると利用できます。",
+                "unavailableFailed": "スキルにできるのは、エラーなく完了した実行だけです。",
+                "dialogBody": "この実行で {agentName} が行ったことから下書きを作成します。手順と、途中でうまくいかなかったことが含まれます。あなたが承認するまで、どの実行でも使用されません。",
+                "attachLabel": "割り当て先",
+                "attachThisAgent": "{agentName}（このエージェント）",
+                "titleLabel": "タイトル（任意）",
+                "titlePlaceholder": "空欄の場合は下書きにタイトルが付きます",
+                "emphasisLabel": "強調したいことはありますか？（任意）",
+                "emphasisPlaceholder": "例: 必ず最初に日付を確認する",
+                "submit": "スキルを下書き",
+                "startFailed": "下書きを開始できませんでした。もう一度お試しください。",
+                "tooMany": "1 時間に 10 件の下書きを作成しました。しばらくしてからお試しください。",
+                "drafting": "下書きを作成しています。1 分ほどかかります。",
+                "draftingSlow": "下書きに通常より時間がかかっています。",
+                "lookAgain": "もう一度確認",
+                "outcomeNothingUsable": "この実行にはスキルにするだけの内容がありませんでした。エージェントが最初から最後まで作業した実行でお試しください。",
+                "outcomeRejected": "下書きにスキルに含められない内容があったため、保存されませんでした。もう一度お試しいただけます。",
+                "outcomeFailed": "下書きを作成できませんでした。もう一度お試しください。",
+                "reviewBody": "下で内容を読み、必要なら修正してください。あなたが承認するまで、どの実行でも使用されません。",
+                "reviewLink": "レビューする",
+                "writingTitle": "作成中です",
+                "writingBody": "準備ができしだい、ここにテキストが表示されます。",
+                "accept": "承認",
+                "acceptUnattached": "このスキルはまだどこにも割り当てられていないため、どの実行でも使われません。今すぐ割り当てるか、後で割り当ててください。",
+                "attachAndAccept": "割り当てて承認",
+                "acceptWithout": "割り当てずに承認",
+                "accepted": "スキルを承認しました。",
+                "acceptFailed": "スキルを承認できませんでした。もう一度お試しください。",
+                "stillDrafting": "まだ作成中です。1 分後にもう一度お試しください。",
+                "discard": "破棄",
+                "discardQuestion": "この下書きを破棄しますか？完全に削除されます。元の実行は残ります。",
+                "discardConfirm": "下書きを破棄",
+                "keep": "残す",
+                "discardFailed": "下書きを破棄できませんでした。もう一度お試しください。",
+                "cancel": "キャンセル"
+            },
+            "update": {
+                "badge": "更新があります",
+                "badgeHint": "カタログにバージョン {version} があります",
+                "notice": "カタログにこのスキルのバージョン {version} があります。お使いのバージョンは {installed} です。",
+                "open": "{version} に更新",
+                "title": "{skill} をバージョン {version} に更新しますか？",
+                "description": "新しいバージョンで、タイトル、説明、ヘッダー項目、指示が置き換わります。スキルのバインド先、コマンド、ファイルはそのまま残ります。",
+                "changed": "このスキルはインストール後に変更されています。更新すると変更内容が置き換わります。残したい場合は、キャンセルして先にテキストをコピーしてください。",
+                "maybeChanged": "インストール後にこのスキルを変更した場合、更新すると変更内容が置き換わります。残したい場合は、キャンセルして先にテキストをコピーしてください。",
+                "cancel": "キャンセル",
+                "confirm": "更新",
+                "updated": "{skill} はバージョン {version} になりました。",
+                "failed": "スキルを更新できませんでした。もう一度お試しください。",
+                "changedMeanwhile": "このスキルはその間に変更されました。ページを再読み込みしてから更新してください。",
+                "upToDate": "現在、カタログに新しいバージョンはありません。最新の状態を見るにはページを再読み込みしてください。"
+            }
+        },
+        "skillPackage": {
+            "button": "パッケージとしてダウンロード",
+            "title": "スキルをパッケージとしてダウンロード",
+            "description": "選んだスキルの手順とファイルを 1 つの zip ファイルにまとめます。Agent Plugins 標準に対応するツールでインストールできます。",
+            "nameLabel": "パッケージ名",
+            "nameHint": "英小文字、数字、ハイフン、ピリオドが使えます。",
+            "nameRefused": "この名前はパッケージに使えません。英小文字、数字、ハイフン、ピリオドを使ってください。",
+            "useName": "{name} を使う",
+            "skillsLabel": "スキル",
+            "search": "スキルを検索",
+            "chosen": "選択中のスキル: {count}",
+            "chooseAll": "すべて選択",
+            "clearAll": "選択を解除",
+            "noMatch": "この検索に一致するスキルはありません。",
+            "tooMany": "1 つのパッケージに入れられるスキルは最大 {max} 個です。数を減らしてください。",
+            "packedAs": "パッケージ内の名前: {name}",
+            "openSkill": "スキルを開く",
+            "loading": "スキルを読み込んでいます…",
+            "loadFailed": "スキルを読み込めませんでした。",
+            "tryAgain": "もう一度試す",
+            "empty": "このワークスペースにはまだスキルがありません。先に作成してください。",
+            "newSkill": "新しいスキル",
+            "skillsRefused": "まだパッケージに入れられないスキルがあります。修正するか、選択から外してください。",
+            "tooLarge": "これらのスキルのファイルは合計 {max} MB を超えています。スキルの数を減らしてください。",
+            "failed": "パッケージを作成できませんでした。もう一度お試しください。",
+            "done": "{name} をダウンロードしました。",
+            "cancel": "キャンセル",
+            "download": "パッケージをダウンロード",
+            "problem": {
+                "nameRefused": "{name} という名前はパッケージで使えません。",
+                "nameRepeated": "選択中の別のスキルがすでに {name} という名前です。",
+                "descriptionMissing": "このスキルには説明がありませんが、パッケージには説明が必要です。スキルを開いて追加してください。",
+                "descriptionTooLong": "説明が {max} 文字を超えています。スキルを開いて短くしてください。",
+                "toolsUnusable": "許可されたツールの名前に、パッケージに保存できない空白が含まれています: {tools}",
+                "fileUnreadable": "次のファイルは読み取れなくなっています: {files}。スキルを開いてアップロードし直すか、削除してください。"
             }
         },
         "templatesPage": {
@@ -6241,6 +6475,17 @@
                     "canceled": "キャンセル済み",
                     "rejected": "拒否",
                     "failed": "失敗"
+                },
+                "ideaResearch": {
+                    "label": "自分に関する公開情報からアイデアを提案する",
+                    "description": "お名前、メールアドレス、ログインに使うアカウントをウェブで検索し、見つかった内容に合うアイデアを提案します。オフにすると検索をやめます。自分で書いたアイデアと、ミッションから生まれるアイデアはこれまでどおり届きます。",
+                    "off": "オフの間は新しいアイデアが提案されないため、上の 2 つの数値は効果がありません。",
+                    "loadFailed": "この設定を読み込めませんでした。ページを再読み込みすると、確認と変更ができます。",
+                    "toasts": {
+                        "turnedOn": "あなたに関する公開情報からのアイデアの提案を再開しました。",
+                        "turnedOff": "あなたに関する情報の検索をやめました。",
+                        "error": "設定は保存されませんでした。もう一度お試しください。"
+                    }
                 }
             },
             "data": {
@@ -6623,6 +6868,16 @@
                         "error": "パスワードの更新に失敗しました",
                         "unexpectedError": "予期しないエラーが発生しました"
                     }
+                },
+                "firstPassword": {
+                    "title": "パスワードを設定",
+                    "missing": "このアカウントにはパスワードがなく、別の方法でサインインしています。パスワードを設定するためのリンクを {email} に送信できます。",
+                    "send": "リンクを送信",
+                    "sent": "リンクを {email} に送信しました。有効期間は 1 時間です。見つからない場合は、迷惑メールフォルダを確認してください。パスワードを設定すると、すべての場所でサインアウトされるので、もう一度サインインしてください。",
+                    "sendAgain": "もう一度送信",
+                    "temporary": "これはパスワードのない一時アカウントです。先にアカウントを保存し、そこでパスワードを設定してください。",
+                    "demo": "これはデモアカウントです。パスワードはありません。",
+                    "unknownCurrent": "現在のパスワードがわからない、または設定したことがありませんか？"
                 },
                 "twoFactor": {
                     "title": "二要素認証",
@@ -9190,6 +9445,7 @@
                 "schedule": "スケジュール",
                 "history": "履歴",
                 "comparisons": "比較",
+                "skills": "スキル",
                 "plugins": "プラグイン",
                 "deploy": "デプロイ",
                 "members": "メンバー",
@@ -9935,8 +10191,8 @@
                 },
                 "price": {
                     "label": "価格（任意）",
-                    "placeholder": "$24.00",
-                    "help": "入力したとおりに表示されます（例：$24.00）。「Price on request」も使えます。40文字まで。",
+                    "placeholder": "{amount}",
+                    "help": "入力したとおりに表示されます（例：{amount}）。「Price on request」も使えます。40文字まで。",
                     "edit": "価格を編集",
                     "editDescription": "ストアは商品にこの価格を表示します。空にすると価格が削除されます。"
                 },
@@ -10719,59 +10975,59 @@
                     },
                     "blueprint": {
                         "title": "Blueprint",
-                        "follows": "Follows the {id} Blueprint, version {version}.",
-                        "none": "This App Work follows no Blueprint.",
-                        "applyLabel": "Blueprint id",
-                        "apply": "Apply a Blueprint",
-                        "applyFailed": "The Blueprint could not be applied ({code}).",
-                        "upgradeAvailable": "Version {version} of this Blueprint is available.",
-                        "breaking": "Breaking",
-                        "reviewUpgrade": "Review upgrade",
-                        "dismiss": "Dismiss",
-                        "runPending": "Preparing the pull request…",
-                        "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
-                        "proposalApply": "Pull request #{number} applies version {version}",
-                        "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
+                        "follows": "Blueprint {id} のバージョン {version} に従っています。",
+                        "none": "この App Work はどの Blueprint にも従っていません。",
+                        "applyLabel": "Blueprint ID",
+                        "apply": "Blueprint を適用",
+                        "applyFailed": "Blueprint を適用できませんでした ({code})。",
+                        "upgradeAvailable": "この Blueprint のバージョン {version} を利用できます。",
+                        "breaking": "互換性なし",
+                        "reviewUpgrade": "アップグレードを確認",
+                        "dismiss": "閉じる",
+                        "runPending": "プルリクエストを準備中…",
+                        "proposalUpgrade": "プルリクエスト #{number} でバージョン {version} にアップグレードします",
+                        "proposalApply": "プルリクエスト #{number} でバージョン {version} を適用します",
+                        "baseUnknown": "適用済みのバージョンを読み取れなかったため、すべての差分を競合として扱い、あなたの値を維持しました。",
                         "conflicts": "{count, plural, other {競合 # 件: あなたの値を維持しました。}}",
-                        "noConflicts": "No conflicts: nothing you changed is touched.",
-                        "proposed": "the Blueprint proposes {value}",
-                        "unchanged": "Your App spec already matches the latest Blueprint version.",
-                        "runFailed": "The last Blueprint run could not open a pull request ({code}).",
+                        "noConflicts": "競合はありません。あなたが変更した内容には一切触れません。",
+                        "proposed": "Blueprint の提案: {value}",
+                        "unchanged": "App spec はすでに最新の Blueprint バージョンと一致しています。",
+                        "runFailed": "前回の Blueprint の実行ではプルリクエストを開けませんでした ({code})。",
                         "match": {
-                            "manifest": "Listed",
-                            "alias": "Listed",
-                            "fork": "Fork of a listed app",
-                            "probe": "Unlisted",
-                            "explicit": "Chosen for this repository",
-                            "file": "From the file"
+                            "manifest": "掲載あり",
+                            "alias": "掲載あり",
+                            "fork": "掲載アプリのフォーク",
+                            "probe": "掲載なし",
+                            "explicit": "このリポジトリ用に選択",
+                            "file": "ファイルから"
                         },
                         "refusal": {
-                            "blueprintNotFound": "No Blueprint has that id.",
-                            "blueprintVersionNotFound": "That Blueprint version could not be found.",
-                            "blueprintAlreadyApplied": "This App Work already follows a Blueprint. Upgrade it instead.",
-                            "applyInProgress": "A Blueprint run is already in progress for this App Work.",
-                            "noBlueprint": "This App Work follows no Blueprint.",
-                            "noUpgrade": "That version is not newer than the one applied.",
-                            "notAnAppWork": "This Work is not an App Work.",
-                            "catalogUnavailable": "The Blueprint repositories cannot be read right now. Please try again later.",
-                            "dependenciesUnavailable": "Blueprint upgrades are not available on this instance.",
-                            "notFound": "This App Work could not be found.",
-                            "throttled": "Blueprint runs are limited to 5 an hour per App Work. Please try again later.",
-                            "forbidden": "You do not have permission to change this App Work.",
-                            "unknown": "Something went wrong. Please try again."
+                            "blueprintNotFound": "その ID の Blueprint はありません。",
+                            "blueprintVersionNotFound": "その Blueprint のバージョンが見つかりませんでした。",
+                            "blueprintAlreadyApplied": "この App Work はすでに Blueprint に従っています。代わりにアップグレードしてください。",
+                            "applyInProgress": "この App Work では Blueprint をすでに実行中です。",
+                            "noBlueprint": "この App Work はどの Blueprint にも従っていません。",
+                            "noUpgrade": "そのバージョンは、適用済みのバージョンより新しくありません。",
+                            "notAnAppWork": "この Work は App Work ではありません。",
+                            "catalogUnavailable": "現在 Blueprint のリポジトリを読み取れません。しばらくしてからもう一度お試しください。",
+                            "dependenciesUnavailable": "このインスタンスでは Blueprint のアップグレードを利用できません。",
+                            "notFound": "この App Work が見つかりませんでした。",
+                            "throttled": "Blueprint の実行は App Work ごとに 1 時間あたり 5 回までです。しばらくしてからもう一度お試しください。",
+                            "forbidden": "この App Work を変更する権限がありません。",
+                            "unknown": "問題が発生しました。もう一度お試しください。"
                         },
                         "dialog": {
-                            "applyTitle": "Apply the {id} Blueprint",
-                            "applyBody": "Ever Works composes the Blueprint into this App Work’s App spec.",
-                            "upgradeTitle": "Upgrade the {id} Blueprint to {version}",
-                            "upgradeBody": "From version {from} to version {version}.",
-                            "pointPullRequest": "A pull request is opened on the App’s repository. Only .works/works.yml changes.",
-                            "pointKept": "Values you changed are kept, never overwritten. Every conflict is listed in the pull request.",
-                            "pointMerge": "Nothing takes effect until you merge the pull request.",
-                            "breaking": "This is a major version bump. Read the pull request before you merge it.",
-                            "cancel": "Cancel",
-                            "confirmApply": "Open the pull request",
-                            "confirmUpgrade": "Open the pull request"
+                            "applyTitle": "Blueprint {id} を適用",
+                            "applyBody": "Ever Works が Blueprint をこの App Work の App spec に組み込みます。",
+                            "upgradeTitle": "Blueprint {id} を {version} にアップグレード",
+                            "upgradeBody": "バージョン {from} からバージョン {version} へ。",
+                            "pointPullRequest": "アプリのリポジトリでプルリクエストを開きます。変更されるのは .works/works.yml だけです。",
+                            "pointKept": "あなたが変更した値は維持され、上書きされることはありません。すべての競合はプルリクエストに記載されます。",
+                            "pointMerge": "プルリクエストをマージするまで、何も反映されません。",
+                            "breaking": "これはメジャーバージョンの変更です。マージする前にプルリクエストを読んでください。",
+                            "cancel": "キャンセル",
+                            "confirmApply": "プルリクエストを開く",
+                            "confirmUpgrade": "プルリクエストを開く"
                         }
                     }
                 },
@@ -11038,6 +11294,30 @@
                 "communityPrDisabled": "コミュニティ PR 処理が無効",
                 "communityPrSettingsUpdated": "コミュニティ PR 設定が更新されました",
                 "communityPrUpdateFailed": "コミュニティ PR 設定の更新に失敗しました",
+                "communityPrStatus": {
+                    "loading": "前回のチェックを読み込んでいます…",
+                    "loadFailed": "前回のチェックを読み込めませんでした。",
+                    "retry": "もう一度試す",
+                    "lastCheck": "前回のチェック",
+                    "neverChecked": "まだチェックされていません。オープン中のプルリクエストは 1 時間ごとにチェックされます。",
+                    "paused": "この Work は一時停止中です。再開するまで、1 時間ごとのチェックは行われません。",
+                    "added": "これまでに追加されたアイテム",
+                    "repository": "リポジトリ",
+                    "applyingOff": "この環境では、プルリクエストからのアイテム追加がオフになっています。プルリクエストは確認できるように開いたまま残り、何も追加されません。環境の管理者がオンにできます。",
+                    "checkNow": "今すぐチェック",
+                    "checking": "チェック中…",
+                    "itemsAdded": "{count, plural, other {# 件のアイテムを追加しました}}",
+                    "nothingNew": "チェックしました。新しく追加するものはありませんでした。",
+                    "noAnswer": "チェックからまだ応答がありません。実行中の可能性があるため、数分後にもう一度ここを確認してください。",
+                    "problem": {
+                        "title": "前回のチェックで問題が発生しました",
+                        "gitConnection": "この Work の所有者の Git 接続がないか、期限が切れています。所有者がアカウント設定で接続し直すと、もう一度チェックできます。",
+                        "repositoryAccess": "リポジトリが見つからないか、接続中の Git アカウントに書き込み権限がありません。リポジトリ名とアカウントの権限を確認してから、もう一度チェックしてください。",
+                        "aiCredits": "AI プロバイダーのクレジットが残っていないか、現在これ以上のリクエストを受け付けていません。クレジットを追加するか別のプロバイダーを選んでから、もう一度チェックしてください。",
+                        "aiProvider": "AI プロバイダーがキーを受け付けませんでした。プラグイン設定でキーを確認してから、もう一度チェックしてください。",
+                        "unknown": "チェック中にエラーが発生しました。数分後にもう一度チェックしてください。エラーの内容:"
+                    }
+                },
                 "websiteConfig": {
                     "title": "ウェブサイト設定",
                     "subtitle": "Work のウェブサイトの外観と動作をカスタマイズ",
@@ -11392,19 +11672,19 @@
                     "defaultsDescription": "この Work のすべてのタスクに継承されます。同じ ID を持つタスクのチェックは、そのデフォルトを上書きします。",
                     "defaultsSave": "デフォルトのチェックを保存",
                     "appChecks": {
-                        "title": "App checks on your machines",
-                        "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
-                        "loading": "Loading the App spec checks…",
-                        "loadFailed": "The App spec checks could not be loaded. Try again later.",
-                        "empty": "This App spec declares no checks.",
-                        "required": "required",
-                        "advisory": "advisory",
-                        "admitted": "Admitted",
-                        "notAdmitted": "Not admitted",
-                        "admit": "Admit for my machines",
-                        "admitSaved": "Command admitted for your machines",
-                        "admitFailed": "The command could not be admitted",
-                        "allowListFull": "This Work already admits {max} commands, the most allowed."
+                        "title": "お使いのマシンでのアプリチェック",
+                        "subtitle": "このアプリの App spec が宣言しているチェックです。Fleet ノードは、そのコマンドをお使いのマシンで正確に許可した場合にのみチェックを実行します。それまでは「未許可」と報告され、このチェックが原因でゲートが緑になることはありません。",
+                        "loading": "App spec のチェックを読み込み中…",
+                        "loadFailed": "App spec のチェックを読み込めませんでした。後でもう一度お試しください。",
+                        "empty": "この App spec はチェックを宣言していません。",
+                        "required": "必須",
+                        "advisory": "参考",
+                        "admitted": "許可済み",
+                        "notAdmitted": "未許可",
+                        "admit": "自分のマシンで許可",
+                        "admitSaved": "お使いのマシンでコマンドを許可しました",
+                        "admitFailed": "コマンドを許可できませんでした",
+                        "allowListFull": "この Work ではすでに上限の {max} 個のコマンドを許可しています。"
                     }
                 },
                 "externalRefs": {
@@ -11455,6 +11735,26 @@
                     "saved": "インポートとエクスポートの設定を保存しました",
                     "saveFailed": "設定を保存できませんでした",
                     "loadFailed": "インポートとエクスポートの設定を読み込めませんでした"
+                },
+                "repositoryNameCheck": {
+                    "action": "新しい名前を確認",
+                    "moved": "リポジトリは {current} になり、この Work はそれに追従しています。以前は {previous} でした。",
+                    "reconnected": "{current} の名前は変わっていません。この Work は、これを対象とする GitHub App のインストールを使うようになりました。",
+                    "unchanged": "GitHub では引き続き {current} という名前が使われています。変更はありません。",
+                    "notAllowed": "名前を確認できるのは、この Work のオーナー、マネージャー、編集者だけです。",
+                    "failed": "確認が完了しませんでした。数分後にもう一度お試しください。",
+                    "runHint": "GitHub でリポジトリの名前が変わったか、移動されましたか？この Work は追従できます。",
+                    "runAgain": "タスクをもう一度実行してください。",
+                    "refusals": {
+                        "workNotFound": "この Work はもう存在しません。ページを再読み込みしてください。",
+                        "notGithub": "新しい名前に追従できるのは GitHub リポジトリだけです。",
+                        "noLinkedRepository": "この Work にはリンクされた GitHub リポジトリがありません。",
+                        "repositoryNotFound": "GitHub は、この Work のオーナーに {previous} を表示していません。削除されたか、オーナーの GitHub アカウントにアクセス権がありません。GitHub でアクセス権を確認してから、もう一度お試しください。",
+                        "repositoryIdMismatch": "{previous} という名前は現在、別のリポジトリのものです。そのため何も変更していません。ご自身のリポジトリで続けるには、新しいアドレスから Work を作成してください。",
+                        "invalidRepositoryName": "GitHub から使用できない名前が返されたため、何も変更していません。後でもう一度お試しください。",
+                        "installationNoLongerCovers": "Ever Works の GitHub App は {previous} を対象としなくなりました。現在リポジトリを所有しているアカウントにインストールしてから、もう一度確認してください。",
+                        "lookupFailed": "現在 GitHub に問い合わせできないため、何も変更していません。数分後にもう一度お試しください。"
+                    }
                 }
             },
             "deploy": {
@@ -11494,6 +11794,45 @@
                             "title": "状態不明",
                             "message": "最近のデプロイはまだありません。"
                         }
+                    }
+                },
+                "history": {
+                    "title": "デプロイの履歴",
+                    "description": "このウェブサイトの最近のデプロイです。新しい順に表示しています。",
+                    "loading": "デプロイを読み込んでいます…",
+                    "empty": "このウェブサイトのデプロイはまだ記録されていません。",
+                    "loadFailed": "デプロイを読み込めませんでした。ウェブサイトへの影響はありません。",
+                    "tryAgain": "もう一度試す",
+                    "showMore": "さらに表示",
+                    "results": {
+                        "online": "公開されました",
+                        "failed": "失敗",
+                        "timedOut": "時間切れ",
+                        "canceled": "キャンセル",
+                        "inProgress": "進行中",
+                        "unknown": "結果不明"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}（自分のクラスター）",
+                        "sharedCluster": "{provider}（Ever Works の共有クラスター）",
+                        "internalCluster": "{provider}（Ever Works の内部クラスター）",
+                        "ownAccount": "{provider}（自分のアカウント）",
+                        "platformAccount": "{provider}（Ever Works のアカウント）"
+                    },
+                    "starts": {
+                        "person": "開始した人: {name}",
+                        "byHand": "手動で開始",
+                        "schedule": "スケジュールで開始",
+                        "contentChange": "コンテンツの変更後に開始",
+                        "templateUpdate": "テンプレートの更新後に開始"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub がウェブサイトのビルドを開始しませんでした。GitHub との接続を確認してから、もう一度デプロイしてください。",
+                        "reported": "デプロイはエラーで終了しました。報告された内容:",
+                        "noReason": "デプロイはエラーで終了しましたが、理由は報告されていません。ビルドのログは GitHub のウェブサイト用リポジトリの Actions にあります。",
+                        "timedOut": "ウェブサイトが応答する前に、プラットフォームが待機を終了しました。後から公開された可能性があります。ウェブサイトを開いて確認するか、もう一度デプロイしてください。",
+                        "canceled": "停止されたか、新しいデプロイに置き換えられました。",
+                        "unknown": "このデプロイがどう終わったかは記録されていません。ウェブサイトを開いて確認するか、もう一度デプロイしてください。"
                     }
                 },
                 "noProviderAlert": {
@@ -12786,7 +13125,7 @@
                         "edge": "エッジで終端",
                         "none": "TLS なし (http のみ)"
                     },
-                    "issuer": "Issuer",
+                    "issuer": "発行者",
                     "namespace": "名前空間",
                     "namespaceAuto": "アプリの初回デプロイ時に選択されます",
                     "isolation": "ネットワーク分離",
@@ -13001,55 +13340,55 @@
                         "failed": "値を保存できませんでした。もう一度お試しください。"
                     },
                     "import": {
-                        "open": "Import .env",
-                        "title": "Import a .env file",
-                        "description": "Paste the contents of a .env file, or pick one. Only names the App spec declares are imported, and generated values are never overwritten. Values are sent once and never shown again.",
-                        "pasteLabel": "Contents",
-                        "fileLabel": "Or pick a file:",
-                        "preview": "Preview changes",
+                        "open": ".env をインポート",
+                        "title": ".env ファイルをインポート",
+                        "description": ".env ファイルの内容を貼り付けるか、ファイルを選択してください。App spec が宣言している名前だけがインポートされ、自動生成された値が上書きされることはありません。値は一度だけ送信され、二度と表示されません。",
+                        "pasteLabel": "内容",
+                        "fileLabel": "またはファイルを選択:",
+                        "preview": "変更をプレビュー",
                         "import": "{count, plural, =0 {インポートするものがありません} other {# 件の変更をインポート}}",
-                        "cancel": "Cancel",
+                        "cancel": "キャンセル",
                         "imported": "{count, plural, =0 {変更はありません} other {# 件の値をインポートしました}}",
-                        "failed": "Couldn't import: {reason}",
-                        "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
-                        "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
-                        "line": "line {line}",
+                        "failed": "インポートできませんでした: {reason}",
+                        "summary": "新規 {add} · 置換 {replace} · 削除 {remove} · 拒否 {refused}",
+                        "undeclared": "App spec は {names} を宣言していません。残りをインポートするには、その行を削除してください。",
+                        "line": "{line} 行目",
                         "actions": {
-                            "add": "will be added",
-                            "replace": "will replace the stored value",
-                            "remove": "will remove the stored value",
-                            "skipped": "skipped",
-                            "refused": "refused"
+                            "add": "追加されます",
+                            "replace": "保存済みの値を置き換えます",
+                            "remove": "保存済みの値を削除します",
+                            "skipped": "スキップ",
+                            "refused": "拒否"
                         },
                         "refusals": {
-                            "undeclaredName": "Some lines name values the App spec doesn't declare. Remove them and try again.",
-                            "specUnavailable": "This app has no usable App spec yet.",
-                            "secureStorageUnavailable": "Secure storage isn't configured on this installation, so values can't be saved.",
-                            "storeUnavailable": "The environment store isn't available right now. Nothing was changed.",
-                            "tooLarge": "This file is larger than 1 MiB.",
-                            "tooMany": "This file has more lines than allowed.",
-                            "forbidden": "You need edit access to this App to import values.",
-                            "invalid": "This isn't a .env file Ever Works can read."
+                            "undeclaredName": "App spec が宣言していない値を指定している行があります。その行を削除して、もう一度お試しください。",
+                            "specUnavailable": "このアプリにはまだ使用可能な App spec がありません。",
+                            "secureStorageUnavailable": "このインストールではセキュアストレージが設定されていないため、値を保存できません。",
+                            "storeUnavailable": "現在、環境値のストアを利用できません。何も変更されていません。",
+                            "tooLarge": "このファイルは 1 MiB を超えています。",
+                            "tooMany": "このファイルの行数が上限を超えています。",
+                            "forbidden": "値をインポートするには、このアプリの編集権限が必要です。",
+                            "invalid": "これは Ever Works が読み取れる .env ファイルではありません。"
                         }
                     },
                     "rotate": {
-                        "open": "Rotate",
-                        "aria": "Rotate {name}",
-                        "title": "Rotate {name}?",
-                        "description": "Ever Works generates a fresh value. The app uses it from its next Deployment.",
-                        "warning": "Data the app encrypted or signed with the current value may become unreadable, and sessions or tokens made with it stop working. This can't be undone.",
-                        "typeToConfirm": "Type {name} to confirm",
-                        "confirm": "Rotate",
-                        "cancel": "Cancel",
-                        "rotated": "{name} rotated.",
-                        "failed": "Couldn't rotate: {reason}",
+                        "open": "ローテーション",
+                        "aria": "{name} をローテーション",
+                        "title": "{name} をローテーションしますか?",
+                        "description": "Ever Works が新しい値を生成します。アプリは次回のデプロイからその値を使います。",
+                        "warning": "アプリが現在の値で暗号化または署名したデータは読めなくなる可能性があり、その値で作成されたセッションやトークンは使えなくなります。この操作は元に戻せません。",
+                        "typeToConfirm": "確認のため {name} と入力してください",
+                        "confirm": "ローテーション",
+                        "cancel": "キャンセル",
+                        "rotated": "{name} をローテーションしました。",
+                        "failed": "ローテーションできませんでした: {reason}",
                         "refusals": {
-                            "mismatch": "The name you typed doesn't match.",
-                            "notGenerated": "This value isn't generated, so it can't be rotated.",
-                            "generatorUnavailable": "This value's generator isn't available on this installation.",
-                            "secureStorageUnavailable": "Secure storage isn't configured on this installation.",
-                            "rateLimited": "Too many rotations. Try again later.",
-                            "forbidden": "You need edit access to this App to rotate values."
+                            "mismatch": "入力した名前が一致しません。",
+                            "notGenerated": "この値は自動生成ではないため、ローテーションできません。",
+                            "generatorUnavailable": "この値のジェネレーターは、このインストールでは利用できません。",
+                            "secureStorageUnavailable": "このインストールではセキュアストレージが設定されていません。",
+                            "rateLimited": "ローテーションの回数が多すぎます。後でもう一度お試しください。",
+                            "forbidden": "値をローテーションするには、このアプリの編集権限が必要です。"
                         }
                     }
                 },
@@ -13086,214 +13425,214 @@
                     },
                     "deleteDataOwnerOnly": "このデータを削除できるのは Work オーナーのみです。",
                     "configure": {
-                        "open": "Configure",
-                        "aria": "Configure {kind}",
-                        "title": "Configure {kind}",
-                        "description": "Choose where it runs and give its settings. Secret settings are sent once and never shown again.",
-                        "provider": "Provider",
-                        "size": "Volume size (GiB)",
-                        "sizeHint": "Leave empty to use the default size.",
-                        "sizeGrowOnly": "Currently {size} GiB. A volume can only grow.",
-                        "sizeTooSmall": "The size must be a whole number of at least {size} GiB.",
-                        "required": "required",
-                        "stored": "A value is set.",
-                        "secretStored": "A value is stored. Type a new one to replace it, or leave this empty to keep it.",
-                        "save": "Save and provision",
-                        "cancel": "Cancel",
-                        "saved": "{kind}: settings saved. A new provisioning attempt is scheduled.",
-                        "failed": "Couldn't save: {reason}",
+                        "open": "設定",
+                        "aria": "{kind} を設定",
+                        "title": "{kind} を設定",
+                        "description": "実行場所を選び、設定を入力してください。シークレットの設定は一度だけ送信され、二度と表示されません。",
+                        "provider": "プロバイダー",
+                        "size": "ボリュームサイズ (GiB)",
+                        "sizeHint": "空欄にすると既定のサイズを使用します。",
+                        "sizeGrowOnly": "現在 {size} GiB です。ボリュームは拡大のみできます。",
+                        "sizeTooSmall": "サイズは {size} GiB 以上の整数で指定してください。",
+                        "required": "必須",
+                        "stored": "値が設定されています。",
+                        "secretStored": "値が保存されています。置き換えるには新しい値を入力し、そのまま使う場合は空欄にしてください。",
+                        "save": "保存してプロビジョニング",
+                        "cancel": "キャンセル",
+                        "saved": "{kind}: 設定を保存しました。新しいプロビジョニングを予定しました。",
+                        "failed": "保存できませんでした: {reason}",
                         "refusals": {
-                            "providerNotSupported": "That provider can't serve this dependency here.",
-                            "sizeShrink": "A volume can't be made smaller.",
-                            "secureStorageUnavailable": "Secure storage isn't configured on this installation, so settings can't be saved.",
-                            "notDeclared": "The App spec doesn't declare this dependency.",
-                            "forbidden": "You need edit access to this App to configure dependencies.",
-                            "invalid": "Check the settings and try again.",
-                            "leaseHeld": "This dependency is being provisioned right now. Try again in a moment."
+                            "providerNotSupported": "そのプロバイダーは、ここではこの依存関係を提供できません。",
+                            "sizeShrink": "ボリュームを縮小することはできません。",
+                            "secureStorageUnavailable": "このインストールではセキュアストレージが設定されていないため、設定を保存できません。",
+                            "notDeclared": "App spec はこの依存関係を宣言していません。",
+                            "forbidden": "依存関係を設定するには、このアプリの編集権限が必要です。",
+                            "invalid": "設定を確認して、もう一度お試しください。",
+                            "leaseHeld": "この依存関係は現在プロビジョニング中です。しばらくしてからもう一度お試しください。"
                         }
                     }
                 },
                 "ownerRequired": "この操作は Work オーナーのみが行えます。",
                 "ownerConfirmCluster": "このクラスター接続は別のメンバーが保存したため、確認するには Work オーナーが一度デプロイする必要があります。",
                 "live": {
-                    "title": "Running now",
-                    "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
-                    "observed": "Observed",
-                    "observedRecently": "Checked in the last few minutes",
-                    "refresh": "Refresh",
-                    "refreshIn": "Refresh in {seconds}s",
-                    "runSmoke": "Run smoke checks",
-                    "notDispatched": "No isolated worker is available to run this right now.",
-                    "refreshQueued": "Refreshing the status…",
-                    "smokeQueued": "Smoke checks started.",
-                    "refreshWait": "Refresh is allowed once every 15 seconds. Try again in {seconds}s.",
-                    "actionFailed": "Couldn't do that: {reason}",
+                    "title": "現在の稼働状況",
+                    "notObserved": "クラスターの状態はまだ取得されていません。更新して読み取ってください。",
+                    "observed": "取得日時",
+                    "observedRecently": "数分以内に確認済み",
+                    "refresh": "更新",
+                    "refreshIn": "{seconds} 秒後に更新可能",
+                    "runSmoke": "スモークチェックを実行",
+                    "notDispatched": "現在、これを実行できる分離されたワーカーがありません。",
+                    "refreshQueued": "ステータスを更新中…",
+                    "smokeQueued": "スモークチェックを開始しました。",
+                    "refreshWait": "更新は 15 秒に 1 回までです。{seconds} 秒後にもう一度お試しください。",
+                    "actionFailed": "実行できませんでした: {reason}",
                     "refusals": {
-                        "notDeployed": "Nothing of this app is deployed right now.",
-                        "paused": "The app is paused. Resume it to run the smoke checks.",
-                        "deployInProgress": "A Deployment is running. Wait for it to finish.",
-                        "deleting": "This App Work is being deleted.",
-                        "forbidden": "You need permission to deploy this app to do that."
+                        "notDeployed": "現在、このアプリは何もデプロイされていません。",
+                        "paused": "アプリは一時停止中です。スモークチェックを実行するには再開してください。",
+                        "deployInProgress": "デプロイが実行中です。完了するまでお待ちください。",
+                        "deleting": "この App Work は削除中です。",
+                        "forbidden": "この操作には、このアプリをデプロイする権限が必要です。"
                     },
                     "requests": {
-                        "refresh": "Status refresh",
-                        "job": "Run of {name}",
-                        "smoke": "Smoke checks",
-                        "inFlight": "{what} — in progress",
-                        "failed": "{what} failed ({code})"
+                        "refresh": "ステータスの更新",
+                        "job": "{name} の実行",
+                        "smoke": "スモークチェック",
+                        "inFlight": "{what}: 進行中",
+                        "failed": "{what}: 失敗 ({code})"
                     },
-                    "components": "Components",
-                    "smoke": "Smoke checks",
-                    "jobs": "Jobs",
-                    "cron": "Scheduled calls",
-                    "noSnapshot": "The cluster hasn't been observed yet."
+                    "components": "コンポーネント",
+                    "smoke": "スモークチェック",
+                    "jobs": "ジョブ",
+                    "cron": "スケジュール呼び出し",
+                    "noSnapshot": "クラスターの状態はまだ取得されていません。"
                 },
                 "components": {
-                    "empty": "No components are running.",
-                    "caption": "Components and their replicas",
-                    "name": "Component",
-                    "ready": "Ready",
-                    "restarts": "Restarts",
-                    "lastStop": "Last stop",
-                    "logs": "Logs",
-                    "logsAria": "Logs of {name}",
+                    "empty": "実行中のコンポーネントはありません。",
+                    "caption": "コンポーネントとそのレプリカ",
+                    "name": "コンポーネント",
+                    "ready": "準備完了",
+                    "restarts": "再起動",
+                    "lastStop": "前回の停止",
+                    "logs": "ログ",
+                    "logsAria": "{name} のログ",
                     "roles": {
-                        "web": "web",
-                        "worker": "worker"
+                        "web": "Web",
+                        "worker": "ワーカー"
                     },
                     "readyOf": "{ready}/{desired}",
-                    "oomRecent": "out of memory in the last 24 hours"
+                    "oomRecent": "過去 24 時間以内にメモリ不足"
                 },
                 "smoke": {
-                    "none": "No smoke checks have run on this Deployment yet.",
-                    "inCluster": "Inside",
-                    "public": "Public",
-                    "hairpin": "Own address",
+                    "none": "このデプロイではまだスモークチェックを実行していません。",
+                    "inCluster": "内部",
+                    "public": "公開",
+                    "hairpin": "自分のアドレス",
                     "count": "{label} {passed}/{total}",
                     "isolation": {
-                        "enforced": "Network isolation: enforced",
-                        "notEnforced": "Network isolation: not enforced",
-                        "unknown": "Network isolation: unknown"
+                        "enforced": "ネットワーク分離: 適用中",
+                        "notEnforced": "ネットワーク分離: 未適用",
+                        "unknown": "ネットワーク分離: 不明"
                     },
                     "classifications": {
-                        "dnsNotPointing": "DNS doesn't point at the cluster yet",
-                        "tlsNotReady": "the certificate isn't ready yet",
-                        "unreachable": "unreachable",
-                        "checkFailed": "the check failed"
+                        "dnsNotPointing": "DNS がまだクラスターを指していません",
+                        "tlsNotReady": "証明書の準備がまだできていません",
+                        "unreachable": "到達不能",
+                        "checkFailed": "チェックに失敗しました"
                     },
-                    "httpStatus": "answered HTTP {status}",
-                    "failed": "failed"
+                    "httpStatus": "HTTP {status} が返されました",
+                    "failed": "失敗"
                 },
                 "jobs": {
-                    "empty": "The App spec declares no jobs.",
+                    "empty": "App spec はジョブを宣言していません。",
                     "when": {
-                        "preDeploy": "before each Deployment",
-                        "firstDeploy": "first Deployment only",
-                        "postDeploy": "after each Deployment"
+                        "preDeploy": "毎回のデプロイの前",
+                        "firstDeploy": "最初のデプロイのみ",
+                        "postDeploy": "毎回のデプロイの後"
                     },
                     "status": {
-                        "succeeded": "Succeeded",
-                        "failed": "Failed",
-                        "timeout": "Timed out",
-                        "running": "Running…",
-                        "queued": "Queued…"
+                        "succeeded": "成功",
+                        "failed": "失敗",
+                        "timeout": "タイムアウト",
+                        "running": "実行中…",
+                        "queued": "待機中…"
                     },
                     "lastRunWithDuration": "{status} · {seconds}s",
-                    "neverRun": "Hasn't run yet",
-                    "exitCode": "exit code {code}",
-                    "logs": "Logs",
-                    "logsAria": "Logs of the {name} job",
-                    "run": "Run now",
-                    "runAria": "Run the {name} job now",
-                    "deployInProgress": "Wait for the current Deployment to finish.",
-                    "active": "A run of this job is still going.",
-                    "notDispatched": "{name}: no isolated worker is available to run it right now.",
-                    "queued": "{name} started.",
-                    "failed": "Couldn't start the job: {reason}",
+                    "neverRun": "まだ実行されていません",
+                    "exitCode": "終了コード {code}",
+                    "logs": "ログ",
+                    "logsAria": "ジョブ {name} のログ",
+                    "run": "今すぐ実行",
+                    "runAria": "ジョブ {name} を今すぐ実行",
+                    "deployInProgress": "現在のデプロイが完了するまでお待ちください。",
+                    "active": "このジョブはまだ実行中です。",
+                    "notDispatched": "{name}: 現在、実行できる分離されたワーカーがありません。",
+                    "queued": "{name} を開始しました。",
+                    "failed": "ジョブを開始できませんでした: {reason}",
                     "refusals": {
-                        "jobActive": "A run of this job is still going. Wait for it to finish.",
-                        "deployInProgress": "Wait for the current Deployment to finish, or cancel it.",
-                        "confirmRequired": "Confirm the run first.",
-                        "notDeployed": "Nothing is deployed, so there is no live version to run the job with.",
-                        "deleting": "This App Work is being deleted.",
-                        "invalidName": "That job name isn't valid.",
-                        "forbidden": "You need permission to deploy this app to run its jobs."
+                        "jobActive": "このジョブはまだ実行中です。完了するまでお待ちください。",
+                        "deployInProgress": "現在のデプロイが完了するまで待つか、キャンセルしてください。",
+                        "confirmRequired": "先に実行を確認してください。",
+                        "notDeployed": "何もデプロイされていないため、ジョブを実行できる公開中のバージョンがありません。",
+                        "deleting": "この App Work は削除中です。",
+                        "invalidName": "そのジョブ名は無効です。",
+                        "forbidden": "このアプリのジョブを実行するには、このアプリをデプロイする権限が必要です。"
                     },
-                    "runTitle": "Run {name} now?",
-                    "runDescription": "The job runs once, with the image and env of the live version. It can change the app's data — a migration or a seed acts on the real database.",
-                    "firstDeployWarning": "This job is meant to run only on the first Deployment. Running it again can overwrite or duplicate data.",
-                    "confirmCheckbox": "I understand this runs against the live app and its data.",
-                    "cancel": "Cancel",
-                    "runConfirm": "Run"
+                    "runTitle": "{name} を今すぐ実行しますか?",
+                    "runDescription": "ジョブは公開中のバージョンのイメージと環境で 1 回だけ実行されます。アプリのデータを変更する可能性があります。マイグレーションやシードは実際のデータベースに対して実行されます。",
+                    "firstDeployWarning": "このジョブは最初のデプロイでのみ実行するためのものです。もう一度実行すると、データが上書きされたり重複したりする可能性があります。",
+                    "confirmCheckbox": "公開中のアプリとそのデータに対して実行されることを理解しました。",
+                    "cancel": "キャンセル",
+                    "runConfirm": "実行"
                 },
                 "cron": {
-                    "lastRun": "last run {when}",
-                    "lastSuccess": "last success {when}",
-                    "neverRun": "hasn't run yet"
+                    "lastRun": "最終実行 {when}",
+                    "lastSuccess": "最終成功 {when}",
+                    "neverRun": "まだ実行されていません"
                 },
                 "logs": {
-                    "title": "Logs",
-                    "description": "The last lines of one component or job. Secret values are replaced by their names, and nothing is kept after you close this.",
-                    "noTargets": "Nothing has been observed on the cluster yet, so there are no logs to show.",
-                    "target": "Show logs of",
-                    "components": "Components",
-                    "jobs": "Jobs",
-                    "lines": "Lines",
-                    "previous": "Previous container (after a restart)",
-                    "follow": "Follow",
-                    "refresh": "Refresh",
-                    "loading": "Fetching logs…",
-                    "empty": "No containers were found.",
-                    "noOutput": "No output.",
-                    "truncated": "truncated",
-                    "redacted": "Hidden: {names}",
+                    "title": "ログ",
+                    "description": "1 つのコンポーネントまたはジョブの最後の行です。シークレットの値は名前に置き換えられ、閉じた後は何も保存されません。",
+                    "noTargets": "クラスターの状態がまだ取得されていないため、表示できるログがありません。",
+                    "target": "ログの対象",
+                    "components": "コンポーネント",
+                    "jobs": "ジョブ",
+                    "lines": "行数",
+                    "previous": "前回のコンテナー (再起動後)",
+                    "follow": "追従",
+                    "refresh": "更新",
+                    "loading": "ログを取得中…",
+                    "empty": "コンテナーが見つかりませんでした。",
+                    "noOutput": "出力はありません。",
+                    "truncated": "切り詰め",
+                    "redacted": "非表示: {names}",
                     "errors": {
-                        "expired": "These logs expired. Refresh to fetch them again.",
-                        "tooMany": "Too many log requests. Wait a minute and try again.",
-                        "failed": "Couldn't fetch the logs ({code}).",
-                        "timedOut": "The cluster didn't answer in time. Try again.",
-                        "clusterUnreachable": "Ever Works couldn't reach the cluster.",
-                        "workerUnavailable": "No isolated worker is available to fetch logs right now.",
-                        "redactionUnavailable": "The logs can't be shown: the app's secret values couldn't be read to hide them.",
-                        "unsupported": "This target can't show logs.",
-                        "targetNone": "This app runs nowhere yet.",
-                        "unavailable": "Logs can't be fetched on this instance.",
-                        "deleting": "This App Work is being deleted.",
-                        "forbidden": "You need permission to deploy this app to read its logs."
+                        "expired": "これらのログは期限切れです。更新してもう一度取得してください。",
+                        "tooMany": "ログのリクエストが多すぎます。1 分待ってからもう一度お試しください。",
+                        "failed": "ログを取得できませんでした ({code})。",
+                        "timedOut": "クラスターが時間内に応答しませんでした。もう一度お試しください。",
+                        "clusterUnreachable": "Ever Works がクラスターに接続できませんでした。",
+                        "workerUnavailable": "現在、ログを取得できる分離されたワーカーがありません。",
+                        "redactionUnavailable": "ログを表示できません。アプリのシークレットの値を読み取れず、隠すことができませんでした。",
+                        "unsupported": "このターゲットはログを表示できません。",
+                        "targetNone": "このアプリはまだどこでも実行されていません。",
+                        "unavailable": "このインスタンスではログを取得できません。",
+                        "deleting": "この App Work は削除中です。",
+                        "forbidden": "このアプリのログを読むには、このアプリをデプロイする権限が必要です。"
                     }
                 },
                 "history": {
-                    "title": "History",
-                    "loading": "Reading the history…",
-                    "error": "Couldn't read the history.",
-                    "empty": "No Deployments yet.",
-                    "caption": "Deployments of this app, newest first",
-                    "state": "State",
-                    "trigger": "Started by",
-                    "version": "Version",
-                    "when": "When",
-                    "smoke": "Smoke",
+                    "title": "履歴",
+                    "loading": "履歴を読み込み中…",
+                    "error": "履歴を読み込めませんでした。",
+                    "empty": "デプロイはまだありません。",
+                    "caption": "このアプリのデプロイ (新しい順)",
+                    "state": "状態",
+                    "trigger": "開始元",
+                    "version": "バージョン",
+                    "when": "日時",
+                    "smoke": "スモーク",
                     "states": {
-                        "live": "Live",
-                        "failed": "Failed",
-                        "timedOut": "Timed out",
-                        "rolledBack": "Rolled back",
-                        "cancelled": "Cancelled",
-                        "skipped": "Skipped",
-                        "queued": "Queued",
-                        "inProgress": "In progress"
+                        "live": "公開中",
+                        "failed": "失敗",
+                        "timedOut": "タイムアウト",
+                        "rolledBack": "ロールバック済み",
+                        "cancelled": "キャンセル済み",
+                        "skipped": "スキップ",
+                        "queued": "待機中",
+                        "inProgress": "進行中"
                     },
-                    "current": "current",
+                    "current": "現在",
                     "triggers": {
                         "manual": "デプロイ",
-                        "build": "Build",
-                        "rollback": "Rollback",
-                        "specApplied": "App spec change",
-                        "envChange": "Env change",
-                        "domainChange": "Domain change"
+                        "build": "ビルド",
+                        "rollback": "ロールバック",
+                        "specApplied": "App spec の変更",
+                        "envChange": "環境の変更",
+                        "domainChange": "ドメインの変更"
                     },
-                    "build": "Build",
-                    "smokeCount": "{passed}/{total} passed"
+                    "build": "ビルド",
+                    "smokeCount": "{passed}/{total} 合格"
                 }
             },
             "appHealth": {
@@ -15611,10 +15950,42 @@
                     "loading": "Composio のトリガーを読み込んでいます…",
                     "loadFailed": "トリガーを読み込めませんでした",
                     "deleteFailed": "トリガーを削除できませんでした",
-                    "empty": "トリガーはまだありません。<code>POST /api/plugins/composio/triggers</code> で作成してください。画面は今後追加されます。",
+                    "empty": "トリガーはまだありません。追加すると、接続済みのアカウントで起きたこと (新しいメールなど) がアクティビティに届きます。",
                     "deliveries": "配信: 受信 {received}、拒否 {rejected}",
                     "lastFired": "最終実行: {date}",
-                    "delete": "トリガー {name} を削除"
+                    "delete": "トリガー {name} を削除",
+                    "add": "トリガーを追加",
+                    "added": "トリガーを追加しました。イベントはアクティビティに届きます。",
+                    "webhookSecretMissing": "下の設定に Webhook シークレットを保存するまで、イベントは拒否されます。Composio のプロジェクトで Webhook の送信先をこのアドレスにし、そこからシークレットをコピーしてください:",
+                    "dialog": {
+                        "title": "トリガーを追加",
+                        "description": "接続済みのアカウントで起きたことが、イベントとしてアクティビティに届きます。ルールを使うと、そこからタスクを作成できます。",
+                        "loadingAccounts": "接続済みのアカウントを読み込んでいます…",
+                        "accountsFailed": "接続済みのアカウントを読み込めませんでした。",
+                        "retry": "再試行",
+                        "noAccounts": "接続済みのアカウントがまだありません。先にアカウントを接続してから、トリガーを追加してください。",
+                        "connectAccount": "アカウントを接続",
+                        "account": "接続済みのアカウント",
+                        "accountPlaceholder": "アカウントを選択",
+                        "loadingEvents": "イベントを読み込んでいます…",
+                        "eventsFailed": "このアカウントのイベントを読み込めませんでした。",
+                        "noEvents": "{toolkit} には選択できるイベントがありません。別のアカウントを選択してください。",
+                        "event": "イベント",
+                        "eventPlaceholder": "イベントを選択",
+                        "alreadyAdded": "このイベントのトリガーはすでにあります。別の設定で追加し直すには、先に削除してください。",
+                        "needsWebhookSetup": "このイベントは、Webhook アドレスをそのサービスに登録した後にのみ届きます。Composio のプロジェクトで設定してください。",
+                        "optionalSettings": "任意の設定",
+                        "listHint": "1 行に 1 つの値を入力してください。",
+                        "jsonHint": "この値は JSON で入力してください。",
+                        "noChoice": "未設定",
+                        "defaultChoice": "デフォルト: {value}",
+                        "missing": "このフィールドを入力してください。",
+                        "notANumber": "数値を入力してください。",
+                        "notJson": "有効な JSON ではありません。",
+                        "refused": "トリガーは追加されませんでした。フィールドと接続済みのアカウントを確認して、もう一度お試しください。",
+                        "cancel": "キャンセル",
+                        "save": "トリガーを追加"
+                    }
                 }
             },
             "clusterSource": {
@@ -15882,6 +16253,34 @@
                 "pinnedDescription": "デフォルトが後で変更されても、この Work はこのテンプレートを使い続けます。"
             },
             "noBlueprintsForKind": "この種類の Work にはまだブループリントがありません。"
+        },
+        "workSkills": {
+            "title": "スキル",
+            "subtitle": "この Work が従うスキルを選びます。あなたが開始またはスケジュールする実行と、この Work のエージェントに適用されます。",
+            "subtitleAgentsOnly": "この Work のエージェントが従うスキルを選びます。",
+            "attachLabel": "スキルを追加",
+            "attachPlaceholder": "ライブラリから選択",
+            "attach": "追加",
+            "attaching": "追加中…",
+            "attachFailed": "スキルを追加できませんでした。もう一度お試しください。",
+            "libraryEmpty": "ライブラリにはまだスキルがありません。スキルをインストールするか作成してから、ここに追加してください。",
+            "allAttached": "ライブラリのスキルはすべて、この Work に追加済みです。",
+            "openLibrary": "スキルを開く",
+            "empty": "この Work にはまだスキルが追加されていません。",
+            "generation": "生成",
+            "agents": "この Work のエージェント",
+            "allAgents": "すべてのエージェント",
+            "switchName": "{use}: {skill}",
+            "detach": "外す",
+            "detachSkill": "{skill} を外す",
+            "detachFailed": "スキルを外せませんでした。もう一度お試しください。",
+            "changeFailed": "変更を保存できませんでした。もう一度お試しください。",
+            "switchedOff": "オフのため、どの実行でも使われません。オンにするにはスキルを開いてください。",
+            "waitingForReview": "あなたの確認待ちのため、まだどの実行でも使われません。確認するにはスキルを開いてください。",
+            "accountTitle": "アカウント全体に追加済み",
+            "accountHint": "これらのスキルはこの Work にも適用されます。外すにはスキルを開いてください。",
+            "loadFailed": "この Work のスキルを読み込めませんでした。もう一度お試しください。",
+            "tryAgain": "もう一度試す"
         },
         "workPlugins": {
             "title": "Work プラグイン",
@@ -16311,6 +16710,55 @@
                 "resumeRefused": "「{name}」を再開できませんでした。不足しているものはスケジュールのページに表示されます。",
                 "planLimit": "現在のプランでは、これ以上 Work をスケジュールできません。別の Work を一時停止するか、プランを変更してください。",
                 "openSchedule": "スケジュールを開く"
+            },
+            "calendar": {
+                "layout": {
+                    "label": "スケジュールの表示方法",
+                    "list": "リスト",
+                    "calendar": "カレンダー"
+                },
+                "loading": "カレンダーを読み込んでいます…",
+                "failedTitle": "カレンダーを読み込めませんでした",
+                "failedBody": "変更されたものはなく、リストは引き続き使えます。少し待ってからもう一度お試しください。",
+                "emptyWeek": "この週に実行されるものはありません",
+                "emptyMonth": "この月に実行されるものはありません",
+                "nextAt": "次の予定は {when} です。",
+                "nothingNext": "今後の予定があるスケジュールはありません。",
+                "jump": "その日へ移動",
+                "times": "{count, plural, other {# 回}}",
+                "more": "ほか {count} 件",
+                "fewer": "表示を減らす",
+                "wholeDay": "終日",
+                "hour": "時刻",
+                "week": "週",
+                "weekOf": "{day} の週",
+                "chipName": "{schedule}、{when}、{outcome}",
+                "outcomes": {
+                    "upcoming": "予定",
+                    "paused": "一時停止",
+                    "running": "実行中",
+                    "ran": "実行済み",
+                    "failed": "失敗",
+                    "didNotRun": "未実行",
+                    "unknown": "不明"
+                },
+                "reasons": {
+                    "pausedAtTheTime": "このスケジュールは一時停止中です。",
+                    "noAgent": "タスクは作成されましたが、実行するエージェントがいませんでした。",
+                    "tooManyOpen": "スキップしました。このスケジュールの未完了タスクが多すぎました。",
+                    "cancelled": "実行はキャンセルされました。",
+                    "computerOffline": "コンピューターがオフラインでした。",
+                    "stillRunning": "前回の実行がまだ続いていました。",
+                    "syncSkipped": "同期はスキップされました。理由はアクティビティで確認できます。"
+                },
+                "unknownBody": "実行されたかどうかを示す記録がありません。",
+                "plannedFor": "予定: {when}",
+                "openSchedule": "スケジュールを開く",
+                "openRun": "実行を開く",
+                "openRecord": "結果を見る",
+                "cut": "回数が多く収まりきらないため、最初の分だけを表示しています: {names}",
+                "eventDriven": "イベントで起動し、ここに時刻がないスケジュール: {count} 件",
+                "degraded": "これらの時刻はここに表示されないか、不明と表示されます。"
             }
         },
         "triggers": {
@@ -16884,6 +17332,15 @@
             "title": "バックグラウンドのジョブ実行環境が設定されていません。",
             "message": "ジョブ実行環境（Trigger.dev の認証情報など）を設定するまで、このインストール環境ではエージェントを実行できません。",
             "docsLink": "セットアップガイド",
+            "dismiss": "閉じる"
+        },
+        "modelAccountBanner": {
+            "expires": "{name} は{days, plural, =0 { 1 日以内に} other {あと # 日で}}期限が切れます。",
+            "several": "{count, plural, other {# 件}}のプロバイダーアカウントで対応が必要です。",
+            "stopped": "{name} が使えなくなりました。",
+            "other": "{provider} への呼び出しには、代わりに {next} が使われます。",
+            "noOther": "{provider} で使えるアカウントはほかにありません。「プラグイン」にあるプロバイダーの設定にキーがあれば、呼び出しにはそのキーが使われます。",
+            "review": "設定で確認",
             "dismiss": "閉じる"
         },
         "runner": {
@@ -17478,6 +17935,79 @@
                 "filterGroup": "グループで絞り込み",
                 "removeFilter": "フィルターを解除",
                 "close": "閉じる"
+            },
+            "stateful": {
+                "commands": {
+                    "pauseAgent": "エージェントを一時停止",
+                    "resumeAgent": "エージェントを再開",
+                    "runAgent": "エージェントを今すぐ実行",
+                    "pauseMission": "ミッションを一時停止",
+                    "resumeMission": "ミッションを再開",
+                    "runWorkSchedule": "Work のスケジュールを今すぐ実行",
+                    "runTask": "タスクを実行"
+                },
+                "aliases": {
+                    "pauseAgent": "エージェント停止, エージェントを止める, エージェント休止",
+                    "resumeAgent": "エージェント再開, エージェントを続ける, 一時停止を解除",
+                    "runAgent": "エージェント起動, エージェントを開始, エージェントを動かす",
+                    "pauseMission": "ミッション停止, ミッションを止める, ミッション休止",
+                    "resumeMission": "ミッション再開, ミッションを続ける, 一時停止を解除",
+                    "runWorkSchedule": "work を更新, 更新を開始, 自動化を実行",
+                    "runTask": "タスク開始, タスクを始める, タスク起動"
+                },
+                "questions": {
+                    "agent": "どのエージェントですか？",
+                    "mission": "どのミッションですか？",
+                    "work": "どの Work ですか？",
+                    "task": "どのタスクですか？"
+                },
+                "reasons": {
+                    "ownerOnly": "所有者の権限が必要です",
+                    "editorOnly": "編集者の権限が必要です",
+                    "alreadyPaused": "すでに一時停止中です",
+                    "notPaused": "一時停止していません",
+                    "notActivated": "まだ有効化されていません",
+                    "alreadyRunning": "すでに実行中です",
+                    "resumeFirst": "先に再開してください",
+                    "notActive": "稼働していません",
+                    "completed": "すでに完了しています",
+                    "noSchedule": "スケジュールがありません",
+                    "schedulePaused": "スケジュールは一時停止中です",
+                    "workPaused": "Work は一時停止中です",
+                    "offline": "オフラインです"
+                },
+                "titles": {
+                    "pause": "{name} を一時停止しますか？",
+                    "resume": "{name} を再開しますか？",
+                    "run": "{name} を今すぐ実行しますか？",
+                    "runSchedule": "{name} のスケジュールを今すぐ実行しますか？"
+                },
+                "effects": {
+                    "pauseAgent": "進行中の実行は最後まで続きます。その後、再開するまでエージェントは新しいことを始めません。",
+                    "resumeAgent": "エージェントは再び作業を受け付けます。一時停止中に待っていた作業が、古いものから順に今始まります。",
+                    "runAgent": "スケジュールに関係なく、エージェントがすぐに 1 回実行します。実行には費用がかかることがあります。",
+                    "pauseMission": "再開するまで、ミッションは新しいことを始めません。アイデアと Work はそのまま残ります。",
+                    "resumeMission": "ミッションは再び有効になり、止まったところから続きます。",
+                    "runWorkSchedule": "この Work の予定された更新がすぐに始まります。費用がかかることがあります。",
+                    "runTask": "このタスクのエージェントがすぐに作業を始めます。実行には費用がかかることがあります。"
+                },
+                "actions": {
+                    "pause": "一時停止",
+                    "resume": "再開",
+                    "run": "今すぐ実行",
+                    "cancel": "キャンセル"
+                },
+                "done": {
+                    "pause": "{name} を一時停止しました。",
+                    "resume": "{name} を再開しました。",
+                    "run": "{name} の実行を開始しました。",
+                    "runSchedule": "{name} の更新を開始しました。"
+                },
+                "refused": "{name} は変更されていません",
+                "back": "戻る",
+                "choose": "選択",
+                "tryAgain": "もう一度試す",
+                "typeToFindMore": "すべては表示されていません。名前を入力すると残りを探せます。"
             }
         },
         "licenceNotice": {
@@ -17778,6 +18308,7 @@
             "members": "メンバー",
             "history": "履歴",
             "comparisons": "比較",
+            "skills": "スキル",
             "plugins": "プラグイン",
             "templates": "テンプレート",
             "catalog": "カタログ",
@@ -18255,6 +18786,40 @@
             "mergePolicy": {
                 "title": "マージポリシー",
                 "subtitle": "この組織で、エージェントが自分の作成したプルリクエストをマージできるかどうかを指定します。配下の Work とエージェントでは、個々の項目を引き続き上書きできます。"
+            },
+            "agentEmail": {
+                "title": "エージェントのメール",
+                "subtitle": "この組織のエージェントによるメールの送信方法です。独自の設定を持つエージェントには、その設定が引き続き使われます。",
+                "readOnly": "このルールを変更できるのは、この組織の管理者だけです。",
+                "loadFailed": "メールのルールを読み込めませんでした。",
+                "retry": "再試行",
+                "modePlatform": "プラットフォームの設定に従う: {mode}",
+                "mode": {
+                    "draft-review": "確認用の下書き",
+                    "auto-send": "自動送信"
+                },
+                "modeDraftReview": "確認用の下書き: 誰かが承認するまで何も送信されません",
+                "modeAutoSend": "自動送信: 下記の上限の範囲内で、エージェントが自分で送信します",
+                "autoSendConfirm": "承認ゲートをオフにしますか？独自の設定を持たないすべてのエージェントが、事前に誰も読んでいないメールを、これまで一度も連絡したことのない相手にも送信するようになります。送信の上限は引き続き適用されます。",
+                "limitsHint": "空欄のままにすると、プラットフォームの設定が使われます。0 は上限なしを意味します。個々のエージェントに設定した上限は、ここでの上限より優先されます。",
+                "perAgent": "エージェントごと",
+                "perAccount": "1 人が所有する全エージェントの合計",
+                "perAccountHint": "1 人のアカウントから送信されたすべてのメールを、すべての組織を通して数えます。",
+                "monthlySends": "30 日間あたりの送信数",
+                "platformLimit": "プラットフォーム: {limit, number}",
+                "platformNoLimit": "プラットフォーム: 上限なし",
+                "noLimit": "上限なし",
+                "saveFailed": "ルールを保存できませんでした。入力した内容は残っています。もう一度お試しください。",
+                "forbidden": "このルールを変更できるのは、この組織の管理者だけです。何も保存されていません。",
+                "agents": {
+                    "title": "この組織でのあなたのエージェント",
+                    "hint": "他のメンバーのエージェントもこのルールに従いますが、ここには表示されません。",
+                    "loadFailed": "あなたのエージェントを読み込めませんでした。",
+                    "empty": "この組織にあなたのエージェントはありません。",
+                    "followsRules": "このルールに従います",
+                    "ownMode": "独自の承認設定: {mode}",
+                    "ownModeAndLimits": "独自の承認設定: {mode}。独自の上限あり。"
+                }
             },
             "members": {
                 "title": "メンバー",

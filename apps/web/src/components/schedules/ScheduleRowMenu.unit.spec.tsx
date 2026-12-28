@@ -315,6 +315,16 @@ describe('ScheduleRowMenu', () => {
             expect(push).toHaveBeenCalledWith('/works/work-1/generator/schedule');
         });
 
+        it('does not blame the Work when the connection drops during a resume', async () => {
+            vi.mocked(resumeSchedule).mockRejectedValueOnce(new TypeError('Failed to fetch'));
+            render(<ScheduleRowMenu schedule={update({ resume: true, disabledReasons: {} })} />);
+            await openMenu('Garden guide');
+            fireEvent.click(screen.getByTestId('schedule-control-resume'));
+
+            await waitFor(() => expect(toastError).toHaveBeenCalledWith(`${T}.noAnswer`));
+            expect(toastError).toHaveBeenCalledTimes(1);
+        });
+
         it.each([
             ['synced', null, 'synced', toastSuccess],
             ['started', null, 'syncStarted', toastSuccess],

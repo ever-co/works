@@ -4,6 +4,7 @@ import { deviceAuthAPI } from '@/lib/api/plugins-capabilities/device-auth';
 import { oauthAPI, OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
 import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { PluginSettings } from '@/components/plugins/PluginSettings';
+import { resolvePublicApiBaseUrl } from '@/lib/fleet-flags';
 import { getTranslations } from 'next-intl/server';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -49,6 +50,7 @@ export default async function PluginDetailPage({ params }: PluginDetailPageProps
                 plugin={plugin}
                 oauthConnection={oauthConnection}
                 deviceAuthStatus={deviceAuthStatus}
+                apiBaseUrl={resolvePublicApiBaseUrl()}
             />
         </div>
     );

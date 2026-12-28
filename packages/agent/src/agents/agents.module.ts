@@ -48,6 +48,7 @@ import { AgentExportService } from './agent-export.service';
 import { ContextBudgetService } from './context-budget.service';
 import { PromptAssemblerService } from './prompt-assembler.service';
 import { AgentRunService } from './agent-run.service';
+import { AgentPromptPreviewService } from './agent-prompt-preview.service';
 import { RunScopeDescriptionService } from './run-scope-description.service';
 import { RunDispatchGateService } from './run-dispatch-gate.service';
 import { RunSteeringService } from './run-steering.service';
@@ -56,6 +57,7 @@ import { AgentToolService } from './agent-tool.service';
 import { AgentEscalationService } from './agent-escalation.service';
 import { AgentProposalExecutionListener } from './agent-proposal-execution.listener';
 import { FleetHeldCallListener } from './fleet-held-call.listener';
+import { AgentRunFinishedListener } from './agent-run-finished.listener';
 import { AgentRunTerminalEscalationListener } from './agent-run-terminal-escalation.listener';
 import { EscalationConfidenceService } from './escalation-confidence';
 import { WorkflowGraphExecutorService } from './workflow-graph-executor.service';
@@ -215,6 +217,7 @@ import {
         VisionContextService,
         RunScopeDescriptionService,
         AgentRunService,
+        AgentPromptPreviewService,
         // Wave 4 M2 — concurrency choke point for run dispatch. The
         // AGENT_TASK_EXECUTE_DISPATCHER it drains through is @Optional()
         // and bound by the api-side @Global() TasksModule.
@@ -247,6 +250,8 @@ import {
         // (the AgentRunRepository terminal event). Nothing else closes them
         // without a person, except the sweeper's backstop pass.
         AgentRunTerminalEscalationListener,
+        // Tells a person that an Agent finished a run, when they switched that on.
+        AgentRunFinishedListener,
         // Judgment layer G3 - scores the confidence column on every
         // escalation (AI judge through the AI facade, deterministic
         // table otherwise). FacadesModule is already imported above, so
@@ -294,6 +299,7 @@ import {
         PromptAssemblerService,
         ContextBudgetService,
         AgentRunService,
+        AgentPromptPreviewService,
         RunDispatchGateService,
         AppWorkBudgetService,
         RunSteeringService,

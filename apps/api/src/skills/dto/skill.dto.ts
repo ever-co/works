@@ -335,6 +335,17 @@ export class UploadSkillFileDto {
     kind?: (typeof SKILL_FILE_KINDS)[number];
 }
 
+/** `POST /api/skills/:id/update-from-catalog`. */
+export class UpdateSkillFromCatalogDto {
+    @ApiPropertyOptional({
+        description:
+            'contentHash of the text the person saw. A Skill edited since then is not updated (409).',
+    })
+    @IsOptional()
+    @Matches(/^[0-9a-f]{64}$/)
+    seenContentHash?: string;
+}
+
 export class InstallCatalogSkillDto {
     @ApiProperty({ pattern: '^[a-z0-9-]{1,80}$' })
     @IsString()
@@ -348,6 +359,18 @@ export class InstallCatalogSkillDto {
     @ApiProperty()
     @IsUUID()
     ownerId: string;
+}
+
+/** `GET /api/skill-bindings`: the Skills attached to one target. */
+export class ListTargetBindingsQueryDto {
+    @ApiProperty({ enum: SKILL_BINDING_TARGET_TYPES })
+    @IsEnum(SKILL_BINDING_TARGET_TYPES)
+    targetType: SkillBindingTargetType;
+
+    @ApiPropertyOptional({ description: 'Required for every target type but `tenant`.' })
+    @IsOptional()
+    @IsUUID()
+    targetId?: string;
 }
 
 export class CreateSkillBindingDto {
@@ -374,6 +397,26 @@ export class CreateSkillBindingDto {
     injectIntoAgent?: boolean;
 
     @ApiPropertyOptional({ default: false })
+    @IsOptional()
+    @IsBoolean()
+    injectIntoGenerator?: boolean;
+}
+
+/** `PATCH /api/skill-bindings/:id`: what a run takes the attached Skill for. */
+export class UpdateSkillBindingDto {
+    @ApiPropertyOptional({ minimum: 1, maximum: 1000 })
+    @IsOptional()
+    @IsInt()
+    @Min(1)
+    @Max(1000)
+    priority?: number;
+
+    @ApiPropertyOptional()
+    @IsOptional()
+    @IsBoolean()
+    injectIntoAgent?: boolean;
+
+    @ApiPropertyOptional()
     @IsOptional()
     @IsBoolean()
     injectIntoGenerator?: boolean;

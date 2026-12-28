@@ -1,5 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Command } from 'commander';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const http = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn() }));
 vi.mock('../../../services/http-client', () => ({ getHttpClient: () => http }));
@@ -9,6 +8,7 @@ vi.mock('../../auth', () => ({
     getCredentials: vi.fn(async () => ({ token: 'token', organization: 'acme' })),
 }));
 
+import { refusal, useCommandRunner } from '../../../test-support/command-runner';
 import { diffCommand } from '../diff';
 import { listCommand } from '../list';
 import { moveCommand } from '../move';
@@ -20,37 +20,13 @@ const TASK_ID = '11111111-1111-4111-8111-111111111111';
 const AGENT_ID = '22222222-2222-4222-8222-222222222222';
 const RUN_ID = '33333333-3333-4333-8333-333333333333';
 
-class Exit extends Error {
-    constructor(readonly code: number) {
-        super(`exit ${code}`);
-    }
-}
-
-function refusal(status: number, data: object) {
-    return Object.assign(new Error('refused'), { response: { status, data } });
-}
-
 function runDetail(run: object, entries: object[] = []) {
     const base = { id: RUN_ID, agentId: AGENT_ID, awaitingInput: false, queuedReason: null };
     return { data: { run: { ...base, ...run }, timeline: { entries, nextCursor: null } } };
 }
 
 describe('works task', () => {
-    let output: string;
-    let printed: string[];
-
-    async function run(command: Command, ...args: string[]) {
-        output = '';
-        printed = [];
-        let code = 0;
-        try {
-            await command.parseAsync(args, { from: 'user' });
-        } catch (error) {
-            if (!(error instanceof Exit)) throw error;
-            code = error.code;
-        }
-        return { code, json: output ? JSON.parse(output) : null, text: printed.join('\n') };
-    }
+    const run = useCommandRunner();
 
     beforeEach(() => {
         http.get.mockReset();
@@ -65,23 +41,6 @@ describe('works task', () => {
             }
             throw new Error(`unexpected GET ${url}`);
         });
-        vi.spyOn(console, 'log').mockImplementation((...parts) => {
-            printed.push(parts.join(' '));
-        });
-        vi.spyOn(console, 'error').mockImplementation((...parts) => {
-            printed.push(parts.join(' '));
-        });
-        vi.spyOn(process.stdout, 'write').mockImplementation((text) => {
-            output += String(text);
-            return true;
-        });
-        vi.spyOn(process, 'exit').mockImplementation((code) => {
-            throw new Exit(Number(code));
-        });
-    });
-
-    afterEach(() => {
-        vi.restoreAllMocks();
     });
 
     it('finds a Task by its whole number and prints its address in the organization', async () => {

@@ -136,6 +136,75 @@ describe('SkillsController.uploadFile — uploads-spine mime hand-off', () => {
     });
 });
 
+describe('SkillsController and a newer version in the catalog', () => {
+    const SKILL_ID = '11111111-1111-4111-8111-111111111111';
+    const entry = { slug: 'git', version: '1.1.0' };
+
+    function makeWith(newerEntry: object | null, newerVersions = new Map<string, string>()) {
+        const skill = { id: SKILL_ID, userId: 'u1', sourceContentHash: null };
+        const skills = { findByIdAndUser: jest.fn().mockResolvedValue({ ...skill }) };
+        const service = {
+            getOne: jest.fn().mockResolvedValue(skill),
+            updateFromCatalog: jest.fn().mockResolvedValue({ ...skill, version: '1.1.0' }),
+        };
+        const catalogUpdates = {
+            findNewerEntry: jest.fn().mockResolvedValue(newerEntry),
+            findNewerVersions: jest.fn().mockResolvedValue(newerVersions),
+        };
+        const controller = new SkillsController(
+            skills as never,
+            {} as never,
+            service as never,
+            {} as never,
+            {} as never,
+            {} as never,
+            undefined,
+            undefined,
+            undefined,
+            undefined,
+            undefined,
+            catalogUpdates as never,
+        );
+        return { controller, service, skill };
+    }
+
+    it('says on the Skill itself that there is a newer version', async () => {
+        const { controller } = makeWith(null, new Map([[SKILL_ID, '1.1.0']]));
+
+        expect(await controller.getOne(AUTH, SKILL_ID)).toMatchObject({
+            updateAvailable: true,
+            latestCatalogVersion: '1.1.0',
+            changedSinceInstall: null,
+        });
+    });
+
+    it("updates the caller's Skill to the entry the catalog has now", async () => {
+        const { controller, service } = makeWith(entry);
+
+        await controller.updateFromCatalog(AUTH, SKILL_ID, { seenContentHash: 'a'.repeat(64) });
+
+        expect(service.updateFromCatalog).toHaveBeenCalledWith('u1', SKILL_ID, {
+            entry,
+            seenContentHash: 'a'.repeat(64),
+        });
+    });
+
+    it('changes nothing when the catalog has nothing newer, or the Skill is not theirs', async () => {
+        const upToDate = makeWith(null);
+        await expect(
+            upToDate.controller.updateFromCatalog(AUTH, SKILL_ID, {}),
+        ).rejects.toMatchObject({ response: { code: 'skill_up_to_date' } });
+        expect(upToDate.service.updateFromCatalog).not.toHaveBeenCalled();
+
+        const foreign = makeWith(entry);
+        foreign.service.getOne.mockRejectedValue(new Error('Skill not found.'));
+        await expect(foreign.controller.updateFromCatalog(AUTH, SKILL_ID, {})).rejects.toThrow(
+            'Skill not found.',
+        );
+        expect(foreign.service.updateFromCatalog).not.toHaveBeenCalled();
+    });
+});
+
 describe('UploadsService.acceptsSaveFileMime', () => {
     it('mirrors the spine allow-list exactly', () => {
         for (const accepted of [

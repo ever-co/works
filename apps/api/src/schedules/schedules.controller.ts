@@ -15,8 +15,13 @@ import { Throttle } from '@nestjs/throttler';
 import { CurrentUser } from '../auth/decorators/user.decorator';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 import { ScopeContextService } from '../scope';
-import { ScheduleControlService, SchedulesService } from '@ever-works/agent/schedules';
+import {
+    ScheduleControlService,
+    ScheduleOccurrenceService,
+    SchedulesService,
+} from '@ever-works/agent/schedules';
 import type {
+    ScheduleCalendar,
     ScheduleDuplicateResult,
     ScheduleHealthSummary,
     ScheduleOwnerType,
@@ -31,7 +36,9 @@ import {
     PauseScheduleDto,
     ReassignScheduleDto,
     RunScheduleNowDto,
+    ScheduleCalendarQueryDto,
     SchedulePageQueryDto,
+    ScheduleWorkspaceQueryDto,
 } from './dto/schedules-page-query.dto';
 import { ParseScheduleIdPipe } from './pipes/parse-schedule-id.pipe';
 
@@ -47,7 +54,7 @@ import { ParseScheduleIdPipe } from './pipes/parse-schedule-id.pipe';
  * query filters by `userId`, so isolation is structural (404-never-403).
  *
  * Schedules workspace: the paged read, the health dry run and the row
- * controls. Literal segments (`page`, `health`) are declared before the
+ * controls. Literal segments (`page`, `calendar`, `health`) are declared before the
  * `:id` routes, and a schedule id is validated by `ParseScheduleIdPipe`,
  * never `ParseUUIDPipe` — it is `${sourceType}:${ownerId}`.
  */
@@ -62,6 +69,7 @@ export class SchedulesController {
         // positional construction in the existing spec keeps compiling; a
         // module graph without it answers 503 on the control routes only.
         @Optional() private readonly controls?: ScheduleControlService,
+        @Optional() private readonly occurrences?: ScheduleOccurrenceService,
     ) {}
 
     @Get()
@@ -115,21 +123,32 @@ export class SchedulesController {
         @CurrentUser() auth: AuthenticatedUser,
         @Query() query: SchedulePageQueryDto,
     ): Promise<SchedulePage> {
-        const filters: SchedulePageFilters = {};
-        if (query.sourceType) filters.sourceType = query.sourceType;
-        if (query.entityKind) filters.ownerType = query.entityKind;
-        if (query.enabledOnly) filters.enabledOnly = true;
-        if (query.agentId) filters.agentId = query.agentId;
-        if (query.status) filters.status = query.status;
-        if (query.health) filters.health = query.health;
-        if (query.q) filters.q = query.q;
-        if (query.node) filters.nodeId = query.node;
-
         return this.schedulesService.getPage(
             { userId: auth.userId, organizationId: this.scopeContext.getOrganizationId() },
-            filters,
+            pageFilters(query),
             query.cursor ?? null,
             query.limit,
+        );
+    }
+
+    @Get('calendar')
+    @ApiOperation({
+        summary: 'When the schedules run inside a window, and whether they did',
+        description:
+            'Every time of every matching schedule between `from` and `to`: upcoming, paused, running, ran, failed, did-not-run or unknown. A time is did-not-run only when its source would have left a record; everything else without one is unknown. At most 500 times per schedule and 2,000 per answer, the rare schedules first; `truncated` names the ones that did not fit. 400 codes: CALENDAR_RANGE_TOO_WIDE (more than 92 days), CALENDAR_RANGE_INVALID. Takes the filters of GET /api/schedules/page.',
+    })
+    @ApiResponse({ status: 200, description: 'The times inside the window' })
+    async calendar(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Query() query: ScheduleCalendarQueryDto,
+    ): Promise<ScheduleCalendar> {
+        if (!this.occurrences) {
+            throw new ServiceUnavailableException('The calendar is not available here.');
+        }
+        return this.occurrences.getCalendar(
+            { userId: auth.userId, organizationId: this.scopeContext.getOrganizationId() },
+            { from: new Date(query.from), to: new Date(query.to) },
+            pageFilters(query),
         );
     }
 
@@ -245,4 +264,17 @@ export class SchedulesController {
         }
         return this.controls;
     }
+}
+
+function pageFilters(query: ScheduleWorkspaceQueryDto): SchedulePageFilters {
+    const filters: SchedulePageFilters = {};
+    if (query.sourceType) filters.sourceType = query.sourceType;
+    if (query.entityKind) filters.ownerType = query.entityKind;
+    if (query.enabledOnly) filters.enabledOnly = true;
+    if (query.agentId) filters.agentId = query.agentId;
+    if (query.status) filters.status = query.status;
+    if (query.health) filters.health = query.health;
+    if (query.q) filters.q = query.q;
+    if (query.node) filters.nodeId = query.node;
+    return filters;
 }

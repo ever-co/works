@@ -35,12 +35,19 @@ vi.mock('./SchedulesEmptyState', () => ({
         <div data-testid={`empty-${variant}`} />
     ),
 }));
+vi.mock('./SchedulesCalendarView', () => ({
+    SchedulesCalendarView: ({ filters }: { filters: { q: string } }) => (
+        <div data-testid="calendar">{filters.q}</div>
+    ),
+}));
 vi.mock('./ScheduleWorkspaceRow', () => ({
     ScheduleWorkspaceRow: ({ schedule }: { schedule: { ownerName: string } }) => (
         <div data-testid="schedule-row">{schedule.ownerName}</div>
     ),
 }));
 
+import { EMPTY_SCHEDULE_FILTERS } from './schedules-filters.shared';
+import { DEFAULT_SCHEDULES_LAYOUT } from './schedules-layout.shared';
 import { SchedulesWorkspace } from './SchedulesWorkspace';
 import { getSchedulePage, getScheduleHealth } from '@/app/actions/dashboard/schedules';
 import type { ScheduleEntry, SchedulePage } from '@/lib/api/schedules';
@@ -285,5 +292,46 @@ describe('SchedulesWorkspace — first load', () => {
         await new Promise((resolve) => setTimeout(resolve, 25));
         expect(getSchedulePage).not.toHaveBeenCalled();
         expect(screen.getByTestId('schedules-workspace-failed')).toBeTruthy();
+    });
+});
+
+describe('SchedulesWorkspace: list or calendar', () => {
+    beforeEach(() => {
+        searchParams = new URLSearchParams();
+    });
+
+    it('starts as a list and asks the page for the calendar', () => {
+        const onLayoutChange = vi.fn();
+        render(
+            <SchedulesWorkspace
+                initialPage={pageOf(['MORNING SCAN'])}
+                initialHealth={null}
+                syncUrl={false}
+                filters={{ ...EMPTY_SCHEDULE_FILTERS, q: 'scan' }}
+                layout={DEFAULT_SCHEDULES_LAYOUT}
+                onLayoutChange={onLayoutChange}
+            />,
+        );
+        expect(rowNames()).toEqual(['MORNING SCAN']);
+        expect(screen.queryByTestId('calendar')).toBeNull();
+        fireEvent.click(screen.getByTestId('schedules-layout-calendar'));
+        expect(onLayoutChange).toHaveBeenCalledWith({
+            ...DEFAULT_SCHEDULES_LAYOUT,
+            layout: 'calendar',
+        });
+    });
+
+    it('shows the calendar of the link in place of the rows, with the same filters', () => {
+        searchParams = new URLSearchParams('layout=calendar&q=scan');
+        render(<SchedulesWorkspace initialPage={pageOf(['MORNING SCAN'])} initialHealth={null} />);
+        expect(screen.getByTestId('calendar').textContent).toBe('scan');
+        expect(screen.queryAllByTestId('schedule-row')).toHaveLength(0);
+    });
+
+    it('still shows the calendar when the list could not be loaded', () => {
+        searchParams = new URLSearchParams('layout=calendar');
+        render(<SchedulesWorkspace initialPage={null} initialFailed initialHealth={null} />);
+        expect(screen.getByTestId('calendar')).toBeTruthy();
+        expect(screen.queryByTestId('schedules-workspace-failed')).toBeNull();
     });
 });

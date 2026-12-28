@@ -179,6 +179,66 @@ export interface GetSchedulePageParams extends GetSchedulesParams {
     q?: string;
 }
 
+export type ScheduleOccurrenceOutcome =
+    'upcoming' | 'paused' | 'running' | 'ran' | 'failed' | 'did-not-run' | 'unknown';
+
+/** Translation key (under `dashboard.schedules.calendar.reasons`) per reason. */
+export type ScheduleOccurrenceReasonKey =
+    | 'pausedAtTheTime'
+    | 'noAgent'
+    | 'tooManyOpen'
+    | 'cancelled'
+    | 'computerOffline'
+    | 'stillRunning'
+    | 'syncSkipped';
+
+/** One time of one schedule. */
+export interface ScheduleOccurrence {
+    scheduleId: string;
+    expectedAt: string;
+    outcome: ScheduleOccurrenceOutcome;
+    evidence: 'run' | 'sourceRecord' | 'none';
+    runId: string | null;
+    /** Where the outcome is told when there is no run to open. */
+    link: string | null;
+    durationMs: number | null;
+    costCents: number | null;
+    reasonKey: ScheduleOccurrenceReasonKey | null;
+}
+
+export interface ScheduleCalendarEntry {
+    id: string;
+    sourceType: ScheduleSourceType;
+    name: string;
+    link: string;
+    cadenceRaw: string | null;
+    cadenceHuman: string;
+    status: ScheduleStatus;
+    agentId: string | null;
+    agentName: string | null;
+}
+
+/** `GET /api/schedules/calendar`: every time inside a window. */
+export interface ScheduleCalendar {
+    from: string;
+    to: string;
+    generatedAt: string;
+    schedules: ScheduleCalendarEntry[];
+    occurrences: ScheduleOccurrence[];
+    /** Schedules with more times than fit: only their first `shown` are here, or none. */
+    truncated: { scheduleId: string; shown: number }[];
+    neverRuns: number;
+    eventDriven: number;
+    /** The next planned time of the matching schedules, also outside the window. */
+    nextRunAt: string | null;
+    degradedSources: ScheduleSourceType[];
+}
+
+export interface GetScheduleCalendarParams extends Omit<GetSchedulePageParams, 'cursor' | 'limit'> {
+    from: string;
+    to: string;
+}
+
 export interface ScheduleHealthFlag {
     id: string;
     sourceType: ScheduleSourceType;
@@ -247,6 +307,19 @@ export interface GetSchedulesParams {
     enabledOnly?: boolean;
 }
 
+/** The filters the list and the calendar share. */
+function filterQuery(params: GetSchedulePageParams): URLSearchParams {
+    const query = new URLSearchParams();
+    if (params.sourceType) query.set('sourceType', params.sourceType);
+    if (params.entityKind) query.set('entityKind', params.entityKind);
+    if (params.enabledOnly) query.set('enabledOnly', 'true');
+    if (params.agentId) query.set('agentId', params.agentId);
+    if (params.status) query.set('status', params.status);
+    if (params.health) query.set('health', params.health);
+    if (params.q) query.set('q', params.q);
+    return query;
+}
+
 export const schedulesAPI = {
     getAll: async (params?: GetSchedulesParams): Promise<ScheduleEntry[]> => {
         const searchParams = new URLSearchParams();
@@ -258,18 +331,18 @@ export const schedulesAPI = {
     },
 
     getPage: async (params: GetSchedulePageParams = {}): Promise<SchedulePage> => {
-        const searchParams = new URLSearchParams();
-        if (params.sourceType) searchParams.set('sourceType', params.sourceType);
-        if (params.entityKind) searchParams.set('entityKind', params.entityKind);
-        if (params.enabledOnly) searchParams.set('enabledOnly', 'true');
+        const searchParams = filterQuery(params);
         if (params.cursor) searchParams.set('cursor', params.cursor);
         if (params.limit) searchParams.set('limit', String(params.limit));
-        if (params.agentId) searchParams.set('agentId', params.agentId);
-        if (params.status) searchParams.set('status', params.status);
-        if (params.health) searchParams.set('health', params.health);
-        if (params.q) searchParams.set('q', params.q);
         const query = searchParams.toString();
         return serverFetch<SchedulePage>(`/schedules/page${query ? `?${query}` : ''}`);
+    },
+
+    getCalendar: async (params: GetScheduleCalendarParams): Promise<ScheduleCalendar> => {
+        const searchParams = filterQuery(params);
+        searchParams.set('from', params.from);
+        searchParams.set('to', params.to);
+        return serverFetch<ScheduleCalendar>(`/schedules/calendar?${searchParams.toString()}`);
     },
 
     getHealth: async (): Promise<ScheduleHealthSummary> =>

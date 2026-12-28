@@ -260,6 +260,7 @@ describe('WorkGenerationService', () => {
             notifyGenerationAccountError: jest.fn().mockResolvedValue(undefined),
             notifyGenerationFailed: jest.fn().mockResolvedValue(undefined),
             settleGenerationFailure: jest.fn().mockResolvedValue(undefined),
+            notifyWorkGenerationFinished: jest.fn().mockResolvedValue(undefined),
         };
     });
 
@@ -3246,6 +3247,29 @@ describe('WorkGenerationService', () => {
                 ['creator-1', 'work-1'],
             ]);
             expect(notificationService.notifyGenerationFailed).not.toHaveBeenCalled();
+            expect(notificationService.notifyWorkGenerationFinished.mock.calls).toEqual([
+                [
+                    {
+                        userId: 'user-1',
+                        workId: 'work-1',
+                        workName: 'Best Tools',
+                        operation: 'source-sync',
+                    },
+                ],
+            ]);
+        });
+
+        it('but not somebody who left the Work about its source update that worked', async () => {
+            workImportService.syncWork.mockResolvedValue({ success: true });
+            ownershipService.hasAccess.mockResolvedValue(false);
+
+            await buildService().runScheduledUpdate(dueSchedule());
+
+            expect(notificationService.settleGenerationFailure).toHaveBeenCalledWith(
+                'creator-1',
+                'work-1',
+            );
+            expect(notificationService.notifyWorkGenerationFinished).not.toHaveBeenCalled();
         });
     });
 

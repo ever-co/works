@@ -4,11 +4,18 @@ import { BULK_GROUP_SIZE, runBulkItems } from './bulk-items-run';
 const SLUGS = Array.from({ length: BULK_GROUP_SIZE + 2 }, (_, index) => `item-${index}`);
 const FIRST_GROUP = SLUGS.slice(0, BULK_GROUP_SIZE);
 const SECOND_GROUP = SLUGS.slice(BULK_GROUP_SIZE);
+const noAnswerText = 'The items could not be changed';
 
 function setUp(call: (slugs: string[]) => Promise<{ failures: never[] | object[] }>) {
     const onGroupDone = vi.fn();
     const wait = vi.fn().mockResolvedValue(undefined);
-    const run = runBulkItems({ slugs: SLUGS, call: call as never, onGroupDone, wait });
+    const run = runBulkItems({
+        slugs: SLUGS,
+        call: call as never,
+        onGroupDone,
+        noAnswerText,
+        wait,
+    });
     return { run, onGroupDone, wait };
 }
 
@@ -40,12 +47,12 @@ describe('changing several items', () => {
     });
 
     it('stops when a call gets no answer and names every item that was not changed', async () => {
-        const call = vi.fn().mockRejectedValue(new Error('Failed to fetch'));
+        const call = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'));
         const { run, onGroupDone } = setUp(call);
 
         const failures = await run;
         expect(failures.map((failure) => failure.item_slug)).toEqual(SLUGS);
-        expect(failures[0].message).toBe('Failed to fetch');
+        expect(failures[0].message).toBe(noAnswerText);
         expect(call).toHaveBeenCalledTimes(1);
         expect(onGroupDone).not.toHaveBeenCalled();
     });
@@ -59,7 +66,7 @@ describe('changing several items', () => {
         const onGroupDone = vi.fn();
         const wait = vi.fn().mockResolvedValue(undefined);
 
-        const failures = await runBulkItems({ slugs, call, onGroupDone, wait });
+        const failures = await runBulkItems({ slugs, call, onGroupDone, noAnswerText, wait });
         const left = slugs.slice(BULK_GROUP_SIZE);
         expect(failures).toEqual(
             left.map((item_slug) => ({ item_slug, message: 'The server does not answer' })),

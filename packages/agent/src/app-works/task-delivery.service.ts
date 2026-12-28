@@ -757,6 +757,7 @@ export class TaskDeliveryService implements TaskDeliveryTracker {
                 task.id,
                 scope,
                 'Try once more',
+                { workStarted: true },
             );
             if (!consumed) throw refuse('That Inbox item has already been used.');
             if (result.kind === 'opened') {

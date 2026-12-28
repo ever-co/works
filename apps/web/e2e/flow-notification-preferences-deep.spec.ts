@@ -652,7 +652,7 @@ test.describe('Notification preferences — validation & error contracts (deep)'
         const agent = byKey.get('agent_run_finished')!;
         expect(agent.category).toBe('agents');
         expect(agent.urgent).toBe(false);
-        expect(agent.defaultChannels).toContain('in-app');
+        expect(agent.defaultChannels).toEqual([]);
         expect(agent.source).toBe('core');
         expect(agent.pluginId).toBeNull();
         expect(typeof agent.title).toBe('string');

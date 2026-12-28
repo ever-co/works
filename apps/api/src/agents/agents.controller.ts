@@ -128,8 +128,9 @@ import type { AgentRun, AgentRunLog } from '@ever-works/agent/entities';
  *   POST   /api/agents/:id/targets  assign an Agent to a Mission/Idea/Work
  *   DELETE /api/agents/:id/targets/:targetType/:targetId   unassign it
  *
- * Runtime endpoints (`/run-now`, `/dry-run`, `/export`, `/import`,
- * `/files/:name`, `/runs`, `/skills`, `/budget`) land in later phases.
+ * Runtime endpoints (`/run-now`, `/export`, `/import`, `/files/:name`,
+ * `/runs`, `/skills`, `/budget`) land in later phases. `/dry-run` has its own
+ * controller, `AgentPromptPreviewController`.
  *
  * Rate limits per `agents/plan.md §7.1`:
  *   - POST     /agents         30/min/user

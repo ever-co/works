@@ -768,6 +768,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/works/:id/home-page",
+			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/home-page/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/works/:id/items",
 			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/items/page.tsx",
 			"source": "router"
@@ -825,6 +830,11 @@
 		{
 			"path": "/:locale/works/:id/settings/members",
 			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/settings/members/page.tsx",
+			"source": "router"
+		},
+		{
+			"path": "/:locale/works/:id/skills",
+			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/skills/page.tsx",
 			"source": "router"
 		},
 		{

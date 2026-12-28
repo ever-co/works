@@ -80,4 +80,33 @@ describe('SkillsFacadeService', () => {
         expect(firstPage.total).toBe(120);
         expect(secondPage.total).toBe(120);
     });
+
+    it('names the version and the provider of every entry with one read per provider', async () => {
+        const first = makeProvider([makeEntry(1)]);
+        const second = {
+            ...makeProvider([{ ...makeEntry(1), version: '9.0.0' }, makeEntry(2)]),
+            id: 'second',
+        } as ISkillsProviderPlugin;
+        const registry = {
+            getByCapability: jest
+                .fn()
+                .mockReturnValue([makeRegistered(first), makeRegistered(second)]),
+            isPluginEnabledForScope: jest.fn().mockResolvedValue(true),
+        } as unknown as PluginRegistryService;
+        const settings = {
+            getResolvedSettings: jest.fn().mockResolvedValue({}),
+        } as unknown as PluginSettingsService;
+
+        const versions = await new SkillsFacadeService(registry, settings).listVersions({
+            userId: 'user-1',
+        });
+
+        expect([...versions]).toEqual([
+            ['skill-1', { version: '1.0.0', providerId: 'provider' }],
+            ['skill-2', { version: '1.0.0', providerId: 'second' }],
+        ]);
+        expect(first.listEntries).toHaveBeenCalledTimes(1);
+        expect(second.listEntries).toHaveBeenCalledTimes(1);
+        expect(first.getEntry).not.toHaveBeenCalled();
+    });
 });

@@ -135,7 +135,8 @@ interface CommunityPrState {
 	repository?: string; // 'owner/name' the numbers are from; absent in older states
 	processedPrNumbers: number[]; // PR numbers already processed
 	totalItemsAdded: number; // Cumulative items added
-	lastProcessedAt?: string; // ISO timestamp of last processing
+	lastProcessedAt?: string; // when a new or changed PR was last handled
+	lastCheckedAt?: string; // when the repository was last looked at
 	lastError?: string; // Most recent error message
 }
 ```

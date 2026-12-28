@@ -53,20 +53,24 @@ An Agent can also propose a fact itself, with the `remember_fact` tool. It waits
 
 The search box ("Search across everything the organization knows…") runs a lexical search over document **title and description**, debounced so a fast typist issues one query rather than ten. The header then reads, for example, `428 documents indexed · 12 Works`.
 
-Four chip groups filter the feed. Each chip carries its own count, toggles on click, and **Clear all** resets the search and every chip at once.
+Six chip groups filter the feed. Each chip carries its own count, toggles on click, and **Clear all** resets the search and every chip at once.
 
-| Chip       | Values                                                                                                                                |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| **Type**   | The KB document classes: Brand, Legal, SEO, Style, Glossary, Competitors, Personas, Research, Outputs, Freeform and Decision          |
-| **Work**   | Every Work in the Organization that has documents. Organization-level documents show an **Organization** badge instead of a Work link |
-| **Source** | User, Agent, Imported or Seeded: who or what wrote the document                                                                       |
-| **Status** | Draft, Active or Archived                                                                                                             |
+| Chip        | Values                                                                                                                                |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Type**    | The KB document classes: Brand, Legal, SEO, Style, Glossary, Competitors, Personas, Research, Outputs, Freeform and Decision          |
+| **Work**    | Every Work in the Organization that has documents. Organization-level documents show an **Organization** badge instead of a Work link |
+| **Mission** | Every Mission you can read that has a Work with documents. It stands for the documents of all its Works                               |
+| **Team**    | Every Team of the Organization that has a Work with documents. It stands for the documents of all its Works                           |
+| **Source**  | User, Agent, Imported or Seeded: who or what wrote the document                                                                       |
+| **Status**  | Draft, Active or Archived                                                                                                             |
 
 Each row shows the title (for a company document, a link to its page), a class chip, the description excerpt, the source Work (a link straight into that Work's workbench) or the **Organization** badge, and the last-updated date. Rows also carry the **Promoted** and **Superseded** badges left by the last consolidation pass; a superseded document stays fully readable and simply recedes visually.
 
 A page returns at most 200 documents.
 
-> Mission and Team facets, and the graph view of the same data, are deliberately deferred — they depend on cross-feature prerequisites that are not in place yet. Today Memory is a list.
+Chips of one group add up, and groups narrow each other: with the Mission "Spring launch" and the Team "Growth" chosen, you see the documents of the Works that belong to both. Choosing a Work, a Mission or a Team hides the Organization-level documents, because they belong to no Work. The Mission and Team rows are not drawn when there is nothing to choose, and a private Mission of a colleague never appears.
+
+> The graph view of the same data is deliberately deferred: it depends on cross-feature prerequisites that are not in place yet. Today Memory is a list.
 
 ### How to find something across every Work
 
@@ -335,61 +339,61 @@ The org-wide surfaces — the aggregation, the review queue, consolidation and F
 ## Coming soon
 
 - **External memory and RAG plugins.** The plugin manifest carries `memory` and `rag` categories with capability contracts (`IMemoryPlugin`, `IRagPlugin`) for pluggable organization memory frameworks and composed retrieval pipelines. **No plugin ships under either category yet** — they are contracts only, sitting beside the existing `vector-store` and `content-extractor` seams rather than replacing them. Built-in retrieval is unchanged and remains the default.
-- **Mission and Team facets, and the graph view** of the Memory feed, are deferred behind cross-feature prerequisites.
+- **The graph view** of the Memory feed is deferred behind cross-feature prerequisites.
 - **`#` references** for the [Knowledge Library](./knowledge-library.md) follow its shelf.
 
 Everything else on this page is shipped and reachable today.
 
 ## API reference
 
-| Method   | Endpoint                                           | What it does                                                                     |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `GET`    | `/api/memory`                                      | Faceted aggregation — `q`, `type`, `work`, `status`, `source`, `limit`, `offset` |
-| `GET`    | `/api/memory/health`                               | Health metrics — `windowDays`, `staleAfterDays`                                  |
-| `POST`   | `/api/memory/consolidate`                          | Dry-run report, or `{"apply": true}` to persist markers                          |
-| `GET`    | `/api/memory/consolidation/settings`               | Scheduled-pass settings plus `lastRunAt`                                         |
-| `PUT`    | `/api/memory/consolidation/settings`               | Enable, set cadence and mode                                                     |
-| `GET`    | `/api/memory/review`                               | The proposed-document queue                                                      |
-| `POST`   | `/api/memory/review/:docId/accept`                 | Accept a proposal                                                                |
-| `POST`   | `/api/memory/review/:docId/reject`                 | Archive a proposal                                                               |
-| `GET`    | `/api/memory/uploads`                              | Organization-scoped originals with extraction status                             |
-| `POST`   | `/api/memory/uploads`                              | Multipart upload into Memory                                                     |
-| `POST`   | `/api/memory/uploads/from-attachments`             | Ingest chat attachments you already uploaded                                     |
-| `GET`    | `/api/memory/files` · `/api/memory/files/tree`     | Unified file list, and the folder tree with counts                               |
-| `POST`   | `/api/memory/files/upload`                         | Upload into a folder                                                             |
-| `POST`   | `/api/memory/files/folders`                        | Create a folder (Global or agent-private)                                        |
-| `PATCH`  | `/api/memory/files/folders/:id`                    | Rename, move, or set the git-sync target                                         |
-| `POST`   | `/api/memory/files/folders/:id/sync`               | "Sync now" — commit the folder to its repository                                 |
-| `PATCH`  | `/api/memory/files/move`                           | File or unfile documents                                                         |
-| `GET`    | `/api/memory/files/:id/download`                   | Download a file's bytes                                                          |
-| `GET`    | `/api/memory/files/tree?scope=organization`        | The Organization's shared library folders                                        |
-| `POST`   | `/api/memory/files/folders` (`scope`)              | `"scope": "organization"` creates a shared library folder                        |
-| `GET`    | `/api/knowledge/library`                           | The shelf — `folderId`, `archived`, `q`, `class`, `workId`, `sort`, `cursor`     |
-| `GET`    | `/api/knowledge/tree`                              | Shared folder tree with document counts, Unfiled and Archived totals             |
-| `PATCH`  | `/api/knowledge/documents/file`                    | File up to 100 documents into a shared folder, or `folderId: null` to unfile     |
-| `POST`   | `/api/knowledge/documents/:docId/archive`          | Archive a document from the shelf                                                |
-| `POST`   | `/api/knowledge/documents/:docId/unarchive`        | Restore an archived document to its folder                                       |
-| `GET`    | `/api/knowledge/documents/:docId`                  | One document as a shelf row — its folder, Work and whether you can edit it       |
-| `GET`    | `/api/knowledge/documents/:docId/export`           | Download one document as Markdown with YAML front matter                         |
-| `POST`   | `/api/knowledge/documents/:docId/read`             | Mark a document as read for yourself (`/unread` takes it back)                   |
-| `POST`   | `/api/knowledge/documents/:docId/pin`              | Pin a document to the top of your own shelf (`DELETE` unpins it)                 |
-| `POST`   | `/api/knowledge/read-all`                          | Mark a folder or the whole library as read (`/read-all/undo` takes it back)      |
-| `POST`   | `/api/works/:id/kb/documents/:docId/unarchive`     | Restore an archived Work document (the inverse of `/archive`)                    |
-| `GET`    | `/api/organizations/:orgId/kb/documents`           | List organization-level documents                                                |
-| `POST`   | `/api/organizations/:orgId/kb/documents`           | Create an organization-level document                                            |
-| `GET`    | `/api/organizations/:orgId/kb/documents/:idOrPath` | One organization-level document with its text                                    |
-| `PATCH`  | `/api/organizations/:orgId/kb/documents/:docId`    | Change one; `status` archives it or brings it back                               |
-| `DELETE` | `/api/organizations/:orgId/kb/documents/:docId`    | Delete one for good, in every Work that inherits it                              |
-| `GET`    | `/api/memory/facts`                                | List or search your facts: `q`, `status`, `scope`, `agentId`, `pinnedOnly`       |
-| `GET`    | `/api/memory/facts/stats`                          | Counts per status, the caps, and whether search by meaning is available          |
-| `POST`   | `/api/memory/facts`                                | Remember a fact (`body`, 1 to 500 characters); it is active at once              |
-| `POST`   | `/api/memory/facts/forget-all`                     | Forget every active and proposed fact; needs `{"confirm": "FORGET ALL"}`         |
-| `GET`    | `/api/memory/facts/:id`                            | Read one fact                                                                    |
-| `PATCH`  | `/api/memory/facts/:id`                            | Edit the text, pin or unpin it, or limit it to one agent (`scope`, `agentId`)    |
-| `POST`   | `/api/memory/facts/:id/forget`                     | Forget one fact; it can be restored for 30 days                                  |
-| `POST`   | `/api/memory/facts/:id/restore`                    | Restore a forgotten fact                                                         |
-| `POST`   | `/api/memory/facts/:id/accept`                     | Accept a proposed fact so agents use it                                          |
-| `POST`   | `/api/memory/facts/:id/discard`                    | Discard a proposed fact                                                          |
+| Method   | Endpoint                                           | What it does                                                                                        |
+| -------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `GET`    | `/api/memory`                                      | Faceted aggregation — `q`, `type`, `work`, `mission`, `team`, `status`, `source`, `limit`, `offset` |
+| `GET`    | `/api/memory/health`                               | Health metrics — `windowDays`, `staleAfterDays`                                                     |
+| `POST`   | `/api/memory/consolidate`                          | Dry-run report, or `{"apply": true}` to persist markers                                             |
+| `GET`    | `/api/memory/consolidation/settings`               | Scheduled-pass settings plus `lastRunAt`                                                            |
+| `PUT`    | `/api/memory/consolidation/settings`               | Enable, set cadence and mode                                                                        |
+| `GET`    | `/api/memory/review`                               | The proposed-document queue                                                                         |
+| `POST`   | `/api/memory/review/:docId/accept`                 | Accept a proposal                                                                                   |
+| `POST`   | `/api/memory/review/:docId/reject`                 | Archive a proposal                                                                                  |
+| `GET`    | `/api/memory/uploads`                              | Organization-scoped originals with extraction status                                                |
+| `POST`   | `/api/memory/uploads`                              | Multipart upload into Memory                                                                        |
+| `POST`   | `/api/memory/uploads/from-attachments`             | Ingest chat attachments you already uploaded                                                        |
+| `GET`    | `/api/memory/files` · `/api/memory/files/tree`     | Unified file list, and the folder tree with counts                                                  |
+| `POST`   | `/api/memory/files/upload`                         | Upload into a folder                                                                                |
+| `POST`   | `/api/memory/files/folders`                        | Create a folder (Global or agent-private)                                                           |
+| `PATCH`  | `/api/memory/files/folders/:id`                    | Rename, move, or set the git-sync target                                                            |
+| `POST`   | `/api/memory/files/folders/:id/sync`               | "Sync now" — commit the folder to its repository                                                    |
+| `PATCH`  | `/api/memory/files/move`                           | File or unfile documents                                                                            |
+| `GET`    | `/api/memory/files/:id/download`                   | Download a file's bytes                                                                             |
+| `GET`    | `/api/memory/files/tree?scope=organization`        | The Organization's shared library folders                                                           |
+| `POST`   | `/api/memory/files/folders` (`scope`)              | `"scope": "organization"` creates a shared library folder                                           |
+| `GET`    | `/api/knowledge/library`                           | The shelf — `folderId`, `archived`, `q`, `class`, `workId`, `sort`, `cursor`                        |
+| `GET`    | `/api/knowledge/tree`                              | Shared folder tree with document counts, Unfiled and Archived totals                                |
+| `PATCH`  | `/api/knowledge/documents/file`                    | File up to 100 documents into a shared folder, or `folderId: null` to unfile                        |
+| `POST`   | `/api/knowledge/documents/:docId/archive`          | Archive a document from the shelf                                                                   |
+| `POST`   | `/api/knowledge/documents/:docId/unarchive`        | Restore an archived document to its folder                                                          |
+| `GET`    | `/api/knowledge/documents/:docId`                  | One document as a shelf row — its folder, Work and whether you can edit it                          |
+| `GET`    | `/api/knowledge/documents/:docId/export`           | Download one document as Markdown with YAML front matter                                            |
+| `POST`   | `/api/knowledge/documents/:docId/read`             | Mark a document as read for yourself (`/unread` takes it back)                                      |
+| `POST`   | `/api/knowledge/documents/:docId/pin`              | Pin a document to the top of your own shelf (`DELETE` unpins it)                                    |
+| `POST`   | `/api/knowledge/read-all`                          | Mark a folder or the whole library as read (`/read-all/undo` takes it back)                         |
+| `POST`   | `/api/works/:id/kb/documents/:docId/unarchive`     | Restore an archived Work document (the inverse of `/archive`)                                       |
+| `GET`    | `/api/organizations/:orgId/kb/documents`           | List organization-level documents                                                                   |
+| `POST`   | `/api/organizations/:orgId/kb/documents`           | Create an organization-level document                                                               |
+| `GET`    | `/api/organizations/:orgId/kb/documents/:idOrPath` | One organization-level document with its text                                                       |
+| `PATCH`  | `/api/organizations/:orgId/kb/documents/:docId`    | Change one; `status` archives it or brings it back                                                  |
+| `DELETE` | `/api/organizations/:orgId/kb/documents/:docId`    | Delete one for good, in every Work that inherits it                                                 |
+| `GET`    | `/api/memory/facts`                                | List or search your facts: `q`, `status`, `scope`, `agentId`, `pinnedOnly`                          |
+| `GET`    | `/api/memory/facts/stats`                          | Counts per status, the caps, and whether search by meaning is available                             |
+| `POST`   | `/api/memory/facts`                                | Remember a fact (`body`, 1 to 500 characters); it is active at once                                 |
+| `POST`   | `/api/memory/facts/forget-all`                     | Forget every active and proposed fact; needs `{"confirm": "FORGET ALL"}`                            |
+| `GET`    | `/api/memory/facts/:id`                            | Read one fact                                                                                       |
+| `PATCH`  | `/api/memory/facts/:id`                            | Edit the text, pin or unpin it, or limit it to one agent (`scope`, `agentId`)                       |
+| `POST`   | `/api/memory/facts/:id/forget`                     | Forget one fact; it can be restored for 30 days                                                     |
+| `POST`   | `/api/memory/facts/:id/restore`                    | Restore a forgotten fact                                                                            |
+| `POST`   | `/api/memory/facts/:id/accept`                     | Accept a proposed fact so agents use it                                                             |
+| `POST`   | `/api/memory/facts/:id/discard`                    | Discard a proposed fact                                                                             |
 
 The `/api/memory/facts` routes work on your own facts in the active workspace. The list is newest first, up to 50 a page (`limit`, `cursor`). A fact from another workspace answers `404`. You can keep at most 2,000 active facts in a workspace, 200 proposed and 20 pinned: past a cap, or for a fact you already have, the answer is `409`. A fact forgotten more than 30 days ago answers `410` to a restore. Forget all leaves documents, uploads, meetings, context files and agent files alone.
 

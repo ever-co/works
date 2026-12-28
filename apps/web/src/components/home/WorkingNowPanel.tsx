@@ -3,24 +3,13 @@
 import { Bot } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { HomeBlock, HomeRunningRow, HomeWorkingNow } from '@ever-works/contracts';
-import { buildRunsSearch } from '@/components/runs/runs.shared';
+import { runReceiptHref } from '@/components/runs/runs.shared';
 import { Link } from '@/i18n/navigation';
-import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { runsTodayHref } from './GlanceCounters';
 import { HomeBlockShell } from './HomeBlockShell';
 import { formatCount, formatElapsed, HOME_COMPOSER_INPUT_ID, homeRunChip } from './home.shared';
 import { TextArrow } from '@/components/ui/text-arrow';
-
-/** A run's receipt in the Runs ledger — the Activity page's `Runs` view. */
-export function runReceiptHref(runId: string): string {
-    return `${ROUTES.DASHBOARD_ACTIVITY_RUNS}&${buildRunsSearch({
-        granularity: 'day',
-        date: null,
-        filters: {},
-        runId,
-    })}`;
-}
 
 interface WorkingNowPanelProps {
     block: HomeBlock<HomeWorkingNow> | undefined;

@@ -1,6 +1,7 @@
 import {
     INBOX_DECISION_DORMANT_AFTER_DAYS,
     normalizeInboxEmailMeta,
+    type InboxAnswerUndoRefusal,
     type InboxDecisionContext,
     type InboxDecisionDto,
     type InboxItemDto,
@@ -40,6 +41,7 @@ export function toInboxItemDto(row: InboxItem): InboxItemDto {
         occurredAt: toIsoOrNull(row.occurredAt),
         goalId: row.goalId ?? null,
         archivedReason: row.status === 'archived' ? (row.archivedReason ?? null) : null,
+        ...(row.withdrawnAnswers?.length ? { withdrawnAnswers: row.withdrawnAnswers } : {}),
     };
 }
 
@@ -166,3 +168,15 @@ export interface InboxReplyOutcome {
     /** What happened to the work behind the answer. Absent on the already-decided path. */
     restart?: InboxReplyRestart;
 }
+
+/** What taking back an answer did (`InboxService.undoAnswer`). */
+export interface InboxUndoOutcome {
+    item: InboxItemDto;
+    /** The run the answer had started was stopped before it began. */
+    runCancelled: boolean;
+    /** The answer had been taken back already (a second click): nothing was done. */
+    alreadyOpen: boolean;
+}
+
+/** Why an undo was refused; the 409 carries it as `reason` beside the sentence. */
+export type InboxUndoRefusalReason = InboxAnswerUndoRefusal | 'not-undoable';

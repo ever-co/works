@@ -307,6 +307,18 @@ Unlike every other `work` command, `work register` authenticates with a **GitHub
 
 `works task` lists, opens, writes, comments on, starts and moves your Tasks: `list`, `show`, `create`, `comment`, `run`, `move`, `diff` and `open`. See [Task Commands](./task-commands.md).
 
+## Agents (`agent`)
+
+`works agent` shows what your Agents do and why one does not work, starts one, follows its run, and stops, pauses and resumes it: `list`, `show`, `runs`, `run`, `follow`, `stop`, `steer`, `pause`, `resume` and `budget`. See [Agent Commands](./agent-commands.md).
+
+## Inbox (`inbox`)
+
+`works inbox` shows what your Agents ask you and sends your answer: `list`, `show`, `reply`, `read` and `archive`. An approval or an escalation needs a person at the terminal. See [Inbox Commands](./inbox-commands.md).
+
+## Missions and Ideas (`mission`, `idea`)
+
+`works idea` writes down an Idea and builds it into a Work: `list`, `add`, `show`, `build` and `dismiss`. `works mission` works with the Missions that find Ideas for you: `list`, `show`, `create`, `run`, `pause`, `resume` and `complete`. See [Mission and Idea Commands](./mission-and-idea-commands.md).
+
 ## Plugin Management (`plugins`)
 
 Browse, enable and configure the plugins available to your account. The dashboard equivalents are `/settings/plugins` and `/settings/plugins/:category`.
@@ -661,12 +673,12 @@ Locking freezes a document so agent runs stop rewriting it. `kb lock` and `kb un
 
 ## Exit Codes
 
-| Code  | When                                                                                                                                                                                                                                                                                                                                                           |
-| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `0`   | The command completed, or you answered no to a prompt. `work status` also exits `0` when you stop its polling with `Ctrl+C`: it traps `SIGINT` deliberately. With `--wait`, and for `work generate --wait`, that is `130`                                                                                                                                      |
-| `1`   | The command failed: the CLI prints `An error occurred:` followed by the API's message, or `Network error` when `work register` cannot reach the API. Also a usage error caught by the argument parser, and a group run without a subcommand                                                                                                                    |
-| `2`   | `work register`: no GitHub token, an `--api-url` that would leak the token over cleartext HTTP, or a `--webhook-url` that is not HTTPS. `fleet`, `task`, `completion` and the `work` commands: a bad value the command checks itself, or a missing `--yes` or `--confirm-name`. Any command: an `--org` or `EVER_WORKS_SCOPE_SLUG` that cannot be a short name |
-| `124` | `fleet`: a command timed out. `work deploy`, `work generate --wait` and `work status --wait`: the wait was longer than 30 minutes. `task run --wait --timeout`: the run went on longer                                                                                                                                                                         |
+| Code  | When                                                                                                                                                                                                                                                                                                                                                                                                |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0`   | The command completed, or you answered no to a prompt. `work status` also exits `0` when you stop its polling with `Ctrl+C`: it traps `SIGINT` deliberately. With `--wait`, and for `work generate --wait`, that is `130`                                                                                                                                                                           |
+| `1`   | The command failed: the CLI prints `An error occurred:` followed by the API's message, or `Network error` when `work register` cannot reach the API. Also a usage error caught by the argument parser, and a group run without a subcommand                                                                                                                                                         |
+| `2`   | `work register`: no GitHub token, an `--api-url` that would leak the token over cleartext HTTP, or a `--webhook-url` that is not HTTPS. `fleet`, `task`, `agent`, `inbox`, `mission`, `idea`, `completion` and the `work` commands: a bad value the command checks itself, or a missing `--yes` or `--confirm-name`. Any command: an `--org` or `EVER_WORKS_SCOPE_SLUG` that cannot be a short name |
+| `124` | `fleet`: a command timed out. `work deploy`, `work generate --wait` and `work status --wait`: the wait was longer than 30 minutes. `task run`, `agent run`, `agent follow` and `idea build` with `--timeout`: it went on longer                                                                                                                                                                     |
 
 Running `works` with no arguments prints the help on stdout and exits `0`, like `works --help`. A group such as `works auth`, `works kb` or `works fleet` run without a subcommand prints its help on stderr and exits `1`. `works work` alone prints its own list of subcommands and exits `0`. An unknown command or option, a missing required option and conflicting options (`auth login --manual --ever-id`) also exit `1`.
 

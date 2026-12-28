@@ -35,6 +35,8 @@ function makeService(
         drafts?: ReturnType<typeof makeDraft>[];
         /** Who may edit a Work that belongs to someone else. */
         workMembers?: { hasRole: jest.Mock };
+        /** What the account says about the person, in place of a finished profile. */
+        user?: { userResearchOptOut?: boolean; inferredInterests?: unknown };
     } = {},
 ) {
     const users = {
@@ -49,6 +51,7 @@ function makeService(
                 confidence: 'high',
                 sources: [],
             },
+            ...overrides.user,
         }),
     };
     const works = {
@@ -199,6 +202,48 @@ describe('WorkProposalService proposal limits and dedupe', () => {
         expect(repo.bulkInsert).toHaveBeenCalledWith([
             expect.objectContaining({ title: 'AI Agent Frameworks' }),
         ]);
+    });
+});
+
+describe('WorkProposalService for a person who turned research off', () => {
+    const missionRun = {
+        source: WorkProposalSource.MISSION,
+        missionId: 'm1',
+        missionContext: { description: 'Teach beginners to bake bread' },
+    };
+    const drafts = [makeDraft('Sourdough Starters', 'sourdough-starters')];
+
+    it('writes Ideas for a Mission from the Mission alone', async () => {
+        const { service, aiFacade } = makeService({
+            drafts,
+            user: { userResearchOptOut: true, inferredInterests: null },
+        });
+
+        const result = await service.generate('u1', missionRun);
+
+        expect(result.status).toBe('generated');
+        expect(result.proposals).toHaveLength(1);
+        const prompt = aiFacade.askJson.mock.calls[0][0] as string;
+        expect(prompt).toContain('this person turned off research about themselves');
+        expect(prompt).toContain('Teach beginners to bake bread');
+    });
+
+    it('leaves what was found earlier out of the Ideas for a Mission', async () => {
+        const { service, aiFacade } = makeService({ drafts, user: { userResearchOptOut: true } });
+
+        const result = await service.generate('u1', missionRun);
+
+        expect(result.status).toBe('generated');
+        const prompt = aiFacade.askJson.mock.calls[0][0] as string;
+        expect(prompt).not.toContain('Developer tools founder');
+    });
+
+    it('still skips a Mission while a person who left research on has no profile yet', async () => {
+        const { service } = makeService({ drafts, user: { inferredInterests: null } });
+
+        const result = await service.generate('u1', missionRun);
+
+        expect(result.status).toBe('skipped-no-profile');
     });
 });
 

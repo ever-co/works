@@ -33,6 +33,7 @@ import {
     parseAgentsListFilters,
     type AgentsListFilters,
 } from '@/lib/agents-list-filters';
+import type { AgentPromptPreview } from '@ever-works/contracts';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
 
@@ -528,6 +529,19 @@ export async function runAgentNowAction(id: string): Promise<RunAgentNowResult> 
     } catch (err) {
         const message = err instanceof Error ? err.message : String(err);
         return { ok: false, message };
+    }
+}
+
+export type PreviewAgentPromptResult = { ok: true; preview: AgentPromptPreview } | { ok: false };
+
+/** `POST /agents/:id/dry-run`. A failure is data: the panel has its own line for it. */
+export async function previewAgentPromptAction(id: string): Promise<PreviewAgentPromptResult> {
+    await ensureAuth();
+    try {
+        const preview = await agentsAPI.previewPrompt(id);
+        return { ok: true, preview };
+    } catch {
+        return { ok: false };
     }
 }
 

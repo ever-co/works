@@ -4,6 +4,7 @@ import {
     type AgentCapabilitiesPayload,
     type AgentHeldWorkDto,
     type AgentIdentityDto,
+    type AgentPromptPreview,
     type AgentStatusDto,
     type MergePolicyOverride,
     type RecordListView,
@@ -951,9 +952,35 @@ export const agentsAPI = {
         });
     },
 
+    /**
+     * Starts a run of this Agent on a Task. `queued` when the run waits: the
+     * Agent is paused, or too many runs are going on.
+     */
+    async assignTask(
+        id: string,
+        taskId: string,
+    ): Promise<{ runId: string; queued?: boolean; queuedReason?: string }> {
+        return serverMutation({
+            endpoint: `/agents/${id}/assign-task`,
+            data: { taskId },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
     async runNow(id: string): Promise<{ outcome: string; runId?: string; reason?: string }> {
         return serverMutation({
             endpoint: `/agents/${id}/run-now`,
+            data: {},
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /** What run-now would send. Calls no model and starts no run. */
+    async previewPrompt(id: string): Promise<AgentPromptPreview> {
+        return serverMutation({
+            endpoint: `/agents/${id}/dry-run`,
             data: {},
             method: 'POST',
             wrapInData: false,
