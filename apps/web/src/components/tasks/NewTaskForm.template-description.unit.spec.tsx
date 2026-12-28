@@ -23,6 +23,7 @@ vi.mock('@/app/actions/task-templates', () => ({
     ]),
 }));
 // The pickers load their own data; they play no part in the description.
+vi.mock('./TaskStepAgents', () => ({ TaskStepAgents: () => null }));
 vi.mock('./WorkSelect', () => ({ WorkSelect: () => null }));
 vi.mock('./TaskExtraReposPicker', () => ({ TaskExtraReposPicker: () => null }));
 vi.mock('./ChecksEditor', () => ({ ChecksEditor: () => null }));

@@ -17,6 +17,7 @@ vi.mock('@/app/actions/task-templates', () => ({
     listTaskTemplatesAction: vi.fn(),
 }));
 // The pickers load their own data; they play no part in the labels.
+vi.mock('./TaskStepAgents', () => ({ TaskStepAgents: () => null }));
 vi.mock('./WorkSelect', () => ({ WorkSelect: () => null }));
 vi.mock('./TaskExtraReposPicker', () => ({ TaskExtraReposPicker: () => null }));
 vi.mock('./ChecksEditor', () => ({ ChecksEditor: () => null }));

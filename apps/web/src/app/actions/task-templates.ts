@@ -4,10 +4,13 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { taskTemplatesAPI } from '@/lib/api/task-templates';
 import { ApiResponseError } from '@/lib/api/server-api';
+import { listAgentOptionsAction } from '@/app/actions/agents';
 import type {
     InstantiateTemplateInput,
+    ReadStepAgentsResult,
     SaveTaskTemplateInput,
     SaveTaskTemplateResult,
+    TaskTemplatePlace,
     TaskTemplateRow,
     TaskTemplateStepRefusal,
 } from '@/lib/api/task-templates.shared';
@@ -27,6 +30,26 @@ export async function listTaskTemplatesAction(): Promise<TaskTemplateRow[]> {
 
     const { data } = await taskTemplatesAPI.list();
     return data;
+}
+
+/** Who does which step of the workflows in this place, and the Agents to choose others from. */
+export async function readStepAgentsAction(
+    place: TaskTemplatePlace,
+    mostAgents: number,
+): Promise<ReadStepAgentsResult> {
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    try {
+        const [stepAgents, agents] = await Promise.all([
+            taskTemplatesAPI.stepAgents(place),
+            listAgentOptionsAction(mostAgents),
+        ]);
+        return { success: true, templates: stepAgents.data, agents };
+    } catch (error) {
+        console.error('Failed to read the Agents of the workflow steps:', error);
+        return { success: false };
+    }
 }
 
 /**

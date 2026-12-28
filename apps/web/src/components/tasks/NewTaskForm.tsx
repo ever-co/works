@@ -24,6 +24,8 @@ import {
     readableChecks,
     type EditedAcceptanceCheck,
 } from '@/lib/tasks/acceptance-checks-for-save.shared';
+import { TaskStepAgents } from './TaskStepAgents';
+import { chosenStepAgents, type StepAgentChoices } from './task-step-agents';
 import { WorkSelect } from './WorkSelect';
 import { TaskExtraReposPicker } from './TaskExtraReposPicker';
 // PASS-4 review fix (CRITICAL): templates dead end. Pre-fill from
@@ -170,6 +172,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
     const [templatesLoaded, setTemplatesLoaded] = useState(false);
     const [templatesError, setTemplatesError] = useState<string | null>(null);
     const [workflowTemplateId, setWorkflowTemplateId] = useState<string>('');
+    const [stepChoices, setStepChoices] = useState<StepAgentChoices>({});
     const [branchName, setBranchName] = useState('');
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
@@ -347,6 +350,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                                 missionId: scopeCount === 1 ? missionId : null,
                                 ideaId: scopeCount === 1 ? ideaId : null,
                                 branchName: branchName.trim() || null,
+                                agents: chosenStepAgents(stepChoices),
                             },
                         );
                         router.push(ROUTES.DASHBOARD_TASK(parentTask.id));
@@ -486,7 +490,10 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                             </label>
                             <Select
                                 value={workflowTemplateId}
-                                onValueChange={setWorkflowTemplateId}
+                                onValueChange={(id) => {
+                                    setWorkflowTemplateId(id);
+                                    setStepChoices({});
+                                }}
                                 disabled={pending || templates.length === 0}
                                 size="xs"
                                 data-testid="new-task-template"
@@ -529,21 +536,15 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                                 <p className="text-[11px] font-medium text-text-secondary dark:text-text-secondary-dark mb-1">
                                     {t('willCreate', { steps: selectedTemplate.steps.length })}
                                 </p>
-                                <ol className="list-decimal ps-4 space-y-0.5">
-                                    {selectedTemplate.steps.map((step) => (
-                                        <li
-                                            key={step.id}
-                                            className="text-[11px] text-text-muted dark:text-text-muted-dark"
-                                        >
-                                            {step.title}
-                                            {step.requiresApproval && (
-                                                <span className="ms-1.5 text-[10px] uppercase tracking-wide text-warning">
-                                                    {t('stepApproval')}
-                                                </span>
-                                            )}
-                                        </li>
-                                    ))}
-                                </ol>
+                                <TaskStepAgents
+                                    template={selectedTemplate}
+                                    workId={workChoice || null}
+                                    missionId={scopeCount === 1 ? missionId : null}
+                                    ideaId={scopeCount === 1 ? ideaId : null}
+                                    choices={stepChoices}
+                                    onChoicesChange={setStepChoices}
+                                    disabled={pending}
+                                />
                             </div>
                         )}
                     </div>

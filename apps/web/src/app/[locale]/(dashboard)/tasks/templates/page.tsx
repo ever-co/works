@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function TaskTemplatesPage() {
     const t = await getTranslations('dashboard.tasksPage');
-    const [entries, workflowResult] = await Promise.all([
+    const [entries, workflowResult, stepAgents] = await Promise.all([
         listAstTemplates('task'),
         // Best-effort: the workflow list seeds the default template on a
         // user's first call, but a failure here must not take the whole
@@ -40,6 +40,11 @@ export default async function TaskTemplatesPage() {
                 rows: [] as TaskTemplateRow[],
                 error: readableErrorMessage(err, t('newDialog.templatesLoadError')),
             })),
+        // Without it the list still shows the workflows and their steps.
+        taskTemplatesAPI
+            .stepAgents()
+            .then((res) => res.data)
+            .catch(() => null),
     ]);
     return (
         <div className="w-full space-y-5">
@@ -65,6 +70,7 @@ export default async function TaskTemplatesPage() {
             <TaskWorkflowTemplatesList
                 templates={workflowResult.rows}
                 error={workflowResult.error}
+                stepAgents={stepAgents}
             />
             <AstTemplatesBrowser entity="task" entries={entries} />
         </div>
