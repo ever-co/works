@@ -15830,6 +15830,7 @@
             "resumeToast": "Dilanjutkan. Jadwal terpicu sesuai frekuensi biasanya.",
             "pauseFailed": "Tidak dapat menjeda jadwal ini. Tidak ada yang berubah.",
             "resumeFailed": "Tidak dapat melanjutkan jadwal ini. Tidak ada yang berubah.",
+            "noAnswer": "Tidak ada jawaban. Muat ulang halaman untuk melihat apakah berhasil.",
             "missionPause": {
                 "confirmTitle": "Jeda seluruh misi \"{name}\"?",
                 "confirmBody": "Frekuensi ini milik misi, jadi menjedanya berarti menjeda misi itu sendiri. Misi berhenti menghasilkan ide baru, sehingga tidak lagi menghasilkan pekerjaan baru.",

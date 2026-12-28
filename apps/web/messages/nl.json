@@ -15830,6 +15830,7 @@
             "resumeToast": "Hervat. De planning start weer op de gebruikelijke momenten.",
             "pauseFailed": "Deze planning kon niet worden gepauzeerd. Er is niets gewijzigd.",
             "resumeFailed": "Deze planning kon niet worden hervat. Er is niets gewijzigd.",
+            "noAnswer": "Er kwam geen antwoord. Laad de pagina opnieuw om te zien of het gelukt is.",
             "missionPause": {
                 "confirmTitle": "De hele missie “{name}” pauzeren?",
                 "confirmBody": "Deze frequentie hoort bij de missie. Als je die pauzeert, pauzeer je dus de missie zelf. De missie draagt dan geen nieuwe ideeën meer aan en levert daardoor ook geen nieuw werk meer op.",
