@@ -153,6 +153,34 @@ function readRepoFile(relativeToThisFile: string): string {
 	return readFileSync(new URL(relativeToThisFile, import.meta.url), 'utf8');
 }
 
+/** What happened in the workspace: search, the live feed, runs and schedules. */
+const ACTIVITY_ENTRIES: Entry[] = [
+	{ method: 'GET', path: '/api/workspace-search', toolName: 'search_workspace' },
+	{ method: 'GET', path: '/api/feed', toolName: 'list_feed' },
+	{ method: 'GET', path: '/api/runs', toolName: 'list_runs' },
+	{ method: 'GET', path: '/api/runs/stats', toolName: 'get_run_stats' },
+	{ method: 'GET', path: '/api/runs/{runId}/receipt', toolName: 'get_run_receipt' },
+	{ method: 'GET', path: '/api/schedules/page', toolName: 'list_schedules' },
+	{ method: 'GET', path: '/api/schedules/health', toolName: 'get_schedules_health' }
+];
+
+describe('WHITELIST — workspace activity (search, feed, runs, schedules)', () => {
+	it('exposes the seven reads, each marked read-only', () => {
+		for (const entry of ACTIVITY_ENTRIES) {
+			const found = find(entry);
+			expect(found?.toolName, entry.path).toBe(entry.toolName);
+			expect(found?.annotations?.readOnlyHint, entry.path).toBe(true);
+		}
+	});
+
+	it('leaves running, pausing and resuming a schedule to a person', () => {
+		const scheduleMethods = WHITELIST.filter((entry) => entry.path.startsWith('/api/schedules')).map(
+			(entry) => entry.method
+		);
+		expect(scheduleMethods).toEqual(['GET', 'GET']);
+	});
+});
+
 describe('WHITELIST — self-build program (Tasks / Inbox / Goals / Fleet / Agents)', () => {
 	it('exposes every Task, Inbox, Goal, Fleet and Agent entry under its intended tool name', () => {
 		for (const entry of ALL) {
@@ -274,7 +302,8 @@ describe('WHITELIST — self-build program (Tasks / Inbox / Goals / Fleet / Agen
 			['Inbox', INBOX_ENTRIES.length],
 			['Goals', GOAL_ENTRIES.length],
 			['Fleet', FLEET_ENTRIES.length],
-			['Agents', AGENT_ENTRIES.length]
+			['Agents', AGENT_ENTRIES.length],
+			['Workspace activity', ACTIVITY_ENTRIES.length]
 		])('%s section heading carries %i', (domain, count) => {
 			expect(readme).toContain(`### ${domain} (${count})`);
 			expect(featureDoc).toContain(`### ${domain} (${count} tools)`);

@@ -24,7 +24,7 @@ Connect the MCP server to Claude Desktop, Claude Code, or any MCP-compatible cli
 The MCP server is a standalone NestJS application in `apps/mcp/` that:
 
 1. **Fetches** the Ever Works API's OpenAPI spec at startup
-2. **Filters** endpoints through a curated whitelist of 244 operations
+2. **Filters** endpoints through a curated whitelist of 251 operations
 3. **Converts** OpenAPI schemas to MCP tool definitions automatically
 4. **Proxies** tool calls to the API using your API key
 
@@ -152,9 +152,9 @@ Add the MCP server to your project's `.mcp.json`:
 > the Agent tools and `ever-works fleet …`: the same confirmation fields, the same typed refusals. See
 > [Fleet tools for Agents, the MCP server and the CLI](./fleet-agent-tools.md).
 
-The MCP server exposes 244 tools from the OpenAPI whitelist (all of them with `MCP_PRIVILEGED_TOOLS=true`; the privileged ones stay unregistered while it is off, the default), organized by domain below. The tables cover the main domains; the fleet machine tools (computers, sessions, checkouts, logs, commands, schedules, ports, files, virtual and cloud computers, Actions runners, usage) follow the fleet tool catalogue in `packages/contracts/src/fleet/fleet-tools.types.ts`. Each one's parameters and descriptions are auto-generated from the API's OpenAPI specification. The authoritative list is `apps/mcp/src/openapi-tools/whitelist.ts`; `apps/mcp/test/whitelist-tasks-inbox-goals-fleet.spec.ts` checks the counts on this page against it.
+The MCP server exposes 251 tools from the OpenAPI whitelist (all of them with `MCP_PRIVILEGED_TOOLS=true`; the privileged ones stay unregistered while it is off, the default), organized by domain below. The tables cover the main domains; the fleet machine tools (computers, sessions, checkouts, logs, commands, schedules, ports, files, virtual and cloud computers, Actions runners, usage) follow the fleet tool catalogue in `packages/contracts/src/fleet/fleet-tools.types.ts`. Each one's parameters and descriptions are auto-generated from the API's OpenAPI specification. The authoritative list is `apps/mcp/src/openapi-tools/whitelist.ts`; `apps/mcp/test/whitelist-tasks-inbox-goals-fleet.spec.ts` checks the counts on this page against it.
 
-Seven more tools are hand-written rather than derived from the spec and so are not in the whitelist or the tables below: the five `kb.*` Knowledge Base tools (`kb.list`, `kb.get`, `kb.create`, `kb.update`, `kb.lock`), `register_work` and `ping`. A connected client therefore sees at most **251 tools** in all: that count is with `MCP_PRIVILEGED_TOOLS=true`. With the switch off (the default) the privileged tools — deploy, plugin settings, run starters, destructive tools and the state-changing App Works tools — are not registered, so a client sees 208 tools (244 minus the 43 privileged ones, plus the seven hand-written tools). There is deliberately no `kb.unlock`: a lock is how the owner keeps agents off a document, so unlocking is a person's decision; a person unlocks in the app, the API or the CLI. Every `kb.*` result is fenced as untrusted data.
+Seven more tools are hand-written rather than derived from the spec and so are not in the whitelist or the tables below: the five `kb.*` Knowledge Base tools (`kb.list`, `kb.get`, `kb.create`, `kb.update`, `kb.lock`), `register_work` and `ping`. A connected client therefore sees at most **258 tools** in all: that count is with `MCP_PRIVILEGED_TOOLS=true`. With the switch off (the default) the privileged tools — deploy, plugin settings, run starters, destructive tools and the state-changing App Works tools — are not registered, so a client sees 215 tools (251 minus the 43 privileged ones, plus the seven hand-written tools). There is deliberately no `kb.unlock`: a lock is how the owner keeps agents off a document, so unlocking is a person's decision; a person unlocks in the app, the API or the CLI. Every `kb.*` result is fenced as untrusted data.
 
 ### Human-in-the-loop gates are not tools
 
@@ -374,6 +374,20 @@ Agents are the workers; runs are their executions.
 | Tool                 | Description                                                                                                       |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `list_organizations` | The Organizations you belong to, with the slug for the `x-ever-works-scope` header ([scope](#organization-scope)) |
+
+### Workspace activity (7 tools)
+
+What happened in the workspace, for questions such as "what did my agents do last night, and did a schedule fail?". All seven only read. Running, pausing or resuming a schedule is not a tool: a person does it in the app.
+
+| Tool                   | Description                                                                               |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| `search_workspace`     | Find Missions, Tasks, Agents, Works, Ideas, Skills, Teams and Knowledge documents by text |
+| `list_feed`            | The live feed, newest first; filter by Agent or kind, or show only what failed            |
+| `list_runs`            | The runs of all Agents for one day, week or month                                         |
+| `get_run_stats`        | Totals of that window: runs, success rate, errors, time, spend, tokens                    |
+| `get_run_receipt`      | One run's cost, usage, credits, files touched and Knowledge documents cited               |
+| `list_schedules`       | Every schedule in one list: next run, last run and how it ended                           |
+| `get_schedules_health` | The schedules that can never run, each with the repair that would fix it                  |
 
 ### Agent Plugins (4 tools)
 

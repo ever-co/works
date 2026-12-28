@@ -17,7 +17,7 @@ Dashboard routes are written the way the address bar shows them: the dashboard k
 flowchart LR
     K["1 · API key<br/>/settings/api-keys"] --> C["2 · Client config<br/>stdio or HTTP"]
     C --> S["Ever Works MCP server<br/>apps/mcp"]
-    S --> W["OpenAPI tools<br/>244 whitelisted verbs"]
+    S --> W["OpenAPI tools<br/>251 whitelisted verbs"]
     S --> KB["kb.* tools<br/>5 document verbs"]
     S --> R["register_work<br/>+ ping"]
     W --> API["Ever Works API"]
@@ -251,14 +251,14 @@ Four families of tools, from three different sources.
 
 | Family                    | Count | Source                                    | Examples                                                        |
 | ------------------------- | ----- | ----------------------------------------- | --------------------------------------------------------------- |
-| OpenAPI-whitelisted verbs | 244   | `apps/mcp/src/openapi-tools/whitelist.ts` | `list_works`, `generate_items`, `deploy_work`, `create_mission` |
+| OpenAPI-whitelisted verbs | 251   | `apps/mcp/src/openapi-tools/whitelist.ts` | `list_works`, `generate_items`, `deploy_work`, `create_mission` |
 | Knowledge Base            | 5     | `apps/mcp/src/tools/kb/`                  | `kb.list`, `kb.get`, `kb.create`, `kb.update`, `kb.lock`        |
 | Zero-friction onboarding  | 1     | `apps/mcp/src/register-work.tool.ts`      | `register_work`                                                 |
 | Health                    | 1     | `apps/mcp/src/ping.tool.ts`               | `ping`                                                          |
 
-The 244 whitelisted verbs are not hand-written. At startup the server loads the API's OpenAPI spec, matches each whitelist entry against it, and derives the tool's parameters, types and description from the spec — so a tool's schema is never out of step with the endpoint behind it. An entry with no matching operation is skipped with a warning rather than registered half-formed.
+The 251 whitelisted verbs are not hand-written. At startup the server loads the API's OpenAPI spec, matches each whitelist entry against it, and derives the tool's parameters, types and description from the spec — so a tool's schema is never out of step with the endpoint behind it. An entry with no matching operation is skipped with a warning rather than registered half-formed.
 
-43 of the 244 stay off by default. `apps/mcp/src/openapi-tools/privileged-tools.ts` lists the verbs that deploy, enable a plugin or change its settings, start paid or autonomous runs, delete or hide data, bill a cloud computer, or change a live App Work. While `MCP_PRIVILEGED_TOOLS` is off (the default) they are not registered at all, and the HTTP transport logs which ones it held back, so a default server offers at most 201 whitelisted verbs. With the switch off, a few registered verbs also lose arguments or values: `create_task` and `update_task` lose `agentId` and `scheduledAt`, `create_mission` and `update_mission` lose `schedule`, `autoBuildWorks` and `guardrailsOverride`, `transition_task` refuses a move to `in_progress`, `in_review` or `done`, and `post_task_chat_message` refuses a body with an `@mention`. Turn the switch on only on a server whose clients you trust with owner-level powers.
+43 of the 251 stay off by default. `apps/mcp/src/openapi-tools/privileged-tools.ts` lists the verbs that deploy, enable a plugin or change its settings, start paid or autonomous runs, delete or hide data, bill a cloud computer, or change a live App Work. While `MCP_PRIVILEGED_TOOLS` is off (the default) they are not registered at all, and the HTTP transport logs which ones it held back, so a default server offers at most 208 whitelisted verbs. With the switch off, a few registered verbs also lose arguments or values: `create_task` and `update_task` lose `agentId` and `scheduledAt`, `create_mission` and `update_mission` lose `schedule`, `autoBuildWorks` and `guardrailsOverride`, `transition_task` refuses a move to `in_progress`, `in_review` or `done`, and `post_task_chat_message` refuses a body with an `@mention`. Turn the switch on only on a server whose clients you trust with owner-level powers.
 
 ### The whitelisted verbs, by group
 
@@ -279,11 +279,12 @@ The 244 whitelisted verbs are not hand-written. At startup the server loads the 
 | **Goals**         | 10    | `list_goals`, `create_goal`, `get_goal`, `update_goal`, `get_goal_samples`, `activate_goal`, `pause_goal`, `evaluate_goal_now`, `update_goal_limits`, `propose_goal_dod`                                                                                                                                            |
 | **Fleet**         | 8     | `list_fleet_nodes`, `get_fleet_node`, `get_fleet_runner_status`, `get_fleet_execution_preferences`, `get_agent_node_affinity`, `set_agent_node_affinity`, `clear_agent_node_affinity`, `drain_fleet_node`                                                                                                           |
 | **Computers**     | 81    | The `fleet_*` tools for your own computers: status and health, checkouts, sessions, logs, files, desktop displays, commands, schedules, ports, virtual and cloud computers, Actions runners, services, processes, Docker, git identity, usage and long operations, plus `inbound_triggers_github_for_me`            |
+| **Activity**      | 7     | `search_workspace`, `list_feed`, `list_runs`, `get_run_stats`, `get_run_receipt`, `list_schedules`, `get_schedules_health`                                                                                                                                                                                          |
 | **Organizations** | 1     | `list_organizations`: the Organizations you belong to, with the slug for the `x-ever-works-scope` header                                                                                                                                                                                                            |
 | **Agents**        | 13    | `list_agents`, `get_agent`, `list_agent_runs`, `get_agent_run`, `run_agent_now`, `cancel_agent_run`, `pause_agent`, `resume_agent`, `get_agent_budget`, and four read-only Agent Plugins lists                                                                                                                      |
 | **App Works**     | 32    | From `inspect_app_source` to `retry_app_readiness`: status, logs, deployments and rollback, builds, smoke checks, lifecycle, env, dependencies, spec, blueprints, licenses, the app catalogue, provisioning, changes and upstream sync                                                                              |
 
-The first seven groups and the Tasks, Inbox, Goals, Fleet, Organizations, Agents and App Works groups are described one by one in [MCP Server](../features/mcp-server.md); the computer tools follow [Fleet tools for Agents, the MCP server and the CLI](../features/fleet-agent-tools.md). The Mission, Idea and usage tools mirror the [Missions](../features/missions.md) and [Ideas](../features/ideas.md) lifecycles verb for verb, and every `/api/me/*` route behind them is ownership-gated server-side — a tool call can only ever reach your own rows.
+The first seven groups and the Tasks, Inbox, Goals, Fleet, Activity, Organizations, Agents and App Works groups are described one by one in [MCP Server](../features/mcp-server.md); the computer tools follow [Fleet tools for Agents, the MCP server and the CLI](../features/fleet-agent-tools.md). The Mission, Idea and usage tools mirror the [Missions](../features/missions.md) and [Ideas](../features/ideas.md) lifecycles verb for verb, and every `/api/me/*` route behind them is ownership-gated server-side — a tool call can only ever reach your own rows.
 
 `attach_work_to_mission` and `detach_work_from_mission` only record _how_ a Mission relates to a Work (`created`, `improves`, `operates`, `markets`, `researches`, `retires`). Attaching never transfers ownership and detaching never touches the Work itself.
 
@@ -291,7 +292,7 @@ The first seven groups and the Tasks, Inbox, Goals, Fleet, Organizations, Agents
 
 Tools carry MCP annotations, and good clients use them:
 
-- **114 whitelisted tools are marked `readOnlyHint: true`**: every `list_*` / `get_*` verb, the read-only `fleet_*` verbs and `inspect_app_source`. `kb.list` and `kb.get` carry it too. Safe to let a model call freely.
+- **121 whitelisted tools are marked `readOnlyHint: true`**: every `list_*` / `get_*` verb, `search_workspace`, the read-only `fleet_*` verbs and `inspect_app_source`. `kb.list` and `kb.get` carry it too. Safe to let a model call freely.
 - **35 whitelisted tools are marked `destructiveHint: true`**: `delete_work`, `cancel_schedule`, `delete_comparison`, `delete_mission`, `detach_work_from_mission`, `dismiss_idea`, `delete_task`, `discard_task_branch`, `delete_inbox_item`, `clear_agent_node_affinity`, `change_app_lifecycle`, and 24 `fleet_*` verbs that act on your computers. Clients that ask for confirmation ask on these. Ten of them are privileged, so a default server does not register them.
 
 Everything else is a write without a destructive hint: `create_work`, `create_task`, `generate_items`, `deploy_work` and friends change state, and some cost credits. A personal API key takes no scopes, so the limit is set on the server: the verbs that deploy or start paid runs stay off until `MCP_PRIVILEGED_TOOLS=true`.
@@ -346,7 +347,7 @@ Two notes on where this tool runs. Over **stdio** there is no transport guard, s
 
 ## 8. What is not exposed over MCP
 
-The whitelist is a deliberate list. It covers `/api/works/*`, `/api/deploy/*`, `/api/plugins/*`, `/api/extract-item-details`, `/api/me/missions/*`, `/api/me/work-proposals/*`, `/api/me/usage/account-wide`, `/api/tasks/*`, `/api/inbox/*`, `/api/me/goals/*`, `/api/fleet/*`, `/api/agents/*`, `/api/agent-plugins/*` (reads only), `/api/apps-catalog/*` and `/api/inbound-triggers/presets/github-for-me`, plus the list of your Organizations (`GET /api/organizations`), and nothing else.
+The whitelist is a deliberate list. It covers `/api/works/*`, `/api/deploy/*`, `/api/plugins/*`, `/api/extract-item-details`, `/api/me/missions/*`, `/api/me/work-proposals/*`, `/api/me/usage/account-wide`, `/api/tasks/*`, `/api/inbox/*`, `/api/me/goals/*`, `/api/fleet/*`, `/api/agents/*`, `/api/agent-plugins/*` (reads only), `/api/apps-catalog/*` and `/api/inbound-triggers/presets/github-for-me`, plus reads of `/api/workspace-search`, `/api/feed`, `/api/runs/*`, `/api/schedules/*` and the list of your Organizations (`GET /api/organizations`), and nothing else.
 
 So there are no MCP tools for:
 
@@ -355,6 +356,7 @@ So there are no MCP tools for:
 | Creating or configuring [Agents](../features/agents.md)                        | The dashboard, or the chat rail on any dashboard page — see [Platform Chat & Canvas](../features/platform-chat.md). |
 | Answering the gates on [Tasks](../features/tasks.md), Inbox items or Goals     | The app: a person answers. See [MCP Server](../features/mcp-server.md#human-in-the-loop-gates-are-not-tools).       |
 | Teams, creating or changing organizations, members, notifications, connections | The dashboard and the REST API.                                                                                     |
+| Running, pausing or resuming a schedule                                        | The Schedules page of the dashboard.                                                                                |
 | Memory decisions and review queues                                             | The dashboard (`/memory`), or the `kb.*` tools for per-Work documents.                                              |
 
 The chat rail is the intentional counterpart: it carries roughly 440 tools — the whole platform surface — acts as the logged-in user, confirms before anything irreversible, and refuses bulk operations. MCP is the narrower, remote-callable slice of the same platform.

@@ -101,7 +101,7 @@ The switch also governs two arguments: `create_task` / `update_task` do not offe
 
 Three more rules close the paths that would make a held-back run starter one call away (review of #2804): `create_mission` / `update_mission` do not offer or forward `schedule`, `autoBuildWorks` and `guardrailsOverride` (a one-shot Mission can still be filed and edited; a person starts it in the app); `transition_task` refuses a move to `in_progress`, `in_review` or `done` (those moves dispatch the Task's agents, its reviewers or its dependents; every other move still runs); and `post_task_chat_message` refuses a body with an `@mention` (a mention starts the mentioned Agent; the platform's mention grammar also matches an e-mail address, so write names without the @). A refused call sends nothing upstream and says which switch would allow it.
 
-## Available Tools (244)
+## Available Tools (251)
 
 The authoritative list is `src/openapi-tools/whitelist.ts`; the tables below cover the main domains, and `test/whitelist-tasks-inbox-goals-fleet.spec.ts` checks the counts here against it. The count is the whitelist length, so it is the maximum: with `MCP_PRIVILEGED_TOOLS` off (the default) the privileged tools listed above are not registered.
 
@@ -279,6 +279,20 @@ Agents are the workers; runs are their executions.
 | Tool                 | Description                                                                                                       |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `list_organizations` | The Organizations you belong to, with the slug for the `x-ever-works-scope` header ([scope](#organization-scope)) |
+
+### Workspace activity (7)
+
+What happened in the workspace, for questions such as "what did my agents do last night, and did a schedule fail?". All seven only read. Running, pausing or resuming a schedule is not a tool: a person does it in the app.
+
+| Tool                   | Description                                                                               |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| `search_workspace`     | Find Missions, Tasks, Agents, Works, Ideas, Skills, Teams and Knowledge documents by text |
+| `list_feed`            | The live feed, newest first; filter by Agent or kind, or show only what failed            |
+| `list_runs`            | The runs of all Agents for one day, week or month                                         |
+| `get_run_stats`        | Totals of that window: runs, success rate, errors, time, spend, tokens                    |
+| `get_run_receipt`      | One run's cost, usage, credits, files touched and Knowledge documents cited               |
+| `list_schedules`       | Every schedule in one list: next run, last run and how it ended                           |
+| `get_schedules_health` | The schedules that can never run, each with the repair that would fix it                  |
 
 ### Agent Plugins (4)
 
