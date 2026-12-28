@@ -64,12 +64,7 @@
                 "works.yml",
                 "license"
             ],
-            "documents": [
-                "DASHBOARD_WORKS_NEW",
-                "DASHBOARD_WORK",
-                "DASHBOARD_WORK_UPSTREAM",
-                "DASHBOARD_WORK_SETTINGS_APP_SPEC"
-            ],
+            "documents": ["DASHBOARD_WORK_UPSTREAM", "DASHBOARD_WORK_SETTINGS_APP_SPEC"],
             "related": [
                 "app-provisioner",
                 "app-builds",
@@ -183,7 +178,7 @@
                 "no blueprint",
                 "works.yml"
             ],
-            "documents": ["DASHBOARD_WORK"],
+            "documents": ["DASHBOARD_WORK_SETTINGS_APP_SPEC"],
             "related": ["app-works", "app-builds", "app-works-trouble", "agents"],
             "reviewedAt": "2026-12-28"
         },
@@ -230,7 +225,7 @@
                 "app address",
                 "roll back"
             ],
-            "documents": ["DASHBOARD_WORK_DEPLOY", "DASHBOARD_WORK_BUILDS"],
+            "documents": ["DASHBOARD_WORK_BUILDS"],
             "related": ["app-works", "app-builds", "app-env-and-dependencies", "app-works-trouble"],
             "reviewedAt": "2026-12-28"
         },
@@ -355,7 +350,7 @@
                 "object storage",
                 "rotate"
             ],
-            "documents": ["DASHBOARD_WORK_DEPLOY"],
+            "documents": [],
             "related": ["app-works", "app-builds", "app-runtime", "app-works-trouble"],
             "reviewedAt": "2026-12-28"
         },
@@ -452,9 +447,7 @@
                 "logs"
             ],
             "documents": [
-                "DASHBOARD_WORK",
                 "DASHBOARD_WORK_BUILDS",
-                "DASHBOARD_WORK_DEPLOY",
                 "DASHBOARD_WORK_UPSTREAM",
                 "DASHBOARD_WORK_SETTINGS_APP_SPEC"
             ],
