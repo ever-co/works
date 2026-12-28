@@ -9354,6 +9354,13 @@
                 "updateFailed": "Không thể cập nhật mục",
                 "updateError": "Đã xảy ra lỗi khi cập nhật mục",
                 "updateItem": "Cập Nhật Mục",
+                "editDetails": {
+                    "title": "Sửa chi tiết",
+                    "description": "Sửa tên, nội dung, danh mục, liên kết, thương hiệu hoặc hình ảnh. Địa chỉ của trang giữ nguyên nên các liên kết đến trang vẫn hoạt động.",
+                    "required": "Hãy điền vào ô này.",
+                    "addImage": "Thêm hình ảnh",
+                    "removeImage": "Xóa hình ảnh {url}"
+                },
                 "loadingMore": "Đang tải thêm... ({current} trong {total})",
                 "addModal": {
                     "title": "Thêm Mục Mới",

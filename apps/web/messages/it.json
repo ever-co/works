@@ -9354,6 +9354,13 @@
                 "updateFailed": "Impossibile aggiornare l'elemento",
                 "updateError": "Si è verificato un errore durante l'aggiornamento dell'elemento",
                 "updateItem": "Aggiorna elemento",
+                "editDetails": {
+                    "title": "Modifica dettagli",
+                    "description": "Correggi il nome, il testo, le categorie, il link, il marchio o le immagini. L’indirizzo della pagina resta lo stesso, quindi i link che vi portano continuano a funzionare.",
+                    "required": "Compila questo campo.",
+                    "addImage": "Aggiungi immagine",
+                    "removeImage": "Rimuovi l’immagine {url}"
+                },
                 "loadingMore": "Caricamento in corso... ({current} su {total})",
                 "addModal": {
                     "title": "Aggiungi Nuovo Elemento",

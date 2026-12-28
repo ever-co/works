@@ -9354,6 +9354,13 @@
                 "updateFailed": "更新项目失败",
                 "updateError": "更新项目时发生错误",
                 "updateItem": "更新项目",
+                "editDetails": {
+                    "title": "编辑详情",
+                    "description": "更正名称、描述、分类、链接、品牌或图片。页面地址保持不变，因此指向它的链接仍然有效。",
+                    "required": "请填写此字段。",
+                    "addImage": "添加图片",
+                    "removeImage": "移除图片 {url}"
+                },
                 "loadingMore": "加载更多... ({current} / {total})",
                 "addModal": {
                     "title": "添加新项目",

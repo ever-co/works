@@ -9354,6 +9354,13 @@
                 "updateFailed": "항목 업데이트에 실패했습니다",
                 "updateError": "항목 업데이트 중 오류가 발생했습니다",
                 "updateItem": "항목 업데이트",
+                "editDetails": {
+                    "title": "세부 정보 편집",
+                    "description": "이름, 설명, 카테고리, 링크, 브랜드, 이미지를 고칠 수 있습니다. 페이지 주소는 그대로이므로 기존 링크는 계속 작동합니다.",
+                    "required": "이 항목을 입력하세요.",
+                    "addImage": "이미지 추가",
+                    "removeImage": "이미지 {url} 제거"
+                },
                 "loadingMore": "더 로딩 중... ({total}개 중 {current}개)",
                 "addModal": {
                     "title": "새 항목 추가",

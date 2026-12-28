@@ -1416,6 +1416,12 @@ export class DataRepository {
                 | 'health'
                 | 'source_validation'
                 | 'markdown'
+                | 'name'
+                | 'description'
+                | 'category'
+                | 'brand'
+                | 'brand_logo_url'
+                | 'images'
             >
         >,
     ): Promise<ItemData | null> {

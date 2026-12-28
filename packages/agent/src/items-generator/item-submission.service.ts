@@ -24,6 +24,7 @@ import {
     commitAndPushOnce,
 } from '../utils/git-push.utils';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
+import { type ItemDetails, detailsAfterEdit } from './item-details';
 import { tagsAfterEdit } from './item-tags';
 
 const MAX_SLUG_VARIANTS = 100;
@@ -85,7 +86,7 @@ class ItemNotInCheckoutError extends Error {}
 
 /** The fields an update of an item writes, and what kind of change they make. */
 type ItemUpdate = {
-    updates: {
+    updates: Partial<ItemDetails> & {
         featured?: boolean;
         order?: number;
         tags?: ItemData['tags'];
@@ -96,6 +97,7 @@ type ItemUpdate = {
     };
     sourceUrlChanged: boolean;
     markdownChanged: boolean;
+    detailsChanged: boolean;
 };
 
 /** What updating `existingItem` with `updateItemDto` changes in it. */
@@ -113,7 +115,9 @@ function itemUpdateFor(existingItem: ItemData, updateItemDto: UpdateItemDto): It
         typeof updateItemDto.markdown === 'string' &&
         updateItemDto.markdown !== existingItem.markdown;
 
-    const itemUpdates: ItemUpdate['updates'] = {};
+    const details = detailsAfterEdit(existingItem, updateItemDto);
+    const detailsChanged = Object.keys(details).length > 0;
+    const itemUpdates: ItemUpdate['updates'] = { ...details };
 
     if (updateItemDto.featured !== undefined) {
         itemUpdates.featured = updateItemDto.featured;
@@ -140,24 +144,36 @@ function itemUpdateFor(existingItem: ItemData, updateItemDto: UpdateItemDto): It
         itemUpdates.markdown = updateItemDto.markdown;
     }
 
-    return { updates: itemUpdates, sourceUrlChanged, markdownChanged };
+    return { updates: itemUpdates, sourceUrlChanged, markdownChanged, detailsChanged };
 }
 
 /** An item as an update wrote it, and what kind of change the update made. */
 type UpdatedItem = { item: ItemData } & Omit<ItemUpdate, 'updates'>;
 
-function updateCommitMessage(
-    name: string,
-    markdownChanged: boolean,
-    sourceUrlChanged: boolean,
-): string {
-    if (markdownChanged) {
-        return `Update ${name} content`;
+type UpdateKind = 'content' | 'details' | 'source' | 'metadata';
+
+const UPDATE_TITLES: Record<UpdateKind, string> = {
+    content: 'Update content for',
+    details: 'Update details of',
+    source: 'Update source for',
+    metadata: 'Update',
+};
+
+function updateKindOf(updated: UpdatedItem): UpdateKind {
+    if (updated.markdownChanged) {
+        return 'content';
     }
-    if (sourceUrlChanged) {
-        return `Update ${name} source`;
+    if (updated.detailsChanged) {
+        return 'details';
     }
-    return `Update ${name} metadata`;
+    if (updated.sourceUrlChanged) {
+        return 'source';
+    }
+    return 'metadata';
+}
+
+function updateCommitMessage(updated: UpdatedItem): string {
+    return `Update ${updated.item.name} ${updateKindOf(updated)}`;
 }
 
 function itemCommitMessage(written: WrittenItem): string {
@@ -192,6 +208,14 @@ function isDefaultArticle(article: string, item: ItemData): boolean {
     }
     const link = text.slice(defaultStart.length);
     return !link.includes('\n');
+}
+
+/** Whether one of the lines a default article is made of differs between the two. */
+function hasOtherArticleLines(before: ItemData, after: ItemData): boolean {
+    const isSameName = before.name === after.name;
+    const isSameDescription = before.description === after.description;
+    const isSameSource = before.source_url === after.source_url;
+    return !(isSameName && isSameDescription && isSameSource);
 }
 
 function withoutDefaultArticle(item: ItemData): ItemData {
@@ -351,6 +375,27 @@ export class ItemSubmissionService {
             return false;
         }
         return !isDefaultArticle(article, item);
+    }
+
+    /**
+     * An item without an article of its own has a file made from its name, description and source.
+     * It is made again when one of them changed, or the site would go on showing the old ones.
+     */
+    private async renewDefaultArticle(
+        data: DataRepository,
+        before: ItemData,
+        after: ItemData,
+        slug: string,
+    ): Promise<void> {
+        const hasOwnText = Boolean(before.markdown?.trim());
+        if (hasOwnText || !hasOtherArticleLines(before, after)) {
+            return;
+        }
+        const article = await data.getMarkdown(slug).catch(() => undefined);
+        if (!article?.trim()) {
+            return;
+        }
+        await data.writeItemMarkdown({ ...after, slug }, defaultArticle(after));
     }
 
     /**
@@ -1103,6 +1148,8 @@ export class ItemSubmissionService {
                     // `markdownChanged` is a `typeof === 'string'` check, so the
                     // non-null assertion is provably safe here (null is excluded).
                     await data.writeItemMarkdown(written, updateItemDto.markdown!);
+                } else {
+                    await this.renewDefaultArticle(data, current, written, itemSlug);
                 }
 
                 await this.gitFacade.addAll(provider, dest, { paths: touched });
@@ -1110,14 +1157,10 @@ export class ItemSubmissionService {
                     item: written,
                     sourceUrlChanged: change.sourceUrlChanged,
                     markdownChanged: change.markdownChanged,
+                    detailsChanged: change.detailsChanged,
                 };
             },
-            commitMessage: (updated) =>
-                updateCommitMessage(
-                    updated.item.name,
-                    updated.markdownChanged,
-                    updated.sourceUrlChanged,
-                ),
+            commitMessage: updateCommitMessage,
         };
 
         let updated: UpdatedItem;
@@ -1140,23 +1183,13 @@ export class ItemSubmissionService {
             };
         }
         const updatedItem = updated.item;
-        const sourceUrlChanged = updated.sourceUrlChanged;
         const markdownChanged = updated.markdownChanged;
+        const updateKind = updateKindOf(updated);
 
         if (shouldCreatePR && branchName && defaultBranch) {
-            const prKind = markdownChanged
-                ? 'Update content for'
-                : sourceUrlChanged
-                  ? 'Update source for'
-                  : 'Update';
-            const prTitle = `${prKind} ${updatedItem.name} - ${format(new Date(), 'MM/dd/yyyy HH:mm')}`;
-            const prBodyKind = markdownChanged
-                ? 'Update item content'
-                : sourceUrlChanged
-                  ? 'Update item source'
-                  : 'Update item metadata';
+            const prTitle = `${UPDATE_TITLES[updateKind]} ${updatedItem.name} - ${format(new Date(), 'MM/dd/yyyy HH:mm')}`;
             const prBody =
-                `${prBodyKind}: ${updatedItem.name}\n\n` +
+                `Update item ${updateKind}: ${updatedItem.name}\n\n` +
                 `**Item Slug:** ${itemSlug}\n` +
                 `**Featured:** ${String(!!updatedItem.featured)}\n` +
                 `**Order:** ${updatedItem.order ?? 'n/a'}\n` +
@@ -1196,11 +1229,7 @@ export class ItemSubmissionService {
                 slug: work.slug,
                 item_name: updatedItem.name,
                 item_slug: itemSlug,
-                message: markdownChanged
-                    ? `Item "${updatedItem.name}" content update submitted. PR #${pr.number} created.`
-                    : sourceUrlChanged
-                      ? `Item "${updatedItem.name}" source update submitted. PR #${pr.number} created.`
-                      : `Item "${updatedItem.name}" metadata update submitted. PR #${pr.number} created.`,
+                message: `Item "${updatedItem.name}" ${updateKind} update submitted. PR #${pr.number} created.`,
                 pr_number: pr.number,
                 pr_url: pr.url,
                 pr_branch_name: branchName,
@@ -1214,11 +1243,7 @@ export class ItemSubmissionService {
             slug: work.slug,
             item_name: updatedItem.name,
             item_slug: itemSlug,
-            message: markdownChanged
-                ? `Item "${updatedItem.name}" content updated.`
-                : sourceUrlChanged
-                  ? `Item "${updatedItem.name}" source updated.`
-                  : `Item "${updatedItem.name}" metadata updated.`,
+            message: `Item "${updatedItem.name}" ${updateKind} updated.`,
         };
     }
 }

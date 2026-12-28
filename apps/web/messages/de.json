@@ -9620,6 +9620,13 @@
                 "updateFailed": "Eintrag konnte nicht aktualisiert werden",
                 "updateError": "Beim Aktualisieren des Eintrags ist ein Fehler aufgetreten",
                 "updateItem": "Eintrag aktualisieren",
+                "editDetails": {
+                    "title": "Angaben bearbeiten",
+                    "description": "Korrigieren Sie Name, Text, Kategorien, Link, Marke oder Bilder. Die Adresse der Seite bleibt gleich, Links dorthin funktionieren also weiter.",
+                    "required": "Füllen Sie dieses Feld aus.",
+                    "addImage": "Bild hinzufügen",
+                    "removeImage": "Bild {url} entfernen"
+                },
                 "loadingMore": "Lade mehr… ({current} von {total})",
                 "addModal": {
                     "title": "Neuen Eintrag hinzufügen",

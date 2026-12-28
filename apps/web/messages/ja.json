@@ -9354,6 +9354,13 @@
                 "updateFailed": "項目の更新に失敗しました",
                 "updateError": "項目の更新中にエラーが発生しました",
                 "updateItem": "項目を更新",
+                "editDetails": {
+                    "title": "詳細を編集",
+                    "description": "名前、説明、カテゴリ、リンク、ブランド、画像を修正できます。ページのアドレスは変わらないため、既存のリンクはそのまま使えます。",
+                    "required": "この項目を入力してください。",
+                    "addImage": "画像を追加",
+                    "removeImage": "画像 {url} を削除"
+                },
                 "loadingMore": "さらに読み込み中... ({current} / {total})",
                 "addModal": {
                     "title": "新しい項目を追加",

@@ -9354,6 +9354,13 @@
                 "updateFailed": "Falha ao atualizar item",
                 "updateError": "Ocorreu um erro ao atualizar o item",
                 "updateItem": "Atualizar item",
+                "editDetails": {
+                    "title": "Editar detalhes",
+                    "description": "Corrija o nome, o texto, as categorias, o link, a marca ou as imagens. O endereço da página continua o mesmo, por isso os links para ela continuam a funcionar.",
+                    "required": "Preencha este campo.",
+                    "addImage": "Adicionar imagem",
+                    "removeImage": "Remover a imagem {url}"
+                },
                 "loadingMore": "Carregando mais... ({current} de {total})",
                 "addModal": {
                     "title": "Adicionar Novo Item",

@@ -9354,6 +9354,13 @@
                 "updateFailed": "Gagal memperbarui item",
                 "updateError": "Terjadi kesalahan saat memperbarui item",
                 "updateItem": "Perbarui item",
+                "editDetails": {
+                    "title": "Edit detail",
+                    "description": "Perbaiki nama, teks, kategori, tautan, merek, atau gambar. Alamat halaman tetap sama, sehingga tautan ke halaman itu tetap berfungsi.",
+                    "required": "Isi kolom ini.",
+                    "addImage": "Tambahkan gambar",
+                    "removeImage": "Hapus gambar {url}"
+                },
                 "loadingMore": "Memuat lebih banyak... ({current} dari {total})",
                 "addModal": {
                     "title": "Tambah Item Baru",

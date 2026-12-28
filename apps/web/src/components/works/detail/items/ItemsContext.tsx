@@ -7,6 +7,8 @@ interface ItemsContextType {
     workId: string;
     canEdit: boolean;
     workWebsite?: string;
+    /** The categories of the Work an item can be put in, as its items store them. */
+    categoryChoices?: string[];
     screenshotAvailable: boolean;
     screenshotProviders: ProviderOption[];
     activeScreenshotProvider?: ProviderOption | null;

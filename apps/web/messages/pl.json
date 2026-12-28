@@ -9354,6 +9354,13 @@
                 "updateFailed": "Nie udało się zaktualizować elementu",
                 "updateError": "Wystąpił błąd podczas aktualizacji elementu",
                 "updateItem": "Aktualizuj element",
+                "editDetails": {
+                    "title": "Edytuj szczegóły",
+                    "description": "Popraw nazwę, tekst, kategorie, link, markę lub obrazy. Adres strony się nie zmienia, więc linki do niej nadal działają.",
+                    "required": "Wypełnij to pole.",
+                    "addImage": "Dodaj obraz",
+                    "removeImage": "Usuń obraz {url}"
+                },
                 "loadingMore": "Ładowanie więcej... ({current} z {total})",
                 "addModal": {
                     "title": "Dodaj nowy element",

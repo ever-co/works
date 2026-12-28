@@ -34,6 +34,7 @@ import {
     CancelGenerationResponseDto,
     ItemsGeneratorResponseDto,
 } from '@src/items-generator/dto/items-generator-response.dto';
+import { ITEM_DETAIL_FIELDS } from '@src/items-generator/item-details';
 import { ItemSubmissionService } from '@src/items-generator/item-submission.service';
 import { Work, isWorkPaused } from '@src/entities/work.entity';
 import { User } from '@src/entities/user.entity';
@@ -635,6 +636,7 @@ export class WorkGenerationService {
                         ...(dto.featured !== undefined ? ['featured'] : []),
                         ...(dto.order !== undefined ? ['order'] : []),
                         ...(dto.source_url !== undefined ? ['source_url'] : []),
+                        ...ITEM_DETAIL_FIELDS.filter((field) => dto[field] !== undefined),
                     ];
 
                     await this.recordActivityHistory({

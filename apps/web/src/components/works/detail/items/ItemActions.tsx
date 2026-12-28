@@ -25,7 +25,6 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
 import { NumberInput } from '@/components/ui/number-input';
 import {
@@ -37,14 +36,17 @@ import {
     ShieldAlert,
     Link2,
     FileText,
+    Pencil,
     Tags as TagsIcon,
 } from 'lucide-react';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { parseItemDisplayOrder } from '@/lib/works/item-display-order.shared';
 import { useItemsContext } from './ItemsContext';
 import { ScreenshotProviderDialog } from './ScreenshotProviderDialog';
+import { EditDetailsDialog } from './EditDetailsDialog';
 import { MarkdownBodyField } from './MarkdownBodyField';
 import { TagsField, withTag } from './TagsField';
+import { ToggleRow } from './ToggleRow';
 
 type ItemActionsProps = {
     item: ItemData;
@@ -59,6 +61,7 @@ export const ItemActions = memo(function ItemActions({
 }: ItemActionsProps) {
     const t = useTranslations('dashboard.workDetail.items');
     const { workId, screenshotProviders, activeScreenshotProvider } = useItemsContext();
+    const [isDetailsDialogOpen, setIsDetailsDialogOpen] = useState(false);
     const [isDisplayDialogOpen, setIsDisplayDialogOpen] = useState(false);
     const [isTagsDialogOpen, setIsTagsDialogOpen] = useState(false);
     const [isContentDialogOpen, setIsContentDialogOpen] = useState(false);
@@ -228,6 +231,13 @@ export const ItemActions = memo(function ItemActions({
                     className="w-48 dark:bg-zinc-950 bg-card border border-white/10 shadow-xl rounded-lg p-1"
                 >
                     <DropdownMenuItem
+                        onClick={() => setIsDetailsDialogOpen(true)}
+                        className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-text dark:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/10 hover:text-text dark:hover:text-white focus:bg-black/5 dark:focus:bg-white/10 transition-colors"
+                    >
+                        <Pencil className="w-4 h-4" />
+                        {t('editDetails.title')}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
                         onClick={() => setIsDisplayDialogOpen(true)}
                         className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-text dark:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/10 hover:text-text dark:hover:text-white focus:bg-black/5 dark:focus:bg-white/10 transition-colors"
                     >
@@ -300,6 +310,14 @@ export const ItemActions = memo(function ItemActions({
                     </DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
+
+            {isDetailsDialogOpen && (
+                <EditDetailsDialog
+                    onClose={() => setIsDetailsDialogOpen(false)}
+                    item={item}
+                    onUpdate={onUpdate}
+                />
+            )}
 
             <DisplayDialog
                 open={isDisplayDialogOpen}
@@ -791,22 +809,3 @@ const DeleteDialog = ({ open, onOpenChange, item, workId, onDeleted }: DeleteDia
         </Dialog>
     );
 };
-
-type ToggleRowProps = {
-    label: string;
-    description: string;
-    checked: boolean;
-    onChange: (checked: boolean) => void;
-};
-
-const ToggleRow = ({ label, description, checked, onChange }: ToggleRowProps) => (
-    <div className="flex items-center justify-between">
-        <div>
-            <p className="text-sm font-medium text-text dark:text-text-dark">{label}</p>
-            <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                {description}
-            </p>
-        </div>
-        <Switch checked={checked} onChange={onChange} />
-    </div>
-);

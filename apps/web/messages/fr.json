@@ -9620,6 +9620,13 @@
                 "updateFailed": "Échec de la mise à jour de l’élément",
                 "updateError": "Une erreur s’est produite lors de la mise à jour de l’élément",
                 "updateItem": "Mettre à jour l’élément",
+                "editDetails": {
+                    "title": "Modifier les informations",
+                    "description": "Corrigez le nom, le texte, les catégories, le lien, la marque ou les images. L’adresse de la page reste la même, les liens vers elle continuent donc de fonctionner.",
+                    "required": "Remplissez ce champ.",
+                    "addImage": "Ajouter une image",
+                    "removeImage": "Retirer l’image {url}"
+                },
                 "loadingMore": "Chargement supplémentaire... ({current} sur {total})",
                 "addModal": {
                     "title": "Ajouter un nouvel élément",

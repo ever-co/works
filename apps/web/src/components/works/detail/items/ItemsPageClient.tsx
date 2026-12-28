@@ -8,7 +8,7 @@ import {
     Tag,
     SourceValidationSettingsDto,
 } from '@/lib/api/types-only';
-import { ItemsList } from './ItemsList';
+import { ItemsList, type ItemsChange } from './ItemsList';
 import { ItemsListSkeleton } from './ItemsListSkeleton';
 import { AddItemModal } from './AddItemModal';
 import { ItemsExportButton } from './ItemsExportButton';
@@ -17,7 +17,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from 'next-intl';
 import { Plus, Package, FolderTree, Tags as TagsIcon, Bookmark, ShieldCheck } from 'lucide-react';
-import { getCategoryName } from '@/lib/utils/items';
+import { getCategoryChoices, getCategoryName } from '@/lib/utils/items';
 import { useWorkDetail, useWorkPermissions } from '../WorkDetailContext';
 import { revealInStrip } from '../shared/reveal-in-strip';
 import { CategoriesTab } from './CategoriesTab';
@@ -137,6 +137,15 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
         }
     }, [workId, permissions.canEdit]);
 
+    const handleItemsChange = useCallback((change: ItemsChange) => {
+        setLoaded((previous) => {
+            if (!previous) {
+                return previous;
+            }
+            return { ...previous, items: change(previous.items) };
+        });
+    }, []);
+
     // Ref to imperatively add items to the list
     const addItemRef = useRef<((item: ItemData) => void) | null>(null);
 
@@ -159,11 +168,19 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
         }
     }, []);
 
+    const loadedItems = loaded?.items;
+    const loadedCategories = loaded?.categories;
+    const categoryChoices = useMemo(
+        () => getCategoryChoices(loadedItems ?? [], loadedCategories ?? []),
+        [loadedItems, loadedCategories],
+    );
+
     const itemsContext = useMemo(
         () => ({
             workId,
             canEdit: permissions.canEdit,
             workWebsite: work.website,
+            categoryChoices,
             screenshotAvailable,
             screenshotProviders,
             activeScreenshotProvider,
@@ -173,6 +190,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
             workId,
             permissions.canEdit,
             work.website,
+            categoryChoices,
             screenshotAvailable,
             screenshotProviders,
         ],
@@ -274,7 +292,11 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
                 (items!.length === 0 ? (
                     <ItemsEmptyState workId={workId} />
                 ) : (
-                    <ItemsList items={items!} addItemRef={addItemRef} />
+                    <ItemsList
+                        items={items!}
+                        onItemsChange={handleItemsChange}
+                        addItemRef={addItemRef}
+                    />
                 ))}
 
             {activeTab === 'items' && itemsFailed && <ItemsLoadFailed onRetry={loadAgain} />}

@@ -9354,6 +9354,13 @@
                 "updateFailed": "Öğe güncelleme başarısız",
                 "updateError": "Öğe güncellenirken bir hata oluştu",
                 "updateItem": "Öğeyi Güncelle",
+                "editDetails": {
+                    "title": "Ayrıntıları düzenle",
+                    "description": "Adı, metni, kategorileri, bağlantıyı, markayı veya görselleri düzeltin. Sayfanın adresi aynı kalır, bu yüzden ona giden bağlantılar çalışmaya devam eder.",
+                    "required": "Bu alanı doldurun.",
+                    "addImage": "Görsel ekle",
+                    "removeImage": "{url} görselini kaldır"
+                },
                 "loadingMore": "Daha fazlası yükleniyor... ({current}/{total})",
                 "addModal": {
                     "title": "Yeni Öğe Ekle",

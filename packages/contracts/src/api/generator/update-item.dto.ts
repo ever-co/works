@@ -4,6 +4,18 @@
 export interface UpdateItemDto {
 	/** Slug of the item to update */
 	item_slug: string;
+	/** New name. The slug stays as it is. */
+	name?: string;
+	/** New description */
+	description?: string;
+	/** All categories the item should have, at least one */
+	categories?: string[];
+	/** Brand name. An empty text takes the brand away. */
+	brand?: string;
+	/** Address of the brand logo. An empty text takes the logo away. */
+	brand_logo_url?: string;
+	/** Addresses of all images the item should have. An empty list takes all of them away. */
+	images?: string[];
 	/** Source URL */
 	source_url?: string;
 	/** Whether item is featured */

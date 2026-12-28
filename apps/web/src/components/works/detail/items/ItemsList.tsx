@@ -12,8 +12,15 @@ import { Grid as GridIcon, List as ListIcon } from 'lucide-react';
 import { ItemCard } from './ItemCard';
 import { getCategoryName, getCategoryNames } from '@/lib/utils/items';
 
+export type ItemsChange = (items: ItemData[]) => ItemData[];
+
 interface ItemsListProps {
     items: ItemData[];
+    /**
+     * The same change for the list the page keeps: this one is gone while another tab is open, and
+     * the other tabs count the items of theirs.
+     */
+    onItemsChange?: (change: ItemsChange) => void;
     /** Ref to imperatively add a new item to the list */
     addItemRef?: React.RefObject<((item: ItemData) => void) | null>;
 }
@@ -54,7 +61,7 @@ function useColumnCount(viewMode: 'grid' | 'list') {
     return viewMode === 'list' ? 1 : columns;
 }
 
-export function ItemsList({ items: initialItems, addItemRef }: ItemsListProps) {
+export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: ItemsListProps) {
     const t = useTranslations('dashboard.workDetail.items');
     const [items, setItems] = useState(() => sortItems(initialItems));
     const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
@@ -85,16 +92,27 @@ export function ItemsList({ items: initialItems, addItemRef }: ItemsListProps) {
         }
     }, [initialQuery]);
 
+    const changeItems = useCallback(
+        (change: ItemsChange) => {
+            setItems(change);
+            onItemsChange?.(change);
+        },
+        [onItemsChange],
+    );
+
     // Expose addItem function via ref for parent components
-    const handleAddItem = useCallback((newItem: ItemData) => {
-        setItems((prev) => {
-            // Check for duplicates by slug
-            if (newItem.slug && prev.some((item) => item.slug === newItem.slug)) {
-                return prev;
-            }
-            return sortItems([newItem, ...prev]);
-        });
-    }, []);
+    const handleAddItem = useCallback(
+        (newItem: ItemData) => {
+            changeItems((prev) => {
+                // Check for duplicates by slug
+                if (newItem.slug && prev.some((item) => item.slug === newItem.slug)) {
+                    return prev;
+                }
+                return sortItems([newItem, ...prev]);
+            });
+        },
+        [changeItems],
+    );
 
     // Assign the addItem handler to the ref
     useEffect(() => {
@@ -128,18 +146,26 @@ export function ItemsList({ items: initialItems, addItemRef }: ItemsListProps) {
     }, [items, searchQuery, selectedCategory]);
 
     // Memoized callback for item deletion
-    const handleItemDelete = useCallback((itemSlug: string) => {
-        setItems((prev) => prev.filter((i) => i.slug !== itemSlug));
-    }, []);
+    const handleItemDelete = useCallback(
+        (itemSlug: string) => {
+            changeItems((prev) => prev.filter((i) => i.slug !== itemSlug));
+        },
+        [changeItems],
+    );
 
-    const handleItemUpdate = useCallback((updated: Partial<ItemData> & { slug?: string }) => {
-        if (!updated.slug) return;
-        setItems((prev) =>
-            sortItems(
-                prev.map((item) => (item.slug === updated.slug ? { ...item, ...updated } : item)),
-            ),
-        );
-    }, []);
+    const handleItemUpdate = useCallback(
+        (updated: Partial<ItemData> & { slug?: string }) => {
+            if (!updated.slug) return;
+            changeItems((prev) =>
+                sortItems(
+                    prev.map((item) =>
+                        item.slug === updated.slug ? { ...item, ...updated } : item,
+                    ),
+                ),
+            );
+        },
+        [changeItems],
+    );
 
     return (
         <div className="space-y-6">
