@@ -17,6 +17,7 @@ import type { AuthenticatedUser } from '../auth/types/auth.types';
 import { ScopeContextService } from '../scope';
 import { ScheduleControlService, SchedulesService } from '@ever-works/agent/schedules';
 import type {
+    ScheduleDuplicateResult,
     ScheduleHealthSummary,
     ScheduleOwnerType,
     SchedulePage,
@@ -28,6 +29,7 @@ import type {
 import { ScheduleQueryDto } from './dto/schedules-query.dto';
 import {
     PauseScheduleDto,
+    ReassignScheduleDto,
     RunScheduleNowDto,
     SchedulePageQueryDto,
 } from './dto/schedules-page-query.dto';
@@ -44,8 +46,8 @@ import { ParseScheduleIdPipe } from './pipes/parse-schedule-id.pipe';
  * `organizationId IS NULL`). There is no cross-user path — every source
  * query filters by `userId`, so isolation is structural (404-never-403).
  *
- * Schedules workspace: the paged read, the health dry run and the three
- * row controls. Literal segments (`page`, `health`) are declared before the
+ * Schedules workspace: the paged read, the health dry run and the row
+ * controls. Literal segments (`page`, `health`) are declared before the
  * `:id` routes, and a schedule id is validated by `ParseScheduleIdPipe`,
  * never `ParseUUIDPipe` — it is `${sourceType}:${ownerId}`.
  */
@@ -196,6 +198,36 @@ export class SchedulesController {
         @Param('id', ParseScheduleIdPipe) id: string,
     ): Promise<ScheduleView> {
         return this.requireControls().resume(this.context(auth), id);
+    }
+
+    @Post(':id/duplicate')
+    @Throttle({ long: { limit: 30, ttl: 60_000 } })
+    @ApiOperation({
+        summary: 'Copy a recurring task schedule',
+        description:
+            'Copies the instructions, the cadence, the options and the assignees, not the run history. The copy is named "<name> (copy)" and starts paused. Only a recurring task can be copied (409 SCHEDULE_NOT_DUPLICABLE otherwise). 404 for a schedule that is not yours.',
+    })
+    async duplicate(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseScheduleIdPipe) id: string,
+    ): Promise<ScheduleDuplicateResult> {
+        return this.requireControls().duplicate(this.context(auth), id);
+    }
+
+    @Post(':id/reassign')
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 30, ttl: 60_000 } })
+    @ApiOperation({
+        summary: 'Hand a recurring task schedule to another agent',
+        description:
+            'The agent replaces every agent the schedule had. The instructions, the cadence, the options and the next fire stay. Only a recurring task can be reassigned (409 SCHEDULE_NOT_REASSIGNABLE otherwise). 409 AGENT_ARCHIVED for an archived agent, 404 for a schedule or an agent that is not yours. Returns the refreshed row.',
+    })
+    async reassign(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseScheduleIdPipe) id: string,
+        @Body() body: ReassignScheduleDto,
+    ): Promise<ScheduleView> {
+        return this.requireControls().reassign(this.context(auth), id, body.agentId);
     }
 
     private context(auth: AuthenticatedUser) {

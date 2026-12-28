@@ -111,6 +111,19 @@ describe('SchedulesController — run-now / pause / resume', () => {
         expect(controls.resume).toHaveBeenCalledWith(context, SCHEDULE_ID);
     });
 
+    it('duplicate and reassign delegate with the caller context', async () => {
+        const copy = { id: 'recurring_task:copy', name: 'Scan (copy)', schedule: null };
+        const controls = {
+            duplicate: jest.fn().mockResolvedValue(copy),
+            reassign: jest.fn().mockResolvedValue({ id: SCHEDULE_ID, agentId: 'agent-2' }),
+        };
+        const controller = build(controls);
+        await expect(controller.duplicate(auth, SCHEDULE_ID)).resolves.toBe(copy);
+        expect(controls.duplicate).toHaveBeenCalledWith(context, SCHEDULE_ID);
+        await controller.reassign(auth, SCHEDULE_ID, { agentId: 'agent-2' });
+        expect(controls.reassign).toHaveBeenCalledWith(context, SCHEDULE_ID, 'agent-2');
+    });
+
     it('surfaces a 404 for a schedule that is not the caller and every 409 unchanged', async () => {
         const controls = {
             runNow: jest.fn().mockRejectedValue(new NotFoundException('Schedule not found.')),
@@ -159,7 +172,7 @@ describe('SchedulesController — run-now / pause / resume', () => {
     });
 
     it('validates the :id param with ParseScheduleIdPipe on every control', () => {
-        for (const handler of ['runNow', 'pause', 'resume']) {
+        for (const handler of ['runNow', 'pause', 'resume', 'duplicate', 'reassign']) {
             const args = Reflect.getMetadata(
                 ROUTE_ARGS_METADATA,
                 SchedulesController,
