@@ -9,6 +9,9 @@ import type { Skill } from '../entities/skill.entity';
 /** What the Agent reads. The names come from a Skill, which may be somebody else's text. */
 const NAME_MAX_CHARS = 200;
 
+/** A longer title is refused when the Task is created. */
+const TASK_TITLE_MAX_CHARS = 200;
+
 const KIND_NAMES: Record<SkillRequirementKind, string> = {
     tool: 'Tool',
     credential: 'Credential',
@@ -27,7 +30,8 @@ const REASONS: Record<SkillRequirementReason, string> = {
 };
 
 export function skillRepairTaskTitle(skill: Pick<Skill, 'title'>): string {
-    return `Fix requirements for Skill: ${oneLine(skill.title)}`;
+    const title = `Fix requirements for Skill: ${oneLine(skill.title)}`;
+    return title.slice(0, TASK_TITLE_MAX_CHARS);
 }
 
 /** Names every requirement that is not met, by its own identifier and never with a value. */

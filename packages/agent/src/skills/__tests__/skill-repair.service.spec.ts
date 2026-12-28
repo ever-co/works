@@ -204,6 +204,16 @@ describe('asking an Agent to repair a Skill', () => {
         });
     });
 
+    it('cuts the title of the Task when the Skill has a very long one', async () => {
+        const { repairs, skill, tasks } = bench();
+        skill.title = 'r'.repeat(200);
+
+        await askWren(repairs);
+
+        expect(tasks[0].title).toHaveLength(200);
+        expect(tasks[0].title.startsWith('Fix requirements for Skill: rrr')).toBe(true);
+    });
+
     it('answers a second request with the Task that is open', async () => {
         const { repairs, tasks } = bench();
         await askWren(repairs);
