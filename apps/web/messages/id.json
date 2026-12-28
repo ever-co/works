@@ -6637,6 +6637,16 @@
                         "unexpectedError": "Terjadi kesalahan tak terduga"
                     }
                 },
+                "firstPassword": {
+                    "title": "Atur kata sandi",
+                    "missing": "Akun ini tidak punya kata sandi: Anda masuk dengan cara lain. Kami dapat mengirim tautan ke {email} agar Anda bisa memilih kata sandi.",
+                    "send": "Kirimi saya tautan",
+                    "sent": "Tautan sedang dikirim ke {email} dan berlaku satu jam. Jika tidak terlihat, periksa folder spam. Setelah kata sandi diatur, Anda dikeluarkan di semua tempat dan perlu masuk lagi.",
+                    "sendAgain": "Kirim lagi",
+                    "temporary": "Ini akun sementara tanpa kata sandi. Simpan akunnya dulu, lalu pilih kata sandi di sana.",
+                    "demo": "Ini akun demo. Akun ini tidak punya kata sandi.",
+                    "unknownCurrent": "Tidak tahu kata sandi Anda saat ini, atau belum pernah memilihnya?"
+                },
                 "twoFactor": {
                     "title": "Autentikasi Dua Faktor",
                     "subtitle": "Tambahkan lapisan keamanan ekstra ke akun Anda",

@@ -6637,6 +6637,16 @@
                         "unexpectedError": "Er is een onverwachte fout opgetreden"
                     }
                 },
+                "firstPassword": {
+                    "title": "Een wachtwoord instellen",
+                    "missing": "Dit account heeft geen wachtwoord: je logt op een andere manier in. We kunnen een link naar {email} sturen waarmee je er een kiest.",
+                    "send": "Stuur me een link",
+                    "sent": "De link is onderweg naar {email} en werkt een uur lang. Zie je hem niet, controleer dan je spam-map. Zodra je wachtwoord is ingesteld, word je overal uitgelogd en log je opnieuw in.",
+                    "sendAgain": "Opnieuw sturen",
+                    "temporary": "Dit is een tijdelijk account zonder wachtwoord. Sla eerst het account op en kies daar een wachtwoord.",
+                    "demo": "Dit is een demo-account. Het heeft geen wachtwoord.",
+                    "unknownCurrent": "Weet je je huidige wachtwoord niet, of heb je er nooit een gekozen?"
+                },
                 "twoFactor": {
                     "title": "Twee-factor-authenticatie",
                     "subtitle": "Voeg een extra beveiligingslaag toe aan je account",

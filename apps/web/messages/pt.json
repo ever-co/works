@@ -6637,6 +6637,16 @@
                         "unexpectedError": "Ocorreu um erro inesperado"
                     }
                 },
+                "firstPassword": {
+                    "title": "Definir uma senha",
+                    "missing": "Esta conta não tem senha: você entra de outra forma. Podemos enviar para {email} um link para você escolher uma.",
+                    "send": "Enviar um link para mim",
+                    "sent": "O link está a caminho de {email} e vale por uma hora. Se você não o vir, verifique a pasta de spam. Depois de definir a senha, você será desconectado em todos os lugares e precisará entrar de novo.",
+                    "sendAgain": "Enviar de novo",
+                    "temporary": "Esta é uma conta temporária sem senha. Primeiro salve a conta e escolha uma senha lá.",
+                    "demo": "Esta é uma conta de demonstração. Ela não tem senha.",
+                    "unknownCurrent": "Você não sabe a senha atual ou nunca escolheu uma?"
+                },
                 "twoFactor": {
                     "title": "Autenticação de Dois Fatores",
                     "subtitle": "Adicione uma camada extra de segurança à sua conta",

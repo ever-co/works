@@ -6922,6 +6922,16 @@
                         "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten"
                     }
                 },
+                "firstPassword": {
+                    "title": "Passwort festlegen",
+                    "missing": "Dieses Konto hat kein Passwort: Sie melden sich auf anderem Weg an. Wir können einen Link an {email} senden, über den Sie eines festlegen.",
+                    "send": "Link senden",
+                    "sent": "Der Link ist an {email} unterwegs und gilt eine Stunde. Falls Sie ihn nicht sehen, prüfen Sie Ihren Spam-Ordner. Sobald Ihr Passwort festgelegt ist, werden Sie überall abgemeldet und melden sich neu an.",
+                    "sendAgain": "Noch einmal senden",
+                    "temporary": "Dies ist ein temporäres Konto ohne Passwort. Speichern Sie zuerst das Konto und legen Sie dabei ein Passwort fest.",
+                    "demo": "Dies ist ein Demokonto. Es hat kein Passwort.",
+                    "unknownCurrent": "Sie kennen Ihr aktuelles Passwort nicht oder haben nie eines festgelegt?"
+                },
                 "twoFactor": {
                     "title": "Zwei-Faktor-Authentifizierung",
                     "subtitle": "Fügen Sie Ihrer Konto-Sicherheit eine zusätzliche Schicht hinzu",

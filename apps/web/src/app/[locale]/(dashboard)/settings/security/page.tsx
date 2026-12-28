@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { accountSessionsAPI, type AccountSessionList } from '@/lib/api/account-sessions';
 import { requireFreshProfile } from '@/lib/auth/require-fresh-profile';
 import { getEverIdSecuritySettings } from '@/lib/auth/ever-id-settings';
+import { passwordStateOf } from '@/lib/auth/password-state';
 import { SecuritySettings } from '@/components/settings/SecuritySettings';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -38,5 +39,12 @@ export default async function SecuritySettingsPage({
         readSessions(),
     ]);
 
-    return <SecuritySettings user={profile} everId={everId} sessions={sessions} />;
+    return (
+        <SecuritySettings
+            user={profile}
+            everId={everId}
+            sessions={sessions}
+            passwordState={passwordStateOf(profile)}
+        />
+    );
 }

@@ -561,7 +561,14 @@ rememberMe: true}})`;
   credentials, calling `POST /api/auth/update-password` returns 401
   with `'Password login is not configured for this account'`. Better
   UX would be to explain "set a password first" with a separate
-  endpoint. Not blocking.
+  endpoint. **Resolved**: `GET /api/auth/profile/fresh` carries
+  `hasPassword` (does the `credential` account row hold a password).
+  When it is `false`, Settings → Security shows no form but mails the
+  forgot-password link to the account's own address. No endpoint sets
+  a first password from an open session alone. An account whose owner
+  once tried a password it never had gets a `credential` row with the
+  random placeholder at that sign-in and reads as `true`, so the form
+  offers the same link.
 - **OQ-5**: `signOutAll` deletes only the platform's `auth_session`
   rows. If the user authenticated via Better Auth's cookie session
   and is also subscribed to that session via the runtime, the cookie

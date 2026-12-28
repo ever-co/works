@@ -6637,6 +6637,16 @@
                         "unexpectedError": "Đã xảy ra lỗi không mong muốn"
                     }
                 },
+                "firstPassword": {
+                    "title": "Đặt mật khẩu",
+                    "missing": "Tài khoản này không có mật khẩu: bạn đăng nhập bằng cách khác. Chúng tôi có thể gửi đến {email} một liên kết để bạn chọn mật khẩu.",
+                    "send": "Gửi liên kết cho tôi",
+                    "sent": "Liên kết đang được gửi đến {email} và có hiệu lực trong một giờ. Nếu bạn không thấy, hãy kiểm tra thư mục spam. Sau khi đặt mật khẩu, bạn bị đăng xuất ở mọi nơi và đăng nhập lại.",
+                    "sendAgain": "Gửi lại",
+                    "temporary": "Đây là tài khoản tạm thời không có mật khẩu. Hãy lưu tài khoản trước và chọn mật khẩu ở đó.",
+                    "demo": "Đây là tài khoản dùng thử. Tài khoản này không có mật khẩu.",
+                    "unknownCurrent": "Bạn không biết mật khẩu hiện tại hoặc chưa từng đặt mật khẩu?"
+                },
                 "twoFactor": {
                     "title": "Xác thực hai yếu tố",
                     "subtitle": "Thêm lớp bảo mật bổ sung cho tài khoản của bạn",

@@ -6637,6 +6637,16 @@
                         "unexpectedError": "Beklenmeyen bir hata oluştu"
                     }
                 },
+                "firstPassword": {
+                    "title": "Şifre belirle",
+                    "missing": "Bu hesabın şifresi yok: başka bir yolla oturum açıyorsunuz. Şifre seçebileceğiniz bir bağlantıyı {email} adresine gönderebiliriz.",
+                    "send": "Bana bağlantı gönder",
+                    "sent": "Bağlantı {email} adresine gönderildi ve bir saat geçerli. Görmüyorsanız spam klasörünüzü kontrol edin. Şifreniz belirlenince her yerde oturumunuz kapatılır ve yeniden oturum açarsınız.",
+                    "sendAgain": "Yeniden gönder",
+                    "temporary": "Bu, şifresi olmayan geçici bir hesap. Önce hesabı kaydedin ve şifreyi orada seçin.",
+                    "demo": "Bu bir demo hesabı. Şifresi yok.",
+                    "unknownCurrent": "Mevcut şifrenizi bilmiyor musunuz veya hiç seçmediniz mi?"
+                },
                 "twoFactor": {
                     "title": "İki Faktörlü Kimlik Doğrulama",
                     "subtitle": "Hesabınıza ekstra güvenlik katmanı ekleyin",
