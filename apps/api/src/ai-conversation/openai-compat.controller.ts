@@ -20,7 +20,7 @@ import { CurrentUser } from '../auth/decorators/user.decorator';
 import { AuthenticatedUser } from '../auth/types/auth.types';
 import { OpenAiChatCompletionRequestDto } from './dto/openai-compat.dto';
 import { OpenAiCompatService, isDemoRefusal } from './openai-compat.service';
-import { accountBudgetRefusal } from './account-budget-refusal';
+import { budgetRefusal } from './budget-refusal';
 
 type OpenAiHttpResponse = {
     setHeader(name: string, value: string): void;
@@ -101,11 +101,13 @@ export class OpenAiCompatController {
                 res.setHeader('Content-Type', 'application/json');
                 throw error;
             }
-            const accountStop = accountBudgetRefusal(error);
-            if (accountStop) {
+            const refusal = await budgetRefusal(error, (id) =>
+                this.service.workBudgetReader(id, auth.userId),
+            );
+            if (refusal) {
                 res.setHeader('Content-Type', 'application/json');
                 res.status(HttpStatus.PAYMENT_REQUIRED);
-                res.json({ error: accountStop });
+                res.json({ error: refusal });
                 return;
             }
             const message =
