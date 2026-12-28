@@ -123,6 +123,19 @@ While an Agent is stopped, Tasks and replies that arrive for it wait. The card l
 
 The card belongs to the Agent's owner. Somebody the Agent is shared with sees its name, title and status without the reason.
 
+### Give an Agent a Task {#assign-task}
+
+**Assign Task** on the card opens a list of your open Tasks. Search it and pick one, or type a title and choose **New Task**. The Agent becomes an assignee of the Task and a run starts on it right away. A new Task goes to the Mission, Idea or Work the Agent belongs to.
+
+When the Agent is paused the Task waits until you resume it. The dialog also says when the run has to wait for another run to end, and when it could not be started: the Task then still belongs to the Agent, and you can run it from its own page.
+
+### What an Agent has been doing {#agent-overview}
+
+Below the health strip, the Agent's owner sees:
+
+- **Recent Tasks**: the five Tasks changed last that the Agent is assigned to, reviews, approves or owns, each with its status.
+- **Runs in the last 30 days**: one bar per day, with failed runs in red on top. Point at a bar for the numbers of that day, or open **Show as a table**. Days follow the time zone in your settings.
+
 ## Memory
 
 - **Short-term** — the messages within a single run; not persisted.
@@ -169,7 +182,7 @@ Agents live under **Sidebar → Teams**, which is the hub for your people _and_ 
 
 | Tab               | Route                       | What it holds                                                                                                                                                                                                                                                                                                                                                                    |
 | ----------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Dashboard**     | `/agents/:id`               | The Agent's card: its status with the reason, **Pause** / **Resume**, what waits while it is stopped, a button to message the Agent and (with the fleet on) **Watch computer**, heartbeat, idle behavior, last-run and next-heartbeat tiles, a health strip, the capabilities text, the Agent's sessions on your computers, the **Guardrails** card and the Agent's attachments. |
+| **Dashboard**     | `/agents/:id`               | The Agent's card: its status with the reason, **Pause** / **Resume**, what waits while it is stopped, a button to message the Agent and (with the fleet on) **Watch computer**, heartbeat, idle behavior, last-run and next-heartbeat tiles, a health strip, the [recent Tasks and the runs of the last 30 days](#agent-overview), the capabilities text, the Agent's sessions on your computers, the **Guardrails** card and the Agent's attachments. |
 | **Activity**      | `/agents/:id/activity`      | The lifecycle and run-event feed for this one Agent (created, paused, resumed, run triggered, cancelled, budget exceeded, …).                                                                                                                                                                                                                                                    |
 | **Terminal**      | `/agents/:id/terminal`      | A real shell attached to a live run — watch it, or take the keyboard. See [Agent Terminals](./agent-terminals.md).                                                                                                                                                                                                                                                               |
 | **Computer**      | `/agents/:id/computer`      | Watch the computer this Agent works on, live, and take control when you need to. Shown while the fleet is on, which is the default.                                                                                                                                                                                                                                              |

@@ -28,6 +28,9 @@ the active Organization: `GET /api/tasks/:id`, and `GET /api/tasks` with
 | PATCH  | `/api/tasks/:id` | Update fields. (60/min)                                                |
 | DELETE | `/api/tasks/:id` | Delete (cascades to side rows). (30/min)                               |
 
+`GET /api/tasks?involvedAgentId=<agent id>` lists only the Tasks that Agent takes part in: as
+assignee, reviewer, approver or as the Task's own Agent.
+
 ## Transitions
 
 State machine — see `TaskTransitionService`:
