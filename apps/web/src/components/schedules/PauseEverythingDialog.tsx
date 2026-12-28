@@ -56,6 +56,8 @@ export function PauseEverythingDialog({
     const isConfirmed = !isWorkspace || isPauseWordTyped(typed);
     const isPausable = coversSchedules(preview);
     const mayPause = isPausable && isConfirmed && !pending;
+    /** Stays after the choice, so a person who took the wrong Agent can take another. */
+    const offersAgents = agent === null && (chosenAgentId !== '' || preview?.tooMany === true);
 
     const pause = () =>
         startTransition(async () => {
@@ -105,10 +107,11 @@ export function PauseEverythingDialog({
                         onRetry={() => void countAgain()}
                     />
 
-                    {preview?.tooMany && isWorkspace && (
+                    {offersAgents && (
                         <AgentSelect
                             value={chosenAgentId}
                             onValueChange={setChosenAgentId}
+                            disabled={pending}
                             size="sm"
                             noneLabel={t('chooseAgent')}
                             placeholder={t('chooseAgent')}

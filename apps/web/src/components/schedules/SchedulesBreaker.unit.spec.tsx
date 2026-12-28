@@ -144,6 +144,7 @@ describe('SchedulesBreaker: the question', () => {
             }),
         );
         await waitFor(() => expect(confirmButton()).toBeEnabled());
+        expect(screen.getByText('choose Nora')).toBeInTheDocument();
     });
 
     it('says how many stayed on, and calls it a failure when none could be paused', async () => {
