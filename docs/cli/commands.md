@@ -111,10 +111,10 @@ Commands on one Work take its short name or its id as their first argument (`wor
 
 ### Create
 
-Create a new Work project. This command is interactive.
+Create a new Work project. It asks for what you leave out; a script gives at least the name and the description.
 
 ```bash
-works work create
+works work create [--name <name>] [--slug <slug>] [--description <text>] [--git-provider <id>] [--deploy-provider <id>] [--owner <login>] [--yes] [--json]
 ```
 
 **What it does:**
@@ -139,7 +139,7 @@ works work list [--limit <limit>] [--search <text>] [--all] [--json]
 Start the AI content generation pipeline for a Work. This is the core command to populate your Work with data.
 
 ```bash
-works work generate
+works work generate [work] [--prompt <text> | --prompt-file <path>] [--method create-update|recreate] [--provider <capability=plugin>] [--field <name=value>] [--pull-request] [--wait] [--yes] [--json]
 ```
 
 **Interactive Flow:**
@@ -150,7 +150,7 @@ works work generate
 4. For a Work generated before, choose the generation method and whether to update with a pull request.
 5. Confirm the summary; the generation pipeline starts on the server.
 
-Use `work status` to track progress. See [CLI Generation Commands](./generation-commands.md#generate-content).
+Each option answers one of these questions; `--provider` and `--field` can be repeated. With `--wait` the command follows the generation and ends with exit code `1` when it failed; otherwise use `work status` to track progress. See [CLI Generation Commands](./generation-commands.md#generate-content).
 
 ### Status
 
@@ -190,11 +190,14 @@ A deployment that fails ends the command with exit code `1`.
 
 ### Submit Item
 
-Manually submit a single item to a Work.
+Submit an item to a Work, or every item of a JSON file with `--file`.
 
 ```bash
-works work submit-item
+works work submit-item [work] [--name <name>] [--url <url>] [--description <text>] [--category <name>] [--tags <list>] [--brand <name>] [--brand-logo-url <url>] [--images <list>] [--featured] [--replace-existing] [--yes] [--json]
+works work submit-item [work] --file items.json [--replace-existing] [--yes] [--json]
 ```
+
+The fields of the file are in [CLI Work Commands](./work-commands.md#works-work-submit-item).
 
 ### Remove Item
 

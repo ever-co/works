@@ -7,7 +7,7 @@ sidebar_position: 7
 
 # CLI Generation Commands
 
-The CLI provides four commands that cover the full content lifecycle: generating Work content, regenerating markdown, syncing the website repository, and deploying to production. Each command is a subcommand of `work` and asks its questions interactively. Regenerating markdown, syncing the website and deploying also run from a script: they take the Work as an argument, `--yes` and `--json` (see [Use the commands from a script](./work-commands.md#use-the-commands-from-a-script)).
+The CLI provides four commands that cover the full content lifecycle: generating Work content, regenerating markdown, syncing the website repository, and deploying to production. Each command is a subcommand of `work` and asks its questions at a terminal. All four also run from a script: they take the Work as an argument, `--yes` and `--json` (see [Use the commands from a script](./work-commands.md#use-the-commands-from-a-script)).
 
 **Source:** `apps/cli/src/commands/work/`
 
@@ -31,7 +31,7 @@ graph LR
 ## Generate Content
 
 ```bash
-works work generate
+works work generate [work]
 ```
 
 The most complex CLI command. It guides the user through a multi-step configuration wizard, validates provider setup, and starts the generation pipeline.
@@ -53,7 +53,7 @@ sequenceDiagram
 
     User->>CLI: works work generate
     CLI->>CLI: requireAuth() reads the stored credentials
-    CLI->>API: getWorks({ limit: 50 })
+    CLI->>API: getWorks(), page after page
     CLI->>User: Select Work
     CLI->>API: getGitProviders() + checkGitProviderConnection(id)
     CLI->>API: getWorkConfig() + getGeneratorFormSchema()
@@ -82,7 +82,7 @@ if (work.generateStatus?.status === GenerateStatusType.GENERATING) {
 
 ### Step 2: Git Provider Check
 
-Lists the git providers (`GET /api/git-providers`), then tests the connection of each enabled one (`GET /api/git-providers/:id/connection`) until one is connected. If none is connected, the command prints `No git provider is connected. Please connect your account.`, points to the web app URL, and stops.
+Lists the git providers (`GET /api/git-providers`) and tests their connections (`GET /api/git-providers/:id/connection`). One that is enabled and connected is enough. If none is connected, the command prints `No git provider is connected. Please connect your account.`, points to the web app URL, and stops.
 
 ### Step 3: Pipeline Selection
 
@@ -109,7 +109,7 @@ Two fields are always collected:
 | Field    | Description                                                                                                                                   |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `name`   | The Work name, printed as `Generation name:` and not editable                                                                                 |
-| `prompt` | `Generation prompt (describe what you want to generate):`, 10 to 1000 characters, pre-filled with the Work's `initial_prompt` when it has one |
+| `prompt` | `Generation prompt (describe what you want to generate):`, 10 to 5000 characters, pre-filled with the Work's `initial_prompt` when it has one |
 
 ### Step 6: Dynamic Plugin Fields
 
@@ -124,8 +124,7 @@ Before going further, the CLI checks that the selected providers are configured.
 ```typescript
 const unconfigured = findUnconfiguredProviders(providerSelections, schema);
 if (unconfigured.length > 0) {
-	console.log(`Unconfigured providers: ${unconfigured.join(', ')}`);
-	// Prints "Configure them in Settings > Plugins before generating." and stops
+	// Stops with "Unconfigured providers: <names>. Configure them in Settings > Plugins before generating."
 }
 ```
 
@@ -156,6 +155,30 @@ Before sending to the API, plugin config values are sanitized:
 - In arrays of strings, every entry is trimmed and empty entries are dropped. Control characters are also removed, except when the field name contains `url`.
 - Plain string values have control characters removed and are trimmed.
 - Other values are sent unchanged.
+
+### Generate from a Script
+
+Every step above has an option. At a terminal an option answers its question and the rest is still asked. With `--yes`, with `--json` or without a terminal nothing is asked: what you leave out takes the answer the question suggests, and what has no such answer is listed with exit code `2`.
+
+| Option                           | What it answers                                                                                                              |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `--prompt <text>`                | The prompt. A Work generated before keeps its last one when you leave this out                                               |
+| `--prompt-file <path>`           | The same, read from a file                                                                                                   |
+| `--method <method>`              | `create-update` (the usual one) or `recreate`, which deletes the existing items; `--yes` accepts that                        |
+| `--provider <capability=plugin>` | The plugin for `pipeline`, `ai-provider`, `search`, `screenshot` or `content-extractor`. Repeat it for several               |
+| `--field <name=value>`           | A field of the form of the pipeline. Repeat it for several. Lists are separated by commas, yes and no are `true` and `false` |
+| `--pull-request`                 | Update with a pull request; `--no-pull-request` says no. Without either, the choice of the last run                          |
+| `--wait`                         | Follow the generation to its end. Exit code `1` when it failed or was cancelled, `124` when it still runs after 30 minutes   |
+
+```bash
+works work generate recipes --prompt-file prompt.txt \
+  --provider pipeline=standard-pipeline --provider search=tavily \
+  --field target_keywords=pasta,pizza --yes --wait --json
+```
+
+The fields depend on the pipeline. A name the form does not have, for example `--field help=1`, stops the command and lists the names it has. The values pass the same checks as the answers at a terminal. Keep passwords and tokens out of `--field`: the command line stays in the history of your shell.
+
+The command does not start a second generation: while one is running it stops with exit code `1`.
 
 ## Regenerate Markdown
 

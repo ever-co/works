@@ -14,7 +14,7 @@ The `work` command group provides 13 subcommands for managing Works through the 
 ```
 apps/cli/src/commands/work/
   index.ts                    # Commander work command group
-  create.ts                   # Interactive work creation
+  create.ts                   # Work creation, from questions or options
   list.ts                     # List Works with roles
   generate.ts                 # AI content generation flow
   update.ts                   # Update Work and repository
@@ -30,6 +30,9 @@ apps/cli/src/commands/work/
   works.ts                    # Load every Work, find one by short name or id
   open-work.ts                # Run a command on one Work, from a prompt or a script
   generation.ts               # Wait for the end of a generation
+  generation-request.ts       # What a generation sends: options, answers, usual values
+  generator-fields.ts         # Rules of the form of a pipeline, for questions and --field
+  item-fields.ts              # Fields of an item, for questions, options and a file
   work-prompt.service.ts      # Shared Work selection and role checks
   generate-prompt.service.ts  # Generation-specific prompts
 ```
@@ -42,7 +45,7 @@ Most subcommands start with the same Work picker (`Select a Work (type to search
 
 ## Use the commands from a script
 
-`status`, `deploy`, `delete`, `update`, `update-website`, `regenerate-markdown`, `remove-item` and `plugins` take the Work as their first argument: its short name (the slug) or its id. `works work list` prints both. With the argument nobody has to pick a Work from the list.
+`generate`, `submit-item`, `status`, `deploy`, `delete`, `update`, `update-website`, `regenerate-markdown`, `remove-item` and `plugins` take the Work as their first argument: its short name (the slug) or its id. `works work list` prints both. With the argument nobody has to pick a Work from the list.
 
 ```bash
 works work deploy recipes --yes            # no question
@@ -52,10 +55,10 @@ works work remove-item recipes --item old-bakery --yes
 
 A short name is unique per account, and a Work shared with you comes from another account. When two of your Works have the same short name, the command stops, names both ids, and you use the id.
 
-| Option        | Commands                             | What it does                                                               |
-| ------------- | ------------------------------------ | -------------------------------------------------------------------------- |
-| `-y`, `--yes` | every command above except `status`  | Skips the confirmation. A choice without a usual answer is still asked for |
-| `--json`      | every command above, and `work list` | Prints one JSON object on standard output and asks nothing                 |
+| Option        | Commands                                          | What it does                                                                                                                                     |
+| ------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `-y`, `--yes` | every command above except `status`, and `create` | Skips the confirmation. `create`, `generate` and `submit-item` then ask nothing at all; the others still ask for a choice without a usual answer |
+| `--json`      | every command above, `create` and `list`          | Prints one JSON object on standard output and asks nothing                                                                                       |
 
 With `--json` a success is `{ "ok": true, "data": ... }` and a refusal is `{ "ok": false, "error": { "code", "hint", "details" } }`, the same shape as the `fleet` commands. Progress goes to standard error.
 
@@ -65,12 +68,12 @@ Without a terminal, as in a nightly job, or with `--json`, a command never waits
 ⚠ Choose the team to deploy to with --team: design, marketing.
 ```
 
-| Exit code | Meaning                                                                                                               |
-| --------- | --------------------------------------------------------------------------------------------------------------------- |
-| `0`       | Done, or you left at a question                                                                                       |
-| `1`       | The action failed, the API refused it, the Work was not found, or your role does not allow it                         |
-| `2`       | Something is missing or wrong on the command line: the Work, an option, or `--yes`                                    |
-| `124`     | The wait was too long: `deploy` without a terminal and `status --wait` stop after 30 minutes, the work itself goes on |
+| Exit code | Meaning                                                                                                                                  |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `0`       | Done, or you left at a question                                                                                                          |
+| `1`       | The action failed, the API refused it, the Work was not found, or your role does not allow it                                            |
+| `2`       | Something is missing or wrong on the command line: the Work, an option, or `--yes`                                                       |
+| `124`     | The wait was too long: `deploy` without a terminal, `generate --wait` and `status --wait` stop after 30 minutes, the work itself goes on |
 
 A nightly deployment:
 
@@ -82,11 +85,30 @@ website=$(works work deploy recipes --yes --json | jq -r '.data.website')
 echo "Online at $website"
 ```
 
+Ten small directories from a list, one name and one description per line, separated by a tab:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+while IFS=$'\t' read -r name description; do
+  work=$(works work create --name "$name" --description "$description" --json | jq -r '.data.id')
+  works work generate "$work" --prompt "$description" --yes --wait --json
+done < directories.tsv
+```
+
+A script gets every missing option in one answer, so it is corrected in one go:
+
+```text
+⚠ --prompt: Say what to generate, here or in a file with --prompt-file
+  --field language=<value>: Language is required
+```
+
 ## Commands
 
 ### `works work create`
 
-Interactive Work creation. Walks through:
+Creates a Work from questions, from options, or from both: only what you leave out is asked. The questions:
 
 1. **Provider discovery**: fetches git providers and deploy providers in parallel, then checks the connection of every git provider. It stops when no git provider is configured or none is enabled.
 2. **Git provider selection**: prompts to select a git provider. Choosing one that is not connected prints a message pointing to the web app and stops.
@@ -94,7 +116,18 @@ Interactive Work creation. Walks through:
 4. **Work details**: prompts for the name, the URL slug and the description, then the owner: `Personal Account` (the default) or one of the organizations the git provider returns.
 5. **Slug conflict handling**: if the slug already exists (`409`), offers to use an incremented slug, modify the slug by hand, or cancel.
 
-On success it prints the Work's name, slug, owner and description. The Work is created with `POST /api/works`.
+| Option                   | What it answers                                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------------------------ |
+| `--name <name>`          | Display name, 2 to 100 characters. A script must give it                                         |
+| `--slug <slug>`          | Short name. When nobody is asked, it is made from the name                                       |
+| `--description <text>`   | 10 to 500 characters. A script must give it                                                      |
+| `--git-provider <id>`    | Git provider. When nobody is asked, the connected one; needed when several are connected         |
+| `--deploy-provider <id>` | Deploy provider. When nobody is asked, the usual one of your account                             |
+| `--owner <login>`        | Your account at the git provider or one of its organizations. When nobody is asked, your account |
+
+A slug that is taken ends a script with exit code `1` and names a free one to try. No second Work is created.
+
+On success it prints the Work's name, slug, owner, description and address in the web application; with `--json` also its id. The Work is created with `POST /api/works`.
 
 ### `works work list`
 
@@ -122,7 +155,7 @@ Full content generation flow with pipeline and provider selection.
 3. Load the Work configuration and the generator form schema
 4. **Pipeline selection**: choose a generation pipeline when the schema offers more than one; the schema is then fetched again for that pipeline
 5. **Provider selection**: AI provider, search provider, screenshot provider and content extractor; a category with one option or none is skipped
-6. **Required fields**: Work name (read-only) and generation prompt (10 to 1000 characters, pre-filled from the Work's initial prompt)
+6. **Required fields**: Work name (read-only) and generation prompt (10 to 5000 characters, pre-filled from the Work's initial prompt)
 7. **Dynamic plugin fields**: pipeline-specific configuration fields from the schema
 8. **Validation**: checks for unconfigured providers before going further
 9. **Generation options** (Works generated before only): generation method (`CREATE_UPDATE` or `RECREATE`) and whether to update with a pull request
@@ -130,6 +163,8 @@ Full content generation flow with pipeline and provider selection.
 11. **Start generation**: submits to the API and suggests using `work status` to monitor progress
 
 For new Works, the generation method is `CREATE_UPDATE` without a pull request, and nothing is asked. The website repository creation method is never asked: the CLI sends the last run's value, or `CREATE_USING_TEMPLATE`. See [CLI Generation Commands](./generation-commands.md) for each step.
+
+Every answer has an option, and what an option answers is not asked: `--prompt` or `--prompt-file`, `--method`, `--provider`, `--field`, `--pull-request` and `--wait`. See [Generate from a script](./generation-commands.md#generate-from-a-script).
 
 ### `works work update`
 
@@ -184,6 +219,29 @@ Monitor Work generation status in real time.
 ### `works work submit-item`
 
 Submit a new item to an existing Work (`POST /api/works/:id/submit-item`). It asks for the item URL, name, description and category (all required), then tags, brand, brand logo URL and image URLs (optional, comma-separated where several are allowed) and `Mark as featured?`, shows a summary, and asks `Submit this item?`. A new item never replaces another one; with `--replace-existing` it writes over the item that already has the slug, for example to correct its source URL. Tags, a brand and images that you do not enter stay as they are, and so does the article.
+
+Each answer has an option: `--url`, `--name`, `--description`, `--category`, `--tags`, `--brand`, `--brand-logo-url`, `--images` and `--featured`. Tags and images are separated by commas.
+
+```bash
+works work submit-item recipes --name "Pasta al pomodoro" --url https://example.com/pasta \
+  --description "Ready in 20 minutes" --category Dinner --tags "easy, vegetarian" --yes
+```
+
+`--file items.json` submits several items, one after the other. The file is a JSON list; an item takes the fields `name`, `url`, `description`, `category` or `categories`, `tags`, `brand`, `brand_logo_url`, `images`, `featured`, `order`, `slug` and `markdown` (the article).
+
+```json
+[
+	{
+		"name": "Pasta al pomodoro",
+		"url": "https://example.com/pasta",
+		"description": "Ready in 20 minutes",
+		"category": "Dinner",
+		"tags": ["easy", "vegetarian"]
+	}
+]
+```
+
+The whole file is checked first: one wrong item stops the command with exit code `2` before anything is sent. When the API refuses an item, the others are still submitted; the command then names the refused ones and ends with exit code `1`. You can run the same file again: an item with the same name and address is written again, not added twice.
 
 ### `works work remove-item`
 
