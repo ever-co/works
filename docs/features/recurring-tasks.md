@@ -64,7 +64,7 @@ You can turn these notifications off, or send them to another channel, under [No
 
 Both are in the menu of the row in **Activity → Schedules**.
 
-- **Duplicate** makes a second recurring Task named _"<name> (copy)"_ with the same instructions, checks, repositories, cadence, options and assignees. It has none of the run history, and it starts **paused**: change what you need, then resume it. An end date that has already passed is left out of the copy.
+- **Duplicate** makes a second recurring Task named `<name> (copy)` with the same instructions, checks, repositories, cadence, options and assignees. It has none of the run history, and it starts **paused**: change what you need, then resume it. An end date that has already passed is left out of the copy.
 - **Reassign to another agent** asks which Agent runs it from now on. That Agent replaces every Agent the schedule had; people stay assigned. The instructions, the cadence and the next run stay the same. Archived Agents are not offered.
 
 A recurring Task that runs as a session on a computer keeps its Agent, because only the Agent of that computer can start the session. You can still duplicate it. Schedules that come from something else, such as an Agent heartbeat or a Work's own schedule, have no form of their own to copy: the menu says so.
