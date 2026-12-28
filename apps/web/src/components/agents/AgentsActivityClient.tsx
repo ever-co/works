@@ -59,6 +59,7 @@ function isView(value: string | null): value is AgentsActivityView {
 export function AgentsActivityClient({
     initialSessions,
     agentNames,
+    pausedAgents,
     workNames,
     workRoles,
     runs,
@@ -66,6 +67,8 @@ export function AgentsActivityClient({
     initialSessions: AgentRunSession[];
     /** id → display name maps, server-resolved once. */
     agentNames: Record<string, string>;
+    /** Whether each Agent is paused, as far as this page knows it. */
+    pausedAgents?: Record<string, boolean>;
     workNames: Record<string, string>;
     /** The person's own role per Work, for what they may change there. */
     workRoles?: Record<string, WorkMemberRole | undefined>;
@@ -153,6 +156,7 @@ export function AgentsActivityClient({
                 <AgentSessionsClient
                     initialSessions={initialSessions}
                     agentNames={agentNames}
+                    pausedAgents={pausedAgents}
                     workNames={workNames}
                     workRoles={workRoles}
                 />

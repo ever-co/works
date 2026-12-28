@@ -73,11 +73,13 @@ function sessionDurationMs(session: AgentRunSession): number | null {
 function SessionRow({
     session,
     agentName,
+    isAgentPaused,
     workName,
     workRole,
 }: {
     session: AgentRunSession;
     agentName: string;
+    isAgentPaused: boolean | undefined;
     workName: string | null;
     workRole: WorkMemberRole | undefined;
 }) {
@@ -239,6 +241,7 @@ function SessionRow({
                     <QueuedReason
                         code={session.queuedReason}
                         agentId={session.agentId}
+                        isAgentPaused={isAgentPaused}
                         workId={session.workId}
                         workRole={workRole}
                     />
@@ -249,16 +252,20 @@ function SessionRow({
 }
 
 const NO_ROLES: Record<string, WorkMemberRole | undefined> = {};
+const NOTHING_KNOWN: Record<string, boolean | undefined> = {};
 
 export function AgentSessionsClient({
     initialSessions,
     agentNames,
+    pausedAgents = NOTHING_KNOWN,
     workNames,
     workRoles = NO_ROLES,
 }: {
     initialSessions: AgentRunSession[];
     /** id → display name maps, server-resolved once. */
     agentNames: Record<string, string>;
+    /** Whether each Agent is paused. A run can stay held a while after its Agent runs again. */
+    pausedAgents?: Record<string, boolean | undefined>;
     workNames: Record<string, string>;
     /** The person's own role per Work, for what they may change there. */
     workRoles?: Record<string, WorkMemberRole | undefined>;
@@ -407,6 +414,7 @@ export function AgentSessionsClient({
                                         key={session.id}
                                         session={session}
                                         agentName={agentNameOf(session)}
+                                        isAgentPaused={pausedAgents[session.agentId]}
                                         workName={null}
                                         workRole={workRoleOf(session)}
                                     />
@@ -422,6 +430,7 @@ export function AgentSessionsClient({
                             key={session.id}
                             session={session}
                             agentName={agentNameOf(session)}
+                            isAgentPaused={pausedAgents[session.agentId]}
                             workName={workNameOf(session)}
                             workRole={workRoleOf(session)}
                         />

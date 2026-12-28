@@ -9,6 +9,7 @@ import { tasksAPI } from '@/lib/api/tasks';
 import { runsAPI } from '@/lib/api/runs';
 import { skillsAPI } from '@/lib/api/skills';
 import { workAPI } from '@/lib/api/work';
+import { isPausedForRuns } from '@/lib/runs/queued-reason';
 import type { WorkMemberRole } from '@/lib/api/enums';
 import { SessionDetailClient } from '@/components/agents/SessionDetailClient';
 import { RunReceiptView } from '@/components/runs/RunReceiptView';
@@ -89,7 +90,7 @@ export default async function AgentSessionDetailPage({
                 agentName={agentName}
                 taskTitle={task?.title ?? null}
                 skillCapture={skillCapture}
-                isAgentPaused={agent ? agent.status === 'paused' : undefined}
+                isAgentPaused={agent ? isPausedForRuns(agent.status) : undefined}
                 workRole={workRole}
             />
             {receipt && (

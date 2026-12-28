@@ -1,3 +1,4 @@
+import type { AgentStatus } from '@/lib/api/agents.shared';
 import type { WorkMemberRole } from '@/lib/api/enums';
 import { ROUTES } from '@/lib/constants';
 import { canAccessSettings, canEdit } from '@/lib/permissions';
@@ -52,6 +53,11 @@ export function queuedReasonKey(
     const isPauseOver = key === 'agentPaused' && context.isAgentPaused === false;
     if (isPauseOver) return 'other';
     return key;
+}
+
+/** An archived Agent holds its runs just as a paused one does. */
+export function isPausedForRuns(status: AgentStatus): boolean {
+    return status === 'paused' || status === 'archived';
 }
 
 /** A reason that belongs to the Work: only then is it worth asking for the person's role in it. */

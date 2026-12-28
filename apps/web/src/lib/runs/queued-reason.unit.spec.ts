@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { WorkMemberRole } from '@/lib/api/enums';
 import messages from '../../../messages/en.json';
-import { isWorkReason, queuedReasonKey, queuedReasonLink } from './queued-reason';
+import { isPausedForRuns, isWorkReason, queuedReasonKey, queuedReasonLink } from './queued-reason';
 
 const ADMISSION_CHAIN = resolve(
     process.cwd(),
@@ -39,6 +39,13 @@ describe('queued reason', () => {
     it('does not call an Agent paused that runs again', () => {
         expect(queuedReasonKey('agent-paused')).toBe('agentPaused');
         expect(queuedReasonKey('agent-paused', { isAgentPaused: false })).toBe('other');
+    });
+
+    it('counts an archived Agent as one that holds its runs', () => {
+        expect(isPausedForRuns('paused')).toBe(true);
+        expect(isPausedForRuns('archived')).toBe(true);
+        expect(isPausedForRuns('active')).toBe(false);
+        expect(isPausedForRuns('error')).toBe(false);
     });
 
     it('leads to the cap only a person who may change it', () => {
