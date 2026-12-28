@@ -4,6 +4,7 @@ import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { ItemData } from '@/lib/api/types-only';
 import { cn } from '@/lib/utils/cn';
+import { withAddedItem } from './added-item';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
@@ -103,22 +104,20 @@ export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: It
     // Expose addItem function via ref for parent components
     const handleAddItem = useCallback(
         (newItem: ItemData) => {
-            changeItems((prev) => {
-                // Check for duplicates by slug
-                if (newItem.slug && prev.some((item) => item.slug === newItem.slug)) {
-                    return prev;
-                }
-                return sortItems([newItem, ...prev]);
-            });
+            changeItems((prev) => sortItems(withAddedItem(prev, newItem)));
         },
         [changeItems],
     );
 
     // Assign the addItem handler to the ref
     useEffect(() => {
-        if (addItemRef?.current) {
-            addItemRef.current = handleAddItem;
+        if (!addItemRef) {
+            return;
         }
+        addItemRef.current = handleAddItem;
+        return () => {
+            addItemRef.current = null;
+        };
     }, [addItemRef, handleAddItem]);
 
     // Memoize categories to prevent recalculation
