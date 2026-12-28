@@ -62,6 +62,7 @@ describeAreaStrings({
         'comparisons.aiModel.provider': ['it', 'nl'],
         'items.screenshot.providerLabel': ['it', 'nl'],
         'deploy.form.deployment.unknownProvider': ['nl'],
+        'deploy.history.goBack.version': ['de', 'fr'],
         'agentsDropdown.trigger': ['fr'],
         'role.editor': ['es', 'id', 'pt'],
         'status.error': ['es'],
