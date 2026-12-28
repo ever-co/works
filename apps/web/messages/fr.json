@@ -10341,6 +10341,26 @@
                     "saved": "Paramètres d’importation et d’exportation enregistrés",
                     "saveFailed": "Impossible d’enregistrer les paramètres",
                     "loadFailed": "Impossible de charger les paramètres d’importation et d’exportation"
+                },
+                "repositoryNameCheck": {
+                    "action": "Chercher un nouveau nom",
+                    "moved": "Le dépôt est maintenant {current}, et ce Work le suit. Il s’appelait {previous} auparavant.",
+                    "reconnected": "{current} a gardé son nom. Ce Work utilise maintenant l’installation de la GitHub App qui le couvre.",
+                    "unchanged": "GitHub utilise toujours le nom {current}. Il n’y a rien à changer.",
+                    "notAllowed": "Seul un propriétaire, un responsable ou un éditeur de ce Work peut vérifier le nom.",
+                    "failed": "La vérification ne s’est pas terminée. Réessayez dans quelques minutes.",
+                    "runHint": "Le dépôt a-t-il été renommé ou déplacé sur GitHub ? Ce Work peut le suivre.",
+                    "runAgain": "Relancez la tâche.",
+                    "refusals": {
+                        "workNotFound": "Ce Work n’existe plus. Rechargez la page.",
+                        "notGithub": "Seuls les dépôts GitHub peuvent être suivis vers un nouveau nom.",
+                        "noLinkedRepository": "Aucun dépôt GitHub n’est lié à ce Work.",
+                        "repositoryNotFound": "GitHub ne montre pas {previous} au propriétaire de ce Work. Il a été supprimé, ou le compte GitHub du propriétaire n’y a pas accès. Vérifiez l’accès sur GitHub, puis réessayez.",
+                        "repositoryIdMismatch": "Le nom {previous} appartient maintenant à un autre dépôt, rien n’a donc été modifié. Pour continuer avec le vôtre, créez un Work à partir de sa nouvelle adresse.",
+                        "invalidRepositoryName": "GitHub a répondu avec un nom inutilisable, rien n’a donc été modifié. Réessayez plus tard.",
+                        "installationNoLongerCovers": "La GitHub App d’Ever Works ne couvre plus {previous}. Installez-la pour le compte qui possède maintenant le dépôt, puis vérifiez à nouveau.",
+                        "lookupFailed": "GitHub n’a pas pu être interrogé pour le moment, rien n’a donc été modifié. Réessayez dans quelques minutes."
+                    }
                 }
             },
             "deploy": {

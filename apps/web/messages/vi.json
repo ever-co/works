@@ -10100,6 +10100,26 @@
                     "saved": "Đã lưu cài đặt nhập và xuất",
                     "saveFailed": "Không thể lưu cài đặt",
                     "loadFailed": "Không thể tải cài đặt nhập và xuất"
+                },
+                "repositoryNameCheck": {
+                    "action": "Kiểm tra tên mới",
+                    "moved": "Kho lưu trữ hiện là {current}, và Work này đã theo kịp. Trước đây là {previous}.",
+                    "reconnected": "{current} vẫn giữ nguyên tên. Work này hiện dùng bản cài đặt GitHub App có bao gồm kho đó.",
+                    "unchanged": "GitHub vẫn dùng tên {current}. Không có gì cần thay đổi.",
+                    "notAllowed": "Chỉ chủ sở hữu, người quản lý hoặc biên tập viên của Work này mới có thể kiểm tra tên.",
+                    "failed": "Việc kiểm tra chưa hoàn tất. Vui lòng thử lại sau vài phút.",
+                    "runHint": "Kho lưu trữ đã được đổi tên hoặc chuyển đi trên GitHub? Work này có thể theo đến tên mới.",
+                    "runAgain": "Hãy chạy lại Tác vụ.",
+                    "refusals": {
+                        "workNotFound": "Work này không còn tồn tại. Hãy tải lại trang.",
+                        "notGithub": "Chỉ có thể theo đến tên mới đối với kho lưu trữ GitHub.",
+                        "noLinkedRepository": "Work này không có kho lưu trữ GitHub nào được liên kết.",
+                        "repositoryNotFound": "GitHub không hiển thị {previous} cho chủ sở hữu của Work này. Kho đã bị xóa, hoặc tài khoản GitHub của chủ sở hữu không có quyền truy cập. Hãy kiểm tra quyền truy cập trên GitHub rồi thử lại.",
+                        "repositoryIdMismatch": "Tên {previous} hiện thuộc về một kho lưu trữ khác, nên không có gì thay đổi. Để tiếp tục với kho của bạn, hãy tạo Work từ địa chỉ mới của kho đó.",
+                        "invalidRepositoryName": "GitHub trả về một tên không dùng được, nên không có gì thay đổi. Vui lòng thử lại sau.",
+                        "installationNoLongerCovers": "GitHub App của Ever Works không còn bao gồm {previous}. Hãy cài đặt ứng dụng cho tài khoản hiện sở hữu kho đó, rồi kiểm tra lại.",
+                        "lookupFailed": "Hiện không thể hỏi GitHub, nên không có gì thay đổi. Vui lòng thử lại sau vài phút."
+                    }
                 }
             },
             "deploy": {

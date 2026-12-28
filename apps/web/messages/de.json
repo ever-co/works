@@ -10341,6 +10341,26 @@
                     "saved": "Einstellungen für Import und Export gespeichert",
                     "saveFailed": "Einstellungen konnten nicht gespeichert werden",
                     "loadFailed": "Einstellungen für Import und Export konnten nicht geladen werden"
+                },
+                "repositoryNameCheck": {
+                    "action": "Nach neuem Namen suchen",
+                    "moved": "Das Repository heißt jetzt {current}, und dieses Work folgt ihm. Vorher war es {previous}.",
+                    "reconnected": "{current} hat seinen Namen behalten. Dieses Work nutzt jetzt die GitHub-App-Installation, die es abdeckt.",
+                    "unchanged": "GitHub verwendet weiterhin den Namen {current}. Es gibt nichts zu ändern.",
+                    "notAllowed": "Nur Besitzer, Manager oder Bearbeiter dieses Works können den Namen prüfen.",
+                    "failed": "Die Prüfung wurde nicht abgeschlossen. Bitte versuchen Sie es in ein paar Minuten erneut.",
+                    "runHint": "Wurde das Repository auf GitHub umbenannt oder verschoben? Dieses Work kann ihm folgen.",
+                    "runAgain": "Starten Sie die Aufgabe erneut.",
+                    "refusals": {
+                        "workNotFound": "Dieses Work gibt es nicht mehr. Laden Sie die Seite neu.",
+                        "notGithub": "Nur GitHub-Repositorys können zu einem neuen Namen verfolgt werden.",
+                        "noLinkedRepository": "Mit diesem Work ist kein GitHub-Repository verknüpft.",
+                        "repositoryNotFound": "GitHub zeigt {previous} dem Besitzer dieses Works nicht. Es wurde gelöscht, oder das GitHub-Konto des Besitzers hat keinen Zugriff. Prüfen Sie den Zugriff auf GitHub und versuchen Sie es erneut.",
+                        "repositoryIdMismatch": "Der Name {previous} gehört jetzt zu einem anderen Repository, daher wurde nichts geändert. Um mit Ihrem weiterzuarbeiten, erstellen Sie ein Work aus der neuen Adresse.",
+                        "invalidRepositoryName": "GitHub hat mit einem Namen geantwortet, der nicht verwendet werden kann, daher wurde nichts geändert. Bitte versuchen Sie es später erneut.",
+                        "installationNoLongerCovers": "Die Ever Works GitHub App deckt {previous} nicht mehr ab. Installieren Sie sie für das Konto, dem das Repository jetzt gehört, und prüfen Sie erneut.",
+                        "lookupFailed": "GitHub konnte gerade nicht gefragt werden, daher wurde nichts geändert. Bitte versuchen Sie es in ein paar Minuten erneut."
+                    }
                 }
             },
             "deploy": {

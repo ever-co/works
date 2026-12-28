@@ -10341,6 +10341,26 @@
                     "saved": "הגדרות הייבוא והייצוא נשמרו",
                     "saveFailed": "לא ניתן היה לשמור את ההגדרות",
                     "loadFailed": "לא ניתן היה לטעון את הגדרות הייבוא והייצוא"
+                },
+                "repositoryNameCheck": {
+                    "action": "בדיקה אם יש שם חדש",
+                    "moved": "המאגר הוא כעת {current}, וה-Work הזה עוקב אחריו. קודם הוא היה {previous}.",
+                    "reconnected": "{current} שמר על שמו. ה-Work הזה משתמש כעת בהתקנת GitHub App שמכסה אותו.",
+                    "unchanged": "GitHub עדיין משתמש בשם {current}. אין מה לשנות.",
+                    "notAllowed": "רק בעלים, מנהל או עורך של ה-Work הזה יכולים לבדוק את השם.",
+                    "failed": "הבדיקה לא הסתיימה. נסו שוב בעוד כמה דקות.",
+                    "runHint": "האם שם המאגר שונה או שהוא הועבר ב-GitHub? ה-Work הזה יכול לעקוב אחריו.",
+                    "runAgain": "הריצו את המשימה שוב.",
+                    "refusals": {
+                        "workNotFound": "ה-Work הזה כבר לא קיים. טענו את הדף מחדש.",
+                        "notGithub": "אפשר לעקוב לשם חדש רק אחרי מאגרי GitHub.",
+                        "noLinkedRepository": "אין מאגר GitHub מקושר ל-Work הזה.",
+                        "repositoryNotFound": "GitHub לא מציג את {previous} לבעלים של ה-Work הזה. הוא נמחק, או שלחשבון GitHub של הבעלים אין גישה. בדקו את הגישה ב-GitHub ונסו שוב.",
+                        "repositoryIdMismatch": "השם {previous} שייך כעת למאגר אחר, ולכן דבר לא השתנה. כדי להמשיך עם המאגר שלכם, צרו Work מהכתובת החדשה שלו.",
+                        "invalidRepositoryName": "GitHub ענה בשם שאי אפשר להשתמש בו, ולכן דבר לא השתנה. נסו שוב מאוחר יותר.",
+                        "installationNoLongerCovers": "ה-GitHub App של Ever Works כבר לא מכסה את {previous}. התקינו אותו בחשבון שהמאגר שייך לו כעת, ובדקו שוב.",
+                        "lookupFailed": "לא ניתן היה לשאול את GitHub כרגע, ולכן דבר לא השתנה. נסו שוב בעוד כמה דקות."
+                    }
                 }
             },
             "deploy": {

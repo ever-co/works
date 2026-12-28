@@ -10100,6 +10100,26 @@
                     "saved": "Instellingen voor import en export opgeslagen",
                     "saveFailed": "Instellingen konden niet worden opgeslagen",
                     "loadFailed": "Instellingen voor import en export konden niet worden geladen"
+                },
+                "repositoryNameCheck": {
+                    "action": "Controleren op een nieuwe naam",
+                    "moved": "De repository heet nu {current}, en dit Work volgt die. Eerst was het {previous}.",
+                    "reconnected": "{current} heeft zijn naam behouden. Dit Work gebruikt nu de GitHub App-installatie die deze repository dekt.",
+                    "unchanged": "GitHub gebruikt nog steeds de naam {current}. Er valt niets te wijzigen.",
+                    "notAllowed": "Alleen een eigenaar, manager of bewerker van dit Work kan de naam controleren.",
+                    "failed": "De controle is niet voltooid. Probeer het over een paar minuten opnieuw.",
+                    "runHint": "Is de repository op GitHub hernoemd of verplaatst? Dit Work kan die volgen.",
+                    "runAgain": "Voer de taak opnieuw uit.",
+                    "refusals": {
+                        "workNotFound": "Dit Work bestaat niet meer. Laad de pagina opnieuw.",
+                        "notGithub": "Alleen GitHub-repository’s kunnen naar een nieuwe naam worden gevolgd.",
+                        "noLinkedRepository": "Dit Work heeft geen gekoppelde GitHub-repository.",
+                        "repositoryNotFound": "GitHub toont {previous} niet aan de eigenaar van dit Work. De repository is verwijderd, of het GitHub-account van de eigenaar heeft geen toegang. Controleer de toegang op GitHub en probeer het opnieuw.",
+                        "repositoryIdMismatch": "De naam {previous} hoort nu bij een andere repository, dus er is niets gewijzigd. Maak een Work van het nieuwe adres om met de jouwe verder te gaan.",
+                        "invalidRepositoryName": "GitHub antwoordde met een naam die niet bruikbaar is, dus er is niets gewijzigd. Probeer het later opnieuw.",
+                        "installationNoLongerCovers": "De Ever Works GitHub App dekt {previous} niet meer. Installeer die voor het account dat de repository nu bezit en controleer het opnieuw.",
+                        "lookupFailed": "GitHub kon nu niet worden bevraagd, dus er is niets gewijzigd. Probeer het over een paar minuten opnieuw."
+                    }
                 }
             },
             "deploy": {

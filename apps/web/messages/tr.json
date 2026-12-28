@@ -10100,6 +10100,26 @@
                     "saved": "İçe ve dışa aktarma ayarları kaydedildi",
                     "saveFailed": "Ayarlar kaydedilemedi",
                     "loadFailed": "İçe ve dışa aktarma ayarları yüklenemedi"
+                },
+                "repositoryNameCheck": {
+                    "action": "Yeni ad olup olmadığını denetle",
+                    "moved": "Depo artık {current} ve bu Work onu izliyor. Önceden {previous} idi.",
+                    "reconnected": "{current} adını korudu. Bu Work artık onu kapsayan GitHub App kurulumunu kullanıyor.",
+                    "unchanged": "GitHub hâlâ {current} adını kullanıyor. Değiştirilecek bir şey yok.",
+                    "notAllowed": "Adı yalnızca bu Work’ün sahibi, yöneticisi veya düzenleyicisi denetleyebilir.",
+                    "failed": "Denetim tamamlanmadı. Lütfen birkaç dakika sonra tekrar deneyin.",
+                    "runHint": "Depo GitHub’da yeniden adlandırıldı veya taşındı mı? Bu Work onu izleyebilir.",
+                    "runAgain": "Görevi yeniden çalıştırın.",
+                    "refusals": {
+                        "workNotFound": "Bu Work artık yok. Sayfayı yeniden yükleyin.",
+                        "notGithub": "Yalnızca GitHub depoları yeni bir ada kadar izlenebilir.",
+                        "noLinkedRepository": "Bu Work’e bağlı bir GitHub deposu yok.",
+                        "repositoryNotFound": "GitHub, {previous} deposunu bu Work’ün sahibine göstermiyor. Depo silinmiş ya da sahibin GitHub hesabının erişimi yok. GitHub’da erişimi denetleyip tekrar deneyin.",
+                        "repositoryIdMismatch": "{previous} adı artık başka bir depoya ait, bu yüzden hiçbir şey değiştirilmedi. Kendi deponuzla devam etmek için yeni adresinden bir Work oluşturun.",
+                        "invalidRepositoryName": "GitHub kullanılamayan bir adla yanıt verdi, bu yüzden hiçbir şey değiştirilmedi. Lütfen daha sonra tekrar deneyin.",
+                        "installationNoLongerCovers": "Ever Works GitHub App artık {previous} deposunu kapsamıyor. Uygulamayı deponun şimdiki sahibi olan hesaba kurun, sonra yeniden denetleyin.",
+                        "lookupFailed": "Şu anda GitHub’a sorulamadı, bu yüzden hiçbir şey değiştirilmedi. Lütfen birkaç dakika sonra tekrar deneyin."
+                    }
                 }
             },
             "deploy": {

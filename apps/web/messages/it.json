@@ -10100,6 +10100,26 @@
                     "saved": "Impostazioni di importazione ed esportazione salvate",
                     "saveFailed": "Impossibile salvare le impostazioni",
                     "loadFailed": "Impossibile caricare le impostazioni di importazione ed esportazione"
+                },
+                "repositoryNameCheck": {
+                    "action": "Cerca un nuovo nome",
+                    "moved": "Il repository ora è {current}, e questo Work lo segue. Prima era {previous}.",
+                    "reconnected": "{current} ha mantenuto il suo nome. Questo Work ora usa l’installazione della GitHub App che lo copre.",
+                    "unchanged": "GitHub usa ancora il nome {current}. Non c’è nulla da cambiare.",
+                    "notAllowed": "Solo un proprietario, un manager o un editor di questo Work può controllare il nome.",
+                    "failed": "Il controllo non è terminato. Riprova tra qualche minuto.",
+                    "runHint": "Il repository è stato rinominato o spostato su GitHub? Questo Work può seguirlo.",
+                    "runAgain": "Esegui di nuovo l’attività.",
+                    "refusals": {
+                        "workNotFound": "Questo Work non esiste più. Ricarica la pagina.",
+                        "notGithub": "Solo i repository GitHub possono essere seguiti fino a un nuovo nome.",
+                        "noLinkedRepository": "Questo Work non ha un repository GitHub collegato.",
+                        "repositoryNotFound": "GitHub non mostra {previous} al proprietario di questo Work. È stato eliminato, oppure l’account GitHub del proprietario non ha accesso. Controlla l’accesso su GitHub, poi riprova.",
+                        "repositoryIdMismatch": "Il nome {previous} ora appartiene a un altro repository, quindi non è stato cambiato nulla. Per continuare con il tuo, crea un Work dal suo nuovo indirizzo.",
+                        "invalidRepositoryName": "GitHub ha risposto con un nome che non si può usare, quindi non è stato cambiato nulla. Riprova più tardi.",
+                        "installationNoLongerCovers": "La GitHub App di Ever Works non copre più {previous}. Installala per l’account che ora possiede il repository, poi controlla di nuovo.",
+                        "lookupFailed": "Al momento non è stato possibile interrogare GitHub, quindi non è stato cambiato nulla. Riprova tra qualche minuto."
+                    }
                 }
             },
             "deploy": {
