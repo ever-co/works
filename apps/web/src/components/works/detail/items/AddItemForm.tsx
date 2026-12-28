@@ -455,9 +455,7 @@ export const AddItemForm = memo(function AddItemForm({
                     setImageInput={setImageInput}
                     onAddImage={handleAddImage}
                     onRemoveImage={handleRemoveImage}
-                    onCaptureScreenshot={
-                        offersLinkActions ? handleOpenScreenshotDialog : undefined
-                    }
+                    onCaptureScreenshot={offersLinkActions ? handleOpenScreenshotDialog : undefined}
                     isCapturingScreenshot={isCapturingScreenshot}
                     sourceUrl={formData.source_url}
                     isPending={isPending}
