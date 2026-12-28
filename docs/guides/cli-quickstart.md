@@ -15,6 +15,7 @@ The **Ever Works CLI** is a published npm package (`ever-works-cli`, `0.1.5` at 
 | `org`        | `works org …`                        | The organization your commands work in: list yours, choose one                                |
 | `work`       | `works work …`                       | Create, generate, update, deploy, delete a Work; submit/remove items                          |
 | `task`       | `works task …`                       | List, open, write, comment on, start and move Tasks                                           |
+| `agent`      | `works agent …`                      | See what Agents do, start, follow, steer, stop, pause and resume them                         |
 | `plugins`    | `works plugins …`                    | Enable, configure and (in dynamic mode) install plugins for your user; inspect Agent Plugins  |
 | `kb`         | `works kb …`                         | List, read, upload and lock Knowledge Base documents on a Work                                |
 | `fleet`      | `works fleet …`                      | Your computers: status, nodes, sessions, commands, checkouts, logs, services, Docker and more |
@@ -369,7 +370,7 @@ These commands are safe in a script. The rest open prompts and need a terminal.
 | `org list`, `org use`                                                                                                                                                                              | —                                        |
 | `work list`, `work register`, and with a named Work: `status`, `deploy`, `delete`, `update`, `update-website`, `regenerate-markdown`, `remove-item`, `plugins` (pass `--yes` where a command asks) | `work create`, `generate`, `submit-item` |
 | `plugins catalog`, `plugins install`, `plugins uninstall`, `plugins install-status`, `plugins agent-plugins …`                                                                                     | `plugins` (the browser view)             |
-| `task …`                                                                                                                                                                                           | —                                        |
+| `task …`, `agent …`                                                                                                                                                                                | —                                        |
 | `kb list`, `kb get`, `kb upload`, `kb lock`, `kb unlock`                                                                                                                                           | —                                        |
 | `fleet …` (pass `--yes`, `--confirm-name` or `--confirm` where a command asks)                                                                                                                     | `fleet session attach`                   |
 
@@ -417,12 +418,12 @@ works kb get "$WORK" brand/voice --json | jq -r '.tags[]'
 
 ### Exit codes and errors
 
-| Code  | Meaning                                                                                                                                                                                                                                                                                   |
-| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `0`   | Success                                                                                                                                                                                                                                                                                   |
-| `1`   | Validation error, file not found, server 4xx/5xx, an expired session, or a request that never reached the API                                                                                                                                                                             |
-| `2`   | `work register`: missing GitHub token, unsafe `--api-url`, or a non-HTTPS `--webhook-url`. `fleet`, `task` and the `work` commands: something is missing or wrong on the command line, or `--yes` is missing. Any command: `--org` or `EVER_WORKS_SCOPE_SLUG` that cannot be a short name |
-| `124` | `fleet`: a command timed out. `task run --wait --timeout`: the run went on longer. `work deploy` and `work status --wait`: the wait was longer than 30 minutes                                                                                                                            |
+| Code  | Meaning                                                                                                                                                                                                                                                                                            |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0`   | Success                                                                                                                                                                                                                                                                                            |
+| `1`   | Validation error, file not found, server 4xx/5xx, an expired session, or a request that never reached the API                                                                                                                                                                                      |
+| `2`   | `work register`: missing GitHub token, unsafe `--api-url`, or a non-HTTPS `--webhook-url`. `fleet`, `task`, `agent` and the `work` commands: something is missing or wrong on the command line, or `--yes` is missing. Any command: `--org` or `EVER_WORKS_SCOPE_SLUG` that cannot be a short name |
+| `124` | `fleet`: a command timed out. `task run`, `agent run` and `agent follow` with `--timeout`: the run went on longer. `work deploy` and `work status --wait`: the wait was longer than 30 minutes                                                                                                     |
 
 API failures are printed by a shared handler that shows the server's message, and a `404` on a Work adds _"Work not found"_. A `401` on any request prints `Authentication failed. Please login again with "works auth login".` and exits `1` at once — re-run `works auth login`.
 
@@ -431,7 +432,7 @@ API failures are printed by a shared handler that shows the server's message, an
 Honest gaps, all of which have another supported route today:
 
 - **No `work import`.** Importing a data repository, an awesome-list README, or linking an existing repo is dashboard and API only — see [Work Import](../features/work-import.md).
-- **No Agents, Missions, Ideas, Teams or Memory commands.** Drive those over REST ([Agents API](../api/agents.md)) or from the dashboard chat rail — see [Do Everything From Chat](./do-everything-from-chat.md).
+- **No Missions, Ideas, Teams or Memory commands.** Drive those over REST or from the dashboard chat rail — see [Do Everything From Chat](./do-everything-from-chat.md).
 - **No `kb create` / `kb update`.** Body editing lives in the workbench and the MCP tools; `kb upload` covers file-driven creation.
 - **No device-auth subcommand.** Connect Codex — the one pipeline that uses the device-code flow — in `/settings/plugins/pipeline`
   or through `/api/device-auth/codex/*`. The other coding-agent pipelines take a token or API key on the same settings page.
