@@ -449,7 +449,9 @@ guardrailRefused, budgetStopped, creditsExhausted })` → `RunFailureCode`. - CR
       excluded; ascending order; `generatedAt` present.
     - **Done when**: no schedule query is reimplemented — the existing service is the only producer.
 
-- [ ] **T40.** Failure, remediation and upcoming UI.
+- [ ] **T40.** Failure, remediation and upcoming UI. **Done: the failure reason and the time limit**
+      (`RunReceiptFailure.tsx`, `RaiseTimeLimitDialog.tsx`, the reason filter, the settings field).
+      Open: `UpcomingFiresPanel.tsx` and `RepeatFailureBanner.tsx`.
     - CREATE `apps/web/src/components/runs/RunReceiptFailure.tsx`,
       `apps/web/src/components/runs/RaiseTimeLimitDialog.tsx`,
       `apps/web/src/components/runs/UpcomingFiresPanel.tsx`,

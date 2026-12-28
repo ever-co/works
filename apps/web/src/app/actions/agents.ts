@@ -25,6 +25,12 @@ import {
     type ResumedAgent,
 } from '@/lib/api/agents';
 import { readAgentPlaces } from '@/lib/api/agent-places';
+import {
+    timeLimitInForce,
+    type AgentTimeLimit,
+    type RaiseTimeLimitResult,
+    type TimedRunKind,
+} from '@/components/agents/agent-time-limit.shared';
 import { ApiResponseError } from '@/lib/api/server-api';
 import type { AgentPlace, AgentPlaceScope } from '@/lib/agent-places';
 import {
@@ -74,6 +80,45 @@ export async function updateAgentAction(id: string, input: UpdateAgentInput): Pr
     revalidatePath('/agents');
     revalidatePath(`/agents/${id}`);
     return updated;
+}
+
+/** Null when the Agent, or its time limit, cannot be read. */
+export async function getAgentTimeLimitAction(id: string): Promise<AgentTimeLimit | null> {
+    const user = await ensureAuth();
+    try {
+        const agent = await agentsAPI.get(id);
+        if (!agent?.runTimeLimitDefaults) return null;
+        return {
+            ownSeconds: agent.maxRunDurationSeconds ?? null,
+            defaults: agent.runTimeLimitDefaults,
+            // Only its owner edits an Agent; the API refuses everybody else.
+            canEdit: agent.userId === user.id,
+        };
+    } catch {
+        return null;
+    }
+}
+
+/**
+ * Give an Agent more time. Its limit is read again first: somebody may have
+ * raised it since the page was opened, and that is never lowered here.
+ */
+export async function raiseAgentTimeLimitAction(
+    id: string,
+    kind: TimedRunKind,
+    seconds: number,
+): Promise<RaiseTimeLimitResult> {
+    const limit = await getAgentTimeLimitAction(id);
+    if (!limit) return { status: 'failed' };
+    const inForce = timeLimitInForce(limit, kind);
+    if (inForce >= seconds) return { status: 'unchanged', seconds: inForce };
+    try {
+        await agentsAPI.update(id, { maxRunDurationSeconds: seconds });
+    } catch {
+        return { status: 'failed' };
+    }
+    revalidatePath(`/agents/${id}`);
+    return { status: 'raised', seconds };
 }
 
 async function saveAgent(id: string, input: UpdateAgentInput): Promise<Agent> {

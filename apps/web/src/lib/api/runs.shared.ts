@@ -22,6 +22,7 @@ export function runsWindowParams(query: RunsWindowQuery): URLSearchParams {
     for (const id of filters.agentIds ?? []) params.append('agentId', id);
     for (const kind of filters.triggerKinds ?? []) params.append('kind', kind);
     for (const status of filters.statuses ?? []) params.append('status', status);
+    for (const code of filters.failureCodes ?? []) params.append('failureCode', code);
     if (filters.workId) params.set('workId', filters.workId);
     if (filters.missionId) params.set('missionId', filters.missionId);
     if (filters.search) params.set('q', filters.search);

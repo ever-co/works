@@ -6,13 +6,14 @@ import { Search, X } from 'lucide-react';
 import {
     RUN_LEDGER_STATUSES,
     RUN_LEDGER_TRIGGER_KINDS,
+    type RunFailureCode,
     type RunLedgerFilters,
     type RunLedgerStatus,
     type RunLedgerTriggerKind,
 } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
-import { countActiveFilters, isSearchUsable } from './runs.shared';
+import { countActiveFilters, FAILURE_CODES_TO_FILTER, isSearchUsable } from './runs.shared';
 
 export interface RunsAgentOption {
     id: string;
@@ -41,6 +42,7 @@ export const RunsFilters = forwardRef<
     const t = useTranslations('dashboard.runsPage.filters');
     const tTrigger = useTranslations('dashboard.runsPage.trigger');
     const tOutcome = useTranslations('dashboard.runsPage.outcome');
+    const tReason = useTranslations('dashboard.runsPage.failureReason');
     const [search, setSearch] = useState(filters.search ?? '');
     const [appliedSearch, setAppliedSearch] = useState(filters.search);
 
@@ -151,6 +153,27 @@ export const RunsFilters = forwardRef<
                 {RUN_LEDGER_STATUSES.map((status) => (
                     <option key={status} value={status}>
                         {tOutcome(status)}
+                    </option>
+                ))}
+            </Select>
+
+            <Select
+                value={filters.failureCodes?.[0] ?? 'all'}
+                onValueChange={(value) =>
+                    onChange({
+                        ...filters,
+                        failureCodes: value === 'all' ? undefined : [value as RunFailureCode],
+                    })
+                }
+                size="sm"
+                className="w-44"
+                aria-label={t('reason')}
+                data-testid="runs-filter-reason"
+            >
+                <option value="all">{t('reasonAll')}</option>
+                {FAILURE_CODES_TO_FILTER.map((code) => (
+                    <option key={code} value={code}>
+                        {tReason(code)}
                     </option>
                 ))}
             </Select>

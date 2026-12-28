@@ -492,6 +492,25 @@ describe('RunsClient', () => {
         expect(addressBar()).toBe('/runs?g=day&d=2026-09-08&status=failed');
     });
 
+    it('names the reason below a failed run, and filters the list and the rail by it', async () => {
+        const rows = [
+            row(RUN_A, { status: 'failed', failureCode: 'timeout' }),
+            row(RUN_B, { status: 'failed', failureCode: 'unknown' }),
+        ];
+        renderClient({ initialPage: page({ rows }) });
+        const labels = screen.getAllByTestId('run-failure-label');
+        expect(labels.map((label) => label.textContent)).toEqual(['timeout']);
+
+        fireEvent.change(screen.getByTestId('runs-filter-reason'), {
+            target: { value: 'timeout' },
+        });
+
+        await waitFor(() => expect(getRunsAction).toHaveBeenCalled());
+        expect(getRunsAction.mock.calls[0][0].filters).toEqual({ failureCodes: ['timeout'] });
+        expect(getRunStatsAction.mock.calls[0][0].filters).toEqual({ failureCodes: ['timeout'] });
+        expect(addressBar()).toContain('reason=timeout');
+    });
+
     it('keeps the rail when the list fails, and offers a retry', () => {
         renderClient({ initialPage: null });
 
