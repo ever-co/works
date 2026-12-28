@@ -3907,6 +3907,9 @@
                 "runBudgetReachedSaved": "Fermata al limite di {cap} per una singola esecuzione. Le modifiche fatte finora sono salvate nel branch di questo Task. Riprendi l’esecuzione per continuare con lo stesso limite.",
                 "runBudgetReached": "Fermata al limite di {cap} per una singola esecuzione. Riprendi l’esecuzione per continuare con lo stesso limite.",
                 "runBudgetReachedNotSaved": "Fermata al limite di {cap} per una singola esecuzione. Non è stato possibile salvare le modifiche di questa esecuzione nel branch di questo Task. Riprendi l’esecuzione per continuare con lo stesso limite.",
+                "runInterruptedSaved": "L'esecuzione è stata interrotta. Quanto modificato finora è salvato nel branch {branch}. La prossima esecuzione di questo Task riparte da lì.",
+                "runFailedSaved": "L'esecuzione non è riuscita. Quanto modificato finora è salvato nel branch {branch}. La prossima esecuzione di questo Task riparte da lì.",
+                "runEndedNotSaved": "L'esecuzione è terminata prima del previsto e non è stato possibile salvare le sue modifiche.",
                 "answerRoutingFailed": "Salvato, ma non è stato possibile inviarlo all’esecuzione come risposta alla domanda. Controlla la domanda nella Inbox e rispondi lì se è ancora aperta.",
                 "answerTooLong": "Salvato, ma non inviato come risposta alla domanda: il testo supera i {limit} caratteri. Accorcialo e invialo di nuovo, oppure rispondi nella Inbox."
             },

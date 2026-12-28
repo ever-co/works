@@ -62,6 +62,12 @@ export const TASK_THREAD_POST_ENGLISH = Object.freeze({
         'Stopped at the cap of {cap} for one run. Resume the run to go on with the same cap.',
     runBudgetReachedNotSaved:
         "Stopped at the cap of {cap} for one run. The changes of this run could not be saved on this Task's branch. Resume the run to go on with the same cap.",
+    // The run ended before its work was done, and what it had changed is, or is not, on the branch.
+    runInterruptedSaved:
+        'The run was interrupted. What was changed so far is saved in the branch {branch}. The next run of this Task goes on from there.',
+    runFailedSaved:
+        'The run failed. What was changed so far is saved in the branch {branch}. The next run of this Task goes on from there.',
+    runEndedNotSaved: 'The run ended early and its changes could not be saved.',
 } as const);
 
 export type TaskThreadPostLeaf = keyof typeof TASK_THREAD_POST_ENGLISH;

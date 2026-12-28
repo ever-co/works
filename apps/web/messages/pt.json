@@ -3907,6 +3907,9 @@
                 "runBudgetReachedSaved": "Parada no limite de {cap} para uma execução. As alterações feitas até agora estão salvas no branch desta Tarefa. Retome a execução para continuar com o mesmo limite.",
                 "runBudgetReached": "Parada no limite de {cap} para uma execução. Retome a execução para continuar com o mesmo limite.",
                 "runBudgetReachedNotSaved": "Parada no limite de {cap} para uma execução. Não foi possível salvar as alterações desta execução no branch desta Tarefa. Retome a execução para continuar com o mesmo limite.",
+                "runInterruptedSaved": "A execução foi interrompida. O que foi alterado até agora está salvo no branch {branch}. A próxima execução desta Tarefa continua a partir daí.",
+                "runFailedSaved": "A execução falhou. O que foi alterado até agora está salvo no branch {branch}. A próxima execução desta Tarefa continua a partir daí.",
+                "runEndedNotSaved": "A execução terminou antes do previsto e não foi possível salvar as alterações dela.",
                 "answerRoutingFailed": "Salvo, mas não foi possível enviá-lo à execução como resposta à pergunta. Confira a pergunta na Caixa de entrada e responda lá se ela ainda estiver aberta.",
                 "answerTooLong": "Salvo, mas não enviado como resposta à pergunta: tem mais de {limit} caracteres. Encurte o texto e envie de novo, ou responda na Caixa de entrada."
             },

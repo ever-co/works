@@ -3907,6 +3907,9 @@
                 "runBudgetReachedSaved": "Zatrzymano na limicie {cap} dla jednego uruchomienia. Dotychczasowe zmiany są zapisane w gałęzi tego Zadania. Wznów uruchomienie, aby kontynuować z tym samym limitem.",
                 "runBudgetReached": "Zatrzymano na limicie {cap} dla jednego uruchomienia. Wznów uruchomienie, aby kontynuować z tym samym limitem.",
                 "runBudgetReachedNotSaved": "Zatrzymano na limicie {cap} dla jednego uruchomienia. Nie udało się zapisać zmian z tego uruchomienia w gałęzi tego Zadania. Wznów uruchomienie, aby kontynuować z tym samym limitem.",
+                "runInterruptedSaved": "Uruchomienie zostało przerwane. To, co dotąd zmieniono, jest zapisane w gałęzi {branch}. Następne uruchomienie tego Zadania będzie kontynuowane od tego miejsca.",
+                "runFailedSaved": "Uruchomienie nie powiodło się. To, co dotąd zmieniono, jest zapisane w gałęzi {branch}. Następne uruchomienie tego Zadania będzie kontynuowane od tego miejsca.",
+                "runEndedNotSaved": "Uruchomienie zakończyło się przedwcześnie, a jego zmian nie udało się zapisać.",
                 "answerRoutingFailed": "Zapisano, ale nie udało się wysłać tego do uruchomienia jako odpowiedzi na pytanie. Sprawdź pytanie w Skrzynce odbiorczej i odpowiedz tam, jeśli nadal jest otwarte.",
                 "answerTooLong": "Zapisano, ale nie wysłano jako odpowiedzi na pytanie: tekst ma więcej niż {limit} znaków. Skróć go i wyślij ponownie albo odpowiedz w Skrzynce odbiorczej."
             },

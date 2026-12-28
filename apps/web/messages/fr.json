@@ -3938,6 +3938,9 @@
                 "runBudgetReachedSaved": "Arrêtée au plafond de {cap} pour une exécution. Les modifications déjà faites sont enregistrées sur la branche de cette Tâche. Reprenez l’exécution pour continuer avec le même plafond.",
                 "runBudgetReached": "Arrêtée au plafond de {cap} pour une exécution. Reprenez l’exécution pour continuer avec le même plafond.",
                 "runBudgetReachedNotSaved": "Arrêtée au plafond de {cap} pour une exécution. Les modifications de cette exécution n’ont pas pu être enregistrées sur la branche de cette Tâche. Reprenez l’exécution pour continuer avec le même plafond.",
+                "runInterruptedSaved": "L’exécution a été interrompue. Ce qui a été modifié jusqu’ici est enregistré sur la branche {branch}. La prochaine exécution de cette Tâche reprend à partir de là.",
+                "runFailedSaved": "L’exécution a échoué. Ce qui a été modifié jusqu’ici est enregistré sur la branche {branch}. La prochaine exécution de cette Tâche reprend à partir de là.",
+                "runEndedNotSaved": "L’exécution s’est terminée plus tôt que prévu et ses modifications n’ont pas pu être enregistrées.",
                 "answerRoutingFailed": "Enregistré, mais impossible de l’envoyer à l’exécution comme réponse à la question. Consultez la question dans la Boîte de réception et répondez-y si elle est encore ouverte.",
                 "answerTooLong": "Enregistré, mais pas envoyé comme réponse à la question : le texte dépasse {limit} caractères. Raccourcissez-le et renvoyez-le, ou répondez dans la Boîte de réception."
             },

@@ -3907,6 +3907,9 @@
                 "runBudgetReachedSaved": "已达到单次运行的上限 {cap}，运行已停止。目前的更改已保存在此任务的分支上。恢复运行即可按相同上限继续。",
                 "runBudgetReached": "已达到单次运行的上限 {cap}，运行已停止。恢复运行即可按相同上限继续。",
                 "runBudgetReachedNotSaved": "已达到单次运行的上限 {cap}，运行已停止。本次运行的更改未能保存到此任务的分支上。恢复运行即可按相同上限继续。",
+                "runInterruptedSaved": "运行已中断。目前的更改已保存在分支 {branch} 中。此任务的下一次运行会从那里继续。",
+                "runFailedSaved": "运行失败。目前的更改已保存在分支 {branch} 中。此任务的下一次运行会从那里继续。",
+                "runEndedNotSaved": "运行提前结束，其更改未能保存。",
                 "answerRoutingFailed": "已保存，但无法作为问题的回答发送给运行。请在收件箱中查看该问题，如果仍未解决，请在那里回答。",
                 "answerTooLong": "已保存，但未作为问题的回答发送：内容超过 {limit} 个字符。请缩短后重新发送，或在收件箱中回答。"
             },
