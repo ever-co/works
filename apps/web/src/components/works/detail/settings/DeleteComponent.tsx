@@ -166,16 +166,21 @@ export function DeleteComponent({ work }: { work: Work }) {
             return;
         }
         let cancelled = false;
-        void getAppDeleteTarget(work.id).then((result) => {
-            if (cancelled) {
-                return;
+        const settle = (target: AppDeployTargetChoice | 'unreadable') => {
+            if (!cancelled) {
+                setAppTargetRead(target);
             }
-            if (!result.success) {
-                setAppTargetRead('unreadable');
-                return;
-            }
-            setAppTargetRead(result.target ?? 'none');
-        });
+        };
+        getAppDeleteTarget(work.id)
+            .then((result) => {
+                if (!result.success) {
+                    settle('unreadable');
+                    return;
+                }
+                settle(result.target ?? 'none');
+            })
+            // The request itself broke off (no connection): the same as an unreadable answer.
+            .catch(() => settle('unreadable'));
         return () => {
             cancelled = true;
         };
@@ -192,12 +197,14 @@ export function DeleteComponent({ work }: { work: Work }) {
             return;
         }
         let cancelled = false;
-        void getAppDeletionPreview(work.id).then((result) => {
-            if (cancelled) {
-                return;
+        const settle = (preview: AppDeletionPreviewResponse | null) => {
+            if (!cancelled) {
+                setAppPreview(preview);
             }
-            setAppPreview(result.success && result.preview ? result.preview : null);
-        });
+        };
+        getAppDeletionPreview(work.id)
+            .then((result) => settle((result.success && result.preview) || null))
+            .catch(() => settle(null));
         return () => {
             cancelled = true;
         };

@@ -614,6 +614,26 @@ describe('DeleteComponent — an App Work (APW-01 T39)', () => {
         expect(screen.queryByTestId('app-delete-target-unreadable')).not.toBeInTheDocument();
     });
 
+    it('still offers the stored-data choice when the request for the preview itself breaks off', async () => {
+        vi.mocked(getAppDeletionPreview).mockRejectedValue(new Error('Failed to fetch'));
+
+        await openAppDialog(makeAppWork());
+
+        expect(await screen.findByText('deleteAppStoredData')).toBeInTheDocument();
+        expect(screen.getByText('deleteAppPreviewUnavailable')).toBeInTheDocument();
+        expect(screen.queryByText('deleteAppPreviewLoading')).not.toBeInTheDocument();
+    });
+
+    it('says the place could not be read when both requests break off', async () => {
+        vi.mocked(getAppDeleteTarget).mockRejectedValue(new Error('Failed to fetch'));
+        vi.mocked(getAppDeletionPreview).mockRejectedValue(new Error('Failed to fetch'));
+
+        await openAppDialog(makeAppWork());
+
+        expect(await screen.findByTestId('app-delete-target-unreadable')).toBeInTheDocument();
+        expect(screen.queryByText('deleteAppStoredData')).not.toBeInTheDocument();
+    });
+
     it('offers no stored-data choice before it knows whether a removal already recorded one', async () => {
         let answer: (value: {
             success: boolean;
