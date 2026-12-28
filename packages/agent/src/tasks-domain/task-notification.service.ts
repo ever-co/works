@@ -89,7 +89,8 @@ const UNKNOWN_AGENT = 'An Agent';
 /** What a Task in review waits for, to the person it waits for. */
 function askMessage(ctx: TaskNotificationContext, actor: string): string {
     const isReview = isAskedToReview(ctx);
-    const what = isReview ? 'your review' : 'you to approve or reject it';
+    let what = 'you to approve or reject it';
+    if (isReview) what = 'your review';
     const isFromMove = ctx.toStatus !== undefined;
     const isByKnownActor = actor !== UNKNOWN_ACTOR;
     if (isFromMove && isByKnownActor) {
@@ -108,7 +109,7 @@ function moveMessage(ctx: TaskNotificationContext, actor: string): string {
     return `${actor} moved "${ctx.taskTitle}" ${way}.`;
 }
 
-/** The people this is about read who blocked the Task. A Task no one blocked by hand just is. */
+/** A Task that no person and no Agent blocked just is blocked. */
 function blockedMessage(ctx: TaskNotificationContext, actor: string): string {
     if (actor === UNKNOWN_ACTOR) return `"${ctx.taskTitle}" is blocked.`;
     return `${actor} moved "${ctx.taskTitle}" to blocked.`;
@@ -225,7 +226,9 @@ export class TaskNotificationService {
         for (const userId of uniqueRecipients) {
             const isMove = context.toStatus !== undefined;
             const isOwnMove = isMove && userId === context.actorUserId;
-            const message = this.formatMessage(event, context, isOwnMove ? 'You' : actor);
+            let reads = actor;
+            if (isOwnMove) reads = 'You';
+            const message = this.formatMessage(event, context, reads);
             const dto: CreateNotificationDto = {
                 userId,
                 type,

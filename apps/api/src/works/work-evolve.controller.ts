@@ -123,7 +123,8 @@ export class WorkEvolveController {
         try {
             const names = chatAuthorNamesFrom(this.users, undefined);
             const name = await names.nameOf('user', actorUserId);
-            const who = name ? `${name}, who has edit access,` : 'A member with edit access';
+            let who = 'A member with edit access';
+            if (name) who = `${name}, who has edit access,`;
             await this.inbox.notice(work.userId, {
                 title: `A change to "${String(work.name ?? work.slug ?? 'your App Work').slice(0, 120)}" is waiting for you`,
                 body:
