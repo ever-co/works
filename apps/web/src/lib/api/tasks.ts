@@ -928,6 +928,8 @@ export type TaskAttachmentRole = 'initial' | 'result';
  */
 export interface TaskSubtaskRow extends Task {
     agentAssigneeIds: string[];
+    /** Their names by id, sent to a reader who does not own the parent Task. */
+    agentAssigneeNames?: Record<string, string>;
     userAssigneeIds: string[];
     approverCount: number;
     approvedCount: number;
@@ -961,6 +963,8 @@ export interface TaskAttachmentRow {
     /** `initial` (input, default) | `result` (agent/human output). */
     role?: TaskAttachmentRole;
     createdAt: string;
+    /** Sent to a reader who does not own the Task: whether its Work lets them open the file. */
+    canOpen?: boolean;
     upload?: {
         id: string;
         filename: string;
