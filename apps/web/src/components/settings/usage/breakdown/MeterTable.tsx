@@ -71,7 +71,7 @@ function MeterRow({ meter }: { meter: CostsMeterTotals }) {
 export function MeterTable({ byMeter }: { byMeter: CostsByMeter }) {
     const t = useTranslations('dashboard.settings.breakdown');
     const locale = useLocale();
-    const { preMeterResidual } = byMeter;
+    const centsBeforeMeters = byMeter.preMeterResidual?.costCents ?? 0;
 
     return (
         <div className="space-y-3">
@@ -103,13 +103,13 @@ export function MeterTable({ byMeter }: { byMeter: CostsByMeter }) {
                 </table>
             </div>
             {creditsAreListPrice(byMeter) && <p className={`text-xs ${MUTED}`}>{t('listPrice')}</p>}
-            {preMeterResidual && (
+            {centsBeforeMeters > 0 && (
                 <p
                     data-testid="breakdown-before-meters"
                     className="rounded-lg border border-border bg-surface-secondary p-3 text-xs text-text-secondary dark:border-border-dark dark:bg-surface-secondary-dark dark:text-text-secondary-dark"
                 >
                     {t('beforeMeters', {
-                        amount: formatCents(preMeterResidual.costCents, 'usd', locale),
+                        amount: formatCents(centsBeforeMeters, 'usd', locale),
                     })}
                 </p>
             )}

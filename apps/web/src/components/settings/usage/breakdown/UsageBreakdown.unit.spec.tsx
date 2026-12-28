@@ -150,6 +150,13 @@ describe('UsageBreakdown', () => {
         );
     });
 
+    it('leaves the note out when the calls before the split cost nothing', () => {
+        show({ byMeter: { ...BY_METER, preMeterResidual: { calls: 4, costCents: 0 } } });
+
+        expect(screen.getByTestId('breakdown-meter-credits')).toBeInTheDocument();
+        expect(screen.queryByTestId('breakdown-before-meters')).toBeNull();
+    });
+
     it('never shows the numbers of one window under another', async () => {
         fetchMock.mockResolvedValue(answer(null, false));
         show();
