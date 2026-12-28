@@ -9,5 +9,5 @@ describeAreaStrings({
     name: 'Activity account rows',
     root: 'dashboard.activity.summary',
     groups: ['account'],
-    leafCount: 17,
+    leafCount: 19,
 });

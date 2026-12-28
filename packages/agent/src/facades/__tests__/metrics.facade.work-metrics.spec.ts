@@ -83,6 +83,7 @@ function setup(plugins: RegisteredPlugin[] = [], options: { active?: string } = 
         workPlugins as unknown as WorkPluginRepository,
         usage as unknown as PluginUsageService,
         budget as unknown as BudgetGuardService,
+        undefined,
         reader as unknown as WorkMetricsReaderService,
     );
     return { facade, registry, settings, usage, budget, reader };

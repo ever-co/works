@@ -40,6 +40,7 @@ describeAreaStrings({
         'appsTierEligibility',
     ],
     sameInEveryLocale: [
+        'items.price.placeholder',
         'tabs.generator',
         'tabs.kb',
         'members.invite.ownerClaim.usernamePlaceholder',
@@ -397,6 +398,9 @@ describeAreaStrings({
         'builds.detail.tags': ['de', 'fr', 'nl', 'pt'],
         'builds.pullToken.label': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'tr', 'vi'],
         'builds.settings.largerRunner.vcpu': ['de'],
+        'items.collectionField.label': ['fr'],
+        'builds.fixRequest.commit': ['de', 'es', 'he', 'id', 'it', 'nl', 'pl', 'pt', 'tr', 'vi'],
+        'builds.fixRequest.logs': ['de', 'nl', 'pt'],
     },
     notRendered: [
         'comparisons.aiModel.default',

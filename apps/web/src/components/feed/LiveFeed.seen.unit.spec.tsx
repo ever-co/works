@@ -53,7 +53,7 @@ const entry = (id: string, hoursAgo: number, extra: Partial<FeedEntryDto> = {}):
     actionType: 'agent_run_completed',
     actor: { kind: 'agent', agentId: IVY, label: 'Ivy' },
     narration: { key: 'agentRunCompleted', params: { actor: 'Ivy' } },
-    target: { type: 'none' },
+    target: null,
     ...extra,
 });
 

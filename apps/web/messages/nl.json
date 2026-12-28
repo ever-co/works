@@ -4044,10 +4044,10 @@
                 "unwatchHint": "Krijg geen meldingen meer over deze Taak.",
                 "count": "{count, plural, =0 {Niemand volgt deze Taak} one {# persoon volgt deze Taak} other {# personen volgen deze Taak}}",
                 "saveFailed": "Dat is niet gelukt en er is niets veranderd. Probeer het opnieuw.",
-                "unavailable": "Kon niet nagaan of u deze Taak volgt. Probeer het opnieuw",
+                "unavailable": "Kon niet nagaan of je deze Taak volgt. Probeer het opnieuw",
                 "leave": {
                     "title": "Niet meer volgen en geen toegang meer hebben?",
-                    "body": "U kunt {slug} alleen openen omdat iemand u als volger heeft toegevoegd. Als u stopt, is de Taak voor u gesloten totdat de eigenaar u opnieuw toevoegt.",
+                    "body": "Je kunt {slug} alleen openen omdat iemand je als volger heeft toegevoegd. Als je stopt, is de Taak voor je gesloten totdat de eigenaar je opnieuw toevoegt.",
                     "confirm": "Niet meer volgen",
                     "cancel": "Blijven volgen"
                 }
@@ -4089,7 +4089,7 @@
                 "retry": "Opnieuw proberen",
                 "add": "Taak koppelen",
                 "empty": "Nog geen gekoppelde Taken.",
-                "hiddenBlockers": "{count, plural, one {Deze Taak wacht ook op # Taak die u niet kunt openen.} other {Deze Taak wacht ook op # Taken die u niet kunt openen.}}",
+                "hiddenBlockers": "{count, plural, one {Deze Taak wacht ook op # Taak die je niet kunt openen.} other {Deze Taak wacht ook op # Taken die je niet kunt openen.}}",
                 "remove": "Koppeling met {slug} verwijderen",
                 "kinds": {
                     "blockedBy": "Geblokkeerd door",
@@ -4108,9 +4108,9 @@
                 "dialog": {
                     "title": "{slug} aan een andere Taak koppelen",
                     "kind": "Soort koppeling",
-                    "search": "Uw Taken doorzoeken…",
+                    "search": "Je Taken doorzoeken…",
                     "loading": "Zoeken…",
-                    "loadFailed": "Uw Taken zijn niet geladen. Sluit dit venster en probeer het opnieuw.",
+                    "loadFailed": "Je Taken zijn niet geladen. Sluit dit venster en probeer het opnieuw.",
                     "noMatch": "Geen Taken komen overeen met die zoekopdracht.",
                     "none": "Er is nog geen andere Taak om te koppelen.",
                     "more": "Er zijn er meer. Zoek op titel of code om ze te vinden.",
@@ -10316,7 +10316,7 @@
                     "deleted": "Verwijderde items: {count}",
                     "featured": "Uitgelichte items: {count}",
                     "unfeatured": "Niet langer uitgelichte items: {count}",
-                    "failed": "Konden niet worden gewijzigd: {count}. Ze zijn nog geselecteerd, dus u kunt het opnieuw proberen.",
+                    "failed": "Konden niet worden gewijzigd: {count}. Ze zijn nog geselecteerd, dus je kunt het opnieuw proberen.",
                     "notChanged": "Items die niet konden worden gewijzigd: {count}"
                 },
                 "runs": {
@@ -14035,14 +14035,14 @@
                 "title": "Startpagina",
                 "subtitle": "De tekst op de startpagina en de pagina Over ons van deze site.",
                 "loading": "Tekst van de startpagina laden…",
-                "readOnly": "U kunt deze tekst lezen, maar niet wijzigen. Vraag een beheerder van dit Work om de rol Redacteur.",
+                "readOnly": "Je kunt deze tekst lezen, maar niet wijzigen. Vraag een beheerder van dit Work om de rol Redacteur.",
                 "createPullRequest": "Pull request maken",
-                "createPullRequestHelp": "Uw wijziging wacht in een pull request. De site blijft zoals hij is tot u die samenvoegt.",
+                "createPullRequestHelp": "Je wijziging wacht in een pull request. De site blijft zoals hij is tot je die samenvoegt.",
                 "save": "Opslaan",
                 "propose": "Opslaan als pull request",
                 "saved": "Opgeslagen. Een gepubliceerde site toont de nieuwe tekst na de volgende build.",
                 "pullRequest": {
-                    "opened": "Uw wijziging staat in pull request #{number}. Deze pagina toont de gepubliceerde tekst tot u die samenvoegt.",
+                    "opened": "Je wijziging staat in pull request #{number}. Deze pagina toont de gepubliceerde tekst tot je die samenvoegt.",
                     "view": "Pull request openen"
                 },
                 "sections": {
@@ -14143,25 +14143,25 @@
                 },
                 "leave": {
                     "title": "Verlaten zonder op te slaan?",
-                    "body": "Uw wijzigingen in de tekst van de startpagina zijn niet opgeslagen.",
+                    "body": "Je wijzigingen in de tekst van de startpagina zijn niet opgeslagen.",
                     "stay": "Op deze pagina blijven",
                     "leave": "Verlaten zonder op te slaan"
                 },
                 "conflict": {
-                    "title": "De tekst is gewijzigd sinds u hem opende",
-                    "body": "Iemand anders heeft hem opgeslagen of een run heeft hem opnieuw geschreven. Van u is niets opgeslagen. Kopieer uw tekst om hem te bewaren, laad daarna de andere versie en voeg uw wijzigingen daaraan toe.",
+                    "title": "De tekst is gewijzigd sinds je hem opende",
+                    "body": "Iemand anders heeft hem opgeslagen of een run heeft hem opnieuw geschreven. Van jou is niets opgeslagen. Kopieer je tekst om hem te bewaren, laad daarna de andere versie en voeg je wijzigingen daaraan toe.",
                     "keepEditing": "Verder bewerken",
                     "copyMine": "Mijn tekst kopiëren",
-                    "copied": "Uw tekst is gekopieerd.",
-                    "copyFailed": "Uw tekst kon niet worden gekopieerd. Selecteer hem in het formulier en kopieer hem daar.",
+                    "copied": "Je tekst is gekopieerd.",
+                    "copyFailed": "Je tekst kon niet worden gekopieerd. Selecteer hem in het formulier en kopieer hem daar.",
                     "loadTheirs": "Andere versie laden"
                 },
                 "errors": {
                     "unreadable": "Het bestand site.yml in de datarepository is geen geldige YAML. Corrigeer het bestand en probeer het opnieuw.",
                     "notGenerated": "Er is nog geen tekst voor de startpagina. Genereer eerst de site.",
                     "invalid": "Een van de teksten is te lang of een link is niet toegestaan. Corrigeer dit en sla opnieuw op.",
-                    "withheld": "Er is geen pull request geopend omdat de controles van dit Work niet zijn geslaagd. Uw wijziging staat op de branch {branch} van de datarepository.",
-                    "noAnswer": "Er kwam geen antwoord, dus uw tekst is misschien niet opgeslagen. Sla hem opnieuw op."
+                    "withheld": "Er is geen pull request geopend omdat de controles van dit Work niet zijn geslaagd. Je wijziging staat op de branch {branch} van de datarepository.",
+                    "noAnswer": "Er kwam geen antwoord, dus je tekst is misschien niet opgeslagen. Sla hem opnieuw op."
                 }
             }
         },
@@ -14174,7 +14174,7 @@
             "templates": {
                 "label": "Begin met een sjabloon (optioneel)",
                 "loading": "Sjablonen laden…",
-                "loadFailed": "De sjablonen konden niet worden geladen. U kunt er op de volgende pagina nog steeds een kiezen.",
+                "loadFailed": "De sjablonen konden niet worden geladen. Je kunt er op de volgende pagina nog steeds een kiezen.",
                 "retry": "Opnieuw proberen",
                 "showAll": "Alle sjablonen ({count})",
                 "showFewer": "Minder sjablonen"

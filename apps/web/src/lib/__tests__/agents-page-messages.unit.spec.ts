@@ -8,7 +8,11 @@ import { describeAreaStrings } from './area-strings';
 describeAreaStrings({
     name: 'Agents',
     root: 'dashboard.agentsPage',
-    sameInEveryLocale: ['card.scopeWork', 'capabilities.accessLevels.scopes.work'],
+    sameInEveryLocale: [
+        'pause.noteCounter',
+        'card.scopeWork',
+        'capabilities.accessLevels.scopes.work',
+    ],
     // `agent-pages-messages.unit.spec.ts` checks these, with their plural forms.
     leftOut: [
         'overview',
@@ -71,6 +75,20 @@ describeAreaStrings({
             'vi',
             'zh',
         ],
+        'work.runsCount': ['nl'],
+        'identity.notes': ['fr'],
+        'held.count': ['nl'],
+        'held.kindEmail': ['id', 'it', 'vi'],
+        'held.kindOther': ['nl'],
+        'instructionLoad.tokens': ['es', 'nl', 'pt'],
+        'promptPreview.model.title': ['id', 'nl', 'pl', 'tr'],
+        'promptPreview.model.provider': ['it', 'nl'],
+        'promptPreview.model.model': ['id', 'nl', 'pl', 'tr'],
+        'promptPreview.parts.message': ['fr'],
+        'promptPreview.tools.title': ['nl'],
+        'find.status': ['de', 'id', 'nl', 'pl', 'pt'],
+        'find.scope': ['nl'],
+        'transfer.previewName': ['de'],
     },
 });
 

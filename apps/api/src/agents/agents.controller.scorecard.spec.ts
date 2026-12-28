@@ -34,7 +34,7 @@ describe('AgentsController: counted scorecard metrics', () => {
     const withCounts = jest.fn(async () => [counted]);
 
     function build(scorecards?: { withCounts: jest.Mock }): AgentsController {
-        const unused = Array.from({ length: 18 }, () => undefined);
+        const unused = Array.from({ length: 19 }, () => undefined);
         const deps = [service, ...unused, scorecards];
         return new AgentsController(
             ...(deps as unknown as ConstructorParameters<typeof AgentsController>),

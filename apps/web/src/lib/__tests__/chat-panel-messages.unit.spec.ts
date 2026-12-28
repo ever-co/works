@@ -89,7 +89,7 @@ const enLeaves = PATHS.flatMap((path) => leaves(en, path));
 describe('chat panel, conversation and mention strings', () => {
     it('covers every path in en.json', () => {
         expect(localeNames()).toHaveLength(21);
-        expect(enLeaves).toHaveLength(47);
+        expect(enLeaves).toHaveLength(48);
     });
 
     it.each(localeNames())('is complete, valid and translated in %s', (locale) => {
