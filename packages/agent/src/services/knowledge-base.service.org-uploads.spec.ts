@@ -40,7 +40,14 @@ describe('KnowledgeBaseService — global Memory uploads', () => {
         findByIdForOrg: jest.Mock;
         listPagedForOrg: jest.Mock;
     };
-    let documentRepo: { create: jest.Mock; findById: jest.Mock };
+    let documentRepo: {
+        create: jest.Mock;
+        findById: jest.Mock;
+        pathExists: jest.Mock;
+        findExistingPath: jest.Mock;
+        findPathNestingClash: jest.Mock;
+        findPathsWithStem: jest.Mock;
+    };
     let overlayDispatcher: { dispatchKbOrgOverlayFanout: jest.Mock };
     let storage: { providerName: string; putObject: jest.Mock };
 
