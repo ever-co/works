@@ -39,6 +39,34 @@ export interface NotificationFanoutEvent {
 
 export const NOTIFICATION_FANOUT_EVENT = 'notifications-v2.fanout-requested';
 
+/** What a Work was doing when it stopped, for the words of the notification. */
+export type GenerationOperation = 'generation' | 'import' | 'source-sync';
+
+const GENERATION_FAILURE_TEXTS: Record<
+    GenerationOperation,
+    { readonly title: string; readonly message: (workName: string) => string }
+> = {
+    generation: {
+        title: 'Generation Failed',
+        message: (workName) => `The generation for "${workName}" stopped with an error.`,
+    },
+    import: {
+        title: 'Import Failed',
+        message: (workName) => `The import into "${workName}" stopped with an error.`,
+    },
+    'source-sync': {
+        title: 'Update Failed',
+        message: (workName) =>
+            `The scheduled update of "${workName}" from its source repository stopped with an error.`,
+    },
+};
+
+const GENERATION_FAILURE_NEXT_STEP = 'Open the Work to see what happened and to try again.';
+
+function generationFailureKey(workId: string): string {
+    return `generation_error_${workId}`;
+}
+
 @Injectable()
 export class NotificationService {
     private readonly logger = new Logger(NotificationService.name);
@@ -135,9 +163,16 @@ export class NotificationService {
      * `isSilent = true`. Persistent rows are never silent. Any failure while
      * resolving the choice writes a normal row — the in-app record is the
      * floor and a routing fault can never take it away.
+     *
+     * `renewWhenDismissed`: a dismissed row keeps its key, and the database
+     * allows one row per key, so nothing new can be written until the cleanup
+     * deletes it. A producer whose condition can come back takes the key away
+     * from the dismissed row first. Producers of one-off facts leave it out:
+     * for them the kept key is what stops a retry from ringing again.
      */
     private async writeInApp(
         dto: CreateNotificationDto,
+        options: { renewWhenDismissed?: boolean } = {},
     ): Promise<{ notification: Notification; created: boolean }> {
         // Check deduplication - if a notification with this key already exists and isn't dismissed, return it
         if (dto.deduplicationKey) {
@@ -150,6 +185,9 @@ export class NotificationService {
                     `Notification with deduplication key ${dto.deduplicationKey} already exists`,
                 );
                 return { notification: existing, created: false };
+            }
+            if (existing && options.renewWhenDismissed) {
+                await this.repository.releaseDeduplicationKey(dto.userId, dto.deduplicationKey);
             }
         }
 
@@ -547,18 +585,21 @@ export class NotificationService {
         // and cap error message to prevent internal detail leakage.
         const safeName = this.sanitizeLabel(workName);
         const safeError = this.sanitizeErrorMessage(errorMessage);
-        const inApp = await this.writeInApp({
-            eventKey: 'generation_error',
-            userId,
-            type: NotificationType.ERROR,
-            category: NotificationCategory.GENERATION,
-            title: 'Generation Failed',
-            message: `Generation for "${safeName}" failed: ${safeError}`,
-            actionUrl: `/works/${workId}`,
-            actionLabel: 'View Work',
-            metadata: { workId, workName },
-            deduplicationKey: `generation_error_${workId}`,
-        });
+        const inApp = await this.writeInApp(
+            {
+                eventKey: 'generation_error',
+                userId,
+                type: NotificationType.ERROR,
+                category: NotificationCategory.GENERATION,
+                title: 'Generation Failed',
+                message: `Generation for "${safeName}" failed: ${safeError}`,
+                actionUrl: `/works/${workId}`,
+                actionLabel: 'View Work',
+                metadata: { workId, workName },
+                deduplicationKey: generationFailureKey(workId),
+            },
+            { renewWhenDismissed: true },
+        );
         await this.dispatchFanout({
             userId,
             eventKey: 'generation_error',
@@ -569,6 +610,62 @@ export class NotificationService {
             actionLabel: 'View Work',
             urgent: false,
         });
+    }
+
+    /**
+     * A generation, an import or a scheduled source update stopped on an error
+     * the platform has no message of its own for. The raw error text stays out:
+     * the Work page does not show it either, and this message can leave the
+     * platform through a channel.
+     *
+     * One notification per Work until it is dismissed or a run succeeds
+     * ({@link settleGenerationFailure}). The fanout goes out together with the
+     * new row only, so a schedule that keeps failing does not post to the
+     * person's channels on every run.
+     */
+    async notifyGenerationFailed(args: {
+        userId: string;
+        workId: string;
+        workName: string;
+        operation?: GenerationOperation;
+    }): Promise<void> {
+        const texts = GENERATION_FAILURE_TEXTS[args.operation ?? 'generation'];
+        const happened = texts.message(this.sanitizeLabel(args.workName));
+        const message = `${happened} ${GENERATION_FAILURE_NEXT_STEP}`;
+        const actionUrl = `/works/${args.workId}`;
+        const inApp = await this.writeInApp(
+            {
+                eventKey: 'generation_error',
+                userId: args.userId,
+                type: NotificationType.ERROR,
+                category: NotificationCategory.GENERATION,
+                title: texts.title,
+                message,
+                actionUrl,
+                actionLabel: 'View Work',
+                metadata: { workId: args.workId, workName: args.workName },
+                deduplicationKey: generationFailureKey(args.workId),
+            },
+            { renewWhenDismissed: true },
+        );
+        if (!inApp.created) return;
+        await this.dispatchFanout({
+            userId: args.userId,
+            eventKey: 'generation_error',
+            title: texts.title,
+            message,
+            actionUrl,
+            actionLabel: 'View Work',
+            urgent: false,
+        });
+    }
+
+    /**
+     * A run of the Work succeeded. The notification about an earlier failure
+     * stays in the bell, and the next failure is told as a new one.
+     */
+    async settleGenerationFailure(userId: string, workId: string): Promise<void> {
+        await this.repository.releaseDeduplicationKey(userId, generationFailureKey(workId));
     }
 
     async notifySchedulePaused(

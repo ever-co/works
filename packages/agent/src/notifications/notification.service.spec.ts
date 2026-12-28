@@ -13,6 +13,7 @@ function makeRepository(overrides: Record<string, jest.Mock> = {}) {
         dismiss: jest.fn(),
         getPersistentNotifications: jest.fn(),
         clearDeduplicationKey: jest.fn(),
+        releaseDeduplicationKey: jest.fn(),
         deleteExpired: jest.fn(),
         deleteOlderThan: jest.fn(),
         ...overrides,
@@ -576,6 +577,90 @@ describe('NotificationService', () => {
             expect(args.actionLabel).toBe('View Work');
             expect(args.metadata).toEqual({ workId: 'work-123', workName: 'Best Tools' });
             expect(args.deduplicationKey).toBe('generation_error_work-123');
+        });
+    });
+
+    describe('notifyGenerationFailed', () => {
+        type Row = Record<string, any>;
+
+        /** Behaves like the table: one row per person and key, dismissed or not. */
+        function makeTable() {
+            const rows: Row[] = [];
+            const holder = (userId: string, key: string) =>
+                rows.find((row) => row.userId === userId && row.deduplicationKey === key) ?? null;
+            const repository = makeRepository({
+                findByDeduplicationKey: jest.fn(async (userId, key) => holder(userId, key)),
+                create: jest.fn(async (dto: Row) => {
+                    if (holder(dto.userId, dto.deduplicationKey)) {
+                        throw Object.assign(new Error('duplicate'), { code: '23505' });
+                    }
+                    const row = { id: `n${rows.length + 1}`, isDismissed: false, ...dto };
+                    rows.push(row);
+                    return row;
+                }),
+                releaseDeduplicationKey: jest.fn(async (userId, key) => {
+                    const row = holder(userId, key);
+                    if (row) row.deduplicationKey = null;
+                }),
+            });
+            const emitter = { emit: jest.fn() };
+            const service = new NotificationService(repository as any, emitter as any);
+            return { rows, emitter, service };
+        }
+
+        const failure = { userId: 'u', workId: 'work-123', workName: 'Best <b>Tools</b>' };
+
+        it('names the Work and the next step, and links to the Work', async () => {
+            const { rows, emitter, service } = makeTable();
+
+            await service.notifyGenerationFailed(failure);
+
+            expect(rows[0]).toMatchObject({
+                eventKey: 'generation_error',
+                title: 'Generation Failed',
+                message:
+                    'The generation for "Best bTools/b" stopped with an error. Open the Work to see what happened and to try again.',
+                actionUrl: '/works/work-123',
+                deduplicationKey: 'generation_error_work-123',
+            });
+            expect(emitter.emit).toHaveBeenCalledWith(
+                NOTIFICATION_FANOUT_EVENT,
+                expect.objectContaining({ eventKey: 'generation_error', urgent: false }),
+            );
+        });
+
+        it('says it once while the Work keeps failing, in the app and on the channels', async () => {
+            const { rows, emitter, service } = makeTable();
+
+            await service.notifyGenerationFailed(failure);
+            await service.notifyGenerationFailed({ ...failure, operation: 'source-sync' });
+
+            expect(rows).toHaveLength(1);
+            expect(emitter.emit).toHaveBeenCalledTimes(1);
+        });
+
+        it('says it again after the notification was dismissed', async () => {
+            const { rows, emitter, service } = makeTable();
+            await service.notifyGenerationFailed(failure);
+            rows[0].isDismissed = true;
+
+            await service.notifyGenerationFailed(failure);
+
+            expect(rows.map((row) => row.isDismissed)).toEqual([true, false]);
+            expect(emitter.emit).toHaveBeenCalledTimes(2);
+        });
+
+        it('says it again after a run that worked, and keeps the earlier notification', async () => {
+            const { rows, service } = makeTable();
+            await service.notifyGenerationFailed(failure);
+
+            await service.settleGenerationFailure('u', 'work-123');
+            await service.notifyGenerationFailed({ ...failure, operation: 'import' });
+
+            expect(rows.map((row) => [row.title, row.isDismissed])).toEqual([
+                ['Generation Failed', false],
+                ['Import Failed', false],
+            ]);
         });
     });
 

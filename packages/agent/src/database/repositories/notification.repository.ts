@@ -177,4 +177,9 @@ export class NotificationRepository {
     async clearDeduplicationKey(userId: string, deduplicationKey: string): Promise<void> {
         await this.repository.update({ userId, deduplicationKey }, { isDismissed: true });
     }
+
+    /** The notification stays as it is; the next one with this key is written as a new row. */
+    async releaseDeduplicationKey(userId: string, deduplicationKey: string): Promise<void> {
+        await this.repository.update({ userId, deduplicationKey }, { deduplicationKey: null });
+    }
 }
