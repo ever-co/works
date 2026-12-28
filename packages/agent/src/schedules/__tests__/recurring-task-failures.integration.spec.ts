@@ -171,6 +171,18 @@ describe('RecurringTaskFailuresListener', () => {
         expect((await reload()).recurrencePausedAt).toEqual(after.recurrencePausedAt);
     });
 
+    it('keeps the reason of its pause when a second try works afterwards', async () => {
+        for (let count = 0; count < 4; count += 1) await failedFire();
+        const last = await failedFire();
+        const retry = await startRun(last, { createdAt: new Date(Date.now() + 60_000) });
+        await runs.markCompleted(retry.id, 'done');
+
+        const after = await reload();
+        expect(after.recurrenceAutoPausedAt).toBeInstanceOf(Date);
+        expect(after.recurrenceFailureStreak).toBe(5);
+        expect(after.recurrenceLastError).toBe(ERROR);
+    });
+
     it('starts again at zero after a fire that worked', async () => {
         for (let count = 0; count < 4; count += 1) await failedFire();
         const good = await startRun(await fire());

@@ -1325,7 +1325,9 @@ export class TaskRepository {
     /**
      * Failing schedules — a fire worked: the failures in a row before it end. `remaining` is what
      * newer fires added since. Writes only while the streak is still `judgedStreak`, the one the
-     * caller decided by, so a failure counted in the meantime is never wiped.
+     * caller decided by, so a failure counted in the meantime is never wiped. A template the
+     * platform paused keeps its failures: they are the reason the pages show for the pause, until
+     * somebody resumes it.
      */
     async endRecurrenceFailures(
         templateId: string,
@@ -1343,6 +1345,7 @@ export class TaskRepository {
             .set(patch)
             .where('id = :id', { id: templateId })
             .andWhere('recurrenceFailureStreak = :judgedStreak', { judgedStreak })
+            .andWhere('recurrenceAutoPausedAt IS NULL')
             .execute();
         return (result.affected ?? 0) > 0;
     }
