@@ -335,6 +335,17 @@ export class UploadSkillFileDto {
     kind?: (typeof SKILL_FILE_KINDS)[number];
 }
 
+/** `POST /api/skills/:id/update-from-catalog`. */
+export class UpdateSkillFromCatalogDto {
+    @ApiPropertyOptional({
+        description:
+            'contentHash of the text the person saw. A Skill edited since then is not updated (409).',
+    })
+    @IsOptional()
+    @Matches(/^[0-9a-f]{64}$/)
+    seenContentHash?: string;
+}
+
 export class InstallCatalogSkillDto {
     @ApiProperty({ pattern: '^[a-z0-9-]{1,80}$' })
     @IsString()

@@ -4672,6 +4672,22 @@
                 "keep": "Manter",
                 "discardFailed": "Não foi possível descartar o rascunho. Tente novamente.",
                 "cancel": "Cancelar"
+            },
+            "update": {
+                "badge": "Atualização disponível",
+                "badgeHint": "O catálogo tem a versão {version}",
+                "notice": "O catálogo tem a versão {version} desta habilidade. Você tem a {installed}.",
+                "open": "Atualizar para {version}",
+                "title": "Atualizar {skill} para a versão {version}?",
+                "description": "A nova versão substitui o título, a descrição, os campos de cabeçalho e as instruções. Os vínculos da habilidade, seu comando e seus arquivos permanecem.",
+                "changed": "Você alterou esta habilidade depois de instalá-la. A atualização substitui suas alterações. Para mantê-las, cancele e copie seu texto antes.",
+                "maybeChanged": "Se você alterou esta habilidade depois de instalá-la, a atualização substitui suas alterações. Para mantê-las, cancele e copie seu texto antes.",
+                "cancel": "Cancelar",
+                "confirm": "Atualizar",
+                "updated": "{skill} agora está na versão {version}.",
+                "failed": "A habilidade não foi atualizada. Tente novamente.",
+                "changedMeanwhile": "Esta habilidade foi alterada nesse meio-tempo. Recarregue a página e depois atualize-a.",
+                "upToDate": "O catálogo não tem uma versão mais recente no momento. Recarregue a página para ver o estado atual."
             }
         },
         "skillPackage": {

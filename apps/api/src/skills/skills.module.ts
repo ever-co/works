@@ -3,6 +3,7 @@ import { SkillCaptureModule, SkillsModule as AgentSkillsModule } from '@ever-wor
 import { FacadesModule } from '@ever-works/agent/facades';
 import { DatabaseModule } from '@ever-works/agent/database';
 import { DistributedTaskLockService } from '@ever-works/agent/cache';
+import { SkillCatalogUpdatesService } from './skill-catalog-updates.service';
 import { SkillsController } from './skills.controller';
 import { SkillCaptureController } from './skill-capture.controller';
 import { SkillBindingsController } from './skill-bindings.controller';
@@ -38,6 +39,7 @@ import { UploadsModule } from '../uploads/uploads.module';
     controllers: [SkillCaptureController, SkillsController, SkillBindingsController],
     providers: [
         SkillFileContentReaderService,
+        SkillCatalogUpdatesService,
         SkillReadinessSweepCronService,
         DistributedTaskLockService,
     ],

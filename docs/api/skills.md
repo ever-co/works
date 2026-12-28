@@ -24,14 +24,28 @@ All routes are `@CurrentUser()`-scoped. Cross-user reads return 404.
 
 ## Installed Skills (per-user)
 
-| Method | Path                  | Description                                                                                  |
-| ------ | --------------------- | -------------------------------------------------------------------------------------------- |
-| GET    | `/api/skills`         | List my Skills (filter: ownerType / ownerId / search).                                       |
-| GET    | `/api/skills/:id`     | Get one.                                                                                     |
-| POST   | `/api/skills`         | Create a custom Skill. (30/min)                                                              |
-| PATCH  | `/api/skills/:id`     | Update body / frontmatter. (60/min — autosave-friendly)                                      |
-| DELETE | `/api/skills/:id`     | Delete (cascades to bindings). (30/min)                                                      |
-| POST   | `/api/skills/install` | Install a catalog skill at the requested scope. Body: `{slug, ownerType, ownerId}`. (60/min) |
+| Method | Path                                  | Description                                                                                          |
+| ------ | ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| GET    | `/api/skills`                         | List my Skills (filter: ownerType / ownerId / search).                                               |
+| GET    | `/api/skills/:id`                     | Get one.                                                                                             |
+| POST   | `/api/skills`                         | Create a custom Skill. (30/min)                                                                      |
+| PATCH  | `/api/skills/:id`                     | Update body / frontmatter. (60/min — autosave-friendly)                                              |
+| DELETE | `/api/skills/:id`                     | Delete (cascades to bindings). (30/min)                                                              |
+| POST   | `/api/skills/install`                 | Install a catalog skill at the requested scope. Body: `{slug, ownerType, ownerId}`. (60/min)         |
+| POST   | `/api/skills/:id/update-from-catalog` | Replace an installed Skill by the newer version of its catalog. Body: `{seenContentHash?}`. (60/min) |
+
+List rows and `GET /api/skills/:id` carry `updateAvailable` and
+`latestCatalogVersion`: whether the catalog the Skill came from has a newer
+version. When the catalog does not answer within 1.5 seconds, they say no
+update, and the next read has the answer. The versions of a catalog are kept for
+five minutes, so a new one can show that much later. One Skill also carries
+`changedSinceInstall`: `true` when it was edited after it was installed, `null`
+when that is not known.
+
+`update-from-catalog` answers 409 with the code `skill_up_to_date` when there is
+nothing newer, and with `skill_changed_meanwhile` when `seenContentHash` is not
+the Skill's current `contentHash`. Bindings, files, the command and the switch
+stay as they are.
 
 ## A Skill from a finished run
 

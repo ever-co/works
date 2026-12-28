@@ -4917,6 +4917,22 @@
                 "keep": "Keep it",
                 "discardFailed": "The draft could not be discarded. Try again.",
                 "cancel": "Cancel"
+            },
+            "update": {
+                "badge": "Update available",
+                "badgeHint": "The catalog has version {version}",
+                "notice": "The catalog has version {version} of this Skill. You have {installed}.",
+                "open": "Update to {version}",
+                "title": "Update {skill} to version {version}?",
+                "description": "The new version replaces the title, the description, the header fields and the instructions. What the Skill is attached to, its command and its files stay.",
+                "changed": "You changed this Skill after you installed it. The update replaces your changes. To keep them, cancel and copy your text first.",
+                "maybeChanged": "If you changed this Skill after you installed it, the update replaces your changes. To keep them, cancel and copy your text first.",
+                "cancel": "Cancel",
+                "confirm": "Update",
+                "updated": "{skill} is now at version {version}.",
+                "failed": "The Skill was not updated. Try again.",
+                "changedMeanwhile": "This Skill was changed in the meantime. Reload the page, then update it.",
+                "upToDate": "The catalog has no newer version right now. Reload the page to see the current state."
             }
         },
         "skillPackage": {

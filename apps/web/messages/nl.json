@@ -4672,6 +4672,22 @@
                 "keep": "Behouden",
                 "discardFailed": "Het concept kon niet worden weggegooid. Probeer het opnieuw.",
                 "cancel": "Annuleren"
+            },
+            "update": {
+                "badge": "Update beschikbaar",
+                "badgeHint": "De catalogus heeft versie {version}",
+                "notice": "De catalogus heeft versie {version} van deze vaardigheid. Jij hebt {installed}.",
+                "open": "Bijwerken naar {version}",
+                "title": "{skill} bijwerken naar versie {version}?",
+                "description": "De nieuwe versie vervangt de titel, de beschrijving, de kopvelden en de instructies. Waaraan de vaardigheid is gekoppeld, de opdracht en de bestanden blijven.",
+                "changed": "Je hebt deze vaardigheid gewijzigd nadat je die installeerde. De update vervangt je wijzigingen. Wil je ze houden, annuleer dan en kopieer eerst je tekst.",
+                "maybeChanged": "Als je deze vaardigheid na de installatie hebt gewijzigd, vervangt de update je wijzigingen. Wil je ze houden, annuleer dan en kopieer eerst je tekst.",
+                "cancel": "Annuleren",
+                "confirm": "Bijwerken",
+                "updated": "{skill} heeft nu versie {version}.",
+                "failed": "De vaardigheid is niet bijgewerkt. Probeer het opnieuw.",
+                "changedMeanwhile": "Deze vaardigheid is intussen gewijzigd. Laad de pagina opnieuw en werk die daarna bij.",
+                "upToDate": "De catalogus heeft nu geen nieuwere versie. Laad de pagina opnieuw om de huidige stand te zien."
             }
         },
         "skillPackage": {

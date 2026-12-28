@@ -4703,6 +4703,22 @@
                 "keep": "Conserver",
                 "discardFailed": "Le brouillon n'a pas pu être abandonné. Réessayez.",
                 "cancel": "Annuler"
+            },
+            "update": {
+                "badge": "Mise à jour disponible",
+                "badgeHint": "Le catalogue propose la version {version}",
+                "notice": "Le catalogue propose la version {version} de cette compétence. Vous avez la {installed}.",
+                "open": "Passer à la version {version}",
+                "title": "Mettre à jour {skill} vers la version {version} ?",
+                "description": "La nouvelle version remplace le titre, la description, les champs d’en-tête et les instructions. Les associations de la compétence, sa commande et ses fichiers restent.",
+                "changed": "Vous avez modifié cette compétence après l’avoir installée. La mise à jour remplace vos modifications. Pour les garder, annulez et copiez d’abord votre texte.",
+                "maybeChanged": "Si vous avez modifié cette compétence après l’avoir installée, la mise à jour remplace vos modifications. Pour les garder, annulez et copiez d’abord votre texte.",
+                "cancel": "Annuler",
+                "confirm": "Mettre à jour",
+                "updated": "{skill} est maintenant à la version {version}.",
+                "failed": "La compétence n’a pas été mise à jour. Réessayez.",
+                "changedMeanwhile": "Cette compétence a été modifiée entre-temps. Rechargez la page, puis mettez-la à jour.",
+                "upToDate": "Le catalogue n’a pas de version plus récente pour le moment. Rechargez la page pour voir l’état actuel."
             }
         },
         "skillPackage": {

@@ -157,6 +157,37 @@ export async function saveSkillCommandAction(
     }
 }
 
+export type SkillUpdateRefusal = 'changedMeanwhile' | 'upToDate';
+
+export type UpdateSkillFromCatalogResult =
+    | { success: true; title: string; version: string }
+    | { success: false; reason: SkillUpdateRefusal };
+
+function updateRefusalOf(error: unknown): SkillUpdateRefusal | null {
+    if (!(error instanceof ApiResponseError)) return null;
+    if (error.code === 'skill_changed_meanwhile') return 'changedMeanwhile';
+    if (error.code === 'skill_up_to_date') return 'upToDate';
+    return null;
+}
+
+/** Installs the newer catalog version. A refusal comes back as a value, like in `saveSkillCommandAction`. */
+export async function updateSkillFromCatalogAction(
+    id: string,
+    seenContentHash: string,
+): Promise<UpdateSkillFromCatalogResult> {
+    try {
+        const { title, version } = await skillsAPI.updateFromCatalog(id, seenContentHash);
+        revalidatePath('/skills');
+        revalidatePath('/agents');
+        revalidatePath(`/skills/${id}`);
+        return { success: true, title, version };
+    } catch (error) {
+        const reason = updateRefusalOf(error);
+        if (!reason) throw error;
+        return { success: false, reason };
+    }
+}
+
 export async function deleteSkillAction(id: string): Promise<{ deleted: true }> {
     const res = await skillsAPI.remove(id);
     revalidatePath('/skills');

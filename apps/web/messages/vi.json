@@ -4672,6 +4672,22 @@
                 "keep": "Giữ lại",
                 "discardFailed": "Không thể bỏ bản nháp. Hãy thử lại.",
                 "cancel": "Hủy"
+            },
+            "update": {
+                "badge": "Có bản cập nhật",
+                "badgeHint": "Danh mục có phiên bản {version}",
+                "notice": "Danh mục có phiên bản {version} của Skill này. Bạn đang dùng {installed}.",
+                "open": "Cập nhật lên {version}",
+                "title": "Cập nhật {skill} lên phiên bản {version}?",
+                "description": "Phiên bản mới thay thế tiêu đề, mô tả, các trường đầu tệp và hướng dẫn. Những nơi Skill được gắn, lệnh và tệp của Skill vẫn giữ nguyên.",
+                "changed": "Bạn đã thay đổi Skill này sau khi cài đặt. Bản cập nhật sẽ thay thế các thay đổi của bạn. Để giữ lại, hãy hủy và sao chép văn bản của bạn trước.",
+                "maybeChanged": "Nếu bạn đã thay đổi Skill này sau khi cài đặt, bản cập nhật sẽ thay thế các thay đổi của bạn. Để giữ lại, hãy hủy và sao chép văn bản của bạn trước.",
+                "cancel": "Hủy",
+                "confirm": "Cập nhật",
+                "updated": "{skill} hiện ở phiên bản {version}.",
+                "failed": "Chưa cập nhật được Skill. Hãy thử lại.",
+                "changedMeanwhile": "Skill này đã được thay đổi trong lúc đó. Hãy tải lại trang rồi cập nhật.",
+                "upToDate": "Hiện danh mục không có phiên bản mới hơn. Hãy tải lại trang để xem trạng thái hiện tại."
             }
         },
         "skillPackage": {

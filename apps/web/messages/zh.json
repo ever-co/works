@@ -4672,6 +4672,22 @@
                 "keep": "保留",
                 "discardFailed": "无法放弃草稿。请重试。",
                 "cancel": "取消"
+            },
+            "update": {
+                "badge": "有可用更新",
+                "badgeHint": "目录中有版本 {version}",
+                "notice": "目录中有此技能的版本 {version}。您当前的版本是 {installed}。",
+                "open": "更新到 {version}",
+                "title": "要将 {skill} 更新到版本 {version} 吗？",
+                "description": "新版本会替换标题、描述、头部字段和指令。技能的绑定、命令和文件保持不变。",
+                "changed": "您在安装后更改过此技能。更新会替换您的更改。如需保留，请先取消并复制您的文本。",
+                "maybeChanged": "如果您在安装后更改过此技能，更新会替换您的更改。如需保留，请先取消并复制您的文本。",
+                "cancel": "取消",
+                "confirm": "更新",
+                "updated": "{skill} 现已更新到版本 {version}。",
+                "failed": "技能未能更新。请重试。",
+                "changedMeanwhile": "此技能在此期间已被更改。请重新加载页面，然后再更新。",
+                "upToDate": "目录中目前没有更新的版本。请重新加载页面以查看当前状态。"
             }
         },
         "skillPackage": {
