@@ -8870,7 +8870,9 @@
                     "pause": "Mettre en pause",
                     "resume": "Reprendre",
                     "remove": "Retirer",
-                    "cancel": "Annuler"
+                    "cancel": "Annuler",
+                    "saveUnchecked": "Enregistrer quand même",
+                    "tryAgain": "Réessayer"
                 },
                 "empty": {
                     "title": "Aucun compte fournisseur pour l’instant",
@@ -8947,17 +8949,20 @@
                     "checkWorking": "{name} fonctionne.",
                     "checkRefused": "{provider} a refusé la clé de {name}. Remplacez la clé pour utiliser à nouveau ce compte.",
                     "checkExpired": "La clé de {name} a expiré. Remplacez la clé pour utiliser à nouveau ce compte.",
-                    "checkUnknown": "{provider} n’a pas pu être vérifié pour le moment. Réessayez dans quelques minutes."
+                    "checkUnknown": "{provider} n’a pas pu être vérifié pour le moment. Réessayez dans quelques minutes.",
+                    "addedUnchecked": "{name} est ajouté. Sa clé n’est pas encore vérifiée : {provider} sera interrogé de nouveau plus tard.",
+                    "replacedUnchecked": "Clé remplacée. Elle n’est pas encore vérifiée : {provider} sera interrogé de nouveau plus tard."
                 },
                 "errors": {
-                    "keyRefused": "{provider} n’a pas accepté cette clé ou n’a pas répondu. Rien n’a été enregistré. Vérifiez la clé et réessayez.",
+                    "keyRefused": "{provider} n’a pas accepté cette clé. Rien n’a été enregistré. Vérifiez la clé et réessayez.",
                     "duplicateName": "Vous avez déjà un compte nommé {name}. Choisissez un autre nom.",
                     "staleOrder": "Quelqu’un a changé l’ordre entre-temps. La liste est de nouveau à jour, refaites votre modification.",
                     "accountGone": "Ce compte a été retiré entre-temps.",
                     "missingKey": "Saisissez la clé.",
                     "missingName": "Donnez un nom au compte.",
                     "providerGone": "Ce fournisseur n’est plus installé.",
-                    "generic": "Cela n’a pas fonctionné. Réessayez."
+                    "generic": "Cela n’a pas fonctionné. Réessayez.",
+                    "keyNotChecked": "{provider} n’a pas pu vérifier cette clé pour le moment. Rien n’a été enregistré. Réessayez, ou enregistrez-la quand même : elle sera vérifiée de nouveau plus tard."
                 }
             },
             "modelDefaults": {

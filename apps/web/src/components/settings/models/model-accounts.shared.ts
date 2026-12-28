@@ -121,6 +121,7 @@ export function limitCount(limit: AccountLimit): number {
 
 export type RefusalText =
     | 'keyRefused'
+    | 'keyNotChecked'
     | 'duplicateName'
     | 'staleOrder'
     | 'accountGone'
@@ -131,6 +132,7 @@ export type RefusalText =
 
 const TEXT_OF_CODE: Record<string, RefusalText> = {
     credential_rejected: 'keyRefused',
+    credential_not_checked: 'keyNotChecked',
     duplicate_label: 'duplicateName',
     stale_order: 'staleOrder',
     not_found: 'accountGone',
@@ -147,6 +149,16 @@ export function refusalText(refusal: ModelAccountRefusal): RefusalText | null {
         return 'limitProvider';
     }
     return TEXT_OF_CODE[refusal.code] ?? null;
+}
+
+/** True when the provider gave no answer about the key, so the person may save it all the same. */
+export function mayBeSavedUnchecked(refusal: ModelAccountRefusal): boolean {
+    return refusal.code === 'credential_not_checked';
+}
+
+/** True for a key that was saved although the provider could not check it. */
+export function isUnchecked(account: ModelAccountView): boolean {
+    return account.health === 'unknown';
 }
 
 /** Says on a button that is switched off why it is. */

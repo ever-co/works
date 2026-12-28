@@ -8487,7 +8487,9 @@
                     "pause": "Metti in pausa",
                     "resume": "Riprendi",
                     "remove": "Rimuovi",
-                    "cancel": "Annulla"
+                    "cancel": "Annulla",
+                    "saveUnchecked": "Salva comunque",
+                    "tryAgain": "Riprova"
                 },
                 "empty": {
                     "title": "Ancora nessun account presso i provider",
@@ -8564,17 +8566,20 @@
                     "checkWorking": "{name} funziona.",
                     "checkRefused": "{provider} ha rifiutato la chiave di {name}. Sostituisci la chiave per usare di nuovo questo account.",
                     "checkExpired": "La chiave di {name} è scaduta. Sostituisci la chiave per usare di nuovo questo account.",
-                    "checkUnknown": "Non è stato possibile verificare {provider} in questo momento. Riprova tra qualche minuto."
+                    "checkUnknown": "Non è stato possibile verificare {provider} in questo momento. Riprova tra qualche minuto.",
+                    "addedUnchecked": "{name} è stato aggiunto. La sua chiave non è ancora verificata: {provider} verrà interpellato di nuovo più tardi.",
+                    "replacedUnchecked": "Chiave sostituita. Non è ancora verificata: {provider} verrà interpellato di nuovo più tardi."
                 },
                 "errors": {
-                    "keyRefused": "{provider} non ha accettato questa chiave o non ha risposto. Non è stato salvato nulla. Controlla la chiave e riprova.",
+                    "keyRefused": "{provider} non ha accettato questa chiave. Non è stato salvato nulla. Controlla la chiave e riprova.",
                     "duplicateName": "Hai già un account chiamato {name}. Scegli un altro nome.",
                     "staleOrder": "Nel frattempo qualcuno ha cambiato l’ordine. L’elenco è di nuovo aggiornato, quindi ripeti la modifica.",
                     "accountGone": "Nel frattempo questo account è stato rimosso.",
                     "missingKey": "Inserisci la chiave.",
                     "missingName": "Dai un nome all’account.",
                     "providerGone": "Questo provider non è più installato.",
-                    "generic": "Non ha funzionato. Riprova."
+                    "generic": "Non ha funzionato. Riprova.",
+                    "keyNotChecked": "{provider} non ha potuto verificare questa chiave in questo momento. Non è stato salvato nulla. Riprova oppure salvala comunque: verrà verificata di nuovo più tardi."
                 }
             },
             "modelDefaults": {

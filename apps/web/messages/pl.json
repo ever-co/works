@@ -8487,7 +8487,9 @@
                     "pause": "Wstrzymaj",
                     "resume": "Wznów",
                     "remove": "Usuń",
-                    "cancel": "Anuluj"
+                    "cancel": "Anuluj",
+                    "saveUnchecked": "Zapisz mimo to",
+                    "tryAgain": "Spróbuj ponownie"
                 },
                 "empty": {
                     "title": "Nie ma jeszcze kont u dostawców",
@@ -8564,17 +8566,20 @@
                     "checkWorking": "{name} działa.",
                     "checkRefused": "{provider} odrzuca klucz konta {name}. Wymień klucz, aby znowu używać tego konta.",
                     "checkExpired": "Klucz konta {name} wygasł. Wymień klucz, aby znowu używać tego konta.",
-                    "checkUnknown": "Nie udało się teraz sprawdzić {provider}. Spróbuj ponownie za kilka minut."
+                    "checkUnknown": "Nie udało się teraz sprawdzić {provider}. Spróbuj ponownie za kilka minut.",
+                    "addedUnchecked": "Dodano {name}. Klucz nie jest jeszcze sprawdzony: {provider} zostanie później zapytany ponownie.",
+                    "replacedUnchecked": "Klucz wymieniony. Nie jest jeszcze sprawdzony: {provider} zostanie później zapytany ponownie."
                 },
                 "errors": {
-                    "keyRefused": "{provider} nie przyjmuje tego klucza albo nie odpowiada. Nic nie zapisano. Sprawdź klucz i spróbuj ponownie.",
+                    "keyRefused": "{provider} nie przyjmuje tego klucza. Nic nie zapisano. Sprawdź klucz i spróbuj ponownie.",
                     "duplicateName": "Masz już konto o nazwie {name}. Wybierz inną nazwę.",
                     "staleOrder": "Ktoś w międzyczasie zmienił kolejność. Lista jest znowu aktualna, więc powtórz swoją zmianę.",
                     "accountGone": "To konto zostało w międzyczasie usunięte.",
                     "missingKey": "Wpisz klucz.",
                     "missingName": "Nadaj kontu nazwę.",
                     "providerGone": "Ten dostawca nie jest już zainstalowany.",
-                    "generic": "Nie udało się. Spróbuj ponownie."
+                    "generic": "Nie udało się. Spróbuj ponownie.",
+                    "keyNotChecked": "{provider} nie może teraz sprawdzić tego klucza. Nic nie zapisano. Spróbuj ponownie albo zapisz go mimo to: zostanie sprawdzony później."
                 }
             },
             "modelDefaults": {

@@ -8487,7 +8487,9 @@
                     "pause": "Jeda",
                     "resume": "Lanjutkan",
                     "remove": "Hapus",
-                    "cancel": "Batal"
+                    "cancel": "Batal",
+                    "saveUnchecked": "Tetap simpan",
+                    "tryAgain": "Coba lagi"
                 },
                 "empty": {
                     "title": "Belum ada akun penyedia",
@@ -8564,17 +8566,20 @@
                     "checkWorking": "{name} berfungsi.",
                     "checkRefused": "{provider} menolak kunci {name}. Ganti kuncinya untuk memakai akun ini lagi.",
                     "checkExpired": "Kunci {name} sudah kedaluwarsa. Ganti kuncinya untuk memakai akun ini lagi.",
-                    "checkUnknown": "{provider} tidak dapat diperiksa saat ini. Coba lagi dalam beberapa menit."
+                    "checkUnknown": "{provider} tidak dapat diperiksa saat ini. Coba lagi dalam beberapa menit.",
+                    "addedUnchecked": "{name} ditambahkan. Kuncinya belum diperiksa: {provider} akan ditanya lagi nanti.",
+                    "replacedUnchecked": "Kunci diganti. Kunci belum diperiksa: {provider} akan ditanya lagi nanti."
                 },
                 "errors": {
-                    "keyRefused": "{provider} tidak menerima kunci ini atau tidak merespons. Tidak ada yang disimpan. Periksa kuncinya lalu coba lagi.",
+                    "keyRefused": "{provider} tidak menerima kunci ini. Tidak ada yang disimpan. Periksa kuncinya lalu coba lagi.",
                     "duplicateName": "Anda sudah memiliki akun bernama {name}. Pilih nama lain.",
                     "staleOrder": "Seseorang mengubah urutannya sementara itu. Daftarnya sudah terbaru lagi, jadi ulangi perubahan Anda.",
                     "accountGone": "Akun ini sudah dihapus sementara itu.",
                     "missingKey": "Masukkan kuncinya.",
                     "missingName": "Beri akun ini nama.",
                     "providerGone": "Penyedia ini tidak lagi terpasang.",
-                    "generic": "Tidak berhasil. Coba lagi."
+                    "generic": "Tidak berhasil. Coba lagi.",
+                    "keyNotChecked": "{provider} tidak dapat memeriksa kunci ini sekarang. Tidak ada yang disimpan. Coba lagi, atau simpan saja: kunci ini diperiksa lagi nanti."
                 }
             },
             "modelDefaults": {

@@ -134,6 +134,43 @@ describe('ModelSettings', () => {
         });
     });
 
+    it('offers to save a key the provider could not check', async () => {
+        const request = {
+            providerPluginId: 'provider-a',
+            label: 'Company key',
+            credentials: { apiKey: 'sk-example' },
+            position: 'last',
+        };
+        actions.addModelAccountAction
+            .mockResolvedValueOnce({
+                success: false,
+                refusal: { message: 'raw', code: 'credential_not_checked', limitScope: null },
+            })
+            .mockResolvedValueOnce({ success: true, data: { ...COMPANY, health: 'unknown' } });
+        show([PERSONAL]);
+        fireEvent.click(screen.getByTestId('model-accounts-add-provider-a'));
+        const name = await screen.findByLabelText('Account name');
+        fireEvent.change(name, { target: { value: 'Company key' } });
+        fireEvent.change(screen.getByLabelText('API key'), { target: { value: 'sk-example' } });
+        fireEvent.click(screen.getByTestId('model-account-submit'));
+
+        const reason = await screen.findByRole('alert');
+        expect(reason).toHaveTextContent("Provider A couldn't check this key right now");
+        expect(screen.getByRole('button', { name: 'Try again' })).toBeEnabled();
+        fireEvent.click(screen.getByRole('button', { name: 'Save anyway' }));
+
+        await waitFor(() =>
+            expect(toast.success).toHaveBeenCalledWith(
+                "Company key is added. Its key isn't checked yet: Provider A is asked again later.",
+            ),
+        );
+        expect(actions.addModelAccountAction).toHaveBeenNthCalledWith(1, request);
+        expect(actions.addModelAccountAction).toHaveBeenNthCalledWith(2, {
+            ...request,
+            saveUnchecked: true,
+        });
+    });
+
     it('says which account takes over before one is removed', async () => {
         actions.removeModelAccountAction.mockResolvedValue({ success: true, data: null });
         show([PERSONAL, COMPANY]);

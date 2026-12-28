@@ -8487,7 +8487,9 @@
                     "pause": "Pausar",
                     "resume": "Retomar",
                     "remove": "Remover",
-                    "cancel": "Cancelar"
+                    "cancel": "Cancelar",
+                    "saveUnchecked": "Salvar mesmo assim",
+                    "tryAgain": "Tentar novamente"
                 },
                 "empty": {
                     "title": "Ainda não há contas de provedores",
@@ -8564,17 +8566,20 @@
                     "checkWorking": "{name} funciona.",
                     "checkRefused": "{provider} recusou a chave de {name}. Substitua a chave para voltar a usar esta conta.",
                     "checkExpired": "A chave de {name} expirou. Substitua a chave para voltar a usar esta conta.",
-                    "checkUnknown": "Não foi possível verificar {provider} agora. Tente novamente em alguns minutos."
+                    "checkUnknown": "Não foi possível verificar {provider} agora. Tente novamente em alguns minutos.",
+                    "addedUnchecked": "{name} foi adicionada. A chave ainda não foi verificada: {provider} será consultado de novo mais tarde.",
+                    "replacedUnchecked": "Chave substituída. Ela ainda não foi verificada: {provider} será consultado de novo mais tarde."
                 },
                 "errors": {
-                    "keyRefused": "{provider} não aceitou esta chave ou não respondeu. Nada foi salvo. Confira a chave e tente novamente.",
+                    "keyRefused": "{provider} não aceitou esta chave. Nada foi salvo. Confira a chave e tente novamente.",
                     "duplicateName": "Você já tem uma conta chamada {name}. Escolha outro nome.",
                     "staleOrder": "Alguém mudou a ordem nesse meio-tempo. A lista está atualizada de novo, então repita sua alteração.",
                     "accountGone": "Esta conta foi removida nesse meio-tempo.",
                     "missingKey": "Informe a chave.",
                     "missingName": "Dê um nome à conta.",
                     "providerGone": "Este provedor não está mais instalado.",
-                    "generic": "Não funcionou. Tente novamente."
+                    "generic": "Não funcionou. Tente novamente.",
+                    "keyNotChecked": "{provider} não conseguiu verificar esta chave agora. Nada foi salvo. Tente novamente ou salve mesmo assim: ela será verificada de novo mais tarde."
                 }
             },
             "modelDefaults": {
