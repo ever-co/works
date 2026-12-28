@@ -1355,15 +1355,19 @@ export class AgentsController {
     @Get(':id/export')
     @ApiOperation({
         summary:
-            'Export one Agent as a JSON envelope (identity, files, runtime, avatar, skill bindings, budget).',
+            'Export one Agent as a JSON envelope (identity, files, runtime, avatar, skill bindings, budget). `portable=true` leaves out every id of this workspace, for a file that goes elsewhere.',
     })
     @HttpCode(HttpStatus.OK)
     @Throttle({ long: { limit: 30, ttl: 60_000 } })
     async exportOne(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
+        @Query('portable') portable?: string,
     ): Promise<AgentExportEnvelope> {
-        return this.exportService.exportOne(auth.userId, id, this.scopeContext?.getScope());
+        const scope = this.scopeContext?.getScope();
+        return this.exportService.exportOne(auth.userId, id, scope, {
+            portable: portable === 'true',
+        });
     }
 
     @Post('import')
