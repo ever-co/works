@@ -24,6 +24,7 @@ import { runScheduleNowAskingPastLimit } from './run-schedule-now';
 import { ReassignScheduleDialog } from './ReassignScheduleDialog';
 import { useDuplicateSchedule } from './use-duplicate-schedule';
 import { useResumeSchedule } from './use-resume-schedule';
+import { useWorkScheduleMessages } from './use-work-schedule-messages';
 import type {
     ScheduleControlName,
     ScheduleControlReasonKey,
@@ -123,7 +124,13 @@ export function ScheduleRowMenu({
     onChanged?: (updated?: ScheduleEntry) => void;
 }) {
     const t = useTranslations('dashboard.schedules');
-    const resumeThisSchedule = useResumeSchedule(schedule.id, onChanged);
+    const { announceWorkRun, explainResumeRefusal } = useWorkScheduleMessages(schedule);
+    const isWorkUpdate = schedule.sourceType === 'work_schedule';
+    const resumeThisSchedule = useResumeSchedule(
+        schedule.id,
+        onChanged,
+        isWorkUpdate ? explainResumeRefusal : undefined,
+    );
     const [pending, startTransition] = useTransition();
     const [missionConfirmOpen, setMissionConfirmOpen] = useState(false);
     const [reassignOpen, setReassignOpen] = useState(false);
@@ -139,6 +146,10 @@ export function ScheduleRowMenu({
     const announceRun = (result: ScheduleRunNowResult) => {
         if (result.kind === 'mission-tick') {
             toast.success(t('runNow.missionTickToast'));
+            return;
+        }
+        if (result.kind === 'work-update' || result.kind === 'data-sync') {
+            announceWorkRun(result);
             return;
         }
         if (result.parked && result.queuedReason === 'insufficient-credits') {

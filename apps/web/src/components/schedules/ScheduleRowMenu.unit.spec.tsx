@@ -21,7 +21,7 @@ const toastError = vi.fn();
 vi.mock('sonner', () => ({
     toast: {
         success: (...args: unknown[]) => toastSuccess(...args),
-        error: (m: string) => toastError(m),
+        error: (...args: unknown[]) => toastError(...args),
     },
 }));
 
@@ -78,11 +78,11 @@ function schedule(
     controls?: Partial<ScheduleControls>,
 ): ScheduleEntry {
     return {
-        id: 'data_sync:work-1',
-        sourceType: 'data_sync',
+        id: 'source_validation:work-1',
+        sourceType: 'source_validation',
         ownerType: 'work',
         ownerId: 'work-1',
-        ownerName: 'Docs data sync',
+        ownerName: 'Docs link check',
         ownerLink: '/works/work-1',
         cadenceRaw: '30m',
         cadenceHuman: 'Every 30 minutes',
@@ -210,9 +210,100 @@ describe('ScheduleRowMenu', () => {
         });
     });
 
+    describe('the schedules of a Work', () => {
+        const update = (controls: Partial<ScheduleControls>) =>
+            schedule(
+                {
+                    id: 'work_schedule:work-1',
+                    sourceType: 'work_schedule',
+                    ownerName: 'Garden guide',
+                    ownerLink: '/works/work-1/generator/schedule',
+                },
+                controls,
+            );
+        const sync = () =>
+            schedule(
+                { id: 'data_sync:work-1', sourceType: 'data_sync', ownerName: 'Garden guide' },
+                { runNow: true, disabledReasons: { pause: 'managedOnWork' } },
+            );
+        const syncAnswer = (outcome: 'synced' | 'started' | 'skipped', reason: string | null) => ({
+            ok: true as const,
+            result: {
+                kind: 'data-sync' as const,
+                scheduleId: 'data_sync:work-1',
+                workId: 'work-1',
+                ownerLink: '/works/work-1',
+                outcome,
+                reason,
+            },
+        });
+        const NAMED = '({"name":"Garden guide"})';
+
+        it('starts the update of a Work and offers to open the Work', async () => {
+            vi.mocked(runScheduleNow).mockResolvedValue({
+                ok: true,
+                result: {
+                    kind: 'work-update',
+                    scheduleId: 'work_schedule:work-1',
+                    workId: 'work-1',
+                    ownerLink: '/works/work-1/generator/schedule',
+                    nextRunAt: null,
+                },
+            });
+            render(
+                <ScheduleRowMenu
+                    schedule={update({ runNow: true, pause: true, disabledReasons: {} })}
+                />,
+            );
+            await openMenu('Garden guide');
+            fireEvent.click(screen.getByTestId('schedule-control-runNow'));
+
+            await waitFor(() => expect(toastSuccess).toHaveBeenCalled());
+            const [message, options] = toastSuccess.mock.calls[0];
+            expect(message).toBe(`${T}.workControls.updateStarted${NAMED}`);
+            options.action.onClick();
+            expect(push).toHaveBeenCalledWith('/works/work-1');
+        });
+
+        it('says what is missing when a Work cannot be resumed', async () => {
+            const refusal = { ok: false as const, reasonKey: null, status: 400, runId: null };
+            vi.mocked(resumeSchedule)
+                .mockResolvedValueOnce({ ...refusal, code: 'PLAN_LIMIT_EXCEEDED' })
+                .mockResolvedValueOnce({ ...refusal, code: 'RESUME_FAILED' });
+            render(<ScheduleRowMenu schedule={update({ resume: true, disabledReasons: {} })} />);
+            await openMenu('Garden guide');
+            fireEvent.click(screen.getByTestId('schedule-control-resume'));
+            await waitFor(() =>
+                expect(toastError).toHaveBeenCalledWith(`${T}.workControls.planLimit`),
+            );
+
+            await openMenu('Garden guide');
+            fireEvent.click(screen.getByTestId('schedule-control-resume'));
+            await waitFor(() => expect(toastError).toHaveBeenCalledTimes(2));
+            const [message, options] = toastError.mock.calls[1];
+            expect(message).toBe(`${T}.workControls.resumeRefused${NAMED}`);
+            options.action.onClick();
+            expect(push).toHaveBeenCalledWith('/works/work-1/generator/schedule');
+        });
+
+        it.each([
+            ['synced', null, 'synced', toastSuccess],
+            ['started', null, 'syncStarted', toastSuccess],
+            ['skipped', 'retry-backoff', 'syncRetryLater', toastError],
+            ['skipped', 'data-repo-too-large', 'syncSkipped', toastError],
+        ] as const)('a data sync that was %s (%s) says so', async (outcome, reason, key, toast) => {
+            vi.mocked(runScheduleNow).mockResolvedValue(syncAnswer(outcome, reason));
+            render(<ScheduleRowMenu schedule={sync()} />);
+            await openMenu('Garden guide');
+            fireEvent.click(screen.getByTestId('schedule-control-runNow'));
+            await waitFor(() => expect(toast).toHaveBeenCalled());
+            expect(toast.mock.calls[0][0]).toBe(`${T}.workControls.${key}${NAMED}`);
+        });
+    });
+
     it('lists all six controls in order; disabled ones keep their place and show their reason', async () => {
         render(<ScheduleRowMenu schedule={schedule()} />);
-        await openMenu('Docs data sync');
+        await openMenu('Docs link check');
 
         const order = ['runNow', 'pause', 'resume', 'edit', 'duplicate', 'reassign'].map(
             (control) => screen.getByTestId(`schedule-control-${control}`),
