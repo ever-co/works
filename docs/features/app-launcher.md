@@ -74,7 +74,7 @@ read your apps (`apps:read`). That read:
   need your own Ever Works session.
 
 The contract such an app builds against is published as an OpenAPI document,
-[`apw-11.openapi.yaml`](../specs/features/app-works/contracts/openapi/apw-11.openapi.yaml).
+[`apw-11.openapi.yaml`](https://github.com/ever-co/works/blob/develop/docs/specs/features/app-works/contracts/openapi/apw-11.openapi.yaml).
 
 ## What the launcher does not do
 
