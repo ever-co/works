@@ -164,6 +164,7 @@ describe('OrganizationMembershipService', () => {
                     role: 'admin',
                 });
                 await expect(service.ensureAdmin('o-1', 'u-2')).resolves.toBe(org);
+                await expect(service.mayAdminister(org as never, 'u-2')).resolves.toBe(true);
             });
 
             it('refuses a plain member (403) while ensureMember still lets them read', async () => {
@@ -177,6 +178,7 @@ describe('OrganizationMembershipService', () => {
                     ForbiddenException,
                 );
                 await expect(service.ensureMember('o-1', 'u-3')).resolves.toBe(org);
+                await expect(service.mayAdminister(org as never, 'u-3')).resolves.toBe(false);
             });
 
             it('fails closed when the role repositories are not bound', async () => {
@@ -199,6 +201,7 @@ describe('OrganizationMembershipService', () => {
                 role: 'member',
             });
             await expect(service.ensureAdmin('o-1', 'u-3')).resolves.toBe(org);
+            await expect(service.mayAdminister(org as never, 'u-3')).resolves.toBe(true);
             expect(memberRepository.findByOrgAndUser).not.toHaveBeenCalled();
         });
     });
