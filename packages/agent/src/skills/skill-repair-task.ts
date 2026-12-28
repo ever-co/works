@@ -44,7 +44,7 @@ export function skillRepairTaskDescription(
         `Skill id: ${skill.id}`,
         '',
         'Some steps only a person can do, such as entering a key or signing in to a service. Ask for those here and name them exactly. Never write a key or a password into this Task.',
-        'When everything is in place, close this Task. The Skill is checked again within the hour, or at once with "Re-check" on its page.',
+        'When everything is in place, close this Task. The Skill is checked again within two hours, or at once with "Re-check" on its page.',
     ].join('\n');
 }
 
