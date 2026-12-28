@@ -177,6 +177,25 @@ describe('Ask an agent to fix this (spec 6.3)', () => {
         await waitFor(() => expect(askAgent()?.disabled).toBe(true));
     });
 
+    it('closes only the request on Escape, and keeps what the person wrote', async () => {
+        getMock.mockResolvedValue({ success: true, data: detail });
+        const onClose = vi.fn();
+        render(withIntl(<AppBuildDrawer workId="w1" build={summary} onClose={onClose} canEdit />));
+        await waitFor(() => expect(askAgent()?.disabled).toBe(false));
+
+        fireEvent.click(askAgent() as HTMLButtonElement);
+        fireEvent.change(screen.getByTestId('app-change-text'), {
+            target: { value: 'Lower the heap to 4 GB.' },
+        });
+        fireEvent.keyDown(screen.getByTestId('app-change-text'), { key: 'Escape' });
+        await waitFor(() => expect(screen.queryByTestId('app-change-dialog')).toBeNull());
+        expect(onClose).not.toHaveBeenCalled();
+
+        fireEvent.click(askAgent() as HTMLButtonElement);
+        const field = screen.getByTestId('app-change-text') as HTMLTextAreaElement;
+        expect(field.value).toBe('Lower the heap to 4 GB.');
+    });
+
     it('is not offered to a viewer, nor while changes are paused', async () => {
         getMock.mockResolvedValue({ success: true, data: detail });
         const viewer = render(
