@@ -174,6 +174,30 @@ function applyAccountDeletionHeaders(response: NextResponse): NextResponse {
     return response;
 }
 
+/** The published view behind a share link, also under a workspace prefix. */
+function isSharedViewPage(pathname: string): boolean {
+    return withoutWorkspacePrefix(pathname).startsWith('/share/');
+}
+
+/**
+ * The address of a published view is its secret: no cache keeps the page, no site opened from it
+ * learns the address, and reading it leaves no cookie behind.
+ */
+function applySharedViewHeaders(response: NextResponse): NextResponse {
+    response.headers.set('Cache-Control', 'no-store');
+    response.headers.set('Referrer-Policy', 'no-referrer');
+    response.headers.delete('Set-Cookie');
+    response.headers.delete('x-middleware-set-cookie');
+    return response;
+}
+
+/** The headers of the pages that carry a secret or belong to nobody signed in. */
+function applyPageHeaders(pathname: string, response: NextResponse): NextResponse {
+    if (isAccountDeletionPage(pathname)) return applyAccountDeletionHeaders(response);
+    if (isSharedViewPage(pathname)) return applySharedViewHeaders(response);
+    return response;
+}
+
 function isPublicRoute(pathname: string): boolean {
     return PUBLIC_ROUTES.some((route) => {
         const matcher = match(route);
@@ -369,7 +393,7 @@ export default async function proxy(req: NextRequest) {
                 maxAge: 60 * 60 * 24 * 365,
             });
         }
-        return applySecurityHeaders(response);
+        return applyPageHeaders(legacy.rest, applySecurityHeaders(response));
     }
 
     // Safe compatibility for the one Organization URL shape shipped before
@@ -426,8 +450,7 @@ export default async function proxy(req: NextRequest) {
     if (isPublicRoute(pathname)) {
         const publicPage = await redirectSignedOutToPublicPage(req, pathname);
         if (publicPage) return publicPage;
-        const response = applySecurityHeaders(intlResponse);
-        return isAccountDeletionPage(pathname) ? applyAccountDeletionHeaders(response) : response;
+        return applyPageHeaders(pathname, applySecurityHeaders(intlResponse));
     }
 
     // 4) Static assets and API routes pass through. `isStaticAssetPath`
@@ -451,8 +474,8 @@ export default async function proxy(req: NextRequest) {
     // session cookie.
     const auth = await getAuthFromRequest();
     if (!auth.isAuthenticated || auth.isExpired) {
-        // A signed-out visit to a workspace-prefixed deletion page goes to the
-        // same, public, unprefixed page — not to /login. A redirect whose
+        // A signed-out visit to a workspace-prefixed deletion page or published
+        // view goes to the same, public, unprefixed page — not to /login. A redirect whose
         // Location has no fragment keeps the visitor's fragment, so a deletion
         // token in it would otherwise land on /login, where analytics run.
         // A Blueprint hand-off from Ever Platform's marketplace
@@ -460,7 +483,8 @@ export default async function proxy(req: NextRequest) {
         // sign-in, so the Blueprint and the install are not lost on the way.
         // `null` for every other address: sign-in then goes where it always did.
         const handoffSignIn = blueprintHandoffSignInHref(pathname, req.nextUrl.searchParams);
-        const target = isAccountDeletionPage(pathname)
+        const isSignedOutPage = isAccountDeletionPage(pathname) || isSharedViewPage(pathname);
+        const target = isSignedOutPage
             ? new URL(withoutWorkspacePrefix(pathname), req.url)
             : new URL(handoffSignIn ?? ROUTES.AUTH_LOGIN, req.url);
         const response = NextResponse.redirect(target);
@@ -498,7 +522,7 @@ export default async function proxy(req: NextRequest) {
     // `__Host-everworks_auth_token` here, once, while the fallback lasts; after its end a
     // left-over plain cookie is expired (the only place this request can write cookies).
     reconcileLegacyAuthCookie(req, response);
-    return isAccountDeletionPage(pathname) ? applyAccountDeletionHeaders(response) : response;
+    return applyPageHeaders(pathname, response);
 }
 
 export const config = {

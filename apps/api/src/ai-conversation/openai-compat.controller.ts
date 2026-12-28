@@ -11,6 +11,7 @@ import {
     Res,
     Headers,
     HttpCode,
+    HttpStatus,
     UsePipes,
     ValidationPipe,
 } from '@nestjs/common';
@@ -19,6 +20,7 @@ import { CurrentUser } from '../auth/decorators/user.decorator';
 import { AuthenticatedUser } from '../auth/types/auth.types';
 import { OpenAiChatCompletionRequestDto } from './dto/openai-compat.dto';
 import { OpenAiCompatService, isDemoRefusal } from './openai-compat.service';
+import { accountBudgetRefusal } from './account-budget-refusal';
 
 type OpenAiHttpResponse = {
     setHeader(name: string, value: string): void;
@@ -98,6 +100,13 @@ export class OpenAiCompatController {
             if (isDemoRefusal(error)) {
                 res.setHeader('Content-Type', 'application/json');
                 throw error;
+            }
+            const accountStop = accountBudgetRefusal(error);
+            if (accountStop) {
+                res.setHeader('Content-Type', 'application/json');
+                res.status(HttpStatus.PAYMENT_REQUIRED);
+                res.json({ error: accountStop });
+                return;
             }
             const message =
                 error instanceof Error ? error.message : 'AI provider currently unavailable';

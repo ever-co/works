@@ -28,6 +28,15 @@ export type ScheduleOwnerType =
 
 export type ScheduleStatus = 'active' | 'paused' | 'disabled' | 'error' | 'ended';
 
+/** The failures in a row of a recurring Task, as the row shows them. */
+export interface ScheduleFailures {
+    streak: number;
+    lastError: string | null;
+    /** Set when the platform paused it for failing. */
+    autoPausedAt: string | null;
+    pausesAfter: number;
+}
+
 /**
  * One unified schedule row returned by `GET /api/schedules`. Mirrors the
  * agent-side `ScheduleView` (kept as a local interface, matching the
@@ -55,6 +64,7 @@ export interface ScheduleEntry {
     controls?: ScheduleControls;
     pausedAt?: string | null;
     nextRunReasonKey?: ScheduleNextRunReasonKey | null;
+    failures?: ScheduleFailures | null;
     // Schedules on computers (FL-13) — workspace reads only.
     nodeId?: string | null;
     nodeName?: string | null;
@@ -116,7 +126,8 @@ export type ScheduleControlReasonKey =
     | 'noAuthoredForm'
     | 'notAvailableYet'
     | 'nodeOffline'
-    | 'consentMissing';
+    | 'consentMissing'
+    | 'runsOnComputer';
 
 export interface ScheduleControls {
     runNow: boolean;
@@ -127,6 +138,13 @@ export interface ScheduleControls {
     reassign: boolean;
     pauseNeedsAcknowledgement: boolean;
     disabledReasons: Partial<Record<ScheduleControlName, ScheduleControlReasonKey>>;
+}
+
+/** `POST /api/schedules/:id/duplicate`: the copy, paused. */
+export interface ScheduleCopy {
+    id: string;
+    name: string;
+    ownerLink: string;
 }
 
 /** `GET /api/schedules/page` — one page of the workspace list. */
@@ -268,5 +286,17 @@ export const schedulesAPI = {
     resume: async (id: string): Promise<ScheduleEntry> =>
         serverFetch<ScheduleEntry>(`/schedules/${encodeURIComponent(id)}/resume`, {
             method: 'POST',
+        }),
+
+    duplicate: async (id: string): Promise<ScheduleCopy> =>
+        serverFetch<ScheduleCopy>(`/schedules/${encodeURIComponent(id)}/duplicate`, {
+            method: 'POST',
+        }),
+
+    reassign: async (id: string, agentId: string): Promise<ScheduleEntry> =>
+        serverFetch<ScheduleEntry>(`/schedules/${encodeURIComponent(id)}/reassign`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ agentId }),
         }),
 };

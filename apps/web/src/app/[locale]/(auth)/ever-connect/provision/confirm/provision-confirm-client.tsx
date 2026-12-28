@@ -62,7 +62,7 @@ export function ProvisionConfirmClient({
     const [missionTitle, setMissionTitle] = useState(display?.firstMission?.title ?? '');
     const [missionGoal, setMissionGoal] = useState(display?.firstMission?.goal ?? '');
     const isPageReady = useMounted();
-    // Not the goal: the server's page has no field for it yet.
+    // Not the goal: its text can only be read until the page is ready.
     const formRef = useEarlyInput((textOf) => {
         setName(textOf('name'));
         setLegalName(textOf('legalName'));

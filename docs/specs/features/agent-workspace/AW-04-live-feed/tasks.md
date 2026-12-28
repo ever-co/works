@@ -375,7 +375,7 @@
 
 ### Closing the emission gaps
 
-- [ ] **T37 · P2.** New run action types.
+- [x] **T37 · P2.** New run action types.
     - `packages/agent/src/entities/activity-log.types.ts` — append `AGENT_RUN_STARTED`,
       `AGENT_RUN_COMPLETED`, `AGENT_RUN_FAILED` with a comment stating that `actionType` is a plain
       `varchar(50)`, so **no migration is required**, and that the three `agent_heartbeat_*` members
@@ -384,7 +384,7 @@
     - **Done**: `pnpm --filter @ever-works/agent test` green; the Activity page's existing type
       filter is unaffected.
 
-- [ ] **T38 · P2.** Emit run start and terminal records for all 5 trigger kinds.
+- [x] **T38 · P2.** Emit run start and terminal records for all 5 trigger kinds.
     - `packages/agent/src/agents/agent-run.service.ts`:
         - in `execute()` (line 247), emit `AGENT_RUN_STARTED` with
           `actorKind: 'agent'`, `actorAgentId`, `actorLabel` (the agent's current `name`) and

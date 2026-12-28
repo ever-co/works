@@ -3,18 +3,19 @@ id: commands
 title: CLI Commands
 sidebar_label: Commands
 sidebar_position: 2
-description: 'Every command group in the Ever Works CLI: auth, work (including register and per-Work plugins), the account-level plugins group, fleet for your computers, completion, and the kb Knowledge Base group, with their options and exit codes.'
+description: 'Every command group in the Ever Works CLI: auth, org for the organization you work in, work (including register and per-Work plugins), the account-level plugins group, fleet for your computers, completion, and the kb Knowledge Base group, with their options and exit codes.'
 ---
 
 # CLI Command Reference
 
 This page lists all available commands in the Ever Works CLI.
 
-The command is `works`, from the npm package `ever-works-cli`; `ever-works ...` and `ever works ...` do the same (see [Installation](./index.md#installation)). Six command groups are registered in `apps/cli/src/main.ts`:
+The command is `works`, from the npm package `ever-works-cli`; `ever-works ...` and `ever works ...` do the same (see [Installation](./index.md#installation)). Seven command groups are registered in `apps/cli/src/main.ts`:
 
 | Group        | Entry point                          | What it covers                                                                     |
 | ------------ | ------------------------------------ | ---------------------------------------------------------------------------------- |
 | `auth`       | `works auth …`                       | Browser, manual or Ever ID login, session status, logout                           |
+| `org`        | `works org …`                        | The organization you work in: list, choose                                         |
 | `work`       | `works work …`                       | The Work lifecycle, plus per-Work plugin management and repository registration    |
 | `plugins`    | `works plugins …`                    | Account-level plugin enable and configure, distribution and Agent Plugins commands |
 | `fleet`      | `works fleet …`                      | Your computers: sessions, commands, checkouts, machines, schedules, runners, costs |
@@ -74,6 +75,33 @@ Check the current authentication status and see who is logged in. It also checks
 ```bash
 works auth status
 ```
+
+## Organizations (`org`)
+
+Choose the organization your commands work in. Without a choice you work in your personal workspace.
+
+```bash
+works org list            # your organizations; * marks the one you work in
+works org use acme        # every command from now on works in acme
+works org use personal    # back to your personal workspace
+```
+
+`acme` is the short name `works org list` shows, the same one the dashboard writes in `/org/acme/dashboard`. `works org use` refuses a name that is not in that list. The choice is stored next to your session in `~/.ever-works/.credentials.json`. Signing in again as the same person keeps it; signing in as somebody else, or signing out, clears it. `works org list --json` prints `{ "ok": true, "data": { "current": "acme", "organizations": [{ "id", "slug", "name" }] } }`.
+
+For one command only, add `--org` before the group or after the command, or set `EVER_WORKS_SCOPE_SLUG`, the variable the [MCP server](../features/mcp-server.md#organization-scope) reads too:
+
+```bash
+works work create --org acme
+works --org acme work create
+EVER_WORKS_SCOPE_SLUG=acme works work create
+works --org personal work create
+```
+
+`--org` wins over the variable, and the variable wins over `works org use`. A text that cannot be a short name stops the command with exit code `2`.
+
+What the choice changes: a new Work is created in that organization, and what the API keeps per organization is read and written there. `works work list` still lists every Work you can open, whichever organization it belongs to. When the API refuses the organization, the command says which one it was and how to choose another.
+
+`auth`, `org`, `completion`, `work register` and `fleet tools` have no use for the option, so they do not take it after their name. `works fleet runners install` has an `--org` of its own, the GitHub organization of the runner, so there write yours first: `works --org acme fleet runners install …`.
 
 ## Work Management (`work`)
 
@@ -618,12 +646,12 @@ Locking freezes a document so agent runs stop rewriting it. `kb lock` and `kb un
 
 ## Exit Codes
 
-| Code  | When                                                                                                                                                                                                                                              |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `0`   | The command completed, or you answered no to a prompt. `work status` also exits `0` when you stop its polling with `Ctrl+C`: it traps `SIGINT` deliberately                                                                                       |
-| `1`   | The command failed: the CLI prints `An error occurred:` followed by the API's message, or `Network error` when `work register` cannot reach the API. Also a usage error caught by the argument parser, and a group run without a subcommand       |
-| `2`   | `work register`: no GitHub token, an `--api-url` that would leak the token over cleartext HTTP, or a `--webhook-url` that is not HTTPS. `fleet` and `completion`: a bad value the command checks itself, or a missing `--yes` or `--confirm-name` |
-| `124` | `fleet`: a command timed out                                                                                                                                                                                                                      |
+| Code  | When                                                                                                                                                                                                                                                                                                                              |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0`   | The command completed, or you answered no to a prompt. `work status` also exits `0` when you stop its polling with `Ctrl+C`: it traps `SIGINT` deliberately                                                                                                                                                                       |
+| `1`   | The command failed: the CLI prints `An error occurred:` followed by the API's message, or `Network error` when `work register` cannot reach the API. Also a usage error caught by the argument parser, and a group run without a subcommand                                                                                       |
+| `2`   | `work register`: no GitHub token, an `--api-url` that would leak the token over cleartext HTTP, or a `--webhook-url` that is not HTTPS. `fleet` and `completion`: a bad value the command checks itself, or a missing `--yes` or `--confirm-name`. Any command: an `--org` or `EVER_WORKS_SCOPE_SLUG` that cannot be a short name |
+| `124` | `fleet`: a command timed out                                                                                                                                                                                                                                                                                                      |
 
 Running `works` with no arguments prints the help on stdout and exits `0`, like `works --help`. A group such as `works auth`, `works kb` or `works fleet` run without a subcommand prints its help on stderr and exits `1`. `works work` alone prints its own list of subcommands and exits `0`. An unknown command or option, a missing required option and conflicting options (`auth login --manual --ever-id`) also exit `1`.
 

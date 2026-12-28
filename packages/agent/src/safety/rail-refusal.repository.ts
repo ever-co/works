@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Between, LessThan, Repository, type FindOptionsWhere } from 'typeorm';
+import { Between, In, LessThan, Not, Repository, type FindOptionsWhere } from 'typeorm';
 import {
     RAIL_REFUSAL_PAGE_SIZE,
     type ActionCategory,
@@ -28,13 +28,19 @@ export interface RecordRailRefusalInput {
     collapseKey: string;
 }
 
-export interface ListRailRefusalsFilter {
-    userId: string;
+/** Which refusals to look at, inside one owner's log. */
+export interface RailRefusalMatch {
     railId?: SafetyRailId | null;
     category?: ActionCategory | null;
     agentId?: string | null;
+}
+
+export interface ListRailRefusalsFilter extends RailRefusalMatch {
+    userId: string;
     from?: Date | null;
     to?: Date | null;
+    /** Collapsed days to leave out: they are shown as one line, not row by row. */
+    withoutCollapseKeys?: readonly string[];
     limit?: number;
     /** ISO timestamp of the last row on the previous page. */
     cursor?: string | null;
@@ -105,9 +111,14 @@ export class RailRefusalRepository {
     }
 
     /** Every row in a window, for the counts and the collapse grouping. */
-    async findInWindow(userId: string, from: Date, to: Date): Promise<RailRefusal[]> {
+    async findInWindow(
+        userId: string,
+        from: Date,
+        to: Date,
+        match: RailRefusalMatch = {},
+    ): Promise<RailRefusal[]> {
         return this.refusals.find({
-            where: { userId, createdAt: Between(from, to) },
+            where: this.buildWhere({ ...match, userId, from, to }),
             order: { createdAt: 'DESC', id: 'DESC' },
         });
     }
@@ -129,6 +140,9 @@ export class RailRefusalRepository {
         if (filter.railId) where.railId = filter.railId;
         if (filter.category) where.category = filter.category;
         if (filter.agentId) where.agentId = filter.agentId;
+        if (filter.withoutCollapseKeys?.length) {
+            where.collapseKey = Not(In([...filter.withoutCollapseKeys]));
+        }
 
         const cursorAt = filter.cursor ? new Date(filter.cursor) : null;
         const upper =

@@ -76,7 +76,13 @@ export class NotificationRepository {
             now: Date.now(),
         });
 
-        queryBuilder.orderBy('notification.createdAt', 'DESC').skip(offset).take(limit);
+        // The id settles rows written in the same moment, so that no page
+        // repeats one or leaves one out.
+        queryBuilder
+            .orderBy('notification.createdAt', 'DESC')
+            .addOrderBy('notification.id', 'DESC')
+            .skip(offset)
+            .take(limit);
 
         return await queryBuilder.getMany();
     }

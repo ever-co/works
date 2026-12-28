@@ -176,6 +176,7 @@ describe('APW-08 T47 — the App Work Task tool policy (pure decision)', () => {
             'submitTaskReview',
             'getSkillBody',
             'getKbDocument',
+            'getAttachedFile',
             'getActivity',
             'get_app_change',
             'list_escalations',
@@ -390,7 +391,7 @@ describe('APW-08 T47 — AgentRunService classifies the run and re-checks at dis
 
     let runs: Record<string, jest.Mock>;
     let runLogs: { append: jest.Mock };
-    let activity: { log: jest.Mock };
+    let activity: { log: jest.Mock; logOnce: jest.Mock };
     let ai: jest.Mocked<AgentAiDispatchFacade>;
 
     beforeEach(() => {
@@ -406,7 +407,10 @@ describe('APW-08 T47 — AgentRunService classifies the run and re-checks at dis
                 .mockResolvedValue({ pendingInput: [], interruptRequested: false }),
         };
         runLogs = { append: jest.fn().mockResolvedValue(undefined) };
-        activity = { log: jest.fn().mockResolvedValue(undefined) };
+        activity = {
+            log: jest.fn().mockResolvedValue(undefined),
+            logOnce: jest.fn().mockResolvedValue(undefined),
+        };
         ai = { dispatch: jest.fn().mockResolvedValue(aiResponse()) };
     });
 
@@ -484,14 +488,13 @@ describe('APW-08 T47 — AgentRunService classifies the run and re-checks at dis
                 }),
             }),
         );
-        expect(activity.log).toHaveBeenCalledWith(
-            expect.objectContaining({
-                details: expect.objectContaining({
-                    code: APP_WORK_TOOL_POLICY_REFUSAL_CODE,
-                    taskId: 't1',
-                }),
-            }),
-        );
+        // Every end of a run has one key, so the first one, which has the reason, stays.
+        const entries = activity.logOnce.mock.calls.map(([entry]) => entry);
+        const firstEnd = entries.find((entry) => entry.ingestEventId === 'run:r1:ended');
+        expect(firstEnd.details).toMatchObject({
+            code: APP_WORK_TOOL_POLICY_REFUSAL_CODE,
+            taskId: 't1',
+        });
     });
 
     it('hands an App Work run’s model no denied tool, whatever the brief asks for (FR-24)', async () => {

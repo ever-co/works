@@ -2,6 +2,13 @@ import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
 import chalk from 'chalk';
 import { getCredentials } from '../commands/auth';
 import { API_URL } from '../utils/constants';
+import {
+    chooseOrganization,
+    isOrganizationRefusal,
+    isPersonalRequest,
+    ORGANIZATION_HEADER,
+    OrganizationRefusedError,
+} from './organization-scope';
 
 // Security: `credentials.apiUrl` is read from `~/.ever-works/.credentials.json`
 // on every request and used as the base URL the Bearer JWT is sent to. A tampered
@@ -68,6 +75,13 @@ export class HttpClient {
                         this.apiUrl = this.ensureApiEndpoint(credentials.apiUrl);
                         config.baseURL = this.apiUrl;
                     }
+                    // Reading the choice can fail, and that must not stop a personal request.
+                    if (!isPersonalRequest(config.url)) {
+                        const organization = chooseOrganization(credentials.organization);
+                        if (organization.slug) {
+                            config.headers[ORGANIZATION_HEADER] = organization.slug;
+                        }
+                    }
                 }
                 return config;
             },
@@ -79,7 +93,7 @@ export class HttpClient {
         // Add response interceptor for error handling
         this.client.interceptors.response.use(
             (response) => response,
-            (error) => {
+            async (error) => {
                 if (error.response?.status === 401) {
                     console.error(
                         chalk.red(
@@ -87,6 +101,16 @@ export class HttpClient {
                         ),
                     );
                     process.exit(1);
+                }
+                const sentOrganization = error.config?.headers?.[ORGANIZATION_HEADER];
+                if (sentOrganization && isOrganizationRefusal(error.response)) {
+                    const credentials = await getCredentials();
+                    const { source } = chooseOrganization(credentials?.organization);
+                    throw new OrganizationRefusedError(
+                        sentOrganization,
+                        source ?? 'saved',
+                        error.response.status,
+                    );
                 }
                 return Promise.reject(error);
             },

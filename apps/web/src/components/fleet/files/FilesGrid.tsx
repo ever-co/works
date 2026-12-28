@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { CornerLeftUp, File, FileQuestion, Folder, Link2, Lock } from 'lucide-react';
 import type { FleetFileEntryView } from '@ever-works/contracts';
+import { dateInputOf } from '@/lib/zoned-input';
 import { formatFileBytes, opensAsFolder } from './files.shared';
 
 /** One row of the grid. On a narrow screen the grid scrolls sideways instead of squeezing the names. */
@@ -41,6 +43,7 @@ export function FilesGrid({
 }) {
     const t = useTranslations('fleet.files.grid');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const offset = canGoUp ? 1 : 0;
     const rows = entries.length + offset;
     const [focus, setFocus] = useState(0);
@@ -100,12 +103,12 @@ export function FilesGrid({
 
     const formatWhen = (iso: string | null) => {
         if (!iso) return '';
-        const when = new Date(iso);
-        const sameDay = when.toDateString() === new Date().toDateString();
-        return new Intl.DateTimeFormat(
-            locale,
-            sameDay ? { timeStyle: 'short' } : { dateStyle: 'medium' },
-        ).format(when);
+        const today = dateInputOf(new Date().toISOString(), timeZone);
+        const isToday = dateInputOf(iso, timeZone) === today;
+        const style: Intl.DateTimeFormatOptions = isToday
+            ? { timeStyle: 'short' }
+            : { dateStyle: 'medium' };
+        return new Intl.DateTimeFormat(locale, { timeZone, ...style }).format(new Date(iso));
     };
 
     const allSelected = entries.length > 0 && entries.every((entry) => selected.has(entry.name));

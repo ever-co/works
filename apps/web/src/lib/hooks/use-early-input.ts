@@ -24,3 +24,21 @@ export function useEarlyInput(
 
     return formRef;
 }
+
+/**
+ * The same for one text box that starts empty and stands outside a form. A box that starts with a
+ * text is out of reach: React writes that text over whatever was typed before.
+ */
+export function useEarlyText(
+    boxRef: RefObject<HTMLTextAreaElement | null>,
+    text: string,
+    takeOver: (typedEarly: string) => void,
+): void {
+    const latest = useLatestRef({ text, takeOver });
+
+    useIsomorphicLayoutEffect(() => {
+        const typedEarly = boxRef.current?.value;
+        if (!typedEarly || latest.current.text) return;
+        latest.current.takeOver(typedEarly);
+    }, [boxRef, latest]);
+}

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { requireFreshProfile } from '@/lib/auth/require-fresh-profile';
 import { DangerZone } from '@/components/settings/DangerZone';
+import { LastBackupBanner } from '@/components/settings/LastBackupBanner';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('metadata.pages');
@@ -14,5 +15,5 @@ export default async function DangerZoneSettingsPage() {
     // boundary. See `requireFreshProfile`.
     const profile = await requireFreshProfile('settings/danger');
 
-    return <DangerZone user={profile} />;
+    return <DangerZone user={profile} notice={<LastBackupBanner />} />;
 }

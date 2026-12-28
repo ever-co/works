@@ -132,7 +132,11 @@ export function uptimeCopy(
  * A reset or check-in instant in the VIEWER's zone (FR-11), and the same
  * instant in UTC for the tooltip. Null for an unparseable instant.
  */
-export function formatInstant(iso: string, locale: string): { local: string; utc: string } | null {
+export function formatInstant(
+    iso: string,
+    locale: string,
+    timeZone?: string,
+): { local: string; utc: string } | null {
     const date = new Date(iso);
     if (!Number.isFinite(date.getTime())) return null;
     const options: Intl.DateTimeFormatOptions = {
@@ -141,7 +145,7 @@ export function formatInstant(iso: string, locale: string): { local: string; utc
         minute: '2-digit',
     };
     return {
-        local: new Intl.DateTimeFormat(locale, options).format(date),
+        local: new Intl.DateTimeFormat(locale, { ...options, timeZone }).format(date),
         utc: new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(date),
     };
 }

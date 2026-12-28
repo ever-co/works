@@ -126,6 +126,29 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
             isActive: openPart === 'items',
         },
         {
+            // A landing page has no Items tab at all, so this is where its text is edited.
+            name: t('homePage'),
+            tooltip: tTooltip('homePage'),
+            href: ROUTES.DASHBOARD_WORK_HOME_PAGE(work.id),
+            visible: getWorkCapabilities(work.kind).homePageCopy,
+            icon: (
+                <svg
+                    className="w-4 h-4 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1zM4 9h16M8 13h8M8 16h5"
+                    />
+                </svg>
+            ),
+            isActive: openPart === 'home-page',
+        },
+        {
             // The `/works/[id]/tasks` route already existed but was never
             // reachable from the tab strip.
             name: t('tasks'),

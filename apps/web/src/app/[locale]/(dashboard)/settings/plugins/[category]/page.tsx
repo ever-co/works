@@ -14,6 +14,7 @@ import { PluginSettingsInline } from '@/components/settings/PluginSettingsInline
 import { PipelineDefaultSelector } from '@/components/settings/PipelineDefaultSelector';
 import { VoiceProviderDefaultSelector } from '@/components/settings/VoiceProviderDefaultSelector';
 import type { VoiceProvidersResponse } from '@/lib/api/plugins';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('metadata.pages');
@@ -40,7 +41,7 @@ export default async function PluginCategoryPage({ params }: PageProps) {
         plugins = await pluginsAPI.listByCategory(category);
     } catch (error) {
         console.error('Failed to fetch plugins for category:', error);
-        notFound();
+        notFoundOrThrow(error);
     }
 
     if (category !== 'pipeline' && plugins.length === 0) {

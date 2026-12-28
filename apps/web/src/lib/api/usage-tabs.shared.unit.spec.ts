@@ -2,15 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { ROUTES } from '@/lib/constants';
 import {
     parseUsageTab,
+    USAGE_TAB_BREAKDOWN,
     USAGE_TAB_COSTS,
     USAGE_TAB_OVERVIEW,
     USAGE_TABS,
 } from './usage-tabs.shared';
 
 describe('parseUsageTab', () => {
-    it('accepts the two known tabs', () => {
+    it('accepts the known tabs', () => {
         expect(parseUsageTab('overview')).toBe(USAGE_TAB_OVERVIEW);
         expect(parseUsageTab('costs')).toBe(USAGE_TAB_COSTS);
+        expect(parseUsageTab('breakdown')).toBe(USAGE_TAB_BREAKDOWN);
     });
 
     it('falls back to Overview for anything else — a bad ?tab= never 404s', () => {
@@ -36,5 +38,12 @@ describe('parseUsageTab', () => {
 
         expect(ROUTES.DASHBOARD_USAGE_COSTS.split('?')[0]).toBe(ROUTES.DASHBOARD_USAGE);
         expect(parseUsageTab(query.get('tab'))).toBe(USAGE_TAB_COSTS);
+    });
+
+    it('opens the Breakdown tab from its deep link', () => {
+        const [path, search] = ROUTES.DASHBOARD_USAGE_BREAKDOWN.split('?');
+
+        expect(path).toBe(ROUTES.DASHBOARD_USAGE);
+        expect(parseUsageTab(new URLSearchParams(search).get('tab'))).toBe(USAGE_TAB_BREAKDOWN);
     });
 });

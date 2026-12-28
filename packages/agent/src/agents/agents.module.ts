@@ -44,6 +44,7 @@ import { AgentRunSweeperService } from './agent-run-sweeper.service';
 import { AgentExportService } from './agent-export.service';
 import { PromptAssemblerService } from './prompt-assembler.service';
 import { AgentRunService } from './agent-run.service';
+import { RunScopeDescriptionService } from './run-scope-description.service';
 import { RunDispatchGateService } from './run-dispatch-gate.service';
 import { RunSteeringService } from './run-steering.service';
 import { TerminalSessionLauncher } from './terminal-session-launcher.service';
@@ -60,10 +61,12 @@ import { SubAgentDelegationService } from './sub-agent-delegation.service';
 import { VisionContextService } from '../services/vision-context.service';
 import { ActivityLogModule } from '../activity-log/activity-log.module';
 import { SkillsModule } from '../skills/skills.module';
+import { MemoryFactsModule } from '../services/memory-facts.module';
 import { PolicyModule } from '../policy/policy.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { FacadesModule } from '../facades/facades.module';
 import { BudgetsModule } from '../budgets/budgets.module';
+import { PersonFilesModule } from './person-files.module';
 import {
     AppWorkBudgetAdmissionInstaller,
     AppWorkBudgetService,
@@ -132,6 +135,8 @@ import {
         // Phase 10 — AgentRunService resolves active skills via
         // SkillBindingRepository before assembling the prompt.
         SkillsModule,
+        // AW-07 FR-19: a run carries the facts of the Memory page.
+        MemoryFactsModule,
         // Audit items G4 + G12 + G14 — binds TOOL_GRANT_ENFORCER (the
         // tool-grant matrix consumed by AgentToolService and by
         // AgentRunService's skill activation) and CREDENTIAL_RESOLVER
@@ -152,6 +157,8 @@ import {
         // second guard would hold its own alert wiring). A leaf: it imports only DatabaseModule,
         // and FacadesModule above already imports it.
         BudgetsModule,
+        // The files of a Mission, an Idea and an Agent. A leaf: it imports only DatabaseModule.
+        PersonFilesModule,
     ],
     providers: [
         AgentRepository,
@@ -197,6 +204,7 @@ import {
         // PR-6 — company-vision prompt context for AgentRunService's
         // appended COMPANY VISION segment (@Optional() injection).
         VisionContextService,
+        RunScopeDescriptionService,
         AgentRunService,
         // Wave 4 M2 — concurrency choke point for run dispatch. The
         // AGENT_TASK_EXECUTE_DISPATCHER it drains through is @Optional()
@@ -250,6 +258,7 @@ import {
         SubAgentDelegationService,
     ],
     exports: [
+        PersonFilesModule,
         AgentRepository,
         AgentRunRepository,
         AgentRunLogRepository,

@@ -1,8 +1,9 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import {
     fleetNodeScheduleRowId,
     type FleetNodeView,
@@ -103,7 +104,7 @@ export function SchedulesPanel({
               }
             : null,
     );
-    const viewerZone = useMemo(() => viewerTimeZone(), []);
+    const viewerZone = usePageTimeZone() ?? viewerTimeZone();
     const mounted = useMounted();
     const computerZone = node.timeZone ?? null;
     const managed = node.consents?.manage === true;
@@ -133,6 +134,19 @@ export function SchedulesPanel({
     useEffect(() => {
         void load();
     }, [load]);
+
+    // The menu of the Schedules list opens a schedule's form here: `?duplicate=<id>` or `?edit=<id>`.
+    const duplicateId = search?.get('duplicate') ?? null;
+    const linkedId = duplicateId ?? search?.get('edit') ?? null;
+    const linkOpened = useRef(false);
+    useEffect(() => {
+        if (!rows || !linkedId || linkOpened.current) return;
+        linkOpened.current = true;
+        const linked = rows.find((row) => row.id === linkedId);
+        if (!linked) return;
+        const mode = duplicateId ? 'duplicate' : 'edit';
+        setDialog({ mode, initial: linked, prefill: null });
+    }, [rows, linkedId, duplicateId]);
 
     const busy = rows?.some((row) => row.running || row.syncState === 'pending') ?? false;
     useEffect(() => {

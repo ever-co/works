@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { ChevronLeft, Gauge } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Input } from '@/components/ui/input';
@@ -28,6 +29,7 @@ import {
     type GoalWindow,
 } from '@/lib/api/goals.shared';
 import { readableErrorMessage } from '@/lib/readable-error-message';
+import { instantOfInput } from '@/lib/zoned-input';
 import { WorkSelect } from '@/components/tasks/WorkSelect';
 import { createGoalAction } from './actions';
 import { buildCreateGoalPayload, validateGoalFormFields } from './goal-form-payload';
@@ -81,6 +83,7 @@ function plainTargetText(typed: TypedNumber): string {
  */
 export function GoalForm() {
     const t = useTranslations('dashboard.goalNew');
+    const timeZone = usePageTimeZone();
     const locale = useLocale();
     const router = useRouter();
     const [pending, startSubmit] = useTransition();
@@ -174,12 +177,12 @@ export function GoalForm() {
 
         let deadlineIso: string | null = null;
         if (deadline) {
-            const ms = Date.parse(deadline);
-            if (!Number.isFinite(ms)) {
+            const instant = instantOfInput(deadline, timeZone);
+            if (!instant) {
                 toast.error(t('errors.deadlineInvalid'));
                 return;
             }
-            deadlineIso = new Date(ms).toISOString();
+            deadlineIso = instant.toISOString();
         }
 
         const numbers = numbersToSave({

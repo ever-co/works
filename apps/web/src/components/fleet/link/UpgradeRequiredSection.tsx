@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { ArrowUpCircle } from 'lucide-react';
 import type { FleetNodeView } from '@ever-works/contracts';
 import { useMounted } from '@/lib/hooks/use-mounted';
@@ -27,10 +28,11 @@ import { nodeUpgradeCommand, selfUpdateMessageKey, upgradeCommandRestarts } from
  */
 export function UpgradeRequiredSection({ node }: { node: FleetNodeView }) {
     const t = useTranslations('fleet.upgrade');
-    // Instants in the reader's own locale and time zone, once mounted (the
-    // server renders the ISO instant). No `useLocale`: the browser's own
-    // formatting is what a person reads at that keyboard.
+    // Instants in the reader's own locale and the time zone of the page, once
+    // mounted (the server renders the ISO instant). No `useLocale`: the browser's
+    // own formatting is what a person reads at that keyboard.
     const mounted = useMounted();
+    const timeZone = usePageTimeZone();
     if (node.kind === 'k8s' || node.persisted === false) return null;
 
     const required = node.upgradeRequired === true;
@@ -107,7 +109,10 @@ export function UpgradeRequiredSection({ node }: { node: FleetNodeView }) {
                 {selfUpdateKey === 'selfUpdateFailed'
                     ? t('selfUpdateFailed', {
                           name: node.name,
-                          time: (mounted ? absoluteTime(failedAt) : null) ?? failedAt ?? '',
+                          time:
+                              (mounted ? absoluteTime(failedAt, undefined, timeZone) : null) ??
+                              failedAt ??
+                              '',
                       })
                     : t(selfUpdateKey)}
                 {selfUpdateKey === 'selfUpdateFailed' && report?.error ? (
@@ -124,7 +129,10 @@ export function UpgradeRequiredSection({ node }: { node: FleetNodeView }) {
                 >
                     {t('updated', {
                         from: report.fromVersion,
-                        time: (mounted ? absoluteTime(report.updatedAt) : null) ?? report.updatedAt,
+                        time:
+                            (mounted
+                                ? absoluteTime(report.updatedAt, undefined, timeZone)
+                                : null) ?? report.updatedAt,
                     })}
                 </p>
             )}

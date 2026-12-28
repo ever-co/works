@@ -174,7 +174,7 @@ curl -X POST http://localhost:3100/api/templates/custom-from-base \
 
 **Generate with AI** writes it. On a Landing Page Work a generation run asks the model for the copy of every home-page section, from your brief, and stores it as `site.yml` at the root of the data repository (`{slug}-data`). There are no items. On `web` the platform renders that copy into `apps/web/lib/site.config.ts` in the website repository each time it updates that repository from its template; `web-minimal` reads the data repository when it builds.
 
-To change the copy:
+To change the copy, open the **Home page** tab of the Work, correct the text and save. There is one card for each section, and nobody has to open a repository ([how it works](../features/generated-site.md#edit-the-text-of-the-home-page)). Two other ways:
 
 1. Edit `site.yml` in the data repository and commit. Leave `site.config.ts` in the website repository alone: that repository is reset from its template on every generation and every template update, and the copy is rendered back from `site.yml` each time. The next website update (`ever-works work update-website`) or, on `web-minimal`, the next build picks your edit up.
 2. Or change the brief and run the generation again. A landing page has no items, so every run, the first and each update, rewrites `site.yml` from the current brief, hand edits included.
@@ -218,7 +218,7 @@ A landing page is the surface where tone matters most, and the knowledge base is
 
 ### Load the Memory tab with copy guidance
 
-Open `/works/:id/kb` and drop your copy files into the upload zone — a plain `.md` file is passed through verbatim. To create a document without a file, use one of the three paths in [Knowledge Base and Memory → How to: create a document without uploading a file](./knowledge-base-and-memory.md#how-to-create-a-document-without-uploading-a-file). Classify each document — the class is what decides how Agents use it:
+Open `/works/:id/kb` and drop your copy files into the upload zone — a plain `.md` file is passed through verbatim. To create a document without a file, press **New document** above the tree, or use one of the other paths in [Knowledge Base and Memory → How to: create a document without uploading a file](./knowledge-base-and-memory.md#how-to-create-a-document-without-uploading-a-file). Classify each document — the class is what decides how Agents use it:
 
 | Class      | What to put there for a landing page                           | How Agents treat it                       |
 | ---------- | -------------------------------------------------------------- | ----------------------------------------- |

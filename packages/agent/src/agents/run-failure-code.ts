@@ -17,6 +17,8 @@ export interface RunFailureFacts {
 const CODE_OF_START: ReadonlyArray<readonly [start: string, code: RunFailureCode]> = [
     ['Budget exceeded', 'budget-stop'],
     ['Monthly budget cap reached', 'budget-stop'],
+    ['Your account reached its monthly spending cap', 'budget-stop'],
+    ['The spend of your account could not be read', 'budget-stop'],
     ['Insufficient credits', 'credits-exhausted'],
     ['app_work_tool_policy', 'guardrail-refusal'],
     ['stuck-timeout', 'swept-stale'],

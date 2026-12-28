@@ -22,12 +22,17 @@ import {
     MissionsService,
     MissionTeamService,
     type MissionTeamView,
+    type MissionActivityPage,
     type CloneMissionResult,
     type MissionDto,
     type MissionGuardrailsOverride,
     type MissionTemplateManifestView,
 } from '@ever-works/agent/missions';
-import { BudgetService, type OwnerBudgetSummary } from '@ever-works/agent/budgets';
+import {
+    BudgetService,
+    type OwnerBudgetSummary,
+    type OwnerSpendHistory,
+} from '@ever-works/agent/budgets';
 import { BudgetOwnerType } from '@ever-works/agent/entities';
 import { GoalsService, type MissionGoalLinkDto } from '@ever-works/agent/goals';
 import { CurrentUser } from '../auth/decorators/user.decorator';
@@ -56,6 +61,7 @@ import {
  *   GET    /api/me/missions              list mine
  *   POST   /api/me/missions              create
  *   GET    /api/me/missions/:id          get one
+ *   GET    /api/me/missions/:id/activity what happened on it, newest first
  *   PATCH  /api/me/missions/:id          partial update
  *   DELETE /api/me/missions/:id          delete (any status)
  *   POST   /api/me/missions/:id/pause    ACTIVE → PAUSED
@@ -210,6 +216,46 @@ export class MissionsController {
             ownerType: BudgetOwnerType.MISSION,
             ownerId: id,
         });
+    }
+
+    @Get(':id/spend-history')
+    @ApiOperation({
+        summary:
+            "This Mission's spend in the running calendar month (UTC) and the five before it, oldest first, with today's monthly cap. A Mission the caller does not own answers 404.",
+    })
+    @HttpCode(HttpStatus.OK)
+    async spendHistory(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+    ): Promise<OwnerSpendHistory> {
+        // Security: the same owner gate as `:id/budget`, before any amount is read.
+        await this.service.getForUser(auth.userId, id, this.scopeContext?.getScope());
+        return this.budgetService.getSpendHistoryForOwner({
+            ownerType: BudgetOwnerType.MISSION,
+            ownerId: id,
+        });
+    }
+
+    @Get(':id/activity')
+    @ApiOperation({
+        summary:
+            'What happened on this Mission (created / paused / resumed / completed, scheduled runs, new Ideas), newest first. A Mission the caller does not own answers 404.',
+    })
+    @ApiQuery({ name: 'limit', required: false, description: 'Page size (default 25, max 100)' })
+    @ApiQuery({ name: 'offset', required: false, description: 'Pagination offset (default 0)' })
+    @HttpCode(HttpStatus.OK)
+    async listActivity(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Query('limit') limit?: string,
+        @Query('offset') offset?: string,
+    ): Promise<MissionActivityPage> {
+        return this.service.listActivity(
+            auth.userId,
+            id,
+            { limit: this.parseLimit(limit), offset: this.parseOffset(offset) },
+            this.scopeContext?.getScope(),
+        );
     }
 
     @Patch(':id')

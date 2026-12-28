@@ -292,6 +292,10 @@ export enum ActivityActionType {
     TASK_ASSIGNEE_REMOVED = 'task_assignee_removed',
     TASK_BLOCKER_ADDED = 'task_blocker_added',
     TASK_BLOCKER_REMOVED = 'task_blocker_removed',
+    TASK_REVIEWER_REMOVED = 'task_reviewer_removed',
+    TASK_APPROVER_REMOVED = 'task_approver_removed',
+    TASK_APPROVED = 'task_approved',
+    TASK_REJECTED = 'task_rejected',
     TASK_TRANSITIONED = 'task_transitioned',
     TASK_COMMENTED = 'task_commented',
     TASK_COMPLETED = 'task_completed',
@@ -402,6 +406,12 @@ export enum ActivityActionType {
     // 'task'`), with `{ scheduleId, reason, scheduledFor, nextOccurrenceAt, maxOpenInstances,
     // openInstances, openInstanceIds, openInstanceSlugs }`. Plain varchar storage: no migration.
     SCHEDULE_SKIPPED = 'schedule_skipped',
+    // Failing schedules: the platform paused a recurring template after too many failed fires in a
+    // row. Written on the template (`details.resourceType = 'task'`), with `{ scheduleId, failures,
+    // error, instanceId, runId, before, after }`. Plain varchar storage: no migration.
+    SCHEDULE_AUTO_PAUSED = 'schedule_auto_paused',
+    SCHEDULE_DUPLICATED = 'schedule_duplicated',
+    SCHEDULE_REASSIGNED = 'schedule_reassigned',
     // Live Feed — a run starting and a run reaching a terminal state, for
     // every trigger kind other than `heartbeat` (heartbeat runs keep the
     // three `agent_heartbeat_*` members above, unchanged). Declared here so
