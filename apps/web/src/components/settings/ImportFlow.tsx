@@ -374,7 +374,7 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                                                             'skip' | 'overwrite' | 'rename',
                                                     )
                                                 }
-                                                className="text-sm rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark px-2.5 py-1.5 transition-colors duration-150"
+                                                className="max-w-full text-sm rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark px-2.5 py-1.5 transition-colors duration-150"
                                             >
                                                 <option value="skip">{t('strategySkip')}</option>
                                                 <option value="overwrite">

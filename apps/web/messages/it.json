@@ -3091,6 +3091,7 @@
             "subtitle": "Elementi di lavoro tracciabili assegnati a persone o Agenti.",
             "empty": {
                 "title": "Nessun Task ancora.",
+                "noneLoaded": "{status}: nessuno tra i {count, number} Task caricati finora.",
                 "subtitle": "I Task saranno disponibili in una fase successiva del rollout Agenti/Competenze/Task. La pagina è riservata in modo che il percorso di navigazione laterale si risolva."
             },
             "scopedSection": {
@@ -15839,6 +15840,7 @@
             "resumeToast": "Ripresa. Si attiva con la sua cadenza abituale.",
             "pauseFailed": "Impossibile mettere in pausa questa pianificazione. Non è stato modificato nulla.",
             "resumeFailed": "Impossibile riprendere questa pianificazione. Non è stato modificato nulla.",
+            "noAnswer": "Nessuna risposta ricevuta. Ricarica la pagina per vedere se ha funzionato.",
             "missionPause": {
                 "confirmTitle": "Mettere in pausa l’intera missione «{name}»?",
                 "confirmBody": "Questa cadenza appartiene alla missione, quindi metterla in pausa mette in pausa la missione stessa. La missione smette di proporre nuove idee e quindi di produrre nuovo lavoro.",

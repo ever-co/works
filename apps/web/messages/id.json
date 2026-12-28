@@ -3091,6 +3091,7 @@
             "subtitle": "Item pekerjaan yang dapat dilacak yang ditugaskan kepada orang atau Agen.",
             "empty": {
                 "title": "Belum ada Tugas.",
+                "noneLoaded": "{status}: tidak ada di antara {count, number} Tugas yang sudah dimuat.",
                 "subtitle": "Tugas akan tersedia di fase berikutnya dari peluncuran Agen/Keterampilan/Tugas. Halaman ini telah disiapkan agar rute navigasi sidebar dapat teratasi."
             },
             "scopedSection": {
@@ -15839,6 +15840,7 @@
             "resumeToast": "Dilanjutkan. Jadwal terpicu sesuai frekuensi biasanya.",
             "pauseFailed": "Tidak dapat menjeda jadwal ini. Tidak ada yang berubah.",
             "resumeFailed": "Tidak dapat melanjutkan jadwal ini. Tidak ada yang berubah.",
+            "noAnswer": "Tidak ada jawaban. Muat ulang halaman untuk melihat apakah berhasil.",
             "missionPause": {
                 "confirmTitle": "Jeda seluruh misi \"{name}\"?",
                 "confirmBody": "Frekuensi ini milik misi, jadi menjedanya berarti menjeda misi itu sendiri. Misi berhenti menghasilkan ide baru, sehingga tidak lagi menghasilkan pekerjaan baru.",

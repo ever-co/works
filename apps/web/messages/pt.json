@@ -3091,6 +3091,7 @@
             "subtitle": "Itens de trabalho atribuíveis a pessoas ou Agentes.",
             "empty": {
                 "title": "Nenhuma Tarefa ainda.",
+                "noneLoaded": "{status}: nenhuma entre as {count, number} tarefas carregadas até agora.",
                 "subtitle": "Tarefas serão lançadas em uma fase posterior da implementação de Agentes/Habilidades/Tarefas. A página está reservada para que a rota de navegação na barra lateral seja resolvida."
             },
             "scopedSection": {
@@ -15839,6 +15840,7 @@
             "resumeToast": "Retomado. Ele dispara no ritmo habitual.",
             "pauseFailed": "Não foi possível pausar este agendamento. Nada foi alterado.",
             "resumeFailed": "Não foi possível retomar este agendamento. Nada foi alterado.",
+            "noAnswer": "Nenhuma resposta recebida. Recarregue a página para ver se funcionou.",
             "missionPause": {
                 "confirmTitle": "Pausar toda a missão \"{name}\"?",
                 "confirmBody": "Este ritmo pertence à missão, então pausá-lo pausa a própria missão. A missão deixa de gerar novas ideias e, com isso, de produzir novos trabalhos.",

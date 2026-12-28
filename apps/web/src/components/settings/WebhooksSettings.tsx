@@ -225,10 +225,10 @@ export function WebhooksSettings({ initialSubscriptions, organizations, loadFail
                 <table className="w-full text-sm">
                     <thead>
                         <tr className="border-b text-start">
-                            <th className="py-2">{t('colEndpoint')}</th>
-                            <th className="py-2">{t('colEvents')}</th>
-                            <th className="py-2">{t('colStatus')}</th>
-                            <th className="py-2 ps-3 text-end">{t('colActions')}</th>
+                            <th className="py-2 pe-3">{t('colEndpoint')}</th>
+                            <th className="py-2 pe-3">{t('colEvents')}</th>
+                            <th className="py-2 pe-3">{t('colStatus')}</th>
+                            <th className="py-2 text-end">{t('colActions')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -311,7 +311,7 @@ function WebhookRow({
     return (
         <>
             <tr className="border-b align-top">
-                <td className="py-2">
+                <td className="py-2 pe-3">
                     <div className="break-all font-medium">{sub.url}</div>
                     {sub.description && (
                         <div dir="auto" className="text-xs text-muted-foreground">
@@ -324,14 +324,14 @@ function WebhookRow({
                         </div>
                     )}
                 </td>
-                <td className="py-2">
+                <td className="py-2 pe-3">
                     {sub.version === 2 ? (
                         <span className="text-xs">{(sub.events ?? []).join(', ')}</span>
                     ) : (
                         <span className="text-xs text-muted-foreground">{t('legacyEvents')}</span>
                     )}
                 </td>
-                <td className="py-2">
+                <td className="py-2 pe-3">
                     <span className={STATUS_STYLE[sub.status]}>{t(`status.${sub.status}`)}</span>
                     {sub.consecutiveFailures > 0 && (
                         <div className="text-xs text-muted-foreground">
@@ -346,7 +346,7 @@ function WebhookRow({
                             : t('neverDelivered')}
                     </div>
                 </td>
-                <td className="py-2 ps-3 text-end">
+                <td className="py-2 text-end">
                     <div className="flex flex-wrap items-center justify-end gap-3">
                         {info && (
                             <span

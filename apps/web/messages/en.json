@@ -3336,6 +3336,7 @@
             "subtitle": "Trackable work items assigned to people or Agents.",
             "empty": {
                 "title": "No Tasks yet.",
+                "noneLoaded": "{status}: none among the {count, number} Tasks loaded so far.",
                 "subtitle": "Tasks ship in a later phase of the Agents/Skills/Tasks rollout. The page is reserved so the sidebar nav route resolves."
             },
             "scopedSection": {
@@ -5727,6 +5728,7 @@
             "resumeToast": "Resumed. It fires on its usual cadence.",
             "pauseFailed": "Could not pause this schedule. Nothing was changed.",
             "resumeFailed": "Could not resume this schedule. Nothing was changed.",
+            "noAnswer": "No answer came back. Reload the page to see whether it worked.",
             "missionPause": {
                 "confirmTitle": "Pause the whole \"{name}\" mission?",
                 "confirmBody": "This cadence belongs to the mission, so pausing it pauses the mission itself. The mission stops raising new ideas, and so stops producing new work.",
