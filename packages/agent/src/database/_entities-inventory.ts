@@ -45,6 +45,7 @@ import { WorkBudget } from '../entities/work-budget.entity';
 import { WorkBudgetAlertState } from '../entities/work-budget-alert-state.entity';
 import { Notification } from '../entities/notification.entity';
 import { ActivityLog } from '../entities/activity-log.entity';
+import { FeedReadState } from '../entities/feed-read-state.entity';
 import { Conversation } from '../entities/conversation.entity';
 import { ConversationMessage } from '../entities/conversation-message.entity';
 import { ConversationParticipant } from '../entities/conversation-participant.entity';
@@ -287,6 +288,7 @@ export const ENTITIES = [
     WorkBudgetAlertState,
     Notification,
     ActivityLog,
+    FeedReadState,
     Conversation,
     ConversationMessage,
     ConversationParticipant,

@@ -15,12 +15,20 @@ jest.mock('@ever-works/agent/activity-log', () => {
         readonly code = 'too-many-agents';
         readonly max = 20;
     }
-    return { FeedService: class {}, FeedInvalidCursorError, FeedTooManyAgentsError };
+    return {
+        FeedService: class {},
+        FeedReadStateService: class {},
+        FeedAwaySummaryService: class {},
+        FeedInvalidCursorError,
+        FeedTooManyAgentsError,
+    };
 });
 
 import {
     FeedInvalidCursorError,
     FeedTooManyAgentsError,
+    type FeedAwaySummaryService,
+    type FeedReadStateService,
     type FeedService,
 } from '@ever-works/agent/activity-log';
 import { IS_PUBLIC_KEY } from '../auth/decorators/public.decorator';
@@ -28,6 +36,7 @@ import type { AuthenticatedUser } from '../auth/types/auth.types';
 import type { ScopeContextService } from '../scope/scope-context.service';
 import { FeedActorsQueryDto } from './dto/feed-actors-query.dto';
 import { FeedQueryDto } from './dto/feed-query.dto';
+import { FeedSeenDto } from './dto/feed-seen.dto';
 import { FeedController } from './feed.controller';
 
 const IVY = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
@@ -37,6 +46,7 @@ const SCOPE = {
     organizationId: '22222222-2222-4222-8222-222222222222',
 };
 const auth = { userId: 'user-1' } as AuthenticatedUser;
+const SEEN = { unseenCount: 4, lastSeenAt: '2026-09-13T11:00:00.000Z', lastSeenEntryId: IVY };
 
 function createController() {
     const feed = {
@@ -49,11 +59,19 @@ function createController() {
         getActors: jest.fn().mockResolvedValue({ actors: [], windowHours: 168 }),
     };
     const scopeContext = { getScope: jest.fn().mockReturnValue(SCOPE) };
+    const readState = {
+        getSeen: jest.fn().mockResolvedValue(SEEN),
+        markSeen: jest.fn().mockResolvedValue({ ...SEEN, unseenCount: 0 }),
+        dismissAwaySummary: jest.fn().mockResolvedValue(undefined),
+    };
+    const awaySummary = { getSummary: jest.fn().mockResolvedValue({ state: 'none' }) };
     const controller = new FeedController(
         feed as unknown as FeedService,
         scopeContext as unknown as ScopeContextService,
+        readState as unknown as FeedReadStateService,
+        awaySummary as unknown as FeedAwaySummaryService,
     );
-    return { controller, feed, scopeContext };
+    return { controller, feed, scopeContext, readState, awaySummary };
 }
 
 async function dto<T extends object>(cls: new () => T, plain: Record<string, unknown>) {
@@ -65,7 +83,15 @@ async function dto<T extends object>(cls: new () => T, plain: Record<string, unk
 describe('FeedController', () => {
     it('is NOT @Public() — an unauthenticated call is 401ed by the global auth guard', () => {
         expect(Reflect.getMetadata(IS_PUBLIC_KEY, FeedController)).toBeUndefined();
-        for (const handler of ['getPage', 'getActors'] as const) {
+        const handlers = [
+            'getPage',
+            'getActors',
+            'getUnseen',
+            'markSeen',
+            'getAwaySummary',
+            'dismissAwaySummary',
+        ] as const;
+        for (const handler of handlers) {
             expect(
                 Reflect.getMetadata(IS_PUBLIC_KEY, FeedController.prototype[handler]),
             ).toBeUndefined();
@@ -140,6 +166,53 @@ describe('FeedController', () => {
             const boom = new Error('database down');
             feed.getPage.mockRejectedValue(boom);
             await expect(controller.getPage(auth, new FeedQueryDto())).rejects.toBe(boom);
+        });
+    });
+
+    describe('the reading mark', () => {
+        it('comes with the first page only, and a page without it is still a page', async () => {
+            const { controller, readState } = createController();
+            await expect(controller.getPage(auth, new FeedQueryDto())).resolves.toMatchObject(SEEN);
+
+            const older = Object.assign(new FeedQueryDto(), { cursor: 'abc' });
+            await expect(controller.getPage(auth, older)).resolves.not.toHaveProperty(
+                'unseenCount',
+            );
+
+            readState.getSeen.mockRejectedValue(new Error('no such table'));
+            const page = await controller.getPage(auth, new FeedQueryDto());
+            expect(page.items).toEqual([]);
+            expect(page).not.toHaveProperty('unseenCount');
+        });
+
+        it('is read, moved and used as the session user in the request scope', async () => {
+            const { controller, readState, awaySummary } = createController();
+            await controller.getUnseen(auth);
+            await controller.markSeen(auth, { upToActivityId: WREN });
+            await controller.getAwaySummary(auth);
+            await controller.dismissAwaySummary(auth);
+
+            expect(readState.getSeen).toHaveBeenCalledWith('user-1', SCOPE);
+            expect(readState.markSeen).toHaveBeenCalledWith('user-1', SCOPE, {
+                upToActivityId: WREN,
+            });
+            expect(awaySummary.getSummary).toHaveBeenCalledWith('user-1', SCOPE);
+            expect(readState.dismissAwaySummary).toHaveBeenCalledWith('user-1', SCOPE);
+        });
+
+        it('takes an entry or a moment, needs one of them, and takes no user', async () => {
+            const moment = '2026-09-13T11:00:00.000Z';
+            expect((await dto(FeedSeenDto, { upToActivityId: IVY })).errors).toHaveLength(0);
+            expect((await dto(FeedSeenDto, { upToCreatedAt: moment })).errors).toHaveLength(0);
+            const refused = [
+                {},
+                { upToActivityId: 'latest' },
+                { upToCreatedAt: 'yesterday' },
+                { upToActivityId: IVY, userId: 'user-2' },
+            ];
+            for (const body of refused) {
+                expect((await dto(FeedSeenDto, body)).errors.length).toBeGreaterThan(0);
+            }
         });
     });
 

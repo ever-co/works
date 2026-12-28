@@ -310,7 +310,14 @@
 
 ### Seen state and the away summary
 
-- [ ] **T30 · P2.** `FeedReadState` entity.
+> **As built (T30 to T34).** One unique index on `(userId, scopeKey)` replaces the two partial ones, as in
+> `onboarding_checklists`: MySQL has no partial indexes. The mark keeps the feed's own sort key next to the
+> timestamp, so "newer" means the same for the count and for the list. A person who never opened the feed has no
+> row and 0 unseen entries. The absence is measured from the last visit (or the last closed summary), not from the
+> newest seen entry. The first page of `GET /api/feed` carries the mark and the count, `GET /api/feed/unseen`
+> answers them alone, and the summary's opaque `window` lists exactly the entries it counted.
+
+- [x] **T30 · P2.** `FeedReadState` entity.
     - Create `packages/agent/src/entities/feed-read-state.entity.ts` per
       [plan §3.3](./plan.md#33-new-entity-feedreadstate-p2), including both partial unique indexes
       (`uq_feed_read_state_user_org` and `uq_feed_read_state_user_no_org`).
@@ -319,12 +326,12 @@
       `getOrCreate` and a monotonic `advance`.
     - **Test**: `packages/agent/src/database/repositories/feed-read-state.repository.spec.ts`.
 
-- [ ] **T31 · P2.** Migration for T30, in the same PR.
-    - `apps/api/src/migrations/1791040100000-CreateFeedReadState.ts` (AW-04 slot 01) — `CREATE TABLE`, the FK to
+- [x] **T31 · P2.** Migration for T30, in the same PR.
+    - `apps/api/src/migrations/1799240000000-CreateFeedReadState.ts` — `CREATE TABLE`, the FK to
       `users` with `ON DELETE CASCADE`, and the two partial unique indexes.
     - **Done**: forward-only; `down()` drops only the table and its indexes.
 
-- [ ] **T32 · P2.** `FeedReadStateService`.
+- [x] **T32 · P2.** `FeedReadStateService`.
     - Create `packages/agent/src/activity-log/feed-read-state.service.ts` — `getState`,
       `markSeen({ upToActivityId, upToCreatedAt })` (**monotonic**: a request to move backwards
       succeeds and does nothing), `countUnseen`, `dismissAwaySummary`.
@@ -333,7 +340,7 @@
       backwards write is a no-op; per-organization isolation; dismiss and re-arm.
     - **Done**: spec FR-21/24/25/27/34 covered.
 
-- [ ] **T33 · P2.** Away-summary service.
+- [x] **T33 · P2.** Away-summary service.
     - Create `packages/agent/src/activity-log/feed-away-summary.service.ts` — the 30-minute and
       ≥1-unseen gates, the 7-day window clamp, the 1,000-row scan cap with a `truncatedToScanCap`
       flag, counts by kind, top 5 actors plus the remainder, decisions waiting, failures, all inside
@@ -344,7 +351,7 @@
       timeout branch.
     - **Done**: spec FR-28..FR-35 covered.
 
-- [ ] **T34 · P2.** API endpoints for seen and the summary.
+- [x] **T34 · P2.** API endpoints for seen and the summary.
     - `apps/api/src/activity-log/dto/feed-seen.dto.ts` — `upToActivityId?` (`@IsUUID`),
       `upToCreatedAt?` (`@IsISO8601`), at least one required.
     - `apps/api/src/activity-log/feed.controller.ts` — add `POST /seen` (60/min),
