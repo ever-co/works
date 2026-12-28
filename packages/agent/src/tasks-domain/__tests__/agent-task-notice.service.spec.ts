@@ -146,9 +146,17 @@ describe('TaskTransitionService: an Agent hands a Task over', () => {
         );
     });
 
-    it('changes nothing for the move of a person', async () => {
-        const { tellHandover } = await move({ actorType: 'user' });
+    it.each<[string, TransitionOptions]>([
+        ['the move of a person', { actorType: 'user' }],
+        ['a merged pull request', { actorType: 'agent', livePullRequestHeadSha: 'a1b2c3d' }],
+        ['a status given back after a block', { actorType: 'agent', automaticRestore: true }],
+    ])('changes nothing for %s', async (_name, opts) => {
+        const { emit, tellHandover } = await move(opts);
 
         expect(tellHandover).not.toHaveBeenCalled();
+        expect(emit).toHaveBeenCalledWith(
+            'task_status_changed',
+            expect.objectContaining({ alreadyToldUserId: undefined }),
+        );
     });
 });

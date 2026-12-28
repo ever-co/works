@@ -412,8 +412,8 @@ neither does an automatic redeploy (new data, a schedule, a template update) of 
 before.
 
 `agent_task_completed` comes when an Agent moves a Task to In review or Done. It goes to the owner of the
-Task, once per run. A Task you accept yourself says nothing. A run that made this notification does not
-make `agent_run_finished` as well.
+Task, once per run. A Task you accept yourself says nothing, and neither does one that is done because
+its pull request was merged. A run that made this notification does not make `agent_run_finished` as well.
 
 `agent_task_failed` comes when the last attempt of an Agent on a Task ended in an error. It gives the
 reason in a few words, such as a used-up budget or a run that could not be started; the full error is on

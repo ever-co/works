@@ -337,6 +337,18 @@ export { runBudgetCapCents } from './run-budget-cap';
 export const TASK_SESSION_BUDGET_CAP_UNSUPPORTED =
     'session-budget-cap-unsupported: an Agent session cannot be held to a per-run budget, so this capped run was not started';
 
+/**
+ * Did an Agent move the Task? The platform moves one as an Agent too: to give
+ * it its status back after a block, and when its pull request was merged,
+ * which can be the work of a person from start to end.
+ */
+function isMovedByAgent(opts: TransitionOptions): boolean {
+    const isRestored = opts.automaticRestore === true;
+    const isMerged = opts.livePullRequestHeadSha !== undefined;
+    const isByPlatform = isRestored || isMerged;
+    return opts.actorType === 'agent' && !isByPlatform;
+}
+
 @Injectable()
 export class TaskTransitionService {
     private readonly logger = new Logger(TaskTransitionService.name);
@@ -826,8 +838,8 @@ export class TaskTransitionService {
         from: TaskStatus,
         opts: TransitionOptions,
     ): Promise<string | undefined> {
-        const isAgentMove = opts.actorType === 'agent' && opts.automaticRestore !== true;
-        if (!this.agentTaskNotices || !isAgentMove || !isAgentHandover(from, task.status)) {
+        const isHandover = isMovedByAgent(opts) && isAgentHandover(from, task.status);
+        if (!this.agentTaskNotices || !isHandover) {
             return undefined;
         }
         const isTold = await this.agentTaskNotices.tellHandover(task);
