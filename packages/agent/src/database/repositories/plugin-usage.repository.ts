@@ -142,6 +142,8 @@ export type UserMeteredGroupRow = {
     calls: number;
     costCents: number;
     credits: number;
+    /** How many runs made these calls. A chat or a build of a Work calls outside a run. */
+    runs?: number;
 };
 
 /** AW-17 — one user's rows in a window grouped by meter × outcome × payer. */
@@ -978,6 +980,7 @@ export class PluginUsageRepository {
             .addSelect('COUNT(e.id)', 'calls')
             .addSelect('COALESCE(SUM(e.costCents), 0)', 'costCents')
             .addSelect('COALESCE(SUM(e.creditsCharged), 0)', 'credits')
+            .addSelect('COUNT(DISTINCT e.runId)', 'runs')
             .where('e.userId = :userId', { userId })
             .andWhere('e.occurredAt >= :start', { start: periodStart })
             .andWhere('e.occurredAt < :end', { end: periodEnd })
@@ -992,6 +995,7 @@ export class PluginUsageRepository {
                 calls: Number(row.calls ?? 0) || 0,
                 costCents: Number(row.costCents ?? 0) || 0,
                 credits: Number(row.credits ?? 0) || 0,
+                runs: Number(row.runs ?? 0) || 0,
             }))
             .sort(
                 (a, b) =>

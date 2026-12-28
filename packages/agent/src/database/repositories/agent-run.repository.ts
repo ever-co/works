@@ -19,6 +19,7 @@ import {
 import { Agent, AgentStatus } from '../../entities/agent.entity';
 import { ConversationMessage } from '../../entities/conversation-message.entity';
 import { Mission } from '../../entities/mission.entity';
+import { PluginUsageEvent } from '../../entities/plugin-usage-event.entity';
 import { Task } from '../../entities/task.entity';
 import { Work } from '../../entities/work.entity';
 import { RUN_COST_SETTLER, type RunCostSettler } from '../run-cost-settler';
@@ -2908,6 +2909,19 @@ export class AgentRunRepository {
                 .getQuery();
             qb.andWhere(`run.taskId IN ${missionTasks}`, { ledgerMissionId: filters.missionId });
         }
+        if (filters.tool) {
+            // The rows "spend by tool" is counted from: see `getMeteredGroupedForUser`.
+            const runsWithTool = qb
+                .subQuery()
+                .select('ledgerUsage.runId')
+                .from(PluginUsageEvent, 'ledgerUsage')
+                .where('ledgerUsage.userId = :userId')
+                .andWhere('ledgerUsage.priceKey = :ledgerTool')
+                .andWhere('ledgerUsage.meter IS NOT NULL')
+                .andWhere('ledgerUsage.runId IS NOT NULL')
+                .getQuery();
+            qb.andWhere(`run.id IN ${runsWithTool}`, { ledgerTool: filters.tool });
+        }
         const search = filters.search?.trim();
         if (search) {
             const pattern = `%${escapeLikePattern(search.toLowerCase())}%`;
@@ -3237,6 +3251,8 @@ export interface RunLedgerQueryFilters {
     failureCodes?: string[];
     workId?: string;
     missionId?: string;
+    /** Price-list key of a kind of call the run made. */
+    tool?: string;
     search?: string;
 }
 

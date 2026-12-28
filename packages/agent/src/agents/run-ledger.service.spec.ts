@@ -134,6 +134,18 @@ describe('RunLedgerService', () => {
             );
         });
 
+        it('names the file of the last 90 days after its UTC days', async () => {
+            repo.countLedger.mockResolvedValue(0);
+
+            const file = await service.createExport(
+                USER,
+                { windowDays: 90, timezone: 'America/Los_Angeles', now: NOVEMBER.now },
+                SCOPE,
+            );
+
+            expect(file).toMatchObject({ firstDay: '2026-09-03', lastDay: '2026-12-01' });
+        });
+
         it('goes on after a full batch from its last run', async () => {
             const full = Array.from({ length: 1_000 }, (_, index) => run({ id: `r${index}` }));
             repo.countLedger.mockResolvedValue(1_001);

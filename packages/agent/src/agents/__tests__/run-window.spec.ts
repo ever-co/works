@@ -8,6 +8,7 @@ import {
     startOfCalendarDate,
     startOfIsoWeek,
 } from '../run-window';
+import { resolveCostsWindow } from '../../subscriptions/credits/costs-summary.service';
 
 /**
  * Runs ledger (AW-09) — calendar window resolution.
@@ -129,6 +130,31 @@ describe('run-window', () => {
             const hours =
                 (new Date(window.to).getTime() - new Date(window.from).getTime()) / 3_600_000;
             expect(hours).toBe(25);
+        });
+
+        it.each([7, 30, 90])(
+            'opens the last %i days on the day the spending pages open them, whatever the timezone',
+            (windowDays) => {
+                // Already Monday in Tokyo, still Sunday in UTC.
+                const now = new Date('2026-09-13T22:00:00.000Z');
+                const window = resolveRunWindow({ windowDays, timezone: 'Asia/Tokyo', now });
+
+                expect(window.from).toBe(resolveCostsWindow(windowDays, now).from.toISOString());
+                expect(window).toMatchObject({
+                    windowDays,
+                    anchorDate: '2026-09-13',
+                    to: '2026-09-14T00:00:00.000Z',
+                    timezone: 'Asia/Tokyo',
+                    clamped: false,
+                });
+            },
+        );
+
+        it('keeps the day, week or month when the last days are not among the ones offered', () => {
+            const window = resolveRunWindow({ granularity: 'week', windowDays: 45, now: NOW });
+
+            expect(window.windowDays).toBeUndefined();
+            expect(window.from).toBe('2026-09-07T00:00:00.000Z');
         });
 
         it('clamps an anchor more than 12 months back and says so', () => {
