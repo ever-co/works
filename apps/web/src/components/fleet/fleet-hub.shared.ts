@@ -277,11 +277,16 @@ export function relativeTime(
 }
 
 /** The absolute instant for a tooltip, or null. */
-export function absoluteTime(iso: string | null | undefined, locale?: string): string | null {
+export function absoluteTime(
+    iso: string | null | undefined,
+    locale?: string,
+    timeZone?: string,
+): string | null {
     if (!iso) return null;
     const at = new Date(iso);
     if (!Number.isFinite(at.getTime())) return null;
     return at.toLocaleString(locale, {
+        timeZone,
         year: 'numeric',
         month: 'short',
         day: 'numeric',

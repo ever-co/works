@@ -2,6 +2,7 @@
 
 import { useId, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import {
     hasFleetNodeHealthReading,
     isFleetNodeHealthStale,
@@ -149,6 +150,7 @@ export function HealthMetrics({
 }: HealthMetricsProps) {
     const t = useTranslations('fleet.health');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const refreshReasonId = useId();
     const ticking = useNow();
     const now = nowProp ?? ticking;
@@ -232,6 +234,7 @@ export function HealthMetrics({
     const ago = relative ? t(`relative.${relative.unit}`, { value: relative.value }) : dash;
     const checkedTime = health
         ? new Intl.DateTimeFormat(locale, {
+              timeZone,
               hour: '2-digit',
               minute: '2-digit',
               second: '2-digit',

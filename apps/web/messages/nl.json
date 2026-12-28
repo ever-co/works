@@ -5732,7 +5732,7 @@
                     "local": "Mijn lokale tijd",
                     "utc": "UTC",
                     "current": "Tijden worden getoond in {zone}.",
-                    "unset": "Nog geen tijdzone gekozen: tijden worden getoond in UTC.",
+                    "unset": "Nog geen tijdzone gekozen: tijden worden getoond in de tijdzone van deze browser.",
                     "saveFailed": "Je tijdzone kon niet worden opgeslagen."
                 }
             },

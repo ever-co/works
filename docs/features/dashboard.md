@@ -58,6 +58,12 @@ The morning read at the top of the page (**Today**, **Needs you**, **Working now
 
 Before the browser zone was sent, an account without a profile time zone saw UTC's day, so late in the UTC evening nothing was "today" and the panel said _Nothing scheduled today_ while schedules were active. The dashboard never writes your profile: set the profile time zone if you want one fixed zone everywhere.
 
+### Which time zone the times are in
+
+Every page writes its times in the same order: your profile time zone, then the zone of your browser, then UTC. That covers the lists, the details of a Task, the runs ledger, the logs of a computer and the fields where you type a date or a time, so the field and the text beside it always agree. A few times name their own zone instead, such as a cron expression in UTC or the clock of a computer.
+
+A change under **Settings → Profile → Time zone** shows at once on the page you are on and on every page you open next. The choice is kept with your account and copied into a small `ew-saved-tz` cookie, so the server can write the times without asking for it first. Another browser picks the choice up when it opens the dashboard, and signing out removes the cookie. Clearing or changing quiet hours keeps the zone you chose.
+
 ### The nine stat tiles
 
 Each tile is two lines — the icon and count, then the label with an optional qualifier in parentheses. Tiles with a link open the matching catalog.

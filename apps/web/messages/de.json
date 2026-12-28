@@ -6015,7 +6015,7 @@
                     "local": "Meine Ortszeit",
                     "utc": "UTC",
                     "current": "Zeiten werden in der Zeitzone {zone} angezeigt.",
-                    "unset": "Noch keine Zeitzone gewählt: Zeiten werden in UTC angezeigt.",
+                    "unset": "Noch keine Zeitzone gewählt: Zeiten werden in der Zeitzone dieses Browsers angezeigt.",
                     "saveFailed": "Ihre Zeitzone konnte nicht gespeichert werden."
                 }
             },
