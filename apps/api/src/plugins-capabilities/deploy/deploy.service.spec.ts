@@ -171,6 +171,7 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
         const websiteUpdateService = {
             updateRepository: jest.fn().mockResolvedValue(undefined),
             updateDeployWorkflows: jest.fn().mockResolvedValue(true),
+            addMissingStartFile: jest.fn().mockResolvedValue({ added: [], isFilled: false }),
             makeTemplateBranchDefault: jest.fn().mockResolvedValue(undefined),
         };
 
@@ -493,7 +494,7 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
                 },
             );
 
-        it('detects a missing workflow (null answer) and syncs the template before dispatching', async () => {
+        it('adds only the missing start file before it dispatches', async () => {
             let present: readonly string[] = [];
             const getFileContent = contractGetFileContent(() => present);
             const { service, githubPlugin, websiteUpdateService } = buildService({
@@ -504,28 +505,94 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
                 },
                 githubPluginOverrides: { getFileContent },
             });
-            websiteUpdateService.updateRepository.mockImplementation(async () => {
+            websiteUpdateService.addMissingStartFile.mockImplementation(async () => {
                 present = ['deploy_k8s.yaml'];
+                return { added: ['.github/workflows/deploy_k8s.yaml'], isFilled: false };
             });
             jest.spyOn(service as any, 'delay').mockResolvedValue(undefined);
+            const triggerCommit = jest.spyOn(service as any, 'createTriggerCommit');
 
             const result = await service.deploy('work-1', 'user-1', {});
 
             expect(result.dispatched).toBe(true);
-            // The doomed first dispatch is skipped: the repository is synced
-            // first, then the workflow is dispatched exactly once.
-            expect(websiteUpdateService.updateRepository).toHaveBeenCalledTimes(1);
-            expect(githubPlugin.dispatchWorkflow).toHaveBeenCalledTimes(1);
-            expect(websiteUpdateService.updateRepository.mock.invocationCallOrder[0]).toBeLessThan(
-                githubPlugin.dispatchWorkflow.mock.invocationCallOrder[0],
+            expect(result.addedStartFiles).toEqual(['.github/workflows/deploy_k8s.yaml']);
+            // The pages somebody wrote stay: the full update of the template would replace them.
+            expect(websiteUpdateService.updateRepository).not.toHaveBeenCalled();
+            expect(websiteUpdateService.addMissingStartFile).toHaveBeenCalledWith(
+                expect.objectContaining({ id: 'work-1' }),
+                expect.anything(),
+                { branch: 'main', workflowFiles: ['deploy_k8s.yaml'] },
             );
+            expect(triggerCommit).not.toHaveBeenCalled();
+            // The doomed first dispatch is skipped: the file is added first, then the
+            // workflow is dispatched exactly once.
+            expect(githubPlugin.dispatchWorkflow).toHaveBeenCalledTimes(1);
+            const addedAt = websiteUpdateService.addMissingStartFile.mock.invocationCallOrder[0];
+            expect(addedAt).toBeLessThan(githubPlugin.dispatchWorkflow.mock.invocationCallOrder[0]);
             for (const call of getFileContent.mock.calls) {
                 expect(call[3]).toBe('main');
                 expect(call[4]).toBe('gh-token');
             }
         });
 
-        it('stops without dispatching when the synced repository still lacks every workflow', async () => {
+        it('says that the start file could not be added, and leaves the pages alone', async () => {
+            const getFileContent = contractGetFileContent(() => []);
+            const { service, githubPlugin, websiteUpdateService, deploymentRepository } =
+                buildService({
+                    plugin: {
+                        id: 'k8s',
+                        getWorkflowFilenames: () => ['deploy_k8s.yaml'],
+                        getDeploymentSecrets: jest.fn().mockResolvedValue({}),
+                    },
+                    githubPluginOverrides: { getFileContent },
+                });
+            websiteUpdateService.addMissingStartFile.mockRejectedValue(
+                new Error('protected branch hook declined'),
+            );
+            jest.spyOn(service as any, 'delay').mockResolvedValue(undefined);
+
+            const result = await service.deploy('work-1', 'user-1', {});
+
+            expect(result).toMatchObject({
+                dispatched: false,
+                refusal: {
+                    reason: 'start-file-not-added',
+                    detail: 'protected branch hook declined',
+                },
+            });
+            expect(websiteUpdateService.updateRepository).not.toHaveBeenCalled();
+            expect(githubPlugin.dispatchWorkflow).not.toHaveBeenCalled();
+            expect(deploymentRepository.markTerminal).toHaveBeenCalledWith(
+                expect.any(String),
+                'ERROR',
+                { lastError: expect.stringContaining('Your pages were not changed.') },
+            );
+        });
+
+        it('goes on when another start added the file in the meantime', async () => {
+            let present: readonly string[] = [];
+            const getFileContent = contractGetFileContent(() => present);
+            const { service, websiteUpdateService } = buildService({
+                plugin: {
+                    id: 'k8s',
+                    getWorkflowFilenames: () => ['deploy_k8s.yaml'],
+                    getDeploymentSecrets: jest.fn().mockResolvedValue({}),
+                },
+                githubPluginOverrides: { getFileContent },
+            });
+            websiteUpdateService.addMissingStartFile.mockImplementation(async () => {
+                present = ['deploy_k8s.yaml'];
+                throw new Error('the branch moved on');
+            });
+            jest.spyOn(service as any, 'delay').mockResolvedValue(undefined);
+
+            const result = await service.deploy('work-1', 'user-1', {});
+
+            expect(result.dispatched).toBe(true);
+            expect(result.addedStartFiles).toBeUndefined();
+        });
+
+        it('stops without dispatching when the template has no start file for the provider', async () => {
             const getFileContent = contractGetFileContent(() => []);
             const { service, githubPlugin, websiteUpdateService } = buildService({
                 plugin: {
@@ -539,8 +606,11 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
 
             const result = await service.deploy('work-1', 'user-1', {});
 
-            expect(result.dispatched).toBe(false);
-            expect(websiteUpdateService.updateRepository).toHaveBeenCalledTimes(1);
+            expect(result).toMatchObject({
+                dispatched: false,
+                refusal: { reason: 'start-file-unknown' },
+            });
+            expect(websiteUpdateService.updateRepository).not.toHaveBeenCalled();
             expect(githubPlugin.dispatchWorkflow).not.toHaveBeenCalled();
         });
 
@@ -764,9 +834,9 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
             expect(built.githubPlugin.dispatchWorkflow).toHaveBeenCalledTimes(1);
         });
 
-        it('still syncs the template when the 404 means that the workflow is missing', async () => {
+        it('adds the start file when the 404 means that the workflow is missing', async () => {
             const built = buildRefused([refusal(404, 'Not Found')]);
-            // Not readable at first, then readable and missing, then there after the sync.
+            // Not readable at first, then readable and missing, then there once it was added.
             const plugin: Record<string, unknown> = built.githubPlugin;
             const getFileContent = plugin.getFileContent as jest.Mock;
             getFileContent.mockRejectedValueOnce(refusal(500, 'Server error'));
@@ -775,7 +845,8 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
             const result = await built.service.deploy('work-1', 'user-1', {});
 
             expect(result.dispatched).toBe(true);
-            expect(built.websiteUpdateService.updateRepository).toHaveBeenCalledTimes(1);
+            expect(built.websiteUpdateService.addMissingStartFile).toHaveBeenCalledTimes(1);
+            expect(built.websiteUpdateService.updateRepository).not.toHaveBeenCalled();
         });
     });
 
