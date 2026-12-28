@@ -3090,6 +3090,7 @@
             "subtitle": "Các mục công việc có thể theo dõi được giao cho người hoặc Agent.",
             "empty": {
                 "title": "Chưa có Task nào.",
+                "noneLoaded": "{status}: không có trong {count, number} Task đã tải.",
                 "subtitle": "Task sẽ được phát hành trong giai đoạn sau của việc triển khai Agents/Skills/Tasks. Trang này được giữ lại để định tuyến điều hướng thanh bên được giải quyết."
             },
             "scopedSection": {
@@ -15830,6 +15831,7 @@
             "resumeToast": "Đã tiếp tục. Lịch trình kích hoạt theo chu kỳ thường lệ.",
             "pauseFailed": "Không thể tạm dừng lịch trình này. Không có gì bị thay đổi.",
             "resumeFailed": "Không thể tiếp tục lịch trình này. Không có gì bị thay đổi.",
+            "noAnswer": "Không nhận được phản hồi. Hãy tải lại trang để xem thao tác đã thành công chưa.",
             "missionPause": {
                 "confirmTitle": "Tạm dừng toàn bộ sứ mệnh \"{name}\"?",
                 "confirmBody": "Chu kỳ này thuộc về sứ mệnh, nên tạm dừng chu kỳ cũng là tạm dừng chính sứ mệnh. Sứ mệnh sẽ ngừng đề xuất ý tưởng mới và do đó ngừng tạo ra công việc mới.",

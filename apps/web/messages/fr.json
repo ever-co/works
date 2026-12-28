@@ -3121,6 +3121,7 @@
             "subtitle": "Éléments de travail traçables assignés à des personnes ou des Agents.",
             "empty": {
                 "title": "Aucune Tâche pour l'instant.",
+                "noneLoaded": "{status} : aucune parmi les {count, number} Tâches chargées jusqu'ici.",
                 "subtitle": "Les Tâches seront disponibles dans une phase ultérieure du déploiement Agents/Skills/Tasks. La page est réservée pour que la route de navigation de la barre latérale soit résolue."
             },
             "scopedSection": {
@@ -5396,6 +5397,7 @@
             "resumeToast": "Planification reprise. Elle se déclenche à sa cadence habituelle.",
             "pauseFailed": "Impossible de mettre cette planification en pause. Rien n’a été modifié.",
             "resumeFailed": "Impossible de reprendre cette planification. Rien n’a été modifié.",
+            "noAnswer": "Aucune réponse reçue. Rechargez la page pour voir si cela a fonctionné.",
             "missionPause": {
                 "confirmTitle": "Mettre toute la mission « {name} » en pause ?",
                 "confirmBody": "Cette cadence appartient à la mission : la mettre en pause met donc la mission elle-même en pause. La mission cesse de proposer de nouvelles idées et ne produit donc plus de nouveau travail.",

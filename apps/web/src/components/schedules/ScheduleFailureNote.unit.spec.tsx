@@ -10,6 +10,7 @@ vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('@/app/actions/dashboard/schedules', () => ({ resumeSchedule: vi.fn() }));
 
+import { toast } from 'sonner';
 import { ScheduleFailureNote } from './ScheduleFailureNote';
 import { resumeSchedule } from '@/app/actions/dashboard/schedules';
 import type { ScheduleEntry, ScheduleFailures } from '@/lib/api/schedules';
@@ -95,5 +96,16 @@ describe('ScheduleFailureNote', () => {
         fireEvent.click(screen.getByTestId('schedule-failure-resume'));
         await waitFor(() => expect(onChanged).toHaveBeenCalledWith(fresh));
         expect(resumeSchedule).toHaveBeenCalledWith('recurring_task:task-1');
+    });
+
+    it('keeps the row and says so when the connection drops during a resume', async () => {
+        vi.mocked(resumeSchedule).mockRejectedValue(new TypeError('Failed to fetch'));
+        const onChanged = vi.fn();
+        render(<ScheduleFailureNote schedule={paused()} onChanged={onChanged} />);
+
+        fireEvent.click(screen.getByTestId('schedule-failure-resume'));
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith(`${T}.noAnswer`));
+        expect(screen.getByTestId('schedule-failure-note')).toBeTruthy();
+        expect(onChanged).not.toHaveBeenCalled();
     });
 });

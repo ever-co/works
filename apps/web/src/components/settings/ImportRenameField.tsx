@@ -52,7 +52,7 @@ function StatusText({
                         <button
                             type="button"
                             onClick={() => onChange(suggestion)}
-                            className="cursor-pointer font-medium underline underline-offset-2 hover:no-underline"
+                            className="cursor-pointer text-start font-medium underline underline-offset-2 hover:no-underline"
                         >
                             {t('useSuggestion', { suggestion })}
                         </button>
