@@ -16,6 +16,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import type { Environment } from '@/lib/api/environments';
 import {
     createEnvironmentAction,
@@ -41,6 +42,7 @@ export function EnvironmentsSettings({
     loadError,
 }: EnvironmentsSettingsProps) {
     const t = useTranslations('dashboard.settings.environments');
+    const answerOf = useAnswerOf();
     // next-intl formatter, not `toLocaleString(undefined, …)`: the latter
     // resolves to the SERVER locale during SSR and to the browser locale
     // after hydration, so the two passes can disagree.
@@ -67,18 +69,23 @@ export function EnvironmentsSettings({
         }
         startTransition(async () => {
             const payload = buildPayload(state);
-            const saved = state.id
-                ? await updateEnvironmentAction(state.id, payload)
-                : await createEnvironmentAction(payload);
+            const request = state.id
+                ? updateEnvironmentAction(state.id, payload)
+                : createEnvironmentAction(payload);
+            const saved = await answerOf(request, { canRepeat: Boolean(state.id) });
             if (!saved.success) {
                 toast.error(saved.error || t('messages.error'));
                 return;
             }
             let row = saved.data;
             if (publishAfterSave && row.status !== 'published') {
-                const published = await publishEnvironmentAction(row.id);
+                const published = await answerOf(publishEnvironmentAction(row.id), {
+                    canRepeat: true,
+                });
                 if (!published.success) {
                     upsertRow(row);
+                    // The next press updates the saved Environment instead of making a second one.
+                    setEditor((current) => current && { ...current, id: row.id });
                     toast.error(published.error || t('messages.error'));
                     return;
                 }
@@ -100,7 +107,9 @@ export function EnvironmentsSettings({
      */
     const publishRow = (environment: Environment) => {
         startTransition(async () => {
-            const published = await publishEnvironmentAction(environment.id);
+            const published = await answerOf(publishEnvironmentAction(environment.id), {
+                canRepeat: true,
+            });
             if (!published.success) {
                 toast.error(published.error || t('messages.error'));
                 return;
@@ -112,7 +121,7 @@ export function EnvironmentsSettings({
 
     const remove = (environment: Environment) => {
         startTransition(async () => {
-            const result = await deleteEnvironmentAction(environment.id);
+            const result = await answerOf(deleteEnvironmentAction(environment.id));
             setDeleteTarget(null);
             if (!result.success) {
                 toast.error(result.error || t('messages.error'));
