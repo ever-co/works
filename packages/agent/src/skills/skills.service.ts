@@ -105,6 +105,8 @@ export interface CreateBindingInput {
     priority?: number;
     injectIntoAgent?: boolean;
     injectIntoGenerator?: boolean;
+    /** For a caller outside a request. Within one, the row belongs to the workspace of the request. */
+    workspace?: { tenantId: string | null; organizationId: string | null };
 }
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -335,6 +337,36 @@ export class SkillsService {
     }
 
     /**
+     * Take over a draft nobody writes any more, under the title and the owner
+     * the person asks for now. Returns `null` when somebody else took it over
+     * or deleted it in the meantime.
+     */
+    async restartRunDraft(
+        userId: string,
+        stranded: Skill,
+        input: CreateRunDraftInput,
+    ): Promise<Skill | null> {
+        await this.assertOwnedScope(userId, input.ownerType, input.ownerId);
+        const slug = await this.restartedDraftSlug(stranded, input);
+        const asked = {
+            ownerType: input.ownerType,
+            ownerId: input.ownerId,
+            slug,
+            title: input.title,
+            frontmatter: { name: slug, description: '' },
+            contentHash: newDraftMark('waiting'),
+        };
+        const isTaken = await this.skills.updateUnwrittenDraft(
+            stranded.id,
+            userId,
+            stranded.contentHash,
+            asked,
+        );
+        if (!isTaken) return null;
+        return { ...stranded, ...asked };
+    }
+
+    /**
      * Write the text of a run into its empty Skill. Returns `null` when the
      * Skill was deleted, taken over or written by a person since `mark` was
      * read: their version stays.
@@ -349,12 +381,14 @@ export class SkillsService {
         const empty = await this.skills.findByIdAndUser(id, userId);
         if (!empty) return null;
         const slug = await this.writtenDraftSlug(empty, draft.title);
+        const typedDescription = empty.description;
+        const description = typedDescription || draft.description;
         const written = await this.skills.updateUnwrittenDraft(id, userId, mark, {
             slug,
             title: draft.title,
-            description: draft.description,
+            description,
             instructionsMd: draft.body,
-            frontmatter: { name: slug, description: draft.description, tags: draft.tags },
+            frontmatter: { name: slug, description, tags: draft.tags },
             contentHash: hashBody(draft.body),
         });
         if (!written) return null;
@@ -380,6 +414,15 @@ export class SkillsService {
         const ownSlug = `run-${input.runId.slice(0, 8)}`;
         if (!input.titleIsTyped) return ownSlug;
         return this.titleSlugOr(ownSlug, input.title, input.ownerType, input.ownerId);
+    }
+
+    /** Asked for the same again, the draft keeps its slug: only the draft itself has it. */
+    private async restartedDraftSlug(stranded: Skill, input: CreateRunDraftInput): Promise<string> {
+        const hasSameOwner =
+            stranded.ownerType === input.ownerType && stranded.ownerId === input.ownerId;
+        const isSameRequest = hasSameOwner && stranded.title === input.title;
+        if (isSameRequest) return stranded.slug;
+        return this.runDraftSlug(input);
     }
 
     private async writtenDraftSlug(empty: Skill, title: string): Promise<string> {
@@ -470,6 +513,7 @@ export class SkillsService {
             priority: input.priority ?? 100,
             injectIntoAgent: input.injectIntoAgent ?? true,
             injectIntoGenerator: input.injectIntoGenerator ?? false,
+            ...input.workspace,
         });
 
         await this.logActivity({

@@ -2,6 +2,7 @@ import { NotFoundException } from '@nestjs/common';
 import { SKILL_CAPTURE_RUN_STEP } from '@ever-works/contracts';
 import type { AgentRunLog } from '../../entities/agent-run-log.entity';
 import type { Skill } from '../../entities/skill.entity';
+import type { SkillCapturePayload } from '../../tasks/skill-capture.types';
 import type { SkillDraftAnswer } from '../skill-capture-draft';
 import { SkillCaptureService } from '../skill-capture.service';
 import { SkillsService } from '../skills.service';
@@ -9,6 +10,9 @@ import { SkillsService } from '../skills.service';
 const OMAR = '11111111-1111-4111-8111-111111111111';
 const AGENT = '22222222-2222-4222-8222-222222222222';
 const RUN = '33333333-3333-4333-8333-333333333333';
+const STRANGER = '44444444-4444-4444-8444-444444444444';
+/** Asked for in 1970: no worker takes this draft any more. */
+const STRANDED_MARK = 'draft:waiting:1000:00c0ffee';
 /** Split, so that no scanner takes this file for one that holds a key. */
 const LEAKED_KEY = ['AKIA', 'IOSFODNN7EXAMPLE'].join('');
 
@@ -112,6 +116,7 @@ function setUp(options: { status?: string; logs?: Partial<AgentRunLog>[] } = {})
         undefined,
         agents as never,
     );
+    const dispatch = jest.fn(async (_payload: SkillCapturePayload) => 'job-1');
     const capture = new SkillCaptureService(
         service,
         skills as never,
@@ -119,11 +124,11 @@ function setUp(options: { status?: string; logs?: Partial<AgentRunLog>[] } = {})
         runLogs as never,
         agents as never,
         ai as never,
-        { dispatchSkillCapture: jest.fn(async () => 'job-1') },
+        { dispatchSkillCapture: dispatch },
     );
     const draft = (skillId: string) =>
         capture.draftFromRun({ skillId, runId: RUN, userId: OMAR, keepTitle: false });
-    return { capture, draft, rows, bindings, logs, ai, service };
+    return { capture, draft, dispatch, rows, bindings, logs, ai, service };
 }
 
 describe('SkillCaptureService', () => {
@@ -189,10 +194,9 @@ describe('SkillCaptureService', () => {
 
     it('does not find the run of somebody else', async () => {
         const { capture } = setUp();
-        const stranger = '44444444-4444-4444-8444-444444444444';
 
-        await expect(capture.start(stranger, { runId: RUN })).rejects.toThrow(NotFoundException);
-        await expect(capture.statusOf(stranger, RUN)).rejects.toThrow(NotFoundException);
+        await expect(capture.start(STRANGER, { runId: RUN })).rejects.toThrow(NotFoundException);
+        await expect(capture.statusOf(STRANGER, RUN)).rejects.toThrow(NotFoundException);
     });
 
     it('leaves no Skill behind when the run holds no work, and says so in its log', async () => {
@@ -245,6 +249,79 @@ describe('SkillCaptureService', () => {
 
         await expect(draft(skillId!)).resolves.toEqual({ status: 'gone' });
         expect(rows.get(skillId!)!.instructionsMd).toBe('My own words.');
+    });
+
+    it('attaches the draft in the workspace of the Skill, also outside a request', async () => {
+        const { capture, draft, rows, bindings } = setUp();
+        const { skillId } = await capture.start(OMAR, { runId: RUN });
+        const workspace = { tenantId: 'tenant-1', organizationId: 'organization-1' };
+        Object.assign(rows.get(skillId!)!, workspace);
+
+        await draft(skillId!);
+
+        expect(bindings).toEqual([expect.objectContaining(workspace)]);
+    });
+
+    it('keeps the title and the description a person gave the draft on its way', async () => {
+        const { capture, draft, rows, service, ai } = setUp();
+        const { skillId } = await capture.start(OMAR, { runId: RUN });
+        const typed = { title: 'Our refund rules', description: 'For double charges only.' };
+        ai.askJson.mockImplementation(async () => {
+            await service.update(OMAR, skillId!, typed);
+            return { result: WRITTEN };
+        });
+
+        await expect(draft(skillId!)).resolves.toEqual({ status: 'drafted' });
+        expect(rows.get(skillId!)).toMatchObject(typed);
+        expect(rows.get(skillId!)!.instructionsMd).toContain('## Steps');
+    });
+
+    it('starts a stranded draft again under the title and the owner asked for now', async () => {
+        const { capture, dispatch, rows, bindings } = setUp();
+        const { skillId } = await capture.start(OMAR, { runId: RUN });
+        rows.get(skillId!)!.contentHash = STRANDED_MARK;
+
+        const again = await capture.start(OMAR, {
+            runId: RUN,
+            title: 'Our refund rules',
+            ownerType: 'tenant',
+        });
+        expect(again).toMatchObject({ state: 'drafting', skillId, title: 'Our refund rules' });
+        await capture.draftFromRun(dispatch.mock.lastCall![0]);
+
+        expect(rows.size).toBe(1);
+        expect(rows.get(skillId!)).toMatchObject({
+            title: 'Our refund rules',
+            slug: 'our-refund-rules',
+            ownerType: 'tenant',
+            ownerId: OMAR,
+        });
+        expect(bindings).toEqual([expect.objectContaining({ targetType: 'tenant' })]);
+    });
+
+    it('does not hand a stranded draft to an owner of somebody else', async () => {
+        const { capture, rows } = setUp();
+        const { skillId } = await capture.start(OMAR, { runId: RUN });
+        rows.get(skillId!)!.contentHash = STRANDED_MARK;
+
+        const request = { runId: RUN, ownerType: 'agent' as const, ownerId: STRANGER };
+        await expect(capture.start(OMAR, request)).rejects.toThrow(NotFoundException);
+        expect(rows.get(skillId!)).toMatchObject({ ownerId: AGENT, contentHash: STRANDED_MARK });
+    });
+
+    it('leaves a stranded draft alone that somebody else took over a moment earlier', async () => {
+        const { capture, dispatch, rows, service } = setUp();
+        const { skillId } = await capture.start(OMAR, { runId: RUN });
+        rows.get(skillId!)!.contentHash = STRANDED_MARK;
+        jest.spyOn(service, 'restartRunDraft').mockImplementationOnce(async () => {
+            rows.delete(skillId!);
+            return null;
+        });
+
+        const again = await capture.start(OMAR, { runId: RUN, title: 'Our refund rules' });
+
+        expect(again).toMatchObject({ state: 'none', skillId: null });
+        expect(dispatch).toHaveBeenCalledTimes(1);
     });
 
     it('lets a run read the Skill only after a person accepts the written draft', async () => {

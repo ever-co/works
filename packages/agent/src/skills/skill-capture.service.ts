@@ -32,7 +32,7 @@ import {
 import { isDraftFree, isStrandedDraft, isUnwrittenDraft, newDraftMark } from './skill-capture-mark';
 import { buildRunTranscript } from './skill-capture-transcript';
 import { skillCaptureRefused } from './skill-refusals';
-import { SkillsService } from './skills.service';
+import { SkillsService, type CreateRunDraftInput } from './skills.service';
 
 export interface StartSkillCaptureInput {
     runId: string;
@@ -190,14 +190,16 @@ export class SkillCaptureService {
         if (!isStrandedDraft(skill)) {
             return statusOfSkill(run.id, skill);
         }
-        const mark = newDraftMark('waiting');
-        const taken = await this.skills.updateUnwrittenDraft(skill.id, userId, skill.contentHash, {
-            contentHash: mark,
-        });
-        if (taken) {
-            await this.enqueue(payloadOf(userId, run.id, skill.id, input));
+        const restarted = await this.service.restartRunDraft(
+            userId,
+            skill,
+            draftRequestOf(userId, run, input),
+        );
+        if (!restarted) {
+            return this.statusOf(userId, run.id);
         }
-        return statusOfSkill(run.id, { ...skill, contentHash: mark });
+        await this.enqueue(payloadOf(userId, run.id, skill.id, input));
+        return statusOfSkill(run.id, restarted);
     }
 
     /**
@@ -209,15 +211,11 @@ export class SkillCaptureService {
         run: AgentRun,
         input: StartSkillCaptureInput,
     ): Promise<{ skill: Skill; isNew: boolean }> {
-        const typedTitle = titleOf(input);
         try {
-            const skill = await this.service.createRunDraft(userId, {
-                ownerType: input.ownerType ?? 'agent',
-                ownerId: ownerIdOf(userId, run, input),
-                runId: run.id,
-                title: typedTitle ?? 'Skill from a run',
-                titleIsTyped: typedTitle !== null,
-            });
+            const skill = await this.service.createRunDraft(
+                userId,
+                draftRequestOf(userId, run, input),
+            );
             return { skill, isNew: true };
         } catch (error) {
             const first = await this.skills.findByCapturedRun(run.id, userId);
@@ -346,6 +344,10 @@ export class SkillCaptureService {
                 skillId: skill.id,
                 targetType: skill.ownerType,
                 targetId,
+                workspace: {
+                    tenantId: skill.tenantId ?? null,
+                    organizationId: skill.organizationId ?? null,
+                },
             });
         } catch (error) {
             this.logger.warn(`Skill ${skill.id} could not be attached: ${messageOf(error)}`);
@@ -419,6 +421,21 @@ function payloadOf(
     const emphasis = input.emphasis?.trim();
     if (!emphasis) return payload;
     return { ...payload, emphasis: emphasis.slice(0, SKILL_CAPTURE_EMPHASIS_MAX_CHARS) };
+}
+
+function draftRequestOf(
+    userId: string,
+    run: AgentRun,
+    input: StartSkillCaptureInput,
+): CreateRunDraftInput {
+    const typedTitle = titleOf(input);
+    return {
+        ownerType: input.ownerType ?? 'agent',
+        ownerId: ownerIdOf(userId, run, input),
+        runId: run.id,
+        title: typedTitle ?? 'Skill from a run',
+        titleIsTyped: typedTitle !== null,
+    };
 }
 
 function titleOf(input: StartSkillCaptureInput): string | null {
