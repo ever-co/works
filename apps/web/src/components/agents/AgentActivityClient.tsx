@@ -2,6 +2,7 @@
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import {
     CheckCircle2,
     ChevronDown,
@@ -19,6 +20,8 @@ import {
 } from '@/app/actions/agents';
 import { ActivityTimestamp } from '@/components/activity-log/ActivityTimestamp';
 import { cn } from '@/lib/utils/cn';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { useRunDurationText } from './use-run-duration-text';
 
 interface AgentRunRow {
@@ -243,6 +246,7 @@ export function AgentActivityClient({
 }: Props) {
     const t = useTranslations('dashboard.agentsPage.activity');
     const tTrigger = useTranslations('dashboard.runsPage.trigger');
+    const answerOf = useAnswerOf();
     const durationText = useRunDurationText();
     const [rows, setRows] = useState<AgentRunRow[]>(initial.data);
     const [meta, setMeta] = useState(initial.meta);
@@ -281,9 +285,15 @@ export function AgentActivityClient({
         startTransition(() => {
             void (async () => {
                 const [next, nextEvents] = await Promise.all([
-                    listAgentRunsAction(agentId, { limit: meta.limit, offset }),
+                    answerOf(listAgentRunsAction(agentId, { limit: meta.limit, offset }), {
+                        canRepeat: true,
+                    }),
                     listAgentEventsAction(agentId, { limit: 100 }).catch(() => null),
                 ]);
+                if (isLostAnswer(next)) {
+                    toast.error(next.error);
+                    return;
+                }
                 setRows(next.data);
                 setMeta(next.meta);
                 if (nextEvents) setEvents(nextEvents.data);
@@ -305,7 +315,13 @@ export function AgentActivityClient({
         startTransition(() => {
             void (async () => {
                 try {
-                    await cancelAgentRunAction(agentId, runId);
+                    const result = await answerOf(cancelAgentRunAction(agentId, runId), {
+                        canRepeat: true,
+                    });
+                    if (isLostAnswer(result)) {
+                        toast.error(result.error);
+                        return;
+                    }
                     refresh(meta.offset);
                     // A pinned run is not in `rows`, so the refresh above
                     // cannot restatus it — re-read it directly, unless the

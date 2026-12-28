@@ -2,11 +2,14 @@
 
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import { Sparkles, Trash2 } from 'lucide-react';
 import { listAgentSkillsAction } from '@/app/actions/agents';
 import { deleteBindingAction } from '@/app/actions/skills';
 import { Button } from '@/components/ui/button';
 import { AGENT_SCOPE_KEY } from './agent-card.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 interface BoundSkill {
     bindingId: string;
@@ -27,6 +30,7 @@ function isScope(targetType: string): targetType is keyof typeof AGENT_SCOPE_KEY
 export function AgentSkillsClient({ agentId, initial }: Props) {
     const t = useTranslations('dashboard.agentsPage.skillBindings');
     const tCard = useTranslations('dashboard.agentsPage.card');
+    const answerOf = useAnswerOf();
     const [rows, setRows] = useState(initial.data);
     const [pending, startTransition] = useTransition();
     const [removingId, setRemovingId] = useState<string | null>(null);
@@ -36,8 +40,20 @@ export function AgentSkillsClient({ agentId, initial }: Props) {
         startTransition(() => {
             void (async () => {
                 try {
-                    await deleteBindingAction(bindingId);
-                    const next = await listAgentSkillsAction(agentId);
+                    const change = await answerOf(deleteBindingAction(bindingId), {
+                        canRepeat: true,
+                    });
+                    if (isLostAnswer(change)) {
+                        toast.error(change.error);
+                        return;
+                    }
+                    const next = await answerOf(listAgentSkillsAction(agentId), {
+                        canRepeat: true,
+                    });
+                    if (isLostAnswer(next)) {
+                        toast.error(next.error);
+                        return;
+                    }
                     setRows(next.data);
                 } finally {
                     setRemovingId(null);
