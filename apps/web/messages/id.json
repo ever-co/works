@@ -9563,7 +9563,11 @@
                     "placeholder": "{amount}",
                     "help": "Ditampilkan seperti yang Anda tulis, misalnya {amount}. “Price on request” juga bisa. Maksimal 40 karakter.",
                     "edit": "Edit harga",
-                    "editDescription": "Toko menampilkan harga ini pada produk. Kosongkan untuk menghapus harga."
+                    "editDescription": "Toko menampilkan harga ini pada produk. Kosongkan untuk menghapus harga.",
+                    "refused": {
+                        "notValid": "Ini bukan harga. Tulis angka atau simbol mata uang, tanpa tautan, misalnya {amount}. “Price on request” juga bisa.",
+                        "onlyInStore": "Hanya produk toko yang bisa punya harga. Kosongkan harga di sini."
+                    }
                 },
                 "editDisplay": "Edit Tampilan",
                 "editDisplayDescription": "Toggle status unggulan dan atur urutan tampilan.",

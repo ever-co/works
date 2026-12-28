@@ -9831,7 +9831,11 @@
                     "placeholder": "{amount}",
                     "help": "Se muestra tal como lo escribe, por ejemplo {amount}. También sirve «Price on request». Hasta 40 caracteres.",
                     "edit": "Editar precio",
-                    "editDescription": "La tienda muestra este precio en el producto. Déjelo vacío para quitar el precio."
+                    "editDescription": "La tienda muestra este precio en el producto. Déjelo vacío para quitar el precio.",
+                    "refused": {
+                        "notValid": "Esto no es un precio. Escriba un número o un símbolo de moneda, sin enlace, por ejemplo {amount}. También sirve «Price on request».",
+                        "onlyInStore": "Solo un producto de una tienda puede tener precio. Deje aquí el precio vacío."
+                    }
                 },
                 "editDisplay": "Editar visualización",
                 "editDisplayDescription": "Alterna el estado destacado y establece el orden de visualización.",

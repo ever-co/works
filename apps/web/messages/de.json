@@ -9831,7 +9831,11 @@
                     "placeholder": "{amount}",
                     "help": "Wird so angezeigt, wie Sie ihn schreiben, zum Beispiel {amount}. Auch „Price on request“ ist möglich. Höchstens 40 Zeichen.",
                     "edit": "Preis bearbeiten",
-                    "editDescription": "Der Shop zeigt diesen Preis beim Produkt an. Lassen Sie das Feld leer, um den Preis zu entfernen."
+                    "editDescription": "Der Shop zeigt diesen Preis beim Produkt an. Lassen Sie das Feld leer, um den Preis zu entfernen.",
+                    "refused": {
+                        "notValid": "Das ist kein Preis. Schreiben Sie eine Zahl oder ein Währungszeichen, ohne Link, zum Beispiel {amount}. Auch „Price on request“ ist möglich.",
+                        "onlyInStore": "Einen Preis kann nur ein Produkt eines Shops haben. Lassen Sie den Preis hier leer."
+                    }
                 },
                 "editDisplay": "Anzeige bearbeiten",
                 "editDisplayDescription": "Empfohlener Status umschalten und Anzeigereihenfolge festlegen.",

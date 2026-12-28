@@ -9563,7 +9563,11 @@
                     "placeholder": "{amount}",
                     "help": "Viene mostrato come lo scrivi, ad esempio {amount}. Va bene anche «Price on request». Massimo 40 caratteri.",
                     "edit": "Modifica prezzo",
-                    "editDescription": "Il negozio mostra questo prezzo sul prodotto. Lascia vuoto per togliere il prezzo."
+                    "editDescription": "Il negozio mostra questo prezzo sul prodotto. Lascia vuoto per togliere il prezzo.",
+                    "refused": {
+                        "notValid": "Questo non è un prezzo. Scrivi un numero o un simbolo di valuta, senza link, ad esempio {amount}. Va bene anche «Price on request».",
+                        "onlyInStore": "Solo un prodotto di un negozio può avere un prezzo. Qui lascia il prezzo vuoto."
+                    }
                 },
                 "editDisplay": "Modifica visualizzazione",
                 "editDisplayDescription": "Attiva/disattiva stato in evidenza e imposta ordine di visualizzazione.",

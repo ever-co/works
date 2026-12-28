@@ -9563,7 +9563,11 @@
                     "placeholder": "{amount}",
                     "help": "Wyświetlana tak, jak ją wpiszesz, na przykład {amount}. Można też wpisać „Price on request”. Do 40 znaków.",
                     "edit": "Edytuj cenę",
-                    "editDescription": "Sklep pokazuje tę cenę przy produkcie. Zostaw puste, aby usunąć cenę."
+                    "editDescription": "Sklep pokazuje tę cenę przy produkcie. Zostaw puste, aby usunąć cenę.",
+                    "refused": {
+                        "notValid": "To nie jest cena. Wpisz liczbę lub znak waluty, bez linku, na przykład {amount}. Można też wpisać „Price on request”.",
+                        "onlyInStore": "Cenę może mieć tylko produkt sklepu. Tutaj zostaw cenę pustą."
+                    }
                 },
                 "editDisplay": "Edytuj wyświetlanie",
                 "editDisplayDescription": "Przełącz status polecanego i ustaw kolejność wyświetlania.",

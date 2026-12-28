@@ -10087,7 +10087,11 @@
                     "placeholder": "{amount}",
                     "help": "Shown as you write it, for example {amount}. “Price on request” works too. Up to 40 characters.",
                     "edit": "Edit price",
-                    "editDescription": "The store shows this price on the product. Leave it empty to take the price away."
+                    "editDescription": "The store shows this price on the product. Leave it empty to take the price away.",
+                    "refused": {
+                        "notValid": "This is not a price. Write a number or a currency sign, without a link, for example {amount}. “Price on request” works too.",
+                        "onlyInStore": "Only a product of a store can have a price. Leave the price empty here."
+                    }
                 },
                 "editDisplay": "Edit display",
                 "editDisplayDescription": "Toggle featured status and set display order.",

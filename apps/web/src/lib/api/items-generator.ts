@@ -12,6 +12,7 @@ import type {
     CheckItemHealthDto,
     CheckItemHealthResponseDto,
     ExtractItemDetailsDto,
+    ItemRefusalCode,
 } from '@ever-works/contracts/api';
 
 // Re-export types from @ever-works/plugin for use in the web app
@@ -55,6 +56,8 @@ export interface ItemResponse {
     item_name: string;
     item_slug?: string;
     message: string;
+    /** On a refusal the pages have a text for. `message` says the same in English. */
+    refusal_code?: ItemRefusalCode;
     pr_number?: number;
     pr_url?: string;
     pr_title?: string;

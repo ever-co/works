@@ -9563,7 +9563,11 @@
                     "placeholder": "{amount}",
                     "help": "Hiển thị đúng như bạn viết, ví dụ {amount}. Cũng có thể ghi “Price on request”. Tối đa 40 ký tự.",
                     "edit": "Sửa giá",
-                    "editDescription": "Cửa hàng hiển thị giá này ở sản phẩm. Để trống để bỏ giá."
+                    "editDescription": "Cửa hàng hiển thị giá này ở sản phẩm. Để trống để bỏ giá.",
+                    "refused": {
+                        "notValid": "Đây không phải là giá. Hãy viết một số hoặc ký hiệu tiền tệ, không kèm liên kết, ví dụ {amount}. Cũng có thể ghi “Price on request”.",
+                        "onlyInStore": "Chỉ sản phẩm của cửa hàng mới có thể có giá. Hãy để trống giá ở đây."
+                    }
                 },
                 "editDisplay": "Chỉnh Sửa Hiển Thị",
                 "editDisplayDescription": "Chuyển đổi trạng thái nổi bật và đặt thứ tự hiển thị.",

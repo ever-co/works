@@ -9563,7 +9563,11 @@
                     "placeholder": "{amount}",
                     "help": "入力したとおりに表示されます（例：{amount}）。「Price on request」も使えます。40文字まで。",
                     "edit": "価格を編集",
-                    "editDescription": "ストアは商品にこの価格を表示します。空にすると価格が削除されます。"
+                    "editDescription": "ストアは商品にこの価格を表示します。空にすると価格が削除されます。",
+                    "refused": {
+                        "notValid": "価格として読み取れません。リンクを含めずに、数字か通貨記号を入力してください（例：{amount}）。「Price on request」も使えます。",
+                        "onlyInStore": "価格を設定できるのはストアの商品だけです。ここでは価格を空のままにしてください。"
+                    }
                 },
                 "editDisplay": "表示を編集",
                 "editDisplayDescription": "注目ステータスを切り替え、表示順序を設定。",
