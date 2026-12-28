@@ -4618,7 +4618,13 @@
                 "saveFailed": "सहेजा नहीं जा सका",
                 "targetRequired": "पहले कोई लक्ष्य चुनें।",
                 "bindFailed": "बाइंड नहीं हो सका",
-                "unbindFailed": "बाइंडिंग हटाई नहीं जा सकी"
+                "unbindFailed": "बाइंडिंग हटाई नहीं जा सकी",
+                "alreadyAttached": "यह कौशल वहाँ पहले से जुड़ा है।",
+                "contentUse": "सामग्री लिखते समय भी इसका उपयोग करें",
+                "contentUseTooLong": "सामग्री लिखने वाले रन के लिए बहुत लंबा: इसे छोड़ दिया जाएगा।",
+                "attachedTimes": "{count, plural, =2 {दो बार जुड़ा है} other {# बार जुड़ा है}}",
+                "removeOne": "एक हटाएँ",
+                "bindingChangeFailed": "बदलाव सहेजा नहीं गया। फिर से कोशिश करें।"
             },
             "tabs": {
                 "label": "कौशल अनुभाग",

@@ -4618,7 +4618,13 @@
                 "saveFailed": "保存できませんでした",
                 "targetRequired": "先に対象を選択してください。",
                 "bindFailed": "バインドできませんでした",
-                "unbindFailed": "バインドを解除できませんでした"
+                "unbindFailed": "バインドを解除できませんでした",
+                "alreadyAttached": "このスキルはそこにすでに追加されています。",
+                "contentUse": "コンテンツを書くときにも使う",
+                "contentUseTooLong": "コンテンツ作成の実行には長すぎるため、使われません。",
+                "attachedTimes": "{count, plural, =2 {2 回追加されています} other {# 回追加されています}}",
+                "removeOne": "1 つ削除",
+                "bindingChangeFailed": "変更を保存できませんでした。もう一度お試しください。"
             },
             "tabs": {
                 "label": "スキルのセクション",

@@ -4696,7 +4696,13 @@
                 "saveFailed": "No se pudo guardar",
                 "targetRequired": "Elige primero un destino.",
                 "bindFailed": "No se pudo vincular",
-                "unbindFailed": "No se pudo desvincular"
+                "unbindFailed": "No se pudo desvincular",
+                "alreadyAttached": "Esta habilidad ya está vinculada ahí.",
+                "contentUse": "Usarla también al escribir contenido",
+                "contentUseTooLong": "Demasiado larga para escribir contenido: se dejaría fuera.",
+                "attachedTimes": "{count, plural, =2 {Vinculada dos veces} other {Vinculada # veces}}",
+                "removeOne": "Quitar una",
+                "bindingChangeFailed": "El cambio no se guardó. Inténtalo de nuevo."
             },
             "newPage": {
                 "title": "Nueva habilidad",
