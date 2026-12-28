@@ -1,12 +1,17 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { RecordViewTabs } from '@/components/record-visibility';
-import { parseRecordTab } from '@/lib/record-visibility';
+import { parseRecordTab, withRecordTab, type RecordListView } from '@/lib/record-visibility';
 import { getTranslations } from 'next-intl/server';
 import { agentsAPI, type Agent } from '@/lib/api/agents';
 import type { AstTemplateEntry } from '@/lib/api/agent-templates';
 import { fetchAgentTemplateCatalog } from '@/lib/api/agent-templates.server';
 import { AgentsList } from '@/components/agents';
+import { ListFilterNotice } from '@/components/common/ListFilterNotice';
+import { workAPI } from '@/lib/api';
+import { isUuid } from '@/lib/api/app-runtime-bff';
+import { listAgentsOfWork } from '@/lib/api/work-agents';
+import { ROUTES } from '@/lib/constants';
 import { AgentsPageTabs } from '@/components/agents/AgentsPageTabs';
 import { AgentsHubTabs } from '@/components/agents/AgentsHubTabs';
 import { AgentsHashRedirect } from '@/components/agents/AgentsHashRedirect';
@@ -14,6 +19,22 @@ import { AgentsHashRedirect } from '@/components/agents/AgentsHashRedirect';
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('dashboard.agentsPage');
     return { title: t('title') };
+}
+
+async function readAgents(view: RecordListView, workId?: string): Promise<Agent[]> {
+    if (workId) {
+        const { agents } = await listAgentsOfWork(workId, view);
+        return agents;
+    }
+    const page = await agentsAPI.list({ limit: 50, view }).catch(() => null);
+    return page?.data ?? [];
+}
+
+/** The Work named by `?workId=`; `null` leaves the list as it is. */
+async function findFilterWork(workId: string | string[] | undefined) {
+    if (!isUuid(workId)) return null;
+    const answer = await workAPI.get(workId).catch(() => null);
+    return answer?.work ?? null;
 }
 
 /**
@@ -38,22 +59,26 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AgentsPage({
     searchParams,
 }: {
-    /** Record visibility (EW-P1-3) list tab: `?tab=mine|shared|organization`. */
-    searchParams: Promise<{ tab?: string | string[] }>;
+    /**
+     * Record visibility (EW-P1-3) list tab: `?tab=mine|shared|organization`.
+     * `?workId=` keeps the Agents of one Work in each tab.
+     */
+    searchParams: Promise<{ tab?: string | string[]; workId?: string | string[] }>;
 }) {
-    const tab = parseRecordTab((await searchParams).tab);
-    const [result, templates] = await Promise.all([
-        agentsAPI.list({ limit: 50, view: tab }).catch(() => ({
-            data: [] as Agent[],
-            meta: { total: 0, limit: 50, offset: 0 },
-        })),
+    const query = await searchParams;
+    const tab = parseRecordTab(query.tab);
+    const work = await findFilterWork(query.workId);
+    const [agents, templates] = await Promise.all([
+        readAgents(tab, work?.id),
         fetchAgentTemplateCatalog('agent').catch(() => [] as AstTemplateEntry[]),
     ]);
+    const t = await getTranslations('dashboard.agentsPage.ofWork');
+    const emptyFilterText = work ? t('empty', { work: work.name }) : undefined;
 
     // "Your templates" — the user's existing Agents as reusable
     // starting points. Until an explicit save-as-template flow ships,
     // this derives directly from the Agent list (spec Q2 default).
-    const userTemplates: AstTemplateEntry[] = result.data.map((a) => ({
+    const userTemplates: AstTemplateEntry[] = agents.map((a) => ({
         slug: a.slug,
         title: a.name,
         description: a.title ?? a.capabilities ?? '',
@@ -67,14 +92,22 @@ export default async function AgentsPage({
             <AgentsPageTabs active="agents" />
             <AgentsHubTabs active="agents" />
             <AgentsHashRedirect />
+            {work && (
+                <ListFilterNotice
+                    text={t('notice', { work: work.name })}
+                    clearHref={withRecordTab(ROUTES.DASHBOARD_AGENTS, tab)}
+                    clearLabel={t('showAll')}
+                />
+            )}
             <Suspense fallback={null}>
                 <RecordViewTabs />
             </Suspense>
             <AgentsList
-                key={tab}
-                agents={result.data}
+                key={`${work?.id}-${tab}`}
+                agents={agents}
                 templates={templates}
                 userTemplates={userTemplates}
+                emptyFilterText={emptyFilterText}
             />
         </div>
     );

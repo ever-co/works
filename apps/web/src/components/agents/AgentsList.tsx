@@ -67,9 +67,16 @@ export interface AgentsListProps {
     templates?: ReadonlyArray<AstTemplateEntry>;
     /** The user's own templates ("Your templates" section). */
     userTemplates?: ReadonlyArray<AstTemplateEntry>;
+    /** Said when a filtered list is empty: the person may well have other Agents. */
+    emptyFilterText?: string;
 }
 
-export function AgentsList({ agents, templates = [], userTemplates = [] }: AgentsListProps) {
+export function AgentsList({
+    agents,
+    templates = [],
+    userTemplates = [],
+    emptyFilterText,
+}: AgentsListProps) {
     const t = useTranslations('dashboard.agentsPage');
     // The composer restarts its typing animation whenever this list changes, so it is kept stable.
     const placeholderExamples = useMemo(
@@ -199,7 +206,9 @@ export function AgentsList({ agents, templates = [], userTemplates = [] }: Agent
 
             {agents.length === 0 ? (
                 <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-6">
-                    <p className="text-sm text-text dark:text-text-dark">{t('empty.title')}</p>
+                    <p className="text-sm text-text dark:text-text-dark">
+                        {emptyFilterText ?? t('empty.title')}
+                    </p>
                     <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1 max-w-2xl">
                         {t('empty.subtitle')}
                     </p>
