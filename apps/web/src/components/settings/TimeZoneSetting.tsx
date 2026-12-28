@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore, useTransition } from 'react';
 import { Globe } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { setProfileTimezone } from '@/app/actions/notification-preferences';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { cn } from '@/lib/utils/cn';
 
 /** UTC and its alias — the two spellings the API accepts for a fixed clock. */
@@ -58,6 +59,7 @@ function modeOf(timezone: string | null): Mode | null {
  */
 export function TimeZoneSetting({ timezone }: TimeZoneSettingProps) {
     const t = useTranslations('dashboard.settings.profile.timeZone');
+    const answerOf = useAnswerOf();
     const [stored, setStored] = useState<string | null>(timezone);
     const [error, setError] = useState<string | null>(null);
     const [pending, startTransition] = useTransition();
@@ -75,7 +77,7 @@ export function TimeZoneSetting({ timezone }: TimeZoneSettingProps) {
         if (zone === stored) return;
         setError(null);
         startTransition(async () => {
-            const result = await setProfileTimezone(zone);
+            const result = await answerOf(setProfileTimezone(zone), { canRepeat: true });
             if (result.success) setStored(zone);
             else setError(result.error ?? t('saveFailed'));
         });
