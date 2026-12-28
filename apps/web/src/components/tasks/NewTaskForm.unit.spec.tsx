@@ -57,6 +57,7 @@ vi.mock('@/components/ui/select', () => ({
         </select>
     ),
 }));
+vi.mock('./TaskStepAgents', () => ({ TaskStepAgents: () => null }));
 vi.mock('./WorkSelect', () => ({
     WorkSelect: (props: { testId?: string; ownedOnly?: boolean }) => {
         workSelectProps(props);

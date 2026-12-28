@@ -2,11 +2,16 @@
 
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
-import { GitBranch, Pencil, Plus, ShieldCheck, Trash2, Workflow } from 'lucide-react';
+import { Bot, GitBranch, Pencil, Plus, ShieldCheck, Trash2, Workflow } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
-import type { TaskTemplateRow } from '@/lib/api/task-templates.shared';
+import type {
+    TaskTemplateRow,
+    TaskTemplateStepAgent,
+    TaskTemplateStepAgents,
+    TaskTemplateStepRow,
+} from '@/lib/api/task-templates.shared';
 import { deleteTaskTemplateAction } from '@/app/actions/task-templates';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 
@@ -22,9 +27,12 @@ import { readableErrorMessage } from '@/lib/readable-error-message';
 export function TaskWorkflowTemplatesList({
     templates,
     error = null,
+    stepAgents = null,
 }: {
     templates: TaskTemplateRow[];
     error?: string | null;
+    /** Who does which step when a workflow starts now. `null` = it could not be read. */
+    stepAgents?: readonly TaskTemplateStepAgents[] | null;
 }) {
     const t = useTranslations('dashboard.tasksPage.templates');
     const tEditor = useTranslations('dashboard.workflowEditor');
@@ -143,15 +151,10 @@ export function TaskWorkflowTemplatesList({
                                                 aria-label={t('requiresApproval')}
                                             />
                                         )}
-                                        {step.agentTemplateSlug && (
-                                            <span className="ms-1.5 font-mono text-[10px] text-text-muted">
-                                                <GitBranch
-                                                    className="inline-block w-3 h-3 me-0.5 align-text-bottom"
-                                                    aria-hidden
-                                                />
-                                                {step.agentTemplateSlug}
-                                            </span>
-                                        )}
+                                        <StepAgent
+                                            step={step}
+                                            shown={shownStepOf(stepAgents, step)}
+                                        />
                                     </li>
                                 ))}
                             </ol>
@@ -160,5 +163,46 @@ export function TaskWorkflowTemplatesList({
                 </ul>
             )}
         </section>
+    );
+}
+
+function shownStepOf(
+    stepAgents: readonly TaskTemplateStepAgents[] | null,
+    step: TaskTemplateStepRow,
+): TaskTemplateStepAgent | null {
+    const template = stepAgents?.find((row) => row.templateId === step.templateId);
+    return template?.steps.find((row) => row.position === step.position) ?? null;
+}
+
+/** Who does the step, or for which ready-made Agent it is written while nobody does. */
+function StepAgent({
+    step,
+    shown,
+}: {
+    step: TaskTemplateStepRow;
+    shown: TaskTemplateStepAgent | null;
+}) {
+    const t = useTranslations('dashboard.tasksPage.stepAgents');
+    if (shown?.agent) {
+        return (
+            <span className="ms-1.5 text-[10px] text-text-secondary dark:text-text-secondary-dark">
+                <Bot className="inline-block w-3 h-3 me-0.5 align-text-bottom" aria-hidden />
+                <span dir="auto">{shown.agent.name}</span>
+            </span>
+        );
+    }
+    return (
+        <>
+            {step.agentTemplateSlug && (
+                <span className="ms-1.5 font-mono text-[10px] text-text-muted">
+                    <GitBranch
+                        className="inline-block w-3 h-3 me-0.5 align-text-bottom"
+                        aria-hidden
+                    />
+                    {shown?.readyMade?.name ?? step.agentTemplateSlug}
+                </span>
+            )}
+            {shown && <span className="ms-1.5 text-[10px] italic">{t('nobody')}</span>}
+        </>
     );
 }
