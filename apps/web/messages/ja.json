@@ -2695,6 +2695,17 @@
                 "removeMetric": "{label} を削除",
                 "removeUnnamedMetric": "指標を削除"
             },
+            "scorecardCount": {
+                "source": "集計元",
+                "byHand": "手入力",
+                "runsCompleted": "完了した実行",
+                "tasksDone": "完了したタスク",
+                "prsMerged": "マージされたプルリクエスト",
+                "counted": "自動で集計",
+                "hint": "今週、今月、または今四半期の数を集計します。",
+                "unavailable": "情報なし",
+                "unavailableHint": "数を集計できませんでした。ページを再読み込みして、もう一度お試しください。"
+            },
             "templatesPage": {
                 "title": "エージェントテンプレート",
                 "back": "エージェント",

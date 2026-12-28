@@ -2726,6 +2726,17 @@
                 "removeMetric": "{label} entfernen",
                 "removeUnnamedMetric": "Kennzahl entfernen"
             },
+            "scorecardCount": {
+                "source": "Gezählt aus",
+                "byHand": "Von Hand",
+                "runsCompleted": "Abgeschlossene Ausführungen",
+                "tasksDone": "Erledigte Aufgaben",
+                "prsMerged": "Zusammengeführte Pull Requests",
+                "counted": "Automatisch gezählt",
+                "hint": "Die Zahl wird für die laufende Woche, den laufenden Monat oder das laufende Quartal gezählt.",
+                "unavailable": "Nicht verfügbar",
+                "unavailableHint": "Die Zahl konnte nicht ermittelt werden. Laden Sie die Seite neu, um es noch einmal zu versuchen."
+            },
             "templatesPage": {
                 "title": "Agentenvorlagen",
                 "back": "Agenten",

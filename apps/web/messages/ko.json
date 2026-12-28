@@ -2695,6 +2695,17 @@
                 "removeMetric": "{label} 제거",
                 "removeUnnamedMetric": "지표 제거"
             },
+            "scorecardCount": {
+                "source": "집계 기준",
+                "byHand": "직접 입력",
+                "runsCompleted": "완료된 실행",
+                "tasksDone": "완료된 작업",
+                "prsMerged": "병합된 풀 리퀘스트",
+                "counted": "자동 집계",
+                "hint": "이번 주, 이번 달 또는 이번 분기의 수를 집계합니다.",
+                "unavailable": "정보 없음",
+                "unavailableHint": "수를 집계하지 못했습니다. 페이지를 새로고침하여 다시 시도하세요."
+            },
             "templatesPage": {
                 "title": "에이전트 템플릿",
                 "back": "에이전트",

@@ -2726,6 +2726,17 @@
                 "removeMetric": "Supprimer {label}",
                 "removeUnnamedMetric": "Supprimer l'indicateur"
             },
+            "scorecardCount": {
+                "source": "Compté à partir de",
+                "byHand": "À la main",
+                "runsCompleted": "Exécutions terminées",
+                "tasksDone": "Tâches terminées",
+                "prsMerged": "Pull Requests fusionnées",
+                "counted": "Compté automatiquement",
+                "hint": "Le nombre est compté pour la semaine, le mois ou le trimestre en cours.",
+                "unavailable": "Indisponible",
+                "unavailableHint": "Le nombre n'a pas pu être compté. Rechargez la page pour réessayer."
+            },
             "templatesPage": {
                 "title": "Modèles d'agents",
                 "back": "Agents",

@@ -2726,6 +2726,17 @@
                 "removeMetric": "הסר את {label}",
                 "removeUnnamedMetric": "הסר מדד"
             },
+            "scorecardCount": {
+                "source": "נספר לפי",
+                "byHand": "ידנית",
+                "runsCompleted": "הרצות שהושלמו",
+                "tasksDone": "משימות שהושלמו",
+                "prsMerged": "בקשות משיכה שמוזגו",
+                "counted": "נספר אוטומטית",
+                "hint": "המספר נספר עבור השבוע, החודש או הרבעון הנוכחי.",
+                "unavailable": "לא זמין",
+                "unavailableHint": "לא ניתן היה לספור את המספר. טען מחדש את הדף כדי לנסות שוב."
+            },
             "templatesPage": {
                 "title": "תבניות סוכנים",
                 "back": "סוכנים",

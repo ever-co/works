@@ -2695,6 +2695,17 @@
                 "removeMetric": "{label} हटाएँ",
                 "removeUnnamedMetric": "मेट्रिक हटाएँ"
             },
+            "scorecardCount": {
+                "source": "गिनती का स्रोत",
+                "byHand": "हाथ से",
+                "runsCompleted": "पूरे हुए रन",
+                "tasksDone": "पूरे हुए टास्क",
+                "prsMerged": "मर्ज की गई पुल रिक्वेस्ट",
+                "counted": "अपने-आप गिना गया",
+                "hint": "संख्या मौजूदा सप्ताह, महीने या तिमाही के लिए गिनी जाती है।",
+                "unavailable": "उपलब्ध नहीं",
+                "unavailableHint": "संख्या गिनी नहीं जा सकी। फिर से कोशिश करने के लिए पेज को रीलोड करें।"
+            },
             "templatesPage": {
                 "title": "एजेंट टेम्प्लेट",
                 "back": "एजेंट",

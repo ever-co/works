@@ -2695,6 +2695,17 @@
                 "removeMetric": "Rimuovi {label}",
                 "removeUnnamedMetric": "Rimuovi metrica"
             },
+            "scorecardCount": {
+                "source": "Conteggio da",
+                "byHand": "A mano",
+                "runsCompleted": "Esecuzioni completate",
+                "tasksDone": "Task completati",
+                "prsMerged": "Pull Request unite",
+                "counted": "Contato automaticamente",
+                "hint": "Il numero viene contato per la settimana, il mese o il trimestre in corso.",
+                "unavailable": "Non disponibile",
+                "unavailableHint": "Non è stato possibile contare il numero. Ricarica la pagina per riprovare."
+            },
             "templatesPage": {
                 "title": "Modelli di agenti",
                 "back": "Agenti",

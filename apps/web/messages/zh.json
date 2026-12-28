@@ -2695,6 +2695,17 @@
                 "removeMetric": "移除 {label}",
                 "removeUnnamedMetric": "移除指标"
             },
+            "scorecardCount": {
+                "source": "计数来源",
+                "byHand": "手动填写",
+                "runsCompleted": "已完成的运行",
+                "tasksDone": "已完成任务",
+                "prsMerged": "已合并的拉取请求",
+                "counted": "自动计数",
+                "hint": "数字按当前的周、月或季度统计。",
+                "unavailable": "暂无信息",
+                "unavailableHint": "无法统计该数字。请重新加载页面再试一次。"
+            },
             "templatesPage": {
                 "title": "智能体模板",
                 "back": "智能体",
