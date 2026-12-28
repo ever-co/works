@@ -239,6 +239,7 @@ The knowledge library is the organization's shelf over the Knowledge Base: every
 - **Archive and restore.** An archived document leaves the default shelf and the context agents always receive, but stays readable; a direct search hit can still bring it to an agent as historical context. Restoring returns it to the folder it was archived from, or to Unfiled when that folder is gone — and says which. A decision gets back the decision status it had before it was archived.
 - **Recently changed** means the last _substantive_ change: title, description, tags, class, or the body ignoring whitespace. Background writes (Git mirroring, re-embedding) and reformatting never move a document up the shelf.
 - **Export** any document you can view as a single `<slug>.md` file with its metadata as YAML front matter.
+- **Download** up to 25 selected documents, or a folder with its subfolders, as one `.zip`.
 
 Filing, archiving, restoring, folder create / rename / delete and exports each leave an activity entry.
 
