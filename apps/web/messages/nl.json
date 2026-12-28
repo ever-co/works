@@ -1925,6 +1925,11 @@
             }
         },
         "agentsPage": {
+            "ofWork": {
+                "notice": "Agenten van {work}",
+                "empty": "Hier zijn geen Agenten van {work}. Probeer een ander tabblad.",
+                "showAll": "Alle Agenten tonen"
+            },
             "title": "Agenten",
             "subtitle": "Je AI-collega's. Elke agent heeft een ziel (wie hij is), instructies en een budget, en handelt voor missies, Works of je hele werkruimte.",
             "newAgent": "Nieuwe Agent",
@@ -5271,6 +5276,11 @@
             }
         },
         "works": {
+            "ofOrganization": {
+                "notice": "Works van {organization}",
+                "noticeUnnamed": "Works van één Organisatie",
+                "showAll": "Alle Works tonen"
+            },
             "title": "Works",
             "subtitle": "Beheer en organiseer je AI-aangedreven Works",
             "summary": {
@@ -8205,6 +8215,9 @@
                     "notConfigured": "Koppel analytics om dit te zien",
                     "notDeployed": "Deploy om dit te zien",
                     "notGenerated": "Genereer om dit te zien",
+                    "readFailed": "Kon niet worden gelezen. Laad de pagina opnieuw",
+                    "organizationMissing": "Dit bedrijf heeft nog geen Organisatie",
+                    "keptBySite": "Je site bewaart zijn eigen gebruikers. Bekijk de activiteit",
                     "unavailable": "Niet beschikbaar"
                 }
             },

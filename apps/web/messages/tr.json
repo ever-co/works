@@ -1925,6 +1925,11 @@
             }
         },
         "agentsPage": {
+            "ofWork": {
+                "notice": "{work} Ajanları",
+                "empty": "Burada {work} için Ajan yok. Başka bir sekme deneyin.",
+                "showAll": "Tüm Ajanları göster"
+            },
             "title": "Ajanlar",
             "subtitle": "Yapay zekâ ekip arkadaşlarınız. Her birinin bir ruhu (kim olduğu), talimatları ve bir bütçesi vardır; misyonlar, Work’ler veya çalışma alanınızın tamamı üzerinde çalışır.",
             "newAgent": "Yeni Ajan",
@@ -5271,6 +5276,11 @@
             }
         },
         "works": {
+            "ofOrganization": {
+                "notice": "{organization} Works",
+                "noticeUnnamed": "Tek bir Kuruluşun Works listesi",
+                "showAll": "Tüm Works öğelerini göster"
+            },
             "title": "Works",
             "subtitle": "AI destekli Works'ünüzü yönetin ve düzenleyin",
             "summary": {
@@ -8205,6 +8215,9 @@
                     "notConfigured": "Görmek için analitiği bağlayın",
                     "notDeployed": "Görmek için dağıtın",
                     "notGenerated": "Görmek için oluşturun",
+                    "readFailed": "Okunamadı. Sayfayı yenileyin",
+                    "organizationMissing": "Bu şirketin henüz bir Kuruluşu yok",
+                    "keptBySite": "Siteniz kullanıcılarını kendisi tutar. Etkinliğini görün",
                     "unavailable": "Kullanılamıyor"
                 }
             },

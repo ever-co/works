@@ -1925,6 +1925,11 @@
             }
         },
         "agentsPage": {
+            "ofWork": {
+                "notice": "{work} のエージェント",
+                "empty": "ここには {work} のエージェントがありません。別のタブをお試しください。",
+                "showAll": "すべてのエージェントを表示"
+            },
             "title": "エージェント",
             "subtitle": "あなたの AI チームメイトです。それぞれがソウル（自分が何者か）、指示、予算を持ち、ミッション、Work、またはワークスペース全体に対して動作します。",
             "newAgent": "新しいエージェント",
@@ -5271,6 +5276,11 @@
             }
         },
         "works": {
+            "ofOrganization": {
+                "notice": "{organization} の Works",
+                "noticeUnnamed": "1 つの組織の Works",
+                "showAll": "すべての Works を表示"
+            },
             "title": "Works",
             "subtitle": "AI 駆動の Works を管理・整理",
             "summary": {
@@ -8205,6 +8215,9 @@
                     "notConfigured": "アナリティクスを接続すると表示されます",
                     "notDeployed": "デプロイすると表示されます",
                     "notGenerated": "生成すると表示されます",
+                    "readFailed": "読み込めませんでした。ページを再読み込みしてください",
+                    "organizationMissing": "この会社にはまだ組織がありません",
+                    "keptBySite": "ユーザーはサイト側で管理されています。アクティビティを見る",
                     "unavailable": "利用不可"
                 }
             },

@@ -1925,6 +1925,11 @@
             }
         },
         "agentsPage": {
+            "ofWork": {
+                "notice": "Agent của {work}",
+                "empty": "Không có Agent nào của {work} ở đây. Hãy thử tab khác.",
+                "showAll": "Hiển thị tất cả Agent"
+            },
             "title": "Agent",
             "subtitle": "Những đồng đội AI của bạn. Mỗi Agent có một linh hồn (Agent là ai), hướng dẫn và ngân sách, đồng thời hoạt động trên các sứ mệnh, Work hoặc toàn bộ không gian làm việc của bạn.",
             "newAgent": "Agent mới",
@@ -5271,6 +5276,11 @@
             }
         },
         "works": {
+            "ofOrganization": {
+                "notice": "Works của {organization}",
+                "noticeUnnamed": "Works của một Tổ chức",
+                "showAll": "Hiển thị tất cả Works"
+            },
             "title": "Works",
             "subtitle": "Quản lý và sắp xếp các Works có AI hỗ trợ",
             "summary": {
@@ -8205,6 +8215,9 @@
                     "notConfigured": "Kết nối phân tích để xem mục này",
                     "notDeployed": "Triển khai để xem mục này",
                     "notGenerated": "Tạo nội dung để xem mục này",
+                    "readFailed": "Không đọc được. Hãy tải lại trang",
+                    "organizationMissing": "Công ty này chưa có Tổ chức",
+                    "keptBySite": "Trang web của bạn tự lưu người dùng. Xem hoạt động",
                     "unavailable": "Không khả dụng"
                 }
             },

@@ -1925,6 +1925,11 @@
             }
         },
         "agentsPage": {
+            "ofWork": {
+                "notice": "{work} 的智能体",
+                "empty": "此处没有 {work} 的智能体。请查看其他标签页。",
+                "showAll": "显示所有智能体"
+            },
             "title": "智能体",
             "subtitle": "您的 AI 队友。每个智能体都有自己的灵魂（它是谁）、指令和预算，并在使命、Work 或您的整个工作区中执行操作。",
             "newAgent": "新智能体",
@@ -5271,6 +5276,11 @@
             }
         },
         "works": {
+            "ofOrganization": {
+                "notice": "{organization} 的 Works",
+                "noticeUnnamed": "某个组织的 Works",
+                "showAll": "显示所有 Works"
+            },
             "title": "Works",
             "subtitle": "管理和组织您的 AI 驱动 Works",
             "summary": {
@@ -8205,6 +8215,9 @@
                     "notConfigured": "连接分析服务后可查看",
                     "notDeployed": "部署后可查看",
                     "notGenerated": "生成后可查看",
+                    "readFailed": "无法读取。请重新加载页面",
+                    "organizationMissing": "该公司还没有组织",
+                    "keptBySite": "您的网站自行保存其用户。查看网站活动",
                     "unavailable": "不可用"
                 }
             },

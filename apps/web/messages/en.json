@@ -2169,6 +2169,11 @@
             }
         },
         "agentsPage": {
+            "ofWork": {
+                "notice": "Agents of {work}",
+                "empty": "No Agents of {work} here. Try another tab.",
+                "showAll": "Show all Agents"
+            },
             "title": "Agents",
             "subtitle": "Your AI teammates. Each one carries a soul (who they are), instructions, and a budget — and acts on Missions, Works, or your whole Workspace.",
             "newAgent": "New Agent",
@@ -5842,6 +5847,11 @@
             }
         },
         "works": {
+            "ofOrganization": {
+                "notice": "Works of {organization}",
+                "noticeUnnamed": "Works of one Organization",
+                "showAll": "Show all Works"
+            },
             "title": "Works",
             "subtitle": "Manage and organize your AI-powered Works",
             "summary": {
@@ -8702,6 +8712,9 @@
                     "notConfigured": "Connect analytics to see this",
                     "notDeployed": "Deploy to see this",
                     "notGenerated": "Generate to see this",
+                    "readFailed": "Could not be read. Reload the page",
+                    "organizationMissing": "This company has no Organization yet",
+                    "keptBySite": "Your site keeps its users. See its activity",
                     "unavailable": "Unavailable"
                 }
             },

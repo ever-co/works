@@ -1956,6 +1956,11 @@
             }
         },
         "agentsPage": {
+            "ofWork": {
+                "notice": "Agenten von {work}",
+                "empty": "Hier sind keine Agenten von {work}. Versuchen Sie einen anderen Tab.",
+                "showAll": "Alle Agenten anzeigen"
+            },
             "title": "Agenten",
             "subtitle": "Ihre KI-Kollegen. Jeder Agent hat eine Seele (wer er ist), Anweisungen und ein Budget und handelt für Missionen, Works oder Ihren gesamten Arbeitsbereich.",
             "newAgent": "Neuer Agent",
@@ -5512,6 +5517,11 @@
             }
         },
         "works": {
+            "ofOrganization": {
+                "notice": "Works von {organization}",
+                "noticeUnnamed": "Works einer Organisation",
+                "showAll": "Alle Works anzeigen"
+            },
             "title": "Works",
             "subtitle": "Verwalten und organisieren Sie Ihre KI-gestützten Works",
             "summary": {
@@ -8446,6 +8456,9 @@
                     "notConfigured": "Analytics verbinden, um dies zu sehen",
                     "notDeployed": "Bereitstellen, um dies zu sehen",
                     "notGenerated": "Generieren, um dies zu sehen",
+                    "readFailed": "Konnte nicht gelesen werden. Laden Sie die Seite neu",
+                    "organizationMissing": "Dieses Unternehmen hat noch keine Organisation",
+                    "keptBySite": "Ihre Website verwaltet ihre Nutzer selbst. Aktivität ansehen",
                     "unavailable": "Nicht verfügbar"
                 }
             },

@@ -1956,6 +1956,11 @@
             }
         },
         "agentsPage": {
+            "ofWork": {
+                "notice": "Agents de {work}",
+                "empty": "Aucun Agent de {work} ici. Essayez un autre onglet.",
+                "showAll": "Afficher tous les Agents"
+            },
             "title": "Agents",
             "subtitle": "Vos coéquipiers IA. Chaque agent a une âme (qui il est), des instructions et un budget, et agit sur des missions, des Works ou tout votre espace de travail.",
             "newAgent": "Nouvel Agent",
@@ -5512,6 +5517,11 @@
             }
         },
         "works": {
+            "ofOrganization": {
+                "notice": "Works de {organization}",
+                "noticeUnnamed": "Works d'une Organisation",
+                "showAll": "Afficher tous les Works"
+            },
             "title": "Works",
             "subtitle": "Gérez et organisez vos Works alimentés par l'IA",
             "summary": {
@@ -8446,6 +8456,9 @@
                     "notConfigured": "Connectez les analyses pour le voir",
                     "notDeployed": "Déployez pour le voir",
                     "notGenerated": "Générez pour le voir",
+                    "readFailed": "Lecture impossible. Rechargez la page",
+                    "organizationMissing": "Cette entreprise n'a pas encore d'Organisation",
+                    "keptBySite": "Votre site gère ses propres utilisateurs. Voir son activité",
                     "unavailable": "Indisponible"
                 }
             },

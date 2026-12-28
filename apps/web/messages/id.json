@@ -1925,6 +1925,11 @@
             }
         },
         "agentsPage": {
+            "ofWork": {
+                "notice": "Agen dari {work}",
+                "empty": "Tidak ada Agen dari {work} di sini. Coba tab lain.",
+                "showAll": "Tampilkan semua Agen"
+            },
             "title": "Agen",
             "subtitle": "Rekan tim AI Anda. Setiap agen memiliki jiwa (siapa dirinya), petunjuk, dan anggaran, serta bekerja pada misi, Work, atau seluruh ruang kerja Anda.",
             "newAgent": "Agen Baru",
@@ -5271,6 +5276,11 @@
             }
         },
         "works": {
+            "ofOrganization": {
+                "notice": "Works milik {organization}",
+                "noticeUnnamed": "Works milik satu Organisasi",
+                "showAll": "Tampilkan semua Works"
+            },
             "title": "Works",
             "subtitle": "Kelola dan atur Works bertenaga AI Anda",
             "summary": {
@@ -8205,6 +8215,9 @@
                     "notConfigured": "Hubungkan analitik untuk melihatnya",
                     "notDeployed": "Sebarkan untuk melihatnya",
                     "notGenerated": "Hasilkan untuk melihatnya",
+                    "readFailed": "Tidak dapat dibaca. Muat ulang halaman",
+                    "organizationMissing": "Perusahaan ini belum memiliki Organisasi",
+                    "keptBySite": "Situs Anda menyimpan penggunanya sendiri. Lihat aktivitasnya",
                     "unavailable": "Tidak tersedia"
                 }
             },

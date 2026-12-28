@@ -1956,6 +1956,11 @@
             }
         },
         "agentsPage": {
+            "ofWork": {
+                "notice": "סוכנים של {work}",
+                "empty": "אין כאן סוכנים של {work}. נסו לשונית אחרת.",
+                "showAll": "הצג את כל הסוכנים"
+            },
             "title": "סוכנים",
             "subtitle": "חברי הצוות שלך מבוססי ה-AI. לכל אחד יש נשמה (מי הוא), הוראות ותקציב, והוא פועל על יוזמות, על Works או על כל סביבת העבודה שלך.",
             "newAgent": "סוכן חדש",
@@ -5512,6 +5517,11 @@
             }
         },
         "works": {
+            "ofOrganization": {
+                "notice": "Works של {organization}",
+                "noticeUnnamed": "Works של ארגון אחד",
+                "showAll": "הצג את כל ה-Works"
+            },
             "title": "Works",
             "subtitle": "נהל וארגן את ה-Works מבוססי ה-AI שלך",
             "summary": {
@@ -8446,6 +8456,9 @@
                     "notConfigured": "חברו אנליטיקה כדי לראות",
                     "notDeployed": "פרסו כדי לראות",
                     "notGenerated": "הפיקו כדי לראות",
+                    "readFailed": "לא ניתן היה לקרוא. טענו מחדש את הדף",
+                    "organizationMissing": "לחברה הזו עדיין אין ארגון",
+                    "keptBySite": "האתר שלכם שומר את המשתמשים שלו. צפו בפעילות שלו",
                     "unavailable": "לא זמין"
                 }
             },
