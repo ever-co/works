@@ -1991,6 +1991,27 @@ describe('TriggerInternalController', () => {
         });
     });
 
+    describe('the APW-09 UpstreamStatusService remote target', () => {
+        it('reaches runSweep only, and never with the clock of the caller', async () => {
+            const summary = { skipped: null, scanned: 1, merged: 1 };
+            const statuses = { runSweep: jest.fn().mockResolvedValue(summary), sweep: jest.fn() };
+            (controller as any).upstreamStatusService = statuses;
+            controller.onModuleInit();
+
+            const call = (method: string) =>
+                controller.callRemote(VALID_SECRET, {
+                    name: 'UpstreamStatusService',
+                    method,
+                    args: superjson.serialize([Date.parse('2099-01-01T00:00:00.000Z')]) as any,
+                });
+            const response = await call('runSweep');
+
+            expect(statuses.runSweep).toHaveBeenCalledWith();
+            expect(superjson.deserialize(response.result as any)).toEqual(summary);
+            await expect(call('sweep')).rejects.toThrow('Method not in allow-list');
+        });
+    });
+
     // -------------------------------------------------------------------
     // APW-08 T50 — the one-shot `app-work-isolation-backfill` task's remote target
     // -------------------------------------------------------------------
