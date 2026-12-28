@@ -9,6 +9,7 @@ import {
     type ModelPolicyRefusal,
 } from '@/app/actions/settings/model-policies';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils/cn';
 import { ModelChoiceFields } from './ModelChoiceFields';
 import {
     isCompleteChoice,
@@ -18,6 +19,9 @@ import {
     toModelChoice,
     type ModelChoice,
 } from './model-choice';
+
+/** Some languages need more than the width of a phone for this label, so it may take a second line. */
+const WRAPPING_BUTTON = 'h-auto min-h-9 max-w-full whitespace-normal py-1.5 text-start';
 
 interface ModelDefaultsFormProps {
     /** Null when the workspace has no default yet. */
@@ -110,7 +114,7 @@ export function ModelDefaultsForm({ policy, providers }: ModelDefaultsFormProps)
                         variant="ghost"
                         onClick={clear}
                         disabled={pending}
-                        className="me-auto"
+                        className={cn('me-auto', WRAPPING_BUTTON)}
                         data-testid="model-defaults-clear"
                     >
                         {t('clear')}

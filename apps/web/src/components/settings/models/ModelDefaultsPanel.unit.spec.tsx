@@ -101,7 +101,11 @@ describe('ModelDefaultsPanel', () => {
     it("goes back to the providers' own settings", async () => {
         save.mockResolvedValue({ success: true, policy: policy(null) });
         render(panel({}));
-        fireEvent.click(screen.getByTestId('model-defaults-clear'));
+        const clear = screen.getByTestId('model-defaults-clear');
+        // The label is wider than a phone in some languages.
+        expect(clear.className).toContain('whitespace-normal');
+        expect(clear.className).not.toContain('whitespace-nowrap');
+        fireEvent.click(clear);
 
         expect(await screen.findByText(texts.none)).toBeTruthy();
         expect(save).toHaveBeenCalledWith(null);
