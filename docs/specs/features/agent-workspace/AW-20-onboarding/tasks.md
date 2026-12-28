@@ -865,8 +865,8 @@ message, and the no-provider warning still allows sending.
 ### T-37 · The standalone roster dialog
 
 **Phase:** P2
-**Built so far:** the dialog, opened from the card. The step keeps its own
-**Skip for now**, and the dialog adds **Close**.
+**Built so far:** the dialog, opened from the card. It has one button, **Close**,
+before and after the team is created: nothing has to be skipped here.
 **Create:** `apps/web/src/components/get-started/RosterSetupDialog.tsx`
 
 Hosts `RosterStep` and `RosterProvisionProgress` outside the wizard (spec §6.6):
