@@ -2545,7 +2545,9 @@ describe('TriggerInternalController', () => {
             ).rejects.toThrow('Unknown remote target: KnowledgeBaseService');
         });
 
-        it('appends the service last, in the @Optional() tail', () => {
+        // A later service is appended behind this one, so what holds is the rule itself: from here
+        // to the end every parameter is optional.
+        it('sits in the @Optional() tail', () => {
             const paramTypes: unknown[] =
                 Reflect.getMetadata('design:paramtypes', TriggerInternalController) ?? [];
             const optionalIndices: number[] =
@@ -2553,9 +2555,10 @@ describe('TriggerInternalController', () => {
             const at = paramTypes.findIndex(
                 (type) => (type as { name?: string })?.name === 'KnowledgeBaseService',
             );
+            const tail = paramTypes.map((_type, index) => index).slice(at);
 
-            expect(at).toBe(paramTypes.length - 1);
-            expect(optionalIndices).toContain(at);
+            expect(at).toBeGreaterThan(-1);
+            expect(optionalIndices).toEqual(expect.arrayContaining(tail));
         });
     });
 
