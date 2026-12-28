@@ -150,10 +150,12 @@ export class SkillRepairService {
         skill: Skill,
         input: RepairSkillInput,
     ): Promise<SkillRepairChange> {
-        const { targetType, targetId } = input;
+        const { targetType } = input;
         if (!targetType) {
             throw new BadRequestException('targetType is required to attach a Skill.');
         }
+        const isWholeWorkspace = targetType === 'tenant';
+        const targetId = isWholeWorkspace ? null : input.targetId;
         await this.refuseSecondBinding(userId, skill.id, targetType, targetId);
         try {
             const binding = await this.service.createBinding(userId, {
