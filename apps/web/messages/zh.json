@@ -6234,6 +6234,7 @@
                 "gitMerged": "<b>{actor}</b> 合并了{hasSubject, select, yes { {subject} } other {一个仓库}}中的一个拉取请求",
                 "externalEventIngested": "<b>{actor}</b> 发送了{hasSubject, select, yes {一个“{subject}”事件} other {一个事件}}",
                 "scheduleExecuted": "<b>{actor}</b> 运行了一次计划更新{hasWork, select, yes {（“{work}”）} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b> 请求了一次计划更新{hasWork, select, yes {（“{work}”）} other {}}，但未能启动",
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {已排队等待部署} in_progress {开始部署} failed {未能部署} cancelled {停止了部署} other {部署了}}{hasWork, select, yes {“{work}”} other {一个 Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {已排队等待生成} in_progress {开始生成} failed {未能生成} cancelled {停止了生成} other {已完成生成}}{hasWork, select, yes {“{work}”} other {一个 Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> 同步了{hasSubject, select, yes { Memory 文件夹“{subject}”} other {一个 Memory 文件夹}}",

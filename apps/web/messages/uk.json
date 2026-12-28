@@ -6234,6 +6234,7 @@
                 "gitMerged": "<b>{actor}</b>: злито пул-реквест у {hasSubject, select, yes {{subject}} other {репозиторії}}",
                 "externalEventIngested": "<b>{actor}</b>: надіслано {hasSubject, select, yes {подію «{subject}»} other {подію}}",
                 "scheduleExecuted": "<b>{actor}</b>: виконано заплановане оновлення{hasWork, select, yes { для «{work}»} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b>: заплановане оновлення{hasWork, select, yes { для «{work}»} other {}} не запущено",
                 "deploymentCompleted": "<b>{actor}</b>: {status, select, pending {поставлено в чергу розгортання} in_progress {розпочато розгортання} failed {не вдалося виконати розгортання} cancelled {зупинено розгортання} other {завершено розгортання}} {hasWork, select, yes {«{work}»} other {Work}}",
                 "generationCompleted": "<b>{actor}</b>: {status, select, pending {поставлено в чергу генерацію} in_progress {розпочато генерацію} failed {не вдалася генерація} cancelled {зупинено генерацію} other {завершено генерацію}} {hasWork, select, yes {«{work}»} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b>: синхронізовано {hasSubject, select, yes {папку Memory «{subject}»} other {папку Memory}}",

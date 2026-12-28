@@ -6617,6 +6617,7 @@
                 "gitMerged": "<b>{actor}</b> · تم دمج طلب سحب في {hasSubject, select, yes {{subject}} other {مستودع}}",
                 "externalEventIngested": "<b>{actor}</b> · أُرسل {hasSubject, select, yes {حدث «{subject}»} other {حدث}}",
                 "scheduleExecuted": "<b>{actor}</b> · تم تشغيل تحديث مجدول{hasWork, select, yes { لـ «{work}»} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b> · لم يبدأ التحديث المجدول{hasWork, select, yes { لـ «{work}»} other {}}",
                 "deploymentCompleted": "<b>{actor}</b> · {status, select, pending {في قائمة الانتظار: نشر} in_progress {بدأ نشر} failed {تعذّر نشر} cancelled {أُوقف نشر} other {تم نشر}} {hasWork, select, yes {«{work}»} other {Work}}",
                 "generationCompleted": "<b>{actor}</b> · {status, select, pending {في قائمة الانتظار: توليد} in_progress {بدأ توليد} failed {تعذّر توليد} cancelled {أُوقف توليد} other {اكتمل توليد}} {hasWork, select, yes {«{work}»} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> · تمت مزامنة {hasSubject, select, yes {مجلد Memory «{subject}»} other {مجلد Memory}}",

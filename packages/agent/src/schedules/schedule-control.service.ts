@@ -609,6 +609,7 @@ export class ScheduleControlService {
             ActivityActionType.SCHEDULE_EXECUTED,
             { control: 'runNow', reason: skip.reason },
             {
+                action: 'schedule.not_started',
                 status: ActivityStatus.CANCELLED,
                 summary: `Schedule ${row.id}: ${skip.message}`,
             },
@@ -629,7 +630,8 @@ export class ScheduleControlService {
         row: ScheduleView,
         actionType: ActivityActionType,
         details: Record<string, unknown>,
-        entry: { status: ActivityStatus; summary: string } = {
+        entry: { action: string; status: ActivityStatus; summary: string } = {
+            action: actionType,
             status: ActivityStatus.COMPLETED,
             summary: `Schedule ${row.id} — ${actionType}`,
         },
@@ -640,7 +642,7 @@ export class ScheduleControlService {
                 userId: ctx.userId,
                 // The Work's own activity shows it too.
                 ...(row.ownerType === 'work' ? { workId: row.ownerId } : {}),
-                action: actionType,
+                action: entry.action,
                 actionType,
                 status: entry.status,
                 summary: entry.summary,

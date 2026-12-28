@@ -6617,6 +6617,7 @@
                 "gitMerged": "<b>{actor}</b> · מוזגה בקשת משיכה {hasSubject, select, yes {ב-{subject}} other {במאגר}}",
                 "externalEventIngested": "<b>{actor}</b> · נשלח {hasSubject, select, yes {אירוע „{subject}”} other {אירוע}}",
                 "scheduleExecuted": "<b>{actor}</b> · בוצע עדכון מתוזמן{hasWork, select, yes { עבור „{work}”} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b> · העדכון המתוזמן{hasWork, select, yes { עבור „{work}”} other {}} לא התחיל",
                 "deploymentCompleted": "<b>{actor}</b> · {status, select, pending {נכנסה לתור פריסה של} in_progress {התחילה פריסה של} failed {נכשלה פריסה של} cancelled {הופסקה פריסה של} other {הושלמה פריסה של}} {hasWork, select, yes {„{work}”} other {Work}}",
                 "generationCompleted": "<b>{actor}</b> · {status, select, pending {נכנס לתור ייצור של} in_progress {התחיל ייצור של} failed {נכשל ייצור של} cancelled {הופסק ייצור של} other {הושלם ייצור של}} {hasWork, select, yes {„{work}”} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> · סונכרנה {hasSubject, select, yes {תיקיית ה-Memory „{subject}”} other {תיקיית Memory}}",

@@ -436,6 +436,7 @@ describe('ScheduleControlService', () => {
             expect(activityLog.log).toHaveBeenCalledWith(
                 expect.objectContaining({
                     actionType: ActivityActionType.SCHEDULE_EXECUTED,
+                    action: 'schedule.not_started',
                     status: ActivityStatus.CANCELLED,
                     details: expect.objectContaining({ reason: 'plan' }),
                 }),

@@ -6617,6 +6617,7 @@
                 "gitMerged": "<b>{actor}</b> : pull request fusionnée dans {hasSubject, select, yes {{subject}} other {un dépôt}}",
                 "externalEventIngested": "<b>{actor}</b> : {hasSubject, select, yes {événement « {subject} »} other {événement}} envoyé",
                 "scheduleExecuted": "<b>{actor}</b> : mise à jour planifiée exécutée{hasWork, select, yes { pour « {work} »} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b> : la mise à jour planifiée{hasWork, select, yes { pour « {work} »} other {}} n’a pas démarré",
                 "deploymentCompleted": "<b>{actor}</b> : déploiement {hasWork, select, yes {de « {work} »} other {d'un Work}} {status, select, pending {mis en file d'attente} in_progress {lancé} failed {en échec} cancelled {arrêté} other {terminé}}",
                 "generationCompleted": "<b>{actor}</b> : génération {hasWork, select, yes {de « {work} »} other {d'un Work}} {status, select, pending {mise en file d'attente} in_progress {lancée} failed {en échec} cancelled {arrêtée} other {terminée}}",
                 "memoryFolderSynced": "<b>{actor}</b> : {hasSubject, select, yes {dossier Memory « {subject} »} other {dossier Memory}} synchronisé",

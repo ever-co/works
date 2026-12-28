@@ -6234,6 +6234,7 @@
                 "gitMerged": "<b>{actor}</b> ผสานพูลรีเควสต์ใน{hasSubject, select, yes { {subject}} other {รีโพซิทอรี}}",
                 "externalEventIngested": "<b>{actor}</b> ส่ง{hasSubject, select, yes {เหตุการณ์ “{subject}”} other {เหตุการณ์}}",
                 "scheduleExecuted": "<b>{actor}</b> รันการอัปเดตตามกำหนดการ{hasWork, select, yes { สำหรับ “{work}”} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b> สั่งให้อัปเดตตามกำหนดการ{hasWork, select, yes { สำหรับ “{work}”} other {}} แต่ไม่ได้เริ่มทำงาน",
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {เพิ่ม} in_progress {เริ่มปรับใช้} failed {ไม่สามารถปรับใช้} cancelled {หยุดปรับใช้} other {ปรับใช้}} {hasWork, select, yes {“{work}”} other {Work}}{status, select, pending { เข้าคิวปรับใช้แล้ว} in_progress {} failed { ได้} cancelled {} other { แล้ว}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {เพิ่ม} in_progress {เริ่มสร้าง} failed {ไม่สามารถสร้าง} cancelled {หยุดสร้าง} other {สร้าง}} {hasWork, select, yes {“{work}”} other {Work}}{status, select, pending { เข้าคิวสร้างแล้ว} in_progress {} failed { ได้} cancelled {} other { เสร็จแล้ว}}",
                 "memoryFolderSynced": "<b>{actor}</b> ซิงค์{hasSubject, select, yes {โฟลเดอร์ Memory “{subject}”} other {โฟลเดอร์ Memory}}",

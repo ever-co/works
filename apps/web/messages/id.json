@@ -6234,6 +6234,7 @@
                 "gitMerged": "<b>{actor}</b> menggabungkan sebuah pull request di {hasSubject, select, yes {{subject}} other {sebuah repositori}}",
                 "externalEventIngested": "<b>{actor}</b> mengirim {hasSubject, select, yes {peristiwa “{subject}”} other {sebuah peristiwa}}",
                 "scheduleExecuted": "<b>{actor}</b> menjalankan pembaruan terjadwal{hasWork, select, yes { untuk “{work}”} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b> meminta pembaruan terjadwal{hasWork, select, yes { untuk “{work}”} other {}}, tetapi tidak dimulai",
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {mengantrekan penyebaran} in_progress {mulai menyebarkan} failed {tidak dapat menyebarkan} cancelled {menghentikan penyebaran} other {menyebarkan}} {hasWork, select, yes {“{work}”} other {sebuah Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {mengantrekan pembuatan isi untuk} in_progress {mulai membuat isi untuk} failed {tidak dapat membuat isi untuk} cancelled {menghentikan pembuatan isi untuk} other {selesai membuat isi untuk}} {hasWork, select, yes {“{work}”} other {sebuah Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> menyinkronkan {hasSubject, select, yes {folder Memory “{subject}”} other {sebuah folder Memory}}",

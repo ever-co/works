@@ -6234,6 +6234,7 @@
                 "gitMerged": "<b>{actor}</b>: pull request unita in {hasSubject, select, yes {{subject}} other {un repository}}",
                 "externalEventIngested": "<b>{actor}</b>: {hasSubject, select, yes {evento «{subject}»} other {evento}} inviato",
                 "scheduleExecuted": "<b>{actor}</b>: aggiornamento pianificato eseguito{hasWork, select, yes { per «{work}»} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b>: aggiornamento pianificato{hasWork, select, yes { per «{work}»} other {}} non avviato",
                 "deploymentCompleted": "<b>{actor}</b>: distribuzione di {hasWork, select, yes {«{work}»} other {un Work}} {status, select, pending {messa in coda} in_progress {avviata} failed {non riuscita} cancelled {interrotta} other {completata}}",
                 "generationCompleted": "<b>{actor}</b>: generazione di {hasWork, select, yes {«{work}»} other {un Work}} {status, select, pending {messa in coda} in_progress {avviata} failed {non riuscita} cancelled {interrotta} other {completata}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {cartella Memory «{subject}»} other {cartella Memory}} sincronizzata",

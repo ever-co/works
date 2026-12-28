@@ -6234,6 +6234,7 @@
                 "gitMerged": "<b>{actor}</b>: pull request samengevoegd in {hasSubject, select, yes {{subject}} other {een repository}}",
                 "externalEventIngested": "<b>{actor}</b>: {hasSubject, select, yes {gebeurtenis “{subject}”} other {gebeurtenis}} verzonden",
                 "scheduleExecuted": "<b>{actor}</b>: geplande update uitgevoerd{hasWork, select, yes { voor “{work}”} other {}}",
+                "scheduleNotStarted": "<b>{actor}</b>: geplande update{hasWork, select, yes { voor “{work}”} other {}} niet gestart",
                 "deploymentCompleted": "<b>{actor}</b>: deployment van {hasWork, select, yes {“{work}”} other {een Work}} {status, select, pending {in de wachtrij gezet} in_progress {gestart} failed {mislukt} cancelled {gestopt} other {voltooid}}",
                 "generationCompleted": "<b>{actor}</b>: generatie van {hasWork, select, yes {“{work}”} other {een Work}} {status, select, pending {in de wachtrij gezet} in_progress {gestart} failed {mislukt} cancelled {gestopt} other {voltooid}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {Memory-map “{subject}”} other {Memory-map}} gesynchroniseerd",
