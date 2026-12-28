@@ -10,6 +10,9 @@ import {
     pauseNotificationChannel,
     type ChannelTestResult,
 } from '@/app/actions/notification-channels';
+import { Tooltip } from '@/components/ui/tooltip';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import type { LostAnswer } from '@/lib/lost-answer';
 import { EditNotificationChannelDialog } from './EditNotificationChannelDialog';
 import { NotificationChannelDeliveriesDialog } from './NotificationChannelDeliveriesDialog';
 import { NotificationChannelFields } from './NotificationChannelFields';
@@ -30,6 +33,15 @@ const ROW_BUTTON = 'text-sm text-muted-foreground hover:text-foreground disabled
 
 type TestState = { status: 'ok' | 'error'; message: string };
 
+/** What a test changes in its row. Without an answer the row stays as it is. */
+function changesByTest(result: ChannelTestResult | LostAnswer): Partial<NotificationChannel> {
+    const patch: Partial<NotificationChannel> = {};
+    // The failure that came with the page is no longer the last message.
+    if (result.success) patch.lastDelivery = null;
+    if ('verified' in result && result.verified !== undefined) patch.verified = result.verified;
+    return patch;
+}
+
 /**
  * EW-663 / EW-679 — Notification Channels settings UI.
  * Lists channels and provides the Add-channel wizard and, per row, Test, Edit,
@@ -38,6 +50,7 @@ type TestState = { status: 'ok' | 'error'; message: string };
  */
 export function NotificationChannelsSettings({ initialChannels }: Props) {
     const t = useTranslations('notifications-v2.channels');
+    const answerOf = useAnswerOf();
     const [channels, setChannels] = useState<NotificationChannel[]>(initialChannels);
     const [wizardOpen, setWizardOpen] = useState(false);
     const [testResults, setTestResults] = useState<Record<string, TestState>>({});
@@ -93,7 +106,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
         return t('testResult.sent');
     }
 
-    function toTestState(result: ChannelTestResult): TestState {
+    function toTestState(result: ChannelTestResult | LostAnswer): TestState {
         if (result.success) {
             return { status: 'ok', message: sentText(result.status) };
         }
@@ -103,10 +116,9 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
     function handleTest(id: string) {
         setPendingTestIds((prev) => withId(prev, id, true));
         startTransition(async () => {
-            const result = await sendNotificationChannelTest(id);
+            const result = await answerOf(sendNotificationChannelTest(id), { canRepeat: true });
             setTestResults((prev) => ({ ...prev, [id]: toTestState(result) }));
-            // The failure that came with the page is no longer the last message.
-            if (result.success) changeChannel(id, { lastDelivery: null });
+            changeChannel(id, changesByTest(result));
             setPendingTestIds((prev) => withId(prev, id, false));
         });
     }
@@ -150,7 +162,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
         setPendingRemoveIds((prev) => withId(prev, id, true));
         clearRowError(id);
         startTransition(async () => {
-            const result = await deleteNotificationChannel(id);
+            const result = await answerOf(deleteNotificationChannel(id));
             if (result.success) {
                 setChannels((prev) => prev.filter((c) => c.id !== id));
                 clearTestResult(id);
@@ -226,7 +238,17 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                                             )}
                                         </td>
                                         <td className="py-2 pe-4">{providerLabel(c.pluginId)}</td>
-                                        <td className="py-2 pe-4">{c.verified ? '✓' : '—'}</td>
+                                        <td className="py-2 pe-4">
+                                            {c.verified && (
+                                                <Tooltip
+                                                    content={t('verifiedHint')}
+                                                    position="right"
+                                                >
+                                                    ✓
+                                                </Tooltip>
+                                            )}
+                                            {!c.verified && '—'}
+                                        </td>
                                         <td className="py-2 text-end">
                                             <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
                                                 {rowError && (
@@ -350,6 +372,7 @@ function AddChannelWizard({
     onCreated: (channel: NotificationChannel) => void;
 }) {
     const t = useTranslations('notifications-v2.channels');
+    const answerOf = useAnswerOf();
     const [provider, setProvider] = useState<ProviderDef>(PROVIDERS[0]);
     const [name, setName] = useState('');
     const [values, setValues] = useState<Record<string, string>>({});
@@ -390,11 +413,12 @@ function AddChannelWizard({
             targetConfig[field.key] = v;
         }
         startSubmit(async () => {
-            const result = await createNotificationChannel({
+            const creation = createNotificationChannel({
                 pluginId: provider.id,
                 name: trimmedName,
                 targetConfig,
             });
+            const result = await answerOf(creation);
             if (result.success && result.channel) {
                 onCreated(result.channel);
             } else {
