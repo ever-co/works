@@ -108,6 +108,8 @@ interface WorkAICreatorProps extends CreateWorkDraftProps {
     proposal?: WorkProposal;
     initialPrompt?: string;
     initialKind?: InitialWorkKind;
+    /** The template already picked on `/new`; the picker opens on it. */
+    initialTemplateId?: string;
 }
 
 function openingSlug(proposal?: WorkProposal): string {
@@ -129,6 +131,7 @@ export function WorkAICreator({
     proposal,
     initialPrompt,
     initialKind,
+    initialTemplateId = '',
     draft = null,
     onDraftChange,
 }: WorkAICreatorProps) {
@@ -164,7 +167,7 @@ export function WorkAICreator({
     const [organization, setOrganization] = useState(draftFlag(draft, 'organization') ?? false);
     const [owner, setOwner] = useState(draftText(draft, 'owner') ?? '');
     const [websiteTemplateId, setWebsiteTemplateId] = useState(
-        draftText(draft, 'websiteTemplateId') ?? '',
+        draftText(draft, 'websiteTemplateId') ?? initialTemplateId,
     );
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
