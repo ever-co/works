@@ -44,6 +44,10 @@ export default async function WorkBuildsPage({ params }: Params) {
         notFound();
     }
 
+    // APW-08 T49: whether changes are paused. Read beside the list and fail soft, as the Overview
+    // does: the API still refuses a change while they are.
+    const switchesRead = workAPI.getAppWorkSwitches().catch(() => null);
+
     let initialState: AppBuildsListState;
     try {
         initialState = { kind: 'ok', list: await appBuildsAPI.list(id) };
@@ -54,6 +58,7 @@ export default async function WorkBuildsPage({ params }: Params) {
                 : { kind: 'error' };
     }
 
+    const switches = await switchesRead;
     const editable = canEdit(work.userRole);
     const list = initialState.kind === 'ok' ? initialState.list : null;
     // The pull token only matters for a private image; an image known to be
@@ -62,7 +67,12 @@ export default async function WorkBuildsPage({ params }: Params) {
 
     return (
         <div className="space-y-6">
-            <AppBuildsList workId={id} initialState={initialState} canEdit={editable} />
+            <AppBuildsList
+                workId={id}
+                initialState={initialState}
+                canEdit={editable}
+                changesPaused={switches?.changesEnabled === false}
+            />
             {showPullToken && list && (
                 <AppBuildPullTokenForm
                     workId={id}
