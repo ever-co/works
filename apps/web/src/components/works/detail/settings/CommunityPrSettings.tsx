@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { isAppWorkKind } from '@ever-works/contracts';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
@@ -18,6 +19,8 @@ export function CommunityPrSettings() {
     const { work } = context;
     const router = useRouter();
     const [updatingField, setUpdatingField] = useState<'enabled' | 'autoClose' | null>(null);
+    // The check passes over App Works: their pull requests are changes of the code.
+    const isChecked = work.communityPrEnabled && !isAppWorkKind(work.kind);
 
     const handleToggleEnabled = async (enabled: boolean) => {
         setUpdatingField('enabled');
@@ -120,7 +123,7 @@ export function CommunityPrSettings() {
                     </div>
                 )}
 
-                {work.communityPrEnabled && (
+                {isChecked && (
                     <CommunityPrStatusPanel
                         workId={work.id}
                         isPaused={Boolean(work.pausedAt)}
