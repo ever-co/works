@@ -6233,7 +6233,7 @@
                 "versionOnly": "Wersja {version}",
                 "rateTitle": "Ile wart jest kredyt",
                 "daily": "Codziennie za darmo: {credits}",
-                "dailyHint": "Każdego dnia saldo jest uzupełniane do tej liczby. Wyższe saldo pozostaje bez zmian.",
+                "dailyHint": "Te kredyty są codziennie dodawane do salda i nie wygasają.",
                 "packsTitle": "Pakiety kredytów",
                 "pricesTitle": "Ile kosztuje każdy rodzaj wywołania",
                 "reference": "Stałe ceny poniżej mają charakter orientacyjny i nie są pobierane. Każde uruchomienie kosztuje tyle, ile naprawdę policzył dostawca, w przeliczeniu na kredyty.",

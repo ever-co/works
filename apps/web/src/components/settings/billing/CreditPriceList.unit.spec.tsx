@@ -106,6 +106,15 @@ describe('the price list of the credits', () => {
         );
     });
 
+    it('says the free credits are added every day, as the daily grant does', () => {
+        renderPage(pricingWith('provider_cost'));
+
+        const daily = screen.getByTestId('price-list-daily');
+        expect(daily).toHaveTextContent('Free every day: 50 credits');
+        expect(daily).toHaveTextContent('added to your balance every day and do not expire');
+        expect(daily).not.toHaveTextContent('topped up');
+    });
+
     it('says the fixed prices are charged where they are', () => {
         renderPage(pricingWith('price_list'));
 

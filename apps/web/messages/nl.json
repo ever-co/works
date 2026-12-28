@@ -6233,7 +6233,7 @@
                 "versionOnly": "Versie {version}",
                 "rateTitle": "Wat een credit waard is",
                 "daily": "Elke dag gratis: {credits}",
-                "dailyHint": "Elke dag wordt je saldo aangevuld tot dit aantal. Een saldo dat al hoger is, blijft zoals het is.",
+                "dailyHint": "Deze credits komen elke dag bij je saldo en verlopen niet.",
                 "packsTitle": "Creditpakketten",
                 "pricesTitle": "Wat elk soort aanroep kost",
                 "reference": "De vaste prijzen hieronder zijn een richtlijn en worden niet in rekening gebracht. Voor elke run betaal je wat de aanbieder werkelijk rekende, omgezet in credits.",

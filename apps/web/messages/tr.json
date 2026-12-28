@@ -6233,7 +6233,7 @@
                 "versionOnly": "Sürüm {version}",
                 "rateTitle": "Bir kredinin değeri",
                 "daily": "Her gün ücretsiz: {credits}",
-                "dailyHint": "Bakiyeniz her gün bu miktara tamamlanır. Zaten daha yüksek olan bakiye olduğu gibi kalır.",
+                "dailyHint": "Bu krediler her gün bakiyenize eklenir ve süresi dolmaz.",
                 "packsTitle": "Kredi paketleri",
                 "pricesTitle": "Her çağrı türünün maliyeti",
                 "reference": "Aşağıdaki sabit fiyatlar bilgi içindir, tahsil edilmez. Her çalıştırma, sağlayıcının gerçek maliyeti krediye çevrilerek ücretlendirilir.",

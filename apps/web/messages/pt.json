@@ -6233,7 +6233,7 @@
                 "versionOnly": "Versão {version}",
                 "rateTitle": "Quanto vale um crédito",
                 "daily": "Grátis todos os dias: {credits}",
-                "dailyHint": "Todos os dias seu saldo é completado até essa quantidade. Um saldo que já é maior continua como está.",
+                "dailyHint": "Esses créditos são somados ao seu saldo todos os dias e não expiram.",
                 "packsTitle": "Pacotes de créditos",
                 "pricesTitle": "Quanto custa cada tipo de chamada",
                 "reference": "Os preços fixos abaixo são uma referência, não a cobrança. Cada execução é cobrada pelo que o provedor realmente custou, convertido em créditos.",

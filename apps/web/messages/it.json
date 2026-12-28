@@ -6233,7 +6233,7 @@
                 "versionOnly": "Versione {version}",
                 "rateTitle": "Quanto vale un credito",
                 "daily": "Gratis ogni giorno: {credits}",
-                "dailyHint": "Ogni giorno il tuo saldo viene portato a questa quantità. Se è già più alto resta com’è.",
+                "dailyHint": "Questi crediti si aggiungono al tuo saldo ogni giorno e non scadono.",
                 "packsTitle": "Pacchetti di crediti",
                 "pricesTitle": "Quanto costa ogni tipo di chiamata",
                 "reference": "I prezzi fissi qui sotto sono un riferimento, non l’addebito. Ogni esecuzione viene addebitata per quanto è costata davvero al fornitore, convertito in crediti.",

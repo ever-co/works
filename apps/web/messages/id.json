@@ -6233,7 +6233,7 @@
                 "versionOnly": "Versi {version}",
                 "rateTitle": "Nilai satu kredit",
                 "daily": "Gratis setiap hari: {credits}",
-                "dailyHint": "Setiap hari saldo Anda diisi hingga jumlah ini. Saldo yang sudah lebih tinggi tidak berubah.",
+                "dailyHint": "Kredit ini ditambahkan ke saldo Anda setiap hari dan tidak kedaluwarsa.",
                 "packsTitle": "Paket kredit",
                 "pricesTitle": "Biaya setiap jenis panggilan",
                 "reference": "Harga tetap di bawah ini hanya sebagai acuan dan tidak ditagihkan. Setiap proses ditagih sebesar biaya penyedia yang sebenarnya, dikonversi menjadi kredit.",

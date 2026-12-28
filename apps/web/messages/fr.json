@@ -6474,7 +6474,7 @@
                 "versionOnly": "Version {version}",
                 "rateTitle": "Ce que vaut un crédit",
                 "daily": "Offerts chaque jour : {credits}",
-                "dailyHint": "Chaque jour, votre solde est complété jusqu’à ce montant. Un solde déjà plus élevé reste inchangé.",
+                "dailyHint": "Ces crédits s’ajoutent à votre solde chaque jour et n’expirent pas.",
                 "packsTitle": "Packs de crédits",
                 "pricesTitle": "Ce que coûte chaque type d’appel",
                 "reference": "Les prix fixes ci-dessous sont donnés à titre de référence et ne sont pas facturés. Chaque exécution est facturée selon le coût réel du fournisseur, converti en crédits.",

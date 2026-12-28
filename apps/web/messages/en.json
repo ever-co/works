@@ -7371,7 +7371,7 @@
                 "versionOnly": "Version {version}",
                 "rateTitle": "What a credit is worth",
                 "daily": "Free every day: {credits}",
-                "dailyHint": "Each day your balance is topped up to this amount. A balance that is already higher stays as it is.",
+                "dailyHint": "These credits are added to your balance every day and do not expire.",
                 "packsTitle": "Credit packs",
                 "pricesTitle": "What each kind of call costs",
                 "reference": "The fixed prices below are a reference, not the charge. Each run is charged what the provider really cost, turned into credits.",

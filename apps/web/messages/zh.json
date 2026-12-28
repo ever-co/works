@@ -6233,7 +6233,7 @@
                 "versionOnly": "版本 {version}",
                 "rateTitle": "一个积分的价值",
                 "daily": "每天免费：{credits}",
-                "dailyHint": "每天会将您的余额补足到此数量。已高于此数量的余额保持不变。",
+                "dailyHint": "这些积分每天都会加到您的余额中，且不会过期。",
                 "packsTitle": "积分包",
                 "pricesTitle": "每种调用的费用",
                 "reference": "下面的固定价格仅供参考，并非实际扣费。每次运行按提供商的实际费用折算成积分扣除。",

@@ -6233,7 +6233,7 @@
                 "versionOnly": "Phiên bản {version}",
                 "rateTitle": "Giá trị của một tín dụng",
                 "daily": "Miễn phí mỗi ngày: {credits}",
-                "dailyHint": "Mỗi ngày số dư của bạn được nạp đến mức này. Số dư đã cao hơn thì giữ nguyên.",
+                "dailyHint": "Số tín dụng này được cộng vào số dư của bạn mỗi ngày và không hết hạn.",
                 "packsTitle": "Gói tín dụng",
                 "pricesTitle": "Mỗi loại lệnh gọi tốn bao nhiêu",
                 "reference": "Các mức giá cố định bên dưới chỉ để tham khảo, không phải số tiền bị tính. Mỗi lần chạy được tính theo chi phí thực tế của nhà cung cấp, quy đổi thành tín dụng.",
