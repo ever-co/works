@@ -183,7 +183,9 @@ export function HealthHistoryChart({
                                 interval="preserveStartEnd"
                                 axisLine={false}
                                 tickLine={false}
-                                tickFormatter={(at: string) => formatTick(at, range, locale)}
+                                tickFormatter={(at: string) =>
+                                    formatTick(at, range, locale, timeZone)
+                                }
                             />
                             <YAxis
                                 domain={[0, 100]}
@@ -196,7 +198,7 @@ export function HealthHistoryChart({
                             />
                             <Tooltip
                                 labelFormatter={(at) =>
-                                    typeof at === 'string' ? formatFull(at, locale) : ''
+                                    typeof at === 'string' ? formatFull(at, locale, timeZone) : ''
                                 }
                                 formatter={(value, name) => [
                                     t('valuePercent', { value: Math.round(Number(value)) }),
