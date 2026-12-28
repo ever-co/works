@@ -203,6 +203,7 @@ function OperatorView({
                 return;
             }
             toast.success(enabled ? t('toggle.turnedOn') : t('toggle.turnedOff'));
+            setStatus((before) => ({ ...before, uiEnabled: enabled }));
             await refresh();
         });
 
