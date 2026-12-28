@@ -68,9 +68,9 @@ export class SkillBindingsController {
         @Body() body: UpdateSkillBindingDto,
     ): Promise<SkillBinding> {
         return this.service.updateBinding(auth.userId, id, {
-            priority: body.priority,
-            injectIntoAgent: body.injectIntoAgent,
-            injectIntoGenerator: body.injectIntoGenerator,
+            priority: body.priority ?? undefined,
+            injectIntoAgent: body.injectIntoAgent ?? undefined,
+            injectIntoGenerator: body.injectIntoGenerator ?? undefined,
         });
     }
 

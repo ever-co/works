@@ -71,3 +71,19 @@ describe('SkillBindingsController.listForTarget', () => {
         ]);
     });
 });
+
+describe('SkillBindingsController.update', () => {
+    it('reads an empty value as left out, like an absent one', async () => {
+        const service = { updateBinding: jest.fn().mockResolvedValue(makeBinding()) };
+        const controller = new SkillBindingsController(service as never);
+        const body = JSON.parse('{"priority":null,"injectIntoGenerator":false}');
+
+        await controller.update(AUTH, 'b1', body);
+
+        expect(service.updateBinding).toHaveBeenCalledWith('u1', 'b1', {
+            priority: undefined,
+            injectIntoAgent: undefined,
+            injectIntoGenerator: false,
+        });
+    });
+});
