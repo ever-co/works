@@ -34,6 +34,8 @@ Each row also says whether the value is a **Secret** and whether the build, the 
 2. Press **Set value**, or **Edit** when there is one already.
 3. Type the value and press **Save**.
 
+A build that waits for a value has a shortcut: **Set it** on the build opens this place with the first missing value ready to be typed. The card lists the others.
+
 You need edit access. **Remove value** clears what you typed, and the row follows the App spec again. You can also give a value for a name a dependency normally provides, for example your own mail server's address. Yours then wins.
 
 What happens next depends on who uses the value:
