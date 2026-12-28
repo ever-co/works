@@ -547,13 +547,12 @@ test.describe('Skill binding — permission gate, scope rules, cross-tenant isol
         });
         expect(wb.id).toBeTruthy();
 
-        // …and an IDENTICAL (skill+targetType+targetId) binding hits the unique
-        // index — the API surfaces it as a raw 500 (no graceful conflict handler).
+        // …and an IDENTICAL (skill+targetType+targetId) binding is refused.
         const dup = await request.post(`${API_BASE}/api/skills/${skill.id}/bindings`, {
             headers: authedHeaders(token),
             data: { targetType: 'work', targetId: workId },
         });
-        expect(dup.status()).toBe(500);
+        expect(dup.status()).toBe(409);
 
         // A SECOND skill bound tenant-wide co-resolves with the work binding on
         // the work agent (both targets are in the agent's scope tuple).
