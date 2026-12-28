@@ -73,6 +73,11 @@ function forOutput(text: string): string {
     return text;
 }
 
+/** Without its lines only a rename says everything: `git apply` stumbles over any other header. */
+function isInPatch({ patch, status }: DiffFile): boolean {
+    return Boolean(patch) || status === 'renamed';
+}
+
 function printFile(file: DiffFile): void {
     console.log(chalk.bold(forOutput(headerOf(file).join('\n'))));
     if (file.patch) {
@@ -81,11 +86,22 @@ function printFile(file: DiffFile): void {
     }
 }
 
+function printLeftOut(files: DiffFile[]): void {
+    if (files.length === 0) {
+        return;
+    }
+    const paths = files.map(({ path }) => `  ${plainText(path)}`).join('\n');
+    console.error(
+        chalk.yellow(`Changed, but not in this patch (binary, empty or too large):\n${paths}`),
+    );
+}
+
 /** The patch goes to standard output alone, so `works task diff T-12 > change.patch` works. */
 function printDiff({ diff, prUrl, branchRef, baseRef }: TaskDiff): void {
-    diff.files.forEach(printFile);
+    diff.files.filter(isInPatch).forEach(printFile);
     const totals = `${diff.totalFiles} files, +${diff.totalAdditions} -${diff.totalDeletions}`;
     console.error(chalk.gray(`\n${totals} (${baseRef} ← ${branchRef})`));
+    printLeftOut(diff.files.filter((file) => !isInPatch(file)));
     if (diff.truncated) {
         const place = prUrl ?? 'the branch in your Git host';
         console.error(chalk.yellow(`This is not the whole change. See ${place}.`));

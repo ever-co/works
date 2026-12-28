@@ -18,12 +18,22 @@ interface StatusOptions extends ScriptOptions {
     wait?: boolean;
 }
 
-/** Ctrl+C ends the watching, never the generation. */
-function stopOnInterrupt(spinner: Ora, print: Print): void {
+/** What a shell reports for a command that was stopped with Ctrl+C. */
+const INTERRUPTED = 130;
+
+/**
+ * Ctrl+C ends the watching, never the generation. With `--wait` the end is then unknown, so the
+ * next command of a script must not take it for a success.
+ */
+function stopOnInterrupt(spinner: Ora, print: Print, isEndExpected: boolean): void {
     process.on('SIGINT', () => {
         spinner.stop();
         print(chalk.yellow('\n\n⚠ Status check cancelled by user.'));
-        process.exit(0);
+        let exitCode = 0;
+        if (isEndExpected) {
+            exitCode = INTERRUPTED;
+        }
+        process.exit(exitCode);
     });
 }
 
@@ -77,7 +87,7 @@ async function showStatus(
     }
 
     const spinner = ora('Fetching Work status...').start();
-    stopOnInterrupt(spinner, print);
+    stopOnInterrupt(spinner, print, Boolean(options.wait));
     try {
         const end = await followGeneration(work.id, spinner);
         printEnd(end, spinner, print);

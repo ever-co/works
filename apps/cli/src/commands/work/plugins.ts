@@ -61,7 +61,15 @@ function describePlugin(plugin: WorkPluginResponse) {
     };
 }
 
-function findPlugin(plugins: WorkPluginResponse[], id: string, option: string): WorkPluginResponse {
+/** The plugin named with an option, undefined without the option. */
+function findPlugin(
+    plugins: WorkPluginResponse[],
+    id: string | undefined,
+    option: string,
+): WorkPluginResponse | undefined {
+    if (id === undefined) {
+        return undefined;
+    }
     const plugin = plugins.find((candidate) => candidate.pluginId === id);
     if (!plugin) {
         throw new CommandRefusal(
@@ -94,53 +102,69 @@ function readCapability(
     return options.capability;
 }
 
+/** What the plugin does for the Work, when the command line has to say it. */
+function readNamedCapability(
+    plugin: WorkPluginResponse,
+    options: WorkPluginsOptions,
+): string | undefined {
+    const isNeeded = !plugin.workEnabled || options.capability !== undefined;
+    if (!isNeeded) {
+        return undefined;
+    }
+    return readCapability(plugin, options);
+}
+
 async function enableNamedPlugin(
     workId: string,
     plugin: WorkPluginResponse,
-    options: WorkPluginsOptions,
+    capability: string | undefined,
 ): Promise<void> {
     if (!plugin.workEnabled) {
-        await handleWorkEnable(workId, plugin, readCapability(plugin, options));
+        await handleWorkEnable(workId, plugin, capability);
         return;
     }
-    if (options.capability !== undefined) {
-        await setCapability(workId, plugin, readCapability(plugin, options)!);
+    if (capability) {
+        await setCapability(workId, plugin, capability);
     }
 }
 
-async function disableNamedPlugin(
-    workId: string,
+/** False when the person said no. */
+async function confirmDisabling(
     plugin: WorkPluginResponse,
     options: WorkPluginsOptions,
 ): Promise<boolean> {
-    if (!plugin.workEnabled) {
-        return true;
-    }
     if (plugin.systemPlugin) {
         const message = `"${plugin.name}" is always on and cannot be disabled.`;
         throw new CommandRefusal('operation_failed', message);
     }
     const message = `Disable "${plugin.name}" for this Work?`;
-    const isConfirmed = await confirmAction({ message, default: false }, options);
-    if (isConfirmed) {
-        await disableForWork(workId, plugin);
-    }
-    return isConfirmed;
+    return confirmAction({ message, default: false }, options);
 }
 
-/** The change named with `--enable` or `--disable`. False when the person said no. */
-async function changeNamedPlugin(
+/**
+ * The changes named with `--enable` and `--disable`. False when the person said no. Everything is
+ * checked and confirmed before the first change, so a refusal never leaves half of it done.
+ */
+async function changeNamedPlugins(
     workId: string,
     plugins: WorkPluginResponse[],
     options: WorkPluginsOptions,
 ): Promise<boolean> {
-    if (options.enable !== undefined) {
-        const plugin = findPlugin(plugins, options.enable, '--enable');
-        await enableNamedPlugin(workId, plugin, options);
+    const toEnable = findPlugin(plugins, options.enable, '--enable');
+    const toDisable = findPlugin(plugins, options.disable, '--disable');
+    const capability = toEnable && readNamedCapability(toEnable, options);
+    if (toDisable?.workEnabled) {
+        const isConfirmed = await confirmDisabling(toDisable, options);
+        if (!isConfirmed) {
+            return false;
+        }
     }
-    if (options.disable !== undefined) {
-        const plugin = findPlugin(plugins, options.disable, '--disable');
-        return disableNamedPlugin(workId, plugin, options);
+
+    if (toEnable) {
+        await enableNamedPlugin(workId, toEnable, capability);
+    }
+    if (toDisable?.workEnabled) {
+        await disableForWork(workId, toDisable);
     }
     return true;
 }
@@ -176,7 +200,7 @@ async function manageWorkPlugins(
     let response = await loadPlugins(work.id);
     const isChange = options.enable !== undefined || options.disable !== undefined;
     if (isChange) {
-        const isDone = await changeNamedPlugin(work.id, response.plugins, options);
+        const isDone = await changeNamedPlugins(work.id, response.plugins, options);
         if (!isDone) {
             return null;
         }

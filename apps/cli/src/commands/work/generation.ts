@@ -6,10 +6,8 @@ import {
     getItemsProcessedText,
     type Work,
 } from '@ever-works/cli-shared';
-import { getApiService } from '../../services/api.service';
-import { wait } from '../../utils/wait';
+import { watchWork } from './watch-work';
 
-const POLL_INTERVAL = 5000;
 const MAX_WAIT = 30 * 60 * 1000;
 
 export type GenerationOutcome = 'generated' | 'failed' | 'cancelled' | 'idle' | 'timeout';
@@ -56,8 +54,7 @@ function progressText(work: Work, startedAt: number): string {
 /** Waits until no generation is running, at most 30 minutes. */
 export async function followGeneration(workId: string, spinner: Ora): Promise<GenerationEnd> {
     const startedAt = Date.now();
-    while (true) {
-        const { work } = await getApiService().getWork(workId);
+    return watchWork<GenerationEnd>(workId, (work) => {
         const outcome = outcomeOf(work);
         if (outcome) {
             return { work, outcome };
@@ -66,6 +63,6 @@ export async function followGeneration(workId: string, spinner: Ora): Promise<Ge
             return { work, outcome: 'timeout' };
         }
         spinner.text = progressText(work, startedAt);
-        await wait(POLL_INTERVAL);
-    }
+        return null;
+    });
 }
