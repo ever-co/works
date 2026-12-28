@@ -132,6 +132,7 @@
 /* The darker light-mode text tones above would be too dark on the dark surfaces, where the
    bright ones read well: dark mode keeps them. */
 .dark {
+    --color-text-secondary: var(--color-text-secondary-dark);
     --color-text-muted: #94a3b8;
     --text-color-success: var(--color-success);
     --text-color-danger: var(--color-danger);
