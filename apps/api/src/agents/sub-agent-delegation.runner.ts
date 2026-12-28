@@ -2,10 +2,17 @@ import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import {
     evaluateCollaboratorDelegation,
     refuseSubAgentDelegation,
+    type SubAgentDelegationRefusalCode,
     type SubAgentDelegationRequest,
     type SubAgentDelegationResult,
 } from '@ever-works/contracts';
-import { AgentStatus, type SubAgentDelegationRunner } from '@ever-works/agent/agents';
+import {
+    AgentStatus,
+    awaitSubAgentRun,
+    type SubAgentDelegationRunner,
+    type SubAgentDelegationStart,
+    type SubAgentDelegationStarter,
+} from '@ever-works/agent/agents';
 import {
     AgentCollaboratorRepository,
     AgentRepository,
@@ -62,13 +69,11 @@ export interface DelegationClock {
 }
 
 @Injectable()
-export class SubAgentDelegationRunnerService implements SubAgentDelegationRunner {
+export class SubAgentDelegationRunnerService
+    implements SubAgentDelegationRunner, SubAgentDelegationStarter
+{
     private readonly logger = new Logger(SubAgentDelegationRunnerService.name);
 
-    /** Poll cadence while waiting for the child run to finish. */
-    private static readonly POLL_INTERVAL_MS = 2_000;
-    /** Fallback ceiling when the request carries no `maxDurationMs`. */
-    private static readonly DEFAULT_TIMEOUT_MS = 10 * 60_000;
     /**
      * Ceiling on the serialized `inputs` block inlined into the child's
      * brief. `inputs` is caller-supplied and unbounded, and the brief is
@@ -92,12 +97,24 @@ export class SubAgentDelegationRunnerService implements SubAgentDelegationRunner
     ) {}
 
     async run(request: SubAgentDelegationRequest): Promise<SubAgentDelegationResult> {
+        const answer = await this.start(request);
+        if ('ended' in answer) return answer.ended;
+        return awaitSubAgentRun({
+            request,
+            started: answer.started,
+            readRun: (runId) => this.runs.findById(runId),
+            sleep: (ms) => this.sleep(ms),
+        });
+    }
+
+    /** Makes the child Task and its run, without waiting for the end of the run. */
+    async start(request: SubAgentDelegationRequest): Promise<SubAgentDelegationStart> {
         // The request arrives already validated and NARROWED by
         // `SubAgentDelegationService`; the scope on it is the effective
         // scope. Never re-widen it — this only reads.
         const parent = await this.agents.findById(request.parentAgentId);
         if (!parent) {
-            return this.failure(request, 'parent agent no longer exists');
+            return this.ended(request, 'parent agent no longer exists');
         }
         // A legacy (null/null) parent yields `undefined` here: owner-only lookups (its child Task
         // still gets the explicit legacy stamp, below). Its raw `ownershipScopeOf` would mean "legacy
@@ -108,13 +125,13 @@ export class SubAgentDelegationRunnerService implements SubAgentDelegationRunner
         const childAgentId = request.childAgentId ?? parent.id;
         const child = await this.agents.findByIdAndUser(childAgentId, parent.userId, relationScope);
         if (!child) {
-            return this.failure(request, `child agent ${childAgentId} not found`);
+            return this.ended(request, `child agent ${childAgentId} not found`);
         }
         // Cross-owner delegation would let a parent spend someone else's
         // budget and reach their scope. The narrowing step cannot catch
         // this because it never loads the agents.
         if (child.userId !== parent.userId) {
-            return this.failure(request, 'child agent belongs to a different owner');
+            return this.ended(request, 'child agent belongs to a different owner');
         }
 
         // Agent Collaborators — the allow-list layered on top of the
@@ -141,11 +158,7 @@ export class SubAgentDelegationRunnerService implements SubAgentDelegationRunner
                 this.logger.warn(
                     `Delegation ${request.delegationId} refused (collaborator-not-allowed): ${message}`,
                 );
-                return refuseSubAgentDelegation(
-                    request.delegationId,
-                    'collaborator-not-allowed',
-                    message,
-                );
+                return this.refused(request.delegationId, 'collaborator-not-allowed', message);
             }
             // AW-23 — a PAUSED child is the same kind of gate, for the
             // same reason: nothing downstream re-checks status, so
@@ -159,11 +172,7 @@ export class SubAgentDelegationRunnerService implements SubAgentDelegationRunner
                 this.logger.warn(
                     `Delegation ${request.delegationId} refused (collaborator-not-allowed): ${message}`,
                 );
-                return refuseSubAgentDelegation(
-                    request.delegationId,
-                    'collaborator-not-allowed',
-                    message,
-                );
+                return this.refused(request.delegationId, 'collaborator-not-allowed', message);
             }
             const rules = await this.collaborators.listForAgent(parent.id);
             const decision = evaluateCollaboratorDelegation(parent.id, childAgentId, rules);
@@ -171,11 +180,7 @@ export class SubAgentDelegationRunnerService implements SubAgentDelegationRunner
                 this.logger.warn(
                     `Delegation ${request.delegationId} refused (collaborator-not-allowed): ${decision.message}`,
                 );
-                return refuseSubAgentDelegation(
-                    request.delegationId,
-                    decision.refusalCode,
-                    decision.message,
-                );
+                return this.refused(request.delegationId, decision.refusalCode, decision.message);
             }
         }
 
@@ -194,7 +199,7 @@ export class SubAgentDelegationRunnerService implements SubAgentDelegationRunner
             try {
                 await this.tasks.getOne(parent.userId, parentTaskId, relationScope);
             } catch {
-                return this.failure(request, 'parent Task not found');
+                return this.ended(request, 'parent Task not found');
             }
         }
 
@@ -236,7 +241,7 @@ export class SubAgentDelegationRunnerService implements SubAgentDelegationRunner
                       ownershipStamp: ownershipScopeOf(parent),
                   });
         } catch (error) {
-            return this.failure(
+            return this.ended(
                 request,
                 `could not create the child Task: ${(error as Error).message}`,
             );
@@ -260,74 +265,13 @@ export class SubAgentDelegationRunnerService implements SubAgentDelegationRunner
         });
 
         if (!dispatch.runId) {
-            return this.failure(
+            return this.ended(
                 request,
                 dispatch.error ? `dispatch refused: ${dispatch.error}` : 'dispatch produced no run',
             );
         }
 
-        const outcome = await this.awaitTerminal(dispatch.runId, request);
-        return {
-            delegationId: request.delegationId,
-            status: outcome.status,
-            summary: outcome.summary,
-            output: outcome.output,
-            childRunId: dispatch.runId,
-            childAgentId,
-            artifacts: [{ label: 'task', ref: childTask.id }],
-        };
-    }
-
-    /**
-     * Poll the child run to a terminal state.
-     *
-     * A queued run that never starts (the gate parked it, or the runtime
-     * is down) must not hang the parent forever, so the wait is bounded
-     * and a timeout is reported as `failed` — NOT as success with an
-     * empty output, which would let a parent build on nothing.
-     */
-    private async awaitTerminal(
-        runId: string,
-        request: SubAgentDelegationRequest,
-    ): Promise<{
-        status: SubAgentDelegationResult['status'];
-        summary: string;
-        output: unknown;
-    }> {
-        const budgetMs =
-            request.budget?.maxDurationMs ?? SubAgentDelegationRunnerService.DEFAULT_TIMEOUT_MS;
-        const deadline = Date.now() + budgetMs;
-
-        while (Date.now() < deadline) {
-            const run = await this.runs.findById(runId);
-            if (!run) {
-                return { status: 'failed', summary: 'child run disappeared', output: null };
-            }
-            if (run.status === 'completed') {
-                return {
-                    status: 'completed',
-                    summary: run.summary ?? 'child run completed',
-                    output: run.summary ?? null,
-                };
-            }
-            if (run.status === 'failed') {
-                return {
-                    status: 'failed',
-                    summary: run.errorMessage ?? 'child run failed',
-                    output: null,
-                };
-            }
-            if (run.status === 'cancelled') {
-                return { status: 'failed', summary: 'child run was cancelled', output: null };
-            }
-            await this.sleep(SubAgentDelegationRunnerService.POLL_INTERVAL_MS);
-        }
-
-        return {
-            status: 'failed',
-            summary: `child run did not finish within ${budgetMs}ms`,
-            output: null,
-        };
+        return { started: { runId: dispatch.runId, taskId: childTask.id, childAgentId } };
     }
 
     /**
@@ -427,13 +371,23 @@ export class SubAgentDelegationRunnerService implements SubAgentDelegationRunner
             : serialized;
     }
 
-    private failure(request: SubAgentDelegationRequest, summary: string): SubAgentDelegationResult {
+    private refused(
+        delegationId: string,
+        refusalCode: SubAgentDelegationRefusalCode,
+        message: string,
+    ): SubAgentDelegationStart {
+        return { ended: refuseSubAgentDelegation(delegationId, refusalCode, message) };
+    }
+
+    private ended(request: SubAgentDelegationRequest, summary: string): SubAgentDelegationStart {
         this.logger.warn(`Delegation ${request.delegationId} failed: ${summary}`);
         return {
-            delegationId: request.delegationId,
-            status: 'failed',
-            summary,
-            output: null,
+            ended: {
+                delegationId: request.delegationId,
+                status: 'failed',
+                summary,
+                output: null,
+            },
         };
     }
 }

@@ -6,12 +6,25 @@ import type {
     WorkflowNodeRunner,
 } from './workflow-graph.ports';
 import { SubAgentDelegationService } from './sub-agent-delegation.service';
+import { agentIdOfStep, refuseStepAgent } from './workflow-step-agent';
+import { WorkflowStepAgentService } from './workflow-step-agent.service';
 import { AiFacadeService } from '../facades/ai.facade';
+import { ownershipRelationScopeOf, type OwnershipScope } from '../database/ownership-scope';
 // `agents/ -> services/` is an established value-import direction here
 // (`agent-run.service.ts` imports VisionContextService and memory-recall
 // the same way). The forbidden direction is `agents/ -> tasks-domain`,
 // which is what AGENT_DOMAIN_TOOL_SOURCES exists to prevent.
 import { KnowledgeBaseService } from '../services/knowledge-base.service';
+
+/** Who hands the work of an `agent.delegate` step over, and who gets it. */
+type StepParties =
+    | {
+          readonly ok: true;
+          readonly parentAgentId: string;
+          readonly childAgentId: string | null;
+          readonly parentScope?: SubAgentScope;
+      }
+    | { readonly ok: false; readonly failureCode: string; readonly error: string };
 
 /**
  * The real workflow node runner (judgment layer G5).
@@ -35,6 +48,8 @@ import { KnowledgeBaseService } from '../services/knowledge-base.service';
  *   agent.delegate  — run a scoped sub-agent delegation. This is what
  *                     makes a graph able to do real work: a node spawns
  *                     a child agent run and waits for its result.
+ *                     `config.agentId` says which Agent does it. A saved
+ *                     workflow needs it, because it has no Agent of its own.
  *
  * ## Unknown kinds fail, they do not silently succeed
  *
@@ -74,6 +89,7 @@ export class WorkflowNodeRunnerService implements WorkflowNodeRunner {
         @Optional() private readonly delegation?: SubAgentDelegationService,
         @Optional() private readonly ai?: AiFacadeService,
         @Optional() private readonly kb?: KnowledgeBaseService,
+        @Optional() private readonly stepAgents?: WorkflowStepAgentService,
     ) {}
 
     async run(
@@ -189,21 +205,21 @@ export class WorkflowNodeRunnerService implements WorkflowNodeRunner {
         }
         const objective =
             this.stringConfig(node, 'objective') ?? this.asString(inputs['objective']);
-        const parentAgentId = this.contextString(context, 'agentId');
-        if (!objective || !parentAgentId) {
+        const parties = await this.partiesOf(node, context);
+        if (parties.ok === false) return parties;
+        if (!objective) {
             return {
                 ok: false,
                 failureCode: 'bad-node-config',
-                error: 'agent.delegate requires an objective and an agentId in the run context',
+                error: `node '${node.id}' of kind agent.delegate requires an objective`,
             };
         }
 
-        // The scope the PARENT holds, built server-side by whichever host
-        // started this graph. Its presence is what activates
-        // `narrowSubAgentScope` — the contract's "privilege can only ever
-        // shrink going down the tree" property, which does not run at all
+        // The scope the PARENT holds, built server-side. Its presence is what
+        // activates `narrowSubAgentScope` — the contract's "privilege can only
+        // ever shrink going down the tree" property, which does not run at all
         // when `limits.parentScope` is undefined.
-        const parentScope = this.parentScope(context);
+        const { parentAgentId, childAgentId, parentScope } = parties;
 
         const result = await this.delegation.delegate(
             {
@@ -212,6 +228,7 @@ export class WorkflowNodeRunnerService implements WorkflowNodeRunner {
                 // child for the same node.
                 delegationId: `${context.runId}:${node.id}`,
                 parentAgentId,
+                ...(childAgentId ? { childAgentId } : {}),
                 // The REAL AgentRun id when the host supplied one, falling back
                 // to the graph's own run id.
                 //
@@ -304,6 +321,60 @@ export class WorkflowNodeRunnerService implements WorkflowNodeRunner {
             };
         }
         return { ok: true, output: result.output };
+    }
+
+    /**
+     * With an Agent as the host, that Agent hands the work over. A step that names
+     * another one asks for it as a collaborator, so the host's list of collaborators
+     * decides. Taking the named one as the parent would go around that list.
+     *
+     * A saved workflow has no host. The Agent its step names is on its own then, and
+     * what it may touch is read from its row.
+     */
+    private async partiesOf(
+        node: WorkflowNode,
+        context: WorkflowNodeRunContext,
+    ): Promise<StepParties> {
+        const hostAgentId = this.contextString(context, 'agentId');
+        if (hostAgentId) {
+            return {
+                ok: true,
+                parentAgentId: hostAgentId,
+                childAgentId: agentIdOfStep(node),
+                parentScope: this.parentScope(context),
+            };
+        }
+        if (!this.stepAgents) {
+            return { ok: false, ...refuseStepAgent(node, 'agent-not-chosen') };
+        }
+
+        const userId = this.contextString(context, 'userId');
+        if (!userId) {
+            return {
+                ok: false,
+                failureCode: 'missing-scope',
+                error: 'agent.delegate requires userId in the run context',
+            };
+        }
+        const answer = await this.stepAgents.resolve(node, {
+            userId,
+            workId: this.contextString(context, 'workId') ?? null,
+            ownership: this.ownershipOf(context),
+        });
+        if (answer.ok === false) return answer;
+        return {
+            ok: true,
+            parentAgentId: answer.agentId,
+            childAgentId: answer.agentId,
+            parentScope: answer.scope,
+        };
+    }
+
+    private ownershipOf(context: WorkflowNodeRunContext): OwnershipScope | undefined {
+        return ownershipRelationScopeOf({
+            tenantId: this.contextString(context, 'tenantId') ?? null,
+            organizationId: this.contextString(context, 'organizationId') ?? null,
+        });
     }
 
     /**

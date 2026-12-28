@@ -19,6 +19,7 @@ import { DomainEventsModule } from '@ever-works/agent/domain-events';
 import {
     AgentsModule,
     SUB_AGENT_DELEGATION_RUNNER,
+    SUB_AGENT_DELEGATION_STARTER,
     SUB_AGENT_DELEGATION_DEPTH_RESOLVER,
     WORKFLOW_NODE_RUNNER,
     // Moved out of apps/api so the `workflow-run` Trigger.dev task can
@@ -256,6 +257,8 @@ function tasksControllers(): Type<unknown>[] {
         // child run, and only this module has it.
         SubAgentDelegationRunnerService,
         { provide: SUB_AGENT_DELEGATION_RUNNER, useExisting: SubAgentDelegationRunnerService },
+        // The first half of the same runner, for the worker that walks a saved workflow.
+        { provide: SUB_AGENT_DELEGATION_STARTER, useExisting: SubAgentDelegationRunnerService },
         WorkflowNodeRunnerService,
         { provide: WORKFLOW_NODE_RUNNER, useExisting: WorkflowNodeRunnerService },
         // Judgment layer G9 — the depth seam. Without it the delegation
@@ -281,6 +284,7 @@ function tasksControllers(): Type<unknown>[] {
         AGENT_CHAT_REPLY_DISPATCHER,
         AGENT_CONVERSATION_REPLY_DISPATCHER,
         SUB_AGENT_DELEGATION_RUNNER,
+        SUB_AGENT_DELEGATION_STARTER,
         SUB_AGENT_DELEGATION_DEPTH_RESOLVER,
         WORKFLOW_NODE_RUNNER,
         ...ISOLATED_RUN_ADMISSION_TOKENS,

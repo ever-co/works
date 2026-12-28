@@ -8,6 +8,7 @@ jest.mock('../facades/ai.facade', () => ({ AiFacadeService: class {} }));
 
 import { Test, TestingModule } from '@nestjs/testing';
 import { WorkflowNodeRunnerService } from './workflow-node.runner';
+import { WorkflowStepAgentService } from './workflow-step-agent.service';
 import { SubAgentDelegationService } from './sub-agent-delegation.service';
 import { AiFacadeService } from '../facades/ai.facade';
 import { KnowledgeBaseService } from '../services/knowledge-base.service';
@@ -377,6 +378,98 @@ describe('WorkflowNodeRunnerService', () => {
         expect(result.ok).toBe(false);
         expect(result.failureCode).toBe('node-threw');
         expect(result.error).toMatch(/provider down/);
+    });
+
+    describe('an Agent step of a saved workflow, which has no Agent as its host', () => {
+        const AGENT_ID = '7c1f5a34-2f0e-4c58-9d5e-0a6f6d1b2c3d';
+        const agents = { findByIdAndUser: jest.fn() };
+        const savedRunner = () =>
+            new WorkflowNodeRunnerService(
+                delegation as never,
+                ai as never,
+                kb as never,
+                new WorkflowStepAgentService(agents as never),
+            );
+        const saved = ctx({ agentId: undefined, tenantId: 't-1', organizationId: 'org-1' });
+        const step = (config: Record<string, unknown>) => ({
+            id: 'n2',
+            name: 'Write the summary',
+            kind: 'agent.delegate',
+            config: { objective: 'summarise', ...config },
+        });
+        const agentRow = (over: Record<string, unknown> = {}) => ({
+            id: AGENT_ID,
+            status: 'active',
+            workId: null,
+            organizationId: 'org-1',
+            permissions: { canCallExternalTools: false },
+            ...over,
+        });
+
+        beforeEach(() => agents.findByIdAndUser.mockReset().mockResolvedValue(agentRow()));
+
+        it('runs with the Agent of the step and with what that Agent holds', async () => {
+            const result = await savedRunner().run(step({ agentId: AGENT_ID }), {}, saved as never);
+
+            expect(result.ok).toBe(true);
+            expect(agents.findByIdAndUser).toHaveBeenCalledWith(AGENT_ID, 'user-1', {
+                tenantId: 't-1',
+                organizationId: 'org-1',
+            });
+            expect(delegation.delegate).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    delegationId: 'run-1:n2',
+                    parentAgentId: AGENT_ID,
+                    childAgentId: AGENT_ID,
+                }),
+                expect.objectContaining({
+                    parentScope: {
+                        allowedTools: ['*'],
+                        workId: 'work-1',
+                        organizationId: 'org-1',
+                        networkAccess: false,
+                    },
+                }),
+            );
+        });
+
+        it.each([
+            ['no Agent is chosen', {}, agentRow(), 'agent-not-chosen', /Choose which one/],
+            ['the Agent is gone', { agentId: AGENT_ID }, null, 'agent-not-found', /not there/],
+            [
+                'the Agent is paused',
+                { agentId: AGENT_ID },
+                agentRow({ status: 'paused' }),
+                'agent-paused',
+                /is paused/,
+            ],
+            [
+                'the Agent belongs to another Work',
+                { agentId: AGENT_ID },
+                agentRow({ workId: 'work-9' }),
+                'agent-other-work',
+                /another Work/,
+            ],
+        ])('fails with the name of the step when %s', async (_case, config, row, code, words) => {
+            agents.findByIdAndUser.mockResolvedValue(row);
+
+            const result = await savedRunner().run(step(config), {}, saved as never);
+
+            expect(result).toMatchObject({ ok: false, failureCode: code });
+            expect(result.error).toMatch(words);
+            expect(result.error).toContain('Write the summary');
+            expect(delegation.delegate).not.toHaveBeenCalled();
+        });
+
+        it('asks for a named Agent as a collaborator when an Agent is the host', async () => {
+            await savedRunner().run(step({ agentId: AGENT_ID }), {}, ctx() as never);
+
+            expect(delegation.delegate).toHaveBeenCalledWith(
+                expect.objectContaining({ parentAgentId: 'agent-1', childAgentId: AGENT_ID }),
+                expect.anything(),
+            );
+            expect(agents.findByIdAndUser).not.toHaveBeenCalled();
+        });
     });
 
     it('runs ai.ask through the facade and reads the provider choice shape', async () => {

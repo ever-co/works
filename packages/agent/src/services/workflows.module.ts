@@ -1,7 +1,10 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { Agent } from '../entities/agent.entity';
 import { Workflow } from '../entities/workflow.entity';
 import { WorkflowRun } from '../entities/workflow-run.entity';
+import { AgentRepository } from '../database/repositories/agent.repository';
+import { WorkflowStepAgentService } from '../agents/workflow-step-agent.service';
 import { WorkflowRepository } from '../database/repositories/workflow.repository';
 import { WorkflowRunRepository } from '../database/repositories/workflow-run.repository';
 import { WorkflowsService } from './workflows.service';
@@ -34,10 +37,15 @@ import { WorkflowRunSweeperService } from './workflow-run-sweeper.service';
  * also what keeps the API structurally unable to await a graph.
  */
 @Module({
-    imports: [TypeOrmModule.forFeature([Workflow, WorkflowRun])],
+    imports: [TypeOrmModule.forFeature([Workflow, WorkflowRun, Agent])],
     providers: [
         WorkflowRepository,
         WorkflowRunRepository,
+        // The Agents that the steps of a workflow name. AgentsModule owns this
+        // repository. It is provided locally for these lookups, as
+        // ActivityLogModule does, rather than importing the whole Agent runtime.
+        AgentRepository,
+        WorkflowStepAgentService,
         WorkflowsService,
         WorkflowRunsService,
         // Backstop for runs abandoned by a dead worker. Cheap to provide
@@ -48,6 +56,7 @@ import { WorkflowRunSweeperService } from './workflow-run-sweeper.service';
     exports: [
         WorkflowRepository,
         WorkflowRunRepository,
+        WorkflowStepAgentService,
         WorkflowsService,
         WorkflowRunsService,
         WorkflowRunSweeperService,
