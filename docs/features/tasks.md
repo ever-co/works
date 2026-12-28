@@ -407,7 +407,7 @@ In the API the panel is `GET /api/tasks/:id/people`. Add with `POST /api/tasks/:
 
 Press **Watch** next to the title of any Task you can open. You then get an in-app notification when it changes status, is blocked or is due soon, also when you have no part in the work. The number on the button is how many people watch the Task. Press **Unwatch** to stop.
 
-Watching never lets you see more: when the owner makes the Task private, it is closed to you and its notifications stop. Somebody who was added as a watcher by an [integration](./api-keys.md#integration-keys) is different: they can read the Task at any visibility, and the page asks them to confirm before they stop watching a Task they could not open otherwise.
+Watching never lets you see more: when the owner makes the Task private, it is closed to you and its notifications stop. Somebody who was added as a watcher by an [integration](./api-keys.md#integration-keys) is different: they can read the Task at any visibility, and the page asks them to confirm before they stop watching a Task they could not open otherwise. When an integration sets the list of watchers, it adds and removes its own people. Whoever pressed **Watch** stays on the list until they press **Unwatch** or leave the workspace.
 
 Nobody becomes a watcher by being assigned, by posting or by creating the Task. In the API it is `GET /api/tasks/:id/watchers`, `POST /api/tasks/:id/watch` and `DELETE /api/tasks/:id/watch`, always for the person who calls.
 

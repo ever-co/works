@@ -207,7 +207,8 @@ visibility is derived (`team` when it sits on a team).
 
 Request bodies for the P1 writes: [`contract/schemas/requests.schema.json`](./contract/schemas/requests.schema.json).
 PUT-set routes take an object (`{members:[…]}`, `{resources:[…]}`, `{assignees:[…]}`, `{userIds:[…]}`,
-`{blockedBy:[…]}`, `{relations:[…]}`) and answer the parent DTO. Task status is never set by PATCH; on create it may
+`{blockedBy:[…]}`, `{relations:[…]}`) and answer the parent DTO. `PUT /tasks/:id/watchers` keeps the people who watch
+by their own choice and may still read the task: the answer lists them too, also when they are not in the set. Task status is never set by PATCH; on create it may
 be `backlog` (default) or `todo`. A `PATCH /tasks/:id` that changes `title`, `description` or `workId` on a **recurring
 template** answers `422 domain_rule` (`details.reason: recurring_template`, works-security lane 3a): every fire dispatches
 that text to an agent with no person in between, so a person edits it in Ever Works. Acceptance checks (shell commands a fleet node runs) are never
