@@ -1406,6 +1406,18 @@
                     "allArchived": "{count, plural, other {已归档 # 个决策。}}",
                     "allSkipped": "{count, plural, other {# 个已不再待处理，保持原样。}}",
                     "allFailed": "决策未归档。请重试。"
+                },
+                "undo": {
+                    "undo": "撤销",
+                    "hint": "只要相关工作尚未开始，你可以在 10 分钟内撤回这个回答。已经完成的事情不会改变。",
+                    "acted": "{agent} 已根据这个回答采取行动。撤销无法收回已发送的内容或已花费的费用。",
+                    "actedUnnamed": "已根据这个回答采取行动。撤销无法收回已发送的内容或已花费的费用。",
+                    "window": "10 分钟的撤销时限已过。",
+                    "notUndoable": "这个回答已无法撤回。请重新加载页面查看当前状态。",
+                    "failed": "你的回答未撤回。请重试。",
+                    "openRun": "打开运行",
+                    "done": "回答已撤回。决策重新开放。",
+                    "withdrawn": "你撤回了这个回答"
                 }
             },
             "sessionSource": {
@@ -3592,7 +3604,8 @@
                 "answerSentUnnamed": "已作为问题的回答发送给智能体。",
                 "answerRecorded": "已记录为您对该问题的回答，但未送达任何运行。请恢复运行以继续。",
                 "answerRoutingFailed": "已保存，但无法作为问题的回答发送给运行。请在收件箱中查看该问题，如果仍未解决，请在那里回答。",
-                "answerTooLong": "已保存，但未作为问题的回答发送：内容超过 {limit} 个字符。请缩短后重新发送，或在收件箱中回答。"
+                "answerTooLong": "已保存，但未作为问题的回答发送：内容超过 {limit} 个字符。请缩短后重新发送，或在收件箱中回答。",
+                "answerWithdrawn": "对“{question}”的先前回答已撤回，正在等待新的回答。"
             },
             "changesSheet": {
                 "title": "变更",

@@ -1406,6 +1406,18 @@
                     "allArchived": "{count, plural, one {# karar arşivlendi.} other {# karar arşivlendi.}}",
                     "allSkipped": "{count, plural, one {# karar artık açık değildi ve olduğu gibi kaldı.} other {# karar artık açık değildi ve olduğu gibi kaldı.}}",
                     "allFailed": "Kararlar arşivlenmedi. Tekrar deneyin."
+                },
+                "undo": {
+                    "undo": "Geri al",
+                    "hint": "Üzerinde çalışma başlamadıysa bu yanıtı 10 dakika içinde geri çekebilirsiniz. Yapılmış olanlar olduğu gibi kalır.",
+                    "acted": "{agent} bu yanıta göre harekete geçti bile. Geri alma, gönderileni veya harcananı geri getirmez.",
+                    "actedUnnamed": "Bu yanıta göre zaten işlem yapıldı. Geri alma, gönderileni veya harcananı geri getirmez.",
+                    "window": "Geri almak için tanınan 10 dakika doldu.",
+                    "notUndoable": "Bu yanıt artık geri çekilemez. Son durumu görmek için sayfayı yenileyin.",
+                    "failed": "Yanıtınız geri çekilmedi. Tekrar deneyin.",
+                    "openRun": "Çalıştırmayı aç",
+                    "done": "Yanıt geri çekildi. Karar yeniden açık.",
+                    "withdrawn": "Bu yanıtı geri çektiniz"
                 }
             },
             "sessionSource": {
@@ -3592,7 +3604,8 @@
                 "answerSentUnnamed": "Sorusunun yanıtı olarak ajana gönderildi.",
                 "answerRecorded": "Soruya yanıtınız olarak kaydedildi, ancak bir çalıştırmaya ulaşmadı. Devam etmek için çalıştırmayı sürdürün.",
                 "answerRoutingFailed": "Kaydedildi, ancak sorunun yanıtı olarak çalıştırmaya gönderilemedi. Soruyu gelen kutusunda kontrol edin ve hâlâ açıksa orada yanıtlayın.",
-                "answerTooLong": "Kaydedildi, ancak sorunun yanıtı olarak gönderilmedi: {limit} karakterden uzun. Kısaltıp yeniden gönderin veya gelen kutusunda yanıtlayın."
+                "answerTooLong": "Kaydedildi, ancak sorunun yanıtı olarak gönderilmedi: {limit} karakterden uzun. Kısaltıp yeniden gönderin veya gelen kutusunda yanıtlayın.",
+                "answerWithdrawn": "\"{question}\" için verilen önceki yanıt geri çekildi. Yeni bir yanıt bekleniyor."
             },
             "changesSheet": {
                 "title": "Değişiklikler",

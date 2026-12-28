@@ -1406,6 +1406,18 @@
                     "allArchived": "{count, plural, one {# beslissing gearchiveerd.} other {# beslissingen gearchiveerd.}}",
                     "allSkipped": "{count, plural, one {# stond niet meer open en bleef zoals hij was.} other {# stonden niet meer open en bleven zoals ze waren.}}",
                     "allFailed": "De beslissingen zijn niet gearchiveerd. Probeer het opnieuw."
+                },
+                "undo": {
+                    "undo": "Ongedaan maken",
+                    "hint": "Je kunt dit antwoord 10 minuten lang intrekken, zolang het werk eraan niet is begonnen. Wat al gedaan is, blijft gedaan.",
+                    "acted": "{agent} heeft hier al naar gehandeld. Wat verzonden of uitgegeven is, komt niet terug.",
+                    "actedUnnamed": "Hier is al naar gehandeld. Wat verzonden of uitgegeven is, komt niet terug.",
+                    "window": "De 10 minuten om dit ongedaan te maken zijn voorbij.",
+                    "notUndoable": "Dit antwoord kan niet meer worden ingetrokken. Laad de pagina opnieuw om te zien hoe het ervoor staat.",
+                    "failed": "Je antwoord is niet ingetrokken. Probeer het opnieuw.",
+                    "openRun": "Uitvoering openen",
+                    "done": "Antwoord ingetrokken. De beslissing staat weer open.",
+                    "withdrawn": "Je hebt dit antwoord ingetrokken"
                 }
             },
             "sessionSource": {
@@ -3592,7 +3604,8 @@
                 "answerSentUnnamed": "Naar de agent gestuurd als antwoord op de vraag.",
                 "answerRecorded": "Vastgelegd als jouw antwoord op de vraag, maar het heeft geen uitvoering bereikt. Hervat de uitvoering om door te gaan.",
                 "answerRoutingFailed": "Opgeslagen, maar het kon niet als antwoord op de vraag naar de uitvoering worden gestuurd. Bekijk de vraag in de Inbox en antwoord daar als die nog openstaat.",
-                "answerTooLong": "Opgeslagen, maar niet verstuurd als antwoord op de vraag: de tekst is langer dan {limit} tekens. Maak hem korter en verstuur hem opnieuw, of antwoord in de Inbox."
+                "answerTooLong": "Opgeslagen, maar niet verstuurd als antwoord op de vraag: de tekst is langer dan {limit} tekens. Maak hem korter en verstuur hem opnieuw, of antwoord in de Inbox.",
+                "answerWithdrawn": "Het eerdere antwoord op \"{question}\" is ingetrokken. Er is een nieuw antwoord nodig."
             },
             "changesSheet": {
                 "title": "Wijzigingen",

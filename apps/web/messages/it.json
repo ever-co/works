@@ -1406,6 +1406,18 @@
                     "allArchived": "{count, plural, one {# decisione archiviata.} other {# decisioni archiviate.}}",
                     "allSkipped": "{count, plural, one {# non era più aperta ed è rimasta com'era.} other {# non erano più aperte e sono rimaste com'erano.}}",
                     "allFailed": "Le decisioni non sono state archiviate. Riprova."
+                },
+                "undo": {
+                    "undo": "Annulla risposta",
+                    "hint": "Puoi ritirare questa risposta per 10 minuti, finché il lavoro non è iniziato. Ciò che è già stato fatto resta fatto.",
+                    "acted": "{agent} ha già agito in base a questa risposta. L’annullamento non recupera ciò che è stato inviato o speso.",
+                    "actedUnnamed": "Si è già agito in base a questa risposta. L’annullamento non recupera ciò che è stato inviato o speso.",
+                    "window": "I 10 minuti per annullare sono trascorsi.",
+                    "notUndoable": "Questa risposta non può più essere ritirata. Ricarica la pagina per vedere a che punto è.",
+                    "failed": "La tua risposta non è stata ritirata. Riprova.",
+                    "openRun": "Apri l’esecuzione",
+                    "done": "Risposta ritirata. La decisione è di nuovo aperta.",
+                    "withdrawn": "Hai ritirato questa risposta"
                 }
             },
             "sessionSource": {
@@ -3592,7 +3604,8 @@
                 "answerSentUnnamed": "Inviato all’agente come risposta alla sua domanda.",
                 "answerRecorded": "Registrato come tua risposta alla domanda, ma non è arrivato ad alcuna esecuzione. Riprendi l’esecuzione per continuare.",
                 "answerRoutingFailed": "Salvato, ma non è stato possibile inviarlo all’esecuzione come risposta alla domanda. Controlla la domanda nella Inbox e rispondi lì se è ancora aperta.",
-                "answerTooLong": "Salvato, ma non inviato come risposta alla domanda: il testo supera i {limit} caratteri. Accorcialo e invialo di nuovo, oppure rispondi nella Inbox."
+                "answerTooLong": "Salvato, ma non inviato come risposta alla domanda: il testo supera i {limit} caratteri. Accorcialo e invialo di nuovo, oppure rispondi nella Inbox.",
+                "answerWithdrawn": "La risposta precedente a «{question}» è stata ritirata. Se ne attende una nuova."
             },
             "changesSheet": {
                 "title": "Modifiche",

@@ -1620,6 +1620,18 @@
                     "allArchived": "{count, plural, one {# decision archived.} other {# decisions archived.}}",
                     "allSkipped": "{count, plural, one {# was no longer open and stayed as it is.} other {# were no longer open and stayed as they are.}}",
                     "allFailed": "The decisions were not archived. Try again."
+                },
+                "undo": {
+                    "undo": "Undo",
+                    "hint": "You can take this answer back for 10 minutes, as long as no work has started on it. What was already done stays done.",
+                    "acted": "{agent} already acted on this. Undo cannot unsend or unspend.",
+                    "actedUnnamed": "This was already acted on. Undo cannot unsend or unspend.",
+                    "window": "The 10-minute undo window has passed.",
+                    "notUndoable": "This answer can no longer be taken back. Reload the page to see where it stands.",
+                    "failed": "Your answer was not withdrawn. Try again.",
+                    "openRun": "Open the Run",
+                    "done": "Answer withdrawn. The decision is open again.",
+                    "withdrawn": "You withdrew this answer"
                 }
             },
             "sessionSource": {
@@ -3837,7 +3849,8 @@
                 "answerSentUnnamed": "Sent to the agent as the answer to its question.",
                 "answerRecorded": "Recorded as your answer to the question, but it did not reach a run. Resume the run to continue.",
                 "answerRoutingFailed": "Saved, but it could not be sent to the run as the answer to the question. Check the question in the Inbox and answer there if it is still open.",
-                "answerTooLong": "Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox."
+                "answerTooLong": "Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox.",
+                "answerWithdrawn": "The earlier answer to \"{question}\" was withdrawn. It waits for a new one."
             },
             "changesSheet": {
                 "title": "Changes",

@@ -1406,6 +1406,18 @@
                     "allArchived": "{count, plural, other {Đã lưu trữ # quyết định.}}",
                     "allSkipped": "{count, plural, other {# quyết định không còn mở nên được giữ nguyên.}}",
                     "allFailed": "Các quyết định chưa được lưu trữ. Hãy thử lại."
+                },
+                "undo": {
+                    "undo": "Hoàn tác",
+                    "hint": "Bạn có thể rút lại câu trả lời này trong 10 phút, miễn là công việc theo đó chưa bắt đầu. Những gì đã làm vẫn giữ nguyên.",
+                    "acted": "{agent} đã hành động theo câu trả lời này. Hoàn tác không thể lấy lại những gì đã gửi hoặc đã chi.",
+                    "actedUnnamed": "Câu trả lời này đã được thực hiện. Hoàn tác không thể lấy lại những gì đã gửi hoặc đã chi.",
+                    "window": "Đã hết 10 phút để hoàn tác.",
+                    "notUndoable": "Không thể rút lại câu trả lời này nữa. Hãy tải lại trang để xem tình trạng hiện tại.",
+                    "failed": "Câu trả lời của bạn chưa được rút lại. Hãy thử lại.",
+                    "openRun": "Mở lượt chạy",
+                    "done": "Đã rút lại câu trả lời. Quyết định lại đang mở.",
+                    "withdrawn": "Bạn đã rút lại câu trả lời này"
                 }
             },
             "sessionSource": {
@@ -3592,7 +3604,8 @@
                 "answerSentUnnamed": "Đã gửi cho Agent làm câu trả lời cho câu hỏi.",
                 "answerRecorded": "Đã ghi lại làm câu trả lời của bạn cho câu hỏi, nhưng câu trả lời không đến được lượt chạy nào. Hãy tiếp tục lượt chạy để làm tiếp.",
                 "answerRoutingFailed": "Đã lưu, nhưng không thể gửi đến lượt chạy làm câu trả lời cho câu hỏi. Hãy xem câu hỏi trong Hộp thư đến và trả lời ở đó nếu câu hỏi vẫn còn mở.",
-                "answerTooLong": "Đã lưu, nhưng không gửi làm câu trả lời cho câu hỏi: nội dung dài hơn {limit} ký tự. Hãy rút ngắn rồi gửi lại, hoặc trả lời trong Hộp thư đến."
+                "answerTooLong": "Đã lưu, nhưng không gửi làm câu trả lời cho câu hỏi: nội dung dài hơn {limit} ký tự. Hãy rút ngắn rồi gửi lại, hoặc trả lời trong Hộp thư đến.",
+                "answerWithdrawn": "Câu trả lời trước cho \"{question}\" đã được rút lại. Đang chờ câu trả lời mới."
             },
             "changesSheet": {
                 "title": "Thay đổi",
