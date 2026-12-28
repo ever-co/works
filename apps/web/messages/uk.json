@@ -3885,11 +3885,11 @@
                 "columnErrorTitle": "Не вдалося завантажити цю колонку.",
                 "transitionFailed": "Не вдалося перемістити це завдання.",
                 "dropRefusedCancelled": "Скасоване завдання можна відкрити знову лише в колонці «Беклог» або «До виконання».",
-                "waitingForYou": "{count, plural, =1 {Чекає на вас} other {Чекає на вас (#)}}",
+                "waitingForYou": "{count, plural, =1 {Чекає на вас} one {Чекає на вас (#)} few {Чекає на вас (#)} many {Чекає на вас (#)} other {Чекає на вас (#)}}",
                 "waitingForYouTitle": "Відкрити у вхідних рішення, яке чекає найдовше",
                 "stalled": "Без руху {days, plural, one {# день} few {# дні} many {# днів} other {# дня}}",
                 "stalledTitle": "Завдання в роботі, але нічого не запущено. Остання зміна: {date}.",
-                "waitingOnYou": "{count, plural, =1 {Чекає на вас: #} other {Чекають на вас: #}}",
+                "waitingOnYou": "{count, plural, one {Чекає на вас: #} few {Чекають на вас: #} many {Чекають на вас: #} other {Чекають на вас: #}}",
                 "waitingOnYouUnknown": "Чекають на вас: не вдалося порахувати",
                 "waitingShowOnly": "Показати лише завдання, які чекають на ваше рішення",
                 "waitingShowAll": "Знову показати всі завдання",
@@ -12080,7 +12080,7 @@
                         "platformAccount": "{provider}, обліковий запис Ever Works"
                     },
                     "starts": {
-                        "person": "Запустив(-ла) {name}",
+                        "person": "Хто запустив: {name}",
                         "byHand": "Запущено вручну",
                         "schedule": "Запущено за розкладом",
                         "contentChange": "Запущено після зміни вмісту",
