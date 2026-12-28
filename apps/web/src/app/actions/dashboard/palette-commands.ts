@@ -21,6 +21,8 @@ import { canManageSchedule } from '@/lib/permissions';
 /** The most records one read of the API returns for every kind. */
 const TARGETS_PER_READ = 100;
 const MAX_SEARCH_LENGTH = 128;
+/** The API refuses a longer search for Agents. */
+const MAX_AGENT_SEARCH_LENGTH = 80;
 
 /** Returned as data, not thrown: Next.js redacts Server Action error messages in production. */
 type Refusal = { ok: false; message: string | null };
@@ -33,6 +35,22 @@ function toRefusal(error: unknown): Refusal {
     return { ok: false, message };
 }
 
+/** What one read of the API returned, and whether that is everything that fits. */
+interface RecordPage<T> {
+    records: T[];
+    isComplete: boolean;
+}
+
+interface CountedAnswer<T> {
+    data: T[];
+    meta: { total: number };
+}
+
+/** The API may leave rows out of a full page, so only its count tells whether there are more. */
+function fromCountedAnswer<T>({ data, meta }: CountedAnswer<T>): RecordPage<T> {
+    return { records: data, isComplete: meta.total <= data.length };
+}
+
 interface OwnedRecord<T> {
     record: T;
     isMine: boolean;
@@ -40,34 +58,34 @@ interface OwnedRecord<T> {
 
 /**
  * The person's own records, then those of colleagues they may read but not change. A failed read
- * of the second part leaves the own records usable.
+ * of the second part leaves the own records usable, and the list says that some are not shown.
  */
 async function readOwnAndShared<T extends { id: string }>(
-    read: (view: RecordListView) => Promise<T[]>,
-): Promise<{ records: OwnedRecord<T>[]; isComplete: boolean }> {
+    read: (view: RecordListView) => Promise<RecordPage<T>>,
+): Promise<RecordPage<OwnedRecord<T>>> {
     const [own, readable] = await Promise.all([
         read('mine'),
-        read('organization').catch((error): T[] => {
+        read('organization').catch((error): RecordPage<T> => {
             unstable_rethrow(error);
-            return [];
+            return { records: [], isComplete: false };
         }),
     ]);
-    const ownIds = new Set(own.map((record) => record.id));
-    const shared = readable.filter((record) => !ownIds.has(record.id));
-    const isComplete = own.length < TARGETS_PER_READ && readable.length < TARGETS_PER_READ;
+    const ownIds = new Set(own.records.map((record) => record.id));
+    const shared = readable.records.filter((record) => !ownIds.has(record.id));
     return {
         records: [
-            ...own.map((record) => ({ record, isMine: true })),
+            ...own.records.map((record) => ({ record, isMine: true })),
             ...shared.map((record) => ({ record, isMine: false })),
         ],
-        isComplete,
+        isComplete: own.isComplete && readable.isComplete,
     };
 }
 
-async function readAgents(search?: string): Promise<PaletteTargetPage> {
+async function readAgents(words?: string): Promise<PaletteTargetPage> {
+    const search = words?.slice(0, MAX_AGENT_SEARCH_LENGTH);
     const { records, isComplete } = await readOwnAndShared(async (view) => {
         const answer = await agentsAPI.list({ view, search, limit: TARGETS_PER_READ });
-        return answer.data ?? [];
+        return fromCountedAnswer(answer);
     });
     const targets = records.map(({ record, isMine }): PaletteTarget => ({
         kind: 'agent',
@@ -81,9 +99,10 @@ async function readAgents(search?: string): Promise<PaletteTargetPage> {
 }
 
 async function readMissions(search?: string): Promise<PaletteTargetPage> {
-    const { records, isComplete } = await readOwnAndShared((view) =>
-        missionsAPI.list({ view, search, limit: TARGETS_PER_READ }),
-    );
+    const { records, isComplete } = await readOwnAndShared(async (view) => {
+        const missions = await missionsAPI.list({ view, search, limit: TARGETS_PER_READ });
+        return { records: missions, isComplete: missions.length < TARGETS_PER_READ };
+    });
     const targets = records.map(({ record, isMine }): PaletteTarget => ({
         kind: 'mission',
         id: record.id,
@@ -98,7 +117,7 @@ async function readMissions(search?: string): Promise<PaletteTargetPage> {
 async function readTasks(search?: string): Promise<PaletteTargetPage> {
     const { records, isComplete } = await readOwnAndShared(async (view) => {
         const answer = await tasksAPI.list({ view, search, limit: TARGETS_PER_READ });
-        return answer.data ?? [];
+        return fromCountedAnswer(answer);
     });
     const targets = records.map(({ record, isMine }): PaletteTarget => ({
         kind: 'task',
