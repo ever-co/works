@@ -592,7 +592,7 @@ export class KnowledgeBaseBufferExtractorService {
         if (!text) throw new Error('KB data extraction found an empty file');
         if (text.includes('\0')) throw new Error('KB data extraction found no text in the file');
 
-        const runs = text.match(/`{3,}/g) ?? [];
+        const runs: string[] = text.match(/`{3,}/g) ?? [];
         const longest = runs.reduce((most, run) => Math.max(most, run.length), 2);
         const fence = '`'.repeat(longest + 1);
         const body = `${fence}${language}\n${this.neutralizeBodyText(text)}\n${fence}`;
