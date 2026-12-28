@@ -6111,7 +6111,9 @@
                     "integrationKeyCreated": "Kunci Integrasi Dibuat",
                     "integrationKeyRotated": "Kunci Integrasi Dirotasi",
                     "integrationKeyRevoked": "Kunci Integrasi Dicabut",
-                    "safetyRungChanged": "Tingkat Keamanan Diubah"
+                    "safetyRungChanged": "Tingkat Keamanan Diubah",
+                    "safetyHeldActionExecuted": "Tindakan yang Disetujui Dijalankan",
+                    "safetyHeldActionFailed": "Tindakan yang Disetujui Gagal"
                 },
                 "statuses": {
                     "allStatuses": "Semua Status",
@@ -6363,6 +6365,8 @@
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {mengantrekan pembuatan isi untuk} in_progress {mulai membuat isi untuk} failed {tidak dapat membuat isi untuk} cancelled {menghentikan pembuatan isi untuk} other {selesai membuat isi untuk}} {hasWork, select, yes {“{work}”} other {sebuah Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> menyinkronkan {hasSubject, select, yes {folder Memory “{subject}”} other {sebuah folder Memory}}",
                 "safetyRungChanged": "<b>{actor}</b> mengubah “{category, select, read_external {Menjelajahi web} write_internal {Menulis di dalam ruang kerja} write_destructive {Menghapus tanpa salinan} message_internal {Mengirim pesan ke tim saya} message_external {Mengirim email ke orang luar} publish_external {Menerbitkan atau menggabungkan} spend_metered {Memakai kredit} spend_commitment {Membeli, mengembalikan dana, memindahkan uang} access_grant {Memperluas aksesnya sendiri} machine_run {Menjalankan perintah di komputer} machine_admin {Mengubah komputer} agent_fanout {Merekrut agen, mengatur jadwal} other {satu jenis pekerjaan}}” dari “{before, select, off {Nonaktif} draft {Draf} ask {Tanya} auto {Otomatis} start {Pengaturan awal} other {tingkat lain}}” ke “{after, select, off {Nonaktif} draft {Draf} ask {Tanya} auto {Otomatis} start {Pengaturan awal} other {tingkat lain}}”{scope, select, agent {{hasAgent, select, yes { untuk {agent}} other { untuk satu agen}}} other {}}{hasNote, select, yes {: “{note}”} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b> menjalankan yang disetujui{hasSubject, select, yes {: “{subject}”} other {}}",
+                "safetyHeldActionFailed": "<b>{actor}</b> tidak dapat menjalankan yang disetujui{hasSubject, select, yes {: “{subject}”} other {}}",
                 "memberLeft": "<b>{actor}</b> keluar dari {hasWork, select, yes {“{work}”} other {sebuah Work}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> menerima {hasVersion, select, yes {berkas App spec versi {version}} other {berkas App spec yang lebih baru}} sebagaimana terbaca{hasWork, select, yes { untuk “{work}”} other {}}"
             },

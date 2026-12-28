@@ -6111,7 +6111,9 @@
                     "integrationKeyCreated": "इंटीग्रेशन कुंजी बनाई गई",
                     "integrationKeyRotated": "इंटीग्रेशन कुंजी रोटेट की गई",
                     "integrationKeyRevoked": "इंटीग्रेशन कुंजी रद्द की गई",
-                    "safetyRungChanged": "सुरक्षा स्तर बदला गया"
+                    "safetyRungChanged": "सुरक्षा स्तर बदला गया",
+                    "safetyHeldActionExecuted": "मंज़ूर काम पूरा हुआ",
+                    "safetyHeldActionFailed": "मंज़ूर काम नहीं हो सका"
                 },
                 "statuses": {
                     "allStatuses": "सभी स्थितियां",
@@ -6363,6 +6365,8 @@
                 "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {एक Work}} {status, select, pending {का जनरेशन कतार में डाला गया} in_progress {का जनरेशन शुरू हुआ} failed {का जनरेशन नहीं हो सका} cancelled {का जनरेशन रोक दिया गया} other {का जनरेशन पूरा हुआ}}",
                 "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {Memory फ़ोल्डर “{subject}”} other {एक Memory फ़ोल्डर}} सिंक किया गया",
                 "safetyRungChanged": "<b>{actor}</b> ·{scope, select, agent {{hasAgent, select, yes { {agent} के लिए} other { एक एजेंट के लिए}}} other {}} “{category, select, read_external {वेब ब्राउज़ करना} write_internal {वर्कस्पेस के अंदर लिखना} write_destructive {बिना कॉपी के हटाना} message_internal {मेरी टीम को संदेश भेजना} message_external {बाहर के लोगों को ईमेल भेजना} publish_external {प्रकाशित या मर्ज करना} spend_metered {क्रेडिट खर्च करना} spend_commitment {खरीदना, रिफ़ंड करना, पैसे भेजना} access_grant {अपनी पहुँच बढ़ाना} machine_run {कंप्यूटर पर कमांड चलाना} machine_admin {कंप्यूटर में बदलाव} agent_fanout {एजेंट नियुक्त करना, शेड्यूल सेट करना} other {एक प्रकार का काम}}” को “{before, select, off {बंद} draft {ड्राफ्ट} ask {पहले पूछता है} auto {स्वतः} start {शुरुआती सेटिंग} other {दूसरा स्तर}}” से बदलकर “{after, select, off {बंद} draft {ड्राफ्ट} ask {पहले पूछता है} auto {स्वतः} start {शुरुआती सेटिंग} other {दूसरा स्तर}}” किया गया{hasNote, select, yes {: “{note}”} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b> ने मंज़ूर किया गया काम कर दिया{hasSubject, select, yes {: “{subject}”} other {}}",
+                "safetyHeldActionFailed": "<b>{actor}</b> मंज़ूर किया गया काम नहीं कर सका{hasSubject, select, yes {: “{subject}”} other {}}",
                 "memberLeft": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {एक Work}} छोड़ा गया",
                 "appSpecNewerAccepted": "<b>{actor}</b> ·{hasWork, select, yes { “{work}” के लिए} other {}} {hasVersion, select, yes {संस्करण {version} की App spec फ़ाइल} other {एक ज़्यादा नई App spec फ़ाइल}} जैसी पढ़ी जाती है वैसी ही स्वीकार की गई"
             },

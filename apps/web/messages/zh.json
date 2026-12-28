@@ -6111,7 +6111,9 @@
                     "integrationKeyCreated": "集成密钥已创建",
                     "integrationKeyRotated": "集成密钥已轮换",
                     "integrationKeyRevoked": "集成密钥已撤销",
-                    "safetyRungChanged": "安全级别已更改"
+                    "safetyRungChanged": "安全级别已更改",
+                    "safetyHeldActionExecuted": "已执行获批操作",
+                    "safetyHeldActionFailed": "获批操作失败"
                 },
                 "statuses": {
                     "allStatuses": "所有状态",
@@ -6363,6 +6365,8 @@
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {已排队等待生成} in_progress {开始生成} failed {未能生成} cancelled {停止了生成} other {已完成生成}}{hasWork, select, yes {“{work}”} other {一个 Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> 同步了{hasSubject, select, yes { Memory 文件夹“{subject}”} other {一个 Memory 文件夹}}",
                 "safetyRungChanged": "<b>{actor}</b> {scope, select, agent {{hasAgent, select, yes {为 {agent} } other {为一个智能体}}} other {}}将“{category, select, read_external {浏览网页} write_internal {在工作区内写入} write_destructive {无副本删除} message_internal {给我的团队发消息} message_external {给外部人员发邮件} publish_external {发布或合并} spend_metered {消耗积分} spend_commitment {购买、退款、转移资金} access_grant {扩大自身的访问权限} machine_run {在计算机上运行命令} machine_admin {更改计算机} agent_fanout {雇用智能体、设置计划} other {某类工作}}”从“{before, select, off {已关闭} draft {草稿} ask {询问} auto {自动} start {初始设置} other {其他级别}}”改为“{after, select, off {已关闭} draft {草稿} ask {询问} auto {自动} start {初始设置} other {其他级别}}”{hasNote, select, yes {（“{note}”）} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b> 已执行获批的操作{hasSubject, select, yes {：“{subject}”} other {}}",
+                "safetyHeldActionFailed": "<b>{actor}</b> 未能执行获批的操作{hasSubject, select, yes {：“{subject}”} other {}}",
                 "memberLeft": "<b>{actor}</b> 退出了{hasWork, select, yes {“{work}”} other {一个 Work}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> 按读取到的内容接受了{hasVersion, select, yes {版本 {version} 的应用规范文件} other {较新的应用规范文件}}{hasWork, select, yes {（“{work}”）} other {}}"
             },
