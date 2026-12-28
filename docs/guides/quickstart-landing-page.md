@@ -174,7 +174,7 @@ curl -X POST http://localhost:3100/api/templates/custom-from-base \
 
 **Generate with AI** writes it. On a Landing Page Work a generation run asks the model for the copy of every home-page section, from your brief, and stores it as `site.yml` at the root of the data repository (`{slug}-data`). There are no items. On `web` the platform renders that copy into `apps/web/lib/site.config.ts` in the website repository each time it updates that repository from its template; `web-minimal` reads the data repository when it builds.
 
-To change the copy:
+To change the copy, open the **Home page** tab of the Work, correct the text and save. There is one card for each section, and nobody has to open a repository ([how it works](../features/generated-site.md#edit-the-text-of-the-home-page)). Two other ways:
 
 1. Edit `site.yml` in the data repository and commit. Leave `site.config.ts` in the website repository alone: that repository is reset from its template on every generation and every template update, and the copy is rendered back from `site.yml` each time. The next website update (`ever-works work update-website`) or, on `web-minimal`, the next build picks your edit up.
 2. Or change the brief and run the generation again. A landing page has no items, so every run, the first and each update, rewrites `site.yml` from the current brief, hand edits included.
