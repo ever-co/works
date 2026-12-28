@@ -19,7 +19,9 @@ import type {
     TaskRole,
 } from '@/lib/api/task-people.shared';
 import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
+import { TaskOwnReview } from './TaskOwnReview';
 import { TaskPersonDialog } from './TaskPersonDialog';
 
 const ROLES: readonly TaskRole[] = ['assignees', 'reviewers', 'approvers'];
@@ -52,11 +54,22 @@ const OWN_ANSWER_KEYS = {
     rejected: 'approval.rejected',
 } as const satisfies Record<TaskApprovingPerson['state'], string>;
 
-/** A reviewer who has not answered shows no state: a person has no button to answer with. */
-function stateToShow(role: TaskRole, person: AnyPerson): PersonState | null {
+/**
+ * A reviewer who has not answered shows no state, except a person while the Task is in review:
+ * only then does it wait for them.
+ */
+function stateToShow(role: TaskRole, person: AnyPerson, inReview: boolean): PersonState | null {
     if (!('state' in person)) return null;
-    if (role === 'reviewers' && person.state === 'pending') return null;
+    const isAwaited = role === 'approvers' || (inReview && person.type === 'user');
+    if (person.state === 'pending' && !isAwaited) return null;
     return person.state;
+}
+
+/** When a reviewer answered, and what they want changed. */
+function reviewOf(person: AnyPerson): { answeredAt: string | null; feedback: string | null } {
+    const answeredAt = 'decidedAt' in person ? person.decidedAt : null;
+    const feedback = 'feedback' in person ? person.feedback : null;
+    return { answeredAt: answeredAt ?? null, feedback: feedback ?? null };
 }
 
 export function TaskPeopleLoading() {
@@ -144,6 +157,7 @@ export function TaskPeoplePanel({
     const entriesOf = (role: TaskRole): readonly AnyPerson[] => people[role];
     const isMe = (person: TaskPerson) => person.type === 'user' && person.actorId === meId;
     const ownApproval = people.approvers.find(isMe);
+    const ownReview = people.reviewers.find(isMe);
     const locked = busy !== null || reloading;
 
     return (
@@ -156,6 +170,15 @@ export function TaskPeoplePanel({
                     busy={busy}
                     locked={locked}
                     onDecide={decide}
+                />
+            )}
+
+            {inReview && ownReview && (
+                <TaskOwnReview
+                    taskId={taskId}
+                    state={ownReview.state}
+                    locked={locked}
+                    onAnswered={reload}
                 />
             )}
 
@@ -187,7 +210,8 @@ export function TaskPeoplePanel({
                                     <PersonRow
                                         key={person.id}
                                         person={person}
-                                        state={stateToShow(role, person)}
+                                        role={role}
+                                        state={stateToShow(role, person, inReview)}
                                         isMe={isMe(person)}
                                         removing={busy === person.id}
                                         locked={locked}
@@ -273,13 +297,15 @@ function OwnApproval({
 
 function PersonRow({
     person,
+    role,
     state,
     isMe,
     removing,
     locked,
     onRemove,
 }: {
-    person: TaskPerson;
+    person: AnyPerson;
+    role: TaskRole;
     state: PersonState | null;
     isMe: boolean;
     removing: boolean;
@@ -290,39 +316,65 @@ function PersonRow({
     const Icon = person.type === 'agent' ? Bot : User;
     const RemoveIcon = removing ? Loader2 : X;
     const name = person.name ?? t('nameless');
+    const isContentReviewer = role === 'reviewers' && state === 'approved';
 
     return (
-        <li className="flex items-center gap-2" data-testid="task-person">
-            <Icon className="h-3.5 w-3.5 shrink-0 text-text-muted" aria-hidden />
-            <span dir="auto" className="min-w-0 truncate text-xs text-text dark:text-text-dark">
-                {isMe ? t('you', { name }) : name}
-            </span>
-            <span className="flex-1" />
-            {state && (
-                <span
-                    className={cn(
-                        'shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium',
-                        STATE_TONES[state],
-                    )}
-                >
-                    {t(STATE_KEYS[state])}
+        <li data-testid="task-person">
+            <div className="flex items-center gap-2">
+                <Icon className="h-3.5 w-3.5 shrink-0 text-text-muted" aria-hidden />
+                <span dir="auto" className="min-w-0 truncate text-xs text-text dark:text-text-dark">
+                    {isMe ? t('you', { name }) : name}
                 </span>
-            )}
-            {onRemove && (
-                <button
-                    type="button"
-                    disabled={locked}
-                    onClick={onRemove}
-                    aria-label={t('remove', { name })}
-                    title={t('remove', { name })}
-                    className="shrink-0 rounded p-1 text-text-muted transition-colors hover:text-danger disabled:opacity-50"
-                >
-                    <RemoveIcon
-                        className={cn('h-3.5 w-3.5', removing && 'animate-spin')}
-                        aria-hidden
-                    />
-                </button>
-            )}
+                <span className="flex-1" />
+                {state && (
+                    <span
+                        className={cn(
+                            'shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium',
+                            STATE_TONES[state],
+                        )}
+                    >
+                        {isContentReviewer ? t('review.looksGood') : t(STATE_KEYS[state])}
+                    </span>
+                )}
+                {onRemove && (
+                    <button
+                        type="button"
+                        disabled={locked}
+                        onClick={onRemove}
+                        aria-label={t('remove', { name })}
+                        title={t('remove', { name })}
+                        className="shrink-0 rounded p-1 text-text-muted transition-colors hover:text-danger disabled:opacity-50"
+                    >
+                        <RemoveIcon
+                            className={cn('h-3.5 w-3.5', removing && 'animate-spin')}
+                            aria-hidden
+                        />
+                    </button>
+                )}
+            </div>
+            {role === 'reviewers' && <ReviewAnswer person={person} />}
         </li>
+    );
+}
+
+/** When a reviewer answered, and below it what they asked to change. */
+function ReviewAnswer({ person }: { person: AnyPerson }) {
+    const dateTimeText = useDateTimeText();
+    const { answeredAt, feedback } = reviewOf(person);
+    if (!answeredAt) return null;
+
+    return (
+        <div className="ms-5.5 mt-0.5 space-y-1 text-[11px] text-text-muted">
+            <time dateTime={answeredAt}>{dateTimeText(answeredAt)}</time>
+            {feedback && (
+                <p
+                    dir="auto"
+                    data-testid="task-reviewer-feedback"
+                    className="max-h-40 overflow-y-auto whitespace-pre-wrap wrap-break-word border-s-2 border-border/60 ps-2 text-xs text-text-secondary dark:border-border-dark/60 dark:text-text-secondary-dark"
+                >
+                    {feedback}
+                </p>
+            )}
+        </div>
     );
 }

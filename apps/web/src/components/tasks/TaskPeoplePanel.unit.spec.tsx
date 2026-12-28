@@ -6,11 +6,13 @@ import messages from '../../../messages/en.json';
 const addTaskPersonAction = vi.fn();
 const removeTaskPersonAction = vi.fn();
 const decideTaskApprovalAction = vi.fn();
+const answerTaskReviewAction = vi.fn();
 const listPeopleToAddAction = vi.fn();
 vi.mock('@/app/actions/task-people', () => ({
     addTaskPersonAction: (...args: unknown[]) => addTaskPersonAction(...args),
     removeTaskPersonAction: (...args: unknown[]) => removeTaskPersonAction(...args),
     decideTaskApprovalAction: (...args: unknown[]) => decideTaskApprovalAction(...args),
+    answerTaskReviewAction: (...args: unknown[]) => answerTaskReviewAction(...args),
     listPeopleToAddAction: (...args: unknown[]) => listPeopleToAddAction(...args),
 }));
 const refresh = vi.fn();
@@ -65,7 +67,7 @@ describe('TaskPeoplePanel', () => {
         show({});
 
         expect(list('assignees').getByText('Writer')).toBeInTheDocument();
-        expect(list('reviewers').queryByText('Waiting')).not.toBeInTheDocument();
+        expect(list('reviewers').getAllByText('Waiting')).toHaveLength(1);
         expect(list('reviewers').getByText('Name unknown')).toBeInTheDocument();
         expect(list('reviewers').getByText('Changes requested')).toBeInTheDocument();
         expect(list('approvers').getByText('Marie (you)')).toBeInTheDocument();
@@ -98,6 +100,50 @@ describe('TaskPeoplePanel', () => {
         show({ inReview: false });
 
         expect(screen.queryByTestId('task-own-approval')).not.toBeInTheDocument();
+    });
+
+    it('lets a person asked to review say that it looks good', async () => {
+        show({ meId: 'omar' });
+        answerTaskReviewAction.mockResolvedValue({ ok: true });
+
+        await click(screen.getByRole('button', { name: 'Looks good' }));
+
+        expect(answerTaskReviewAction).toHaveBeenCalledWith('t-1', { state: 'approved' });
+        expect(refresh).toHaveBeenCalled();
+    });
+
+    it('sends what to change, and keeps the text when that fails', async () => {
+        show({ meId: 'omar' });
+        answerTaskReviewAction.mockResolvedValue({ ok: false, code: 'TASK_REVIEW_NOT_ASKED' });
+
+        await click(screen.getByRole('button', { name: 'Ask for changes' }));
+        const words = screen.getByTestId('task-review-feedback');
+        fireEvent.change(words, { target: { value: ' Prices are without tax. ' } });
+        await click(screen.getByTestId('task-review-confirm'));
+
+        expect(answerTaskReviewAction).toHaveBeenCalledWith('t-1', {
+            state: 'requested-changes',
+            feedback: 'Prices are without tax.',
+        });
+        expect(screen.getByRole('alert')).toHaveTextContent(
+            messages.dashboard.tasksPage.refusal.reviewNotAsked,
+        );
+        expect(words).toHaveValue(' Prices are without tax. ');
+        expect(refresh).not.toHaveBeenCalled();
+    });
+
+    it('shows what a reviewer answered, and waits for nobody outside review', () => {
+        const asked = {
+            ...PEOPLE.reviewers[1],
+            decidedAt: '2026-12-28T10:00:00.000Z',
+            feedback: 'Prices are without tax.',
+        };
+        show({ inReview: false, people: { ...PEOPLE, reviewers: [PEOPLE.reviewers[0], asked] } });
+
+        expect(list('reviewers').getByText('Prices are without tax.')).toBeInTheDocument();
+        expect(list('reviewers').getByText(/Dec 28, 2026/)).toBeInTheDocument();
+        expect(list('reviewers').queryByText('Waiting')).not.toBeInTheDocument();
+        expect(screen.queryByTestId('task-own-review')).not.toBeInTheDocument();
     });
 
     it('says why an answer was refused', async () => {
