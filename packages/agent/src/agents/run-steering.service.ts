@@ -6,6 +6,7 @@ import {
     NotFoundException,
     Optional,
 } from '@nestjs/common';
+import { FLEET_BYO_MODEL_PLUGIN_ID_PREFIX } from '@ever-works/contracts';
 import { config } from '../config';
 import {
     AgentRunRepository,
@@ -673,6 +674,7 @@ export class RunSteeringService implements RunSteeringPort {
             // "here is what was wrong" before "here is what to do about it".
             const seeded = [
                 ...(replayed.message ? [replayed.message] : []),
+                ...unreadMessagesOf(run),
                 ...(trimmed ? [trimmed] : []),
             ];
             await this.runs.seedResumeContext(next.id, {
@@ -1138,4 +1140,15 @@ export class RunSteeringService implements RunSteeringPort {
             this.logger.warn(`Run ${runId}: failed to stamp '${action}' audit row: ${err}`);
         }
     }
+}
+
+/**
+ * What a person wrote to a run that ended before it read it. A cloud run empties
+ * its queue as it reads. A run on a person's own computer keeps what it was
+ * started with there, which the planner replays by itself.
+ */
+function unreadMessagesOf(run: Pick<AgentRun, 'pendingInput' | 'runnerKind'>): string[] {
+    const ranOnOwnComputer = run.runnerKind?.startsWith(FLEET_BYO_MODEL_PLUGIN_ID_PREFIX);
+    if (ranOnOwnComputer) return [];
+    return run.pendingInput ?? [];
 }
