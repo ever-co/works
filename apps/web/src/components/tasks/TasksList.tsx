@@ -303,6 +303,9 @@ export function TasksList({
     const boardGrandTotal = boardResult
         ? boardResult.columns.reduce((sum, column) => sum + column.total, 0)
         : 0;
+    // A column that failed to load counts as 0: only a complete read can say that nothing waits.
+    const boardIsComplete = boardFailedStatuses.length === 0;
+    const nothingWaits = waitingOnly && boardIsComplete && boardGrandTotal === 0;
     const boardQuery = board?.query;
     const loadBoardColumn = useCallback(
         async (status: TaskStatus, offset: number) => {
@@ -458,7 +461,7 @@ export function TasksList({
                         {boardGrandTotal === 0 && !board.filtersActive && (
                             <TasksKanbanEmptyNotice />
                         )}
-                        {boardGrandTotal === 0 && waitingOnly && (
+                        {nothingWaits && (
                             <p
                                 role="status"
                                 className="text-xs text-text-muted dark:text-text-muted-dark"

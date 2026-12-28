@@ -371,6 +371,14 @@ describe('TasksList — what waits for the person looking at the board', () => {
         expect(counter()).toHaveTextContent('Waiting on you: not counted');
     });
 
+    it('does not claim that nothing waits while a column could not be loaded', () => {
+        const data = boardData({ waitingOnYou: true }, [], { counters: { waitingOnYou: 1 } });
+        const [first, ...others] = data.result!.columns;
+        const partial = { ...data.result!, columns: [{ ...first, failed: true }, ...others] };
+        render(wrap(<TasksList tasks={[]} view="board" board={{ ...data, result: partial }} />));
+        expect(screen.queryByText('No Task is waiting for your decision.')).toBeNull();
+    });
+
     it('shows no counter for an API that does not count yet', () => {
         render(wrap(<TasksList tasks={[]} view="board" board={boardData({})} />));
         expect(screen.queryByTestId('task-board-waiting')).toBeNull();
