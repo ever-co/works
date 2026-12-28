@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import type { AgentHeldWorkDto, AgentIdentityDto } from '@ever-works/contracts';
+import type { AgentHeldWorkDto, AgentIdentityDto, AgentStatusDto } from '@ever-works/contracts';
 import {
     agentsAPI,
     type Agent,
@@ -123,6 +123,18 @@ export async function getAgentIdentityAction(id: string): Promise<AgentIdentityD
     await ensureAuth();
     try {
         return await agentsAPI.getIdentity(id);
+    } catch {
+        return null;
+    }
+}
+
+/** One read for a whole list of Agents. A poll like the one above, with the same `null`. */
+export async function getAgentStatusesAction(
+    ids: readonly string[],
+): Promise<AgentStatusDto[] | null> {
+    await ensureAuth();
+    try {
+        return await agentsAPI.getStatuses(ids);
     } catch {
         return null;
     }

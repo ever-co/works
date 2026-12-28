@@ -123,7 +123,7 @@ The **Dashboard** tab opens with the Agent's card: its name, what it is working 
 
 While an Agent is stopped, Tasks and replies that arrive for it wait. The card lists them, oldest first, each with a link to its Task. **Resume** starts them in that order, up to 50 at a time, and says how many it started. What a resume leaves behind stays listed on the card: pause the Agent and resume it to start the next ones.
 
-The card belongs to the Agent's owner. Somebody the Agent is shared with sees its name, title and status without the reason.
+The cards on the **Agents** tab show the same status beside its badge, for every Agent of yours on the page, and refresh by themselves too. An Agent that somebody shares with you keeps its badge only: the reason belongs to its owner.
 
 ## Memory
 

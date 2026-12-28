@@ -1,10 +1,12 @@
 import 'server-only';
-import type {
-    AgentCapabilitiesPayload,
-    AgentHeldWorkDto,
-    AgentIdentityDto,
-    MergePolicyOverride,
-    RecordListView,
+import {
+    AGENT_STATUS_BATCH_MAX,
+    type AgentCapabilitiesPayload,
+    type AgentHeldWorkDto,
+    type AgentIdentityDto,
+    type AgentStatusDto,
+    type MergePolicyOverride,
+    type RecordListView,
 } from '@ever-works/contracts';
 import { ApiResponseError, serverFetch, serverMutation } from './server-api';
 
@@ -546,6 +548,27 @@ export const agentsAPI = {
         return serverFetch<AgentIdentityDto>(`/agents/${encodeURIComponent(id)}/identity`, {
             method: 'GET',
         });
+    },
+
+    /**
+     * Live status of several Agents at once. The API refuses a longer list
+     * than {@link AGENT_STATUS_BATCH_MAX}, so one is read in parts. An Agent
+     * that is not the caller's own is absent from the answer.
+     */
+    async getStatuses(ids: readonly string[]): Promise<AgentStatusDto[]> {
+        const parts: string[][] = [];
+        for (let start = 0; start < ids.length; start += AGENT_STATUS_BATCH_MAX) {
+            parts.push(ids.slice(start, start + AGENT_STATUS_BATCH_MAX));
+        }
+        const answers = await Promise.all(
+            parts.map((part) =>
+                serverFetch<{ statuses: AgentStatusDto[] }>(
+                    `/agents/status?ids=${encodeURIComponent(part.join(','))}`,
+                    { method: 'GET' },
+                ),
+            ),
+        );
+        return answers.flatMap((answer) => answer.statuses);
     },
 
     /** The runs waiting for a stopped Agent, in the order a resume releases them. */

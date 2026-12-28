@@ -43,6 +43,9 @@ export interface AgentStatusSource {
     heartbeatPausedAt?: Date | null;
 }
 
+/** A paused or archived agent states that, whatever else is true about it. */
+const STATUSES_THAT_SAY_IT_ALL: ReadonlySet<string> = new Set(['paused', 'archived']);
+
 function nextRunOf(agent: AgentStatusSource): Date | null {
     if (agent.heartbeatPausedAt) return null;
     return agent.nextHeartbeatAt ?? null;
@@ -124,6 +127,34 @@ export class AgentIdentityService {
             consecutiveFailures: agent.errorCount ?? 0,
             nextHeartbeatAt: nextRunOf(agent),
             lastRunAt: agent.lastRunAt ?? null,
+        });
+    }
+
+    /**
+     * The status of every agent on a roster page, from the same inputs the
+     * full card uses, with one query per input for the whole page. Without
+     * them a card on the list would read "Idle" or "Not started" while the
+     * agent's own page reads "Working" or "Waiting on you".
+     */
+    async buildStatuses(userId: string, agents: AgentStatusSource[]): Promise<AgentStatusDto[]> {
+        const undecided = agents.filter((agent) => !STATUSES_THAT_SAY_IT_ALL.has(agent.status));
+        const ids = undecided.map((agent) => agent.id);
+        const neverBeat = undecided.filter((agent) => !agent.lastRunAt).map((agent) => agent.id);
+        const [inFlight, escalations, approvals, ended] = await Promise.all([
+            this.safe(() => this.runs.listInFlightForAgents(ids), new Map<string, AgentRun[]>()),
+            this.countByAgent(() => this.escalations?.countOpenForAgents(ids, userId)),
+            this.countByAgent(() => this.approvals?.countPendingForAgents(userId, ids)),
+            this.safe(() => this.runs.findLatestEndedForAgents(neverBeat), null),
+        ]);
+        return agents.map((agent) => {
+            const runs = inFlight.get(agent.id) ?? [];
+            const lastRunAt = agent.lastRunAt ?? ended?.get(agent.id)?.finishedAt ?? null;
+            const openDecisionCount =
+                (escalations.get(agent.id) ?? 0) + (approvals.get(agent.id) ?? 0);
+            return this.buildStatus(
+                { ...agent, lastRunAt },
+                { inFlightRun: runs[0] ?? null, inFlightCount: runs.length, openDecisionCount },
+            );
         });
     }
 
@@ -240,6 +271,13 @@ export class AgentIdentityService {
                 : Promise.resolve(0),
         ]);
         return escalations + approvals;
+    }
+
+    private async countByAgent(
+        read: () => Promise<Map<string, number>> | undefined,
+    ): Promise<Map<string, number>> {
+        const none = new Map<string, number>();
+        return this.safe(async () => (await read()) ?? none, none);
     }
 
     private async notesPreview(agentId: string): Promise<string | null> {

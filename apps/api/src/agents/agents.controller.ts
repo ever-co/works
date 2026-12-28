@@ -789,9 +789,7 @@ export class AgentsController {
             ids,
             this.scopeContext?.getScope(),
         );
-        return {
-            statuses: rows.map((row) => this.identity!.buildStatus(row, { openDecisionCount: 0 })),
-        };
+        return { statuses: await this.identity.buildStatuses(auth.userId, rows) };
     }
 
     @Get(':id')

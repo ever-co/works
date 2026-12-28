@@ -204,4 +204,33 @@ describe('AgentCard', () => {
             expect(screen.queryByTestId('agent-card-last-run')).toBeNull();
         });
     });
+
+    it('says the reason of its live status beside the lifecycle badge', () => {
+        render(
+            <AgentCard
+                agent={makeAgent({ status: 'paused' })}
+                liveStatus={{
+                    agentId: 'a1',
+                    reason: 'blockedOnSchedule',
+                    inFlightCount: 0,
+                    heldCount: 0,
+                }}
+            />,
+        );
+
+        expect(screen.getByTestId('agent-card-live-status')).toHaveTextContent('blockedOnSchedule');
+        expect(screen.getByText('statusPaused')).toBeInTheDocument();
+    });
+
+    it('keeps the line of its live status free while it loads', () => {
+        render(<AgentCard agent={makeAgent()} liveStatus={null} />);
+
+        expect(screen.getByTestId('agent-card-live-status')).toBeEmptyDOMElement();
+    });
+
+    it('has no such line where nobody asked for a live status', () => {
+        render(<AgentCard agent={makeAgent()} />);
+
+        expect(screen.queryByTestId('agent-card-live-status')).toBeNull();
+    });
 });

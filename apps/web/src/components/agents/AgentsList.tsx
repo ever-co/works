@@ -13,6 +13,7 @@ import {
     buildAttachmentRefs,
     type ComposerAttachment,
 } from '@/components/common/PromptComposer';
+import { useAgentStatusPolling } from '@/lib/hooks/use-agent-status-polling';
 import { useStartFromPrompt } from '@/lib/hooks/use-start-from-prompt';
 import { AgentCard } from './AgentCard';
 import { AgentTemplateChips } from './AgentTemplateChips';
@@ -81,6 +82,9 @@ export function AgentsList({ agents, templates = [], userTemplates = [] }: Agent
     const [prompt, setPrompt] = useState('');
     const [attachments, setAttachments] = useState<ReadonlyArray<ComposerAttachment>>([]);
     const [submitting, startSubmit] = useTransition();
+    const agentIds = useMemo(() => agents.map((agent) => agent.id), [agents]);
+    const { statuses, isLoading: isLoadingStatuses } = useAgentStatusPolling(agentIds);
+    const statusWhileMissing = isLoadingStatuses ? null : undefined;
 
     const submit = () => {
         const description = prompt.trim();
@@ -212,7 +216,11 @@ export function AgentsList({ agents, templates = [], userTemplates = [] }: Agent
             ) : (
                 <div className="grid grid-cols-1 @lg/main:grid-cols-2 @3xl/main:grid-cols-3 gap-4">
                     {agents.map((a) => (
-                        <AgentCard key={a.id} agent={a} />
+                        <AgentCard
+                            key={a.id}
+                            agent={a}
+                            liveStatus={statuses.get(a.id) ?? statusWhileMissing}
+                        />
                     ))}
                 </div>
             )}
