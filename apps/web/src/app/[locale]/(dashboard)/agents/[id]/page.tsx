@@ -161,7 +161,7 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                 <AgentIdentityCard
                     initial={identity}
                     avatar={avatar}
-                    actions={<MessageAgentButton agent={messageTarget} />}
+                    actions={<MessageAgentButton agent={messageTarget} className="min-h-8 px-3" />}
                 >
                     {facts}
                 </AgentIdentityCard>
