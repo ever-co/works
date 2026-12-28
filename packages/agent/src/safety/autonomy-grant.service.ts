@@ -1,11 +1,20 @@
-import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import {
+    BadRequestException,
+    Injectable,
+    Logger,
+    NotFoundException,
+    Optional,
+} from '@nestjs/common';
 import {
     type AutonomyGrantScopeType,
     type LadderedActionCategory,
     type ResolvedLadder,
     type TrustRung,
 } from '@ever-works/contracts';
+import { ActivityLogService } from '../activity-log/activity-log.service';
+import { AgentRepository } from '../database/repositories/agent.repository';
 import { AutonomyGrantRepository } from './autonomy-grant.repository';
+import { rungChangeActivity, rungInForce, type RungChange } from './rung-change-activity';
 import {
     ladderEntry,
     resolveLadder,
@@ -61,7 +70,13 @@ export interface WriteRungInput extends LadderScope {
 export class AutonomyGrantService {
     private readonly logger = new Logger(AutonomyGrantService.name);
 
-    constructor(private readonly repository: AutonomyGrantRepository) {}
+    constructor(
+        private readonly repository: AutonomyGrantRepository,
+        /** Optional so a context without the activity log can still read and change levels. */
+        @Optional() private readonly activityLog?: ActivityLogService,
+        /** Read only for the Agent's name in the activity record. */
+        @Optional() private readonly agents?: AgentRepository,
+    ) {}
 
     /** The ladder in force for a workspace, or for one Agent inside it. */
     async resolve(ownerUserId: string, scope: LadderScope): Promise<ResolvedLadder> {
@@ -126,6 +141,15 @@ export class AutonomyGrantService {
             setByUserId: actor.userId,
             note: input.note ?? null,
         });
+        await this.recordChange({
+            ownerUserId: input.ownerUserId,
+            scopeType: input.scopeType,
+            scopeId: input.scopeId,
+            category: input.category,
+            before: { rung: entry.rung, enforced: entry.enforced },
+            after: { rung: input.rung, enforced: true },
+            note: input.note,
+        });
 
         return this.resolve(input.ownerUserId, {
             workspaceScopeId: input.workspaceScopeId,
@@ -145,12 +169,54 @@ export class AutonomyGrantService {
         grantId: string,
         scope: LadderScope,
     ): Promise<ResolvedLadder> {
+        const stored = await this.repository.findById(ownerUserId, grantId);
+        if (!stored) throw new NotFoundException('Rung not found');
+        const changedScope: LadderScope = {
+            workspaceScopeId:
+                stored.scopeType === 'workspace' ? stored.scopeId : scope.workspaceScopeId,
+            agentId: stored.scopeType === 'agent' ? stored.scopeId : null,
+        };
+        const before = await this.resolve(ownerUserId, changedScope);
+
         const removed = await this.repository.deleteById(ownerUserId, grantId);
         if (!removed) throw new NotFoundException('Rung not found');
         this.logger.log(
             `Trust ladder: ${actor.userId} reverted "${removed.category}" at ${removed.scopeType} ` +
                 `scope to inherit.`,
         );
+        const after = await this.resolve(ownerUserId, changedScope);
+        await this.recordChange({
+            ownerUserId,
+            scopeType: removed.scopeType,
+            scopeId: removed.scopeId,
+            category: removed.category,
+            before: rungInForce(before, removed.category),
+            after: rungInForce(after, removed.category),
+        });
         return this.resolve(ownerUserId, scope);
+    }
+
+    /** One activity record per changed level. The change is stored already, so a failure only warns. */
+    private async recordChange(change: RungChange): Promise<void> {
+        if (!this.activityLog) return;
+        try {
+            const agentName = await this.agentNameFor(change);
+            const record = rungChangeActivity({ ...change, agentName });
+            if (!record) return;
+            await this.activityLog.log(record);
+        } catch (error) {
+            this.logger.warn(
+                `The changed safety level "${change.category}" was not written into the activity: ${
+                    error instanceof Error ? error.message : String(error)
+                }`,
+            );
+        }
+    }
+
+    private async agentNameFor(change: RungChange): Promise<string | null> {
+        if (change.scopeType !== 'agent') return null;
+        const [agent] =
+            (await this.agents?.findManyByIdsForUser(change.ownerUserId, [change.scopeId])) ?? [];
+        return agent?.name ?? null;
     }
 }
