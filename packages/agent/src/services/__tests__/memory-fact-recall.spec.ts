@@ -28,10 +28,11 @@ describe('MemoryFactRecallService', () => {
     let search: { search: jest.Mock };
     let service: MemoryFactRecallService;
 
-    const givenPinned = (facts: MemoryFact[]) =>
+    const givenFacts = (pinned: MemoryFact[], others: MemoryFact[]) =>
         repo.listForRun.mockImplementation(async (_user, _scope, _agent, filter) =>
-            filter.pinned ? facts : [],
+            filter.pinned ? pinned : others,
         );
+    const givenPinned = (pinned: MemoryFact[]) => givenFacts(pinned, [fact('other')]);
     const givenMatches = (matches: Array<[MemoryFact, number | null]>, semantic = true) =>
         search.search.mockResolvedValue({
             semantic,
@@ -40,9 +41,10 @@ describe('MemoryFactRecallService', () => {
 
     beforeEach(() => {
         repo = {
-            listForRun: jest.fn().mockResolvedValue([]),
+            listForRun: jest.fn(),
             countRecall: jest.fn().mockResolvedValue(undefined),
         };
+        givenPinned([]);
         search = { search: jest.fn().mockResolvedValue({ semantic: true, results: [] }) };
         service = new MemoryFactRecallService(
             repo as unknown as MemoryFactRepository,
@@ -133,11 +135,26 @@ describe('MemoryFactRecallService', () => {
         expect(recall.block).toContain('No saved fact matched this run.');
     });
 
+    it.each([
+        ['nothing is saved', [], 'No fact is saved for this Agent yet.'],
+        ['every fact is pinned', [fact('euros', { pinned: true })], 'body of euros'],
+    ])('spends no call to the AI provider when %s', async (_case, pinned, expected) => {
+        givenFacts(pinned, []);
+
+        const recall = await service.recall({ agent: AGENT, query: 'Write the March invoice' });
+
+        expect(search.search).not.toHaveBeenCalled();
+        expect(recall.matching).toBe('nothing-saved');
+        expect(recall.block).toContain(expected);
+    });
+
     it('looks for the exact words of the first line when meanings cannot be compared', async () => {
         givenMatches([], false);
-        repo.listForRun.mockImplementation(async (_user, _scope, _agent, filter) =>
-            filter.containing === 'invoice' ? [fact('invoice')] : [],
-        );
+        repo.listForRun.mockImplementation(async (_user, _scope, _agent, filter) => {
+            const isSearch = filter.containing !== undefined;
+            if (filter.pinned) return [];
+            return isSearch && filter.containing !== 'invoice' ? [] : [fact('invoice')];
+        });
 
         const recall = await service.recall({ agent: AGENT, query: 'invoice\nthe long brief' });
 
