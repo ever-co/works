@@ -3,6 +3,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { DatabaseModule } from '@ever-works/agent/database';
 import { CacheEntry } from '@ever-works/agent/entities';
 import { DistributedTaskLockService } from '@ever-works/agent/cache';
+import { BackgroundCallService } from './background-call.service';
+import { KnowledgeBaseJobsService } from './knowledge-base-jobs.service';
 import { TriggerInternalController } from './trigger-internal.controller';
 import { WorkOperationsModule } from '@ever-works/agent/work-operations';
 import {
@@ -213,6 +215,6 @@ import { AppDependenciesModule } from '@ever-works/agent/app-dependencies';
         AccountTransferModule,
     ],
     controllers: [TriggerInternalController],
-    providers: [DistributedTaskLockService],
+    providers: [DistributedTaskLockService, BackgroundCallService, KnowledgeBaseJobsService],
 })
 export class TriggerInternalModule {}

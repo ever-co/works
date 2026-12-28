@@ -88,6 +88,7 @@ import {
 } from '@ever-works/agent/fleet';
 import { fleetAiCompletionRemoteFacade } from '../fleet/fleet-ai-completion.remote';
 import { cacheManagerRemoteTarget } from './cache-manager.remote';
+import { KnowledgeBaseJobsService } from './knowledge-base-jobs.service';
 import { knowledgeBaseRemoteFacade } from './knowledge-base.remote';
 import { ModelAccountHealthService } from '@ever-works/agent/model-routing';
 import { DesktopRecordingService } from '@ever-works/agent/computer';
@@ -867,6 +868,11 @@ export class TriggerInternalController implements OnModuleInit {
         // per the arity rule above.
         @Optional()
         private readonly knowledgeBaseService?: KnowledgeBaseService,
+        // The `kb-embed-document` and `kb-reembed-work` jobs hand their work over by ids and
+        // ask how it stands. Provided by `TriggerInternalModule`. Appended LAST +
+        // `@Optional()` per the arity rule above.
+        @Optional()
+        private readonly knowledgeBaseJobs?: KnowledgeBaseJobsService,
     ) {}
 
     onModuleInit() {
@@ -1105,6 +1111,8 @@ export class TriggerInternalController implements OnModuleInit {
             KnowledgeBaseService: this.knowledgeBaseService
                 ? knowledgeBaseRemoteFacade(this.knowledgeBaseService)
                 : undefined,
+            // The Knowledge Base work a job asks for by ids: `embedDocument`, `reembedWork`.
+            KnowledgeBaseJobs: this.knowledgeBaseJobs,
             // APW-02 T28 — the App upstream trio. `AppUpstreamStateService` backs
             // the `app-fork-readiness` / `app-upstream-sync` jobs' claim and
             // probes, `AppUpstreamSyncDispatcherService` backs the

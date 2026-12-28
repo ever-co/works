@@ -102,6 +102,7 @@ jest.mock('@ever-works/agent/work-operations', () => ({
 jest.mock('@ever-works/agent/tasks', () => ({}));
 jest.mock('@ever-works/agent/services', () => ({
     GenerationAdvancedPromptsService: class GenerationAdvancedPromptsService {},
+    KnowledgeBaseEmbedService: class KnowledgeBaseEmbedService {},
     KnowledgeBaseService: class KnowledgeBaseService {},
     WorkOwnershipService: class WorkOwnershipService {},
     WorkScheduleDispatcherService: class WorkScheduleDispatcherService {},
@@ -228,6 +229,7 @@ import * as request from 'supertest';
 import superjson from 'superjson';
 import { GitHubAppInstallationRepository } from '@ever-works/agent/database';
 import { DemoRateLimitedError } from '@ever-works/agent/demo';
+import { KnowledgeBaseJobsService } from './knowledge-base-jobs.service';
 import { TriggerInternalController } from './trigger-internal.controller';
 
 describe('TriggerInternalController', () => {
@@ -2524,7 +2526,7 @@ describe('TriggerInternalController', () => {
             ).rejects.toThrow('Unknown remote target: KnowledgeBaseService');
         });
 
-        it('appends the service last, in the @Optional() tail', () => {
+        it('appends the service in the @Optional() tail', () => {
             const paramTypes: unknown[] =
                 Reflect.getMetadata('design:paramtypes', TriggerInternalController) ?? [];
             const optionalIndices: number[] =
@@ -2532,6 +2534,72 @@ describe('TriggerInternalController', () => {
             const at = paramTypes.findIndex(
                 (type) => (type as { name?: string })?.name === 'KnowledgeBaseService',
             );
+
+            // In the tail (the Knowledge Base jobs appended one more after it).
+            expect(at).toBeGreaterThan(0);
+            expect(at).toBeLessThan(paramTypes.length);
+            expect(optionalIndices).toContain(at);
+        });
+    });
+
+    /** The `kb-embed-document` job hands over two ids and gets an outcome back, never a text. */
+    describe('the KnowledgeBaseJobs remote target', () => {
+        const embeddings = { embedDocument: jest.fn() };
+        const calls = {
+            ask: jest.fn(async (call: { run: () => Promise<unknown> }) => ({
+                status: 'done',
+                result: await call.run(),
+            })),
+        };
+        const call = (method: string, args: unknown[]) => ({
+            name: 'KnowledgeBaseJobs',
+            method,
+            args: superjson.serialize(args) as any,
+        });
+
+        beforeEach(() => {
+            embeddings.embedDocument.mockReset().mockResolvedValue({
+                status: 'completed',
+                chunkCount: 2,
+                model: 'test-embedding',
+            });
+            (controller as any).knowledgeBaseJobs = new KnowledgeBaseJobsService(
+                calls as any,
+                embeddings as any,
+                {} as any,
+            );
+            controller.onModuleInit();
+        });
+
+        it('embeds a document by its ids', async () => {
+            const response = await controller.callRemote(
+                VALID_SECRET,
+                call('embedDocument', ['work-coffee', 'doc-menu', 'attempt-1']),
+            );
+
+            expect(embeddings.embedDocument).toHaveBeenCalledWith('work-coffee', 'doc-menu');
+            const received = JSON.parse(JSON.stringify(response.result));
+            expect(superjson.deserialize(received)).toEqual({
+                status: 'done',
+                result: { status: 'completed', chunkCount: 2, model: 'test-embedding' },
+            });
+        });
+
+        it('is an unknown target without the service', async () => {
+            (controller as any).knowledgeBaseJobs = undefined;
+            controller.onModuleInit();
+
+            await expect(
+                controller.callRemote(VALID_SECRET, call('embedDocument', ['w', 'd', 'a'])),
+            ).rejects.toThrow('Unknown remote target: KnowledgeBaseJobs');
+        });
+
+        it('appends the service last, in the @Optional() tail', () => {
+            const paramTypes: unknown[] =
+                Reflect.getMetadata('design:paramtypes', TriggerInternalController) ?? [];
+            const optionalIndices: number[] =
+                Reflect.getMetadata('optional:paramtypes', TriggerInternalController) ?? [];
+            const at = paramTypes.indexOf(KnowledgeBaseJobsService);
 
             expect(at).toBe(paramTypes.length - 1);
             expect(optionalIndices).toContain(at);

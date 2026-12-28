@@ -198,7 +198,8 @@ describe('KnowledgeBaseReembedService', () => {
         const result = await service.reembedWork(payload);
 
         // Only the stale doc was looked up + embedded + upserted.
-        expect(documents.findById).toHaveBeenCalledTimes(1);
+        const lookedUp = new Set(documents.findById.mock.calls.map(([, documentId]) => documentId));
+        expect(lookedUp).toEqual(new Set([DOC_A]));
         expect(documents.findById).toHaveBeenCalledWith(WORK_ID, DOC_A);
         expect(aiFacade.embed).toHaveBeenCalledTimes(1);
         expect(vectorStoreFacade.upsertChunks).toHaveBeenCalledTimes(1);
@@ -234,5 +235,56 @@ describe('KnowledgeBaseReembedService', () => {
         });
         // Coordinates were NOT updated (the failed doc still on the old model).
         expect(coordinates.upsert).not.toHaveBeenCalled();
+    });
+
+    it('keeps a key the provider echoes out of the activity entry', async () => {
+        coordinates.listByWork.mockResolvedValue([makeCoord(DOC_A, OLD_MODEL)] as any);
+        documents.findById.mockResolvedValue(makeDoc(DOC_A, '## hi\nbody') as any);
+        aiFacade.embed.mockRejectedValue(
+            new Error('Incorrect API key provided: sk-proj-****wxyz.'),
+        );
+
+        await expect(service.reembedWork(payload)).rejects.toThrow('Incorrect API key provided');
+
+        const entry = JSON.stringify(activityLog.log.mock.calls.at(-1)?.[0]);
+        expect(entry).toContain(ActivityActionType.KB_REEMBED_FAILED);
+        expect(entry).toContain('Incorrect API key provided');
+        expect(entry).not.toContain('sk-proj');
+        expect(entry).not.toContain('wxyz');
+    });
+
+    it('embeds nothing when the store refuses vectors of the new size, and says so once', async () => {
+        vectorStoreFacade.select.mockResolvedValue({
+            ...resolvedPlugin,
+            vectorCapabilities: { embedsOnWrite: false, nativeDimensions: OLD_DIMS },
+        });
+        coordinates.listByWork.mockResolvedValue([makeCoord(DOC_A, OLD_MODEL)] as any);
+        documents.findById.mockResolvedValue(makeDoc(DOC_A, '## hi\nbody') as any);
+        aiFacade.embed.mockResolvedValue({ embeddings: [[0.1, 0.2]], model: NEW_MODEL });
+
+        const result = await service.reembedWork(payload);
+
+        expect(result).toMatchObject({
+            documentsReembedded: 0,
+            skippedReason: 'vector-size-not-supported',
+        });
+        expect(aiFacade.embed).not.toHaveBeenCalled();
+        expect(activityLog.log.mock.calls.map(([entry]) => entry.actionType)).toEqual([
+            ActivityActionType.KB_REEMBED_FAILED,
+        ]);
+    });
+
+    it('leaves a document alone that was saved while its vectors were made', async () => {
+        coordinates.listByWork.mockResolvedValue([makeCoord(DOC_A, OLD_MODEL)] as any);
+        documents.findById
+            .mockResolvedValueOnce(makeDoc(DOC_A, '## Espresso\n2.40') as any)
+            .mockResolvedValue(makeDoc(DOC_A, '## Espresso\n2.60') as any);
+        aiFacade.embed.mockResolvedValue({ embeddings: [[0.1, 0.2]], model: NEW_MODEL });
+
+        const result = await service.reembedWork(payload);
+
+        expect(vectorStoreFacade.upsertChunks).not.toHaveBeenCalled();
+        expect(coordinates.upsert).not.toHaveBeenCalled();
+        expect(result).toMatchObject({ documentsReembedded: 0, documentsSkipped: 1 });
     });
 });

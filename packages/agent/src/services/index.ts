@@ -52,6 +52,7 @@ export * from './memory-recall';
 export * from './knowledge-base-git-mirror.service';
 export * from './knowledge-base-media-normalize.service';
 export * from './knowledge-base-transcribe.service';
+export * from './knowledge-base-embed.service';
 export * from './knowledge-base-reembed.service';
 export * from './knowledge-base-buffer-extractor.service';
 export * from './knowledge-base-reconcile.service';

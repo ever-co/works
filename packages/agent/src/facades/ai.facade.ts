@@ -28,6 +28,7 @@ import type {
 } from '@ever-works/plugin';
 import {
     PLUGIN_CAPABILITIES,
+    isEmbeddingsNotSupportedError,
     isEverAiFailedError,
     isEverAiUnavailableError,
     substituteVariables,
@@ -120,6 +121,19 @@ export class AiFacadeError extends FacadeError {
     constructor(message: string, operation: string, provider?: string, cause?: Error) {
         super(message, operation, provider, cause);
         this.name = 'AiFacadeError';
+    }
+}
+
+/**
+ * Thrown by `AiFacadeService.embed()` when the AI provider of the Work and user
+ * creates no embeddings, or no embedding model is set for it. Asking again
+ * changes nothing until someone changes the configuration, so a job acks it
+ * instead of retrying. An outage stays a plain `AiFacadeError`.
+ */
+export class EmbeddingNotConfiguredError extends AiFacadeError {
+    constructor(message: string, provider?: string, cause?: Error) {
+        super(message, 'embed', provider, cause);
+        this.name = 'EmbeddingNotConfiguredError';
     }
 }
 
@@ -1164,8 +1178,8 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
      * see row 27), and calls the plugin's optional `createEmbedding`
      * method.
      *
-     * Throws `AiFacadeError` when the resolved plugin doesn't implement
-     * `createEmbedding`. KB retrieval (row 30 RRF) catches this and
+     * Throws `EmbeddingNotConfiguredError` (an `AiFacadeError`) when the
+     * resolved plugin creates no embeddings. KB retrieval (row 30 RRF) catches this and
      * falls back to lexical-only ranking so a misconfigured provider
      * degrades cleanly rather than crashing the search endpoint.
      *
@@ -1192,14 +1206,16 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
             const fallback = await this.everAiFallback(facadeOptions, {
                 reason: 'embeddings',
                 message: 'Ever AI does not create embeddings.',
+            }).catch((error: unknown) => {
+                if (!(error instanceof AiFacadeError)) throw error;
+                throw new EmbeddingNotConfiguredError(error.message, plugin.id, error);
             });
             return this.embed(options, { ...facadeOptions, providerOverride: fallback });
         }
 
         if (typeof plugin.createEmbedding !== 'function') {
-            throw new AiFacadeError(
+            throw new EmbeddingNotConfiguredError(
                 `Active AI provider '${plugin.id}' does not implement createEmbedding`,
-                'embed',
                 plugin.id,
             );
         }
@@ -1246,6 +1262,13 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
             return response;
         } catch (err) {
             if (err instanceof AiFacadeError) throw err;
+            if (isEmbeddingsNotSupportedError(err)) {
+                throw new EmbeddingNotConfiguredError(
+                    `AI provider '${plugin.id}' creates no embeddings: ${err.message}`,
+                    plugin.id,
+                    err,
+                );
+            }
             throw new AiFacadeError(
                 `Embedding call failed: ${err instanceof Error ? err.message : String(err)}`,
                 'embed',

@@ -5,6 +5,17 @@ import { WorkContextResponse } from '@ever-works/agent/tasks';
 import { DEMO_WORKER_HEADER, DEMO_WORKER_HEADER_VALUE } from '@ever-works/agent/demo';
 import { demoErrorFromResponseBody } from '../demo-remote-error';
 
+/** The API answered with an error. No answer at all (a timeout, no connection) is a plain `Error`. */
+export class TriggerInternalApiError extends Error {
+    constructor(
+        readonly status: number,
+        body: string,
+    ) {
+        super(`Trigger internal API request failed (${status}): ${body}`);
+        this.name = 'TriggerInternalApiError';
+    }
+}
+
 /**
  * Remote calls that are safe to re-issue after a transport failure.
  *
@@ -305,9 +316,7 @@ export class TriggerInternalApiClient {
                     throw demoError;
                 }
 
-                lastError = new Error(
-                    `Trigger internal API request failed (${response.status}): ${text}`,
-                );
+                lastError = new TriggerInternalApiError(response.status, text);
 
                 // Only retry on 5xx server errors. Note this branch is what
                 // makes a proxy timeout retryable at all: nginx answers 504 and
