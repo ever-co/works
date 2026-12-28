@@ -138,6 +138,32 @@ export interface InboxItem {
     goalId?: string | null;
     /** On an archived item only; `null` = not recorded. Optional: an older API omits it. */
     archivedReason?: InboxArchivedReason | null;
+    /** On an answered item: can the answer be taken back? `null` or absent = not a question for it. */
+    undo?: InboxAnswerUndo | null;
+    /** The answers its owner took back, oldest first. Absent when there are none. */
+    withdrawnAnswers?: InboxWithdrawnAnswer[];
+}
+
+/** Mirrors the contracts `InboxAnswerUndoRefusal`: too late, or already acted on. */
+export type InboxAnswerUndoRefusal = 'window' | 'acted';
+
+/** Mirrors the contracts `InboxAnswerUndo`. */
+export interface InboxAnswerUndo {
+    allowed: boolean;
+    reason: InboxAnswerUndoRefusal | null;
+    /** ISO: the end of the ten minutes. */
+    until: string;
+    /** The run that acted on the answer, when that is the reason. */
+    runId: string | null;
+}
+
+/** Mirrors the contracts `InboxWithdrawnAnswer`. */
+export interface InboxWithdrawnAnswer {
+    text: string | null;
+    optionId: string | null;
+    answeredAt: string | null;
+    withdrawnAt: string;
+    withdrawnByUserId: string;
 }
 
 /** An item another product filed into this Inbox (integration inbox push). */
@@ -178,6 +204,27 @@ export interface InboxReplyOutcome {
     /** Optional: an older API omits it. */
     restart?: InboxReplyRestart;
 }
+
+/** What taking back an answer did. */
+export interface InboxUndoOutcome {
+    item: InboxItem;
+    /** The run the answer had started was stopped before it began. */
+    runCancelled: boolean;
+    /** It had been taken back already, e.g. by a second click. */
+    alreadyOpen: boolean;
+}
+
+/** `not-undoable`: gone, or closed by something other than the owner's answer. */
+export type InboxUndoRefusalReason = InboxAnswerUndoRefusal | 'not-undoable';
+
+/**
+ * A refusal is an answer here, not an error: what a server action throws
+ * reaches the browser without its text in production. `reason: null` = the
+ * request itself failed, so trying again makes sense.
+ */
+export type InboxUndoResult =
+    | { ok: true; outcome: InboxUndoOutcome }
+    | { ok: false; reason: InboxUndoRefusalReason | null; runId: string | null };
 
 // ── My Decisions — the decision view of the Inbox ─────────────────────
 //
