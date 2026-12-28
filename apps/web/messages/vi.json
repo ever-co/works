@@ -8450,6 +8450,7 @@
                     "refused": "Bị từ chối",
                     "openRun": "Mở lượt chạy",
                     "openAgent": "Mở Agent",
+                    "deletedAgent": "Agent đã bị xóa",
                     "many": "Đã dừng {count} lần vào {day}",
                     "manyHint": "Có vẻ là cài đặt hoặc hướng dẫn sai.",
                     "showStops": "Hiện",

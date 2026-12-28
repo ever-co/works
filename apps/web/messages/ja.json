@@ -8450,6 +8450,7 @@
                     "refused": "拒否",
                     "openRun": "実行を開く",
                     "openAgent": "エージェントを開く",
+                    "deletedAgent": "削除されたエージェント",
                     "many": "{day} に {count} 回止まりました",
                     "manyHint": "設定または指示が間違っているようです。",
                     "showStops": "表示する",

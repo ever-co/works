@@ -9048,6 +9048,7 @@
                     "refused": "Refused",
                     "openRun": "Open the run",
                     "openAgent": "Open the agent",
+                    "deletedAgent": "Deleted agent",
                     "many": "Stopped {count} times on {day}",
                     "manyHint": "This looks like a wrong setting or instruction.",
                     "showStops": "Show them",

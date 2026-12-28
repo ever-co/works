@@ -8450,6 +8450,7 @@
                     "refused": "Ditolak",
                     "openRun": "Buka eksekusi",
                     "openAgent": "Buka agen",
+                    "deletedAgent": "Agen yang dihapus",
                     "many": "Dihentikan {count} kali pada {day}",
                     "manyHint": "Ini tampak seperti pengaturan atau instruksi yang salah.",
                     "showStops": "Tampilkan",

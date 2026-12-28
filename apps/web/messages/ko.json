@@ -8450,6 +8450,7 @@
                     "refused": "거부됨",
                     "openRun": "실행 열기",
                     "openAgent": "에이전트 열기",
+                    "deletedAgent": "삭제된 에이전트",
                     "many": "{day}에 {count}회 멈춤",
                     "manyHint": "설정이나 지침이 잘못된 것 같습니다.",
                     "showStops": "보기",

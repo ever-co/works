@@ -8718,6 +8718,7 @@
                     "refused": "Rechazado",
                     "openRun": "Abrir la ejecución",
                     "openAgent": "Abrir el agente",
+                    "deletedAgent": "Agente eliminado",
                     "many": "Detenido {count} veces el {day}",
                     "manyHint": "Parece un ajuste o una instrucción incorrectos.",
                     "showStops": "Mostrarlas",

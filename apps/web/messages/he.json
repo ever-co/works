@@ -8718,6 +8718,7 @@
                     "refused": "סורב",
                     "openRun": "פתח את ההרצה",
                     "openAgent": "פתח את הסוכן",
+                    "deletedAgent": "סוכן שנמחק",
                     "many": "נעצר {count} פעמים ב־{day}",
                     "manyHint": "זה נראה כמו הגדרה או הוראה שגויה.",
                     "showStops": "הצג אותן",

@@ -8450,6 +8450,7 @@
                     "refused": "Rifiutato",
                     "openRun": "Apri l’esecuzione",
                     "openAgent": "Apri l’agente",
+                    "deletedAgent": "Agente eliminato",
                     "many": "Fermato {count} volte il {day}",
                     "manyHint": "Sembra un’impostazione o un’istruzione sbagliata.",
                     "showStops": "Mostrali",

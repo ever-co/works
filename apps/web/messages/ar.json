@@ -8718,6 +8718,7 @@
                     "refused": "مرفوض",
                     "openRun": "فتح التشغيل",
                     "openAgent": "فتح الوكيل",
+                    "deletedAgent": "وكيل محذوف",
                     "many": "مرات الإيقاف في {day}: {count}",
                     "manyHint": "يبدو هذا إعدادًا أو تعليمات خاطئة.",
                     "showStops": "عرضها",
