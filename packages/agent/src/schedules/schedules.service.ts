@@ -785,7 +785,7 @@ export class SchedulesService {
                     cadenceHuman: describeCron(agent.heartbeatCadence),
                     nextRunAt: heartbeatPaused ? null : toIso(agent.nextHeartbeatAt),
                     lastRunAt: toIso(agent.lastRunAt),
-                    lastRunStatus: agent.lastRunStatus ?? null,
+                    lastRunStatus: this.agentLastRunStatus(agent),
                     status,
                     // A RUNNING agent is mid-run but still an active schedule
                     // (it normalizes to the 'active' pill), so treat it as
@@ -1337,6 +1337,16 @@ export class SchedulesService {
             this.warn('app_upstream_sync', error, degraded);
             return [];
         }
+    }
+
+    /**
+     * How the run of `lastRunAt` ended. A run moves `lastRunAt` when it starts and
+     * `lastRunStatus` only when it ends, so while it is going the stored word is the one of
+     * the run before.
+     */
+    private agentLastRunStatus(agent: Agent): string | null {
+        if (agent.status === AgentStatus.RUNNING) return 'running';
+        return agent.lastRunStatus ?? null;
     }
 
     private mapAgentStatus(status: AgentStatus): ScheduleStatus {

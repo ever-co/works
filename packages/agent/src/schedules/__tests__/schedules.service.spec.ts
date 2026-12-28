@@ -180,6 +180,33 @@ describe('SchedulesService', () => {
         jest.useRealTimers();
     });
 
+    it('does not report the failure of an earlier run for the run an Agent is in now', async () => {
+        const failedBefore = {
+            name: 'Nightly agent',
+            heartbeatCadence: '0 9 * * *',
+            nextHeartbeatAt: null,
+            lastRunAt: new Date('2026-07-18T09:00:00.000Z'),
+            lastRunStatus: 'failed',
+        };
+        const service = new SchedulesService(
+            makeRepo([]) as never,
+            makeRepo([
+                { ...failedBefore, id: 'going', status: AgentStatus.RUNNING },
+                { ...failedBefore, id: 'ended', status: AgentStatus.ACTIVE },
+            ]) as never,
+            makeWorkScheduleRepo([]) as never,
+            makeRepo([]) as never,
+            makeRepo([]) as never,
+            makeRepo([]) as never,
+        );
+
+        const views = await service.getSchedules(SCOPE);
+
+        const statusOf = (id: string) => views.find((view) => view.ownerId === id)?.lastRunStatus;
+        expect(statusOf('going')).toBe('running');
+        expect(statusOf('ended')).toBe('failed');
+    });
+
     it('applies the scope predicate (org IS NULL for personal scope)', async () => {
         const taskRepo = makeRepo([]);
         const agentRepo = makeRepo([]);
