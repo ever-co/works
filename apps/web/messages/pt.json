@@ -4416,7 +4416,15 @@
                 "amountNeeded": "Digite um valor de {min} a {max} ou deixe o campo vazio para não ter limite."
             },
             "liveRuns": {
-                "empty": "Nenhuma execução em andamento."
+                "empty": "Nenhuma execução em andamento.",
+                "loading": "Carregando…",
+                "tryAgain": "Tentar novamente",
+                "idea": "Ideia",
+                "needsAnswer": "Aguardando resposta",
+                "unavailable": "Não foi possível carregar as execuções desta Missão.",
+                "ownOnly": "Aqui aparecem somente as suas execuções.",
+                "more": "{count, plural, one {Mais # execução} other {Mais # execuções}}",
+                "moreIdeas": "Há mais Ideias na fila ou em construção. Todas estão em “{section}” nesta página."
             },
             "ideas": {
                 "empty": "Esta Missão ainda não gerou Ideias."

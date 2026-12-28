@@ -14,7 +14,6 @@ import {
     Pencil,
     Play,
     PlayCircle,
-    Radio,
     Settings as SettingsIcon,
     Shield,
     Target,
@@ -64,6 +63,7 @@ import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
 import { MISSION_TITLE_MAX_LENGTH, MissionEditDialog } from './MissionEditDialog';
 import { MissionRunBudgetField } from './MissionRunBudgetField';
 import { MissionActivityPanel } from './MissionActivityPanel';
+import { MissionLiveRunsPanel } from './MissionLiveRunsPanel';
 import { MissionTeamPanel } from './MissionTeamPanel';
 import {
     Dialog,
@@ -782,12 +782,11 @@ export function MissionDetailClient({
                     </section>
 
                     {/* ── Live runs ────────────────────────────────────── */}
-                    <section className={sectionCard}>
-                        <SectionHeader icon={Radio} title={t('sections.liveRuns')} />
-                        <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                            {t('liveRuns.empty')}
-                        </p>
-                    </section>
+                    <MissionLiveRunsPanel
+                        missionId={mission.id}
+                        isOwner={canEdit}
+                        version={activityVersion}
+                    />
 
                     {/* ── Activity ─────────────────────────────────────── */}
                     <MissionActivityPanel

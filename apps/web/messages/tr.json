@@ -4416,7 +4416,15 @@
                 "amountNeeded": "{min} ile {max} arasında bir tutar girin veya limit istemiyorsanız alanı boş bırakın."
             },
             "liveRuns": {
-                "empty": "Aktif çalıştırma yok."
+                "empty": "Aktif çalıştırma yok.",
+                "loading": "Yükleniyor…",
+                "tryAgain": "Tekrar dene",
+                "idea": "Fikir",
+                "needsAnswer": "Girdi bekliyor",
+                "unavailable": "Bu Misyonun çalıştırmaları yüklenemedi.",
+                "ownOnly": "Burada yalnızca kendi çalıştırmalarınız listelenir.",
+                "more": "{count, plural, one {# çalıştırma daha} other {# çalıştırma daha}}",
+                "moreIdeas": "Sırada bekleyen veya yapılmakta olan başka Fikirler de var. Tümü bu sayfadaki “{section}” altında."
             },
             "ideas": {
                 "empty": "Bu Misyon henüz hiç Fikir üretmedi."

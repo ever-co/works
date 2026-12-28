@@ -4416,7 +4416,15 @@
                 "amountNeeded": "Masukkan jumlah dari {min} hingga {max}, atau biarkan kosong jika tidak ingin ada batas."
             },
             "liveRuns": {
-                "empty": "Tidak ada eksekusi aktif."
+                "empty": "Tidak ada eksekusi aktif.",
+                "loading": "Memuat…",
+                "tryAgain": "Coba lagi",
+                "idea": "Ide",
+                "needsAnswer": "Menunggu masukan",
+                "unavailable": "Eksekusi Misi ini tidak dapat dimuat.",
+                "ownOnly": "Di sini hanya tercantum eksekusi Anda sendiri.",
+                "more": "{count, plural, other {# eksekusi lainnya}}",
+                "moreIdeas": "Ada Ide lain yang antre atau sedang dibangun. Semuanya ada di “{section}” pada halaman ini."
             },
             "ideas": {
                 "empty": "Belum ada Ide yang dihasilkan oleh Misi ini."

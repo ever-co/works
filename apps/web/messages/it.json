@@ -4416,7 +4416,15 @@
                 "amountNeeded": "Inserisci un importo compreso tra {min} e {max}, oppure lascia il campo vuoto per non avere limiti."
             },
             "liveRuns": {
-                "empty": "Nessuna esecuzione in corso."
+                "empty": "Nessuna esecuzione in corso.",
+                "loading": "Caricamento…",
+                "tryAgain": "Riprova",
+                "idea": "Idea",
+                "needsAnswer": "In attesa di risposta",
+                "unavailable": "Impossibile caricare le esecuzioni di questa Missione.",
+                "ownOnly": "Qui compaiono solo le tue esecuzioni.",
+                "more": "{count, plural, one {# altra esecuzione} other {# altre esecuzioni}}",
+                "moreIdeas": "Altre Idee sono in coda o in costruzione. Sono tutte in «{section}» in questa pagina."
             },
             "ideas": {
                 "empty": "Questa Missione non ha ancora generato Idee."

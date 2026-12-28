@@ -191,6 +191,17 @@ Every Agent row shows its status and **Last run `<time ago>` · `<status>`** (or
 
 `GET /api/me/missions/:id/team` serves it: `{ teams: [{ id, name, slug, agents }], agents: [{ …, via: 'mission' | 'work' | 'standing-tasks', workId, workName }] }`, each Agent with `latestRun: { status, finishedAt } | null`. It is gated like `GET /api/me/missions/:id`: the owner, or anyone the Mission's visibility lets open it (anyone else gets a `404`). Teams are read only in the Mission's own Organization; the attached Works are the owner's, and a viewer who is not the owner only sees those they own or are a member of; and every Agent goes through the same visibility rule as the Agents list's _Organization_ tab — so another member's **private** Agent on a shared Team is never listed.
 
+## Live runs: what is going on now
+
+The **Live runs** box in the right-hand rail of `/missions/:id` lists what the Mission is doing at this moment, newest first:
+
+- the runs of its Tasks that are running, waiting for their turn, or waiting for your answer, with the Agent, how long it has been, and what the Agent is doing; a line opens the run;
+- its Ideas that are queued or being built; a line opens the Idea.
+
+While something moves and the tab is in front, the box refreshes every five seconds. A run that waits for your answer stays in the list, but doesn't keep the box refreshing. Past ten runs, a link opens all runs of the Mission of this month. Past ten Ideas, the box says that there are others, and that all of them are in the **Ideas** section of the page.
+
+The runs come from `GET /api/runs/open?missionId=&limit=` (50 by default, 200 at most), which also takes `workId`, `agentId` and `kind`: `{ rows, total, limit }`. It returns your own runs in the active Organization, whatever day they began.
+
 ## Activity: what a Mission did
 
 The **Activity** box in the right-hand rail of `/missions/:id` lists what happened on the Mission, newest first, ten entries at a time with **Show more**:

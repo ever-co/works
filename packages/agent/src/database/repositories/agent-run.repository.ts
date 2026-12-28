@@ -2724,9 +2724,7 @@ export class AgentRunRepository {
         const key = this.ledgerInstantKeySql();
         const fromKey = this.ledgerInstantParameterKeySql('ledgerFrom');
         const toKey = this.ledgerInstantParameterKeySql('ledgerTo');
-        const qb = this.repository
-            .createQueryBuilder('run')
-            .where('run.userId = :userId', { userId })
+        return this.ledgerFilterQuery(userId, filters, ownershipScope)
             .andWhere(
                 key && fromKey ? `${key} >= ${fromKey}` : `${LEDGER_INSTANT} >= :ledgerFrom`,
                 {
@@ -2736,6 +2734,17 @@ export class AgentRunRepository {
             .andWhere(key && toKey ? `${key} < ${toKey}` : `${LEDGER_INSTANT} < :ledgerTo`, {
                 ledgerTo: window.to,
             });
+    }
+
+    /** One user's runs narrowed by the ledger filters, whatever day they began. */
+    private ledgerFilterQuery(
+        userId: string,
+        filters: RunLedgerQueryFilters,
+        ownershipScope?: OwnershipScope,
+    ) {
+        const qb = this.repository
+            .createQueryBuilder('run')
+            .where('run.userId = :userId', { userId });
         const ownership = ownershipSqlPredicate('run', ownershipScope, 'ledger');
         if (ownership) {
             qb.andWhere(ownership.clause, ownership.parameters);
@@ -2824,6 +2833,29 @@ export class AgentRunRepository {
                 .limit(take)
                 .getMany()
         );
+    }
+
+    /**
+     * The runs that are going on now, newest first, and how many there are.
+     * No window: a run that began before midnight is still going today. A run
+     * that asked a person a question is stored as `completed` with
+     * `awaitingInput`, so it counts as going on until it is answered.
+     */
+    async listOpenLedgerRuns(
+        userId: string,
+        filters: RunLedgerQueryFilters,
+        limit: number,
+        ownershipScope?: OwnershipScope,
+    ): Promise<[AgentRun[], number]> {
+        return this.ledgerFilterQuery(userId, filters, ownershipScope)
+            .andWhere('(run.status IN (:...openStatuses) OR run.awaitingInput = :openAwaiting)', {
+                openStatuses: ['queued', 'running'],
+                openAwaiting: true,
+            })
+            .orderBy(this.ledgerInstantKeySql() ?? LEDGER_INSTANT, 'DESC')
+            .addOrderBy('run.id', 'DESC')
+            .limit(limit)
+            .getManyAndCount();
     }
 
     /**

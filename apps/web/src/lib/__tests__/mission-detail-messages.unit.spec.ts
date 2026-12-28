@@ -13,11 +13,12 @@ describeAreaStrings({
     /** Locales whose own word is spelled like the English one. */
     sameAsEnglishIn: {
         'agentsTab.title': ['fr'],
+        'liveRuns.idea': ['es', 'it'],
         'output.ideas': ['es'],
         'output.title': ['it'],
         'sections.ideas': ['es'],
         'tabs.agents': ['fr'],
         'team.agents': ['fr'],
     },
-    leafCount: 194,
+    leafCount: 202,
 });

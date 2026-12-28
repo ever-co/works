@@ -4416,7 +4416,15 @@
                 "amountNeeded": "Wpisz kwotę od {min} do {max} albo zostaw pole puste, jeśli nie chcesz limitu."
             },
             "liveRuns": {
-                "empty": "Brak trwających uruchomień."
+                "empty": "Brak trwających uruchomień.",
+                "loading": "Ładowanie…",
+                "tryAgain": "Spróbuj ponownie",
+                "idea": "Pomysł",
+                "needsAnswer": "Czeka na odpowiedź",
+                "unavailable": "Nie udało się wczytać uruchomień tej Misji.",
+                "ownOnly": "Widać tu tylko Twoje uruchomienia.",
+                "more": "{count, plural, one {Jeszcze # uruchomienie} few {Jeszcze # uruchomienia} many {Jeszcze # uruchomień} other {Jeszcze # uruchomienia}}",
+                "moreIdeas": "Więcej Pomysłów czeka w kolejce lub jest budowanych. Wszystkie są w sekcji „{section}” na tej stronie."
             },
             "ideas": {
                 "empty": "Ta Misja nie wygenerowała jeszcze żadnych Pomysłów."
