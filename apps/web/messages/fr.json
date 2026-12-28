@@ -4007,6 +4007,7 @@
             },
             "partAccess": {
                 "changes": "Seuls les membres du Work de cette Tâche peuvent voir les modifications du code.",
+                "repository": "Vous voyez les modifications du code avec votre propre compte chez le fournisseur Git. Connectez un compte qui peut ouvrir ce dépôt, ou demandez au propriétaire de la Tâche.",
                 "delivery": "Seuls les membres du Work de cette Tâche peuvent voir où en est cette modification.",
                 "fileNames": "Vous voyez les noms de ces fichiers. Seuls les membres du Work de cette Tâche peuvent les ouvrir.",
                 "noFiles": "Aucun fichier pour l'instant."

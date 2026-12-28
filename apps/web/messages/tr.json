@@ -3976,6 +3976,7 @@
             },
             "partAccess": {
                 "changes": "Kod değişikliklerini yalnızca bu Görevin Work üyeleri görebilir.",
+                "repository": "Kod değişikliklerini Git sağlayıcısındaki kendi hesabınızla görürsünüz. Bu depoyu açabilen bir hesap bağlayın veya Görevin sahibine sorun.",
                 "delivery": "Bu değişikliğin hangi aşamada olduğunu yalnızca bu Görevin Work üyeleri görebilir.",
                 "fileNames": "Bu dosyaların adlarını görüyorsunuz. Dosyaları yalnızca bu Görevin Work üyeleri açabilir.",
                 "noFiles": "Henüz dosya yok."

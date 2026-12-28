@@ -24,6 +24,11 @@ it('tells a reader who is not in the Work apart from a Task without a pull reque
     readDiff.mockRejectedValueOnce(new ApiResponseError('Refused', 403, 'TASK_PART_NEEDS_WORK'));
     await expect(getTaskDiffAction('task-1')).resolves.toEqual(outside);
 
+    const closed = new ApiResponseError('Refused', 403, 'TASK_REPOSITORY_CLOSED');
+    readDiff.mockRejectedValueOnce(closed);
+    const noAccount = { ok: false, code: 'REPOSITORY_CLOSED' };
+    await expect(getTaskDiffAction('task-1')).resolves.toEqual(noAccount);
+
     readDiff.mockRejectedValueOnce(new ApiResponseError('No branch', 404));
     await expect(getTaskDiffAction('task-1')).resolves.toEqual({ ok: false, code: 'NOT_FOUND' });
 });

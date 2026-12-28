@@ -208,6 +208,13 @@ describe('the parts of a Task for a colleague', () => {
         expect(await screen.findByText(copy.partAccess.changes)).toBeTruthy();
     });
 
+    it('says which account opens the code changes', async () => {
+        getDiff.mockResolvedValue({ ok: false, code: 'REPOSITORY_CLOSED' });
+        show(<TaskDiffSheet taskId="task-1" open onClose={vi.fn()} />);
+
+        expect(await screen.findByText(copy.partAccess.repository)).toBeTruthy();
+    });
+
     it('lists the checks without claiming that they never ran', () => {
         const check = { id: 'tests', name: 'Tests', kind: 'command', command: 'pnpm test' };
         const task = { id: 'task-1', acceptanceChecks: [check] } as unknown as Task;

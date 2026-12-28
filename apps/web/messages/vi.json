@@ -3976,6 +3976,7 @@
             },
             "partAccess": {
                 "changes": "Chỉ thành viên Work của Task này mới xem được các thay đổi mã.",
+                "repository": "Bạn xem các thay đổi mã bằng tài khoản của chính mình tại nhà cung cấp Git. Hãy kết nối một tài khoản mở được kho lưu trữ này, hoặc hỏi chủ sở hữu của Task.",
                 "delivery": "Chỉ thành viên Work của Task này mới xem được thay đổi này đang ở bước nào.",
                 "fileNames": "Bạn thấy tên của các tệp này. Chỉ thành viên Work của Task này mới mở được tệp.",
                 "noFiles": "Chưa có tệp nào."

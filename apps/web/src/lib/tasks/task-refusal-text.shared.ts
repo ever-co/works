@@ -23,6 +23,13 @@ export function isTaskPartRefusal(code: string | null | undefined): boolean {
     return code === PART_NEEDS_WORK;
 }
 
+const REPOSITORY_CLOSED: TaskRefusalCode = 'TASK_REPOSITORY_CLOSED';
+
+/** Whether the reader's own account at the git provider does not open the Task's repository. */
+export function isTaskRepositoryRefusal(code: string | null | undefined): boolean {
+    return code === REPOSITORY_CLOSED;
+}
+
 type KnownRefusalCode = keyof typeof REFUSAL_TEXT_KEYS;
 
 export type TaskRefusalTextKey = (typeof REFUSAL_TEXT_KEYS)[KnownRefusalCode];

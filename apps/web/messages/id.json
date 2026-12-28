@@ -3976,6 +3976,7 @@
             },
             "partAccess": {
                 "changes": "Hanya anggota Work dari Tugas ini yang dapat melihat perubahan kodenya.",
+                "repository": "Anda melihat perubahan kode dengan akun Anda sendiri di penyedia Git. Hubungkan akun yang dapat membuka repositori ini, atau tanyakan kepada pemilik Tugas.",
                 "delivery": "Hanya anggota Work dari Tugas ini yang dapat melihat sampai di mana perubahan ini.",
                 "fileNames": "Anda melihat nama file-file ini. Hanya anggota Work dari Tugas ini yang dapat membukanya.",
                 "noFiles": "Belum ada file."

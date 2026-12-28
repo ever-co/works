@@ -3976,6 +3976,7 @@
             },
             "partAccess": {
                 "changes": "Alleen de leden van het Work van deze Taak kunnen de codewijzigingen zien.",
+                "repository": "Je ziet codewijzigingen met je eigen account bij de Git-provider. Koppel een account dat deze repository kan openen, of vraag het de eigenaar van de Taak.",
                 "delivery": "Alleen de leden van het Work van deze Taak kunnen zien hoe ver deze wijziging is.",
                 "fileNames": "Je ziet de namen van deze bestanden. Alleen de leden van het Work van deze Taak kunnen ze openen.",
                 "noFiles": "Nog geen bestanden."

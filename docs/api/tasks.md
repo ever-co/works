@@ -69,6 +69,7 @@ A refused move or edit carries a `code` next to `statusCode`, `error` and
 | `TASK_BLOCK_CYCLE`        | 409    | The blocking Task asked for in `POST /api/tasks/:id/blocks` already waits for this one, directly or through others. |
 | `TASK_PARENT_CYCLE`       | 409    | The parent asked for in `PATCH /api/tasks/:id` is the Task itself or one of its sub-tasks.                          |
 | `TASK_PART_NEEDS_WORK`    | 403    | Reads only. The caller reads the Task but is neither its owner nor in the Work that this part of it shows.          |
+| `TASK_REPOSITORY_CLOSED`  | 403    | `GET /api/tasks/:id/diff` only. The caller has no account at the git provider that opens the Task's repository.     |
 
 Other refusals have no `code`: a missing approval, for example, or the `404` that `PATCH /api/tasks/:id`
 answers to everybody but the owner.
@@ -85,7 +86,7 @@ parts show the Task's Work, so they answer the Task's owner and the members of t
 | GET    | `/api/tasks/:id/attachments`        | Readers           | The files by name. For a caller who does not own the Task, `canOpen` says whether the Work lets them open the file.         |
 | GET    | `/api/tasks/:id/decision-conflicts` | Readers           | Settled decisions this Task may re-open, from the documents the caller may read.                                            |
 | GET    | `/api/tasks/:id/pr-status`          | Readers           | The pull request and its checks. Only a read by the owner can refresh them from the git provider.                           |
-| GET    | `/api/tasks/:id/diff`               | Members of a Work | The code changes, read with the owner's connection.                                                                         |
+| GET    | `/api/tasks/:id/diff`               | Members of a Work | The code changes, read with the caller's own connection to the git provider.                                                |
 | GET    | `/api/tasks/:id/delivery`           | Members of a Work | Where a merged change stands. Follow-up Tasks the caller may not read are left out.                                         |
 | GET    | `/api/tasks/:id/cost`               | Members of a Work | What the Task cost, run by run. `containment` and `containmentHolds` name computers of the owner and are sent to them only. |
 | GET    | `/api/tasks/:id/spend`              | Members of a Work | See [Spend](#spend).                                                                                                        |

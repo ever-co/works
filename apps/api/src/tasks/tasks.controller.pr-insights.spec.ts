@@ -109,16 +109,18 @@ describe('TasksController — PR insights endpoints', () => {
             const { controller, getDiffForTask } = make();
             await controller.diff(auth, 'task-1');
             expect(getDiffForTask).toHaveBeenCalledWith('user-1', 'task-1', {
+                readerId: 'user-1',
                 maxFiles: 100,
                 maxBytes: 262144,
             });
         });
 
-        it('checks the reader and their Work, then reads with the connection of the owner', async () => {
+        it('checks the reader and their Work, then reads with their own connection', async () => {
             const { controller, getReadableWithWork, getDiffForTask } = make('ben');
             await controller.diff(auth, 'task-1');
             expect(getReadableWithWork).toHaveBeenCalledWith('user-1', 'task-1', scope);
-            expect(getDiffForTask).toHaveBeenCalledWith('ben', 'task-1', expect.anything());
+            const asReader = expect.objectContaining({ readerId: 'user-1' });
+            expect(getDiffForTask).toHaveBeenCalledWith('ben', 'task-1', asReader);
         });
 
         it('reads no code for somebody who is refused', async () => {
@@ -134,6 +136,7 @@ describe('TasksController — PR insights endpoints', () => {
             const { controller, getDiffForTask } = make();
             await controller.diff(auth, 'task-1', '10', '4096');
             expect(getDiffForTask).toHaveBeenCalledWith('user-1', 'task-1', {
+                readerId: 'user-1',
                 maxFiles: 10,
                 maxBytes: 4096,
             });
@@ -143,6 +146,7 @@ describe('TasksController — PR insights endpoints', () => {
             const { controller, getDiffForTask } = make();
             await controller.diff(auth, 'task-1', '99999', '99999999');
             expect(getDiffForTask).toHaveBeenCalledWith('user-1', 'task-1', {
+                readerId: 'user-1',
                 maxFiles: 100,
                 maxBytes: 262144,
             });
@@ -152,6 +156,7 @@ describe('TasksController — PR insights endpoints', () => {
             const { controller, getDiffForTask } = make();
             await controller.diff(auth, 'task-1', 'abc', '-5');
             expect(getDiffForTask).toHaveBeenCalledWith('user-1', 'task-1', {
+                readerId: 'user-1',
                 maxFiles: 100,
                 maxBytes: 262144,
             });

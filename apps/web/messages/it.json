@@ -3976,6 +3976,7 @@
             },
             "partAccess": {
                 "changes": "Solo i membri del Work di questo Task possono vedere le modifiche al codice.",
+                "repository": "Vedi le modifiche al codice con il tuo account presso il provider Git. Collega un account che possa aprire questo repository oppure chiedi al proprietario del Task.",
                 "delivery": "Solo i membri del Work di questo Task possono vedere a che punto è questa modifica.",
                 "fileNames": "Vedi i nomi di questi file. Solo i membri del Work di questo Task possono aprirli.",
                 "noFiles": "Ancora nessun file."

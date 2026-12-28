@@ -33,7 +33,7 @@ import { ApiResponseError } from '@/lib/api/server-api';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
 import { taskLabelsAfter, type TaskLabelChange } from '@/lib/tasks/task-labels.shared';
-import { isTaskPartRefusal } from '@/lib/tasks/task-refusal-text.shared';
+import { isTaskPartRefusal, isTaskRepositoryRefusal } from '@/lib/tasks/task-refusal-text.shared';
 
 export async function createTaskAction(input: {
     title: string;
@@ -613,7 +613,15 @@ export async function getTaskPrStatusAction(
  */
 export type TaskDiffActionResult =
     | { ok: true; data: TaskDiff }
-    | { ok: false; code: 'NOT_FOUND' | 'NEEDS_WORK' | 'PROVIDER_UNAVAILABLE' | 'DIFF_FAILED' };
+    | {
+          ok: false;
+          code:
+              | 'NOT_FOUND'
+              | 'NEEDS_WORK'
+              | 'REPOSITORY_CLOSED'
+              | 'PROVIDER_UNAVAILABLE'
+              | 'DIFF_FAILED';
+      };
 
 export async function getTaskDiffAction(
     id: string,
@@ -628,6 +636,7 @@ export async function getTaskDiffAction(
     } catch (err) {
         if (err instanceof ApiResponseError) {
             if (isTaskPartRefusal(err.code)) return { ok: false, code: 'NEEDS_WORK' };
+            if (isTaskRepositoryRefusal(err.code)) return { ok: false, code: 'REPOSITORY_CLOSED' };
             if (err.statusCode === 404) return { ok: false, code: 'NOT_FOUND' };
             if (err.statusCode === 409) return { ok: false, code: 'PROVIDER_UNAVAILABLE' };
         }

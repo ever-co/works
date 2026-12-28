@@ -4221,6 +4221,7 @@
             },
             "partAccess": {
                 "changes": "Only the members of this Task's Work can see its code changes.",
+                "repository": "You see code changes with your own account at the git provider. Connect one that can open this repository, or ask the owner of the Task.",
                 "delivery": "Only the members of this Task's Work can see where this change stands.",
                 "fileNames": "You see the names of these files. Only the members of this Task's Work can open them.",
                 "noFiles": "No files yet."

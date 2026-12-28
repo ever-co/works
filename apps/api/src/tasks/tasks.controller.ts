@@ -1291,7 +1291,7 @@ export class TasksController {
         summary: "Capped diff for this Task's pull request (or its pushed branch).",
         description: `Proxies the Work's git provider through the facade — the browser never talks to a provider API. Hard caps: ${MAX_DIFF_FILES} files and ${Math.floor(
             MAX_DIFF_BYTES / 1024,
-        )} KiB of patch text, both clamped again inside the provider contract; \`truncated\` tells the client to link out for the rest. For the Task's owner and the members of its Work: 404 for a Task the caller may not read, 403 \`TASK_PART_NEEDS_WORK\` for a reader who is not in the Work. 404 when the Task has no branch or PR, 409 when the git provider is not connected or cannot answer.`,
+        )} KiB of patch text, both clamped again inside the provider contract; \`truncated\` tells the client to link out for the rest. For the Task's owner and the members of its Work: 404 for a Task the caller may not read, 403 \`TASK_PART_NEEDS_WORK\` for a reader who is not in the Work. Everybody reads with their own connection to the git provider: 403 \`TASK_REPOSITORY_CLOSED\` when a colleague's account cannot open the repository. 404 when the Task has no branch or PR, 409 when the git provider is not connected or cannot answer.`,
     })
     @HttpCode(HttpStatus.OK)
     // Repo content egress: this response carries the user's own source.
@@ -1320,6 +1320,7 @@ export class TasksController {
             this.scopeContext.getScope(),
         );
         return this.prInsights.getDiffForTask(task.userId, id, {
+            readerId: auth.userId,
             maxFiles: clampNumeric(maxFiles, MAX_DIFF_FILES),
             maxBytes: clampNumeric(maxBytes, MAX_DIFF_BYTES),
         });

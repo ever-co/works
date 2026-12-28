@@ -30,6 +30,7 @@ import { safePrUrl } from './TaskPrPill';
  */
 
 const NEEDS_WORK = 'NEEDS_WORK';
+const REPOSITORY_CLOSED = 'REPOSITORY_CLOSED';
 
 const FAILURE_COPY: Record<string, 'notFound' | 'providerUnavailable' | 'failed'> = {
     NOT_FOUND: 'notFound',
@@ -149,6 +150,7 @@ export function TaskDiffSheet({
 
     const failureText = (code: string): string => {
         if (code === NEEDS_WORK) return tAccess('changes');
+        if (code === REPOSITORY_CLOSED) return tAccess('repository');
         return t(`errors.${FAILURE_COPY[code] ?? 'failed'}`);
     };
 

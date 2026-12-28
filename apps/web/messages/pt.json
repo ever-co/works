@@ -3976,6 +3976,7 @@
             },
             "partAccess": {
                 "changes": "Só os membros do Work desta Tarefa podem ver as alterações no código.",
+                "repository": "Você vê as alterações no código com a sua própria conta no provedor Git. Conecte uma conta que possa abrir este repositório ou pergunte ao dono da Tarefa.",
                 "delivery": "Só os membros do Work desta Tarefa podem ver em que ponto está esta alteração.",
                 "fileNames": "Você vê os nomes destes arquivos. Só os membros do Work desta Tarefa podem abri-los.",
                 "noFiles": "Ainda não há arquivos."

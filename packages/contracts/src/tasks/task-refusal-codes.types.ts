@@ -19,7 +19,9 @@ export const TASK_REFUSAL_CODES = [
 	/** The parent asked for is the Task itself or one of its sub-tasks. */
 	'TASK_PARENT_CYCLE',
 	/** The caller reads the Task but is neither its owner nor in the Work this part of it shows. */
-	'TASK_PART_NEEDS_WORK'
+	'TASK_PART_NEEDS_WORK',
+	/** The caller may see the code changes, but has no account at the git provider that opens the repository. */
+	'TASK_REPOSITORY_CLOSED'
 ] as const;
 
 export type TaskRefusalCode = (typeof TASK_REFUSAL_CODES)[number];

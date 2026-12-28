@@ -139,7 +139,8 @@ principal reads every row in its pinned orgs with `visibility` `team` or `organi
 - **The parts of a task** (its sub-tasks, attachments, links, people, chat, settled decisions, pull request status) are
   read with the same `getReadable`. A part that shows the task's Work (`spend`, `cost`, `diff`, `delivery`) also asks
   that the reader owns or is a member of that Work (`getReadableWithWork`), like the Work's own spending and pull
-  requests; any other reader gets 403 `TASK_PART_NEEDS_WORK`. A sub-task or follow-up the reader may not read is left
+  requests; any other reader gets 403 `TASK_PART_NEEDS_WORK`. The `diff` is read with the reader's own connection to
+  the git provider, so nobody sees code their account cannot open. A sub-task or follow-up the reader may not read is left
   out. `run-candidates` and `escalations` serve actions of the owner and stay theirs.
 - **Writes (§4):** a task's user assignees, approvers and reviewers may transition it (watchers and other readers get
   403); anyone who can read a task may list and post comments, and edit their own; a non-owner's `@agent` mention is
