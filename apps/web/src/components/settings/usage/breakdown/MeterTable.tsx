@@ -30,10 +30,15 @@ function MeterRow({ meter }: { meter: CostsMeterTotals }) {
 
     return (
         <tr
+            role="row"
             data-testid={`breakdown-meter-${meter.meter}`}
             className={`border-b border-border/60 last:border-0 dark:border-border-dark/60 ${NARROW_ROW}`}
         >
-            <th scope="row" className={`min-w-48 py-3 text-start font-normal ${NARROW_NAME}`}>
+            <th
+                role="rowheader"
+                scope="row"
+                className={`min-w-48 py-3 text-start font-normal ${NARROW_NAME}`}
+            >
                 <span className="text-text dark:text-text-dark">
                     {t(`meters.${meter.meter}.name`)}
                 </span>
@@ -56,15 +61,17 @@ function MeterRow({ meter }: { meter: CostsMeterTotals }) {
                     </span>
                 )}
             </th>
-            <td className={NUMBER_CELL}>
+            <td role="cell" className={NUMBER_CELL}>
                 {isMeasured && count.format(meter.credits)}
                 {!isMeasured && <NotMeasured reason={t('meters.notMeasured')} />}
             </td>
-            <td className={NUMBER_CELL}>
+            <td role="cell" className={NUMBER_CELL}>
                 {meter.costCents !== null && formatCents(meter.costCents, 'usd', locale)}
                 {!isMeasured && <NotMeasured reason={t('meters.notMeasured')} />}
             </td>
-            <td className={`${NUMBER_CELL} ${MUTED}`}>{count.format(meter.calls)}</td>
+            <td role="cell" className={`${NUMBER_CELL} ${MUTED}`}>
+                {count.format(meter.calls)}
+            </td>
         </tr>
     );
 }
@@ -78,29 +85,31 @@ export function MeterTable({ byMeter }: { byMeter: CostsByMeter }) {
     return (
         <div className="space-y-3">
             <div className="@container overflow-x-auto">
-                <table className={`w-full text-sm ${NARROW_TABLE}`}>
-                    <thead className={NARROW_TABLE}>
+                <table role="table" className={`w-full text-sm ${NARROW_TABLE}`}>
+                    <thead role="rowgroup" className={NARROW_TABLE}>
                         <tr
+                            role="row"
                             className={`border-b border-border text-xs dark:border-border-dark ${MUTED} ${NARROW_ROW}`}
                         >
                             <th
+                                role="columnheader"
                                 scope="col"
                                 className={`py-2 text-start font-medium ${NARROW_NAME}`}
                             >
                                 {t('columns.meter')}
                             </th>
-                            <th scope="col" className={NUMBER_HEADING}>
+                            <th role="columnheader" scope="col" className={NUMBER_HEADING}>
                                 {t('columns.credits')}
                             </th>
-                            <th scope="col" className={NUMBER_HEADING}>
+                            <th role="columnheader" scope="col" className={NUMBER_HEADING}>
                                 {t('columns.cost')}
                             </th>
-                            <th scope="col" className={NUMBER_HEADING}>
+                            <th role="columnheader" scope="col" className={NUMBER_HEADING}>
                                 {t('columns.calls')}
                             </th>
                         </tr>
                     </thead>
-                    <tbody className={NARROW_TABLE}>
+                    <tbody role="rowgroup" className={NARROW_TABLE}>
                         {byMeter.meters.map((meter) => (
                             <MeterRow key={meter.meter} meter={meter} />
                         ))}
