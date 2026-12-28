@@ -156,6 +156,7 @@ export class InboxController {
             status: query.status ?? 'open',
             limit,
             offset,
+            ...(query.id ? { id: query.id } : {}),
             ...(query.kind ? { kind: query.kind } : {}),
             ...(query.agentId ? { agentId: query.agentId } : {}),
             ...(query.taskId ? { taskId: query.taskId } : {}),

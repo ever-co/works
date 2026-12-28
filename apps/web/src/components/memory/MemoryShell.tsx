@@ -60,6 +60,8 @@ interface MemoryShellProps {
      * then shows its load error with Retry instead of an empty workspace.
      */
     factsLoadFailed?: boolean;
+    /** The fact a `?fact=` link names; the page lists it first in `facts`. */
+    linkedFactId?: string;
     /**
      * The view the page was requested with (`?view=library`). Omitted = the
      * overview, which is the page exactly as it has always rendered.
@@ -103,6 +105,7 @@ export function MemoryShell({
     meetings,
     facts,
     factsLoadFailed,
+    linkedFactId,
     initialView,
     library,
 }: MemoryShellProps) {
@@ -128,6 +131,12 @@ export function MemoryShell({
         }
     }, [initialView]);
 
+    // Global search can open a fact while the Library is showing. `facts` is new with every
+    // answer of the server, so picking the same fact a second time opens it again.
+    useEffect(() => {
+        if (linkedFactId) setView('overview');
+    }, [linkedFactId, facts]);
+
     const changeView = useCallback((next: MemoryView) => {
         setView(next);
         try {
@@ -136,10 +145,15 @@ export function MemoryShell({
             // Storage blocked — the choice lasts this visit.
         }
         // Mirror the view to the URL so a Library link can be shared. Every
-        // other query key (the Meetings filters and page) is kept as-is.
+        // other query key (the Meetings filters and page) is kept as-is, except
+        // the linked fact: it opens the overview, so a reload would leave the Library.
         const url = new URL(window.location.href);
-        if (next === 'library') url.searchParams.set('view', 'library');
-        else url.searchParams.delete('view');
+        if (next === 'library') {
+            url.searchParams.set('view', 'library');
+            url.searchParams.delete('fact');
+        } else {
+            url.searchParams.delete('view');
+        }
         window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
     }, []);
 
@@ -395,8 +409,10 @@ export function MemoryShell({
                         consolidation pass. */}
                     {facts && (
                         <FactsPanel
+                            key={linkedFactId ?? 'facts'}
                             initial={facts}
                             initialLoadFailed={factsLoadFailed}
+                            linkedFactId={linkedFactId}
                             onTidyUp={() => void runConsolidation(false)}
                         />
                     )}

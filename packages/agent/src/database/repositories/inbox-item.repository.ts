@@ -105,6 +105,8 @@ export interface InboxDecisionFilterOptions {
 
 /** Filters of the decision view of the Inbox (My Decisions). */
 export interface ListInboxDecisionsOptions extends InboxDecisionFilterOptions {
+    /** Only this decision, wherever it ranks in the queue. */
+    id?: string;
     /** Defaults to `open` — the queue. `answered` and `archived` are its other two tabs. */
     status?: InboxItemStatus;
     /** Clamped to 1..{@link INBOX_DECISION_MAX_LIMIT}; defaults to {@link INBOX_DECISION_PAGE_SIZE}. */
@@ -365,6 +367,10 @@ export class InboxItemRepository {
         }
 
         const qb = this.filteredDecisionQuery(userId, status, options);
+        if (options.id) {
+            qb.andWhere('item.id = :decisionId', { decisionId: options.id });
+        }
+
         qb.setParameter('unscoredRank', INBOX_DECISION_UNSCORED_RANK);
 
         // `total` is every row matching the filters — the cursor narrows

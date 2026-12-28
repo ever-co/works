@@ -264,6 +264,7 @@ describe('InboxController', () => {
 
         it('forwards every filter, trimming the search term', async () => {
             await controller.listDecisions(auth, {
+                id: 'd1',
                 status: 'answered',
                 kind: 'approval',
                 agentId: 'a1',
@@ -275,6 +276,7 @@ describe('InboxController', () => {
             });
 
             expect(service.listDecisions).toHaveBeenCalledWith('u1', {
+                id: 'd1',
                 status: 'answered',
                 kind: 'approval',
                 agentId: 'a1',

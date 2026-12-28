@@ -175,6 +175,8 @@ export function InboxDecisionsClient({
     // Bumped whenever the server hands down a fresh first page, so a "Load
     // more" page requested against the previous list is recognised as stale.
     const listGenerationRef = useRef(0);
+    // The link last followed: a new one opens its decision, a re-read keeps the one on screen.
+    const followedLinkRef = useRef(selectedId);
     // The on-screen decision the read flip was last sent for.
     const markedReadRef = useRef<string | null>(null);
 
@@ -183,6 +185,13 @@ export function InboxDecisionsClient({
         setRows(decisions);
         setRowTotal(total);
         setCursor(nextCursor);
+        const isNewLink = selectedId !== followedLinkRef.current;
+        followedLinkRef.current = selectedId;
+        const isLinkedListed = decisions.some((row) => row.id === selectedId);
+        if (selectedId && isNewLink && isLinkedListed) {
+            setActiveId(selectedId);
+            return;
+        }
         setActiveId((current) => {
             if (current && (decisions.some((row) => row.id === current) || answered[current])) {
                 return current;
