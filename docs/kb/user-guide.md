@@ -81,18 +81,18 @@ runs the same pipeline regardless of where the file came from:
    `Content-Type`, normalized (parameters stripped, lower-cased).
    That resolved type is stored on the upload row next to the
    original filename, and it is what the extractor routes on.
-3. **Normalize media** when the file isn't text:
-    - Video → MP4 + extracted MP3 audio track.
-    - Audio → MP3.
+3. **Read the file** when it isn't text:
+    - Audio and video → text, through a speech-to-text provider. See
+      [Transcription pipeline](#transcription-pipeline-audio--video).
     - PDF / DOCX / XLSX / XLSM / PPTX / CSV / TSV / HTML → Markdown,
       extracted in process from the uploaded bytes. See
       [What the extractor understands](#what-the-extractor-understands).
-4. **Transcribe audio** (MP3 from a video, or a directly-uploaded
-   podcast / call recording) via the AI provider that advertises the
+4. **Transcribe recordings** via the AI provider that advertises the
    `transcribe` capability — the OpenAI plugin today (Whisper);
    `KB_TRANSCRIPTION_PROVIDER_ID` lets an operator pin any other
-   plugin that advertises `transcribe`. The transcript becomes a
-   `transcripts`-class KB document.
+   plugin that advertises `transcribe`. The transcript becomes a KB
+   document under `<class>/transcripts/`, in the class you chose for
+   the upload (`research` when you chose none).
 5. **Extract** the text from the original and classify it. You can
    choose the target class on upload (`--class brand`, `targetClass=brand`)
    or let the AI suggest one.
@@ -121,7 +121,7 @@ publicly reachable. The route is picked from the resolved MIME type:
 | Excel `.xlsx` / `.xlsm` | `exceljs`                 | One `##` heading + Markdown table per sheet, capped at 10,000 rows |
 | PowerPoint `.pptx`      | `jszip` + slide XML       | One `## Slide N` section per slide, capped at 1,000 slides         |
 | CSV / TSV               | `papaparse`               | A single Markdown table                                            |
-| Audio / video           | the `transcribe` provider | A `transcripts`-class document (see below)                         |
+| Audio / video           | the `transcribe` provider | A transcript with the player above it (see below)                  |
 | Anything else           | —                         | Nothing: the original is stored and the upload is marked `skipped` |
 
 Three things worth knowing:
@@ -165,26 +165,46 @@ cascade into your Works.
 
 When you upload an audio file or a video with an audio track:
 
-1. **Storage** keeps the original.
-2. The **media-normalize** service produces an MP3 (or extracts the
-   audio track from video) and stores it as a derived asset.
+1. **Storage** keeps the original, and the document of the recording
+   opens at once with a player. In the Originals pane the row says
+   **Extracting…** while the recording becomes text, and it changes on
+   its own when the text is there.
+2. MP3, M4A, WAV, WebM, OGG, FLAC and MP4 files of at most 25 MB go to
+   the speech-to-text provider as they are. Every other recording, a
+   `.mov` from a phone or a video of 180 MB for example, is converted
+   first: a background worker takes the sound out of it, small enough
+   for about 100 minutes in one transcription.
 3. The **transcribe** service calls
    `AiFacadeService.transcribe(...)`. If the operator has pinned a
    provider via `KB_TRANSCRIPTION_PROVIDER_ID` that one wins; otherwise
    the facade walks the standard
    [provider-selection chain](../architecture/plugins.md#how-aifacadeservice-selects-a-provider)
    for plugins that advertise the `transcribe` capability.
-4. The transcript lands as a `transcripts`-class KB document
-   (`transcripts/<slug>.md`) with a YAML sidecar that records the
-   source upload id, audio duration, and language.
+4. The transcript lands as its own KB document
+   (`research/transcripts/<upload id>.md` when you chose no class). It
+   shows the player with the text below it, records the source upload id
+   and the duration, and is searched and read by Agents like any other
+   document. It is reviewed like the document of the recording: where
+   uploads wait for a review, the transcript waits as well.
 5. A `kb-transcription-completed` (or `kb-transcription-failed`)
    activity-log event is recorded and a matching PostHog event fires
    for observability.
 
-If no provider supports transcription, the upload row is marked
-`extractionStatus='failed'` with
-`extractionError='no transcription provider'` and the workbench shows
-a banner asking the operator to configure or pin one.
+When a recording has no text, its row in the Originals pane says why
+and offers **Retry extraction**:
+
+| The row says                  | What to do                                                                                             |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------ |
+| No speech-to-text provider    | Set one up under **Plugins** (the OpenAI plugin with an API key), then retry.                          |
+| Too large                     | The sound alone is over 25 MB. Cut the recording into shorter parts and upload each of them.           |
+| Needs a conversion            | The background worker has no ffmpeg (`KB_FFMPEG_BIN`). Upload MP3, M4A, WAV or MP4 with at most 25 MB. |
+| No sound / no speech          | There is nothing to turn into text. The original stays stored and downloadable.                        |
+| Could not be turned into text | The provider did not answer. Retry, and check the provider under **Plugins** if it happens again.      |
+
+Installations without a background worker store recordings and play
+them, and their rows say **Not extractable**. An operator can also
+switch the conversion off with `KB_MEDIA_NORMALIZE=false`; small
+recordings in the formats of step 2 still become text then.
 
 ## Editing and creating documents
 
