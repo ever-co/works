@@ -64,6 +64,16 @@ describe('MissionsService.listActivity', () => {
         });
     });
 
+    it('reads at most 100 events at once', async () => {
+        const { service, activityLog } = build({ id: MISSION });
+
+        await service.listActivity(USER, MISSION, { limit: 101 });
+
+        expect(activityLog.findMissionEvents).toHaveBeenCalledWith(
+            expect.objectContaining({ limit: 100 }),
+        );
+    });
+
     it('reads nothing for a Mission that is not the caller’s', async () => {
         const { service, activityLog } = build(null);
 

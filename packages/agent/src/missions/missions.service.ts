@@ -61,6 +61,7 @@ import { attachmentName } from '../utils/attachment-name';
 import { MissionTickService } from './mission-tick.service';
 import {
     MISSION_ACTIVITY_ACTION_TYPES,
+    MISSION_ACTIVITY_MAX_PAGE_SIZE,
     MISSION_ACTIVITY_PAGE_SIZE,
     toMissionActivityEntry,
     type MissionActivityPage,
@@ -1639,11 +1640,12 @@ export class MissionsService {
     ): Promise<MissionActivityPage> {
         await this.findOrThrow(userId, missionId, scope);
         if (!this.activityLog) return { data: [], meta: { total: 0 } };
+        const limit = page.limit ?? MISSION_ACTIVITY_PAGE_SIZE;
         const { activities, total } = await this.activityLog.findMissionEvents({
             userId,
             missionId,
             actionTypes: MISSION_ACTIVITY_ACTION_TYPES,
-            limit: page.limit ?? MISSION_ACTIVITY_PAGE_SIZE,
+            limit: Math.min(limit, MISSION_ACTIVITY_MAX_PAGE_SIZE),
             offset: page.offset ?? 0,
         });
         return { data: activities.map(toMissionActivityEntry), meta: { total } };
