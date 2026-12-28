@@ -125,6 +125,39 @@ export const CORE_NOTIFICATION_EVENTS: readonly CoreNotificationEvent[] = [
         alternativeSurface: 'liveFeedWorkActivity',
     },
     {
+        key: 'work_published',
+        category: 'generation',
+        title: 'Work published',
+        description:
+            'The site of a Work is live after a deployment. An automatic redeploy of a live site is not told.',
+        urgent: false,
+        defaultChannels: IN_APP,
+    },
+    {
+        key: 'agent_task_completed',
+        category: 'agent',
+        title: 'Agent task completed',
+        description: 'An Agent finished its work on a Task: it is ready for review, or done.',
+        urgent: false,
+        defaultChannels: IN_APP,
+    },
+    {
+        key: 'agent_task_failed',
+        category: 'agent',
+        title: 'Agent task failed',
+        description: 'The last attempt of an Agent on a Task ended in an error.',
+        urgent: false,
+        defaultChannels: IN_APP,
+    },
+    {
+        key: 'agent_inbound_email_received',
+        category: 'agent',
+        title: 'Agent received inbound email',
+        description: 'An email arrived for one of your Agents.',
+        urgent: false,
+        defaultChannels: IN_APP,
+    },
+    {
         key: 'agent_run_finished',
         // Stored as `agents` — the value this row has always carried and
         // which callers of the registry read. `resolveMuteCategory` maps it
@@ -135,6 +168,14 @@ export const CORE_NOTIFICATION_EVENTS: readonly CoreNotificationEvent[] = [
         urgent: false,
         defaultChannels: OFF_UNTIL_CHOSEN,
         alternativeSurface: 'liveFeedRunsHome',
+    },
+    {
+        key: 'mission_completed',
+        category: 'system',
+        title: 'Mission completed',
+        description: 'An integration completed one of your Missions.',
+        urgent: false,
+        defaultChannels: IN_APP,
     },
     {
         key: 'mission_blocked',
