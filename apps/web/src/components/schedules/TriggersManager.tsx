@@ -157,8 +157,8 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
 
     return (
         <div className="mt-8">
-            <div className="mb-4 flex items-center justify-between">
-                <div>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0 flex-1 basis-60">
                     <h3 className="flex items-center gap-2 text-sm font-semibold text-text dark:text-text-dark">
                         <Webhook className="h-4 w-4" />
                         {t('title')}
@@ -167,7 +167,7 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
                         {t('subtitle')}
                     </p>
                 </div>
-                <Button size="sm" onClick={() => setCreateOpen(true)}>
+                <Button size="sm" className="shrink-0" onClick={() => setCreateOpen(true)}>
                     <Plus className="me-1 h-4 w-4" />
                     {t('new')}
                 </Button>
