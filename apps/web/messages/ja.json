@@ -2580,6 +2580,7 @@
                 "stoppedByThePlatform": "プラットフォームが停止",
                 "blockedOnSchedule": "スケジュールが原因で停止",
                 "notStarted": "未開始",
+                "archived": "アーカイブ済み",
                 "workingSince": "開始: {time}。",
                 "workingNow": "実行中です。",
                 "idleNext": "次の実行: {time}。",

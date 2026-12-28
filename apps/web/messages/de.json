@@ -2611,6 +2611,7 @@
                 "stoppedByThePlatform": "Von der Plattform gestoppt",
                 "blockedOnSchedule": "Durch seinen Zeitplan gestoppt",
                 "notStarted": "Nicht gestartet",
+                "archived": "Archiviert",
                 "workingSince": "Gestartet {time}.",
                 "workingNow": "Ein Lauf ist im Gange.",
                 "idleNext": "Nächster Lauf {time}.",

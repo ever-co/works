@@ -2611,6 +2611,7 @@
                 "stoppedByThePlatform": "נעצר על ידי הפלטפורמה",
                 "blockedOnSchedule": "נעצר בגלל לוח הזמנים שלו",
                 "notStarted": "לא הופעל",
+                "archived": "נשמר בארכיון",
                 "workingSince": "התחיל {time}.",
                 "workingNow": "יש הרצה בתהליך.",
                 "idleNext": "ההרצה הבאה {time}.",

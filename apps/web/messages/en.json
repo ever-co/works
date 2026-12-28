@@ -2824,6 +2824,7 @@
                 "stoppedByThePlatform": "Stopped by the platform",
                 "blockedOnSchedule": "Stopped by its schedule",
                 "notStarted": "Not started",
+                "archived": "Archived",
                 "workingSince": "Started {time}.",
                 "workingNow": "A run is in progress.",
                 "idleNext": "Next run {time}.",

@@ -2611,6 +2611,7 @@
                 "stoppedByThePlatform": "Detenido por la plataforma",
                 "blockedOnSchedule": "Detenido por su programación",
                 "notStarted": "Sin iniciar",
+                "archived": "Archivado",
                 "workingSince": "Iniciado {time}.",
                 "workingNow": "Hay una ejecución en curso.",
                 "idleNext": "Próxima ejecución {time}.",

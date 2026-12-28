@@ -2580,6 +2580,7 @@
                 "stoppedByThePlatform": "แพลตฟอร์มหยุดไว้",
                 "blockedOnSchedule": "หยุดเพราะกำหนดเวลาของตัวเอง",
                 "notStarted": "ยังไม่เริ่ม",
+                "archived": "ถูกเก็บไว้",
                 "workingSince": "เริ่ม {time}",
                 "workingNow": "มีการรันกำลังดำเนินอยู่",
                 "idleNext": "การรันครั้งถัดไป {time}",

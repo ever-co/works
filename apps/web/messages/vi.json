@@ -2580,6 +2580,7 @@
                 "stoppedByThePlatform": "Bị nền tảng dừng",
                 "blockedOnSchedule": "Dừng vì lịch chạy của nó",
                 "notStarted": "Chưa bắt đầu",
+                "archived": "Lưu trữ",
                 "workingSince": "Bắt đầu {time}.",
                 "workingNow": "Đang có một lượt chạy.",
                 "idleNext": "Lượt chạy tiếp theo {time}.",

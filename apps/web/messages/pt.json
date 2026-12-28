@@ -2580,6 +2580,7 @@
                 "stoppedByThePlatform": "Parado pela plataforma",
                 "blockedOnSchedule": "Parado pelo seu agendamento",
                 "notStarted": "Não iniciado",
+                "archived": "Arquivado",
                 "workingSince": "Iniciado {time}.",
                 "workingNow": "Há uma execução em andamento.",
                 "idleNext": "Próxima execução {time}.",

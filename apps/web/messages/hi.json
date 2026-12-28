@@ -2580,6 +2580,7 @@
                 "stoppedByThePlatform": "प्लेटफ़ॉर्म ने रोका",
                 "blockedOnSchedule": "अपने शेड्यूल की वजह से रुका",
                 "notStarted": "शुरू नहीं हुआ",
+                "archived": "संग्रहीत",
                 "workingSince": "शुरू हुआ {time}।",
                 "workingNow": "एक रन चल रहा है।",
                 "idleNext": "अगला रन {time}।",
