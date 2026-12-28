@@ -53,6 +53,11 @@ export function RefusalRow({
                         <bdi>{tool}</bdi>
                     </span>
                 )}
+                {stop.agentId && !agentName && (
+                    <Link href={ROUTES.DASHBOARD_AGENT(stop.agentId)} className={LINK_STYLE}>
+                        {t('refusals.openAgent')}
+                    </Link>
+                )}
                 {stop.runId && (
                     <Link href={ROUTES.DASHBOARD_AGENT_SESSION(stop.runId)} className={LINK_STYLE}>
                         {t('refusals.openRun')}
