@@ -2267,7 +2267,7 @@ export class KnowledgeBaseService {
         if (!this.isLockedForAdditions(row)) return;
         const existingText = this.bodyOf(row).trimEnd();
         if (nextBody.startsWith(existingText)) return;
-        throw new ForbiddenException(
+        throw lockedException(
             `KB document is locked (mode=additions-only): its existing text cannot change. Keep it as it is and add new text after it, or unlock the document first: ${row.path}`,
         );
     }
@@ -2275,7 +2275,7 @@ export class KnowledgeBaseService {
     /** 403 for a write an additions-only lock refuses whatever the text: `consequence` says why. */
     private refuseUnderAdditionsLock(doc: WorkKnowledgeDocument, consequence: string): void {
         if (!this.isLockedForAdditions(doc)) return;
-        throw new ForbiddenException(
+        throw lockedException(
             `KB document is locked (mode=additions-only): ${consequence}. Unlock it first: ${doc.path}`,
         );
     }
@@ -5173,7 +5173,7 @@ export class KnowledgeBaseService {
 
     private assertNotLockedFull(doc: WorkKnowledgeDocument): void {
         if (doc.locked && doc.lockMode === ('full' as KbLockMode)) {
-            throw new ForbiddenException(
+            throw lockedException(
                 `KB document is locked (mode=full); unlock before editing: ${doc.path}`,
             );
         }
@@ -5632,6 +5632,16 @@ export class KnowledgeBaseService {
  * answered the same contradiction differently). Returns `undefined` — not
  * `[]` — when no class filter was requested.
  */
+/** 403 with a code, so a screen can tell a lock from a missing permission. */
+function lockedException(message: string): ForbiddenException {
+    return new ForbiddenException({
+        statusCode: 403,
+        error: 'Forbidden',
+        code: 'KbDocumentLocked',
+        message,
+    });
+}
+
 function mergeClassFilters(opts: {
     class?: KbDocumentClass;
     classes?: KbDocumentClass[];
