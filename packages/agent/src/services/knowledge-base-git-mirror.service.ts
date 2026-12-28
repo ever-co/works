@@ -312,11 +312,12 @@ export class KnowledgeBaseGitMirrorService {
                 `KB org document not found for overlay materialization: ${documentId} (org=${organizationId})`,
             );
         }
-        // An edit and the archive right after it are two runs, and they can
-        // arrive in either order: the text must not come back after the archive.
-        if (doc.status === KbDocumentStatus.ARCHIVED) {
+        // A Work inherits active documents only. An edit and the archive right
+        // after it are two runs, and they can arrive in either order: the text
+        // must not come back after the archive.
+        if (doc.status !== KbDocumentStatus.ACTIVE) {
             this.logger.log(
-                `KB org overlay of ${doc.path} (work=${workId}) skipped: the document is archived`,
+                `KB org overlay of ${doc.path} (work=${workId}) skipped: the document is ${doc.status}`,
             );
             return;
         }

@@ -3253,7 +3253,8 @@ export class KnowledgeBaseService {
         // into every Work repository: a `proposed` one (machine-written,
         // review-gated) is materialized when a person accepts it
         // (`acceptOrgDocument` runs the same fanout).
-        if (isInheritable && doc.reviewState !== KbReviewState.PROPOSED) {
+        const isPublished = doc.status === KbDocumentStatus.ACTIVE;
+        if (isInheritable && isPublished && doc.reviewState !== KbReviewState.PROPOSED) {
             await this.enqueueOrgOverlayFanout(
                 organizationId,
                 doc.id,
@@ -3429,11 +3430,9 @@ export class KnowledgeBaseService {
         // Works-security lane 3a — an edit that left the document `proposed`
         // (review-gated) is not copied into the Work repositories; the last
         // accepted copy stays until a person accepts the new one.
-        if (
-            isInheritable &&
-            updated.status !== KbDocumentStatus.ARCHIVED &&
-            updated.reviewState !== KbReviewState.PROPOSED
-        ) {
+        const isPublished = updated.status === KbDocumentStatus.ACTIVE;
+        const isWithdrawn = existing.status === KbDocumentStatus.ACTIVE && !isPublished;
+        if (isInheritable && isPublished && updated.reviewState !== KbReviewState.PROPOSED) {
             await this.enqueueOrgOverlayFanout(
                 organizationId,
                 updated.id,
@@ -3441,8 +3440,9 @@ export class KnowledgeBaseService {
                 updated.path,
                 updated.kbDocumentClass,
             );
-        } else if (wasInheritable && !isInheritable) {
-            // Re-classed out of the inheritable set: take the overlay back.
+        } else if (wasInheritable && (!isInheritable || isWithdrawn)) {
+            // Re-classed out of the inheritable set, or no longer active (a
+            // Work inherits active documents only): take the overlay back.
             await this.enqueueOrgOverlayFanout(
                 organizationId,
                 updated.id,

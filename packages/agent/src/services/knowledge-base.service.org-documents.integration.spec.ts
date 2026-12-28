@@ -31,6 +31,8 @@ describe('KnowledgeBaseService: one document of an Organization', () => {
             synchronize: true,
         });
         await dataSource.initialize();
+        // The Works and organizations of these documents are ids only.
+        await dataSource.query('PRAGMA foreign_keys = OFF');
         documents = dataSource.getRepository(WorkKnowledgeDocument);
         kb = Object.assign(
             new (KnowledgeBaseService as unknown as new (...a: unknown[]) => KnowledgeBaseService)(
@@ -96,6 +98,22 @@ describe('KnowledgeBaseService: one document of an Organization', () => {
         expect(mirrored()).toEqual(['delete legal/terms.md', 'upsert legal/terms.md']);
         const row = await documents.findOneByOrFail({ id: docId });
         expect(row.archivedAt).toBeNull();
+    });
+
+    it('keeps a draft out of the Works until it is published', async () => {
+        const draft = await kb.createOrgDocument(ORG, ADMIN, {
+            path: 'style/tone.md',
+            title: 'Tone',
+            class: KbDocumentClass.STYLE,
+            body: '',
+            status: KbDocumentStatus.DRAFT,
+        });
+        await kb.editOrgDocument(ORG, draft.id, ADMIN, { body: 'We write short sentences.' });
+        expect(mirrored()).toEqual([]);
+
+        await kb.editOrgDocument(ORG, draft.id, ADMIN, { status: KbDocumentStatus.ACTIVE });
+        await kb.editOrgDocument(ORG, draft.id, ADMIN, { status: KbDocumentStatus.DRAFT });
+        expect(mirrored()).toEqual(['upsert style/tone.md', 'delete style/tone.md']);
     });
 
     it('deletes it for good, with an entry in the activity log', async () => {
