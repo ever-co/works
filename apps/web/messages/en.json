@@ -15317,6 +15317,54 @@
                 "saveFailed": "Could not save the merge policy."
             }
         },
+        "toolAccessCard": {
+            "title": "Tool access",
+            "workSubtitle": "Which tools your Agents may use in this Work. A tool you block here is blocked for every Agent you have in it, new ones too. Agents of other members keep their own rules.",
+            "organizationSubtitle": "Which tools your Agents may use in this Organization. A tool you block here is blocked for every Agent you have in it, new ones too, and no Work or Agent can turn it on again. Agents of other members keep their own rules.",
+            "summary": {
+                "loading": "Loading the tools…",
+                "none": "No tool is blocked.",
+                "blocked": "Blocked tools: {blocked, number} of {total, number}"
+            },
+            "search": "Search tools",
+            "blockedOnly": "Blocked only",
+            "noMatch": "No tool matches. Change the search or the filter.",
+            "groupBlocked": "Blocked: {blocked, number} of {total, number}",
+            "allowTool": "Allow {tool}",
+            "blockedHere": "Blocked here",
+            "blockedByRule": "Blocked by a rule below",
+            "blockedAbove": {
+                "default": "Blocked at a higher level",
+                "tenant": "Blocked by the workspace",
+                "organization": "Blocked by the Organization"
+            },
+            "rules": {
+                "title": "Rules by name",
+                "hint": "Blocks tools that are not in the list, such as those of a connected MCP server. A name that ends in * blocks every tool that starts with it.",
+                "inputLabel": "Name of the tool to block",
+                "block": "Block",
+                "remove": "Remove the rule {rule}",
+                "invalid": "Use only letters, digits and _ . : - and, if you want every tool that starts this way, one * at the end.",
+                "allowsNothing": "This level allows no tool at all. Turn a tool on to allow it.",
+                "allowsOnly": "This level allows only: {rules}"
+            },
+            "levels": {
+                "hint": "What your Agents may do through each provider that offers access levels.",
+                "blockedByRule": "Blocked by an existing rule: {rules}. An access level never removes a rule you added here. Turn the tool on again to use this level."
+            },
+            "appliesNext": "A change counts from the next run of each Agent.",
+            "clear": {
+                "button": "Remove all rules set here",
+                "question": "This removes every rule and access level set here. Your Agents may then use every tool that no other level blocks.",
+                "confirm": "Remove the rules",
+                "cancel": "Cancel"
+            },
+            "errors": {
+                "loadFailed": "The tools could not be loaded.",
+                "tryAgain": "Try again",
+                "saveFailed": "The change was not saved. Try again."
+            }
+        },
         "terminal": {
             "stateStarting": "Connecting…",
             "stateAttached": "Live",

@@ -14952,6 +14952,54 @@
                 "saveFailed": "Birleştirme politikası kaydedilemedi."
             }
         },
+        "toolAccessCard": {
+            "title": "Araç erişimi",
+            "workSubtitle": "Ajanlarınızın bu Work içinde hangi araçları kullanabileceği. Burada engellediğiniz bir araç, yenileri dahil buradaki tüm ajanlarınız için engellenir. Diğer üyelerin ajanları kendi kurallarını korur.",
+            "organizationSubtitle": "Ajanlarınızın bu kuruluşta hangi araçları kullanabileceği. Burada engellediğiniz bir araç, yenileri dahil buradaki tüm ajanlarınız için engellenir ve hiçbir Work veya ajan onu yeniden açamaz. Diğer üyelerin ajanları kendi kurallarını korur.",
+            "summary": {
+                "loading": "Araçlar yükleniyor…",
+                "none": "Engellenen araç yok.",
+                "blocked": "Engellenen araçlar: {blocked, number} / {total, number}"
+            },
+            "search": "Araç ara",
+            "blockedOnly": "Yalnızca engellenenler",
+            "noMatch": "Eşleşen araç yok. Aramayı veya filtreyi değiştirin.",
+            "groupBlocked": "Engellenen: {blocked, number} / {total, number}",
+            "allowTool": "{tool} aracına izin ver",
+            "blockedHere": "Burada engellendi",
+            "blockedByRule": "Aşağıdaki bir kural engelliyor",
+            "blockedAbove": {
+                "default": "Daha üst bir düzeyde engellendi",
+                "tenant": "Çalışma alanı engelliyor",
+                "organization": "Kuruluş engelliyor"
+            },
+            "rules": {
+                "title": "Ada göre kurallar",
+                "hint": "Listede olmayan araçları engeller, örneğin bağlı bir MCP sunucusunun araçlarını. * ile biten bir ad, böyle başlayan tüm araçları engeller.",
+                "inputLabel": "Engellenecek aracın adı",
+                "block": "Engelle",
+                "remove": "{rule} kuralını kaldır",
+                "invalid": "Yalnızca harf, rakam ve _ . : - kullanın. Böyle başlayan tüm araçlar için sona tek bir * ekleyin.",
+                "allowsNothing": "Bu düzey hiçbir araca izin vermiyor. İzin vermek için bir aracı açın.",
+                "allowsOnly": "Bu düzey yalnızca şunlara izin veriyor: {rules}"
+            },
+            "levels": {
+                "hint": "Ajanlarınızın, erişim düzeyi sunan her sağlayıcı üzerinden neler yapabileceği.",
+                "blockedByRule": "Mevcut bir kural tarafından engellendi: {rules}. Erişim düzeyi, burada eklediğiniz bir kuralı asla kaldırmaz. Bu düzeyi kullanmak için aracı yeniden açın."
+            },
+            "appliesNext": "Değişiklik, her ajanın bir sonraki çalıştırmasından itibaren geçerlidir.",
+            "clear": {
+                "button": "Burada ayarlanan tüm kuralları kaldır",
+                "question": "Bu işlem, burada ayarlanan tüm kuralları ve erişim düzeylerini kaldırır. Ajanlarınız bundan sonra başka bir düzeyin engellemediği her aracı kullanabilir.",
+                "confirm": "Kuralları kaldır",
+                "cancel": "İptal"
+            },
+            "errors": {
+                "loadFailed": "Araçlar yüklenemedi.",
+                "tryAgain": "Yeniden dene",
+                "saveFailed": "Değişiklik kaydedilmedi. Yeniden deneyin."
+            }
+        },
         "meetingsPage": {
             "title": "Toplantılar",
             "subtitle": "Platformun kaydettiği tüm toplantılar, en yeniden eskiye. Bir döküm ekleyin: özetlenir, hatırlanır ve etkinlik akışınızda paylaşılır.",

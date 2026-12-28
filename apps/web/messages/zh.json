@@ -14952,6 +14952,54 @@
                 "saveFailed": "无法保存合并策略。"
             }
         },
+        "toolAccessCard": {
+            "title": "工具使用权限",
+            "workSubtitle": "你的智能体在此 Work 中可以使用哪些工具。在这里禁用的工具，对你在其中的所有智能体都禁用，包括以后新建的。其他成员的智能体仍按他们自己的规则运行。",
+            "organizationSubtitle": "你的智能体在此组织中可以使用哪些工具。在这里禁用的工具，对你在其中的所有智能体都禁用，包括以后新建的，任何 Work 或智能体都无法重新开启。其他成员的智能体仍按他们自己的规则运行。",
+            "summary": {
+                "loading": "正在加载工具…",
+                "none": "没有被禁用的工具。",
+                "blocked": "已禁用的工具：{blocked, number} / {total, number}"
+            },
+            "search": "搜索工具",
+            "blockedOnly": "仅看已禁用",
+            "noMatch": "没有匹配的工具。请更改搜索内容或筛选条件。",
+            "groupBlocked": "已禁用：{blocked, number} / {total, number}",
+            "allowTool": "允许 {tool}",
+            "blockedHere": "在此处禁用",
+            "blockedByRule": "被下方的规则禁用",
+            "blockedAbove": {
+                "default": "在更高级别被禁用",
+                "tenant": "被工作区禁用",
+                "organization": "被组织禁用"
+            },
+            "rules": {
+                "title": "按名称设置规则",
+                "hint": "用于禁用不在列表中的工具，例如已连接的 MCP 服务器提供的工具。以 * 结尾的名称会禁用所有以该名称开头的工具。",
+                "inputLabel": "要禁用的工具名称",
+                "block": "禁用",
+                "remove": "删除规则 {rule}",
+                "invalid": "只能使用英文字母、数字和 _ . : -。如果要包含所有以此开头的工具，请在末尾加一个 *。",
+                "allowsNothing": "此级别不允许任何工具。开启某个工具即可允许它。",
+                "allowsOnly": "此级别只允许：{rules}"
+            },
+            "levels": {
+                "hint": "你的智能体可以通过每个提供访问级别的提供商做什么。",
+                "blockedByRule": "被现有规则阻止：{rules}。访问级别绝不会移除你在此处添加的规则。要使用此级别，请重新开启该工具。"
+            },
+            "appliesNext": "更改从每个智能体的下一次运行开始生效。",
+            "clear": {
+                "button": "删除在此设置的所有规则",
+                "question": "这会删除在此设置的所有规则和访问级别。之后，你的智能体可以使用其他级别没有禁用的所有工具。",
+                "confirm": "删除规则",
+                "cancel": "取消"
+            },
+            "errors": {
+                "loadFailed": "无法加载工具。",
+                "tryAgain": "重试",
+                "saveFailed": "更改未保存。请重试。"
+            }
+        },
         "meetingsPage": {
             "title": "会议",
             "subtitle": "平台记录的所有会议，最新的在前。附加转录内容后，系统会生成摘要、写入记忆并发布到你的动态信息流。",

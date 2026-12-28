@@ -14952,6 +14952,54 @@
                 "saveFailed": "Impossibile salvare i criteri di unione."
             }
         },
+        "toolAccessCard": {
+            "title": "Accesso agli strumenti",
+            "workSubtitle": "Quali strumenti possono usare i tuoi agenti in questo Work. Uno strumento bloccato qui lo è per tutti gli agenti che hai al suo interno, anche quelli nuovi. Gli agenti di altri membri mantengono le proprie regole.",
+            "organizationSubtitle": "Quali strumenti possono usare i tuoi agenti in questa organizzazione. Uno strumento bloccato qui lo è per tutti gli agenti che hai al suo interno, anche quelli nuovi, e nessun Work o agente può riattivarlo. Gli agenti di altri membri mantengono le proprie regole.",
+            "summary": {
+                "loading": "Caricamento degli strumenti…",
+                "none": "Nessuno strumento è bloccato.",
+                "blocked": "Strumenti bloccati: {blocked, number} su {total, number}"
+            },
+            "search": "Cerca strumenti",
+            "blockedOnly": "Solo bloccati",
+            "noMatch": "Nessuno strumento corrisponde. Cambia la ricerca o il filtro.",
+            "groupBlocked": "Bloccati: {blocked, number} su {total, number}",
+            "allowTool": "Consenti {tool}",
+            "blockedHere": "Bloccato qui",
+            "blockedByRule": "Bloccato da una regola qui sotto",
+            "blockedAbove": {
+                "default": "Bloccato a un livello superiore",
+                "tenant": "Bloccato dallo spazio di lavoro",
+                "organization": "Bloccato dall'organizzazione"
+            },
+            "rules": {
+                "title": "Regole per nome",
+                "hint": "Blocca strumenti che non sono nell'elenco, come quelli di un server MCP collegato. Un nome che termina con * blocca tutti gli strumenti che iniziano così.",
+                "inputLabel": "Nome dello strumento da bloccare",
+                "block": "Blocca",
+                "remove": "Rimuovi la regola {rule}",
+                "invalid": "Usa solo lettere, cifre e _ . : - con un solo * alla fine se vuoi includere tutti gli strumenti che iniziano così.",
+                "allowsNothing": "Questo livello non consente alcuno strumento. Attivane uno per consentirlo.",
+                "allowsOnly": "Questo livello consente solo: {rules}"
+            },
+            "levels": {
+                "hint": "Che cosa possono fare i tuoi agenti tramite ogni provider che offre livelli di accesso.",
+                "blockedByRule": "Bloccato da una regola esistente: {rules}. Un livello di accesso non rimuove mai una regola che hai aggiunto qui. Riattiva lo strumento per usare questo livello."
+            },
+            "appliesNext": "Una modifica vale dalla prossima esecuzione di ogni agente.",
+            "clear": {
+                "button": "Rimuovi tutte le regole impostate qui",
+                "question": "Vengono rimossi tutte le regole e i livelli di accesso impostati qui. I tuoi agenti potranno poi usare ogni strumento che nessun altro livello blocca.",
+                "confirm": "Rimuovi le regole",
+                "cancel": "Annulla"
+            },
+            "errors": {
+                "loadFailed": "Impossibile caricare gli strumenti.",
+                "tryAgain": "Riprova",
+                "saveFailed": "La modifica non è stata salvata. Riprova."
+            }
+        },
         "meetingsPage": {
             "title": "Riunioni",
             "subtitle": "Tutte le riunioni acquisite dalla piattaforma, dalla più recente. Allega una trascrizione: verrà riepilogata, memorizzata e pubblicata nel tuo feed delle attività.",

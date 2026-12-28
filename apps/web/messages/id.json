@@ -14952,6 +14952,54 @@
                 "saveFailed": "Tidak dapat menyimpan kebijakan merge."
             }
         },
+        "toolAccessCard": {
+            "title": "Akses alat",
+            "workSubtitle": "Alat yang boleh dipakai agen Anda di Work ini. Alat yang Anda blokir di sini diblokir untuk semua agen Anda di dalamnya, termasuk yang baru. Agen milik anggota lain tetap memakai aturannya sendiri.",
+            "organizationSubtitle": "Alat yang boleh dipakai agen Anda di organisasi ini. Alat yang Anda blokir di sini diblokir untuk semua agen Anda di dalamnya, termasuk yang baru, dan tidak ada Work atau agen yang dapat menghidupkannya lagi. Agen milik anggota lain tetap memakai aturannya sendiri.",
+            "summary": {
+                "loading": "Memuat alat…",
+                "none": "Tidak ada alat yang diblokir.",
+                "blocked": "Alat yang diblokir: {blocked, number} dari {total, number}"
+            },
+            "search": "Cari alat",
+            "blockedOnly": "Hanya yang diblokir",
+            "noMatch": "Tidak ada alat yang cocok. Ubah pencarian atau filter.",
+            "groupBlocked": "Diblokir: {blocked, number} dari {total, number}",
+            "allowTool": "Izinkan {tool}",
+            "blockedHere": "Diblokir di sini",
+            "blockedByRule": "Diblokir oleh aturan di bawah",
+            "blockedAbove": {
+                "default": "Diblokir di tingkat yang lebih tinggi",
+                "tenant": "Diblokir oleh ruang kerja",
+                "organization": "Diblokir oleh organisasi"
+            },
+            "rules": {
+                "title": "Aturan menurut nama",
+                "hint": "Memblokir alat yang tidak ada dalam daftar, misalnya alat dari server MCP yang terhubung. Nama yang diakhiri * memblokir semua alat yang diawali dengan nama itu.",
+                "inputLabel": "Nama alat yang akan diblokir",
+                "block": "Blokir",
+                "remove": "Hapus aturan {rule}",
+                "invalid": "Gunakan hanya huruf, angka, dan _ . : - dengan satu * di akhir jika yang dimaksud semua alat yang berawalan sama.",
+                "allowsNothing": "Tingkat ini tidak mengizinkan alat apa pun. Hidupkan sebuah alat untuk mengizinkannya.",
+                "allowsOnly": "Tingkat ini hanya mengizinkan: {rules}"
+            },
+            "levels": {
+                "hint": "Apa yang boleh dilakukan agen Anda melalui setiap penyedia yang menawarkan tingkat akses.",
+                "blockedByRule": "Diblokir oleh aturan yang sudah ada: {rules}. Tingkat akses tidak pernah menghapus aturan yang Anda tambahkan di sini. Hidupkan kembali alat tersebut untuk memakai tingkat ini."
+            },
+            "appliesNext": "Perubahan berlaku mulai proses berikutnya dari setiap agen.",
+            "clear": {
+                "button": "Hapus semua aturan yang diatur di sini",
+                "question": "Semua aturan dan tingkat akses yang diatur di sini akan dihapus. Setelah itu agen Anda boleh memakai semua alat yang tidak diblokir tingkat lain.",
+                "confirm": "Hapus aturan",
+                "cancel": "Batal"
+            },
+            "errors": {
+                "loadFailed": "Alat tidak dapat dimuat.",
+                "tryAgain": "Coba lagi",
+                "saveFailed": "Perubahan tidak tersimpan. Coba lagi."
+            }
+        },
         "meetingsPage": {
             "title": "Rapat",
             "subtitle": "Semua rapat yang dicatat platform, dari yang paling baru. Lampirkan transkrip agar diringkas, diingat, dan diposting ke umpan aktivitas Anda.",

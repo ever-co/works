@@ -14982,6 +14982,54 @@
                 "saveFailed": "No se pudo guardar la política de fusión."
             }
         },
+        "toolAccessCard": {
+            "title": "Acceso a herramientas",
+            "workSubtitle": "Qué herramientas pueden usar tus agentes en este Work. Una herramienta bloqueada aquí lo está para todos los agentes que tienes en él, también los nuevos. Los agentes de otros miembros conservan sus propias reglas.",
+            "organizationSubtitle": "Qué herramientas pueden usar tus agentes en esta organización. Una herramienta bloqueada aquí lo está para todos los agentes que tienes en ella, también los nuevos, y ningún Work ni agente puede volver a activarla. Los agentes de otros miembros conservan sus propias reglas.",
+            "summary": {
+                "loading": "Cargando las herramientas…",
+                "none": "No hay ninguna herramienta bloqueada.",
+                "blocked": "Herramientas bloqueadas: {blocked, number} de {total, number}"
+            },
+            "search": "Buscar herramientas",
+            "blockedOnly": "Solo bloqueadas",
+            "noMatch": "Ninguna herramienta coincide. Cambia la búsqueda o el filtro.",
+            "groupBlocked": "Bloqueadas: {blocked, number} de {total, number}",
+            "allowTool": "Permitir {tool}",
+            "blockedHere": "Bloqueada aquí",
+            "blockedByRule": "Bloqueada por una regla de abajo",
+            "blockedAbove": {
+                "default": "Bloqueada en un nivel superior",
+                "tenant": "Bloqueada por el espacio de trabajo",
+                "organization": "Bloqueada por la organización"
+            },
+            "rules": {
+                "title": "Reglas por nombre",
+                "hint": "Bloquea herramientas que no están en la lista, como las de un servidor MCP conectado. Un nombre que termina en * bloquea todas las herramientas que empiezan así.",
+                "inputLabel": "Nombre de la herramienta que quieres bloquear",
+                "block": "Bloquear",
+                "remove": "Quitar la regla {rule}",
+                "invalid": "Usa solo letras, cifras y _ . : - y un único * al final si quieres abarcar todas las herramientas que empiezan así.",
+                "allowsNothing": "Este nivel no permite ninguna herramienta. Activa una para permitirla.",
+                "allowsOnly": "Este nivel solo permite: {rules}"
+            },
+            "levels": {
+                "hint": "Qué pueden hacer tus agentes a través de cada proveedor que ofrece niveles de acceso.",
+                "blockedByRule": "Bloqueado por una regla existente: {rules}. Un nivel de acceso nunca quita una regla que hayas añadido aquí. Vuelve a activar la herramienta para usar este nivel."
+            },
+            "appliesNext": "Un cambio cuenta desde la próxima ejecución de cada agente.",
+            "clear": {
+                "button": "Quitar todas las reglas definidas aquí",
+                "question": "Se quitarán todas las reglas y los niveles de acceso definidos aquí. Tus agentes podrán usar entonces cualquier herramienta que ningún otro nivel bloquee.",
+                "confirm": "Quitar las reglas",
+                "cancel": "Cancelar"
+            },
+            "errors": {
+                "loadFailed": "No se han podido cargar las herramientas.",
+                "tryAgain": "Reintentar",
+                "saveFailed": "El cambio no se ha guardado. Inténtalo de nuevo."
+            }
+        },
         "meetingsPage": {
             "title": "Reuniones",
             "subtitle": "Todas las reuniones que la plataforma ha registrado, de la más reciente a la más antigua. Adjunta una transcripción y se resumirá, se recordará y se publicará en tu feed de actividad.",

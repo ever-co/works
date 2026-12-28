@@ -14952,6 +14952,54 @@
                 "saveFailed": "Không thể lưu chính sách hợp nhất."
             }
         },
+        "toolAccessCard": {
+            "title": "Quyền dùng công cụ",
+            "workSubtitle": "Những công cụ mà Agent của bạn được dùng trong Work này. Công cụ bị chặn ở đây sẽ bị chặn với mọi Agent của bạn trong đó, kể cả Agent mới. Agent của thành viên khác giữ quy tắc riêng của họ.",
+            "organizationSubtitle": "Những công cụ mà Agent của bạn được dùng trong Tổ chức này. Công cụ bị chặn ở đây sẽ bị chặn với mọi Agent của bạn trong đó, kể cả Agent mới, và không Work hay Agent nào bật lại được. Agent của thành viên khác giữ quy tắc riêng của họ.",
+            "summary": {
+                "loading": "Đang tải công cụ…",
+                "none": "Không có công cụ nào bị chặn.",
+                "blocked": "Công cụ bị chặn: {blocked, number} trên {total, number}"
+            },
+            "search": "Tìm công cụ",
+            "blockedOnly": "Chỉ mục bị chặn",
+            "noMatch": "Không có công cụ nào khớp. Hãy đổi nội dung tìm kiếm hoặc bộ lọc.",
+            "groupBlocked": "Bị chặn: {blocked, number} trên {total, number}",
+            "allowTool": "Cho phép {tool}",
+            "blockedHere": "Bị chặn tại đây",
+            "blockedByRule": "Bị một quy tắc bên dưới chặn",
+            "blockedAbove": {
+                "default": "Bị chặn ở cấp cao hơn",
+                "tenant": "Bị không gian làm việc chặn",
+                "organization": "Bị Tổ chức chặn"
+            },
+            "rules": {
+                "title": "Quy tắc theo tên",
+                "hint": "Chặn những công cụ không có trong danh sách, chẳng hạn công cụ của một máy chủ MCP đã kết nối. Tên kết thúc bằng * sẽ chặn mọi công cụ bắt đầu như vậy.",
+                "inputLabel": "Tên công cụ cần chặn",
+                "block": "Chặn",
+                "remove": "Xóa quy tắc {rule}",
+                "invalid": "Chỉ dùng chữ cái, chữ số và _ . : - cùng một dấu * ở cuối nếu muốn chặn mọi công cụ bắt đầu như vậy.",
+                "allowsNothing": "Cấp này không cho phép công cụ nào. Hãy bật một công cụ để cho phép.",
+                "allowsOnly": "Cấp này chỉ cho phép: {rules}"
+            },
+            "levels": {
+                "hint": "Những gì Agent của bạn được làm qua từng nhà cung cấp có hỗ trợ mức truy cập.",
+                "blockedByRule": "Bị chặn bởi một quy tắc hiện có: {rules}. Mức truy cập không bao giờ xóa quy tắc bạn đã thêm ở đây. Hãy bật lại công cụ để dùng mức này."
+            },
+            "appliesNext": "Thay đổi có hiệu lực từ lần chạy tiếp theo của mỗi Agent.",
+            "clear": {
+                "button": "Xóa mọi quy tắc đặt tại đây",
+                "question": "Thao tác này xóa mọi quy tắc và mức truy cập đặt tại đây. Sau đó Agent của bạn được dùng mọi công cụ mà không cấp nào khác chặn.",
+                "confirm": "Xóa các quy tắc",
+                "cancel": "Hủy"
+            },
+            "errors": {
+                "loadFailed": "Không tải được công cụ.",
+                "tryAgain": "Thử lại",
+                "saveFailed": "Thay đổi chưa được lưu. Hãy thử lại."
+            }
+        },
         "meetingsPage": {
             "title": "Cuộc họp",
             "subtitle": "Mọi cuộc họp nền tảng đã ghi nhận, mới nhất trước. Khi bạn đính kèm bản ghi, nội dung sẽ được tóm tắt, ghi nhớ và đăng lên bảng tin hoạt động của bạn.",
