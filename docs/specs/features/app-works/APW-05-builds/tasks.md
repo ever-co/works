@@ -633,6 +633,9 @@ APP_BUILD_SWEEP_CRON })` from `@ever-works/contracts`, same shape as
       **Done when**: `pnpm --filter ever-works-web test -- BuildFailurePanel BuildDetailDrawer` is green.
 
 - [ ] **T28 (parallel with T27). Overview card, pull token and settings dialogs.**
+      **Status (2026-12-28):** the FR-51 warning is on the Builds tab, at the top and beside the token field
+      (`AppBuildPullTokenNotice` in `apps/web/src/components/works/app/builds/`). The Deploy tab can render the same
+      component with the `pullAccess` of `GET /api/works/:id/builds`.
       **Create** `apps/web/src/components/works/detail/overview/LatestBuildCard.tsx`,
       `apps/web/src/components/works/detail/builds/PullTokenDialog.tsx`, `BuildSettingsDialog.tsx` (plugin id taken from
       the list response's `provider.pluginId`).

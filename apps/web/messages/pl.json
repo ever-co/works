@@ -12504,6 +12504,8 @@
                     "savedNoExpiry": "Token pobierania zapisany. Nie wygasa.",
                     "tokenSet": "Token pobierania jest zapisany. Wklej nowy, aby go zastąpić.",
                     "expiringSoon": "Token pobierania wygasa {date}. Dodaj nowy przed tą datą.",
+                    "expired": "Token pobierania wygasł {date}. Klaster nie może już pobrać nim obrazu tej aplikacji. Dodaj nowy.",
+                    "addNew": "Dodaj nowy token",
                     "viewerDisabled": "Aby to zrobić, potrzebujesz uprawnień do edycji.",
                     "failed": "Nie udało się zapisać tokenu pobierania. Spróbuj ponownie."
                 },

@@ -12504,6 +12504,8 @@
                     "savedNoExpiry": "Token pull disimpan. Token tidak kedaluwarsa.",
                     "tokenSet": "Token pull sudah disimpan. Tempel token baru untuk menggantinya.",
                     "expiringSoon": "Token pull kedaluwarsa pada {date}. Tambahkan token baru sebelum tanggal tersebut.",
+                    "expired": "Token pull kedaluwarsa pada {date}. Kluster Anda tidak bisa lagi mengunduh image aplikasi ini dengannya. Tambahkan token baru.",
+                    "addNew": "Tambahkan token baru",
                     "viewerDisabled": "Anda memerlukan akses edit untuk melakukan ini.",
                     "failed": "Tidak dapat menyimpan token pull. Coba lagi."
                 },

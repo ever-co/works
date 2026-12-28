@@ -12504,6 +12504,8 @@
                     "savedNoExpiry": "Çekme token'ı kaydedildi. Süresi dolmaz.",
                     "tokenSet": "Bir çekme token'ı kayıtlı. Değiştirmek için yenisini yapıştırın.",
                     "expiringSoon": "Çekme token'ı {date} tarihinde sona eriyor. O tarihten önce yenisini ekleyin.",
+                    "expired": "Çekme token'ının süresi {date} tarihinde doldu. Kümeniz artık onunla bu uygulamanın imajını indiremez. Yeni bir tane ekleyin.",
+                    "addNew": "Yeni token ekle",
                     "viewerDisabled": "Bunu yapmak için düzenleme erişiminiz olmalı.",
                     "failed": "Çekme token'ı kaydedilemedi. Tekrar deneyin."
                 },
