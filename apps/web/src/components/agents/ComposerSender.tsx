@@ -8,7 +8,8 @@ interface Props {
     sender: AgentMailSender | null | undefined;
 }
 
-const NOTICE = 'rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900';
+const NOTICE =
+    'break-words rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900';
 
 /** Names the address the email leaves from, or what is missing before one can leave. */
 export function ComposerSender({ agentId, sender }: Props) {
