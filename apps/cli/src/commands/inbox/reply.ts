@@ -114,8 +114,8 @@ async function askPerson(
         );
         throw toRefusal(refusal, `Open it at ${await messageAddress(message.id)}`);
     }
-    const words = answer.option?.label ?? answer.text ?? '';
-    const question = `Answer "${oneLine(words, 80)}" to "${oneLine(message.title)}"?`;
+    const words = [answer.option?.label, answer.text].filter(Boolean).join(': ');
+    const question = `Answer "${oneLine(words, 200)}" to "${oneLine(message.title)}"?`;
     return confirmAction({ message: question, default: false }, {});
 }
 

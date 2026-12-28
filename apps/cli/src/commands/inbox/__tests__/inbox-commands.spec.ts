@@ -133,8 +133,10 @@ describe('works inbox', () => {
         canAsk.mockReturnValue(true);
         prompt.mockResolvedValue({ proceed: false });
 
-        const { text } = await run(replyCommand, ID, '--choose', 'approve');
+        const { text } = await run(replyCommand, ID, 'Only on Monday', '--choose', 'approve');
 
+        const [[question]] = prompt.mock.calls;
+        expect(JSON.stringify(question)).toContain('Approve: Only on Monday');
         expect(text).toContain('Nothing was sent.');
         expect(http.post).not.toHaveBeenCalled();
     });
