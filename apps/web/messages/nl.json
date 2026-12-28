@@ -1729,6 +1729,8 @@
                 "open": "Open",
                 "subtitle": "Wat je agenten onthouden van hun runs — los van geüploade documenten.",
                 "title": "Agentgeheugen",
+                "notSetUp": "Er is nog geen plug-in voor agentgeheugen ingesteld. Vul op de pagina {plugins} de instellingen in om er een te gebruiken.",
+                "cannotList": "{provider} bewaart wat je agenten onthouden, maar heeft geen lijst van hun sessies.",
                 "unavailable": "Geen agentgeheugen-provider ingeschakeld.",
                 "unavailableHint": "Schakel op de pagina {plugins} een plug-in voor agentgeheugen in om er een te gebruiken."
             },

@@ -1729,6 +1729,8 @@
                 "open": "Đang mở",
                 "subtitle": "Những gì Agent ghi nhớ từ các lần chạy — tách biệt với tài liệu đã tải lên.",
                 "title": "Bộ nhớ Agent",
+                "notSetUp": "Chưa thiết lập plugin bộ nhớ Agent nào. Để sử dụng, hãy nhập cài đặt của plugin trên trang {plugins}.",
+                "cannotList": "{provider} lưu những gì Agent của bạn ghi nhớ, nhưng không có danh sách phiên của chúng.",
                 "unavailable": "Chưa bật nhà cung cấp bộ nhớ Agent.",
                 "unavailableHint": "Để sử dụng, hãy bật một plugin bộ nhớ Agent trên trang {plugins}."
             },

@@ -1729,6 +1729,8 @@
                 "open": "Açık",
                 "subtitle": "Ajanlarınızın çalışmalarından hatırladıkları — yüklenen belgelerden ayrı.",
                 "title": "Ajan belleği",
+                "notSetUp": "Henüz ayarlanmış bir ajan belleği eklentisi yok. Kullanmak için {plugins} sayfasında ayarlarını girin.",
+                "cannotList": "{provider} ajanlarınızın hatırladıklarını saklar ama oturumlarının bir listesi yoktur.",
                 "unavailable": "Etkin bir ajan belleği sağlayıcısı yok.",
                 "unavailableHint": "Kullanmak için {plugins} sayfasında bir ajan belleği eklentisini etkinleştirin."
             },

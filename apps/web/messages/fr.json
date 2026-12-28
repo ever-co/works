@@ -1760,6 +1760,8 @@
                 "open": "Ouverte",
                 "subtitle": "Ce dont vos agents se souviennent de leurs exécutions — distinct des documents téléversés.",
                 "title": "Mémoire des agents",
+                "notSetUp": "Aucun plugin de mémoire d’agent n’est encore configuré. Pour en utiliser un, saisissez ses paramètres sur la page {plugins}.",
+                "cannotList": "{provider} conserve ce dont vos agents se souviennent, mais n’a pas de liste de leurs sessions.",
                 "unavailable": "Aucun fournisseur de mémoire d’agent activé.",
                 "unavailableHint": "Pour en utiliser un, activez un plugin de mémoire d’agent sur la page {plugins}."
             },

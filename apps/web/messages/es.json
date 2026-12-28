@@ -1760,6 +1760,8 @@
                 "open": "Abierta",
                 "subtitle": "Lo que tus agentes recuerdan de sus ejecuciones, aparte de los documentos subidos.",
                 "title": "Memoria de agentes",
+                "notSetUp": "Aún no hay ningún complemento de memoria de agentes configurado. Para usar uno, introduce sus ajustes en la página {plugins}.",
+                "cannotList": "{provider} guarda lo que tus agentes recuerdan, pero no tiene una lista de sus sesiones.",
                 "unavailable": "No hay proveedor de memoria de agentes habilitado.",
                 "unavailableHint": "Para usar uno, habilita un complemento de memoria de agentes en la página {plugins}."
             },

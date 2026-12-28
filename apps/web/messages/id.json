@@ -1729,6 +1729,8 @@
                 "open": "Terbuka",
                 "subtitle": "Apa yang diingat agen Anda dari proses mereka — terpisah dari dokumen yang diunggah.",
                 "title": "Memori agen",
+                "notSetUp": "Belum ada plugin memori agen yang disiapkan. Untuk memakainya, isi pengaturannya di halaman {plugins}.",
+                "cannotList": "{provider} menyimpan apa yang diingat agen Anda, tetapi tidak memiliki daftar sesi mereka.",
                 "unavailable": "Tidak ada penyedia memori agen yang aktif.",
                 "unavailableHint": "Untuk memakainya, aktifkan plugin memori agen di halaman {plugins}."
             },

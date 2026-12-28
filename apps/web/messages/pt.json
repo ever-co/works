@@ -1729,6 +1729,8 @@
                 "open": "Aberta",
                 "subtitle": "O que os seus agentes recordam das execuções — separado dos ficheiros carregados.",
                 "title": "Memória dos agentes",
+                "notSetUp": "Ainda não há nenhum plugin de memória de agentes configurado. Para usar um, preencha as definições dele na página {plugins}.",
+                "cannotList": "{provider} guarda o que os seus agentes recordam, mas não tem uma lista das sessões deles.",
                 "unavailable": "Nenhum provedor de memória de agentes ativado.",
                 "unavailableHint": "Para usar um, ative um plugin de memória de agentes na página {plugins}."
             },

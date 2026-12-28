@@ -1729,6 +1729,8 @@
                 "open": "Aperta",
                 "subtitle": "Ciò che i tuoi agenti ricordano dalle loro esecuzioni, distinto dai documenti caricati.",
                 "title": "Memoria degli agenti",
+                "notSetUp": "Nessun plugin di memoria agenti è ancora configurato. Per usarne uno, inserisci le sue impostazioni nella pagina {plugins}.",
+                "cannotList": "{provider} conserva ciò che i tuoi agenti ricordano, ma non ha un elenco delle loro sessioni.",
                 "unavailable": "Nessun provider di memoria agenti abilitato.",
                 "unavailableHint": "Per usarne uno, abilita un plugin di memoria agenti nella pagina {plugins}."
             },

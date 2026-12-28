@@ -1729,6 +1729,8 @@
                 "open": "Otwarta",
                 "subtitle": "Co agenci pamiętają ze swoich uruchomień — odrębnie od przesłanych dokumentów.",
                 "title": "Pamięć agentów",
+                "notSetUp": "Nie skonfigurowano jeszcze żadnej wtyczki pamięci agentów. Aby jej użyć, wprowadź jej ustawienia na stronie {plugins}.",
+                "cannotList": "{provider} przechowuje to, co pamiętają agenci, ale nie ma listy ich sesji.",
                 "unavailable": "Nie włączono dostawcy pamięci agentów.",
                 "unavailableHint": "Aby go użyć, włącz wtyczkę pamięci agentów na stronie {plugins}."
             },

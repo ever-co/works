@@ -1976,6 +1976,8 @@
                 "open": "Open",
                 "subtitle": "What your agents remember from their runs — separate from uploaded documents.",
                 "title": "Agent Memory",
+                "notSetUp": "No agent-memory plugin is set up yet. To use one, enter its settings on the {plugins} page.",
+                "cannotList": "{provider} keeps what your agents remember, but it has no list of their sessions.",
                 "unavailable": "No agent-memory provider is enabled.",
                 "unavailableHint": "To use one, enable an agent-memory plugin on the {plugins} page."
             },

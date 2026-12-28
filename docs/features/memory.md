@@ -268,18 +268,18 @@ This is the half of Memory that is **not** a knowledge base: what the agents the
 
 It is **read-only by design**. Sessions are opened, written and closed by agents during runs; someone browsing the page should be able to see that history without mutating it as a side effect of looking.
 
-Agent memory lives in an external agent-memory backend rather than in Postgres — the only Postgres surface is the `memorySessionId` recorded on an agent run, which correlates the run with its session. Because the capability is plugin-backed and often not configured, the panel does not hide itself when unavailable; it says **"No agent-memory provider is enabled."** That absence is the answer to the question you came with.
+Agent memory lives in an external agent-memory backend rather than in Postgres — the only Postgres surface is the `memorySessionId` recorded on an agent run, which correlates the run with its session. Because the capability is plugin-backed and often not configured, the panel does not hide itself when unavailable; it says **"No agent-memory provider is enabled."**, or that none is set up yet when a plugin is on without its settings. That absence is the answer to the question you came with. A list that could not be loaded is shown as an error, never as an empty list.
 
-| Endpoint                                    | What it does                         |
-| ------------------------------------------- | ------------------------------------ |
-| `GET /api/agent-memory/check-availability`  | Is a provider loaded, and which one? |
-| `POST /api/agent-memory/sessions`           | Open a session                       |
-| `GET /api/agent-memory/sessions`            | List recent sessions                 |
-| `POST /api/agent-memory/sessions/:id/close` | Close an open session                |
-| `POST /api/agent-memory/save`               | Persist an observation               |
-| `POST /api/agent-memory/search`             | Search persisted memories            |
-| `POST /api/agent-memory/context`            | Build a context payload for a prompt |
-| `DELETE /api/agent-memory/entries/:id`      | Forget a single record               |
+| Endpoint                                    | What it does                                                                    |
+| ------------------------------------------- | ------------------------------------------------------------------------------- |
+| `GET /api/agent-memory/check-availability`  | Is a provider loaded, and which one? With `workId`: which one serves that Work? |
+| `POST /api/agent-memory/sessions`           | Open a session                                                                  |
+| `GET /api/agent-memory/sessions`            | List recent sessions                                                            |
+| `POST /api/agent-memory/sessions/:id/close` | Close an open session                                                           |
+| `POST /api/agent-memory/save`               | Persist an observation                                                          |
+| `POST /api/agent-memory/search`             | Search persisted memories                                                       |
+| `POST /api/agent-memory/context`            | Build a context payload for a prompt                                            |
+| `DELETE /api/agent-memory/entries/:id`      | Forget a single record                                                          |
 
 Two first-party providers ship; enable one from [Plugins](./plugins.md):
 
@@ -288,7 +288,7 @@ Two first-party providers ship; enable one from [Plugins](./plugins.md):
 | `memanto`     | A [Memanto](https://github.com/moorcheh-ai/memanto) server on Moorcheh | **The default, and auto-enabled wherever a Memanto server is configured** (`MEMANTO_BASE_URL` on the API turns it on for everyone). Semantic, typed memory (fact, decision, preference, …) with no LLM call per write. Needs a Moorcheh key or on-prem licence. |
 | `agentmemory` | An [`agentmemory`](https://github.com/rohitg00/agentmemory) server     | Zero-config and fully offline (keyless BM25 search). Agents use it when it is the only provider enabled.                                                                                                                                                        |
 
-Memanto has no list of work sessions, so with it the panel above stays empty; the memories themselves are reachable through search, recall and the agents' `memory_search` tool. The comparison behind the default is in the [Memanto plugin](../plugin-system/built-in-plugins.md#memanto-memory) section.
+Memanto has no list of work sessions, so with it the panel above says that there is no list; the memories themselves are reachable through search, recall and the agents' `memory_search` tool. The comparison behind the default is in the [Memanto plugin](../plugin-system/built-in-plugins.md#memanto-memory) section.
 
 ## Meetings
 

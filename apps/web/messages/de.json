@@ -1760,6 +1760,8 @@
                 "open": "Offen",
                 "subtitle": "Woran sich Ihre Agenten aus ihren Ausführungen erinnern, getrennt von hochgeladenen Dokumenten.",
                 "title": "Agenten-Speicher",
+                "notSetUp": "Es ist noch kein Plugin für den Agenten-Speicher eingerichtet. Geben Sie dafür auf der Seite {plugins} seine Einstellungen ein.",
+                "cannotList": "{provider} bewahrt auf, woran sich Ihre Agenten erinnern, hat aber keine Liste ihrer Sitzungen.",
                 "unavailable": "Kein Agenten-Speicher-Anbieter aktiviert.",
                 "unavailableHint": "Aktivieren Sie dafür auf der Seite {plugins} ein Plugin für den Agenten-Speicher."
             },
