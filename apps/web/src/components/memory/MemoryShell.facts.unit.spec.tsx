@@ -78,6 +78,8 @@ describe('MemoryShell — Facts block', () => {
     afterEach(() => {
         cleanup();
         vi.unstubAllGlobals();
+        window.localStorage.clear();
+        window.history.replaceState({}, '', '/');
     });
 
     it('omits the Facts block when the page passes no facts payload', () => {
@@ -92,6 +94,19 @@ describe('MemoryShell — Facts block', () => {
         );
         expect(screen.queryByTestId('memory-facts-panel')).toBeNull();
         rerender(<MemoryShell initial={initial} facts={facts} linkedFactId="fact-1" />);
+        expect(screen.getByTestId('memory-facts-panel')).toBeTruthy();
+    });
+
+    it('stays in the Library once chosen, and opens the same fact again when it is picked again', () => {
+        window.history.replaceState({}, '', '/org/ever/memory?fact=fact-1');
+        const { rerender } = render(
+            <MemoryShell initial={initial} facts={facts} linkedFactId="fact-1" />,
+        );
+        fireEvent.click(screen.getByTestId('memory-view-library'));
+        expect(screen.queryByTestId('memory-facts-panel')).toBeNull();
+        expect(window.location.search).toBe('?view=library');
+
+        rerender(<MemoryShell initial={initial} facts={{ ...facts }} linkedFactId="fact-1" />);
         expect(screen.getByTestId('memory-facts-panel')).toBeTruthy();
     });
 
