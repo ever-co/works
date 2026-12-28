@@ -402,6 +402,11 @@ their own notifications. A run you cancelled says nothing. While the same Work k
 told once: again after you dismissed the notification, or after a run that worked in between. An account
 problem names its cause, and comes through even while a notification without a cause is still open.
 
+What can happen again is told again after you dismissed the notification: `budget_threshold_warning` and
+`budget_threshold_reached` once in each month, `schedule_paused` for each new pause, and
+`ai_provider_error` at the earliest a day after the last one, so that a provider that fails on every call
+does not send an e-mail each time. While the notification is still open, the same thing is not told twice.
+
 `work_generation_finished` and `agent_run_finished` are **off** until you switch on In-app, Email or one
 of your channels for them in **Settings → Notifications**. Until then they write nothing, not even in
 the bell: the same runs are already in the Live Feed and on the Work or Agent. The Agent event covers
