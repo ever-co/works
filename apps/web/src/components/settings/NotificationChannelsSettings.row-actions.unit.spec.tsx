@@ -12,6 +12,7 @@ const actions = vi.hoisted(() => ({
     listNotificationChannelDeliveries: vi.fn(),
 }));
 vi.mock('@/app/actions/notification-channels', () => actions);
+vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 
 import { NotificationChannelsSettings } from './NotificationChannelsSettings';
 
