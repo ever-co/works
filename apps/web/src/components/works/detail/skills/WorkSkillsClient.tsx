@@ -40,12 +40,16 @@ function replaceRow(rows: TargetSkillBinding[], next: TargetSkillBinding): Targe
     });
 }
 
+function withoutId(ids: ReadonlySet<string>, done: string): ReadonlySet<string> {
+    return new Set([...ids].filter((id) => id !== done));
+}
+
 /** The Skills tab of a Work: which Skills it uses, and what each is used for. */
 export function WorkSkillsClient({ workId, hasGeneration, initialSkills, initialError }: Props) {
     const t = useTranslations('dashboard.workSkills');
     const [skills, setSkills] = useState(initialSkills);
     const [error, setError] = useState(initialError);
-    const [busyId, setBusyId] = useState<string | null>(null);
+    const [busyIds, setBusyIds] = useState<ReadonlySet<string>>(new Set());
 
     const changeAttached = (change: (rows: TargetSkillBinding[]) => TargetSkillBinding[]) => {
         setSkills((current) => {
@@ -55,7 +59,7 @@ export function WorkSkillsClient({ workId, hasGeneration, initialSkills, initial
     };
 
     const run = async (id: string, task: () => Promise<void>, failedText: string) => {
-        setBusyId(id);
+        setBusyIds((ids) => new Set([...ids, id]));
         setError(null);
         try {
             await task();
@@ -64,7 +68,7 @@ export function WorkSkillsClient({ workId, hasGeneration, initialSkills, initial
             setError(readableErrorMessage(failure, failedText));
             return false;
         } finally {
-            setBusyId(null);
+            setBusyIds((ids) => withoutId(ids, id));
         }
     };
 
@@ -133,7 +137,7 @@ export function WorkSkillsClient({ workId, hasGeneration, initialSkills, initial
                     <AttachSkillPanel
                         library={skills.library}
                         attached={skills.attached}
-                        isBusy={busyId === 'attach'}
+                        isBusy={busyIds.has('attach')}
                         onAttach={attach}
                         className={CARD}
                     />
@@ -149,7 +153,7 @@ export function WorkSkillsClient({ workId, hasGeneration, initialSkills, initial
                                         key={row.id}
                                         row={row}
                                         hasGeneration={hasGeneration}
-                                        isBusy={busyId === row.id}
+                                        isBusy={busyIds.has(row.id)}
                                         onChangeUse={(use) => changeUse(row, use)}
                                         onDetach={() => detach(row)}
                                     />
@@ -170,8 +174,8 @@ export function WorkSkillsClient({ workId, hasGeneration, initialSkills, initial
                     variant="secondary"
                     size="sm"
                     onClick={reload}
-                    loading={busyId === 'reload'}
-                    disabled={busyId === 'reload'}
+                    loading={busyIds.has('reload')}
+                    disabled={busyIds.has('reload')}
                 >
                     {t('tryAgain')}
                 </Button>

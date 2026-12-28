@@ -100,6 +100,22 @@ describe('Skills tab of a Work', () => {
         );
     });
 
+    it('cannot attach a Skill twice while another change is saved in between', async () => {
+        actions.createBindingAction.mockReturnValue(new Promise(() => undefined));
+        actions.updateBindingAction.mockResolvedValue({});
+        renderTab({ attached: [makeRow(STYLE)], library: [STYLE, FACTS] });
+
+        fireEvent.click(screen.getByRole('button', { name: 'Choose from your library' }));
+        fireEvent.click(screen.getByText('Check the facts'));
+        fireEvent.click(screen.getByRole('button', { name: 'Attach' }));
+        const generation = screen.getByRole('switch', { name: 'Generation: House style' });
+        fireEvent.click(generation);
+
+        await waitFor(() => expect(generation).toBeEnabled());
+        expect(generation).toHaveAttribute('aria-checked', 'true');
+        expect(screen.getByRole('button', { name: 'Attaching…' })).toBeDisabled();
+    });
+
     it('detaches a Skill and offers it again', async () => {
         actions.deleteBindingAction.mockResolvedValue({ deleted: true });
         renderTab({ attached: [makeRow(STYLE)], library: [STYLE] });
