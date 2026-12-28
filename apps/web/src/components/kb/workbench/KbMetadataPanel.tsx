@@ -6,6 +6,7 @@ import { Lock } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { updateKbDocumentAction } from '@/app/actions/works/kb-document';
 import { lockKbDocumentAction, unlockKbDocumentAction } from '@/app/actions/works/kb-lock';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { KbGitHistoryModal } from './KbGitHistoryModal';
 import { KbAskWhyPanel } from './KbAskWhyPanel';
 import { KbSourceBadge } from './KbSourceBadge';
@@ -87,6 +88,7 @@ export function KbMetadataPanel({
         (next: KbDocumentDto) => {
             setCurrent(next);
             onPatched?.(next);
+            noteLibraryChange();
         },
         [onPatched],
     );

@@ -6,6 +6,7 @@ import { Lock } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { updateKbDocumentAction } from '@/app/actions/works/kb-document';
 import type { KbDocumentDto } from '@ever-works/contracts';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { DocumentShelfControls } from '@/components/knowledge/DocumentShelfControls';
 
 /**
@@ -72,6 +73,7 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
                 const next = result.data?.title ?? trimmed;
                 setTitle(next);
                 setSavedTitle(next);
+                noteLibraryChange();
             } else {
                 setError(result.error ?? t('workbench.contextMenu.updateFailed'));
                 setTitle(savedTitle);

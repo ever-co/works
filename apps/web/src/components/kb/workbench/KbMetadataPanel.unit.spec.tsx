@@ -29,6 +29,7 @@ vi.mock('./KbGitHistoryModal', () => ({
     KbGitHistoryModal: () => null,
 }));
 
+import { takeReaderStateChange } from '@/components/knowledge/reader-state-signal';
 import { KbMetadataPanel } from './KbMetadataPanel';
 import type { KbDocumentDto } from '@ever-works/contracts';
 
@@ -316,6 +317,25 @@ describe('KbMetadataPanel', () => {
                 body: { class: 'legal' },
             });
         });
+    });
+
+    it.each([
+        ['tells the library that its status archived the document', true],
+        ['leaves the library alone when the status was refused', false],
+    ])('%s', async (_name, success) => {
+        takeReaderStateChange();
+        const archived = { success: true, data: doc({ status: 'archived' }) };
+        updateActionMock.mockResolvedValueOnce(success ? archived : { success, error: 'no' });
+        render(<KbMetadataPanel workId="work-1" document={doc()} />);
+
+        await act(async () => {
+            fireEvent.change(screen.getByTestId('kb-workbench-metadata-status-select'), {
+                target: { value: 'archived' },
+            });
+        });
+
+        expect(updateActionMock).toHaveBeenCalledTimes(1);
+        expect(takeReaderStateChange()).toBe(success);
     });
 
     // `UpdateKbDocumentDto` takes at most 32 tags of 64 characters. Beyond

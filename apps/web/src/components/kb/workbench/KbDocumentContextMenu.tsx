@@ -348,6 +348,7 @@ export function KbDocumentContextMenu({
                     setError(tMenu(renameErrorKey(res.status, payload?.code)));
                     return;
                 }
+                noteLibraryChange();
                 const { linkRewrite, ...moved } = (await res.json()) as KbDocumentMoveResult;
                 setRenameOpen(false);
                 onPatched?.(moved);
