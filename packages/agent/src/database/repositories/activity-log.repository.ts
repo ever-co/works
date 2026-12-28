@@ -9,6 +9,8 @@ import type {
     ActivityLogQueryOptions,
     ActivityActionType,
     ActivityFeedKindFilter,
+    ActivityFeedPosition,
+    ActivityFeedPositionQuery,
     ActivityFeedQueryOptions,
     ActivityStatus,
     CreateActivityLogDto,
@@ -34,6 +36,27 @@ export interface ActivityFeedPageRows {
      */
     sortKeys: Map<string, string>;
     hasMore: boolean;
+}
+
+/** A row's place in the feed, with its timestamp as every other read hydrates it. */
+export interface ActivityFeedRowPosition extends ActivityFeedPosition {
+    at: Date;
+}
+
+/** What an away summary reads of a row: no `details`, which can be large. */
+export type ActivityFeedScanRow = Pick<
+    ActivityLog,
+    'id' | 'actionType' | 'status' | 'actorKind' | 'actorAgentId' | 'actorLabel' | 'createdAt'
+>;
+
+/** One bounded read of {@link ActivityLogRepository.scanFeedRows}. */
+export interface ActivityFeedScan {
+    /** Newest first; at most `limit` rows. */
+    rows: ActivityFeedScanRow[];
+    hasMore: boolean;
+    /** The places of the newest and the oldest row read, or `null` without rows. */
+    newest: ActivityFeedPosition | null;
+    oldest: ActivityFeedPosition | null;
 }
 
 /** Entries attributed to one agent inside a window. */
@@ -444,14 +467,7 @@ export class ActivityLogRepository {
             .limit(options.limit + 1);
 
         const { entities, raw } = await qb.getRawAndEntities();
-        const sortKeys = new Map<string, string>();
-        for (const record of raw as Array<Record<string, unknown>>) {
-            const id = record.activity_id;
-            const key = record.feed_sort_key;
-            if (typeof id === 'string' && typeof key === 'string' && FEED_SORT_KEY.test(key)) {
-                sortKeys.set(id, key);
-            }
-        }
+        const sortKeys = storedSortKeys(raw);
         // On the two text-keyed engines, deliberately NO fallback key.
         // Re-deriving one from the hydrated `createdAt` would re-introduce the
         // defect this method exists to fix: `new
@@ -478,6 +494,99 @@ export class ActivityLogRepository {
             }
         }
         return { rows, sortKeys, hasMore: entities.length > options.limit };
+    }
+
+    /**
+     * Live Feed — how many rows match, counted no further than `options.limit`
+     * so a long absence costs no more than a short one.
+     */
+    async countFeedRows(
+        options: ActivityFeedQueryOptions,
+        ownershipScope: OwnershipScope,
+    ): Promise<number> {
+        const matching = this.repository.createQueryBuilder('activity').select('activity.id', 'id');
+        this.applyFeedFilters(matching, options, ownershipScope);
+        matching.limit(options.limit);
+
+        const counted = await this.repository.manager
+            .createQueryBuilder()
+            .select('COUNT(*)', 'count')
+            .from(`(${matching.getQuery()})`, 'matching')
+            .setParameters(matching.getParameters())
+            .getRawOne<{ count: string | number }>();
+        return Number(counted?.count) || 0;
+    }
+
+    /**
+     * Live Feed — the newest matching rows in one narrow read, for counting
+     * them in memory. Reads `limit + 1` rows to answer `hasMore`.
+     */
+    async scanFeedRows(
+        options: ActivityFeedQueryOptions,
+        ownershipScope: OwnershipScope,
+    ): Promise<ActivityFeedScan> {
+        const qb = this.repository
+            .createQueryBuilder('activity')
+            .select([
+                'activity.id',
+                'activity.actionType',
+                'activity.status',
+                'activity.actorKind',
+                'activity.actorAgentId',
+                'activity.actorLabel',
+                'activity.createdAt',
+            ]);
+        this.applyFeedFilters(qb, options, ownershipScope);
+        this.addFeedSortKeySelect(qb);
+        qb.orderBy('activity.createdAt', 'DESC')
+            .addOrderBy('activity.id', 'DESC')
+            .limit(options.limit + 1);
+
+        const { entities, raw } = await qb.getRawAndEntities();
+        const sortKeys = storedSortKeys(raw);
+        const rows = entities.slice(0, options.limit);
+        const positionOf = (row: ActivityLog | undefined) =>
+            row
+                ? { createdAt: sortKeys.get(row.id) ?? toIsoText(row.createdAt), id: row.id }
+                : null;
+        return {
+            rows,
+            hasMore: entities.length > options.limit,
+            newest: positionOf(rows[0]),
+            oldest: positionOf(rows[rows.length - 1]),
+        };
+    }
+
+    /**
+     * Live Feed — where one row stands in the feed. `null` when the owner has
+     * no such row in this scope, whether it exists elsewhere or not.
+     */
+    async findFeedPosition(
+        userId: string,
+        ownershipScope: OwnershipScope,
+        query: ActivityFeedPositionQuery,
+    ): Promise<ActivityFeedRowPosition | null> {
+        const qb = this.repository
+            .createQueryBuilder('activity')
+            .select(['activity.id', 'activity.createdAt'])
+            .where('activity.userId = :feedUserId', { feedUserId: userId });
+        const ownership = ownershipSqlPredicate('activity', ownershipScope, 'feedOwnership');
+        if (ownership) {
+            qb.andWhere(ownership.clause, ownership.parameters);
+        }
+        if ('activityId' in query) {
+            qb.andWhere('activity.id = :feedActivityId', { feedActivityId: query.activityId });
+        } else {
+            qb.andWhere('activity.createdAt <= :feedNotAfter', { feedNotAfter: query.notAfter });
+        }
+        this.addFeedSortKeySelect(qb);
+        qb.orderBy('activity.createdAt', 'DESC').addOrderBy('activity.id', 'DESC').limit(1);
+
+        const { entities, raw } = await qb.getRawAndEntities();
+        const [row] = entities;
+        if (!row) return null;
+        const createdAt = storedSortKeys(raw).get(row.id) ?? toIsoText(row.createdAt);
+        return { id: row.id, createdAt, at: new Date(row.createdAt) };
     }
 
     /**
@@ -522,6 +631,50 @@ export class ActivityLogRepository {
             qb.andWhere(
                 '(activity.createdAt < :feedCursorCreatedAt OR (activity.createdAt = :feedCursorCreatedAt AND activity.id < :feedCursorId))',
                 { feedCursorCreatedAt: cursorCreatedAt, feedCursorId: options.cursor.id },
+            );
+        }
+
+        if (options.newerThan) {
+            // The id is excluded outright as well: a driver without a stored
+            // text key rounds the mark down, and its own row would come back.
+            qb.andWhere(
+                '((activity.createdAt > :feedSeenCreatedAt OR (activity.createdAt = :feedSeenCreatedAt AND activity.id > :feedSeenId)) AND activity.id <> :feedSeenId)',
+                {
+                    feedSeenCreatedAt: this.feedCursorBinding(options.newerThan.createdAt),
+                    feedSeenId: options.newerThan.id,
+                },
+            );
+        }
+
+        if (options.window) {
+            const { oldest, newest } = options.window;
+            qb.andWhere(
+                '(activity.createdAt > :feedOldestCreatedAt OR (activity.createdAt = :feedOldestCreatedAt AND activity.id >= :feedOldestId))',
+                {
+                    feedOldestCreatedAt: this.feedCursorBinding(oldest.createdAt),
+                    feedOldestId: oldest.id,
+                },
+            ).andWhere(
+                '(activity.createdAt < :feedNewestCreatedAt OR (activity.createdAt = :feedNewestCreatedAt AND activity.id <= :feedNewestId) OR activity.id = :feedNewestId)',
+                {
+                    feedNewestCreatedAt: this.feedCursorBinding(newest.createdAt),
+                    feedNewestId: newest.id,
+                },
+            );
+        }
+
+        if (options.exceptPersonActionTypes) {
+            // Spelled out for rows without a stamp: `NOT (NULL = 'user')` is
+            // NULL in SQL and would drop every one of them.
+            qb.andWhere(
+                '((activity.actorKind IS NOT NULL AND activity.actorKind <> :feedPersonActorKind) OR (activity.actorKind IS NULL AND (activity.actorAgentId IS NOT NULL OR activity.actionType NOT IN (:...feedExceptActionTypes))))',
+                {
+                    feedPersonActorKind: 'user',
+                    feedExceptActionTypes:
+                        options.exceptPersonActionTypes.length > 0
+                            ? [...options.exceptPersonActionTypes]
+                            : NO_MATCH,
+                },
             );
         }
     }
@@ -839,6 +992,23 @@ export class ActivityLogRepository {
 
         return counts;
     }
+}
+
+/** The store's own ordering text per row id, for the rows that carry a usable one. */
+function storedSortKeys(raw: unknown[]): Map<string, string> {
+    const sortKeys = new Map<string, string>();
+    for (const record of raw as Array<Record<string, unknown>>) {
+        const id = record.activity_id;
+        const key = record.feed_sort_key;
+        if (typeof id === 'string' && typeof key === 'string' && FEED_SORT_KEY.test(key)) {
+            sortKeys.set(id, key);
+        }
+    }
+    return sortKeys;
+}
+
+function toIsoText(value: Date): string {
+    return new Date(value).toISOString();
 }
 
 /**

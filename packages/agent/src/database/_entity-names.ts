@@ -48,6 +48,8 @@ export const AGENT_ENTITY_NAMES: ReadonlyArray<string> = [
     // Self-serve account deletion — the email-link token and the PII-free audit record.
     'AccountDeletionRequest',
     'ActivityLog',
+    // Live Feed (AW-04) — how far each person has seen it, one mark per scope.
+    'FeedReadState',
     // Safety rails (AW-24) — one stored rung per (scope, kind of work).
     'AutonomyGrant',
     // Agents/Skills/Tasks (PR #1019) ──
