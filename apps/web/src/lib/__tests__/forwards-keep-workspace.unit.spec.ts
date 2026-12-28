@@ -36,6 +36,11 @@ const FORWARDS = [
         target: '/activity?view=runs&g=month&status=failed',
     },
     {
+        page: '/runs from a row of the spending table',
+        open: () => RunsPage(query({ g: 'day', days: '30', tool: 'search.query' })),
+        target: '/activity?view=runs&g=day&days=30&tool=search.query',
+    },
+    {
         page: '/schedules',
         open: () => SchedulesPage(query({ status: 'active' })),
         target: '/activity?view=schedules&status=active',
