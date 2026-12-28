@@ -38,7 +38,7 @@ export function AgentFileLoad({
                 <Note>{t('toolsAdded', { amount: t('tokens', { count: addedTokens }) })}</Note>
             ) : null}
             {name === 'HEARTBEAT.md' ? <Note>{t('scheduledOnly')}</Note> : null}
-            {isCut ? <SkippedPart key={text} file={file} text={text} /> : null}
+            {isCut ? <SkippedPart key={name} file={file} text={text} /> : null}
         </div>
     );
 }
