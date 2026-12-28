@@ -154,6 +154,11 @@ export function RefusalGroupRow({
                     ))}
                 </ul>
             )}
+            {isOpen && stops && stops.length < group.count && (
+                <p className={cn(QUIET_TEXT, 'mt-2')}>
+                    {t('refusals.newestStops', { shown: stops.length, count: group.count })}
+                </p>
+            )}
         </li>
     );
 }

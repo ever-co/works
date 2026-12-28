@@ -7728,6 +7728,7 @@
                     "manyHint": "Dit lijkt op een verkeerde instelling of instructie.",
                     "showStops": "Tonen",
                     "hideStops": "Verbergen",
+                    "newestStops": "Hier staan alleen de nieuwste {shown} van {count}.",
                     "noMatch": "Er is niets gestopt dat bij deze filters past.",
                     "clearFilters": "Filters wissen",
                     "empty": "Er is de afgelopen {days} dagen niets gestopt.",

@@ -7969,6 +7969,7 @@
                     "manyHint": "Cela ressemble à un mauvais réglage ou à une mauvaise instruction.",
                     "showStops": "Les afficher",
                     "hideStops": "Les masquer",
+                    "newestStops": "Seuls les {shown} plus récents sur {count} sont affichés ici.",
                     "noMatch": "Aucun arrêt ne correspond à ces filtres.",
                     "clearFilters": "Effacer les filtres",
                     "empty": "Rien n’a été arrêté ces {days} derniers jours.",

@@ -125,6 +125,7 @@ describe('RefusalLog', () => {
 
         expect(readGroup).toHaveBeenCalledWith('storm');
         expect(screen.getByTestId('refusal-stop-9')).toHaveTextContent(storm.summary);
+        expect(screen.getByText('Only the newest 1 of 900 are listed here.')).toBeInTheDocument();
     });
 
     it('adds the older rows below the ones on screen', async () => {

@@ -7728,6 +7728,7 @@
                     "manyHint": "这看起来像是设置或指令有误。",
                     "showStops": "显示",
                     "hideStops": "隐藏",
+                    "newestStops": "此处仅显示 {count} 次中最近的 {shown} 次。",
                     "noMatch": "没有符合这些筛选条件的记录。",
                     "clearFilters": "清除筛选条件",
                     "empty": "最近 {days} 天没有操作被停下。",

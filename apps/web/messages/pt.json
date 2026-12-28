@@ -7728,6 +7728,7 @@
                     "manyHint": "Parece uma configuração ou instrução errada.",
                     "showStops": "Mostrar",
                     "hideStops": "Ocultar",
+                    "newestStops": "Aqui aparecem apenas as {shown} mais recentes de {count}.",
                     "noMatch": "Nada que corresponda a estes filtros foi parado.",
                     "clearFilters": "Limpar os filtros",
                     "empty": "Nada foi parado nos últimos {days} dias.",

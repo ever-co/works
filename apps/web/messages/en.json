@@ -8299,6 +8299,7 @@
                     "manyHint": "This looks like a wrong setting or instruction.",
                     "showStops": "Show them",
                     "hideStops": "Hide them",
+                    "newestStops": "Only the newest {shown} of {count} are listed here.",
                     "noMatch": "Nothing was stopped that matches these filters.",
                     "clearFilters": "Clear the filters",
                     "empty": "Nothing was stopped in the last {days} days.",

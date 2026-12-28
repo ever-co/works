@@ -7728,6 +7728,7 @@
                     "manyHint": "To wygląda na błędne ustawienie lub instrukcję.",
                     "showStops": "Pokaż je",
                     "hideStops": "Ukryj je",
+                    "newestStops": "Tutaj widać tylko najnowsze: {shown} z {count}.",
                     "noMatch": "Żadna zatrzymana akcja nie pasuje do tych filtrów.",
                     "clearFilters": "Wyczyść filtry",
                     "empty": "W ciągu ostatnich {days} dni nic nie zostało zatrzymane.",

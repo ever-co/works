@@ -7969,6 +7969,7 @@
                     "manyHint": "Parece un ajuste o una instrucción incorrectos.",
                     "showStops": "Mostrarlas",
                     "hideStops": "Ocultarlas",
+                    "newestStops": "Aquí solo aparecen las {shown} más recientes de {count}.",
                     "noMatch": "No se detuvo nada que coincida con estos filtros.",
                     "clearFilters": "Borrar los filtros",
                     "empty": "No se detuvo nada en los últimos {days} días.",
