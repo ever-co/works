@@ -3351,7 +3351,10 @@ export class DeployService {
         return this.startWithoutTemplate(work, user, workflows, refusal, tryDispatch);
     }
 
-    /** The website repository has no deploy workflow at all: bring its template in, then start. */
+    /**
+     * The website repository has no deploy workflow at all: bring its template in, then start. A
+     * refusal after that is only logged: its text promises that the pages were not changed.
+     */
     private async startAfterTemplateSync(
         work: Work,
         user: User,
