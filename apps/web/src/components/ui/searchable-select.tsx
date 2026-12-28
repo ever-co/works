@@ -94,7 +94,10 @@ export function SearchableSelect({
             }
         };
         const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') close();
+            if (event.key !== 'Escape') return;
+            // Inside a dialog the same key would also close the dialog with everything typed in it.
+            event.preventDefault();
+            close();
         };
         document.addEventListener('mousedown', onPointerDown);
         document.addEventListener('keydown', onKeyDown);

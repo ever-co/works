@@ -167,4 +167,14 @@ describe('SearchableSelect', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Eigenen Wert eingeben…' }));
         expect(screen.getByRole('button', { name: 'Übernehmen' })).toBeInTheDocument();
     });
+
+    it('keeps Escape for itself while the list is open, so that a dialog around it stays', () => {
+        setup();
+        const isLeftToOthers = () => fireEvent.keyDown(document.body, { key: 'Escape' });
+        expect(isLeftToOthers()).toBe(true);
+
+        fireEvent.click(screen.getByTestId('picker-trigger'));
+        expect(isLeftToOthers()).toBe(false);
+        expect(screen.queryByTestId('picker-panel')).not.toBeInTheDocument();
+    });
 });
