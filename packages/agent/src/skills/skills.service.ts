@@ -545,7 +545,9 @@ export class SkillsService {
         await this.logActivity({
             userId,
             skillId: id,
-            actionType: ActivityActionType.SKILL_INSTALLED,
+            actionType: ActivityActionType.SKILL_UPDATED,
+            summary: `Updated the skill “${updated.title}” to version ${entry.version}`,
+            details: { skillName: updated.title, version: entry.version },
         });
         await this.afterSkillWrite(updated);
         return updated;
@@ -849,6 +851,8 @@ export class SkillsService {
         userId: string;
         skillId: string;
         actionType: ActivityActionType;
+        summary?: string;
+        details?: Record<string, string>;
     }): Promise<void> {
         if (!this.activityLog) return;
         try {
@@ -859,8 +863,8 @@ export class SkillsService {
                 action: args.actionType,
                 actionType: args.actionType,
                 status: ActivityStatus.COMPLETED,
-                summary: `Skill ${args.skillId} — ${args.actionType}`,
-                details: { resourceType: 'skill', resourceId: args.skillId },
+                summary: args.summary ?? `Skill ${args.skillId} — ${args.actionType}`,
+                details: { ...args.details, resourceType: 'skill', resourceId: args.skillId },
             });
         } catch (err) {
             this.logger.warn(`Failed to log activity ${args.actionType}: ${err}`);
