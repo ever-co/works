@@ -1,3 +1,6 @@
+// Only a DI token here. The real barrel loads the whole platform, sign-in included.
+jest.mock('@ever-works/agent/schedules', () => ({ SchedulesService: class {} }));
+
 import { randomUUID } from 'node:crypto';
 import { DataSource } from 'typeorm';
 import { OnboardingChecklistRepository } from '@ever-works/agent/database';
@@ -158,7 +161,8 @@ describe('OnboardingChecklistService', () => {
     });
 
     it('does not wait for a slow provider, and counts its answer when it comes', async () => {
-        jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate'] });
+        // `Date` stays real: TypeORM recognises a date column by the `Date` it was declared with.
+        jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'Date'] });
         const { sofia, provider, service } = harness();
         let answerNow: (result: unknown) => void = () => undefined;
         provider.check.mockReturnValue(new Promise((resolve) => (answerNow = resolve)));
