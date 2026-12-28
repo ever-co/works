@@ -49,7 +49,6 @@ const WORDS: ReadonlyArray<readonly [EventSourceFailureReason, ReadonlySet<strin
         'permission_missing',
         new Set([
             'missing_scope',
-            'not_in_channel',
             'team_access_not_granted',
             'restricted_action',
             'no_permission',
@@ -61,6 +60,8 @@ const WORDS: ReadonlyArray<readonly [EventSourceFailureReason, ReadonlySet<strin
             'forbidden',
         ]),
     ],
+    // Slack hides a private channel from an app that is not in it: it says there is no such channel.
+    ['not_a_member', new Set(['not_in_channel', 'channel_not_found'])],
     [
         'unreachable',
         new Set([
