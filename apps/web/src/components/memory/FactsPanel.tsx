@@ -44,6 +44,16 @@ const SKELETON_ROWS = 6;
 
 type WriteResult = { ok: true; body: unknown } | { ok: false; message: string | null };
 
+/**
+ * The list with its next page below it. A fact the page was opened on sits on top out of its
+ * turn, so the page it belongs to brings it again: it keeps its place and is listed once.
+ */
+function withNextPage(list: MemoryFactListDto, page: MemoryFactListDto): MemoryFactListDto {
+    const listed = new Set(list.facts.map((row) => row.id));
+    const added = page.facts.filter((row) => !listed.has(row.id));
+    return { ...page, facts: [...list.facts, ...added] };
+}
+
 /** Where a row sat before an optimistic change took it out of the list. */
 interface RowPlace {
     /** Its index then, or -1 when it was not in the list at all. */
@@ -195,9 +205,7 @@ export function FactsPanel({
                 setLoadFailed(false);
                 setAnsweredQuery(next.query.trim());
                 if (!next.cursor) listEpochRef.current += 1;
-                setData((previous) =>
-                    next.cursor ? { ...body, facts: [...previous.facts, ...body.facts] } : body,
-                );
+                setData((previous) => (next.cursor ? withNextPage(previous, body) : body));
             } catch {
                 // An aborted request lands here too, and is intentionally a no-op.
                 if (inflightRef.current === controller && !controller.signal.aborted) {
