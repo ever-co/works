@@ -1,6 +1,10 @@
 import { NotFoundException } from '@nestjs/common';
 import { AgentScope } from '../../entities/agent.entity';
 import { AgentTemplatesService } from '../agent-templates.service';
+import {
+    AGENT_TEMPLATE_SETUP_FAILED_CODE,
+    AgentTemplateSetupFailedError,
+} from '../agent-template-setup-error';
 import { getAgentTemplate } from '../agent-templates';
 import type { AgentsService } from '../agents.service';
 import type { AgentFileService } from '../agent-file.service';
@@ -180,5 +184,78 @@ describe('AgentTemplatesService', () => {
 
         expect(agents.create).toHaveBeenCalled();
         expect(result).toBe(AFTER_GUARDRAILS);
+    });
+
+    describe('when the set-up fails after the Agent was created', () => {
+        const NOTHING_CREATED = 'The Agent could not be set up. Nothing was created. Try again.';
+
+        function makeFailingService() {
+            const made = makeService();
+            const agents = {
+                ...made.agents,
+                deleteHard: jest.fn().mockResolvedValue({ deleted: true }),
+                archive: jest.fn().mockResolvedValue({ archived: true }),
+                resume: jest.fn(),
+            };
+            const service = new AgentTemplatesService(
+                agents as unknown as AgentsService,
+                made.files as unknown as AgentFileService,
+            );
+            return { service, agents, files: made.files };
+        }
+
+        it('takes the Agent away again when its instructions cannot be written', async () => {
+            const { service, agents, files } = makeFailingService();
+            files.write.mockRejectedValue(new Error('storage did not answer'));
+
+            await expect(service.createFromTemplate('user-1', 'seo-auditor')).rejects.toThrow(
+                NOTHING_CREATED,
+            );
+
+            expect(agents.deleteHard).toHaveBeenCalledWith('user-1', 'agent-1', undefined);
+            expect(agents.archive).not.toHaveBeenCalled();
+        });
+
+        it('takes the Agent away again when its limits or its activation fail', async () => {
+            const limits = makeFailingService();
+            limits.agents.setGuardrails.mockRejectedValue(new Error('timeout'));
+            await expect(
+                limits.service.createFromTemplate('user-1', 'seo-auditor'),
+            ).rejects.toThrow(NOTHING_CREATED);
+            expect(limits.files.write).not.toHaveBeenCalled();
+            expect(limits.agents.deleteHard).toHaveBeenCalledTimes(1);
+
+            const activation = makeFailingService();
+            activation.agents.resume.mockRejectedValue(new Error('timeout'));
+            await expect(
+                activation.service.createFromTemplate('user-1', 'seo-auditor', { activate: true }),
+            ).rejects.toThrow(NOTHING_CREATED);
+            expect(activation.agents.deleteHard).toHaveBeenCalledTimes(1);
+        });
+
+        it('archives the Agent and names it when it cannot be deleted', async () => {
+            const { service, agents, files } = makeFailingService();
+            files.write.mockRejectedValue(new Error('storage did not answer'));
+            agents.deleteHard.mockRejectedValue(new Error('storage did not answer'));
+
+            const failure = await service
+                .createFromTemplate('user-1', 'seo-auditor')
+                .catch((error: unknown) => error);
+
+            expect(failure).toBeInstanceOf(AgentTemplateSetupFailedError);
+            expect((failure as AgentTemplateSetupFailedError).getResponse()).toMatchObject({
+                code: AGENT_TEMPLATE_SETUP_FAILED_CODE,
+                agentLeft: { id: 'agent-1', name: 'Outreach Drafter', archived: true },
+            });
+        });
+
+        it('leaves a refused create as it was', async () => {
+            const { service, agents } = makeFailingService();
+            const refusal = new NotFoundException('Mission not found.');
+            agents.create.mockRejectedValue(refusal);
+
+            await expect(service.createFromTemplate('user-1', 'seo-auditor')).rejects.toBe(refusal);
+            expect(agents.deleteHard).not.toHaveBeenCalled();
+        });
     });
 });
