@@ -323,6 +323,8 @@ export interface ListTasksQuery {
     includeDelivery?: boolean;
     /** Row order: `updatedAt` (the API default — omitted) or `createdAt` (newest first). */
     orderBy?: 'updatedAt' | 'createdAt';
+    /** Only Tasks this Agent takes part in: as assignee, reviewer, approver or own Agent. */
+    involvedAgentId?: string;
 }
 
 function buildQuery(q: ListTasksQuery = {}): string {
@@ -346,6 +348,7 @@ function buildQuery(q: ListTasksQuery = {}): string {
     if (q.includeDelivery) params.set('includeDelivery', 'true');
     if (q.view && q.view !== 'mine') params.set('view', q.view);
     if (q.orderBy === 'createdAt') params.set('orderBy', 'createdAt');
+    if (q.involvedAgentId) params.set('involvedAgentId', q.involvedAgentId);
     const s = params.toString();
     return s ? `?${s}` : '';
 }

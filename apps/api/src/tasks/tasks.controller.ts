@@ -512,6 +512,12 @@ export class TasksController {
         description:
             "Row order: 'updatedAt' (default) = most recently updated first; 'createdAt' = newest first. Unknown = default.",
     })
+    @ApiQuery({
+        name: 'involvedAgentId',
+        required: false,
+        description:
+            'Only Tasks this Agent (UUID) takes part in: as assignee, reviewer, approver or as the own Agent of the Task',
+    })
     @HttpCode(HttpStatus.OK)
     async list(
         @CurrentUser() auth: AuthenticatedUser,
@@ -544,6 +550,8 @@ export class TasksController {
         // APW-08 T36 (FR-55, review of #3061) — `createdAt` = newest first, for a list whose
         // rows agents keep updating. Appended LAST (positional specs); anything else = default.
         @Query('orderBy') orderBy?: string,
+        // The Agent page's "Recent Tasks". Appended LAST (positional specs).
+        @Query('involvedAgentId', new ParseUUIDPipe({ optional: true })) involvedAgentId?: string,
     ) {
         const deliveryStates = this.parseDeliveryStateList(deliveryState);
         const filter: ListTasksFilter = {
@@ -562,6 +570,7 @@ export class TasksController {
             includeHidden: includeHidden === 'true',
             ...(deliveryStates ? { deliveryState: deliveryStates } : {}),
             ...(orderBy === 'createdAt' ? { orderBy: 'createdAt' as const } : {}),
+            ...(involvedAgentId ? { involvedAgentId } : {}),
             limit: limit ? Math.min(200, Math.max(1, parseInt(limit, 10) || 50)) : 50,
             offset: offset ? Math.max(0, parseInt(offset, 10) || 0) : 0,
         };
