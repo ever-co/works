@@ -21,7 +21,6 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { Textarea } from '@/components/ui/textarea';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
@@ -45,8 +44,10 @@ import type {
     MissionAttachmentRow,
     MissionGoalLinkDto,
     MissionOutcome,
+    MissionType,
     MissionWorkRelationDto,
     OwnerBudgetSummary,
+    UpdateMissionInput,
 } from '@/lib/api/missions';
 import type { WorkProposal } from '@/lib/api/work-proposals';
 import { readableErrorMessage } from '@/lib/readable-error-message';
@@ -63,6 +64,7 @@ import { MISSION_TITLE_MAX_LENGTH, MissionEditDialog } from './MissionEditDialog
 import { MissionActivityPanel } from './MissionActivityPanel';
 import { MissionGuardrailsCard } from './MissionGuardrailsCard';
 import { MissionLiveRunsPanel } from './MissionLiveRunsPanel';
+import { MissionScheduleFields } from './MissionScheduleFields';
 import { MissionSpendHistory } from './MissionSpendHistory';
 import { MissionTeamPanel } from './MissionTeamPanel';
 import {
@@ -234,7 +236,10 @@ export function MissionDetailClient({
     const [completeOpen, setCompleteOpen] = useState(false);
     const [outcomeDraft, setOutcomeDraft] = useState<'' | MissionOutcome>('');
 
+    const [typeDraft, setTypeDraft] = useState<MissionType>(mission.type);
     const [scheduleDraft, setScheduleDraft] = useState<string>(mission.schedule ?? '');
+    const [scheduleAsked, setScheduleAsked] = useState(false);
+    const isScheduleEmpty = typeDraft === 'scheduled' && scheduleDraft.trim() === '';
     const [autoBuildDraft, setAutoBuildDraft] = useState<boolean>(mission.autoBuildWorks);
     const [capInherit, setCapInherit] = useState<boolean>(mission.outstandingIdeasCap === null);
     const [capValue, setCapValue] = useState<FieldNumber>(mission.outstandingIdeasCap ?? 20);
@@ -279,6 +284,8 @@ export function MissionDetailClient({
     const taskOutputWorks = missionTaskOutputWorks(workRelations);
 
     const saveSettings = () => {
+        setScheduleAsked(isScheduleEmpty);
+        if (isScheduleEmpty) return;
         const numbers = numbersToSave({
             cap: {
                 label: t('fields.outstandingCap'),
@@ -288,13 +295,15 @@ export function MissionDetailClient({
             },
         });
         if (!numbers) return;
+        const changes: UpdateMissionInput = {
+            schedule: typeDraft === 'scheduled' ? scheduleDraft.trim() : null,
+            autoBuildWorks: autoBuildDraft,
+            outstandingIdeasCap: capInherit ? null : numbers.cap,
+        };
+        if (typeDraft !== mission.type) changes.type = typeDraft;
         startSettings(async () => {
             try {
-                const updated = await updateMissionAction(mission.id, {
-                    schedule: mission.type === 'scheduled' ? scheduleDraft.trim() || null : null,
-                    autoBuildWorks: autoBuildDraft,
-                    outstandingIdeasCap: capInherit ? null : numbers.cap,
-                });
+                const updated = await updateMissionAction(mission.id, changes);
                 setMission(updated);
                 toast.success(t('toasts.settingsSaved'));
             } catch (err) {
@@ -831,21 +840,15 @@ export function MissionDetailClient({
 
                             {/* Inputs below */}
                             <div className="grid gap-4">
-                                {isScheduled && (
-                                    <label className="space-y-1.5">
-                                        <span className="text-xs text-text-muted dark:text-text-muted-dark">
-                                            {t('fields.schedule')}
-                                        </span>
-                                        <Textarea
-                                            dir="ltr"
-                                            value={scheduleDraft}
-                                            onChange={(e) => setScheduleDraft(e.target.value)}
-                                            rows={1}
-                                            placeholder="0 9 * * MON"
-                                            className="font-mono text-xs"
-                                        />
-                                    </label>
-                                )}
+                                <MissionScheduleFields
+                                    mission={mission}
+                                    type={typeDraft}
+                                    onTypeChange={setTypeDraft}
+                                    schedule={scheduleDraft}
+                                    onScheduleChange={setScheduleDraft}
+                                    canEdit={canEdit}
+                                    isScheduleMissing={scheduleAsked && isScheduleEmpty}
+                                />
                                 {!capInherit && (
                                     <NumberInput
                                         label={t('fields.outstandingCap')}
