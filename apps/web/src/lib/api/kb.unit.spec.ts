@@ -214,5 +214,16 @@ describe('kbAPI', () => {
                 headers: { 'x-kb-base-content-hash': 'f'.repeat(64) },
             });
         });
+
+        it('deletes one document by its id', async () => {
+            serverMutationMock.mockResolvedValueOnce(undefined);
+            await kbAPI.deleteOrganizationDocument('org-1', 'doc-1');
+            expect(serverMutationMock).toHaveBeenCalledWith({
+                endpoint: '/organizations/org-1/kb/documents/doc-1',
+                data: {},
+                method: 'DELETE',
+                wrapInData: false,
+            });
+        });
     });
 });
