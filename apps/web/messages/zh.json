@@ -4818,6 +4818,11 @@
                     "title": "系统",
                     "operational": "所有系统运行正常",
                     "environment": "环境"
+                },
+                "setUp": {
+                    "action": "设置 Ever Works",
+                    "description": "在首页重新显示这些初始步骤，即使您已将其隐藏。",
+                    "failed": "无法恢复显示初始步骤，请重试。"
                 }
             }
         },
@@ -16306,6 +16311,52 @@
             "empty": "允许列表目前为空。请在上方添加软件包。",
             "confirmRemove": "要从允许列表中移除“{name}”吗？",
             "changeFailed": "无法更改允许列表。请重试。"
+        },
+        "getSetUp": {
+            "title": "开始设置",
+            "done": "已完成",
+            "notForMe": "不适合我",
+            "undo": "撤销",
+            "couldNotCheck": "无法检查",
+            "waitingOnAdmin": "等待管理员处理",
+            "nothingToApprove": "暂无需要审批的事项",
+            "close": "关闭",
+            "hide": "隐藏",
+            "hidden": "已隐藏。您可以从“帮助”中恢复显示。",
+            "actionFailed": "操作未成功，请重试。",
+            "counter": "{done}/{total}",
+            "counterSkipped": "{done}/{total} · 已跳过 {skipped} 项",
+            "allDone": "全部完成",
+            "completedLine": "很好，一切就绪。",
+            "dismiss": "关闭",
+            "failedLabel": "您的设置进度",
+            "milestones": {
+                "connectProvider": {
+                    "title": "连接您的 AI 提供商",
+                    "sub": "让您的智能体能够思考。",
+                    "action": "连接提供商"
+                },
+                "meetAgents": {
+                    "title": "认识您的智能体",
+                    "sub": "根据您的工作组建的小团队。",
+                    "action": "设置我的智能体"
+                },
+                "shipTask": {
+                    "title": "完成您的第一个任务",
+                    "sub": "交给智能体一件小事，看着它完成。",
+                    "action": "创建任务"
+                },
+                "resolveDecision": {
+                    "title": "回答您的第一个决策",
+                    "sub": "智能体在做有风险的事之前会先询问您。",
+                    "action": "打开决策"
+                },
+                "scheduleJob": {
+                    "title": "为一项工作设置计划",
+                    "sub": "让一些事情无需您也能运行。",
+                    "action": "打开计划任务"
+                }
+            }
         },
         "sharing": {
             "title": "共享",

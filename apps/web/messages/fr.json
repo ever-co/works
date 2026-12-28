@@ -4849,6 +4849,11 @@
                     "title": "Système",
                     "operational": "Tous les systèmes sont opérationnels",
                     "environment": "Environnement"
+                },
+                "setUp": {
+                    "action": "Configurer Ever Works",
+                    "description": "Affiche de nouveau les premières étapes sur l'accueil, même après les avoir masquées.",
+                    "failed": "Impossible de réafficher les premières étapes. Réessayez."
                 }
             }
         },
@@ -16305,6 +16310,52 @@
             "empty": "La liste est encore vide. Ajoutez un paquet ci-dessus.",
             "confirmRemove": "Retirer « {name} » de la liste des plugins autorisés ?",
             "changeFailed": "La liste des plugins autorisés n'a pas pu être modifiée. Veuillez réessayer."
+        },
+        "getSetUp": {
+            "title": "Bien démarrer",
+            "done": "Fait",
+            "notForMe": "Pas pour moi",
+            "undo": "Annuler",
+            "couldNotCheck": "Vérification impossible",
+            "waitingOnAdmin": "En attente d'un administrateur",
+            "nothingToApprove": "Rien à approuver pour l'instant",
+            "close": "Fermer",
+            "hide": "Masquer",
+            "hidden": "Masqué. Vous pouvez le retrouver depuis l'aide.",
+            "actionFailed": "Cela n'a pas fonctionné. Réessayez.",
+            "counter": "{done} sur {total}",
+            "counterSkipped": "{done} sur {total} · {skipped} ignorée(s)",
+            "allDone": "Tout est fait",
+            "completedLine": "C'est bon, vous êtes prêt.",
+            "dismiss": "Fermer",
+            "failedLabel": "la progression de votre configuration",
+            "milestones": {
+                "connectProvider": {
+                    "title": "Connecter votre fournisseur d'IA",
+                    "sub": "Pour que vos agents puissent réfléchir.",
+                    "action": "Connecter un fournisseur"
+                },
+                "meetAgents": {
+                    "title": "Découvrez vos agents",
+                    "sub": "Une petite équipe, selon ce que vous faites.",
+                    "action": "Configurer mes agents"
+                },
+                "shipTask": {
+                    "title": "Terminer votre première tâche",
+                    "sub": "Confiez une petite chose à un agent et voyez-la aboutir.",
+                    "action": "Créer une tâche"
+                },
+                "resolveDecision": {
+                    "title": "Répondre à votre première décision",
+                    "sub": "Vos agents demandent avant toute action risquée.",
+                    "action": "Ouvrir les décisions"
+                },
+                "scheduleJob": {
+                    "title": "Planifier un travail",
+                    "sub": "Pour que quelque chose tourne sans vous.",
+                    "action": "Ouvrir les planifications"
+                }
+            }
         },
         "sharing": {
             "title": "Partage",

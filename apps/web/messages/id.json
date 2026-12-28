@@ -4818,6 +4818,11 @@
                     "title": "Sistem",
                     "operational": "Semua sistem beroperasi",
                     "environment": "Lingkungan"
+                },
+                "setUp": {
+                    "action": "Siapkan Ever Works",
+                    "description": "Menampilkan lagi langkah awal di Beranda, juga setelah Anda menyembunyikannya.",
+                    "failed": "Langkah awal tidak dapat ditampilkan lagi. Coba lagi."
                 }
             }
         },
@@ -16306,6 +16311,52 @@
             "empty": "Daftar masih kosong. Tambahkan paket di atas.",
             "confirmRemove": "Hapus \"{name}\" dari daftar plugin yang diizinkan?",
             "changeFailed": "Daftar plugin yang diizinkan tidak dapat diubah. Silakan coba lagi."
+        },
+        "getSetUp": {
+            "title": "Langkah awal",
+            "done": "Selesai",
+            "notForMe": "Bukan untuk saya",
+            "undo": "Urungkan",
+            "couldNotCheck": "Tidak dapat diperiksa",
+            "waitingOnAdmin": "Menunggu admin",
+            "nothingToApprove": "Belum ada yang perlu disetujui",
+            "close": "Tutup",
+            "hide": "Sembunyikan",
+            "hidden": "Disembunyikan. Anda dapat menampilkannya lagi dari Bantuan.",
+            "actionFailed": "Itu tidak berhasil. Coba lagi.",
+            "counter": "{done} dari {total}",
+            "counterSkipped": "{done} dari {total} · {skipped} dilewati",
+            "allDone": "Semua selesai",
+            "completedLine": "Bagus, semuanya sudah siap.",
+            "dismiss": "Tutup",
+            "failedLabel": "progres penyiapan Anda",
+            "milestones": {
+                "connectProvider": {
+                    "title": "Hubungkan penyedia AI Anda",
+                    "sub": "Agar agen Anda dapat berpikir.",
+                    "action": "Hubungkan penyedia"
+                },
+                "meetAgents": {
+                    "title": "Kenali agen Anda",
+                    "sub": "Tim kecil, sesuai dengan pekerjaan Anda.",
+                    "action": "Siapkan agen saya"
+                },
+                "shipTask": {
+                    "title": "Selesaikan tugas pertama Anda",
+                    "sub": "Beri agen sesuatu yang kecil dan lihat hasilnya selesai.",
+                    "action": "Buat tugas"
+                },
+                "resolveDecision": {
+                    "title": "Jawab keputusan pertama Anda",
+                    "sub": "Agen Anda bertanya sebelum melakukan hal yang berisiko.",
+                    "action": "Buka keputusan"
+                },
+                "scheduleJob": {
+                    "title": "Jadwalkan satu pekerjaan",
+                    "sub": "Agar ada yang berjalan tanpa Anda.",
+                    "action": "Buka jadwal"
+                }
+            }
         },
         "sharing": {
             "title": "Berbagi",

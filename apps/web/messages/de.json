@@ -4849,6 +4849,11 @@
                     "title": "System",
                     "operational": "Alle Systeme betriebsbereit",
                     "environment": "Umgebung"
+                },
+                "setUp": {
+                    "action": "Ever Works einrichten",
+                    "description": "Zeigt die ersten Schritte wieder auf der Startseite, auch wenn Sie sie ausgeblendet haben.",
+                    "failed": "Die ersten Schritte konnten nicht zurückgeholt werden. Versuchen Sie es erneut."
                 }
             }
         },
@@ -16305,6 +16310,52 @@
             "empty": "Die Zulassungsliste ist noch leer. Fügen Sie oben ein Paket hinzu.",
             "confirmRemove": "„{name}“ von der Zulassungsliste entfernen?",
             "changeFailed": "Die Zulassungsliste konnte nicht geändert werden. Bitte versuchen Sie es erneut."
+        },
+        "getSetUp": {
+            "title": "Einrichten",
+            "done": "Erledigt",
+            "notForMe": "Nichts für mich",
+            "undo": "Rückgängig",
+            "couldNotCheck": "Nicht prüfbar",
+            "waitingOnAdmin": "Wartet auf einen Admin",
+            "nothingToApprove": "Noch nichts freizugeben",
+            "close": "Schließen",
+            "hide": "Ausblenden",
+            "hidden": "Ausgeblendet. Über die Hilfe holen Sie es zurück.",
+            "actionFailed": "Das hat nicht geklappt. Versuchen Sie es erneut.",
+            "counter": "{done} von {total}",
+            "counterSkipped": "{done} von {total} · {skipped} übersprungen",
+            "allDone": "Alles erledigt",
+            "completedLine": "Schön, Sie sind startklar.",
+            "dismiss": "Ausblenden",
+            "failedLabel": "Ihr Einrichtungsfortschritt",
+            "milestones": {
+                "connectProvider": {
+                    "title": "KI-Anbieter verbinden",
+                    "sub": "Damit Ihre Agenten denken können.",
+                    "action": "Anbieter verbinden"
+                },
+                "meetAgents": {
+                    "title": "Lernen Sie Ihre Agenten kennen",
+                    "sub": "Ein kleines Team, passend zu Ihrer Arbeit.",
+                    "action": "Meine Agenten einrichten"
+                },
+                "shipTask": {
+                    "title": "Die erste Aufgabe abschließen",
+                    "sub": "Geben Sie einem Agenten etwas Kleines und sehen Sie das Ergebnis.",
+                    "action": "Aufgabe erstellen"
+                },
+                "resolveDecision": {
+                    "title": "Die erste Entscheidung beantworten",
+                    "sub": "Ihre Agenten fragen, bevor sie etwas Riskantes tun.",
+                    "action": "Entscheidungen öffnen"
+                },
+                "scheduleJob": {
+                    "title": "Eine Arbeit zeitlich planen",
+                    "sub": "Damit etwas ohne Sie läuft.",
+                    "action": "Zeitpläne öffnen"
+                }
+            }
         },
         "sharing": {
             "title": "Freigabe",

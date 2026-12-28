@@ -4818,6 +4818,11 @@
                     "title": "システム",
                     "operational": "すべてのシステムが正常に稼働中",
                     "environment": "環境"
+                },
+                "setUp": {
+                    "action": "Ever Worksを設定する",
+                    "description": "非表示にした後でも、はじめの設定をホームに再び表示します。",
+                    "failed": "はじめの設定を再表示できませんでした。もう一度お試しください。"
                 }
             }
         },
@@ -16306,6 +16311,52 @@
             "empty": "許可リストはまだ空です。上でパッケージを追加してください。",
             "confirmRemove": "「{name}」を許可リストから削除しますか？",
             "changeFailed": "許可リストを変更できませんでした。もう一度お試しください。"
+        },
+        "getSetUp": {
+            "title": "はじめの設定",
+            "done": "完了",
+            "notForMe": "自分には不要",
+            "undo": "元に戻す",
+            "couldNotCheck": "確認できませんでした",
+            "waitingOnAdmin": "管理者の対応待ち",
+            "nothingToApprove": "承認が必要なものはまだありません",
+            "close": "閉じる",
+            "hide": "非表示にする",
+            "hidden": "非表示にしました。ヘルプから再表示できます。",
+            "actionFailed": "うまくいきませんでした。もう一度お試しください。",
+            "counter": "{total}件中{done}件",
+            "counterSkipped": "{total}件中{done}件・{skipped}件スキップ",
+            "allDone": "すべて完了",
+            "completedLine": "準備が整いました。",
+            "dismiss": "閉じる",
+            "failedLabel": "設定の進み具合",
+            "milestones": {
+                "connectProvider": {
+                    "title": "AI プロバイダーを接続する",
+                    "sub": "エージェントが考えられるようになります。",
+                    "action": "プロバイダーを接続"
+                },
+                "meetAgents": {
+                    "title": "エージェントのご紹介",
+                    "sub": "仕事の内容に合わせた小さなチームです。",
+                    "action": "エージェントを設定"
+                },
+                "shipTask": {
+                    "title": "最初のタスクを完了させる",
+                    "sub": "エージェントに小さな仕事を任せ、仕上がりを確かめましょう。",
+                    "action": "タスクを作成"
+                },
+                "resolveDecision": {
+                    "title": "最初の判断に答える",
+                    "sub": "エージェントはリスクのあることをする前に確認します。",
+                    "action": "判断待ちを開く"
+                },
+                "scheduleJob": {
+                    "title": "仕事を1つスケジュールする",
+                    "sub": "あなたがいなくても動くようになります。",
+                    "action": "スケジュールを開く"
+                }
+            }
         },
         "sharing": {
             "title": "共有",

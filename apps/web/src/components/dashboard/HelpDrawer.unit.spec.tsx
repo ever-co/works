@@ -104,4 +104,17 @@ describe('HelpDrawer — the Manual tab (AW-25) beside the existing four', () =>
         fireEvent.click(screen.getByRole('tab', { name: 'dashboard.header.help.tabs.tips' }));
         expect(screen.getByText(label)).toBeInTheDocument();
     });
+
+    it('brings the setup checklist back from the Manual and from Tips', () => {
+        const onClose = vi.fn();
+        const onShowChecklist = vi.fn();
+        render(<HelpDrawer open onClose={onClose} onShowChecklist={onShowChecklist} />);
+
+        fireEvent.click(screen.getByRole('button', { name: /help\.setUp\.action/ }));
+        expect(onShowChecklist).toHaveBeenCalledTimes(1);
+        expect(onClose).toHaveBeenCalledTimes(1);
+
+        fireEvent.click(screen.getByRole('tab', { name: 'dashboard.header.help.tabs.tips' }));
+        expect(screen.getByText('dashboard.header.help.setUp.action')).toBeInTheDocument();
+    });
 });

@@ -4818,6 +4818,11 @@
                     "title": "System",
                     "operational": "Wszystkie systemy działają",
                     "environment": "Środowisko"
+                },
+                "setUp": {
+                    "action": "Skonfiguruj Ever Works",
+                    "description": "Pokazuje pierwsze kroki znów na stronie głównej, także po ich ukryciu.",
+                    "failed": "Nie udało się przywrócić pierwszych kroków. Spróbuj ponownie."
                 }
             }
         },
@@ -16306,6 +16311,52 @@
             "empty": "Lista jest jeszcze pusta. Dodaj pakiet powyżej.",
             "confirmRemove": "Usunąć „{name}” z listy dozwolonych wtyczek?",
             "changeFailed": "Nie udało się zmienić listy dozwolonych wtyczek. Spróbuj ponownie."
+        },
+        "getSetUp": {
+            "title": "Pierwsze kroki",
+            "done": "Gotowe",
+            "notForMe": "To nie dla mnie",
+            "undo": "Cofnij",
+            "couldNotCheck": "Nie udało się sprawdzić",
+            "waitingOnAdmin": "Czeka na administratora",
+            "nothingToApprove": "Nie ma jeszcze nic do zatwierdzenia",
+            "close": "Zamknij",
+            "hide": "Ukryj",
+            "hidden": "Ukryto. Możesz to przywrócić z Pomocy.",
+            "actionFailed": "Nie udało się. Spróbuj ponownie.",
+            "counter": "{done} z {total}",
+            "counterSkipped": "{done} z {total} · pominięte: {skipped}",
+            "allDone": "Wszystko gotowe",
+            "completedLine": "Świetnie, wszystko jest skonfigurowane.",
+            "dismiss": "Zamknij",
+            "failedLabel": "postępu konfiguracji",
+            "milestones": {
+                "connectProvider": {
+                    "title": "Połącz dostawcę AI",
+                    "sub": "Aby Twoi agenci mogli myśleć.",
+                    "action": "Połącz dostawcę"
+                },
+                "meetAgents": {
+                    "title": "Poznaj swoich agentów",
+                    "sub": "Mały zespół dobrany do tego, co robisz.",
+                    "action": "Skonfiguruj moich agentów"
+                },
+                "shipTask": {
+                    "title": "Ukończ pierwsze zadanie",
+                    "sub": "Daj agentowi coś małego i zobacz gotowy wynik.",
+                    "action": "Utwórz zadanie"
+                },
+                "resolveDecision": {
+                    "title": "Odpowiedz na pierwszą decyzję",
+                    "sub": "Twoi agenci pytają, zanim zrobią coś ryzykownego.",
+                    "action": "Otwórz decyzje"
+                },
+                "scheduleJob": {
+                    "title": "Zaplanuj jedną pracę",
+                    "sub": "Aby coś działało bez Ciebie.",
+                    "action": "Otwórz harmonogramy"
+                }
+            }
         },
         "sharing": {
             "title": "Udostępnianie",

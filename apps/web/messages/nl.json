@@ -4818,6 +4818,11 @@
                     "title": "Systeem",
                     "operational": "Alle systemen operationeel",
                     "environment": "Omgeving"
+                },
+                "setUp": {
+                    "action": "Ever Works instellen",
+                    "description": "Toont de eerste stappen weer op Home, ook nadat je ze hebt verborgen.",
+                    "failed": "De eerste stappen konden niet worden teruggehaald. Probeer het opnieuw."
                 }
             }
         },
@@ -16306,6 +16311,52 @@
             "empty": "De lijst is nog leeg. Voeg hierboven een pakket toe.",
             "confirmRemove": "\"{name}\" uit de lijst met toegestane plug-ins verwijderen?",
             "changeFailed": "De lijst met toegestane plug-ins kon niet worden gewijzigd. Probeer het opnieuw."
+        },
+        "getSetUp": {
+            "title": "Aan de slag",
+            "done": "Klaar",
+            "notForMe": "Niets voor mij",
+            "undo": "Ongedaan maken",
+            "couldNotCheck": "Controleren lukte niet",
+            "waitingOnAdmin": "Wacht op een beheerder",
+            "nothingToApprove": "Nog niets om goed te keuren",
+            "close": "Sluiten",
+            "hide": "Verbergen",
+            "hidden": "Verborgen. Via Hulp haal je het terug.",
+            "actionFailed": "Dat lukte niet. Probeer het opnieuw.",
+            "counter": "{done} van {total}",
+            "counterSkipped": "{done} van {total} · {skipped} overgeslagen",
+            "allDone": "Alles klaar",
+            "completedLine": "Mooi, je bent er klaar voor.",
+            "dismiss": "Sluiten",
+            "failedLabel": "de voortgang van je installatie",
+            "milestones": {
+                "connectProvider": {
+                    "title": "Koppel je AI-provider",
+                    "sub": "Zodat je agenten kunnen nadenken.",
+                    "action": "Provider koppelen"
+                },
+                "meetAgents": {
+                    "title": "Maak kennis met je agenten",
+                    "sub": "Een klein team, op basis van wat je doet.",
+                    "action": "Mijn agenten instellen"
+                },
+                "shipTask": {
+                    "title": "Rond je eerste taak af",
+                    "sub": "Geef een agent iets kleins en zie het af komen.",
+                    "action": "Taak aanmaken"
+                },
+                "resolveDecision": {
+                    "title": "Beantwoord je eerste beslissing",
+                    "sub": "Je agenten vragen het voordat ze iets riskants doen.",
+                    "action": "Beslissingen openen"
+                },
+                "scheduleJob": {
+                    "title": "Zet één klus op de planning",
+                    "sub": "Zodat er iets loopt zonder jou.",
+                    "action": "Planningen openen"
+                }
+            }
         },
         "sharing": {
             "title": "Delen",

@@ -4818,6 +4818,11 @@
                     "title": "Hệ thống",
                     "operational": "Tất cả hệ thống đang hoạt động",
                     "environment": "Môi trường"
+                },
+                "setUp": {
+                    "action": "Thiết lập Ever Works",
+                    "description": "Hiện lại những bước đầu tiên trên Trang chủ, kể cả sau khi bạn đã ẩn.",
+                    "failed": "Không thể hiện lại những bước đầu tiên. Hãy thử lại."
                 }
             }
         },
@@ -16306,6 +16311,52 @@
             "empty": "Danh sách còn trống. Hãy thêm một gói ở trên.",
             "confirmRemove": "Xóa \"{name}\" khỏi danh sách plugin được phép?",
             "changeFailed": "Không thể thay đổi danh sách plugin được phép. Vui lòng thử lại."
+        },
+        "getSetUp": {
+            "title": "Những bước đầu tiên",
+            "done": "Xong",
+            "notForMe": "Không cần với tôi",
+            "undo": "Hoàn tác",
+            "couldNotCheck": "Không kiểm tra được",
+            "waitingOnAdmin": "Đang chờ quản trị viên",
+            "nothingToApprove": "Chưa có gì cần phê duyệt",
+            "close": "Đóng",
+            "hide": "Ẩn",
+            "hidden": "Đã ẩn. Bạn có thể hiện lại từ phần Trợ giúp.",
+            "actionFailed": "Không thực hiện được. Hãy thử lại.",
+            "counter": "{done} trên {total}",
+            "counterSkipped": "{done} trên {total} · đã bỏ qua {skipped}",
+            "allDone": "Đã xong tất cả",
+            "completedLine": "Tuyệt, mọi thứ đã sẵn sàng.",
+            "dismiss": "Đóng",
+            "failedLabel": "tiến độ thiết lập của bạn",
+            "milestones": {
+                "connectProvider": {
+                    "title": "Kết nối nhà cung cấp AI",
+                    "sub": "Để các Agent của bạn có thể suy nghĩ.",
+                    "action": "Kết nối nhà cung cấp"
+                },
+                "meetAgents": {
+                    "title": "Làm quen với các Agent của bạn",
+                    "sub": "Một nhóm nhỏ, dựa trên việc bạn làm.",
+                    "action": "Thiết lập các Agent của tôi"
+                },
+                "shipTask": {
+                    "title": "Hoàn thành Task đầu tiên",
+                    "sub": "Giao cho một Agent việc nhỏ và xem nó hoàn tất.",
+                    "action": "Tạo Task"
+                },
+                "resolveDecision": {
+                    "title": "Trả lời quyết định đầu tiên",
+                    "sub": "Các Agent của bạn hỏi trước khi làm điều rủi ro.",
+                    "action": "Mở các quyết định"
+                },
+                "scheduleJob": {
+                    "title": "Đặt lịch cho một công việc",
+                    "sub": "Để có việc vẫn chạy khi không có bạn.",
+                    "action": "Mở lịch trình"
+                }
+            }
         },
         "sharing": {
             "title": "Chia sẻ",

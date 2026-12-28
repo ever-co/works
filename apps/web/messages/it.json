@@ -4818,6 +4818,11 @@
                     "title": "Sistema",
                     "operational": "Tutti i sistemi operativi",
                     "environment": "Ambiente"
+                },
+                "setUp": {
+                    "action": "Configura Ever Works",
+                    "description": "Mostra di nuovo i primi passi nella home, anche dopo averli nascosti.",
+                    "failed": "Impossibile recuperare i primi passi. Riprova."
                 }
             }
         },
@@ -16306,6 +16311,52 @@
             "empty": "L'elenco è ancora vuoto. Aggiungi un pacchetto qui sopra.",
             "confirmRemove": "Rimuovere \"{name}\" dall'elenco dei plugin consentiti?",
             "changeFailed": "Impossibile modificare l'elenco dei plugin consentiti. Riprova."
+        },
+        "getSetUp": {
+            "title": "Primi passi",
+            "done": "Fatto",
+            "notForMe": "Non fa per me",
+            "undo": "Annulla",
+            "couldNotCheck": "Verifica non riuscita",
+            "waitingOnAdmin": "In attesa di un amministratore",
+            "nothingToApprove": "Ancora nulla da approvare",
+            "close": "Chiudi",
+            "hide": "Nascondi",
+            "hidden": "Nascosto. Puoi ritrovarlo dall'aiuto.",
+            "actionFailed": "Non ha funzionato. Riprova.",
+            "counter": "{done} di {total}",
+            "counterSkipped": "{done} di {total} · {skipped} saltati",
+            "allDone": "Tutto fatto",
+            "completedLine": "Bene, sei pronto.",
+            "dismiss": "Chiudi",
+            "failedLabel": "l'avanzamento della configurazione",
+            "milestones": {
+                "connectProvider": {
+                    "title": "Collega il tuo provider di IA",
+                    "sub": "Così i tuoi agenti possono ragionare.",
+                    "action": "Collega un provider"
+                },
+                "meetAgents": {
+                    "title": "Conosci i tuoi agenti",
+                    "sub": "Un piccolo team, in base a quello che fai.",
+                    "action": "Configura i miei agenti"
+                },
+                "shipTask": {
+                    "title": "Completa il tuo primo task",
+                    "sub": "Affida qualcosa di piccolo a un agente e guardalo finire.",
+                    "action": "Crea un task"
+                },
+                "resolveDecision": {
+                    "title": "Rispondi alla tua prima decisione",
+                    "sub": "I tuoi agenti chiedono prima di fare qualcosa di rischioso.",
+                    "action": "Apri le decisioni"
+                },
+                "scheduleJob": {
+                    "title": "Pianifica un lavoro",
+                    "sub": "Così qualcosa va avanti senza di te.",
+                    "action": "Apri le pianificazioni"
+                }
+            }
         },
         "sharing": {
             "title": "Condivisione",
