@@ -1,9 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import superjson from 'superjson';
+import { createWriteStream } from 'node:fs';
+import { pipeline } from 'node:stream/promises';
 import { config } from '@ever-works/agent/config';
 import { WorkContextResponse } from '@ever-works/agent/tasks';
 import { DEMO_WORKER_HEADER, DEMO_WORKER_HEADER_VALUE } from '@ever-works/agent/demo';
 import { demoErrorFromResponseBody } from '../demo-remote-error';
+
+/** How long one file may travel: 200 MB over a slow line. */
+const FILE_DEADLINE_MS = 10 * 60_000;
 
 /** The API answered with an error. No answer at all (a timeout, no connection) is a plain `Error`. */
 export class TriggerInternalApiError extends Error {
@@ -225,6 +230,56 @@ export class TriggerInternalApiClient {
         return response.result ? superjson.deserialize(response.result as any) : undefined;
     }
 
+    /** Writes the bytes of a recording to `target`. They are streamed: a video may have 200 MB. */
+    async downloadRecording(workId: string, uploadId: string, target: string): Promise<void> {
+        const response = await this.sendFile('GET', recordingPath(workId, uploadId, 'original'));
+        if (!response.body) throw new Error('The API sent no recording');
+        await pipeline(response.body, createWriteStream(target));
+    }
+
+    /** Hands over the sound of a recording. The API starts its transcription. */
+    async sendRecordingSound(
+        workId: string,
+        uploadId: string,
+        sound: Uint8Array<ArrayBuffer>,
+        mimeType: string,
+    ): Promise<void> {
+        const path = recordingPath(workId, uploadId, 'sound');
+        await this.sendFile('POST', path, { sound, mimeType });
+    }
+
+    /** One try with a deadline that fits a file. A lost one is the job's own retry. */
+    private async sendFile(
+        method: 'GET' | 'POST',
+        path: string,
+        file?: { readonly sound: Uint8Array<ArrayBuffer>; readonly mimeType: string },
+    ): Promise<Response> {
+        const response = await fetch(this.composeUrl(path), {
+            method,
+            headers: this.headersFor(file?.mimeType ?? 'application/json'),
+            body: file?.sound,
+            signal: AbortSignal.timeout(FILE_DEADLINE_MS),
+        });
+        if (response.ok) return response;
+        const text = await response.text();
+        throw demoErrorFromResponseBody(text) ?? new TriggerInternalApiError(response.status, text);
+    }
+
+    private headersFor(contentType: string): Record<string, string> {
+        const headers: Record<string, string> = {
+            'content-type': contentType,
+            'x-trigger-secret': this.secret,
+        };
+        // Platform demo mode — the DEMO drift handshake: a worker running with `DEMO` on says
+        // so, and a demo API refuses every internal call that does not (a worker without
+        // `DEMO=true` would make unmetered AI calls and unledgered repository creates). With
+        // `DEMO` off the headers are exactly what they always were.
+        if (config.demo.isEnabled()) {
+            headers[DEMO_WORKER_HEADER] = DEMO_WORKER_HEADER_VALUE;
+        }
+        return headers;
+    }
+
     private async request<T>({
         method,
         path,
@@ -245,17 +300,7 @@ export class TriggerInternalApiClient {
         const maxRetries = retryable ? 3 : 0;
         const baseDelayMs = 500;
 
-        const headers: Record<string, string> = {
-            'content-type': 'application/json',
-            'x-trigger-secret': this.secret,
-        };
-        // Platform demo mode — the DEMO drift handshake: a worker running with `DEMO` on says
-        // so, and a demo API refuses every internal call that does not (a worker without
-        // `DEMO=true` would make unmetered AI calls and unledgered repository creates). With
-        // `DEMO` off the headers are exactly what they always were.
-        if (config.demo.isEnabled()) {
-            headers[DEMO_WORKER_HEADER] = DEMO_WORKER_HEADER_VALUE;
-        }
+        const headers = this.headersFor('application/json');
 
         let lastError: Error | undefined;
 
@@ -356,4 +401,8 @@ export class TriggerInternalApiClient {
 
         return `${trimmedBase}/${trimmedPath}`;
     }
+}
+
+function recordingPath(workId: string, uploadId: string, file: 'original' | 'sound'): string {
+    return `/kb-recordings/${encodeURIComponent(workId)}/${encodeURIComponent(uploadId)}/${file}`;
 }

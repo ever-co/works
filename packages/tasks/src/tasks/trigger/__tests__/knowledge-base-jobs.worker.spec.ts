@@ -23,6 +23,8 @@ vi.mock('@trigger.dev/sdk', async (importOriginal) => ({
 }));
 
 import '../kb-embed-document.task';
+import '../kb-normalize-video.task';
+import '../kb-transcribe.task';
 import '../kb-reembed-work.task';
 
 const PAYLOAD = {
@@ -47,6 +49,19 @@ const REEMBEDDED = {
     durationMs: 40,
 };
 
+const RECORDING = {
+    workId: PAYLOAD.workId,
+    uploadId: '00000000-0000-4000-8000-0000000000bb',
+};
+
+const TRANSCRIBED = {
+    status: 'completed',
+    documentId: PAYLOAD.documentId,
+    providerId: 'whisper-1',
+    durationSeconds: 60,
+    tokensUsed: 0,
+};
+
 const EMBEDDED = { status: 'completed', chunkCount: 2, model: 'test-embedding' };
 
 interface RemoteCall {
@@ -65,6 +80,7 @@ describe('the Knowledge Base jobs in the real worker', () => {
     let api: Server;
     let apiIsOlder: boolean;
     let calls: RemoteCall[];
+    let files: string[];
     let results: Record<string, unknown>;
     const savedUrl = process.env.TRIGGER_INTERNAL_API_URL;
     const savedSecret = process.env.TRIGGER_INTERNAL_SECRET;
@@ -76,17 +92,25 @@ describe('the Knowledge Base jobs in the real worker', () => {
 
     beforeAll(async () => {
         api = createServer(async (request, response) => {
+            if (request.url?.startsWith('/kb-recordings/')) {
+                files.push(`${request.method} ${request.url}`);
+                response.end('picture and sound');
+                return;
+            }
             const body = JSON.parse((await readBody(request)) || '{}');
             response.setHeader('content-type', 'application/json');
 
-            const result = body.name === 'KnowledgeBaseJobs' ? results[body.method] : undefined;
-            if (result && !apiIsOlder) {
+            const isKnown = body.name === 'KnowledgeBaseJobs' && body.method in results;
+            if (isKnown && !apiIsOlder) {
                 calls.push({
                     name: body.name,
                     method: body.method,
                     args: superjson.deserialize(body.args) as unknown[],
                 });
-                const answer = superjson.serialize({ status: 'done', result });
+                const answer = superjson.serialize({
+                    status: 'done',
+                    result: results[body.method],
+                });
                 response.end(JSON.stringify({ result: answer }));
                 return;
             }
@@ -116,7 +140,13 @@ describe('the Knowledge Base jobs in the real worker', () => {
     beforeEach(() => {
         apiIsOlder = false;
         calls = [];
-        results = { embedDocument: EMBEDDED, reembedWork: REEMBEDDED };
+        files = [];
+        results = {
+            embedDocument: EMBEDDED,
+            reembedWork: REEMBEDDED,
+            transcribeRecording: TRANSCRIBED,
+            failRecording: null,
+        };
     });
 
     it('hands the two ids to the API and gives its outcome', async () => {
@@ -168,6 +198,48 @@ describe('the Knowledge Base jobs in the real worker', () => {
             reason: 'vector-size-not-supported',
             workId: PAYLOAD.workId,
         });
+    }, 180_000);
+
+    it('asks the API to turn a recording into text', async () => {
+        await expect(runTask('kb-transcribe', RECORDING)).resolves.toEqual({
+            ...TRANSCRIBED,
+            ...RECORDING,
+        });
+
+        expect(calls).toEqual([
+            {
+                name: 'KnowledgeBaseJobs',
+                method: 'transcribeRecording',
+                args: [RECORDING.workId, RECORDING.uploadId, expect.any(String)],
+            },
+        ]);
+    }, 180_000);
+
+    it('gets the video from the API, and says on its row that nothing converts it', async () => {
+        const saved = process.env.KB_FFMPEG_BIN;
+        process.env.KB_FFMPEG_BIN = 'no-such-ffmpeg';
+        try {
+            const video = { ...RECORDING, mediaKind: 'video' };
+            await expect(runTask('kb-normalize-video', video)).resolves.toEqual({
+                status: 'failed',
+                reason: 'no-converter',
+                ...RECORDING,
+            });
+        } finally {
+            if (saved === undefined) delete process.env.KB_FFMPEG_BIN;
+            else process.env.KB_FFMPEG_BIN = saved;
+        }
+
+        expect(files).toEqual([
+            `GET /kb-recordings/${RECORDING.workId}/${RECORDING.uploadId}/original`,
+        ]);
+        expect(calls).toEqual([
+            {
+                name: 'KnowledgeBaseJobs',
+                method: 'failRecording',
+                args: [RECORDING.workId, RECORDING.uploadId, 'no-converter'],
+            },
+        ]);
     }, 180_000);
 
     it.each([

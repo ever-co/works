@@ -1,98 +1,56 @@
+import { randomUUID } from 'node:crypto';
 import { logger, task } from '@trigger.dev/sdk';
-import { KbTranscribePayload } from '@ever-works/agent/tasks';
-import { KnowledgeBaseTranscribeService } from '@ever-works/agent/services';
-import { DemoFeatureDisabledError } from '@ever-works/agent/demo';
-import { TriggerPluginHydratorService } from '../../trigger/worker/services/trigger-plugin-hydrator.service';
-import { TenantRuntimeBindingResolverService } from '../../trigger/worker/services/tenant-runtime-binding-resolver.service';
+import type { KbTranscribePayload } from '@ever-works/agent/tasks';
+import {
+    hasDrainedCredentials,
+    jobsOf,
+    settleFailedRecording,
+} from '../../trigger/worker/recordings/convert-recording';
+import { watchBackgroundCall } from '../../trigger/worker/utils/watch-background-call.utils';
 import { withWorkerContext } from '../../trigger/worker/utils/worker-context.utils';
+
+/** The job runtime's hard ceiling for this task, in seconds: long enough for a slow provider. */
+const MAX_DURATION_SECONDS = 1800;
+
+/** How long before that ceiling the task stops watching: one last ask takes up to 45 s. */
+const WATCH_MARGIN_MS = 60_000;
 
 /**
  * EW-643 Phase 3 slice 2 — speech-to-text task.
  *
- * Resolves the AI-provider plugin via `AiFacadeService.transcribe()`
- * (selection chain: operator pin → capability-available → throw).
- * Streams the normalized bytes through, materializes the returned text
- * as the body of a new `WorkKnowledgeDocument` with class `research`
- * (or the value of `Work.kbConfig.transcription.targetClass`).
+ * Asks the API to turn the recording of an upload into a document
+ * (`KnowledgeBaseRecordingService`). The worker owns no database and no
+ * storage, so the sound, the provider call and the document stay in the API,
+ * and only the ids cross the internal channel.
  *
- * Idempotent: the service checks for an existing
- * `WorkKnowledgeDocument` with `metadata.transcribedFromUploadId ===
- * uploadId` and returns its id on rerun — Trigger.dev replays the
- * payload on retry and we must not duplicate documents.
+ * Idempotent: a recording that has its transcript is not transcribed again.
  *
- * Failure modes that mark the upload `extractionStatus='failed'`:
- *   - `TranscriptionNotConfiguredError` — no AI plugin implements
- *     `transcribe()` AND no operator pin set
- *   - downstream provider HTTP error after the configured retry budget
- *   - input byte size exceeds the resolved provider's per-call cap
- *
- * Skipped and acked (not failed): a demo instance (`DEMO=true`), where
- * the service refuses with `DemoFeatureDisabledError` before it fetches
- * the audio and marks the upload `skipped`.
- *
- * Concurrency: keyed on `workId` so per-Work transcribe runs serialize
- * but different Works parallelise up to the queue limit.
+ * `failed` and `skipped` outcomes are acked, not retried: the upload's row
+ * already says why (no provider, too large, no speech), or the instance is a
+ * demo, or the upload is gone. Everything else is retried, and the row is
+ * marked failed after the last try.
  */
 export const kbTranscribeTask = task<'kb-transcribe', KbTranscribePayload>({
     id: 'kb-transcribe',
-    maxDuration: 1800, // 30 min — long enough for chunked audio retries
+    maxDuration: MAX_DURATION_SECONDS,
     run: async (payload) => {
+        const watchUntil = Date.now() + MAX_DURATION_SECONDS * 1000 - WATCH_MARGIN_MS;
+        const { workId, uploadId } = payload;
+
         return withWorkerContext('KbTranscribe', async (appContext) => {
-            await appContext.get(TriggerPluginHydratorService).initialize();
-
-            // EW-742 P3.2 T22 — see kb-embed-document.task.ts for pattern.
-            const binding = await appContext
-                .get(TenantRuntimeBindingResolverService)
-                .resolveForWork(payload, payload.workId);
-            if (binding.status === 'drained') {
-                logger.warn('kb-transcribe: credentials drained, skipping run', {
-                    workId: payload.workId,
-                    uploadId: payload.uploadId,
-                    providerId: binding.providerId,
-                    credentialVersion: binding.credentialVersion,
-                    tenantId: binding.tenantId,
-                });
-                return {
-                    status: 'skipped' as const,
-                    reason: 'credentials-drained' as const,
-                    workId: payload.workId,
-                    uploadId: payload.uploadId,
-                };
+            const isDrained = await hasDrainedCredentials(appContext, payload);
+            if (isDrained) {
+                return { status: 'skipped', reason: 'credentials-drained', workId, uploadId };
             }
 
-            const svc = appContext.get(KnowledgeBaseTranscribeService);
-            logger.info('kb-transcribe starting', {
-                workId: payload.workId,
-                uploadId: payload.uploadId,
-                sourceMimeType: payload.sourceMimeType,
-            });
-            let result: Awaited<ReturnType<KnowledgeBaseTranscribeService['transcribeUpload']>>;
-            try {
-                result = await svc.transcribeUpload(payload);
-            } catch (error) {
-                // Platform demo mode: no transcription (the service has
-                // marked the upload skipped). Skip and ack, not fail and retry.
-                if (!(error instanceof DemoFeatureDisabledError)) throw error;
-                logger.info('kb-transcribe: transcription disabled in the demo, skipping', {
-                    workId: payload.workId,
-                    uploadId: payload.uploadId,
-                });
-                return {
-                    status: 'skipped' as const,
-                    reason: 'transcription-disabled' as const,
-                    workId: payload.workId,
-                    uploadId: payload.uploadId,
-                };
-            }
-            return {
-                status: 'completed' as const,
-                workId: payload.workId,
-                uploadId: payload.uploadId,
-                documentId: result.documentId,
-                providerId: result.providerId,
-                durationSeconds: result.durationSeconds,
-                tokensUsed: result.tokensUsed,
-            };
+            const callId = randomUUID();
+            const outcome = await watchBackgroundCall(
+                () => jobsOf(appContext).transcribeRecording(workId, uploadId, callId),
+                watchUntil,
+            );
+            logger.info('kb-transcribe: settled', { workId, uploadId, ...outcome });
+            return { ...outcome, workId, uploadId };
         });
     },
+    onFailure: ({ payload }) => settleFailedRecording('KbTranscribe', payload),
 });

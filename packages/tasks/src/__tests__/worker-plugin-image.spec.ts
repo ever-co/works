@@ -155,6 +155,7 @@ describe('trigger.config — the installer’s registry client in the worker ima
                 options,
             }),
             additionalFiles: (options: unknown) => ({ name: 'additionalFiles', options }),
+            ffmpeg: () => ({ name: 'ffmpeg' }),
         }));
         vi.doMock('../build/collect-plugin-deps', () => ({
             collectPluginDependencies: () => ['@tavily/core@^0.5.0'],
@@ -179,6 +180,8 @@ describe('trigger.config — the installer’s registry client in the worker ima
         expect(packages).toContain(`tar@${agentRanges.tar}`);
         // The plugins' own dependencies are still collected.
         expect(packages).toContain('@tavily/core@^0.5.0');
+        // Without it no MOV and no large video becomes text.
+        expect(config.build.extensions.map(({ name }) => name)).toContain('ffmpeg');
 
         vi.doUnmock('@trigger.dev/sdk');
         vi.doUnmock('@trigger.dev/build/extensions/typescript');
