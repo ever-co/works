@@ -1,7 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Logger } from '@nestjs/common';
 import type { AgentRunExecuteResult } from '@ever-works/agent/agents';
-import { executeWithinTimeLimit } from '../trigger/worker/utils/run-time-limit.utils';
+import {
+    executeWithinTimeLimit,
+    hasUsedUpTimeLimit,
+} from '../trigger/worker/utils/run-time-limit.utils';
 
 const RUN_ID = '33333333-3333-4333-8333-333333333333';
 const HOUR_MS = 3_600_000;
@@ -88,5 +91,20 @@ describe('executeWithinTimeLimit', () => {
         const execution = start(() => Promise.reject(new Error('socket closed')));
 
         await expect(execution).rejects.toThrow('socket closed');
+    });
+});
+
+describe('hasUsedUpTimeLimit', () => {
+    beforeEach(() => vi.useFakeTimers());
+    afterEach(() => vi.useRealTimers());
+
+    it('counts from when the run was claimed', () => {
+        const span = { claimedAt: Date.now(), limitSeconds: 3600 };
+
+        vi.advanceTimersByTime(HOUR_MS - 1);
+        expect(hasUsedUpTimeLimit(span)).toBe(false);
+
+        vi.advanceTimersByTime(1);
+        expect(hasUsedUpTimeLimit(span)).toBe(true);
     });
 });

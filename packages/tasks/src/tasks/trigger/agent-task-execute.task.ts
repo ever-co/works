@@ -55,7 +55,10 @@ import { TriggerInternalModule } from '../../trigger/worker/modules/trigger-inte
 import { createTriggerLogger } from '../../trigger/worker/trigger-logger';
 // Security: import assertUuid to validate Trigger.dev payload fields before any DB access
 import { assertUuid } from '../../trigger/worker/utils/assert-uuid.utils';
-import { executeWithinTimeLimit } from '../../trigger/worker/utils/run-time-limit.utils';
+import {
+    executeWithinTimeLimit,
+    hasUsedUpTimeLimit,
+} from '../../trigger/worker/utils/run-time-limit.utils';
 
 /**
  * Security (prompt-injection hardening): chat-template control markers that
@@ -731,14 +734,15 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                 // re-delivering an old payload could not carry it).
                 delegationScope: run.delegationScope ?? null,
             };
+            const limitSeconds = effectiveRunTimeLimitSeconds(
+                agent.maxRunDurationSeconds,
+                TASK_RUN_TIME_LIMIT_SECONDS,
+            );
             const { result, reachedLimit } = await executeWithinTimeLimit({
                 runs,
                 runId: run.id,
                 claimedAt,
-                limitSeconds: effectiveRunTimeLimitSeconds(
-                    agent.maxRunDurationSeconds,
-                    TASK_RUN_TIME_LIMIT_SECONDS,
-                ),
+                limitSeconds,
                 execute: () => runner.execute(context),
             });
             if (reachedLimit) {
@@ -772,7 +776,8 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
             // so re-running the checks would grade unchanged work.
             // 'loop-detected' = the doom-loop detector (G10) called it: the
             // trail says the next attempt hits the same wall.
-            let iterateStop: 'budget' | 'agent-loop' | 'loop-detected' | null = null;
+            // 'time-limit' = the run used up its time limit between attempts.
+            let iterateStop: 'budget' | 'agent-loop' | 'loop-detected' | 'time-limit' | null = null;
             // Judgment layer G2 — the acceptance-criteria judge's latest
             // opinion, and the verdict it collapses to together with the
             // check results. `null` judgement = no judge ran (the default),
@@ -905,6 +910,11 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                     // attempts left, so the pre-judge entry conditions are
                     // unchanged.
                     while (gateVerdict === 'retry') {
+                        if (hasUsedUpTimeLimit({ claimedAt, limitSeconds })) {
+                            iterateStop = 'time-limit';
+                            break;
+                        }
+
                         // Budget consult between attempts (existing
                         // AgentBudget surface via AgentRunService — RPC).
                         // Only an explicit `allowed: false` stops the loop:
@@ -1113,7 +1123,9 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                                     `Iteration stopped early: the run was cycling without progress. ${loopVerdict?.reason ?? ''}`.trim(),
                                     'The remaining attempts were NOT spent — they would have hit the same failure.',
                                 ]
-                              : [];
+                              : iterateStop === 'time-limit'
+                                ? ['', 'Iteration stopped early: the run used up its time limit.']
+                                : [];
                     const chatBody = judgeEscalated
                         ? [
                               `Every acceptance check passed, but the acceptance review found the task is not done after ${gateAttempts} ${attemptNoun} — no PR was opened.`,
@@ -1190,7 +1202,9 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                                   ? 'This Work requires acceptance checks but none are configured. Add checks to the Task or the Work defaults, or change the checks policy.'
                                   : iterateStop === 'budget'
                                     ? "The Agent's budget cap stopped the fix loop before the checks went green. Decide whether to raise the budget, fix the failures by hand, or narrow the task."
-                                    : 'The agent could not get the required checks green within its attempt budget. Decide whether to fix the failures by hand, adjust the checks, or raise the attempt budget.',
+                                    : iterateStop === 'time-limit'
+                                      ? "The run used up its time limit before the checks went green. Decide whether to raise the Agent's time limit, fix the failures by hand, or narrow the task."
+                                      : 'The agent could not get the required checks green within its attempt budget. Decide whether to fix the failures by hand, adjust the checks, or raise the attempt budget.',
                             attempted: judgeEscalated
                                 ? (judgement?.unmet ?? []).map((entry, index) => ({
                                       label: `criterion-${index + 1}`,

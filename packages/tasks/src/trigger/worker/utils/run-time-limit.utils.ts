@@ -13,6 +13,9 @@ export interface TimedExecution {
     execute: () => Promise<AgentRunExecuteResult>;
 }
 
+/** The span a run may take, from the moment its job claimed it. */
+type RunTimeSpan = Pick<TimedExecution, 'claimedAt' | 'limitSeconds'>;
+
 export interface TimedExecutionResult {
     result: AgentRunExecuteResult;
     reachedLimit: boolean;
@@ -30,8 +33,7 @@ export async function executeWithinTimeLimit(
     execution: TimedExecution,
 ): Promise<TimedExecutionResult> {
     await keepTimeLimit(execution);
-    const usedMs = Date.now() - execution.claimedAt;
-    const remainingMs = Math.max(0, execution.limitSeconds * 1000 - usedMs);
+    const remainingMs = remainingTimeMs(execution);
     let timer: NodeJS.Timeout | undefined;
     const stopped = new Promise<TimedExecutionResult>((resolve) => {
         timer = setTimeout(async () => {
@@ -44,6 +46,19 @@ export async function executeWithinTimeLimit(
     } finally {
         clearTimeout(timer);
     }
+}
+
+/**
+ * Whether a run has no time left to work on the Task again. Its row has already
+ * ended by then, so nothing else stops it.
+ */
+export function hasUsedUpTimeLimit(span: RunTimeSpan): boolean {
+    return remainingTimeMs(span) === 0;
+}
+
+function remainingTimeMs({ claimedAt, limitSeconds }: RunTimeSpan): number {
+    const usedMs = Date.now() - claimedAt;
+    return Math.max(0, limitSeconds * 1000 - usedMs);
 }
 
 async function finished({ execute }: TimedExecution): Promise<TimedExecutionResult> {
