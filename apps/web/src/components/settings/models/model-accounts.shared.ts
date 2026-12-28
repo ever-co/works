@@ -48,13 +48,18 @@ export function groupAccountsByProvider(
     return list;
 }
 
-/** The account the next call uses: the first one, by position, that is not out of service. */
+/**
+ * The account the next call uses: the first one, by position, that is not out
+ * of service. When the provider asked every one of them to wait, the first is
+ * tried all the same, as the API does.
+ */
 export function accountInUse(
     accounts: readonly ModelAccountView[],
     now: Date = new Date(),
 ): ModelAccountView | null {
-    const usable = accounts.find((account) => isUsableNow(account, now));
-    return usable ?? null;
+    const ready = accounts.find((account) => isUsableNow(account, now));
+    const waiting = accounts.find((account) => isModelAccountUsable(account, now));
+    return ready ?? waiting ?? null;
 }
 
 function isUsableNow(account: ModelAccountView, now: Date): boolean {
