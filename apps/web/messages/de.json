@@ -5523,7 +5523,7 @@
             "away": {
                 "title": "Während Ihrer Abwesenheit",
                 "close": "Diese Übersicht schließen",
-                "failed": "Was während deiner Abwesenheit passiert ist, konnte nicht gezählt werden. Der Feed darunter ist vollständig.",
+                "failed": "Was während Ihrer Abwesenheit passiert ist, konnte nicht gezählt werden. Der Feed darunter ist vollständig.",
                 "retry": "Erneut versuchen",
                 "duration": "Sie waren {duration} abwesend.",
                 "countsGroup": "Zeigen, was passiert ist",
