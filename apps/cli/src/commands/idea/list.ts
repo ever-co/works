@@ -1,9 +1,10 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
-import { readCount } from '../../utils/count-option';
+import { readCount, readOffset } from '../../utils/count-option';
 import { oneLine } from '../../utils/plain-text';
 import { runPlatformCommand } from '../../utils/platform-command';
 import { addJsonOption, CommandRefusal, type ScriptOptions } from '../../utils/script-command';
+import { readView } from '../../utils/view-option';
 import { fleetRequest } from '../fleet/fleet-client';
 import { fleetTable } from '../fleet/fleet-output';
 import { IDEA_STATUSES, type Idea } from './ideas';
@@ -51,9 +52,9 @@ async function listIdeas(options: ListOptions): Promise<IdeaList> {
         query: {
             missionId: options.mission,
             search: options.search,
-            view: options.view,
+            view: readView(options.view),
             limit: limit + 1,
-            offset: options.offset,
+            offset: readOffset(options.offset),
         },
     });
     return { ideas: rows.slice(0, limit), hasMore: rows.length > limit };

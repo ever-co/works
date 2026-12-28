@@ -1,9 +1,10 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
-import { readCount } from '../../utils/count-option';
+import { readCount, readOffset } from '../../utils/count-option';
 import { oneLine } from '../../utils/plain-text';
 import { runPlatformCommand } from '../../utils/platform-command';
 import { addJsonOption, type ScriptOptions } from '../../utils/script-command';
+import { readView } from '../../utils/view-option';
 import { fleetRequest } from '../fleet/fleet-client';
 import { fleetTable } from '../fleet/fleet-output';
 import type { Mission } from './missions';
@@ -32,9 +33,9 @@ async function listMissions(options: ListOptions): Promise<MissionList> {
         query: {
             status: options.status,
             search: options.search,
-            view: options.view,
+            view: readView(options.view),
             limit: limit + 1,
-            offset: options.offset,
+            offset: readOffset(options.offset),
         },
     });
     return { missions: rows.slice(0, limit), hasMore: rows.length > limit };

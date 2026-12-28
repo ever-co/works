@@ -10,6 +10,7 @@ vi.mock('../../auth', () => ({
 import { useCommandRunner } from '../../../test-support/command-runner';
 import { completeCommand } from '../complete';
 import { createCommand } from '../create';
+import { listCommand } from '../list';
 import { runCommand } from '../run';
 
 const ID = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
@@ -37,6 +38,14 @@ describe('works mission', () => {
         const body = http.post.mock.calls[0][1];
         expect(body).toMatchObject({ type: 'scheduled', schedule: '0 9 * * 1' });
         expect(text).toContain(`/org/acme/missions/${ID}`);
+    });
+
+    it('does not show your own Missions for a view that does not exist', async () => {
+        const { code, json } = await run(listCommand, '--view', 'team', '--json');
+
+        expect(code).toBe(2);
+        expect(json.error.hint).toContain('use one of mine, shared, organization');
+        expect(http.get).not.toHaveBeenCalled();
     });
 
     it('fails when a run brought nothing, with the reason of the platform', async () => {
