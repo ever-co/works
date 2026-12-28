@@ -25,13 +25,16 @@ interface Props {
     agent: { id: string; name: string };
     /** From the live status: the list is read again when it changes. */
     heldCount: number;
+    /** `false` = it was resumed, and these did not start with that resume. */
+    isStopped: boolean;
     onResume: () => void;
     isResuming: boolean;
 }
 
-/** What waits while an Agent is stopped, in the order a resume lets it through. */
-export function AgentHeldWorkPanel({ agent, heldCount, onResume, isResuming }: Props) {
+/** What waits for a resume, in the order a resume lets it through. */
+export function AgentHeldWorkPanel({ agent, heldCount, isStopped, onResume, isResuming }: Props) {
     const t = useTranslations('dashboard.agentsPage.held');
+    const title = isStopped ? t('title', { name: agent.name }) : t('leftTitle');
     const [held, setHeld] = useState<AgentHeldWorkDto | null>(null);
     const [hasFailed, setHasFailed] = useState(false);
 
@@ -48,12 +51,12 @@ export function AgentHeldWorkPanel({ agent, heldCount, onResume, isResuming }: P
     return (
         <section
             className="mt-4 rounded-lg border border-border/60 dark:border-border-dark/60 bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 p-4"
-            aria-label={t('title', { name: agent.name })}
+            aria-label={title}
             data-testid="agent-held-work"
         >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-sm font-medium text-text dark:text-text-dark break-words">
-                    {t('title', { name: agent.name })}
+                    {title}
                 </h3>
                 {held ? (
                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
@@ -75,7 +78,12 @@ export function AgentHeldWorkPanel({ agent, heldCount, onResume, isResuming }: P
                 </p>
             ) : null}
             {held ? <HeldWorkList held={held} /> : null}
-            {held && held.total > 0 ? (
+            {isStopped || !held || held.total === 0 ? null : (
+                <p className="mt-3 text-xs text-text-secondary dark:text-text-secondary-dark">
+                    {t('leftExplainer', { name: agent.name })}
+                </p>
+            )}
+            {isStopped && held && held.total > 0 ? (
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                     <p className="min-w-0 flex-1 basis-56 text-xs text-text-secondary dark:text-text-secondary-dark">
                         {t('explainer')}
