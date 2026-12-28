@@ -12,7 +12,7 @@ import { applyPull } from '@/app/actions/account-transfer';
 import { applyAccountImport, previewAccountImport } from '@/lib/account/account-import.client';
 import { anyImportSkipped, importPreviewCounts } from '@/lib/account/import-preview-counts';
 import { importRepositoryForecast } from '@/lib/account/import-repository-forecast';
-import { blocksImport, resolutionsToSend, slugsCreatedAsIs } from '@/lib/account/import-renames';
+import { resolutionsToSend, slugsCreatedAsIs } from '@/lib/account/import-renames';
 import { importResultCounts } from '@/lib/account/import-result-counts';
 import { importOutcome, type ImportOutcome } from '@/lib/account/import-result-outcome';
 import type {
