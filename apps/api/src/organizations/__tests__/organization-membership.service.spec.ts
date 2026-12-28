@@ -190,6 +190,7 @@ describe('OrganizationMembershipService', () => {
                 await expect(service.ensureAdmin('o-1', 'u-1')).rejects.toBeInstanceOf(
                     ForbiddenException,
                 );
+                await expect(service.mayAdminister(org as never, 'u-1')).resolves.toBe(false);
             });
         });
 
