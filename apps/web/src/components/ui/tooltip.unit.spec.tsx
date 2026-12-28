@@ -19,3 +19,24 @@ it('opens on the far side of its button in the reading direction', () => {
 it('opens on the near side of its button in the reading direction', () => {
     expect(tooltipAt('left')).toHaveClass('end-full', 'me-2');
 });
+
+/** A centred hint of the last button in the header makes the page wider than the phone. */
+it('ends with its button when it hangs under the last button of a row', () => {
+    render(
+        <Tooltip content="Help" position="bottom" align="end">
+            <button type="button">?</button>
+        </Tooltip>,
+    );
+    const tooltip = screen.getByRole('tooltip');
+    expect(tooltip).toHaveClass('top-full', 'end-0');
+    expect(tooltip).not.toHaveClass('left-1/2');
+});
+
+it('stands in the middle of its button without an alignment', () => {
+    render(
+        <Tooltip content="Help" position="bottom">
+            <button type="button">?</button>
+        </Tooltip>,
+    );
+    expect(screen.getByRole('tooltip')).toHaveClass('top-full', 'left-1/2', '-translate-x-1/2');
+});
