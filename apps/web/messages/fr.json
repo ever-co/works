@@ -9924,6 +9924,30 @@
                 "communityPrDisabled": "Traitement des PR communautaires désactivé",
                 "communityPrSettingsUpdated": "Paramètres des PR communautaires mis à jour",
                 "communityPrUpdateFailed": "Échec de la mise à jour des paramètres des PR communautaires",
+                "communityPrStatus": {
+                    "loading": "Lecture de la dernière vérification…",
+                    "loadFailed": "La dernière vérification n'a pas pu être chargée.",
+                    "retry": "Réessayer",
+                    "lastCheck": "Dernière vérification",
+                    "neverChecked": "Pas encore vérifié. Les pull requests ouvertes sont vérifiées toutes les heures.",
+                    "paused": "Ce Work est en pause : la vérification de chaque heure attend que vous le repreniez.",
+                    "added": "Éléments ajoutés jusqu'ici",
+                    "repository": "Dépôt",
+                    "applyingOff": "L'ajout d'éléments depuis les pull requests est désactivé sur cette installation. Elles restent ouvertes pour que vous les examiniez, et rien n'est ajouté. La personne qui gère l'installation peut l'activer.",
+                    "checkNow": "Vérifier maintenant",
+                    "checking": "Vérification…",
+                    "itemsAdded": "{count, plural, one {# élément ajouté} other {# éléments ajoutés}}",
+                    "nothingNew": "Vérifié. Il n'y avait rien de nouveau à ajouter.",
+                    "noAnswer": "La vérification n'a pas encore répondu. Elle est peut-être toujours en cours : revenez ici dans quelques minutes.",
+                    "problem": {
+                        "title": "La dernière vérification a rencontré un problème",
+                        "gitConnection": "La connexion Git du propriétaire de ce Work est absente ou a expiré. Le propriétaire la rétablit dans les paramètres du compte, puis vous pouvez vérifier à nouveau.",
+                        "repositoryAccess": "Le dépôt est introuvable, ou le compte Git connecté ne peut pas y écrire. Contrôlez son nom et les droits du compte, puis vérifiez à nouveau.",
+                        "aiCredits": "Le fournisseur d'IA n'a plus de crédits ou n'accepte plus de demandes pour le moment. Ajoutez des crédits ou choisissez un autre fournisseur, puis vérifiez à nouveau.",
+                        "aiProvider": "Le fournisseur d'IA n'a pas accepté sa clé. Contrôlez la clé dans les paramètres du plugin, puis vérifiez à nouveau.",
+                        "unknown": "Une erreur est survenue pendant la vérification. Vérifiez à nouveau dans quelques minutes. Le texte de l'erreur :"
+                    }
+                },
                 "websiteConfig": {
                     "title": "Configuration du site web",
                     "subtitle": "Personnaliser l'apparence et le comportement du site web de votre Work",

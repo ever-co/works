@@ -9683,6 +9683,30 @@
                 "communityPrDisabled": "Processamento de PR da comunidade desabilitado",
                 "communityPrSettingsUpdated": "Configurações de PR da comunidade atualizadas",
                 "communityPrUpdateFailed": "Falha ao atualizar configurações de PR da comunidade",
+                "communityPrStatus": {
+                    "loading": "Lendo a última verificação…",
+                    "loadFailed": "Não foi possível carregar a última verificação.",
+                    "retry": "Tentar novamente",
+                    "lastCheck": "Última verificação",
+                    "neverChecked": "Ainda não verificado. Os pull requests abertos são verificados a cada hora.",
+                    "paused": "Este Work está em pausa, então a verificação de cada hora espera até você retomá-lo.",
+                    "added": "Itens adicionados até agora",
+                    "repository": "Repositório",
+                    "applyingOff": "A adição de itens a partir de pull requests está desativada nesta instalação. Os pull requests continuam abertos para você revisar e nada é adicionado. A pessoa que administra a instalação pode ativá-la.",
+                    "checkNow": "Verificar agora",
+                    "checking": "Verificando…",
+                    "itemsAdded": "{count, plural, one {# item adicionado} other {# itens adicionados}}",
+                    "nothingNew": "Verificado. Não havia nada novo para adicionar.",
+                    "noAnswer": "A verificação ainda não respondeu. Talvez ainda esteja em andamento, então volte aqui em alguns minutos.",
+                    "problem": {
+                        "title": "Houve um problema na última verificação",
+                        "gitConnection": "A conexão Git do proprietário deste Work não existe ou expirou. O proprietário a conecta novamente nas configurações da conta e depois você pode verificar de novo.",
+                        "repositoryAccess": "O repositório não foi encontrado ou a conta Git conectada não pode gravar nele. Confira o nome e as permissões da conta e verifique de novo.",
+                        "aiCredits": "O provedor de IA está sem créditos ou não aceita mais solicitações por enquanto. Adicione créditos ou escolha outro provedor e verifique de novo.",
+                        "aiProvider": "O provedor de IA não aceitou a própria chave. Confira a chave nas configurações do plugin e verifique de novo.",
+                        "unknown": "Ocorreu um erro durante a verificação. Verifique de novo em alguns minutos. O texto do erro:"
+                    }
+                },
                 "websiteConfig": {
                     "title": "Configuração do Site",
                     "subtitle": "Personalize como o site do seu Work aparece e se comporta",

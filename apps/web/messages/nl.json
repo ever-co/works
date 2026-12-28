@@ -9683,6 +9683,30 @@
                 "communityPrDisabled": "Community PR-verwerking uitgeschakeld",
                 "communityPrSettingsUpdated": "Community PR-instellingen bijgewerkt",
                 "communityPrUpdateFailed": "Kon community PR-instellingen niet bijwerken",
+                "communityPrStatus": {
+                    "loading": "Laatste controle wordt gelezen…",
+                    "loadFailed": "De laatste controle kon niet worden geladen.",
+                    "retry": "Opnieuw proberen",
+                    "lastCheck": "Laatste controle",
+                    "neverChecked": "Nog niet gecontroleerd. Open pull requests worden elk uur gecontroleerd.",
+                    "paused": "Deze Work is gepauzeerd, dus de controle van elk uur wacht tot je hem hervat.",
+                    "added": "Toegevoegde items tot nu toe",
+                    "repository": "Repository",
+                    "applyingOff": "Items uit pull requests toevoegen staat uit op deze installatie. Pull requests blijven open zodat je ze kunt bekijken, en er wordt niets toegevoegd. Wie de installatie beheert, kan het aanzetten.",
+                    "checkNow": "Nu controleren",
+                    "checking": "Controleren…",
+                    "itemsAdded": "{count, plural, one {# item toegevoegd} other {# items toegevoegd}}",
+                    "nothingNew": "Gecontroleerd. Er was niets nieuws om toe te voegen.",
+                    "noAnswer": "De controle heeft nog niet geantwoord. Misschien loopt hij nog, dus kijk hier over een paar minuten opnieuw.",
+                    "problem": {
+                        "title": "Bij de laatste controle was er een probleem",
+                        "gitConnection": "De Git-verbinding van de eigenaar van deze Work ontbreekt of is verlopen. De eigenaar verbindt hem opnieuw in de accountinstellingen, daarna kun je opnieuw controleren.",
+                        "repositoryAccess": "De repository is niet gevonden, of het verbonden Git-account mag er niet in schrijven. Bekijk de naam en de rechten van het account en controleer daarna opnieuw.",
+                        "aiCredits": "De AI-provider heeft geen tegoed meer of neemt nu geen verzoeken meer aan. Voeg tegoed toe of kies een andere provider en controleer daarna opnieuw.",
+                        "aiProvider": "De AI-provider heeft zijn sleutel niet geaccepteerd. Bekijk de sleutel in de plugininstellingen en controleer daarna opnieuw.",
+                        "unknown": "Er trad een fout op tijdens de controle. Controleer over een paar minuten opnieuw. De tekst van de fout:"
+                    }
+                },
                 "websiteConfig": {
                     "title": "Websiteconfiguratie",
                     "subtitle": "Pas aan hoe je Work-website eruitziet en zich gedraagt",

@@ -9924,6 +9924,30 @@
                 "communityPrDisabled": "Procesamiento de PR de la comunidad deshabilitado",
                 "communityPrSettingsUpdated": "Configuración de PR de la comunidad actualizada",
                 "communityPrUpdateFailed": "Error al actualizar la configuración de PR de la comunidad",
+                "communityPrStatus": {
+                    "loading": "Leyendo la última comprobación…",
+                    "loadFailed": "No se pudo cargar la última comprobación.",
+                    "retry": "Intentar de nuevo",
+                    "lastCheck": "Última comprobación",
+                    "neverChecked": "Aún no se ha comprobado. Las pull requests abiertas se comprueban cada hora.",
+                    "paused": "Este Work está en pausa, así que la comprobación de cada hora espera hasta que lo reanudes.",
+                    "added": "Elementos agregados hasta ahora",
+                    "repository": "Repositorio",
+                    "applyingOff": "En esta instalación está desactivado agregar elementos desde las pull requests. Siguen abiertas para que las revises y no se agrega nada. La persona que administra la instalación puede activarlo.",
+                    "checkNow": "Comprobar ahora",
+                    "checking": "Comprobando…",
+                    "itemsAdded": "{count, plural, one {# elemento agregado} other {# elementos agregados}}",
+                    "nothingNew": "Comprobado. No había nada nuevo que agregar.",
+                    "noAnswer": "La comprobación aún no ha respondido. Puede que siga en marcha, así que vuelve a mirar aquí en unos minutos.",
+                    "problem": {
+                        "title": "La última comprobación tuvo un problema",
+                        "gitConnection": "La conexión de Git del propietario de este Work falta o ha caducado. El propietario la conecta de nuevo en los ajustes de la cuenta y luego puedes volver a comprobar.",
+                        "repositoryAccess": "No se encontró el repositorio o la cuenta de Git conectada no puede escribir en él. Revisa el nombre y los permisos de la cuenta y vuelve a comprobar.",
+                        "aiCredits": "El proveedor de IA no tiene más créditos o no acepta más solicitudes por ahora. Agrega créditos o elige otro proveedor y vuelve a comprobar.",
+                        "aiProvider": "El proveedor de IA no aceptó su clave. Revisa la clave en los ajustes del plugin y vuelve a comprobar.",
+                        "unknown": "Hubo un error durante la comprobación. Vuelve a comprobar en unos minutos. El texto del error:"
+                    }
+                },
                 "websiteConfig": {
                     "title": "Configuración del sitio web",
                     "subtitle": "Personaliza cómo se ve y se comporta el sitio web de tu Work",

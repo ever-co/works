@@ -9683,6 +9683,30 @@
                 "communityPrDisabled": "Elaborazione PR Community disabilitata",
                 "communityPrSettingsUpdated": "Impostazioni PR Community aggiornate",
                 "communityPrUpdateFailed": "Impossibile aggiornare le impostazioni PR Community",
+                "communityPrStatus": {
+                    "loading": "Lettura dell'ultimo controllo…",
+                    "loadFailed": "Impossibile caricare l'ultimo controllo.",
+                    "retry": "Riprova",
+                    "lastCheck": "Ultimo controllo",
+                    "neverChecked": "Non ancora controllato. Le pull request aperte vengono controllate ogni ora.",
+                    "paused": "Questo Work è in pausa, quindi il controllo di ogni ora aspetta che tu lo riprenda.",
+                    "added": "Elementi aggiunti finora",
+                    "repository": "Repository",
+                    "applyingOff": "In questa installazione l'aggiunta di elementi dalle pull request è disattivata. Le pull request restano aperte perché tu possa esaminarle e non viene aggiunto nulla. Chi gestisce l'installazione può attivarla.",
+                    "checkNow": "Controlla ora",
+                    "checking": "Controllo in corso…",
+                    "itemsAdded": "{count, plural, one {# elemento aggiunto} other {# elementi aggiunti}}",
+                    "nothingNew": "Controllato. Non c'era nulla di nuovo da aggiungere.",
+                    "noAnswer": "Il controllo non ha ancora risposto. Forse è ancora in corso: torna a guardare qui tra qualche minuto.",
+                    "problem": {
+                        "title": "L'ultimo controllo ha avuto un problema",
+                        "gitConnection": "Il collegamento Git del proprietario di questo Work manca o è scaduto. Il proprietario lo ricollega nelle impostazioni dell'account, poi puoi controllare di nuovo.",
+                        "repositoryAccess": "Il repository non è stato trovato, oppure l'account Git collegato non può scriverci. Verifica il nome e i permessi dell'account, poi controlla di nuovo.",
+                        "aiCredits": "Il fornitore di IA non ha più crediti o per ora non accetta altre richieste. Aggiungi crediti o scegli un altro fornitore, poi controlla di nuovo.",
+                        "aiProvider": "Il fornitore di IA non ha accettato la sua chiave. Verifica la chiave nelle impostazioni del plugin, poi controlla di nuovo.",
+                        "unknown": "Si è verificato un errore durante il controllo. Controlla di nuovo tra qualche minuto. Il testo dell'errore:"
+                    }
+                },
                 "websiteConfig": {
                     "title": "Configurazione Sito Web",
                     "subtitle": "Personalizza l'aspetto e il comportamento del sito web del tuo Work",

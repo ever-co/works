@@ -10252,6 +10252,30 @@
                 "communityPrDisabled": "Community PR processing disabled",
                 "communityPrSettingsUpdated": "Community PR settings updated",
                 "communityPrUpdateFailed": "Failed to update community PR settings",
+                "communityPrStatus": {
+                    "loading": "Reading the last check…",
+                    "loadFailed": "The last check could not be loaded.",
+                    "retry": "Try again",
+                    "lastCheck": "Last check",
+                    "neverChecked": "Not checked yet. Open pull requests are checked every hour.",
+                    "paused": "This Work is paused, so the hourly check waits until you resume it.",
+                    "added": "Items added so far",
+                    "repository": "Repository",
+                    "applyingOff": "Adding items from pull requests is turned off on this installation. Pull requests stay open for you to review, and nothing is added. The person who runs the installation can turn it on.",
+                    "checkNow": "Check now",
+                    "checking": "Checking…",
+                    "itemsAdded": "{count, plural, one {# item added} other {# items added}}",
+                    "nothingNew": "Checked. There was nothing new to add.",
+                    "noAnswer": "The check has not answered. It may still be running, so look here again in a few minutes.",
+                    "problem": {
+                        "title": "The last check ran into a problem",
+                        "gitConnection": "The Git connection of this Work's owner is missing or has expired. The owner connects it again in the account settings, then you can check again.",
+                        "repositoryAccess": "The repository was not found, or the connected Git account may not write to it. Check its name and the rights of the account, then check again.",
+                        "aiCredits": "The AI provider has no credits left or takes no more requests for now. Add credits or choose another provider, then check again.",
+                        "aiProvider": "The AI provider did not accept its key. Check the key in the plugin settings, then check again.",
+                        "unknown": "An error came up during the check. Check again in a few minutes. The text of the error:"
+                    }
+                },
                 "taskIsolation": {
                     "title": "Task isolation",
                     "subtitle": "Run each isolated Task on its own branch instead of the Work's main line.",

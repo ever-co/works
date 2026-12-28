@@ -9683,6 +9683,30 @@
                 "communityPrDisabled": "Xử lý PR cộng đồng đã tắt",
                 "communityPrSettingsUpdated": "Cài đặt PR cộng đồng cập nhật",
                 "communityPrUpdateFailed": "Cập nhật cài đặt PR cộng đồng thất bại",
+                "communityPrStatus": {
+                    "loading": "Đang đọc lần kiểm tra gần nhất…",
+                    "loadFailed": "Không tải được lần kiểm tra gần nhất.",
+                    "retry": "Thử lại",
+                    "lastCheck": "Lần kiểm tra gần nhất",
+                    "neverChecked": "Chưa kiểm tra lần nào. Các pull request đang mở được kiểm tra mỗi giờ.",
+                    "paused": "Work này đang tạm dừng, nên việc kiểm tra mỗi giờ sẽ chờ đến khi bạn tiếp tục.",
+                    "added": "Số mục đã thêm đến nay",
+                    "repository": "Kho mã",
+                    "applyingOff": "Việc thêm mục từ pull request đang tắt trên bản cài đặt này. Các pull request vẫn mở để bạn xem xét và không có gì được thêm. Người vận hành bản cài đặt có thể bật lên.",
+                    "checkNow": "Kiểm tra ngay",
+                    "checking": "Đang kiểm tra…",
+                    "itemsAdded": "{count, plural, other {Đã thêm # mục}}",
+                    "nothingNew": "Đã kiểm tra. Không có gì mới để thêm.",
+                    "noAnswer": "Việc kiểm tra chưa phản hồi. Có thể nó vẫn đang chạy, hãy quay lại đây sau vài phút.",
+                    "problem": {
+                        "title": "Lần kiểm tra gần nhất gặp sự cố",
+                        "gitConnection": "Kết nối Git của chủ sở hữu Work này không có hoặc đã hết hạn. Chủ sở hữu kết nối lại trong phần cài đặt tài khoản, sau đó bạn có thể kiểm tra lại.",
+                        "repositoryAccess": "Không tìm thấy kho mã, hoặc tài khoản Git đã kết nối không được ghi vào đó. Hãy xem lại tên kho và quyền của tài khoản, rồi kiểm tra lại.",
+                        "aiCredits": "Nhà cung cấp AI đã hết tín dụng hoặc tạm thời không nhận thêm yêu cầu. Hãy nạp tín dụng hoặc chọn nhà cung cấp khác, rồi kiểm tra lại.",
+                        "aiProvider": "Nhà cung cấp AI không chấp nhận khóa của mình. Hãy xem lại khóa trong phần cài đặt plugin, rồi kiểm tra lại.",
+                        "unknown": "Đã xảy ra lỗi trong lúc kiểm tra. Hãy kiểm tra lại sau vài phút. Nội dung lỗi:"
+                    }
+                },
                 "websiteConfig": {
                     "title": "Cấu hình Trang web",
                     "subtitle": "Tùy chỉnh giao diện và hành vi của trang web Work của bạn",
