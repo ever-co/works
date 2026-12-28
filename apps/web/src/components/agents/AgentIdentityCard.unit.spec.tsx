@@ -129,7 +129,7 @@ describe('AgentIdentityCard', () => {
 
         expect(await screen.findByRole('link', { name: 'Check the links' })).toBeTruthy();
         expect(screen.getByText('Still waiting after the last resume')).toBeTruthy();
-        expect(screen.getByText(/Pause Nora and resume it/)).toBeTruthy();
+        expect(screen.getByText(/To start them now, pause Nora and resume it\./)).toBeTruthy();
         expect(screen.queryByTestId('agent-held-resume')).toBeNull();
         expect(screen.queryByText(/waiting for it to resume/)).toBeNull();
     });
