@@ -96,11 +96,17 @@ key, an integration, a fleet run or an assistant is refused. The answer can be c
 
 ## Chat
 
-| Method | Path                                 | Description                                                                                                                  |
-| ------ | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| GET    | `/api/tasks/:id/chat?limit=&offset=` | Paginated chat thread (newest last).                                                                                         |
-| POST   | `/api/tasks/:id/chat`                | Post a message. Body secret-scanned, 16 KB cap. Mention parser strips unknown @ tokens server-side (T6 mitigation). (60/min) |
-| PATCH  | `/api/task-chat-messages/:id`        | Edit within 5 min of `createdAt`. Past the window returns 403. (60/min)                                                      |
+| Method | Path                                   | Description                                                                                                                                 |
+| ------ | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | `/api/tasks/:id/chat?limit=&offset=`   | Paginated chat thread (newest last).                                                                                                        |
+| POST   | `/api/tasks/:id/chat`                  | Post a message. Body secret-scanned, 16 KB cap. Mention parser strips unknown @ tokens server-side (T6 mitigation). (60/min)                |
+| PATCH  | `/api/task-chat-messages/:id`          | Edit within 5 min of `createdAt`. Past the window returns 403. (60/min)                                                                     |
+| GET    | `/api/tasks/:id/mention-candidates?q=` | Up to eight people and Agents to mention: `{candidates: [{type, id, slug, name, status}]}`. `q` is a part of a name, 80 characters at most. |
+
+A message mentions somebody by their short name: `@<slug>`. An Agent's short name wins over a person's. A person can
+be mentioned when they may already read the Task; they get one notification per message, and an edit only notifies
+the people it adds. Any other name stays plain text, without an error. Messages of an integration or of a fleet run
+mention no people. Only the Task's owner is offered Agents, since only their message starts one.
 
 ## Recurring tasks (Phase 17)
 
