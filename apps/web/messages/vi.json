@@ -14611,6 +14611,7 @@
             "health": {
                 "ok": "Bình thường",
                 "neverRuns": "KHÔNG BAO GIỜ CHẠY",
+                "failing": "ĐANG LỖI",
                 "badgeLabel": "Tình trạng: {status}",
                 "bannerCount": "{count, plural, other {# lịch trình sẽ không bao giờ chạy.}}",
                 "reviewAndFix": "Xem lại",

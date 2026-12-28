@@ -14611,6 +14611,7 @@
             "health": {
                 "ok": "정상",
                 "neverRuns": "실행되지 않음",
+                "failing": "실패 중",
                 "badgeLabel": "상태 점검: {status}",
                 "bannerCount": "{count, plural, other {앞으로 실행되지 않을 일정이 #개 있습니다.}}",
                 "reviewAndFix": "검토",

@@ -14611,6 +14611,7 @@
             "health": {
                 "ok": "W porządku",
                 "neverRuns": "NIE URUCHOMI SIĘ",
+                "failing": "Z BŁĘDAMI",
                 "badgeLabel": "Kondycja: {status}",
                 "bannerCount": "{count, plural, one {# harmonogram nigdy się nie uruchomi.} few {# harmonogramy nigdy się nie uruchomią.} many {# harmonogramów nigdy się nie uruchomi.} other {# harmonogramu nigdy się nie uruchomi.}}",
                 "reviewAndFix": "Przejrzyj",

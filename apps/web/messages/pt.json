@@ -14611,6 +14611,7 @@
             "health": {
                 "ok": "OK",
                 "neverRuns": "NUNCA EXECUTA",
+                "failing": "COM FALHA",
                 "badgeLabel": "Saúde: {status}",
                 "bannerCount": "{count, plural, one {# agendamento nunca será executado.} other {# agendamentos nunca serão executados.}}",
                 "reviewAndFix": "Revisar",

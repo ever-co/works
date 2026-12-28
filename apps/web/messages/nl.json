@@ -14611,6 +14611,7 @@
             "health": {
                 "ok": "OK",
                 "neverRuns": "DRAAIT NOOIT",
+                "failing": "MISLUKT",
                 "badgeLabel": "Gezondheid: {status}",
                 "bannerCount": "{count, plural, one {# planning zal nooit draaien.} other {# planningen zullen nooit draaien.}}",
                 "reviewAndFix": "Bekijken",

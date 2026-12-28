@@ -4948,6 +4948,7 @@
             "health": {
                 "ok": "תקין",
                 "neverRuns": "לא ירוץ לעולם",
+                "failing": "נכשל",
                 "badgeLabel": "תקינות: {status}",
                 "bannerCount": "{count, plural, one {תזמון אחד לא ירוץ לעולם.} two {# תזמונים לא ירוצו לעולם.} other {# תזמונים לא ירוצו לעולם.}}",
                 "reviewAndFix": "בדוק",

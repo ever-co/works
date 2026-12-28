@@ -4948,6 +4948,7 @@
             "health": {
                 "ok": "OK",
                 "neverRuns": "NE S’EXÉCUTE JAMAIS",
+                "failing": "EN ÉCHEC",
                 "badgeLabel": "Santé : {status}",
                 "bannerCount": "{count, plural, one {# planification ne s’exécutera jamais.} other {# planifications ne s’exécuteront jamais.}}",
                 "reviewAndFix": "Vérifier",

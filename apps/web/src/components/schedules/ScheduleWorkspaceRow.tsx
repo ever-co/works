@@ -11,6 +11,7 @@ import { ScheduleCountdown } from './ScheduleCountdown';
 import { ScheduleFailureNote } from './ScheduleFailureNote';
 import { ScheduleHealthBadge } from './ScheduleHealthBadge';
 import { ScheduleRowMenu } from './ScheduleRowMenu';
+import { keepsFailing } from './schedule-failures';
 import { useCadenceText } from './use-cadence-text';
 
 /** Sources that record when they last fired; the others never populate it. */
@@ -160,7 +161,10 @@ export function ScheduleWorkspaceRow({
             </div>
 
             <div role="cell">
-                <ScheduleHealthBadge health={schedule.health} />
+                <ScheduleHealthBadge
+                    health={schedule.health}
+                    isFailing={keepsFailing(schedule.failures)}
+                />
             </div>
 
             <div role="cell">
