@@ -15,6 +15,7 @@ import { completionCommand } from './commands/fleet/completion';
 import { toolsCommand } from './commands/fleet/tools';
 import { PROGRAM_NAME } from './utils/program-names';
 import { runProgram } from './utils/run-program';
+import { addVersionToCommands } from './utils/version-option';
 
 // Load environment variables
 dotenv.config({ debug: false, quiet: true });
@@ -50,5 +51,6 @@ addOrganizationOption(program, [
     registerCommand,
     toolsCommand,
 ]);
+addVersionToCommands(program, packageJson.version);
 
 runProgram(program, process.argv);
