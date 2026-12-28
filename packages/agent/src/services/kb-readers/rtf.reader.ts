@@ -66,7 +66,10 @@ const NAME_OF_CODE_PAGE: ReadonlyMap<string, string> = new Map([
 const TOKEN = /\\([a-z]+)(-?\d+)? ?|\\'([\da-f]{2})|\\([^a-z'])|([{}])|([^\\{}\r\n]+)|[\r\n]+/gi;
 
 /** Well over what a document keeps: the rest of the file is not read. */
-const MAX_CHARACTERS = 4 * 1024 * 1024;
+const MAX_CHARACTERS = 2 * 1024 * 1024;
+
+/** A few seconds of reading. A file of 200 MB that is mostly pictures has about three million. */
+const MAX_TOKENS = 5_000_000;
 
 /** More groups inside each other than any program writes. */
 const MAX_DEPTH = 10_000;
@@ -98,8 +101,11 @@ export function readRtf(buffer: Buffer): string {
         if (!group.isUnseen) text += part;
     };
 
+    let tokens = 0;
     for (const found of rtf.matchAll(TOKEN)) {
         if (text.length + bytes.length > MAX_CHARACTERS) break;
+        tokens += 1;
+        if (tokens > MAX_TOKENS) throw new Error('the file has too many parts to read');
         const [, word, number, byte, symbol, brace, plain] = found;
         if (brace !== undefined) toSkip = 0;
         if (brace === '{') {

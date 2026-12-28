@@ -188,5 +188,8 @@ describe('KnowledgeBaseBufferExtractorService: files of free office programs, bo
 
         const nested = Buffer.from(`{\\rtf1 ${'{'.repeat(20_000)}`, 'latin1');
         await expect(read(nested, 'application/rtf')).rejects.toThrow('never end');
+
+        const empty = Buffer.from(`{\\rtf1 ${'{}'.repeat(2_600_000)}}`, 'latin1');
+        await expect(read(empty, 'application/rtf')).rejects.toThrow('too many parts');
     });
 });
