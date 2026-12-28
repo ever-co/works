@@ -245,6 +245,7 @@ describe('AgentInboxPanel (AW-05)', () => {
         inboxState.error = new Error('offline');
         render(<AgentInboxPanel agentId="agent-1" initialMessages={[]} />);
         expect(screen.queryByText('empty')).not.toBeInTheDocument();
+        expect(screen.queryByText('summary:{"count":0}')).not.toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: 'list.retry' }));
         expect(inboxState.mutate).toHaveBeenCalled();
     });

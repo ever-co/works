@@ -82,6 +82,8 @@ export function AgentInboxPanel({ agentId, initialMessages, initialTotal }: Prop
     let total = inbox.total ?? messages.length;
     if (!isFiltered) total = totalOfAll;
     const isEmpty = messages.length === 0;
+    const wasCounted = inbox.totalOfAll !== null || initialTotal !== undefined;
+    const isCountKnown = wasCounted || !isEmpty;
     const isUnknownYet = isEmpty && initialTotal === undefined;
     const isFirstLoad = inbox.isLoading && (isFiltered || isUnknownYet);
     // Of one direction, the page itself brought only what is among the newest messages.
@@ -93,9 +95,11 @@ export function AgentInboxPanel({ agentId, initialMessages, initialTotal }: Prop
             <header className="flex items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-semibold">{tInbox('title')}</h1>
-                    <p className="text-sm text-muted-foreground">
-                        {tInbox('summary', { count: totalOfAll })}
-                    </p>
+                    {isCountKnown && (
+                        <p className="text-sm text-muted-foreground">
+                            {tInbox('summary', { count: totalOfAll })}
+                        </p>
+                    )}
                     {waitingDrafts > 0 ? (
                         <p
                             className="text-sm font-medium text-amber-700"
