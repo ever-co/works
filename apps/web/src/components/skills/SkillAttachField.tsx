@@ -74,12 +74,19 @@ export function SkillAttachField({
                     ))}
                 </Select>
                 {isThisAgent ? null : (
-                    <SkillBindingTargetPicker
-                        id={`${id}-target`}
-                        targetType={value.targetType}
-                        value={value.targetId}
-                        onChange={(targetId) => onChange({ ...value, targetId })}
-                    />
+                    <div>
+                        {value.targetType === 'tenant' ? null : (
+                            <label htmlFor={`${id}-target`} className="sr-only">
+                                {t('target')}
+                            </label>
+                        )}
+                        <SkillBindingTargetPicker
+                            id={`${id}-target`}
+                            targetType={value.targetType}
+                            value={value.targetId}
+                            onChange={(targetId) => onChange({ ...value, targetId })}
+                        />
+                    </div>
                 )}
             </div>
         </div>
