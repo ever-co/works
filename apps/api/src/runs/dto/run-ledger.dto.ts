@@ -166,6 +166,14 @@ export class ListRunsQueryDto extends RunLedgerFilterQueryDto {
 /** `GET /api/runs/stats` — the window totals. */
 export class RunStatsQueryDto extends RunLedgerFilterQueryDto {}
 
+/** `GET /api/runs/export` — the window's runs as one table file. */
+export class RunsExportQueryDto extends RunLedgerFilterQueryDto {
+    @ApiProperty({ required: false, enum: ['csv'], default: 'csv' })
+    @IsOptional()
+    @IsIn(['csv'], { message: "Unsupported format. Only 'csv' is supported." })
+    format?: 'csv';
+}
+
 /** `GET /api/runs/calendar` — days with runs in one month. */
 export class RunCalendarQueryDto extends RunLedgerFilterQueryDto {
     @ApiProperty({ required: true, description: 'Calendar month `YYYY-MM`.' })
