@@ -91,6 +91,21 @@ describe('POST /api/skills/:id/repair', () => {
         expect(answer.readiness).toMatchObject({ cardState: 'check_failed', stale: true });
     });
 
+    it('lets a fleet run check a Skill again, but not start another Agent', async () => {
+        const { controller, repairs } = build({});
+        const fleetRun = { fleetRunCredential: { jobId: 'job-1' } };
+        const delegate = await read({ action: 'delegate', agentId: AGENT });
+
+        await expect(controller.repair(AUTH, SKILL, delegate, fleetRun)).rejects.toMatchObject({
+            status: 403,
+        });
+        expect(repairs.repair).not.toHaveBeenCalled();
+
+        const recheck = await read({ action: 'recheck' });
+        await controller.repair(AUTH, SKILL, recheck, fleetRun);
+        expect(repairs.repair).toHaveBeenCalledTimes(1);
+    });
+
     it.each([
         ['an action it does not know', { action: 'delete' }],
         ['an attach without a target', { action: 'attach' }],
