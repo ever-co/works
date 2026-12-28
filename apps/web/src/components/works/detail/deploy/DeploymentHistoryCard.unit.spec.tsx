@@ -1,16 +1,17 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { localeMessages, localeNames, rawText } from '@/lib/__tests__/locale-messages';
 import type { WebsiteDeploymentView } from '@/lib/works/website-deployments';
 
-const { router, followPage } = vi.hoisted(() => ({
+const { router, followPage, serverAnswers } = vi.hoisted(() => ({
     router: { refresh: vi.fn(), replace: vi.fn() },
     followPage: vi.fn(() => () => undefined),
+    serverAnswers: vi.fn(),
 }));
 
 vi.mock('@/i18n/navigation', () => ({ useRouter: () => router, Link: () => null }));
-vi.mock('@/app/actions/server-answers', () => ({ serverAnswersAction: async () => true }));
+vi.mock('@/app/actions/server-answers', () => ({ serverAnswersAction: serverAnswers }));
 vi.mock('@/lib/utils', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@/lib/utils')>()),
     pageIntervalRefresh: followPage,
@@ -89,7 +90,8 @@ describe('DeploymentHistoryCard', () => {
         expect(screen.queryByRole('button', { name: 'Show more' })).toBeNull();
     });
 
-    it('tells a website without deployments from deployments that could not be read', () => {
+    it('tells a website without deployments from deployments that could not be read', async () => {
+        serverAnswers.mockResolvedValue(true);
         renderCard([]);
         expect(screen.getByText(/No deployments are recorded/)).toBeInTheDocument();
         cleanup();
@@ -97,7 +99,19 @@ describe('DeploymentHistoryCard', () => {
         renderCard(null);
         expect(screen.getByRole('alert')).toHaveTextContent('could not be loaded');
         fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-        expect(router.refresh).toHaveBeenCalledTimes(1);
+        await waitFor(() => expect(router.refresh).toHaveBeenCalledTimes(1));
+    });
+
+    it('stays when "Try again" gets no answer: a reload would replace the page', async () => {
+        serverAnswers.mockResolvedValue(false);
+        renderCard(null);
+        const tryAgain = screen.getByRole('button', { name: 'Try again' });
+
+        fireEvent.click(tryAgain);
+
+        await waitFor(() => expect(serverAnswers).toHaveBeenCalledTimes(1));
+        await waitFor(() => expect(tryAgain).toBeEnabled());
+        expect(router.refresh).not.toHaveBeenCalled();
     });
 
     it('follows a running deployment to its end when the page does not', () => {

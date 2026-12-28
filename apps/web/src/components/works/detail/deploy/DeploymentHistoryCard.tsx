@@ -95,7 +95,7 @@ function LoadError() {
     const [isReading, startReading] = useTransition();
 
     const readAgain = () => {
-        startReading(() => router.refresh());
+        startReading(() => refreshWhenServerAnswers(() => router.refresh()));
     };
 
     return (
