@@ -3510,6 +3510,21 @@
                 "due": "Échéance : {date}",
                 "overdue": "En retard · {date}"
             },
+            "watch": {
+                "watch": "Suivre",
+                "unwatch": "Ne plus suivre",
+                "watchHint": "Recevez une notification quand cette Tâche est déplacée, bloquée ou bientôt due.",
+                "unwatchHint": "Ne plus recevoir de notifications sur cette Tâche.",
+                "count": "{count, plural, =0 {Personne ne suit cette Tâche} one {# personne suit cette Tâche} other {# personnes suivent cette Tâche}}",
+                "saveFailed": "Cela n'a pas fonctionné et rien n'a changé. Réessayez.",
+                "unavailable": "Impossible de vérifier si vous suivez cette Tâche. Réessayer",
+                "leave": {
+                    "title": "Ne plus suivre et perdre l'accès ?",
+                    "body": "Vous pouvez ouvrir {slug} uniquement parce que quelqu'un vous a ajouté à ceux qui la suivent. Si vous arrêtez, elle vous sera fermée jusqu'à ce que son propriétaire vous ajoute de nouveau.",
+                    "confirm": "Ne plus suivre",
+                    "cancel": "Continuer à suivre"
+                }
+            },
             "schedule": {
                 "section": "Planification",
                 "modeOnce": "Exécuter une fois",

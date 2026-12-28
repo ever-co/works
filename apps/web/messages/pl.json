@@ -3479,6 +3479,21 @@
                 "due": "Termin: {date}",
                 "overdue": "Po terminie · {date}"
             },
+            "watch": {
+                "watch": "Obserwuj",
+                "unwatch": "Przestań obserwować",
+                "watchHint": "Otrzymuj powiadomienie, gdy to zadanie zmieni status, zostanie zablokowane lub zbliży się jego termin.",
+                "unwatchHint": "Przestań otrzymywać powiadomienia o tym zadaniu.",
+                "count": "{count, plural, =0 {Nikt nie obserwuje tego zadania} one {# osoba obserwuje to zadanie} few {# osoby obserwują to zadanie} many {# osób obserwuje to zadanie} other {# osoby obserwuje to zadanie}}",
+                "saveFailed": "Nie udało się i nic się nie zmieniło. Spróbuj ponownie.",
+                "unavailable": "Nie udało się sprawdzić, czy obserwujesz to zadanie. Spróbuj ponownie",
+                "leave": {
+                    "title": "Przestać obserwować i stracić dostęp?",
+                    "body": "Możesz otworzyć {slug} tylko dlatego, że ktoś dodał Cię do obserwujących. Gdy przestaniesz obserwować, zadanie będzie dla Ciebie zamknięte, dopóki właściciel nie doda Cię ponownie.",
+                    "confirm": "Przestań obserwować",
+                    "cancel": "Obserwuj dalej"
+                }
+            },
             "schedule": {
                 "section": "Harmonogram",
                 "modeOnce": "Uruchom raz",

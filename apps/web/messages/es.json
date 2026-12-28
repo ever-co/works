@@ -3510,6 +3510,21 @@
                 "due": "Vence: {date}",
                 "overdue": "Vencida · {date}"
             },
+            "watch": {
+                "watch": "Seguir",
+                "unwatch": "Dejar de seguir",
+                "watchHint": "Recibe un aviso cuando esta Tarea se mueva, se bloquee o esté a punto de vencer.",
+                "unwatchHint": "Deja de recibir avisos sobre esta Tarea.",
+                "count": "{count, plural, =0 {Nadie sigue esta Tarea} one {# persona sigue esta Tarea} other {# personas siguen esta Tarea}}",
+                "saveFailed": "No ha funcionado y no ha cambiado nada. Inténtalo de nuevo.",
+                "unavailable": "No se pudo comprobar si sigues esta Tarea. Inténtalo de nuevo",
+                "leave": {
+                    "title": "¿Dejar de seguir y perder el acceso?",
+                    "body": "Puedes abrir {slug} solo porque alguien te añadió como seguidor. Cuando dejes de seguirla, no podrás abrirla hasta que su propietario te añada otra vez.",
+                    "confirm": "Dejar de seguir",
+                    "cancel": "Continuar siguiendo"
+                }
+            },
             "schedule": {
                 "section": "Programación",
                 "modeOnce": "Ejecutar una vez",

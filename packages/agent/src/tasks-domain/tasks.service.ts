@@ -397,6 +397,17 @@ export interface TaskSubtasksProjection {
     doneCount: number;
 }
 
+/** Whether one person watches a Task, and how many people do (the Watch button). */
+export interface TaskWatchState {
+    watching: boolean;
+    count: number;
+    /**
+     * The person can open this Task only because somebody put them on its watcher list: once they
+     * stop watching, it is closed to them.
+     */
+    unwatchEndsAccess: boolean;
+}
+
 // ── Board dispatch (kanban M3 / M4) ───────────────────────────────
 
 /**
@@ -3142,6 +3153,10 @@ export class TasksService {
         const already = (await watchers.findByTaskId(taskId)).find(
             (row) => row.userId === watcherUserId,
         );
+        if (already?.selfAdded) {
+            await watchers.markAddedBySomebodyElse(already.id, taskId);
+            return { ...already, selfAdded: false };
+        }
         if (already) return already;
         return this.withTaskEvent(
             (manager) => watchers.add(taskId, watcherUserId, manager),
@@ -3165,6 +3180,13 @@ export class TasksService {
         ownershipScope?: OwnershipScope,
     ): Promise<{ removed: boolean }> {
         await this.getOne(userId, taskId, ownershipScope);
+        return this.deleteWatcher(taskId, watcherUserId);
+    }
+
+    private async deleteWatcher(
+        taskId: string,
+        watcherUserId: string,
+    ): Promise<{ removed: boolean }> {
         const watchers = this.requireWatchers();
         const existing = (await watchers.findByTaskId(taskId)).find(
             (row) => row.userId === watcherUserId,
@@ -3183,6 +3205,99 @@ export class TasksService {
                 ),
         );
         return { removed: true };
+    }
+
+    /**
+     * Whether the person watches a Task they may read, and how many people do (spec §5.3).
+     */
+    async getWatchState(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskWatchState> {
+        const task = await this.getReadable(userId, taskId, ownershipScope);
+        return this.describeWatch(userId, task, ownershipScope);
+    }
+
+    /**
+     * The person starts watching a Task they may read (records `task.watcher.added`). It brings
+     * them its notices and no right to read; watching twice changes nothing.
+     */
+    async watch(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskWatchState> {
+        const task = await this.getReadable(userId, taskId, ownershipScope);
+        const watchers = this.requireWatchers();
+        const rows = await watchers.findByTaskId(taskId);
+        if (!rows.some((row) => row.userId === userId)) {
+            await this.insertOrConflict(
+                () =>
+                    this.withTaskEvent(
+                        (manager) => watchers.add(taskId, userId, manager, true),
+                        (publisher, manager) =>
+                            publisher.child(
+                                manager,
+                                'task',
+                                taskId,
+                                'task.watcher.added',
+                                { taskId, userId },
+                                { changedFields: ['watchers'] },
+                            ),
+                    ),
+                `Task ${taskId} is already watched.`,
+            ).catch((error: unknown) => {
+                // A second click got there first: the person watches, which is what they asked for.
+                if (!(error instanceof ConflictException)) throw error;
+            });
+        }
+        return this.describeWatch(userId, task, ownershipScope);
+    }
+
+    /** The person stops watching (records `task.watcher.removed`); a no-op when not watching. */
+    async unwatch(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskWatchState> {
+        const task = await this.getReadable(userId, taskId, ownershipScope);
+        await this.deleteWatcher(taskId, userId);
+        return this.describeWatch(userId, task, ownershipScope);
+    }
+
+    private async describeWatch(
+        userId: string,
+        task: Task,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskWatchState> {
+        const rows = await this.requireWatchers().findByTaskId(task.id);
+        const own = rows.find((row) => row.userId === userId);
+        return {
+            watching: own !== undefined,
+            count: rows.length,
+            unwatchEndsAccess: own
+                ? await this.readsOnlyByWatching(userId, task, own, ownershipScope)
+                : false,
+        };
+    }
+
+    /** Whether being on the watcher list is the only thing that lets this person open the Task. */
+    private async readsOnlyByWatching(
+        userId: string,
+        task: Task,
+        own: { selfAdded: boolean },
+        ownershipScope?: OwnershipScope,
+    ): Promise<boolean> {
+        if (task.userId === userId || own.selfAdded || !this.accessPolicy) return false;
+        const readable = await this.accessPolicy.findVisibleNotOwned({
+            aggregate: 'task',
+            userId,
+            id: task.id,
+            scope: ownershipScope,
+            withoutWatching: true,
+        });
+        return readable === null;
     }
 
     private requireWatchers(): TaskWatcherRepository {

@@ -3,6 +3,7 @@ import {
     TASK_SESSION_BUDGET_CAP_UNSUPPORTED,
     TaskTransitionService,
 } from '../task-transition.service';
+import { TaskNotificationService } from '../task-notification.service';
 import { TaskStatus, TaskPriority } from '../../entities/task.entity';
 import type { Task } from '../../entities/task.entity';
 import { FLEET_SESSION_SCHEDULE_LABEL } from '../task-session-schedule.port';
@@ -52,6 +53,55 @@ describe('TaskTransitionService', () => {
         blocks = { findByTaskId: jest.fn().mockResolvedValue([]) };
         approvers = { allApproved: jest.fn().mockResolvedValue(true) };
         svc = new TaskTransitionService(tasks, blocks, approvers);
+    });
+
+    describe('telling the people who watch the Task', () => {
+        const flush = () => new Promise((resolve) => setImmediate(resolve));
+
+        afterEach(() => jest.restoreAllMocks());
+
+        async function noticeKeysOfTheSameMoveTwice(from: TaskStatus, to: TaskStatus) {
+            const store = { create: jest.fn().mockResolvedValue({}) };
+            const watchers = { findByTaskId: jest.fn().mockResolvedValue([{ userId: 'u-w' }]) };
+            const notifying = new TaskTransitionService(
+                tasks,
+                blocks,
+                approvers,
+                undefined,
+                undefined,
+                undefined,
+                new TaskNotificationService(watchers as never, store as never),
+            );
+            tasks.findById.mockResolvedValue(makeTask({ status: to }));
+            for (const moment of [1_000, 2_000]) {
+                jest.spyOn(Date, 'now').mockReturnValue(moment);
+                await notifying.transition(makeTask({ status: from }), to);
+                await flush();
+            }
+            return store.create.mock.calls.map(([notice]) => notice.deduplicationKey as string);
+        }
+
+        it('gives the same move made twice two notices, not one', async () => {
+            const keys = await noticeKeysOfTheSameMoveTwice(
+                TaskStatus.IN_PROGRESS,
+                TaskStatus.IN_REVIEW,
+            );
+
+            expect(keys).toHaveLength(2);
+            expect(new Set(keys).size).toBe(2);
+        });
+
+        it('gives a Task blocked twice by the same Task a notice each time', async () => {
+            blocks.findByTaskId.mockResolvedValue([{ blockedByTaskId: 't-blocker' }]);
+
+            const keys = await noticeKeysOfTheSameMoveTwice(
+                TaskStatus.IN_PROGRESS,
+                TaskStatus.BLOCKED,
+            );
+
+            expect(keys).toHaveLength(4);
+            expect(new Set(keys).size).toBe(4);
+        });
     });
 
     describe('canTransition (pure)', () => {

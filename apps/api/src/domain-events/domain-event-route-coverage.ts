@@ -44,6 +44,8 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/tasks/:id/attachments': { events: ['task.attachment.added'] },
     'DELETE /api/tasks/:id/attachments/:attachmentId': { events: ['task.attachment.removed'] },
     'POST /api/tasks/:id/relations': { events: ['task.relation.added'] },
+    'POST /api/tasks/:id/watch': { events: ['task.watcher.added'] },
+    'DELETE /api/tasks/:id/watch': { events: ['task.watcher.removed'] },
     // APW-08 delivery chain (#3031): Close anyway moves the Task to Done through the transition
     // service; Try once more files the follow-up Task (TasksService.create) and resolves the
     // delivery-failed escalation like the escalation route; Create a fix Task files the follow-up.

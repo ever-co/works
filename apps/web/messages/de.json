@@ -3510,6 +3510,21 @@
                 "due": "Fällig am {date}",
                 "overdue": "Überfällig · {date}"
             },
+            "watch": {
+                "watch": "Beobachten",
+                "unwatch": "Nicht mehr beobachten",
+                "watchHint": "Sie werden benachrichtigt, wenn diese Aufgabe verschoben wird, blockiert ist oder bald fällig wird.",
+                "unwatchHint": "Sie erhalten keine Benachrichtigungen mehr zu dieser Aufgabe.",
+                "count": "{count, plural, =0 {Niemand beobachtet diese Aufgabe} one {# Person beobachtet diese Aufgabe} other {# Personen beobachten diese Aufgabe}}",
+                "saveFailed": "Das hat nicht geklappt, und es wurde nichts geändert. Versuchen Sie es noch einmal.",
+                "unavailable": "Es ließ sich nicht prüfen, ob Sie diese Aufgabe beobachten. Noch einmal versuchen",
+                "leave": {
+                    "title": "Nicht mehr beobachten und den Zugriff verlieren?",
+                    "body": "Sie können {slug} nur öffnen, weil jemand Sie als Beobachter hinzugefügt hat. Wenn Sie aufhören, ist die Aufgabe für Sie geschlossen, bis ihr Eigentümer Sie wieder hinzufügt.",
+                    "confirm": "Nicht mehr beobachten",
+                    "cancel": "Weiter beobachten"
+                }
+            },
             "schedule": {
                 "section": "Zeitplan",
                 "modeOnce": "Einmal ausführen",

@@ -3479,6 +3479,21 @@
                 "due": "Prazo: {date}",
                 "overdue": "Atrasada · {date}"
             },
+            "watch": {
+                "watch": "Acompanhar",
+                "unwatch": "Deixar de acompanhar",
+                "watchHint": "Receba um aviso quando esta tarefa for movida, bloqueada ou estiver perto do prazo.",
+                "unwatchHint": "Deixe de receber avisos sobre esta tarefa.",
+                "count": "{count, plural, =0 {Ninguém acompanha esta tarefa} one {# pessoa acompanha esta tarefa} other {# pessoas acompanham esta tarefa}}",
+                "saveFailed": "Isso não funcionou e nada mudou. Tente novamente.",
+                "unavailable": "Não foi possível verificar se você acompanha esta tarefa. Tente novamente",
+                "leave": {
+                    "title": "Deixar de acompanhar e perder o acesso?",
+                    "body": "Você só consegue abrir {slug} porque alguém adicionou você aos acompanhantes. Depois de sair, ela ficará fechada para você até que o proprietário adicione você de novo.",
+                    "confirm": "Deixar de acompanhar",
+                    "cancel": "Continuar acompanhando"
+                }
+            },
             "schedule": {
                 "section": "Agendamento",
                 "modeOnce": "Executar uma vez",

@@ -3479,6 +3479,21 @@
                 "due": "Deadline: {date}",
                 "overdue": "Te laat · {date}"
             },
+            "watch": {
+                "watch": "Volgen",
+                "unwatch": "Niet meer volgen",
+                "watchHint": "Krijg een melding wanneer deze Taak wordt verplaatst, geblokkeerd is of bijna moet worden afgerond.",
+                "unwatchHint": "Krijg geen meldingen meer over deze Taak.",
+                "count": "{count, plural, =0 {Niemand volgt deze Taak} one {# persoon volgt deze Taak} other {# personen volgen deze Taak}}",
+                "saveFailed": "Dat is niet gelukt en er is niets veranderd. Probeer het opnieuw.",
+                "unavailable": "Kon niet nagaan of u deze Taak volgt. Probeer het opnieuw",
+                "leave": {
+                    "title": "Niet meer volgen en geen toegang meer hebben?",
+                    "body": "U kunt {slug} alleen openen omdat iemand u als volger heeft toegevoegd. Als u stopt, is de Taak voor u gesloten totdat de eigenaar u opnieuw toevoegt.",
+                    "confirm": "Niet meer volgen",
+                    "cancel": "Blijven volgen"
+                }
+            },
             "schedule": {
                 "section": "Schema",
                 "modeOnce": "Eén keer uitvoeren",

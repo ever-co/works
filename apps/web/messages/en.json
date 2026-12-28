@@ -3724,6 +3724,21 @@
                 "due": "Due {date}",
                 "overdue": "Overdue · {date}"
             },
+            "watch": {
+                "watch": "Watch",
+                "unwatch": "Unwatch",
+                "watchHint": "Get a notice when this Task moves, is blocked or is due soon.",
+                "unwatchHint": "Stop getting notices about this Task.",
+                "count": "{count, plural, =0 {Nobody watches this Task} one {# person watches this Task} other {# people watch this Task}}",
+                "saveFailed": "That did not work, and nothing changed. Try again.",
+                "unavailable": "Could not check whether you watch this Task. Try again",
+                "leave": {
+                    "title": "Stop watching and lose access?",
+                    "body": "You can open {slug} only because somebody added you as a watcher. Once you stop, it is closed to you until its owner adds you again.",
+                    "confirm": "Stop watching",
+                    "cancel": "Keep watching"
+                }
+            },
             "schedule": {
                 "section": "Schedule",
                 "modeOnce": "Run once",
