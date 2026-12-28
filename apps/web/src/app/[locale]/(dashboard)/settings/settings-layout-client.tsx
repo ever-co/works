@@ -27,6 +27,7 @@ import {
     LayoutGrid,
     Globe,
     Webhook,
+    Share2,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
@@ -98,7 +99,7 @@ export const SETTINGS_GROUPS: ReadonlyArray<{ id: SettingsGroupId; tabs: readonl
             'data',
         ],
     },
-    { id: 'organization', tabs: ['organization', 'billing', 'usage'] },
+    { id: 'organization', tabs: ['organization', 'sharing', 'billing', 'usage'] },
     {
         id: 'product',
         tabs: [
@@ -168,6 +169,12 @@ export function SettingsLayoutClient({
                     label: t('tabs.organization'),
                     icon: Building2,
                     href: `${baseSettingsPath}/organization`,
+                },
+                {
+                    id: 'sharing',
+                    label: t('tabs.sharing'),
+                    icon: Share2,
+                    href: ROUTES.DASHBOARD_SETTINGS_SHARING,
                 },
                 {
                     id: 'security',
