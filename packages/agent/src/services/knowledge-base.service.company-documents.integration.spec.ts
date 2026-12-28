@@ -1,7 +1,16 @@
+import { ForbiddenException } from '@nestjs/common';
+import { plainToInstance } from 'class-transformer';
+import { validate } from 'class-validator';
 import { DataSource, Repository } from 'typeorm';
 import { ENTITIES } from '../database/_entities-inventory';
 import { WorkKnowledgeDocumentRepository } from '../database/repositories/work-knowledge-document.repository';
-import { KbDocumentClass, KbDocumentStatus, KbReviewState } from '../entities/kb-types';
+import { UpdateKbInheritanceDto } from '../dto/kb.dto';
+import {
+    KbDocumentClass,
+    KbDocumentStatus,
+    KbReviewState,
+    type WorkKbConfig,
+} from '../entities/kb-types';
 import { WorkKnowledgeDocument } from '../entities/work-knowledge-document.entity';
 import { KB_COMPANY_PROMPT_MAX_CHARS } from './kb-company-documents';
 import { KnowledgeBaseService } from './knowledge-base.service';
@@ -11,6 +20,8 @@ const OTHER_ORG = '00000000-0000-4000-8000-0000000000a2';
 const SHOP = '00000000-0000-4000-8000-0000000000b1';
 const OTHER_WORK = '00000000-0000-4000-8000-0000000000b2';
 const PERSONAL_WORK = '00000000-0000-4000-8000-0000000000b3';
+const EDITOR = 'marie';
+const VIEWER = 'paul';
 
 const ORGANIZATION_OF: Record<string, string | null> = {
     [SHOP]: ORG,
@@ -23,6 +34,25 @@ describe('KnowledgeBaseService: the documents of the organization in a prompt', 
     let dataSource: DataSource;
     let documents: Repository<WorkKnowledgeDocument>;
     let kb: KnowledgeBaseService;
+    let configs: Record<string, WorkKbConfig | null>;
+    const workRow = (id: string) => ({
+        id,
+        organizationId: ORGANIZATION_OF[id],
+        kbConfig: configs[id],
+    });
+    const workRepository = {
+        findById: async (id: string) => workRow(id),
+        update: jest.fn(async (id: string, { kbConfig }: { kbConfig: WorkKbConfig }) => {
+            configs[id] = kbConfig;
+        }),
+    };
+    const ownershipService = {
+        ensureCanView: async (id: string) => ({ work: workRow(id) }),
+        ensureCanEdit: async (id: string, userId: string) => {
+            if (userId !== EDITOR) throw new ForbiddenException();
+            return { work: workRow(id) };
+        },
+    };
 
     type Stored = Partial<WorkKnowledgeDocument> & { path: string; text?: string };
 
@@ -58,16 +88,19 @@ describe('KnowledgeBaseService: the documents of the organization in a prompt', 
         // The Works and organizations of these documents are ids only.
         await dataSource.query('PRAGMA foreign_keys = OFF');
         documents = dataSource.getRepository(WorkKnowledgeDocument);
-        const findById = async (id: string) => ({ id, organizationId: ORGANIZATION_OF[id] });
         kb = Object.assign(
             new (KnowledgeBaseService as unknown as new (...a: unknown[]) => KnowledgeBaseService)(
                 new WorkKnowledgeDocumentRepository(documents),
             ),
-            { workRepository: { findById } },
+            { workRepository, ownershipService },
         );
     });
 
-    beforeEach(() => documents.clear());
+    beforeEach(async () => {
+        configs = {};
+        workRepository.update.mockClear();
+        await documents.clear();
+    });
 
     afterAll(() => dataSource.destroy());
 
@@ -156,5 +189,92 @@ describe('KnowledgeBaseService: the documents of the organization in a prompt', 
         expect(disclaimer).toBe('Our disclaimer');
         expect(policy).toMatch(/^x+\n\[…truncated\]$/);
         expect(policy.length).toBeLessThan(KB_COMPANY_PROMPT_MAX_CHARS + 20);
+    });
+
+    describe('when a Work decides', () => {
+        const setLegal = (legal: 'inherit' | 'override' | 'disabled') =>
+            kb.updateInheritanceSettings(SHOP, EDITOR, { legal });
+
+        async function listed(): Promise<string[]> {
+            const rows = await kb.resolveInheritableDocuments(SHOP, ORG);
+            return rows.map((document) => document.title).sort();
+        }
+
+        beforeEach(async () => {
+            await store({ path: 'legal/company.md', organizationId: ORG, text: 'Company terms' });
+            await store({ path: 'style/tone.md', organizationId: ORG, text: 'Short sentences' });
+            await store({ path: 'legal/shop.md', workId: SHOP, text: 'French terms' });
+        });
+
+        it('uses the documents of the organization until somebody says otherwise', async () => {
+            const everything = ['French terms', 'Company terms', 'Short sentences'];
+            expect(await readBy(SHOP)).toEqual(everything);
+            expect(await listed()).toEqual(['company', 'shop', 'tone']);
+
+            configs[SHOP] = { inheritance: { legal: 'sometimes' as never } };
+            expect(await readBy(SHOP)).toEqual(everything);
+        });
+
+        it('reads only its own documents of a class with `override`', async () => {
+            await setLegal('override');
+            expect(await readBy(SHOP)).toEqual(['French terms', 'Short sentences']);
+            expect(await listed()).toEqual(['shop', 'tone']);
+            expect(await readBy(OTHER_WORK)).toEqual(['Company terms', 'Short sentences']);
+        });
+
+        it('reads no document of a class with `disabled`, and all of them again later', async () => {
+            await setLegal('disabled');
+            expect(await readBy(SHOP)).toEqual(['Short sentences']);
+            expect(await listed()).toEqual(['tone']);
+
+            await setLegal('inherit');
+            expect(await readBy(SHOP)).toHaveLength(3);
+        });
+
+        it('keeps the rest of the stored object and the other classes', async () => {
+            const retrievalConfig = { maxContextDocs: 5 };
+            configs[SHOP] = { retrievalConfig, inheritance: { seo: 'disabled' } };
+            const answer = await setLegal('override');
+
+            const modes = { legal: 'override', style: 'inherit', seo: 'disabled' };
+            expect(configs[SHOP]).toEqual({ retrievalConfig, inheritance: modes });
+            const companyDocuments = { legal: 1, style: 1, seo: 0 };
+            expect(answer).toEqual({ modes, companyDocuments });
+            expect(await kb.getInheritanceSettings(SHOP, VIEWER)).toEqual(answer);
+        });
+
+        it('is changed only by people who may edit the Work', async () => {
+            const change = kb.updateInheritanceSettings(SHOP, VIEWER, { legal: 'disabled' });
+            await expect(change).rejects.toBeInstanceOf(ForbiddenException);
+            expect(workRepository.update).not.toHaveBeenCalled();
+        });
+
+        it('has nothing to decide without an organization', async () => {
+            configs[PERSONAL_WORK] = { inheritance: { legal: 'disabled' } };
+            await store({ path: 'legal/mine.md', workId: PERSONAL_WORK, text: 'My terms' });
+            expect(await readBy(PERSONAL_WORK)).toEqual(['My terms']);
+
+            const settings = await kb.getInheritanceSettings(PERSONAL_WORK, VIEWER);
+            expect(settings.companyDocuments).toBeNull();
+            const change = kb.updateInheritanceSettings(PERSONAL_WORK, EDITOR, {
+                legal: 'inherit',
+            });
+            await expect(change).rejects.toMatchObject({ status: 409 });
+        });
+
+        it('takes the three modes and nothing else', async () => {
+            const errorsOf = async (body: object) => {
+                const dto = plainToInstance(UpdateKbInheritanceDto, body);
+                return (await validate(dto)).map((error) => error.property);
+            };
+            const valid = { legal: 'inherit', style: 'override', seo: 'disabled' };
+            expect(await errorsOf(valid)).toEqual([]);
+            expect(await errorsOf({})).toEqual([]);
+            expect(await errorsOf({ legal: 'off', style: null, seo: true })).toEqual([
+                'legal',
+                'style',
+                'seo',
+            ]);
+        });
     });
 });
