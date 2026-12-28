@@ -300,7 +300,7 @@ pnpm test && pnpm build`.
 
 - [x] **T26. `ContextFileRevision` entity + migration.**
       Create `packages/agent/src/entities/context-file-revision.entity.ts` and
-      `apps/api/src/migrations/1798760000000-CreateContextFileRevisions.ts`.
+      `apps/api/src/migrations/1798940000000-CreateContextFileRevisions.ts`.
       Columns per plan §3.3; index
       `(targetType, targetId, fileKey, savedAt)`.
 

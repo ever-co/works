@@ -1,11 +1,11 @@
 import { DataSource } from 'typeorm';
-import { CreateContextFileRevisions1798760000000 } from '../1798760000000-CreateContextFileRevisions';
+import { CreateContextFileRevisions1798940000000 } from '../1798940000000-CreateContextFileRevisions';
 
 const TABLE = 'context_file_revisions';
 
-describe('CreateContextFileRevisions1798760000000', () => {
+describe('CreateContextFileRevisions1798940000000', () => {
     let dataSource: DataSource;
-    const migration = new CreateContextFileRevisions1798760000000();
+    const migration = new CreateContextFileRevisions1798940000000();
     const up = () => migration.up(dataSource.createQueryRunner());
     const down = () => migration.down(dataSource.createQueryRunner());
     const exists = () => dataSource.createQueryRunner().hasTable(TABLE);

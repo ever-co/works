@@ -12,8 +12,8 @@ const TABLE = 'context_file_revisions';
  * The two times are epoch milliseconds, the same on every database, because several versions can
  * be written within one second and the list is ordered by them.
  */
-export class CreateContextFileRevisions1798760000000 implements MigrationInterface {
-    name = 'CreateContextFileRevisions1798760000000';
+export class CreateContextFileRevisions1798940000000 implements MigrationInterface {
+    name = 'CreateContextFileRevisions1798940000000';
 
     public async up(queryRunner: QueryRunner): Promise<void> {
         if (await queryRunner.hasTable(TABLE)) return;
