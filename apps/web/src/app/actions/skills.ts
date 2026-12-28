@@ -262,7 +262,8 @@ const REPAIR_REFUSALS_BY_STATUS: Record<number, SkillRepairRefusal> = {
 };
 
 function openRepairIn(details: Record<string, unknown> | undefined): SkillOpenRepair | null {
-    const { taskId, taskSlug, agentId, agentName, openedAt, openedById } = details ?? {};
+    const fields: Record<string, unknown> = details ?? {};
+    const { taskId, taskSlug, agentId, agentName, openedAt, openedById } = fields;
     if (typeof taskId !== 'string' || typeof openedAt !== 'string') return null;
     return {
         taskId,
