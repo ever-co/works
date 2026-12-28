@@ -58,14 +58,17 @@ export default async function WorkKnowledgeBasePage({ params }: Params) {
 
     // Pre-warm the doc list server-side (cheap — the tree panel will
     // refetch client-side because it owns the KB/Originals tab state).
-    const documents = await kbAPI.listDocuments(id, { limit: 200 }).catch((error) => {
+    const documentList = kbAPI.listDocuments(id, { limit: 200 }).catch((error) => {
         console.error('[kb-workbench] failed to pre-fetch KB documents:', error);
         return null;
     });
+    const [documents, companyDocuments] = await Promise.all([
+        documentList,
+        hasOrganization ? loadCompanyDocumentsChoice(id) : null,
+    ]);
     // A list that failed to load is unknown, so it is not called empty.
     const hasNoDocuments = documents?.total === 0;
     const showStarters = hasNoDocuments && mayEdit;
-    const companyDocuments = hasOrganization ? await loadCompanyDocumentsChoice(id) : null;
     const companyDocumentsKey = Object.values(companyDocuments?.modes ?? {}).join('-');
 
     return (

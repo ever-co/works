@@ -78,6 +78,22 @@ describe('the start page of a Knowledge Base', () => {
         expect(screen.getByText('company documents failed')).toBeTruthy();
     });
 
+    it('asks for the documents and the choice at the same time', async () => {
+        const list = { items: [], total: 0 };
+        let sendList: (answer: typeof list) => void = () => undefined;
+        const waiting = new Promise<typeof list>((resolve) => {
+            sendList = resolve;
+        });
+        listDocuments.mockReturnValueOnce(waiting);
+        getInheritance.mockImplementationOnce(async () => {
+            sendList(list);
+            return { modes: { legal: 'override' } };
+        });
+
+        await open('editor', 'o1');
+        expect(screen.getByText('company documents')).toBeTruthy();
+    });
+
     it('shows no starter cards once there is a document, or when the list failed', async () => {
         listDocuments.mockResolvedValueOnce({ items: [{ id: 'd1' }], total: 1 });
         await open('owner');
