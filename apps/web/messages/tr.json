@@ -14594,7 +14594,10 @@
                 "notAvailableYet": "Bu zamanlama için henüz kullanılamıyor",
                 "nodeOffline": "Bilgisayar çevrimdışı",
                 "consentMissing": "Bilgisayar --manage ile başlatılmadı",
-                "runsOnComputer": "Bir bilgisayarda oturum olarak çalışır, bu yüzden o bilgisayarın ajanında kalır"
+                "runsOnComputer": "Bir bilgisayarda oturum olarak çalışır, bu yüzden o bilgisayarın ajanında kalır",
+                "resumeFirst": "Duraklatıldı. Önce sürdürün",
+                "workPaused": "Work duraklatıldı. Önce Work’ü sürdürün",
+                "workReadOnly": "Bu Work’ü görüntüleyebilirsiniz, ancak değiştiremezsiniz"
             },
             "nextReasons": {
                 "paused": "Duraklatıldı: sıklık korunuyor",
@@ -14708,6 +14711,20 @@
             "create": {
                 "button": "Oluştur",
                 "inboundTriggerHint": "Görev oluşturan imzalı bir webhook"
+            },
+            "workControls": {
+                "updateStarted": "“{name}” güncelleniyor. İlerleme Work’te görünür.",
+                "synced": "“{name}” veri deposuyla eşitlendi.",
+                "syncStarted": "“{name}” hâlâ eşitleniyor. Sonuç Etkinlik’te görünecek.",
+                "syncRetryLater": "“{name}” için son eşitleme az önce başarısız oldu. Birkaç dakika sonra yeniden deneyin.",
+                "syncBusy": "“{name}” şu anda güncelleniyor. Bittiğinde yeniden deneyin.",
+                "syncNothing": "“{name}” için henüz eşitlenecek veri yok.",
+                "syncSkipped": "“{name}” eşitlenmedi. Nedeni Etkinlik’te görünür.",
+                "syncFailed": "“{name}” eşitlenemedi. Nedeni Etkinlik’te görünür.",
+                "openActivity": "Etkinlik’i aç",
+                "resumeRefused": "“{name}” sürdürülemedi. Neyin eksik olduğunu zamanlama sayfası gösterir.",
+                "planLimit": "Planınız daha fazla zamanlanmış Work’e izin vermiyor. Başka birini duraklatın veya planınızı değiştirin.",
+                "openSchedule": "Zamanlamasını aç"
             }
         },
         "triggers": {

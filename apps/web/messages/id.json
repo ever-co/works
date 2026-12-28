@@ -14594,7 +14594,10 @@
                 "notAvailableYet": "Belum tersedia untuk jadwal ini",
                 "nodeOffline": "Komputer sedang terputus",
                 "consentMissing": "Komputer tidak dijalankan dengan --manage",
-                "runsOnComputer": "Berjalan sebagai sesi di sebuah komputer, jadi tetap bersama agen komputer itu"
+                "runsOnComputer": "Berjalan sebagai sesi di sebuah komputer, jadi tetap bersama agen komputer itu",
+                "resumeFirst": "Dijeda. Lanjutkan dulu",
+                "workPaused": "Work sedang dijeda. Lanjutkan Work dulu",
+                "workReadOnly": "Anda dapat melihat Work ini, tetapi tidak dapat mengubahnya"
             },
             "nextReasons": {
                 "paused": "Dijeda: frekuensinya tetap disimpan",
@@ -14708,6 +14711,20 @@
             "create": {
                 "button": "Buat",
                 "inboundTriggerHint": "Webhook bertanda tangan yang membuat tugas"
+            },
+            "workControls": {
+                "updateStarted": "Pembaruan “{name}” sedang berjalan. Kemajuannya terlihat di Work.",
+                "synced": "“{name}” sudah sinkron dengan repositori datanya.",
+                "syncStarted": "Sinkronisasi “{name}” masih berjalan. Hasilnya akan muncul di Aktivitas.",
+                "syncRetryLater": "Sinkronisasi terakhir “{name}” baru saja gagal. Coba lagi beberapa menit lagi.",
+                "syncBusy": "“{name}” sedang diperbarui. Coba lagi setelah selesai.",
+                "syncNothing": "“{name}” belum punya data untuk disinkronkan.",
+                "syncSkipped": "“{name}” tidak disinkronkan. Alasannya ada di Aktivitas.",
+                "syncFailed": "Sinkronisasi “{name}” gagal. Alasannya ada di Aktivitas.",
+                "openActivity": "Buka Aktivitas",
+                "resumeRefused": "“{name}” tidak dapat dilanjutkan. Halaman jadwalnya menunjukkan apa yang kurang.",
+                "planLimit": "Paket Anda tidak mengizinkan Work terjadwal lagi. Jeda yang lain atau ubah paket Anda.",
+                "openSchedule": "Buka jadwalnya"
             }
         },
         "triggers": {

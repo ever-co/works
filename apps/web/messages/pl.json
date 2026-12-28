@@ -14594,7 +14594,10 @@
                 "notAvailableYet": "Jeszcze niedostępne dla tego harmonogramu",
                 "nodeOffline": "Komputer jest rozłączony",
                 "consentMissing": "Komputer uruchomiono bez --manage",
-                "runsOnComputer": "Działa jako sesja na komputerze, więc pozostaje przy agencie tego komputera"
+                "runsOnComputer": "Działa jako sesja na komputerze, więc pozostaje przy agencie tego komputera",
+                "resumeFirst": "Wstrzymany. Najpierw go wznów",
+                "workPaused": "Work jest wstrzymany. Najpierw wznów Work",
+                "workReadOnly": "Możesz przeglądać ten Work, ale nie możesz go zmieniać"
             },
             "nextReasons": {
                 "paused": "Wstrzymany: interwał jest zachowany",
@@ -14708,6 +14711,20 @@
             "create": {
                 "button": "Utwórz",
                 "inboundTriggerHint": "Podpisany webhook, który tworzy zadanie"
+            },
+            "workControls": {
+                "updateStarted": "Aktualizacja „{name}” trwa. Postęp widać w Work.",
+                "synced": "„{name}” jest zsynchronizowany ze swoim repozytorium danych.",
+                "syncStarted": "Synchronizacja „{name}” nadal trwa. Wynik pojawi się w Aktywności.",
+                "syncRetryLater": "Ostatnia synchronizacja „{name}” przed chwilą się nie powiodła. Spróbuj ponownie za kilka minut.",
+                "syncBusy": "„{name}” jest właśnie aktualizowany. Spróbuj ponownie, gdy to się skończy.",
+                "syncNothing": "„{name}” nie ma jeszcze danych do synchronizacji.",
+                "syncSkipped": "„{name}” nie został zsynchronizowany. Powód widać w Aktywności.",
+                "syncFailed": "Synchronizacja „{name}” nie powiodła się. Powód widać w Aktywności.",
+                "openActivity": "Otwórz Aktywność",
+                "resumeRefused": "Nie udało się wznowić „{name}”. Strona harmonogramu pokazuje, czego brakuje.",
+                "planLimit": "Twój plan nie pozwala na więcej Works z harmonogramem. Wstrzymaj inny lub zmień plan.",
+                "openSchedule": "Otwórz harmonogram"
             }
         },
         "triggers": {

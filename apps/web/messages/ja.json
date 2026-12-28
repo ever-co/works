@@ -14594,7 +14594,10 @@
                 "notAvailableYet": "このスケジュールではまだ利用できません",
                 "nodeOffline": "コンピューターがオフラインです",
                 "consentMissing": "コンピューターが --manage 付きで起動されていません",
-                "runsOnComputer": "コンピューター上のセッションとして実行されるため、そのコンピューターのエージェントのままです"
+                "runsOnComputer": "コンピューター上のセッションとして実行されるため、そのコンピューターのエージェントのままです",
+                "resumeFirst": "一時停止中です。先に再開してください",
+                "workPaused": "Work が一時停止中です。先に Work を再開してください",
+                "workReadOnly": "この Work は表示できますが、変更はできません"
             },
             "nextReasons": {
                 "paused": "一時停止中: 間隔は保持されます",
@@ -14708,6 +14711,20 @@
             "create": {
                 "button": "作成",
                 "inboundTriggerHint": "タスクを生成する署名付き Webhook"
+            },
+            "workControls": {
+                "updateStarted": "「{name}」の更新を実行しています。進み具合は Work に表示されます。",
+                "synced": "「{name}」はデータリポジトリと同期しています。",
+                "syncStarted": "「{name}」の同期はまだ続いています。結果はアクティビティに表示されます。",
+                "syncRetryLater": "「{name}」の前回の同期が失敗したばかりです。数分後にもう一度お試しください。",
+                "syncBusy": "「{name}」は現在更新中です。終わってからもう一度お試しください。",
+                "syncNothing": "「{name}」には同期するデータがまだありません。",
+                "syncSkipped": "「{name}」は同期されませんでした。理由はアクティビティに表示されます。",
+                "syncFailed": "「{name}」の同期に失敗しました。理由はアクティビティに表示されます。",
+                "openActivity": "アクティビティを開く",
+                "resumeRefused": "「{name}」を再開できませんでした。不足しているものはスケジュールのページに表示されます。",
+                "planLimit": "現在のプランでは、これ以上 Work をスケジュールできません。別の Work を一時停止するか、プランを変更してください。",
+                "openSchedule": "スケジュールを開く"
             }
         },
         "triggers": {

@@ -14594,7 +14594,10 @@
                 "notAvailableYet": "Chưa khả dụng cho lịch trình này",
                 "nodeOffline": "Máy tính đang ngoại tuyến",
                 "consentMissing": "Máy tính không được khởi động với --manage",
-                "runsOnComputer": "Lịch này chạy như một phiên trên máy tính, nên vẫn thuộc về Agent của máy tính đó"
+                "runsOnComputer": "Lịch này chạy như một phiên trên máy tính, nên vẫn thuộc về Agent của máy tính đó",
+                "resumeFirst": "Đang tạm dừng. Hãy tiếp tục lịch này trước",
+                "workPaused": "Work đang tạm dừng. Hãy tiếp tục Work trước",
+                "workReadOnly": "Bạn có thể xem Work này nhưng không thể thay đổi"
             },
             "nextReasons": {
                 "paused": "Đã tạm dừng: chu kỳ vẫn được giữ",
@@ -14708,6 +14711,20 @@
             "create": {
                 "button": "Tạo",
                 "inboundTriggerHint": "Webhook có chữ ký, dùng để tạo Task"
+            },
+            "workControls": {
+                "updateStarted": "Đang cập nhật “{name}”. Tiến độ hiển thị trong Work.",
+                "synced": "“{name}” đã đồng bộ với kho dữ liệu của nó.",
+                "syncStarted": "“{name}” vẫn đang đồng bộ. Kết quả sẽ hiển thị trong Hoạt động.",
+                "syncRetryLater": "Lần đồng bộ gần nhất của “{name}” vừa thất bại. Hãy thử lại sau vài phút.",
+                "syncBusy": "“{name}” đang được cập nhật. Hãy thử lại khi việc đó xong.",
+                "syncNothing": "“{name}” chưa có dữ liệu để đồng bộ.",
+                "syncSkipped": "“{name}” chưa được đồng bộ. Lý do hiển thị trong Hoạt động.",
+                "syncFailed": "Đồng bộ “{name}” không thành công. Lý do hiển thị trong Hoạt động.",
+                "openActivity": "Mở Hoạt động",
+                "resumeRefused": "Không thể tiếp tục “{name}”. Trang lịch trình của nó cho biết còn thiếu gì.",
+                "planLimit": "Gói của bạn không cho phép thêm Work có lịch trình. Hãy tạm dừng một Work khác hoặc đổi gói.",
+                "openSchedule": "Mở lịch trình của nó"
             }
         },
         "triggers": {

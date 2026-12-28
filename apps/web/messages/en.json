@@ -5257,7 +5257,10 @@
                 "notAvailableYet": "Not available for this schedule yet",
                 "nodeOffline": "The computer is offline",
                 "consentMissing": "The computer was not started with --manage",
-                "runsOnComputer": "It runs as a session on a computer, so it stays with that computer's agent"
+                "runsOnComputer": "It runs as a session on a computer, so it stays with that computer's agent",
+                "resumeFirst": "Paused. Resume it first",
+                "workPaused": "The Work is paused. Resume the Work first",
+                "workReadOnly": "You can view this Work, but not change it"
             },
             "nextReasons": {
                 "paused": "Paused — the cadence is kept",
@@ -5373,6 +5376,20 @@
             "create": {
                 "button": "Create",
                 "inboundTriggerHint": "A signed webhook that spawns a task"
+            },
+            "workControls": {
+                "updateStarted": "The update of “{name}” is running. The Work shows its progress.",
+                "synced": "“{name}” is in sync with its data repository.",
+                "syncStarted": "The sync of “{name}” is still running. Activity shows the result.",
+                "syncRetryLater": "The last sync of “{name}” failed a moment ago. Try again in a few minutes.",
+                "syncBusy": "“{name}” is being updated right now. Try again when that is done.",
+                "syncNothing": "“{name}” has no data to sync yet.",
+                "syncSkipped": "“{name}” was not synced. Activity shows the reason.",
+                "syncFailed": "The sync of “{name}” failed. Activity shows the reason.",
+                "openActivity": "Open Activity",
+                "resumeRefused": "“{name}” could not be resumed. Its schedule page shows what is missing.",
+                "planLimit": "Your plan allows no more scheduled Works. Pause another one, or change your plan.",
+                "openSchedule": "Open its schedule"
             }
         },
         "activity": {

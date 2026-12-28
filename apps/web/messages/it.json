@@ -14594,7 +14594,10 @@
                 "notAvailableYet": "Non ancora disponibile per questa pianificazione",
                 "nodeOffline": "Il computer è offline",
                 "consentMissing": "Il computer non è stato avviato con --manage",
-                "runsOnComputer": "Viene eseguita come sessione su un computer, quindi resta con l’agente di quel computer"
+                "runsOnComputer": "Viene eseguita come sessione su un computer, quindi resta con l’agente di quel computer",
+                "resumeFirst": "In pausa. Riprendila prima",
+                "workPaused": "Il Work è in pausa. Riprendi prima il Work",
+                "workReadOnly": "Puoi vedere questo Work, ma non modificarlo"
             },
             "nextReasons": {
                 "paused": "In pausa: la cadenza viene mantenuta",
@@ -14708,6 +14711,20 @@
             "create": {
                 "button": "Crea",
                 "inboundTriggerHint": "Un webhook firmato che crea un task"
+            },
+            "workControls": {
+                "updateStarted": "L’aggiornamento di “{name}” è in corso. Il Work ne mostra l’avanzamento.",
+                "synced": "“{name}” è sincronizzato con il suo repository dei dati.",
+                "syncStarted": "La sincronizzazione di “{name}” è ancora in corso. Il risultato comparirà in Attività.",
+                "syncRetryLater": "L’ultima sincronizzazione di “{name}” è appena fallita. Riprova tra qualche minuto.",
+                "syncBusy": "“{name}” è in fase di aggiornamento. Riprova quando avrà finito.",
+                "syncNothing": "“{name}” non ha ancora dati da sincronizzare.",
+                "syncSkipped": "“{name}” non è stato sincronizzato. Il motivo è in Attività.",
+                "syncFailed": "La sincronizzazione di “{name}” non è riuscita. Il motivo è in Attività.",
+                "openActivity": "Apri Attività",
+                "resumeRefused": "Impossibile riprendere “{name}”. La pagina della sua pianificazione mostra che cosa manca.",
+                "planLimit": "Il tuo piano non consente altri Work pianificati. Mettine in pausa un altro o cambia piano.",
+                "openSchedule": "Apri la sua pianificazione"
             }
         },
         "triggers": {
