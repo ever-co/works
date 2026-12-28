@@ -203,6 +203,20 @@ describe('buildPaletteSections', () => {
         expect(remembered).toMatchObject({ subtitle: 'Meetings', startsAt: '2026-12-21T17:05Z' });
     });
 
+    it('leaves every other line as the server wrote it', () => {
+        const start = '2026-12-21 17:05 UTC';
+        const lineOf = (kind: WorkspaceSearchKind, subtitle: string | null) => {
+            const found = { ...hit(kind, 'r1', 'Weekly check'), subtitle };
+            const results = input({ query: 'weekly', response: response([group(kind, [found])]) });
+            const [row] = buildPaletteSections(results)[0].rows;
+            return { subtitle: row.subtitle, startsAt: row.startsAt };
+        };
+
+        expect(lineOf('meeting', null)).toEqual({ subtitle: null, startsAt: undefined });
+        expect(lineOf('meeting', 'Room 4')).toEqual({ subtitle: 'Room 4', startsAt: undefined });
+        expect(lineOf('task', start)).toEqual({ subtitle: start, startsAt: undefined });
+    });
+
     it('promotes a group holding an exact match above the rest', () => {
         const sections = buildPaletteSections(
             input({
