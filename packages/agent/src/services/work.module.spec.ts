@@ -64,6 +64,7 @@ jest.mock('./work-claim-transfer-follow.service', () => ({
 }));
 jest.mock('./work-generation.service', () => ({ WorkGenerationService: class {} }));
 jest.mock('./work-memory.service', () => ({ WorkMemoryService: class {} }));
+jest.mock('./work-published-notice.service', () => ({ WorkPublishedNoticeService: class {} }));
 jest.mock('./work-schedule.service', () => ({ WorkScheduleService: class {} }));
 jest.mock('./work-schedule-dispatcher.service', () => ({
     WorkScheduleDispatcherService: class {},
@@ -187,6 +188,7 @@ import { SettingsSchemaValidatorService } from '../plugins/services/settings-sch
 import { PlatformSyncSecretService } from './platform-sync-secret.service';
 import { WebhookSecretService } from './webhook-secret.service';
 import { WorkRuntimeEnvService } from './work-runtime-env.service';
+import { WorkPublishedNoticeService } from './work-published-notice.service';
 import { ZeroFrictionFunnelService } from './zero-friction-funnel.service';
 import { DeployReadyPollerService } from './deploy-ready-poller.service';
 import { CommunityPrModule } from '../community-pr/community-pr.module';
@@ -297,6 +299,7 @@ describe('WorkModule', () => {
             EverWorksK8sDeployProvider,
             EverWorksDnsService,
             ZeroFrictionFunnelService,
+            WorkPublishedNoticeService,
             DeployReadyPollerService,
             // The Work's default Agent is validated against it (`WorkLifecycleService`).
             AgentRepository,
