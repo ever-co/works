@@ -169,13 +169,14 @@ The right-hand panel saves each field on its own as you change it: class chips, 
 
 ### How to: create a document without uploading a file
 
-The workbench has no "+ New document" button today. Three paths do work, and all three land in the same place:
+Four paths work, and all four land in the same place:
 
-1. **From the chat rail**, on any page of that Work: _"create a KB document at `glossary/terms` in the glossary class titled Approved terminology"_ — the rail calls `create_kb_document`. Say the word "knowledge" or "document" in your message so the KB tools are gated into that turn.
-2. **From an external session over MCP**: `kb.create` with `workId`, `path`, `title`, `class` and a Markdown `body`.
-3. **Over REST**: `POST /api/works/:id/kb/documents` with the same four required fields.
+1. **In the workbench**: open **`/works/:id/kb`**, press **New document** above the tree, pick the class, name the document and press **Create document**. The editor opens on it. A Work without any document also shows starter cards (brand voice, legal text, your buyers, glossary, writing style) that fill in the class, a title and a short outline. You need to be able to edit the Work.
+2. **From the chat rail**, on any page of that Work: _"create a KB document at `glossary/terms` in the glossary class titled Approved terminology"_ — the rail calls `create_kb_document`. Say the word "knowledge" or "document" in your message so the KB tools are gated into that turn.
+3. **From an external session over MCP**: `kb.create` with `workId`, `path`, `title`, `class` and a Markdown `body`.
+4. **Over REST**: `POST /api/works/:id/kb/documents` with the same four required fields.
 
-The fourth way is the one you have already used: uploading a file, which creates the document as a side effect of extraction. A plain `.md` file is passed through verbatim, so "write it in your editor and drop it in" is a perfectly good authoring loop.
+The fifth way is the one you have already used: uploading a file, which creates the document as a side effect of extraction. A plain `.md` file is passed through verbatim, so "write it in your editor and drop it in" is a perfectly good authoring loop.
 
 Every one of them writes `.content/kb/<class>/<slug>.md` plus its `.yml` sidecar into the Work's Git data repository and indexes the body for retrieval, so a document created from a script is indistinguishable from one typed in the browser.
 
@@ -302,7 +303,7 @@ From a script the same knobs are `GET` and `PUT /api/memory/consolidation/settin
 
 ### Publish once, inherit everywhere
 
-Three classes — `legal`, `style` and `seo` — can live at the organization level and be inherited by every Work, with a per-Work override at the same path. Brand identity is deliberately always per-Work. Organization-level documents are created by uploading into Memory, or over the API with `POST /api/organizations/:orgId/kb/documents`; there is no `/orgs/:id/kb` screen today. When an inheritable organization document is accepted, it is overlaid into every Work; rejecting one that had been accepted retracts the overlay.
+Three classes — `legal`, `style` and `seo` — can live at the organization level and be inherited by every Work, with a per-Work override at the same path. Brand identity is deliberately always per-Work. Organization-level documents are written in Memory (**New company document**), uploaded into Memory, or created over the API with `POST /api/organizations/:orgId/kb/documents`. Each has its own page at `/memory/documents/:id`. When an inheritable organization document is accepted, it is overlaid into every Work; rejecting one that had been accepted retracts the overlay.
 
 ## 6. The other memory: Agent definition files
 
@@ -388,10 +389,8 @@ The CLI deliberately ships no `create` or `update` — Markdown bodies are miser
 
 Being straight about the edges:
 
-- **There is no "+ New document" button in the workbench.** Upload, chat, MCP and REST all create documents; the button does not exist yet.
 - **A rename leaves behind the links it could not reach.** Rename and Duplicate work from the tree's context menu, and a rename rewrites the links other documents carry to the old path. A document deleted, locked or busy while the move ran keeps its old link; the warning after the rename names it, so fix those by hand.
 - **The palette search goes semantic only once the Work has embeddings.** Cmd+K runs the same document search as the API: a text match blended with semantic similarity by RRF. With no embeddings yet (no embedding provider, or nothing indexed), it is a text search alone.
-- **There is no `/orgs/:id/kb` screen.** Organization-level documents come from a Memory upload or from the API.
 - **External memory and RAG plugins are contracts only.** The plugin manifest carries `memory` and `rag` categories with capability interfaces, and nothing ships under either yet. Built-in retrieval is unchanged and remains the default; the `vector-store` and `content-extractor` seams beside them are real and populated today.
 - **Agent definition files are database-inline for every scope.** The read endpoint reports `storage: "db"` for Tenant, Mission, Idea and Work-scoped agents alike; Git-backed storage in the scope's repository is designed but not wired. Editing, the 64 KB cap and the `expectedHash` concurrency check all work today and do not change when it lands.
 - **An Agent reads the documents of its own Work with `getKbDocument`.** Without a path it gets their titles and paths, 50 at most. It reads accepted, active documents: one that waits for review, a draft, an archived one or one that a merged document replaced is not listed, and asking for it by path gets one sentence with the reason. In a Task that is not part of the Agent's own Work, and in a run on an App Work, it reads no documents and says so. Documents inherited from the organization and search by content are not part of it. The other agent-side KB tools are `kb_search`, `kb_read`, `kb_write`, `kb_lock` and `kb_unlock`, registered by the agent pipeline. `kb_unlock` always refuses (unlocking is a person's decision), and a `kb_write` that edits an existing document puts it back to `proposed` for review.

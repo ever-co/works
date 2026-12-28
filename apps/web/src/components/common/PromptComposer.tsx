@@ -27,6 +27,7 @@ import { createPortal } from 'react-dom';
 import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { uploadFile, UploadError } from '@/lib/api/uploads';
+import { useEarlyText } from '@/lib/hooks/use-early-input';
 import { useUploadErrorMessage } from '@/lib/hooks/use-upload-error-message';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 import { AttachmentStrip } from './composer/AttachmentStrip';
@@ -432,6 +433,7 @@ export function PromptComposer({
     const uploadErrorMessage = useUploadErrorMessage();
     const [focused, setFocused] = useState(false);
     const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+    useEarlyText(textareaRef, value, onChange);
     const fileInputRef = useRef<HTMLInputElement | null>(null);
     const imageInputRef = useRef<HTMLInputElement | null>(null);
     const folderInputRef = useRef<HTMLInputElement | null>(null);

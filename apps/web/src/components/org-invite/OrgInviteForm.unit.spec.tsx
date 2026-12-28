@@ -200,4 +200,23 @@ describe('OrgInviteForm', () => {
 
         expect(await screen.findByTestId('org-invite-accept-error')).toHaveTextContent(text);
     });
+
+    it('stays on the invitation when the connection is lost', async () => {
+        const { noAnswer } = localeMessages('en').api.errors;
+        acceptMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+        acceptMock.mockResolvedValueOnce({ status: 'error', error: 'invitation_expired' });
+        rememberMock.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderForm();
+
+        await userEvent.click(screen.getByTestId('org-invite-accept'));
+        const problem = await screen.findByTestId('org-invite-accept-error');
+        expect(problem).toHaveTextContent(noAnswer);
+
+        await userEvent.click(screen.getByTestId('org-invite-accept'));
+        expect(problem).not.toHaveTextContent(noAnswer);
+
+        await userEvent.click(screen.getByTestId('org-invite-signin'));
+        expect(problem).toHaveTextContent(noAnswer);
+        expect(pushMock).not.toHaveBeenCalled();
+    });
 });

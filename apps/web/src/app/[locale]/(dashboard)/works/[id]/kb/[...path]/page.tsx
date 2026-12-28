@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { workAPI } from '@/lib/api';
 import { kbAPI } from '@/lib/api/kb';
 import { ApiResponseError } from '@/lib/api/server-api';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
+import { canEdit } from '@/lib/permissions';
 import { decodeAddressPath } from '@/lib/utils/address-part';
 import { WorkbenchShell } from '@/components/kb/workbench/WorkbenchShell';
 import { WorkbenchUploadCoordinator } from '@/components/kb/workbench/WorkbenchUploadCoordinator';
@@ -14,11 +16,44 @@ import { KbDocumentViewerSwitch } from '@/components/kb/workbench/KbDocumentView
 import { showsTextUnderViewer } from '@/components/kb/workbench/file-text';
 import { KbSearchPalette } from '@/components/kb/workbench/KbSearchPalette';
 import { KbReviewBanner } from '@/components/kb/workbench/KbReviewBanner';
-import type { KbUploadDto } from '@ever-works/contracts';
+import { KbDocumentView } from '@/components/works/detail/kb/KbDocumentView';
+import type { KbDocumentBodyDto, KbUploadDto } from '@ever-works/contracts';
 
 type Params = {
     params: Promise<{ id: string; path: string[]; locale: string }>;
 };
+
+function isNotFound(error: unknown): boolean {
+    return error instanceof ApiResponseError && error.statusCode === 404;
+}
+
+/** `null` instead of a 404, so a page can look in the next place. */
+async function orNull<T>(answer: Promise<T>): Promise<T | null> {
+    try {
+        return await answer;
+    } catch (error) {
+        if (isNotFound(error)) return null;
+        throw error;
+    }
+}
+
+/** The document of the Organization that applies to this Work at this path. */
+async function findInheritedDocument(
+    workId: string,
+    organizationId: string | null | undefined,
+    path: string,
+): Promise<KbDocumentBodyDto | null> {
+    if (!organizationId) return null;
+    return orNull(kbAPI.getInheritedDocument(workId, organizationId, path));
+}
+
+async function findDocumentTitle(workId: string, path: string): Promise<string | undefined> {
+    const own = await orNull(kbAPI.getDocument(workId, path));
+    if (own) return own.title;
+    const workResponse = await workAPI.get(workId);
+    const inherited = await findInheritedDocument(workId, workResponse?.work?.organizationId, path);
+    return inherited?.title;
+}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
     const { id, path } = await params;
@@ -30,8 +65,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     }
 
     try {
-        const doc = await kbAPI.getDocument(id, joined);
-        return { title: `${doc.title || joined} — ${t('workbench.metaTitle')}` };
+        const title = await findDocumentTitle(id, joined);
+        return { title: `${title || joined} — ${t('workbench.metaTitle')}` };
     } catch {
         return { title: t('workbench.metaTitle') };
     }
@@ -55,8 +90,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
  *    tags / description / status / lock / language / source plus a
  *    disabled "View Git history" placeholder for slice E.
  *
+ * A document of the Organization that applies to this Work opens at the same
+ * address, read-only (`KbDocumentView`), as long as the Work has none of its
+ * own there.
+ *
  * 404 semantics: any non-404 backend error bubbles to the dashboard
- * error boundary; a 404 from the doc fetch renders Next's `not-found`.
+ * error boundary; when neither document exists, Next's `not-found` renders.
  */
 export default async function WorkKnowledgeBaseDocumentPage({ params }: Params) {
     const { id, path } = await params;
@@ -66,21 +105,48 @@ export default async function WorkKnowledgeBaseDocumentPage({ params }: Params) 
         notFound();
     }
 
+    let mayEdit = false;
+    let organizationId: string | null = null;
     try {
         const workResponse = await workAPI.get(id);
         if (!workResponse?.work) notFound();
-    } catch {
-        notFound();
+        mayEdit = canEdit(workResponse.work.userRole);
+        organizationId = workResponse.work.organizationId ?? null;
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
-    let doc;
-    try {
-        doc = await kbAPI.getDocument(id, joined);
-    } catch (error) {
-        if (error instanceof ApiResponseError && error.statusCode === 404) {
-            notFound();
-        }
-        throw error;
+    const doc = await orNull(kbAPI.getDocument(id, joined));
+    if (!doc) {
+        const inherited = await findInheritedDocument(id, organizationId, joined);
+        if (!inherited) notFound();
+        return (
+            <>
+                <KbSearchPalette workId={id} />
+                <WorkbenchShell
+                    left={
+                        // The key differs from the one below: after an override the
+                        // same address shows the Work's own document, and the tree
+                        // has to be asked for again.
+                        <WorkbenchUploadCoordinator
+                            key="inherited"
+                            workId={id}
+                            currentDocPath={inherited.path}
+                            canCreateDocument={mayEdit}
+                        />
+                    }
+                    center={
+                        <KbDocumentView
+                            doc={inherited}
+                            isInherited
+                            workId={id}
+                            canOverride={mayEdit}
+                            className="border-0 bg-transparent dark:bg-transparent"
+                        />
+                    }
+                />
+            </>
+        );
     }
 
     // Slice D — when the doc was derived from a binary upload (a PDF,
@@ -95,7 +161,7 @@ export default async function WorkKnowledgeBaseDocumentPage({ params }: Params) 
         try {
             upload = await kbAPI.getUpload(id, doc.sourceUploadId);
         } catch (error) {
-            if (error instanceof ApiResponseError && error.statusCode === 404) {
+            if (isNotFound(error)) {
                 upload = null;
             } else {
                 throw error;
@@ -116,7 +182,14 @@ export default async function WorkKnowledgeBaseDocumentPage({ params }: Params) 
         <>
             <KbSearchPalette workId={id} />
             <WorkbenchShell
-                left={<WorkbenchUploadCoordinator workId={id} currentDocPath={doc.path} />}
+                left={
+                    <WorkbenchUploadCoordinator
+                        key="own"
+                        workId={id}
+                        currentDocPath={doc.path}
+                        canCreateDocument={mayEdit}
+                    />
+                }
                 center={
                     <div className="flex h-full flex-col">
                         {/* Memory upgrades M8 — renders only while the doc

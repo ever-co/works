@@ -138,3 +138,36 @@ describe('MissionsController — Mission templates (APW-08 T38–T40)', () => {
         expect(service.readTemplateManifest).toHaveBeenCalledTimes(1);
     });
 });
+
+/** `GET :id/spend-history` — what a Mission spent is for its owner only, like `GET :id/budget`. */
+describe('MissionsController — spend history', () => {
+    function buildSpend(getForUser: jest.Mock) {
+        const getSpendHistoryForOwner = jest.fn(async () => ({ months: [], capCents: null }));
+        const controller = new (
+            MissionsController as unknown as new (...args: unknown[]) => MissionsController
+        )({ getForUser }, {}, { getSpendHistoryForOwner }, {});
+        return { controller, getSpendHistoryForOwner };
+    }
+
+    it('reads the months of this Mission for its owner', async () => {
+        const getForUser = jest.fn(async () => ({ id: MISSION }));
+        const { controller, getSpendHistoryForOwner } = buildSpend(getForUser);
+
+        const answer = await controller.spendHistory(session, MISSION);
+
+        expect(getForUser).toHaveBeenCalledWith('u1', MISSION, undefined);
+        expect(getSpendHistoryForOwner).toHaveBeenCalledWith({
+            ownerType: 'mission',
+            ownerId: MISSION,
+        });
+        expect(answer).toEqual({ months: [], capCents: null });
+    });
+
+    it('reads no amount when the Mission is not the caller’s', async () => {
+        const getForUser = jest.fn().mockRejectedValue(new Error('Not found'));
+        const { controller, getSpendHistoryForOwner } = buildSpend(getForUser);
+
+        await expect(controller.spendHistory(session, MISSION)).rejects.toThrow('Not found');
+        expect(getSpendHistoryForOwner).not.toHaveBeenCalled();
+    });
+});

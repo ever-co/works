@@ -112,8 +112,8 @@ When the Mission files Tasks:
 - On a Repository Work each Task is one small pull request into the Work's base branch, and the Task's title becomes the pull request's title. The planner is told to write titles that stand on their own and to keep the Mission's private context out of titles and descriptions, because the repository may be public. While such a Task runs on its own branch, the agent's commit tool refuses the Work's base branch, so its change reaches the base branch only through that pull request.
 - **Tasks per tick** (1–3) caps how many Tasks one tick files on each Work, and **Open Tasks cap per Work** (1–10) stops filing while that many of the Mission's Tasks are still open there. A [recurring Task](./recurring-tasks.md) template linked to the Mission does **not** count: it is a schedule, not open work, and it never closes, so standing recurring Tasks on a Work never stop the Mission filing there. Each instance a template spawns is an ordinary Task and counts while it is open. A Task that has a run queued or running always counts. A Task waiting (In review or Blocked) on a pull request that was closed without merging keeps counting for **24 hours** after it last changed, then stops, so a rejected pull request never stalls the Mission for good, and closing pull requests lets it file at most one cap's worth of new Tasks per Work per day. The Task itself stays where it is until you cancel it or run it again. A proposal whose title matches an open Task on that Work is dropped.
 - **Who can see the Tasks it files.** Each Task carries text planned from the Mission's description, so it is filed with the Mission's own sharing. A **private** Mission files private Tasks. A Mission shared with a **Team** files them on the same Teams (the first is the Task's Team) with **Team** visibility: the members of those Teams can read them, plus the members of the Work the Task is on, as for any Team Task (they can read the Mission too, since it is attached to that Work). The rest of the Organization cannot. A Mission shared with the **Organization** files Tasks shared with the Organization. The Mission's visibility is read again as each Task is filed. Tasks already filed keep theirs; change one on its own Task page.
-- With **Require approval before creating** in the Mission's guardrails, new Tasks wait in **Backlog** until you move them to **To do**; otherwise they start right away with the Mission's Agent (or the Work's default one).
-- Each run is capped by the Mission's per-run budget (`maxBudgetCentsPerRun`).
+- With **Require approval before new Tasks start** in the Mission's [guardrails](#guardrails), new Tasks wait in **Backlog** until you move them to **To do**; otherwise they start right away with the Mission's Agent (or the Work's default one).
+- Each run on one of your computers is capped by the Mission's per-run budget (`maxBudgetCentsPerRun`).
 - A tick with nothing to file records one Activity entry per Mission per day.
 - When the operator pauses App changes (`EVER_WORKS_APP_CHANGES_ENABLED=false`), the Mission files nothing on its App Works. That switch is about App Works only: the Mission **keeps filing and starting Tasks on its Repository Works**. To stop those, pause the Mission (or, for every run at once, the Fleet's global stop flag).
 
@@ -191,6 +191,49 @@ Every Agent row shows its status and **Last run `<time ago>` · `<status>`** (or
 
 `GET /api/me/missions/:id/team` serves it: `{ teams: [{ id, name, slug, agents }], agents: [{ …, via: 'mission' | 'work' | 'standing-tasks', workId, workName }] }`, each Agent with `latestRun: { status, finishedAt } | null`. It is gated like `GET /api/me/missions/:id`: the owner, or anyone the Mission's visibility lets open it (anyone else gets a `404`). Teams are read only in the Mission's own Organization; the attached Works are the owner's, and a viewer who is not the owner only sees those they own or are a member of; and every Agent goes through the same visibility rule as the Agents list's _Organization_ tab — so another member's **private** Agent on a shared Team is never listed.
 
+## Spend over time
+
+The **Spend over time** box in the right-hand rail of `/missions/:id` shows what the Mission spent this month and its cap. Below, **Last six months** draws one bar per calendar month (UTC), the running month included, with a dashed line at the monthly cap when there is one. Hover over a bar for its exact amount; a screen reader gets the same numbers as a table. A Mission that spent nothing in these months shows one sentence instead.
+
+The line is the cap of today: earlier caps are not kept, so an older bar above the line didn't have to be over its cap then. The box is for the Mission's owner: somebody else who may open the Mission sees a note instead.
+
+`GET /api/me/missions/:id/spend-history` serves the months, oldest first: `{ months: [{ month: '2026-07', spendCents }], capCents, currency }`. It counts the same calls as `GET /api/me/missions/:id/budget`, and a Mission that is not yours answers `404`.
+
+## Guardrails
+
+The **Guardrails** box in the right-hand rail of `/missions/:id` says in words which guardrails the Mission's runs follow. **Edit guardrails** opens a small form with the two that have an effect:
+
+- **Require approval before new Tasks start** (`requireApprovalBeforeCreate`): the Tasks the Mission files wait in **Backlog** until you move them to **To do**. It counts only when the Mission files Tasks (see **Output**).
+- **Max budget per run** (`maxBudgetCentsPerRun`): a run of one of the Mission's Tasks stops at this amount, up to $10,000, in the cloud and on your own computers. See [The cap for one run](./budgets-and-usage.md#the-cap-for-one-run). An empty field is no limit.
+
+**Remove** beside a guardrail clears it at once. Other guardrails a template or the API stored on the Mission stay as they are, and the box says that its runs don't use them. A Mission doesn't fall back to the guardrails under **Settings → Work Agent**: those belong to the Work Agent.
+
+## Live runs: what is going on now
+
+The **Live runs** box in the right-hand rail of `/missions/:id` lists what the Mission is doing at this moment, newest first:
+
+- the runs of its Tasks that are running, waiting for their turn, or waiting for your answer, with the Agent, how long it has been, and what the Agent is doing; a line opens the run;
+- its Ideas that are queued or being built; a line opens the Idea.
+
+While something moves and the tab is in front, the box refreshes every five seconds. A run that waits for your answer stays in the list, but doesn't keep the box refreshing. Past ten runs, a link opens all runs of the Mission of this month. Past ten Ideas, the box says that there are others, and that all of them are in the **Ideas** section of the page.
+
+The runs come from `GET /api/runs/open?missionId=&limit=` (50 by default, 200 at most), which also takes `workId`, `agentId` and `kind`: `{ rows, total, limit }`. It returns your own runs in the active Organization, whatever day they began.
+
+## Activity: what a Mission did
+
+The **Activity** box in the right-hand rail of `/missions/:id` lists what happened on the Mission, newest first, ten entries at a time with **Show more**:
+
+- the Mission was created, paused, resumed or completed (with its outcome);
+- it ran on its schedule, with the Tasks it filed and the Ideas it sent to build, or with the note that nothing new came out;
+- new Ideas, one entry per batch, from a scheduled run or from **Run now**;
+- a run was held back because the [limit of open Ideas](#outstanding-ideas-cap) is reached;
+- a run filed no Tasks, with the reason;
+- a run failed and stopped the Mission, with the error.
+
+The box reads again after you pause, resume, complete or run the Mission on this page. It is for the Mission's owner: somebody else who may open the Mission sees a note instead.
+
+`GET /api/me/missions/:id/activity?limit=&offset=` serves it (25 per page by default, 100 at most): `{ data: [{ id, actionType, status, createdAt, details }], meta: { total } }`. A Mission that is not yours answers `404`. The same records are part of [Activity](./activity.md), which covers your whole account.
+
 ## Attachments
 
 A Mission can carry uploaded files — a brief, a spreadsheet of competitors, a brand PDF, a CSV of seed data. They live in the **Attachments** section at the bottom of the Mission detail page, rendered as the same tile grid used by Ideas, Agents and Tasks.
@@ -215,6 +258,12 @@ What to know about the limits and the storage model:
 | Mission deletion | Deleting the Mission removes its attachment rows. The stored upload itself is not deleted underneath you.         |
 
 The same affordance exists earlier in the flow: the prompt composer on `/missions`, `/ideas`, `/new` and `/works/new` can attach files while you are still writing the prompt, so a Mission can arrive with its brief already on it.
+
+**What the files are used for.** Add your market study, and the Ideas and the work can follow it:
+
+- An Agent that works on a Task of this Mission is told the name, type and size of each file and opens the ones it needs with its `getAttachedFile` tool. It gets only the files of a Mission that belongs to the person the run belongs to. [What an Agent can read](./tasks.md#files-for-the-agent) is the same as for the files of a Task.
+- When the Mission generates Ideas, the names of its files are part of the request. The content is not, so put what every Idea must respect into the description of the Mission.
+- A run on an App Work is not told of these files, because such a run reads code that others wrote.
 
 | Request                                                           | Answer                                                                                                                                            |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |

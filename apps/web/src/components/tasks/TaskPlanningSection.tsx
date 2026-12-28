@@ -3,6 +3,7 @@
 import { useRouter } from '@/i18n/navigation';
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { CalendarRange } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -11,35 +12,39 @@ import type { Task } from '@/lib/api/tasks';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { isEstimateMinutes, MAX_ESTIMATE_MINUTES } from '@/lib/tasks/estimate-minutes';
 import { cn } from '@/lib/utils/cn';
+import { dateInputOf, instantOfInput } from '@/lib/zoned-input';
 import { updateTaskPlanningAction } from '@/app/actions/tasks';
-
-/** `<input type="date">` wants `YYYY-MM-DD` in LOCAL time. */
-function toDateInput(iso: string | null | undefined): string {
-    if (!iso) return '';
-    const date = new Date(iso);
-    if (Number.isNaN(date.getTime())) return '';
-    const pad = (n: number) => String(n).padStart(2, '0');
-    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-}
 
 /**
  * EW-P2-3 — the Task-detail Planning section: due date, start date and the
  * estimate. Planning only (nothing runs at these times — that is the Schedule
- * section). The due date is the end of the picked local day, the start date
- * its beginning; clearing a field sends `null`.
+ * section). The due date is the end of the picked day in the zone of the page,
+ * the start date its beginning; clearing a field sends `null`.
  */
 export function TaskPlanningSection({ task }: { task: Task }) {
     const t = useTranslations('dashboard.tasksPage.planning');
     const router = useRouter();
-    const [due, setDue] = useState(toDateInput(task.dueAt));
-    const [start, setStart] = useState(toDateInput(task.startAt));
+    const timeZone = usePageTimeZone();
+    const savedDue = dateInputOf(task.dueAt, timeZone);
+    const savedStart = dateInputOf(task.startAt, timeZone);
+    // What was picked; until then the fields follow the Task and the zone of the page.
+    const [pickedDue, setDue] = useState<string | null>(null);
+    const [pickedStart, setStart] = useState<string | null>(null);
+    const due = pickedDue ?? savedDue;
+    const start = pickedStart ?? savedStart;
     const [estimate, setEstimate] = useState<FieldNumber>(task.estimateMinutes ?? null);
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
 
     const handleSave = () => {
-        const dueAt = due ? new Date(`${due}T23:59:59`) : null;
-        const startAt = start ? new Date(`${start}T00:00:00`) : null;
+        const dueAt = instantOfInput(`${due}T23:59:59`, timeZone);
+        const startAt = instantOfInput(`${start}T00:00:00`, timeZone);
+        const isDueUnreadable = due !== '' && dueAt === null;
+        const isStartUnreadable = start !== '' && startAt === null;
+        if (isDueUnreadable || isStartUnreadable) {
+            setError(t('saveError'));
+            return;
+        }
         if (dueAt && startAt && startAt.getTime() > dueAt.getTime()) {
             setError(t('errorStartAfterDue'));
             return;
@@ -57,8 +62,8 @@ export function TaskPlanningSection({ task }: { task: Task }) {
             startAt?: string | null;
             estimateMinutes?: number | null;
         } = {};
-        if (due !== toDateInput(task.dueAt)) patch.dueAt = dueAt ? dueAt.toISOString() : null;
-        if (start !== toDateInput(task.startAt)) {
+        if (due !== savedDue) patch.dueAt = dueAt ? dueAt.toISOString() : null;
+        if (start !== savedStart) {
             patch.startAt = startAt ? startAt.toISOString() : null;
         }
         if (estimate !== (task.estimateMinutes ?? null)) patch.estimateMinutes = estimate;

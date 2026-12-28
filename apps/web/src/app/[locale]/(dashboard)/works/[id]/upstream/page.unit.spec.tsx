@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import type { AppUpstreamStateResponse } from '@ever-works/contracts';
+import { ApiResponseError } from '@/lib/api/server-api';
 
 /**
  * APW-02 T30 — the Upstream tab page (`plan.md:614-622`; FR-59, ACC-02-21).
@@ -167,7 +168,7 @@ describe('WorkUpstreamPage', () => {
     });
 
     it('answers not found when the API refuses the read (ACC-02-21)', async () => {
-        getUpstreamMock.mockRejectedValue(new Error('404 not_found'));
+        getUpstreamMock.mockRejectedValue(new ApiResponseError('not_found', 404));
 
         await expect(renderPage()).rejects.toThrow('NEXT_NOT_FOUND');
 
@@ -186,11 +187,13 @@ describe('WorkUpstreamPage', () => {
         expect(screen.queryByTestId('app-upstream-card-stub')).toBeNull();
     });
 
-    it('answers not found for a private copy whose read failed, never an empty card', async () => {
-        getUpstreamMock.mockRejectedValue(new Error('500'));
+    it('goes to the error page when the read failed, never an empty card', async () => {
+        const failure = new ApiResponseError('failed', 500);
+        getUpstreamMock.mockRejectedValue(failure);
 
-        await expect(renderPage()).rejects.toThrow('NEXT_NOT_FOUND');
+        await expect(renderPage()).rejects.toBe(failure);
 
+        expect(notFoundMock).not.toHaveBeenCalled();
         expect(screen.queryByTestId('app-upstream-pull-requests-slot')).toBeNull();
     });
 

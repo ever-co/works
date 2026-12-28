@@ -5,7 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { agentsAPI } from '@/lib/api/agents';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
-import { notificationPreferencesAPI } from '@/lib/api/notification-preferences';
+import { loadLedgerTimeZone } from '@/lib/ledger-time-zone';
 import { runsAPI } from '@/lib/api/runs';
 import { workAPI } from '@/lib/api';
 import { AgentsPageTabs } from '@/components/agents/AgentsPageTabs';
@@ -67,12 +67,7 @@ export default async function AgentsActivityPage({
             .getAll({ limit: 200 })
             .then((r) => r.works)
             .catch(() => []),
-        ledgerRequested
-            ? notificationPreferencesAPI
-                  .getPreferences()
-                  .then((prefs) => prefs.preference?.timezone || 'UTC')
-                  .catch(() => 'UTC')
-            : Promise.resolve('UTC'),
+        ledgerRequested ? loadLedgerTimeZone() : Promise.resolve('UTC'),
     ]);
 
     const agentNames: Record<string, string> = {};

@@ -12,6 +12,7 @@ import { PluginSettingsService } from '../plugins/services/plugin-settings.servi
 import { WorkPluginRepository } from '../plugins/repositories/work-plugin.repository';
 import { PluginUsageService } from '../usage/plugin-usage.service';
 import { BudgetGuardService } from '../budgets/budget-guard.service';
+import { AccountBudgetGuardService } from '../budgets/account-budget-guard.service';
 import { PluginUsageCapability } from '@src/entities/plugin-usage-event.entity';
 import { UsageOutcome } from '@src/entities/_types';
 import { BaseFacadeService, FacadeError } from './base.facade';
@@ -34,6 +35,7 @@ export class SearchFacadeService extends BaseFacadeService implements ISearchFac
         @Optional() workPluginRepository?: WorkPluginRepository,
         @Optional() private readonly pluginUsageService?: PluginUsageService,
         @Optional() private readonly budgetGuard?: BudgetGuardService,
+        @Optional() private readonly accountBudgetGuard?: AccountBudgetGuardService,
     ) {
         super(registry, settingsService, workPluginRepository);
     }
@@ -49,6 +51,9 @@ export class SearchFacadeService extends BaseFacadeService implements ISearchFac
             facadeOptions.workId,
         );
 
+        if (facadeOptions.userId) {
+            await this.accountBudgetGuard?.assertCanPayFor(facadeOptions.userId, plugin);
+        }
         if (this.budgetGuard && facadeOptions.workId && facadeOptions.userId) {
             await this.budgetGuard.checkBudget(
                 facadeOptions.workId,

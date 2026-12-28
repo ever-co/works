@@ -116,6 +116,10 @@ export const FEED_KIND_RULES: Readonly<Record<string, FeedKindRule>> = {
     // Recurring Tasks overlap limit — the dispatcher skipped a scheduled fire. The same family
     // as the fire it stands in for (`schedule_executed` is 'work').
     [ActivityActionType.SCHEDULE_SKIPPED]: 'work',
+    // Failing schedules: nothing fires again until somebody fixes the cause and resumes it.
+    [ActivityActionType.SCHEDULE_AUTO_PAUSED]: 'problem',
+    [ActivityActionType.SCHEDULE_DUPLICATED]: 'system',
+    [ActivityActionType.SCHEDULE_REASSIGNED]: 'system',
 
     // Import / export
     [ActivityActionType.IMPORT]: 'work',
@@ -302,6 +306,10 @@ export const FEED_KIND_RULES: Readonly<Record<string, FeedKindRule>> = {
     [ActivityActionType.TASK_ASSIGNEE_REMOVED]: 'work',
     [ActivityActionType.TASK_BLOCKER_ADDED]: 'work',
     [ActivityActionType.TASK_BLOCKER_REMOVED]: 'work',
+    [ActivityActionType.TASK_REVIEWER_REMOVED]: 'work',
+    [ActivityActionType.TASK_APPROVER_REMOVED]: 'work',
+    [ActivityActionType.TASK_APPROVED]: 'decision',
+    [ActivityActionType.TASK_REJECTED]: 'decision',
     [ActivityActionType.TASK_TRANSITIONED]: 'work',
     [ActivityActionType.TASK_COMMENTED]: 'work',
     [ActivityActionType.TASK_COMPLETED]: 'work',

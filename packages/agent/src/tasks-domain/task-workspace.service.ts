@@ -172,6 +172,9 @@ export interface TaskWorkspaceFinalizeOutcome {
     merge?: TaskAgentMergeOutcome;
 }
 
+/** What became of the changes of a run that stopped before it was done. */
+export type UnfinishedRunWork = 'saved' | 'no-changes' | 'not-saved';
+
 /**
  * Multi-repo Task workspaces (self-build slice C): the outcome of opening
  * the pull request for ONE mounted repository a fleet run pushed.
@@ -1815,6 +1818,12 @@ export class TaskWorkspaceService {
          * cloud caller) → today's title and body, unchanged.
          */
         summary?: string | null;
+        /**
+         * The run stopped before it was done ({@link keepUnfinishedRun}): its
+         * work is committed and pushed, and nothing else follows. No pull
+         * request, no review, no merge question.
+         */
+        unfinished?: boolean;
     }): Promise<TaskWorkspaceFinalizeOutcome> {
         const { task, userId, workspace } = input;
         if (!this.workspaceFacade || !this.gitFacade) {
@@ -1964,6 +1973,12 @@ export class TaskWorkspaceService {
                 );
             }
         }
+        if (input.unfinished) {
+            if (!openPullRequestOf(task)) {
+                await this.tasks.updateById(task.id, { branchState: 'pushed' });
+            }
+            return { outcome: 'pushed-no-pr' };
+        }
         await this.tasks.updateById(task.id, { branchState: 'pushed' });
 
         const simulation = await this.workspaceFacade.simulateMerge(handle, baseRef, facadeOptions);
@@ -2069,6 +2084,54 @@ export class TaskWorkspaceService {
             gateStatus: input.gateStatus ?? null,
             summary: input.summary ?? null,
         });
+    }
+
+    /**
+     * Keep the work of a run that stopped before it was done, so the next run
+     * goes on from it: the Task's branch is what outlives a cloud workspace.
+     * Every check a finished run's push passes applies here too.
+     */
+    async keepUnfinishedRun(input: {
+        task: Task;
+        userId: string;
+        agentId: string;
+        workspace: ProvisionedTaskWorkspace;
+        runId?: string;
+    }): Promise<UnfinishedRunWork> {
+        const mayPush = await this.unfinishedWorkMayBePushed(input.task, input.agentId);
+        if (!mayPush) return 'not-saved';
+        const { outcome } = await this.finalizeRun({
+            ...input,
+            agentCanOpenPullRequests: false,
+            unfinished: true,
+        });
+        if (outcome === 'pushed-no-pr') return 'saved';
+        if (outcome === 'no-changes') return 'no-changes';
+        return 'not-saved';
+    }
+
+    /**
+     * A push joins the Task's open pull request, and where agents may merge,
+     * green checks alone could then land half-done work.
+     */
+    private async unfinishedWorkMayBePushed(task: Task, agentId: string): Promise<boolean> {
+        if (!openPullRequestOf(task) || !this.mergePolicy) return true;
+        try {
+            const resolved = await this.mergePolicy.resolve({
+                agentId,
+                workId: task.workId ?? null,
+                organizationId: task.organizationId ?? null,
+                tenantId: task.tenantId ?? null,
+            });
+            return !resolved.policy.allowAgentMerge;
+        } catch (error) {
+            this.logger.warn(
+                `Task ${task.id}: the merge policy could not be read, so the unfinished work was not pushed onto its open pull request: ${
+                    error instanceof Error ? error.message : String(error)
+                }`,
+            );
+            return false;
+        }
     }
 
     /**

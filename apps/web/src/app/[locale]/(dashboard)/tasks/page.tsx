@@ -26,7 +26,10 @@ import {
     parseTasksBoardSort,
     resolveTasksBoardDoneWindow,
     resolveTasksBoardSort,
+    resolveTasksBoardWaiting,
     resolveTasksView,
+    TASKS_BOARD_WAITING_ON,
+    TASKS_BOARD_WAITING_PARAM,
     TASKS_VIEW_COOKIE,
     type TasksBoardDoneWindow,
     type TasksView,
@@ -56,7 +59,8 @@ export async function generateMetadata(): Promise<Metadata> {
  *
  * The board's card order (`?sort=`, default priority) and how far back its
  * Done / Cancelled columns reach (`?done=`, default 7 days, or `all`) are
- * also addresses, so a board link reproduces both.
+ * also addresses, so a board link reproduces both. So is `?waiting=1`, which
+ * keeps only the Tasks that wait for a decision of the person looking.
  *
  * The filter form below drives every view; it carries the view (and any
  * chosen board options) through hidden fields, so applying a filter never
@@ -85,6 +89,7 @@ type TasksSearchParams = Promise<{
     tab?: string;
     sort?: string;
     done?: string;
+    waiting?: string;
 }>;
 
 function firstParam(value: string | string[] | undefined): string | undefined {
@@ -136,6 +141,7 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
     const doneParam = parseTasksBoardDoneWindow(firstParam(params.done)) ?? undefined;
     const boardSort = resolveTasksBoardSort(firstParam(params.sort));
     const boardDone = resolveTasksBoardDoneWindow(firstParam(params.done));
+    const waitingOnYou = view === 'board' && resolveTasksBoardWaiting(params.waiting);
     const limit = 50;
     const query = {
         status: TASK_STATUSES.includes(status as TaskStatus) ? (status as TaskStatus) : undefined,
@@ -159,7 +165,9 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
         label: query.label,
     };
     const boardOptionsHrefInput = { sort: sortParam, done: doneParam };
-    const filtersActive = Boolean(query.status || query.priority || query.search || query.label);
+    const filtersActive = Boolean(
+        query.status || query.priority || query.search || query.label || waitingOnYou,
+    );
 
     // The board: true per-column totals. It carries sub-tasks and recurring
     // templates, exactly as the board always has, until the board grows the
@@ -175,6 +183,7 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
         includeTemplates: true,
         sort: boardSort,
         terminalWindowDays: boardDone,
+        waitingOnYou,
     };
     // The list views: one offset-paged page, unchanged.
     let listResult: {
@@ -238,6 +247,13 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
                 {sortParam && <input type="hidden" name="sort" value={sortParam} />}
                 {doneParam !== undefined && (
                     <input type="hidden" name="done" value={String(doneParam)} />
+                )}
+                {waitingOnYou && (
+                    <input
+                        type="hidden"
+                        name={TASKS_BOARD_WAITING_PARAM}
+                        value={TASKS_BOARD_WAITING_ON}
+                    />
                 )}
                 <label className="min-w-0 flex-1 @lg/main:min-w-32">
                     <span className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">

@@ -39,6 +39,7 @@ export function toInboxItemDto(row: InboxItem): InboxItemDto {
         email: normalizeInboxEmailMeta(row.emailMeta),
         occurredAt: toIsoOrNull(row.occurredAt),
         goalId: row.goalId ?? null,
+        archivedReason: row.status === 'archived' ? (row.archivedReason ?? null) : null,
     };
 }
 

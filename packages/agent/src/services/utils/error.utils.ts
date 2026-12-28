@@ -1,4 +1,9 @@
-import { BadRequestException, HttpException, Logger } from '@nestjs/common';
+import {
+    BadRequestException,
+    HttpException,
+    InternalServerErrorException,
+    Logger,
+} from '@nestjs/common';
 import { redactErrorText } from '../../utils/error-text-redaction';
 
 // Security: upstream API / git error strings flow back to users (on app.ever.works, possibly an
@@ -98,6 +103,20 @@ export function rethrowAsNormalized(
         status: 'error',
         message: normalizeGeneratorError(error),
         ...extraFields,
+    });
+}
+
+/** {@link rethrowAsNormalized} for a request that was right: the failure is ours, so it is a 500. */
+export function rethrowAsServerFailure(error: unknown, logger: Logger, context: string): never {
+    if (error instanceof HttpException) {
+        throw error;
+    }
+
+    logger.error(`Error ${context}:`, error);
+
+    throw new InternalServerErrorException({
+        status: 'error',
+        message: normalizeGeneratorError(error),
     });
 }
 

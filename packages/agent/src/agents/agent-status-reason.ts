@@ -87,7 +87,10 @@ function iso(value: Date | null | undefined): string | null {
  *  2. `working`               — a live run outranks an open decision: what
  *                               the agent is doing RIGHT NOW is the more
  *                               useful sentence, and the decision is still
- *                               one click away in the queue.
+ *                               one click away in the queue. A PAUSED agent
+ *                               whose run is still finishing is not this
+ *                               case: it states its pause, and
+ *                               `inFlightCount` says what is finishing.
  *  3-6. the halt reasons      — a paused agent states WHY it is paused.
  *                               An agent paused before this shipped has no
  *                               stored reason and still reads "Paused by
@@ -100,13 +103,13 @@ function iso(value: Date | null | undefined): string | null {
  */
 export function resolveAgentStatusReason(input: AgentStatusReasonInput): AgentStatusReasonCode {
     if (input.status === AgentStatus.ARCHIVED) return 'archived';
-    if (input.status === AgentStatus.RUNNING || input.inFlightRunId) return 'working';
     if (input.status === AgentStatus.PAUSED) {
         const mapped = input.haltReason ? HALT_REASON_TO_STATUS[input.haltReason] : undefined;
         // A halt written as `failures` still transitions the agent to
         // paused, so honour the stored reason rather than the status.
         return mapped ?? 'pausedByYou';
     }
+    if (input.status === AgentStatus.RUNNING || input.inFlightRunId) return 'working';
     if (input.status === AgentStatus.ERROR) return 'stoppedByFailures';
     if (nonNegative(input.openDecisionCount) > 0) return 'waitingOnYou';
     if (input.status === AgentStatus.DRAFT || !input.lastRunAt) return 'notStarted';

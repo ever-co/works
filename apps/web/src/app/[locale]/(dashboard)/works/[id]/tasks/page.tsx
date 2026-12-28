@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { TASK_DELIVERY_FILTER_GROUPS } from '@ever-works/contracts';
-import { tasksAPI } from '@/lib/api/tasks';
+import { readScopedTasks } from '@/lib/api/scoped-tasks';
 import { workAPI } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { TasksScopedSection } from '@/components/tasks/TasksScopedSection';
@@ -38,7 +38,7 @@ export default async function WorkTasksTabPage({
     searchParams,
 }: {
     params: Promise<{ id: string }>;
-    searchParams?: Promise<{ delivery?: string | string[] }>;
+    searchParams?: Promise<{ delivery?: string | string[]; shown?: string | string[] }>;
 }) {
     const { id } = await params;
     const query = (await searchParams) ?? {};
@@ -50,13 +50,14 @@ export default async function WorkTasksTabPage({
     // Best-effort: a summary miss must never break the Tasks tab, and a Work read miss only
     // withholds the Delivery filter (the layout owns the not-found answer).
     const [result, runsSummary, work] = await Promise.all([
-        tasksAPI.list({
-            workId: id,
-            limit: 100,
-            includeRun: true,
-            includeDelivery: true,
-            ...(delivery ? { deliveryState: TASK_DELIVERY_FILTER_GROUPS[delivery] } : {}),
-        }),
+        readScopedTasks(
+            {
+                workId: id,
+                ...(delivery ? { deliveryState: TASK_DELIVERY_FILTER_GROUPS[delivery] } : {}),
+            },
+            { includeRun: true, includeDecisions: true, includeDelivery: true },
+            query.shown,
+        ),
         workAPI.getRunsSummary(id).catch(() => null),
         workAPI
             .get(id)
@@ -91,7 +92,7 @@ export default async function WorkTasksTabPage({
                 </div>
             )}
             <TasksScopedSection
-                tasks={result.data}
+                {...result}
                 scopeLabel="Work"
                 scopeId={id}
                 runsSummary={runsSummary}

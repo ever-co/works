@@ -72,7 +72,9 @@ export default async function OrgInvitePage({ params }: Params) {
                     <h1 className="text-2xl font-semibold mb-2">
                         {t(`unavailable.${reason}.title`)}
                     </h1>
-                    <p className="text-sm text-text-secondary">{t(`unavailable.${reason}.body`)}</p>
+                    <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
+                        {t(`unavailable.${reason}.body`)}
+                    </p>
                 </div>
             </div>
         );
@@ -91,7 +93,7 @@ export default async function OrgInvitePage({ params }: Params) {
                     <h1 className="text-2xl font-semibold">
                         {t('page.title', { organizationName: preview.organizationName })}
                     </h1>
-                    <p className="text-sm text-text-secondary">
+                    <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
                         {t.rich('page.sentTo', {
                             email: preview.invitedEmailMasked,
                             address: (chunks) => <span className="font-medium">{chunks}</span>,
@@ -105,7 +107,7 @@ export default async function OrgInvitePage({ params }: Params) {
                     invitedEmailMasked={preview.invitedEmailMasked}
                 />
 
-                <p className="text-xs text-text-secondary text-center">
+                <p className="text-xs text-text-secondary dark:text-text-secondary-dark text-center">
                     {t('page.expires', { date: formatClaimExpiry(preview.expiresAt, locale) })}
                 </p>
             </div>

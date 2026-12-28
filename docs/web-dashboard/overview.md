@@ -86,6 +86,7 @@ Pages are located under `app/[locale]/` and are organized into two route groups:
 | `/settings/organization`                   | The Organization's shared context                        |
 | `/settings/security`                       | Security and password                                    |
 | `/settings/security/connect-ever-id`       | Confirm connecting Ever ID to this account               |
+| `/settings/safety`                         | What agents may do on their own, and what was stopped    |
 | `/settings/api-keys`                       | API keys for external access                             |
 | `/settings/data`                           | Export and import account data                           |
 | `/settings/github-app`                     | GitHub App installations                                 |
@@ -104,6 +105,7 @@ Pages are located under `app/[locale]/` and are organized into two route groups:
 | `/settings/integrations/webhooks`          | Outbound webhooks and their deliveries                   |
 | `/settings/integrations/ever-gauzy`        | Ever Gauzy connection                                    |
 | `/settings/connections`                    | External MCP servers for agents                          |
+| `/settings/models`                         | Accounts with AI providers and the order agents use them |
 | `/settings/repositories`                   | Repository registry for agents                           |
 | `/settings/agent-plugins`                  | Agent Plugins packages                                   |
 | `/settings/ever-platform`                  | Ever Platform connection and licence                     |

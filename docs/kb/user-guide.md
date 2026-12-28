@@ -230,8 +230,8 @@ The Markdown editor in the workbench supports:
   the YAML directly or use the metadata side panel.
 
 Creating a document from scratch is `kb.create` (MCP), `ever-works kb
-upload` (CLI, for files), or the "+ New document" button in the
-workbench. Documents are written into the Work's git data repo under
+upload` (CLI, for files), or the **New document** button above
+the tree in the workbench. Documents are written into the Work's git data repo under
 `.content/kb/<class>/<slug>.md` + `.content/kb/<class>/<slug>.yml` so
 every change is a git commit with full history.
 
@@ -264,13 +264,14 @@ already gathered.
 **organization scope** and inherited by every Work in that
 organization. The pattern:
 
-1. An org admin creates the doc. There is **no `/orgs/:id/kb`
-   screen** — the two shipped paths are:
-    - **Upload it into org-wide Memory.** Open **Memory** (`/memory`),
-      drop the file on the **Originals** panel, and the resulting
-      document is organization-scoped. (The Memory header's **New**
-      document action is deliberately hidden until a dedicated
-      org-authoring flow exists.)
+1. An org admin creates the doc. There are three ways:
+    - **Write it in Memory.** Open **Memory** (`/memory`), press
+      **New company document**, choose the class and a title, write the
+      text and press **Publish**. Its page, `/memory/documents/:id`, is
+      also where you change, archive or delete it later.
+    - **Upload it into org-wide Memory.** Drop the file on the
+      **Originals** panel of the same page, and the resulting document is
+      organization-scoped.
     - **Call the API.** `POST /api/organizations/:orgId/kb/documents`
       takes the same body as a per-Work document. The write goes
       through the organization ownership/admin gate — the route's
@@ -282,11 +283,11 @@ organization. The pattern:
       the org already has. The `ever-works kb` CLI commands are
       Work-scoped only — there is no org-scope CLI verb today.
 2. Every Work in the org gets that doc in an **Inherited from
-   organization** section of its KB tree, each row labelled
-   _Inherited (read-only)_. Opening one shows an "Inherited from
-   organization" banner and the document is read-only in that Work,
-   with an **Override locally** action beside it. Agents pull it on
-   every relevant run.
+   organization** section of its KB tree, each row with an
+   **Inherited** badge. Opening one shows an "Inherited from
+   organization" banner and the document is read-only in that Work.
+   People who may edit the Work get **Override in this Work** beside it.
+   Agents pull it on every relevant run.
 3. A Work can **override** the inherited doc by creating a doc with
    the same path at the Work scope. The Work-scoped version wins for
    that Work; the org-scoped version still applies everywhere else.

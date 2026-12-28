@@ -6,6 +6,7 @@ import type { NotificationMatrixDto } from '@ever-works/contracts';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
 import { notificationPreferencesAPI } from '@/lib/api/notification-preferences';
+import { rememberSavedTimeZone } from '@/lib/remember-saved-time-zone';
 
 /**
  * AW-13 — server actions behind Settings -> Notifications (the notification
@@ -103,6 +104,7 @@ export async function setNotificationQuietHours(input: {
     await ensureAuth();
     try {
         await notificationPreferencesAPI.setQuietHours(input);
+        await rememberSavedTimeZone(input.timezone);
         revalidateNotificationSettings();
         return { success: true };
     } catch (error) {
@@ -143,6 +145,7 @@ export async function setProfileTimezone(
             quietHoursEnd: preference?.quietHoursEnd ?? null,
             timezone: zone,
         });
+        await rememberSavedTimeZone(zone);
         revalidateNotificationSettings();
         return { success: true, data: { timezone: zone } };
     } catch (error) {

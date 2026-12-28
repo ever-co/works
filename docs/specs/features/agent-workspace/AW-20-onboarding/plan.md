@@ -520,7 +520,7 @@ interface ChecklistResponse {
 	readonly evaluatedAt: string;
 	/** Live counts the card renders without a second round trip. */
 	readonly context: {
-		readonly openDecisions: number; // approvals + escalations
+		readonly openDecisions: number; // approvals + escalations + questions of an agent
 		readonly rosterAgentCount: number;
 		readonly hasProvider: boolean;
 		readonly providerCheckedAt: string | null;

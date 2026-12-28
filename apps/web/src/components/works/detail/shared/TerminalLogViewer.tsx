@@ -3,6 +3,7 @@
 import { cn } from '@/lib/utils/cn';
 import { useEffect, useRef } from 'react';
 import { useLocale } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import type { GenerationStepLog } from '@/lib/api/types-only';
 import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { useMounted } from '@/lib/hooks/use-mounted';
@@ -32,12 +33,14 @@ const LEVEL_COLORS: Record<string, string> = {
 const dateFormatterCache = new Map<string, Intl.DateTimeFormat>();
 const timeFormatterCache = new Map<string, Intl.DateTimeFormat>();
 
-function formatTime(timestamp: string, locale: string): string {
+function formatTime(timestamp: string, locale: string, timeZone: string | undefined): string {
+    const cacheKey = `${locale} ${timeZone}`;
     try {
-        if (!dateFormatterCache.has(locale)) {
+        if (!dateFormatterCache.has(cacheKey)) {
             dateFormatterCache.set(
-                locale,
+                cacheKey,
                 new Intl.DateTimeFormat(locale, {
+                    timeZone,
                     year: 'numeric',
                     month: '2-digit',
                     day: '2-digit',
@@ -45,10 +48,11 @@ function formatTime(timestamp: string, locale: string): string {
             );
         }
 
-        if (!timeFormatterCache.has(locale)) {
+        if (!timeFormatterCache.has(cacheKey)) {
             timeFormatterCache.set(
-                locale,
+                cacheKey,
                 new Intl.DateTimeFormat(locale, {
+                    timeZone,
                     hour: '2-digit',
                     minute: '2-digit',
                     second: '2-digit',
@@ -59,8 +63,8 @@ function formatTime(timestamp: string, locale: string): string {
         const date = new Date(timestamp);
 
         return [
-            dateFormatterCache.get(locale)!.format(date),
-            timeFormatterCache.get(locale)!.format(date),
+            dateFormatterCache.get(cacheKey)!.format(date),
+            timeFormatterCache.get(cacheKey)!.format(date),
         ].join('\n');
     } catch {
         return '';
@@ -75,9 +79,10 @@ function formatTime(timestamp: string, locale: string): string {
 // CSS className injection via unknown source/level values.
 function LogLine({ log }: { log: GenerationStepLog }) {
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const mounted = useMounted();
     const unitText = useDurationUnitText();
-    const time = mounted && log.timestamp ? formatTime(log.timestamp, locale) : '';
+    const time = mounted && log.timestamp ? formatTime(log.timestamp, locale, timeZone) : '';
     const levelColor = LEVEL_COLORS[log.level] ?? LEVEL_COLORS.info;
     const sourceColor = SOURCE_COLORS[log.source] ?? SOURCE_COLORS.system;
 
