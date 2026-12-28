@@ -1,12 +1,17 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { WorkflowRun, type WorkflowRunStatus } from '../../entities/workflow-run.entity';
 
 /** Source states a run may still be moved out of. */
 const NON_TERMINAL: WorkflowRunStatus[] = ['queued', 'running'];
 /** Narrower source set for a dispatch rollback — see `markDispatchFailed`. */
 const QUEUED_ONLY: WorkflowRunStatus[] = ['queued'];
+/**
+ * A step that was already running when the person pressed Stop still belongs in
+ * the trace, so `cancelled` takes progress too. It never takes a new status.
+ */
+const TAKES_PROGRESS: WorkflowRunStatus[] = ['running', 'cancelled'];
 
 /**
  * `failureCode` stamped on a run reaped by the stuck-row sweep, so it is
@@ -37,6 +42,12 @@ export type WorkflowRunTerminalPatch = Partial<
     >
 >;
 
+/** What a walk has done so far, written after every finished step. */
+export type WorkflowRunProgressPatch = Pick<
+    WorkflowRunTerminalPatch,
+    'trace' | 'output' | 'outputTruncated' | 'stepCount'
+>;
+
 /** The projection behind `GET /api/workflows/:id/runs`. */
 export type WorkflowRunListRow = Pick<
     WorkflowRun,
@@ -62,6 +73,11 @@ const LIST_COLUMNS: (keyof WorkflowRun)[] = [
     'stepCount',
     'createdAt',
 ];
+
+function elapsedMs(startedAt: Date | null | undefined, now: Date): number | null {
+    if (!startedAt) return null;
+    return now.getTime() - new Date(startedAt).getTime();
+}
 
 /**
  * Persistence for workflow graph runs (judgment layer G5).
@@ -107,13 +123,34 @@ export class WorkflowRunRepository {
     }
 
     /**
-     * The ONLY read by id, and it is owner-scoped on purpose — a caller
-     * that cannot name the owner has no business reading the row, and the
-     * absence of a bare `findById` is what stops one being written by
-     * accident.
+     * Every read by id is owner-scoped on purpose — a caller that cannot
+     * name the owner has no business reading the row, and the absence of a
+     * bare `findById` is what stops one being written by accident.
      */
     async findByIdAndUser(id: string, userId: string): Promise<WorkflowRun | null> {
         return this.repository.findOne({ where: { id, userId } });
+    }
+
+    /** The status alone, for the question a walk asks before every step. */
+    async findStatus(id: string, userId: string): Promise<WorkflowRunStatus | null> {
+        const run = await this.repository.findOne({
+            where: { id, userId },
+            select: ['id', 'status'],
+        });
+        return run?.status ?? null;
+    }
+
+    /** The runs of these workflows that wait or run, newest first. */
+    async findActiveForWorkflows(
+        workflowIds: readonly string[],
+        userId: string,
+    ): Promise<WorkflowRunListRow[]> {
+        if (workflowIds.length === 0) return [];
+        return this.repository.find({
+            where: { workflowId: In([...workflowIds]), userId, status: In(NON_TERMINAL) },
+            select: LIST_COLUMNS,
+            order: { createdAt: 'DESC' },
+        });
     }
 
     /**
@@ -200,14 +237,40 @@ export class WorkflowRunRepository {
         return this.casTerminal(runId, QUEUED_ONLY, { status: 'failed', errorMessage });
     }
 
+    /**
+     * `queued | running → cancelled`, for the owner. A refusal is not logged:
+     * a run that ended just before the person pressed Stop is a normal race.
+     */
     async markCancelled(runId: string, userId: string): Promise<boolean> {
+        const now = new Date();
+        const existing = await this.repository.findOne({
+            where: { id: runId, userId },
+            select: ['id', 'startedAt'],
+        });
         const result = await this.repository
             .createQueryBuilder()
             .update(WorkflowRun)
-            .set({ status: 'cancelled', finishedAt: new Date() })
+            .set({
+                status: 'cancelled',
+                finishedAt: now,
+                durationMs: elapsedMs(existing?.startedAt, now),
+            })
             .where('id = :runId', { runId })
-            .andWhere('"userId" = :userId', { userId })
+            .andWhere('userId = :userId', { userId })
             .andWhere('status IN (:...statuses)', { statuses: NON_TERMINAL })
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /** Keep what the walk has done so far, without touching the status. */
+    async recordProgress(runId: string, patch: WorkflowRunProgressPatch): Promise<boolean> {
+        const progress: Partial<WorkflowRun> = { ...patch };
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(WorkflowRun)
+            .set(progress)
+            .where('id = :runId', { runId })
+            .andWhere('status IN (:...statuses)', { statuses: TAKES_PROGRESS })
             .execute();
         return (result.affected ?? 0) > 0;
     }
@@ -314,9 +377,7 @@ export class WorkflowRunRepository {
             where: { id: runId },
             select: ['id', 'startedAt'],
         });
-        const durationMs = existing?.startedAt
-            ? now.getTime() - new Date(existing.startedAt).getTime()
-            : null;
+        const durationMs = elapsedMs(existing?.startedAt, now);
 
         const result = await this.repository
             .createQueryBuilder()
