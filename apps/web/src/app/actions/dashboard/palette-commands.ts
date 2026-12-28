@@ -21,6 +21,8 @@ import { canManageSchedule } from '@/lib/permissions';
 /** The most records one read of the API returns for every kind. */
 const TARGETS_PER_READ = 100;
 const MAX_SEARCH_LENGTH = 128;
+/** The API refuses a longer search for Agents. */
+const MAX_AGENT_SEARCH_LENGTH = 80;
 
 /** Returned as data, not thrown: Next.js redacts Server Action error messages in production. */
 type Refusal = { ok: false; message: string | null };
@@ -79,7 +81,8 @@ async function readOwnAndShared<T extends { id: string }>(
     };
 }
 
-async function readAgents(search?: string): Promise<PaletteTargetPage> {
+async function readAgents(words?: string): Promise<PaletteTargetPage> {
+    const search = words?.slice(0, MAX_AGENT_SEARCH_LENGTH);
     const { records, isComplete } = await readOwnAndShared(async (view) => {
         const answer = await agentsAPI.list({ view, search, limit: TARGETS_PER_READ });
         return fromCountedAnswer(answer);

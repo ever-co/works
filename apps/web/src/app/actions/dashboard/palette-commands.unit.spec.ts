@@ -75,6 +75,13 @@ describe('the records a command of the search box can act on', () => {
         expect(page.isComplete).toBe(true);
     });
 
+    it('shortens a long search for Agents to what the API accepts', async () => {
+        await pageOf('agent', 'a'.repeat(120));
+
+        const searches = agentsList.mock.calls.map(([query]: [ListQuery]) => query.search);
+        expect(searches).toEqual(['a'.repeat(80), 'a'.repeat(80)]);
+    });
+
     it('lets the person change only their own records', async () => {
         const [mine, theirs] = tasks(2);
         tasksList.mockImplementation(async ({ view }: ListQuery) =>
