@@ -46,6 +46,7 @@ import {
     type AgentDto,
     type AgentExportEnvelope,
     type AgentFileName,
+    type AgentFileVersionPage,
     type AgentHeartbeatTrigger,
     type AgentImportConflictMode,
     type AgentImportResult,
@@ -92,6 +93,7 @@ import {
     AssignTaskToAgentDto,
     CreateAgentDto,
     CreateAgentFromTemplateDto,
+    ListAgentFileVersionsQueryDto,
     ListAgentHeldQueryDto,
     ListAgentRunsQueryDto,
     ListAgentsQueryDto,
@@ -1330,6 +1332,85 @@ export class AgentsController {
             name: name as AgentFileName,
             body: body.body,
             expectedHash: body.expectedHash,
+        });
+    }
+
+    @Get(':id/files/:name/revisions')
+    @ApiOperation({
+        summary: 'List the earlier versions of one Agent definition file, newest first',
+    })
+    @HttpCode(HttpStatus.OK)
+    async listFileVersions(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('name') name: string,
+        @Query() query: ListAgentFileVersionsQueryDto,
+    ): Promise<AgentFileVersionPage> {
+        this.assertValidFileName(name);
+        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
+        return this.files.listVersions(auth.userId, id, name as AgentFileName, query);
+    }
+
+    @Get(':id/files/:name/revisions/:revisionId')
+    @ApiOperation({ summary: 'Read the text of one version of an Agent definition file' })
+    @HttpCode(HttpStatus.OK)
+    async readFileVersion(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('name') name: string,
+        @Param('revisionId', ParseUUIDPipe) revisionId: string,
+    ): Promise<{ id: string; savedAt: string; body: string }> {
+        this.assertValidFileName(name);
+        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
+        return this.files.readVersion(auth.userId, id, name as AgentFileName, revisionId);
+    }
+
+    @Post(':id/files/:name/revisions')
+    @ApiOperation({
+        summary:
+            'Keep a text among the versions of an Agent definition file without making it the current one',
+    })
+    @HttpCode(HttpStatus.CREATED)
+    @Throttle({ long: { limit: 60, ttl: 60_000 } })
+    async keepFileVersion(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('name') name: string,
+        @Body() body: { body: string },
+    ): Promise<{ kept: true }> {
+        this.assertValidFileName(name);
+        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
+        if (typeof body?.body !== 'string') {
+            throw new BadRequestException('Request body must include a string `body` field.');
+        }
+        return this.files.keepVersionAside({
+            userId: auth.userId,
+            agentId: id,
+            name: name as AgentFileName,
+            body: body.body,
+        });
+    }
+
+    @Post(':id/files/:name/revisions/:revisionId/restore')
+    @ApiOperation({
+        summary:
+            'Make an earlier version the text of an Agent definition file again. The text it replaces stays among the versions.',
+    })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 60, ttl: 60_000 } })
+    async restoreFileVersion(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('name') name: string,
+        @Param('revisionId', ParseUUIDPipe) revisionId: string,
+    ): Promise<{ newHash: string; body: string }> {
+        this.assertValidFileName(name);
+        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
+        return this.files.restoreVersion({
+            userId: auth.userId,
+            agentId: id,
+            name: name as AgentFileName,
+            versionId: revisionId,
         });
     }
 

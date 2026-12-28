@@ -162,6 +162,12 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'PUT /api/agents/:id/files/:name': {
         exempt: "The agent's markdown files (soul, tools, heartbeat) are not part of the agent integration DTO.",
     },
+    'POST /api/agents/:id/files/:name/revisions': {
+        exempt: "The agent's markdown files and their versions are not part of the agent integration DTO.",
+    },
+    'POST /api/agents/:id/files/:name/revisions/:revisionId/restore': {
+        exempt: "The agent's markdown files and their versions are not part of the agent integration DTO.",
+    },
     'POST /api/agents/import': {
         exempt: 'Agent bundle import (AgentExportService) records no event yet: follow-up — imported agents surface through the integration reconcile (updatedSince).',
     },
