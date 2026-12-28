@@ -156,7 +156,7 @@ describe('ModelSettings', () => {
 
         const reason = await screen.findByRole('alert');
         expect(reason).toHaveTextContent("Provider A couldn't check this key right now");
-        expect(screen.getByRole('button', { name: 'Try again' })).toBeEnabled();
+        expect(await screen.findByRole('button', { name: 'Try again' })).toBeEnabled();
         fireEvent.click(screen.getByRole('button', { name: 'Save anyway' }));
 
         await waitFor(() =>
