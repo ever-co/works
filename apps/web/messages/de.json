@@ -11497,6 +11497,8 @@
                     "savedNoExpiry": "Pull-Token gespeichert. Es läuft nicht ab.",
                     "tokenSet": "Ein Pull-Token ist gespeichert. Fügen Sie ein neues ein, um es zu ersetzen.",
                     "expiringSoon": "Das Pull-Token läuft am {date} ab. Fügen Sie vorher ein neues hinzu.",
+                    "expired": "Das Pull-Token ist am {date} abgelaufen. Ihr Cluster kann das Image dieser App damit nicht mehr herunterladen. Fügen Sie ein neues hinzu.",
+                    "addNew": "Neues Token hinzufügen",
                     "viewerDisabled": "Dafür benötigen Sie Bearbeitungszugriff.",
                     "failed": "Das Pull-Token konnte nicht gespeichert werden. Versuchen Sie es erneut."
                 },

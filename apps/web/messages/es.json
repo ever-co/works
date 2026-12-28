@@ -11497,6 +11497,8 @@
                     "savedNoExpiry": "Token de descarga guardado. No caduca.",
                     "tokenSet": "Hay un token de descarga guardado. Pega uno nuevo para sustituirlo.",
                     "expiringSoon": "El token de descarga caduca el {date}. Añade uno nuevo antes de esa fecha.",
+                    "expired": "El token de descarga caducó el {date}. Tu clúster ya no puede descargar la imagen de esta app con él. Añade uno nuevo.",
+                    "addNew": "Añadir un token nuevo",
                     "viewerDisabled": "Necesitas acceso de edición para hacer esto.",
                     "failed": "No se pudo guardar el token de descarga. Inténtalo de nuevo."
                 },

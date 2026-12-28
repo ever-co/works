@@ -11256,6 +11256,8 @@
                     "savedNoExpiry": "Pulltoken opgeslagen. Het verloopt niet.",
                     "tokenSet": "Er is een pulltoken opgeslagen. Plak een nieuw token om het te vervangen.",
                     "expiringSoon": "Het pulltoken verloopt op {date}. Voeg daarvoor een nieuw token toe.",
+                    "expired": "Het pulltoken is verlopen op {date}. Je cluster kan de image van deze app er niet meer mee downloaden. Voeg een nieuw token toe.",
+                    "addNew": "Een nieuw token toevoegen",
                     "viewerDisabled": "Je hebt bewerkingsrechten nodig om dit te doen.",
                     "failed": "Kon het pulltoken niet opslaan. Probeer het opnieuw."
                 },

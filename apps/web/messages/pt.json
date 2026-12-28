@@ -11256,6 +11256,8 @@
                     "savedNoExpiry": "Token de pull salvo. Ele não expira.",
                     "tokenSet": "Um token de pull está salvo. Cole um novo para substituí-lo.",
                     "expiringSoon": "O token de pull expira em {date}. Adicione um novo antes disso.",
+                    "expired": "O token de pull expirou em {date}. Seu cluster não consegue mais baixar a imagem deste aplicativo com ele. Adicione um novo.",
+                    "addNew": "Adicionar um novo token",
                     "viewerDisabled": "Você precisa de acesso de edição para fazer isso.",
                     "failed": "Não foi possível salvar o token de pull. Tente novamente."
                 },

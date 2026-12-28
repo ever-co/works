@@ -11256,6 +11256,8 @@
                     "savedNoExpiry": "Đã lưu token kéo image. Token không hết hạn.",
                     "tokenSet": "Đã lưu một token kéo image. Dán token mới để thay thế.",
                     "expiringSoon": "Token kéo image hết hạn vào {date}. Hãy thêm token mới trước thời điểm đó.",
+                    "expired": "Token kéo image đã hết hạn vào {date}. Cụm của bạn không còn tải được image của ứng dụng này bằng token đó. Hãy thêm token mới.",
+                    "addNew": "Thêm token mới",
                     "viewerDisabled": "Bạn cần quyền chỉnh sửa để làm việc này.",
                     "failed": "Không thể lưu token kéo image. Hãy thử lại."
                 },

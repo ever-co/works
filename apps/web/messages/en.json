@@ -11921,6 +11921,8 @@
                     "savedNoExpiry": "Pull token saved. It doesn't expire.",
                     "tokenSet": "A pull token is saved. Paste a new one to replace it.",
                     "expiringSoon": "The pull token expires on {date}. Add a new one before then.",
+                    "expired": "The pull token expired on {date}. Your cluster can no longer download this app's image with it. Add a new one.",
+                    "addNew": "Add a new token",
                     "viewerDisabled": "You need edit access to do this.",
                     "failed": "Couldn't save the pull token. Try again."
                 },

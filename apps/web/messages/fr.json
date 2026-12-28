@@ -11497,6 +11497,8 @@
                     "savedNoExpiry": "Token de pull enregistré. Il n'expire pas.",
                     "tokenSet": "Un token de pull est enregistré. Collez-en un nouveau pour le remplacer.",
                     "expiringSoon": "Le token de pull expire le {date}. Ajoutez-en un nouveau d'ici là.",
+                    "expired": "Le token de pull a expiré le {date}. Votre cluster ne peut plus télécharger l'image de cette app avec lui. Ajoutez-en un nouveau.",
+                    "addNew": "Ajouter un nouveau token",
                     "viewerDisabled": "Vous devez disposer d'un accès en modification pour effectuer cette action.",
                     "failed": "Impossible d'enregistrer le token de pull. Réessayez."
                 },
