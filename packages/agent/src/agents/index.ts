@@ -16,6 +16,7 @@ export * from './agent-schedule-dispatcher.service';
 export * from './agent-export.service';
 export * from './prompt-assembler.service';
 export * from './agent-run.service';
+export * from './run-budget-stop';
 // Session detail (Feature K) — timeline-capture constants + preview
 // helpers, shared with the api-side detail endpoint.
 export * from './run-capture';

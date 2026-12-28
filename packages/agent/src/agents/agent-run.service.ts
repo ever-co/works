@@ -27,6 +27,8 @@ import {
 } from './prompt-assembler.service';
 import { readTaskWorkIds, RUN_TASK_READER, type RunTaskReader } from './run-task-works';
 import { getCurrentPeriodStart, getNextPeriodStart } from './budget-period';
+import { RUN_BUDGET_REACHED, runBudgetStopSentence } from './run-budget-stop';
+import { runBudgetCapCents } from '../tasks-domain/run-budget-cap';
 import {
     AGENT_RUN_CHAT_BACK_POSTER,
     AGENT_RUN_CONVERSATION_REPLY_POSTER,
@@ -160,6 +162,12 @@ export interface AgentRunContext {
      */
     delegationScope?: SubAgentScope | null;
     /**
+     * The run's own spend cap in cents (`agent_runs.budgetCapCents`), read by
+     * the host from the row it claimed, like the scope above. Null or absent:
+     * no cap for this run.
+     */
+    budgetCapCents?: number | null;
+    /**
      * Originating chat message — supplied for `chat` kinds. Reserved
      * for the LLM-dispatch path so the worker can tie its reply to
      * the triggering message (T6 chat-dedup posture).
@@ -242,7 +250,13 @@ export interface AgentRunExecuteResult {
          * honest summary, but downstream steps that grade completed work — the
          * quality gate, the PR step — must not treat it as success.
          */
-        | 'interrupted';
+        | 'interrupted'
+        /**
+         * The run reached its own spend cap (`budgetCapCents`) before the next
+         * model call. Closed like `interrupted`: completed with the sentence
+         * that names the cap, never graded or shipped as finished work.
+         */
+        | 'run-budget-reached';
     prompt?: AssembledPrompt;
     budgetCheck?: AgentRunBudgetCheck;
     /** Set when the LLM-dispatch path ran end-to-end. */
@@ -880,6 +894,23 @@ export class AgentRunService {
                 toolLoopIterations: dispatchResult.iterations,
             };
         }
+        if (dispatchResult.runBudgetReached) {
+            const finalizeResult = await this.finalize(
+                context,
+                dispatchResult.outcome,
+                memorySessionId,
+                agent,
+            );
+            return {
+                runId: context.runId,
+                status: 'run-budget-reached',
+                prompt,
+                budgetCheck,
+                outcome: dispatchResult.outcome,
+                finalizeResult,
+                toolLoopIterations: dispatchResult.iterations,
+            };
+        }
         if (dispatchResult.cancelled) {
             const finalizeResult = await this.finalize(
                 context,
@@ -1033,6 +1064,8 @@ export class AgentRunService {
          * it `completed` with a summary.
          */
         interrupted?: boolean;
+        /** The run's own spend cap stopped the loop before its next model call. */
+        runBudgetReached?: boolean;
         errorMessage?: string;
         outcome: AgentRunOutcome;
         iterations: number;
@@ -1147,6 +1180,7 @@ export class AgentRunService {
             { role: 'user', content: prompt.userMessage },
         ];
 
+        const runCapCents = runBudgetCapCents(context.budgetCapCents);
         let iterations = 0;
         let assistantText: string | null = null;
         let lastFinishReason: 'stop' | 'length' | 'tool_calls' | 'content_filter' | null = null;
@@ -1183,6 +1217,15 @@ export class AgentRunService {
                 // One checkpoint per model round-trip. Bounded at 10 by the cap
                 // above, and the DB is only read when the signal did not fire.
                 await abort.checkpoint();
+
+                // Before the steering read: that read empties the queue, and a run that
+                // stops here must leave a person's message on it.
+                if (
+                    runCapCents !== null &&
+                    (await this.isRunBudgetReached(context.runId, runCapCents))
+                ) {
+                    return await this.stopAtRunBudget(context, runCapCents, iterations - 1);
+                }
 
                 // Run steering (Wave 4 M5) — the SAME checkpoint reads the two
                 // cooperative control signals: an interrupt request (stop
@@ -1517,6 +1560,67 @@ export class AgentRunService {
             capturedForce,
         );
         return { errored: false, outcome, iterations };
+    }
+
+    /**
+     * Has this run spent its own cap? `false` without a cap. Spend that cannot
+     * be read does not stop the run: the Agent's and the account's caps still
+     * apply, and work must not be lost to a failed read.
+     */
+    async isRunBudgetReached(
+        runId: string,
+        budgetCapCents: number | null | undefined,
+    ): Promise<boolean> {
+        const capCents = runBudgetCapCents(budgetCapCents);
+        if (capCents === null || !this.pluginUsage) return false;
+        try {
+            const spendByPlugin = await this.pluginUsage.getRunCostByPlugin(runId);
+            const spentCents = spendByPlugin.reduce((sum, row) => sum + row.costCents, 0);
+            return spentCents >= capCents;
+        } catch (err) {
+            this.logger.warn(
+                `Run ${runId}: its spend could not be read, so its cap of ${capCents} cents did not stop it: ${
+                    err instanceof Error ? err.message : String(err)
+                }`,
+            );
+            return false;
+        }
+    }
+
+    /**
+     * End the loop at the run's own cap. A Task run waits for a person, who can
+     * resume it; a chat run answers with the sentence, so nobody waits for a
+     * reply that never comes; a review run gives its open review back.
+     */
+    private async stopAtRunBudget(
+        context: AgentRunContext,
+        capCents: number,
+        iterations: number,
+    ): Promise<{
+        errored: false;
+        runBudgetReached: true;
+        outcome: AgentRunOutcome;
+        iterations: number;
+    }> {
+        const sentence = runBudgetStopSentence(capCents);
+        await this.runLogs
+            .append({
+                runId: context.runId,
+                level: 'WARN',
+                step: 'budget',
+                message: sentence,
+                metadata: { reason: RUN_BUDGET_REACHED, capCents, iteration: iterations },
+            })
+            .catch(() => undefined);
+
+        const outcome: AgentRunOutcome = { errored: false, summary: sentence };
+        const reviewRun = isAgentReviewRunScope(context.delegationScope);
+        if (reviewRun) await this.abandonAgentReviewRun(context.runId);
+        if (context.kind === 'task' && !reviewRun) outcome.awaitingInput = true;
+        if (context.kind === 'chat') {
+            outcome.replyBody = `${sentence} Mention me again to go on in a new run.`;
+        }
+        return { errored: false, runBudgetReached: true, outcome, iterations };
     }
 
     /**
