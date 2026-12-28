@@ -35,6 +35,7 @@ The empty palette shows, in this order:
 - **My Decisions** lists the questions, approvals and escalations that still wait for you, by their subject line. **Memory** lists the saved facts your agents use, and opens the Memory page on the one you pick. Archived Goals and forgotten facts are left out.
 - **Meetings** are found by title and summary, not by what was said in them. A meeting or a decision saved without an Organization is found from every workspace of yours, as on its own page.
 - Each group shows its first five rows, then **Show all**. A group that holds an exact match moves to the top.
+- **Help** comes last, from two characters: up to three articles of the [in-app manual](./in-app-manual.md) that fit your words. A result opens the article in the Help panel, over the page you are on, and `Ctrl`/`⌘` + `Enter` opens its page in a new tab. This search runs in the browser, so it also works without a connection. The articles are in English.
 - When nothing matches, the palette offers **Ask Ever SI about** your words, **Create a Task from** them, or **Open Help**.
 
 **Enter** opens the selected record or screen, or runs the selected command. A record you open this way joins **Recent**.

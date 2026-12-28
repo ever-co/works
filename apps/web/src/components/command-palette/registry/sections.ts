@@ -14,9 +14,11 @@ import type {
     WorkspaceSearchKind,
     WorkspaceSearchResponse,
 } from '@ever-works/contracts/api';
+import type { HelpArticleMeta } from '@/lib/help/help-types';
 import { otherScreenNames } from '@/lib/palette/former-screen-names';
 import type { PaletteTarget } from '@/lib/palette/command-targets';
 import type { PaletteRecentEntry } from '../hooks/use-palette-recents';
+import { helpSection } from './help.source';
 import { localMatchScore } from './local-match';
 import { isRecordKind, PALETTE_KINDS, statusBadge } from './kinds';
 import type {
@@ -48,7 +50,7 @@ const MAX_SCORE = 100;
 /** A group the operator can narrow the palette to. */
 export type PaletteFilter = 'command' | 'screen' | WorkspaceSearchKind;
 
-export type PaletteSectionKind = 'recent' | 'suggested' | 'fallback' | PaletteFilter;
+export type PaletteSectionKind = 'recent' | 'suggested' | 'help' | 'fallback' | PaletteFilter;
 
 /** The fields a record row needs to open and to be remembered as Recent. */
 export type PaletteRecordTarget = Pick<
@@ -65,6 +67,7 @@ export type PaletteRowAction =
     | { type: 'askChat' }
     | { type: 'createTask' }
     | { type: 'openHelp' }
+    | { type: 'helpArticle'; articleId: string; headingId: string | null }
     | { type: 'target'; target: PaletteTarget };
 
 export interface PaletteRow {
@@ -107,6 +110,10 @@ export interface BuildPaletteSectionsInput {
     response: WorkspaceSearchResponse | null;
     /** True once the query on screen has a settled server answer. */
     settled: boolean;
+    /** True while the server still has to answer the query on screen. */
+    isAnswerPending?: boolean;
+    /** The manual's index, empty until it is loaded. */
+    helpArticles?: readonly HelpArticleMeta[];
     /**
      * FL-05 P3 — sessions for the empty query: the ones waiting on the person
      * (newest first) open the palette, then recent ones ordered done → idle.
@@ -487,6 +494,20 @@ function compact(sections: Array<PaletteSection | undefined>): PaletteSection[] 
 }
 
 /**
+ * The manual comes last. Alone it waits for the server's answer: the first row on screen is the
+ * one `Enter` opens, and a record of the workspace that arrives a moment later goes before it.
+ */
+function helpSectionFor(
+    input: BuildPaletteSectionsInput,
+    query: string,
+    hasOtherRows: boolean,
+): PaletteSection | null {
+    if (input.filter !== null) return null;
+    if (input.isAnswerPending && !hasOtherRows) return null;
+    return helpSection(input.t, query, input.helpArticles ?? []);
+}
+
+/**
  * Everything the palette shows for one state, as ordered sections of rows.
  * Pure: the component renders exactly this, and the unit spec asserts it.
  *
@@ -495,7 +516,8 @@ function compact(sections: Array<PaletteSection | undefined>): PaletteSection[] 
  * - two or more → Commands, Screens and every record group the server
  *   returned, a group holding an exact match first, 5 rows per group with a
  *   "Show all" row, 25 under a filter, 60 in total;
- * - a settled query with no row anywhere → the three fallback rows.
+ * - under them, up to three articles of the manual;
+ * - a settled query with no other row anywhere → the three fallback rows.
  */
 export function buildPaletteSections(input: BuildPaletteSectionsInput): PaletteSection[] {
     const query = input.query.trim();
@@ -527,9 +549,10 @@ export function buildPaletteSections(input: BuildPaletteSectionsInput): PaletteS
         )
         .map(({ candidate }) => candidate.section);
 
-    if (ordered.length === 0) {
-        return input.settled ? [fallbackSection(input.t, query)] : [];
-    }
+    const hasOtherRows = ordered.length > 0;
+    const help = helpSectionFor(input, query, hasOtherRows);
+    if (help) ordered.push(help);
+    if (!hasOtherRows && input.settled) ordered.push(fallbackSection(input.t, query));
     return capTotal(ordered);
 }
 
