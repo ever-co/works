@@ -1024,8 +1024,11 @@ export class AccountImportService {
 
         // The person's Work of this short name has another owner than the one in the file. It is
         // left alone, and what the person chose for the short name counts all the same.
+        let choice: ConflictResolution | undefined;
         const isOnlySameNamed = !existing && earlier.sameNamed !== null;
-        const choice = isOnlySameNamed ? resolutionMap.get(dir.slug) : undefined;
+        if (isOnlySameNamed) {
+            choice = resolutionMap.get(dir.slug);
+        }
         if (choice?.strategy === 'skip') {
             result.worksSkipped++;
             return;
