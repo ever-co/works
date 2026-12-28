@@ -21,6 +21,8 @@ import {
     type AppBuildsListState,
 } from '@/lib/works/app-builds.shared';
 import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { AppBuildStatusChip } from './AppBuildStatusChip';
 import { AppBuildBlockedNotice } from './AppBuildBlockedNotice';
 import { AppBuildDrawer } from './AppBuildDrawer';
@@ -46,6 +48,7 @@ export interface AppBuildsListProps {
 
 export function AppBuildsList({ workId, initialState, canEdit }: AppBuildsListProps) {
     const t = useTranslations('dashboard.workDetail.builds');
+    const answerOf = useAnswerOf();
     const unitText = useDurationUnitText();
     const [state, setState] = useState<AppBuildsListState>(initialState);
     const [tick, setTick] = useState(0);
@@ -117,7 +120,9 @@ export function AppBuildsList({ workId, initialState, canEdit }: AppBuildsListPr
         if (!canEdit || cancelling) return;
         setCancelling(build.id);
         try {
-            const result = await cancelAppBuildAction(workId, build.id);
+            const result = await answerOf(cancelAppBuildAction(workId, build.id), {
+                canRepeat: true,
+            });
             if (result.success) {
                 toast.success(t('toasts.cancelled'));
                 if (result.data?.build) {
@@ -129,6 +134,8 @@ export function AppBuildsList({ workId, initialState, canEdit }: AppBuildsListPr
                     );
                 }
                 await refresh();
+            } else if (isLostAnswer(result)) {
+                toast.error(result.error);
             } else {
                 const refusal = appBuildRefusalMessage(result);
                 toast.error(

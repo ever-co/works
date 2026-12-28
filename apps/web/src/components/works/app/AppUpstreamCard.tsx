@@ -18,6 +18,9 @@ import { AppUpstreamWarnings } from './AppUpstreamWarnings';
 import { UpstreamDivergenceBadge, useUpstreamAgeText } from './UpstreamDivergenceBadge';
 import { showUpstreamCardOnOverview } from '@/lib/works/app-upstream-visibility';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer, type LostAnswer } from '@/lib/lost-answer';
 
 /**
  * APW-02 T30 — the Upstream card (plan §5.2, `plan.md:629-640`; spec §6.1,
@@ -255,6 +258,8 @@ export interface AppUpstreamCardProps {
 
 export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCardProps) {
     const t = useTranslations('dashboard.workDetail.appUpstream');
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
     const upstreamAgeText = useUpstreamAgeText();
     const locale = useLocale();
     const [state, setState] = useState(initialState);
@@ -317,18 +322,26 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
         return () => window.clearInterval(interval);
     }, [running, refresh]);
 
+    const showFailure = (result: AppUpstreamActionResult | LostAnswer) => {
+        if (isLostAnswer(result)) {
+            tellLostStart(result.error, () => void refresh());
+            return;
+        }
+        setFailure(result);
+    };
+
     const onSyncNow = async () => {
         setFailure(null);
         setPending(true);
 
         try {
-            const result = await syncUpstreamAction(workId);
+            const result = await answerOf(syncUpstreamAction(workId));
             if (result.success) {
                 // Optimistic **Syncing…** (plan §5.2): the job is queued, so the
                 // button says so before the next poll confirms the run started.
                 setOptimisticRunning(true);
             } else {
-                setFailure(result);
+                showFailure(result);
             }
         } finally {
             setPending(false);
@@ -345,15 +358,17 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
         setReleasing(true);
 
         try {
-            const result = await syncUpstreamAction(workId, {
-                confirmWorkflowChanges: true,
-                workflowHeadSha: headSha,
-            });
+            const result = await answerOf(
+                syncUpstreamAction(workId, {
+                    confirmWorkflowChanges: true,
+                    workflowHeadSha: headSha,
+                }),
+            );
             if (result.success) {
                 setConfirmingRelease(false);
                 setOptimisticRunning(true);
             } else {
-                setFailure(result);
+                showFailure(result);
             }
         } finally {
             setReleasing(false);
@@ -365,11 +380,11 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
         setRetrying(true);
 
         try {
-            const result = await retryUpstreamReadinessAction(workId);
+            const result = await answerOf(retryUpstreamReadinessAction(workId));
             if (result.success) {
                 void refresh();
             } else {
-                setFailure(result);
+                showFailure(result);
             }
         } finally {
             setRetrying(false);
