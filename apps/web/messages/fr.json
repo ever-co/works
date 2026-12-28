@@ -13077,6 +13077,30 @@
                         "documentTitle": "Style d'écriture",
                         "outline": "## Grammaire et temps\n\n## Mise en forme\n"
                     }
+                },
+                "companyDocuments": {
+                    "title": "Documents de l'entreprise",
+                    "lead": "Votre organisation publie ces documents pour tous ses Works. Choisissez ce que ce Work en fait.",
+                    "count": "{count, plural, =0 {Aucun document de l'entreprise} one {# document de l'entreprise} other {# documents de l'entreprise}}",
+                    "modes": {
+                        "inherit": "Utiliser les documents de l'entreprise",
+                        "override": "Uniquement les documents de ce Work",
+                        "disabled": "N'en utiliser aucun"
+                    },
+                    "explain": {
+                        "inherit": "L'IA lit les documents de l'entreprise après ceux de ce Work. Un document de ce Work à la même adresse remplace celui de l'entreprise.",
+                        "override": "L'IA lit uniquement les documents de ce type propres à ce Work.",
+                        "disabled": "L'IA ne reçoit automatiquement aucun document de ce type, pas même ceux de ce Work."
+                    },
+                    "explainSeo": {
+                        "inherit": "Les documents de l'entreprise sont listés dans ce Work. L'IA ne les reçoit pas automatiquement.",
+                        "override": "Seuls les documents propres à ce Work sont listés ici."
+                    },
+                    "readOnly": "Seules les personnes qui peuvent modifier ce Work peuvent changer ce choix.",
+                    "saved": "Enregistré",
+                    "loadFailed": "Ces réglages n'ont pas pu être chargés. Rechargez la page pour réessayer.",
+                    "errorForbidden": "Vous ne pouvez plus modifier ce Work, rien n'a donc été changé. Demandez l'accès à son propriétaire.",
+                    "errorFailed": "Le choix n'a pas été enregistré et rien n'a changé. Réessayez dans un instant."
                 }
             },
             "runsSummary": {

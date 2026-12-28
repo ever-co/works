@@ -247,7 +247,7 @@ Every rate is nullable and renders as **"Not measurable yet"** when it cannot be
 
 Retrieval assembles one `<kb>…</kb>` block, in a fixed priority order, and it is worth knowing because it explains most "why did it ignore my document" questions:
 
-1. **Always-injected** — every active `brand`, `legal`, `style` and `glossary` document, regardless of the question. The `legal` and `style` documents of your organization follow the Work's own, up to 8,000 characters. Per-Work overrides live on the Work's KB retrieval config.
+1. **Always-injected** — every active `brand`, `legal`, `style` and `glossary` document, regardless of the question. The `legal` and `style` documents of your organization follow the Work's own, up to 8,000 characters, unless the Work says otherwise under **Company documents** on its Knowledge Base page. Per-Work overrides live on the Work's KB retrieval config.
 2. **Accepted decisions** — grouped into their own labelled section with a status prefix on each heading.
 3. **Query-retrieved** — the top hits for the actual question, ranked by Reciprocal Rank Fusion over a lexical search and a pgvector similarity search, so a lexical miss and a semantic miss have to happen together for a document to be dropped.
 

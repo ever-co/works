@@ -13077,6 +13077,30 @@
                         "documentTitle": "Estilo de escritura",
                         "outline": "## Gramática y tiempos verbales\n\n## Formato\n"
                     }
+                },
+                "companyDocuments": {
+                    "title": "Documentos de la empresa",
+                    "lead": "Tu organización publica estos documentos para todos sus Works. Elige qué hace este Work con ellos.",
+                    "count": "{count, plural, =0 {No hay documentos de la empresa} one {# documento de la empresa} other {# documentos de la empresa}}",
+                    "modes": {
+                        "inherit": "Usar los documentos de la empresa",
+                        "override": "Solo los documentos de este Work",
+                        "disabled": "No usar ninguno"
+                    },
+                    "explain": {
+                        "inherit": "La IA lee los documentos de la empresa después de los de este Work. Un documento de este Work en la misma dirección sustituye al de la empresa.",
+                        "override": "La IA lee solo los documentos de este tipo que tiene este Work.",
+                        "disabled": "La IA no recibe automáticamente documentos de este tipo, ni siquiera los de este Work."
+                    },
+                    "explainSeo": {
+                        "inherit": "Los documentos de la empresa aparecen en la lista de este Work. La IA no los recibe automáticamente.",
+                        "override": "Aquí solo aparecen los documentos propios de este Work."
+                    },
+                    "readOnly": "Solo quienes pueden editar este Work pueden cambiar esto.",
+                    "saved": "Guardado",
+                    "loadFailed": "No se pudieron cargar estos ajustes. Recarga la página para volver a intentarlo.",
+                    "errorForbidden": "Ya no puedes editar este Work, así que no se cambió nada. Pide acceso a su propietario.",
+                    "errorFailed": "No se guardó y no se cambió nada. Inténtalo de nuevo en un momento."
                 }
             },
             "runsSummary": {

@@ -248,6 +248,9 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'DELETE /api/works/:id/kb/tags/:tagId': {
         exempt: 'The tag catalog of a Work; a document records its own tags when it is edited.',
     },
+    'PATCH /api/works/:id/kb/inheritance': {
+        exempt: 'Which documents of the organization the Work uses; the documents themselves stay as they are.',
+    },
     // The document an upload's extraction files (KnowledgeBaseService.createDocument).
     'POST /api/works/:id/kb/uploads': { events: ['kb.document.created'] },
     'POST /api/works/:id/kb/uploads/:uploadId/retry-extraction': {

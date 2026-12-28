@@ -12694,6 +12694,30 @@
                         "documentTitle": "Phong cách viết",
                         "outline": "## Ngữ pháp và thì\n\n## Định dạng\n"
                     }
+                },
+                "companyDocuments": {
+                    "title": "Tài liệu công ty",
+                    "lead": "Tổ chức của bạn xuất bản các tài liệu này cho mọi Work. Hãy chọn Work này sẽ dùng chúng thế nào.",
+                    "count": "{count, plural, =0 {Không có tài liệu công ty} other {# tài liệu công ty}}",
+                    "modes": {
+                        "inherit": "Dùng tài liệu công ty",
+                        "override": "Chỉ tài liệu của Work này",
+                        "disabled": "Không dùng tài liệu nào"
+                    },
+                    "explain": {
+                        "inherit": "AI đọc tài liệu của công ty sau tài liệu của Work này. Tài liệu của Work này ở cùng địa chỉ sẽ thay cho tài liệu của công ty.",
+                        "override": "AI chỉ đọc các tài liệu loại này của Work này.",
+                        "disabled": "AI không tự động nhận tài liệu loại này, kể cả tài liệu của Work này."
+                    },
+                    "explainSeo": {
+                        "inherit": "Tài liệu của công ty hiển thị trong danh sách của Work này. AI không tự động nhận chúng.",
+                        "override": "Ở đây chỉ hiển thị tài liệu của riêng Work này."
+                    },
+                    "readOnly": "Chỉ những người có thể chỉnh sửa Work này mới thay đổi được mục này.",
+                    "saved": "Đã lưu",
+                    "loadFailed": "Không tải được các cài đặt này. Hãy tải lại trang để thử lại.",
+                    "errorForbidden": "Bạn không còn chỉnh sửa được Work này nên không có gì thay đổi. Hãy yêu cầu chủ sở hữu cấp quyền.",
+                    "errorFailed": "Chưa lưu được và không có gì thay đổi. Hãy thử lại sau giây lát."
                 }
             },
             "runsSummary": {

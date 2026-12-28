@@ -13478,6 +13478,30 @@
                         "documentTitle": "Writing style",
                         "outline": "## Grammar and tense\n\n## Formatting\n"
                     }
+                },
+                "companyDocuments": {
+                    "title": "Company documents",
+                    "lead": "Your organization publishes these documents for all its Works. Choose what this Work does with them.",
+                    "count": "{count, plural, =0 {No company documents} one {# company document} other {# company documents}}",
+                    "modes": {
+                        "inherit": "Use company documents",
+                        "override": "Only this Work's documents",
+                        "disabled": "Use none"
+                    },
+                    "explain": {
+                        "inherit": "The AI reads the company's documents after this Work's own. A document of this Work at the same address replaces the company's.",
+                        "override": "The AI reads only this Work's documents of this type.",
+                        "disabled": "The AI is not given documents of this type automatically, not even this Work's own."
+                    },
+                    "explainSeo": {
+                        "inherit": "The company's documents are listed in this Work. The AI is not given them automatically.",
+                        "override": "Only this Work's own documents are listed here."
+                    },
+                    "readOnly": "Only people who can edit this Work can change this.",
+                    "saved": "Saved",
+                    "loadFailed": "These settings could not be loaded. Reload the page to try again.",
+                    "errorForbidden": "You can no longer edit this Work, so nothing was changed. Ask its owner for access.",
+                    "errorFailed": "That was not saved, and nothing was changed. Try again in a moment."
                 }
             },
             "runsSummary": {

@@ -12694,6 +12694,30 @@
                         "documentTitle": "Stile di scrittura",
                         "outline": "## Grammatica e tempi verbali\n\n## Formattazione\n"
                     }
+                },
+                "companyDocuments": {
+                    "title": "Documenti dell'azienda",
+                    "lead": "La tua organizzazione pubblica questi documenti per tutti i suoi Work. Scegli che cosa ne fa questo Work.",
+                    "count": "{count, plural, =0 {Nessun documento dell'azienda} one {# documento dell'azienda} other {# documenti dell'azienda}}",
+                    "modes": {
+                        "inherit": "Usa i documenti dell'azienda",
+                        "override": "Solo i documenti di questo Work",
+                        "disabled": "Non usarne nessuno"
+                    },
+                    "explain": {
+                        "inherit": "L'IA legge i documenti dell'azienda dopo quelli di questo Work. Un documento di questo Work allo stesso indirizzo sostituisce quello dell'azienda.",
+                        "override": "L'IA legge solo i documenti di questo tipo che appartengono a questo Work.",
+                        "disabled": "L'IA non riceve automaticamente documenti di questo tipo, nemmeno quelli di questo Work."
+                    },
+                    "explainSeo": {
+                        "inherit": "I documenti dell'azienda compaiono nell'elenco di questo Work. L'IA non li riceve automaticamente.",
+                        "override": "Qui compaiono solo i documenti propri di questo Work."
+                    },
+                    "readOnly": "Solo chi può modificare questo Work può cambiare questa scelta.",
+                    "saved": "Salvato",
+                    "loadFailed": "Non è stato possibile caricare queste impostazioni. Ricarica la pagina per riprovare.",
+                    "errorForbidden": "Non puoi più modificare questo Work, quindi non è cambiato nulla. Chiedi l'accesso al proprietario.",
+                    "errorFailed": "La scelta non è stata salvata e non è cambiato nulla. Riprova tra un momento."
                 }
             },
             "runsSummary": {

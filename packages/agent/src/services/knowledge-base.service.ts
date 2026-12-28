@@ -63,6 +63,13 @@ import {
     mergeInheritableDocuments,
 } from './kb-company-documents';
 import { buildKbContextBundle, type KbContextBundle } from './kb-context-bundle';
+import {
+    disabledClasses,
+    inheritanceOf,
+    inheritsClass,
+    type KbInheritance,
+    type KbInheritanceModes,
+} from './kb-inheritance';
 import { whyWithheldFromModels, type KbWithheldReason } from './kb-withheld-documents';
 import type { KbConsolidationMarker } from './memory-consolidation';
 import type { EntityManager } from 'typeorm';
@@ -104,6 +111,7 @@ import type {
     KbDocumentClass as KbDocumentClassContract,
     KbDocumentDto,
     KbDocumentHistoryResult,
+    KbInheritanceSettings,
     KbRetrievalTrail,
     KbTagDto,
 } from '@ever-works/contracts';
@@ -1121,7 +1129,9 @@ export class KnowledgeBaseService {
      *   1. `alwaysInjected` — all `active` docs whose class is in the
      *      default `KB_ALWAYS_INJECTED_CLASSES` whitelist (brand /
      *      legal / style / glossary), then the `legal` and `style` docs
-     *      the Work inherits from its organization. Per-Work `classFilters` override
+     *      the Work inherits from its organization. The Work's
+     *      `kbConfig.inheritance` can leave out the organization's
+     *      docs of a class, or the class. Per-Work `classFilters` override
      *      is a row 41 (budget gauge) concern; for now we use the
      *      constant whitelist directly.
      *   2. `queryRetrieved` — docs underlying the top RRF-fused chunks
@@ -1167,7 +1177,8 @@ export class KnowledgeBaseService {
             documentIds?: readonly string[];
         } = {},
     ): Promise<KbContextBundle> {
-        const alwaysInjected = await this.fetchAlwaysInjectedDocs(workId);
+        const inheritance = await this.inheritanceOfWork(workId);
+        const alwaysInjected = await this.fetchAlwaysInjectedDocs(workId, inheritance);
 
         // M5 — the Work's ACCEPTED decisions ride along on every bundle,
         // rendered in their own labelled `<kb>` section (status-prefixed)
@@ -1182,6 +1193,7 @@ export class KnowledgeBaseService {
             trimmedQuery.length > 0
                 ? await this.fetchQueryRetrievedDocs(workId, trimmedQuery, opts.limit ?? 8, {
                       excludeArchived: opts.excludeArchived,
+                      excludeClasses: disabledClasses(inheritance),
                   })
                 : [];
         const named = await this.fetchNamedDocs(workId, opts.documentIds ?? []);
@@ -1307,7 +1319,11 @@ export class KnowledgeBaseService {
      * KB documents for a Work: its own, then those of its organization. Returns a materialized body DTO list so
      * `formatKbContext` can render each entry directly.
      */
-    private async fetchAlwaysInjectedDocs(workId: string): Promise<KbDocumentBodyDto[]> {
+    private async fetchAlwaysInjectedDocs(
+        workId: string,
+        inheritance: KbInheritance,
+    ): Promise<KbDocumentBodyDto[]> {
+        const withheldClasses = disabledClasses(inheritance);
         const { items } = await this.documentRepository.list({
             workId,
             classes: [...KB_ALWAYS_INJECTED_CLASSES],
@@ -1326,8 +1342,9 @@ export class KnowledgeBaseService {
         // circuit breaker).
         const ownDocuments = items
             .filter((d) => d.consolidation?.state !== 'superseded')
-            .filter((d) => d.reviewState !== KbReviewState.PROPOSED);
-        const companyDocuments = await this.fetchCompanyDocs(workId, ownDocuments);
+            .filter((d) => d.reviewState !== KbReviewState.PROPOSED)
+            .filter((d) => !withheldClasses.includes(d.kbDocumentClass));
+        const companyDocuments = await this.fetchCompanyDocs(workId, inheritance, ownDocuments);
         return [
             ...ownDocuments.map((d) => this.toBodyDto(d)),
             ...fitCompanyDocuments(companyDocuments.map((d) => this.toBodyDto(d))),
@@ -1340,15 +1357,17 @@ export class KnowledgeBaseService {
      */
     private async fetchCompanyDocs(
         workId: string,
+        inheritance: KbInheritance,
         ownDocuments: WorkKnowledgeDocument[],
     ): Promise<WorkKnowledgeDocument[]> {
-        const work = await this.workRepository?.findById(workId);
-        const organizationId = work?.organizationId;
-        if (!organizationId) return [];
+        const { organizationId } = inheritance;
+        const classes = KB_COMPANY_PROMPT_CLASSES.filter((c) => inheritsClass(inheritance, c));
+        if (!organizationId || classes.length === 0) return [];
 
-        const published = await this.documentRepository.listInheritableForOrg(organizationId, [
-            ...KB_COMPANY_PROMPT_CLASSES,
-        ]);
+        const published = await this.documentRepository.listInheritableForOrg(
+            organizationId,
+            classes,
+        );
         if (published.length === 0) return [];
 
         const workVersions = await this.documentRepository.listWorkOverridesForClasses(workId, [
@@ -1409,7 +1428,7 @@ export class KnowledgeBaseService {
         workId: string,
         query: string,
         limit: number,
-        opts: { excludeArchived?: boolean } = {},
+        opts: { excludeArchived?: boolean; excludeClasses?: readonly KbDocumentClass[] } = {},
     ): Promise<KbDocumentBodyDto[]> {
         // Over-fetch chunk hits: supersession substitution below can
         // CONVERGE several hits onto one survivor (and dead chains drop
@@ -1439,6 +1458,7 @@ export class KnowledgeBaseService {
             // context (a decision archived through the review action relies
             // on that), exactly as before the library existed.
             if (opts.excludeArchived === true && doc.status === KbDocumentStatus.ARCHIVED) continue;
+            if (opts.excludeClasses?.includes(doc.kbDocumentClass)) continue;
             // M7 — unreviewed (`proposed`) docs never reach a prompt, not
             // even via a direct semantic hit. They stay retrievable through
             // the normal list/get endpoints (the review queue), only the
@@ -3983,13 +4003,17 @@ export class KnowledgeBaseService {
             return [];
         }
 
+        const inheritance = await this.inheritanceOfWork(workId);
+        const inheritedClasses = targetClasses.filter((c) => inheritsClass(inheritance, c));
+        const withheldClasses = disabledClasses(inheritance);
+
         const orgDocs = organizationId
-            ? await this.documentRepository.listInheritableForOrg(organizationId, targetClasses)
+            ? await this.documentRepository.listInheritableForOrg(organizationId, inheritedClasses)
             : [];
 
         const workOverrides = await this.documentRepository.listWorkOverridesForClasses(
             workId,
-            targetClasses,
+            targetClasses.filter((c) => !withheldClasses.includes(c)),
         );
 
         // Withhold anything still awaiting review.
@@ -4012,6 +4036,84 @@ export class KnowledgeBaseService {
         // every document predating the review gate, and the repository's own
         // accepted-filter already treats NULL as accepted.
         return mergeInheritableDocuments(orgDocs, workOverrides).map((d) => this.toDto(d));
+    }
+
+    private async inheritanceOfWork(workId: string): Promise<KbInheritance> {
+        return inheritanceOf(await this.workRepository?.findById(workId));
+    }
+
+    /** What the Work does with the organization's documents, for anyone who may see the Work. */
+    async getInheritanceSettings(workId: string, userId: string): Promise<KbInheritanceSettings> {
+        const { work } = await this.ownershipService.ensureCanView(workId, userId);
+        return this.toInheritanceSettings(inheritanceOf(work));
+    }
+
+    /** Changes the classes that are named; the others and the rest of `kbConfig` stay as they are. */
+    async updateInheritanceSettings(
+        workId: string,
+        userId: string,
+        changes: Partial<KbInheritanceModes>,
+    ): Promise<KbInheritanceSettings> {
+        const { work } = await this.ownershipService.ensureCanEdit(workId, userId);
+        const current = inheritanceOf(work);
+        if (!current.organizationId) {
+            throw new ConflictException({
+                statusCode: 409,
+                error: 'Conflict',
+                code: 'KbWorkHasNoOrganization',
+                message: 'This Work has no organization, so there are no company documents to use.',
+            });
+        }
+
+        const named = Object.entries(changes).filter(([, mode]) => mode !== undefined);
+        const modes: KbInheritanceModes = { ...current.modes, ...Object.fromEntries(named) };
+        if (named.length > 0) {
+            const kbConfig = { ...work.kbConfig, inheritance: modes };
+            await this.workRepository?.update(workId, { kbConfig });
+            await this.recordInheritanceActivity(workId, userId, modes);
+        }
+        return this.toInheritanceSettings({ ...current, modes });
+    }
+
+    private async toInheritanceSettings({
+        organizationId,
+        modes,
+    }: KbInheritance): Promise<KbInheritanceSettings> {
+        if (!organizationId) return { modes, companyDocuments: null };
+
+        const counted = await this.documentRepository.countInheritableForOrg(organizationId);
+        const countOf = (documentClass: KbDocumentClass): number =>
+            counted.find((row) => row.documentClass === documentClass)?.count ?? 0;
+        return {
+            modes,
+            companyDocuments: {
+                legal: countOf(KbDocumentClass.LEGAL),
+                style: countOf(KbDocumentClass.STYLE),
+                seo: countOf(KbDocumentClass.SEO),
+            },
+        };
+    }
+
+    private async recordInheritanceActivity(
+        workId: string,
+        userId: string,
+        modes: KbInheritanceModes,
+    ): Promise<void> {
+        try {
+            await this.activityLog?.log({
+                userId,
+                workId,
+                actionType: ActivityActionType.WORK_UPDATED,
+                action: 'work.kb_inheritance_updated',
+                status: ActivityStatus.COMPLETED,
+                summary: 'Updated which company documents the Work uses',
+                details: { modes },
+            });
+        } catch (error) {
+            this.logger.warn(
+                `Failed to record the company documents choice of work ${workId}: ${(error as Error).message}`,
+            );
+        }
     }
 
     // ─── TAGS ────────────────────────────────────────────────────────────────

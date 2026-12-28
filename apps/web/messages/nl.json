@@ -12694,6 +12694,30 @@
                         "documentTitle": "Schrijfstijl",
                         "outline": "## Grammatica en werkwoordstijd\n\n## Opmaak\n"
                     }
+                },
+                "companyDocuments": {
+                    "title": "Bedrijfsdocumenten",
+                    "lead": "Je organisatie publiceert deze documenten voor al haar Works. Kies wat dit Work ermee doet.",
+                    "count": "{count, plural, =0 {Geen bedrijfsdocumenten} one {# bedrijfsdocument} other {# bedrijfsdocumenten}}",
+                    "modes": {
+                        "inherit": "Bedrijfsdocumenten gebruiken",
+                        "override": "Alleen documenten van dit Work",
+                        "disabled": "Geen gebruiken"
+                    },
+                    "explain": {
+                        "inherit": "De AI leest de documenten van het bedrijf na die van dit Work. Een document van dit Work op hetzelfde adres vervangt dat van het bedrijf.",
+                        "override": "De AI leest alleen de documenten van dit type uit dit Work.",
+                        "disabled": "De AI krijgt documenten van dit type niet automatisch, ook niet die van dit Work."
+                    },
+                    "explainSeo": {
+                        "inherit": "De documenten van het bedrijf staan in de lijst van dit Work. De AI krijgt ze niet automatisch.",
+                        "override": "Hier staan alleen de eigen documenten van dit Work."
+                    },
+                    "readOnly": "Alleen mensen die dit Work mogen bewerken, kunnen dit wijzigen.",
+                    "saved": "Opgeslagen",
+                    "loadFailed": "Deze instellingen konden niet worden geladen. Laad de pagina opnieuw om het nog eens te proberen.",
+                    "errorForbidden": "Je mag dit Work niet meer bewerken, dus er is niets gewijzigd. Vraag de eigenaar om toegang.",
+                    "errorFailed": "Dat is niet opgeslagen en er is niets gewijzigd. Probeer het zo nog eens."
                 }
             },
             "runsSummary": {

@@ -12694,6 +12694,30 @@
                         "documentTitle": "글쓰기 스타일",
                         "outline": "## 문법과 시제\n\n## 서식\n"
                     }
+                },
+                "companyDocuments": {
+                    "title": "회사 문서",
+                    "lead": "조직이 모든 Work를 위해 게시하는 문서입니다. 이 Work에서 어떻게 사용할지 선택하세요.",
+                    "count": "{count, plural, =0 {회사 문서 없음} other {회사 문서 #개}}",
+                    "modes": {
+                        "inherit": "회사 문서 사용",
+                        "override": "이 Work의 문서만",
+                        "disabled": "사용 안 함"
+                    },
+                    "explain": {
+                        "inherit": "AI는 이 Work의 문서 다음에 회사 문서를 읽습니다. 같은 주소에 이 Work의 문서가 있으면 회사 문서를 대신합니다.",
+                        "override": "AI는 이 유형 중 이 Work의 문서만 읽습니다.",
+                        "disabled": "이 유형의 문서는 이 Work의 문서까지 포함해 AI에 자동으로 전달되지 않습니다."
+                    },
+                    "explainSeo": {
+                        "inherit": "회사 문서는 이 Work의 목록에 표시됩니다. AI에 자동으로 전달되지는 않습니다.",
+                        "override": "여기에는 이 Work 자체의 문서만 표시됩니다."
+                    },
+                    "readOnly": "이 Work를 편집할 수 있는 사람만 변경할 수 있습니다.",
+                    "saved": "저장됨",
+                    "loadFailed": "이 설정을 불러올 수 없습니다. 페이지를 새로 고쳐 다시 시도하세요.",
+                    "errorForbidden": "더 이상 이 Work를 편집할 수 없어 아무것도 변경되지 않았습니다. 소유자에게 액세스 권한을 요청하세요.",
+                    "errorFailed": "저장되지 않았고 아무것도 변경되지 않았습니다. 잠시 후 다시 시도하세요."
                 }
             },
             "runsSummary": {

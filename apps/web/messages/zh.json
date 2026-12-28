@@ -12694,6 +12694,30 @@
                         "documentTitle": "写作风格",
                         "outline": "## 语法和时态\n\n## 格式\n"
                     }
+                },
+                "companyDocuments": {
+                    "title": "公司文档",
+                    "lead": "您的组织为其所有 Work 发布这些文档。请选择此 Work 如何使用它们。",
+                    "count": "{count, plural, =0 {没有公司文档} other {# 个公司文档}}",
+                    "modes": {
+                        "inherit": "使用公司文档",
+                        "override": "仅使用此 Work 的文档",
+                        "disabled": "都不使用"
+                    },
+                    "explain": {
+                        "inherit": "AI 会在此 Work 自己的文档之后阅读公司的文档。此 Work 在同一地址的文档会取代公司的文档。",
+                        "override": "AI 只阅读此 Work 中属于此类型的文档。",
+                        "disabled": "此类型的文档不会自动提供给 AI，此 Work 自己的文档也不例外。"
+                    },
+                    "explainSeo": {
+                        "inherit": "公司的文档会列在此 Work 中，但不会自动提供给 AI。",
+                        "override": "这里只列出此 Work 自己的文档。"
+                    },
+                    "readOnly": "只有可以编辑此 Work 的人才能更改此项。",
+                    "saved": "已保存",
+                    "loadFailed": "无法加载这些设置。请重新加载页面后重试。",
+                    "errorForbidden": "您已无法编辑此 Work，因此未做任何更改。请向其所有者申请访问权限。",
+                    "errorFailed": "未能保存，也没有任何更改。请稍后重试。"
                 }
             },
             "runsSummary": {

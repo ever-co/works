@@ -13077,6 +13077,30 @@
                         "documentTitle": "Schreibstil",
                         "outline": "## Grammatik und Zeitform\n\n## Formatierung\n"
                     }
+                },
+                "companyDocuments": {
+                    "title": "Firmendokumente",
+                    "lead": "Ihre Organisation veröffentlicht diese Dokumente für alle ihre Works. Wählen Sie, was dieses Work damit macht.",
+                    "count": "{count, plural, =0 {Keine Firmendokumente} one {# Firmendokument} other {# Firmendokumente}}",
+                    "modes": {
+                        "inherit": "Firmendokumente verwenden",
+                        "override": "Nur Dokumente dieses Works",
+                        "disabled": "Keine verwenden"
+                    },
+                    "explain": {
+                        "inherit": "Die KI liest die Dokumente der Firma nach denen dieses Works. Ein Dokument dieses Works unter derselben Adresse ersetzt das der Firma.",
+                        "override": "Die KI liest nur die Dokumente dieses Typs aus diesem Work.",
+                        "disabled": "Die KI bekommt keine Dokumente dieses Typs automatisch, auch nicht die dieses Works."
+                    },
+                    "explainSeo": {
+                        "inherit": "Die Dokumente der Firma werden in diesem Work aufgelistet. Die KI bekommt sie nicht automatisch.",
+                        "override": "Hier werden nur die eigenen Dokumente dieses Works aufgelistet."
+                    },
+                    "readOnly": "Nur wer dieses Work bearbeiten darf, kann das ändern.",
+                    "saved": "Gespeichert",
+                    "loadFailed": "Diese Einstellungen konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.",
+                    "errorForbidden": "Sie dürfen dieses Work nicht mehr bearbeiten, deshalb wurde nichts geändert. Bitten Sie den Eigentümer um Zugriff.",
+                    "errorFailed": "Das wurde nicht gespeichert, es hat sich nichts geändert. Versuchen Sie es gleich noch einmal."
                 }
             },
             "runsSummary": {
