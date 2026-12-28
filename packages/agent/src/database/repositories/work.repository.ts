@@ -21,7 +21,11 @@ import { WorkProposal } from '../../entities/work-proposal.entity';
 import { WorkGenerationHistory } from '../../entities/work-generation-history.entity';
 import { buildCaseInsensitiveLikeClause, prepareCaseInsensitiveContainsPattern } from '../utils';
 import { config } from '../../config';
-import { GenerateStatusType, type StateBeforeStart } from '../../entities/types';
+import {
+    GenerateStatusType,
+    type CommunityPrState,
+    type StateBeforeStart,
+} from '../../entities/types';
 import { redactGenerationText } from '../../utils/error-text-redaction';
 import { GENERATION_START_LEASE_MS, stateBeforeStart } from '../../works/generation-start';
 import { hasRepositoryRole } from '../../works/repository-work-guard';
@@ -1837,6 +1841,34 @@ export class WorkRepository {
             where: { communityPrEnabled: true, pausedAt: IsNull() },
             relations: ['user'],
         });
+    }
+
+    /**
+     * Notes when the community pull requests of a Work were looked at and what stopped the look.
+     * It is written every hour for Works nobody edited, so it keeps `updatedAt`. The state is
+     * read again here: the caller may hold one from before another check.
+     */
+    async noteCommunityPrCheck(
+        id: string,
+        check: Pick<CommunityPrState, 'lastCheckedAt' | 'lastError'>,
+    ): Promise<void> {
+        const work = await this.repository.findOne({
+            where: { id },
+            select: { id: true, communityPrState: true },
+        });
+        if (!work) return;
+
+        const savedState = work.communityPrState ?? { processedPrNumbers: [], totalItemsAdded: 0 };
+        const keepUpdatedAt = this.repository.manager.connection.driver.escape('updatedAt');
+        await this.repository
+            .createQueryBuilder()
+            .update(Work)
+            .set({
+                communityPrState: { ...savedState, ...check },
+                updatedAt: () => keepUpdatedAt,
+            })
+            .where('id = :id', { id })
+            .execute();
     }
 
     /**

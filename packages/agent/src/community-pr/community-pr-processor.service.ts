@@ -7,6 +7,11 @@ import { WorkRepository } from '../database/repositories/work.repository';
 import { WorkGenerationHistoryRepository } from '../database/repositories/work-generation-history.repository';
 import type { Work } from '../entities/work.entity';
 import type { CommunityPrState } from '../entities/types';
+import {
+    communityPrStatus,
+    NO_WRITE_ACCESS_MESSAGE,
+    type CommunityPrStatus,
+} from './community-pr-status';
 import type { GitPullRequest } from '@ever-works/plugin';
 import type { Category, ItemData } from '@ever-works/contracts';
 import { assignItemSlugs } from '../generators/data-generator/item-slugs';
@@ -410,7 +415,7 @@ export class CommunityPrProcessorService {
         assertNotAppWork(work, 'community pull-request processing');
         const lockResult = await this.taskLockService.runExclusive(
             this.workLockKey(work.id),
-            () => this.checkPullRequests(work, state, autoClose, triggeredBy),
+            () => this.checkAndNoteFailure(work, state, autoClose, triggeredBy),
             {
                 ttlMs: COMMUNITY_PR_LOCK_TTL_MS,
                 onLocked: () =>
@@ -421,6 +426,38 @@ export class CommunityPrProcessorService {
         );
 
         return lockResult.result ?? 0;
+    }
+
+    statusOf(work: Work): CommunityPrStatus {
+        return communityPrStatus(work, isAutoApplyEnabled());
+    }
+
+    private async checkAndNoteFailure(
+        work: Work,
+        state: CommunityPrState | undefined,
+        autoClose: boolean | undefined,
+        triggeredBy: CommunityPrTriggerSource,
+    ): Promise<number> {
+        try {
+            return await this.checkPullRequests(work, state, autoClose, triggeredBy);
+        } catch (error) {
+            const message = error instanceof Error ? error.message : String(error);
+            await this.noteCheck(work, message);
+            throw error;
+        }
+    }
+
+    /** A check that handled no pull request still tells when it ran and what stopped it. */
+    private async noteCheck(work: Work, lastError: string | null): Promise<void> {
+        const lastCheckedAt = new Date().toISOString();
+        try {
+            await this.workRepository.noteCommunityPrCheck(work.id, { lastCheckedAt, lastError });
+        } catch (error) {
+            const message = error instanceof Error ? error.message : String(error);
+            this.logger.warn(
+                `The community PR check of work ${work.id} could not be noted: ${message}`,
+            );
+        }
     }
 
     private async checkPullRequests(
@@ -449,6 +486,7 @@ export class CommunityPrProcessorService {
                 this.logger.log(
                     `Skipping community PR processing for work ${work.id}: no write access to ${mainRepoOwner}/${mainRepo}`,
                 );
+                await this.noteCheck(work, NO_WRITE_ACCESS_MESSAGE);
                 return 0;
             }
         }
@@ -461,6 +499,7 @@ export class CommunityPrProcessorService {
         );
 
         if (openPRs.length === 0) {
+            await this.noteCheck(work, null);
             return 0;
         }
 
@@ -480,6 +519,7 @@ export class CommunityPrProcessorService {
         const unprocessedPRs = openPRs.filter((pr) => !this.isPrHandled(currentState, pr));
 
         if (unprocessedPRs.length === 0) {
+            await this.noteCheck(work, null);
             return 0;
         }
 
@@ -510,6 +550,7 @@ export class CommunityPrProcessorService {
 
         currentState.repository = `${mainRepoOwner}/${mainRepo}`;
         currentState.lastProcessedAt = new Date().toISOString();
+        currentState.lastCheckedAt = currentState.lastProcessedAt;
         currentState.lastError = lastError;
         currentState.totalItemsAdded = (currentState.totalItemsAdded || 0) + totalItemsAdded;
 

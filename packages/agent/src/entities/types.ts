@@ -228,7 +228,10 @@ export interface CommunityPrState {
         updatedAt: string;
         outcome: 'applied' | 'ignored';
     }>;
+    /** When a new or changed pull request was last handled. */
     lastProcessedAt?: string;
+    /** When the repository was last looked at, also when there was nothing new. */
+    lastCheckedAt?: string;
     totalItemsAdded?: number;
     lastError?: string | null;
 }
