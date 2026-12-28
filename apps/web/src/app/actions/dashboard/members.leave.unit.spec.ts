@@ -19,11 +19,12 @@ vi.mock('@/lib/api/server-api', () => ({
 vi.mock('@/lib/auth', () => ({ getAuthFromCookie: async () => ({ id: 'tom' }) }));
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
 vi.mock('next/navigation', () => ({ redirect: vi.fn() }));
-vi.mock('next-intl/server', () => ({
-    getTranslations: async (area: string) => (key: string) => `${area}.${key}`,
-}));
-
-const TEXTS = 'dashboard.workDetail.leave';
+vi.mock('next-intl/server', async () => {
+    const { rawText } = await import('@/lib/__tests__/locale-messages');
+    return {
+        getTranslations: async (area: string) => (key: string) => rawText('de', `${area}.${key}`),
+    };
+});
 
 describe('leaveWork', () => {
     // In braces: a hook that returns a function has it called after each test.
@@ -39,14 +40,17 @@ describe('leaveWork', () => {
     });
 
     it.each([
-        [400, 'errors.owner'],
-        [403, 'errors.notMember'],
-        [404, 'errors.notMember'],
-        [500, 'errors.failed'],
-    ])("answers a %i with the page's own text", async (statusCode, key) => {
+        [400, 'Sie sind der Eigentümer dieses Works'],
+        [403, 'Sie sind kein Mitglied dieses Works mehr'],
+        [404, 'Sie sind kein Mitglied dieses Works mehr'],
+        [500, 'Sie konnten dieses Work nicht verlassen'],
+    ])('answers a %i on a German page in German', async (statusCode, reason) => {
         leave.mockRejectedValue(new ApiResponseError('English text of the API', statusCode));
 
-        expect(await leaveWork('w1')).toEqual({ status: 'error', message: `${TEXTS}.${key}` });
+        expect(await leaveWork('w1')).toEqual({
+            status: 'error',
+            message: expect.stringContaining(reason),
+        });
     });
 
     it('says to try again when the API did not answer', async () => {
@@ -54,7 +58,7 @@ describe('leaveWork', () => {
 
         expect(await leaveWork('w1')).toEqual({
             status: 'error',
-            message: `${TEXTS}.errors.failed`,
+            message: expect.stringContaining('Bitte versuchen Sie es erneut'),
         });
     });
 });
