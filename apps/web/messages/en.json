@@ -12868,7 +12868,8 @@
                         "byHand": "Started by hand",
                         "schedule": "Started by a schedule",
                         "contentChange": "Started after a content change",
-                        "templateUpdate": "Started after a template update"
+                        "templateUpdate": "Started after a template update",
+                        "formerMember": "Started by a former member"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub did not start the build of the website. Check your GitHub connection, then deploy again.",
@@ -12877,6 +12878,16 @@
                         "timedOut": "The platform stopped waiting before the website answered. It may have gone online later: open it to check, or deploy again.",
                         "canceled": "Stopped, or replaced by a newer deployment.",
                         "unknown": "How this deployment ended was not recorded. Open the website to check it, or deploy again."
+                    },
+                    "goBack": {
+                        "action": "Go back to this version",
+                        "title": "Go back to an earlier version?",
+                        "what": "The website of {date} goes online again. Items and texts stay as they are now.",
+                        "next": "The next deployment puts the newest version online again.",
+                        "version": "Version {version}",
+                        "confirm": "Go back",
+                        "cancel": "Cancel",
+                        "noAnswer": "There was no answer. The website may already be going back: look at the history before you try again."
                     }
                 },
                 "noProviderAlert": {
@@ -19078,7 +19089,14 @@
                 "workflowRejected": "GitHub does not accept the deploy workflow of this repository. Open its Actions tab to see why, then try again. Your pages were not changed."
             },
             "updateRepositoryFailed": "Failed to update repository",
-            "updateSettingsFailed": "Failed to update Work template settings"
+            "updateSettingsFailed": "Failed to update Work template settings",
+            "goBack": {
+                "versionUnknown": "This deployment doesn’t say which version it was, so it can’t be used.",
+                "inProgress": "A deployment of this website is still running. Wait until it has ended, then try again.",
+                "startFileTooOld": "This website’s start file is too old for this: it can only deploy the newest version. Your website was not changed.",
+                "notStarted": "The website did not go back to this version. The deployment history says why. The version that was online stays online.",
+                "failed": "The website did not go back to this version. Try again in a few minutes."
+            }
         }
     },
     "validation": {

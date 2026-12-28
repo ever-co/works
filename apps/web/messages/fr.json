@@ -12467,7 +12467,8 @@
                         "byHand": "Lancé à la main",
                         "schedule": "Lancé par une planification",
                         "contentChange": "Lancé après une modification du contenu",
-                        "templateUpdate": "Lancé après une mise à jour du modèle"
+                        "templateUpdate": "Lancé après une mise à jour du modèle",
+                        "formerMember": "Lancé par un ancien membre"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub n’a pas lancé le build du site web. Vérifiez votre connexion à GitHub, puis déployez à nouveau.",
@@ -12476,6 +12477,16 @@
                         "timedOut": "La plateforme a cessé d’attendre avant que le site web réponde. Il a peut-être été mis en ligne plus tard : ouvrez-le pour vérifier, ou déployez à nouveau.",
                         "canceled": "Arrêté, ou remplacé par un déploiement plus récent.",
                         "unknown": "La fin de ce déploiement n’a pas été enregistrée. Ouvrez le site web pour vérifier, ou déployez à nouveau."
+                    },
+                    "goBack": {
+                        "action": "Revenir à cette version",
+                        "title": "Revenir à une version précédente ?",
+                        "what": "Le site web du {date} est remis en ligne. Les éléments et les textes restent tels qu’ils sont maintenant.",
+                        "next": "Le prochain déploiement remettra en ligne la version la plus récente.",
+                        "version": "Version {version}",
+                        "confirm": "Revenir",
+                        "cancel": "Annuler",
+                        "noAnswer": "Aucune réponse. Le retour est peut-être déjà en cours : regardez l’historique avant de réessayer."
                     }
                 },
                 "noProviderAlert": {
@@ -18900,7 +18911,14 @@
                 "workflowRejected": "GitHub n'accepte pas le workflow de déploiement de ce dépôt. Ouvrez son onglet Actions pour en voir la raison, puis réessayez. Vos pages n'ont pas été modifiées."
             },
             "updateRepositoryFailed": "Échec de la mise à jour du dépôt",
-            "updateSettingsFailed": "Échec de la mise à jour des paramètres du modèle de Work"
+            "updateSettingsFailed": "Échec de la mise à jour des paramètres du modèle de Work",
+            "goBack": {
+                "versionUnknown": "Ce déploiement n’indique pas de quelle version il s’agissait, il ne peut donc pas être utilisé.",
+                "inProgress": "Un déploiement de ce site web est encore en cours. Attendez qu’il se termine, puis réessayez.",
+                "startFileTooOld": "Le fichier de démarrage de ce site web est trop ancien pour cela : il ne peut déployer que la version la plus récente. Votre site web n’a pas été modifié.",
+                "notStarted": "Le site web n’est pas revenu à cette version. L’historique des déploiements indique pourquoi. La version qui était en ligne le reste.",
+                "failed": "Le site web n’est pas revenu à cette version. Réessayez dans quelques minutes."
+            }
         }
     },
     "validation": {

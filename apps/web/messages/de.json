@@ -12467,7 +12467,8 @@
                         "byHand": "Von Hand gestartet",
                         "schedule": "Durch einen Zeitplan gestartet",
                         "contentChange": "Nach einer Änderung der Inhalte gestartet",
-                        "templateUpdate": "Nach einer Aktualisierung der Vorlage gestartet"
+                        "templateUpdate": "Nach einer Aktualisierung der Vorlage gestartet",
+                        "formerMember": "Von einem früheren Mitglied gestartet"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub hat den Build der Website nicht gestartet. Prüfen Sie Ihre GitHub-Verbindung und stellen Sie die Website dann erneut bereit.",
@@ -12476,6 +12477,16 @@
                         "timedOut": "Die Plattform hat aufgehört zu warten, bevor die Website antwortete. Vielleicht ging sie später noch online: Öffnen Sie sie zur Kontrolle oder stellen Sie sie erneut bereit.",
                         "canceled": "Angehalten oder durch eine neuere Bereitstellung ersetzt.",
                         "unknown": "Wie diese Bereitstellung endete, wurde nicht erfasst. Öffnen Sie die Website zur Kontrolle oder stellen Sie sie erneut bereit."
+                    },
+                    "goBack": {
+                        "action": "Zu dieser Version zurückkehren",
+                        "title": "Zu einer früheren Version zurückkehren?",
+                        "what": "Die Website vom {date} geht wieder online. Einträge und Texte bleiben, wie sie jetzt sind.",
+                        "next": "Die nächste Bereitstellung bringt wieder die neueste Version online.",
+                        "version": "Version {version}",
+                        "confirm": "Zurückkehren",
+                        "cancel": "Abbrechen",
+                        "noAnswer": "Es kam keine Antwort. Vielleicht läuft die Rückkehr schon: Sehen Sie im Verlauf nach, bevor Sie es erneut versuchen."
                     }
                 },
                 "noProviderAlert": {
@@ -18900,7 +18911,14 @@
                 "workflowRejected": "GitHub nimmt den Bereitstellungs-Workflow dieses Repositorys nicht an. Öffnen Sie dort den Tab „Actions“, um den Grund zu sehen, und versuchen Sie es dann erneut. Ihre Seiten wurden nicht verändert."
             },
             "updateRepositoryFailed": "Repository-Aktualisierung fehlgeschlagen",
-            "updateSettingsFailed": "Work-Vorlageneinstellungen konnten nicht aktualisiert werden"
+            "updateSettingsFailed": "Work-Vorlageneinstellungen konnten nicht aktualisiert werden",
+            "goBack": {
+                "versionUnknown": "Diese Bereitstellung sagt nicht, welche Version sie war, und lässt sich deshalb nicht verwenden.",
+                "inProgress": "Eine Bereitstellung dieser Website läuft noch. Warten Sie, bis sie beendet ist, und versuchen Sie es dann erneut.",
+                "startFileTooOld": "Die Startdatei dieser Website ist dafür zu alt: Sie kann nur die neueste Version bereitstellen. Ihre Website wurde nicht verändert.",
+                "notStarted": "Die Website ist nicht zu dieser Version zurückgekehrt. Der Grund steht im Verlauf der Bereitstellungen. Die bisherige Version bleibt online.",
+                "failed": "Die Website ist nicht zu dieser Version zurückgekehrt. Versuchen Sie es in ein paar Minuten erneut."
+            }
         }
     },
     "validation": {

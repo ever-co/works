@@ -12084,7 +12084,8 @@
                         "byHand": "Iniciada manualmente",
                         "schedule": "Iniciada por um agendamento",
                         "contentChange": "Iniciada após uma mudança no conteúdo",
-                        "templateUpdate": "Iniciada após uma atualização do modelo"
+                        "templateUpdate": "Iniciada após uma atualização do modelo",
+                        "formerMember": "Iniciada por um antigo membro"
                     },
                     "notes": {
                         "buildNotStarted": "O GitHub não iniciou o build do site. Verifique sua conexão com o GitHub e implante novamente.",
@@ -12093,6 +12094,16 @@
                         "timedOut": "A plataforma parou de esperar antes que o site respondesse. Ele pode ter entrado no ar depois: abra-o para conferir ou implante novamente.",
                         "canceled": "Interrompida ou substituída por uma implantação mais recente.",
                         "unknown": "O fim desta implantação não foi registrado. Abra o site para conferir ou implante novamente."
+                    },
+                    "goBack": {
+                        "action": "Voltar a esta versão",
+                        "title": "Voltar a uma versão anterior?",
+                        "what": "O site de {date} volta a ficar on-line. Os itens e os textos ficam como estão agora.",
+                        "next": "A próxima implantação volta a colocar on-line a versão mais recente.",
+                        "version": "Versão {version}",
+                        "confirm": "Voltar",
+                        "cancel": "Cancelar",
+                        "noAnswer": "Não houve resposta. O site talvez já esteja voltando: veja o histórico antes de tentar de novo."
                     }
                 },
                 "noProviderAlert": {
@@ -18901,7 +18912,14 @@
                 "workflowRejected": "O GitHub não aceita o fluxo de trabalho de implantação deste repositório. Abra a aba Actions para ver o motivo e tente novamente. Suas páginas não foram alteradas."
             },
             "updateRepositoryFailed": "Falha ao atualizar repositório",
-            "updateSettingsFailed": "Falha ao atualizar configurações do modelo de Work"
+            "updateSettingsFailed": "Falha ao atualizar configurações do modelo de Work",
+            "goBack": {
+                "versionUnknown": "Esta implantação não diz qual versão era, por isso não pode ser usada.",
+                "inProgress": "Uma implantação deste site ainda está em andamento. Espere terminar e tente de novo.",
+                "startFileTooOld": "O arquivo de início deste site é antigo demais para isso: ele só consegue implantar a versão mais recente. Seu site não foi alterado.",
+                "notStarted": "O site não voltou a esta versão. O histórico de implantações diz por quê. A versão que estava on-line continua on-line.",
+                "failed": "O site não voltou a esta versão. Tente de novo em alguns minutos."
+            }
         }
     },
     "validation": {

@@ -12084,7 +12084,8 @@
                         "byHand": "Handmatig gestart",
                         "schedule": "Gestart door een planning",
                         "contentChange": "Gestart na een wijziging van de inhoud",
-                        "templateUpdate": "Gestart na een update van de template"
+                        "templateUpdate": "Gestart na een update van de template",
+                        "formerMember": "Gestart door een voormalig lid"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub heeft de build van de website niet gestart. Controleer je GitHub-koppeling en deploy daarna opnieuw.",
@@ -12093,6 +12094,16 @@
                         "timedOut": "Het platform stopte met wachten voordat de website antwoordde. Misschien ging die later alsnog online: open de website om te kijken, of deploy opnieuw.",
                         "canceled": "Gestopt, of vervangen door een nieuwere deployment.",
                         "unknown": "Hoe deze deployment eindigde, is niet vastgelegd. Open de website om te kijken, of deploy opnieuw."
+                    },
+                    "goBack": {
+                        "action": "Terug naar deze versie",
+                        "title": "Teruggaan naar een eerdere versie?",
+                        "what": "De website van {date} gaat weer online. Items en teksten blijven zoals ze nu zijn.",
+                        "next": "De volgende deployment zet weer de nieuwste versie online.",
+                        "version": "Versie {version}",
+                        "confirm": "Teruggaan",
+                        "cancel": "Annuleren",
+                        "noAnswer": "Er kwam geen antwoord. Misschien gaat de website al terug: kijk in de geschiedenis voordat je het opnieuw probeert."
                     }
                 },
                 "noProviderAlert": {
@@ -18901,7 +18912,14 @@
                 "workflowRejected": "GitHub accepteert de deploy-workflow van deze repository niet. Open het tabblad Actions om te zien waarom, en probeer het dan opnieuw. Je pagina's zijn niet gewijzigd."
             },
             "updateRepositoryFailed": "Repository bijwerken mislukt",
-            "updateSettingsFailed": "Work-sjablooninstellingen bijwerken mislukt"
+            "updateSettingsFailed": "Work-sjablooninstellingen bijwerken mislukt",
+            "goBack": {
+                "versionUnknown": "Deze deployment zegt niet welke versie het was en kan daarom niet worden gebruikt.",
+                "inProgress": "Er loopt nog een deployment van deze website. Wacht tot die klaar is en probeer het dan opnieuw.",
+                "startFileTooOld": "Het startbestand van deze website is hiervoor te oud: het kan alleen de nieuwste versie deployen. Je website is niet veranderd.",
+                "notStarted": "De website is niet teruggegaan naar deze versie. In de deploymentgeschiedenis staat waarom. De versie die online was, blijft online.",
+                "failed": "De website is niet teruggegaan naar deze versie. Probeer het over een paar minuten opnieuw."
+            }
         }
     },
     "validation": {
