@@ -11,7 +11,7 @@ import { AddItemForm, ItemFormData } from './AddItemForm';
 import { ItemData } from '@/lib/api/types-only';
 import { filledList } from '@/lib/utils/filled-list';
 import { slugFromName } from '@/lib/works/work-slug.shared';
-import type { SiteEntry } from './site-entry';
+import { slugPrefixOf, type SiteEntry } from './site-entry';
 
 interface AddItemModalProps {
     workId: string;
@@ -77,8 +77,7 @@ export const AddItemModal = memo(function AddItemModal({
                 return;
             }
 
-            // The prefix a generated post, page or article gets for a title in another alphabet.
-            const slugPrefix = entry === null ? 'item' : 'post';
+            const slugPrefix = slugPrefixOf(entry);
 
             startTransition(async () => {
                 try {
