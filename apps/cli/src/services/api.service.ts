@@ -98,6 +98,12 @@ export type WorkItemsResponse = ApiResponse<{
     unavailable?: boolean;
 }>;
 
+export type WorkConfigResponse = ApiResponse<{
+    config: { settings?: { export_enabled?: boolean; import_enabled?: boolean } } | null;
+    /** The repository of the Work could not be read, so the missing settings say nothing. */
+    unavailable?: boolean;
+}>;
+
 export type ItemFileFormat = 'csv' | 'xlsx';
 
 export interface ItemImportSettings {
@@ -412,6 +418,13 @@ export class ApiService {
 
     async getWorkItems(workId: string): Promise<WorkItemsResponse> {
         const response = await this.httpClient.get<WorkItemsResponse>(`/works/${workId}/items`, {
+            timeout: REPOSITORY_TIMEOUT_MS,
+        });
+        return response.data;
+    }
+
+    async getWorkConfig(workId: string): Promise<WorkConfigResponse> {
+        const response = await this.httpClient.get<WorkConfigResponse>(`/works/${workId}/config`, {
             timeout: REPOSITORY_TIMEOUT_MS,
         });
         return response.data;

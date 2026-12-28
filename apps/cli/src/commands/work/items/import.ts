@@ -77,7 +77,7 @@ async function checkFile(workId: string, file: File): Promise<ItemImportCheckRes
     };
     const settings = await getApiService().getItemImportSettings(workId);
     if (!settings.import_enabled) {
-        refuseSwitchedOff('import');
+        await refuseSwitchedOff('import', workId);
     }
     return loadStep(labels, () => getApiService().checkItemImport(workId, file));
 }

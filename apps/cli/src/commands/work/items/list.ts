@@ -4,13 +4,13 @@ import type { ItemData } from '@ever-works/contracts';
 import { getApiService } from '../../../services/api.service';
 import {
     addJsonOption,
-    CommandRefusal,
     readCommandLine,
     type Print,
     type ScriptOptions,
 } from '../../../utils/script-command';
 import { readLimit } from '../command-line-values';
 import { addWorkArgument, loadStep, runOnWork } from '../open-work';
+import { unreadableRepository } from './switches';
 
 interface ListOptions extends ScriptOptions {
     search?: string;
@@ -67,11 +67,7 @@ async function loadItems(workId: string): Promise<ItemData[]> {
         () => getApiService().getWorkItems(workId),
     );
     if (unavailable) {
-        throw new CommandRefusal(
-            'operation_failed',
-            'The repository of this Work could not be read, so its items are not known. ' +
-                'Check the Git connection of its owner.',
-        );
+        throw unreadableRepository('items');
     }
     return items ?? [];
 }

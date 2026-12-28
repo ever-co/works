@@ -9,6 +9,7 @@ const canAsk = vi.hoisted(() => vi.fn());
 const api = vi.hoisted(() => ({
     getWork: vi.fn(),
     getWorkItems: vi.fn(),
+    getWorkConfig: vi.fn(),
     getItemExportSettings: vi.fn(),
     exportItems: vi.fn(),
     getItemImportSettings: vi.fn(),
@@ -185,10 +186,23 @@ describe('work items', () => {
 
         it('says where to switch the export on', async () => {
             api.getItemExportSettings.mockResolvedValue({ export_enabled: false });
+            api.getWorkConfig.mockResolvedValue({ config: { settings: {} } });
 
             expect(await run(exportItemsCommand)).toBe(1);
             expect(failed).toContain('"Enable item export"');
             expect(api.exportItems).not.toHaveBeenCalled();
+        });
+
+        it.each([
+            ['nothing is known', { config: null, unavailable: true }],
+            ['it was on the last time', { config: { settings: { export_enabled: true } } }],
+        ])('does not call it switched off for an unreadable repository: %s', async (_, answer) => {
+            api.getItemExportSettings.mockResolvedValue({ export_enabled: false });
+            api.getWorkConfig.mockResolvedValue(answer);
+
+            expect(await run(exportItemsCommand)).toBe(1);
+            expect(failed).toContain('could not be read');
+            expect(failed).not.toContain('switched off');
         });
     });
 

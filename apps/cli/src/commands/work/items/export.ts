@@ -108,7 +108,7 @@ async function download(workId: string, format: ItemFileFormat): Promise<Buffer>
     };
     const settings = await getApiService().getItemExportSettings(workId);
     if (!settings.export_enabled) {
-        refuseSwitchedOff('export');
+        await refuseSwitchedOff('export', workId);
     }
     return loadStep(labels, () => getApiService().exportItems(workId, format));
 }
