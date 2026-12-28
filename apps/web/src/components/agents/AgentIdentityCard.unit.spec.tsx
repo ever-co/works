@@ -87,6 +87,12 @@ describe('AgentIdentityCard', () => {
         expect(order & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
+    it('breaks a word of the title that is wider than a phone', () => {
+        show(identityOf('active', { reason: 'idle' }));
+
+        expect(screen.getByText('Writer')).toHaveClass('break-words', 'sm:truncate');
+    });
+
     it('says that Level and Personality are not set', () => {
         show(identityOf('active', {}));
 

@@ -125,7 +125,7 @@ export function AgentIdentityCard({ initial, avatar, actions, children }: Props)
                                 </div>
                                 <p
                                     dir="auto"
-                                    className="mt-0.5 text-sm text-text-muted dark:text-text-muted-dark sm:truncate"
+                                    className="mt-0.5 text-sm break-words text-text-muted dark:text-text-muted-dark sm:truncate"
                                 >
                                     {agent.title ?? tOverview('noTitle')}
                                 </p>
