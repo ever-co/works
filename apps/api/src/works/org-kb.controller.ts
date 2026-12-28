@@ -1,4 +1,5 @@
 import {
+    BadRequestException,
     Body,
     Controller,
     Delete,
@@ -42,6 +43,20 @@ import {
     kbNonSessionWritesProposed,
     parseKbBaseContentHash,
 } from './kb-write-review';
+
+/** As for the documents of a Work (`KbDocumentQueryDto.q`). */
+const SEARCH_MAX_LENGTH = 200;
+
+function inheritedSearchWords(q?: string): string {
+    if (q === undefined) return '';
+    const readable = typeof q === 'string' && q.length <= SEARCH_MAX_LENGTH;
+    if (!readable) {
+        throw new BadRequestException(
+            `q must be a text of at most ${SEARCH_MAX_LENGTH} characters`,
+        );
+    }
+    return q.trim();
+}
 
 /**
  * Organization-level KB administration.
@@ -269,21 +284,30 @@ export class OrgKbController {
     @ApiOperation({
         summary: 'Resolve effective inheritable documents for a Work',
         description:
-            'Returns the merged set of org-level + Work-override documents for the legal/style/seo classes. Used by agent context formatting and by the workbench overlay tab.',
+            'Returns the merged set of org-level + Work-override documents for the legal/style/seo classes. Used by agent context formatting and by the workbench overlay tab. With `q`, only the documents that contain it in their title or description, and with `searchBody=true` in their text too.',
     })
     @ApiQuery({ name: 'orgId', required: true })
+    @ApiQuery({ name: 'q', required: false, description: 'Words to look for' })
+    @ApiQuery({ name: 'searchBody', required: false, description: 'Look into the text too' })
     @ApiResponse({ status: 200, description: 'Effective inheritable documents' })
     async resolveInheritable(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') workId: string,
         @Query('orgId') orgId: string,
+        @Query('q') q?: string,
+        @Query('searchBody') searchBody?: string,
     ) {
         // Security: `resolveInheritableDocuments` has no internal access
         // gate, and the `orgId` query param is attacker-controlled. Gate on
         // view-access to the Work and derive the org scope from the Work
         // itself so a foreign `orgId` can't leak another tenant's org docs.
         const orgScope = await this.resolveWorkOrgScope(workId, auth.userId, orgId ?? null);
-        return this.kb.resolveInheritableDocuments(workId, orgScope);
+        const words = inheritedSearchWords(q);
+        if (!words) return this.kb.resolveInheritableDocuments(workId, orgScope);
+        return this.kb.searchInheritableDocuments(workId, orgScope, {
+            q: words,
+            searchBody: searchBody === 'true' || searchBody === '1',
+        });
     }
 
     /**

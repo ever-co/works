@@ -13,7 +13,7 @@ jest.mock('../auth', () => ({
     CurrentUser: () => () => undefined,
 }));
 
-import { ForbiddenException, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { OrgKbController } from './org-kb.controller';
 import type { OrganizationMembershipService } from '../organizations/organization-membership.service';
 import type { KnowledgeBaseService, WorkOwnershipService } from '@ever-works/agent/services';
@@ -27,6 +27,7 @@ describe('OrgKbController', () => {
         editOrgDocument: jest.Mock;
         deleteOrgDocument: jest.Mock;
         resolveInheritableDocuments: jest.Mock;
+        searchInheritableDocuments: jest.Mock;
         getInheritedDocument: jest.Mock;
     };
     let membership: { ensureMember: jest.Mock; ensureAdmin: jest.Mock };
@@ -42,6 +43,7 @@ describe('OrgKbController', () => {
             editOrgDocument: jest.fn().mockResolvedValue({ id: 'd1' }),
             deleteOrgDocument: jest.fn().mockResolvedValue(true),
             resolveInheritableDocuments: jest.fn().mockResolvedValue([]),
+            searchInheritableDocuments: jest.fn().mockResolvedValue([{ id: 'd1' }]),
             getInheritedDocument: jest.fn().mockResolvedValue({ body: 'x' }),
         };
         membership = {
@@ -206,6 +208,22 @@ describe('OrgKbController', () => {
                 controller.resolveInheritable(auth, 'w-1', 'o-FOREIGN'),
             ).rejects.toBeInstanceOf(ForbiddenException);
             expect(kb.resolveInheritableDocuments).not.toHaveBeenCalled();
+        });
+
+        it('searches them in the org scope of the Work', async () => {
+            await controller.resolveInheritable(auth, 'w-1', '', ' refund ', 'true');
+            expect(ownership.ensureCanView).toHaveBeenCalledWith('w-1', 'u-1');
+            expect(kb.searchInheritableDocuments).toHaveBeenCalledWith('w-1', 'o-1', {
+                q: 'refund',
+                searchBody: true,
+            });
+            expect(kb.resolveInheritableDocuments).not.toHaveBeenCalled();
+        });
+
+        it('refuses a search longer than that of a Work document', async () => {
+            await expect(
+                controller.resolveInheritable(auth, 'w-1', 'o-1', 'a'.repeat(201)),
+            ).rejects.toBeInstanceOf(BadRequestException);
         });
     });
 });
