@@ -483,6 +483,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/settings/billing/price-list",
+			"file": "apps/web/src/app/[locale]/(dashboard)/settings/billing/price-list/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/settings/connections",
 			"file": "apps/web/src/app/[locale]/(dashboard)/settings/connections/page.tsx",
 			"source": "router"
