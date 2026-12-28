@@ -260,7 +260,8 @@ describe('PipedriveConnectorPlugin', () => {
 		it('says why Pipedrive refused the pull, in an Error', async () => {
 			getRecentsMock.mockRejectedValueOnce({ success: false, error: 'unauthorized access', errorCode: 401 });
 
-			const pulling = plugin.pullEvents({ since: new Date(0).toISOString(), settings: SETTINGS });
+			const settings = { ...SETTINGS, entityTypes: 'deals' };
+			const pulling = plugin.pullEvents({ since: new Date(0).toISOString(), settings });
 
 			await expect(pulling).rejects.toBeInstanceOf(Error);
 			await expect(pulling).rejects.toThrow('Pipedrive getRecents failed: unauthorized access');
