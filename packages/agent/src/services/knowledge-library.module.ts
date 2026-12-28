@@ -8,6 +8,7 @@ import { KnowledgeDocumentReaderStateRepository } from '../database/repositories
 import { KnowledgeBaseModule } from './knowledge-base.module';
 import { MemoryFilesModule } from './memory-files.module';
 import { KnowledgeLibraryService } from './knowledge-library.service';
+import { KnowledgeReaderStateService } from './knowledge-reader-state.service';
 import { WorkOwnershipService } from './work-ownership.service';
 
 /**
@@ -26,9 +27,8 @@ import { WorkOwnershipService } from './work-ownership.service';
  *    `KnowledgeBaseModule` provides its own instance);
  *  - `ActivityLogModule` so the `@Optional()` activity writer resolves.
  *
- * The reader-state repository is registered and exported now so the table
- * this phase migrates has its persistence seam in place for read state and
- * pins.
+ * `KnowledgeReaderStateService` holds each person's read state and pins; the
+ * library reaches it for every row it lists.
  */
 @Module({
     imports: [
@@ -43,6 +43,7 @@ import { WorkOwnershipService } from './work-ownership.service';
     providers: [
         WorkOwnershipService,
         KnowledgeDocumentReaderStateRepository,
+        KnowledgeReaderStateService,
         KnowledgeLibraryService,
     ],
     exports: [KnowledgeLibraryService, KnowledgeDocumentReaderStateRepository],

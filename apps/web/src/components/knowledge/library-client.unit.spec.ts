@@ -8,6 +8,7 @@ import {
     filenameFromDisposition,
     folderErrorKey,
     knowledgeLibraryClient,
+    pinErrorKey,
 } from './library-client';
 
 function json(status: number, body: unknown) {
@@ -45,6 +46,51 @@ describe('knowledgeLibraryClient', () => {
         expect(init.method).toBe('PATCH');
         expect(JSON.parse(String(init.body))).toEqual({ documentIds: ['a', 'b'], folderId: 'f1' });
         expect((init.headers as Record<string, string>)['Content-Type']).toBe('application/json');
+    });
+
+    it('marks and pins one document through its own routes', async () => {
+        browserApiFetchMock.mockImplementation(async () => json(200, { documentId: 'a' }));
+
+        await knowledgeLibraryClient.markRead('a', 3);
+        await knowledgeLibraryClient.markUnread('a');
+        await knowledgeLibraryClient.pin('a');
+        await knowledgeLibraryClient.unpin('a');
+
+        const calls = browserApiFetchMock.mock.calls.map(([url, init]) => [
+            (init as RequestInit).method,
+            url,
+        ]);
+        expect(calls).toEqual([
+            ['POST', '/api/knowledge/documents/a/read'],
+            ['POST', '/api/knowledge/documents/a/unread'],
+            ['POST', '/api/knowledge/documents/a/pin'],
+            ['DELETE', '/api/knowledge/documents/a/pin'],
+        ]);
+        const [, readInit] = browserApiFetchMock.mock.calls[0] as [string, RequestInit];
+        expect(JSON.parse(String(readInit.body))).toEqual({ revision: 3 });
+    });
+
+    it('takes a large folder mark back in batches the API accepts', async () => {
+        browserApiFetchMock.mockImplementation(async () => json(200, { restored: 1 }));
+        const entries = Array.from({ length: 450 }, (_value, index) => ({
+            documentId: `doc-${index}`,
+            markedRevision: 2,
+            previousRevision: null,
+        }));
+
+        await knowledgeLibraryClient.undoFolderRead(entries);
+
+        const sent = browserApiFetchMock.mock.calls.map(
+            ([, init]) => JSON.parse(String((init as RequestInit).body)).entries as unknown[],
+        );
+        expect(sent.map((batch) => batch.length)).toEqual([200, 200, 50]);
+        expect(sent.flat()).toEqual(entries);
+    });
+
+    it('names the refusal of a pin over the limit', () => {
+        const atLimit = new LibraryRequestError(422, 'PinLimitReached', 'x');
+        expect(pinErrorKey(atLimit)).toBe('pinLimit');
+        expect(pinErrorKey(new Error('offline'))).toBe('pinFailed');
     });
 
     it('creates a shared folder with the organization scope, omitting a top-level parent', async () => {

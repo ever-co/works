@@ -127,6 +127,8 @@ export interface KbLibraryListOptions extends KbLibraryScope {
     folderId?: string | null;
     archived: 'exclude' | 'only' | 'include';
     classes?: KbDocumentClass[];
+    /** Only these documents (the reader's pins); the other filters still apply. */
+    documentIds?: string[];
     /** Title, description or slug contains. */
     q?: string;
     sort: 'recent' | 'title' | 'unread';
@@ -883,9 +885,9 @@ export class WorkKnowledgeDocumentRepository {
      * `recent` orders by `revisionAt` (the last SUBSTANTIVE change), never
      * `updatedAt`, which background mirror / embed writes move; a row with
      * no revision timestamp falls back to `createdAt`, so the order is the
-     * same on every driver. `title` is case-insensitive A→Z. `unread` has no
-     * read state to order by until per-person read state is wired in, so it
-     * orders like `recent`. Every sort ends on `id`, a total order.
+     * same on every driver. `title` is case-insensitive A→Z. `unread` does
+     * not order by the reader's state yet and orders like `recent`. Every
+     * sort ends on `id`, a total order.
      *
      * Pagination is keyset: `nextAfter` is the boundary of the last row
      * returned (`null` on the last page), and passing it back as `after`
@@ -912,6 +914,9 @@ export class WorkKnowledgeDocumentRepository {
         }
         if (opts.classes && opts.classes.length > 0) {
             qb.andWhere('doc.kbDocumentClass IN (:...libClasses)', { libClasses: opts.classes });
+        }
+        if (opts.documentIds) {
+            qb.andWhere('doc.id IN (:...libDocumentIds)', { libDocumentIds: opts.documentIds });
         }
         const pattern = prepareCaseInsensitiveContainsPattern(opts.q);
         if (pattern) {

@@ -259,6 +259,24 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'PATCH /api/knowledge/documents/file': { events: ['kb.document.moved'] },
     'POST /api/knowledge/documents/:docId/archive': { events: ['kb.document.archived'] },
     'POST /api/knowledge/documents/:docId/unarchive': { events: ['kb.document.unarchived'] },
+    'POST /api/knowledge/documents/:docId/read': {
+        exempt: "One person's own read mark; the document itself does not change.",
+    },
+    'POST /api/knowledge/documents/:docId/unread': {
+        exempt: "One person's own read mark; the document itself does not change.",
+    },
+    'POST /api/knowledge/documents/:docId/pin': {
+        exempt: "One person's own pin; the document itself does not change.",
+    },
+    'DELETE /api/knowledge/documents/:docId/pin': {
+        exempt: "One person's own pin; the document itself does not change.",
+    },
+    'POST /api/knowledge/read-all': {
+        exempt: "One person's own read marks; no document changes.",
+    },
+    'POST /api/knowledge/read-all/undo': {
+        exempt: "One person's own read marks; no document changes.",
+    },
     // Organization library folders record `kb.folder.*`; a person's own Memory folders nothing.
     'POST /api/memory/files/folders': { events: ['kb.folder.created'] },
     'PATCH /api/memory/files/folders/:id': { events: ['kb.folder.updated'] },

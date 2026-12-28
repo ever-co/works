@@ -1,9 +1,10 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import type { KbLibraryDocumentDto } from '@/lib/api/knowledge-library-types';
+import type { KbLibraryDocumentDto, KbReaderStateDto } from '@/lib/api/knowledge-library-types';
 import { useWorkspaceScope } from '@/lib/hooks/use-workspace-scope';
 import { knowledgeLibraryClient } from './library-client';
+import { withReaderState } from './library-read-state';
 
 export type LibraryDocumentState = 'idle' | 'loading' | 'ready' | 'unavailable';
 
@@ -12,6 +13,8 @@ export interface UseLibraryDocumentResult {
     document: KbLibraryDocumentDto | null;
     /** Re-read the row, e.g. after filing, archiving or restoring. */
     refresh: () => Promise<void>;
+    /** Put the person's new read state or pin on the row, without a re-read. */
+    applyReaderState: (state: KbReaderStateDto) => void;
 }
 
 interface LoadedRow {
@@ -58,11 +61,18 @@ export function useLibraryDocument(docId: string, enabled = true): UseLibraryDoc
         }
     }, [docId, inOrganization]);
 
+    const applyReaderState = useCallback((next: KbReaderStateDto) => {
+        setLoaded((row) => {
+            if (!row?.document) return row;
+            return { ...row, document: withReaderState(row.document, next) };
+        });
+    }, []);
+
     const current = loaded?.docId === docId ? loaded : null;
     let state: LibraryDocumentState;
     if (!inOrganization) state = enabled ? 'unavailable' : 'idle';
     else if (current) state = current.document ? 'ready' : 'unavailable';
     else state = enabled ? 'loading' : 'idle';
 
-    return { state, document: current?.document ?? null, refresh };
+    return { state, document: current?.document ?? null, refresh, applyReaderState };
 }

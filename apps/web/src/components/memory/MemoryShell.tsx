@@ -31,6 +31,8 @@ import { FactsPanel } from './FactsPanel';
 import type { MemoryFactListDto } from '@/lib/api/memory-facts-types';
 import { useKbValueLabel } from '@/components/kb/use-kb-value-label';
 import { LibraryPanel } from '@/components/knowledge/LibraryPanel';
+import { UnreadDot } from '@/components/knowledge/ReadStateBadge';
+import { useLibraryUnread } from '@/components/knowledge/use-library-unread';
 import type { KnowledgeLibraryInitialData } from '@/lib/api/knowledge-library-types';
 import {
     buildMemoryQuery,
@@ -137,6 +139,11 @@ export function MemoryShell({
     useEffect(() => {
         if (linkedFactId) setView('overview');
     }, [linkedFactId, facts]);
+
+    const [libraryHasUnread, setLibraryHasUnread] = useLibraryUnread(
+        library?.tree.hasUnread ?? false,
+        view === 'library',
+    );
 
     const changeView = useCallback((next: MemoryView) => {
         setView(next);
@@ -354,7 +361,7 @@ export function MemoryShell({
                                 aria-pressed={view === key}
                                 onClick={() => changeView(key)}
                                 className={cn(
-                                    'flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-150',
+                                    'relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-150',
                                     view === key
                                         ? 'bg-card dark:bg-card-primary-dark text-text dark:text-text-dark shadow-sm'
                                         : 'text-text-muted dark:text-text-muted-dark hover:text-text-secondary dark:hover:text-text-secondary-dark',
@@ -362,6 +369,12 @@ export function MemoryShell({
                             >
                                 <Icon className="w-3.5 h-3.5" strokeWidth={1.5} />
                                 {label}
+                                {key === 'library' && (
+                                    <UnreadDot
+                                        visible={libraryHasUnread}
+                                        className="absolute end-1 top-1"
+                                    />
+                                )}
                             </button>
                         ))}
                     </div>
@@ -396,6 +409,7 @@ export function MemoryShell({
                 <LibraryPanel
                     initial={library}
                     works={facets.works.map((work) => ({ value: work.value, label: work.label }))}
+                    onUnreadChange={setLibraryHasUnread}
                 />
             ) : (
                 <>
