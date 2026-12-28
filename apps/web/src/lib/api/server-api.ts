@@ -8,7 +8,9 @@ import {
     BROWSER_WORKSPACE_SCOPE_HEADER,
     isOrganizationSlug,
     parseWorkspaceSelector,
+    serializeWorkspaceScope,
     toApiScopeHeader,
+    type WorkspaceScope,
 } from '../workspace-scope';
 import type { ActiveScopeResponse } from '@ever-works/contracts/api';
 import { gitProviderErrorKey } from './git-provider-error';
@@ -108,6 +110,11 @@ interface ServerFetchOptions extends RequestInit {
     /** Public server routes outside the workspace proxy may opt into personal scope only. */
     publicRouteScope?: 'personal';
     /**
+     * The Organization this request is about, for a page on which the person chooses one of theirs.
+     * Left out, it is the one in the address of the page. The API checks the membership either way.
+     */
+    organizationSlug?: string;
+    /**
      * Send this bearer token instead of the person's session cookie token. Only the in-app
      * assistant sets it, to a relay token minted from that same session (see
      * `lib/ai/tools/generated/relay-token.ts`); everything else leaves it unset and is unchanged.
@@ -142,6 +149,18 @@ async function withNoAnswerText(
     return new NoAnswerError(t('noAnswerToChange'), error);
 }
 
+function scopeOfRequest(
+    requestHeaders: Pick<Headers, 'get'>,
+    { publicRouteScope, organizationSlug }: ServerFetchOptions,
+): WorkspaceScope {
+    if (publicRouteScope === 'personal') return { kind: 'personal' };
+    if (organizationSlug === undefined) {
+        return parseWorkspaceSelector(requestHeaders.get(BROWSER_WORKSPACE_SCOPE_HEADER));
+    }
+    const chosen = serializeWorkspaceScope({ kind: 'organization', slug: organizationSlug });
+    return parseWorkspaceSelector(chosen);
+}
+
 /**
  * Calls the API for the person of this request.
  *
@@ -170,13 +189,11 @@ async function callApi<T>(
     const {
         rawResponse,
         publicRouteScope,
+        organizationSlug,
         authToken: credentialOverride,
         ...fetchOptions
     } = options;
-    const selectedScope =
-        publicRouteScope === 'personal'
-            ? { kind: 'personal' as const }
-            : parseWorkspaceSelector(requestHeaders.get(BROWSER_WORKSPACE_SCOPE_HEADER));
+    const selectedScope = scopeOfRequest(requestHeaders, { publicRouteScope, organizationSlug });
     const frontendUrl = await getFrontendUrl();
     const pageLocale = pageLocaleOf(requestHeaders);
     const t = await getTranslations('api.errors');
@@ -366,6 +383,7 @@ export async function serverMutation<T>({
     wrapInData = false,
     headers,
     publicRouteScope,
+    organizationSlug,
     authToken,
     changesNothing,
 }: {
@@ -375,6 +393,8 @@ export async function serverMutation<T>({
     wrapInData: boolean;
     headers?: Record<string, string>;
     publicRouteScope?: 'personal';
+    /** See {@link ServerFetchOptions.organizationSlug}. */
+    organizationSlug?: string;
     /** See {@link ServerFetchOptions.authToken}. */
     authToken?: string;
     /** See {@link ServerFetchOptions.changesNothing}. */
@@ -386,6 +406,7 @@ export async function serverMutation<T>({
         body: JSON.stringify(wrapInData ? { data } : data),
         publicRouteScope,
         // Spread only when set, so every other caller's options object is exactly what it was.
+        ...(organizationSlug !== undefined ? { organizationSlug } : {}),
         ...(authToken ? { authToken } : {}),
         ...(changesNothing ? { changesNothing } : {}),
     });
