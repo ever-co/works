@@ -2762,6 +2762,41 @@ export class AgentRunRepository {
         cursor?: { at: Date; id: string },
         ownershipScope?: OwnershipScope,
     ): Promise<AgentRun[]> {
+        const take = Math.min(Math.max(Math.trunc(limit), 1), 201);
+        return this.ledgerPageQuery(userId, window, filters, cursor, ownershipScope)
+            .limit(take)
+            .getMany();
+    }
+
+    /**
+     * One batch of the ledger export: the order and cursor of
+     * {@link listLedgerPage}, up to {@link RUN_LEDGER_EXPORT_BATCH_SIZE} rows,
+     * and only the columns the file is made of. A run also carries its check
+     * results, workspace and pending input, which 50,000 rows must not load.
+     */
+    async listLedgerExportBatch(
+        userId: string,
+        window: { from: Date; to: Date },
+        filters: RunLedgerQueryFilters,
+        limit: number,
+        cursor?: { at: Date; id: string },
+        ownershipScope?: OwnershipScope,
+    ): Promise<AgentRun[]> {
+        const take = Math.min(Math.max(Math.trunc(limit), 1), RUN_LEDGER_EXPORT_BATCH_SIZE);
+        return this.ledgerPageQuery(userId, window, filters, cursor, ownershipScope)
+            .select(LEDGER_EXPORT_FIELDS)
+            .limit(take)
+            .getMany();
+    }
+
+    /** The ledger's rows below the cursor, newest first. */
+    private ledgerPageQuery(
+        userId: string,
+        window: { from: Date; to: Date },
+        filters: RunLedgerQueryFilters,
+        cursor?: { at: Date; id: string },
+        ownershipScope?: OwnershipScope,
+    ) {
         const qb = this.ledgerQuery(userId, window, filters, ownershipScope);
         const key = this.ledgerInstantKeySql();
         if (cursor) {
@@ -2773,14 +2808,11 @@ export class AgentRunRepository {
                 { ledgerCursorAt: cursor.at, ledgerCursorId: cursor.id },
             );
         }
-        const take = Math.min(Math.max(Math.trunc(limit), 1), 201);
         return (
             qb
                 .orderBy(key ?? LEDGER_INSTANT, 'DESC')
                 // No rowid tie-break: run.id is already unique here and is part of the cursor.
                 .addOrderBy('run.id', 'DESC')
-                .limit(take)
-                .getMany()
         );
     }
 
@@ -2964,6 +2996,27 @@ export class AgentRunRepository {
  * quoted column names by the query builder on every driver.
  */
 const LEDGER_INSTANT = 'COALESCE(run.startedAt, run.createdAt)';
+
+/** Rows the ledger export reads per round trip. */
+export const RUN_LEDGER_EXPORT_BATCH_SIZE = 1_000;
+
+/** The run columns one line of the ledger export needs. */
+const LEDGER_EXPORT_FIELDS = [
+    'run.id',
+    'run.agentId',
+    'run.triggerKind',
+    'run.status',
+    'run.startedAt',
+    'run.createdAt',
+    'run.finishedAt',
+    'run.durationMs',
+    'run.costCents',
+    'run.totalTokens',
+    'run.modelRouting',
+    'run.summary',
+    'run.taskId',
+    'run.workId',
+];
 
 /** Escape `%`, `_` and the escape character itself for a LIKE pattern. */
 function escapeLikePattern(value: string): string {

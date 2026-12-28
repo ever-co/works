@@ -18,7 +18,10 @@ import type { OwnershipScope } from '@src/database/ownership-scope';
 // The receipt's cost port lives in the agents leaf file (consumed by
 // RunReceiptService, implemented here, bound to RUN_COST_BREAKDOWN_READER by
 // the api-side @Global() SubscriptionsModule).
-import type { RunCostBreakdownReader } from '../../agents/run-cost-breakdown-reader';
+import type {
+    RunCostBreakdownReader,
+    RunModelReader,
+} from '../../agents/run-cost-breakdown-reader';
 import {
     foldBreakdown,
     foldMeterTotals,
@@ -280,7 +283,7 @@ export interface CostsByMeter extends CostsWindowEcho {
  * `docs/internal/feat-costs-notes.md` for the follow-up.
  */
 @Injectable()
-export class CostsSummaryService implements RunCostBreakdownReader {
+export class CostsSummaryService implements RunCostBreakdownReader, RunModelReader {
     constructor(
         private readonly pluginUsageRepository: PluginUsageRepository,
         private readonly agentRunRepository: AgentRunRepository,
@@ -335,6 +338,11 @@ export class CostsSummaryService implements RunCostBreakdownReader {
             // the classified read is unavailable.
             ...(meters === undefined ? {} : { meters }),
         };
+    }
+
+    /** Runs ledger export — the same model per run the Top-runs table shows. */
+    async getRunModels(runIds: string[]): Promise<Map<string, string>> {
+        return this.pluginUsageRepository.getDominantModelByRun(runIds);
     }
 
     /**

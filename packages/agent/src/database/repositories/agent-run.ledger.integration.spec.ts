@@ -360,6 +360,43 @@ describe('AgentRunRepository — runs ledger reads (integration)', () => {
         });
     });
 
+    describe('listLedgerExportBatch', () => {
+        it("gives the caller's filtered runs in list order, never another user's", async () => {
+            const newer = await seedRun({ startedAt: at('10:00'), status: 'failed', costCents: 7 });
+            const older = await seedRun({ startedAt: at('09:00'), status: 'failed' });
+            await seedRun({ startedAt: at('11:00'), status: 'completed' });
+            await seedRun({ startedAt: at('11:30'), status: 'failed', userId: OTHER_USER });
+
+            const rows = await runs.listLedgerExportBatch(
+                USER,
+                WINDOW,
+                { statuses: ['failed'] },
+                1_000,
+            );
+
+            expect(rows.map((row) => row.id)).toEqual([newer.id, older.id]);
+            expect(rows[0].costCents).toBe(7);
+            expect(rows[1].costCents ?? null).toBeNull();
+        });
+
+        it('goes on below the cursor and keeps to the Organization', async () => {
+            const newer = await seedRun({ startedAt: at('10:00'), organizationId: ORG });
+            const older = await seedRun({ startedAt: at('09:00'), organizationId: ORG });
+            await seedRun({ startedAt: at('08:00') });
+
+            const rows = await runs.listLedgerExportBatch(
+                USER,
+                WINDOW,
+                {},
+                1_000,
+                { at: at('10:00'), id: newer.id },
+                { tenantId: null, organizationId: ORG },
+            );
+
+            expect(rows.map((row) => row.id)).toEqual([older.id]);
+        });
+    });
+
     describe('hasAnyRunForUser', () => {
         it('answers per user and per scope, regardless of window', async () => {
             await seedRun({ startedAt: new Date('2024-01-01T00:00:00.000Z'), organizationId: ORG });
