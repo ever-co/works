@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState, type KeyboardEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import {
     fleetNodeScheduleRowId,
     type FleetNodeView,
@@ -103,7 +104,7 @@ export function SchedulesPanel({
               }
             : null,
     );
-    const viewerZone = useMemo(() => viewerTimeZone(), []);
+    const viewerZone = usePageTimeZone() ?? viewerTimeZone();
     const mounted = useMounted();
     const computerZone = node.timeZone ?? null;
     const managed = node.consents?.manage === true;

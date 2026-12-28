@@ -1,4 +1,5 @@
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import {
     isFleetActionsJobDiagnosis,
     normalizeNeedsALookMessage,
@@ -88,13 +89,14 @@ export function useNeedsALookText(): (item: NeedsALookItem) => NamedNeedsALookTe
     const tDiagnosis = useTranslations('fleet.runners.diagnosis');
     const tTabs = useTranslations('fleet.computer.tabs');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
 
     const size = (bytes: number) => formatBinaryBytes(bytes, locale) ?? '';
     const listOf = (names: readonly string[], type: 'conjunction' | 'disjunction') =>
         new Intl.ListFormat(locale, { type }).format(names);
     const limitValues = ({ provider, until }: NeedsALookFacts<'model-limit'>) => ({
         cli: cliDisplayName(provider),
-        time: formatInstant(until, locale)?.local ?? until,
+        time: formatInstant(until, locale, timeZone)?.local ?? until,
     });
 
     const writers: Writers = {

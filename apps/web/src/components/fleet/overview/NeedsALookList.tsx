@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useTransition } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { AlertTriangle, CheckCircle2, RefreshCw } from 'lucide-react';
 import { sortNeedsALook, type FleetNodeView, type NeedsALookItem } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
@@ -60,6 +61,7 @@ export function NeedsALookList({
     const t = useTranslations('fleet.overview.needsALook');
     const textOf = useNeedsALookText();
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const [result, setResult] = useState<FleetNeedsALookResult | null>(initial);
     const [error, setError] = useState<string | null>(initial ? null : initialError);
     const [running, setRunning] = useState<string | null>(null);
@@ -249,8 +251,11 @@ export function NeedsALookList({
                                             <span
                                                 title={
                                                     mounted
-                                                        ? (absoluteTime(item.since, locale) ??
-                                                          undefined)
+                                                        ? (absoluteTime(
+                                                              item.since,
+                                                              locale,
+                                                              timeZone,
+                                                          ) ?? undefined)
                                                         : undefined
                                                 }
                                                 suppressHydrationWarning
