@@ -53,6 +53,11 @@ describe('OpenRouterPlugin.checkCredential', () => {
 		await expect(plugin.checkCredential(SETTINGS)).resolves.toEqual({ ok: false, rejected });
 	});
 
+	it('refuses a management key, which no model accepts', async () => {
+		mockOpenRouter(keyAnswer({ label: 'Admin', is_management_key: true }));
+		await expect(plugin.checkCredential(SETTINGS)).resolves.toEqual({ ok: false, rejected: true });
+	});
+
 	it('keeps the test answer for another address, which may have no such page', async () => {
 		const { fetchMock } = mockOpenRouter(completion('some/model', 'OK'));
 		const settings = { ...SETTINGS, baseUrl: 'https://gateway.example.com/v1' };
