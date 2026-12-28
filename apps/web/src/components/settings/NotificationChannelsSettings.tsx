@@ -10,8 +10,8 @@ import {
     pauseNotificationChannel,
     type ChannelTestResult,
 } from '@/app/actions/notification-channels';
-import { ChannelLastMessage } from './ChannelLastMessage';
 import { EditNotificationChannelDialog } from './EditNotificationChannelDialog';
+import { ChannelLastMessage } from './ChannelLastMessage';
 import { NotificationChannelDeliveriesDialog } from './NotificationChannelDeliveriesDialog';
 import { NotificationChannelFields } from './NotificationChannelFields';
 import { isFailure } from './notification-channel-deliveries';

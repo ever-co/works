@@ -226,6 +226,22 @@ describe('what can be done with a channel after it was added', () => {
         expect(screen.queryByText('Last message failed')).toBeNull();
     });
 
+    it('gives the actions a line of their own below the name where the table is narrow', async () => {
+        actions.sendNotificationChannelTest.mockResolvedValue({
+            success: false,
+            error: 'no_service',
+        });
+        renderPage([TEAM_CHANNEL]);
+
+        const actionCell = screen.getByRole('button', { name: 'Edit' }).closest('td');
+        expect(actionCell).toHaveClass('@max-2xl:col-span-full');
+        expect(actionCell?.closest('tr')).toHaveClass('@max-2xl:grid-cols-subgrid');
+        expect(actionCell?.closest('table')?.parentElement).toHaveClass('@container');
+
+        press('Test');
+        expect(await screen.findByText(/no_service/)).toHaveClass('basis-full');
+    });
+
     it('says below its name when a channel was last used', async () => {
         const anHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
         const lastDelivery = {
@@ -248,22 +264,6 @@ describe('what can be done with a channel after it was added', () => {
 
         // What the test says about the channel is newer.
         await waitFor(() => expect(within(used).queryByText(/^Last message/)).toBeNull());
-    });
-
-    it('gives the actions a line of their own below the name where the table is narrow', async () => {
-        actions.sendNotificationChannelTest.mockResolvedValue({
-            success: false,
-            error: 'no_service',
-        });
-        renderPage([TEAM_CHANNEL]);
-
-        const actionCell = screen.getByRole('button', { name: 'Edit' }).closest('td');
-        expect(actionCell).toHaveClass('@max-2xl:col-span-full');
-        expect(actionCell?.closest('tr')).toHaveClass('@max-2xl:grid-cols-subgrid');
-        expect(actionCell?.closest('table')?.parentElement).toHaveClass('@container');
-
-        press('Test');
-        expect(await screen.findByText(/no_service/)).toHaveClass('basis-full');
     });
 
     it('offers another try when the deliveries could not be loaded', async () => {
