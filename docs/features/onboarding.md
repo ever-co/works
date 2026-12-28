@@ -71,7 +71,8 @@ hop from the marketing site into the guest session.
 
 The wizard opens by itself the first time you reach the dashboard with no
 Works yet, and stays out of your way afterwards: once you complete it — or
-close it — it does not reopen on its own.
+close it — it does not reopen on its own. When your Works cannot be
+counted at that moment, it stays closed too.
 
 It is a dialog with a **stepper down the left-hand side**. The stepper is
 not just a progress bar: every entry is clickable, so you can jump
