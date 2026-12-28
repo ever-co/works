@@ -138,6 +138,7 @@ export function TaskPeoplePanel({
         );
     }
 
+    const entriesOf = (role: TaskRole): readonly AnyPerson[] => people[role];
     const isMe = (person: TaskPerson) => person.type === 'user' && person.actorId === meId;
     const ownApproval = people.approvers.find(isMe);
     const locked = busy !== null || reloading;
@@ -175,11 +176,11 @@ export function TaskPeoplePanel({
                                 </button>
                             )}
                         </div>
-                        {people[role].length === 0 ? (
+                        {entriesOf(role).length === 0 ? (
                             <p className="text-xs text-text-muted">{t('nobody')}</p>
                         ) : (
                             <ul className="space-y-1.5">
-                                {people[role].map((person) => (
+                                {entriesOf(role).map((person) => (
                                     <PersonRow
                                         key={person.id}
                                         person={person}

@@ -10,6 +10,7 @@ import type {
     TaskPersonToAdd,
     TaskRole,
 } from '@/lib/api/task-people.shared';
+import type { OrgUser } from '@/lib/api/teams';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
 
@@ -64,19 +65,22 @@ export async function decideTaskApprovalAction(
     return resultOf(taskPeopleAPI.decide(taskId, decision));
 }
 
-/**
- * Who can be given a part in a Task: the people of its Organization and the caller's Agents. A
- * Task outside an Organization is personal, so its owner is the only person the API accepts.
- */
+type NamedUser = Pick<OrgUser, 'id' | 'username' | 'email'>;
+
+/** A Task outside an Organization is personal: its owner is the only person the API accepts. */
+async function peopleFor(organizationId: string | null, me: NamedUser): Promise<NamedUser[]> {
+    if (!organizationId) return [me];
+    return taskPeopleAPI.listOrganizationPeople(organizationId);
+}
+
+/** Who can be given a part in a Task: the people of its Organization and the caller's Agents. */
 export async function listPeopleToAddAction(
     organizationId: string | null,
 ): Promise<PeopleToAddResult> {
     const me = await requireUser();
     try {
         const [people, agents] = await Promise.all([
-            organizationId
-                ? taskPeopleAPI.listOrganizationPeople(organizationId)
-                : [me],
+            peopleFor(organizationId, me),
             agentsAPI.list({ limit: AGENTS_LIMIT }),
         ]);
         const usable = agents.data.filter((agent) => agent.status !== 'archived');
