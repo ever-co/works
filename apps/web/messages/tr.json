@@ -747,10 +747,26 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "Discord için Ever Works uygulaması yolda.",
-                "comingSoon": "Yakında"
+                "description": "Ever Works bildirimlerini bir Discord kanalında yayınlayın. Yalnızca mesaj gönderir: kanalı okumaz ve orada yanıt vermez.",
+                "action": "Discord’u bağla",
+                "close": "Kapat",
+                "loading": "Bağlı bir Discord kanalı aranıyor…",
+                "webhookHelp": "Discord’da kanalın ayarlarını açın, Entegrasyonlar’ı, ardından Webhook’lar’ı seçin ve webhook URL’sini kopyalayın.",
+                "connect": "Bağla ve test mesajı gönder",
+                "invalidUrl": "Bu bir Discord webhook URL’si değil. Şununla başlamalı: https://discord.com/api/webhooks/",
+                "saveFailed": "Discord kanalı kaydedilemedi. Lütfen tekrar deneyin.",
+                "testFailed": "Discord test mesajını kabul etmedi. Webhook URL’sinin eksiksiz olduğunu ve hâlâ var olduğunu kontrol edip tekrar deneyin.",
+                "notRemoved": "Test mesajı ulaşmadı ve kaydedilen kanal kaldırılamadı. Kanalı aşağıdaki “{link}” bölümünden kaldırıp tekrar deneyin.",
+                "connected": "Discord bağlandı. Kanalınızda artık bir test mesajı var.",
+                "alreadyConnected": "Zaten bağlı: {names}",
+                "nextStep": "Oraya hangi bildirimlerin gideceğini seçene kadar başka bir şey yayınlanmaz.",
+                "chooseNotifications": "Bildirimleri seç",
+                "notInstalled": "Discord bu kurulumun parçası değil. Bir yönetici ekleyebilir.",
+                "notChecked": "Discord'un burada kullanılabilir olup olmadığı denetlenemedi. Tekrar denemek için sayfayı yeniden yükleyin.",
+                "allPlugins": "Tüm eklentileri gör",
+                "allChannels": "Tüm bildirim kanalları"
             },
-            "skipHint": "Bunları istediğiniz zaman Ayarlar → Eklentiler bölümünden bağlayabilirsiniz."
+            "skipHint": "Bunları istediğiniz zaman Ayarlar bölümünden bağlayabilirsiniz."
         },
         "profileStep": {
             "title": "Ne iş yapıyorsunuz?",

@@ -747,10 +747,26 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "O aplicativo do Ever Works para Discord está a caminho.",
-                "comingSoon": "Em breve"
+                "description": "Publique as notificações do Ever Works em um canal do Discord. Ele só envia mensagens: não lê o canal nem responde nele.",
+                "action": "Conectar Discord",
+                "close": "Fechar",
+                "loading": "Procurando um canal do Discord conectado…",
+                "webhookHelp": "No Discord, abra as configurações do canal, escolha Integrações, depois Webhooks, e copie a URL do webhook.",
+                "connect": "Conectar e enviar uma mensagem de teste",
+                "invalidUrl": "Isto não é uma URL de webhook do Discord. Ela deve começar com https://discord.com/api/webhooks/",
+                "saveFailed": "Não foi possível salvar o canal do Discord. Tente novamente.",
+                "testFailed": "O Discord não aceitou a mensagem de teste. Verifique se a URL do webhook está completa e ainda existe e tente novamente.",
+                "notRemoved": "A mensagem de teste não chegou, e não foi possível remover o canal salvo. Remova-o em “{link}” abaixo e tente novamente.",
+                "connected": "O Discord está conectado. Há agora uma mensagem de teste no seu canal.",
+                "alreadyConnected": "Já conectado: {names}",
+                "nextStep": "Nada mais é publicado até você escolher quais notificações vão para lá.",
+                "chooseNotifications": "Escolher notificações",
+                "notInstalled": "O Discord não faz parte desta instalação. Um administrador pode adicioná-lo.",
+                "notChecked": "Não foi possível verificar se o Discord está disponível aqui. Recarregue a página para tentar novamente.",
+                "allPlugins": "Ver todos os plugins",
+                "allChannels": "Todos os canais de notificação"
             },
-            "skipHint": "Você pode conectá-los a qualquer momento em Configurações → Plugins."
+            "skipHint": "Você pode conectá-los a qualquer momento em Configurações."
         },
         "profileStep": {
             "title": "O que você faz?",

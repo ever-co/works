@@ -747,10 +747,26 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "Discord 用の Ever Works アプリは現在準備中です。",
-                "comingSoon": "近日公開"
+                "description": "Ever Works の通知を Discord チャンネルに投稿します。メッセージの送信のみで、チャンネルを読んだり返信したりはしません。",
+                "action": "Discord を接続",
+                "close": "閉じる",
+                "loading": "接続済みの Discord チャンネルを探しています…",
+                "webhookHelp": "Discord でチャンネルの設定を開き、「連携サービス」、「ウェブフック」の順に選んで、Webhook URL をコピーしてください。",
+                "connect": "接続してテストメッセージを送信",
+                "invalidUrl": "これは Discord の Webhook URL ではありません。https://discord.com/api/webhooks/ で始まる必要があります",
+                "saveFailed": "Discord チャンネルを保存できませんでした。もう一度お試しください。",
+                "testFailed": "Discord がテストメッセージを受け付けませんでした。Webhook URL が完全で、まだ存在することを確認してから、もう一度お試しください。",
+                "notRemoved": "テストメッセージが届かず、保存したチャンネルも削除できませんでした。下の「{link}」から削除して、もう一度お試しください。",
+                "connected": "Discord を接続しました。チャンネルにテストメッセージが届いています。",
+                "alreadyConnected": "接続済み: {names}",
+                "nextStep": "どの通知を送るかを選ぶまで、ほかには何も投稿されません。",
+                "chooseNotifications": "通知を選ぶ",
+                "notInstalled": "このインストールには Discord が含まれていません。管理者が追加できます。",
+                "notChecked": "ここで Discord を利用できるかどうかを確認できませんでした。ページを再読み込みしてもう一度お試しください。",
+                "allPlugins": "すべてのプラグインを見る",
+                "allChannels": "すべての通知チャンネル"
             },
-            "skipHint": "設定 → プラグイン からいつでも接続できます。"
+            "skipHint": "設定からいつでも接続できます。"
         },
         "profileStep": {
             "title": "どのようなお仕事をされていますか？",

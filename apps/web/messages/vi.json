@@ -747,10 +747,26 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "Ứng dụng Ever Works cho Discord đang được chuẩn bị.",
-                "comingSoon": "Sắp ra mắt"
+                "description": "Đăng thông báo của Ever Works vào một kênh Discord. Chỉ gửi tin nhắn: không đọc kênh và không trả lời ở đó.",
+                "action": "Kết nối Discord",
+                "close": "Đóng",
+                "loading": "Đang tìm kênh Discord đã kết nối…",
+                "webhookHelp": "Trong Discord, mở phần cài đặt của kênh, chọn Tích hợp, rồi Webhook, và sao chép URL webhook.",
+                "connect": "Kết nối và gửi tin nhắn thử",
+                "invalidUrl": "Đây không phải URL webhook của Discord. URL phải bắt đầu bằng https://discord.com/api/webhooks/",
+                "saveFailed": "Không thể lưu kênh Discord. Vui lòng thử lại.",
+                "testFailed": "Discord không nhận tin nhắn thử. Hãy kiểm tra xem URL webhook có đầy đủ và còn tồn tại không, rồi thử lại.",
+                "notRemoved": "Tin nhắn thử không đến nơi và không thể xóa kênh đã lưu. Hãy xóa kênh đó trong “{link}” bên dưới, rồi thử lại.",
+                "connected": "Đã kết nối Discord. Hiện có một tin nhắn thử trong kênh của bạn.",
+                "alreadyConnected": "Đã kết nối trước đó: {names}",
+                "nextStep": "Không có gì khác được đăng cho đến khi bạn chọn thông báo nào sẽ gửi tới đó.",
+                "chooseNotifications": "Chọn thông báo",
+                "notInstalled": "Discord không có trong bản cài đặt này. Quản trị viên có thể thêm vào.",
+                "notChecked": "Không thể kiểm tra xem Discord có khả dụng ở đây không. Hãy tải lại trang để thử lại.",
+                "allPlugins": "Xem tất cả plugin",
+                "allChannels": "Tất cả kênh thông báo"
             },
-            "skipHint": "Bạn có thể kết nối các ứng dụng này bất cứ lúc nào trong Cài đặt → Plugin."
+            "skipHint": "Bạn có thể kết nối các ứng dụng này bất cứ lúc nào trong Cài đặt."
         },
         "profileStep": {
             "title": "Bạn làm công việc gì?",

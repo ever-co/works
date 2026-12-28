@@ -747,10 +747,26 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "Aplikasi Ever Works untuk Discord sedang disiapkan.",
-                "comingSoon": "Segera hadir"
+                "description": "Kirim notifikasi Ever Works ke saluran Discord. Hanya mengirim pesan: tidak membaca saluran dan tidak menjawab di sana.",
+                "action": "Hubungkan Discord",
+                "close": "Tutup",
+                "loading": "Mencari saluran Discord yang terhubung…",
+                "webhookHelp": "Di Discord, buka pengaturan saluran, pilih Integrasi, lalu Webhook, dan salin URL webhook.",
+                "connect": "Hubungkan dan kirim pesan uji",
+                "invalidUrl": "Ini bukan URL webhook Discord. URL seharusnya diawali dengan https://discord.com/api/webhooks/",
+                "saveFailed": "Saluran Discord tidak dapat disimpan. Silakan coba lagi.",
+                "testFailed": "Discord tidak menerima pesan uji. Periksa apakah URL webhook lengkap dan masih ada, lalu coba lagi.",
+                "notRemoved": "Pesan uji tidak sampai, dan saluran yang tersimpan tidak dapat dihapus. Hapus lewat “{link}” di bawah, lalu coba lagi.",
+                "connected": "Discord terhubung. Pesan uji kini ada di saluran Anda.",
+                "alreadyConnected": "Sudah terhubung: {names}",
+                "nextStep": "Tidak ada lagi yang dikirim sampai Anda memilih notifikasi yang masuk ke sana.",
+                "chooseNotifications": "Pilih notifikasi",
+                "notInstalled": "Discord bukan bagian dari instalasi ini. Administrator dapat menambahkannya.",
+                "notChecked": "Tidak dapat memeriksa apakah Discord tersedia di sini. Muat ulang halaman untuk mencoba lagi.",
+                "allPlugins": "Lihat semua plugin",
+                "allChannels": "Semua saluran notifikasi"
             },
-            "skipHint": "Anda dapat menghubungkannya kapan saja dari Pengaturan → Plugin."
+            "skipHint": "Anda dapat menghubungkannya kapan saja dari Pengaturan."
         },
         "profileStep": {
             "title": "Apa pekerjaan Anda?",
