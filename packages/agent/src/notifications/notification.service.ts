@@ -109,6 +109,27 @@ function generationFailureKey(workId: string): string {
     return `generation_failed_${workId}`;
 }
 
+/**
+ * A provider that fails on every call would send the next notification, and its
+ * e-mail, right after the last one was put away.
+ */
+const PROVIDER_ERROR_REST_MS = 24 * 60 * 60 * 1000;
+
+interface InAppOptions {
+    /** The condition can come back: a new notification takes the key of a dismissed one. */
+    renewWhenDismissed?: boolean;
+    /** With `renewWhenDismissed`: the least time between the dismissed notification and the next. */
+    restMs?: number;
+}
+
+function mayRenew(dismissed: Notification, options: InAppOptions): boolean {
+    if (!options.renewWhenDismissed) {
+        return false;
+    }
+    const age = Date.now() - new Date(dismissed.createdAt).getTime();
+    return !options.restMs || age >= options.restMs;
+}
+
 @Injectable()
 export class NotificationService {
     private readonly logger = new Logger(NotificationService.name);
@@ -170,9 +191,11 @@ export class NotificationService {
      * Deduplication contract (when `dto.deduplicationKey` is set):
      * - Looks up an existing notification by `(userId, deduplicationKey)`.
      *   If one exists AND is **not dismissed**, returns it untouched —
-     *   the new dto is silently discarded. (So "dismiss" deliberately
-     *   re-arms the dedup slot: a user who dismissed an alert can see a
-     *   fresh one for the same condition.)
+     *   the new dto is silently discarded.
+     * - A dismissed one keeps its key as well and still holds the slot,
+     *   until the cleanup deletes it. Producers whose condition can come
+     *   back pass `renewWhenDismissed` (see `writeInApp`) or put the
+     *   period into the key.
      * - Race-condition guard: if two requests slip past the lookup at
      *   the same time, the second `INSERT` hits a UNIQUE constraint on
      *   `(userId, deduplicationKey)` and we re-fetch + return the
@@ -211,10 +234,13 @@ export class NotificationService {
      * deletes it. A producer whose condition can come back takes the key away
      * from the dismissed row first. Producers of one-off facts leave it out:
      * for them the kept key is what stops a retry from ringing again.
+     *
+     * `restMs`: a condition that can be met again at any moment is told again
+     * only when the dismissed notification is at least this old.
      */
     private async writeInApp(
         dto: CreateNotificationDto,
-        options: { renewWhenDismissed?: boolean } = {},
+        options: InAppOptions = {},
     ): Promise<{ notification: Notification; created: boolean }> {
         // Check deduplication - if a notification with this key already exists and isn't dismissed, return it
         if (dto.deduplicationKey) {
@@ -228,8 +254,10 @@ export class NotificationService {
                 );
                 return { notification: existing, created: false };
             }
-            if (existing && options.renewWhenDismissed) {
-                await this.repository.releaseDeduplicationKey(dto.userId, dto.deduplicationKey);
+            if (existing && mayRenew(existing, options)) {
+                await this.repository.releaseDeduplicationKey(dto.userId, dto.deduplicationKey, {
+                    onlyDismissed: true,
+                });
             }
         }
 
@@ -640,17 +668,20 @@ export class NotificationService {
         // Security: cap error message to 500 chars to prevent AI provider SDK
         // details (URLs, request IDs, stack traces) from leaking into stored notifications.
         const safeError = this.sanitizeErrorMessage(errorMessage);
-        const inApp = await this.writeInApp({
-            eventKey: 'ai_provider_error',
-            userId,
-            type: NotificationType.ERROR,
-            category: NotificationCategory.AI_CREDITS,
-            title: 'AI Provider Error',
-            message: `Error with ${provider}: ${safeError}`,
-            actionUrl: '/settings',
-            actionLabel: 'Check Settings',
-            deduplicationKey: `ai_provider_error_${provider.toLowerCase()}`,
-        });
+        const inApp = await this.writeInApp(
+            {
+                eventKey: 'ai_provider_error',
+                userId,
+                type: NotificationType.ERROR,
+                category: NotificationCategory.AI_CREDITS,
+                title: 'AI Provider Error',
+                message: `Error with ${provider}: ${safeError}`,
+                actionUrl: '/settings',
+                actionLabel: 'Check Settings',
+                deduplicationKey: `ai_provider_error_${provider.toLowerCase()}`,
+            },
+            { renewWhenDismissed: true, restMs: PROVIDER_ERROR_REST_MS },
+        );
         await this.dispatchFanout({
             userId,
             eventKey: 'ai_provider_error',
@@ -798,18 +829,21 @@ export class NotificationService {
     ): Promise<void> {
         // Security: strip HTML from user-supplied work name (defence-in-depth vs XSS).
         const safeName = this.sanitizeLabel(workName);
-        const inApp = await this.writeInApp({
-            eventKey: 'schedule_paused',
-            userId,
-            type: NotificationType.WARNING,
-            category: NotificationCategory.GENERATION,
-            title: 'Schedule Paused',
-            message: `Scheduled updates for "${safeName}" paused: ${reason}`,
-            actionUrl: `/works/${workId}/generator/schedule`,
-            actionLabel: 'View Schedule',
-            metadata: { workId, workName },
-            deduplicationKey: `schedule_paused_${workId}`,
-        });
+        const inApp = await this.writeInApp(
+            {
+                eventKey: 'schedule_paused',
+                userId,
+                type: NotificationType.WARNING,
+                category: NotificationCategory.GENERATION,
+                title: 'Schedule Paused',
+                message: `Scheduled updates for "${safeName}" paused: ${reason}`,
+                actionUrl: `/works/${workId}/generator/schedule`,
+                actionLabel: 'View Schedule',
+                metadata: { workId, workName },
+                deduplicationKey: `schedule_paused_${workId}`,
+            },
+            { renewWhenDismissed: true },
+        );
         await this.dispatchFanout({
             userId,
             eventKey: 'schedule_paused',
