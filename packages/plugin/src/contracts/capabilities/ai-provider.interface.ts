@@ -520,7 +520,8 @@ export interface IAiProviderPlugin extends IPlugin {
 	 * Optional. Absent → core falls back to `isAvailable(settings)`. The base
 	 * class brings one that makes the same test as `isAvailable`. A provider
 	 * error may be thrown: a 401 or 403 on it counts as a refused credential,
-	 * anything else as a check that could not run.
+	 * anything else as a check that could not run. For a provider that answers
+	 * 400 to an unknown key, return `rejected: true`, as the base class does.
 	 * `expiresAt` is reported only when the provider exposes the credential's
 	 * expiry.
 	 */
