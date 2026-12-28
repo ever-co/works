@@ -218,5 +218,11 @@
         "paidPlan": "plano pago",
         "eventTitle": "Cobrança",
         "action": "Gerenciar cobrança"
+    },
+    "test-email": {
+        "title": "E-mail de teste",
+        "message": "O e-mail funciona. As notificações para as quais você ativar E-mail chegarão a este endereço.",
+        "reason": "Você está recebendo este e-mail porque pediu um e-mail de teste nas configurações de notificação.",
+        "action": "Abrir configurações de notificação"
     }
 }

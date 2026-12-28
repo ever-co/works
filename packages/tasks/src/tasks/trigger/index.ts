@@ -87,6 +87,8 @@ export * from './memory-fact-embed.task';
 export * from './memory-fact-gc.task';
 // Model accounts (AW-16) — six-hourly credential health check per account.
 export * from './model-account-health.task';
+// AW-08: draft a Skill from a finished run.
+export * from './skill-capture-from-run.task';
 // Skills shelf — hourly readiness sweep.
 export * from './skill-readiness-sweep.task';
 // Task board: six-hourly notices for Tasks that stopped moving.

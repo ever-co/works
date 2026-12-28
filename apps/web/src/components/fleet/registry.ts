@@ -486,6 +486,10 @@ export type FleetTabState<P> =
     | { kind: 'ready'; load: Loader<P> }
     | { kind: 'not-shipped'; epic: string }
     | { kind: 'switched-off'; epic: string }
+    | FleetConsentGap;
+
+/** Why a computer does not give a consent: its kind cannot yet, or nobody turned it on there. */
+export type FleetConsentGap =
     | { kind: 'kind-cannot' }
     | {
           kind: 'consent-missing';
@@ -512,6 +516,26 @@ const KIND_CANNOT: Readonly<Partial<Record<FleetNodeView['kind'], readonly Fleet
     k8s: ['work', 'attend', 'manage'],
 };
 
+/** What keeps `node` from giving `consent`; `null` when it is given. */
+export function consentGap(
+    consent: FleetTabConsent,
+    node: Pick<FleetNodeView, 'kind'> & Partial<Pick<FleetNodeView, 'link' | 'consents'>>,
+    consents: FleetConsentsRead | undefined,
+): FleetConsentGap | null {
+    if (consents?.[consent] === true) return null;
+    // FL-02 desktop parity (R-10): a desktop app with the consents wiring
+    // CAN give them — from its tray.
+    const parity = desktopHasConsentWiring(node);
+    const kindCannot = KIND_CANNOT[node.kind]?.includes(consent) === true;
+    if (kindCannot && !parity) return { kind: 'kind-cannot' };
+    return {
+        kind: 'consent-missing',
+        consent,
+        command: FLEET_CONSENT_START_COMMANDS[consent],
+        ...(parity ? { via: 'tray' as const } : {}),
+    };
+}
+
 function resolveSlot<P>(
     slot: FleetTabSlot & { consent?: FleetTabConsent },
     registered: { load: Loader<P> } | undefined,
@@ -526,20 +550,8 @@ function resolveSlot<P>(
         return { kind: 'switched-off', epic: slot.epic };
     const consent = slot.consent;
     if (consent && context.node) {
-        const granted = context.consents?.[consent] === true;
-        // FL-02 desktop parity (R-10): a desktop app with the consents wiring
-        // CAN give them — from its tray.
-        const parity = desktopHasConsentWiring(context.node);
-        if (!granted && !parity && KIND_CANNOT[context.node.kind]?.includes(consent))
-            return { kind: 'kind-cannot' };
-        if (!granted) {
-            return {
-                kind: 'consent-missing',
-                consent,
-                command: FLEET_CONSENT_START_COMMANDS[consent],
-                ...(parity ? { via: 'tray' as const } : {}),
-            };
-        }
+        const gap = consentGap(consent, context.node, context.consents);
+        if (gap) return gap;
     }
     return { kind: 'ready', load: registered.load };
 }

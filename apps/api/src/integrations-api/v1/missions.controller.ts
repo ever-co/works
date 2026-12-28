@@ -628,11 +628,15 @@ export class IntegrationMissionsController {
             await this.missions.fail(user.userId, id, this.ownership());
             return;
         }
+        const principal = principalOf(user);
+        // Acting as the owner is the owner's own decision, made in the other product.
+        const isOwnerActing = principal.actAsUserId !== null;
         await this.missions.complete(
             user.userId,
             id,
             (outcome ?? null) as MissionOutcome | null,
             this.ownership(),
+            isOwnerActing ? undefined : principal.keyName,
         );
     }
 

@@ -42,6 +42,8 @@ export interface TaskNotificationContext {
     blockerTaskId?: string;
     /** Review-fix C7 dedup discriminator for `task_recurrence_fired` events. */
     occurrenceCount?: number;
+    /** A person who was just told about the same move in other words. */
+    alreadyToldUserId?: string;
     extra?: Record<string, unknown>;
 }
 
@@ -125,6 +127,9 @@ export class TaskNotificationService {
         if (!this.notifications) return { sent: 0, recipients: 0 };
         const watcherUserIds = await this.watchersToTell(event, context.taskId);
         const uniqueRecipients = new Set<string>([...recipientUserIds, ...watcherUserIds]);
+        if (context.alreadyToldUserId) {
+            uniqueRecipients.delete(context.alreadyToldUserId);
+        }
         if (uniqueRecipients.size === 0) return { sent: 0, recipients: 0 };
 
         const actor = await this.actorName(context);

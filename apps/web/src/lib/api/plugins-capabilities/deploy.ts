@@ -186,6 +186,25 @@ export type ClusterSourcesResponseDto = APIResponse<{
     clusterSources: ClusterSourceOption[];
 }>;
 
+/** One row of `GET /api/deploy/works/:id/deployments`, with the fields the web app reads. */
+export interface ListedDeployment {
+    id: string;
+    environment: string;
+    /** The id of the deployment plugin: `k8s` for every cluster. */
+    provider: string;
+    /** Which place of the provider, e.g. `k8s:ever-works`. Missing on older rows. */
+    deployTarget?: string | null;
+    state: string;
+    triggerSource: string;
+    /** Missing when the platform started it, and on older rows. */
+    requestedByUserId?: string | null;
+    website?: string | null;
+    lastError?: string | null;
+    createdAt: string;
+}
+
+export type ListedDeploymentsResponseDto = APIResponse<{ deployments: ListedDeployment[] }>;
+
 export const deployAPI = {
     // Get available deployment providers
     getProviders: async () => {
@@ -202,6 +221,13 @@ export const deployAPI = {
     getTemplateRedeploy: async (workId: string) => {
         return serverFetch<TemplateRedeployResponseDto>(
             `/deploy/works/${encodeURIComponent(workId)}/template-redeploy`,
+        );
+    },
+
+    // The latest deployments of the Work, newest first
+    getDeployments: async (workId: string) => {
+        return serverFetch<ListedDeploymentsResponseDto>(
+            `/deploy/works/${encodeURIComponent(workId)}/deployments`,
         );
     },
 

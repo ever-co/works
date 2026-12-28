@@ -78,6 +78,15 @@ export class FeedQueryDto {
     cursor?: string;
 
     @ApiPropertyOptional({
+        description:
+            'Opaque `window` of an away summary: only the entries it counted. One that does not decode is refused with `invalid-cursor`.',
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(1024)
+    window?: string;
+
+    @ApiPropertyOptional({
         description: `Page size (default ${FEED_PAGE_SIZE_DEFAULT}; values above ${FEED_PAGE_SIZE_MAX} are clamped).`,
         default: FEED_PAGE_SIZE_DEFAULT,
         minimum: 1,

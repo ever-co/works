@@ -71,6 +71,8 @@ export interface KbTreePanelProps {
     refreshKey?: number;
     /** Shows "New document" above the tree. Only for people who may edit the Work. */
     canCreateDocument?: boolean;
+    /** The Work's choice about company documents: another one loads their list again. */
+    companyDocumentsKey?: string;
 }
 
 type Tab = 'kb' | 'originals' | 'agentMemory';
@@ -103,6 +105,7 @@ export function KbTreePanel({
     currentDocPath,
     refreshKey,
     canCreateDocument = false,
+    companyDocumentsKey = '',
 }: KbTreePanelProps) {
     const t = useTranslations('dashboard.workDetail.kb');
     const [tab, setTab] = useState<Tab>('kb');
@@ -197,7 +200,10 @@ export function KbTreePanel({
     );
 
     const grouped = useMemo(() => groupByClass(documents), [documents]);
-    const inherited = useInheritedDocuments(workId, `${refreshKey ?? 0}-${createdCount}`);
+    const inherited = useInheritedDocuments(
+        workId,
+        `${refreshKey ?? 0}-${createdCount}-${companyDocumentsKey}`,
+    );
     const inheritedRows = useMemo(
         () =>
             filterInherited(inherited.documents, {

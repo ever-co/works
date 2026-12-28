@@ -3,19 +3,20 @@ import type {
     ConnectionScopePresetId,
     ConnectionScopePresetProviderDto,
     ConnectionScopePresetStateDto,
+    ScopeToolAccessPayload,
     ToolGrantScope,
 } from '@ever-works/contracts';
 import { serverFetch, serverMutation } from './server-api';
 
 /**
- * Tool-grant matrix (audit item G4) — the web WRITE client, first used
- * by the Agent Capabilities tab (the grant system's first web UI).
+ * Tool-grant matrix (audit item G4) — the web client, used by the Agent
+ * Capabilities tab and by the Tool access card of a Work and an Organization.
  *
- * Reads deliberately do NOT live here: the Capabilities tab consumes the
+ * The Agent's read does NOT live here: the Capabilities tab consumes the
  * composed `GET /api/agents/:id/capabilities` payload (agentsAPI), which
- * already carries the resolved chain + the stored agent-scope row. Other
- * scopes' rows get their own surfaces later; the two mutations below are
- * scope-generic because the API endpoint is.
+ * already carries the resolved chain + the stored agent-scope row. The other
+ * levels read through `listScopeTools`; the mutations are scope-generic
+ * because the API endpoint is.
  *
  * Semantics to keep in mind when composing a PUT:
  *  - the row is REPLACED (an omitted `allow`/`deny` clears that field to
@@ -46,6 +47,18 @@ export interface ToolGrantRow {
 }
 
 export const toolGrantsAPI = {
+    /** Every tool as it stands at one level (`GET /api/tool-grants/tools`). */
+    async listScopeTools(input: {
+        scopeType: ToolGrantScope;
+        scopeId: string;
+    }): Promise<ScopeToolAccessPayload> {
+        const query = new URLSearchParams({
+            scopeType: input.scopeType,
+            scopeId: input.scopeId,
+        });
+        return serverFetch<ScopeToolAccessPayload>(`/tool-grants/tools?${query}`);
+    },
+
     /** Create-or-update the grant for ONE scope (`PUT /api/tool-grants`). */
     async upsert(input: UpsertToolGrantInput): Promise<ToolGrantRow> {
         return serverMutation<ToolGrantRow>({

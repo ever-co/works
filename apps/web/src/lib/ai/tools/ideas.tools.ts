@@ -171,6 +171,7 @@ export const refreshIdeas = tool({
     description: [
         "Trigger the AI Ideas-research job to generate fresh proposals from the user's context.",
         'Server enforces a rate-limit; the tool returns `status: "rate-limited"` rather than throwing when the cap is hit.',
+        '`status: "research-off"` means nothing was started, because the user turned research about themselves off: say so and name Settings > Work Agent, where they can turn it on again.',
     ].join(' '),
     inputSchema: z.object({}),
     execute: async () => {

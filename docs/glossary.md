@@ -171,7 +171,7 @@ A number you want to move, checked on a schedule. A Goal names a metrics provide
 
 ### Metric / Metrics Provider
 
-The source a Goal reads its number from — a plugin in the `metrics` category, addressed as the pair (provider plugin id, metric id) plus optional JSON parameters. Four ship: `stripe-metrics`, `google-analytics-metrics`, `posthog-metrics` and `custom-http-metrics`. The provider must be installed and enabled for your account before a Goal can read anything, and the check frequency is clamped server-side to a 15-minute minimum. See [Goals](./features/goals.md).
+The source a Goal reads its number from — a plugin in the `metrics` category, addressed as the pair (provider plugin id, metric id) plus optional JSON parameters. Four ship: `stripe-metrics`, `google-analytics-metrics`, `posthog-metrics` and `custom-http-metrics`. The provider must be installed and enabled for your account before a Goal can read anything. The built-in source `work-metrics` is the exception: it reads the agents, open Tasks and days active of one Work with no plugin, and its `conversions` through a plugin enabled on that Work. The check frequency is clamped server-side to a 15-minute minimum. See [Goals](./features/goals.md).
 
 ### Campaign
 

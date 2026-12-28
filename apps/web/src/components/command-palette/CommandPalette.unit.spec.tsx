@@ -2,6 +2,7 @@ import React from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { WorkspaceSearchResponse } from '@ever-works/contracts/api';
+import type { HelpArticleMeta } from '@/lib/help/help-types';
 import { createEnTranslator } from './__tests__/en-translator';
 
 const mocks = vi.hoisted(() => ({
@@ -13,6 +14,7 @@ const mocks = vi.hoisted(() => ({
     persist: vi.fn(),
     toastInfo: vi.fn(),
     toastError: vi.fn(),
+    helpArticles: [] as HelpArticleMeta[],
 }));
 
 vi.mock('next-intl', async () => {
@@ -31,6 +33,7 @@ vi.mock('next-intl', async () => {
 });
 
 vi.mock('@/i18n/navigation', () => ({
+    Link: 'a',
     useRouter: () => ({ push: mocks.push, replace: vi.fn(), prefetch: vi.fn() }),
     usePathname: () => mocks.pathname,
 }));
@@ -38,6 +41,9 @@ vi.mock('@/i18n/navigation-client', () => ({
     withWorkspaceHref: (href: string) => href,
 }));
 vi.mock('@/app/actions/auth', () => ({ logout: vi.fn() }));
+vi.mock('@/app/actions/dashboard/palette-commands', () => ({}));
+vi.mock('@/lib/help/help-target', () => ({ getHelpArticles: () => mocks.helpArticles }));
+vi.mock('./registry/perform-stateful', () => ({ PERFORM_COMMAND: {} }));
 vi.mock('@/components/ai/ChatProvider', () => ({
     useChatContextOptional: () => ({ sendMessage: mocks.sendMessage }),
 }));
@@ -143,6 +149,7 @@ function Shortcuts() {
 }
 
 const onOpenHelp = vi.fn();
+const onOpenHelpArticle = vi.fn();
 
 function renderShell(extra?: React.ReactNode) {
     return render(shell(extra));
@@ -158,6 +165,7 @@ function shell(extra?: React.ReactNode) {
             <CommandPalette
                 userId="u1"
                 onOpenHelp={onOpenHelp}
+                onOpenHelpArticle={onOpenHelpArticle}
                 chatOpen={false}
                 onChatOpenChange={vi.fn()}
             />
@@ -200,6 +208,7 @@ describe('CommandPalette', () => {
         mocks.sendMessage.mockReset();
         mocks.fetch.mockReset();
         onOpenHelp.mockReset();
+        onOpenHelpArticle.mockReset();
         mocks.pathname = '/dashboard';
         respondWith(searchResponse());
         window.localStorage.clear();
@@ -488,6 +497,67 @@ describe('CommandPalette', () => {
             </CommandPaletteProvider>,
         );
         await waitFor(() => expect(screen.queryByTestId('command-palette')).toBeNull());
+    });
+});
+
+const BUDGETS: HelpArticleMeta = {
+    id: 'budgets-and-usage',
+    section: 'money-and-limits',
+    order: 10,
+    title: 'Budgets and usage',
+    label: 'Budgets',
+    summary: 'What your Agents may spend, and what to do when they are stuck at a limit.',
+    keywords: ['budget'],
+    documents: [],
+    related: [],
+    reviewedAt: '2026-12-01',
+    source: 'docs/features/budgets.md',
+    docsUrl: 'https://docs.example.com/budgets',
+    headings: [],
+};
+
+describe('help articles in the palette', () => {
+    beforeAll(() => {
+        Element.prototype.scrollIntoView ??= () => undefined;
+    });
+
+    beforeEach(() => {
+        onOpenHelpArticle.mockReset();
+        mocks.fetch.mockReset();
+        mocks.helpArticles = [BUDGETS];
+        window.localStorage.clear();
+    });
+
+    afterEach(() => {
+        mocks.helpArticles = [];
+        cleanup();
+        __resetShortcutRegistryForTests();
+    });
+
+    async function search(words: string) {
+        renderShell();
+        pressCtrlK();
+        await screen.findByTestId('command-palette');
+        fireEvent.change(input(), { target: { value: words } });
+    }
+
+    it('come last, under what the workspace holds, and open in the help panel', async () => {
+        respondWith(searchResponse({ query: 'budget' }));
+        await search('budget');
+        await waitFor(() => expect(groupKinds()).toContain('task'));
+        await waitFor(() => expect(groupKinds().at(-1)).toBe('help'));
+
+        fireEvent.click(screen.getByText('Budgets and usage'));
+        expect(onOpenHelpArticle).toHaveBeenCalledWith('budgets-and-usage');
+        await waitFor(() => expect(screen.queryByTestId('command-palette')).toBeNull());
+    });
+
+    it('are chosen first when only the manual has an answer, and the other ways stay', async () => {
+        respondWith(searchResponse({ query: 'stuck', groups: [] }));
+        await search('stuck');
+        await waitFor(() => expect(groupKinds()).toEqual(['help', 'fallback']));
+        const chosen = document.querySelector('[cmdk-item][data-selected="true"]');
+        expect(chosen).toHaveAttribute('data-action', 'helpArticle');
     });
 });
 

@@ -88,6 +88,14 @@ describe('emailAddressesAPI — endpoint URL shape (no /api double-prefix)', () 
         );
     });
 
+    it('listNewestMessagesForAgent asks for the total as well', async () => {
+        const { emailAddressesAPI } = await importApi();
+        await emailAddressesAPI.listNewestMessagesForAgent('ag-1');
+        expect(serverFetchMock).toHaveBeenCalledWith(
+            '/email/messages?agentId=ag-1&limit=50&includeTotal=true',
+        );
+    });
+
     it('getMessage GETs /email/messages/:id', async () => {
         const { emailAddressesAPI } = await importApi();
         await emailAddressesAPI.getMessage('m-1');

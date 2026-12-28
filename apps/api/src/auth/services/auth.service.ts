@@ -867,6 +867,7 @@ export class AuthService {
             oauthTokens: connectedProviders,
             demo: await this.getDemoProfile(user),
             timezone,
+            hasPassword: await this.hasPassword(userId),
         };
     }
 
@@ -885,6 +886,15 @@ export class AuthService {
             this.logger.warn(`The saved time zone could not be read: ${reason}`);
             return undefined;
         }
+    }
+
+    /**
+     * Whether changing the password can work, which compares with the password of this same row.
+     * `user.password` says nothing: an account made with a social provider holds a random one.
+     */
+    private async hasPassword(userId: string): Promise<boolean> {
+        const account = await this.authAccountRepository.findProviderAccount(userId, 'credential');
+        return Boolean(account?.password);
     }
 
     /**

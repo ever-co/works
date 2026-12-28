@@ -31,6 +31,7 @@
 
 import type { Type } from '@nestjs/common';
 import { ActivityLogRepository } from './repositories/activity-log.repository';
+import { FeedReadStateRepository } from './repositories/feed-read-state.repository';
 import { AgentEmailAssignmentRepository } from './repositories/agent-email-assignment.repository';
 import { AgentRepoAttachmentRepository } from './repositories/agent-repo-attachment.repository';
 import { ApiKeyRepository } from './repositories/api-key.repository';
@@ -102,6 +103,7 @@ import { WorkspaceBackupRepository } from './repositories/workspace-backup.repos
 
 export const REPOSITORY_PROVIDERS: ReadonlyArray<Type<unknown>> = [
     ActivityLogRepository,
+    FeedReadStateRepository,
     AgentEmailAssignmentRepository,
     AgentInboxRepository,
     AgentRepoAttachmentRepository,

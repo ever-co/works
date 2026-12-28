@@ -41,6 +41,7 @@ import {
 } from '../entities/mission.entity';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
+import { NotificationService } from '../notifications/notification.service';
 import { MissionAttachment } from '../entities/mission-attachment.entity';
 import { MissionGoal } from '../entities/mission-goal.entity';
 import { WorkProposal } from '../entities/work-proposal.entity';
@@ -481,6 +482,8 @@ export class MissionsService {
         // template's catalog row, `custom-<uuid>`) is resolved the same way: absent, a custom
         // template is not applied.
         @Optional() private readonly moduleRef?: ModuleRef,
+        // Tells the owner that somebody else completed the Mission. TRAILING + @Optional().
+        @Optional() private readonly notifications?: NotificationService,
     ) {}
 
     /**
@@ -1350,12 +1353,15 @@ export class MissionsService {
      * user-authenticated surfaces, and the autonomous agent runtime
      * deliberately has no complete-mission tool (invariant I-4 -
      * outcome is never derived from task/idea counts either).
+     *
+     * `completedBy`: who did it, when it was not the owner. The owner is told then.
      */
     async complete(
         userId: string,
         missionId: string,
         outcome?: MissionOutcome | null,
         scope?: OwnershipScope,
+        completedBy?: string,
     ): Promise<MissionDto> {
         if (outcome != null && !Object.values(MissionOutcome).includes(outcome)) {
             throw new BadRequestException(
@@ -1378,7 +1384,30 @@ export class MissionsService {
             missionId,
             outcome: outcome ?? null,
         });
+        if (completedBy) {
+            await this.tellOwnerItIsCompleted(userId, dto, completedBy);
+        }
         return dto;
+    }
+
+    /** Best-effort: the Mission is completed already. */
+    private async tellOwnerItIsCompleted(
+        userId: string,
+        mission: MissionDto,
+        completedBy: string,
+    ): Promise<void> {
+        try {
+            await this.notifications?.notifyMissionCompleted({
+                userId,
+                missionId: mission.id,
+                missionTitle: mission.title,
+                completedBy,
+            });
+        } catch (error) {
+            this.logger.warn(
+                `Mission ${mission.id}: failed to tell its owner that it is completed: ${String(error)}`,
+            );
+        }
     }
 
     /**

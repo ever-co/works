@@ -1160,6 +1160,8 @@ export class AgentToolService {
             taskWorkIds?: Array<string | null>;
             /** See {@link resolveAllowedTools}. */
             conversationMessageId?: string;
+            /** A preview of a run: connected tool servers are neither started nor asked. */
+            withoutToolServers?: boolean;
         } = {
             runId: 'no-run',
             editsThisRunByFile: new Set(),
@@ -1197,7 +1199,8 @@ export class AgentToolService {
         // broken source contributes zero tools — never a failed run.
         // APW-08 T47 — an App Work run receives no MCP tool at all (FR-69), so the source is
         // not even asked: no stdio server is launched, no remote client is opened for it.
-        if (this.mcpTools && !appWorkTask) {
+        const asksToolServers = !appWorkTask && !runContext.withoutToolServers;
+        if (this.mcpTools && asksToolServers) {
             try {
                 // AW-17 — the run's Task and Mission ride along so a tool
                 // call's usage row lands in the run's receipt, the Task's

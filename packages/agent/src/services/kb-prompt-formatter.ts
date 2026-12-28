@@ -79,7 +79,7 @@ export interface FormatKbContextOptions {
 }
 
 const DEFAULT_MAX_CHARS = 16_000;
-const TRUNCATION_MARKER = '\n[…truncated]';
+export const KB_TRUNCATION_MARKER = '\n[…truncated]';
 const OPEN_TAG = '<kb>';
 const CLOSE_TAG = '</kb>';
 const DOC_SEPARATOR = '\n---\n';
@@ -206,7 +206,7 @@ export function formatKbContext(
     // backward, then append the truncation marker. We never split a
     // heading line; if even the headings + delimiters don't fit, the
     // entire block degrades to `<kb>\n[…truncated]\n</kb>`.
-    const fixedFrame = OPEN_TAG.length + 1 + CLOSE_TAG.length + 1 + TRUNCATION_MARKER.length; // \n on each side
+    const fixedFrame = OPEN_TAG.length + 1 + CLOSE_TAG.length + 1 + KB_TRUNCATION_MARKER.length; // \n on each side
     // Reserve space for every heading + every doc separator and the
     // final newline before the close tag.
     const headingsBudget = entries.map((e) => e.heading.length).reduce((acc, n) => acc + n, 0);
@@ -219,7 +219,7 @@ export function formatKbContext(
         // Even the shells + headings overshoot — return the minimal
         // truncation-only block. Pathological case; logged via the
         // marker but callers shouldn't ever feed this.
-        return `${OPEN_TAG}${TRUNCATION_MARKER}\n${CLOSE_TAG}`;
+        return `${OPEN_TAG}${KB_TRUNCATION_MARKER}\n${CLOSE_TAG}`;
     }
 
     const totalBodyBudget = maxChars - reservedNonBody;
@@ -249,5 +249,5 @@ export function formatKbContext(
         }
     }
 
-    return `${OPEN_TAG}\n${pieces.join('')}${TRUNCATION_MARKER}\n${CLOSE_TAG}`;
+    return `${OPEN_TAG}\n${pieces.join('')}${KB_TRUNCATION_MARKER}\n${CLOSE_TAG}`;
 }

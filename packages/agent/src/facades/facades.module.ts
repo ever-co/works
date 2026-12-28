@@ -7,6 +7,7 @@ import { AgentPluginsModule } from '../agent-plugins/agent-plugins.module';
 import { MergeApprovalModule } from '../agent-approvals/merge-approval.module';
 import { EmailSendPolicyModule } from '../email/email-send-policy.module';
 import { ModelRoutingModule } from '../model-routing/model-routing.module';
+import { WorkMetricsModule } from '../work-metrics/work-metrics.module';
 
 import { planWorkSi, WORK_SI_ROUTER } from '../model-routing/model-route-planner.rules';
 import { AiFacadeService } from './ai.facade';
@@ -170,6 +171,10 @@ const FACADES = [
         // the record a Run keeps of what answered). A DatabaseModule +
         // ActivityLogModule leaf with no facade imports, so it cannot cycle.
         ModelRoutingModule,
+        // The platform's own numbers about one Work, which MetricsFacadeService
+        // answers under the built-in source `work-metrics` (campaign Goals). A
+        // DatabaseModule-only leaf, so importing it here cannot cycle.
+        WorkMetricsModule,
     ],
     providers: [...FACADES, { provide: WORK_SI_ROUTER, useValue: Object.freeze({ planWorkSi }) }],
     exports: [...FACADES, WORK_SI_ROUTER],

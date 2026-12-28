@@ -246,7 +246,8 @@ Delete it from the Work's **Settings**, or with `POST /api/works/:id/delete`. Th
 - The **original project** is never deleted.
 - A **linked** repository, and a fork you already had before the App Work adopted it, are never deleted — asking for it is refused, not ignored.
 - A fork or private copy that **this App Work created** is deleted only when you explicitly ask. Leaving the option out always means _keep it_, for every client.
-- Deleting the app's stored data needs the Work's slug typed exactly.
+- Deleting the app's stored data needs the Work's slug typed exactly. The choice is made once: while a removal is running, the dialog shows what was chosen when it started, and deleting again doesn't change it.
+- The dialog names where the app runs. When that can't be read it says so, and stored data is kept.
 - Deleting stored data — with the Work, when removing the running App (`deleteData`), or one dependency's **Delete data** — is the Work **owner's** decision, made signed in to Ever Works; see [Decisions only the Work's owner can make](./app-runtime.md#decisions-only-the-works-owner-can-make).
 
 ## Builds, deployments and addresses
@@ -261,6 +262,10 @@ An App Work appears in the [App Launcher](./app-launcher.md) as soon as it is **
 
 - [App Builds & Deployments](./app-runtime.md) — build strategies, deploy targets, addresses and what the cluster receives.
 - [App Blueprints](./app-blueprints.md) — ready-made App specs, and the `ever-works/templates` listing.
+- [Automatic set-up](./app-provisioner.md) — an agent writes the App spec when no Blueprint matches.
+- [Builds](./app-builds.md) — reading the Builds tab.
+- [Values, databases and mail](./app-env-and-dependencies.md) — the Environment and Dependencies cards.
+- [When something goes wrong with an app](./app-works-trouble.md) — every message and what to do next.
 - [App Launcher](./app-launcher.md) — the top-bar tiles live App Works appear in.
 - [Work Kinds & Capabilities](./work-kinds.md) — the `app` row, and the fail-closed chip.
 - [Creating a Work](./creating-a-work.md) — every other way to create a Work.

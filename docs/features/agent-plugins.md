@@ -55,7 +55,7 @@ Three ways, in increasing order of how much the platform does for you:
 2. **From git or npm.** Requires an **allowlist entry** for that exact package
    name or git URL. Fetching code on someone's behalf is an operator decision,
    so it is one you have to make explicitly.
-3. **Built by Ever Works.** The platform can build a package from your own skills, though no screen or command starts that export yet (see below).
+3. **Built by Ever Works.** The platform builds a package from your own skills: choose them on the Skills page and download the zip (see below).
 
 A fetched package is validated before it is kept. One that fails is **deleted**,
 not left on disk, so it cannot be picked up later by the directory scanner.
@@ -96,9 +96,27 @@ allow it.
 
 ## Exporting your own skills
 
-The platform can build a conformant package from skills you have written, for
-use in any other client. No screen, API route or CLI command starts that export
-yet. To see the packages installed here, run:
+The platform builds a conformant package from skills in your workspace, for use
+in any other client. Open **Agents → Skills** and choose **Download as
+package**. Tick the skills, name the package and choose **Download package**:
+you get one zip with `plugin.json` and a `skills/<name>/` directory for each
+skill. A package holds at most 100 skills.
+
+The files attached to a skill travel with it: scripts in `scripts/`, references
+in `references/`, assets and configuration files in `assets/`. All of them
+together may be 50 MB. The instructions are copied as you wrote them, so a skill
+that names one of its files by its plain name should name its directory too.
+
+Over the API, send the package name and the skill ids to
+`POST /api/agent-plugins/export`:
+
+```json
+{ "name": "acme.writing", "skills": [{ "id": "<skill id>" }] }
+```
+
+The answer is the zip. A skill outside your current workspace answers 404.
+
+To see the packages installed here, run:
 
 ```bash
 ever-works plugins agent-plugins list
@@ -112,6 +130,10 @@ somebody else's client rather than here.
 If a skill's name cannot be expressed under the standard's naming rule, the
 export **tells you and suggests an alternative** rather than renaming it
 quietly — a renamed skill is a different skill to anything that references it.
+The dialog offers the suggested name for the package only, and the skill in your
+workspace keeps its own. The same happens when two chosen skills share one name,
+when a skill has no description, and when an attached file can no longer be
+read: the download stops and names the skill, so nothing goes missing unseen.
 
 ## Using the Ever Works MCP server elsewhere
 

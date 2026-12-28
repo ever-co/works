@@ -122,6 +122,14 @@ Two things about the file are worth knowing before you open it:
 A single download returns at most 10,000 matching entries, and it gives you no warning when it truncates. If your log is larger than that, narrow the filters — by Type or Status — and take several exports rather than one.
 :::
 
+## Taking the runs with you
+
+**Download CSV** at the end of the filter bar in the **Runs** view (and in the **Ledger** view at `/agents/activity`) saves the runs of the day, week or month on screen as one file. It holds every run your filters match, not only the rows loaded so far: pick **Month**, step to November, choose an Agent, and the file is what that Agent did in November.
+
+One line is one run: when it started, finished and was created (UTC), how long it took in milliseconds, the Agent, the trigger, the outcome, the model, the tokens, the cost in cents, the Mission, the Task, the Work, the first 500 characters of its summary, and the ids. An empty cell means that the number was not measured, never that it was zero. Trigger and outcome are the raw values (`heartbeat` is **Scheduled**, `completed` is **Succeeded**).
+
+A file holds at most 50,000 runs and 92 days. A larger one is refused before it starts, so a file you receive is always complete: choose a shorter window or narrower filters. You can download ten files a minute.
+
 ## The Schedules view
 
 The **Schedules** toggle in the page header swaps the log for everything scheduled to run across your account, gathered from every source in one list: **Recurring task**, **Agent heartbeat**, **Work schedule**, **Mission tick**, **Source validation**, **Data sync**, **Inbound trigger**, **Computer** and **Upstream sync**.
@@ -133,6 +141,25 @@ The menu at the end of each row has **Run now**, **Pause**, **Resume**, **Edit**
 
 A **Work schedule** runs, pauses and resumes here just as on the Work's own schedule page, for everyone who may change that Work. A **Data sync** has **Run now** only: how often it runs is set on the Work. While the whole Work is paused, both wait until you resume the Work.
 :::
+
+### The calendar
+
+**List** and **Calendar** at the top of the view show the same schedules with the same filters. The calendar has a **Week** and a **Month**, with arrows, **Today** and all times in your time zone. Each time is a chip with its hour, the name and a word: **Planned**, **Paused**, **Running**, **Ran**, **Failed**, **Did not run** or **Unknown**. Click a chip for the details and the links to the schedule and its run. A crowded cell shows a few chips and **+5 more**; what failed or did not run is shown before the rest. A schedule that runs more than twelve times a day gets one chip for the whole day. On a phone the days stand one below the other. The address keeps the calendar and its days, so you can share the link.
+
+- **Did not run** appears only when the source would have left a record. A Mission leaves none when it stays quiet, so those times are **Unknown**, and so are times whose runs are deleted by now.
+- Times are drawn from the cadence the schedule has today. For Work schedules and data syncs the past shows the runs on record.
+- At most 500 times per schedule and 2,000 in all fit. The rare schedules come first, and a line names every schedule that did not fit.
+- Inbound triggers and other schedules that run on an event have no time to show. A line counts them.
+
+The same answer is available from the API as `GET /api/schedules/calendar?from=…&to=…`, for up to 92 days at once.
+
+### Pause everything
+
+When something goes wrong and you cannot tell which schedule it is, **Pause everything** at the top of the view stops all of them. The question names how many schedules will be paused, whether heartbeats and whole missions are among them, how many stay on because they are managed elsewhere or are not yours to pause, and how many runs are going on. Those runs are not stopped, and a link shows them. Type `PAUSE` to go on. To pause the schedules of one agent, pick it in the agent filter and use **Pause all schedules of** that agent: one click is enough there.
+
+Nothing is deleted. For 15 minutes a line on the view says what was paused and offers **Undo**, which resumes exactly those schedules. One that somebody changed, resumed or removed in the meantime is left alone and counted. After that you resume them one by one: **Show the paused schedules** lists them. One pause covers up to 500 schedules.
+
+The API has the same in `GET /api/schedules/disable-all/preview`, `POST /api/schedules/disable-all` and `POST /api/schedules/bulk/:bulkActionId/undo`.
 
 ### Inbound triggers
 
@@ -160,9 +187,11 @@ Rotating twice inside the same 24 hours does **not** give you two live old secre
 - **Reading back.** Older entries load as you scroll, or with **Load older**. The view reads back **90 days**; past that, or after 20 pages in one visit, it stops and points you to the Log.
 - **Who did it.** A line names the actor as it was when the entry was written, so renaming or deleting an agent later does not change its past lines. That holds for entries that saved the actor's name when they were written, as new entries normally do. Entries from before Live Feed saved no name: they show the agent's current name, so renaming the agent changes them too, and once the agent is deleted they read "A deleted agent". Something you did to an agent — exporting or importing it, for example — is your line, not the agent's; it still shows up when you filter by that agent and still opens it.
 - **Runs of an agent.** Every run that a Task, a chat, an event or **Run now** starts writes two lines: one when the agent starts and one when it finishes or fails. A job that is retried adds no second line. A scheduled run writes one line, when it ends. A Task that an agent does on one of your own computers writes no such lines yet.
+- **Where you stopped.** Above the entries that arrived since your last visit it says **New** with their number, and above the newest entry you have already seen it says **You stopped here**. Both stay where they are for the whole visit, also when you open an entry and come back. An entry counts as seen once the newest entry has been on screen with the feed in front of you for 3 seconds, without filters. **Mark all seen** does it at once. What you did yourself is never counted as new, and each organization has its own mark. While you are on another view of the page, the **Live Feed** tab shows how many entries are new.
+- **While you were away.** After at least 30 minutes away, a card on top says how long you were gone and what happened: how many entries of each kind and which agents were busiest. Select a number to see exactly those entries, and select it again to get your usual filters back. The card counts records and uses no AI. It looks back 7 days and counts the newest 1,000 entries at most, and says so when that left something out. Close it and it stays closed until your next absence. If the counts cannot be made, the card says so and the feed below still works.
 - **Refreshing.** The view checks for new entries every 10 seconds while the tab is in the foreground. When more arrived than fits one page, it loads everything between the newest entry and what you already have, so nothing is skipped; after a very large burst it starts the list over from the newest entry instead, and **Load older** reaches the rest.
 
-Keyboard, when no text field has focus: `j` / `k` move between lines, `Enter` or `o` opens the selected line, `Esc` clears the selection, `a` opens the agent picker, `1`–`5` toggle the kinds in order, `x` toggles **Only failed**, and `Shift`+`L` loads older entries.
+Keyboard, when no text field has focus: `j` / `k` move between lines, `Enter` or `o` opens the selected line, `Esc` clears the selection, `a` opens the agent picker, `1`–`5` toggle the kinds in order, `x` toggles **Only failed**, `m` marks everything as seen, and `Shift`+`L` loads older entries.
 
 ## Per-Work feed vs the global Log
 

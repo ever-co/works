@@ -48,6 +48,14 @@ a read always answers `storage: "db"`.
 | GET    | `/api/agents/:id/files/:name/revisions/:revisionId`         | The text of one version: `{id, savedAt, body}`.                                                                                                                             |
 | POST   | `/api/agents/:id/files/:name/revisions`                     | Keep a text among the versions and leave the file as it is. Body: `{body}`. Same cap and secret-scan (60/min).                                                              |
 | POST   | `/api/agents/:id/files/:name/revisions/:revisionId/restore` | Make a version the text of the file again. Returns `{newHash, replacedHash, body}`; the replaced text stays a version (60/min).                                             |
+| GET    | `/api/agents/:id/context-load`                              | How much of each section the Agent reads in a scheduled run, measured from the saved texts. Starts no run.                                                                  |
+
+`context-load` answers `{total, sections, files, skills}`. `total` and each of
+`sections` hold `usedTokens`, `budgetTokens` (`null` without a limit of its
+own), `skippedTokens` and `state` (`under` 90 % of the limit, `near`, `over`).
+Each of `files` holds `skippedCharacters`: a text that is too long loses its
+beginning, so that many characters at the start of the file are not read.
+`skills` names the skills left out because they do not fit.
 
 Every save writes a version: the text, its time and who wrote it (a person,
 the Agent, or `system` for a text from before versions were kept or from an
@@ -63,15 +71,23 @@ did, and the save can be repeated with the new hash.
 
 Per-Agent JSON envelope round-trip (Phase 6a, N5 override).
 
-| Method | Path                                                               | Description                                                                                               |
-| ------ | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| GET    | `/api/agents/:id/export`                                           | Returns `AgentExportEnvelope` (identity / model / runtime / avatar / files / bindings / budget). (30/min) |
-| POST   | `/api/agents/import?onConflict=&scope=&missionId=&ideaId=&workId=` | Import an envelope. Conflict modes: `skip` / `overwrite` / `rename` (default rename). (30/min)            |
+| Method | Path                                                               | Description                                                                                                                                                      |
+| ------ | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | `/api/agents/:id/export`                                           | Returns `AgentExportEnvelope` (identity / model / runtime / avatar / files / bindings / budget). `?portable=true` leaves out every id of the workspace. (30/min) |
+| POST   | `/api/agents/import?onConflict=&scope=&missionId=&ideaId=&workId=` | Import an envelope. Conflict modes: `skip` / `overwrite` / `rename` (default rename). (30/min)                                                                   |
 
 The import answers `201` with `{ created, conflictResolution, originalSlug, finalSlug, warnings }`.
 `warnings` holds one sentence for each part left out of the Agent. Today that is
 a schedule with no upcoming time, or one longer than 64 characters: a new Agent
 is created without a schedule, and an overwritten Agent keeps the one it had.
+
+## Preview the prompt
+
+| Method | Path                      | Description                                                                                |
+| ------ | ------------------------- | ------------------------------------------------------------------------------------------ |
+| POST   | `/api/agents/:id/dry-run` | What `run-now` would send. No body. Calls no model, stores no run, uses no budget (30/min) |
+
+The answer holds `systemMessage` and `userMessage` with secrets taken out, the size of each of the `parts`, the `skills` with those left out, the names of the `tools`, `provider` and `modelId`. `inputCostUsd` is the estimated input cost of the first call, or `null` when no price is known. See [Preview prompt](../features/agents.md#preview-prompt).
 
 ## Notes
 

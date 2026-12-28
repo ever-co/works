@@ -331,3 +331,41 @@ describe('WorkProposalsSection — dashboard preview (Phase 5 PR O)', () => {
         expect(screen.getByText('Idea b')).toBeTruthy();
     });
 });
+
+describe('WorkProposalsSection: research about the person is off', () => {
+    const settingHref = '/settings/work-agent#idea-research';
+
+    it('"Suggest more" explains why nothing comes and asks the server for nothing', () => {
+        refreshProposalsMock.mockClear();
+        render(
+            <WorkProposalsSection
+                initialProposals={[mkIdea('a')]}
+                initiallyResearching={false}
+                initiallyCanRefresh={false}
+                initialRefreshDisabledReason="research-off"
+            />,
+        );
+        expect(screen.queryByText('link')).toBeNull();
+
+        fireEvent.click(screen.getByRole('button', { name: 'actions.refresh' }));
+
+        expect(screen.getByRole('status').textContent).toContain('note');
+        expect(screen.getByText('link').getAttribute('href')).toBe(settingHref);
+        expect(refreshProposalsMock).not.toHaveBeenCalled();
+    });
+
+    it('the empty block says so instead of promising new suggestions', () => {
+        render(
+            <WorkProposalsSection
+                initialProposals={[]}
+                initiallyResearching={false}
+                initiallyCanRefresh={false}
+                initialRefreshDisabledReason="research-off"
+            />,
+        );
+
+        expect(screen.queryByText('empty.subtitle')).toBeNull();
+        expect(screen.getByText('link').getAttribute('href')).toBe(settingHref);
+        expect(screen.queryByRole('button', { name: 'actions.refresh' })).toBeNull();
+    });
+});

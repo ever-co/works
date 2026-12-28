@@ -37,5 +37,5 @@ export function App() {
 		return <WizardView bridge={bridge} onEnrolled={setIdentity} />;
 	}
 
-	return <StatusScreen bridge={bridge} identity={identity} onUnenrolled={refresh} />;
+	return <StatusScreen bridge={bridge} identity={identity} onUnenrolled={refresh} onOfferSaved={refresh} />;
 }

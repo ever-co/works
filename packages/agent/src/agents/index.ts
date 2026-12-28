@@ -16,8 +16,10 @@ export * from './context-file-history.service';
 export * from './agent-schedule-dispatcher.service';
 export * from './agent-export.service';
 export * from './prompt-assembler.service';
+export * from './context-budget.service';
 export * from './agent-run.service';
 export * from './run-budget-stop';
+export * from './agent-prompt-preview.service';
 // Session detail (Feature K) — timeline-capture constants + preview
 // helpers, shared with the api-side detail endpoint.
 export * from './run-capture';

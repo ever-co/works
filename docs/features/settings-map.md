@@ -25,7 +25,7 @@ keeps what you typed and a message says what to do: try again, or first check wh
 | **Preferences**     | Theme (light, dark or system), the App Launcher position where the launcher is on, and the language Ever Works uses in this browser and in the emails it sends you.                                                                                                                                      |
 | **Organization**    | The organizations you belong to and, for the one you pick, its Vision, its merge policy and its members and invitations. See [Teams & Organizations](../advanced/teams-and-organizations.md).                                                                                                            |
 | **Sharing**         | One link to a read-only view of an Organization's Task board, for people without an account: turn it on or off, preview it, regenerate the link. See [Settings → Sharing](./organizations.md#settings--sharing).                                                                                         |
-| **Security**        | Changing your password, and connecting or disconnecting Ever ID under **Connected identities** when your installation offers it. See [Ever ID](./ever-id.md).                                                                                                                                            |
+| **Security**        | Changing your password, seeing where you are signed in and signing out a lost device, and connecting or disconnecting Ever ID under **Connected identities** when your installation offers it. See [Ever ID](./ever-id.md).                                                                              |
 | **API Keys**        | Programmatic keys for the REST API and the CLI. See [API Keys](./api-keys.md).                                                                                                                                                                                                                           |
 | **Data**            | Take a dated [backup of the workspace](./workspace-backup.md), export your account data as JSON, import it back, and sync your configuration to a private GitHub repository. See [Data Management](./data-management.md).                                                                                |
 | **GitHub App**      | The Ever Works GitHub App installations linked to this workspace — inspect them, re-sync the repository snapshot, and onboard a repository.                                                                                                                                                              |
@@ -124,6 +124,10 @@ key was refused, the next calls use the one below it; the row marked **Used firs
 - A provider can have up to 8 accounts and a workspace up to 32.
 - In an organization everybody can see the accounts; where the installation enforces the admin role, only admins can
   change them.
+
+People who may change the accounts also see one line under the header of every page when a provider refuses a key, when
+a key has expired, or in its last three days. The line says which account takes over. Closing it lasts until the problem
+changes.
 
 A key set for a Work itself still wins for that Work. Without a working account, calls use the key in the provider's
 own settings under **Plugins**, as before.
@@ -257,6 +261,7 @@ fourth is reached by its address only. All four are ordinary, linkable URLs.
 | Page                            | Route                              | Reached from                                                                                                     |
 | ------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | **Billing → Payment method**    | `/settings/billing/payment-method` | The **Manage payment methods** link on the Billing page's payment card.                                          |
+| **Billing → Price list**        | `/settings/billing/price-list`     | The **See what a credit buys** link on Billing and on Usage & Credits.                                           |
 | **Usage & Credits → Costs**     | `/settings/usage?tab=costs`        | The **Costs** tab at the top of Usage & Credits — see [above](#the-costs-tab).                                   |
 | **Usage & Credits → Breakdown** | `/settings/usage?tab=breakdown`    | The **Breakdown** tab at the top of Usage & Credits, see [above](#the-breakdown-tab).                            |
 | **Ever ID administration**      | `/settings/admin/ever-id`          | Its address only, for platform administrators; others get a 404. See [Ever ID](./ever-id.md#for-administrators). |

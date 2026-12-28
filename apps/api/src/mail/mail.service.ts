@@ -27,6 +27,7 @@ import {
     formatPercent,
     hasEmailPhrase,
     lengthOfTime,
+    withOwnSentence,
     writtenEmail,
     type EmailTextOptions,
     type TextValues,
@@ -738,6 +739,11 @@ export class MailService {
             actionLabel?: string | null;
             settingsPath: string;
             /**
+             * Replaces the "You get this because {eventTitle} is on for Email." line, for
+             * an email that no switch causes. Plain text, already in the recipient's language.
+             */
+            reason?: string;
+            /**
              * The language stored for the recipient's account; none means English. Only the
              * e-mail around them is translated: title and message come from their producer.
              */
@@ -771,11 +777,14 @@ export class MailService {
             },
             NOTIFICATION_TEXT,
         );
+        const mailContext = context.reason
+            ? withOwnSentence(written, 'reason', context.reason)
+            : written.context;
         const mail = {
             to: recipient,
             subject: written.subject,
             template: 'notification',
-            context: written.context,
+            context: mailContext,
         };
         if (options.strict) {
             await this.mailerService.sendMail(mail, { ...PERSONAL_MAIL, strict: true });

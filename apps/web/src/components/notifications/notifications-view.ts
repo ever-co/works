@@ -21,6 +21,27 @@ export const NOTIFICATION_CATEGORIES: readonly NotificationCategory[] = [
 export interface NotificationsView {
     unreadOnly: boolean;
     category: NotificationCategory | null;
+    /** The notifications written while In-app was off for their event, and no others. */
+    mutedOnly?: boolean;
+}
+
+export const SHOWN_NOTIFICATIONS = ['all', 'unread', 'muted'] as const;
+
+export type ShownNotifications = (typeof SHOWN_NOTIFICATIONS)[number];
+
+export function shownIn(view: NotificationsView): ShownNotifications {
+    if (view.mutedOnly) return 'muted';
+    if (view.unreadOnly) return 'unread';
+    return 'all';
+}
+
+export function viewShowing(
+    shown: ShownNotifications,
+    category: NotificationCategory | null,
+): NotificationsView {
+    const view: NotificationsView = { unreadOnly: shown === 'unread', category };
+    if (shown === 'muted') view.mutedOnly = true;
+    return view;
 }
 
 export interface NotificationsPage {
@@ -39,16 +60,18 @@ export function parseNotificationsView(params: {
     show?: SearchParam;
     category?: SearchParam;
 }): NotificationsView {
+    const show = firstParam(params.show);
     const category = firstParam(params.category);
-    return {
-        unreadOnly: firstParam(params.show) === 'unread',
-        category: NOTIFICATION_CATEGORIES.find((known) => known === category) ?? null,
-    };
+    return viewShowing(
+        SHOWN_NOTIFICATIONS.find((known) => known === show) ?? 'all',
+        NOTIFICATION_CATEGORIES.find((known) => known === category) ?? null,
+    );
 }
 
 export function notificationsHref(view: NotificationsView): string {
     const params = new URLSearchParams();
-    if (view.unreadOnly) params.set('show', 'unread');
+    const shown = shownIn(view);
+    if (shown !== 'all') params.set('show', shown);
     if (view.category) params.set('category', view.category);
     const query = params.toString();
     if (!query) return ROUTES.DASHBOARD_NOTIFICATIONS;
@@ -65,6 +88,7 @@ export function notificationsQuery(
         offset,
         ...(view.unreadOnly ? { unreadOnly: true } : {}),
         ...(view.category ? { category: view.category } : {}),
+        ...(view.mutedOnly ? { silentOnly: true } : {}),
     };
 }
 

@@ -19,13 +19,16 @@ import {
     decisionConfidencePercent,
     type InboxDecision,
     type InboxReplyOutcome,
+    type InboxUndoOutcome,
 } from '@/lib/api/inbox.shared';
 import type { AgentActionRiskFlag } from '@/lib/api/agent-approvals';
 import { InboxAnswerSummary } from './InboxAnswerSummary';
+import { InboxAnswerUndo } from './InboxAnswerUndo';
 import { InboxFleetSource } from './InboxFleetSource';
 import { InboxIntegrationSource } from './InboxIntegrationSource';
 import { InboxSessionSource } from './InboxSessionSource';
 import { InboxReplyComposer } from './InboxReplyComposer';
+import { InboxWithdrawnAnswers } from './InboxWithdrawnAnswers';
 
 /** What happened to the work behind an answer given in this session. */
 export type DecisionOutcomeKey =
@@ -41,6 +44,7 @@ interface InboxDecisionDetailProps {
     onNext: (() => void) | null;
     onSendingChange: (sending: boolean) => void;
     onReplied: (outcome: InboxReplyOutcome) => void;
+    onUndone: (outcome: InboxUndoOutcome) => void;
     /** This decision is being archived or restored right now. */
     archiving: boolean;
     /** A decision is being archived or answered: one change at a time. */
@@ -81,6 +85,7 @@ export function InboxDecisionDetail({
     onNext,
     onSendingChange,
     onReplied,
+    onUndone,
     archiving,
     archiveBlocked,
     onSetArchived,
@@ -305,6 +310,8 @@ export function InboxDecisionDetail({
                 </div>
             )}
 
+            <InboxWithdrawnAnswers item={decision} />
+
             {decision.status === 'open' && (
                 <>
                     {context.blocking && (
@@ -348,6 +355,16 @@ export function InboxDecisionDetail({
             )}
 
             {hasAnswer && <InboxAnswerSummary item={decision} />}
+
+            {decision.status === 'answered' && (
+                <InboxAnswerUndo
+                    key={`${decision.id}:${decision.answeredAt}`}
+                    item={decision}
+                    agentName={agentName}
+                    onSendingChange={onSendingChange}
+                    onUndone={onUndone}
+                />
+            )}
 
             {decision.status === 'archived' && (
                 <div

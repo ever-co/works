@@ -48,6 +48,33 @@
             "reviewedAt": "2026-09-14"
         },
         {
+            "source": "docs/features/app-works.md",
+            "section": "start-here",
+            "order": 50,
+            "summary": "Run an existing GitHub repository as a Work: link, fork or copy it, and let agents keep changing it.",
+            "keywords": [
+                "app work",
+                "github repository",
+                "fork",
+                "private copy",
+                "open source app",
+                "run an app",
+                "import repository",
+                "app spec",
+                "works.yml",
+                "license"
+            ],
+            "documents": ["DASHBOARD_WORK_UPSTREAM", "DASHBOARD_WORK_SETTINGS_APP_SPEC"],
+            "related": [
+                "app-provisioner",
+                "app-builds",
+                "app-runtime",
+                "app-works-trouble",
+                "creating-a-work"
+            ],
+            "reviewedAt": "2026-12-28"
+        },
+        {
             "source": "docs/features/missions.md",
             "section": "running-the-loop",
             "order": 10,
@@ -136,6 +163,71 @@
             "documents": ["DASHBOARD_GOALS", "DASHBOARD_GOALS_NEW"],
             "related": ["missions", "agents", "tasks"],
             "reviewedAt": "2026-09-14"
+        },
+        {
+            "source": "docs/features/app-provisioner.md",
+            "section": "running-the-loop",
+            "order": 80,
+            "summary": "An agent reads the repository and proposes how to build and run it, as a pull request you review.",
+            "keywords": [
+                "app work",
+                "provisioning",
+                "provision",
+                "set up app",
+                "app spec",
+                "no blueprint",
+                "works.yml"
+            ],
+            "documents": ["DASHBOARD_WORK_SETTINGS_APP_SPEC"],
+            "related": ["app-works", "app-builds", "app-works-trouble", "agents"],
+            "reviewedAt": "2026-12-28"
+        },
+        {
+            "source": "docs/features/app-builds.md",
+            "section": "running-the-loop",
+            "order": 85,
+            "summary": "Read a Build of your app: what started it, its status, whether it can be deployed, and the build settings.",
+            "keywords": [
+                "app work",
+                "build",
+                "image",
+                "dockerfile",
+                "github actions",
+                "pull token",
+                "runner",
+                "deployable",
+                "rebuild",
+                "larger runner"
+            ],
+            "documents": ["DASHBOARD_WORK_BUILDS"],
+            "related": [
+                "app-works",
+                "app-runtime",
+                "app-env-and-dependencies",
+                "app-works-trouble"
+            ],
+            "reviewedAt": "2026-12-28"
+        },
+        {
+            "source": "docs/features/app-runtime.md",
+            "section": "running-the-loop",
+            "order": 90,
+            "summary": "Where your app runs, how to deploy it to your own cluster, and which address it gets.",
+            "keywords": [
+                "app work",
+                "deploy app",
+                "deployment",
+                "kubernetes",
+                "cluster",
+                "kubeconfig",
+                "deploy target",
+                "ghcr",
+                "app address",
+                "roll back"
+            ],
+            "documents": ["DASHBOARD_WORK_BUILDS"],
+            "related": ["app-works", "app-builds", "app-env-and-dependencies", "app-works-trouble"],
+            "reviewedAt": "2026-12-28"
         },
         {
             "source": "docs/features/agents.md",
@@ -240,6 +332,48 @@
             "reviewedAt": "2026-09-14"
         },
         {
+            "source": "docs/features/app-env-and-dependencies.md",
+            "section": "setup-and-connections",
+            "order": 50,
+            "summary": "Set the values your app needs, import a .env file, rotate a secret, and connect its database, storage and mail.",
+            "keywords": [
+                "app work",
+                "environment variable",
+                "env",
+                "secret",
+                "api key",
+                ".env",
+                "postgres",
+                "redis",
+                "smtp",
+                "database",
+                "object storage",
+                "rotate"
+            ],
+            "documents": [],
+            "related": ["app-works", "app-builds", "app-runtime", "app-works-trouble"],
+            "reviewedAt": "2026-12-28"
+        },
+        {
+            "source": "docs/features/app-launcher.md",
+            "section": "setup-and-connections",
+            "order": 60,
+            "summary": "The panel that opens the Ever apps and your live Works, with your pins, hides and order.",
+            "keywords": [
+                "app launcher",
+                "app work",
+                "tiles",
+                "pin app",
+                "hide app",
+                "switch app",
+                "manage apps",
+                "my apps"
+            ],
+            "documents": ["DASHBOARD_SETTINGS_APP_LAUNCHER"],
+            "related": ["app-works", "dashboard", "settings-map"],
+            "reviewedAt": "2026-12-28"
+        },
+        {
             "source": "docs/features/budgets-and-usage.md",
             "section": "money-and-limits",
             "order": 10,
@@ -258,8 +392,12 @@
             "section": "money-and-limits",
             "order": 20,
             "summary": "Credits, the ledger, the Billing and Usage & Credits pages, plans and seats.",
-            "keywords": ["credits", "billing", "invoice", "plan", "seats", "payment"],
-            "documents": ["DASHBOARD_SETTINGS_BILLING", "DASHBOARD_SETTINGS_PAYMENT_METHOD"],
+            "keywords": ["credits", "billing", "invoice", "plan", "seats", "payment", "price list"],
+            "documents": [
+                "DASHBOARD_SETTINGS_BILLING",
+                "DASHBOARD_SETTINGS_PAYMENT_METHOD",
+                "DASHBOARD_SETTINGS_PRICE_LIST"
+            ],
             "related": ["budgets-and-usage", "settings-map"],
             "reviewedAt": "2026-09-14"
         },
@@ -292,6 +430,39 @@
             "documents": ["DASHBOARD_SETTINGS_JOB_RUNTIME"],
             "related": ["sessions-and-steering", "plugins", "getting-started"],
             "reviewedAt": "2026-09-14"
+        },
+        {
+            "source": "docs/features/app-works-trouble.md",
+            "section": "when-something-goes-wrong",
+            "order": 40,
+            "summary": "Every message an App Work shows when something is wrong, what it means and what to do next.",
+            "keywords": [
+                "app work",
+                "build failed",
+                "build blocked",
+                "deploy failed",
+                "app down",
+                "app not running",
+                "out of memory",
+                "missing value",
+                "kubeconfig",
+                "error",
+                "cannot deploy",
+                "logs"
+            ],
+            "documents": [
+                "DASHBOARD_WORK_BUILDS",
+                "DASHBOARD_WORK_UPSTREAM",
+                "DASHBOARD_WORK_SETTINGS_APP_SPEC"
+            ],
+            "related": [
+                "app-works",
+                "app-builds",
+                "app-env-and-dependencies",
+                "app-provisioner",
+                "app-runtime"
+            ],
+            "reviewedAt": "2026-12-28"
         }
     ]
 }

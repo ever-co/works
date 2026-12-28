@@ -1,4 +1,4 @@
-import { normalizeRecordListView } from '@ever-works/contracts';
+import { normalizeRecordListView, type WorkMetricsSourceStatus } from '@ever-works/contracts';
 import {
     BadRequestException,
     Body,
@@ -66,6 +66,7 @@ import {
  *   POST   /api/me/goals                   create (status=draft)
  *   GET    /api/me/goals/:id               get one
  *   GET    /api/me/goals/:id/samples       observation history
+ *   GET    /api/me/goals/:id/metric-source  whether the Work number can be read
  *   PATCH  /api/me/goals/:id               partial update (incl. outcome override)
  *   DELETE /api/me/goals/:id               delete (cascades samples + links)
  *   POST   /api/me/goals/:id/activate      (draft|paused|completed) → active
@@ -230,6 +231,19 @@ export class GoalsController {
             this.parseIntParam(limit, 'limit', 1, 500) ?? 100,
             this.scopeContext?.getScope(),
         );
+    }
+
+    @Get(':id/metric-source')
+    @ApiOperation({
+        summary:
+            "Whether the goal's Work number can be read now, and what is missing when it can't. Reads no metric. Goals on another metric source answer state 'notChecked'.",
+    })
+    @HttpCode(HttpStatus.OK)
+    async metricSource(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+    ): Promise<WorkMetricsSourceStatus> {
+        return this.service.getMetricSourceStatus(auth.userId, id, this.scopeContext?.getScope());
     }
 
     @Patch(':id')

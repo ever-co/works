@@ -6,6 +6,7 @@ import {
     EmailMessageRepository,
     EmailConversationRepository,
     UserRepository,
+    AgentRepository,
 } from '@src/database';
 import { isTrustedSender } from './inbound-email-trust';
 import { optionalTextWithNulMarked, optionalTextWithoutNul } from '@src/utils/sanitize.util';
@@ -24,9 +25,11 @@ import {
     type AgentInboundEmailDispatchPayload,
     type AgentInboundEmailDispatchResult,
     type InboundEmailAttachmentStore,
+    type InboundEmailTaskResult,
     type InboundEmailTaskSpawner,
     type InboundEmailTaskSpawnerInput,
 } from './agent-inbound-email-dispatcher';
+import { NotificationService } from './notification.service';
 
 /**
  * The sender's texts as PostgreSQL can store and query them: the subject and
@@ -294,7 +297,35 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
         // appended LAST; unbound, only their own mailboxes and the configured
         // list are trusted (more mail waits for the owner, never less).
         @Optional() private readonly users?: UserRepository,
+        // Tell the owner that their Agent received an email, naming the Agent.
+        // @Optional() and appended LAST.
+        @Optional() private readonly notifications?: NotificationService,
+        @Optional() private readonly agents?: AgentRepository,
     ) {}
+
+    /** Best-effort: the message is stored and handed to the Agent already. */
+    private async tellOwner(
+        userId: string,
+        agentId: string,
+        emailMessageId: string,
+        from: string,
+    ): Promise<void> {
+        if (!this.notifications) return;
+        try {
+            const agent = await this.agents?.findById(agentId);
+            await this.notifications.notifyAgentInboundEmail({
+                userId,
+                agentId,
+                agentName: agent?.name ?? '',
+                emailMessageId,
+                from: normalizeEmailAddress(from),
+            });
+        } catch (error) {
+            this.logger.warn(
+                `Could not tell the owner about inbound message ${emailMessageId}: ${String(error)}`,
+            );
+        }
+    }
 
     /**
      * Prompt-injection hardening — whether this email's sender is trusted
@@ -486,6 +517,7 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
         const message = await this.persistMessage(payload, address, agentId, null, attachments);
 
         let taskId: string | undefined;
+        let ownerTold = false;
         if (this.taskSpawner) {
             const input: InboundEmailTaskSpawnerInput = {
                 agentId,
@@ -516,19 +548,23 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
             // that Task instead of spawning another one.
             const joined = await this.joinThreadTask(payload, userId, agentId, input);
             if (joined) {
-                await this.linkTask(message.id, joined);
+                await this.linkTask(message.id, joined.taskId);
+                if (!joined.ownerTold) {
+                    await this.tellOwner(userId, agentId, message.id, payload.from);
+                }
                 return {
                     handled: true,
                     agentId,
                     mode: 'task-spawn',
                     emailMessageId: message.id,
-                    taskId: joined,
+                    taskId: joined.taskId,
                     threaded: true,
                 };
             }
 
             const spawned = await this.taskSpawner.spawnTaskForInboundEmail(input);
             taskId = spawned?.taskId;
+            ownerTold = spawned?.ownerTold ?? false;
             if (taskId) {
                 // EW-P4-3 — the message and the Task it created are linked, so
                 // a later reply can thread onto the Task.
@@ -541,6 +577,9 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
             );
         }
 
+        if (!ownerTold) {
+            await this.tellOwner(userId, agentId, message.id, payload.from);
+        }
         return { handled: true, agentId, mode: 'task-spawn', emailMessageId: message.id, taskId };
     }
 
@@ -608,6 +647,7 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
         await this.conversations
             .touchLastMessageAt(conversation.id, payload.receivedAt)
             .catch(() => {});
+        await this.tellOwner(userId, agentId, message.id, payload.from);
 
         return {
             handled: true,
@@ -680,7 +720,7 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
     }
 
     /**
-     * EW-P4-3 — deliver a threaded reply to its Task: the Task id when the
+     * EW-P4-3 — deliver a threaded reply to its Task: that Task when the
      * spawner took it, `null` when there is no Task to join, the adapter cannot
      * append, or appending failed (the caller then spawns a new Task, so the
      * reply is never lost).
@@ -690,7 +730,7 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
         userId: string,
         agentId: string,
         input: InboundEmailTaskSpawnerInput,
-    ): Promise<string | null> {
+    ): Promise<InboundEmailTaskResult | null> {
         const append = this.taskSpawner?.appendInboundEmailToTask;
         if (typeof append !== 'function') return null;
         const parent = await this.findThreadParent(
@@ -702,7 +742,7 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
         if (!parent?.taskId) return null;
         try {
             const joined = await append.call(this.taskSpawner, { ...input, taskId: parent.taskId });
-            return joined?.taskId ?? null;
+            return joined?.taskId ? joined : null;
         } catch (error) {
             this.logger.warn(
                 `Could not append inbound message ${input.emailMessageId} to task ${parent.taskId}; spawning a new task — ${

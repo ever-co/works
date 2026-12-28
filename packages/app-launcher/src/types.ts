@@ -118,6 +118,8 @@ export interface AppLauncherListResponse {
 		scopeKey: string;
 		/** How many Works this scope holds, so **View all {count}** is exact (FR-4). */
 		worksTotal: number;
+		/** How many live Works the person has hidden (S13); an older API does not send it. */
+		worksHidden?: number;
 		/**
 		 * How many items are **eligible** in this scope, counted before the
 		 * response cap and before FR-63's filter — the number the **Showing 200
@@ -211,6 +213,8 @@ export interface LauncherStrings {
 	manageLink: string;
 	/** S8's empty-state line (spec §6.2). */
 	emptyWorks: string;
+	/** S13's line when the person has hidden every one of their apps (spec §6.2). */
+	allHidden: string;
 	/** S8's button with App Works available (FR-64). */
 	emptyWorksCreateApp: string;
 	/** S8's button without App Works (FR-64). */

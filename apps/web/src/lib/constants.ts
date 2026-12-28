@@ -160,6 +160,7 @@ export const ROUTES = {
     DASHBOARD_IDEA: (id: string) => `/ideas/${id}`,
     DASHBOARD_WORKS: '/works',
     DASHBOARD_WORKS_NEW: '/works/new',
+    DASHBOARD_PROJECT_NEW: '/works/new/project',
     DASHBOARD_WORK: (id: string) => `/works/${id}`,
     DASHBOARD_WORK_ACTIVITY: (id: string) => `/works/${id}/activity`,
     // APW-02 T30 (Resolution R-8) — the ONE Upstream tab: relation, readiness,
@@ -192,6 +193,7 @@ export const ROUTES = {
     // route itself is T17's page; this constant exists so the tab, the page and
     // `recheckAppSpecAction`'s `revalidatePath` all build the same href.
     DASHBOARD_WORK_SETTINGS_APP_SPEC: (id: string) => `/works/${id}/settings/app-spec`,
+    DASHBOARD_WORK_SKILLS: (id: string) => `/works/${id}/skills`,
     DASHBOARD_WORK_PLUGINS: (id: string) => `/works/${id}/plugins`,
     // Plugins
     DASHBOARD_PLUGINS: '/plugins',
@@ -310,6 +312,8 @@ export const ROUTES = {
     DASHBOARD_TASK: (id: string) => `/tasks/${id}`,
     // Phase 18.6 — Tasks templates browser (ADR-010 scaffold).
     DASHBOARD_TASK_TEMPLATES: '/tasks/templates',
+    DASHBOARD_TASK_TEMPLATE_NEW: '/tasks/templates/new',
+    DASHBOARD_TASK_TEMPLATE: (id: string) => `/tasks/templates/${id}`,
     // Skills
     DASHBOARD_SKILLS: '/skills',
     DASHBOARD_SKILL_NEW: '/skills/new',
@@ -376,6 +380,7 @@ export const ROUTES = {
     DASHBOARD_SETTINGS_BILLING: '/settings/billing',
     // Payment-method management (billing PRD §3.3, audit B10 + B25).
     DASHBOARD_SETTINGS_PAYMENT_METHOD: '/settings/billing/payment-method',
+    DASHBOARD_SETTINGS_PRICE_LIST: '/settings/billing/price-list',
     DASHBOARD_USAGE: '/settings/usage',
     // Costs dashboard — a tab of the Usage & Credits page, not its own
     // route, so the settings nav keeps ONE entry for the whole surface.

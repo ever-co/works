@@ -88,9 +88,17 @@ What each step turns into:
 
 Parent and children are all created in **To do** (not Backlog), at **P2** unless the caller sends another priority, carrying the template's labels and the Work / Mission / Idea you chose on the form. The parent's description records `Instantiated from template: <name> (<slug>)`.
 
-Your workflow templates live under **My workflows**, at the top of `/tasks/templates` and above the single-Task catalog. Each card lists the steps in order, flags the ones that require approval, names the agent template a step is bound to, and carries a delete button — deleting a template keeps every Task already created from it. The first time that list is ever read, the platform seeds one for you: **Compound Engineering Workflow** (`compound-engineering-workflow`), nine steps — _Write spec → Plan implementation → Plan review → Revise plan from review → Implement → AI review → Apply review fixes → Update wiki → Review & Deploy_, the last one deliberately a human step with no agent.
+Your workflow templates live under **My workflows**, at the top of `/tasks/templates` and above the single-Task catalog. Each card lists the steps in order, flags the ones that require approval, names the agent template a step is bound to, and carries **Edit** and a delete button — deleting a template keeps every Task already created from it. The first time that list is ever read, the platform seeds one for you: **Compound Engineering Workflow** (`compound-engineering-workflow`), nine steps — _Write spec → Plan implementation → Plan review → Revise plan from review → Implement → AI review → Apply review fixes → Update wiki → Review & Deploy_, the last one deliberately a human step with no agent.
 
-Authoring and editing workflow templates is API-only today:
+#### Writing your own workflow
+
+**New workflow** above the list opens a form, and **Edit** on a card opens the same form with that template in it. A workflow has a name, an optional description, optional labels (separated with commas) and 1 to 30 steps.
+
+Each step has a **Title**, **Instructions** (what the Agent reads), an **Agent**, a switch **Needs my approval**, and **Starts after**: the steps that have to be done first. A new step starts after the one above it, and you can choose any other earlier step, or none so it starts right away. The arrows move a step, and the buttons next to them copy or remove it. When you move a step past the one it waits for, the two also change places in the order of work. When you remove a step, whatever waited for it now waits for what the removed step waited for.
+
+Saving replaces the list of steps. A step can carry settings that this form only shows, not edits: its own Work, additional repositories and a suggested Agent template. They are kept as they are, and the form lets you take away the first two. When something a step uses is gone (an Agent, a Work, a repository), nothing is saved, and the step says what to change.
+
+The same is available through the API:
 
 | Endpoint                                   | What it does                                                                                                          |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
@@ -101,6 +109,8 @@ Authoring and editing workflow templates is API-only today:
 | `POST /api/task-templates/:id/instantiate` | The expansion above: `title`, plus optional `description`, `workId`, `missionId`, `ideaId`, `branchName`, `priority`. |
 
 A step that depends on a position which does not exist, on itself, or on a cycle is rejected at write time — so a stored template is always one that can actually expand.
+
+A refusal of one step also carries a `code` (`task_template_step_agent`, `task_template_step_work`, `task_template_step_repository`) and the 0-based position of the `step`. A slug that is taken answers `409` with the code `task_template_slug_taken`.
 
 :::note Saved workflow _graphs_ are a separate feature
 `/api/workflows` stores executable graphs — nodes, edges, `llm_decide` branches, `agent.delegate` steps — validated on every write so a saved graph is a runnable one. `POST /api/workflows/:id/run` answers **202** with a run id and does not wait (a large graph walks for far longer than any HTTP timeout); poll `GET /api/workflows/runs/:runId` for the trace, or `GET /api/workflows/:id/runs` for history. Graphs are written through the API; the **Workflows** page of the Catalog (`/catalog/workflows`) lists them, runs them and shows the trace of every run. Agents can run or check an inline graph through their `run_workflow_graph` / `validate_workflow_graph` tools. Graphs are not Task templates and do not create Tasks.
@@ -463,6 +473,10 @@ Type `@` in the chat of a Task and pick a name: people who can already read this
 - A **person** you mention gets a notification that links to the Task. You get none for mentioning yourself, and correcting a message only tells the people you add.
 - An **Agent** you mention answers in the chat.
 - A name of somebody who cannot read the Task stays plain text, and that person is not told. Share the Task with them first.
+
+### Correcting your message
+
+For 5 minutes after you sent it, your own message has **Edit** below it. Change the text and press **Save**: the message then says _edited_, and its files stay. When the 5 minutes run out while you type, your text stays in the field, so you can copy it into a new message. A correction starts nothing: an Agent you add while correcting does not answer, mention it in a new message. In the API it is `PATCH /api/task-chat-messages/:id`.
 
 ## Editing a Task afterwards
 

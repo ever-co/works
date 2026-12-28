@@ -650,6 +650,28 @@ export class WorkKnowledgeDocumentRepository {
             return [];
         }
 
+        return this.publishedForOrg(organizationId, inheritableClasses)
+            .orderBy('doc.path', 'ASC')
+            .getMany();
+    }
+
+    /** How many documents {@link listInheritableForOrg} answers with, per class. */
+    async countInheritableForOrg(
+        organizationId: string,
+    ): Promise<Array<{ documentClass: KbDocumentClass; count: number }>> {
+        const rows = await this.publishedForOrg(organizationId, KB_ORG_INHERITABLE_CLASSES)
+            .select('doc.kbDocumentClass', 'documentClass')
+            .addSelect('COUNT(*)', 'count')
+            .groupBy('doc.kbDocumentClass')
+            .getRawMany<{ documentClass: KbDocumentClass; count: string | number }>();
+        return rows.map((row) => ({ ...row, count: Number(row.count) }));
+    }
+
+    /** The active, reviewed documents of the organization itself, none of its Works'. */
+    private publishedForOrg(
+        organizationId: string,
+        classes: ReadonlyArray<KbDocumentClass>,
+    ): SelectQueryBuilder<WorkKnowledgeDocument> {
         // Defense in depth for the review gate.
         //
         // `KnowledgeBaseService.resolveInheritableDocuments` already
@@ -666,13 +688,13 @@ export class WorkKnowledgeDocumentRepository {
             .createQueryBuilder('doc')
             .where('doc.organizationId = :organizationId', { organizationId })
             .andWhere('doc.workId IS NULL')
-            .andWhere('doc.kbDocumentClass IN (:...inheritableClasses)', { inheritableClasses })
+            .andWhere('doc.kbDocumentClass IN (:...inheritableClasses)', {
+                inheritableClasses: [...classes],
+            })
             .andWhere('doc.status = :status', { status: 'active' as KbDocumentStatus })
             .andWhere('(doc.reviewState IS NULL OR doc.reviewState != :proposed)', {
                 proposed: KbReviewState.PROPOSED,
-            })
-            .orderBy('doc.path', 'ASC')
-            .getMany();
+            });
     }
 
     async listWorkOverridesForClasses(

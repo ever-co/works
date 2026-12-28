@@ -2,6 +2,7 @@ import {
     EMAIL_SEND_CAP_MAX_CONFIGURABLE,
     EMAIL_SEND_CAP_RECOMMENDED_DEFAULTS,
     type AgentInboxDto,
+    type AgentInboxMode,
     type EmailCapMeterDto,
     type EmailSendCapLimitKind,
 } from '@ever-works/contracts';
@@ -19,6 +20,9 @@ export interface AgentEmailSendPolicyView {
     inbox: AgentInboxDto | null;
     meter: EmailCapMeterDto;
 }
+
+/** What an approval choice can hold: a mode, or `inherit` where the scope above decides. */
+export type EmailApprovalChoice = AgentInboxMode | 'inherit';
 
 /** The four per-Agent limits a person can set. */
 export const AGENT_INBOX_CAP_FIELDS = [

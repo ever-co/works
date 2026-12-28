@@ -12,20 +12,24 @@ import {
     Param,
     ParseUUIDPipe,
     Post,
+    Query,
     Req,
     UseGuards,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { EventIngestService } from '@ever-works/agent/ingest';
 import { AuthSessionGuard, CurrentUser } from '../../auth';
 import { Public } from '@src/auth/decorators/public.decorator';
 import type { AuthenticatedUser } from '@src/auth/types/auth.types';
 import { ComposioTriggersService } from './composio-triggers.service';
-import { ComposioService } from '../composio/composio.service';
+import { ComposioService, type ComposioTriggerType } from '../composio/composio.service';
 import { toComposioEventEnvelope } from './composio-trigger-event';
+import { readTriggerFields } from './composio-trigger-fields';
 import {
     ComposioTriggerDto,
     ComposioTriggerListDto,
+    ComposioTriggerTypeDto,
+    ComposioTriggerTypeListDto,
     CreateComposioTriggerDto,
 } from './dto/composio-trigger.dto';
 import type { ComposioTriggerSubscription } from '@ever-works/agent/entities';
@@ -51,6 +55,28 @@ export class ComposioTriggersController {
         return { items: rows.map((row) => toDto(row)) };
     }
 
+    @Get('trigger-types')
+    @ApiBearerAuth('JWT-auth')
+    @UseGuards(AuthSessionGuard)
+    @ApiOperation({
+        summary: 'List the events of a Composio toolkit',
+        description:
+            'What a trigger can wait for in one toolkit, and the settings each event takes. The values go into `config` of `POST /api/plugins/composio/triggers`.',
+    })
+    @ApiQuery({ name: 'toolkit', description: 'Composio toolkit slug (e.g. gmail).' })
+    @ApiResponse({ status: 200, type: ComposioTriggerTypeListDto })
+    async listTypes(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Query('toolkit') toolkit?: string,
+    ): Promise<ComposioTriggerTypeListDto> {
+        const toolkitSlug = typeof toolkit === 'string' ? toolkit.trim() : '';
+        if (toolkitSlug === '') {
+            throw new BadRequestException('Name the toolkit, for example ?toolkit=gmail');
+        }
+        const types = await this.composio.listTriggerTypes(auth.userId, toolkitSlug);
+        return { items: types.map(toTypeDto) };
+    }
+
     @Post('triggers')
     @ApiBearerAuth('JWT-auth')
     @UseGuards(AuthSessionGuard)
@@ -61,10 +87,12 @@ export class ComposioTriggersController {
             'Enables the trigger upstream on Composio (`triggers.create` via the official SDK) and stores the subscription keyed by the returned `tg_*` id. Composio signs inbound deliveries with the project webhook secret (configured under Settings → Plugins → Composio), which the `/webhook` endpoint verifies via the SDK.',
     })
     @ApiResponse({ status: 201, type: ComposioTriggerDto })
+    @ApiResponse({ status: 409, description: 'The caller already has a trigger for this event.' })
     async create(
         @CurrentUser() auth: AuthenticatedUser,
         @Body() body: CreateComposioTriggerDto,
     ): Promise<ComposioTriggerDto> {
+        await this.triggers.assertEventIsFree(auth.userId, body);
         // Enable the trigger upstream on Composio first, then persist the
         // row keyed by the real `tg_*` id so webhook deliveries (which
         // carry that id) resolve back to this subscription.
@@ -73,8 +101,27 @@ export class ComposioTriggersController {
             connectedAccountId: body.composioConnectedAccountId,
             config: body.config ?? undefined,
         });
-        const row = await this.triggers.create(auth.userId, triggerId, body);
+        const row = await this.saveTrigger(auth.userId, triggerId, body);
         return toDto(row);
+    }
+
+    /**
+     * A trigger without a row would stay enabled on Composio with nobody here who can delete it. Of
+     * two requests at once Composio may give both the same trigger, so one that has a row stays.
+     */
+    private async saveTrigger(
+        userId: string,
+        triggerId: string,
+        body: CreateComposioTriggerDto,
+    ): Promise<ComposioTriggerSubscription> {
+        try {
+            return await this.triggers.create(userId, triggerId, body);
+        } catch (error) {
+            const saved = await this.triggers.findByComposioTriggerId(triggerId);
+            if (!saved) await this.composio.deleteTrigger(userId, triggerId);
+            await this.triggers.assertEventIsFree(userId, body);
+            throw error;
+        }
     }
 
     @Delete('triggers/:id')
@@ -196,4 +243,15 @@ function toDto(row: ComposioTriggerSubscription): ComposioTriggerDto {
         lastFiredAt: row.lastFiredAt ? row.lastFiredAt.toISOString() : null,
         createdAt: row.createdAt.toISOString(),
     };
+}
+
+function toTypeDto(type: ComposioTriggerType): ComposioTriggerTypeDto {
+    const dto: ComposioTriggerTypeDto = {
+        slug: type.slug,
+        name: type.name || type.slug,
+        needsWebhookSetup: type.requiresWebhookEndpointSetup === true,
+        fields: readTriggerFields(type.config),
+    };
+    if (type.description) dto.description = type.description;
+    return dto;
 }

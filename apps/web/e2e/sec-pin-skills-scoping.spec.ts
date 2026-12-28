@@ -70,10 +70,11 @@ import { createAgentViaAPI } from './helpers/agents-tasks';
  *   - Authenticated malformed ids: DELETE /api/skill-bindings/not-a-uuid and
  *     GET/POST /api/skills/not-a-uuid/bindings → 400 "Validation failed
  *     (uuid is expected)"; well-formed unknown ids → 404.
- *   - GET/PATCH/PUT /api/skill-bindings/:id → 404 "Cannot <METHOD>
- *     /api/skill-bindings/<id>" even for the OWNER: the parentless surface
- *     is DELETE-only — binding rows cannot be read, enumerated, or updated
- *     by id.
+ *   - GET/PUT /api/skill-bindings/:id → 404 "Cannot <METHOD>
+ *     /api/skill-bindings/<id>" even for the OWNER: binding rows cannot be
+ *     read or replaced by id. PATCH changes the priority and the two inject
+ *     flags of the caller's OWN row; anybody else gets the same 404 as for
+ *     DELETE, and the row stays as it was.
  *
  * Isolation: every test registers FRESH users via registerUserViaAPI and
  * uses unique timestamp-suffixed titles; nothing touches the seeded
@@ -575,10 +576,11 @@ test.describe('sec-pin: skill-binding scoping (Wave L #40 listBindings / #41 rem
         expect(listUnknown.status()).toBe(404);
     });
 
-    test('the parentless /api/skill-bindings/:id surface is DELETE-only: GET/PATCH/PUT are absent routes even for the owner', async ({
+    test('the parentless /api/skill-bindings/:id surface: GET/PUT are absent routes even for the owner, PATCH reaches only the own row', async ({
         request,
     }) => {
         const a = await registerUserViaAPI(request);
+        const b = await registerUserViaAPI(request);
         const skill = await createSkill(request, a, `RouteSurface Skill ${stamp()}`);
         const binding = await bindSkill(request, a.access_token, skill.id, {
             targetType: 'tenant',
@@ -595,12 +597,15 @@ test.describe('sec-pin: skill-binding scoping (Wave L #40 listBindings / #41 rem
             statusCode: 404,
         });
 
-        // …and never UPDATED by id (no priority/flag tampering route).
-        const patch = await request.patch(url, { headers, data: { priority: 1 } });
-        expect(patch.status()).toBe(404);
-        expect(((await patch.json()) as ErrorBody).message).toBe(
-            `Cannot PATCH /api/skill-bindings/${binding.id}`,
-        );
+        // …and never UPDATED by somebody else (no priority/flag tampering).
+        const foreignPatch = await request.patch(url, {
+            headers: authedHeaders(b.access_token),
+            data: { priority: 1, injectIntoAgent: false, injectIntoGenerator: true },
+        });
+        expect(foreignPatch.status()).toBe(404);
+
+        const anonymousPatch = await request.patch(url, { data: { priority: 1 } });
+        expect(anonymousPatch.status()).toBe(401);
 
         const put = await request.put(url, { headers, data: { priority: 1 } });
         expect(put.status()).toBe(404);
@@ -612,8 +617,18 @@ test.describe('sec-pin: skill-binding scoping (Wave L #40 listBindings / #41 rem
         const listed = await listBindings(request, a.access_token, skill.id);
         expect(listed.map((r) => r.id)).toEqual([binding.id]);
         expect(listed[0].priority).toBe(100);
+        expect(listed[0].injectIntoAgent).toBe(true);
+        expect(listed[0].injectIntoGenerator).toBe(false);
 
-        // …and the ONE verb that does exist still works.
+        // …the owner changes what their own row is used for, and only that…
+        const patch = await request.patch(url, { headers, data: { injectIntoGenerator: true } });
+        expect(patch.status()).toBe(200);
+        const changed = await listBindings(request, a.access_token, skill.id);
+        expect(changed[0].injectIntoGenerator).toBe(true);
+        expect(changed[0].injectIntoAgent).toBe(true);
+        expect(changed[0].priority).toBe(100);
+
+        // …and DELETE still works.
         const del = await request.delete(url, { headers });
         expect(del.status()).toBe(200);
         expect(await del.json()).toEqual({ deleted: true });

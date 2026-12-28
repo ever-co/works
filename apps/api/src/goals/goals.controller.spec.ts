@@ -26,6 +26,12 @@ function build() {
                 workId: input.workId ?? null,
             }),
         ),
+        getMetricSourceStatus: jest.fn(async () => ({
+            state: 'analyticsNotConnected',
+            workId: WORK,
+            providerName: null,
+            supportedWindows: [],
+        })),
     };
     const controller = new GoalsController(service as never, {} as never);
     return { controller, service };
@@ -74,5 +80,16 @@ describe('GoalsController — the Goal’s Work (APW-08 T31)', () => {
         await expect(
             controller.update(session, GOAL, { workId: WORK } as never),
         ).rejects.toMatchObject({ response: { code: 'loopRunning' } });
+    });
+});
+
+describe('GoalsController — whether the number of a Work can be read', () => {
+    it('asks as the caller and passes on what is missing', async () => {
+        const { controller, service } = build();
+
+        const status = await controller.metricSource(session, GOAL);
+
+        expect(service.getMetricSourceStatus).toHaveBeenCalledWith('u1', GOAL, undefined);
+        expect(status).toMatchObject({ state: 'analyticsNotConnected', workId: WORK });
     });
 });

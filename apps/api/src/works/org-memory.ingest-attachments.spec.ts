@@ -79,6 +79,7 @@ describe('OrgMemoryController — ingest chat attachments into Memory', () => {
             {} as never,
             uploads as never,
             userUploads as never,
+            {} as never,
         );
     });
 

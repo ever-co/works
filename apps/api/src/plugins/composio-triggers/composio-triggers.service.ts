@@ -1,9 +1,12 @@
 import { randomBytes } from 'node:crypto';
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ComposioTriggerSubscription } from '@ever-works/agent/entities';
 import type { CreateComposioTriggerDto } from './dto/composio-trigger.dto';
+
+/** The answer to a second trigger for an event that already has one. */
+export const COMPOSIO_TRIGGER_EXISTS = 'COMPOSIO_TRIGGER_EXISTS';
 
 /**
  * CRUD + delivery-bookkeeping service for `composio_trigger_subscriptions`.
@@ -27,6 +30,25 @@ export class ComposioTriggersService {
         return this.repo.find({
             where: { userId },
             order: { createdAt: 'DESC' as const },
+        });
+    }
+
+    /**
+     * A person has one trigger per event (`uq_composio_trigger_subscription`). Asked before the
+     * trigger is enabled on Composio, which would otherwise keep one that no row points at.
+     */
+    async assertEventIsFree(userId: string, body: CreateComposioTriggerDto): Promise<void> {
+        const existing = await this.repo.findOne({
+            where: {
+                userId,
+                toolkitSlug: body.toolkitSlug.toUpperCase(),
+                triggerSlug: body.triggerSlug.toUpperCase(),
+            },
+        });
+        if (!existing) return;
+        throw new ConflictException({
+            code: COMPOSIO_TRIGGER_EXISTS,
+            message: `You already have a trigger for ${existing.triggerSlug}. Delete it before you add it again.`,
         });
     }
 

@@ -32,6 +32,12 @@ vi.mock('@/app/actions/agents', () => ({
     cancelAgentRunAction: (...args: unknown[]) => cancelAgentRunAction(...args),
 }));
 
+vi.mock('@/app/actions/skills', () => ({
+    captureSkillFromRunAction: vi.fn(),
+    skillCaptureStatusAction: vi.fn(),
+    loadBindingTargetOptionsAction: vi.fn(async () => []),
+}));
+
 /**
  * Session detail (Feature K) — the drill-in client.
  *

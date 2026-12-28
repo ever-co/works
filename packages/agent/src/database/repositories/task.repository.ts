@@ -15,6 +15,9 @@ import { AgentRun } from '../../entities/agent-run.entity';
 import { ExternalRecordLink } from '../../entities/external-record-link.entity';
 import { InboxItem } from '../../entities/inbox-item.entity';
 import { Task, TaskStatus } from '../../entities/task.entity';
+import { TaskApprover } from '../../entities/task-approver.entity';
+import { TaskAssignee } from '../../entities/task-assignee.entity';
+import { TaskReviewer } from '../../entities/task-reviewer.entity';
 import {
     buildCaseInsensitiveLikeClause,
     prepareCaseInsensitiveContainsPattern,
@@ -61,6 +64,12 @@ export interface ListTasksFilter {
     workId?: string;
     teamId?: string;
     agentId?: string;
+    /**
+     * Tasks this Agent takes part in: it is an assignee, a reviewer or an
+     * approver of the Task, or the Task's own `agentId`. Applied after the
+     * owner / visibility predicate, so it only ever narrows.
+     */
+    involvedAgentId?: string;
     goalId?: string;
     /**
      * A parent Task id returns that parent's sub-tasks. The literal `'none'`
@@ -498,6 +507,40 @@ export class TaskRepository {
         return rows.map((row) => row.id);
     }
 
+    private whereAgentTakesPart(qb: SelectQueryBuilder<Task>, involvedAgentId: string): void {
+        const assigned = qb
+            .subQuery()
+            .select('1')
+            .from(TaskAssignee, 'involvedAssignee')
+            .where('involvedAssignee.taskId = task.id')
+            .andWhere('involvedAssignee.assigneeType = :involvedActorType')
+            .andWhere('involvedAssignee.assigneeId = :involvedAgentId')
+            .getQuery();
+        const reviewing = qb
+            .subQuery()
+            .select('1')
+            .from(TaskReviewer, 'involvedReviewer')
+            .where('involvedReviewer.taskId = task.id')
+            .andWhere('involvedReviewer.reviewerType = :involvedActorType')
+            .andWhere('involvedReviewer.reviewerId = :involvedAgentId')
+            .getQuery();
+        const approving = qb
+            .subQuery()
+            .select('1')
+            .from(TaskApprover, 'involvedApprover')
+            .where('involvedApprover.taskId = task.id')
+            .andWhere('involvedApprover.approverType = :involvedActorType')
+            .andWhere('involvedApprover.approverId = :involvedAgentId')
+            .getQuery();
+        const takesPart = [
+            'task.agentId = :involvedAgentId',
+            `EXISTS ${assigned}`,
+            `EXISTS ${reviewing}`,
+            `EXISTS ${approving}`,
+        ];
+        qb.andWhere(`(${takesPart.join(' OR ')})`, { involvedActorType: 'agent', involvedAgentId });
+    }
+
     /** The shared filter / count / order / page tail of the two list reads. */
     private async readFilteredPage(
         qb: SelectQueryBuilder<Task>,
@@ -526,6 +569,7 @@ export class TaskRepository {
         // what the scoped list views on each owner's tab need.
         if (filter.teamId) qb.andWhere('task.teamId = :teamId', { teamId: filter.teamId });
         if (filter.agentId) qb.andWhere('task.agentId = :agentId', { agentId: filter.agentId });
+        if (filter.involvedAgentId) this.whereAgentTakesPart(qb, filter.involvedAgentId);
         if (filter.goalId) qb.andWhere('task.goalId = :goalId', { goalId: filter.goalId });
         if (filter.parentTaskId === 'none') {
             qb.andWhere('task.parentTaskId IS NULL');

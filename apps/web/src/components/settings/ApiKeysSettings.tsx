@@ -20,10 +20,13 @@ import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import type { ApiKeyListItem } from '@/lib/api/api-keys';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
+import { AssistantConfig, AssistantConnectionCard } from './AssistantConnection';
 import { keyLifetime } from './key-lifetime';
 
 interface ApiKeysSettingsProps {
     initialKeys: ApiKeyListItem[];
+    /** Where an assistant can use a key; nothing about assistants is shown without it. */
+    mcpServerUrl?: string | null;
 }
 
 const NEVER = '';
@@ -35,7 +38,7 @@ const LIFETIMES = [
     { days: '365', length: 1, unit: 'year' },
 ] as const;
 
-export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
+export function ApiKeysSettings({ initialKeys, mcpServerUrl = null }: ApiKeysSettingsProps) {
     const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
     const [keys, setKeys] = useState<ApiKeyListItem[]>(initialKeys);
@@ -219,6 +222,8 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
                 </div>
             )}
 
+            {mcpServerUrl && <AssistantConnectionCard serverUrl={mcpServerUrl} />}
+
             {/* Create Dialog */}
             <Dialog open={showCreateDialog} onOpenChange={closeCreateDialog}>
                 <DialogContent>
@@ -249,6 +254,14 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
                                 <Copy className="w-4 h-4 me-2" />
                                 {copied ? t('dialog.copied') : t('dialog.copy')}
                             </Button>
+                            {mcpServerUrl && (
+                                <div className="space-y-3 border-t border-border dark:border-border-dark pt-4">
+                                    <h3 className="text-sm font-semibold text-text dark:text-text-dark">
+                                        {t('assistant.title')}
+                                    </h3>
+                                    <AssistantConfig serverUrl={mcpServerUrl} apiKey={createdKey} />
+                                </div>
+                            )}
                             <DialogFooter>
                                 <Button onClick={closeCreateDialog}>{t('dialog.done')}</Button>
                             </DialogFooter>

@@ -7,6 +7,7 @@ import {
     type AgentFileName,
     type AgentFileVersionPage,
     type AgentFileVersionText,
+    type AgentContextLoad,
     type RestoredAgentFile,
 } from '@/lib/api/agents';
 import { getAuthFromCookie } from '@/lib/auth';
@@ -33,6 +34,12 @@ export async function readAgentFileAction(
     name: AgentFileName,
 ): Promise<AgentFileResult<AgentFileBody>> {
     return answer(() => agentsAPI.readFile(id, name));
+}
+
+export async function readAgentContextLoadAction(
+    id: string,
+): Promise<AgentFileResult<AgentContextLoad>> {
+    return answer(() => agentsAPI.readContextLoad(id));
 }
 
 export async function listAgentFileVersionsAction(

@@ -13,7 +13,7 @@ The **Manual** is the documentation of the version of Ever Works you are running
 
 - Press `?` when you are not typing in a field, or click the **?** button in the top bar (**Help — press ?**). The Help drawer opens on its first tab, **Manual**.
 - **Help & Docs** in the profile menu opens the same tab.
-- The command palette's **Open Help** command opens it too. See [Command Palette](./command-palette.md).
+- The command palette's **Open Help** command opens it too, and its **Help** results open it on the article you pick. See [Command Palette](./command-palette.md).
 - Some screens carry a link that opens the article explaining them: **How this works** on an empty screen, **Why am I seeing this?** on an error or a warning.
 - **Open full page** shows the manual at `/help`, and an article at `/help/<article>`, in the main window.
 

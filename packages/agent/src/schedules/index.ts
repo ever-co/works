@@ -1,5 +1,7 @@
 export { SchedulesService, SCHEDULE_PAGE_SIZE } from './schedules.service';
 export { SchedulesModule } from './schedules.module';
+export { ScheduleOccurrenceService } from './schedule-occurrence.service';
+export * from './schedule-calendar.types';
 export { ScheduleControlsModule } from './schedule-controls.module';
 export {
     ScheduleControlService,
@@ -9,6 +11,8 @@ export {
     type ScheduleDuplicateResult,
     type ScheduleRunNowResult,
 } from './schedule-control.service';
+export { ScheduleBreakerService } from './schedule-breaker.service';
+export * from './schedule-breaker.types';
 export {
     ScheduleHealthService,
     evaluateScheduleHealth,

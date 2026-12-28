@@ -51,6 +51,7 @@ import { WebhookSecretService } from './webhook-secret.service';
 import { WorkRuntimeEnvService } from './work-runtime-env.service';
 import { ZeroFrictionFunnelService } from './zero-friction-funnel.service';
 import { DeployReadyPollerService } from './deploy-ready-poller.service';
+import { WorkPublishedNoticeService } from './work-published-notice.service';
 import { ItemHealthService } from './item-health.service';
 import { ItemSourceValidationSchedulerService } from './item-source-validation-scheduler.service';
 import { ItemRelationsFillService } from './item-relations-fill.service';
@@ -164,6 +165,8 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         WebhookSecretService,
         WorkRuntimeEnvService,
         ZeroFrictionFunnelService,
+        // Tells the owner of a Work that its site is live.
+        WorkPublishedNoticeService,
         DeployReadyPollerService,
         // EW-614 — `EverWorksGitProvider` creates the per-Work repository in
         // the platform GitHub org (`ever-works-cloud`) using a server-held

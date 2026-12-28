@@ -102,6 +102,20 @@ describe('feed filters', () => {
             expect(storage.removeItem).toHaveBeenCalledWith(FEED_FILTER_STORAGE_KEY);
         });
 
+        it('keeps the usual filters while the entries of one absence are shown', () => {
+            const absence = { ...EMPTY_FEED_FILTERS, window: 'eyJvIjp7fX0' };
+            const query = feedFiltersToQuery(absence);
+            expect(query).toBe('away=eyJvIjp7fX0');
+            expect(parseFeedFilters(new URLSearchParams(query))).toEqual(absence);
+            expect(parseFeedFilters(new URLSearchParams('away=<b>'))).toEqual(EMPTY_FEED_FILTERS);
+            expect(isFeedFiltered(absence)).toBe(true);
+
+            const storage = { setItem: vi.fn(), removeItem: vi.fn() };
+            writeStoredFeedFilters(storage, absence);
+            expect(storage.setItem).not.toHaveBeenCalled();
+            expect(storage.removeItem).not.toHaveBeenCalled();
+        });
+
         it('survives corrupt JSON and a throwing storage', () => {
             expect(readStoredFeedFilters({ getItem: () => '{not json' })).toBeNull();
             expect(

@@ -101,11 +101,11 @@ None new. The integration consumes:
 
 ## 6. Web / CLI Surface
 
-- **Web**: a "Process community PRs" button on the work detail
-  page maps to the manual `POST /api/works/:id/process-community-prs`
-  endpoint. The status indicator reads
-  `work.communityPrState.lastProcessedAt` / `lastError` /
-  `totalItemsAdded` to render history.
+- **Web**: "Check now" in the Work's settings maps to the manual
+  `POST /api/works/:id/process-community-prs` endpoint. The state
+  above it comes from `GET /api/works/:id/community-prs/status`:
+  repository, last check, items added so far, what stopped the last
+  check, and whether auto-apply is on for the installation.
 - **CLI**: not explicitly wired today; could be added by calling
   the API endpoint with a session token.
 

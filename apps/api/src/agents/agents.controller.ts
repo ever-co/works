@@ -20,6 +20,7 @@ import {
     Put,
     Query,
     Req,
+    ServiceUnavailableException,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
@@ -39,6 +40,8 @@ import {
     AgentStatus,
     AGENT_RUN_CANCELLER,
     type AgentRunCanceller,
+    ContextBudgetService,
+    type ContextLoadReport,
     QUEUED_REASON_AGENT_PAUSED,
     RunDispatchGateService,
     RunSteeringService,
@@ -125,8 +128,9 @@ import type { AgentRun, AgentRunLog } from '@ever-works/agent/entities';
  *   POST   /api/agents/:id/targets  assign an Agent to a Mission/Idea/Work
  *   DELETE /api/agents/:id/targets/:targetType/:targetId   unassign it
  *
- * Runtime endpoints (`/run-now`, `/dry-run`, `/export`, `/import`,
- * `/files/:name`, `/runs`, `/skills`, `/budget`) land in later phases.
+ * Runtime endpoints (`/run-now`, `/export`, `/import`, `/files/:name`,
+ * `/runs`, `/skills`, `/budget`) land in later phases. `/dry-run` has its own
+ * controller, `AgentPromptPreviewController`.
  *
  * Rate limits per `agents/plan.md §7.1`:
  *   - POST     /agents         30/min/user
@@ -369,6 +373,8 @@ export class AgentsController {
         private readonly halt?: AgentHaltService,
         @Optional()
         private readonly identity?: AgentIdentityService,
+        @Optional()
+        private readonly contextBudget?: ContextBudgetService,
     ) {}
 
     @Get()
@@ -1425,6 +1431,25 @@ export class AgentsController {
         });
     }
 
+    @Get(':id/context-load')
+    @ApiOperation({
+        summary:
+            'How much of each section an Agent reads in a scheduled run, measured from the saved texts. Starts no run.',
+    })
+    @HttpCode(HttpStatus.OK)
+    async readContextLoad(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+    ): Promise<ContextLoadReport> {
+        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
+        if (!this.contextBudget) {
+            throw new ServiceUnavailableException(
+                'The Agent could not be measured right now. Try again in a moment.',
+            );
+        }
+        return this.contextBudget.report(auth.userId, id);
+    }
+
     private assertValidFileName(name: string): void {
         if (!AGENT_FILE_NAMES.includes(name as AgentFileName)) {
             throw new BadRequestException(
@@ -1438,15 +1463,19 @@ export class AgentsController {
     @Get(':id/export')
     @ApiOperation({
         summary:
-            'Export one Agent as a JSON envelope (identity, files, runtime, avatar, skill bindings, budget).',
+            'Export one Agent as a JSON envelope (identity, files, runtime, avatar, skill bindings, budget). `portable=true` leaves out every id of this workspace, for a file that goes elsewhere.',
     })
     @HttpCode(HttpStatus.OK)
     @Throttle({ long: { limit: 30, ttl: 60_000 } })
     async exportOne(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
+        @Query('portable') portable?: string,
     ): Promise<AgentExportEnvelope> {
-        return this.exportService.exportOne(auth.userId, id, this.scopeContext?.getScope());
+        const scope = this.scopeContext?.getScope();
+        return this.exportService.exportOne(auth.userId, id, scope, {
+            portable: portable === 'true',
+        });
     }
 
     @Post('import')

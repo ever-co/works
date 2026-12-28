@@ -59,6 +59,7 @@ export const ENGLISH_SCREEN_NAMES: Readonly<Record<string, string>> = {
     'work.history': 'History',
     'work.comparisons': 'Comparisons',
     'work.deploy': 'Deploy',
+    'work.skills': 'Skills',
     'work.plugins': 'Plugins',
     'work.members': 'Members',
     'work.settings': 'Settings',

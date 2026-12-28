@@ -8,6 +8,7 @@ import type {
     KbDocumentDto,
     KbDocumentHistoryResult,
     KbDocumentListFilter,
+    KbInheritanceSettings,
     KbLockMode,
     KbUploadDto,
     UpdateKbDocumentInput,
@@ -114,6 +115,26 @@ export const kbAPI = {
         return serverFetch<KbDocumentBodyDto>(
             `/works/${workId}/kb/inheritable/${encodedPath}?orgId=${encodeURIComponent(orgId)}`,
         );
+    },
+
+    /** `GET /api/works/:id/kb/inheritance`: which documents of its organization the Work uses. */
+    getInheritance: async (workId: string): Promise<KbInheritanceSettings> => {
+        return serverFetch<KbInheritanceSettings>(
+            `/works/${encodeURIComponent(workId)}/kb/inheritance`,
+        );
+    },
+
+    /** `PATCH /api/works/:id/kb/inheritance`: a class that is left out keeps its mode. */
+    updateInheritance: async (
+        workId: string,
+        modes: Partial<KbInheritanceSettings['modes']>,
+    ): Promise<KbInheritanceSettings> => {
+        return serverMutation<KbInheritanceSettings>({
+            endpoint: `/works/${encodeURIComponent(workId)}/kb/inheritance`,
+            data: modes,
+            method: 'PATCH',
+            wrapInData: false,
+        });
     },
 
     /**

@@ -1,4 +1,5 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
+import type { InboxAnswerEffect } from '@ever-works/contracts';
 import { resolveFeedActor, withDerivedActor } from '../../activity-log/feed-actor';
 import { composeFleetAnswerMessage, InboxService } from '../inbox.service';
 import type { InboxItem } from '../../entities/inbox-item.entity';
@@ -143,6 +144,9 @@ function makeStore(seed: InboxItem[] = []) {
             row.answerOptionId = null;
             return true;
         }),
+        recordAnswerEffect: jest.fn(
+            async (_id: string, _userId: string, _effect: InboxAnswerEffect) => undefined,
+        ),
         deleteOwned: jest.fn(async (id: string, userId: string) => {
             const row = rows.get(id);
             if (!row || row.userId !== userId) return false;
@@ -552,6 +556,39 @@ describe('InboxService', () => {
             expect(steering.resume).toHaveBeenCalledWith('run-1', 'u1', 'Use Postgres');
             expect(outcome.routed).toBe('resumed');
             expect(outcome.runId).toBe('run-2');
+        });
+
+        // My Decisions, Undo: without this record the answer cannot be taken back.
+        it('records which run the answer started', async () => {
+            const store = makeStore([makeRow({ id: 'i1', agentRunId: 'run-1' })]);
+            const runs = makeRuns({
+                id: 'run-1',
+                userId: 'u1',
+                status: 'completed',
+                awaitingInput: true,
+                taskId: 't1',
+            });
+            const { service } = build({ store, runs, steering: makeSteering() });
+
+            await service.reply('u1', 'i1', { text: 'Use Postgres' });
+
+            expect(store.recordAnswerEffect).toHaveBeenCalledWith('i1', 'u1', {
+                recordedAt: expect.any(String),
+                restart: 'resumed',
+                runId: 'run-2',
+                parkedRun: true,
+            });
+        });
+
+        it('keeps the answer when that record cannot be written', async () => {
+            const store = makeStore([makeRow({ id: 'i1', agentRunId: null })]);
+            store.recordAnswerEffect.mockRejectedValue(new Error('database is locked'));
+            const { service } = build({ store, steering: makeSteering() });
+
+            const outcome = await service.reply('u1', 'i1', { text: 'Use Postgres' });
+
+            expect(outcome.item.status).toBe('answered');
+            expect(outcome.item.answerText).toBe('Use Postgres');
         });
 
         it('falls back to resume when the live steer loses the terminal race', async () => {
