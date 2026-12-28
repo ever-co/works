@@ -34,7 +34,7 @@ A metric is named by a pair — the **provider plugin id** and the **metric id**
 | `google-analytics-metrics` | `sessions`                            | `count`         | Daily / Weekly / Monthly | GA4 `sessions`.                                                                            |
 | `google-analytics-metrics` | `conversions`                         | `count`         | Daily / Weekly / Monthly | GA4 **key events** — the 2024 rename of "conversions", which is what is queried upstream.  |
 | `custom-http-metrics`      | _you choose the id_                   | _you choose it_ | Point-in-time            | One JSON endpoint of yours per metric: every endpoint you configure becomes one metric id. |
-| `work-metrics` (built in)  | `agents`, `open-tasks`, `days-active` | `count`         | Any                      | Counted by the platform for one Work you can open. No plugin to enable.                    |
+| `work-metrics` (built in)  | `agents`, `open-tasks`, `days-active` | `count`, `days` | Any                      | Counted by the platform for one Work you can open. No plugin to enable.                    |
 | `work-metrics` (built in)  | `conversions`                         | `count`         | The plugin's             | `conversions` of the analytics plugin enabled on that Work.                                |
 
 ### What each one needs
