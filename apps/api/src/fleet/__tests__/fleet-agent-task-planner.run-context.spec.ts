@@ -144,11 +144,16 @@ describe('FleetAgentTaskPlannerService — run context', () => {
             goals?: boolean;
             uploads?: Array<Record<string, unknown>>;
             places?: jest.Mock;
+            agentWorkId?: string;
         } = {},
     ) =>
         new FleetAgentTaskPlannerService(
             tasks as never,
-            { findByIdAndUser: jest.fn().mockResolvedValue(agent) } as never,
+            {
+                findByIdAndUser: jest
+                    .fn()
+                    .mockResolvedValue({ ...agent, workId: opts.agentWorkId ?? null }),
+            } as never,
             works as never,
             {
                 describeFleetWorkspace: jest.fn().mockResolvedValue(workspace),
@@ -642,6 +647,17 @@ describe('FleetAgentTaskPlannerService — run context', () => {
             expect(text).toMatch(/on your own page[\s\S]*style guide\.pdf/);
             expect(text).not.toContain('the Idea of this Task');
             expect(text).not.toContain('getAttachedFile');
+        });
+
+        it('take in the page of an Agent only for a Task of its own Work', async () => {
+            await instructions(build({ places, agentWorkId: 'work-1' }));
+            expect(places).toHaveBeenLastCalledWith(USER, {
+                missionId: 'mission-1',
+                agentId: 'agent-1',
+            });
+
+            await instructions(build({ places, agentWorkId: 'work-2' }));
+            expect(places).toHaveBeenLastCalledWith(USER, { missionId: 'mission-1' });
         });
 
         it('change nothing when they cannot be read', async () => {
