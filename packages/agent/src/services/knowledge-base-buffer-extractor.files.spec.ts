@@ -164,4 +164,22 @@ describe('KnowledgeBaseBufferExtractorService: files of free office programs, bo
         await expect(read(file, ODT)).rejects.toThrow('found no text');
         expect(Date.now() - startedAt).toBeLessThan(5_000);
     });
+
+    it('reads an RTF file with a long run of spaces quickly, and drops them at the end of a line', async () => {
+        const spaces = ' '.repeat(200_000);
+        const rtf = Buffer.from(`{\\rtf1 Hours${spaces}\\par open${spaces}late}`, 'latin1');
+
+        const startedAt = Date.now();
+        const text = await read(rtf, 'application/rtf');
+        expect(Date.now() - startedAt).toBeLessThan(5_000);
+        expect(text).toBe(`Hours\n\nopen${spaces}late`);
+    });
+
+    it('stops reading an RTF file that goes on far past what a document keeps', async () => {
+        const long = Buffer.from(`{\\rtf1 ${'word '.repeat(2_000_000)}}`, 'latin1');
+        await expect(read(long, 'application/rtf')).resolves.toContain('<!-- truncated:');
+
+        const nested = Buffer.from(`{\\rtf1 ${'{'.repeat(20_000)}`, 'latin1');
+        await expect(read(nested, 'application/rtf')).rejects.toThrow('never end');
+    });
 });

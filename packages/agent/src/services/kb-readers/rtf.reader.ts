@@ -65,6 +65,12 @@ const NAME_OF_CODE_PAGE: ReadonlyMap<string, string> = new Map([
 /** A control word with its number, a byte of the code page, another symbol, a brace, or plain text. */
 const TOKEN = /\\([a-z]+)(-?\d+)? ?|\\'([\da-f]{2})|\\([^a-z'])|([{}])|([^\\{}\r\n]+)|[\r\n]+/gi;
 
+/** Well over what a document keeps: the rest of the file is not read. */
+const MAX_CHARACTERS = 4 * 1024 * 1024;
+
+/** More groups inside each other than any program writes. */
+const MAX_DEPTH = 10_000;
+
 interface Group {
     isUnseen: boolean;
     /** Characters that stand in for one \u character, for programs that can't read it. */
@@ -93,9 +99,11 @@ export function readRtf(buffer: Buffer): string {
     };
 
     for (const found of rtf.matchAll(TOKEN)) {
+        if (text.length + bytes.length > MAX_CHARACTERS) break;
         const [, word, number, byte, symbol, brace, plain] = found;
         if (brace !== undefined) toSkip = 0;
         if (brace === '{') {
+            if (outer.length === MAX_DEPTH) throw new Error('the groups of the file never end');
             outer.push(group);
             group = { ...group };
         } else if (brace === '}') {
@@ -109,7 +117,7 @@ export function readRtf(buffer: Buffer): string {
         } else if (symbol !== undefined) {
             write(TEXT_OF_SYMBOL.get(symbol) ?? '');
         } else if (plain !== undefined) {
-            const shown = plain.slice(toSkip);
+            const shown = plain.slice(toSkip, toSkip + MAX_CHARACTERS);
             toSkip = Math.max(0, toSkip - plain.length);
             if (!group.isUnseen) for (const char of shown) bytes.push(char.charCodeAt(0));
         } else if (word === 'u' && number !== undefined) {
@@ -126,7 +134,7 @@ export function readRtf(buffer: Buffer): string {
     writeBytes();
     return text
         .replaceAll('\0', '')
-        .replace(/ +$/gm, '')
+        .replace(/(?<! ) +$/gm, '')
         .replace(/\n{3,}/g, '\n\n')
         .trim();
 }
