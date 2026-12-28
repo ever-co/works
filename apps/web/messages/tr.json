@@ -3185,6 +3185,7 @@
             "subtitle": "Kişilere veya Ajanlara atanan takip edilebilir iş maddeleri.",
             "empty": {
                 "title": "Henüz hiç Görev yok.",
+                "noneLoaded": "{status}: şu ana kadar yüklenen {count, number} Görev arasında yok.",
                 "subtitle": "Görevler, Ajanlar/Yetenekler/Görevler dağıtımının daha sonraki bir aşamasında gelecek. Sayfa, kenar çubuğu gezinme rotasının çözülmesi için ayrılmıştır."
             },
             "scopedSection": {

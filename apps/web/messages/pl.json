@@ -3185,6 +3185,7 @@
             "subtitle": "Śledalne elementy pracy przypisane do osób lub Agentów.",
             "empty": {
                 "title": "Brak Zadań.",
+                "noneLoaded": "{status}: brak wśród wczytanych dotąd Zadań ({count, number}).",
                 "subtitle": "Zadania będą dostępne w późniejszej fazie wdrożenia Agentów/Umiejętności/Zadań. Strona jest zarezerwowana, aby trasa nawigacji paska bocznego była dostępna."
             },
             "scopedSection": {
