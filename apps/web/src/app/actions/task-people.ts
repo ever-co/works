@@ -8,6 +8,7 @@ import type {
     TaskActorType,
     TaskApprovalDecision,
     TaskPersonToAdd,
+    TaskReviewAnswer,
     TaskRole,
 } from '@/lib/api/task-people.shared';
 import type { OrgUser } from '@/lib/api/teams';
@@ -64,6 +65,14 @@ export async function decideTaskApprovalAction(
 ): Promise<TaskPeopleResult> {
     await requireUser();
     return resultOf(taskPeopleAPI.decide(taskId, decision));
+}
+
+export async function answerTaskReviewAction(
+    taskId: string,
+    answer: TaskReviewAnswer,
+): Promise<TaskPeopleResult> {
+    await requireUser();
+    return resultOf(taskPeopleAPI.answerReview(taskId, answer));
 }
 
 type NamedUser = Pick<OrgUser, 'id' | 'username' | 'email'>;

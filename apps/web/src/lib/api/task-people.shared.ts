@@ -2,6 +2,10 @@ export type TaskActorType = 'user' | 'agent';
 export type TaskRole = 'assignees' | 'reviewers' | 'approvers';
 export type TaskApprovalDecision = 'approved' | 'rejected';
 
+/** A reviewer's own answer: the work looks good, or what to change. */
+export type TaskReviewAnswer =
+    { state: 'approved' } | { state: 'requested-changes'; feedback: string };
+
 /** A person or an Agent with a part in a Task. */
 export interface TaskPerson {
     /** The id of the entry, which the remove routes take. */
@@ -15,6 +19,9 @@ export interface TaskPerson {
 
 export interface TaskReviewingPerson extends TaskPerson {
     state: 'pending' | 'requested-changes' | 'approved';
+    decidedAt?: string | null;
+    /** What the reviewer asked to change. */
+    feedback?: string | null;
 }
 
 export interface TaskApprovingPerson extends TaskPerson {
