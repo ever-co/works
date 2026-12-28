@@ -58,7 +58,7 @@ interface OwnedRecord<T> {
 
 /**
  * The person's own records, then those of colleagues they may read but not change. A failed read
- * of the second part leaves the own records usable.
+ * of the second part leaves the own records usable, and the list says that some are not shown.
  */
 async function readOwnAndShared<T extends { id: string }>(
     read: (view: RecordListView) => Promise<RecordPage<T>>,
@@ -67,7 +67,7 @@ async function readOwnAndShared<T extends { id: string }>(
         read('mine'),
         read('organization').catch((error): RecordPage<T> => {
             unstable_rethrow(error);
-            return { records: [], isComplete: true };
+            return { records: [], isComplete: false };
         }),
     ]);
     const ownIds = new Set(own.records.map((record) => record.id));

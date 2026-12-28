@@ -75,6 +75,19 @@ describe('the records a command of the search box can act on', () => {
         expect(page.isComplete).toBe(true);
     });
 
+    it('keeps the own records and says some are missing when those of colleagues fail', async () => {
+        const [mine] = tasks(1);
+        tasksList.mockImplementation(async ({ view }: ListQuery) => {
+            if (view !== 'mine') throw new Error('The API did not answer');
+            return counted([mine]);
+        });
+
+        const page = await pageOf('task');
+
+        expect(page.targets.map(({ id }) => id)).toEqual([mine.id]);
+        expect(page.isComplete).toBe(false);
+    });
+
     it('shortens a long search for Agents to what the API accepts', async () => {
         await pageOf('agent', 'a'.repeat(120));
 
