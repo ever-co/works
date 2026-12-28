@@ -257,16 +257,24 @@ A starting team of [Agents](./agents.md), proposed from the roles and team size 
 
 ### Step 9 — Communication {#step-8--communication}
 
-Connect the chat workspace your team lives in, so you can talk to the
-platform without leaving the conversation.
+Connect the chat workspace your team lives in, so you can follow the
+platform, and in Slack also talk to it, without leaving the conversation.
 
 - **Slack** — expand the card to enter the connector's settings and enable
   it in place, without leaving the wizard. A link to the full plugin
   settings page is offered as well.
-- **Discord** — shown with a **Coming soon** chip.
+- **Discord** — expand the card, paste the webhook URL of a channel
+  (in Discord: the settings of the channel → **Integrations** →
+  **Webhooks**) and press **Connect and send a test message**. The channel
+  is saved as a [notification channel](./notifications.md#the-five-providers)
+  once the test message has arrived; an address Discord refuses is not kept.
+  It only posts: Ever Works does not read the channel or answer there.
+  Nothing but the test message is posted until you choose which events go to
+  it in **Settings → Notifications**.
 
-If your installation ships without the Slack connector, the card links out
-to **Settings → Plugins** instead of connecting inline.
+If your installation ships without the Slack connector, its card links out
+to **Settings → Plugins** instead of connecting inline. Without the
+`discord-channel` plugin, the Discord card says so and offers no button.
 
 ### Step 10 — Plugins & Integrations {#step-9--plugins--integrations}
 
@@ -315,7 +323,8 @@ the plugin categories in Settings:
 | Your deployment        | **Settings → Deployment**              |
 | Where it runs          | **Settings → Fleet** / **Job Runtime** |
 | Your agents            | **Agents** (`/agents`)                 |
-| Communication          | **Settings → Plugins**                 |
+| Communication: Slack   | **Settings → Plugins**                 |
+| Communication: Discord | **Settings → Channels**                |
 | Plugins & Integrations | **Settings → Plugins**                 |
 
 See [The Settings Map](./settings-map.md) for the full layout.
