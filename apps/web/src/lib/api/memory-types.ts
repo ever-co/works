@@ -78,6 +78,8 @@ export interface MemoryFacet {
 
 /** The `GET /api/memory` response payload. */
 export interface MemoryResponse {
+    /** The active Organization, and whether the caller may write its documents. Absent without one. */
+    organization?: { id: string; canEdit: boolean };
     documents: MemoryDocument[];
     /**
      * `documents` = total matching the active filters + search (drives the

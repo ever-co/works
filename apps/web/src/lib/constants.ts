@@ -218,6 +218,8 @@ export const ROUTES = {
     // Knowledge library — the organization shelf over the Knowledge Base,
     // a view of the Memory page rather than a route of its own.
     DASHBOARD_MEMORY_LIBRARY: '/memory?view=library',
+    // One company document: the Knowledge Base text of the organization itself.
+    DASHBOARD_MEMORY_DOCUMENT: (id: string) => `/memory/documents/${id}`,
     // Templates
     DASHBOARD_TEMPLATES: '/templates',
     // Capability & playbook catalogue (AW-21) — one index over playbooks,
