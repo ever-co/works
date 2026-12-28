@@ -1,5 +1,6 @@
 import chalk from 'chalk';
 import { emitFleetError, readFleetCliError } from '../commands/fleet/fleet-output';
+import { ORGANIZATION_HEADER, OrganizationRefusedError } from '../services/organization-scope';
 
 export function handleCliError(error: any) {
     if (!error) {
@@ -9,6 +10,11 @@ export function handleCliError(error: any) {
 
     if (typeof error === 'string') {
         console.error(chalk.red('\n✗ An error occurred:'), error);
+        return;
+    }
+
+    if (error instanceof OrganizationRefusedError) {
+        console.error(chalk.red(`\n✗ ${error.message}`));
         return;
     }
 
@@ -28,6 +34,10 @@ export function handleCliError(error: any) {
             console.log(
                 chalk.yellow('\n⚠ Resource not found. Please check your input and try again.'),
             );
+        }
+        const organization = error.config?.headers?.[ORGANIZATION_HEADER];
+        if (organization) {
+            console.log(chalk.gray(`You are working in the organization "${organization}".`));
         }
     }
 }

@@ -427,7 +427,9 @@ export class AgentRepository {
         }
 
         const total = await qb.getCount();
-        qb.orderBy('agent.updatedAt', 'DESC')
+        // Agents saved in the same moment need the id as well: without it one of them can
+        // be on two pages of "Load more" and another on none.
+        qb.orderBy({ 'agent.updatedAt': 'DESC', 'agent.id': 'DESC' })
             .take(filter.limit ?? 50)
             .skip(filter.offset ?? 0);
         const rows = await qb.getMany();
@@ -1055,6 +1057,7 @@ export class AgentRepository {
                 'agent.errorCount',
                 'agent.lastRunAt',
                 'agent.nextHeartbeatAt',
+                'agent.heartbeatPausedAt',
             ])
             .where('agent.userId = :userId', { userId })
             .andWhere('agent.id IN (:...ids)', { ids: unique });

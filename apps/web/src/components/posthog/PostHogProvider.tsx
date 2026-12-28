@@ -37,14 +37,15 @@ import { PostHogProvider as PHProvider } from 'posthog-js/react';
  * don't run PostHog.
  */
 /**
- * Pages that must run without analytics: the self-serve account deletion
+ * Pages that must run without analytics: a published view (`/share/<token>`,
+ * whose address is the secret), and the self-serve account deletion
  * request form and its email-link confirm page (the link's token sits in the
  * URL fragment until the page strips it). PostHog is never started on a
  * full load of these paths and records no pageview for them; the app links
  * to them with plain `<a href>` (a full load), so an earlier SPA session
  * does not carry over either.
  */
-export const ANALYTICS_EXCLUDED_PATH_PREFIXES = ['/delete-account'] as const;
+export const ANALYTICS_EXCLUDED_PATH_PREFIXES = ['/delete-account', '/share'] as const;
 
 export function isAnalyticsExcludedPath(pathname: string | null | undefined): boolean {
     if (!pathname) return false;

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Brackets, In, IsNull, LessThan, Not, Repository } from 'typeorm';
+import { Brackets, In, IsNull, LessThan, Not, Repository, type SelectQueryBuilder } from 'typeorm';
 import { KnowledgeDocumentReaderState } from '../../entities/knowledge-document-reader-state.entity';
 import { WorkKnowledgeDocument } from '../../entities/work-knowledge-document.entity';
 import { KbDocumentStatus } from '../../entities/kb-types';
@@ -18,6 +18,30 @@ export interface ReaderStateFolderRollup {
     hasUnread: boolean;
     unreadCount: number;
 }
+
+/** One document the person has not read at its current revision. */
+export interface UnreadDocumentRow {
+    documentId: string;
+    /** `null` = Unfiled. */
+    folderId: string | null;
+    /** The revision the document stands at. */
+    revision: number;
+    /** The revision the person read before; `null` = never opened. */
+    previousRevision: number | null;
+}
+
+/** A read mark to put back: see {@link KnowledgeDocumentReaderStateRepository.restoreRead}. */
+export interface ReadMarkRestore {
+    documentId: string;
+    markedRevision: number;
+    previousRevision: number | null;
+}
+
+/** Rows one bulk statement touches, inside every driver's parameter limit. */
+const BULK_CHUNK_SIZE = 100;
+
+/** NEW (no row) or UPDATED (read at an older revision), over the `doc` + `rs` join. */
+const UNREAD_CONDITION = 'rs.id IS NULL OR rs.lastReadRevision < doc.revision';
 
 /**
  * Knowledge library — persistence for per-person read state and pins.
@@ -47,6 +71,24 @@ export class KnowledgeDocumentReaderStateRepository {
     ): Promise<KnowledgeDocumentReaderState[]> {
         if (documentIds.length === 0) return [];
         return this.repo.find({ where: { userId, documentId: In(documentIds) } });
+    }
+
+    /** {@link findForUser} plus every row the person pinned, in one query. */
+    async findForUserWithPins(
+        userId: string,
+        documentIds: string[],
+    ): Promise<KnowledgeDocumentReaderState[]> {
+        const pinned = { userId, pinnedAt: Not(IsNull()) };
+        if (documentIds.length === 0) return this.repo.find({ where: pinned });
+        return this.repo.find({ where: [{ userId, documentId: In(documentIds) }, pinned] });
+    }
+
+    /** The person's pins, most recent first. */
+    async findPins(userId: string): Promise<KnowledgeDocumentReaderState[]> {
+        return this.repo.find({
+            where: { userId, pinnedAt: Not(IsNull()) },
+            order: { pinnedAt: 'DESC' },
+        });
     }
 
     /**
@@ -147,15 +189,92 @@ export class KnowledgeDocumentReaderStateRepository {
         return this.repo.count({ where: { userId, pinnedAt: Not(IsNull()) } });
     }
 
-    /** Mark many documents read at their given revisions, for one person. */
+    /**
+     * Mark many documents read at their given revisions, for one person.
+     *
+     * Works in chunks of a few statements each instead of a read and two
+     * writes per document, with the same rules as {@link upsertRead}: a
+     * revision never moves backwards and `lastOpenedAt` is set once.
+     */
     async bulkMarkRead(
         userId: string,
         entries: Array<{ documentId: string; revision: number }>,
         now: Date = new Date(),
     ): Promise<void> {
-        for (const entry of entries) {
-            await this.upsertRead(userId, entry.documentId, entry.revision, now);
+        for (const chunk of chunksOf(entries, BULK_CHUNK_SIZE)) {
+            const ids = chunk.map((entry) => entry.documentId);
+            const existing = await this.findForUser(userId, ids);
+            const known = new Set(existing.map((row) => row.documentId));
+            const missing = chunk.filter((entry) => !known.has(entry.documentId));
+            const present = chunk.filter((entry) => known.has(entry.documentId));
+            await this.insertRead(userId, missing, now);
+            await this.moveReadForward(userId, present, now);
         }
+    }
+
+    /**
+     * Put read marks back to what they were before {@link bulkMarkRead}.
+     *
+     * Only a row that still carries the revision that mark recorded is
+     * touched, so reading a newer version in the meantime is never undone.
+     * `previousRevision: null` makes the document read as never opened again;
+     * a pin on it stays. Returns how many marks were put back.
+     */
+    async restoreRead(userId: string, entries: ReadMarkRestore[]): Promise<number> {
+        const groups = groupBy(
+            entries,
+            (entry) => `${entry.markedRevision}:${entry.previousRevision ?? 'never'}`,
+        );
+        let restored = 0;
+        for (const group of groups) {
+            const { markedRevision, previousRevision } = group[0];
+            const before =
+                previousRevision === null
+                    ? { lastReadRevision: 0, lastOpenedAt: null }
+                    : { lastReadRevision: previousRevision };
+            for (const chunk of chunksOf(group, BULK_CHUNK_SIZE)) {
+                const result = await this.repo.update(
+                    {
+                        userId,
+                        documentId: In(chunk.map((entry) => entry.documentId)),
+                        lastReadRevision: markedRevision,
+                    },
+                    before,
+                );
+                restored += result.affected ?? 0;
+            }
+        }
+        return restored;
+    }
+
+    /**
+     * Every non-archived document in scope the person has not read at its
+     * current revision, with the revision they read before.
+     */
+    async unreadForUser(userId: string, scope: ReaderStateScope): Promise<UnreadDocumentRow[]> {
+        const documents = this.liveDocumentsWithState(userId, scope);
+        if (!documents) return [];
+        const rows = await documents
+            .select('doc.id', 'documentId')
+            .addSelect('doc.folderId', 'folderId')
+            .addSelect('doc.revision', 'revision')
+            .addSelect(
+                'CASE WHEN rs.lastOpenedAt IS NULL THEN NULL ELSE rs.lastReadRevision END',
+                'previousRevision',
+            )
+            .andWhere(`(${UNREAD_CONDITION})`)
+            .getRawMany<{
+                documentId: string;
+                folderId: string | null;
+                revision: string | number;
+                previousRevision: string | number | null;
+            }>();
+        return rows.map((row) => ({
+            documentId: row.documentId,
+            folderId: row.folderId ?? null,
+            revision: Number(row.revision),
+            previousRevision: row.previousRevision === null ? null : Number(row.previousRevision),
+        }));
     }
 
     /**
@@ -169,12 +288,31 @@ export class KnowledgeDocumentReaderStateRepository {
         userId: string,
         scope: ReaderStateScope,
     ): Promise<ReaderStateFolderRollup[]> {
-        const hasWorkIds = scope.workIds.length > 0;
-        if (!hasWorkIds && !scope.organizationId) return [];
+        const documents = this.liveDocumentsWithState(userId, scope);
+        if (!documents) return [];
+        const rows = await documents
+            .select('doc.folderId', 'folderId')
+            .addSelect(`SUM(CASE WHEN ${UNREAD_CONDITION} THEN 1 ELSE 0 END)`, 'unreadCount')
+            .groupBy('doc.folderId')
+            .getRawMany<{ folderId: string | null; unreadCount: string | number | null }>();
 
-        const unread =
-            'CASE WHEN rs.id IS NULL OR rs.lastReadRevision < doc.revision THEN 1 ELSE 0 END';
-        const rows = await this.repo.manager
+        return rows.map((row) => {
+            const unreadCount = Number(row.unreadCount ?? 0);
+            return { folderId: row.folderId ?? null, hasUnread: unreadCount > 0, unreadCount };
+        });
+    }
+
+    /**
+     * The non-archived documents of the scope (`doc`), each left-joined to
+     * the person's row (`rs`). `null` when the scope holds nothing.
+     */
+    private liveDocumentsWithState(
+        userId: string,
+        scope: ReaderStateScope,
+    ): SelectQueryBuilder<WorkKnowledgeDocument> | null {
+        const hasWorkIds = scope.workIds.length > 0;
+        if (!hasWorkIds && !scope.organizationId) return null;
+        return this.repo.manager
             .createQueryBuilder(WorkKnowledgeDocument, 'doc')
             .leftJoin(
                 KnowledgeDocumentReaderState,
@@ -182,8 +320,6 @@ export class KnowledgeDocumentReaderStateRepository {
                 'rs.documentId = doc.id AND rs.userId = :userId',
                 { userId },
             )
-            .select('doc.folderId', 'folderId')
-            .addSelect(`SUM(${unread})`, 'unreadCount')
             .where(
                 new Brackets((w) => {
                     if (hasWorkIds) {
@@ -198,14 +334,58 @@ export class KnowledgeDocumentReaderStateRepository {
                     }
                 }),
             )
-            .andWhere('doc.status != :archived', { archived: KbDocumentStatus.ARCHIVED })
-            .groupBy('doc.folderId')
-            .getRawMany<{ folderId: string | null; unreadCount: string | number | null }>();
+            .andWhere('doc.status != :archived', { archived: KbDocumentStatus.ARCHIVED });
+    }
 
-        return rows.map((row) => {
-            const unreadCount = Number(row.unreadCount ?? 0);
-            return { folderId: row.folderId ?? null, hasUnread: unreadCount > 0, unreadCount };
-        });
+    /** First rows for documents the person never opened or pinned. */
+    private async insertRead(
+        userId: string,
+        entries: Array<{ documentId: string; revision: number }>,
+        now: Date,
+    ): Promise<void> {
+        if (entries.length === 0) return;
+        const rows = entries.map((entry) =>
+            this.repo.create({
+                userId,
+                documentId: entry.documentId,
+                lastOpenedAt: now,
+                lastReadRevision: Math.max(entry.revision, 0),
+            }),
+        );
+        try {
+            await this.repo.save(rows);
+        } catch {
+            // One of them got its first row meanwhile (another tab): the whole
+            // insert was refused, so each document takes the single-row path.
+            for (const entry of entries) {
+                await this.upsertRead(userId, entry.documentId, entry.revision, now);
+            }
+        }
+    }
+
+    /** {@link upsertRead}'s conditional UPDATEs, one pair per distinct revision. */
+    private async moveReadForward(
+        userId: string,
+        entries: Array<{ documentId: string; revision: number }>,
+        now: Date,
+    ): Promise<void> {
+        if (entries.length === 0) return;
+        const ids = entries.map((entry) => entry.documentId);
+        await this.repo.update(
+            { userId, documentId: In(ids), lastOpenedAt: IsNull() },
+            { lastOpenedAt: now },
+        );
+        for (const group of groupBy(entries, (entry) => String(entry.revision))) {
+            const { revision } = group[0];
+            await this.repo.update(
+                {
+                    userId,
+                    documentId: In(group.map((entry) => entry.documentId)),
+                    lastReadRevision: LessThan(revision),
+                },
+                { lastReadRevision: revision },
+            );
+        }
     }
 
     /**
@@ -239,4 +419,24 @@ export class KnowledgeDocumentReaderStateRepository {
         }
         throw new Error('unreachable');
     }
+}
+
+function chunksOf<T>(items: T[], size: number): T[][] {
+    const chunks: T[][] = [];
+    for (let start = 0; start < items.length; start += size) {
+        chunks.push(items.slice(start, start + size));
+    }
+    return chunks;
+}
+
+/** The items sharing a key, as non-empty groups. */
+function groupBy<T>(items: T[], keyOf: (item: T) => string): T[][] {
+    const groups = new Map<string, T[]>();
+    for (const item of items) {
+        const key = keyOf(item);
+        const group = groups.get(key);
+        if (group) group.push(item);
+        else groups.set(key, [item]);
+    }
+    return [...groups.values()];
 }

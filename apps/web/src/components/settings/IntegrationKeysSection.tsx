@@ -25,6 +25,7 @@ import {
 } from '@/components/ui/dialog';
 import { createIntegrationKey, revokeApiKey, rotateApiKey } from '@/app/actions/api-keys';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { keyLifetime } from './key-lifetime';
 
 /** An organization the key can be pinned to. */
@@ -71,6 +72,7 @@ export function IntegrationKeysSection({
     const t = useTranslations('dashboard.settings.apiKeys.integration');
     const locale = useLocale();
     const dateTimeText = useDateTimeText();
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
     const [keys, setKeys] = useState<IntegrationKeySummary[]>(initialKeys);
 
@@ -151,14 +153,16 @@ export function IntegrationKeysSection({
             const expiresAt = expirationDays
                 ? new Date(Date.now() + Number(expirationDays) * 86_400_000).toISOString()
                 : undefined;
-            const result = await createIntegrationKey({
-                name: name.trim(),
-                description: description.trim() || undefined,
-                integrationKind,
-                scopes,
-                organizationIds: orgIds,
-                expiresAt,
-            });
+            const result = await answerOf(
+                createIntegrationKey({
+                    name: name.trim(),
+                    description: description.trim() || undefined,
+                    integrationKind,
+                    scopes,
+                    organizationIds: orgIds,
+                    expiresAt,
+                }),
+            );
             if (result.success && result.data) {
                 const { key, ...summary } = result.data;
                 setSecret(key);
@@ -174,7 +178,7 @@ export function IntegrationKeysSection({
         if (!rotateTarget) return;
         const target = rotateTarget;
         startTransition(async () => {
-            const result = await rotateApiKey(target.id, Number(graceHours));
+            const result = await answerOf(rotateApiKey(target.id, Number(graceHours)));
             if (result.success && result.data) {
                 const rotated = result.data;
                 setRotatedSecret(rotated.key);
@@ -214,7 +218,7 @@ export function IntegrationKeysSection({
         if (!revokeTarget) return;
         const targetId = revokeTarget.id;
         startTransition(async () => {
-            const result = await revokeApiKey(targetId);
+            const result = await answerOf(revokeApiKey(targetId));
             if (result.success) {
                 setKeys((prev) => prev.filter((key) => key.id !== targetId));
                 setRevokeTarget(null);

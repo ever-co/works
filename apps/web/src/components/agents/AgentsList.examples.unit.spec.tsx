@@ -15,6 +15,9 @@ vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
 }));
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
+vi.mock('@/app/actions/agents', () => ({
+    getAgentStatusesAction: vi.fn().mockResolvedValue([]),
+}));
 vi.mock('@/lib/hooks/use-start-from-prompt', () => ({
     useStartFromPrompt: () => vi.fn(),
 }));

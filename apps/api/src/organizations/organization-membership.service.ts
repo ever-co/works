@@ -122,6 +122,19 @@ export class OrganizationMembershipService {
     }
 
     /**
+     * Whether {@link ensureAdmin} lets the caller write to `org`, an
+     * Organization {@link ensureMember} returned: a screen offers only what
+     * the caller may do. Never the check of a write itself.
+     */
+    async mayAdminister(org: Organization, userId: string): Promise<boolean> {
+        if (!orgAdminRoleEnforced()) return true;
+        return this.requireRoleAdmin(org, org.id, userId).then(
+            () => true,
+            () => false,
+        );
+    }
+
+    /**
      * Authorize a change that only an administrator of the Organization may
      * make, **whatever `ORG_ADMIN_ROLE_ENFORCED` says**: the Tenant owner, or a
      * roster member whose role is `admin` (or `owner`).

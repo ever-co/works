@@ -22,6 +22,8 @@ export interface VisibleToOptions {
     escape: (identifier: string) => string;
     /** Keeps parameters unique when the predicate is composed more than once. */
     parameterPrefix?: string;
+    /** Tasks: leave the watchers out, to tell what a person could read without watching. */
+    withoutWatching?: boolean;
 }
 
 const NOTHING = '1 = 0';
@@ -34,8 +36,8 @@ const SHARED_VISIBILITIES = ['team', 'organization'];
  *
  * A user reads a row when they:
  *   1. own it (today's rule — the only rule in personal scope);
- *   2. take part in it (tasks: user assignee, approver, reviewer or watcher), at any
- *      visibility;
+ *   2. take part in it (tasks: user assignee, approver, reviewer, or a watcher somebody
+ *      else added), at any visibility. Watching by oneself gives no right to read;
  *   3. reach it through a Team (`teamId`, `team_resources`, an agent's `team_members`)
  *      or a Work they own or belong to (`workId`, `mission_works`), when it is `team`
  *      or `organization`;
@@ -92,9 +94,13 @@ export function visibleToPredicate(options: VisibleToOptions): VisibilitySqlPred
                 ` AND ${p}_tp.${e('approverType')} = 'user' AND ${p}_tp.${e('approverId')} = :${p}Me)`,
             `EXISTS (SELECT 1 FROM ${e('task_reviewers')} ${p}_tr WHERE ${p}_tr.${e('taskId')} = ${id}` +
                 ` AND ${p}_tr.${e('reviewerType')} = 'user' AND ${p}_tr.${e('reviewerId')} = :${p}Me)`,
-            `EXISTS (SELECT 1 FROM ${e('task_watchers')} ${p}_tw WHERE ${p}_tw.${e('taskId')} = ${id}` +
-                ` AND ${p}_tw.${e('userId')} = :${p}Me)`,
         );
+        if (!options.withoutWatching) {
+            reach.push(
+                `EXISTS (SELECT 1 FROM ${e('task_watchers')} ${p}_tw WHERE ${p}_tw.${e('taskId')} = ${id}` +
+                    ` AND ${p}_tw.${e('userId')} = :${p}Me AND NOT ${p}_tw.${e('selfAdded')})`,
+            );
+        }
     }
 
     const connected: string[] = [];

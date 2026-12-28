@@ -114,6 +114,14 @@ export interface StepExecutionContext {
 	readonly kbPrompt?: string;
 
 	/**
+	 * The Skills switched on for the generation of this Work as one finished prompt block: in priority
+	 * order, cut to their budget, fenced and neutralized by the platform. Set for pipelines that run
+	 * themselves, which add it with `withBackground`. Absent when no Skill applies, on older
+	 * orchestrators, and for step pipelines, whose AI instructions already end with the Skills.
+	 */
+	readonly skillsPrompt?: string;
+
+	/**
 	 * EW-641 Phase 2/d row 36c — LLM-callable KB tools facade. When
 	 * present, pipeline plugins that support tool-use (agent-pipeline
 	 * and friends) can build `kb_search` / `kb_read` / `kb_write` /

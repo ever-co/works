@@ -24,6 +24,14 @@ const OWNER_COLUMNS: Readonly<Record<string, string>> = {
     agent: 'e.agentId',
 };
 
+/** The rows of one owner, for the parameters `ownerType` and `ownerId`. */
+function ownedBySql(ownerType: string): string {
+    const ownerPair = '(e.ownerType = :ownerType AND e.ownerId = :ownerId)';
+    const ownerColumn = OWNER_COLUMNS[ownerType];
+    if (!ownerColumn) return ownerPair;
+    return `(${ownerPair} OR ${ownerColumn} = :ownerId)`;
+}
+
 export type PerPluginSpend = {
     pluginId: string;
     capability: PluginUsageCapability;
@@ -272,13 +280,10 @@ export class PluginUsageRepository {
         pluginId?: string,
         currency?: string,
     ): Promise<number> {
-        const ownerPair = '(e.ownerType = :ownerType AND e.ownerId = :ownerId)';
-        const ownerColumn = OWNER_COLUMNS[ownerType];
-        const ownedBy = ownerColumn ? `(${ownerPair} OR ${ownerColumn} = :ownerId)` : ownerPair;
         const qb = this.repository
             .createQueryBuilder('e')
             .select('COALESCE(SUM(e.costCents), 0)', 'total')
-            .where(ownedBy, { ownerType, ownerId })
+            .where(ownedBySql(ownerType), { ownerType, ownerId })
             .andWhere('e.occurredAt >= :start', { start: periodStart })
             .andWhere('e.occurredAt < :end', { end: periodEnd });
         excludeFailedCalls(qb);
@@ -292,6 +297,37 @@ export class PluginUsageRepository {
 
         const row = await qb.getRawOne<{ total: string }>();
         return Number(row?.total ?? 0);
+    }
+
+    /**
+     * The spend of one owner in each of several periods, in their order: the
+     * same rows as {@link getTotalSpendCentsForOwner}, read once for all of
+     * them. The sums compare instants, so a month is the same month on every
+     * database.
+     */
+    async getSpendCentsForOwnerByPeriod(
+        ownerType: string,
+        ownerId: string,
+        periods: readonly { start: Date; end: Date }[],
+    ): Promise<number[]> {
+        if (periods.length === 0) return [];
+        const qb = this.repository
+            .createQueryBuilder('e')
+            .select([])
+            .where(ownedBySql(ownerType), { ownerType, ownerId })
+            .andWhere('e.occurredAt >= :start', { start: periods[0].start })
+            .andWhere('e.occurredAt < :end', { end: periods[periods.length - 1].end });
+        excludeFailedCalls(qb);
+        periods.forEach((period, index) => {
+            const isInside = `e.occurredAt >= :start${index} AND e.occurredAt < :end${index}`;
+            qb.addSelect(
+                `COALESCE(SUM(CASE WHEN ${isInside} THEN e.costCents ELSE 0 END), 0)`,
+                `period${index}`,
+            ).setParameters({ [`start${index}`]: period.start, [`end${index}`]: period.end });
+        });
+
+        const row = await qb.getRawOne<Record<string, string>>();
+        return periods.map((_, index) => Number(row?.[`period${index}`] ?? 0));
     }
 
     /**

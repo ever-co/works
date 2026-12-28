@@ -34,6 +34,7 @@ import {
     CancelGenerationResponseDto,
     ItemsGeneratorResponseDto,
 } from '@src/items-generator/dto/items-generator-response.dto';
+import { ITEM_DETAIL_FIELDS } from '@src/items-generator/item-details';
 import { ItemSubmissionService } from '@src/items-generator/item-submission.service';
 import { Work, isWorkPaused } from '@src/entities/work.entity';
 import { User } from '@src/entities/user.entity';
@@ -79,6 +80,10 @@ import {
     type GenerationOperation,
 } from '@src/notifications/notification.service';
 import {
+    AccountBudgetGuardService,
+    toAccountBudgetExceeded,
+} from '@src/budgets/account-budget-guard.service';
+import {
     ScreenshotFacadeService,
     AiFacadeService,
     ContentExtractorFacadeService,
@@ -95,6 +100,7 @@ import { WorkHistoryActivityType, type WorkHistoryChangeEntry } from '@ever-work
 import { buildWorkChangelog } from '../utils/work-changelog.utils';
 import { GenerationLogCollector } from '@src/generators/data-generator/generation-log-collector';
 import { shouldRunWebsiteStep } from '@src/generators/data-generator/generation-steps';
+import { sitePathOf } from '@src/generators/site-content/site-path';
 import { GENERATION_CANCELLED } from '@src/constants/messages';
 import {
     createGenerationCancelledError,
@@ -192,6 +198,10 @@ export class WorkGenerationService {
         @Optional()
         @Inject(WorkLifecycleService)
         private readonly workLifecycle?: WorkLifecycleService,
+        // The worker that writes the items has no budget layer, so a stopped account is
+        // refused here, before its generation starts. Unbound: nothing is checked.
+        @Optional()
+        private readonly accountBudgetGuard?: AccountBudgetGuardService,
     ) {}
 
     async generateItems(
@@ -204,6 +214,7 @@ export class WorkGenerationService {
         // Require editor role to generate/update items
         const access = await this.ownershipService.ensureCanEdit(workId, user.id);
         this.ensureNotRepositoryWork(access.work);
+        await this.accountBudgetGuard?.assertCanSpend(user.id);
         const triggerContext = this.resolveContext(context);
         const scopeOptions = { userId: user.id, workId };
 
@@ -262,6 +273,7 @@ export class WorkGenerationService {
         // Require editor role to generate/update items
         const { work } = await this.ownershipService.ensureCanEdit(workId, user.id);
         this.ensureNotRepositoryWork(work);
+        await this.accountBudgetGuard?.assertCanSpend(user.id);
 
         const triggerContext = this.resolveContext(context);
         const startedAt = await this.claimStart(work);
@@ -632,6 +644,8 @@ export class WorkGenerationService {
                         ...(dto.featured !== undefined ? ['featured'] : []),
                         ...(dto.order !== undefined ? ['order'] : []),
                         ...(dto.source_url !== undefined ? ['source_url'] : []),
+                        ...(dto.price !== undefined ? ['price'] : []),
+                        ...ITEM_DETAIL_FIELDS.filter((field) => dto[field] !== undefined),
                     ];
 
                     await this.recordActivityHistory({
@@ -872,8 +886,11 @@ Only include image URLs that are absolute URLs (starting with http).`;
                 );
             }
 
-            // Filter items that have source_url
-            itemsToProcess = itemsToProcess.filter((item) => item.source_url);
+            // Filter items that have source_url, other than their own page on the Work's site
+            itemsToProcess = itemsToProcess.filter((item) => {
+                const isOwnPage = item.source_url === sitePathOf(work.kind, item);
+                return Boolean(item.source_url) && !isOwnPage;
+            });
 
             if (itemsToProcess.length === 0) {
                 return {
@@ -1166,6 +1183,21 @@ Only include image URLs that are absolute URLs (starting with http).`;
             // Handle sync for works imported from a separate source repository.
             if (work?.sourceRepository && supportsWorkSourceSync(work.sourceRepository.type)) {
                 return await this.runScheduledSync(work, user, schedule);
+            }
+
+            // Like a paused Work: the account's own cap is its owner's decision, not a failure.
+            const accountBudget = await this.accountBudgetGuard?.summarize(user.id);
+            if (accountBudget?.blocked) {
+                const reason = toAccountBudgetExceeded(accountBudget).message;
+                await this.workScheduleService.finalizeScheduleRun(schedule.id, {
+                    status: 'skipped',
+                    reason,
+                });
+                return {
+                    slug: work?.slug ?? schedule.workId,
+                    status: 'skipped',
+                    message: reason,
+                };
             }
 
             const updateDto: UpdateItemsGeneratorDto = {

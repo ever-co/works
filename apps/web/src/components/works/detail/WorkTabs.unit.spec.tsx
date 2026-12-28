@@ -15,12 +15,14 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 // Every role-based gate is opened so the only thing deciding a tab's
 // visibility in these specs is the Work's kind.
+const role = vi.hoisted(() => ({ isOwner: true }));
 vi.mock('./WorkDetailContext', () => ({
     useWorkDetail: () => ({ config: null }),
     useWorkPermissions: () => ({
         canGenerate: true,
         canAccessSettings: true,
         canDeploy: true,
+        ...role,
     }),
 }));
 
@@ -49,6 +51,29 @@ describe('WorkTabs — Generator tab per Work kind', () => {
         expect(screen.getByText(`${T}.overview`)).toBeInTheDocument();
         expect(screen.getByText(`${T}.settings`)).toBeInTheDocument();
         expect(screen.queryByText(`${T}.generator`)).not.toBeInTheDocument();
+    });
+});
+
+describe('WorkTabs — the Skills tab', () => {
+    it('stands between the Generator and the Plugins for the owner', () => {
+        role.isOwner = true;
+        render(<WorkTabs work={makeWork('default')} />);
+
+        const names = screen.getAllByRole('link').map((link) => link.textContent);
+        const generatorAt = names.indexOf(`${T}.generator`);
+        expect(names.slice(generatorAt, generatorAt + 3)).toEqual([
+            `${T}.generator`,
+            `${T}.skills`,
+            `${T}.plugins`,
+        ]);
+    });
+
+    it('is not offered to a member, who may not attach Skills to the Work', () => {
+        role.isOwner = false;
+        render(<WorkTabs work={makeWork('default')} />);
+
+        expect(screen.queryByText(`${T}.skills`)).not.toBeInTheDocument();
+        role.isOwner = true;
     });
 });
 

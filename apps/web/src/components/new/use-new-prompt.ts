@@ -26,6 +26,15 @@ import {
 
 export type { ChipType };
 
+/** A website template picked for the Work about to be created. */
+export interface PickedWorkTemplate {
+    /** The template id `POST /api/works` takes. */
+    readonly id: string;
+    /** What the create form reads from `?template=`. */
+    readonly slug: string;
+    readonly name: string;
+}
+
 export interface UseNewPromptOptions {
     /** Chip selected on first paint. Defaults to Mission. */
     initialType?: ChipType | null;
@@ -79,6 +88,7 @@ export function useNewPrompt({
     const [prompt, setPrompt] = useState(initialPrompt ?? '');
     const [selectedChip, setSelectedChip] = useState<ChipType>(initialType ?? 'mission');
     const [attachments, setAttachments] = useState<ReadonlyArray<ComposerAttachment>>([]);
+    const [workTemplate, setWorkTemplate] = useState<PickedWorkTemplate | null>(null);
     const [submitting, startSubmit] = useTransition();
     const startFromPrompt = useStartFromPrompt();
     const seedPrompt = usePromptSeed({ value: prompt, onChange: setPrompt, inputId });
@@ -222,6 +232,7 @@ export function useNewPrompt({
             startFromPrompt(description, {
                 intent: CHIP_INTENT_LABEL[effectiveChip],
                 attachments: buildAttachmentRefs(attachments),
+                websiteTemplate: workTemplate ?? undefined,
             });
 
             // Then navigate to the canvas for that intent. The canvas
@@ -245,6 +256,9 @@ export function useNewPrompt({
                 // right Work shape. Critically, no `prompt=` — the chat
                 // already carries it.
                 const params = new URLSearchParams({ mode: 'ai', kind: workKind });
+                if (workTemplate) {
+                    params.set('template', workTemplate.slug);
+                }
                 router.push(`${canvasRoute}?${params.toString()}`);
                 return;
             }
@@ -287,6 +301,10 @@ export function useNewPrompt({
         // The chips row never emits a "Soon" chip, and `effectiveChip`
         // above keeps a flag-disabled kind from ever being submitted.
         if (next === null) return;
+        // The templates on offer are the chosen kind's own.
+        if (next !== effectiveChip) {
+            setWorkTemplate(null);
+        }
         setSelectedChip(next);
         // Picking a chip writes that chip's example into the input — the
         // chip hands over a real prompt to edit, not just a hint.
@@ -300,6 +318,10 @@ export function useNewPrompt({
         pickChip,
         attachments,
         setAttachments,
+        /** The kind of Work the selected chip creates; none for a Mission, Task and so on. */
+        workKind: CHIP_TO_WORK_KIND[effectiveChip],
+        workTemplate,
+        setWorkTemplate,
         submitting,
         submit,
         placeholderExamples,

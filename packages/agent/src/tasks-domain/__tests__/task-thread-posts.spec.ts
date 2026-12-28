@@ -61,6 +61,13 @@ describe('task-thread-posts — the copy', () => {
         }
     });
 
+    it('names the question of a withdrawn answer', () => {
+        const line = taskThreadPost('answerWithdrawn', { question: 'Which plan?' });
+        expect(renderTaskThreadPost(line)).toBe(
+            'The earlier answer to "Which plan?" was withdrawn. It waits for a new one.',
+        );
+    });
+
     it('renders the chat-answer lines (T-3086) with their params', () => {
         expect(renderTaskThreadPost(taskThreadPost('answerSent', { slug: 'ever-demand' }))).toBe(
             'Sent to @ever-demand as the answer to its question.',

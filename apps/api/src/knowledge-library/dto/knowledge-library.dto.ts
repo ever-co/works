@@ -13,6 +13,7 @@ import {
     MaxLength,
     Min,
     ValidateIf,
+    ValidateNested,
 } from 'class-validator';
 import {
     KB_DOCUMENT_CLASSES,
@@ -20,6 +21,7 @@ import {
     KB_LIBRARY_FILE_BATCH_MAX,
     KB_LIBRARY_PAGE_SIZE_MAX,
     KB_LIBRARY_QUERY_MAX,
+    KB_LIBRARY_READ_UNDO_BATCH_MAX,
     KB_LIBRARY_SORTS,
     KB_LIBRARY_UNFILED,
     type KbDocumentClass,
@@ -100,6 +102,50 @@ export class FileKnowledgeDocumentsDto {
     @ValidateIf((o: FileKnowledgeDocumentsDto) => o.folderId !== null)
     @IsUUID()
     folderId: string | null;
+}
+
+/** Body of `POST /api/knowledge/documents/:docId/read`. */
+export class MarkKnowledgeDocumentReadDto {
+    /** The revision the person saw. Omitted = the current one. */
+    @IsOptional()
+    @IsInt()
+    @Min(1)
+    revision?: number;
+}
+
+/** Body of `POST /api/knowledge/read-all`. */
+export class MarkKnowledgeFolderReadDto {
+    /** A shared folder id, or `unfiled`. Omitted = every document of the library. */
+    @IsOptional()
+    @IsString()
+    @Matches(UUID_OR_UNFILED, { message: 'folderId must be a folder id or "unfiled"' })
+    folderId?: string | null;
+}
+
+/** One read mark to put back. */
+export class KnowledgeReadMarkUndoDto {
+    @IsUUID()
+    documentId: string;
+
+    @IsInt()
+    @Min(1)
+    markedRevision: number;
+
+    /** `null` = the document was never opened before. */
+    @ValidateIf((o: KnowledgeReadMarkUndoDto) => o.previousRevision !== null)
+    @IsInt()
+    @Min(0)
+    previousRevision: number | null;
+}
+
+/** Body of `POST /api/knowledge/read-all/undo`. */
+export class UndoKnowledgeFolderReadDto {
+    @IsArray()
+    @ArrayMinSize(1)
+    @ArrayMaxSize(KB_LIBRARY_READ_UNDO_BATCH_MAX)
+    @ValidateNested({ each: true })
+    @Type(() => KnowledgeReadMarkUndoDto)
+    entries: KnowledgeReadMarkUndoDto[];
 }
 
 /** Query of `GET /api/knowledge/documents/:docId/export`. */

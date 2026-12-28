@@ -21,6 +21,7 @@ vi.mock('ora', () => ({
     },
 }));
 vi.mock('../../auth', () => ({ requireAuth: vi.fn(async () => undefined) }));
+vi.mock('../../../utils/terminal', () => ({ canAsk: () => true }));
 vi.mock('../../../services/api.service', () => ({ getApiService: () => api }));
 vi.mock('../work-prompt.service', () => ({
     canEdit: () => true,

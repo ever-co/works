@@ -30,7 +30,7 @@ describe('TaskChatController — active ownership scope', () => {
             'user-1',
             'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
             'hello @ceo',
-            { ownedAgentSlugs: new Map([['ceo', 'agent-ever']]) },
+            { ownedAgentSlugs: new Map([['ceo', 'agent-ever']]), mentionPeople: true },
             scope,
         );
     });

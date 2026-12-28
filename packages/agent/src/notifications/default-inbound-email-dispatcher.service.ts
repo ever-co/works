@@ -794,10 +794,16 @@ export class DefaultInboundEmailDispatcher implements AgentInboundEmailDispatche
             } catch {
                 content = Buffer.alloc(0);
             }
-            const base = { filename, mimeType, size: content.length, cid };
+            const leftOut = attachment?.leftOut;
+            const size = leftOut ? leftOut.size : content.length;
+            const base = { filename, mimeType, size, cid };
             const refuse = (reason: string): void => {
                 records.push({ ...base, stored: false, uploadId: null, reason });
             };
+            if (leftOut) {
+                refuse(leftOut.reason.slice(0, 200));
+                continue;
+            }
             if (content.length === 0) {
                 refuse('empty');
                 continue;

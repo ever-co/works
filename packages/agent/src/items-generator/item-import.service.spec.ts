@@ -313,6 +313,56 @@ describe('ItemImportService.validateRows', () => {
     });
 });
 
+describe('ItemImportService, the price of a product', () => {
+    function validate(price: unknown, kind: string, header = 'price') {
+        const mug = {
+            name: 'Mug',
+            description: 'A mug',
+            source_url: 'https://shop.test/mug',
+            category: 'Kitchen',
+            [header]: price,
+        };
+        const parsed = { headers: Object.keys(mug), rows: [mug] };
+        return service.validateRows(parsed, {}, [], kind);
+    }
+
+    it.each(['price', 'Cost'])('is read from the column "%s" of a store', (header) => {
+        const result = validate(' $24.00 ', 'store', header);
+
+        expect(result.suggestedMapping[header]).toBe('price');
+        expect(result.validationResults[0].data?.price).toBe('$24.00');
+    });
+
+    it('is an error on its row when it is no price', () => {
+        const [row] = validate('cheap', 'store').validationResults;
+
+        expect(row.valid).toBe(false);
+        expect(row.errors[0]).toMatch(/^Field 'price' needs a number .+\(got 'cheap'\)$/);
+    });
+
+    it('comes with a warning when it is a number without a currency', () => {
+        const [row] = validate(24, 'store').validationResults;
+
+        expect(row.data?.price).toBe('24');
+        expect(row.warnings).toEqual(["Field 'price' has no currency; the store shows '24'"]);
+    });
+
+    it('can be left empty', () => {
+        const [row] = validate('', 'store').validationResults;
+
+        expect(row).toMatchObject({ valid: true, errors: [], warnings: [] });
+        expect(row.data?.price).toBeUndefined();
+    });
+
+    it('is a column nobody asks about in any other Work', () => {
+        const result = validate('cheap', 'directory');
+
+        expect(result.suggestedMapping.price).toBeUndefined();
+        expect(result.validationResults[0].valid).toBe(true);
+        expect(result.validationResults[0].data).not.toHaveProperty('price');
+    });
+});
+
 describe('ItemImportService.revalidateImportRowData', () => {
     it('accepts a well-formed canonical row', () => {
         const result = service.revalidateImportRowData(

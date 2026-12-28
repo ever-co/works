@@ -1,7 +1,12 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { orgMembersAPI, type OrgInvitation, type OrgMember } from '@/lib/api/org-members';
+import {
+    orgMembersAPI,
+    type OrgInvitation,
+    type OrgMember,
+    type OrgMemberRole,
+} from '@/lib/api/org-members';
 import { ApiResponseError } from '@/lib/api/server-api';
 import { accountRequiredMessageOf } from '@/lib/anonymous/account-required';
 
@@ -89,6 +94,36 @@ export async function revokeOrgInvitationAction(
 export async function removeOrgMemberAction(orgId: string, userId: string): Promise<void> {
     await orgMembersAPI.removeMember(orgId, userId);
     revalidateOrgSettings();
+}
+
+export type RoleErrorCode = 'roleForbidden' | 'roleMemberGone' | 'roleFailed';
+
+export type RoleResult =
+    { status: 'saved'; role: OrgMemberRole } | { status: 'error'; code: RoleErrorCode };
+
+/** The API's word for somebody who left the roster since the list was drawn. */
+const NOT_A_MEMBER = 'not_a_member';
+
+function classifyRoleRefusal(error: unknown): RoleErrorCode {
+    if (!(error instanceof ApiResponseError)) return 'roleFailed';
+    if (error.statusCode === 403) return 'roleForbidden';
+    if (error.message.includes(NOT_A_MEMBER)) return 'roleMemberGone';
+    return 'roleFailed';
+}
+
+/** Makes somebody an admin of the Organization, or a member again. The API lets the owner only. */
+export async function changeOrgMemberRoleAction(
+    orgId: string,
+    userId: string,
+    role: OrgMemberRole,
+): Promise<RoleResult> {
+    try {
+        await orgMembersAPI.updateRole(orgId, userId, role);
+        revalidateOrgSettings();
+        return { status: 'saved', role };
+    } catch (error) {
+        return { status: 'error', code: classifyRoleRefusal(error) };
+    }
 }
 
 export async function listOrgMembersAction(orgId: string): Promise<{

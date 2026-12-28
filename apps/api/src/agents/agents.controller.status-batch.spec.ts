@@ -155,12 +155,14 @@ describe('AgentsController — the status batch, the identity card and held work
         };
         agentRuns = {};
         identity = {
-            buildStatus: jest.fn().mockImplementation((row: any) => ({
-                agentId: row.id,
-                reason: 'pausedByYou',
-                inFlightCount: 0,
-                heldCount: 0,
-            })),
+            buildStatuses: jest.fn().mockImplementation(async (_userId: string, rows: any[]) =>
+                rows.map((row) => ({
+                    agentId: row.id,
+                    reason: 'pausedByYou',
+                    inFlightCount: 0,
+                    heldCount: 0,
+                })),
+            ),
             build: jest.fn().mockResolvedValue({
                 agent: { id: agentId },
                 status: { agentId, reason: 'pausedByYou', inFlightCount: 0, heldCount: 0 },

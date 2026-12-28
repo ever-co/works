@@ -47,6 +47,7 @@ import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { EmptyState } from '@/components/common/EmptyState';
+import { NOT_KNOWN, PageListLoadFailed } from '@/components/common/ListLoadFailed';
 import {
     Dialog,
     DialogClose,
@@ -103,6 +104,8 @@ type FilterMode = 'all' | 'built_in' | 'custom';
 interface TemplatesCatalogProps {
     kind: TemplateKind;
     templates: TemplateCatalogItem[];
+    /** True when `templates` is empty because it could not be read. */
+    loadFailed?: boolean;
     defaultTemplateId: string | null;
     forkTargets: ForkTarget[];
     customizationProviders: CustomizationProvider[];
@@ -508,6 +511,7 @@ function TemplateCard({
 export function TemplatesCatalog({
     kind,
     templates: initialTemplates,
+    loadFailed: initialLoadFailed = false,
     defaultTemplateId,
     forkTargets,
     customizationProviders,
@@ -515,6 +519,7 @@ export function TemplatesCatalog({
 }: TemplatesCatalogProps) {
     const t = useTranslations('dashboard.templates');
     const [templates, setTemplates] = useState(initialTemplates);
+    const [loadFailed, setLoadFailed] = useState(initialLoadFailed);
     const [currentDefaultTemplateId, setCurrentDefaultTemplateId] = useState(defaultTemplateId);
     const [searchQuery, setSearchQuery] = useState('');
     const [filterMode, setFilterMode] = useState<FilterMode>('all');
@@ -723,6 +728,8 @@ export function TemplatesCatalog({
     const activeDefaultTemplate = templates.find(
         (template) => template.id === currentDefaultTemplateId,
     );
+    const defaultTemplateName = activeDefaultTemplate?.name || t('stats.none');
+    const isFilteredEmpty = filteredTemplates.length === 0 && !loadFailed;
 
     const resetDialog = () => {
         setFormState(EMPTY_FORM);
@@ -941,6 +948,7 @@ export function TemplatesCatalog({
 
                 setTemplates(result.templates.sort(compareTemplates));
                 setCurrentDefaultTemplateId(result.defaultTemplateId);
+                setLoadFailed(false);
                 toast.success(t('messages.refreshSuccess'));
             })();
         });
@@ -990,7 +998,8 @@ export function TemplatesCatalog({
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs bg-primary/10 text-primary border border-primary/20 max-w-[260px]">
                         <Star className="w-3 h-3 fill-current shrink-0" />
                         <span dir="auto" className="truncate">
-                            {activeDefaultTemplate?.name || t('stats.none')}
+                            {loadFailed && NOT_KNOWN}
+                            {!loadFailed && defaultTemplateName}
                         </span>
                     </span>
                 </div>
@@ -1061,14 +1070,16 @@ export function TemplatesCatalog({
                                         : 'bg-black/6 dark:bg-white/8 text-text-muted dark:text-white/80',
                                 )}
                             >
-                                {count}
+                                {loadFailed && NOT_KNOWN}
+                                {!loadFailed && count}
                             </span>
                         </button>
                     ))}
                 </div>
             </div>
 
-            {filteredTemplates.length === 0 ? (
+            {loadFailed && <PageListLoadFailed list="templates" className="mb-4" />}
+            {isFilteredEmpty && (
                 <EmptyState
                     icon={
                         <div className="p-4 bg-surface dark:bg-surface-dark rounded-full mb-4">
@@ -1092,7 +1103,8 @@ export function TemplatesCatalog({
                             : undefined
                     }
                 />
-            ) : (
+            )}
+            {filteredTemplates.length > 0 && (
                 <section className="grid grid-cols-1 gap-4 @lg/main:grid-cols-2 @4xl/main:grid-cols-3">
                     {filteredTemplates.map((template) => (
                         <TemplateCard

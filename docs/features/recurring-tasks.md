@@ -50,6 +50,25 @@ Two dispatchers can never both slip under the limit: a scheduled fire under a li
 
 API: `POST /api/tasks/:id/recurring` takes `recurrenceMaxOpenInstances` (a whole number 1–100, or `null` for no limit; left out, the template keeps its limit). A body consisting of `recurrenceMaxOpenInstances` alone updates just the limit of a Task that is already recurring; any other recurrence field without a cadence is still a 400. The Task read returns `recurrenceMaxOpenInstances` and `recurrenceSkippedAt`. Stopping the recurrence clears both.
 
+## When it keeps failing
+
+A recurring Task counts the fires that **failed in a row**. A fire counts once, however often its run was tried, and a fire that works sets the count back to zero. A run somebody cancelled counts as neither. A schedule that starts Agent sessions on a computer counts the same way; a session that could not start because the computer was offline is not counted.
+
+- **After 2 failures in a row** you get one notification with the name of the schedule and the last error. It opens the Task of the failed run.
+- **After 5 failures in a row** the schedule **pauses itself**, so it stops starting runs that cost credits and fail. You get a second notification, and the template's activity gets a `schedule_auto_paused` row.
+- **Resuming.** In **Activity → Schedules** the row says _"Paused after 5 failures in a row"_, shows the last error and has a **Resume** button. Fix the cause first: resuming sets the count back to zero, keeps the cadence, and starts at the next time that is due.
+
+You can turn these notifications off, or send them to another channel, under [Notifications](./notifications.md): they are the event **Recurring Task keeps failing**.
+
+## Copying it or giving it to another Agent
+
+Both are in the menu of the row in **Activity → Schedules**.
+
+- **Duplicate** makes a second recurring Task named `<name> (copy)` with the same instructions, checks, repositories, cadence, options and assignees. It has none of the run history, and it starts **paused**: change what you need, then resume it. An end date that has already passed is left out of the copy.
+- **Reassign to another agent** asks which Agent runs it from now on. That Agent replaces every Agent the schedule had; people stay assigned. The instructions, the cadence and the next run stay the same. Archived Agents are not offered.
+
+A recurring Task that runs as a session on a computer keeps its Agent, because only the Agent of that computer can start the session. You can still duplicate it. Schedules that come from something else, such as an Agent heartbeat or a Work's own schedule, have no form of their own to copy: the menu says so.
+
 ## Related
 
 - [Tasks](./tasks.md) — everything a single Task can do, including a run at one chosen time.

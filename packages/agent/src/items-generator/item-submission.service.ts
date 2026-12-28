@@ -24,6 +24,11 @@ import {
     commitAndPushOnce,
 } from '../utils/git-push.utils';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
+import { isHttpSourceUrl } from '../generators/data-generator/item-relations-fill';
+import { isPublishedOnOwnSite, sitePathOf } from '../generators/site-content/site-path';
+import { priceOf, priceProblem } from './item-price';
+import { collectionToStore } from './item-collection';
+import { type ItemDetails, detailsAfterEdit } from './item-details';
 import { tagsAfterEdit } from './item-tags';
 
 const MAX_SLUG_VARIANTS = 100;
@@ -33,6 +38,7 @@ const OPTIONAL_FIELDS = [
     'tags',
     'featured',
     'order',
+    'price',
     'brand',
     'brand_logo_url',
     'images',
@@ -41,6 +47,11 @@ const OPTIONAL_FIELDS = [
 
 type OptionalField = (typeof OPTIONAL_FIELDS)[number];
 
+/** An item as it was sent: a post, page or article can come without a link. */
+type SentItem = Omit<MutableItemData, 'source_url'> & { source_url?: string };
+/** An item as it is read, stored or sent. */
+type ReadItem = Omit<ItemData, 'source_url'> & { source_url?: string };
+
 /** A new item and what writing, committing and pushing it from the data repository's checkout takes. */
 type ItemPublication = {
     provider: string;
@@ -48,7 +59,9 @@ type ItemPublication = {
     repo: string;
     dir: string;
     data: DataRepository;
-    item: MutableItemData;
+    /** The kind of the Work, which decides what an item without a link means. */
+    kind: string | null | undefined;
+    item: SentItem;
     leftOut: ReadonlyArray<OptionalField>;
     replaceExisting: boolean;
     /**
@@ -85,10 +98,11 @@ class ItemNotInCheckoutError extends Error {}
 
 /** The fields an update of an item writes, and what kind of change they make. */
 type ItemUpdate = {
-    updates: {
+    updates: Partial<ItemDetails> & {
         featured?: boolean;
         order?: number;
         tags?: ItemData['tags'];
+        price?: string;
         source_url?: string;
         health?: { status: 'unchecked' };
         source_validation?: undefined;
@@ -96,6 +110,7 @@ type ItemUpdate = {
     };
     sourceUrlChanged: boolean;
     markdownChanged: boolean;
+    detailsChanged: boolean;
 };
 
 /** What updating `existingItem` with `updateItemDto` changes in it. */
@@ -113,7 +128,9 @@ function itemUpdateFor(existingItem: ItemData, updateItemDto: UpdateItemDto): It
         typeof updateItemDto.markdown === 'string' &&
         updateItemDto.markdown !== existingItem.markdown;
 
-    const itemUpdates: ItemUpdate['updates'] = {};
+    const details = detailsAfterEdit(existingItem, updateItemDto);
+    const detailsChanged = Object.keys(details).length > 0;
+    const itemUpdates: ItemUpdate['updates'] = { ...details };
 
     if (updateItemDto.featured !== undefined) {
         itemUpdates.featured = updateItemDto.featured;
@@ -125,6 +142,10 @@ function itemUpdateFor(existingItem: ItemData, updateItemDto: UpdateItemDto): It
 
     if (Array.isArray(updateItemDto.tags)) {
         itemUpdates.tags = tagsAfterEdit(existingItem.tags, updateItemDto.tags);
+    }
+
+    if (updateItemDto.price !== undefined) {
+        itemUpdates.price = priceOf(updateItemDto.price);
     }
 
     if (updateItemDto.source_url !== undefined) {
@@ -140,24 +161,36 @@ function itemUpdateFor(existingItem: ItemData, updateItemDto: UpdateItemDto): It
         itemUpdates.markdown = updateItemDto.markdown;
     }
 
-    return { updates: itemUpdates, sourceUrlChanged, markdownChanged };
+    return { updates: itemUpdates, sourceUrlChanged, markdownChanged, detailsChanged };
 }
 
 /** An item as an update wrote it, and what kind of change the update made. */
 type UpdatedItem = { item: ItemData } & Omit<ItemUpdate, 'updates'>;
 
-function updateCommitMessage(
-    name: string,
-    markdownChanged: boolean,
-    sourceUrlChanged: boolean,
-): string {
-    if (markdownChanged) {
-        return `Update ${name} content`;
+type UpdateKind = 'content' | 'details' | 'source' | 'metadata';
+
+const UPDATE_TITLES: Record<UpdateKind, string> = {
+    content: 'Update content for',
+    details: 'Update details of',
+    source: 'Update source for',
+    metadata: 'Update',
+};
+
+function updateKindOf(updated: UpdatedItem): UpdateKind {
+    if (updated.markdownChanged) {
+        return 'content';
     }
-    if (sourceUrlChanged) {
-        return `Update ${name} source`;
+    if (updated.detailsChanged) {
+        return 'details';
     }
-    return `Update ${name} metadata`;
+    if (updated.sourceUrlChanged) {
+        return 'source';
+    }
+    return 'metadata';
+}
+
+function updateCommitMessage(updated: UpdatedItem): string {
+    return `Update ${updated.item.name} ${updateKindOf(updated)}`;
 }
 
 function itemCommitMessage(written: WrittenItem): string {
@@ -173,20 +206,36 @@ function comparableUrl(value: string | undefined): string {
     return trimEdgeChars(new URL(url).href, '', '/');
 }
 
-function contentOf(item: ItemData & { updated_at?: string }): Record<string, unknown> {
+function contentOf(item: ReadItem & { updated_at?: string }): Record<string, unknown> {
     const { slug: _slug, updated_at: _updatedAt, ...content } = item;
     return JSON.parse(JSON.stringify(content));
 }
 
-/** The article of an item that was sent without one. */
-function defaultArticle(item: Pick<ItemData, 'name' | 'description' | 'source_url'>): string {
-    return `# ${item.name}\n\n${item.description}\n\n[${item.source_url}](${item.source_url})`;
+function defaultLines(item: Pick<ItemData, 'name' | 'description'>): string {
+    return `# ${item.name}\n\n${item.description}`;
+}
+
+/** The article of an item that was sent without one. A page of the Work's own site has no link to print. */
+function defaultArticle(
+    item: Pick<ItemData, 'name' | 'description' | 'source_url'>,
+    kind: string | null | undefined,
+): string {
+    const lines = defaultLines(item);
+    const hasNoLink = isPublishedOnOwnSite(kind) && !isHttpSourceUrl(item.source_url);
+    if (hasNoLink) {
+        return lines;
+    }
+    return `${lines}\n\n[${item.source_url}](${item.source_url})`;
 }
 
 /** Whether the article is only the lines made from the item's name, description and source. */
-function isDefaultArticle(article: string, item: ItemData): boolean {
+function isDefaultArticle(article: string, item: Pick<ItemData, 'name' | 'description'>): boolean {
     const text = article.trim();
-    const defaultStart = `# ${item.name}\n\n${item.description}\n\n[`;
+    const lines = defaultLines(item);
+    if (text === lines.trim()) {
+        return true;
+    }
+    const defaultStart = `${lines}\n\n[`;
     if (!text.startsWith(defaultStart)) {
         return false;
     }
@@ -194,7 +243,15 @@ function isDefaultArticle(article: string, item: ItemData): boolean {
     return !link.includes('\n');
 }
 
-function withoutDefaultArticle(item: ItemData): ItemData {
+/** Whether one of the lines a default article is made of differs between the two. */
+function hasOtherArticleLines(before: ItemData, after: ItemData): boolean {
+    const isSameName = before.name === after.name;
+    const isSameDescription = before.description === after.description;
+    const isSameSource = before.source_url === after.source_url;
+    return !(isSameName && isSameDescription && isSameSource);
+}
+
+function withoutDefaultArticle<T extends ReadItem>(item: T): T | Omit<T, 'markdown'> {
     if (!item.markdown || !isDefaultArticle(item.markdown, item)) {
         return item;
     }
@@ -202,8 +259,18 @@ function withoutDefaultArticle(item: ItemData): ItemData {
     return rest;
 }
 
+/** The item as sent, without the path the platform gave it when nobody sent a link. */
+function withoutSitePath(item: ItemData, kind: string | null | undefined): SentItem {
+    const { source_url, ...rest } = item as MutableItemData;
+    const isGivenPath = source_url === sitePathOf(kind, item);
+    if (isGivenPath) {
+        return rest;
+    }
+    return { source_url, ...rest };
+}
+
 /** One name from one source is one item. Without a source only the whole content can tell. */
-function isSameItem(existing: ItemData, sent: ItemData): boolean {
+function isSameItem(existing: SentItem, sent: SentItem): boolean {
     const existingName = String(existing.name ?? '').trim();
     if (existingName !== sent.name.trim()) {
         return false;
@@ -222,14 +289,15 @@ function isSameItem(existing: ItemData, sent: ItemData): boolean {
 
 /**
  * The item to write in the place of `existing`. What the submission left out stays, and so does
- * what a submission cannot carry (the collection, the price, the relations, the badges and any key
- * a template added). The health of a source that changed starts again, as in an update.
+ * what a submission did not name or cannot carry (the collection, the price, the relations, the
+ * badges and any key a template added). The health of a source that changed starts again, as in an
+ * update.
  */
 function withFieldsOf(
     existing: ItemData,
-    sent: MutableItemData,
+    sent: SentItem,
     leftOut: ReadonlyArray<string>,
-): MutableItemData {
+): SentItem {
     const kept: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(contentOf(withoutDefaultArticle(existing)))) {
         if (!(key in sent)) {
@@ -241,14 +309,62 @@ function withFieldsOf(
             kept[key] = value;
         }
     }
-    const merged: MutableItemData = { ...sent, ...kept };
-    if (existing.source_url !== sent.source_url && existing.health) {
+    const merged: SentItem = { ...sent, ...kept };
+    const isNewSource = existing.source_url !== merged.source_url;
+    if (isNewSource && existing.health) {
         merged.health = { status: 'unchecked' };
     }
-    if (existing.source_url !== sent.source_url) {
+    if (isNewSource) {
         delete merged.source_validation;
     }
     return merged;
+}
+
+/** The item under the slug it got. One without a link points at its own page of the Work's site. */
+function placedAt(slug: string, item: SentItem, kind: string | null | undefined): MutableItemData {
+    const link = item.source_url ?? sitePathOf(kind, { slug, name: item.name });
+    return { ...item, slug, source_url: link };
+}
+
+/** The link that was sent, or no such field at all, so that an item that is replaced keeps its own. */
+function linkOf(submitItemDto: SubmitItemDto): Pick<SentItem, 'source_url'> {
+    if (isLinkLeftOut(submitItemDto)) {
+        return {};
+    }
+    return { source_url: submitItemDto.source_url };
+}
+
+function isLinkLeftOut(submitItemDto: SubmitItemDto): boolean {
+    return submitItemDto.source_url === undefined || submitItemDto.source_url === null;
+}
+
+const LINK_REQUIRED =
+    'source_url is required for an item of this Work. Only a post of a blog, a page of a website and an article of a knowledge base can leave it out.';
+
+/** Why the item cannot be added to this kind of Work as it was sent. */
+function submissionProblem(work: Work, submitItemDto: SubmitItemDto): string | undefined {
+    const isLinkMissing = isLinkLeftOut(submitItemDto) && !isPublishedOnOwnSite(work.kind);
+    if (isLinkMissing) {
+        return LINK_REQUIRED;
+    }
+    return priceProblem(work.kind, submitItemDto.price);
+}
+
+/** The line of a pull request that says where the item leads. */
+function linkLine(item: ItemData): string {
+    const isOwnPage = item.source_url?.startsWith('/');
+    if (isOwnPage) {
+        return `**Page:** ${item.source_url}\n`;
+    }
+    return `**Source URL:** ${item.source_url}\n`;
+}
+
+/** The line of a pull request with the price of a product; nothing for an item without one. */
+function priceLine(item: ItemData): string {
+    if (!item.price) {
+        return '';
+    }
+    return `**Price:** ${item.price}\n`;
 }
 
 /**
@@ -316,8 +432,9 @@ export class ItemSubmissionService {
      */
     private async writeToOwnSlug(
         data: DataRepository,
-        item: MutableItemData,
+        item: SentItem,
         replaceExisting: boolean,
+        kind: string | null | undefined,
     ): Promise<{ slug: string; replaced: ItemData | null }> {
         const askedFor = slugifyText(item.slug ?? '');
         const isUsable = replaceExisting ? askedFor !== '' : /[a-z0-9]/.test(askedFor);
@@ -325,14 +442,16 @@ export class ItemSubmissionService {
 
         let candidate = slug;
         for (let variant = 2; variant <= MAX_SLUG_VARIANTS; variant += 1) {
-            if (await data.writeNewItem({ ...item, slug: candidate })) {
+            const placed = placedAt(candidate, item, kind);
+            if (await data.writeNewItem(placed)) {
                 return { slug: candidate, replaced: null };
             }
             const existing = await data.getItem(candidate).catch(() => null);
             if (replaceExisting) {
-                return { slug: candidate, replaced: existing ?? { ...item, slug: candidate } };
+                return { slug: candidate, replaced: existing ?? placed };
             }
-            if (existing && isSameItem(existing, item)) {
+            const isAgain = existing !== null && isSameItem(withoutSitePath(existing, kind), item);
+            if (isAgain) {
                 return { slug: candidate, replaced: existing };
             }
             candidate = `${slug}-${variant}`;
@@ -351,6 +470,29 @@ export class ItemSubmissionService {
             return false;
         }
         return !isDefaultArticle(article, item);
+    }
+
+    /**
+     * An item without an article of its own has a file made from its name, description and source.
+     * It is made again when one of them changed, or the site would go on showing the old ones.
+     */
+    private async renewDefaultArticle(
+        data: DataRepository,
+        before: ItemData,
+        after: ItemData,
+        slug: string,
+        kind: string | null | undefined,
+    ): Promise<void> {
+        const text = before.markdown?.trim() ?? '';
+        const hasOwnText = text !== '' && !isDefaultArticle(text, before);
+        if (hasOwnText || !hasOtherArticleLines(before, after)) {
+            return;
+        }
+        const article = await data.getMarkdown(slug).catch(() => undefined);
+        if (!article?.trim()) {
+            return;
+        }
+        await data.writeItemMarkdown({ ...after, slug }, defaultArticle(after, kind));
     }
 
     /**
@@ -399,9 +541,10 @@ export class ItemSubmissionService {
             data,
             sent,
             publication.replaceExisting,
+            publication.kind,
         );
-        const item = replaced ? withFieldsOf(replaced, sent, publication.leftOut) : { ...sent };
-        item.slug = slug;
+        const content = replaced ? withFieldsOf(replaced, sent, publication.leftOut) : sent;
+        const item = placedAt(slug, content, publication.kind);
         touched.push(data.getItemFolder(slug));
 
         await data.createItemDir(item);
@@ -412,7 +555,7 @@ export class ItemSubmissionService {
             publication.leftOut.includes('markdown') &&
             (await this.hasOwnArticle(data, replaced, slug));
         if (!keepsArticle) {
-            const markdown = item.markdown || defaultArticle(item);
+            const markdown = item.markdown || defaultArticle(item, publication.kind);
             await data.writeItemMarkdown(item, markdown);
         }
         return { item, replaced };
@@ -496,6 +639,16 @@ export class ItemSubmissionService {
     ): Promise<SubmitItemResponseDto> {
         this.logger.debug(`Submitting item for work: ${work.slug}, item: ${submitItemDto.name}`);
 
+        const problem = submissionProblem(work, submitItemDto);
+        if (problem) {
+            return {
+                status: 'error',
+                slug: work.slug,
+                item_name: submitItemDto.name,
+                message: problem,
+            };
+        }
+
         try {
             const itemData = await this.prepareItem(work, submitItemDto);
             return await inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
@@ -521,11 +674,30 @@ export class ItemSubmissionService {
         work: Work,
         user: User,
         submitItemDto: SubmitItemDto,
-        itemData: MutableItemData,
+        itemData: SentItem,
     ): Promise<SubmitItemResponseDto> {
         const dest = await this.pullSharedDataCheckout(work, user);
+        const collection = await this.checkedCollection(dest, submitItemDto.collection);
+        if (collection) {
+            itemData.collection = collection;
+        }
         const settings = await this.readDataConfig(dest);
         return this.submitInCheckout(work, user, submitItemDto, itemData, dest, settings);
+    }
+
+    /**
+     * The collection somebody asked for, as the items in `dest` store it. Nothing was asked for
+     * when it was left out or sent as null.
+     */
+    private async checkedCollection(
+        dest: string,
+        asked: string | null | undefined,
+    ): Promise<string | undefined> {
+        if (typeof asked !== 'string') {
+            return undefined;
+        }
+        const data = await DataRepository.create(dest);
+        return collectionToStore(asked, await data.getCollections());
     }
 
     /** The settings of the data repository checked out in `dest`, none when they cannot be read. */
@@ -545,7 +717,7 @@ export class ItemSubmissionService {
         work: Work,
         user: User,
         submitItemDto: SubmitItemDto,
-        itemData: MutableItemData,
+        itemData: SentItem,
         dest: string,
         settings: DataSettings,
     ): Promise<SubmitItemResponseDto> {
@@ -596,6 +768,7 @@ export class ItemSubmissionService {
             repo,
             dir: dest,
             data,
+            kind: work.kind,
             item: itemData,
             leftOut: OPTIONAL_FIELDS.filter((field) => submitItemDto[field] === undefined),
             replaceExisting: submitItemDto.replace_existing === true,
@@ -652,8 +825,9 @@ export class ItemSubmissionService {
         const prBody =
             `Add new item: ${itemWithMarkdown.name}\n\n` +
             `**Description:** ${itemWithMarkdown.description}\n` +
-            `**Source URL:** ${itemWithMarkdown.source_url}\n` +
+            linkLine(itemWithMarkdown) +
             `**Category:** ${itemWithMarkdown.category}\n` +
+            priceLine(itemWithMarkdown) +
             (itemWithMarkdown.brand ? `**Brand:** ${itemWithMarkdown.brand}\n` : '') +
             (itemWithMarkdown.brand_logo_url
                 ? `**Brand Logo:** ${itemWithMarkdown.brand_logo_url}\n`
@@ -708,7 +882,7 @@ export class ItemSubmissionService {
     }
 
     /** The item a submission sends, with a screenshot of its source when none came with it. */
-    private async prepareItem(work: Work, submitItemDto: SubmitItemDto): Promise<MutableItemData> {
+    private async prepareItem(work: Work, submitItemDto: SubmitItemDto): Promise<SentItem> {
         const workOwner = work.user as User;
 
         // Prepare item data
@@ -718,10 +892,10 @@ export class ItemSubmissionService {
                 ? submitItemDto.categories
                 : submitItemDto.category;
 
-        const itemData: MutableItemData = {
+        const itemData: SentItem = {
             name: submitItemDto.name,
             description: submitItemDto.description,
-            source_url: submitItemDto.source_url,
+            ...linkOf(submitItemDto),
             category,
             tags: submitItemDto.tags || [],
             featured: submitItemDto.featured || false,
@@ -732,6 +906,9 @@ export class ItemSubmissionService {
             images: submitItemDto.images || [],
             markdown: submitItemDto.markdown,
         };
+        if (submitItemDto.price !== undefined) {
+            itemData.price = priceOf(submitItemDto.price);
+        }
 
         // Capture screenshot if source URL provided and no images yet. Platform demo mode
         // (R41): screenshots are off on a demo whatever provider is installed, so the
@@ -983,6 +1160,16 @@ export class ItemSubmissionService {
         user: User,
         updateItemDto: UpdateItemDto,
     ): Promise<SubmitItemResponseDto> {
+        const problem = priceProblem(work.kind, updateItemDto.price);
+        if (problem) {
+            return {
+                status: 'error',
+                slug: work.slug,
+                item_name: 'Unknown',
+                item_slug: updateItemDto.item_slug,
+                message: problem,
+            };
+        }
         return inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
             this.updateInSharedCheckout(work, user, updateItemDto),
         );
@@ -1010,7 +1197,9 @@ export class ItemSubmissionService {
 
         try {
             const dest = await this.pullSharedDataCheckout(work, user);
-            return await this.updateInCheckout(work, user, updateItemDto, itemSlug, dest);
+            const collection = await this.checkedCollection(dest, updateItemDto.collection);
+            const update: UpdateItemDto = { ...updateItemDto, collection };
+            return await this.updateInCheckout(work, user, update, itemSlug, dest);
         } catch (error) {
             this.logger.error('Failed to update item metadata', error);
             return {
@@ -1103,6 +1292,8 @@ export class ItemSubmissionService {
                     // `markdownChanged` is a `typeof === 'string'` check, so the
                     // non-null assertion is provably safe here (null is excluded).
                     await data.writeItemMarkdown(written, updateItemDto.markdown!);
+                } else {
+                    await this.renewDefaultArticle(data, current, written, itemSlug, work.kind);
                 }
 
                 await this.gitFacade.addAll(provider, dest, { paths: touched });
@@ -1110,14 +1301,10 @@ export class ItemSubmissionService {
                     item: written,
                     sourceUrlChanged: change.sourceUrlChanged,
                     markdownChanged: change.markdownChanged,
+                    detailsChanged: change.detailsChanged,
                 };
             },
-            commitMessage: (updated) =>
-                updateCommitMessage(
-                    updated.item.name,
-                    updated.markdownChanged,
-                    updated.sourceUrlChanged,
-                ),
+            commitMessage: updateCommitMessage,
         };
 
         let updated: UpdatedItem;
@@ -1140,26 +1327,17 @@ export class ItemSubmissionService {
             };
         }
         const updatedItem = updated.item;
-        const sourceUrlChanged = updated.sourceUrlChanged;
         const markdownChanged = updated.markdownChanged;
+        const updateKind = updateKindOf(updated);
 
         if (shouldCreatePR && branchName && defaultBranch) {
-            const prKind = markdownChanged
-                ? 'Update content for'
-                : sourceUrlChanged
-                  ? 'Update source for'
-                  : 'Update';
-            const prTitle = `${prKind} ${updatedItem.name} - ${format(new Date(), 'MM/dd/yyyy HH:mm')}`;
-            const prBodyKind = markdownChanged
-                ? 'Update item content'
-                : sourceUrlChanged
-                  ? 'Update item source'
-                  : 'Update item metadata';
+            const prTitle = `${UPDATE_TITLES[updateKind]} ${updatedItem.name} - ${format(new Date(), 'MM/dd/yyyy HH:mm')}`;
             const prBody =
-                `${prBodyKind}: ${updatedItem.name}\n\n` +
+                `Update item ${updateKind}: ${updatedItem.name}\n\n` +
                 `**Item Slug:** ${itemSlug}\n` +
                 `**Featured:** ${String(!!updatedItem.featured)}\n` +
                 `**Order:** ${updatedItem.order ?? 'n/a'}\n` +
+                priceLine(updatedItem) +
                 `**Source URL:** ${updatedItem.source_url}\n` +
                 (markdownChanged ? `**Content:** Updated (see diff)\n` : '') +
                 `\nGenerated by [${appConfig.branding.getAppName()}](${appConfig.branding.getPlatformWebsite()})`;
@@ -1196,11 +1374,7 @@ export class ItemSubmissionService {
                 slug: work.slug,
                 item_name: updatedItem.name,
                 item_slug: itemSlug,
-                message: markdownChanged
-                    ? `Item "${updatedItem.name}" content update submitted. PR #${pr.number} created.`
-                    : sourceUrlChanged
-                      ? `Item "${updatedItem.name}" source update submitted. PR #${pr.number} created.`
-                      : `Item "${updatedItem.name}" metadata update submitted. PR #${pr.number} created.`,
+                message: `Item "${updatedItem.name}" ${updateKind} update submitted. PR #${pr.number} created.`,
                 pr_number: pr.number,
                 pr_url: pr.url,
                 pr_branch_name: branchName,
@@ -1214,11 +1388,7 @@ export class ItemSubmissionService {
             slug: work.slug,
             item_name: updatedItem.name,
             item_slug: itemSlug,
-            message: markdownChanged
-                ? `Item "${updatedItem.name}" content updated.`
-                : sourceUrlChanged
-                  ? `Item "${updatedItem.name}" source updated.`
-                  : `Item "${updatedItem.name}" metadata updated.`,
+            message: `Item "${updatedItem.name}" ${updateKind} updated.`,
         };
     }
 }

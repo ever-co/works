@@ -154,6 +154,16 @@ const SITE_LAYOUTS: Record<SiteContentProfile, SiteLayout> = {
     },
 };
 
+/** The home sections a site of this kind never shows. */
+export function sectionsLeftOut(kind: SiteContentProfile): readonly ('pricing' | 'testimonials')[] {
+    return SITE_LAYOUTS[kind].omit ?? [];
+}
+
+/** The button a plan of this price gets on a site of this kind. */
+export function defaultPlanCta(kind: SiteContentProfile, price: string): SiteLink {
+    return SITE_LAYOUTS[kind].planCta(price);
+}
+
 /**
  * The stored {@link SiteContent} for a content kind: the model's copy,
  * clipped and de-duplicated, inside the kind's fixed {@link SiteLayout}.
@@ -265,11 +275,20 @@ export function buildSiteContent(
             primary: layout.finalCta,
         },
         ...withAbout(copy.about),
-        footer: {
-            columns: layout.footer(name),
-            social: [],
-            legal: `© ${year} ${name}. All rights reserved.`,
-        },
+        footer: buildSiteFooter(kind, name, year),
+    };
+}
+
+/** The footer of a site of this kind, under its name. */
+export function buildSiteFooter(
+    kind: SiteContentProfile,
+    name: string,
+    year: number = new Date().getFullYear(),
+): SiteContent['footer'] {
+    return {
+        columns: SITE_LAYOUTS[kind].footer(name),
+        social: [],
+        legal: `© ${year} ${name}. All rights reserved.`,
     };
 }
 

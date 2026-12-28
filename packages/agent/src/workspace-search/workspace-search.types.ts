@@ -85,6 +85,8 @@ export interface WorkspaceSearchSourceDefinition<T extends ObjectLiteral> {
     alias: string;
     /** Display-name property — matched as a substring and as a subsequence. */
     titleColumn: string;
+    /** `false` when the title is a whole sentence: only what it contains counts then. Defaults to `true`. */
+    fuzzyTitle?: boolean;
     /** Slug / short reference property. */
     identifierColumn?: string;
     /** Description / path / tag-list properties. */

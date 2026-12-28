@@ -1,6 +1,7 @@
 import {
     Body,
     Controller,
+    Delete,
     Get,
     Header,
     HttpCode,
@@ -22,6 +23,9 @@ import type {
     KbLibraryListDto,
     KbLibraryTreeDto,
     KbLibraryUnarchiveResultDto,
+    KbMarkFolderReadResultDto,
+    KbReaderStateDto,
+    KbUndoFolderReadResultDto,
 } from '@ever-works/contracts';
 import { CurrentUser } from '../auth/decorators/user.decorator';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
@@ -31,6 +35,9 @@ import {
     ExportKnowledgeDocumentQueryDto,
     FileKnowledgeDocumentsDto,
     KnowledgeLibraryQueryDto,
+    MarkKnowledgeDocumentReadDto,
+    MarkKnowledgeFolderReadDto,
+    UndoKnowledgeFolderReadDto,
 } from './dto/knowledge-library.dto';
 
 // Minimal Express response surface — mirrors kb.controller.ts to avoid
@@ -83,7 +90,7 @@ export class KnowledgeLibraryController {
     @ApiOperation({
         summary: 'The knowledge library — one page of the organization shelf',
         description:
-            'Every Knowledge Base document of every Work in the active Organization plus its organization documents, filterable by shared folder (or `unfiled`), archived state (excluded by default), class, Work and free text over title, description and slug. Sorted by the last substantive change by default. Cursor-paginated: 50 per page by default, never more than 200.',
+            'Every Knowledge Base document of every Work in the active Organization plus its organization documents, filterable by shared folder (or `unfiled`), archived state (excluded by default), class, Work and free text over title, description and slug. Sorted by the last substantive change by default. Cursor-paginated: 50 per page by default, never more than 200. Each row says whether the caller has read it (`readState`: `new`, `updated` or `read`) and when they pinned it; the first page also lists their pinned documents that match the same filters in `pinned`.',
     })
     @ApiQuery({
         name: 'folderId',
@@ -97,7 +104,10 @@ export class KnowledgeLibraryController {
     @ApiQuery({ name: 'sort', required: false, enum: ['recent', 'title', 'unread'] })
     @ApiQuery({ name: 'limit', required: false, description: '1–200, default 50' })
     @ApiQuery({ name: 'cursor', required: false })
-    @ApiResponse({ status: 200, description: '{ documents, nextCursor, total, unreadCount }' })
+    @ApiResponse({
+        status: 200,
+        description: '{ documents, pinned, nextCursor, total, unreadCount }',
+    })
     @ApiResponse({
         status: 404,
         description: 'Folder filter is not a shared folder of this Organization',
@@ -125,7 +135,7 @@ export class KnowledgeLibraryController {
     @ApiOperation({
         summary: 'The knowledge library folder rail',
         description:
-            'Shared folders of the active Organization as a tree with direct and subtree document counts, plus the Unfiled and Archived totals, the folder count against the 500 cap, and whether the caller may manage shared folders.',
+            'Shared folders of the active Organization as a tree with direct and subtree document counts and whether anything in the subtree is unread for the caller, plus the Unfiled and Archived totals, the folder count against the 500 cap, and whether the caller may manage shared folders.',
     })
     @ApiResponse({ status: 200, description: 'KbLibraryTreeDto' })
     async tree(@CurrentUser() auth: AuthenticatedUser): Promise<KbLibraryTreeDto> {
@@ -149,6 +159,111 @@ export class KnowledgeLibraryController {
     ): Promise<KbLibraryDocumentDto> {
         const actor = await this.requireActor(auth);
         return this.library.getDocument(actor, docId);
+    }
+
+    @Post('documents/:docId/read')
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 120, ttl: 60_000 } })
+    @ApiOperation({
+        summary: 'Mark a document as read for yourself',
+        description:
+            'Personal: nobody else sees it and no activity entry is written. Send the `revision` you saw; a newer version than that one still reads as `updated`. Without it the current version is marked.',
+    })
+    @ApiResponse({ status: 200, description: '{ documentId, readState, revision, pinnedAt }' })
+    @ApiResponse({ status: 404, description: 'Document not in this Organization' })
+    async markRead(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('docId', new ParseUUIDPipe()) docId: string,
+        @Body() body: MarkKnowledgeDocumentReadDto,
+    ): Promise<KbReaderStateDto> {
+        const actor = await this.requireActor(auth);
+        return this.library.markRead(actor, docId, body?.revision);
+    }
+
+    @Post('documents/:docId/unread')
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 120, ttl: 60_000 } })
+    @ApiOperation({
+        summary: 'Mark a document as unread for yourself',
+        description:
+            'It then reads as `updated`, never `new`: it has been opened before. Personal, no activity entry.',
+    })
+    @ApiResponse({ status: 200, description: '{ documentId, readState, revision, pinnedAt }' })
+    @ApiResponse({ status: 404, description: 'Document not in this Organization' })
+    async markUnread(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('docId', new ParseUUIDPipe()) docId: string,
+    ): Promise<KbReaderStateDto> {
+        const actor = await this.requireActor(auth);
+        return this.library.markUnread(actor, docId);
+    }
+
+    @Post('documents/:docId/pin')
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 120, ttl: 60_000 } })
+    @ApiOperation({
+        summary: 'Pin a document to the top of your own library',
+        description:
+            'Personal: a pin changes only the order the caller sees. At most 20 pins in one library. Idempotent.',
+    })
+    @ApiResponse({ status: 200, description: '{ documentId, readState, revision, pinnedAt }' })
+    @ApiResponse({ status: 404, description: 'Document not in this Organization' })
+    @ApiResponse({ status: 422, description: 'PinLimitReached — 20 documents are pinned already' })
+    async pin(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('docId', new ParseUUIDPipe()) docId: string,
+    ): Promise<KbReaderStateDto> {
+        const actor = await this.requireActor(auth);
+        return this.library.pin(actor, docId);
+    }
+
+    @Delete('documents/:docId/pin')
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 120, ttl: 60_000 } })
+    @ApiOperation({ summary: 'Unpin a document. Idempotent.' })
+    @ApiResponse({ status: 200, description: '{ documentId, readState, revision, pinnedAt }' })
+    @ApiResponse({ status: 404, description: 'Document not in this Organization' })
+    async unpin(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('docId', new ParseUUIDPipe()) docId: string,
+    ): Promise<KbReaderStateDto> {
+        const actor = await this.requireActor(auth);
+        return this.library.unpin(actor, docId);
+    }
+
+    @Post('read-all')
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 60, ttl: 60_000 } })
+    @ApiOperation({
+        summary: 'Mark a folder, Unfiled or the whole library as read for yourself',
+        description:
+            'A shared folder covers every folder below it; `unfiled` covers the documents in no folder; without `folderId` every document is covered. Archived documents are left alone. `undo` lists what each mark was before, to send back to `read-all/undo`.',
+    })
+    @ApiResponse({ status: 200, description: '{ marked, undo }' })
+    @ApiResponse({ status: 404, description: 'Folder is not a shared folder of this Organization' })
+    async markFolderRead(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Body() body: MarkKnowledgeFolderReadDto,
+    ): Promise<KbMarkFolderReadResultDto> {
+        const actor = await this.requireActor(auth);
+        return this.library.markFolderRead(actor, body?.folderId);
+    }
+
+    @Post('read-all/undo')
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 120, ttl: 60_000 } })
+    @ApiOperation({
+        summary: 'Take a read-all back',
+        description:
+            'Puts each of the caller’s own read marks back to what it was, up to 200 per call. A document read at a newer version in the meantime is left alone.',
+    })
+    @ApiResponse({ status: 200, description: '{ restored }' })
+    async undoFolderRead(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Body() body: UndoKnowledgeFolderReadDto,
+    ): Promise<KbUndoFolderReadResultDto> {
+        const actor = await this.requireActor(auth);
+        return this.library.undoFolderRead(actor, body.entries);
     }
 
     @Patch('documents/file')

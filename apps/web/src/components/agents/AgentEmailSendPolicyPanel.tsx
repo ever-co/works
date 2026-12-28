@@ -17,6 +17,7 @@ import {
     type AgentInboxCapField,
 } from '@/lib/agent-email-policy';
 import type { AgentEmailAssignment, AgentInboxSettingsInput } from '@/lib/api/email-addresses';
+import { EmailApprovalField, EmailLimitFields } from './EmailSendPolicyFields';
 import {
     assignAgentAddressAction,
     removeAgentAddressAction,
@@ -77,18 +78,6 @@ export function AgentEmailSendPolicyPanel({
     if (!policy) return null;
     const { meter, inbox } = policy;
     const addressById = new Map(addresses.map((address) => [address.id, address]));
-
-    const chooseMode = (next: AgentInboxMode) => {
-        if (next === mode) return;
-        if (next === 'auto-send') {
-            // Turning the gate off is the one irreversible-feeling choice
-            // here — ask first, and only flip after an explicit yes.
-            setConfirmingAutoSend(true);
-            return;
-        }
-        setConfirmingAutoSend(false);
-        setMode(next);
-    };
 
     const save = () => {
         if (invalidFields.length > 0) {
@@ -200,54 +189,19 @@ export function AgentEmailSendPolicyPanel({
                     </p>
                 ) : null}
 
-                <fieldset className="space-y-2">
-                    <legend className="text-sm font-medium">{t('policy.modeLabel')}</legend>
-                    {(['draft-review', 'auto-send'] as const).map((option) => (
-                        <label key={option} className="flex items-center gap-2 text-sm">
-                            <input
-                                type="radio"
-                                name={`email-mode-${agentId}`}
-                                value={option}
-                                checked={mode === option}
-                                onChange={() => chooseMode(option)}
-                            />
-                            {option === 'draft-review'
-                                ? t('policy.modeDraftReview')
-                                : t('policy.modeAutoSend')}
-                        </label>
-                    ))}
-                    <p className="text-xs text-muted-foreground">
-                        {t(`policy.modeSource.${meter.modeSource}`)}
-                    </p>
-                    {confirmingAutoSend ? (
-                        <div
-                            role="alertdialog"
-                            aria-label={t('policy.autoSendConfirm')}
-                            className="space-y-2 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-900"
-                        >
-                            <p>{t('policy.autoSendConfirm')}</p>
-                            <div className="flex gap-2">
-                                <button
-                                    type="button"
-                                    className="rounded-md border px-2 py-1"
-                                    onClick={() => setConfirmingAutoSend(false)}
-                                >
-                                    {t('policy.keepGate')}
-                                </button>
-                                <button
-                                    type="button"
-                                    className="rounded-md bg-red-700 px-2 py-1 text-white"
-                                    onClick={() => {
-                                        setMode('auto-send');
-                                        setConfirmingAutoSend(false);
-                                    }}
-                                >
-                                    {t('policy.turnItOff')}
-                                </button>
-                            </div>
-                        </div>
-                    ) : null}
-                </fieldset>
+                <EmailApprovalField
+                    name={`email-mode-${agentId}`}
+                    options={[
+                        { value: 'draft-review', label: t('policy.modeDraftReview') },
+                        { value: 'auto-send', label: t('policy.modeAutoSend') },
+                    ]}
+                    value={mode}
+                    onChange={setMode}
+                    confirmText={t('policy.autoSendConfirm')}
+                    isConfirming={confirmingAutoSend}
+                    onConfirmingChange={setConfirmingAutoSend}
+                    hint={t(`policy.modeSource.${meter.modeSource}`)}
+                />
 
                 <div className="space-y-2">
                     <h3 className="text-sm font-medium">{t('policy.limitsTitle')}</h3>
@@ -282,24 +236,17 @@ export function AgentEmailSendPolicyPanel({
                             </button>
                         </div>
                     ) : null}
-                    <div className="grid gap-3 sm:grid-cols-2">
-                        {AGENT_INBOX_CAP_FIELDS.map((field) => (
-                            <label key={field} className="space-y-1 text-sm">
-                                <span className="block">{t(`policy.fields.${field}`)}</span>
-                                <input
-                                    inputMode="numeric"
-                                    value={caps[field]}
-                                    placeholder={t('policy.inheritPlaceholder')}
-                                    aria-invalid={invalidFields.includes(field)}
-                                    onChange={(e) =>
-                                        setCaps((prev) => ({ ...prev, [field]: e.target.value }))
-                                    }
-                                    className="w-full rounded-md border px-3 py-1.5 text-sm"
-                                    data-testid={`email-cap-${field}`}
-                                />
-                            </label>
-                        ))}
-                    </div>
+                    <EmailLimitFields
+                        fields={AGENT_INBOX_CAP_FIELDS.map((field) => ({
+                            key: field,
+                            label: t(`policy.fields.${field}`),
+                            placeholder: t('policy.inheritPlaceholder'),
+                        }))}
+                        values={caps}
+                        onChange={(field, value) =>
+                            setCaps((prev) => ({ ...prev, [field]: value }))
+                        }
+                    />
                     <ul className="space-y-1 text-sm" data-testid="email-cap-meter">
                         {meter.windows.map((window) => (
                             <li key={window.kind} className="flex flex-wrap justify-between gap-2">

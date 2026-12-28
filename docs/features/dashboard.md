@@ -28,24 +28,35 @@ flowchart TD
     M[Missions] --> I[Ideas] --> W[Works] --> T[Tasks] --> AG[Agents]
 ```
 
-| Block                | Always shown?                   | What it is for                                                                                             |
-| -------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Prompt box**       | Yes                             | Start a Mission, an Idea, an Agent, a Task or a Work in one sentence, with the same chips as `/new`        |
-| **Stat tiles**       | Yes (Teams tile is conditional) | Counts and month spend, each a shortcut to its catalog, under **All** in the **Your workspace** card       |
-| **Needs you**        | Yes                             | Up to five decisions waiting on you and how long each has waited; **Open all (N)** opens them in the Inbox |
-| **Working now**      | Yes                             | Up to five runs in progress with their elapsed time; **See all runs**                                      |
-| **This week**        | Yes                             | Spend and runs over the last 7 days against your account-wide cap; **Manage spend**                        |
-| **Recent activity**  | Yes                             | The latest eight Live Feed events; **Open the feed**                                                       |
-| **Action approvals** | Only with pending proposals     | Approve or reject side-effectful actions your Agents want to take                                          |
-| **Also broken**      | Only with problems              | Inside **Needs you**: errored Agents, failed builds, blocked Tasks, an exhausted budget                    |
-| **Today**            | Yes                             | The schedules of your local day: up to three that already ran, then up to six still due                    |
-| **Missions**         | Yes                             | Three most recent Missions with Ideas / Works / Sites counters                                             |
-| **Ideas**            | Yes                             | Three Idea cards, quick-add, AI research ("Suggest more")                                                  |
-| **Works**            | Yes                             | Six most recent Works                                                                                      |
-| **Tasks**            | Yes                             | Five most recent in-flight Tasks, list or card view                                                        |
-| **Agents**           | Yes                             | Three most recent Agents with status, scope and heartbeat                                                  |
+| Block                | Always shown?                   | What it is for                                                                                                                                               |
+| -------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Prompt box**       | Yes                             | Start a Mission, an Idea, an Agent, a Task or a Work in one sentence, with the same chips as `/new`                                                          |
+| **Stat tiles**       | Yes (Teams tile is conditional) | Counts and month spend, each a shortcut to its catalog, under **All** in the **Your workspace** card                                                         |
+| **Needs you**        | Yes                             | Up to five decisions waiting on you and how long each has waited, answered right there when they come with choices; **Open all (N)** opens them in the Inbox |
+| **Working now**      | Yes                             | Up to five runs in progress with their elapsed time; **See all runs**                                                                                        |
+| **This week**        | Yes                             | Spend and runs over the last 7 days against your account-wide cap; **Manage spend**                                                                          |
+| **Recent activity**  | Yes                             | The latest eight Live Feed events; **Open the feed**                                                                                                         |
+| **Action approvals** | Only with pending proposals     | Approve or reject side-effectful actions your Agents want to take                                                                                            |
+| **Also broken**      | Only with problems              | Inside **Needs you**: errored Agents, failed builds, blocked Tasks, an exhausted budget                                                                      |
+| **Today**            | Yes                             | The schedules of your local day: up to three that already ran, then up to six still due                                                                      |
+| **Missions**         | Yes                             | Three most recent Missions with Ideas / Works / Sites counters                                                                                               |
+| **Ideas**            | Yes                             | Three Idea cards, quick-add, AI research ("Suggest more")                                                                                                    |
+| **Works**            | Yes                             | Six most recent Works                                                                                                                                        |
+| **Tasks**            | Yes                             | Five most recent in-flight Tasks, list or card view                                                                                                          |
+| **Agents**           | Yes                             | Three most recent Agents with status, scope and heartbeat                                                                                                    |
 
 Every number on the page is fetched in parallel when the page loads, and every fetch is caught individually: if one backend call fails you see a zero or a missing block, never a broken home page.
+
+### Get set up
+
+A new account sees a **Get set up** card above everything else, with five steps: connect your AI provider, meet your agents, ship your first task, answer your first decision and put one job on a schedule. The first open step has the filled button. Each step ticks itself off when the platform sees that it happened, see [Onboarding](./onboarding.md#first-hour-checklist-data).
+
+- **Not for me** takes a step out of the count, and **Undo** puts it back.
+- **Set up my agents** opens the team step of the guided setup right on the page. Without the permission to add Agents the row reads _Waiting on an admin_.
+- The **✕** hides the card. When every step that applies is done, it shrinks to one line with **Dismiss**, and leaves by itself after seven days.
+- **Set up Ever Works** in the [Help drawer](#the-help-drawer) brings the card back.
+
+The card looks again once a minute while the page is open. When the server cannot tell in time, the rest of the page is shown and the card fills in on its own. A step that could not be checked says _Couldn't check_ and stays open.
 
 ### Which "today" the page uses
 
@@ -57,6 +68,12 @@ The morning read at the top of the page (**Today**, **Needs you**, **Working now
 4. UTC, reported as `timezoneFallback: true`.
 
 Before the browser zone was sent, an account without a profile time zone saw UTC's day, so late in the UTC evening nothing was "today" and the panel said _Nothing scheduled today_ while schedules were active. The dashboard never writes your profile: set the profile time zone if you want one fixed zone everywhere.
+
+### Which time zone the times are in
+
+Every page writes its times in the same order: your profile time zone, then the zone of your browser, then UTC. That covers the lists, the details of a Task, the runs ledger, the logs of a computer and the fields where you type a date or a time, so the field and the text beside it always agree. A few times name their own zone instead, such as a cron expression in UTC or the clock of a computer.
+
+A change under **Settings → Profile → Time zone** shows at once on the page you are on and on every page you open next. The choice is kept with your account and copied into a small `ew-saved-tz` cookie, so the server can write the times without asking for it first. Another browser picks the choice up when it opens the dashboard, and signing out removes the cookie. Clearing or changing quiet hours keeps the zone you chose.
 
 ### The nine stat tiles
 
@@ -76,18 +93,26 @@ Each tile is two lines — the icon and count, then the label with an optional q
 
 The **Teams** tile only appears once you belong to at least one Organization; with none, the grid stays at eight tiles. The Works, Items and Active Websites numbers come from `GET /api/works/stats`, the same endpoint the `/works` page uses for its summary. Month Spend is the number [Budgets & Usage](./budgets-and-usage.md) caps; the tile is a shortcut to that cap.
 
+### Answering a decision
+
+A decision that arrived with one to three choices shows them as buttons on its row. Press one and the row says _Answering…_, then leaves the list with a short message about what happened: the running Agent picked the answer up, a new Run is answering it, the proposal was approved or rejected, the escalation is resolved. If somebody answered it in the meantime, the message says so and nothing changes. If the answer could not be sent, the row stays with its choices so you can try again.
+
+A decision without choices, or with more than three, shows **Open** only: it is answered in the Inbox, under **My Decisions**. **Open** is on every row, because the full text of a decision is there. So is the place to write a reason: rejecting from the dashboard sends no reason.
+
 ### Needs attention
 
 The red-and-amber **Also broken** list, inside the **Needs you** block, collects the things that will not fix themselves. When the morning report cannot load, the same cards show under the **Needs attention** title instead. Each card is a link straight to the entity, ordered danger first, then most recent first, and capped at six on the home page — the rest stay discoverable on their own catalog pages.
 
-| Card title                 | Fires when                                                                                             | Severity                                                                                  | Opens                                  |
-| -------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- | -------------------------------------- |
-| **Agent "{name}" errored** | An Agent's status is `error` — it auto-paused after repeated failures; the badge shows its error count | Danger                                                                                    | `/agents/:id`                          |
-| **Generation failed**      | An Idea's build failed ("{name}" could not be built)                                                   | Warning                                                                                   | `/ideas/:id`                           |
-| **Task blocked**           | A Task is in `blocked` and needs input to continue                                                     | Warning                                                                                   | `/tasks/:id`                           |
-| **Budget exceeded**        | Account-wide spend has reached its cap                                                                 | Danger when the cap hard-stops runs, warning when spend is over the cap but still allowed | `/settings/work-agent#account-budgets` |
+| Card title                 | Fires when                                                                                                                                                                                                          | Severity                                                                                  | Opens                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------- |
+| **Agent "{name}" errored** | An Agent's status is `error` — it auto-paused after repeated failures; the badge shows its error count                                                                                                              | Danger                                                                                    | `/agents/:id`                          |
+| **Schedule run failed**    | A schedule that is on, but its last run failed: a Work's scheduled update, an Agent's heartbeat, a schedule on one of your computers, or a scheduled Mission that stopped with an error                             | Danger                                                                                    | The page of the schedule's owner       |
+| **Schedule paused**        | A Work's scheduled updates, or a schedule on one of your computers, are paused and the last run failed, or a recurring Task failed five times in a row. The platform pauses them after several failed runs in a row | Warning                                                                                   | The page of the schedule's owner       |
+| **Generation failed**      | An Idea's build failed ("{name}" could not be built)                                                                                                                                                                | Warning                                                                                   | `/ideas/:id`                           |
+| **Task blocked**           | A Task is in `blocked` and needs input to continue                                                                                                                                                                  | Warning                                                                                   | `/tasks/:id`                           |
+| **Budget exceeded**        | Account-wide spend has reached its cap                                                                                                                                                                              | Danger when the cap hard-stops runs, warning when spend is over the cap but still allowed | `/settings/work-agent#account-budgets` |
 
-Two more card kinds — **Schedule run failed** and **Schedule paused** — are designed into the block, but the home page does not yet compose them; today a paused schedule, or one in error, carries a paused or error badge in the **Today** panel when it falls on the day, and is visible in the **Schedules** view of [Activity](./activity.md) (`/activity?view=schedules`) and on the Work's own **Scheduled updates** page (see [Scheduled Updates](./scheduled-updates.md)).
+A paused schedule whose last run was fine gets no card: it carries a paused badge in the **Today** panel when it falls on the day, and is listed in the **Schedules** view of [Activity](./activity.md) (`/activity?view=schedules`). A schedule you paused yourself after a failed run does get the **Schedule paused** card, because the platform does not say who paused it. A recurring Task you paused yourself gets none: the platform records its own pauses. An errored Agent has one card, its own, even when it runs on a schedule. If the list of schedules cannot be read, the other cards still show.
 
 ### Today {#coming-up}
 
@@ -124,13 +149,13 @@ See [Missions](./missions.md).
 
 The **Ideas** block is the home-page window onto the Idea queue described in [Ideas](./ideas.md). It shows up to three Idea cards — each with **Build** (it opens the **Build this Idea** dialog: a new Work of the suggested type or another type, or an existing Work to improve, plus the plugins to turn on), **View Work** (once built) and **Dismiss** — and a header row of controls:
 
-| Control                                | What it does                                                                                                                                                                                                                                           |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Show accepted** / **Show dismissed** | Toggles that filter the preview exactly like the `/ideas` page. On the home page both start **on**, so an Idea you created by hand is visible whatever its status.                                                                                     |
-| **+ Add**                              | Opens an inline text box. Describe the Idea (at least 10 characters) and press **Add** — the prompt is handed to the platform chat, which creates the Idea for you. **Create manually** beside it opens the deterministic form at `/ideas/new`.        |
-| **Settings** (gear)                    | Shortcuts into Settings → Work Agent: **Auto-generate Ideas…**, **Auto-build Works…**, **Auto-retry policy…**, **Account-wide budgets…**.                                                                                                              |
-| **Suggest more** (refresh icon)        | Asks the platform to research new Ideas for you. The block shows _"Generating ideas…"_ and polls every 2.5 seconds (for up to ten minutes) until the research run finishes. Hitting the daily limit shows _"Daily limit reached. Try again tomorrow."_ |
-| **View all (N) →**                     | Opens `/ideas`; `N` is the real total across every status, the same number as the Total Ideas tile.                                                                                                                                                    |
+| Control                                | What it does                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Show accepted** / **Show dismissed** | Toggles that filter the preview exactly like the `/ideas` page. On the home page both start **on**, so an Idea you created by hand is visible whatever its status.                                                                                                                                                                                                                 |
+| **+ Add**                              | Opens an inline text box. Describe the Idea (at least 10 characters) and press **Add** — the prompt is handed to the platform chat, which creates the Idea for you. **Create manually** beside it opens the deterministic form at `/ideas/new`.                                                                                                                                    |
+| **Settings** (gear)                    | Shortcuts into Settings → Work Agent: **Auto-generate Ideas…**, **Auto-build Works…**, **Auto-retry policy…**, **Account-wide budgets…**.                                                                                                                                                                                                                                          |
+| **Suggest more** (refresh icon)        | Asks the platform to research new Ideas for you. The block shows _"Generating ideas…"_ and polls every 2.5 seconds (for up to ten minutes) until the research run finishes. Hitting the daily limit shows _"Daily limit reached. Try again tomorrow."_ If you [turned off the research about you](./ideas.md#turn-off-the-research-about-you), it says so and links to the switch. |
+| **View all (N) →**                     | Opens `/ideas`; `N` is the real total across every status, the same number as the Total Ideas tile.                                                                                                                                                                                                                                                                                |
 
 Over the API, **Suggest more** is `POST /api/me/work-proposals/refresh`; `GET /api/me/work-proposals/status` reports whether research is running and whether another refresh is allowed, and `GET /api/me/work-proposals` lists the Ideas.
 
@@ -138,7 +163,7 @@ Arriving at the Dashboard with `?newUser=true` and an empty Idea queue **starts 
 
 ### Works
 
-**Works** lists your six most recent Works as cards, with **+ Add** opening the picker at `/new?type=website`. Once you have more than five Works, **View all (N)** opens the `/works` catalog. An account with no Works sees _"No Works yet"_ with a **Create Your First Work** button that opens the same picker. See [Creating a Work](./creating-a-work.md).
+**Works** lists your six most recent Works as cards, with **+ Add** opening the picker at `/new?type=website`. Once you have more than five Works, **View all (N)** opens the `/works` catalog. When the catalog cannot be loaded, it says so and offers **Try again**, keeps the Works it already shows, and puts a dash in place of each number it does not know. An account with no Works sees _"No Works yet"_ with a **Create Your First Work** button that opens the same picker. See [Creating a Work](./creating-a-work.md).
 
 ### Tasks
 
@@ -251,7 +276,14 @@ Directly beneath the header, a self-hosted install without a background job runt
 | **FAQ**       | Three expandable answers — _How does AI generation work?_, _How do I connect GitHub?_, _Can I edit items after generating?_ — each with numbered steps and a **Learn more** link into the documentation.                                                                                                                   |
 | **Resources** | Links to **Documentation**, the **GitHub Repository**, **Report an Issue** and **Community Discussions**; a **Need more help?** card with **Join the discussion**; and a **System** card showing _All systems operational_ (with a status-page link when the operator has configured one) and the running **Environment**. |
 
+The **Manual** and **Tips** tabs also start with **Set up Ever Works**, which shows the [Get set up](#get-set-up) card on the home page again, also after you hid it.
+
 The drawer's footer shows the running version (_Ever Works v…_).
+
+## When a page cannot load
+
+- **Page not found** means that there is nothing at this address for you: the record does not exist, was deleted, or belongs to somebody else. The page never says which of these it is.
+- **Something went wrong**, with **Try again**, means that the server failed or did not answer. Your work is still there: the same page opens as soon as the server answers again. When only one tab of a Work fails, its header and its other tabs stay.
 
 ## Keyboard shortcuts
 
@@ -271,7 +303,7 @@ Four shortcuts are bound, and they work on every dashboard page:
 ### Triage your account in two minutes
 
 1. Open `/`. If **Action approvals** is showing, read each proposal's action type and risk flags, then click **Approve** or **Reject** — or **Approve all** when the whole queue is routine.
-2. Work through **Needs you** and its **Also broken** list top to bottom; every card opens the Agent, Idea, Task or budget page where the fix happens. A danger card (an errored Agent, a hard-stopped budget) is worth opening first.
+2. Work through **Needs you** and its **Also broken** list top to bottom; every card opens the Agent, schedule, Idea, Task or budget page where the fix happens. A danger card (an errored Agent, a failed scheduled run, a hard-stopped budget) is worth opening first.
 3. Check the **Inbox** badge in the sidebar; an unread count means an Agent is parked waiting for your answer. Open `/inbox`, pick the recommended option or write a reply, and **Send Reply**.
 4. Glance at **Today** to see what already ran and what will run next; **+N more** shows the whole schedule.
 5. Read the **Month Spend** tile against your cap; click it to adjust the account-wide budget.

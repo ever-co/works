@@ -218,5 +218,11 @@
         "paidPlan": "je betaalde abonnement",
         "eventTitle": "Facturering",
         "action": "Facturering beheren"
+    },
+    "test-email": {
+        "title": "Testmail",
+        "message": "E-mail werkt. Meldingen waarvoor je E-mail inschakelt, komen op dit adres aan.",
+        "reason": "Je krijgt dit bericht omdat je in je meldingsinstellingen om een testmail hebt gevraagd.",
+        "action": "Meldingsinstellingen openen"
     }
 }

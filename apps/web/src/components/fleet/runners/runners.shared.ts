@@ -29,6 +29,7 @@ import {
     fleetActionsRunnerUpdateAvailable,
 } from '@ever-works/contracts';
 import { ROUTES } from '@/lib/constants';
+import { dateTimeInputOf } from '@/lib/zoned-input';
 import { fleetDuration } from '../fleet-duration.shared';
 import type { ConfirmDialogModel } from '../machine/machine-actions.shared';
 
@@ -206,11 +207,9 @@ export function runnerLabelChips(
 }
 
 /** `09:41` — the clock time of an instant, in the viewer's time zone; null when unknown. */
-export function formatClock(iso: string | null | undefined): string | null {
-    if (!iso) return null;
-    const at = new Date(iso);
-    if (Number.isNaN(at.getTime())) return null;
-    return `${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}`;
+export function formatClock(iso: string | null | undefined, timeZone?: string): string | null {
+    const [, time] = dateTimeInputOf(iso, timeZone).split('T');
+    return time ?? null;
 }
 
 // ─── Row acts (spec §4.3, §5.2) ─────────────────────────────────────────────

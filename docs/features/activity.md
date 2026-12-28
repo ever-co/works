@@ -126,11 +126,24 @@ A single download returns at most 10,000 matching entries, and it gives you no w
 
 The **Schedules** toggle in the page header swaps the log for everything scheduled to run across your account, gathered from every source in one list: **Recurring task**, **Agent heartbeat**, **Work schedule**, **Mission tick**, **Source validation**, **Data sync**, **Inbound trigger**, **Computer** and **Upstream sync**.
 
-Each row shows **Owner** (a link to the thing that owns the schedule), **Cadence**, **Next run**, and **Status** — Active, Paused, Disabled, Error, or Ended. A recurring Task whose latest scheduled fire was skipped by its **At most open at a time** limit shows **Skipped** and when in its last-run column (see [Recurring Tasks](./recurring-tasks.md#at-most-n-open-at-a-time)). Filter chips across the top narrow the list by source and carry a count each; a source with nothing scheduled gets no chip at all. An **Active only** checkbox hides everything currently switched off. The list is fetched once when you open the view — there is no polling here; reopen the view to refresh it.
+Each row shows **Owner** (a link to the thing that owns the schedule), **Cadence**, **Next run**, and **Status** — Active, Paused, Disabled, Error, or Ended. A recurring Task whose latest scheduled fire was skipped by its **At most open at a time** limit shows **Skipped** and when in its last-run column (see [Recurring Tasks](./recurring-tasks.md#at-most-n-open-at-a-time)). One that failed twice or more in a row shows **Failing** as its health and the count with the last error under its row, and after five failures in a row it is paused with a **Resume** button there (see [When it keeps failing](./recurring-tasks.md#when-it-keeps-failing)). Filter chips across the top narrow the list by source and carry a count each; a source with nothing scheduled gets no chip at all. An **Active only** checkbox hides everything currently switched off. The list is fetched once when you open the view — there is no polling here; reopen the view to refresh it.
 
-:::caution Schedules is a read-only list
-You cannot pause, edit, or delete a schedule from this page. Follow the Owner link to the Work, Agent, Mission, or Task that owns it and change it there. The one exception is Inbound triggers, below.
+:::note What you can change from here
+The menu at the end of each row has **Run now**, **Pause**, **Resume**, **Edit**, **Duplicate** and **Reassign**. One that does not apply to a source stays in the menu, greyed out, with the reason under it. **Edit** opens the Work, Agent, Mission, Task or computer that owns the schedule, and deleting is done there too. For a command on a computer, **Duplicate** and **Move to another computer** open the form on that computer's Schedules tab. See [Copying it or giving it to another Agent](./recurring-tasks.md#copying-it-or-giving-it-to-another-agent) for recurring Tasks, and the Inbound triggers panel below.
+
+A **Work schedule** runs, pauses and resumes here just as on the Work's own schedule page, for everyone who may change that Work. A **Data sync** has **Run now** only: how often it runs is set on the Work. While the whole Work is paused, both wait until you resume the Work.
 :::
+
+### The calendar
+
+**List** and **Calendar** at the top of the view show the same schedules with the same filters. The calendar has a **Week** and a **Month**, with arrows, **Today** and all times in your time zone. Each time is a chip with its hour, the name and a word: **Planned**, **Paused**, **Running**, **Ran**, **Failed**, **Did not run** or **Unknown**. Click a chip for the details and the links to the schedule and its run. A crowded cell shows a few chips and **+5 more**; what failed or did not run is shown before the rest. A schedule that runs more than twelve times a day gets one chip for the whole day. On a phone the days stand one below the other. The address keeps the calendar and its days, so you can share the link.
+
+- **Did not run** appears only when the source would have left a record. A Mission leaves none when it stays quiet, so those times are **Unknown**, and so are times whose runs are deleted by now.
+- Times are drawn from the cadence the schedule has today. For Work schedules and data syncs the past shows the runs on record.
+- At most 500 times per schedule and 2,000 in all fit. The rare schedules come first, and a line names every schedule that did not fit.
+- Inbound triggers and other schedules that run on an event have no time to show. A line counts them.
+
+The same answer is available from the API as `GET /api/schedules/calendar?from=…&to=…`, for up to 92 days at once.
 
 ### Inbound triggers
 
@@ -157,6 +170,7 @@ Rotating twice inside the same 24 hours does **not** give you two live old secre
 - **Opening a line.** A line opens the most specific thing it is about — the run, the task, the mission, the idea, the agent, the Work, the skill or the Inbox item. A line with nothing left to open (for example about an agent that was since deleted) is plain text.
 - **Reading back.** Older entries load as you scroll, or with **Load older**. The view reads back **90 days**; past that, or after 20 pages in one visit, it stops and points you to the Log.
 - **Who did it.** A line names the actor as it was when the entry was written, so renaming or deleting an agent later does not change its past lines. That holds for entries that saved the actor's name when they were written, as new entries normally do. Entries from before Live Feed saved no name: they show the agent's current name, so renaming the agent changes them too, and once the agent is deleted they read "A deleted agent". Something you did to an agent — exporting or importing it, for example — is your line, not the agent's; it still shows up when you filter by that agent and still opens it.
+- **Runs of an agent.** Every run that a Task, a chat, an event or **Run now** starts writes two lines: one when the agent starts and one when it finishes or fails. A job that is retried adds no second line. A scheduled run writes one line, when it ends. A Task that an agent does on one of your own computers writes no such lines yet.
 - **Refreshing.** The view checks for new entries every 10 seconds while the tab is in the foreground. When more arrived than fits one page, it loads everything between the newest entry and what you already have, so nothing is skipped; after a very large burst it starts the list over from the newest entry instead, and **Load older** reaches the rest.
 
 Keyboard, when no text field has focus: `j` / `k` move between lines, `Enter` or `o` opens the selected line, `Esc` clears the selection, `a` opens the agent picker, `1`–`5` toggle the kinds in order, `x` toggles **Only failed**, and `Shift`+`L` loads older entries.

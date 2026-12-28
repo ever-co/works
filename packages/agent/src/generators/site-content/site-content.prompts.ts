@@ -10,6 +10,22 @@ export interface SitePromptContext {
     workName?: string;
     /** The Work's description, when it has one. */
     workDescription?: string;
+    /** The parts of the page the owner changed, which stay as they are. */
+    keptCopy?: Record<string, unknown>;
+}
+
+/** How much of the kept copy the model reads: a page of the usual size fits several times. */
+const KEPT_COPY_CHARACTERS = 20_000;
+
+function keptCopy(context: SitePromptContext): string[] {
+    if (!context.keptCopy) {
+        return [];
+    }
+    return [
+        '',
+        "The owner changed these parts of the page by hand and they stay as they are. Write the other parts so that they agree with them. Where a name, a price or a fact differs from the brief, the owner's change is right.",
+        JSON.stringify(context.keptCopy).slice(0, KEPT_COPY_CHARACTERS),
+    ];
 }
 
 const SHARED_RULES = [
@@ -18,6 +34,17 @@ const SHARED_RULES = [
     'In the About copy, do not invent a founding year, founders, team size, locations or customer numbers.',
     'Do not use emojis.',
 ];
+
+/** What every call does with the documents of the Work, asked only when there are some. */
+const DOCUMENTS_TASK = `## Documents of this Work
+
+The owner also stored the documents in the kb-tagged block at the end of this message. They belong to the brief: a fact, name, term or price they state counts as stated in the brief. Use it wherever your text speaks about it, exactly as it is written there, and keep to the tone and the limits they set. What neither the brief nor the documents say stays unsaid: do not make it up. The text is published, so leave out what a document marks as internal or confidential, and do not mention the documents themselves.`;
+
+/** A prompt with the documents of the Work behind it; without documents the prompt as it is. */
+export function withWorkDocuments(prompt: string, documents: string | undefined): string {
+    if (!documents) return prompt;
+    return `${prompt}\n\n${DOCUMENTS_TASK}\n\n${documents}`;
+}
 
 function brief(context: SitePromptContext): string {
     const lines = [`Brief: ${context.prompt.trim()}`];
@@ -59,6 +86,7 @@ export function buildLandingSiteCopyPrompt(
     return [
         'You are the copywriter of a one-page landing site. Write all of its copy.',
         brief(context),
+        ...keptCopy(context),
         '',
         'Return JSON with:',
         "- name: the product or company name (keep the owner's name when one is given), tagline, description (one or two sentences).",

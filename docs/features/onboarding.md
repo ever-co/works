@@ -257,16 +257,24 @@ A starting team of [Agents](./agents.md), proposed from the roles and team size 
 
 ### Step 9 — Communication {#step-8--communication}
 
-Connect the chat workspace your team lives in, so you can talk to the
-platform without leaving the conversation.
+Connect the chat workspace your team lives in, so you can follow the
+platform, and in Slack also talk to it, without leaving the conversation.
 
 - **Slack** — expand the card to enter the connector's settings and enable
   it in place, without leaving the wizard. A link to the full plugin
   settings page is offered as well.
-- **Discord** — shown with a **Coming soon** chip.
+- **Discord** — expand the card, paste the webhook URL of a channel
+  (in Discord: the settings of the channel → **Integrations** →
+  **Webhooks**) and press **Connect and send a test message**. The channel
+  is saved as a [notification channel](./notifications.md#the-five-providers)
+  once the test message has arrived; an address Discord refuses is not kept.
+  It only posts: Ever Works does not read the channel or answer there.
+  Nothing but the test message is posted until you choose which events go to
+  it in **Settings → Notifications**.
 
-If your installation ships without the Slack connector, the card links out
-to **Settings → Plugins** instead of connecting inline.
+If your installation ships without the Slack connector, its card links out
+to **Settings → Plugins** instead of connecting inline. Without the
+`discord-channel` plugin, the Discord card says so and offers no button.
 
 ### Step 10 — Plugins & Integrations {#step-9--plugins--integrations}
 
@@ -315,7 +323,8 @@ the plugin categories in Settings:
 | Your deployment        | **Settings → Deployment**              |
 | Where it runs          | **Settings → Fleet** / **Job Runtime** |
 | Your agents            | **Agents** (`/agents`)                 |
-| Communication          | **Settings → Plugins**                 |
+| Communication: Slack   | **Settings → Plugins**                 |
+| Communication: Discord | **Settings → Channels**                |
 | Plugins & Integrations | **Settings → Plugins**                 |
 
 See [The Settings Map](./settings-map.md) for the full layout.
@@ -336,6 +345,32 @@ See [The Settings Map](./settings-map.md) for the full layout.
   ordered by `onboardingPriority`, minus the ids already claimed by the
   AI / storage / database / deployment / communication steps.
 - **Roster**: `GET /api/onboarding/roster/blueprints` proposes the starting team for the Your agents step, and `POST /api/onboarding/roster/provision` creates it.
+
+## First-hour checklist data
+
+The **Get set up** card on the [Dashboard](./dashboard.md#get-set-up) shows this data.
+`GET /api/onboarding/checklist` answers how far a new person got after the wizard. It holds five
+milestones per person and per workspace, each `pending`, `done` or `skipped`:
+
+| Milestone         | Done when                                                                                             |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| `connectProvider` | The AI provider your Agents would use answered a live check in the last 24 hours                      |
+| `meetAgents`      | **Create my agents** set up your team, and you read its introduction                                  |
+| `shipTask`        | One of your Tasks is done, or an Agent completed a run on it                                          |
+| `resolveDecision` | You approved or rejected a request, resolved an escalation, or answered an Agent's question, yourself |
+| `scheduleJob`     | At least one schedule of yours is on                                                                  |
+
+- **You cannot mark a milestone done**, and neither can a client of the API: only the facts above
+  can. A done one stays done.
+- `POST /api/onboarding/checklist/skip` and `/unskip` with `{ "milestone": "shipTask" }` take a
+  milestone out of the count and back in.
+- `POST /api/onboarding/checklist/hide`, `/dismiss` and `/show` put the checklist away and bring it
+  back. A completed one is put away by itself after seven days.
+- An answer is served again for up to 60 seconds. Any of the calls above checks again right away.
+- A milestone with `"unknown": true` could not be checked this time. It stays pending, and the rest
+  of the answer is still correct.
+- The provider check is a real, very short call to the provider. It stops once it has worked. After
+  a failed one it runs again when you change a plugin, or ten minutes later.
 
 ## Related pages
 

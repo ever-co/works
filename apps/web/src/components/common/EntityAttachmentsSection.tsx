@@ -173,6 +173,8 @@ export interface EntityAttachmentsSectionProps<TRow extends EntityAttachmentRow>
     readonly onDetach: (attachmentId: string) => Promise<{ deleted: true }>;
     /** Visible heading. Defaults to the translated "Attachments". */
     readonly title?: string;
+    /** Whose files they are, for the line that says which Agents can read them. */
+    readonly agentHint?: 'task' | 'mission' | 'idea' | 'agent';
     /** Stable test hook prefix. */
     readonly testId?: string;
     /**
@@ -199,6 +201,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
     onAttach,
     onDetach,
     title,
+    agentHint,
     testId,
     uploader,
     disabled = false,
@@ -220,6 +223,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
     const dateTimeText = useDateTimeText();
     // The panel started on the Task page, whose bundle group still holds its labels.
     const tPanel = useTranslations('dashboard.tasksPage.detail');
+    const tHint = useTranslations('common.agentFileHints');
     const heading = title ?? tPanel('attachments');
     const uploadErrorMessage = useUploadErrorMessage();
     const [error, setError] = useState<string | null>(initialError);
@@ -314,6 +318,11 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                     {tPanel('fileCount', { count: rows.length })}
                 </p>
             </header>
+            {agentHint && !disabled && (
+                <p className="-mt-2 mb-3 text-xs text-text-muted dark:text-text-muted-dark">
+                    {tHint(agentHint)} {tHint('ownComputer')}
+                </p>
+            )}
 
             {disabled ? (
                 <div className="rounded-lg border border-border/60 dark:border-border-dark/60 bg-surface-secondary/40 dark:bg-surface-secondary-dark/30 p-4">

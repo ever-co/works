@@ -11,10 +11,12 @@ import { ActivityViewHeader } from '@/components/activity-log/ActivityViewHeader
 import { useLatestRef } from '@/lib/hooks/use-latest-ref';
 import { ScheduleHealthBanner } from './ScheduleHealthBanner';
 import { ScheduleWorkspaceRow } from './ScheduleWorkspaceRow';
+import { SchedulesCalendarView } from './SchedulesCalendarView';
 import { SchedulesCreateMenu } from './SchedulesCreateMenu';
 import { SchedulesDegradedNotice } from './SchedulesDegradedNotice';
 import { SchedulesEmptyState } from './SchedulesEmptyState';
 import { SchedulesFilters } from './SchedulesFilters';
+import { SchedulesLayoutSwitch } from './SchedulesLayoutSwitch';
 import { ScheduleSourceChips } from './ScheduleSourceChips';
 import {
     EMPTY_SCHEDULE_FILTERS,
@@ -24,6 +26,12 @@ import {
     scheduleFilterParams,
     type SchedulesFilterState,
 } from './schedules-filters.shared';
+import {
+    layoutFromSearchParams,
+    SCHEDULES_LAYOUT_PARAMS,
+    scheduleLayoutParams,
+    type SchedulesLayout,
+} from './schedules-layout.shared';
 
 /** Re-read the list at least this often while the list is open (FR-10). */
 const REFRESH_MS = 60_000;
@@ -78,6 +86,8 @@ export function SchedulesWorkspace({
     syncUrl = true,
     filters: hostFilters,
     onFiltersChange,
+    layout: hostLayout,
+    onLayoutChange,
     createTriggerRef,
 }: {
     initialPage: SchedulePage | null;
@@ -90,6 +100,9 @@ export function SchedulesWorkspace({
     filters?: SchedulesFilterState;
     /** The host's single URL writer. Required with `syncUrl={false}`. */
     onFiltersChange?: (filters: SchedulesFilterState) => void;
+    /** List or calendar, kept by the host like the filters. Required with `syncUrl={false}`. */
+    layout?: SchedulesLayout;
+    onLayoutChange?: (layout: SchedulesLayout) => void;
     /** Lets the "Create" menu open the inbound-trigger dialog below the list. */
     createTriggerRef?: RefObject<(() => void) | null>;
 }) {
@@ -107,6 +120,12 @@ export function SchedulesWorkspace({
     // One source of truth per mode: the host's state when embedded, the address
     // bar when this list is the page.
     const filters = hostFilters ?? urlFilters;
+    const urlLayout = useMemo(
+        () => layoutFromSearchParams(new URLSearchParams(searchParams?.toString() ?? '')),
+        [searchParams],
+    );
+    const layout = hostLayout ?? urlLayout;
+    const isCalendar = layout.layout === 'calendar';
 
     const [items, setItems] = useState<ScheduleEntry[]>(initialPage?.items ?? []);
     const [page, setPage] = useState<SchedulePage | null>(initialPage);
@@ -232,21 +251,36 @@ export function SchedulesWorkspace({
         };
     }, [load, loadHealth, pagesRef]);
 
+    const replaceParams = useCallback(
+        (owned: readonly string[], pairs: Array<[string, string]>) => {
+            const params = new URLSearchParams(searchParams?.toString() ?? '');
+            for (const key of owned) params.delete(key);
+            for (const [key, value] of pairs) params.set(key, value);
+            const query = params.toString();
+            router.replace(`${pathname}${query ? `?${query}` : ''}`, { scroll: false });
+        },
+        [pathname, router, searchParams],
+    );
+
     const setFilters = useCallback(
         (next: SchedulesFilterState) => {
             if (!syncUrl) {
                 onFiltersChange?.(next);
                 return;
             }
-            const params = new URLSearchParams(searchParams?.toString() ?? '');
             const owned = ['source', 'status', 'health', 'agent', 'active', 'q'];
-            for (const key of owned) params.delete(key);
-            for (const [key, value] of scheduleFilterParams(next)) params.set(key, value);
-            const query = params.toString();
-            router.replace(`${pathname}${query ? `?${query}` : ''}`, { scroll: false });
+            replaceParams(owned, scheduleFilterParams(next));
         },
-        [pathname, router, searchParams, syncUrl, onFiltersChange],
+        [replaceParams, syncUrl, onFiltersChange],
     );
+
+    const setLayout = (next: SchedulesLayout) => {
+        if (syncUrl) {
+            replaceParams(SCHEDULES_LAYOUT_PARAMS, scheduleLayoutParams(next));
+        } else {
+            onLayoutChange?.(next);
+        }
+    };
 
     const loadMore = async () => {
         if (!page?.nextCursor) return;
@@ -287,11 +321,16 @@ export function SchedulesWorkspace({
         <ActivityViewHeader
             title={t('title')}
             subtitle={t('pageSubtitle')}
-            aside={<SchedulesCreateMenu onNewTrigger={() => createTriggerRef?.current?.()} />}
+            aside={
+                <div className="flex flex-wrap items-center gap-2">
+                    <SchedulesLayoutSwitch value={layout} onChange={setLayout} />
+                    <SchedulesCreateMenu onNewTrigger={() => createTriggerRef?.current?.()} />
+                </div>
+            }
         />
     );
 
-    if (failed && items.length === 0) {
+    if (failed && items.length === 0 && !isCalendar) {
         return (
             <div className="space-y-6" data-testid="schedules-workspace">
                 {header}
@@ -340,81 +379,97 @@ export function SchedulesWorkspace({
 
                     <SchedulesFilters value={filters} agents={agents} onChange={setFilters} />
 
-                    {page && (
-                        <p
-                            className="text-xs text-text-muted dark:text-text-muted-dark"
-                            data-testid="schedules-summary-line"
-                        >
-                            {t('summaryLine', {
-                                total: page.total,
-                                active: page.countsByStatus.active ?? 0,
-                                paused: page.countsByStatus.paused ?? 0,
-                            })}
-                        </p>
-                    )}
-
-                    <SchedulesDegradedNotice
-                        sources={page?.degradedSources ?? []}
-                        onRetry={() => void load(pagesLoaded, true)}
-                    />
-
-                    {loading ? (
-                        <div className="flex items-center justify-center gap-2 py-12 text-sm text-text-muted dark:text-text-muted-dark">
-                            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                            {t('loading')}
-                        </div>
-                    ) : items.length === 0 ? (
-                        <SchedulesEmptyState
-                            variant="filtered"
-                            unfilteredTotal={page?.unfilteredTotal ?? 0}
-                            onClear={() => setFilters(EMPTY_SCHEDULE_FILTERS)}
+                    {isCalendar && (
+                        <SchedulesCalendarView
+                            filters={filters}
+                            layout={layout}
+                            onLayoutChange={setLayout}
+                            onClearFilters={() => setFilters(EMPTY_SCHEDULE_FILTERS)}
                         />
-                    ) : (
-                        <div role="table" aria-label={t('title')} className="space-y-2">
-                            <div
-                                role="row"
-                                className="hidden grid-cols-[1.6fr_0.9fr_1.1fr_0.9fr_0.8fr_auto_auto_auto] gap-4 px-4 text-xs font-medium uppercase tracking-wide text-text-muted dark:text-text-muted-dark @3xl/main:grid"
-                            >
-                                <span role="columnheader">{t('columns.schedule')}</span>
-                                <span role="columnheader">{t('columns.agent')}</span>
-                                <span role="columnheader">{t('columns.cadence')}</span>
-                                <span role="columnheader">{t('columns.next')}</span>
-                                <span role="columnheader">{t('columns.last')}</span>
-                                <span role="columnheader">{t('columns.health')}</span>
-                                <span role="columnheader">{t('columns.status')}</span>
-                                <span role="columnheader" className="w-8" />
-                            </div>
-                            {items.map((schedule) => (
-                                <ScheduleWorkspaceRow
-                                    key={schedule.id}
-                                    schedule={schedule}
-                                    serverOffsetMs={serverOffsetMs}
-                                    onChanged={onRowChanged}
-                                />
-                            ))}
-                        </div>
                     )}
 
-                    {page && items.length > 0 && (
-                        <div className="flex items-center justify-between gap-3 text-xs text-text-muted dark:text-text-muted-dark">
-                            <span data-testid="schedules-showing-range">
-                                {t('showingRange', { shown: items.length, total: page.total })}
-                            </span>
-                            {page.nextCursor && (
-                                <button
-                                    type="button"
-                                    data-testid="schedules-load-more"
-                                    disabled={loadingMore}
-                                    onClick={() => void loadMore()}
-                                    className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 font-medium text-text hover:bg-surface-secondary disabled:opacity-60 dark:border-border-dark dark:text-text-dark dark:hover:bg-surface-secondary-dark"
+                    {!isCalendar && (
+                        <>
+                            {page && (
+                                <p
+                                    className="text-xs text-text-muted dark:text-text-muted-dark"
+                                    data-testid="schedules-summary-line"
                                 >
-                                    {loadingMore && (
-                                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                                    )}
-                                    {t('loadMore')}
-                                </button>
+                                    {t('summaryLine', {
+                                        total: page.total,
+                                        active: page.countsByStatus.active ?? 0,
+                                        paused: page.countsByStatus.paused ?? 0,
+                                    })}
+                                </p>
                             )}
-                        </div>
+
+                            <SchedulesDegradedNotice
+                                sources={page?.degradedSources ?? []}
+                                onRetry={() => void load(pagesLoaded, true)}
+                            />
+
+                            {loading ? (
+                                <div className="flex items-center justify-center gap-2 py-12 text-sm text-text-muted dark:text-text-muted-dark">
+                                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                                    {t('loading')}
+                                </div>
+                            ) : items.length === 0 ? (
+                                <SchedulesEmptyState
+                                    variant="filtered"
+                                    unfilteredTotal={page?.unfilteredTotal ?? 0}
+                                    onClear={() => setFilters(EMPTY_SCHEDULE_FILTERS)}
+                                />
+                            ) : (
+                                <div role="table" aria-label={t('title')} className="space-y-2">
+                                    <div
+                                        role="row"
+                                        className="hidden grid-cols-[1.6fr_0.9fr_1.1fr_0.9fr_0.8fr_auto_auto_auto] gap-4 px-4 text-xs font-medium uppercase tracking-wide text-text-muted dark:text-text-muted-dark @3xl/main:grid"
+                                    >
+                                        <span role="columnheader">{t('columns.schedule')}</span>
+                                        <span role="columnheader">{t('columns.agent')}</span>
+                                        <span role="columnheader">{t('columns.cadence')}</span>
+                                        <span role="columnheader">{t('columns.next')}</span>
+                                        <span role="columnheader">{t('columns.last')}</span>
+                                        <span role="columnheader">{t('columns.health')}</span>
+                                        <span role="columnheader">{t('columns.status')}</span>
+                                        <span role="columnheader" className="w-8" />
+                                    </div>
+                                    {items.map((schedule) => (
+                                        <ScheduleWorkspaceRow
+                                            key={schedule.id}
+                                            schedule={schedule}
+                                            serverOffsetMs={serverOffsetMs}
+                                            onChanged={onRowChanged}
+                                        />
+                                    ))}
+                                </div>
+                            )}
+
+                            {page && items.length > 0 && (
+                                <div className="flex items-center justify-between gap-3 text-xs text-text-muted dark:text-text-muted-dark">
+                                    <span data-testid="schedules-showing-range">
+                                        {t('showingRange', {
+                                            shown: items.length,
+                                            total: page.total,
+                                        })}
+                                    </span>
+                                    {page.nextCursor && (
+                                        <button
+                                            type="button"
+                                            data-testid="schedules-load-more"
+                                            disabled={loadingMore}
+                                            onClick={() => void loadMore()}
+                                            className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 font-medium text-text hover:bg-surface-secondary disabled:opacity-60 dark:border-border-dark dark:text-text-dark dark:hover:bg-surface-secondary-dark"
+                                        >
+                                            {loadingMore && (
+                                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                            )}
+                                            {t('loadMore')}
+                                        </button>
+                                    )}
+                                </div>
+                            )}
+                        </>
                     )}
                 </>
             )}

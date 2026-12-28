@@ -153,6 +153,22 @@ describe('NotificationMatrix', () => {
         expect(heading.parentElement).toHaveClass('min-w-0');
     });
 
+    it('offers a test email only where one can arrive', () => {
+        const { rerender } = render(<NotificationMatrix initialMatrix={matrix()} />);
+        expect(screen.getByRole('button', { name: 'button' })).toBeTruthy();
+
+        const email = matrix().email;
+        const withoutAddress = matrix({
+            email: { ...email, availability: 'unverified', hasAddress: false },
+        });
+        rerender(<NotificationMatrix key="no-address" initialMatrix={withoutAddress} />);
+        expect(screen.queryByRole('button', { name: 'button' })).toBeNull();
+
+        const withoutMail = matrix({ email: { ...email, availability: 'not-configured' } });
+        rerender(<NotificationMatrix key="no-mail" initialMatrix={withoutMail} />);
+        expect(screen.queryByRole('button', { name: 'button' })).toBeNull();
+    });
+
     it('renders one switch per event and column with the existing accessible names', () => {
         render(<NotificationMatrix initialMatrix={matrix()} />);
         expect(
@@ -463,7 +479,21 @@ describe('NotificationMatrix', () => {
             expect(setQuietHours).toHaveBeenCalledWith({
                 quietHoursStart: null,
                 quietHoursEnd: null,
-                timezone: null,
+                timezone: 'UTC',
+            });
+        });
+
+        it('keeps the time zone chosen in Settings when a window is added', async () => {
+            const quietHours = { start: null, end: null, timezone: 'Asia/Tokyo' };
+            render(<NotificationMatrix initialMatrix={matrix({ quietHours })} />);
+            await act(async () => {
+                fireEvent.click(screen.getByText('quietHours.preset'));
+                await vi.advanceTimersByTimeAsync(0);
+            });
+            expect(setQuietHours).toHaveBeenCalledWith({
+                quietHoursStart: '22:00',
+                quietHoursEnd: '07:00',
+                timezone: 'Asia/Tokyo',
             });
         });
 

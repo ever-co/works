@@ -294,6 +294,37 @@ describe('runEverIdDeviceLogin', () => {
             expect(fsMocks.chmod).toHaveBeenCalledWith(CredentialsService.credentialsPath, 0o600);
         });
 
+        describe('when an organization was chosen before', () => {
+            beforeEach(() => {
+                fsMocks.pathExists.mockResolvedValue(true);
+                fsMocks.readJson.mockResolvedValue({
+                    token: 'old-session',
+                    apiUrl: API_URL,
+                    email: 'alice@example.com',
+                    organization: 'acme',
+                });
+            });
+
+            const savedOrganization = () => fsMocks.writeJson.mock.calls[0][1].organization;
+
+            it('keeps it for the same person and says so', async () => {
+                await signIn(world());
+
+                expect(savedOrganization()).toBe('acme');
+                expect(lastLine()).toBe('You keep working in the organization "acme".');
+            });
+
+            it('says that it was left when the session does not tell who signed in', async () => {
+                const session = () =>
+                    reply(200, { access_token: 'opaque-session', user: { username: 'alice' } });
+
+                await signIn(world({ session }));
+
+                expect(savedOrganization()).toBeUndefined();
+                expect(lastLine()).toContain('"works org use acme" takes you back');
+            });
+        });
+
         it('reads the client config, discovers Ever ID and asks for exactly client_id and scope', async () => {
             const w = world();
 

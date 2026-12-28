@@ -21,6 +21,8 @@
  * the deliberately smaller shape the founder screenshots show.
  */
 
+import type { InboxAnswerUndo, InboxWithdrawnAnswer } from './inbox-answer-undo.js';
+
 export type InboxItemKind =
 	| 'question'
 	| 'approval'
@@ -75,6 +77,16 @@ export const INBOX_ITEM_ORIGINS: readonly InboxItemOrigin[] = ['platform', 'inte
 export type InboxItemStatus = 'open' | 'answered' | 'archived';
 
 export const INBOX_ITEM_STATUSES: readonly InboxItemStatus[] = ['open', 'answered', 'archived'];
+
+/**
+ * How an item was put aside: by its owner one at a time (`user`), by its owner
+ * through "Archive all" (`bulk`), or by the platform because the work it
+ * belonged to is gone (`source-gone`). Putting aside never answers anything
+ * and is always reversible.
+ */
+export type InboxArchivedReason = 'user' | 'bulk' | 'source-gone';
+
+export const INBOX_ARCHIVED_REASONS: readonly InboxArchivedReason[] = ['user', 'bulk', 'source-gone'];
 
 export type InboxItemSourceType =
 	| 'agent-run'
@@ -289,6 +301,18 @@ export interface InboxItemDto {
 	occurredAt?: string | null;
 	/** The Goal an integration item is about. */
 	goalId?: string | null;
+	/**
+	 * How an ARCHIVED item was put aside. NULL for every other status, and for an
+	 * item archived before this was recorded. Optional: an older API omits it.
+	 */
+	archivedReason?: InboxArchivedReason | null;
+	/**
+	 * On an ANSWERED item: whether the answer can still be taken back, and if
+	 * not, why. Absent when undo is not a question for the item.
+	 */
+	undo?: InboxAnswerUndo | null;
+	/** The answers the owner took back, oldest first. Absent when there is none. */
+	withdrawnAnswers?: InboxWithdrawnAnswer[];
 }
 
 // ── My Decisions — the decision view of the Inbox ──────────────────────
@@ -327,6 +351,29 @@ export const INBOX_DECISION_DORMANT_AFTER_DAYS = 30;
 
 /** No decision raised within this window reads as "quiet" rather than "all clear". */
 export const INBOX_DECISION_QUIET_WINDOW_DAYS = 14;
+
+/** Most decisions one "Archive all" puts aside; the owner repeats it for the rest. */
+export const INBOX_DECISION_ARCHIVE_ALL_MAX = 200;
+
+/** Most decisions one pass of the automatic clean-up puts aside. */
+export const INBOX_DECISION_SWEEP_MAX = 500;
+
+/**
+ * What "Archive all" would put aside right now: every open decision matching
+ * the filters is counted, and the oldest {@link INBOX_DECISION_ARCHIVE_ALL_MAX}
+ * are named. The owner confirms exactly these ids, so a decision raised while
+ * the dialog is open is never put aside unseen.
+ */
+export interface InboxDecisionArchivePreview {
+	total: number;
+	ids: string[];
+}
+
+/** What "Archive all" did. `skipped` = asked for, but no longer open. */
+export interface InboxDecisionArchiveResult {
+	archived: number;
+	skipped: number;
+}
 
 /** Why an open decision is holding work back. */
 export type InboxDecisionBlockingReason = 'run-parked' | 'task-blocked';

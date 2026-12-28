@@ -6,6 +6,7 @@ import {
     APP_ENV_CHARS_MAX_LENGTH,
     APP_ENV_CHARS_MIN_LENGTH,
     APP_ENV_KEYPAIR_DEFAULT_FORMAT,
+    APP_ENV_KEYPAIR_RAW_TYPES,
     appEnvGeneratorFingerprint,
     type AppEnvAlphabet,
     type AppEnvGeneratorKind,
@@ -66,13 +67,13 @@ import {
  * a row's `generatorFingerprint` always describes the value beside it; the
  * contract's bare-call default is for T1's owner to reconcile.
  *
- * ## Only `pem` here (T42 owns the rest)
+ * ## Two of the three keypair formats (T42)
  *
- * T10's text is explicit — "the `pem` keypair format here; other formats in
- * T42" — so `base64url-raw` and `pkcs12` are refused with
+ * `pem` is Resolution R-11's default and the format every entry gets when the App
+ * spec says nothing. `base64url-raw` is the bare key material web push libraries
+ * read, and exists for `ed25519` and `ec-p256` only. `pkcs12` is refused with
  * {@link AppEnvGeneratorError} `unsupportedKeypairFormat` instead of being
- * half-implemented. `pem` is Resolution R-11's default and the format every
- * entry gets when the App spec says nothing.
+ * half-implemented: it needs a certificate, which `node:crypto` cannot issue.
  */
 
 /**
@@ -101,9 +102,10 @@ export const APP_ENV_GENERATOR_DEFAULT_KEYPAIR_TYPE: AppEnvKeypairType = 'ed2551
  *     window, an alphabet that does not exist, or a `passwordEnv` beside a
  *     format that cannot use one. This is a defect in the caller (the App spec
  *     schema refuses all three earlier, so it can only be reached by code).
- *   - `unsupportedKeypairFormat` — `base64url-raw` or `pkcs12`, which exist in
- *     the contract (FR-14) and are **T42's to implement**. Failing closed beats
- *     returning a PEM value an app expecting a raw key would silently misuse.
+ *   - `unsupportedKeypairFormat` — `pkcs12`, which exists in the contract (FR-14)
+ *     and is **T42's to implement**, or `base64url-raw` for an RSA key, which has
+ *     no raw form. Failing closed beats returning a PEM value an app expecting
+ *     another format would silently misuse.
  *
  * There is deliberately no member-facing message key: nothing a member types
  * reaches this class — a member's value goes through
@@ -133,11 +135,11 @@ export function isAppEnvGeneratorError(value: unknown): value is AppEnvGenerator
     );
 }
 
-/** One generated key pair, `pem` (FR-14). */
+/** One generated key pair, in the format that was asked for (FR-14). */
 export interface AppEnvKeypair {
-    /** The private half, PKCS#8 PEM — what the entry's own name holds. */
+    /** The private half — what the entry's own name holds. */
     readonly value: string;
-    /** The public half, SPKI PEM — delivered as `<NAME>_PUBLIC` and nothing else (FR-15). */
+    /** The public half — delivered as `<NAME>_PUBLIC` and nothing else (FR-15). */
     readonly publicValue: string;
 }
 
@@ -211,25 +213,75 @@ export function generateUuid(): string {
     return randomUUID();
 }
 
+/** Every raw part of an `ed25519` or a P-256 key: the private key, `x` and `y`. */
+const RAW_KEY_PART_BYTES = 32;
+
+/** SEC 1's marker of an uncompressed P-256 point, in front of `x` and `y`. */
+const UNCOMPRESSED_POINT = Buffer.from([0x04]);
+
+/** One part of an exported key, or a refusal when it is not exactly 32 bytes. */
+function rawKeyPart(part: string | undefined): Buffer {
+    const bytes = Buffer.from(part ?? '', 'base64url');
+    if (bytes.length !== RAW_KEY_PART_BYTES) {
+        throw new AppEnvGeneratorError(
+            'invalidGenerator',
+            `A raw key part must be ${RAW_KEY_PART_BYTES} bytes long.`,
+        );
+    }
+    return bytes;
+}
+
 /**
- * `keypair` — a fresh pair in `pem` (FR-14, Resolution R-11's default format).
+ * `base64url-raw` — the bare private key and the bare public key, base64url
+ * without padding (plan §4.3:388-389). An `ed25519` public key is its 32 bytes, a
+ * P-256 one is the 65-byte uncompressed point.
+ */
+function generateRawKeypair(type: AppEnvKeypairType): AppEnvKeypair {
+    switch (type) {
+        case 'ed25519': {
+            const key = generateKeyPairSync('ed25519').privateKey.export({ format: 'jwk' });
+            return {
+                value: rawKeyPart(key.d).toString('base64url'),
+                publicValue: rawKeyPart(key.x).toString('base64url'),
+            };
+        }
+        case 'ec-p256': {
+            const { privateKey } = generateKeyPairSync('ec', { namedCurve: 'P-256' });
+            const key = privateKey.export({ format: 'jwk' });
+            const point = [UNCOMPRESSED_POINT, rawKeyPart(key.x), rawKeyPart(key.y)];
+            return {
+                value: rawKeyPart(key.d).toString('base64url'),
+                publicValue: Buffer.concat(point).toString('base64url'),
+            };
+        }
+        default:
+            throw new AppEnvGeneratorError(
+                'unsupportedKeypairFormat',
+                `The \`base64url-raw\` keypair format exists for ${APP_ENV_KEYPAIR_RAW_TYPES.join(' and ')} only.`,
+            );
+    }
+}
+
+/**
+ * `keypair` — a fresh pair (FR-14), in `pem` (Resolution R-11's default format) or
+ * `base64url-raw`.
  *
- * The private half is PKCS#8 PEM and the public half is SPKI PEM, exactly as
+ * In `pem` the private half is PKCS#8 PEM and the public half is SPKI PEM, exactly as
  * plan §4.3:386-387 fixes the encodings, so both halves are the plainest thing an
  * app can read back. `ec-p256` is `ec` with `namedCurve: 'P-256'`; the two RSA
  * types differ only in `modulusLength`.
  *
- * `format` is accepted as the plan's second parameter so the call sites read the
- * same as §4.3, but only `pem` is implemented here: `base64url-raw` and `pkcs12`
- * are T42's, and a `passwordEnv` (which only `pkcs12` can use) is refused beside
- * any other format rather than ignored.
+ * `pkcs12` is still T42's, and a `passwordEnv` (which only `pkcs12` can use) is
+ * refused beside any other format rather than ignored.
  */
 export function generateKeypair(
     type: AppEnvKeypairType,
     format: AppEnvKeypairFormat = APP_ENV_KEYPAIR_DEFAULT_FORMAT,
     passwordEnv?: string,
 ): AppEnvKeypair {
-    if (format !== APP_ENV_KEYPAIR_DEFAULT_FORMAT) {
+    const isPem = format === APP_ENV_KEYPAIR_DEFAULT_FORMAT;
+    const isRaw = format === 'base64url-raw';
+    if (!isPem && !isRaw) {
         throw new AppEnvGeneratorError(
             'unsupportedKeypairFormat',
             `The \`${format}\` keypair format is not implemented yet; use \`${APP_ENV_KEYPAIR_DEFAULT_FORMAT}\`.`,
@@ -240,6 +292,9 @@ export function generateKeypair(
             'invalidGenerator',
             '`keypair.passwordEnv` is only meaningful with the `pkcs12` format.',
         );
+    }
+    if (isRaw) {
+        return generateRawKeypair(type);
     }
 
     const publicKeyEncoding = { type: 'spki', format: 'pem' } as const;

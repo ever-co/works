@@ -13,6 +13,7 @@ import { PluginSettingsService } from '../plugins/services/plugin-settings.servi
 import { WorkPluginRepository } from '../plugins/repositories/work-plugin.repository';
 import { BaseFacadeService, FacadeError } from './base.facade';
 import {
+    AGENT_PLUGIN_PROVIDER_ID,
     AGENT_PLUGIN_SKILL_SOURCE,
     type AgentPluginSkillSource,
 } from '../agent-plugins/skill-source.token';
@@ -22,6 +23,17 @@ export class SkillsFacadeError extends FacadeError {
         super(message, operation, provider, cause);
         this.name = 'SkillsFacadeError';
     }
+}
+
+/** The version a catalog has of one Skill now, and the provider that offers it. */
+export interface SkillCatalogVersion {
+    version: string;
+    providerId: string;
+}
+
+interface OfferedEntry {
+    entry: SkillCatalogEntry;
+    providerId: string;
 }
 
 const PROVIDER_CATALOG_PAGE_SIZE = 200;
@@ -70,6 +82,35 @@ export class SkillsFacadeService extends BaseFacadeService {
         options: SkillCatalogListOptions,
         facadeOptions: FacadeOptions,
     ): Promise<SkillCatalogListResult> {
+        const requestedLimit = Math.max(1, options.limit);
+        const requestedOffset = Math.max(0, options.offset);
+        const offered = await this.collectEntries(options, facadeOptions);
+        const page = offered.slice(requestedOffset, requestedOffset + requestedLimit);
+
+        return { entries: page.map(({ entry }) => entry), total: offered.length };
+    }
+
+    /**
+     * The version every catalog entry has now, by slug. Each provider is read once, and a slug
+     * belongs to the provider `getEntry` takes it from.
+     *
+     * For a page that only shows Skills, where `checkForUpdates` is too much: that one also asks the
+     * git host or the registry of every installed package, for versions nobody can install yet.
+     */
+    async listVersions(facadeOptions: FacadeOptions): Promise<Map<string, SkillCatalogVersion>> {
+        const offered = await this.collectEntries({}, facadeOptions);
+        return new Map(
+            offered.map(({ entry, providerId }) => [
+                entry.slug,
+                { version: entry.version, providerId },
+            ]),
+        );
+    }
+
+    private async collectEntries(
+        options: Pick<SkillCatalogListOptions, 'tags' | 'search'>,
+        facadeOptions: FacadeOptions,
+    ): Promise<OfferedEntry[]> {
         const plugins = await this.getEnabledPlugins(facadeOptions.workId, facadeOptions.userId);
         // The guard must consider the package source too. Only
         // `everworks-skills` auto-enables, so "no skills-provider plugin
@@ -77,13 +118,11 @@ export class SkillsFacadeService extends BaseFacadeService {
         // would make package skills silently invisible rather than merely
         // absent.
         if (plugins.length === 0 && !this.packageSource) {
-            return { entries: [], total: 0 };
+            return [];
         }
 
-        const requestedLimit = Math.max(1, options.limit);
-        const requestedOffset = Math.max(0, options.offset);
         const seenSlugs = new Set<string>();
-        const merged: SkillCatalogEntry[] = [];
+        const merged: OfferedEntry[] = [];
 
         for (const wrapped of plugins) {
             const plugin = wrapped.plugin as ISkillsProviderPlugin;
@@ -105,7 +144,7 @@ export class SkillsFacadeService extends BaseFacadeService {
                     for (const entry of result.entries) {
                         if (seenSlugs.has(entry.slug)) continue;
                         seenSlugs.add(entry.slug);
-                        merged.push(entry);
+                        merged.push({ entry, providerId: plugin.id });
                     }
                     providerOffset += result.entries.length;
                     if (result.entries.length === 0 || providerOffset >= result.total) break;
@@ -144,7 +183,7 @@ export class SkillsFacadeService extends BaseFacadeService {
                         continue;
                     }
                     seenSlugs.add(entry.slug);
-                    merged.push(entry);
+                    merged.push({ entry, providerId: AGENT_PLUGIN_PROVIDER_ID });
                 }
             } catch (err) {
                 // Same failure posture as a provider: one bad source must not
@@ -155,10 +194,7 @@ export class SkillsFacadeService extends BaseFacadeService {
             }
         }
 
-        return {
-            entries: merged.slice(requestedOffset, requestedOffset + requestedLimit),
-            total: merged.length,
-        };
+        return merged;
     }
 
     async getEntry(

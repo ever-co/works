@@ -433,7 +433,9 @@ describe('AgentCapabilitiesClient — tools section', () => {
         });
 
         expect(screen.getByTestId('capabilities-tool-switch-searchWeb')).toBeDisabled();
-        expect(screen.getByText('tools.inheritedDeny:organization')).toBeInTheDocument();
+        expect(
+            screen.getByText('tools.inheritedDeny:accessLevels.scopes.organization'),
+        ).toBeInTheDocument();
     });
 
     it('locks the switch and points at Settings when the permission flag is off', () => {

@@ -31,6 +31,10 @@ vi.mock('@/components/skills/SlashCommandAutocomplete', () => ({
     SlashCommandPopup: () => null,
     useSlashCommands: () => ({ handleKeyDown: vi.fn() }),
 }));
+vi.mock('@/components/ai/conversations/MentionPicker', () => ({
+    MentionPicker: () => null,
+    useMentionPicker: () => ({ update: vi.fn(), handleKeyDown: () => false }),
+}));
 vi.mock('./TaskScheduleSection', () => ({ TaskScheduleSection: () => null }));
 vi.mock('./TaskChatMessageText', () => ({ TaskChatMessageText: () => null }));
 vi.mock('./TaskPlanningSection', () => ({ TaskPlanningSection: () => null }));

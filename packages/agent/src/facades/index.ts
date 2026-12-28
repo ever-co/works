@@ -130,7 +130,7 @@ export {
 export { PromptFacadeService } from './prompt.facade';
 
 // Skills Facade — Agents/Skills/Tasks PR #1017, Phase 8.6 (ADR-012)
-export { SkillsFacadeService, SkillsFacadeError } from './skills.facade';
+export { SkillsFacadeService, SkillsFacadeError, type SkillCatalogVersion } from './skills.facade';
 
 // Tasks Facade — Agents/Skills/Tasks PR #1017, Phase 11.8 (ADR-013)
 export { TasksFacadeService, TasksFacadeError } from './tasks.facade';

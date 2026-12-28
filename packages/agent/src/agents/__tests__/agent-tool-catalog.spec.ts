@@ -101,6 +101,7 @@ function makeFullService(): AgentToolService {
             digest: { digestService: stub() },
             meetings: { repository: stub() },
             memory: { facade: stub() },
+            memoryFacts: { service: {} as never },
             // Mirrors the catalog harness (FL-19): every fleet sub-source, and the
             // sessions and commands bundles, so the two assemblies stay comparable.
             fleet: {
@@ -182,6 +183,7 @@ describe('buildAgentToolCatalog', () => {
         // Agent memory — the active path into the agent-memory capability.
         expect(names).toContain('memory_search');
         expect(names).toContain('memory_save');
+        expect(names).toContain('remember_fact');
         expect(names).toContain('resolve_tool_grants');
         // FL-19 — the fleet catalogue's own tools and one per bound fleet family.
         expect(names).toContain('fleet_status');

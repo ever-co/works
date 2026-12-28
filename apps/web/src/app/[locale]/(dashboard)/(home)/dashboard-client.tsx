@@ -11,12 +11,14 @@ import { useTranslations } from 'next-intl';
 import { FolderKanban, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import type { Work } from '@/lib/api';
-import type { WorkProposal } from '@/lib/api/work-proposals';
+import type { WorkProposal, WorkProposalsRefreshStatus } from '@/lib/api/work-proposals';
 import type { Mission } from '@/lib/api/missions';
 import { RecentTasks } from '@/components/dashboard/RecentTasks';
 import { AgentsPreviewSection } from '@/components/dashboard/AgentsPreviewSection';
 import { ApprovalsQueue } from '@/components/approvals/ApprovalsQueue';
 import { buildDecisionsHref } from '@/lib/api/inbox.shared';
+import { SetupChecklistCard } from '@/components/get-started/SetupChecklistCard';
+import type { InitialChecklist } from '@/components/get-started/use-setup-checklist';
 import { HomeMorningStack } from '@/components/home/HomeMorningStack';
 import { BrowserTimezoneCookie } from '@/components/home/BrowserTimezoneCookie';
 import { WorkspaceSection } from '@/components/home/WorkspaceSection';
@@ -40,6 +42,7 @@ interface DashboardClientProps {
     initialProposals: WorkProposal[];
     initiallyResearching: boolean;
     initiallyCanRefresh: boolean;
+    initialRefreshDisabledReason?: WorkProposalsRefreshStatus['refreshDisabledReason'];
     autoStartProposals: boolean;
     /** Phase 6 PR S - Missions preview block. */
     initialMissions: Mission[];
@@ -111,6 +114,12 @@ interface DashboardClientProps {
      * them — resolved server-side by the page.
      */
     disabledKinds?: readonly string[];
+    /**
+     * "Get set up" (AW-20): how far a new person's first hour got. `undefined`
+     * when the API had not answered in time, and the card then asks itself;
+     * `null` when it could not be read, and the card then stays away.
+     */
+    setupChecklist: InitialChecklist;
 }
 
 export default function DashboardClient({
@@ -124,6 +133,7 @@ export default function DashboardClient({
     initialProposals,
     initiallyResearching,
     initiallyCanRefresh,
+    initialRefreshDisabledReason,
     autoStartProposals,
     initialMissions,
     initialAllIdeas,
@@ -142,6 +152,7 @@ export default function DashboardClient({
     homeSummary = null,
     jobRuntimeConfigured = null,
     disabledKinds = [],
+    setupChecklist,
 }: DashboardClientProps) {
     const router = useRouter();
     const t = useTranslations('dashboard');
@@ -153,6 +164,7 @@ export default function DashboardClient({
                 profile has none. Re-renders once when the summary fell back to
                 UTC only because the cookie was not there yet. */}
             <BrowserTimezoneCookie refreshIfChanged={homeSummary?.timezoneFallback === true} />
+            <SetupChecklistCard initial={setupChecklist} />
             {/* Home (AW-19) — the morning read, in the order the owner set on
                 2026-09-18: the composer, `Your workspace` (Today + All), Needs
                 you, Working now, Today beside This week, Recent activity. The
@@ -222,6 +234,7 @@ export default function DashboardClient({
                             initialProposals={initialProposals}
                             initiallyResearching={initiallyResearching}
                             initiallyCanRefresh={initiallyCanRefresh}
+                            initialRefreshDisabledReason={initialRefreshDisabledReason}
                             username={user.username}
                             autoStart={autoStartProposals}
                             totalIdeas={totalIdeas}

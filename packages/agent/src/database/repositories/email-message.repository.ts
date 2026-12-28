@@ -8,6 +8,7 @@ import {
     Not,
     Repository,
     type FindOptionsWhere,
+    type SelectQueryBuilder,
 } from 'typeorm';
 import type { EmailMessageStatus } from '@ever-works/contracts';
 import { AgentActionProposal } from '../../entities/agent-action-proposal.entity';
@@ -275,6 +276,22 @@ export class EmailMessageRepository {
         userId: string,
         options: EmailMessageQueryOptions = {},
     ): Promise<EmailMessage[]> {
+        return this.pageQuery(userId, options).getMany();
+    }
+
+    /** One page of {@link findByUser}, with the number of all the messages that match. */
+    async findPageByUser(
+        userId: string,
+        options: EmailMessageQueryOptions = {},
+    ): Promise<{ messages: EmailMessage[]; total: number }> {
+        const [messages, total] = await this.pageQuery(userId, options).getManyAndCount();
+        return { messages, total };
+    }
+
+    private pageQuery(
+        userId: string,
+        options: EmailMessageQueryOptions,
+    ): SelectQueryBuilder<EmailMessage> {
         const qb = this.repository.createQueryBuilder('m').where('m.userId = :userId', { userId });
         if (options.direction)
             qb.andWhere('m.direction = :direction', { direction: options.direction });
@@ -288,10 +305,12 @@ export class EmailMessageRepository {
             qb.andWhere('m.emailAddressId = :emailAddressId', {
                 emailAddressId: options.emailAddressId,
             });
-        qb.orderBy('m.createdAt', 'DESC')
+        // The id settles messages of the same moment, so no page repeats or skips one.
+        return qb
+            .orderBy('m.createdAt', 'DESC')
+            .addOrderBy('m.id', 'DESC')
             .skip(options.offset ?? 0)
             .take(Math.min(options.limit ?? 50, 100));
-        return qb.getMany();
     }
 
     async updateDeliveryStatus(id: string, deliveryStatus: string): Promise<void> {

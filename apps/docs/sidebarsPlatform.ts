@@ -87,8 +87,12 @@ const sidebars: SidebarsConfig = {
 					items: [
 						'features/app-works-evolve',
 						'features/app-runtime',
+						'features/app-builds',
+						'features/app-env-and-dependencies',
 						'features/app-blueprints',
-						'features/app-launcher'
+						'features/app-provisioner',
+						'features/app-launcher',
+						'features/app-works-trouble'
 					]
 				},
 				'features/onboarding',
@@ -438,6 +442,10 @@ const sidebars: SidebarsConfig = {
 				'cli/commands',
 				'cli/auth-commands',
 				'cli/work-commands',
+				'cli/task-commands',
+				'cli/agent-commands',
+				'cli/inbox-commands',
+				'cli/mission-and-idea-commands',
 				'cli/internal-cli',
 				'cli/plugin-commands',
 				'cli/generation-commands'

@@ -1,6 +1,7 @@
 'use server';
 
 import { membersAPI, WorkMember, AssignableMemberRole } from '@/lib/api';
+import { ApiResponseError } from '@/lib/api/server-api';
 import { revalidatePath } from 'next/cache';
 // Security: server actions are reachable as POST endpoints via the
 // `Next-Action` header, so every exported action must independently verify
@@ -101,6 +102,15 @@ export async function removeMember(workId: string, memberId: string): Promise<Ac
     }
 }
 
+/** Why the API refused, in the page's language: its own text is English and names no next step. */
+function leaveRefusalKey(error: unknown): 'errors.owner' | 'errors.notMember' | 'errors.failed' {
+    if (!(error instanceof ApiResponseError)) return 'errors.failed';
+    if (error.statusCode === 400) return 'errors.owner';
+    const isNotMember = error.statusCode === 403 || error.statusCode === 404;
+    if (isNotMember) return 'errors.notMember';
+    return 'errors.failed';
+}
+
 export async function leaveWork(workId: string): Promise<ActionResult> {
     // Security: independently verify authentication before any membership mutation.
     const user = await getAuthFromCookie();
@@ -108,19 +118,18 @@ export async function leaveWork(workId: string): Promise<ActionResult> {
         redirect(ROUTES.AUTH_LOGIN);
     }
 
+    const t = await getTranslations('dashboard.workDetail.leave');
     try {
         const result = await membersAPI.leave(workId);
 
+        // No revalidatePath: it draws the open page again at once, and that page belongs to a
+        // Work this person can no longer read, so they would see "not found" before the list.
         if (result.status === 'success') {
-            revalidatePath('/works');
             return { status: 'success' };
         }
 
-        return { status: 'error', message: 'Failed to leave work' };
-    } catch (error: any) {
-        return {
-            status: 'error',
-            message: error?.message || 'Failed to leave work',
-        };
+        return { status: 'error', message: t('errors.failed') };
+    } catch (error) {
+        return { status: 'error', message: t(leaveRefusalKey(error)) };
     }
 }

@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
-import { Check, History, List, SquarePen, Trash2 } from 'lucide-react';
+import { Check, History, List, Loader2, SquarePen, Trash2 } from 'lucide-react';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { readableTitle } from '@/lib/ai/attachments';
 import { cn } from '@/lib/utils/cn';
@@ -23,6 +23,10 @@ export const RECENT_CHATS_LIMIT = 15;
 
 export interface ChatHistoryMenuProps {
     conversations: ConversationSummary[];
+    /** The list was read at least once, so an empty one means that there are no chats. */
+    isListKnown: boolean;
+    /** The latest read of the list failed. */
+    hasListFailed: boolean;
     /** The conversation open in the panel, if it has been stored yet. */
     currentConversationId: string | null;
     /** The open conversation has messages, so there is something to delete. */
@@ -46,6 +50,35 @@ function RefreshOnOpen({ onRefresh }: { onRefresh: () => void }) {
 }
 
 const menuRowClass = 'gap-2 text-start text-[13px] cursor-pointer';
+const menuNoteClass = 'px-2 pt-0.5 pb-2 text-[13px] text-text-muted dark:text-text-muted-dark';
+
+/** Only a list that was read can be called empty. */
+function NoChats({
+    isListKnown,
+    hasListFailed,
+}: Pick<ChatHistoryMenuProps, 'isListKnown' | 'hasListFailed'>) {
+    const t = useTranslations('dashboard.aiChat');
+
+    if (hasListFailed) {
+        return (
+            <p role="alert" data-testid="chat-history-menu-failed" className={menuNoteClass}>
+                {t('conversations.loadError')}
+            </p>
+        );
+    }
+    if (!isListKnown) {
+        return (
+            <div data-testid="chat-history-menu-loading" className={menuNoteClass}>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            </div>
+        );
+    }
+    return (
+        <p data-testid="chat-history-menu-empty" className={menuNoteClass}>
+            {t('historyEmpty')}
+        </p>
+    );
+}
 
 /**
  * The History (clock) menu in the Ever SI panel's header (one Ever shell,
@@ -56,6 +89,8 @@ const menuRowClass = 'gap-2 text-start text-[13px] cursor-pointer';
  */
 export function ChatHistoryMenu({
     conversations,
+    isListKnown,
+    hasListFailed,
     currentConversationId,
     hasMessages,
     isStreaming,
@@ -115,12 +150,7 @@ export function ChatHistoryMenu({
                         {t('recentChats')}
                     </DropdownMenuLabel>
                     {recent.length === 0 ? (
-                        <p
-                            data-testid="chat-history-menu-empty"
-                            className="px-2 pt-0.5 pb-2 text-[13px] text-text-muted dark:text-text-muted-dark"
-                        >
-                            {t('historyEmpty')}
-                        </p>
+                        <NoChats isListKnown={isListKnown} hasListFailed={hasListFailed} />
                     ) : (
                         <div
                             className="max-h-64 overflow-y-auto"

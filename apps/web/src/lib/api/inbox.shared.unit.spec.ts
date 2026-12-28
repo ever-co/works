@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+    INBOX_ARCHIVED_REASONS,
     INBOX_DECISION_KINDS as CONTRACT_DECISION_KINDS,
     INBOX_DECISION_PAGE_SIZE as CONTRACT_DECISION_PAGE_SIZE,
     INBOX_DECISION_QUIET_WINDOW_DAYS as CONTRACT_QUIET_WINDOW_DAYS,
@@ -24,6 +25,7 @@ import {
     isAwaitingReply,
     isFleetQuestion,
     parseDecisionFilters,
+    type InboxArchivedReason,
     type InboxItem,
     type InboxItemKind,
     type InboxItemOption,
@@ -151,6 +153,11 @@ describe('My Decisions — mirrors the contract', () => {
         expect([...INBOX_DECISION_KINDS]).toEqual([...CONTRACT_DECISION_KINDS]);
         expect(INBOX_DECISION_PAGE_SIZE).toBe(CONTRACT_DECISION_PAGE_SIZE);
         expect(INBOX_DECISION_QUIET_WINDOW_DAYS).toBe(CONTRACT_QUIET_WINDOW_DAYS);
+    });
+
+    it('knows every way a decision is put aside', () => {
+        const reasons: InboxArchivedReason[] = [...INBOX_ARCHIVED_REASONS];
+        expect(reasons).toEqual(['user', 'bulk', 'source-gone']);
     });
 
     it('applies the same reason rule the API enforces', () => {

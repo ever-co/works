@@ -177,6 +177,17 @@ export class MembersController {
         const user = await this.authService.getUser(auth.userId);
         await this.memberService.leaveWork(workId, user.id);
 
+        this.activityLogService
+            .log({
+                userId: auth.userId,
+                workId,
+                actionType: ActivityActionType.MEMBER_REMOVED,
+                action: 'member.left',
+                status: ActivityStatus.COMPLETED,
+                summary: 'Left the work',
+            })
+            .catch(() => {});
+
         return {
             status: 'success',
             message: 'Successfully left the work',

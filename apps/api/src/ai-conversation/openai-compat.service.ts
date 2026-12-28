@@ -3,7 +3,8 @@ import {
     ordinaryChatError,
     requireOrdinaryChat,
 } from './ordinary-chat.guard';
-import { Injectable, Logger } from '@nestjs/common';
+import { HttpStatus, Injectable, Logger } from '@nestjs/common';
+import { accountBudgetRefusal } from './account-budget-refusal';
 import { config } from '@ever-works/agent/config';
 import { DemoError } from '@ever-works/agent/demo';
 import { AiFacadeService, type FacadeOptions } from '@ever-works/agent/facades';
@@ -182,6 +183,14 @@ export class OpenAiCompatService {
                         error: { message: error.message, type: 'demo_error', code: error.code },
                     })}\n\n`,
                 );
+                return;
+            }
+
+            const accountStop = accountBudgetRefusal(error);
+            if (accountStop && !res.headersSent) {
+                res.status(HttpStatus.PAYMENT_REQUIRED);
+                res.setHeader('Content-Type', 'application/json');
+                res.end(JSON.stringify({ error: accountStop }));
                 return;
             }
 

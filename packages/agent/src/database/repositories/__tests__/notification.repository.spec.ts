@@ -185,6 +185,7 @@ describe('NotificationRepository', () => {
                 { now: 1_700_000_000_000 },
             );
             expect(fns.orderBy).toHaveBeenCalledWith('notification.createdAt', 'DESC');
+            expect(fns.addOrderBy).toHaveBeenCalledWith('notification.id', 'DESC');
             expect(fns.skip).toHaveBeenCalledWith(0);
             expect(fns.take).toHaveBeenCalledWith(50);
         });
@@ -199,6 +200,23 @@ describe('NotificationRepository', () => {
 
             expect(fns.andWhere).toHaveBeenCalledWith('notification.isRead = :isRead', {
                 isRead: false,
+            });
+        });
+
+        it.each([
+            [{}, false],
+            [{ silentOnly: true }, true],
+            [{ silentOnly: true, includeSilent: true }, true],
+        ])('asks for the right side of the muted rows with %j', async (options, isSilent) => {
+            const { chain, fns } = buildChain<Notification[]>('getMany', []);
+            repository.createQueryBuilder.mockReturnValueOnce(
+                chain as unknown as SelectQueryBuilder<Notification>,
+            );
+
+            await service.findByUserId('u1', options);
+
+            expect(fns.andWhere).toHaveBeenCalledWith('notification.isSilent = :isSilent', {
+                isSilent,
             });
         });
 

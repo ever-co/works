@@ -744,6 +744,7 @@ describe('TaskDeliveryService — Try once more (S22, APW08-G21)', () => {
             'task-1',
             scope,
             'Try once more',
+            { workStarted: true },
         );
         expect(h.followUps.open).toHaveBeenCalledWith(
             expect.objectContaining({ phase: 'deploy', failureId: d.id, outcome: 'failed' }),

@@ -4,7 +4,14 @@ import { serverFetch, serverMutation } from './server-api';
 export type NotificationType = 'info' | 'warning' | 'error' | 'success';
 
 export type NotificationCategory =
-    'ai_credits' | 'subscription' | 'generation' | 'system' | 'security';
+    | 'ai_credits'
+    | 'subscription'
+    | 'generation'
+    | 'system'
+    | 'security'
+    | 'agent'
+    | 'task'
+    | 'digest';
 
 export interface Notification {
     id: string;
@@ -19,6 +26,8 @@ export interface Notification {
     isRead: boolean;
     isDismissed: boolean;
     isPersistent: boolean;
+    /** Written while In-app was off for its event: only the Muted filter shows it. */
+    isSilent?: boolean;
     createdAt: string;
     expiresAt?: string;
 }
@@ -40,6 +49,8 @@ export interface GetNotificationsParams {
     limit?: number;
     offset?: number;
     category?: NotificationCategory;
+    /** Only the notifications written while In-app was off for their event. */
+    silentOnly?: boolean;
 }
 
 export const notificationsAPI = {
@@ -60,6 +71,10 @@ export const notificationsAPI = {
         }
         if (params?.category) {
             searchParams.set('category', params.category);
+        }
+        if (params?.silentOnly) {
+            searchParams.set('includeSilent', 'true');
+            searchParams.set('silentOnly', 'true');
         }
 
         const query = searchParams.toString();

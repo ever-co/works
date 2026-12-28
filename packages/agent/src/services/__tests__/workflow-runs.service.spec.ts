@@ -5,7 +5,7 @@ import { WorkflowRun } from '../../entities/workflow-run.entity';
 import { WorkflowRepository } from '../../database/repositories/workflow.repository';
 import { WorkflowRunRepository } from '../../database/repositories/workflow-run.repository';
 import type { WorkflowRunDispatcher } from '../../tasks/workflow-run-dispatcher';
-import { WorkflowRunsService } from '../workflow-runs.service';
+import { WORKFLOW_RUN_ENDED_CODE, WorkflowRunsService } from '../workflow-runs.service';
 
 /**
  * The REQUEST side of running a workflow.
@@ -170,6 +170,87 @@ describe('WorkflowRunsService', () => {
             await expect(service.start('user-1', workflow.id)).resolves.toMatchObject({
                 status: 'queued',
             });
+        });
+    });
+
+    describe('cancel', () => {
+        const startedRun = async (dispatcher: Partial<WorkflowRunDispatcher> = {}) => {
+            const workflow = await seedWorkflow();
+            const service = new WorkflowRunsService(workflows, runs, {
+                dispatchWorkflowRun: jest.fn().mockResolvedValue('run_abc'),
+                ...dispatcher,
+            });
+            const run = await service.start('user-1', workflow.id);
+            return { service, run, workflow };
+        };
+
+        it('stops a run that waits, and asks the job runtime to end its job', async () => {
+            const cancelWorkflowRun = jest.fn().mockResolvedValue(true);
+            const { service, run } = await startedRun({ cancelWorkflowRun });
+
+            const stopped = await service.cancel('user-1', run.id);
+
+            expect(stopped.status).toBe('cancelled');
+            expect(stopped.finishedAt).toBeInstanceOf(Date);
+            expect(cancelWorkflowRun).toHaveBeenCalledWith('run_abc');
+            await expect(runs.markStarted(run.id)).resolves.toBe(false);
+        });
+
+        it('stops the run even when the job runtime cannot be reached', async () => {
+            const { service, run } = await startedRun({
+                cancelWorkflowRun: jest.fn().mockRejectedValue(new Error('socket hang up')),
+            });
+            await expect(service.cancel('user-1', run.id)).resolves.toMatchObject({
+                status: 'cancelled',
+            });
+        });
+
+        it('answers a second Stop with the stopped run', async () => {
+            const cancelWorkflowRun = jest.fn().mockResolvedValue(true);
+            const { service, run } = await startedRun({ cancelWorkflowRun });
+            await service.cancel('user-1', run.id);
+
+            await expect(service.cancel('user-1', run.id)).resolves.toMatchObject({
+                status: 'cancelled',
+            });
+            expect(cancelWorkflowRun).toHaveBeenCalledTimes(1);
+        });
+
+        it('says that a finished run has nothing left to stop', async () => {
+            const { service, run } = await startedRun();
+            await runs.markCompleted(run.id);
+
+            await expect(service.cancel('user-1', run.id)).rejects.toMatchObject({
+                status: 409,
+                response: { code: WORKFLOW_RUN_ENDED_CODE },
+            });
+            await expect(service.getRun('user-1', run.id)).resolves.toMatchObject({
+                status: 'completed',
+            });
+        });
+
+        it('reports 404 for another user’s run and leaves it alone', async () => {
+            const { service, run } = await startedRun();
+
+            await expect(service.cancel('someone-else', run.id)).rejects.toMatchObject({
+                status: 404,
+            });
+            await expect(service.getRun('user-1', run.id)).resolves.toMatchObject({
+                status: 'queued',
+            });
+        });
+
+        it('names the run of a workflow that can be stopped, to its owner only', async () => {
+            const { service, run, workflow } = await startedRun();
+
+            const active = await service.findActiveRuns('user-1', [workflow.id]);
+            expect(active.get(workflow.id)).toEqual({ id: run.id, status: 'queued', stepCount: 0 });
+            const foreign = await service.findActiveRuns('someone-else', [workflow.id]);
+            expect(foreign.size).toBe(0);
+
+            await service.cancel('user-1', run.id);
+            const afterStop = await service.findActiveRuns('user-1', [workflow.id]);
+            expect(afterStop.size).toBe(0);
         });
     });
 

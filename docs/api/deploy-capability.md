@@ -244,10 +244,18 @@ The service attempts to dispatch GitHub Actions workflows in order:
 
 1. Try each workflow file the deployment plugin names, in order. Vercel names `deploy_vercel.yaml`, then `deploy_prod.yaml`; a plugin that names none gets `deploy_prod.yaml`
 2. Skip this first attempt when the repository has none of those files
-3. If no dispatch succeeds, update the repository via `WebsiteUpdateService`
-4. Create a trigger commit (`.deployment-trigger` file)
-5. Wait 3 seconds, then retry dispatch
-6. If dispatch still fails, or the repository still has none of the workflow files, the deploy is not dispatched: its deployment record is marked `ERROR` and `POST /api/deploy/works/:id` answers 400
+3. Only when the repository has none of the workflow files, update it from its template via `WebsiteUpdateService.updateRepository`, create a trigger commit (`.deployment-trigger` file), wait 3 seconds and dispatch again. This replaces the files of the repository with the template
+4. When the workflow is there and GitHub refuses the dispatch, the pages of the website stay as they are, and the next step depends on the reason:
+
+| Reason               | GitHub's answer                               | What the service does                                                                                                                                                         |
+| -------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `permission`         | 401, 403                                      | Nothing more: another try would get the same answer                                                                                                                           |
+| `rate-limit`         | 429, or a 403 that names a rate limit         | Nothing more: another try would get the same answer                                                                                                                           |
+| `unavailable`        | 5xx, or no answer                             | Dispatches again after 3 and 7 seconds                                                                                                                                        |
+| `workflow-not-found` | 404 although the file is in the repository    | Checks that the repository is this Work's, makes the template's branch the default branch, creates a trigger commit, dispatches again after 3 and 7 seconds                   |
+| `workflow-rejected`  | 422, for example inputs an old workflow lacks | Brings only the deploy workflow files of the template in as one normal commit, then dispatches again if a file changed. A workflow that is only switched off is left as it is |
+
+5. If dispatch still fails, or the repository still has none of the workflow files, the deploy is not dispatched: its deployment record is marked `ERROR` and `POST /api/deploy/works/:id` answers 400. In the cases of step 4 the answer has `code: "DEPLOY_START_REFUSED"`, the `reason` from the table and a `message` that says what to do next. The rollback endpoint answers the same way
 
 ## DeploymentVerifierService
 

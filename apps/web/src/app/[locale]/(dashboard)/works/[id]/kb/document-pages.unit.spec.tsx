@@ -27,6 +27,7 @@ vi.mock('@/components/kb/workbench/KbDocumentViewerSwitch', () => ({
 }));
 vi.mock('@/components/kb/workbench/KbSearchPalette', () => ({ KbSearchPalette: () => null }));
 vi.mock('@/components/kb/workbench/KbReviewBanner', () => ({ KbReviewBanner: () => null }));
+vi.mock('@/components/works/detail/kb/KbDocumentView', () => ({ KbDocumentView: () => null }));
 
 import DocumentPage, { generateMetadata as documentMetadata } from './[...path]/page';
 import EmbeddedPage, { generateMetadata as embeddedMetadata } from './embed/[...path]/page';

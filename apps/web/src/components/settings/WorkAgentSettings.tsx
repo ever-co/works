@@ -2,7 +2,7 @@
 
 import { useRouter } from '@/i18n/navigation';
 import { useEffect, useState, useTransition } from 'react';
-import type { ComponentType } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import { toast } from 'sonner';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import {
@@ -78,6 +78,8 @@ interface WorkAgentSettingsProps {
     buildRequests: WorkBuildRequest[];
     activeRun: WorkAgentRun | null;
     logs: WorkAgentRunLog[];
+    /** The switch for research about the person, in the block for suggested Ideas. */
+    ideaResearch?: ReactNode;
 }
 
 export function WorkAgentSettings({
@@ -85,6 +87,7 @@ export function WorkAgentSettings({
     buildRequests,
     activeRun,
     logs,
+    ideaResearch,
 }: WorkAgentSettingsProps) {
     const t = useTranslations('dashboard.settings.workAgent');
     const format = useFormatter();
@@ -621,6 +624,15 @@ export function WorkAgentSettings({
                             {t('actions.useDefault')}
                         </Button>
                     </div>
+
+                    {ideaResearch && (
+                        <div
+                            id="idea-research"
+                            className="ms-11 mt-5 border-t border-border/60 pt-5 scroll-mt-24 dark:border-border-dark/60"
+                        >
+                            {ideaResearch}
+                        </div>
+                    )}
                 </div>
             </section>
 
@@ -735,7 +747,7 @@ export function WorkAgentSettings({
                         description={t('sections.accountBudgets.description')}
                     />
 
-                    <div className="ps-11 space-y-3">
+                    <div className="ps-11 grid gap-3">
                         <ToggleRow
                             label={t('fields.accountWideCapEnabled')}
                             checked={accountCapEnabled}

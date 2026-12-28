@@ -1,9 +1,10 @@
-import type { WorkflowRunDetail } from '@/lib/api/workflows.shared';
+import type { WorkflowRunDetail, WorkflowRunStatus } from '@/lib/api/workflows.shared';
 
 /**
  * Capability catalogue (AW-21) — the pure rules behind the saved-workflow
  * screens: which page of workflows or runs is showing, where the pager
- * links go, and which run a detail page may render.
+ * links go, which run a detail page may render, which run can be stopped and
+ * how far a stopped one came.
  *
  * Client-safe: no `server-only` import, so the helpers are unit-testable and
  * shareable with any client component.
@@ -102,4 +103,24 @@ export function runForWorkflow<T extends Pick<WorkflowRunDetail, 'workflowId'>>(
     workflowId: string,
 ): T | null {
     return run && run.workflowId === workflowId ? run : null;
+}
+
+/** Only a run that waits or runs can be stopped. */
+export function isStoppableRun(status: WorkflowRunStatus): boolean {
+    return status === 'queued' || status === 'running';
+}
+
+export interface StoppedRunMessage {
+    readonly key: 'beforeFirst' | 'afterStep' | 'afterStepOf';
+    readonly values: Record<string, number>;
+}
+
+/**
+ * The text for how far a stopped run came. A workflow may loop, so a run can
+ * have more steps than the workflow has nodes: then no total is named.
+ */
+export function stoppedRunMessage(stepCount: number, nodeCount: number): StoppedRunMessage {
+    if (stepCount <= 0) return { key: 'beforeFirst', values: {} };
+    if (stepCount > nodeCount) return { key: 'afterStep', values: { step: stepCount } };
+    return { key: 'afterStepOf', values: { step: stepCount, total: nodeCount } };
 }

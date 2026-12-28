@@ -144,6 +144,14 @@ export class AppLauncherListMetaDto implements Readonly<AppLauncherListResponse[
 
     @ApiProperty({
         type: 'integer',
+        required: false,
+        description:
+            'How many live Works of this scope the person has hidden. `0` when nothing is hidden.',
+    })
+    worksHidden?: number;
+
+    @ApiProperty({
+        type: 'integer',
         description:
             'How many items are eligible in this scope, counted before `limit` and before the `q` filter.',
     })

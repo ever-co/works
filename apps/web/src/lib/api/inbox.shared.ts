@@ -28,6 +28,9 @@ export type InboxItemKind =
 
 export type InboxItemStatus = 'open' | 'answered' | 'archived';
 
+/** Mirrors the contracts `InboxArchivedReason`: who put an archived item aside. */
+export type InboxArchivedReason = 'user' | 'bulk' | 'source-gone';
+
 export type InboxItemSourceType =
     | 'agent-run'
     | 'escalation'
@@ -133,6 +136,34 @@ export interface InboxItem {
     occurredAt?: string | null;
     /** The Goal it is about. */
     goalId?: string | null;
+    /** On an archived item only; `null` = not recorded. Optional: an older API omits it. */
+    archivedReason?: InboxArchivedReason | null;
+    /** On an answered item: can the answer be taken back? `null` or absent = not a question for it. */
+    undo?: InboxAnswerUndo | null;
+    /** The answers its owner took back, oldest first. Absent when there are none. */
+    withdrawnAnswers?: InboxWithdrawnAnswer[];
+}
+
+/** Mirrors the contracts `InboxAnswerUndoRefusal`: too late, or already acted on. */
+export type InboxAnswerUndoRefusal = 'window' | 'acted';
+
+/** Mirrors the contracts `InboxAnswerUndo`. */
+export interface InboxAnswerUndo {
+    allowed: boolean;
+    reason: InboxAnswerUndoRefusal | null;
+    /** ISO: the end of the ten minutes. */
+    until: string;
+    /** The run that acted on the answer, when that is the reason. */
+    runId: string | null;
+}
+
+/** Mirrors the contracts `InboxWithdrawnAnswer`. */
+export interface InboxWithdrawnAnswer {
+    text: string | null;
+    optionId: string | null;
+    answeredAt: string | null;
+    withdrawnAt: string;
+    withdrawnByUserId: string;
 }
 
 /** An item another product filed into this Inbox (integration inbox push). */
@@ -174,6 +205,44 @@ export interface InboxReplyOutcome {
     restart?: InboxReplyRestart;
 }
 
+/**
+ * The API's routing verdict → the sentence the human reads. "Sent" is
+ * not good enough here: "the running agent picked it up" and "a new run
+ * is answering it" are materially different outcomes, and
+ * `already-decided` means the reply changed nothing at all. Keys of
+ * `dashboard.inbox`.
+ */
+export const INBOX_ROUTED_MESSAGE_KEY = {
+    steered: 'routed.steered',
+    resumed: 'routed.resumed',
+    approved: 'routed.approved',
+    rejected: 'routed.rejected',
+    'escalation-resolved': 'routed.escalationResolved',
+    'already-decided': 'routed.alreadyDecided',
+    'session-answered': 'routed.sessionAnswered',
+    none: 'routed.recorded',
+} as const satisfies Record<InboxReplyRouted, string>;
+/** What taking back an answer did. */
+export interface InboxUndoOutcome {
+    item: InboxItem;
+    /** The run the answer had started was stopped before it began. */
+    runCancelled: boolean;
+    /** It had been taken back already, e.g. by a second click. */
+    alreadyOpen: boolean;
+}
+
+/** `not-undoable`: gone, or closed by something other than the owner's answer. */
+export type InboxUndoRefusalReason = InboxAnswerUndoRefusal | 'not-undoable';
+
+/**
+ * A refusal is an answer here, not an error: what a server action throws
+ * reaches the browser without its text in production. `reason: null` = the
+ * request itself failed, so trying again makes sense.
+ */
+export type InboxUndoResult =
+    | { ok: true; outcome: InboxUndoOutcome }
+    | { ok: false; reason: InboxUndoRefusalReason | null; runId: string | null };
+
 // ── My Decisions — the decision view of the Inbox ─────────────────────
 //
 // Mirrors the contracts `InboxDecision*` types. A decision is an Inbox
@@ -197,6 +266,18 @@ export function isInboxDecisionKind(kind: unknown): kind is InboxDecisionKind {
 
 /** Mirrors `INBOX_DECISION_PAGE_SIZE` — the queue pages at 25. */
 export const INBOX_DECISION_PAGE_SIZE = 25;
+
+/** What "Archive all" would put aside: every match counted, and the ids of the oldest 200. */
+export interface InboxDecisionArchivePreview {
+    total: number;
+    ids: string[];
+}
+
+/** What it did: `skipped` were no longer open when the person confirmed. */
+export interface InboxDecisionArchiveResult {
+    archived: number;
+    skipped: number;
+}
 
 /** Mirrors `INBOX_DECISION_QUIET_WINDOW_DAYS`. */
 export const INBOX_DECISION_QUIET_WINDOW_DAYS = 14;

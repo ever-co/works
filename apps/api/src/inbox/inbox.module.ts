@@ -1,17 +1,26 @@
 import { Global, Module } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { DistributedTaskLockService } from '@ever-works/agent/cache';
+import { CacheEntry } from '@ever-works/agent/entities';
 import {
     InboxModule as AgentInboxModule,
     InboxService,
     INBOX_PRODUCER,
+    INBOX_TASK_THREAD,
     type InboxProducer,
+    type InboxTaskThread,
 } from '@ever-works/agent/inbox';
 import {
+    renderTaskThreadPost,
+    taskThreadPost,
+    TaskChatService,
     TASK_QUESTION_ANSWER_PORT,
     type TaskQuestionAnswerPort,
 } from '@ever-works/agent/tasks-domain';
 import { AuthModule } from '../auth/auth.module';
 import { InboxController } from './inbox.controller';
+import { InboxDecisionSweepCronService } from './inbox-decision-sweep-cron.service';
 
 /**
  * Inbox (operator message center) — api-side module exposing
@@ -48,9 +57,12 @@ import { InboxController } from './inbox.controller';
  */
 @Global()
 @Module({
-    imports: [AgentInboxModule, AuthModule],
+    imports: [AgentInboxModule, AuthModule, TypeOrmModule.forFeature([CacheEntry])],
     controllers: [InboxController],
     providers: [
+        // The half-hourly clean-up and the lock that keeps it to one replica.
+        InboxDecisionSweepCronService,
+        DistributedTaskLockService,
         {
             provide: INBOX_PRODUCER,
             inject: [ModuleRef],
@@ -83,7 +95,27 @@ import { InboxController } from './inbox.controller';
                     moduleRef.get(InboxService, { strict: false }).answerParkedTaskQuestion(input),
             }),
         },
+        {
+            // The other way round: an answer that was taken back is told to the
+            // Task's thread, as a line of the platform. Lazy for the same reason.
+            provide: INBOX_TASK_THREAD,
+            inject: [ModuleRef],
+            useFactory: (moduleRef: ModuleRef): InboxTaskThread => ({
+                answerWithdrawn: async ({ userId, taskId, question }) => {
+                    const chat = moduleRef.get(TaskChatService, { strict: false });
+                    const line = taskThreadPost('answerWithdrawn', { question });
+                    await chat.post(userId, {
+                        taskId,
+                        authorType: 'system',
+                        authorId: null,
+                        body: renderTaskThreadPost(line),
+                        messageKey: line.key,
+                        messageParams: line.params ?? null,
+                    });
+                },
+            }),
+        },
     ],
-    exports: [INBOX_PRODUCER, TASK_QUESTION_ANSWER_PORT],
+    exports: [INBOX_PRODUCER, TASK_QUESTION_ANSWER_PORT, INBOX_TASK_THREAD],
 })
 export class InboxApiModule {}

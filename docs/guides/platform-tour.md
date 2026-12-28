@@ -143,7 +143,7 @@ On a brand-new account the wizard opens by itself. It always has these eleven st
 | 6   | **Where it runs**          | Hosted, your machine, or your own machines — this shapes the guidance the last step gives.                                               |
 | 7   | **What do you do**         | Your roles and team size; used only to suggest starting points, and it hides nothing.                                                    |
 | 8   | **Your agents**            | A starting team of Agents drawn from your roles and team size: rename, drop or add, then **Create my agents**. Skipping creates nothing. |
-| 9   | **Communication**          | Connect Slack so you can mention the bot in a channel. Discord is marked **Coming soon**.                                                |
+| 9   | **Communication**          | Connect Slack so you can mention the bot in a channel. Connect Discord so notifications are posted in a channel.                         |
 | 10  | **Plugins & Integrations** | Turn on the plugins you already know you want.                                                                                           |
 | 11  | **Create your first Work** | **Generate now**, and the platform builds it.                                                                                            |
 
@@ -199,7 +199,7 @@ Every step has **Back**, **Skip step** and **Next**, and progress is saved on th
 | **Manual** | Configure every step yourself — provider, template, items, deploy.               |
 | **Import** | Bring in a Work you already have — repository, items and provider settings.      |
 
-On the entry view you pick a **kind** chip — Website, Landing Page, Blog, Directory, Awesome Repo, Knowledge Base, Repository, App (where App Works are switched on) and Store, plus an inert **Company** chip, since a company is registered from `/new` — and the form adapts: its template picker merges **your own website templates** with the **Blueprints** published for that kind, and separate pickers choose the **Git provider** and the **deploy provider**. **Create Work Manually** and **Import Existing Work** open the other two modes, and **Start a campaign** hands off to `/works/new/campaign` for go-to-market Works.
+On the entry view you pick a **kind** chip — Website, Landing Page, Blog, Directory, Awesome Repo, Knowledge Base, Repository, App (where App Works are switched on) and Store — and the form adapts (the **Company** chip after them opens the form to register a company instead): its template picker merges **your own website templates** with the **Blueprints** published for that kind, and separate pickers choose the **Git provider** and the **deploy provider**. **Create Work Manually** and **Import Existing Work** open the other two modes, and **Start a campaign** hands off to `/works/new/campaign` for go-to-market Works.
 
 **Continue to the Work form** in an Idea's **Build this Idea** dialog sends you here with `?proposal=<id>`, which pre-fills the form from the proposal and starts you in AI mode.
 
@@ -298,6 +298,7 @@ The **Agents** tab is prompt-first: describe the teammate you want, or pick one 
 | **MCP Servers**   | The MCP servers this Agent may call.                                                                         |
 | **Collaborators** | The sub-agents it is allowed to delegate to.                                                                 |
 | **Budgets**       | Its spend cap and what it has spent.                                                                         |
+| **Safety**        | How far this Agent may go with each kind of work, narrowed from the workspace trust ladder.                  |
 | **Inbox**         | The Agent's mailbox: its sending policy, its addresses and its messages.                                     |
 | **Settings**      | Heartbeat cadence, idle behaviour, pause-after-failures, scope, and archiving.                               |
 
@@ -337,7 +338,7 @@ A segmented view of **Log**, **Runs**, **Live Feed** and **Schedules**, plus **S
 
 ## 12. Settings
 
-`/settings` is a page with its own sidebar: entries in four groups, **Account**, **Organization**, **Ever Works** and **Integrations**, then a **Plugins** group built from the plugins your installation actually has, then **Danger Zone** pinned at the bottom.
+`/settings` is a page with its own sidebar: entries in four groups, **Account**, **Organization**, **Ever Works** and **Integrations**, then a **Plugins** group built from the plugins your installation actually has, then **Safety** and **Danger Zone** pinned at the bottom.
 
 | Entry                   | Route                               | One line                                                                                                                                                                  |
 | ----------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -359,6 +360,7 @@ A segmented view of **Log**, **Runs**, **Live Feed** and **Schedules**, plus **S
 | **Environments**        | `/settings/environments`            | The sandbox an Agent's work runs in — packages and networking.                                                                                                            |
 | **Connections**         | `/settings/connections`             | The registry of external MCP servers your Agents may consume.                                                                                                             |
 | **Agent Plugins**       | `/settings/agent-plugins`           | Packages that add skills and MCP servers to this workspace.                                                                                                               |
+| **Models**              | `/settings/models`                  | This workspace's accounts with AI providers, in the order your Agents use them, and the Agents' default model.                                                            |
 | **Digest**              | `/settings/digest`                  | Personal and organization briefing cadence; the two are separate settings.                                                                                                |
 | **Ever Platform**       | `/settings/ever-platform`           | The installation's anonymous usage statistics (what is sent, the last payload) and its connection to Ever Platform; listed only where the API runs the statistics module. |
 | **Channels**            | `/settings/integrations/channels`   | Create and manage the channels notifications are delivered through.                                                                                                       |
@@ -366,6 +368,7 @@ A segmented view of **Log**, **Runs**, **Live Feed** and **Schedules**, plus **S
 | **Webhooks**            | `/settings/integrations/webhooks`   | Outbound webhook subscriptions, their deliveries and redelivery.                                                                                                          |
 | **Ever Gauzy**          | `/settings/integrations/ever-gauzy` | Connect this workspace to Ever Gauzy with an integration key.                                                                                                             |
 | **Plugins by category** | `/settings/plugins/:category`       | Configure the plugins of one category; a dot marks a category with required settings missing.                                                                             |
+| **Safety**              | `/settings/safety`                  | What your Agents may do on their own (the trust ladder), what the platform always enforces, and the log of what was stopped.                                              |
 | **Danger Zone**         | `/settings/danger`                  | Export everything, then delete the account behind a typed-email confirmation.                                                                                             |
 
 **Fleet** sits directly above **Job Runtime** on purpose: Fleet is _where_ work can run, Job Runtime is _how_ it is dispatched. The Fleet entry disappears entirely on installations where the operator turned Fleet off.
@@ -381,7 +384,7 @@ Every screen in this tour is a view over the same REST API, so anything you can 
 | Surface                | What it is                                                                                                                                                                                                                                                                   | Reach for it when                                               |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | **CLI** (`ever-works`) | The public command-line client, with `auth`, `work`, `kb`, `plugins` and `fleet`, plus `completion` for shell completion.                                                                                                                                                    | You live in a terminal, or you are wiring the platform into CI. |
-| **MCP server**         | Up to 250 tools (243 from the API's OpenAPI spec, the five `kb.*` Knowledge Base tools, `register_work` and `ping`), over `stdio` or streamable HTTP; 43 of the OpenAPI tools (deploys, paid runs, deletions) stay off unless the operator sets `MCP_PRIVILEGED_TOOLS=true`. | You want an AI assistant to drive the platform in conversation. |
+| **MCP server**         | Up to 258 tools (251 from the API's OpenAPI spec, the five `kb.*` Knowledge Base tools, `register_work` and `ping`), over `stdio` or streamable HTTP; 43 of the OpenAPI tools (deploys, paid runs, deletions) stay off unless the operator sets `MCP_PRIVILEGED_TOOLS=true`. | You want an AI assistant to drive the platform in conversation. |
 | **REST API**           | The endpoints every screen above already calls.                                                                                                                                                                                                                              | You are writing your own integration or automation.             |
 
 All three authenticate with an API key you mint on **Settings → API Keys** (`/settings/api-keys`).
@@ -394,7 +397,7 @@ All three authenticate with an API key you mint on **Settings → API Keys** (`/
 4. `ever-works work generate` — the **Start Work** button on `/works/:id/generator`.
 5. `ever-works work status` — the progress panel on that same tab.
 6. `ever-works work deploy` — the **Deploy** tab at `/works/:id/deploy`.
-7. `ever-works kb list <workId>` and `ever-works kb upload <workId> ./brand-guide.pdf --class brand` — the **Memory** tab at `/works/:id/kb`.
+7. `ever-works kb list <work>` and `ever-works kb upload <work> ./brand-guide.pdf --class brand` — the **Memory** tab at `/works/:id/kb`.
 
 **The endpoints behind the busiest screens:**
 
@@ -420,7 +423,7 @@ A tour is only useful if it is honest about the edges. As of today:
 | Screen                                       | State                                                                                                                                                                                                                                                                        |
 | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Store** chip on `/new` and `/works/new`    | Early: a Store Work is a product catalog built by the directory item pipeline, each product's price in its own field, with no checkout. The chip is inert and labelled **Soon** only where its `works-store` flag is off. See [Store Builder](../features/store-builder.md). |
-| **Discord** on the Communication wizard step | Marked **Coming soon**; Slack is the shipped connector.                                                                                                                                                                                                                      |
+| **Discord** on the Communication wizard step | It posts notifications into a channel and does not read it. Talking to the platform from a chat is wired for Slack only.                                                                                                                                                     |
 | **Admin pages**                              | Platform-operator only, and a 404 for everyone else.                                                                                                                                                                                                                         |
 | **Billing purchases**                        | The purchase, payment-method and auto-recharge cards sit behind a server-side switch that is off by default, and need a configured payment provider; otherwise the page shows a coming-soon state instead of buttons that would error.                                       |
 

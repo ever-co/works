@@ -2,9 +2,11 @@ import { Injectable, Logger } from '@nestjs/common';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { AgentExportService } from '../agents/agent-export.service';
 import { Optional } from '@nestjs/common';
+import { SKILL_REVIEW_STATE_PROPOSED } from '@ever-works/contracts';
 import { SkillRepository } from '../database/repositories/skill.repository';
 import { SkillBindingRepository } from '../database/repositories/skill-binding.repository';
 import { SkillFileRepository } from '../database/repositories/skill-file.repository';
+import { isUnwrittenDraft } from '../skills/skill-capture-mark';
 import { TaskRepository } from '../database/repositories/task.repository';
 import { UserRepository } from '../database/repositories/user.repository';
 import type { TaskChatMessage } from '../entities/task-chat-message.entity';
@@ -119,6 +121,8 @@ export class AgentsSkillsTasksExportService {
             });
         const out: ExportedSkill[] = [];
         for (const skill of rows) {
+            // Still being written from a run: there is no text to export yet.
+            if (isUnwrittenDraft(skill)) continue;
             const owner = `Skill ${skill.slug}`;
             const skillBindings = await unread.readOr(
                 this.bindings.findBySkillId(skill.id),
@@ -158,7 +162,7 @@ export class AgentsSkillsTasksExportService {
                       mime: f.mime,
                   }))
                 : [];
-            out.push({
+            const exported: ExportedSkill = {
                 __kind: 'skill',
                 ownerType: skill.ownerType,
                 // Review-fix I9: this is the source ownerId (UUID),
@@ -175,7 +179,9 @@ export class AgentsSkillsTasksExportService {
                 bindings,
                 invocationSlug: skill.invocationSlug ?? null,
                 files,
-            });
+            };
+            if (skill.reviewState === SKILL_REVIEW_STATE_PROPOSED) exported.awaitsReview = true;
+            out.push(exported);
         }
         return out;
     }

@@ -35,6 +35,8 @@ export interface WorkbenchUploadCoordinatorProps {
     readonly workId: string;
     /** Forwarded to `KbTreePanel` so the active row stays highlighted. */
     readonly currentDocPath?: string;
+    /** Forwarded to `KbTreePanel`: shows "New document" to people who may edit the Work. */
+    readonly canCreateDocument?: boolean;
 }
 
 interface PendingDrop {
@@ -49,6 +51,7 @@ function makeEntryId(file: File, idx: number): string {
 export function WorkbenchUploadCoordinator({
     workId,
     currentDocPath,
+    canCreateDocument,
 }: WorkbenchUploadCoordinatorProps) {
     const tUpload = useTranslations('common.promptComposer');
     const failedAnswerText = useFailedAnswerText();
@@ -155,6 +158,7 @@ export function WorkbenchUploadCoordinator({
         workId,
         currentDocPath,
         refreshKey,
+        canCreateDocument,
     };
 
     return (

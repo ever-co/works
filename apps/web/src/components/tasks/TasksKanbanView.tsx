@@ -32,6 +32,7 @@ import {
 } from '@/lib/task-board-paging';
 import { TaskBranchChip } from './TaskBranchChip';
 import { TaskRunChip } from './TaskRunChip';
+import { isTaskCardStalled, TaskStallFlag, TaskWaitingChip } from './TaskAttentionChips';
 import { GateChip } from './GateChip';
 import { TaskDeliveryChips } from './TaskDeliveryChips';
 import { TaskPrPill } from './TaskPrPill';
@@ -210,6 +211,7 @@ const PRIORITY_TONES: Record<TaskPriority, string> = {
 function TaskKanbanCard({
     task,
     col,
+    now,
     onMove,
     error,
     onDragStart,
@@ -219,6 +221,8 @@ function TaskKanbanCard({
 }: {
     task: Task;
     col: ColumnDef;
+    /** The instant the stall rule is measured from, the board's own (see `orderedAt`). */
+    now: Date;
     onMove: (to: TaskStatus) => void;
     error: string | null;
     onDragStart?: () => void;
@@ -237,6 +241,7 @@ function TaskKanbanCard({
     const runButtonRef = useRef<HTMLDivElement | null>(null);
     const [runMessageSlot, setRunMessageSlot] = useState<HTMLDivElement | null>(null);
     const changedFiles = task.run?.changedFilesCount ?? null;
+    const stalled = isTaskCardStalled(task, now);
     // FL-15 P1 (T-06): "Fix with an agent on this computer" beside Run, when the server allows it.
     const fleetHandoff = useFleetTaskHandoffEnabled();
 
@@ -322,13 +327,17 @@ function TaskKanbanCard({
                 chip · Wave 3 M6 — gate chip when the latest run carries a
                 gate verdict · kanban M5 — PR review pill with the CI dot,
                 the one chip that answers "is this reviewable right now?".
-                */}
-            {(task.branchRef ||
+                What waits for the person looking at the board comes first. */}
+            {(task.openDecisions ||
+                stalled ||
+                task.branchRef ||
                 task.run ||
                 task.prNumber != null ||
                 task.dueAt ||
                 task.delivery) && (
                 <div className="flex flex-wrap gap-1">
+                    <TaskWaitingChip task={task} />
+                    {stalled && <TaskStallFlag task={task} now={now} />}
                     {/* EW-P2-3 — due date, red once past (open Tasks only). */}
                     {task.dueAt && <TaskDueChip task={task} />}
                     {task.branchRef && <TaskBranchChip task={task} />}
@@ -427,6 +436,7 @@ function TaskKanbanCard({
 function TaskKanbanColumn({
     col,
     tasks,
+    now,
     total,
     failed = false,
     terminalWindowDays,
@@ -447,6 +457,8 @@ function TaskKanbanColumn({
 }: {
     col: ColumnDef;
     tasks: Task[];
+    /** The board's own clock for the stall rule. */
+    now: Date;
     /**
      * The number in the header. With a column read behind the board it is
      * the column's TRUE total under the active filters; handed a plain list
@@ -667,6 +679,7 @@ function TaskKanbanColumn({
                             key={task.id}
                             task={task}
                             col={col}
+                            now={now}
                             onMove={(to) => onMove(task.id, to)}
                             error={errors[task.id] ?? null}
                             onDragStart={() => onDragStart(task.id)}
@@ -723,6 +736,12 @@ function TaskKanbanColumn({
             )}
         </div>
     );
+}
+
+/** `null` (nothing waits any more) replaces the known decisions; an absent field keeps them. */
+function freshOpenDecisions(fresh: Task, known: Task): Task['openDecisions'] {
+    if (fresh.openDecisions === undefined) return known.openDecisions;
+    return fresh.openDecisions;
 }
 
 // ─── Main export ───────────────────────────────────────────────────────────
@@ -854,6 +873,8 @@ export function TasksKanbanView({
                     prChecks: fresh.prChecks ?? task.prChecks,
                     prNumber: fresh.prNumber ?? task.prNumber,
                     prUrl: fresh.prUrl ?? task.prUrl,
+                    // A run that stops on a question files the decision as it ends.
+                    openDecisions: freshOpenDecisions(fresh, task),
                 };
             }),
         );
@@ -889,7 +910,12 @@ export function TasksKanbanView({
         const before = tasks.find((t) => t.id === taskId);
         if (!before) return;
         const from = before.status;
-        setTasks((prev) => prev.map((t) => (t.id === taskId ? { ...t, status: to } : t)));
+        // The move is a change: without its own stamp, an old Task dragged into In progress
+        // would read "No movement for 5 days" until the server answers.
+        const movedAt = new Date().toISOString();
+        setTasks((prev) =>
+            prev.map((t) => (t.id === taskId ? { ...t, status: to, updatedAt: movedAt } : t)),
+        );
         shiftTotals(from, to);
         setErrors((e) => ({ ...e, [taskId]: null }));
         void (async () => {
@@ -917,7 +943,11 @@ export function TasksKanbanView({
                 return settled;
             });
             if (!result || !result.ok) {
-                setTasks((prev) => prev.map((t) => (t.id === taskId ? { ...t, status: from } : t)));
+                setTasks((prev) =>
+                    prev.map((t) =>
+                        t.id === taskId ? { ...t, status: from, updatedAt: before.updatedAt } : t,
+                    ),
+                );
                 shiftTotals(to, from);
                 setErrors((e) => ({
                     ...e,
@@ -935,7 +965,7 @@ export function TasksKanbanView({
                               status: result.task.status,
                               // The server stamped the move; the card sits
                               // where that stamp puts it, as a re-read would.
-                              updatedAt: result.task.updatedAt ?? t.updatedAt,
+                              updatedAt: result.task.updatedAt ?? before.updatedAt,
                           }
                         : t,
                 ),
@@ -1036,6 +1066,7 @@ export function TasksKanbanView({
                             key={col.key}
                             col={col}
                             tasks={columnTasks}
+                            now={orderedAt}
                             total={totals ? (totals[col.key] ?? 0) : columnTasks.length}
                             failed={failedStatuses?.includes(col.key) ?? false}
                             terminalWindowDays={terminalWindowDays}

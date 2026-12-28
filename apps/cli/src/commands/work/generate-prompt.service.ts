@@ -1,6 +1,6 @@
 import chalk from 'chalk';
 import inquirer from 'inquirer';
-import { BasePromptService } from '@ever-works/cli-shared';
+import { BasePromptService, validateGenerationPrompt } from '@ever-works/cli-shared';
 import type {
     CreateItemsGeneratorDto,
     GeneratorFormSchema,
@@ -9,12 +9,21 @@ import type {
     FormFieldGroup,
 } from '../../services/api.service';
 import { GenerationMethod, WebsiteRepositoryCreationMethod } from '../../services/api.service';
-import type { FormFieldCondition } from '@ever-works/contracts';
 import {
     getIndividualProviderCategories,
     resolveEffectiveDefault,
     type IndividualCategoryKey,
 } from '@ever-works/plugin';
+import { splitList } from './command-line-values';
+import { METHODS } from './generation-method';
+import {
+    checkFieldText,
+    isFixed,
+    isRequired,
+    isShown,
+    uniqueFields,
+    type FieldValues,
+} from './generator-fields';
 
 export interface ProviderSelectionResult {
     providers: Partial<ProvidersDto>;
@@ -23,6 +32,24 @@ export interface ProviderSelectionResult {
 
 export interface PipelineSelectionResult {
     pipelineId: string | null;
+}
+
+/** The pipeline nobody has to choose: the last one, the one of the server, the default, the first. */
+export function usualPipeline(
+    schema: GeneratorFormSchema,
+    lastPipelineId?: string,
+    resolvedPipelineId?: string,
+): string | null {
+    const pipelines = schema.providers.pipeline || [];
+    const isOffered = (id?: string) => pipelines.some((pipeline) => pipeline.id === id);
+    if (lastPipelineId && isOffered(lastPipelineId)) {
+        return lastPipelineId;
+    }
+    if (resolvedPipelineId && isOffered(resolvedPipelineId)) {
+        return resolvedPipelineId;
+    }
+    const usual = pipelines.find((pipeline) => pipeline.isDefault) ?? pipelines[0];
+    return usual?.id ?? null;
 }
 
 export class GeneratePromptService extends BasePromptService {
@@ -43,7 +70,7 @@ export class GeneratePromptService extends BasePromptService {
         const prompt = await this.promptRequiredText(
             'Generation prompt (describe what you want to generate):',
             defaultPrompt,
-            this.validatePrompt.bind(this),
+            validateGenerationPrompt,
         );
 
         return { name: workName, prompt };
@@ -83,19 +110,17 @@ export class GeneratePromptService extends BasePromptService {
             }
         }
 
-        // Default: initialProviders > resolvedPipelineId > schema default > first pipeline
-        const initialPipelineId = initialProviders?.pipeline;
-        const pipelineDefault =
-            (initialPipelineId && pipelines.some((p) => p.id === initialPipelineId)
-                ? initialPipelineId
-                : undefined) ||
-            (resolvedPipelineId && pipelines.some((p) => p.id === resolvedPipelineId)
-                ? resolvedPipelineId
-                : undefined) ||
-            defaultPipeline?.id ||
-            pipelines[0].id;
+        const pipelineDefault = usualPipeline(
+            schema,
+            initialProviders?.pipeline,
+            resolvedPipelineId,
+        );
 
-        let selectedPipeline = await this.promptSelect('Pipeline:', choices, pipelineDefault);
+        let selectedPipeline = await this.promptSelect(
+            'Pipeline:',
+            choices,
+            pipelineDefault ?? undefined,
+        );
 
         while (selectedPipeline.startsWith('__disabled__')) {
             console.log(
@@ -116,13 +141,14 @@ export class GeneratePromptService extends BasePromptService {
     /**
      * Prompts for individual provider categories (AI, search, screenshot, content extractor).
      * Should be called with a (potentially pipeline-filtered) schema so only relevant
-     * categories are shown.
+     * categories are shown. A category in `given` is not asked again.
      */
     async promptIndividualProviders(
         schema: GeneratorFormSchema,
         initialProviders?: Partial<ProvidersDto>,
+        given: Partial<ProvidersDto> = {},
     ): Promise<Partial<ProvidersDto>> {
-        const providers: Partial<ProvidersDto> = {};
+        const providers: Partial<ProvidersDto> = { ...given };
 
         const cliLabels: Record<IndividualCategoryKey, string> = {
             ai: 'AI Provider',
@@ -138,6 +164,7 @@ export class GeneratePromptService extends BasePromptService {
 
         for (const category of categories) {
             if (!category.options || category.options.length <= 1) continue;
+            if (given[category.key]) continue;
 
             const defaultProvider = resolveEffectiveDefault(
                 category.options.filter((p) => p.configured),
@@ -214,29 +241,34 @@ export class GeneratePromptService extends BasePromptService {
     /**
      * Prompts for generation method and PR option.
      * website_repository_creation_method is not shown (matching web) — uses defaults silently.
+     * What is in `given` is not asked.
      */
-    async promptGenerationOptions(defaults?: {
-        generation_method?: GenerationMethod;
-        update_with_pull_request?: boolean;
-        website_repository_creation_method?: WebsiteRepositoryCreationMethod;
-    }): Promise<{
+    async promptGenerationOptions(
+        defaults?: {
+            generation_method?: GenerationMethod;
+            update_with_pull_request?: boolean;
+            website_repository_creation_method?: WebsiteRepositoryCreationMethod;
+        },
+        given: { generation_method?: GenerationMethod; update_with_pull_request?: boolean } = {},
+    ): Promise<{
         generation_method: GenerationMethod;
         update_with_pull_request: boolean;
         website_repository_creation_method: WebsiteRepositoryCreationMethod;
     }> {
-        const generation_method = await this.promptSelect(
-            'Generation method:',
-            [
-                { name: 'Create/Update (incremental)', value: GenerationMethod.CREATE_UPDATE },
-                { name: 'Recreate (full rebuild)', value: GenerationMethod.RECREATE },
-            ],
-            GenerationMethod.CREATE_UPDATE,
-        );
+        const generation_method =
+            given.generation_method ??
+            (await this.promptSelect(
+                'Generation method:',
+                METHODS,
+                GenerationMethod.CREATE_UPDATE,
+            ));
 
-        const update_with_pull_request = await this.promptConfirm(
-            'Update with pull request?',
-            defaults?.update_with_pull_request ?? false,
-        );
+        const update_with_pull_request =
+            given.update_with_pull_request ??
+            (await this.promptConfirm(
+                'Update with pull request?',
+                defaults?.update_with_pull_request ?? false,
+            ));
 
         // website_repository_creation_method is not surfaced in the web UI — use last value or default
         const website_repository_creation_method =
@@ -247,24 +279,18 @@ export class GeneratePromptService extends BasePromptService {
     }
 
     /**
-     * Prompts for dynamic plugin form fields
+     * Prompts for dynamic plugin form fields. A field in `given` is not asked.
      */
     async promptDynamicFields(
         fields: FormFieldDefinition[],
         groups?: FormFieldGroup[],
-        defaults?: Record<string, unknown>,
-    ): Promise<Record<string, unknown>> {
+        defaults?: FieldValues,
+        given: FieldValues = {},
+    ): Promise<FieldValues> {
         if (!fields || fields.length === 0) return {};
 
-        // Deduplicate fields by name (first occurrence wins), matching web behavior
-        const seen = new Set<string>();
-        const uniqueFields = fields.filter((f) => {
-            if (seen.has(f.name)) return false;
-            seen.add(f.name);
-            return true;
-        });
-
-        const values: Record<string, unknown> = { ...defaults };
+        const values: FieldValues = { ...defaults, ...given };
+        const openFields = uniqueFields(fields).filter((field) => !(field.name in given));
 
         // Deduplicate groups by name (first occurrence wins)
         const seenGroups = new Set<string>();
@@ -276,7 +302,7 @@ export class GeneratePromptService extends BasePromptService {
             })
             .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
-        const ungroupedFields = uniqueFields.filter((f) => !f.group);
+        const ungroupedFields = openFields.filter((f) => !f.group);
 
         // Prompt ungrouped fields
         for (const field of ungroupedFields) {
@@ -285,7 +311,7 @@ export class GeneratePromptService extends BasePromptService {
 
         // Prompt grouped fields
         for (const group of sortedGroups) {
-            const groupFields = uniqueFields.filter((f) => f.group === group.name);
+            const groupFields = openFields.filter((f) => f.group === group.name);
 
             if (groupFields.length === 0) continue;
 
@@ -369,25 +395,17 @@ export class GeneratePromptService extends BasePromptService {
      */
     private async promptField(
         field: FormFieldDefinition,
-        values: Record<string, unknown>,
-        defaults?: Record<string, unknown>,
+        values: FieldValues,
+        defaults?: FieldValues,
     ): Promise<void> {
-        // Evaluate showIf conditions
-        if (field.showIf && !this.evaluateConditions(field.showIf, values)) {
+        if (!isShown(field, values)) {
             if (field.defaultValue !== undefined) {
                 values[field.name] = field.defaultValue;
             }
             return;
         }
 
-        // Skip hidden fields, use default
-        if (field.type === 'hidden') {
-            values[field.name] = defaults?.[field.name] ?? field.defaultValue;
-            return;
-        }
-
-        // Skip disabled/readOnly fields
-        if (field.disabled || field.readOnly) {
+        if (isFixed(field)) {
             values[field.name] = defaults?.[field.name] ?? field.defaultValue;
             return;
         }
@@ -401,14 +419,9 @@ export class GeneratePromptService extends BasePromptService {
             case 'textarea':
             case 'url':
             case 'email': {
-                const validator =
-                    field.type === 'url'
-                        ? this.validateUrl.bind(this)
-                        : field.type === 'email'
-                          ? this.validateEmail.bind(this)
-                          : undefined;
+                const validator = (text: string) => checkFieldText(field, text);
 
-                if (field.validation?.required) {
+                if (isRequired(field, values)) {
                     values[field.name] = await this.promptRequiredText(
                         `${label}:`,
                         defaultValue as string | undefined,
@@ -490,12 +503,7 @@ export class GeneratePromptService extends BasePromptService {
                         ? (defaultValue as string[]).join(', ')
                         : (defaultValue as string),
                 });
-                values[field.name] = value
-                    ? String(value)
-                          .split(',')
-                          .map((s: string) => s.trim())
-                          .filter(Boolean)
-                    : [];
+                values[field.name] = splitList(String(value ?? ''));
                 break;
             }
 
@@ -508,69 +516,5 @@ export class GeneratePromptService extends BasePromptService {
                 break;
             }
         }
-    }
-
-    /**
-     * Evaluates showIf conditions against current values
-     */
-    private evaluateConditions(
-        conditions: FormFieldCondition | readonly FormFieldCondition[],
-        values: Record<string, unknown>,
-    ): boolean {
-        const conditionArray = Array.isArray(conditions) ? conditions : [conditions];
-
-        return conditionArray.every((condition) => {
-            const fieldValue = values[condition.field];
-
-            const op = condition.operator as string;
-            switch (op) {
-                case 'eq':
-                    return fieldValue === condition.value;
-                case 'neq':
-                case 'ne':
-                    return fieldValue !== condition.value;
-                case 'gt':
-                    return (
-                        typeof fieldValue === 'number' && fieldValue > (condition.value as number)
-                    );
-                case 'gte':
-                    return (
-                        typeof fieldValue === 'number' && fieldValue >= (condition.value as number)
-                    );
-                case 'lt':
-                    return (
-                        typeof fieldValue === 'number' && fieldValue < (condition.value as number)
-                    );
-                case 'lte':
-                    return (
-                        typeof fieldValue === 'number' && fieldValue <= (condition.value as number)
-                    );
-                case 'contains':
-                    if (Array.isArray(fieldValue)) {
-                        return fieldValue.includes(condition.value);
-                    }
-                    return String(fieldValue).includes(String(condition.value));
-                case 'not_contains':
-                    if (Array.isArray(fieldValue)) {
-                        return !fieldValue.includes(condition.value);
-                    }
-                    return !String(fieldValue).includes(String(condition.value));
-                case 'in':
-                    return Array.isArray(condition.value) && condition.value.includes(fieldValue);
-                default:
-                    return true;
-            }
-        });
-    }
-
-    // Validation methods
-    private validatePrompt(prompt: string): string | boolean {
-        if (prompt.length < 10) {
-            return 'Prompt must be at least 10 characters long';
-        }
-        if (prompt.length > 1000) {
-            return 'Prompt must be less than 1000 characters';
-        }
-        return true;
     }
 }

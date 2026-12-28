@@ -181,7 +181,6 @@ describe('a text that was misspelt or unfinished', () => {
         ['de', 'dashboard.plugins.settingsField.clusterIngressClassEmpty', /^Kein Ingress/],
         ['fr', 'dashboard.skillsPage.shelf.sortAttention', /votre intervention$/],
         ['en', 'common.footer.copyright', /<\/link> by \{owner\}\. All rights reserved\.$/],
-        ['en', 'dashboard.missionDetail.spend.empty', /once budgets are set up\.$/],
         ['en', 'dashboard.taskTriggers.form.matcherHint', /^Source and Kind allow/],
         ['en', 'onboarding.profileStep.title', /\?$/],
         ['en', 'onboarding.setup.steps.profile', /\?$/],

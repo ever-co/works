@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { UnauthorizedException, type ExecutionContext } from '@nestjs/common';
+import { BadRequestException, UnauthorizedException, type ExecutionContext } from '@nestjs/common';
 import { ApiKeyGuard } from '../src/guards/api-key.guard.js';
 import { McpConfigService } from '../src/config/mcp-config.service.js';
 import { CallerContextService } from '../src/context/caller-context.service.js';
@@ -183,6 +183,42 @@ describe('ApiKeyGuard (H-08 constant-time + H-21 dual mode)', () => {
 		it('rejects when neither credential is present', () => {
 			const guard = buildGuard();
 			expect(() => guard.canActivate(buildContext({}))).toThrow(UnauthorizedException);
+		});
+	});
+
+	describe('x-ever-works-scope (the Organization of one connection)', () => {
+		/** Passes the guard with this scope header and returns what it kept for the request. */
+		function scopeKeptFor(scope: string): string | null {
+			const callerContext = new CallerContextService();
+			const guard = buildGuard(callerContext);
+			const headers = { authorization: 'Bearer secret-key', 'x-ever-works-scope': scope };
+			return callerContext.run(() => {
+				guard.canActivate(buildContext(headers));
+				return callerContext.getCallerScopeSlug();
+			});
+		}
+
+		it('keeps a slug or @personal, and nothing for a blank value', () => {
+			expect(scopeKeptFor(' acme-2 ')).toBe('acme-2');
+			expect(scopeKeptFor('@personal')).toBe('@personal');
+			expect(scopeKeptFor('  ')).toBeNull();
+		});
+
+		it('refuses a malformed value instead of falling back to the personal scope', () => {
+			for (const malformed of ['Acme', 'acme inc', 'acme/../other', 'acme, other', '@me']) {
+				expect(() => scopeKeptFor(malformed), malformed).toThrow(BadRequestException);
+			}
+		});
+
+		it('ignores the header on a server the operator pinned to one Organization', () => {
+			process.env.EVER_WORKS_SCOPE_SLUG = 'ever';
+			expect(scopeKeptFor('acme')).toBeNull();
+		});
+
+		it('reads the header only after the credentials passed', () => {
+			const guard = buildGuard();
+			const context = buildContext({ 'x-ever-works-scope': 'Acme Inc' });
+			expect(() => guard.canActivate(context)).toThrow(UnauthorizedException);
 		});
 	});
 });

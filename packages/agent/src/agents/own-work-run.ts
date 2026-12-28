@@ -40,3 +40,14 @@ export function ownWorkOf(
     if (isOwnWork) return { workId, refusal: null };
     return refuse(`This run helps with a Task outside your Work, so the ${words.notRead}.`);
 }
+
+/**
+ * A run on an App Work, or on a Task that is not part of the Agent's Work. What belongs to the
+ * Agent stays out of it. A Task whose Work could not be read counts as outside.
+ */
+export function isOutsideOwnWork(run: OwnWorkRun): boolean {
+    if (run.isAppWorkRun) return true;
+    if (!run.workId || !run.taskId) return false;
+    if (!run.taskWorkIds) return true;
+    return run.taskWorkIds.some((taskWorkId) => taskWorkId !== run.workId);
+}

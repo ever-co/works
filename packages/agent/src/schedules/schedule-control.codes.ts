@@ -42,6 +42,15 @@ export const SCHEDULE_NOT_RECURRING = 'SCHEDULE_NOT_RECURRING' as const;
  */
 export const SCHEDULE_TOO_MANY_OPEN = 'SCHEDULE_TOO_MANY_OPEN' as const;
 
+/** Only a recurring Task has a form that can be copied (AW-10 FR-22). */
+export const SCHEDULE_NOT_DUPLICABLE = 'SCHEDULE_NOT_DUPLICABLE' as const;
+
+/** Only a recurring Task can be handed to another Agent (AW-10 FR-22). */
+export const SCHEDULE_NOT_REASSIGNABLE = 'SCHEDULE_NOT_REASSIGNABLE' as const;
+
+/** The Agent a Schedule would be handed to is archived. */
+export const AGENT_ARCHIVED = 'AGENT_ARCHIVED' as const;
+
 export type ScheduleControlCode =
     | typeof SCHEDULE_ALREADY_RUNNING
     | typeof SCHEDULE_NO_AGENT
@@ -50,4 +59,7 @@ export type ScheduleControlCode =
     | typeof MISSION_PAUSE_NOT_ACKNOWLEDGED
     | typeof SCHEDULE_CONTROL_UNAVAILABLE
     | typeof SCHEDULE_NOT_RECURRING
-    | typeof SCHEDULE_TOO_MANY_OPEN;
+    | typeof SCHEDULE_TOO_MANY_OPEN
+    | typeof SCHEDULE_NOT_DUPLICABLE
+    | typeof SCHEDULE_NOT_REASSIGNABLE
+    | typeof AGENT_ARCHIVED;

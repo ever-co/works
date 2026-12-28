@@ -265,7 +265,7 @@ The Schedules view issues no new mutations. Every control delegates to an existi
 | **Run now**       | `agent_heartbeat`   | `POST /api/agents/:id/run-now` ([agents.controller.ts:386](../../../../apps/api/src/agents/agents.controller.ts))                         |
 |                   | `mission_tick`      | `POST /api/me/missions/:id/run-now` ([missions.controller.ts:230](../../../../apps/api/src/missions/missions.controller.ts))              |
 |                   | `work_schedule`     | `POST works/:id/schedule/run` ([works.controller.ts:1244](../../../../apps/api/src/works/works.controller.ts))                            |
-|                   | `data_sync`         | `POST works/:id/sync-data`                                                                                                                |
+|                   | `data_sync`         | `POST works/:id/sync` (the sync the poller runs; `sync-data` only refreshes the counts of the Work)                                       |
 | **Pause**         | `agent_heartbeat`   | `POST /api/agents/:id/pause` ([agents.controller.ts:242](../../../../apps/api/src/agents/agents.controller.ts))                           |
 |                   | `mission_tick`      | `POST /api/me/missions/:id/pause` ([missions.controller.ts:180](../../../../apps/api/src/missions/missions.controller.ts))                |
 |                   | `work_schedule`     | `PUT works/:id/schedule` with `status: paused` ([works.controller.ts:1171](../../../../apps/api/src/works/works.controller.ts))           |

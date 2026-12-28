@@ -1,4 +1,4 @@
-import type { WorkflowRunResult } from './workflow-graph-executor.service';
+import type { WorkflowRunProgress } from './workflow-graph-executor.service';
 
 /**
  * What of a graph run is worth KEEPING (judgment layer G5).
@@ -160,9 +160,10 @@ function capOutput(value: unknown): { value: unknown; truncated: boolean } {
  *
  * Pure and total: it never throws, because it runs on the completion path
  * of a run that has already done its work — losing the record there would
- * turn a successful run into an invisible one.
+ * turn a successful run into an invisible one. A walk that is still going on
+ * reduces the same way, which is how a finished step reaches the row.
  */
-export function summarizeWorkflowRun(result: WorkflowRunResult): SummarizedWorkflowRun {
+export function summarizeWorkflowRun(result: WorkflowRunProgress): SummarizedWorkflowRun {
     const capList = <T>(items: readonly T[] | undefined): { items: T[]; truncated: boolean } => {
         const list = items ?? [];
         if (list.length <= WORKFLOW_RUN_MAX_TRACE_ENTRIES) {

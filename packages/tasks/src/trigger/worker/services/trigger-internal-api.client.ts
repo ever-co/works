@@ -44,6 +44,7 @@ const RETRY_SAFE_REMOTE_METHODS: ReadonlySet<string> = new Set<string>([
     'AgentRunRepository.hasLaterClaim',
     'AgentRunRepository.hasLaterClaimInFlight',
     'AgentRunService.checkBudget',
+    'AgentRunService.isRunBudgetReached',
     'TasksService.getOne',
     'WorkRepository.findById',
     // APW-06 §5.1 / T71 — the isolated App runtime worker's spec and Build

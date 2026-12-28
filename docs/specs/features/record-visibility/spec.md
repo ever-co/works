@@ -55,7 +55,8 @@
 ## 3. Who can read an org-scoped record
 
 1. **`private`**: the **owner** (today's rule) and the **participants** — task assignees, approvers, reviewers and
-   watchers.
+   watchers somebody else added. A person who watches by themselves (`task_watchers.selfAdded`) gets notices, and no
+   right to read.
 2. **`team`**: also the **members of the record's teams** (`teamId` and `team_resources`) and of its Work
    (`work_members`).
 3. **`organization`**: also every member of the org (roster).
@@ -121,7 +122,7 @@ principal reads every row in its pinned orgs with `visibility` `team` or `organi
 **As implemented** (`packages/agent/src/record-visibility/`):
 
 - `visibleToPredicate()` (`visible-to.ts`) is the one SQL predicate for all five aggregates. A user reads a row when they
-  own it; take part in it (tasks: user assignee, approver, reviewer, watcher — any visibility); reach it through a Team
+  own it; take part in it (tasks: user assignee, approver, reviewer, watcher added by somebody else — any visibility); reach it through a Team
   (`tasks.teamId`, `team_resources` of the type, an agent's `team_members`) or a Work they own or belong to
   (`tasks.workId`, `agents.workId`, `mission_works`) when it is `team` / `organization`; or are an organization member
   (roster row, or the tenant owner) when it is `organization`. Personal scope stays owner-only. The integration

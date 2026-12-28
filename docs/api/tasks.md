@@ -28,6 +28,9 @@ the active Organization: `GET /api/tasks/:id`, and `GET /api/tasks` with
 | PATCH  | `/api/tasks/:id` | Update fields. (60/min)                                                |
 | DELETE | `/api/tasks/:id` | Delete (cascades to side rows). (30/min)                               |
 
+`GET /api/tasks?involvedAgentId=<agent id>` lists only the Tasks that Agent takes part in: as
+assignee, reviewer, approver or as the Task's own Agent.
+
 ## Transitions
 
 State machine — see `TaskTransitionService`:
@@ -59,35 +62,73 @@ cancelled → backlog / todo  (reopen)
 A refused move or edit carries a `code` next to `statusCode`, `error` and
 `message`:
 
-| `code`                  | Status | When                                                                                                             |
-| ----------------------- | ------ | ---------------------------------------------------------------------------------------------------------------- |
-| `TASK_MOVE_NOT_ALLOWED` | 400    | No move leads from the Task's status to the one asked for, or somebody else moved the Task first: load it again. |
-| `TASK_NOT_PERMITTED`    | 403    | Moves only. The caller sees the Task but is not its owner, an assignee, an approver or a reviewer.               |
-| `TASK_BLOCKERS_OPEN`    | 409    | The move to `in_progress` or `done` waits for open blockers.                                                     |
-| `TASK_PARENT_CYCLE`     | 409    | The parent asked for in `PATCH /api/tasks/:id` is the Task itself or one of its sub-tasks.                       |
+| `code`                    | Status | When                                                                                                                |
+| ------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------- |
+| `TASK_MOVE_NOT_ALLOWED`   | 400    | No move leads from the Task's status to the one asked for, or somebody else moved the Task first: load it again.    |
+| `TASK_NOT_PERMITTED`      | 403    | Moves only. The caller sees the Task but is not its owner, an assignee, an approver or a reviewer.                  |
+| `TASK_BLOCKERS_OPEN`      | 409    | The move to `in_progress` or `done` waits for open blockers.                                                        |
+| `TASK_APPROVAL_NOT_ASKED` | 403    | Approvals only. Nobody asked the caller to approve the Task.                                                        |
+| `TASK_NOT_IN_REVIEW`      | 409    | Approvals only. The Task is not `in_review`.                                                                        |
+| `TASK_BLOCK_CYCLE`        | 409    | The blocking Task asked for in `POST /api/tasks/:id/blocks` already waits for this one, directly or through others. |
+| `TASK_PARENT_CYCLE`       | 409    | The parent asked for in `PATCH /api/tasks/:id` is the Task itself or one of its sub-tasks.                          |
 
 Other refusals have no `code`: a missing approval, for example, or the `404` that `PATCH /api/tasks/:id`
 answers to everybody but the owner.
 
 ## Members
 
-| Method | Path                                   | Description                                                           |
-| ------ | -------------------------------------- | --------------------------------------------------------------------- |
-| POST   | `/api/tasks/:id/assignees`             | Add `{assigneeType, assigneeId}`. (60/min)                            |
-| DELETE | `/api/tasks/:id/assignees/:assigneeId` | Remove one.                                                           |
-| POST   | `/api/tasks/:id/reviewers`             | Add a reviewer.                                                       |
-| POST   | `/api/tasks/:id/approvers`             | Add an approver.                                                      |
-| POST   | `/api/tasks/:id/blocks`                | Add `{blockedByTaskId}`.                                              |
-| DELETE | `/api/tasks/:id/blocks/:blockId`       | Remove a blocker.                                                     |
-| POST   | `/api/tasks/:id/relations`             | Add `{relatedTaskId, kind}` — `related` / `duplicates` / `follow-up`. |
+| Method | Path                                   | Description                                                                                      |
+| ------ | -------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| POST   | `/api/tasks/:id/assignees`             | Add `{assigneeType, assigneeId}`. (60/min)                                                       |
+| DELETE | `/api/tasks/:id/assignees/:assigneeId` | Remove one.                                                                                      |
+| POST   | `/api/tasks/:id/reviewers`             | Add a reviewer.                                                                                  |
+| DELETE | `/api/tasks/:id/reviewers/:reviewerId` | Remove one, by the `id` of its entry.                                                            |
+| POST   | `/api/tasks/:id/approvers`             | Add an approver.                                                                                 |
+| DELETE | `/api/tasks/:id/approvers/:approverId` | Remove one, by the `id` of its entry. The Task no longer waits for their approval.               |
+| POST   | `/api/tasks/:id/approval`              | Body: `{decision}`, `approved` or `rejected`: the caller's own answer. (60/min)                  |
+| GET    | `/api/tasks/:id/people`                | Assignees, reviewers and approvers with their names and what each reviewer and approver decided. |
+| POST   | `/api/tasks/:id/blocks`                | Add `{blockedByTaskId}`.                                                                         |
+| DELETE | `/api/tasks/:id/blocks/:blockId`       | Remove a blocker.                                                                                |
+| POST   | `/api/tasks/:id/relations`             | Add `{relatedTaskId, kind}` — `related` / `duplicates` / `follow-up`.                            |
+| DELETE | `/api/tasks/:id/relations/:relationId` | Remove a relation.                                                                               |
+| GET    | `/api/tasks/:id/links`                 | Blockers and relations in both directions, for everyone who may read the Task.                   |
+
+An approval belongs to the person who was asked: `POST /api/tasks/:id/approval` answers the entry of the
+signed-in person and nobody else's, also not for the Task's owner. It needs the person's own session, so an API
+key, an integration, a fleet run or an assistant is refused. The answer can be changed while the Task is
+`in_review`. A Task that enters `in_review` sends each person who has not approved it a notification.
+
+`GET /api/tasks/:id/people` answers everyone who may read the Task. `name` is `null` for a deleted account.
+
+`GET /api/tasks/:id/links` answers `{links, hiddenBlockers, canAdd}`. A link is `{id, kind, heldByTaskId, task, canRemove}`:
+`kind` is `blocked-by`, `blocks`, `related`, `duplicates`, `duplicated-by`, `follow-up-of` or `followed-up-by`, seen from
+the Task asked for, and `heldByTaskId` is the Task whose `DELETE` route removes it. A linked Task the caller may not open
+is left out; `hiddenBlockers` counts the unfinished ones this Task waits for.
+
+## Watching
+
+For anyone who may read the Task, always about the caller. Each answers `{watching, count, unwatchEndsAccess}`;
+`unwatchEndsAccess` is `true` when the caller can read the Task only because somebody added them as a watcher.
+
+| Method | Path                      | Description                                                            |
+| ------ | ------------------------- | ---------------------------------------------------------------------- |
+| GET    | `/api/tasks/:id/watchers` | Whether you watch the Task, and how many people do.                    |
+| POST   | `/api/tasks/:id/watch`    | Start watching: you get its notifications. Twice is the same. (60/min) |
+| DELETE | `/api/tasks/:id/watch`    | Stop watching. (60/min)                                                |
 
 ## Chat
 
-| Method | Path                                 | Description                                                                                                                  |
-| ------ | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| GET    | `/api/tasks/:id/chat?limit=&offset=` | Paginated chat thread (newest last).                                                                                         |
-| POST   | `/api/tasks/:id/chat`                | Post a message. Body secret-scanned, 16 KB cap. Mention parser strips unknown @ tokens server-side (T6 mitigation). (60/min) |
-| PATCH  | `/api/task-chat-messages/:id`        | Edit within 5 min of `createdAt`. Past the window returns 403. (60/min)                                                      |
+| Method | Path                                   | Description                                                                                                                                 |
+| ------ | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | `/api/tasks/:id/chat?limit=&offset=`   | Paginated chat thread (newest last).                                                                                                        |
+| POST   | `/api/tasks/:id/chat`                  | Post a message. Body secret-scanned, 16 KB cap. Mention parser strips unknown @ tokens server-side (T6 mitigation). (60/min)                |
+| PATCH  | `/api/task-chat-messages/:id`          | Edit within 5 min of `createdAt`. Past the window returns 403. (60/min)                                                                     |
+| GET    | `/api/tasks/:id/mention-candidates?q=` | Up to eight people and Agents to mention: `{candidates: [{type, id, slug, name, status}]}`. `q` is a part of a name, 80 characters at most. |
+
+A message mentions somebody by their short name: `@<slug>`. An Agent's short name wins over a person's. A person can
+be mentioned when they may already read the Task; they get one notification per message, and an edit only notifies
+the people it adds. Any other name stays plain text, without an error. Messages of an integration or of a fleet run
+mention no people. Only the Task's owner is offered Agents, since only their message starts one.
 
 ## Recurring tasks (Phase 17)
 

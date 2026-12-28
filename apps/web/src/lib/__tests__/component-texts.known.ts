@@ -8,7 +8,6 @@
  */
 export const KNOWN_COMPONENT_TEXTS: Readonly<Record<string, number>> = {
     'app/[locale]/(dashboard)/agents/[id]/layout.tsx': 1,
-    'app/[locale]/(dashboard)/works/new/new-work-client.tsx': 1,
     'app/[locale]/layout.tsx': 1,
     'app/manifest.ts': 1,
     'components/activity-log/activity-summary.ts': 2,
@@ -36,12 +35,12 @@ export const KNOWN_COMPONENT_TEXTS: Readonly<Record<string, number>> = {
     'components/settings/EnvironmentsSettings.tsx': 3,
     'components/settings/EverPlatformOrganizationLinks.tsx': 1,
     'components/settings/McpConnectionsClient.tsx': 2,
-    'components/settings/NotificationChannelsSettings.tsx': 4,
     'components/settings/RepositoriesSettings.tsx': 1,
     'components/settings/WebhooksSettings.tsx': 1,
     'components/settings/job-runtime-provider-icons.tsx': 4,
     'components/settings/job-runtime-provider-labels.ts': 1,
     'components/settings/job-runtime-schemas.ts': 37,
+    'components/settings/notification-channel-providers.ts': 4,
     'components/skills/NewSkillDialog.tsx': 1,
     'components/tasks/run-refusal.ts': 1,
     'components/works/WorkImportForm.tsx': 2,

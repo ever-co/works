@@ -8,10 +8,15 @@ import {
     Optional,
 } from '@nestjs/common';
 import {
+    INBOX_DECISION_ARCHIVE_ALL_MAX,
+    INBOX_DECISION_SWEEP_MAX,
     INBOX_MAX_BODY_CHARS,
     INBOX_MAX_REPLY_CHARS,
     inboxDecisionNeedsReason,
     normalizeInboxOptions,
+    type InboxAnswerEffect,
+    type InboxDecisionArchivePreview,
+    type InboxDecisionArchiveResult,
     type InboxDecisionCounts,
     type InboxDecisionDto,
     type InboxItemDto,
@@ -22,12 +27,14 @@ import {
 } from '@ever-works/contracts';
 import {
     InboxItemRepository,
+    type InboxDecisionFilterOptions,
     type InboxOrganizationPin,
     type ListInboxDecisionsOptions,
 } from '../database/repositories/inbox-item.repository';
 import { AgentRunRepository } from '../database/repositories/agent-run.repository';
 import { RunSteeringService } from '../agents/run-steering.service';
 import { AgentApprovalsService } from '../agent-approvals/agent-approvals.service';
+import { approvalDecisionIsFinal } from '../agent-approvals/final-decision';
 import { AgentEscalationService } from '../agents/agent-escalation.service';
 import { NotificationService } from '../notifications/notification.service';
 import { ActivityLogService } from '../activity-log/activity-log.service';
@@ -40,6 +47,7 @@ import {
     DomainEventPublisher,
     recordAfterWrite,
 } from '../domain-events/domain-event-publisher.service';
+import type { AgentRun } from '../entities/agent-run.entity';
 import type { InboxItem } from '../entities/inbox-item.entity';
 import type {
     InboxEscalationRaisedInput,
@@ -59,6 +67,7 @@ import {
 import { isAgentReviewRunScope } from '../tasks-domain/task-agent-review';
 import type { TaskQuestionAnswerOutcome } from '../tasks-domain/task-question-answer-port';
 import { decodeInboxDecisionCursor, encodeInboxDecisionCursor } from './inbox-decision-cursor';
+import { withUndoStates } from './inbox-undo-state';
 import {
     toInboxDecisionDto,
     toInboxItemDto,
@@ -67,11 +76,19 @@ import {
     type InboxReplyRouted,
 } from './inbox.types';
 
+/** How far back to look for the asking run: each answer taken back leaves one cancelled run. */
+const RUNS_BEHIND_AN_UNDO = 10;
+
 /** What handing an answer to the work behind a decision produced. */
 interface AnswerHandOff {
     restart: InboxReplyRestart;
     runId?: string;
+    /** The run was waiting on this item, and the answer ended its wait. */
+    parkedRun?: boolean;
 }
+
+/** What {@link InboxService} records about an answer, before the moment is stamped on it. */
+type AnswerEffectInput = AnswerHandOff & Pick<InboxAnswerEffect, 'final' | 'closedBy'>;
 
 /** Input of the `askHuman` agent tool (already schema-validated shape-wise). */
 export interface AskHumanInput {
@@ -177,7 +194,8 @@ export function parseFleetAnswerMessage(
  *                note; a parked linked run is additionally resumed.
  *   notice     → just marked answered.
  *
- * Archiving or deleting an OPEN `fleet-run` question un-parks its run
+ * Archiving (one by one, all at once or by the clean-up) or deleting an
+ * OPEN `fleet-run` question un-parks its run
  * (un-archiving re-parks it): a run parked on a fleet question has no
  * other exit — cancel refuses terminal rows and the sweeper never reaps
  * an awaiting row — so dismissing the question IS "drop this run".
@@ -229,7 +247,7 @@ export class InboxService implements InboxProducer {
                 ? this.items.countUnreadForUser(userId, pin)
                 : this.items.countUnreadForUser(userId),
         ]);
-        return { items: rows.map(toInboxItemDto), total, unreadCount };
+        return { items: await this.toItems(rows), total, unreadCount };
     }
 
     /** `pin` (works-security, run-token scope): see {@link ListInboxOptions.organizationId}. */
@@ -248,7 +266,7 @@ export class InboxService implements InboxProducer {
         const row = pin
             ? await this.items.findOwned(id, userId, pin)
             : await this.items.findOwned(id, userId);
-        return row ? toInboxItemDto(row) : null;
+        return row ? this.toItem(row) : null;
     }
 
     /**
@@ -281,8 +299,10 @@ export class InboxService implements InboxProducer {
         ]);
         const now = new Date();
         const last = rows.length > 0 ? rows[rows.length - 1] : null;
+        const decisions = rows.map((row) => toInboxDecisionDto(row, now));
+        const answeredRows = rows.map((row) => row.item);
         return {
-            items: rows.map((row) => toInboxDecisionDto(row, now)),
+            items: await this.addUndoStates(answeredRows, decisions),
             total,
             counts,
             nextCursor: hasMore && last ? encodeInboxDecisionCursor(last, status) : null,
@@ -317,7 +337,7 @@ export class InboxService implements InboxProducer {
         }
         const row = await this.items.findOwned(id, userId);
         if (!row) throw new NotFoundException(`Inbox item ${id} not found.`);
-        return toInboxItemDto(row);
+        return this.toItem(row);
     }
 
     async setArchived(id: string, userId: string, archived: boolean): Promise<InboxItemDto> {
@@ -347,7 +367,64 @@ export class InboxService implements InboxProducer {
                 await this.setFleetRunParked(parkedRunId, true, `unarchive of item ${id}`);
             }
         }
-        return toInboxItemDto(row);
+        return this.toItem(row);
+    }
+
+    /**
+     * "Archive all", first half: what it would put aside with these filters.
+     * The owner sees `total`, and confirms exactly the `ids`.
+     */
+    async previewArchiveAll(
+        userId: string,
+        filters: InboxDecisionFilterOptions = {},
+    ): Promise<InboxDecisionArchivePreview> {
+        return this.items.findOldestOpenDecisionIds(
+            userId,
+            filters,
+            INBOX_DECISION_ARCHIVE_ALL_MAX,
+        );
+    }
+
+    /**
+     * "Archive all", second half: put aside the decisions the owner confirmed.
+     * Nothing is answered, approved or restarted. A decision that is no longer
+     * open (answered meanwhile, or put aside in another tab) is left as it is
+     * and counted in `skipped`.
+     */
+    async archiveDecisions(
+        userId: string,
+        ids: readonly string[],
+    ): Promise<InboxDecisionArchiveResult> {
+        const requested = [...new Set(ids)].slice(0, INBOX_DECISION_ARCHIVE_ALL_MAX);
+        const archived = await this.items.archiveOpenDecisions(userId, requested);
+        await this.afterArchived(archived);
+        return { archived: archived.length, skipped: requested.length - archived.length };
+    }
+
+    /**
+     * The half-hourly clean-up (AW-03 FR-49): put aside the open decisions
+     * whose run was cancelled and whose Task was deleted. Returns how many.
+     */
+    async archiveSourceGoneDecisions(): Promise<number> {
+        const archived = await this.items.archiveSourceGoneDecisions(INBOX_DECISION_SWEEP_MAX);
+        await this.afterArchived(archived);
+        return archived.length;
+    }
+
+    /**
+     * What {@link setArchived} does after its write, for several items at once
+     * (`rows` as they were while still open): the change is recorded, and a
+     * fleet run parked on the question stops waiting for it.
+     */
+    private async afterArchived(rows: readonly InboxItem[]): Promise<void> {
+        for (const row of rows) {
+            await this.recordChanged(row.id, 'inbox.item.state_changed', ['status'], {
+                status: 'open',
+            });
+            if (row.agentRunId && isOpenFleetQuestion(row)) {
+                await this.setFleetRunParked(row.agentRunId, false, `archive of item ${row.id}`);
+            }
+        }
     }
 
     async delete(id: string, userId: string): Promise<void> {
@@ -595,7 +672,7 @@ export class InboxService implements InboxProducer {
         );
         if (!row || row.status !== 'open') return;
         if (input.reason === 'expired') {
-            await this.items.setArchived(row.id, row.userId, true);
+            await this.items.setArchived(row.id, row.userId, true, 'source-gone');
             await this.recordChanged(row.id, 'inbox.item.state_changed', ['status'], {
                 status: 'open',
             });
@@ -606,6 +683,7 @@ export class InboxService implements InboxProducer {
             optionId: input.optionId ?? null,
         });
         if (!claimed) return;
+        await this.recordAnswerEffect(row, { restart: 'none', final: true });
         await this.recordAnswered(row.id, row.unread);
     }
 
@@ -729,7 +807,7 @@ export class InboxService implements InboxProducer {
         if (!claimed) {
             const winner = await this.items.findOwned(id, userId);
             if (!winner) throw new NotFoundException(`Inbox item ${id} not found.`);
-            return { item: toInboxItemDto(winner), routed: 'already-decided' };
+            return { item: await this.toItem(winner), routed: 'already-decided' };
         }
 
         // Answering is looking: record the first view if the read flip
@@ -739,6 +817,7 @@ export class InboxService implements InboxProducer {
         let routed: InboxReplyRouted = 'none';
         let runId: string | undefined;
         let restart: InboxReplyRestart = 'none';
+        let effect: AnswerEffectInput = { restart: 'none' };
         try {
             if (external) {
                 routed = 'none';
@@ -755,6 +834,8 @@ export class InboxService implements InboxProducer {
                     text,
                     answer.requireReason === true,
                 );
+                // Typed into the session: it cannot be taken out of it again.
+                effect = { restart: 'none', final: routed === 'session-answered' };
             } else
                 switch (row.kind) {
                     case 'question': {
@@ -762,10 +843,13 @@ export class InboxService implements InboxProducer {
                         routed = outcome.routed;
                         runId = outcome.runId;
                         restart = outcome.restart;
+                        effect = outcome;
                         break;
                     }
                     case 'approval': {
-                        routed = await this.routeApprovalReply(row, userId, option);
+                        const decided = await this.routeApprovalReply(row, userId, option);
+                        routed = decided.routed;
+                        effect = { restart: 'none', final: decided.final };
                         if (routed === 'approved' || routed === 'rejected') {
                             // A run that parked to wait for this approval picks
                             // the decision up; nothing else is restarted.
@@ -773,6 +857,7 @@ export class InboxService implements InboxProducer {
                                 parkedOnly: true,
                             });
                             restart = handOff.restart;
+                            effect = { ...handOff, final: decided.final };
                             if (handOff.runId) runId = handOff.runId;
                         }
                         break;
@@ -782,6 +867,7 @@ export class InboxService implements InboxProducer {
                         if (routed === 'escalation-resolved') {
                             const handOff = await this.tryResumeLinkedRun(row, userId, composed);
                             restart = handOff.restart;
+                            effect = handOff;
                             if (handOff.runId) runId = handOff.runId;
                         }
                         break;
@@ -811,13 +897,16 @@ export class InboxService implements InboxProducer {
             throw err;
         }
 
+        // Decided through another door a moment earlier: what that answer did is not known here.
+        const settledHere = !external && routed !== 'already-decided';
+        if (settledHere) await this.recordAnswerEffect(row, effect);
         // An integration item's answer was recorded WITH its claim (answerIntegrationItem).
         if (!external) await this.recordAnswered(id, row.unread);
         const fresh = await this.items.findOwned(id, userId);
         if (!fresh) throw new NotFoundException(`Inbox item ${id} not found.`);
 
         this.logAnswered(fresh, routed, { restart });
-        return { item: toInboxItemDto(fresh), routed, runId, restart };
+        return { item: await this.toItem(fresh), routed, runId, restart };
     }
 
     // ── other doors (Task chat) ───────────────────────────────────
@@ -853,7 +942,7 @@ export class InboxService implements InboxProducer {
         const text = (input.text ?? '').trim();
         if (!text) return none;
 
-        const latest = await this.runs.findLatestForTask(input.taskId);
+        const latest = await this.latestRunToAnswer(input.taskId);
         if (!latest || latest.userId !== input.userId) return none;
         if (RunSteeringService.isLive(latest) || latest.awaitingInput !== true) return none;
         if (isAgentReviewRunScope(latest.delegationScope)) return none;
@@ -904,6 +993,20 @@ export class InboxService implements InboxProducer {
         };
     }
 
+    /**
+     * The Task's latest run, or, when that is the run of an answer its owner took
+     * back, the one before it: the run that asked, waiting again.
+     */
+    private async latestRunToAnswer(taskId: string): Promise<AgentRun | null> {
+        const latest = await this.runs.findLatestForTask(taskId);
+        if (!latest || latest.status !== 'cancelled' || latest.startedAt) return latest;
+        const recent = await this.runs.findRecentForTask(taskId, RUNS_BEHIND_AN_UNDO);
+        const asking = recent.find((run) => run.status !== 'cancelled' || run.startedAt);
+        if (!asking || asking.awaitingInput !== true) return latest;
+        const item = await this.items.findOpenQuestionByRunId(asking.id);
+        return item?.withdrawnAnswers?.length ? asking : latest;
+    }
+
     // ── other doors (My Decisions) ────────────────────────────────
 
     /**
@@ -946,6 +1049,11 @@ export class InboxService implements InboxProducer {
             agentAuthored || systemClosed
                 ? { restart: 'none' }
                 : await this.tryResumeLinkedRun(row, row.userId, note);
+        await this.recordAnswerEffect(row, {
+            ...handOff,
+            final: input.workStarted,
+            closedBy: closerOf(input.resolvedBy),
+        });
         await this.recordAnswered(row.id, row.unread);
         const fresh = await this.items.findOwned(row.id, row.userId);
         if (fresh) {
@@ -992,6 +1100,8 @@ export class InboxService implements InboxProducer {
         const handOff = await this.tryResumeLinkedRun(row, row.userId, label, {
             parkedOnly: true,
         });
+        const final = await this.proposalDecisionIsFinal(row.userId, input.proposalId);
+        await this.recordAnswerEffect(row, { ...handOff, final });
         await this.recordAnswered(row.id, row.unread);
         const fresh = await this.items.findOwned(row.id, row.userId);
         if (fresh) {
@@ -1208,10 +1318,10 @@ export class InboxService implements InboxProducer {
         row: InboxItem,
         userId: string,
         message: string,
-    ): Promise<{ routed: InboxReplyRouted; runId?: string; restart: InboxReplyRestart }> {
+    ): Promise<AnswerHandOff & { routed: InboxReplyRouted }> {
         if (!row.agentRunId || !this.steering) {
             await this.clearAwaitingInput(row);
-            return { routed: 'none', restart: 'none' };
+            return { routed: 'none', restart: 'none', parkedRun: Boolean(row.agentRunId) };
         }
         const run = await this.runs.findByIdAndUser(row.agentRunId, userId);
         if (!run) {
@@ -1234,21 +1344,22 @@ export class InboxService implements InboxProducer {
                 routed: 'resumed',
                 runId: outcome.runId,
                 restart: outcome.queued === true ? 'queued' : 'resumed',
+                parkedRun: run.awaitingInput === true,
             };
         }
         // Not resumable (no Task, or ended for good). Clear the parked
         // flag so the Sessions attention filter stops pointing at a
         // question that has been answered.
         await this.clearAwaitingInput(row);
-        return { routed: 'none', restart: 'none' };
+        return { routed: 'none', restart: 'none', parkedRun: run.awaitingInput === true };
     }
 
     private async routeApprovalReply(
         row: InboxItem,
         userId: string,
         option: InboxItemOption | null,
-    ): Promise<InboxReplyRouted> {
-        if (!row.proposalId || !this.approvals) return 'none';
+    ): Promise<{ routed: InboxReplyRouted; final: boolean }> {
+        if (!row.proposalId || !this.approvals) return { routed: 'none', final: false };
         if (!option || (option.id !== 'approve' && option.id !== 'reject')) {
             throw new BadRequestException(
                 'An approval reply must pick the approve or reject option.',
@@ -1256,13 +1367,13 @@ export class InboxService implements InboxProducer {
         }
         const decision = option.id === 'approve' ? 'approved' : 'rejected';
         try {
-            await this.approvals.decide(userId, row.proposalId, decision);
-            return decision;
+            const decided = await this.approvals.decide(userId, row.proposalId, decision);
+            return { routed: decision, final: !decided || approvalDecisionIsFinal(decided) };
         } catch (err) {
             if (err instanceof ConflictException) {
                 // Decided elsewhere (queue UI, chat tool) — the item is
                 // stale, not the human wrong. Record and move on.
-                return 'already-decided';
+                return { routed: 'already-decided', final: true };
             }
             throw err;
         }
@@ -1329,12 +1440,67 @@ export class InboxService implements InboxProducer {
             return {
                 restart: outcome.queued === true ? 'queued' : 'resumed',
                 runId: outcome.runId,
+                parkedRun: run.awaitingInput === true,
             };
         } catch (err) {
             this.logger.warn(
                 `Inbox: handing the answer of item ${row.id} to run ${row.agentRunId} failed (the record stays decided): ${err}`,
             );
             return { restart: 'failed' };
+        }
+    }
+
+    /**
+     * What this answer did, for the owner who wants it back (My Decisions,
+     * Undo). Best-effort: without it the answer stands and is not undone.
+     */
+    private async recordAnswerEffect(row: InboxItem, input: AnswerEffectInput): Promise<void> {
+        const effect: InboxAnswerEffect = {
+            recordedAt: new Date().toISOString(),
+            restart: input.restart,
+            ...(input.runId ? { runId: input.runId } : {}),
+            ...(input.parkedRun ? { parkedRun: true } : {}),
+            ...(input.final ? { final: true } : {}),
+            ...(input.closedBy ? { closedBy: input.closedBy } : {}),
+        };
+        try {
+            await this.items.recordAnswerEffect(row.id, row.userId, effect);
+        } catch (err) {
+            this.logger.warn(`Inbox item ${row.id}: what the answer did was not recorded: ${err}`);
+        }
+    }
+
+    /** A decision that cannot be read back counts as final: undo is then not offered. */
+    private async proposalDecisionIsFinal(userId: string, proposalId: string): Promise<boolean> {
+        try {
+            const proposal = await this.approvals?.getOne(userId, proposalId);
+            return !proposal || approvalDecisionIsFinal(proposal);
+        } catch (err) {
+            this.logger.warn(`Inbox: proposal ${proposalId} could not be read back: ${err}`);
+            return true;
+        }
+    }
+
+    private async toItem(row: InboxItem): Promise<InboxItemDto> {
+        const [item] = await this.toItems([row]);
+        return item;
+    }
+
+    private async toItems(rows: InboxItem[]): Promise<InboxItemDto[]> {
+        const items = rows.map((row) => toInboxItemDto(row));
+        return this.addUndoStates(rows, items);
+    }
+
+    /** Best-effort: an Inbox that cannot say whether an answer can be undone is still an Inbox. */
+    private async addUndoStates<T extends InboxItemDto>(
+        rows: InboxItem[],
+        items: T[],
+    ): Promise<T[]> {
+        try {
+            return await withUndoStates(this.runs, rows, items);
+        } catch (err) {
+            this.logger.warn(`Inbox: the undo state of the answers could not be read: ${err}`);
+            return items;
         }
     }
 
@@ -1430,6 +1596,14 @@ function toIso(value: Date | string | null | undefined): string | null {
     if (!value) return null;
     const date = value instanceof Date ? value : new Date(value);
     return Number.isNaN(date.getTime()) ? null : date.toISOString();
+}
+
+/** Who closed a decision in its owner's place, if anyone. */
+function closerOf(
+    resolvedBy: InboxEscalationResolvedInput['resolvedBy'],
+): InboxAnswerEffect['closedBy'] {
+    if (resolvedBy === 'human') return undefined;
+    return resolvedBy;
 }
 
 /** First non-empty line, capped to the title column. */

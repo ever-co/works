@@ -31,6 +31,11 @@ import {
     KB_DOCUMENT_READER,
     type KbDocumentReader,
 } from './agent-tools-kb-document';
+import {
+    ATTACHED_FILE_READER,
+    createGetAttachedFileTool,
+    type AttachedFileReader,
+} from './agent-tools-attached-file';
 import type { OwnWorkRun } from './own-work-run';
 import { SkillFileRepository } from '../database/repositories/skill-file.repository';
 import {
@@ -76,6 +81,7 @@ import { buildAgentTaskTools, type TaskToolDescriptor } from '../tasks-domain/ag
 import { buildIngestEventTools } from '../ingest/agent-ingest-tools';
 import { buildDigestTools } from '../digest/agent-digest-tools';
 import { buildAgentMemoryTools } from '../services/agent-memory-tools';
+import { buildMemoryFactTools } from '../services/agent-memory-fact-tools';
 import { buildMeetingTools } from '../meetings/agent-meeting-tools';
 import { buildFleetTools } from '../fleet/agent-fleet-tools';
 import { buildFleetMachineTools } from '../fleet/machine/agent-fleet-machine-tools';
@@ -238,6 +244,7 @@ export interface AgentToolDescriptor<TArgs = unknown, TResult = unknown> {
  *                            permissions all false)
  *   - getActivity           (activity log of the Agent's own Work)
  *   - getKbDocument         (documents of the Agent's own Work)
+ *   - getAttachedFile       (files of the run's Task or of the Conversation it answers)
  *
  * createTask / commentOnTask / transitionTask / commitToRepo /
  * openPullRequest + the plugin pass-throughs (searchWeb /
@@ -342,6 +349,10 @@ export class AgentToolService {
         @Optional()
         @Inject(WORK_ACTIVITY_READER)
         private readonly workActivityReader?: WorkActivityReader,
+        // Bound API-side. Unbound: getAttachedFile says that nothing was read.
+        @Optional()
+        @Inject(ATTACHED_FILE_READER)
+        private readonly attachedFileReader?: AttachedFileReader,
     ) {}
 
     /**
@@ -399,6 +410,8 @@ export class AgentToolService {
              * a Work. Missing with a `taskId`: they could not be read.
              */
             taskWorkIds?: Array<string | null>;
+            /** The Conversation message the run answers, as the run service set it. */
+            conversationMessageId?: string;
         } = {
             runId: 'no-run',
             editsThisRunByFile: new Set(),
@@ -552,6 +565,13 @@ export class AgentToolService {
         tools.push(
             createGetKbDocumentTool(this.kbDocumentReader, ownWorkRun) as AgentToolDescriptor,
         );
+        tools.push(
+            createGetAttachedFileTool(this.attachedFileReader, {
+                ...ownWorkRun,
+                agentId: agent.id,
+                conversationMessageId: runContext.conversationMessageId,
+            }) as AgentToolDescriptor,
+        );
 
         // Domain chat tools — the per-entity surfaces the program's DoD
         // requires every new entity to ship with. Appended LAST so the
@@ -666,6 +686,17 @@ export class AgentToolService {
                 buildAgentMemoryTools({
                     agent,
                     facade: memory.facade,
+                    runId: runContext?.runId ?? null,
+                }),
+            );
+        }
+
+        if (sources.memoryFacts) {
+            const memoryFacts = sources.memoryFacts;
+            add('memory-facts', () =>
+                buildMemoryFactTools({
+                    agent,
+                    service: memoryFacts.service,
                     runId: runContext?.runId ?? null,
                 }),
             );
@@ -1127,6 +1158,10 @@ export class AgentToolService {
             appWorkTask?: boolean;
             /** See {@link resolveAllowedTools}. */
             taskWorkIds?: Array<string | null>;
+            /** See {@link resolveAllowedTools}. */
+            conversationMessageId?: string;
+            /** A preview of a run: connected tool servers are neither started nor asked. */
+            withoutToolServers?: boolean;
         } = {
             runId: 'no-run',
             editsThisRunByFile: new Set(),
@@ -1164,7 +1199,8 @@ export class AgentToolService {
         // broken source contributes zero tools — never a failed run.
         // APW-08 T47 — an App Work run receives no MCP tool at all (FR-69), so the source is
         // not even asked: no stdio server is launched, no remote client is opened for it.
-        if (this.mcpTools && !appWorkTask) {
+        const asksToolServers = !appWorkTask && !runContext.withoutToolServers;
+        if (this.mcpTools && asksToolServers) {
             try {
                 // AW-17 — the run's Task and Mission ride along so a tool
                 // call's usage row lands in the run's receipt, the Task's
