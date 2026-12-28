@@ -1,8 +1,10 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import type { SkillCaptureStatus } from '@ever-works/contracts';
 import {
     skillsAPI,
+    type CaptureSkillInput,
     type Skill,
     type SkillBinding,
     type SkillFrontmatter,
@@ -180,6 +182,56 @@ export async function deleteBindingAction(bindingId: string): Promise<{ deleted:
     revalidatePath('/skills');
     revalidatePath('/agents');
     return res;
+}
+
+// ── A Skill drafted from a finished run ──────────────────────────
+
+export type SkillCaptureRefusal = 'runNotCompleted' | 'tooMany';
+
+export type CaptureSkillResult =
+    { success: true; status: SkillCaptureStatus } | { success: false; reason: SkillCaptureRefusal };
+
+function captureRefusalOf(error: unknown): SkillCaptureRefusal | null {
+    if (!(error instanceof ApiResponseError)) return null;
+    if (error.statusCode === 429) return 'tooMany';
+    if (error.code === 'runNotCompleted') return 'runNotCompleted';
+    return null;
+}
+
+/** Asks for the draft. A refusal comes back as a value, like in `createCustomSkillAction`. */
+export async function captureSkillFromRunAction(
+    input: CaptureSkillInput,
+): Promise<CaptureSkillResult> {
+    try {
+        const status = await skillsAPI.captureFromRun(input);
+        revalidatePath('/agents');
+        return { success: true, status };
+    } catch (error) {
+        const reason = captureRefusalOf(error);
+        if (!reason) throw error;
+        return { success: false, reason };
+    }
+}
+
+export async function skillCaptureStatusAction(runId: string): Promise<SkillCaptureStatus | null> {
+    return skillsAPI.captureStatus(runId);
+}
+
+export type AcceptSkillResult = { success: true } | { success: false; reason: 'stillDrafting' };
+
+export async function acceptSkillDraftAction(id: string): Promise<AcceptSkillResult> {
+    try {
+        await skillsAPI.accept(id);
+    } catch (error) {
+        const code = error instanceof ApiResponseError ? error.code : undefined;
+        if (code === 'stillDrafting') return { success: false, reason: 'stillDrafting' };
+        // Somebody accepted it a moment ago, in another tab: the page only has to be read again.
+        if (code !== 'notProposed') throw error;
+    }
+    revalidatePath('/skills');
+    revalidatePath('/agents');
+    revalidatePath(`/skills/${id}`);
+    return { success: true };
 }
 
 // ── Skill files (companion files) ────────────────────────────────
