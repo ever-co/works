@@ -160,6 +160,8 @@ export class AgentRunSweeperService {
             await this.releaseAppChangesWaits();
             // Work pause — runs held for a Work that has since been resumed.
             await this.releaseWorkPauseWaits();
+            // Runs still held for an Agent that has since been resumed.
+            await this.releaseAgentPauseWaits();
         }
     }
 
@@ -385,6 +387,28 @@ export class AgentRunSweeperService {
         } catch (error) {
             this.logger.warn(
                 `AgentRun sweep: releasing runs parked on a paused Work failed: ${
+                    error instanceof Error ? error.message : String(error)
+                }`,
+            );
+        }
+    }
+
+    /**
+     * The backstop for an Agent's Resume that could not start everything it
+     * held: it starts a bounded number, and a full account or empty credits
+     * end it early. No event comes back for those runs, and the stuck scan
+     * leaves them alone, so without this they would wait for ever.
+     *
+     * Best-effort like every sweeper step: never throws, never fails the tick.
+     */
+    async releaseAgentPauseWaits(): Promise<void> {
+        const gate = this.dispatchGate;
+        if (!gate || typeof gate.promoteParkedForRunningAgents !== 'function') return;
+        try {
+            await gate.promoteParkedForRunningAgents();
+        } catch (error) {
+            this.logger.warn(
+                `AgentRun sweep: releasing runs held for resumed Agents failed: ${
                     error instanceof Error ? error.message : String(error)
                 }`,
             );
