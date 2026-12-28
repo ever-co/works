@@ -16394,7 +16394,7 @@
                     "member": "Membre"
                 },
                 "roleOf": "Rôle de {name}",
-                "roleSaved": "Le rôle de {name} est maintenant « {role} ».",
+                "roleSaved": "Le rôle de {name} est maintenant « {role} ».",
                 "rolesNote": "Un admin peut faire tout ce que fait un membre, et peut aussi créer des clés d'intégration pour cette organisation, la connecter à Ever Platform et contrôler les ordinateurs partagés avec ses admins.",
                 "rolesOwnerNote": "Si vous refaites d'un admin un simple membre, ses clés d'intégration pour cette organisation cessent de fonctionner.",
                 "rolesReaderNote": "Seul le propriétaire de l'espace de travail peut changer les rôles.",
