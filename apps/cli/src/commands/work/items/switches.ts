@@ -21,7 +21,7 @@ export async function refuseSwitchedOff(
     action: keyof typeof SWITCHES,
     workId: string,
 ): Promise<never> {
-    const { config, unavailable } = await getApiService().getWorkConfig(workId);
+    const { config, unavailable } = await getApiService().readWorkConfig(workId);
     const isSwitchedOn = config?.settings?.[SWITCHES[action]] === true;
     if (unavailable || isSwitchedOn) {
         throw unreadableRepository('settings');
