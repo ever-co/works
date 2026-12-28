@@ -74,6 +74,7 @@ Without a terminal, as in a nightly job, or with `--json`, a command never waits
 | `1`       | The action failed, the API refused it, the Work was not found, or your role does not allow it                                            |
 | `2`       | Something is missing or wrong on the command line: the Work, an option, or `--yes`                                                       |
 | `124`     | The wait was too long: `deploy` without a terminal, `generate --wait` and `status --wait` stop after 30 minutes, the work itself goes on |
+| `130`     | You stopped `generate --wait` or `status --wait` with `Ctrl+C` before the end                                                            |
 
 A nightly deployment:
 
@@ -211,7 +212,8 @@ Monitor Work generation status in real time.
 - Polls the API every 5 seconds and stops after 30 minutes with `Status check timed out after 30 minutes`
 - Shows dynamic step progress, items processed count, and elapsed time
 - Terminal states: `GENERATED` (success), `ERROR`, `CANCELLED`; when no generation is running it prints `No active generation detected.`
-- `Ctrl+C` stops it with `Status check cancelled by user.` and exit code `0`
+- `Ctrl+C` stops it with `Status check cancelled by user.` and exit code `0`, or `130` with `--wait`, because the end is then unknown
+- One or two status requests in a row that fail do not end it: the generation goes on in the meantime
 - Prints a Work summary on completion (name, generation status, deploy provider, deployment state, website URL)
 - `--json` prints the state as it is now, without waiting
 - `--wait` ends with exit code `1` when the generation failed or was cancelled, and makes `--json` wait for the end

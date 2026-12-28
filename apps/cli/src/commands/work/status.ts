@@ -18,7 +18,7 @@ async function showStatus(
         return describeWork(current);
     }
 
-    const end = await watchGeneration(work.id, print);
+    const end = await watchGeneration(work.id, print, Boolean(options.wait));
     if (options.wait) {
         requireSuccess(end);
     }

@@ -19,12 +19,12 @@ import {
     type ScriptOptions,
 } from '../../utils/script-command';
 import { canAsk } from '../../utils/terminal';
-import { wait } from '../../utils/wait';
+import { loadDeployProviders } from './deploy-providers';
 import { addWorkArgument, ensureDone, runOnWork, runStep, type WorkContext } from './open-work';
 import { idsOf, requireProvider } from './providers';
+import { watchWork } from './watch-work';
 import { GenerateStatusType, WorkPromptService, type Work } from './work-prompt.service';
 
-const POLL_INTERVAL = 5000;
 const MAX_UNATTENDED_WAIT = 30 * 60 * 1000;
 
 interface DeployOptions extends ScriptOptions {
@@ -38,17 +38,17 @@ interface DeploySetup {
     providers: DeployProviderInfo[];
 }
 
-async function loadSetup(workId: string): Promise<DeploySetup> {
+async function loadSetup(workId: string, options: DeployOptions): Promise<DeploySetup> {
     const apiService = getApiService();
     const spinner = ora('Checking deployment status...').start();
     try {
-        const [{ work }, capability, providersAnswer] = await Promise.all([
+        const [{ work }, capability, providers] = await Promise.all([
             apiService.getWork(workId),
             apiService.checkDeployCapability(workId),
-            apiService.getDeployProviders().catch(() => ({ status: 'error', providers: [] })),
+            loadDeployProviders(options.provider !== undefined),
         ]);
         spinner.stop();
-        return { work, capability, providers: providersAnswer.providers || [] };
+        return { work, capability, providers };
     } catch (error) {
         spinner.fail('Failed to check deployment status');
         throw error;
@@ -197,7 +197,8 @@ async function showExistingDeployment(workId: string, print: Print): Promise<voi
     }
 }
 
-async function loadTeams(workId: string): Promise<DeploymentTeam[]> {
+/** The teams of the deploy provider, null when it did not tell them. */
+async function loadTeams(workId: string): Promise<DeploymentTeam[] | null> {
     try {
         const answer = await getApiService().getDeployTeamsForWork(workId);
         const hasTeams = answer.status === 'success' && Array.isArray(answer.teams);
@@ -205,9 +206,9 @@ async function loadTeams(workId: string): Promise<DeploymentTeam[]> {
             return answer.teams;
         }
     } catch {
-        // Continue without team selection
+        // Only a team named on the command line needs the list
     }
-    return [];
+    return null;
 }
 
 function teamLabel(team: DeploymentTeam): string {
@@ -217,7 +218,13 @@ function teamLabel(team: DeploymentTeam): string {
     return `${team.name} (${team.slug})`;
 }
 
-function findTeam(slug: string, teams: DeploymentTeam[]): DeploymentTeam {
+function findTeam(slug: string, teams: DeploymentTeam[] | null): DeploymentTeam {
+    if (!teams) {
+        throw new CommandRefusal(
+            'operation_failed',
+            `The teams of the deploy provider could not be read, so "${slug}" could not be checked. Nothing was deployed.`,
+        );
+    }
     const team = teams.find((candidate) => candidate.slug === slug);
     if (team) {
         return team;
@@ -231,14 +238,14 @@ function findTeam(slug: string, teams: DeploymentTeam[]): DeploymentTeam {
 }
 
 async function chooseTeam(
-    teams: DeploymentTeam[],
+    teams: DeploymentTeam[] | null,
     options: DeployOptions,
     print: Print,
 ): Promise<DeploymentTeam | undefined> {
     if (options.team !== undefined) {
         return findTeam(options.team, teams);
     }
-    if (teams.length === 0) {
+    if (!teams || teams.length === 0) {
         return undefined;
     }
     if (!canAsk(Boolean(options.json))) {
@@ -321,8 +328,7 @@ function waitingText(work: Work): string {
 async function followDeployment(work: Work, spinner: Ora, isUnattended: boolean): Promise<Work> {
     const STOP_STATES = ['READY', 'ERROR', 'CANCELED', 'TIMEOUT'];
     const startedAt = Date.now();
-    while (true) {
-        const { work: current } = await getApiService().getWork(work.id);
+    return watchWork<Work>(work.id, (current) => {
         const hasEnded =
             !isDeploying(current) && STOP_STATES.includes(current.deploymentState as string);
         if (hasEnded) {
@@ -337,8 +343,8 @@ async function followDeployment(work: Work, spinner: Ora, isUnattended: boolean)
             );
         }
         spinner.text = waitingText(current);
-        await wait(POLL_INTERVAL);
-    }
+        return null;
+    });
 }
 
 const FAILED_ENDS = {
@@ -381,7 +387,7 @@ async function deployWork(
     options: DeployOptions,
 ): Promise<object | null> {
     requireSomeoneToConfirm(options);
-    const setup = await loadSetup(selected.id);
+    const setup = await loadSetup(selected.id, options);
     if (setup.work.generateStatus?.status !== GenerateStatusType.GENERATED) {
         throw new CommandRefusal(
             'operation_failed',
