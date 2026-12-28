@@ -228,7 +228,7 @@ export function WebhooksSettings({ initialSubscriptions, organizations, loadFail
                             <th className="py-2">{t('colEndpoint')}</th>
                             <th className="py-2">{t('colEvents')}</th>
                             <th className="py-2">{t('colStatus')}</th>
-                            <th className="py-2 text-end">{t('colActions')}</th>
+                            <th className="py-2 ps-3 text-end">{t('colActions')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -346,7 +346,7 @@ function WebhookRow({
                             : t('neverDelivered')}
                     </div>
                 </td>
-                <td className="py-2 text-end">
+                <td className="py-2 ps-3 text-end">
                     <div className="flex flex-wrap items-center justify-end gap-3">
                         {info && (
                             <span
