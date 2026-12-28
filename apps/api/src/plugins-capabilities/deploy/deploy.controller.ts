@@ -338,11 +338,11 @@ export class DeployController {
             });
         }
 
-        const { dispatched, deploymentId, refusal } = await this.deployService.deploy(
-            id,
-            isCreator ? auth.userId : work.user.id,
-            { teamScope: deployDto.teamScope, requestedByUserId: auth.userId },
-        );
+        const { dispatched, deploymentId, refusal, addedStartFiles } =
+            await this.deployService.deploy(id, isCreator ? auth.userId : work.user.id, {
+                teamScope: deployDto.teamScope,
+                requestedByUserId: auth.userId,
+            });
 
         if (refusal) {
             throw deployStartRefused(`Failed to initiate ${providerName} deployment.`, refusal);
@@ -361,6 +361,9 @@ export class DeployController {
             deploymentId,
         );
 
+        const summary = `Triggered deployment for ${work.name} via ${providerName}`;
+        const addedFiles = addedStartFiles?.join(', ');
+        const fileNote = addedFiles ? `. Added to the website's repository: ${addedFiles}` : '';
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -368,7 +371,7 @@ export class DeployController {
                 actionType: ActivityActionType.DEPLOYMENT,
                 action: 'work.deployed',
                 status: ActivityStatus.COMPLETED,
-                summary: `Triggered deployment for ${work.name} via ${providerName}`,
+                summary: `${summary}${fileNote}`,
             })
             .catch(() => {});
 
@@ -379,6 +382,7 @@ export class DeployController {
             owner: work.getRepoOwner('website'),
             repository: `${work.getRepoOwner('website')}/${work.getWebsiteRepo()}`,
             message: 'Deployment started',
+            ...(addedStartFiles ? { addedStartFiles } : {}),
         };
     }
 

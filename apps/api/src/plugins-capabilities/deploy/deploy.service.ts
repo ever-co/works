@@ -48,6 +48,7 @@ import { config } from '@ever-works/agent/config';
 import { matchPlatformRootDomain } from '@ever-works/agent/utils';
 import {
     WebsiteUpdateService,
+    type StartFileUpdate,
     buildReadsDataRepository,
     getWebsiteTemplateBranch,
     WebsiteTemplateResolverService,
@@ -206,6 +207,8 @@ export interface DeployResult {
     queued?: boolean;
     /** Why GitHub did not start the build of a website that was left as it was. */
     refusal?: WorkflowStartRefusal;
+    /** The start files of the hosting provider this start added to the website repository. */
+    addedStartFiles?: readonly string[];
 }
 
 /**
@@ -701,6 +704,9 @@ export class DeployService {
         const result: DeployResult = { dispatched, deploymentId: deployment.id };
         if (refusal) {
             result.refusal = refusal;
+        }
+        if (start.addedStartFiles?.length) {
+            result.addedStartFiles = start.addedStartFiles;
         }
         return result;
     }
@@ -3302,9 +3308,8 @@ export class DeployService {
     }
 
     /**
-     * Starts the deploy workflow of the website repository. Only a repository without any deploy
-     * workflow is synced from its template, because the sync replaces every page of the website.
-     * Every other refusal leaves the pages alone, see {@link startWithoutTemplate}.
+     * Starts the deploy workflow of the website repository. A repository without any gets that file
+     * first, see {@link startWithAddedFile}; no refusal replaces a page of the website.
      */
     private async dispatchWithRetry(
         work: Work,
@@ -3389,13 +3394,13 @@ export class DeployService {
         };
 
         // First attempt. If the repo is missing every expected workflow,
-        // skip the doomed dispatch and sync from the selected template first.
+        // skip the doomed dispatch and take the file from the selected template first.
         const isWithoutWorkflow = await this.areAllWorkflowFilesMissing({
             ...workflows,
             phase: 'initial',
         });
         if (isWithoutWorkflow) {
-            return this.startAfterTemplateSync(work, user, workflows, tryDispatch);
+            return this.startWithAddedFile(work, user, workflows, tryDispatch);
         }
 
         const refusal = await tryDispatch();
@@ -3410,7 +3415,7 @@ export class DeployService {
                 phase: 'after-refusal',
             });
             if (isMissingAfterAll) {
-                return this.startAfterTemplateSync(work, user, workflows, tryDispatch);
+                return this.startWithAddedFile(work, user, workflows, tryDispatch);
             }
         }
 
@@ -3418,43 +3423,65 @@ export class DeployService {
     }
 
     /**
-     * The website repository has no deploy workflow at all: bring its template in, then start. A
-     * refusal after that is only logged: its text promises that the pages were not changed.
+     * The website repository has no workflow its hosting provider can start, as after a change of
+     * the provider: add that file, leave everything else as it is, then start.
      */
-    private async startAfterTemplateSync(
+    private async startWithAddedFile(
         work: Work,
         user: User,
         workflows: DeployWorkflows,
         tryDispatch: () => Promise<WorkflowStartRefusal | null>,
     ): Promise<WorkflowStart> {
         const { owner, repo, branch, workflowFiles } = workflows;
-        try {
-            this.logger.log(`No deploy workflow found. Updating repository for ${owner}/${repo}`);
-            await this.websiteUpdateService.updateRepository(work, user);
+        this.logger.log(`No deploy workflow found. Adding it to ${owner}/${repo}@${branch}`);
+        const update = await this.addStartFileSafe(work, user, workflows);
+        if (update.isFilled) {
             await this.createTriggerCommit(work, user);
-            await this.delay(3000);
+        }
+        await this.delay(3000);
 
-            const stillMissingAllWorkflows = await this.areAllWorkflowFilesMissing({
-                ...workflows,
-                phase: 'post-update',
+        const isStillMissing = await this.areAllWorkflowFilesMissing({
+            ...workflows,
+            phase: 'post-update',
+        });
+        if (isStillMissing) {
+            const detail = `${owner}/${repo}@${branch} does not contain any expected deployment workflow: ${workflowFiles.join(', ')}`;
+            this.logger.error(`Deployment cannot continue because ${detail}`);
+            const startFileUnknown: WorkflowStartRefusal = {
+                reason: 'start-file-unknown',
+                detail,
+            };
+            return { started: false, refusal: update.refusal ?? startFileUnknown };
+        }
+
+        const refusal = await tryDispatch();
+        if (!refusal) {
+            return { started: true, addedStartFiles: update.added };
+        }
+        this.logger.warn(`Workflow dispatch still failed after updating ${owner}/${repo}`);
+        const start = await this.startWithoutTemplate(work, user, workflows, refusal, tryDispatch);
+        return { ...start, addedStartFiles: update.added };
+    }
+
+    /**
+     * A failure is not the last word: another start may have added the file in the meantime, so the
+     * caller looks into the repository again.
+     */
+    private async addStartFileSafe(
+        work: Work,
+        user: User,
+        { owner, repo, branch, workflowFiles }: DeployWorkflows,
+    ): Promise<StartFileUpdate & { refusal?: WorkflowStartRefusal }> {
+        try {
+            return await this.websiteUpdateService.addMissingStartFile(work, user, {
+                branch,
+                workflowFiles,
             });
-            if (stillMissingAllWorkflows) {
-                this.logger.error(
-                    `Deployment cannot continue because ${owner}/${repo}@${branch} does not contain any expected deployment workflow: ${workflowFiles.join(', ')}`,
-                );
-                return { started: false };
-            }
-
-            const refusal = await tryDispatch();
-            if (!refusal) {
-                return { started: true };
-            }
-
-            this.logger.warn(`Workflow dispatch still failed after updating ${owner}/${repo}`);
-            return { started: false };
-        } catch (error: any) {
-            this.logger.error(`Failed to update repository for ${owner}/${repo}: ${error.message}`);
-            return { started: false };
+        } catch (error: unknown) {
+            const detail = error instanceof Error ? error.message : String(error);
+            this.logger.error(`Failed to add the start file to ${owner}/${repo}: ${detail}`);
+            const refusal: WorkflowStartRefusal = { reason: 'start-file-not-added', detail };
+            return { added: [], isFilled: false, refusal };
         }
     }
 
