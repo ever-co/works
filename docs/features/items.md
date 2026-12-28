@@ -140,7 +140,7 @@ Saving an unchanged body closes the dialog without creating a commit, so you nev
 | **Edit content**       | Always                                                     | Opens the markdown body dialog described above.                                                                                                              |
 | **Re-check source**    | The item has a source URL outside its own site             | Runs a single source-health check now and writes the verdict onto the item.                                                                                  |
 | **Apply suggestion**   | The last check proposed a better source URL                | Replaces `source_url` with the suggested one and resets the item's health to _unchecked_.                                                                    |
-| **Capture screenshot** | An outside source URL and at least one screenshot provider | Opens the provider dialog, captures the page and appends the image to the item.                                                                              |
+| **Capture screenshot** | An outside source URL and at least one screenshot provider | Opens the provider dialog, captures the page and saves the image as the first one of the item.                                                               |
 | **Delete**             | Always (editors)                                           | Confirms with _"This will remove {name} from the repository."_, and takes an optional **Reason** (max 500 characters) plus a **Create Pull Request** toggle. |
 
 **Edit details**, **Edit display**, **Edit tags**, **Edit price**, **Edit content** and **Delete** all offer the same **Create Pull Request** toggle: _"If enabled, changes are proposed via PR instead of direct commit."_
@@ -190,7 +190,7 @@ Per-item checks stay available from the row menu (**Re-check source**, **Apply s
 
 Image capture runs through a screenshot plugin; the platform ships the **Gotenberg**, **ScreenshotOne** and **Urlbox** screenshot plugins, and **Scrapfly** can also capture screenshots, and the Items page asks the API which providers are configured before offering the buttons.
 
-When you click **Capture Screenshot** (in the Add Item form) or **Capture screenshot** (in a row menu), the **Choose screenshot provider** dialog opens: _"Select which screenshot provider to use for this item."_ Pick a configured provider and click **Capture screenshot**. The captured image is appended to the item's images. Both entry points are hidden entirely when no provider is configured — see [Plugins](./plugins.md) to add one.
+When you click **Capture Screenshot** (in the Add Item form) or **Capture screenshot** (in a row menu), the **Choose screenshot provider** dialog opens: _"Select which screenshot provider to use for this item."_ Pick a configured provider and click **Capture screenshot**. In the form the image is saved together with the item. From the row menu it is saved right away, in front of the images the item has. If that fails the image stays on screen with **Save again**: the capture is not lost, and is not paid for twice. Both entry points are hidden entirely when no provider is configured — see [Plugins](./plugins.md) to add one.
 
 ## Bulk operations
 
