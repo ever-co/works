@@ -28,9 +28,9 @@ import { isAppWorkKind } from '@ever-works/contracts';
 import { showUpstreamCardOnOverview } from '@/lib/works/app-upstream-visibility';
 import { BudgetSummarySection } from '@/components/dashboard/BudgetSummarySection';
 import { GenerateStatusType } from '@/lib/api/enums';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { getAuthFromRequest } from '@/lib/auth';
 import { isAppLauncherEnabled } from '@/lib/feature-flags/app-launcher';
-import { notFound } from 'next/navigation';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('metadata.pages');
@@ -47,8 +47,8 @@ export default async function WorkOverviewPage({ params }: Params) {
     try {
         const workRes = await workAPI.get(id);
         work = workRes.work;
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     // PR-2 — my Missions that relate to this Work via explicit

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { workAPI, membersAPI, invitationsAPI } from '@/lib/api';
 import type { WorkInvitation } from '@/lib/api/invitations';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { MembersPage } from '@/components/works/detail/members/MembersPage';
 import { canManageMembers, isOwner } from '@/lib/permissions';
 import { notFound } from 'next/navigation';
@@ -28,8 +29,8 @@ export default async function WorkSettingsMembersPage({ params }: Params) {
 
         work = workResult.work;
         membersRes = membersResult;
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     if (!canManageMembers(work.userRole)) {
