@@ -53,6 +53,7 @@ import {
     SITE_FEATURE_ICONS,
     type SiteContent,
 } from './site-content.types';
+import type { SiteCopy } from './site-copy-marks';
 
 /** Posts written by the first generation of a blog. */
 export const BLOG_FIRST_RUN_POSTS = 5;
@@ -153,6 +154,11 @@ export interface SiteContentGenerationOptions {
      */
     hasSiteContent?: boolean;
     /**
+     * The parts of a landing page's copy a person changed. They stay as they are, so the model is
+     * told to write the other parts to go with them.
+     */
+    keptCopy?: SiteCopy;
+    /**
      * How many posts, pages or articles this run writes, in place of the
      * built-in first-run / update-run count: the `works.yml`
      * `spec.generation.posts_per_run` of a blog, `pages_per_run` of a website
@@ -216,8 +222,9 @@ export class SiteContentGeneratorService {
 
     /**
      * A landing page is its copy: one model call for every section, stored as
-     * `site.yml`. It has no items, so every run (first or update) rewrites the
-     * copy from the current brief.
+     * `site.yml`. It has no items, so every run (first or update) writes the
+     * copy from the current brief. What a person changed since the last run is
+     * put back over it when it is stored (`mergeKeptParts`).
      */
     private async generateLandingPage(
         work: WorkReference,
@@ -232,6 +239,7 @@ export class SiteContentGeneratorService {
             prompt: request.prompt,
             workName: request.name || work.name,
             workDescription: work.description,
+            keptCopy: options.keptCopy,
         };
         const name = 'Landing page copy';
         try {
