@@ -2,23 +2,27 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { Plus } from 'lucide-react';
 import type { ConversationSummaryView } from '@ever-works/contracts';
 import { listNamedConversations } from '@/app/actions/dashboard/conversations';
 import { CLOCK_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { isOnlyStorageNames } from '@/lib/ai/attachments';
 import { cn } from '@/lib/utils/cn';
+import { dateInputOf } from '@/lib/zoned-input';
 import { useChatContext } from '../ChatProvider';
 
 /** "09:14" today, "Mon" this week, "12 Aug" before that, in the page's language. */
 export function useActivityTimeText() {
     const dateTimeText = useDateTimeText();
+    const timeZone = usePageTimeZone();
 
     return (value: string, now: Date = new Date()): string => {
         const date = new Date(value);
         if (Number.isNaN(date.getTime())) return '';
-        const sameDay = date.toDateString() === now.toDateString();
-        if (sameDay) return dateTimeText(value, CLOCK_TIME);
+        const today = dateInputOf(now.toISOString(), timeZone);
+        const isToday = dateInputOf(value, timeZone) === today;
+        if (isToday) return dateTimeText(value, CLOCK_TIME);
         const days = (now.getTime() - date.getTime()) / 86_400_000;
         if (days < 7) return dateTimeText(value, { weekday: 'short' });
         return dateTimeText(value, { day: 'numeric', month: 'short' });
