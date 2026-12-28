@@ -35,7 +35,7 @@ import {
     type SchedulePausePreview,
     type ScheduleUndoSkipReason,
 } from './schedule-breaker.types';
-import type { ScheduleSourceType, ScheduleView } from './schedule-view.types';
+import type { SchedulePageFilters, ScheduleSourceType, ScheduleView } from './schedule-view.types';
 import { SchedulesService } from './schedules.service';
 
 /** The `action` of the entry that holds one batch, before and after its undo. */
@@ -214,10 +214,9 @@ export class ScheduleBreakerService {
         if (scope.scope === 'agent' && !scope.agentId) {
             throw new BadRequestException('Name the agent whose schedules to pause.');
         }
-        const filters = scope.scope === 'agent' ? { agentId: scope.agentId } : {};
         const { schedules, degraded } = await this.schedules.getTimedSchedules(
             { userId: ctx.userId, organizationId: ctx.organizationId },
-            filters,
+            filtersOf(scope),
             now,
         );
         return { rows: schedules.map((schedule) => schedule.view), degraded };
@@ -232,11 +231,10 @@ export class ScheduleBreakerService {
             from: new Date(now.getTime() - IN_FLIGHT_WINDOW_MS),
             to: new Date(now.getTime() + DAY_MS),
         };
-        const agentIds = scope.scope === 'agent' ? [scope.agentId] : [];
         return this.runs.countLedger(
             ctx.userId,
             window,
-            { statuses: ['queued', 'running'], agentIds },
+            { statuses: ['queued', 'running'], agentIds: agentIdsOf(scope) },
             { tenantId: ctx.tenantId, organizationId: ctx.organizationId },
         );
     }
@@ -321,8 +319,8 @@ export class ScheduleBreakerService {
         id: string,
     ): Promise<{ entry: ActivityLog; details: BatchDetails }> {
         const entry = await this.activityLog.findByIdAndUserId(id, ctx.userId);
-        const details = entry ? batchDetailsOf(entry) : null;
-        if (!entry || !details || !isOfWorkspace(entry, ctx)) {
+        const details = batchDetailsOf(entry);
+        if (!details || !isOfWorkspace(entry, ctx)) {
             throw new NotFoundException('This pause was not found.');
         }
         return { entry, details };
@@ -348,7 +346,7 @@ export class ScheduleBreakerService {
         const plan: UndoPlan = { rows: [], skipped: {} };
         for (const id of ids) {
             const row = byId.get(id);
-            const reason = row ? changedSince(row, details.paused[id]) : 'removed';
+            const reason = reasonToLeaveAlone(row, details.paused[id]);
             if (reason) plan.skipped[reason] = (plan.skipped[reason] ?? 0) + 1;
             else plan.rows.push(row);
         }
@@ -430,6 +428,16 @@ function alreadyUndone(): ConflictException {
     });
 }
 
+function filtersOf(scope: ScheduleBreakerScope): SchedulePageFilters {
+    if (scope.scope === 'agent') return { agentId: scope.agentId };
+    return {};
+}
+
+function agentIdsOf(scope: ScheduleBreakerScope): string[] {
+    if (scope.scope === 'agent') return [scope.agentId];
+    return [];
+}
+
 function canBePaused(row: ScheduleView): boolean {
     return row.enabled && row.controls?.pause === true;
 }
@@ -461,20 +469,29 @@ function markOf(row: ScheduleView): string {
     return createHash('sha256').update(state).digest('hex').slice(0, 12);
 }
 
-function changedSince(row: ScheduleView, mark: string): 'changed' | null {
+function reasonToLeaveAlone(
+    row: ScheduleView | undefined,
+    mark: string,
+): ScheduleUndoSkipReason | null {
+    if (!row) return 'removed';
     if (!isPaused(row)) return 'changed';
     if (mark && mark !== markOf(row)) return 'changed';
     return null;
 }
 
 function pausedSummary(details: BatchDetails): string {
-    const noun = details.pausedCount === 1 ? 'schedule' : 'schedules';
-    const paused = `Paused ${details.pausedCount} ${noun}`;
+    const paused = `Paused ${schedulesInWords(details.pausedCount)}`;
     if (details.scope !== 'agent') return `${paused} of the workspace`;
-    return details.forAgentName ? `${paused} of ${details.forAgentName}` : `${paused} of an agent`;
+    return `${paused} of ${details.forAgentName ?? 'an agent'}`;
 }
 
-function batchDetailsOf(entry: ActivityLog): BatchDetails | null {
+function schedulesInWords(count: number): string {
+    if (count === 1) return '1 schedule';
+    return `${count} schedules`;
+}
+
+function batchDetailsOf(entry: ActivityLog | null): BatchDetails | null {
+    if (!entry) return null;
     const isBatch =
         entry.action === SCHEDULES_PAUSED_TOGETHER ||
         entry.action === SCHEDULES_PAUSED_TOGETHER_UNDONE;
