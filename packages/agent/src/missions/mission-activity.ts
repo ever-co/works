@@ -16,6 +16,7 @@ export const MISSION_ACTIVITY_ACTION_TYPES: readonly ActivityActionType[] = [
 
 /** Rows of one page of `GET /me/missions/:id/activity`. */
 export const MISSION_ACTIVITY_PAGE_SIZE = 25;
+export const MISSION_ACTIVITY_MAX_PAGE_SIZE = 100;
 
 /** The details the page writes its sentences from. Anything else a record stores stays out. */
 const MISSION_ACTIVITY_TEXTS = ['outcome', 'reason', 'message'] as const;
