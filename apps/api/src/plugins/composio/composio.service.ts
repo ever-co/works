@@ -330,8 +330,11 @@ export class ComposioService {
                 });
                 found.push(...(answer.items ?? []));
                 cursor = answer.nextCursor ?? undefined;
-                if (!cursor) break;
+                if (!cursor) return found;
             }
+            this.logger.warn(
+                `Composio has more than ${found.length} events of ${sanitizeContext(toolkitSlug)}, the rest is not listed`,
+            );
             return found;
         } catch (error) {
             throw this.wrapComposioError(error, `list the events of ${toolkitSlug}`);

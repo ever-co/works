@@ -524,6 +524,23 @@ describe('ComposioService', () => {
             });
         });
 
+        it('listTriggerTypes stops at 500 events and says so in the log', async () => {
+            const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+            const sdk = buildSdkStub();
+            const page = Array.from({ length: 100 }, (_value, nr) => ({ slug: `GMAIL_${nr}` }));
+            (sdk.triggers.listTypes as jest.Mock).mockResolvedValue({
+                items: page,
+                nextCursor: 'more',
+            });
+            injectSdk(service, sdk);
+
+            const types = await service.listTriggerTypes('user-1', 'GMAIL');
+
+            expect(types).toHaveLength(500);
+            expect(warn).toHaveBeenCalledWith(expect.stringContaining('more than 500 events'));
+            warn.mockRestore();
+        });
+
         it('deleteTrigger returns true on success, false (swallowed) on failure', async () => {
             const sdk = buildSdkStub();
             (sdk.triggers.delete as jest.Mock).mockResolvedValue({ triggerId: 'tg_1' });
