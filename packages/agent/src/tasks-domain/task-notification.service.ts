@@ -7,6 +7,7 @@ import {
 } from '../entities/notification.types';
 import { TaskWatcherRepository } from '../database/repositories/task-side.repositories';
 import { RecordAccessPolicy } from '../record-visibility/record-access-policy.service';
+import { AgentRepository } from '../database/repositories/agent.repository';
 import { UserRepository } from '../database/repositories/user.repository';
 import { chatAuthorNamesFrom } from './task-chat-author-names';
 
@@ -34,6 +35,12 @@ export interface TaskNotificationContext {
     taskTitle: string;
     actorUserId?: string;
     actorAgentSlug?: string;
+    /** The Agent that did it, named by its own name. */
+    actorAgentId?: string;
+    /** An Agent did it, and nobody knows which one. */
+    isByAgent?: boolean;
+    /** No person and no Agent did it: a rule or the platform. */
+    isAutomatic?: boolean;
     fromStatus?: string;
     toStatus?: string;
     /**
@@ -76,16 +83,36 @@ function isAskedToReview(ctx: TaskNotificationContext): boolean {
     return ctx.extra?.ask === 'review';
 }
 
+const UNKNOWN_ACTOR = 'Someone';
+const UNKNOWN_AGENT = 'An Agent';
+
 /** What a Task in review waits for, to the person it waits for. */
 function askMessage(ctx: TaskNotificationContext, actor: string): string {
-    if (!isAskedToReview(ctx)) {
-        return `"${ctx.taskTitle}" is in review and waits for you to approve or reject it.`;
+    const isReview = isAskedToReview(ctx);
+    const what = isReview ? 'your review' : 'you to approve or reject it';
+    const isFromMove = ctx.toStatus !== undefined;
+    const isByKnownActor = actor !== UNKNOWN_ACTOR;
+    if (isFromMove && isByKnownActor) {
+        return `${actor} moved "${ctx.taskTitle}" to review. It waits for ${what}.`;
     }
-    if (ctx.actorUserId) return `${actor} asks you to review "${ctx.taskTitle}".`;
-    return `"${ctx.taskTitle}" is in review and waits for your review.`;
+    const isAskedDirectly = isReview && !isFromMove;
+    if (isAskedDirectly && ctx.actorUserId) {
+        return `${actor} asks you to review "${ctx.taskTitle}".`;
+    }
+    return `"${ctx.taskTitle}" is in review and waits for ${what}.`;
 }
 
-const UNKNOWN_ACTOR = 'Someone';
+function moveMessage(ctx: TaskNotificationContext, actor: string): string {
+    const way = `from ${ctx.fromStatus ?? '?'} to ${ctx.toStatus ?? '?'}`;
+    if (ctx.isAutomatic) return `"${ctx.taskTitle}" was moved ${way} automatically.`;
+    return `${actor} moved "${ctx.taskTitle}" ${way}.`;
+}
+
+/** The people this is about read who blocked the Task. A Task no one blocked by hand just is. */
+function blockedMessage(ctx: TaskNotificationContext, actor: string): string {
+    if (actor === UNKNOWN_ACTOR) return `"${ctx.taskTitle}" is blocked.`;
+    return `${actor} moved "${ctx.taskTitle}" to blocked.`;
+}
 
 /**
  * Tasks feature — Phase 18.4.
@@ -114,6 +141,7 @@ export class TaskNotificationService {
         // nobody else can have started to watch it.
         @Optional() private readonly accessPolicy?: RecordAccessPolicy,
         @Optional() private readonly users?: UserRepository,
+        @Optional() private readonly agents?: AgentRepository,
     ) {}
 
     async emit(
@@ -146,7 +174,6 @@ export class TaskNotificationService {
         if (uniqueRecipients.size === 0) return { sent: 0, recipients: 0 };
 
         const actor = await this.actorName(context);
-        const message = this.formatMessage(event, context, actor);
         const title = this.formatTitle(event, context);
         const type = TYPE_BY_EVENT[event];
         // Review-fix C7: the dedup key must be unique per FIRING of an
@@ -196,6 +223,9 @@ export class TaskNotificationService {
 
         let sent = 0;
         for (const userId of uniqueRecipients) {
+            const isMove = context.toStatus !== undefined;
+            const isOwnMove = isMove && userId === context.actorUserId;
+            const message = this.formatMessage(event, context, isOwnMove ? 'You' : actor);
             const dto: CreateNotificationDto = {
                 userId,
                 type,
@@ -210,6 +240,7 @@ export class TaskNotificationService {
                     taskSlug: context.taskSlug,
                     actorUserId: context.actorUserId,
                     actorAgentSlug: context.actorAgentSlug,
+                    ...(context.actorAgentId ? { actorAgentId: context.actorAgentId } : {}),
                     fromStatus: context.fromStatus,
                     toStatus: context.toStatus,
                     ...(context.extra ?? {}),
@@ -258,8 +289,12 @@ export class TaskNotificationService {
      */
     private async actorName(context: TaskNotificationContext): Promise<string> {
         if (context.actorAgentSlug) return `Agent @${context.actorAgentSlug}`;
+        const names = chatAuthorNamesFrom(this.users, this.agents);
+        if (context.actorAgentId) {
+            return (await names.nameOf('agent', context.actorAgentId)) ?? UNKNOWN_AGENT;
+        }
+        if (context.isByAgent) return UNKNOWN_AGENT;
         if (!context.actorUserId) return UNKNOWN_ACTOR;
-        const names = chatAuthorNamesFrom(this.users, undefined);
         const name = await names.nameOf('user', context.actorUserId);
         return name ?? UNKNOWN_ACTOR;
     }
@@ -301,13 +336,13 @@ export class TaskNotificationService {
             case 'task_mentioned':
                 return `${actor} mentioned you in "${ctx.taskTitle}".`;
             case 'task_status_changed':
-                return `${actor} moved "${ctx.taskTitle}" from ${ctx.fromStatus ?? '?'} to ${ctx.toStatus ?? '?'}.`;
+                return moveMessage(ctx, actor);
             case 'task_approval_requested':
                 return askMessage(ctx, actor);
             case 'task_changes_requested':
                 return `${actor} reviewed "${ctx.taskTitle}" and asks for changes. Open the Task to read them.`;
             case 'task_blocked':
-                return `"${ctx.taskTitle}" is blocked.`;
+                return blockedMessage(ctx, actor);
             case 'task_due_soon':
                 return `"${ctx.taskTitle}" is due soon.`;
             case 'task_recurrence_fired':
