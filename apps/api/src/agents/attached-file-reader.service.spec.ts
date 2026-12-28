@@ -1,5 +1,8 @@
 jest.mock('@ever-works/agent/agents', () => ({
     ATTACHED_FILE_MAX_BYTES: 100,
+    PersonFilesService: class PersonFilesService {},
+    isOutsideOwnWork: jest.requireActual('../../../../packages/agent/src/agents/own-work-run')
+        .isOutsideOwnWork,
     readFileText: async (_extractor: unknown, _file: unknown, readBytes: () => Promise<Buffer>) =>
         (await readBytes()).toString('utf-8'),
 }));
@@ -21,16 +24,20 @@ describe('AttachedFileReaderService', () => {
     const getUploadBytes = jest.fn();
     const listConversationUploads = jest.fn();
     const getObject = jest.fn();
+    const getOne = jest.fn();
+    const ofPlaces = jest.fn();
     const reader = new AttachedFileReaderService(
-        { listInputUploads } as never,
+        { listInputUploads, getOne } as never,
         { getUploadBytes } as never,
         {} as never,
         { listConversationUploads } as never,
         { getBackend: async () => ({ getObject }) } as never,
+        { ofPlaces } as never,
     );
     const addedAt = new Date('2026-12-28T09:00:00Z');
-    const taskRun = { agentId: 'agent-1', userId: 'person-1', taskId: 'task-1' };
-    const reply = { agentId: 'agent-1', userId: 'person-1', conversationMessageId: 'message-1' };
+    const run = { agentId: 'agent-1', userId: 'person-1', workId: 'work-1' };
+    const taskRun = { ...run, taskId: 'task-1', taskWorkIds: ['work-1'] };
+    const reply = { ...run, conversationMessageId: 'message-1' };
 
     beforeEach(() => {
         listInputUploads.mockReset().mockResolvedValue([
@@ -56,6 +63,8 @@ describe('AttachedFileReaderService', () => {
             },
         ]);
         getObject.mockReset().mockResolvedValue({ buffer: Buffer.from('We agree') });
+        getOne.mockReset().mockResolvedValue({ missionId: 'mission-1', ideaId: null });
+        ofPlaces.mockReset().mockResolvedValue([]);
     });
 
     it('opens the files of the Task the run works on, as the person of the run', async () => {
@@ -89,11 +98,52 @@ describe('AttachedFileReaderService', () => {
     });
 
     it('has no files for a run without a Task and without a conversation', async () => {
-        const files = await reader.filesOf({ agentId: 'agent-1', userId: 'person-1' });
+        const files = await reader.filesOf(run);
 
         expect(files).toEqual([]);
         expect(listInputUploads).not.toHaveBeenCalled();
         expect(listConversationUploads).not.toHaveBeenCalled();
+    });
+
+    it('opens the files of the Mission of the Task and those of the Agent', async () => {
+        const study = {
+            id: 'row-7',
+            filename: 'market study.pdf',
+            mimeType: 'application/pdf',
+            sizeBytes: 50,
+            storagePath: 'person-1/study.pdf',
+            addedAt,
+        };
+        ofPlaces.mockResolvedValue([
+            { place: 'mission', files: [study] },
+            { place: 'agent', files: [] },
+        ]);
+
+        const [mission, ofAgent] = await reader.standingFilesOf(taskRun);
+        const all = await reader.filesOf(taskRun);
+
+        const ids = { missionId: 'mission-1', ideaId: null, agentId: 'agent-1' };
+        expect(getOne).toHaveBeenCalledWith('person-1', 'task-1');
+        expect(ofPlaces).toHaveBeenCalledWith('person-1', ids);
+        expect(mission.files[0]).toMatchObject({ id: 'row-7', addedAt });
+        expect(mission.files[0]).not.toHaveProperty('storagePath');
+        expect(ofAgent.files).toEqual([]);
+        expect(all.map((file) => file.id)).toEqual(['row-1', 'row-7']);
+        await expect(all[1].readText()).resolves.toBe('We agree');
+        expect(getObject).toHaveBeenCalledWith('person-1/study.pdf');
+    });
+
+    it('keeps the files of the Agent out of a Task that is not part of its Work', async () => {
+        await reader.standingFilesOf({ ...taskRun, taskWorkIds: ['work-2'] });
+
+        expect(ofPlaces).toHaveBeenCalledWith('person-1', { missionId: 'mission-1', ideaId: null });
+    });
+
+    it('gives a run on an App Work the files of its Task only', async () => {
+        const files = await reader.filesOf({ ...taskRun, isAppWorkRun: true });
+
+        expect(files.map((file) => file.id)).toEqual(['row-1']);
+        expect(ofPlaces).not.toHaveBeenCalled();
     });
 
     it('passes on each refusal: the Task or the conversation is hidden, the Work may not be viewed', async () => {

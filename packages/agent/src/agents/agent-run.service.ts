@@ -21,6 +21,13 @@ import {
     type AgentRunKind,
 } from './prompt-assembler.service';
 import { readTaskWorkIds, RUN_TASK_READER, type RunTaskReader } from './run-task-works';
+import {
+    ATTACHED_FILE_READER,
+    GET_ATTACHED_FILE_TOOL,
+    type AttachedFileReader,
+    type AttachedFileRun,
+} from './agent-tools-attached-file';
+import { describeStandingFiles } from './standing-files';
 import { getCurrentPeriodStart, getNextPeriodStart } from './budget-period';
 import {
     AGENT_RUN_CHAT_BACK_POSTER,
@@ -377,6 +384,10 @@ export class AgentRunService {
         @Optional()
         @Inject(RUN_TASK_READER)
         private readonly runTasks?: RunTaskReader,
+        // Bound API-side. Unbound: a run is not told of the files of its Mission, Idea and Agent.
+        @Optional()
+        @Inject(ATTACHED_FILE_READER)
+        private readonly attachedFiles?: AttachedFileReader,
     ) {}
 
     /** APW-08 T43 — the evolve-loop events over the App Works sanitizer (built on first use). */
@@ -1038,6 +1049,7 @@ export class AgentRunService {
         const appWorkTask = this.toolService
             ? await this.classifyAppWorkRun(context, agent, ownerChatTurn)
             : false;
+        const taskWorkIds = await this.readWorksOfTask(context);
         const resolvedDescriptors: AgentToolDescriptor[] = this.toolService
             ? await this.resolveToolsForRun(
                   agent,
@@ -1048,7 +1060,7 @@ export class AgentRunService {
                   context.taskId,
                   ownerChatTurn,
                   appWorkTask,
-                  await this.readWorksOfTask(context),
+                  taskWorkIds,
                   context.conversationMessageId,
               )
             : [];
@@ -1125,8 +1137,17 @@ export class AgentRunService {
         }));
         const descriptorByName = new Map(toolDescriptors.map((d) => [d.name, d]));
 
+        const standingFiles = await this.describeStandingFiles(toolDescriptors, {
+            agentId: agent.id,
+            userId: agent.userId,
+            workId: agent.workId,
+            taskId: context.taskId,
+            taskWorkIds,
+            isAppWorkRun: appWorkTask,
+        });
+        const systemMessage = [prompt.systemMessage, standingFiles].filter(Boolean).join('\n\n');
         const messages: AgentAiMessage[] = [
-            { role: 'system', content: prompt.systemMessage },
+            { role: 'system', content: systemMessage },
             { role: 'user', content: prompt.userMessage },
         ];
 
@@ -2451,6 +2472,22 @@ export class AgentRunService {
                 }`,
             );
             return true;
+        }
+    }
+
+    /** Null too for a run that has no tool to open them with. Never throws. */
+    private async describeStandingFiles(
+        tools: readonly AgentToolDescriptor[],
+        run: AttachedFileRun,
+    ): Promise<string | null> {
+        const canOpen = tools.some((tool) => tool.name === GET_ATTACHED_FILE_TOOL);
+        if (!this.attachedFiles || !canOpen) return null;
+        try {
+            return await describeStandingFiles(this.attachedFiles, run);
+        } catch (err) {
+            const reason = err instanceof Error ? err.message : String(err);
+            this.logger.warn(`Agent ${run.agentId}: its run is not told of its files: ${reason}`);
+            return null;
         }
     }
 
