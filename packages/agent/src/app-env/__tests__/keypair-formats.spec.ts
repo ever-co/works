@@ -1,4 +1,4 @@
-import { createPrivateKey, createPublicKey, sign, verify, type JsonWebKey } from 'node:crypto';
+import { createPrivateKey, createPublicKey, sign, verify, type webcrypto } from 'node:crypto';
 import { DataSource } from 'typeorm';
 import type { AppSpec } from '@ever-works/contracts';
 import { ENTITIES } from '../../database/_entities-inventory';
@@ -24,7 +24,7 @@ const DATA = Buffer.from('ever-works raw keypair signature check');
 const BASE64URL = /^[A-Za-z0-9_-]+$/;
 
 /** The public JWK of a raw pair, rebuilt from nothing but its public half. */
-function publicJwk(type: 'ed25519' | 'ec-p256', publicValue: string): JsonWebKey {
+function publicJwk(type: 'ed25519' | 'ec-p256', publicValue: string): webcrypto.JsonWebKey {
     if (type === 'ed25519') {
         return { kty: 'OKP', crv: 'Ed25519', x: publicValue };
     }

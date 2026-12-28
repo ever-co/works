@@ -37,7 +37,7 @@ describe('WorkMetricsService (SQLite)', () => {
             slug: `user-${id}`,
             password: 'unused',
         });
-    const addWork = async (kind: string, userId: string, organizationId?: string) => {
+    const addWork = async (kind: Work['kind'], userId: string, organizationId?: string) => {
         const id = randomUUID();
         const slug = `work-${id}`;
         await dataSource

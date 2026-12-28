@@ -1,10 +1,10 @@
 import { Logger } from '@nestjs/common';
-import { eventSourceFailureNeedsAttention, readEventSourceFailure } from '@ever-works/contracts';
-import type {
-    EventSourcePullInput,
-    EventSourcePullResult,
-    IngestedEventEnvelope,
-} from '@ever-works/plugin';
+import {
+    eventSourceFailureNeedsAttention,
+    readEventSourceFailure,
+    type IngestedEventEnvelope,
+} from '@ever-works/contracts';
+import type { EventSourcePullInput, EventSourcePullResult } from '@ever-works/plugin';
 import { DataSource } from 'typeorm';
 import type { ActivityLogService } from '../../activity-log/activity-log.service';
 import { IngestCursor } from '../../entities/ingest-cursor.entity';
