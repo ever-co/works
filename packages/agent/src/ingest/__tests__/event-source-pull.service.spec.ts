@@ -335,9 +335,11 @@ describe('EventSourcePullService', () => {
                 until: WINDOW.until,
                 settings: { apiKey: 'secret-key' },
             });
-            expect(ingestMock).toHaveBeenCalledWith('user-1', [
-                makeEnvelope('zoom-connector', 'old-1'),
-            ]);
+            expect(ingestMock).toHaveBeenCalledWith(
+                'user-1',
+                [makeEnvelope('zoom-connector', 'old-1')],
+                { historyBefore: expect.any(Date) },
+            );
             expect(result).toMatchObject({
                 supported: true,
                 pages: 1,
@@ -376,7 +378,108 @@ describe('EventSourcePullService', () => {
             // Advancing the watermark from a HISTORICAL sweep would skip
             // everything between the backfill window and now.
             expect(cursorSaveMock).not.toHaveBeenCalled();
-            expect(cursorRepository.findByUserAndPlugin).not.toHaveBeenCalled();
+        });
+
+        it('counts as history only what lies before the reading position', async () => {
+            const plugin = addBackfillSource('zoom-connector');
+            const events = [makeEnvelope('zoom-connector', 'old-1')];
+            plugin.backfill.mockResolvedValue({ events, complete: true });
+            const watermark = new Date('2026-07-20T00:00:00.000Z');
+            cursorRows.set(cursorKey('user-1', 'zoom-connector'), { watermark });
+
+            await makeService().backfillSource('user-1', 'zoom-connector', WINDOW);
+
+            expect(ingestMock).toHaveBeenCalledWith('user-1', events, {
+                historyBefore: watermark,
+            });
+        });
+
+        it('keeps what was read when the service stops answering, and says why', async () => {
+            const plugin = addBackfillSource('zoom-connector');
+            const events = [makeEnvelope('zoom-connector', 'old-1')];
+            plugin.backfill
+                .mockResolvedValueOnce({ events, nextCursor: 'page-2' })
+                .mockRejectedValueOnce(Object.assign(new Error('slow down'), { status: 429 }));
+
+            const result = await makeService().backfillSource('user-1', 'zoom-connector', WINDOW);
+
+            expect(result).toMatchObject({
+                inserted: 1,
+                complete: false,
+                nextCursor: 'page-2',
+                stoppedBy: 'rate_limited',
+            });
+        });
+
+        it('says that the settings are missing', async () => {
+            const plugin = addBackfillSource('zoom-connector');
+            const missing = Object.assign(new Error('no key'), {
+                name: 'EventSourceNotConfiguredError',
+            });
+            plugin.backfill.mockRejectedValue(missing);
+
+            const result = await makeService().backfillSource('user-1', 'zoom-connector', WINDOW);
+
+            expect(result).toMatchObject({ pages: 0, stoppedBy: 'not_configured' });
+            expect(result.nextCursor).toBeUndefined();
+        });
+
+        describe('when the pages take long', () => {
+            beforeEach(() => jest.useFakeTimers());
+            afterEach(() => jest.useRealTimers());
+
+            it('begins no page after 25 seconds and hands the position back', async () => {
+                const plugin = addBackfillSource('zoom-connector');
+                plugin.backfill.mockImplementation(async () => {
+                    jest.setSystemTime(Date.now() + 13_000);
+                    return { events: [], nextCursor: 'more' };
+                });
+
+                const service = makeService();
+                const result = await service.backfillSource('user-1', 'zoom-connector', WINDOW);
+
+                expect(plugin.backfill).toHaveBeenCalledTimes(2);
+                expect(result).toMatchObject({ pages: 2, complete: false, nextCursor: 'more' });
+                expect(result.stoppedBy).toBeUndefined();
+            });
+
+            it('takes over the late answer of a page instead of asking again', async () => {
+                const plugin = addBackfillSource('zoom-connector');
+                let answerLate: (page: object) => void = () => undefined;
+                plugin.backfill
+                    .mockResolvedValueOnce({ events: [], nextCursor: 'page-2' })
+                    .mockReturnValueOnce(new Promise((resolve) => (answerLate = resolve)));
+
+                const service = makeService();
+                const run = service.backfillSource('user-1', 'zoom-connector', WINDOW);
+                await jest.advanceTimersByTimeAsync(50_000);
+                const first = await run;
+                expect(first).toMatchObject({ pages: 1, nextCursor: 'page-2' });
+                expect(first.stoppedBy).toBeUndefined();
+
+                answerLate({ events: [makeEnvelope('zoom-connector', 'old-2')] });
+                const second = await service.backfillSource('user-1', 'zoom-connector', {
+                    ...WINDOW,
+                    cursor: first.nextCursor,
+                });
+                expect(second).toMatchObject({ inserted: 1, complete: true });
+                expect(plugin.backfill).toHaveBeenCalledTimes(2);
+            });
+        });
+
+        it('tells a source that is off from one that cannot bring in older items', async () => {
+            addSource('slack-connector');
+            addBackfillSource('zoom-connector');
+            const service = makeService();
+
+            expect(await service.backfillAbility('user-1', 'zoom-connector')).toBe('supported');
+            expect(await service.backfillAbility('user-1', 'slack-connector')).toBe(
+                'not_supported',
+            );
+            expect(await service.backfillAbility('user-1', 'unknown')).toBe('not_enabled');
+
+            (registry.isPluginEnabledForScope as unknown as jest.Mock).mockResolvedValue(false);
+            expect(await service.backfillAbility('user-1', 'zoom-connector')).toBe('not_enabled');
         });
 
         it('refuses to backfill a plugin the user has not enabled', async () => {
