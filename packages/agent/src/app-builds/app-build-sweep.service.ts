@@ -171,6 +171,13 @@ export const APP_BUILD_TIMEOUT_MINUTES_MAX = 180;
  */
 export const APP_BUILD_LAST_QUESTIONS_PER_TICK = 20;
 
+/**
+ * How long one tick goes on asking last questions. A build service that hangs instead
+ * of failing would otherwise hold the tick past {@link APP_BUILD_SWEEP_LOCK_MAX_LIFETIME_MS},
+ * and keep the passes behind this one waiting.
+ */
+export const APP_BUILD_LAST_QUESTIONS_BUDGET_MS = 90_000;
+
 const MINUTE_MS = 60_000;
 
 /** The watch did not reach the build service at all, so its silence proves nothing. */
@@ -661,6 +668,7 @@ export class AppBuildSweepService {
         );
 
         const timeouts = new Map<string, number>();
+        const askingSince = Date.now();
         let asked = 0;
         let marked = 0;
         let finalized = 0;
@@ -668,7 +676,9 @@ export class AppBuildSweepService {
         let answered = 0;
 
         for (const build of candidates) {
-            if (asked >= APP_BUILD_LAST_QUESTIONS_PER_TICK) {
+            const enoughAsked = asked >= APP_BUILD_LAST_QUESTIONS_PER_TICK;
+            const outOfTime = Date.now() - askingSince >= APP_BUILD_LAST_QUESTIONS_BUDGET_MS;
+            if (enoughAsked || outOfTime) {
                 break;
             }
             try {

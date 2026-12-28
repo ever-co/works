@@ -4,6 +4,7 @@ import { ENTITIES } from '../../database/_entities-inventory';
 import { AppBuildRepository } from '../../database/repositories/app-build.repository';
 import { WorkBuild } from '../../entities/work-build.entity';
 import {
+    APP_BUILD_LAST_QUESTIONS_BUDGET_MS,
     APP_BUILD_LAST_QUESTIONS_PER_TICK,
     AppBuildSweepService,
 } from '../app-build-sweep.service';
@@ -194,5 +195,24 @@ describe('AppBuildSweepService: Builds that started and never came back', () => 
 
         expect(run).toHaveBeenCalledTimes(APP_BUILD_LAST_QUESTIONS_PER_TICK);
         expect(run.mock.calls[0]).toEqual([{ buildId: oldest.id, reason: 'sweep' }]);
+    });
+
+    it('stops asking for this tick when the build service hangs before it fails', async () => {
+        const oldest = await seedStarted({ startedAt: new Date(NOW - 10 * DEADLINE) });
+        const next = await seedStarted();
+        let clock = NOW;
+        const time = jest.spyOn(Date, 'now').mockImplementation(() => clock);
+        const run = jest.fn(async () => {
+            clock += APP_BUILD_LAST_QUESTIONS_BUDGET_MS;
+            throw new Error('timed out');
+        });
+        const h = harness(run);
+
+        await h.sweeps.sweep(NOW);
+        time.mockRestore();
+
+        expect(run).toHaveBeenCalledTimes(1);
+        expect((await stored(oldest.id)).failureClass).toBe('lost');
+        expect((await stored(next.id)).status).toBe('running');
     });
 });
