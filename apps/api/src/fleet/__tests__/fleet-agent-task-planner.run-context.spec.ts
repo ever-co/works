@@ -143,6 +143,7 @@ describe('FleetAgentTaskPlannerService — run context', () => {
             missions?: boolean;
             goals?: boolean;
             uploads?: Array<Record<string, unknown>>;
+            places?: jest.Mock;
         } = {},
     ) =>
         new FleetAgentTaskPlannerService(
@@ -179,6 +180,7 @@ describe('FleetAgentTaskPlannerService — run context', () => {
                     ),
             } as never,
             { findByIds: jest.fn().mockResolvedValue(opts.uploads ?? []) } as never,
+            opts.places && ({ ofPlaces: opts.places } as never),
         );
 
     const instructions = async (planner = build()): Promise<string> =>
@@ -617,6 +619,39 @@ describe('FleetAgentTaskPlannerService — run context', () => {
             expect(warn).toHaveBeenCalledWith(
                 expect.stringContaining("the list of the Task's files was left out"),
             );
+        });
+    });
+
+    describe('the files of the Mission, the Idea and the Agent', () => {
+        const places = jest.fn();
+
+        beforeEach(() => {
+            places.mockReset().mockResolvedValue([
+                { place: 'mission', files: [{ filename: 'market study.pdf' }] },
+                { place: 'idea', files: [] },
+                { place: 'agent', files: [{ filename: 'style guide.pdf' }] },
+            ]);
+        });
+
+        it('are named after the brief, without a tool that is not there', async () => {
+            const text = section(await instructions(build({ places })), 'TASK');
+
+            expect(text).toMatch(
+                /the Mission of this Task\. You cannot open[\s\S]*market study\.pdf/,
+            );
+            expect(text).toMatch(/on your own page[\s\S]*style guide\.pdf/);
+            expect(text).not.toContain('the Idea of this Task');
+            expect(text).not.toContain('getAttachedFile');
+        });
+
+        it('change nothing when they cannot be read', async () => {
+            places.mockRejectedValue(new Error('connection reset'));
+
+            const text = await instructions(build({ places }));
+
+            expect(text).not.toContain('attached_files');
+            expect(text).toContain('# OUTPUT CONTRACT');
+            expect(warn).toHaveBeenCalledWith(expect.stringContaining('Other files skipped'));
         });
     });
 
