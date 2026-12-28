@@ -99,6 +99,7 @@ export function AgentModelPanel({
                 providerPluginId={usedProviderId}
                 providers={modelProviders}
                 canManage={canManageModels}
+                opensInNewTab
             />
             {isOwn && !hasOwnChoice(pair) && (
                 <p className="text-xs text-text-muted dark:text-text-muted-dark">
