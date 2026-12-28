@@ -320,6 +320,51 @@ function filterQuery(params: GetSchedulePageParams): URLSearchParams {
     return query;
 }
 
+/** Everything of the workspace, or the schedules of one Agent. */
+export type ScheduleBreakerScope = { scope: 'workspace' } | { scope: 'agent'; agentId: string };
+
+/** What a pause of many schedules would do, asked before the person confirms. */
+export interface SchedulePausePreview {
+    agentName: string | null;
+    count: number;
+    includesHeartbeat: boolean;
+    /** Missions among them: each is paused as a whole. */
+    missionCount: number;
+    /** On, and staying on: steered elsewhere, or not this person's to pause. */
+    leftOutCount: number;
+    /** Going on or waiting. A pause never stops them. */
+    inFlightRunCount: number;
+    limit: number;
+    tooMany: boolean;
+    degraded: ScheduleSourceType[];
+}
+
+/** A pause of many schedules that can still be undone. */
+export interface ScheduleBulkPause {
+    bulkActionId: string;
+    scope: ScheduleBreakerScope['scope'];
+    agentId: string | null;
+    agentName: string | null;
+    pausedCount: number;
+    pausedAt: string;
+    undoUntil: string;
+    undoSecondsLeft: number;
+}
+
+export interface ScheduleBulkPauseResult extends ScheduleBulkPause {
+    includedHeartbeat: boolean;
+    inFlightRunCount: number;
+    skipped: number;
+    degraded: ScheduleSourceType[];
+}
+
+export interface ScheduleBulkUndoResult {
+    bulkActionId: string;
+    restored: number;
+    skipped: number;
+    skippedReasons: Partial<Record<'changed' | 'removed' | 'failed', number>>;
+}
+
 export const schedulesAPI = {
     getAll: async (params?: GetSchedulesParams): Promise<ScheduleEntry[]> => {
         const searchParams = new URLSearchParams();
@@ -390,4 +435,27 @@ export const schedulesAPI = {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ agentId }),
         }),
+
+    previewPauseAll: async (scope: ScheduleBreakerScope): Promise<SchedulePausePreview> => {
+        const query = new URLSearchParams(scope);
+        return serverFetch<SchedulePausePreview>(`/schedules/disable-all/preview?${query}`);
+    },
+
+    pauseAll: async (
+        body: ScheduleBreakerScope & { confirm?: string },
+    ): Promise<ScheduleBulkPauseResult> =>
+        serverFetch<ScheduleBulkPauseResult>('/schedules/disable-all', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+        }),
+
+    getLatestBulkPause: async (): Promise<{ batch: ScheduleBulkPause | null }> =>
+        serverFetch<{ batch: ScheduleBulkPause | null }>('/schedules/bulk/latest'),
+
+    undoBulkPause: async (bulkActionId: string): Promise<ScheduleBulkUndoResult> =>
+        serverFetch<ScheduleBulkUndoResult>(
+            `/schedules/bulk/${encodeURIComponent(bulkActionId)}/undo`,
+            { method: 'POST' },
+        ),
 };
