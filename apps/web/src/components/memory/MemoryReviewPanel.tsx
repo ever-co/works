@@ -156,22 +156,22 @@ export function MemoryReviewPanel() {
                     <li
                         key={doc.id}
                         data-testid="memory-review-row"
-                        className="flex items-center justify-between gap-3 py-2"
+                        className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2"
                     >
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1 basis-60">
                             <p
                                 dir="auto"
-                                className="truncate text-sm text-text dark:text-text-dark"
+                                className="wrap-break-word text-sm text-text dark:text-text-dark"
                             >
                                 {doc.title}
                             </p>
                             <p
                                 dir="auto"
                                 className={cn(
-                                    'truncate text-xs',
+                                    'text-xs',
                                     failed.has(doc.id)
-                                        ? 'text-danger'
-                                        : 'text-text-muted dark:text-text-muted-dark',
+                                        ? 'wrap-break-word text-danger'
+                                        : 'truncate text-text-muted dark:text-text-muted-dark',
                                 )}
                                 data-testid={failed.has(doc.id) ? 'memory-review-error' : undefined}
                             >

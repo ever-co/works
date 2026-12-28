@@ -127,6 +127,19 @@ describe('MemoryReviewPanel when the queue could not be read', () => {
         expect(screen.queryByRole('alert')).toBeNull();
     });
 
+    it('shows the whole title and the whole error of a row on a narrow screen', async () => {
+        fetchMock.mockImplementationOnce(async () => Response.json(ONE_ROW));
+        fetchMock.mockImplementationOnce(async () => new Response('', { status: 500 }));
+        render(<MemoryReviewPanel />);
+        fireEvent.click(await screen.findByTestId('memory-review-accept'));
+
+        const error = await screen.findByTestId('memory-review-error');
+        expect(error).toHaveTextContent('acceptFailed');
+        expect(error).not.toHaveClass('truncate');
+        expect(screen.getByText('Merged notes')).not.toHaveClass('truncate');
+        expect(screen.getByTestId('memory-review-row')).toHaveClass('flex-wrap');
+    });
+
     it('stays hidden when nothing waits', async () => {
         fetchMock.mockImplementation(async () => Response.json({ items: [] }));
         const { container } = render(<MemoryReviewPanel />);
