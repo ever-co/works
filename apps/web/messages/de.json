@@ -16370,6 +16370,40 @@
                 "title": "Merge-Richtlinie",
                 "subtitle": "Legt fest, ob Agenten die Pull Requests, die sie in dieser Organisation öffnen, zusammenführen dürfen. Untergeordnete Works und Agenten können jedes einzelne Feld weiterhin überschreiben."
             },
+            "agentEmail": {
+                "title": "E-Mails der Agenten",
+                "subtitle": "So senden die Agenten dieser Organisation E-Mails. Ein Agent mit eigenen Einstellungen behält sie.",
+                "readOnly": "Nur ein Administrator dieser Organisation kann diese Regeln ändern.",
+                "loadFailed": "Die E-Mail-Regeln konnten nicht geladen werden.",
+                "retry": "Erneut versuchen",
+                "modePlatform": "Wie von der Plattform festgelegt: {mode}",
+                "mode": {
+                    "draft-review": "Entwurf zur Prüfung",
+                    "auto-send": "Automatischer Versand"
+                },
+                "modeDraftReview": "Entwurf zur Prüfung: Nichts wird gesendet, bis eine Person es genehmigt",
+                "modeAutoSend": "Automatischer Versand: Agenten senden selbstständig, innerhalb der Limits unten",
+                "autoSendConfirm": "Freigabepflicht ausschalten? Jeder Agent ohne eigene Einstellungen sendet dann E-Mails, die vorher niemand gelesen hat, auch an Personen, denen er noch nie geschrieben hat. Die Versandlimits gelten weiterhin.",
+                "limitsHint": "Lassen Sie ein Feld leer, damit der Wert der Plattform gilt. 0 bedeutet kein Limit. Ein Limit für einen einzelnen Agenten hat Vorrang vor dem Limit hier.",
+                "perAgent": "Für jeden Agenten",
+                "perAccount": "Für alle Agenten einer Person zusammen",
+                "perAccountHint": "Zählt jede E-Mail, die vom Konto einer Person gesendet wird, in allen Organisationen.",
+                "monthlySends": "Gesendete E-Mails pro 30 Tage",
+                "platformLimit": "Plattform: {limit, number}",
+                "platformNoLimit": "Plattform: kein Limit",
+                "noLimit": "Kein Limit",
+                "saveFailed": "Die Regeln konnten nicht gespeichert werden. Ihre Eingaben sind noch da, bitte versuchen Sie es erneut.",
+                "forbidden": "Nur ein Administrator dieser Organisation kann diese Regeln ändern. Es wurde nichts gespeichert.",
+                "agents": {
+                    "title": "Ihre Agenten in dieser Organisation",
+                    "hint": "Die Agenten anderer Mitglieder folgen diesen Regeln ebenfalls, stehen aber nicht in dieser Liste.",
+                    "loadFailed": "Ihre Agenten konnten nicht geladen werden.",
+                    "empty": "Sie haben keine Agenten in dieser Organisation.",
+                    "followsRules": "Folgt diesen Regeln",
+                    "ownMode": "Eigene Freigabeeinstellung: {mode}",
+                    "ownModeAndLimits": "Eigene Freigabeeinstellung: {mode}. Eigene Limits."
+                }
+            },
             "members": {
                 "title": "Mitglieder",
                 "subtitle": "Laden Sie Personen in diese Organisation ein und verwalten Sie, wer Zugriff hat.",

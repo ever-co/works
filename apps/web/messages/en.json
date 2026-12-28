@@ -16548,6 +16548,40 @@
                 "title": "Merge policy",
                 "subtitle": "Whether agents may land the pull requests they open in this Organization. Works and Agents underneath can still override any single field."
             },
+            "agentEmail": {
+                "title": "Agent email",
+                "subtitle": "How the agents of this organization send email. An agent with settings of its own keeps them.",
+                "readOnly": "Only an administrator of this organization can change these rules.",
+                "loadFailed": "The email rules could not be loaded.",
+                "retry": "Try again",
+                "modePlatform": "As set by the platform: {mode}",
+                "mode": {
+                    "draft-review": "Draft for review",
+                    "auto-send": "Auto-send"
+                },
+                "modeDraftReview": "Draft for review: nothing is sent until a person approves it",
+                "modeAutoSend": "Auto-send: agents send on their own, within the limits below",
+                "autoSendConfirm": "Turn off the approval gate? Every agent without settings of its own will send email that nobody has read first, also to people it has never written to. Send limits still apply.",
+                "limitsHint": "Leave a field empty to keep what the platform sets. 0 means no limit. A limit set for a single agent wins over the one here.",
+                "perAgent": "For each agent",
+                "perAccount": "For all agents of one person together",
+                "perAccountHint": "Counts every email sent from one person's account, in all organizations.",
+                "monthlySends": "Sends per 30 days",
+                "platformLimit": "Platform: {limit, number}",
+                "platformNoLimit": "Platform: no limit",
+                "noLimit": "No limit",
+                "saveFailed": "The rules could not be saved. What you entered is still here, please try again.",
+                "forbidden": "Only an administrator of this organization can change these rules. Nothing was saved.",
+                "agents": {
+                    "title": "Your agents in this organization",
+                    "hint": "Agents of other members follow these rules too, but are not listed here.",
+                    "loadFailed": "Your agents could not be loaded.",
+                    "empty": "You have no agents in this organization.",
+                    "followsRules": "Follows these rules",
+                    "ownMode": "Own approval setting: {mode}",
+                    "ownModeAndLimits": "Own approval setting: {mode}. Own limits."
+                }
+            },
             "members": {
                 "title": "Members",
                 "subtitle": "Invite people to this organization and manage who has access.",

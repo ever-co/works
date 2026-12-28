@@ -16371,6 +16371,40 @@
                 "title": "Zasady scalania",
                 "subtitle": "Określa, czy agenci mogą scalać pull requesty, które otwierają w tej organizacji. Należące do niej Works i agenci nadal mogą nadpisać każde pole z osobna."
             },
+            "agentEmail": {
+                "title": "E-maile agentów",
+                "subtitle": "Jak agenci tej organizacji wysyłają e-maile. Agent z własnymi ustawieniami je zachowuje.",
+                "readOnly": "Tylko administrator tej organizacji może zmienić te zasady.",
+                "loadFailed": "Nie udało się wczytać zasad wysyłania e-maili.",
+                "retry": "Spróbuj ponownie",
+                "modePlatform": "Zgodnie z ustawieniem platformy: {mode}",
+                "mode": {
+                    "draft-review": "Szkic do sprawdzenia",
+                    "auto-send": "Wysyłanie automatyczne"
+                },
+                "modeDraftReview": "Szkic do sprawdzenia: nic nie zostanie wysłane, dopóki ktoś tego nie zatwierdzi",
+                "modeAutoSend": "Wysyłanie automatyczne: agenci wysyłają samodzielnie, w granicach poniższych limitów",
+                "autoSendConfirm": "Wyłączyć etap zatwierdzania? Każdy agent bez własnych ustawień będzie wysyłać e-maile, których nikt wcześniej nie przeczytał, także do osób, do których nigdy nie pisał. Limity wysyłania nadal obowiązują.",
+                "limitsHint": "Pozostaw pole puste, aby obowiązywało ustawienie platformy. 0 oznacza brak limitu. Limit ustawiony dla pojedynczego agenta ma pierwszeństwo przed limitem podanym tutaj.",
+                "perAgent": "Dla każdego agenta",
+                "perAccount": "Dla wszystkich agentów jednej osoby łącznie",
+                "perAccountHint": "Liczy każdy e-mail wysłany z konta jednej osoby, we wszystkich organizacjach.",
+                "monthlySends": "Wysłane na 30 dni",
+                "platformLimit": "Platforma: {limit, number}",
+                "platformNoLimit": "Platforma: bez limitu",
+                "noLimit": "Bez limitu",
+                "saveFailed": "Nie udało się zapisać zasad. Wpisane wartości nadal tu są, spróbuj ponownie.",
+                "forbidden": "Tylko administrator tej organizacji może zmienić te zasady. Nic nie zostało zapisane.",
+                "agents": {
+                    "title": "Twoi agenci w tej organizacji",
+                    "hint": "Agenci innych członków też stosują te zasady, ale nie ma ich na tej liście.",
+                    "loadFailed": "Nie udało się wczytać Twoich agentów.",
+                    "empty": "Nie masz agentów w tej organizacji.",
+                    "followsRules": "Stosuje te zasady",
+                    "ownMode": "Własne ustawienie zatwierdzania: {mode}",
+                    "ownModeAndLimits": "Własne ustawienie zatwierdzania: {mode}. Własne limity."
+                }
+            },
             "members": {
                 "title": "Członkowie",
                 "subtitle": "Zapraszaj osoby do tej organizacji i zarządzaj tym, kto ma dostęp.",

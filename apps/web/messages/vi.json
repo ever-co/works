@@ -16371,6 +16371,40 @@
                 "title": "Chính sách hợp nhất",
                 "subtitle": "Quy định việc Agent có được hợp nhất các pull request do chính chúng mở trong Tổ chức này hay không. Các Work và Agent bên dưới vẫn có thể ghi đè từng trường riêng lẻ."
             },
+            "agentEmail": {
+                "title": "Email của Agent",
+                "subtitle": "Cách các Agent của tổ chức này gửi email. Agent có cài đặt riêng vẫn giữ cài đặt đó.",
+                "readOnly": "Chỉ quản trị viên của tổ chức này mới có thể thay đổi các quy tắc này.",
+                "loadFailed": "Không thể tải các quy tắc email.",
+                "retry": "Thử lại",
+                "modePlatform": "Theo thiết lập của nền tảng: {mode}",
+                "mode": {
+                    "draft-review": "Soạn nháp để xem lại",
+                    "auto-send": "Tự động gửi"
+                },
+                "modeDraftReview": "Soạn nháp để xem lại: không có gì được gửi cho đến khi có người phê duyệt",
+                "modeAutoSend": "Tự động gửi: các Agent tự gửi trong các giới hạn bên dưới",
+                "autoSendConfirm": "Tắt bước phê duyệt? Mọi Agent không có cài đặt riêng sẽ gửi email mà chưa ai đọc trước, kể cả đến những người chưa từng được Agent viết thư. Giới hạn gửi vẫn được áp dụng.",
+                "limitsHint": "Để trống một trường để giữ giá trị của nền tảng. 0 nghĩa là không giới hạn. Giới hạn đặt cho riêng một Agent được ưu tiên hơn giới hạn ở đây.",
+                "perAgent": "Cho mỗi Agent",
+                "perAccount": "Cho tất cả Agent của một người cộng lại",
+                "perAccountHint": "Tính mọi email được gửi từ tài khoản của một người, trong tất cả các tổ chức.",
+                "monthlySends": "Lượt gửi mỗi 30 ngày",
+                "platformLimit": "Nền tảng: {limit, number}",
+                "platformNoLimit": "Nền tảng: không giới hạn",
+                "noLimit": "Không giới hạn",
+                "saveFailed": "Không thể lưu các quy tắc. Nội dung bạn nhập vẫn còn ở đây, vui lòng thử lại.",
+                "forbidden": "Chỉ quản trị viên của tổ chức này mới có thể thay đổi các quy tắc này. Chưa có gì được lưu.",
+                "agents": {
+                    "title": "Các Agent của bạn trong tổ chức này",
+                    "hint": "Agent của các thành viên khác cũng tuân theo các quy tắc này nhưng không được liệt kê ở đây.",
+                    "loadFailed": "Không thể tải các Agent của bạn.",
+                    "empty": "Bạn không có Agent nào trong tổ chức này.",
+                    "followsRules": "Tuân theo các quy tắc này",
+                    "ownMode": "Thiết lập phê duyệt riêng: {mode}",
+                    "ownModeAndLimits": "Thiết lập phê duyệt riêng: {mode}. Giới hạn riêng."
+                }
+            },
             "members": {
                 "title": "Thành viên",
                 "subtitle": "Mời mọi người vào tổ chức này và quản lý ai có quyền truy cập.",

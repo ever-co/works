@@ -16371,6 +16371,40 @@
                 "title": "Política de merge",
                 "subtitle": "Define se os agentes podem fazer merge dos pull requests que abrem nesta organização. Os Works e agentes dentro dela ainda podem substituir qualquer campo individualmente."
             },
+            "agentEmail": {
+                "title": "E-mail dos agentes",
+                "subtitle": "Como os agentes desta organização enviam e-mails. Um agente com configurações próprias as mantém.",
+                "readOnly": "Somente um administrador desta organização pode alterar estas regras.",
+                "loadFailed": "Não foi possível carregar as regras de e-mail.",
+                "retry": "Tentar novamente",
+                "modePlatform": "Conforme a plataforma: {mode}",
+                "mode": {
+                    "draft-review": "Rascunho para revisão",
+                    "auto-send": "Envio automático"
+                },
+                "modeDraftReview": "Rascunho para revisão: nada é enviado até uma pessoa aprovar",
+                "modeAutoSend": "Envio automático: os agentes enviam por conta própria, dentro dos limites abaixo",
+                "autoSendConfirm": "Desativar a etapa de aprovação? Todo agente sem configurações próprias enviará e-mails que ninguém leu antes, inclusive para pessoas a quem nunca escreveu. Os limites de envio continuam valendo.",
+                "limitsHint": "Deixe um campo vazio para manter o que a plataforma define. 0 significa sem limite. Um limite definido para um único agente prevalece sobre o daqui.",
+                "perAgent": "Para cada agente",
+                "perAccount": "Para todos os agentes de uma mesma pessoa",
+                "perAccountHint": "Conta cada e-mail enviado pela conta de uma pessoa, em todas as organizações.",
+                "monthlySends": "Envios por 30 dias",
+                "platformLimit": "Plataforma: {limit, number}",
+                "platformNoLimit": "Plataforma: sem limite",
+                "noLimit": "Sem limite",
+                "saveFailed": "Não foi possível salvar as regras. O que você digitou continua aqui, tente novamente.",
+                "forbidden": "Somente um administrador desta organização pode alterar estas regras. Nada foi salvo.",
+                "agents": {
+                    "title": "Seus agentes nesta organização",
+                    "hint": "Os agentes de outros membros também seguem estas regras, mas não aparecem aqui.",
+                    "loadFailed": "Não foi possível carregar seus agentes.",
+                    "empty": "Você não tem agentes nesta organização.",
+                    "followsRules": "Segue estas regras",
+                    "ownMode": "Configuração de aprovação própria: {mode}",
+                    "ownModeAndLimits": "Configuração de aprovação própria: {mode}. Limites próprios."
+                }
+            },
             "members": {
                 "title": "Membros",
                 "subtitle": "Convide pessoas para esta organização e gerencie quem tem acesso.",

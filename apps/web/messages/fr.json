@@ -16370,6 +16370,40 @@
                 "title": "Politique de fusion",
                 "subtitle": "Détermine si les agents peuvent fusionner les pull requests qu'ils ouvrent dans cette organisation. Les Works et les agents qui en dépendent peuvent toujours remplacer chaque champ individuellement."
             },
+            "agentEmail": {
+                "title": "E-mails des agents",
+                "subtitle": "Comment les agents de cette organisation envoient leurs e-mails. Un agent qui a ses propres réglages les garde.",
+                "readOnly": "Seul un administrateur de cette organisation peut modifier ces règles.",
+                "loadFailed": "Impossible de charger les règles d'e-mail.",
+                "retry": "Réessayer",
+                "modePlatform": "Réglage de la plateforme : {mode}",
+                "mode": {
+                    "draft-review": "Brouillon à vérifier",
+                    "auto-send": "Envoi automatique"
+                },
+                "modeDraftReview": "Brouillon à vérifier : rien n'est envoyé tant qu'une personne ne l'a pas approuvé",
+                "modeAutoSend": "Envoi automatique : les agents envoient d'eux-mêmes, dans les limites ci-dessous",
+                "autoSendConfirm": "Désactiver l'étape d'approbation ? Chaque agent sans réglages propres enverra des e-mails que personne n'a lus avant, y compris à des personnes à qui il n'a jamais écrit. Les limites d'envoi restent applicables.",
+                "limitsHint": "Laissez un champ vide pour garder la valeur de la plateforme. 0 signifie aucune limite. Une limite fixée pour un seul agent l'emporte sur celle d'ici.",
+                "perAgent": "Pour chaque agent",
+                "perAccount": "Pour tous les agents d'une même personne",
+                "perAccountHint": "Compte chaque e-mail envoyé depuis le compte d'une personne, dans toutes les organisations.",
+                "monthlySends": "Envois par 30 jours",
+                "platformLimit": "Plateforme : {limit, number}",
+                "platformNoLimit": "Plateforme : aucune limite",
+                "noLimit": "Aucune limite",
+                "saveFailed": "Impossible d'enregistrer les règles. Votre saisie est toujours là, veuillez réessayer.",
+                "forbidden": "Seul un administrateur de cette organisation peut modifier ces règles. Rien n'a été enregistré.",
+                "agents": {
+                    "title": "Vos agents dans cette organisation",
+                    "hint": "Les agents des autres membres suivent aussi ces règles, mais ne figurent pas dans cette liste.",
+                    "loadFailed": "Impossible de charger vos agents.",
+                    "empty": "Vous n'avez aucun agent dans cette organisation.",
+                    "followsRules": "Suit ces règles",
+                    "ownMode": "Réglage d'approbation propre : {mode}",
+                    "ownModeAndLimits": "Réglage d'approbation propre : {mode}. Limites propres."
+                }
+            },
             "members": {
                 "title": "Membres",
                 "subtitle": "Invitez des personnes dans cette organisation et gérez qui y a accès.",
