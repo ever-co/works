@@ -10,7 +10,7 @@ import {
 export class SourceBackfillDto {
     @ApiProperty({
         description: 'How many days back to read.',
-        enum: SOURCE_BACKFILL_DAYS,
+        enum: [...SOURCE_BACKFILL_DAYS],
         example: 30,
     })
     @IsIn(SOURCE_BACKFILL_DAYS)
