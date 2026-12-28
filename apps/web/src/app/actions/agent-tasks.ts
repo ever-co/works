@@ -12,6 +12,7 @@ const OPEN_STATUSES: TaskStatus[] = ['backlog', 'todo', 'in_progress', 'in_revie
 const OPEN_TASKS_LIMIT = 20;
 const TITLE_MAX_LENGTH = 200;
 const PAUSED_REASON = 'agent-paused';
+const TOO_MANY_RUNS_REASON = 'concurrency-limit';
 
 export interface OpenTask {
     id: string;
@@ -30,7 +31,8 @@ export interface AssignedTask {
 }
 
 /** What the Agent does with the Task it now has. */
-export type AssignedTaskStart = 'started' | 'waitsForResume' | 'waitsForPlace' | 'notStarted';
+export type AssignedTaskStart =
+    'started' | 'waitsForResume' | 'waitsForPlace' | 'waits' | 'notStarted';
 
 export type AssignTaskRefusal = 'notFound' | 'createFailed' | 'createdNotAssigned' | 'failed';
 
@@ -141,7 +143,8 @@ async function startRun(agentId: string, taskId: string): Promise<AssignedTaskSt
         const run = await agentsAPI.assignTask(agentId, taskId);
         if (!run.queued) return 'started';
         if (run.queuedReason === PAUSED_REASON) return 'waitsForResume';
-        return 'waitsForPlace';
+        if (run.queuedReason === TOO_MANY_RUNS_REASON) return 'waitsForPlace';
+        return 'waits';
     } catch {
         return 'notStarted';
     }
