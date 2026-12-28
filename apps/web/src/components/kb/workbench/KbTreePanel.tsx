@@ -42,7 +42,7 @@ import {
     filterInherited,
     KbInheritedGroup,
     useInheritedDocuments,
-    useInheritedTextSearch,
+    useInheritedSearch,
 } from './KbInheritedGroup';
 import { KbSourceBadge } from './KbSourceBadge';
 
@@ -203,28 +203,19 @@ export function KbTreePanel({
 
     const grouped = useMemo(() => groupByClass(documents), [documents]);
     const inherited = useInheritedDocuments(workId, `${refreshKey ?? 0}-${createdCount}`);
-    const inheritedSearch = useInheritedTextSearch(workId, debouncedSearch, inherited);
     const inheritedRows = useMemo(
         () =>
             filterInherited(inherited.documents, {
                 classes: classFilter,
                 sources: sourceFilter,
-                search: inheritedSearch.search,
-                foundInText: inheritedSearch.ids,
                 ownPaths: new Set(documents.map((doc) => doc.path)),
             }),
-        [
-            inherited.documents,
-            classFilter,
-            sourceFilter,
-            inheritedSearch.search,
-            inheritedSearch.ids,
-            documents,
-        ],
+        [inherited.documents, classFilter, sourceFilter, documents],
     );
+    const inheritedSearch = useInheritedSearch(workId, debouncedSearch, inheritedRows);
     // "No documents match" beside a matching document of the Organization would be
     // wrong, and before its documents are searched nobody knows.
-    const inheritedMayMatch = inheritedRows.length > 0 || inheritedSearch.searching;
+    const inheritedMayMatch = inheritedSearch.rows.length > 0 || inheritedSearch.searching;
     const onlyInheritedMatches = filtersActive && inheritedMayMatch;
     // Memory upgrades M8 — how many documents are waiting for review.
     // Derived from the list this panel already fetched (the KB list is
@@ -380,7 +371,7 @@ export function KbTreePanel({
                         />
                         <KbInheritedGroup
                             workId={workId}
-                            documents={inheritedRows}
+                            documents={inheritedSearch.rows}
                             failed={inherited.failed}
                             searching={inheritedSearch.searching}
                             textSearchFailed={inheritedSearch.failed}

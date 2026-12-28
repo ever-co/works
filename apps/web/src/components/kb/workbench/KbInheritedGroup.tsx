@@ -63,22 +63,26 @@ interface FoundInText {
 
 const NOTHING_SEARCHED: FoundInText = { search: '', ids: NO_IDS, failed: false };
 
-export interface InheritedTextSearch extends FoundInText {
+export interface InheritedSearch {
+    /** The documents with the words of the search, all of them without one. */
+    readonly rows: readonly KbDocumentDto[];
+    /** The server is still looking: `rows` answer the search before. */
     readonly searching: boolean;
+    /** The text could not be searched: `rows` match by name and address only. */
+    readonly failed: boolean;
 }
 
 /**
- * Looks for the words in the text of the Organization's documents, which only
- * the server has. `search` is what the answer belongs to: it stays the one
- * before until the new answer is there, so the rows change once.
+ * Narrows the Organization's documents to those with the words of the search.
+ * Name and address are known here, the text only by the server. The rows change
+ * once, when its answer is there.
  */
-export function useInheritedTextSearch(
+export function useInheritedSearch(
     workId: string,
     search: string,
-    inherited: InheritedDocuments,
-): InheritedTextSearch {
+    documents: readonly KbDocumentDto[],
+): InheritedSearch {
     const [found, setFound] = useState<FoundInText>(NOTHING_SEARCHED);
-    const { documents } = inherited;
     const hasWords = search.length >= MIN_TEXT_SEARCH_LENGTH;
     const asksServer = hasWords && documents.length > 0;
 
@@ -101,10 +105,19 @@ export function useInheritedTextSearch(
         return () => {
             cancelled = true;
         };
-    }, [workId, search, asksServer, documents]);
+    }, [workId, search, asksServer]);
 
-    if (!asksServer) return { search, ids: NO_IDS, failed: false, searching: false };
-    return { ...found, searching: found.search !== search };
+    const answered = asksServer ? found : { search, ids: NO_IDS, failed: false };
+    const rows = documents.filter(
+        (doc) => answered.ids.has(doc.id) || isNamed(doc, answered.search),
+    );
+    return { rows, searching: answered.search !== search, failed: answered.failed };
+}
+
+function isNamed(doc: KbDocumentDto, search: string): boolean {
+    const needle = search.toLowerCase();
+    const searched = [doc.title, doc.path, doc.description ?? ''];
+    return searched.some((text) => text.toLowerCase().includes(needle));
 }
 
 async function findInText(workId: string, search: string): Promise<ReadonlySet<string>> {
@@ -121,30 +134,22 @@ async function findInText(workId: string, search: string): Promise<ReadonlySet<s
 export interface InheritedFilter {
     readonly classes: readonly KbDocumentClass[];
     readonly sources: readonly KbDocumentSource[];
-    readonly search: string;
-    /** Documents the server found by their text: they match whatever their name says. */
-    readonly foundInText: ReadonlySet<string>;
     /** Paths the Work has a document of its own at: that one opens there. */
     readonly ownPaths: ReadonlySet<string>;
 }
 
 /**
  * The answer is the complete list, so the filters of the tree are applied here.
- * Its rows carry no text of the document: the search looks at name and address,
- * and `foundInText` brings what the server found in the text.
  */
 export function filterInherited(
     documents: readonly KbDocumentDto[],
     filter: InheritedFilter,
 ): KbDocumentDto[] {
-    const needle = filter.search.toLowerCase();
     const matches = (doc: KbDocumentDto): boolean => {
         if (filter.ownPaths.has(doc.path)) return false;
         if (filter.classes.length > 0 && !filter.classes.includes(doc.class)) return false;
         if (filter.sources.length > 0 && !filter.sources.includes(doc.source)) return false;
-        if (filter.foundInText.has(doc.id)) return true;
-        const searched = [doc.title, doc.path, doc.description ?? ''];
-        return searched.some((text) => text.toLowerCase().includes(needle));
+        return true;
     };
     return documents.filter(matches).sort(byClassThenTitle);
 }
