@@ -141,6 +141,26 @@ describe('HttpClient', () => {
         expect(out.baseURL).toBe('https://prod.example.com/api');
     });
 
+    it('sends every request of a command to the saved address, also one that ends with /api', async () => {
+        const { HttpClient } = await import('../http-client');
+        new HttpClient('https://default.example.com');
+        const inst = lastInstance!;
+        const requestInterceptor = inst.interceptors.request.use.mock.calls[0][0] as (
+            cfg: Record<string, unknown>,
+        ) => Promise<Record<string, unknown>>;
+        (getCredentials as ReturnType<typeof vi.fn>).mockResolvedValue({
+            token: 'abc.def.ghi',
+            apiUrl: 'https://own.example.com/api',
+        });
+        const nextRequest = () => ({ headers: {}, baseURL: 'https://default.example.com/api' });
+
+        const first = await requestInterceptor(nextRequest());
+        const second = await requestInterceptor(nextRequest());
+
+        expect(first.baseURL).toBe('https://own.example.com/api');
+        expect(second.baseURL).toBe('https://own.example.com/api');
+    });
+
     it('does not set Authorization header when there are no credentials', async () => {
         const { HttpClient } = await import('../http-client');
         new HttpClient('https://example.com');
