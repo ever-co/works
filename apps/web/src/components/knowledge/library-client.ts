@@ -58,19 +58,19 @@ async function toRequestError(res: Response): Promise<LibraryRequestError> {
     return new LibraryRequestError(res.status, code, message);
 }
 
+/** A write that moves documents or folders: a library opened later loads itself again. */
+async function requestShelfChange<T>(url: string, init: RequestInit): Promise<T> {
+    const answer = await requestJson<T>(url, init);
+    noteLibraryChange();
+    return answer;
+}
+
 async function requestJson<T>(url: string, init: RequestInit = {}): Promise<T> {
     const headers: Record<string, string> = { Accept: 'application/json' };
     if (init.body !== undefined) headers['Content-Type'] = 'application/json';
     const res = await browserApiFetch(url, { cache: 'no-store', ...init, headers });
     if (!res.ok) throw await toRequestError(res);
     return (await res.json()) as T;
-}
-
-/** A write that moves documents or folders: a library opened later loads itself again. */
-async function requestShelfChange<T>(url: string, init: RequestInit): Promise<T> {
-    const answer = await requestJson<T>(url, init);
-    noteLibraryChange();
-    return answer;
 }
 
 /**
