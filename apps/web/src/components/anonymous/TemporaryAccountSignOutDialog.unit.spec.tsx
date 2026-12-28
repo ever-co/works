@@ -1,4 +1,4 @@
-import { act, cleanup, render, renderHook, screen } from '@testing-library/react';
+import { act, cleanup, render, renderHook, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -77,7 +77,9 @@ describe('TemporaryAccountSignOutDialog', () => {
         await userEvent.click(screen.getByTestId('temporary-account-sign-out-confirm'));
 
         expect(toast.error).toHaveBeenCalledWith(noAnswer);
-        expect(screen.getByTestId('temporary-account-sign-out-confirm')).toBeEnabled();
+        await waitFor(() =>
+            expect(screen.getByTestId('temporary-account-sign-out-confirm')).toBeEnabled(),
+        );
     });
 
     it('"Save my account" goes to the save page and does not sign out', async () => {
