@@ -9733,6 +9733,7 @@
                     "addImage": "הוספת תמונה",
                     "removeImage": "הסרת התמונה {url}"
                 },
+                "changedByHand": "שונה ידנית. עדכונים משאירים אותו כפי שהוא.",
                 "collectionField": {
                     "label": "אוסף",
                     "none": "ללא אוסף"

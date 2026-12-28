@@ -9466,6 +9466,7 @@
                     "addImage": "Dodaj obraz",
                     "removeImage": "Usuń obraz {url}"
                 },
+                "changedByHand": "Zmienione ręcznie. Aktualizacje zostawiają to bez zmian.",
                 "collectionField": {
                     "label": "Kolekcja",
                     "none": "Bez kolekcji"

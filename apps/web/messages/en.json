@@ -9989,6 +9989,7 @@
                     "addImage": "Add image",
                     "removeImage": "Remove image {url}"
                 },
+                "changedByHand": "Changed by hand. Updates leave it as it is.",
                 "collectionField": {
                     "label": "Collection",
                     "none": "No collection"

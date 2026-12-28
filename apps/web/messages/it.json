@@ -9466,6 +9466,7 @@
                     "addImage": "Aggiungi immagine",
                     "removeImage": "Rimuovi l’immagine {url}"
                 },
+                "changedByHand": "Modificato a mano. Gli aggiornamenti lo lasciano com'è.",
                 "collectionField": {
                     "label": "Collezione",
                     "none": "Nessuna collezione"
