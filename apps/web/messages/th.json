@@ -14623,6 +14623,7 @@
             "health": {
                 "ok": "ปกติ",
                 "neverRuns": "จะไม่ทำงานเลย",
+                "failing": "ล้มเหลว",
                 "badgeLabel": "ความพร้อม: {status}",
                 "bannerCount": "{count, plural, other {มีกำหนดการ # รายการที่จะไม่ทำงานเลย}}",
                 "reviewAndFix": "ตรวจสอบ",
