@@ -204,8 +204,8 @@ describe('SettingsLayoutClient — groups (shared Ever shell, A9)', () => {
 
     it('renders every tab exactly once, with the gates on and off', () => {
         for (const [flags, expected] of [
-            [{ fleetEnabled: true, appLauncherEnabled: true, everPlatformEnabled: true }, 26],
-            [{ fleetEnabled: false, appLauncherEnabled: false, everPlatformEnabled: false }, 23],
+            [{ fleetEnabled: true, appLauncherEnabled: true, everPlatformEnabled: true }, 28],
+            [{ fleetEnabled: false, appLauncherEnabled: false, everPlatformEnabled: false }, 25],
         ] as const) {
             const { unmount } = render(
                 <SettingsLayoutClient settingsMenu={null} {...flags}>
