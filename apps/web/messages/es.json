@@ -7777,7 +7777,7 @@
                     "workspace": "Este espacio de trabajo tiene el máximo de cuentas de proveedores: {limit, number}. Quita una antes de añadir otra."
                 },
                 "row": {
-                    "inUse": "Se usa primero",
+                    "inUse": "Se usa en la siguiente llamada",
                     "checked": "Comprobada {when}",
                     "used": "Último uso {when}",
                     "neverUsed": "Nunca usada",

@@ -7509,7 +7509,7 @@
                     "workspace": "Ruang kerja ini sudah memiliki jumlah akun penyedia terbanyak: {limit, number}. Hapus satu sebelum menambahkan yang lain."
                 },
                 "row": {
-                    "inUse": "Dipakai lebih dulu",
+                    "inUse": "Dipakai untuk panggilan berikutnya",
                     "checked": "Diperiksa {when}",
                     "used": "Terakhir dipakai {when}",
                     "neverUsed": "Belum pernah dipakai",

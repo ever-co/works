@@ -7509,7 +7509,7 @@
                     "workspace": "Ten obszar roboczy ma już największą dozwoloną liczbę kont u dostawców: {limit, number}. Usuń jedno, zanim dodasz następne."
                 },
                 "row": {
-                    "inUse": "Używane jako pierwsze",
+                    "inUse": "Używane przy następnym wywołaniu",
                     "checked": "Sprawdzono {when}",
                     "used": "Ostatnio użyto {when}",
                     "neverUsed": "Nigdy nie użyto",

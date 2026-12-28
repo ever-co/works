@@ -94,7 +94,7 @@ describe('ModelSettings', () => {
             expectedOrder: ['personal', 'company'],
         });
         const first = screen.getByTestId('model-account-company');
-        expect(within(first).getByText('Used first')).toBeInTheDocument();
+        expect(within(first).getByText('Used for the next call')).toBeInTheDocument();
     });
 
     it('shows the refused key and that the next account answers in its place', () => {
@@ -102,10 +102,10 @@ describe('ModelSettings', () => {
 
         const broken = screen.getByTestId('model-account-personal');
         expect(within(broken).getByText('Key refused')).toBeInTheDocument();
-        expect(within(broken).queryByText('Used first')).toBeNull();
+        expect(within(broken).queryByText('Used for the next call')).toBeNull();
         expect(within(broken).getByRole('button', { name: 'Replace key' })).toBeEnabled();
         const standIn = screen.getByTestId('model-account-company');
-        expect(within(standIn).getByText('Used first')).toBeInTheDocument();
+        expect(within(standIn).getByText('Used for the next call')).toBeInTheDocument();
     });
 
     it('keeps the dialog open with the reason when the provider refuses the key', async () => {

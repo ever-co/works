@@ -7509,7 +7509,7 @@
                     "workspace": "此工作区的提供商账户数已达上限：{limit, number}。请先移除一个，再添加新的账户。"
                 },
                 "row": {
-                    "inUse": "优先使用",
+                    "inUse": "下次调用时使用",
                     "checked": "检查于 {when}",
                     "used": "上次使用 {when}",
                     "neverUsed": "从未使用",

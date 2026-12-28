@@ -7777,7 +7777,7 @@
                     "workspace": "Dieser Arbeitsbereich hat die höchste Zahl an Konten bei Anbietern erreicht: {limit, number}. Entfernen Sie eines, bevor Sie ein weiteres hinzufügen."
                 },
                 "row": {
-                    "inUse": "Wird zuerst genutzt",
+                    "inUse": "Wird für den nächsten Aufruf genutzt",
                     "checked": "Geprüft {when}",
                     "used": "Zuletzt genutzt {when}",
                     "neverUsed": "Nie genutzt",

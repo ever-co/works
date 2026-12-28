@@ -7509,7 +7509,7 @@
                     "workspace": "Quest’area di lavoro ha il numero massimo di account presso i provider: {limit, number}. Rimuovine uno prima di aggiungerne un altro."
                 },
                 "row": {
-                    "inUse": "Usato per primo",
+                    "inUse": "Usato per la prossima chiamata",
                     "checked": "Verificato {when}",
                     "used": "Ultimo uso {when}",
                     "neverUsed": "Mai usato",
