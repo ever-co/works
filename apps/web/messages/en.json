@@ -3636,6 +3636,20 @@
                 "add": "Add",
                 "saveFailed": "That did not work, and nothing changed. Try again."
             },
+            "sendBack": {
+                "action": "Send back",
+                "title": "Send this Task back",
+                "hint": "Write what is not right yet. The next run of this Task gets your feedback and improves its work.",
+                "feedback": "What should change?",
+                "tooLong": "The Agent reads only the beginning of a text this long. Send the rest as a second feedback.",
+                "runNow": "Run again now",
+                "sentRunning": "Sent back. The Agent works on it again.",
+                "sentQueued": "Sent back. The run waits in the queue and starts on its own.",
+                "sentSaved": "Sent back. The next run of this Task gets your feedback.",
+                "sentNotStarted": "Sent back, but the Agent did not start. {reason} The next run of this Task gets your feedback.",
+                "failed": "The Task could not be sent back. Your text is still here. Try again.",
+                "cancel": "Cancel"
+            },
             "recurring": {
                 "section": "Recurring schedule",
                 "promoteToRecurring": "Promote to recurring",

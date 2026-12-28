@@ -3381,6 +3381,20 @@
                 "add": "Thêm",
                 "saveFailed": "Thao tác không thành công và không có gì thay đổi. Hãy thử lại."
             },
+            "sendBack": {
+                "action": "Gửi trả lại",
+                "title": "Gửi trả lại Task này",
+                "hint": "Hãy viết điều gì chưa đúng. Lượt chạy tiếp theo của Task này sẽ nhận góp ý của bạn và cải thiện kết quả.",
+                "feedback": "Cần thay đổi điều gì?",
+                "tooLong": "Với văn bản dài như vậy, Agent chỉ đọc phần đầu. Hãy gửi phần còn lại thành góp ý thứ hai.",
+                "runNow": "Chạy lại ngay",
+                "sentRunning": "Đã gửi trả lại. Agent đang làm lại Task này.",
+                "sentQueued": "Đã gửi trả lại. Lượt chạy đang chờ trong hàng đợi và sẽ tự bắt đầu.",
+                "sentSaved": "Đã gửi trả lại. Lượt chạy tiếp theo của Task này sẽ nhận góp ý của bạn.",
+                "sentNotStarted": "Đã gửi trả lại, nhưng Agent chưa bắt đầu. {reason} Lượt chạy tiếp theo của Task này sẽ nhận góp ý của bạn.",
+                "failed": "Không thể gửi trả lại Task. Nội dung của bạn vẫn còn ở đây. Hãy thử lại.",
+                "cancel": "Hủy"
+            },
             "recurring": {
                 "section": "Lên lịch định kỳ",
                 "promoteToRecurring": "Nâng cấp thành định kỳ",

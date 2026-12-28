@@ -3412,6 +3412,20 @@
                 "add": "Ajouter",
                 "saveFailed": "Cela n'a pas fonctionné et rien n'a changé. Réessayez."
             },
+            "sendBack": {
+                "action": "Renvoyer",
+                "title": "Renvoyer cette Tâche",
+                "hint": "Écrivez ce qui ne va pas encore. La prochaine exécution de cette Tâche reçoit vos remarques et améliore le travail.",
+                "feedback": "Qu’est-ce qui doit changer ?",
+                "tooLong": "L’Agent ne lit que le début d’un texte aussi long. Envoyez la suite comme une deuxième remarque.",
+                "runNow": "Relancer maintenant",
+                "sentRunning": "Tâche renvoyée. L’Agent y travaille de nouveau.",
+                "sentQueued": "Tâche renvoyée. L’exécution attend dans la file et démarrera d’elle-même.",
+                "sentSaved": "Tâche renvoyée. La prochaine exécution reçoit vos remarques.",
+                "sentNotStarted": "Tâche renvoyée, mais l’Agent n’a pas démarré. {reason} La prochaine exécution de cette Tâche reçoit vos remarques.",
+                "failed": "La Tâche n’a pas pu être renvoyée. Votre texte est toujours là. Réessayez.",
+                "cancel": "Annuler"
+            },
             "recurring": {
                 "section": "Calendrier récurrent",
                 "promoteToRecurring": "Promouvoir en récurrent",

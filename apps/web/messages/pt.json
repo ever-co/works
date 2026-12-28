@@ -3381,6 +3381,20 @@
                 "add": "Adicionar",
                 "saveFailed": "Isso não funcionou e nada mudou. Tente novamente."
             },
+            "sendBack": {
+                "action": "Devolver",
+                "title": "Devolver esta tarefa",
+                "hint": "Escreva o que ainda não está certo. A próxima execução desta tarefa recebe seu feedback e melhora o trabalho.",
+                "feedback": "O que deve mudar?",
+                "tooLong": "De um texto tão longo, o agente lê apenas o começo. Envie o restante como um segundo feedback.",
+                "runNow": "Executar de novo agora",
+                "sentRunning": "Devolvida. O agente está trabalhando nela de novo.",
+                "sentQueued": "Devolvida. A execução espera na fila e começa sozinha.",
+                "sentSaved": "Devolvida. A próxima execução desta tarefa recebe seu feedback.",
+                "sentNotStarted": "Devolvida, mas o agente não começou. {reason} A próxima execução desta tarefa recebe seu feedback.",
+                "failed": "Não foi possível devolver a tarefa. Seu texto continua aqui. Tente de novo.",
+                "cancel": "Cancelar"
+            },
             "recurring": {
                 "section": "Agenda recorrente",
                 "promoteToRecurring": "Promover para recorrente",

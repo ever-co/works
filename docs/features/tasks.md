@@ -354,7 +354,9 @@ Other things that happen around a run:
 
 ### When a reviewer rejects the work
 
-When a run's work has problems, record them on the Task. One finding per rejection reads best:
+When a run's work has problems, send the Task back. While it is **In review**, its owner has **Send back** next to **Run**: write what should change and press **Send back**. With **Run again now** ticked, as it is at first, the Agent starts right away; without it, the feedback waits for the next run. The page then says whether the Agent started, waits in the queue or could not start, and why. The feedback is kept in every case. If the Task could not be sent back at all, the window stays open with your text.
+
+The same in the API. One finding per rejection reads best:
 
 ```http
 POST /api/tasks/:id/reject

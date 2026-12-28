@@ -3381,6 +3381,20 @@
                 "add": "Tambah",
                 "saveFailed": "Itu tidak berhasil dan tidak ada yang berubah. Coba lagi."
             },
+            "sendBack": {
+                "action": "Kembalikan",
+                "title": "Kembalikan Tugas ini",
+                "hint": "Tulis apa yang belum benar. Eksekusi berikutnya dari Tugas ini menerima masukan Anda dan memperbaiki hasilnya.",
+                "feedback": "Apa yang harus diubah?",
+                "tooLong": "Agen hanya membaca bagian awal dari teks sepanjang ini. Kirim sisanya sebagai masukan kedua.",
+                "runNow": "Jalankan lagi sekarang",
+                "sentRunning": "Dikembalikan. Agen mengerjakannya lagi.",
+                "sentQueued": "Dikembalikan. Eksekusi menunggu dalam antrean dan akan dimulai sendiri.",
+                "sentSaved": "Dikembalikan. Eksekusi berikutnya dari Tugas ini menerima masukan Anda.",
+                "sentNotStarted": "Dikembalikan, tetapi Agen tidak dimulai. {reason} Eksekusi berikutnya dari Tugas ini menerima masukan Anda.",
+                "failed": "Tugas tidak dapat dikembalikan. Teks Anda masih ada di sini. Coba lagi.",
+                "cancel": "Batal"
+            },
             "recurring": {
                 "section": "Jadwal berulang",
                 "promoteToRecurring": "Naikkan ke berulang",
