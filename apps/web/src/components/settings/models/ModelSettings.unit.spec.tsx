@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
+import { toast } from 'sonner';
 import type { ModelAccountView, ModelProviderView } from '@ever-works/contracts';
 import en from '../../../../messages/en.json';
 
@@ -158,6 +159,27 @@ describe('ModelSettings', () => {
 
         await waitFor(() => expect(router.refresh).toHaveBeenCalled());
         expect(shownOrder()).toEqual(['Personal key', 'Company key']);
+    });
+
+    it('does not call a resumed account "in use" while its key is refused', async () => {
+        const paused = account({ enabled: false, health: 'paused' });
+        actions.updateModelAccountAction.mockResolvedValue({
+            success: true,
+            data: account({ health: 'invalid' }),
+        });
+        show([paused, COMPANY]);
+
+        await chooseInMenu('Personal key', 'Resume');
+
+        await waitFor(() =>
+            expect(toast.warning).toHaveBeenCalledWith(
+                'Provider A refused the key of Personal key. Replace the key to use this account again.',
+            ),
+        );
+        expect(toast.success).not.toHaveBeenCalled();
+        expect(actions.updateModelAccountAction).toHaveBeenCalledWith('personal', {
+            enabled: true,
+        });
     });
 
     it('lets a member look and change nothing', () => {
