@@ -37,6 +37,8 @@ export interface WorkbenchUploadCoordinatorProps {
     readonly currentDocPath?: string;
     /** Forwarded to `KbTreePanel`: shows "New document" to people who may edit the Work. */
     readonly canCreateDocument?: boolean;
+    /** Forwarded to `KbTreePanel`: the Work's choice about company documents. */
+    readonly companyDocumentsKey?: string;
 }
 
 interface PendingDrop {
@@ -52,6 +54,7 @@ export function WorkbenchUploadCoordinator({
     workId,
     currentDocPath,
     canCreateDocument,
+    companyDocumentsKey,
 }: WorkbenchUploadCoordinatorProps) {
     const tUpload = useTranslations('common.promptComposer');
     const failedAnswerText = useFailedAnswerText();
@@ -159,6 +162,7 @@ export function WorkbenchUploadCoordinator({
         currentDocPath,
         refreshKey,
         canCreateDocument,
+        companyDocumentsKey,
     };
 
     return (
