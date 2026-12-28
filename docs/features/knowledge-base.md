@@ -129,6 +129,8 @@ Both plugins are additive: enabling one never removes the default processor, it 
 
 The workbench search box and `GET /api/works/:id/kb/documents` accept a `q` query. By default `q` matches **title and description**; pass `searchBody=true` to search the body text as well. Filters stack on top: `class` (one value) or `classes` (repeatable), `sources` (repeatable), `status` or `statuses`, `tag` or `tags`, `locked`, `language`, `reviewState`, plus `limit` / `offset`.
 
+The search box also looks into the text of the documents the Work inherits from the organization (`GET /api/works/:id/kb/inheritable?q=…&searchBody=true`). If that part fails, they are matched by title and the list says **Company documents: only titles were searched.**
+
 Underneath, KB retrieval is **hybrid**. A lexical filter and a vector nearest-neighbour search each produce a ranked list, and the two are fused with **Reciprocal Rank Fusion** — `score(doc) = Σ 1 / (k + rank + 1)`, with `k = 60`. RRF uses ordinal rank rather than raw scores, so swapping the embedding model does not force a re-tune of any weighting, and ties break deterministically by document id so the search palette never flickers between renders.
 
 ## Vector stores — where the embeddings live

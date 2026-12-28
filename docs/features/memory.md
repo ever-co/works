@@ -118,10 +118,10 @@ If somebody else changed the text while you were writing, your save waits: you s
 
 **Inheritance.** Three classes are inheritable at the organization level: `legal`, `style` and `seo`. Brand identity always stays per-Work. When an inheritable organization document is accepted it is overlaid into every Work in the Organization, and any Work can override it with its own document at the same path.
 
-| Endpoint                                      | What it answers                                          |
-| --------------------------------------------- | -------------------------------------------------------- |
-| `GET /api/works/:id/kb/inheritable`           | Which organization documents this Work actually inherits |
-| `GET /api/works/:id/kb/inheritable/*idOrPath` | The body of one inherited document                       |
+| Endpoint                                      | What it answers                                                                                 |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `GET /api/works/:id/kb/inheritable`           | Which organization documents this Work actually inherits. `q` and `searchBody=true` search them |
+| `GET /api/works/:id/kb/inheritable/*idOrPath` | The body of one inherited document                                                              |
 
 ## The review queue
 
