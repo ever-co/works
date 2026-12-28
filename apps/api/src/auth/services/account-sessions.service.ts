@@ -1,6 +1,6 @@
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
-import { DataSource, MoreThan, Not } from 'typeorm';
+import { DataSource, MoreThan, Not, type FindOptionsWhere } from 'typeorm';
 import { AuthSession } from '@ever-works/agent/entities';
 import type { AccountSessionDto, AccountSessionListDto } from '../dto/account-session.dto';
 import { describeUserAgent } from '../utils/describe-user-agent';
@@ -22,7 +22,7 @@ export class AccountSessionsService {
     async list(userId: string, headers: Headers): Promise<AccountSessionListDto> {
         const currentId = await this.currentSessionId(headers);
         const [rows, total] = await this.repository().findAndCount({
-            where: { userId, expiresAt: MoreThan(new Date()) },
+            where: openSessionsOf(userId),
             order: { updatedAt: 'DESC' },
             take: MAX_LISTED_SESSIONS,
         });
@@ -33,7 +33,10 @@ export class AccountSessionsService {
     }
 
     async end(userId: string, sessionId: string): Promise<void> {
-        const result = await this.repository().delete({ id: sessionId, userId });
+        const result = await this.repository().delete({
+            ...openSessionsOf(userId),
+            id: sessionId,
+        });
         if (!result.affected) {
             throw new NotFoundException('This session is not open anymore.');
         }
@@ -46,7 +49,10 @@ export class AccountSessionsService {
                 'The current session is not known, so nothing was signed out.',
             );
         }
-        const result = await this.repository().delete({ userId, id: Not(currentId) });
+        const result = await this.repository().delete({
+            ...openSessionsOf(userId),
+            id: Not(currentId),
+        });
         return result.affected ?? 0;
     }
 
@@ -58,6 +64,11 @@ export class AccountSessionsService {
     private repository() {
         return this.dataSource.getRepository(AuthSession);
     }
+}
+
+/** An expired session signs nobody in, so it is neither listed nor counted as signed out. */
+function openSessionsOf(userId: string): FindOptionsWhere<AuthSession> {
+    return { userId, expiresAt: MoreThan(new Date()) };
 }
 
 function toAccountSession(row: AuthSession, currentId: string | null): AccountSessionDto {
