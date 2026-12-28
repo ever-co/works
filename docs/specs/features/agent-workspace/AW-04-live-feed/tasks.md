@@ -327,7 +327,7 @@
     - **Test**: `packages/agent/src/database/repositories/feed-read-state.repository.spec.ts`.
 
 - [x] **T31 · P2.** Migration for T30, in the same PR.
-    - `apps/api/src/migrations/1791040100000-CreateFeedReadState.ts` (AW-04 slot 01) — `CREATE TABLE`, the FK to
+    - `apps/api/src/migrations/1799240000000-CreateFeedReadState.ts` — `CREATE TABLE`, the FK to
       `users` with `ON DELETE CASCADE`, and the two partial unique indexes.
     - **Done**: forward-only; `down()` drops only the table and its indexes.
 
