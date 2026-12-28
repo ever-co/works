@@ -116,7 +116,7 @@ describe('IngestedEventRepository', () => {
 
         expect(typeormRepo.find).toHaveBeenCalledWith({
             where: { processedAt: IsNull() },
-            order: { occurredAt: 'ASC', createdAt: 'ASC' },
+            order: { isHistory: 'ASC', occurredAt: 'ASC', createdAt: 'ASC' },
             take: 25,
         });
     });
@@ -131,10 +131,11 @@ describe('IngestedEventRepository', () => {
      * silently swallows genuinely new work.
      */
     describe('findUnprocessed shares the batch between owners', () => {
-        const rowFor = (userId: string, minute: number) =>
+        const rowFor = (userId: string, minute: number, isHistory = false) =>
             ({
                 id: `${userId}-${minute}`,
                 userId,
+                isHistory,
                 occurredAt: new Date(Date.UTC(2026, 8, 1, 12, minute)),
             }) as never;
 
@@ -156,7 +157,7 @@ describe('IngestedEventRepository', () => {
             // Per-owner reads are owner-scoped AND still oldest-first.
             expect(typeormRepo.find).toHaveBeenCalledWith({
                 where: { processedAt: IsNull(), userId: 'flooder' },
-                order: { occurredAt: 'ASC', createdAt: 'ASC' },
+                order: { isHistory: 'ASC', occurredAt: 'ASC', createdAt: 'ASC' },
                 take: 2,
             });
         });
@@ -175,6 +176,19 @@ describe('IngestedEventRepository', () => {
             expect(batch.map((row) => row.id)).toEqual(['b-5', 'a-10', 'b-20']);
         });
 
+        it('hands out what a person brought in later after everything new', async () => {
+            qb.getRawMany.mockResolvedValue([{ userId: 'a' }, { userId: 'b' }]);
+            typeormRepo.find.mockImplementation(async (options: any) =>
+                options.where.userId === 'a'
+                    ? [rowFor('a', 1, true), rowFor('a', 2, true)]
+                    : [rowFor('b', 30), rowFor('b', 40)],
+            );
+
+            const batch = await repository.findUnprocessed(3);
+
+            expect(batch.map((row) => row.id)).toEqual(['b-30', 'b-40', 'a-1']);
+        });
+
         it('falls back to the plain query when the owner scan is unavailable', async () => {
             qb.getRawMany.mockRejectedValue(new Error('no such function'));
 
@@ -182,7 +196,7 @@ describe('IngestedEventRepository', () => {
 
             expect(typeormRepo.find).toHaveBeenCalledWith({
                 where: { processedAt: IsNull() },
-                order: { occurredAt: 'ASC', createdAt: 'ASC' },
+                order: { isHistory: 'ASC', occurredAt: 'ASC', createdAt: 'ASC' },
                 take: 25,
             });
         });
