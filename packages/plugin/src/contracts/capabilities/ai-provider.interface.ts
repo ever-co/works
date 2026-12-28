@@ -517,7 +517,10 @@ export interface IAiProviderPlugin extends IPlugin {
 	 * check. MUST NOT spend a paid model call where the provider offers an
 	 * identity or catalogue endpoint.
 	 *
-	 * Optional. Absent → core falls back to `isAvailable(settings)`.
+	 * Optional. Absent → core falls back to `isAvailable(settings)`. The base
+	 * class brings one that makes the same test as `isAvailable`. A provider
+	 * error may be thrown: a 401 or 403 on it counts as a refused credential,
+	 * anything else as a check that could not run.
 	 * `expiresAt` is reported only when the provider exposes the credential's
 	 * expiry.
 	 */

@@ -6,6 +6,7 @@ import type {
 	AiProviderType,
 	AiModel,
 	AiModelCapabilities,
+	AiCredentialCheckResult,
 	ChatCompletionOptions,
 	ChatCompletionResponse,
 	ChatCompletionChunk,
@@ -85,6 +86,23 @@ export abstract class BaseAiProvider extends BasePlugin implements IAiProviderPl
 		} catch {
 			return false;
 		}
+	}
+
+	/**
+	 * Whether the provider takes this credential, tried the way {@link isAvailable} tries it. A failure is
+	 * thrown with the status the provider answered, because only that tells a refused key from an outage.
+	 */
+	async checkCredential(settings: PluginSettings): Promise<AiCredentialCheckResult> {
+		if (this.aiOps) {
+			const result = await this.aiOps.testConnection(this.resolveConfig(settings));
+			if (result.success) return { ok: true };
+			const reason = new Error(result.error ?? 'The connection test failed');
+			throw Object.assign(reason, { status: result.status });
+		}
+		if (await this.isAvailable(settings)) return { ok: true };
+		// `isAvailable` only says no: reading the models again brings the reason.
+		await this.listModels(settings);
+		return { ok: false, rejected: false };
 	}
 
 	getCapabilities(): AiModelCapabilities {
