@@ -4601,6 +4601,43 @@
                 "description": "Wiederverwendbare Fähigkeitstexte (Konventionen, Referenzen, Styleguides), die Ihre Agenten über Bindungen einbeziehen können."
             }
         },
+        "skillPackage": {
+            "button": "Als Paket herunterladen",
+            "title": "Fähigkeiten als Paket herunterladen",
+            "description": "Eine Zip-Datei mit den gewählten Fähigkeiten: ihren Anweisungen und ihren Dateien. Programme, die den Standard Agent Plugins unterstützen, können sie installieren.",
+            "nameLabel": "Paketname",
+            "nameHint": "Kleinbuchstaben, Ziffern, Bindestriche und Punkte.",
+            "nameRefused": "Ein Paket kann diesen Namen nicht tragen. Verwenden Sie Kleinbuchstaben, Ziffern, Bindestriche und Punkte.",
+            "useName": "{name} verwenden",
+            "skillsLabel": "Fähigkeiten",
+            "search": "Fähigkeiten suchen",
+            "chosen": "Gewählte Fähigkeiten: {count}",
+            "chooseAll": "Alle wählen",
+            "clearAll": "Auswahl aufheben",
+            "noMatch": "Keine Fähigkeit passt zu dieser Suche.",
+            "tooMany": "Ein Paket fasst höchstens {max} Fähigkeiten. Wählen Sie weniger.",
+            "packedAs": "Name im Paket: {name}",
+            "openSkill": "Fähigkeit öffnen",
+            "loading": "Ihre Fähigkeiten werden geladen…",
+            "loadFailed": "Ihre Fähigkeiten konnten nicht geladen werden.",
+            "tryAgain": "Erneut versuchen",
+            "empty": "In diesem Arbeitsbereich gibt es noch keine Fähigkeiten. Erstellen Sie zuerst eine.",
+            "newSkill": "Neue Fähigkeit",
+            "skillsRefused": "Einige Fähigkeiten können noch nicht ins Paket. Korrigieren Sie sie oder lassen Sie sie weg.",
+            "tooLarge": "Die Dateien dieser Fähigkeiten sind zusammen größer als {max} MB. Wählen Sie weniger Fähigkeiten.",
+            "failed": "Das Paket konnte nicht erstellt werden. Versuchen Sie es erneut.",
+            "done": "{name} wurde heruntergeladen.",
+            "cancel": "Abbrechen",
+            "download": "Paket herunterladen",
+            "problem": {
+                "nameRefused": "Der Name {name} kann in einem Paket nicht verwendet werden.",
+                "nameRepeated": "Eine andere gewählte Fähigkeit heißt bereits {name}.",
+                "descriptionMissing": "Diese Fähigkeit hat keine Beschreibung, ein Paket braucht aber eine. Öffnen Sie die Fähigkeit und ergänzen Sie sie.",
+                "descriptionTooLong": "Die Beschreibung ist länger als {max} Zeichen. Öffnen Sie die Fähigkeit und kürzen Sie sie.",
+                "toolsUnusable": "Diese erlaubten Werkzeuge enthalten ein Leerzeichen, das ein Paket nicht speichern kann: {tools}",
+                "fileUnreadable": "Diese Dateien können nicht mehr gelesen werden: {files}. Öffnen Sie die Fähigkeit und laden Sie sie erneut hoch, oder entfernen Sie sie."
+            }
+        },
         "templatesPage": {
             "title": "Vorlagen",
             "subtitle": "Vordefinierte Startpunkte für Agenten, Fähigkeiten und Aufgaben.",

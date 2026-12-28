@@ -4570,6 +4570,43 @@
                 "description": "Teksty Umiejętności do wielokrotnego użytku (konwencje, materiały źródłowe, przewodniki stylu), które Twoi Agenci mogą dołączać przez powiązania."
             }
         },
+        "skillPackage": {
+            "button": "Pobierz jako pakiet",
+            "title": "Pobierz umiejętności jako pakiet",
+            "description": "Jeden plik zip z wybranymi umiejętnościami: ich instrukcjami i plikami. Narzędzia obsługujące standard Agent Plugins mogą go zainstalować.",
+            "nameLabel": "Nazwa pakietu",
+            "nameHint": "Małe litery, cyfry, łączniki i kropki.",
+            "nameRefused": "Pakiet nie może mieć tej nazwy. Użyj małych liter, cyfr, łączników i kropek.",
+            "useName": "Użyj {name}",
+            "skillsLabel": "Umiejętności",
+            "search": "Szukaj umiejętności",
+            "chosen": "Wybrane umiejętności: {count}",
+            "chooseAll": "Wybierz wszystkie",
+            "clearAll": "Wyczyść wybór",
+            "noMatch": "Żadna umiejętność nie pasuje do tego wyszukiwania.",
+            "tooMany": "Pakiet może zawierać najwyżej {max} umiejętności. Wybierz mniej.",
+            "packedAs": "Nazwa w pakiecie: {name}",
+            "openSkill": "Otwórz umiejętność",
+            "loading": "Wczytywanie umiejętności…",
+            "loadFailed": "Nie udało się wczytać umiejętności.",
+            "tryAgain": "Spróbuj ponownie",
+            "empty": "W tym obszarze roboczym nie ma jeszcze umiejętności. Najpierw utwórz jedną.",
+            "newSkill": "Nowa Umiejętność",
+            "skillsRefused": "Niektóre umiejętności nie mogą jeszcze trafić do pakietu. Popraw je lub pomiń.",
+            "tooLarge": "Pliki tych umiejętności zajmują razem ponad {max} MB. Wybierz mniej umiejętności.",
+            "failed": "Nie udało się utworzyć pakietu. Spróbuj ponownie.",
+            "done": "Pobrano {name}.",
+            "cancel": "Anuluj",
+            "download": "Pobierz pakiet",
+            "problem": {
+                "nameRefused": "Nazwy {name} nie można użyć w pakiecie.",
+                "nameRepeated": "Inna wybrana umiejętność ma już nazwę {name}.",
+                "descriptionMissing": "Ta umiejętność nie ma opisu, a pakiet go wymaga. Otwórz umiejętność i dodaj go.",
+                "descriptionTooLong": "Opis ma ponad {max} znaków. Otwórz umiejętność i skróć go.",
+                "toolsUnusable": "Te dozwolone narzędzia zawierają spację, której pakiet nie może zapisać: {tools}",
+                "fileUnreadable": "Tych plików nie można już odczytać: {files}. Otwórz umiejętność i prześlij je ponownie albo je usuń."
+            }
+        },
         "templatesPage": {
             "title": "Szablony",
             "subtitle": "Predefiniowane punkty startowe dla Agentów, Umiejętności i Zadań.",

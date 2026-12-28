@@ -4570,6 +4570,43 @@
                 "description": "Ajanlarınızın bağlantılarla kullanabileceği, yeniden kullanılabilir Yetenek metinleri (kurallar, kaynaklar, stil kılavuzları)."
             }
         },
+        "skillPackage": {
+            "button": "Paket olarak indir",
+            "title": "Yetenekleri paket olarak indir",
+            "description": "Seçtiğiniz yetenekleri, talimatlarını ve dosyalarını içeren tek bir zip dosyası. Agent Plugins standardını destekleyen araçlar bu dosyayı kurabilir.",
+            "nameLabel": "Paket adı",
+            "nameHint": "Küçük harfler, rakamlar, kısa çizgiler ve noktalar.",
+            "nameRefused": "Bir pakete bu ad verilemez. Küçük harfler, rakamlar, kısa çizgiler ve noktalar kullanın.",
+            "useName": "{name} adını kullan",
+            "skillsLabel": "Yetenekler",
+            "search": "Yeteneklerde ara",
+            "chosen": "Seçilen yetenek sayısı: {count}",
+            "chooseAll": "Tümünü seç",
+            "clearAll": "Seçimi temizle",
+            "noMatch": "Bu aramayla eşleşen yetenek yok.",
+            "tooMany": "Bir pakette en fazla {max} yetenek olabilir. Daha az seçin.",
+            "packedAs": "Paketteki adı: {name}",
+            "openSkill": "Yeteneği aç",
+            "loading": "Yetenekleriniz yükleniyor…",
+            "loadFailed": "Yetenekleriniz yüklenemedi.",
+            "tryAgain": "Tekrar dene",
+            "empty": "Bu çalışma alanında henüz yetenek yok. Önce bir tane oluşturun.",
+            "newSkill": "Yeni Yetenek",
+            "skillsRefused": "Bazı yetenekler henüz pakete giremez. Onları düzeltin veya dışarıda bırakın.",
+            "tooLarge": "Bu yeteneklerin dosyaları birlikte {max} MB sınırını aşıyor. Daha az yetenek seçin.",
+            "failed": "Paket oluşturulamadı. Tekrar deneyin.",
+            "done": "{name} indirildi.",
+            "cancel": "İptal",
+            "download": "Paketi indir",
+            "problem": {
+                "nameRefused": "{name} adı bir pakette kullanılamaz.",
+                "nameRepeated": "Seçilen başka bir yeteneğin adı zaten {name}.",
+                "descriptionMissing": "Bu yeteneğin açıklaması yok, oysa bir paket için gerekli. Yeteneği açıp ekleyin.",
+                "descriptionTooLong": "Açıklama {max} karakterden uzun. Yeteneği açıp kısaltın.",
+                "toolsUnusable": "İzin verilen bu araçların adında, paketin saklayamadığı bir boşluk var: {tools}",
+                "fileUnreadable": "Bu dosyalar artık okunamıyor: {files}. Yeteneği açıp yeniden yükleyin veya kaldırın."
+            }
+        },
         "templatesPage": {
             "title": "Şablonlar",
             "subtitle": "Ajanlar, Yetenekler ve Görevler için önceden oluşturulan başlangıç noktaları.",

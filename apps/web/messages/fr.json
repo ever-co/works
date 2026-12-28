@@ -4601,6 +4601,43 @@
                 "description": "Des textes de Compétences réutilisables (conventions, références, guides de style) que vos Agents peuvent intégrer au moyen d'associations."
             }
         },
+        "skillPackage": {
+            "button": "Télécharger en paquet",
+            "title": "Télécharger des compétences en paquet",
+            "description": "Un fichier zip avec les compétences que vous choisissez : leurs instructions et leurs fichiers. Les outils compatibles avec le standard Agent Plugins peuvent l'installer.",
+            "nameLabel": "Nom du paquet",
+            "nameHint": "Lettres minuscules, chiffres, tirets et points.",
+            "nameRefused": "Un paquet ne peut pas porter ce nom. Utilisez des lettres minuscules, des chiffres, des tirets et des points.",
+            "useName": "Utiliser {name}",
+            "skillsLabel": "Compétences",
+            "search": "Rechercher des compétences",
+            "chosen": "Compétences choisies : {count}",
+            "chooseAll": "Tout choisir",
+            "clearAll": "Effacer le choix",
+            "noMatch": "Aucune compétence ne correspond à cette recherche.",
+            "tooMany": "Un paquet peut contenir {max} compétences au maximum. Choisissez-en moins.",
+            "packedAs": "Nom dans le paquet : {name}",
+            "openSkill": "Ouvrir la compétence",
+            "loading": "Chargement de vos compétences…",
+            "loadFailed": "Vos compétences n'ont pas pu être chargées.",
+            "tryAgain": "Réessayer",
+            "empty": "Il n'y a pas encore de compétence dans cet espace de travail. Créez-en une d'abord.",
+            "newSkill": "Nouvelle Compétence",
+            "skillsRefused": "Certaines compétences ne peuvent pas encore entrer dans le paquet. Corrigez-les ou laissez-les de côté.",
+            "tooLarge": "Les fichiers de ces compétences dépassent {max} Mo au total. Choisissez moins de compétences.",
+            "failed": "Le paquet n'a pas pu être créé. Réessayez.",
+            "done": "{name} a été téléchargé.",
+            "cancel": "Annuler",
+            "download": "Télécharger le paquet",
+            "problem": {
+                "nameRefused": "Le nom {name} ne peut pas être utilisé dans un paquet.",
+                "nameRepeated": "Une autre compétence choisie s'appelle déjà {name}.",
+                "descriptionMissing": "Cette compétence n'a pas de description, et un paquet en a besoin. Ouvrez la compétence et ajoutez-la.",
+                "descriptionTooLong": "La description dépasse {max} caractères. Ouvrez la compétence et raccourcissez-la.",
+                "toolsUnusable": "Ces outils autorisés contiennent un espace, qu'un paquet ne peut pas enregistrer : {tools}",
+                "fileUnreadable": "Ces fichiers ne peuvent plus être lus : {files}. Ouvrez la compétence et importez-les à nouveau, ou retirez-les."
+            }
+        },
         "templatesPage": {
             "title": "Modèles",
             "subtitle": "Points de départ pré-construits pour les Agents, les Compétences et les Tâches.",
