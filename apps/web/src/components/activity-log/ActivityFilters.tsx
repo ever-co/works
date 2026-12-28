@@ -27,6 +27,8 @@ const ACTION_TYPES = [
     { value: 'delegated_access', label: 'delegatedAccess' },
     { value: 'identity_provider_config_changed', label: 'identityProviderConfigChanged' },
     { value: 'safety_rung_changed', label: 'safetyRungChanged' },
+    { value: 'safety_held_action_executed', label: 'safetyHeldActionExecuted' },
+    { value: 'safety_held_action_failed', label: 'safetyHeldActionFailed' },
 ];
 
 const STATUS_OPTIONS = [

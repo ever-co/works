@@ -6111,7 +6111,9 @@
                     "integrationKeyCreated": "สร้างคีย์การผสานรวมแล้ว",
                     "integrationKeyRotated": "หมุนคีย์การผสานรวมแล้ว",
                     "integrationKeyRevoked": "เพิกถอนคีย์การผสานรวมแล้ว",
-                    "safetyRungChanged": "เปลี่ยนระดับความปลอดภัย"
+                    "safetyRungChanged": "เปลี่ยนระดับความปลอดภัย",
+                    "safetyHeldActionExecuted": "ทำสิ่งที่อนุมัติแล้ว",
+                    "safetyHeldActionFailed": "ทำสิ่งที่อนุมัติไม่สำเร็จ"
                 },
                 "statuses": {
                     "allStatuses": "สถานะทั้งหมด",
@@ -6363,6 +6365,8 @@
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {เพิ่ม} in_progress {เริ่มสร้าง} failed {ไม่สามารถสร้าง} cancelled {หยุดสร้าง} other {สร้าง}} {hasWork, select, yes {“{work}”} other {Work}}{status, select, pending { เข้าคิวสร้างแล้ว} in_progress {} failed { ได้} cancelled {} other { เสร็จแล้ว}}",
                 "memoryFolderSynced": "<b>{actor}</b> ซิงค์{hasSubject, select, yes {โฟลเดอร์ Memory “{subject}”} other {โฟลเดอร์ Memory}}",
                 "safetyRungChanged": "<b>{actor}</b> เปลี่ยน “{category, select, read_external {ท่องเว็บ} write_internal {เขียนภายในพื้นที่ทำงาน} write_destructive {ลบโดยไม่มีสำเนา} message_internal {ส่งข้อความถึงทีมของฉัน} message_external {ส่งอีเมลถึงคนภายนอก} publish_external {เผยแพร่หรือผสานรวม} spend_metered {ใช้เครดิต} spend_commitment {ซื้อ คืนเงิน โอนเงิน} access_grant {ขยายสิทธิ์ของตัวเอง} machine_run {รันคำสั่งบนคอมพิวเตอร์} machine_admin {เปลี่ยนแปลงคอมพิวเตอร์} agent_fanout {จ้างเอเจนต์ ตั้งกำหนดเวลา} other {งานประเภทหนึ่ง}}” จาก “{before, select, off {ปิด} draft {ร่าง} ask {ถามก่อน} auto {อัตโนมัติ} start {การตั้งค่าเริ่มต้น} other {ระดับอื่น}}” เป็น “{after, select, off {ปิด} draft {ร่าง} ask {ถามก่อน} auto {อัตโนมัติ} start {การตั้งค่าเริ่มต้น} other {ระดับอื่น}}”{scope, select, agent {{hasAgent, select, yes { สำหรับ {agent}} other { สำหรับเอเจนต์หนึ่งตัว}}} other {}}{hasNote, select, yes {: “{note}”} other {}}",
+                "safetyHeldActionExecuted": "<b>{actor}</b> ทำสิ่งที่ได้รับอนุมัติแล้ว{hasSubject, select, yes {: “{subject}”} other {}}",
+                "safetyHeldActionFailed": "<b>{actor}</b> ทำสิ่งที่ได้รับอนุมัติไม่สำเร็จ{hasSubject, select, yes {: “{subject}”} other {}}",
                 "memberLeft": "<b>{actor}</b> ออกจาก {hasWork, select, yes {“{work}”} other {Work}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> ยอมรับ{hasVersion, select, yes {ไฟล์สเปกแอปเวอร์ชัน {version}} other {ไฟล์สเปกแอปที่ใหม่กว่า}}ตามที่อ่านได้{hasWork, select, yes { สำหรับ “{work}”} other {}}"
             },

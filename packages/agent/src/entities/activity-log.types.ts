@@ -589,6 +589,9 @@ export enum ActivityActionType {
     MEMBER_LEFT = 'member_left',
     SKILL_UPDATED = 'skill_updated',
     INBOX_ANSWER_WITHDRAWN = 'inbox_answer_withdrawn',
+    // An action the trust ladder had stopped, after its person approved it (AW-24 T27).
+    SAFETY_HELD_ACTION_EXECUTED = 'safety_held_action_executed',
+    SAFETY_HELD_ACTION_FAILED = 'safety_held_action_failed',
 }
 
 /**
