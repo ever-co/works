@@ -284,11 +284,15 @@ export class OrgKbController {
     @ApiOperation({
         summary: 'Resolve effective inheritable documents for a Work',
         description:
-            'Returns the merged set of org-level + Work-override documents for the legal/style/seo classes. Used by agent context formatting and by the workbench overlay tab. With `q`, only the documents that contain it in their title or description, and with `searchBody=true` in their text too.',
+            'Returns the merged set of org-level + Work-override documents for the legal/style/seo classes. Used by agent context formatting and by the workbench overlay tab.',
     })
     @ApiQuery({ name: 'orgId', required: true })
-    @ApiQuery({ name: 'q', required: false, description: 'Words to look for' })
-    @ApiQuery({ name: 'searchBody', required: false, description: 'Look into the text too' })
+    @ApiQuery({
+        name: 'q',
+        required: false,
+        description: 'Only documents with these words in their title or description',
+    })
+    @ApiQuery({ name: 'searchBody', required: false, description: 'Look for `q` in the text too' })
     @ApiResponse({ status: 200, description: 'Effective inheritable documents' })
     async resolveInheritable(
         @CurrentUser() auth: AuthenticatedUser,
