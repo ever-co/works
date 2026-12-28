@@ -5,6 +5,7 @@ import {
     AGENT_TASK_EXECUTE_DISPATCHER,
     AGENT_CHAT_REPLY_DISPATCHER,
 } from '@ever-works/agent/tasks-domain';
+import { DistributedTaskLockService } from '@ever-works/agent/cache';
 import { AgentRunRepository, DatabaseModule } from '@ever-works/agent/database';
 import { AGENT_CONVERSATION_REPLY_DISPATCHER } from '@ever-works/agent/conversations';
 import { UsageModule } from '@ever-works/agent/usage';
@@ -85,6 +86,7 @@ import { FleetAgentTaskReconcilerService } from '../fleet/fleet-agent-task-recon
 import { FleetTaskScopeResolverService } from '../fleet/fleet-task-scope.resolver';
 import { TasksController } from './tasks.controller';
 import { TaskChatController } from './task-chat.controller';
+import { TaskStallSweepCronService } from './task-stall-sweep-cron.service';
 import { isE2eAppLauncherSeedEnabled } from '../app-launcher/e2e-seed.controller';
 // APW-08 T12 + T48 — isolated-run admission, the containment recorder and the Cost view reader.
 import {
@@ -270,6 +272,9 @@ function tasksControllers(): Type<unknown>[] {
         // `previewPlacement` the admission reads, and imports the fleet graph (push credentials,
         // nodes, jobs). See `isolated-run-admission.providers.ts`.
         ...ISOLATED_RUN_ADMISSION_PROVIDERS,
+        // Task board: the stall notices when Trigger.dev is not the job runtime.
+        TaskStallSweepCronService,
+        DistributedTaskLockService,
     ],
     exports: [
         AGENT_TASK_EXECUTE_DISPATCHER,

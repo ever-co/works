@@ -32,6 +32,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { authAPI } from '@/lib/api';
 import { pluginAllowlistAPI } from '@/lib/api/plugins';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { AllowlistManager } from './allowlist-manager.client';
 
 export const dynamic = 'force-dynamic';
@@ -59,8 +60,8 @@ export default async function PluginAllowlistAdminPage() {
     let initial: Awaited<ReturnType<typeof pluginAllowlistAPI.list>>;
     try {
         initial = await pluginAllowlistAPI.list();
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     const t = await getTranslations('dashboard.adminPluginAllowlist');

@@ -1,6 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import type { ComputerStateResolution, FleetNodeView } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
 import { relativeTimeParts } from '@/components/dashboard/runner-status.shared';
@@ -54,6 +55,7 @@ export function ComputerStateLine({
 }: ComputerStateLineProps) {
     const t = useTranslations('fleet');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const ticking = useNow();
     const now = nowProp ?? ticking;
     const copy = computerStateCopy(
@@ -64,7 +66,7 @@ export function ComputerStateLine({
     const values: Record<string, string | number> = { ...copy.values };
     let tooltip: string | undefined;
     if (typeof copy.values.until === 'string') {
-        const instant = formatInstant(copy.values.until, locale);
+        const instant = formatInstant(copy.values.until, locale, timeZone);
         values.time = instant?.local ?? copy.values.until;
         if (instant) tooltip = t('fixCommands.resetTooltip', { time: instant.utc });
         delete values.until;

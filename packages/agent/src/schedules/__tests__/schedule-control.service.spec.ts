@@ -50,6 +50,14 @@ function build(rows: ScheduleView[]) {
         }),
         pauseRecurrence: jest.fn().mockResolvedValue({}),
         resumeRecurrence: jest.fn().mockResolvedValue({}),
+        duplicateRecurrence: jest
+            .fn()
+            .mockResolvedValue({ id: 'task-2', title: 'Morning inbox scan (copy)' }),
+        reassignRecurrence: jest.fn().mockResolvedValue({
+            changed: true,
+            previousAgentIds: ['agent-1'],
+            agentName: 'Nora',
+        }),
     };
     const agents = {
         getOne: jest.fn().mockResolvedValue({}),
@@ -116,6 +124,80 @@ describe('ScheduleControlService', () => {
         );
         await expect(service.pause(CTX, 'garbage')).rejects.toBeInstanceOf(BadRequestException);
         expect(tasks.pauseRecurrence).not.toHaveBeenCalled();
+    });
+
+    describe('duplicate and reassign', () => {
+        it('copies a recurring Task and writes one activity entry with the copy', async () => {
+            const { service, tasks, activityLog } = build([
+                view({}),
+                view({ id: 'recurring_task:task-2', ownerId: 'task-2' }),
+            ]);
+            const result = await service.duplicate(CTX, 'recurring_task:task-1');
+            expect(tasks.duplicateRecurrence).toHaveBeenCalledWith('user-1', 'task-1', SCOPE);
+            expect(result).toMatchObject({
+                id: 'recurring_task:task-2',
+                name: 'Morning inbox scan (copy)',
+                ownerLink: '/tasks/task-2',
+                schedule: { ownerId: 'task-2' },
+            });
+            expect(activityLog.log).toHaveBeenCalledTimes(1);
+            expect(activityLog.log.mock.calls[0][0]).toMatchObject({
+                userId: 'user-1',
+                actionType: ActivityActionType.SCHEDULE_DUPLICATED,
+                details: {
+                    control: 'duplicate',
+                    scheduleId: 'recurring_task:task-1',
+                    after: { scheduleId: 'recurring_task:task-2', status: 'paused' },
+                },
+            });
+        });
+
+        it('hands it to another Agent and records who had it before', async () => {
+            const { service, tasks, activityLog } = build([view({ agentName: 'Max' })]);
+            await service.reassign(CTX, 'recurring_task:task-1', 'agent-2');
+            expect(tasks.reassignRecurrence).toHaveBeenCalledWith(
+                'user-1',
+                'task-1',
+                'agent-2',
+                SCOPE,
+            );
+            expect(activityLog.log).toHaveBeenCalledTimes(1);
+            expect(activityLog.log.mock.calls[0][0]).toMatchObject({
+                actionType: ActivityActionType.SCHEDULE_REASSIGNED,
+                details: {
+                    before: { agentIds: ['agent-1'], agentName: 'Max' },
+                    after: { agentIds: ['agent-2'], agentName: 'Nora' },
+                },
+            });
+
+            tasks.reassignRecurrence.mockResolvedValueOnce({
+                changed: false,
+                previousAgentIds: ['agent-2'],
+                agentName: 'Nora',
+            });
+            await service.reassign(CTX, 'recurring_task:task-1', 'agent-2');
+            expect(activityLog.log).toHaveBeenCalledTimes(1);
+        });
+
+        it('refuses every other source, and a schedule that is not yours', async () => {
+            const heartbeat = view({
+                id: 'agent_heartbeat:agent-1',
+                sourceType: 'agent_heartbeat',
+            });
+            const command = view({ id: 'node_schedule:cmd-1', sourceType: 'node_schedule' });
+            const { service, tasks } = build([heartbeat, command]);
+            for (const { id } of [heartbeat, command]) {
+                const copy = await service.duplicate(CTX, id).catch((err) => err);
+                expect(copy.getResponse()).toMatchObject({ code: 'SCHEDULE_NOT_DUPLICABLE' });
+                const move = await service.reassign(CTX, id, 'agent-2').catch((err) => err);
+                expect(move.getResponse()).toMatchObject({ code: 'SCHEDULE_NOT_REASSIGNABLE' });
+            }
+            await expect(
+                service.duplicate(CTX, 'recurring_task:someone-else'),
+            ).rejects.toBeInstanceOf(NotFoundException);
+            expect(tasks.duplicateRecurrence).not.toHaveBeenCalled();
+            expect(tasks.reassignRecurrence).not.toHaveBeenCalled();
+        });
     });
 
     describe('run now', () => {

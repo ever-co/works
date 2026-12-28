@@ -2,6 +2,7 @@ jest.mock('@src/generators/data-generator/data-generator.service', () => ({
     DataGeneratorService: class DataGeneratorService {},
 }));
 
+import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { WorkQueryService } from '../work-query.service';
 import { WorkMemberRole, GenerateStatusType } from '@src/entities/types';
 import type { WorkDeploymentRepository } from '@src/database/repositories/work-deployment.repository';
@@ -735,6 +736,37 @@ describe('WorkQueryService', () => {
             const ceilingMs = 2_000;
             expect(cpuMs(() => (slug = normalizeSlug(rawSlug)), ceilingMs)).toBeLessThan(ceilingMs);
             expect(slug).toBe('a-b');
+        });
+    });
+
+    describe('getWork when the Work could not be read', () => {
+        const WORK_ID = '6f1f6c0e-9d1f-4a52-8c55-0b1a3c1f2d10';
+
+        beforeEach(() => {
+            jest.spyOn(service['logger'], 'error').mockImplementation(() => undefined);
+        });
+
+        async function statusOf(id: string, failure: Error): Promise<number> {
+            ownershipService.ensureAccess = jest.fn().mockRejectedValue(failure);
+            const error = await service.getWork(id, user).catch((reason) => reason);
+            return error.getStatus();
+        }
+
+        it('answers a failure of the server, never a bad request', async () => {
+            const lost = new Error('Connection terminated unexpectedly');
+
+            await expect(statusOf(WORK_ID, lost)).resolves.toBe(500);
+        });
+
+        it('still answers a bad request for a malformed id', async () => {
+            const refused = new Error('invalid input syntax for type uuid: "my-work"');
+
+            await expect(statusOf('my-work', refused)).resolves.toBe(400);
+        });
+
+        it('passes on that there is no such Work, or that it belongs to somebody else', async () => {
+            await expect(statusOf(WORK_ID, new NotFoundException())).resolves.toBe(404);
+            await expect(statusOf(WORK_ID, new ForbiddenException())).resolves.toBe(403);
         });
     });
 

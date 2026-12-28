@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { ArrowLeft, ChevronDown, Monitor, Star, TerminalSquare, Users } from 'lucide-react';
 import type { FleetNodeView } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
@@ -55,6 +56,7 @@ export function ComputerHeader({
 }) {
     const t = useTranslations('fleet');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     // The tooltip is the reader's time zone, so it waits for the browser; the
     // relative words re-render after hydration.
     const mounted = useMounted();
@@ -138,8 +140,11 @@ export function ComputerHeader({
                                 <span
                                     title={
                                         mounted
-                                            ? (absoluteTime(node.lastHeartbeatAt, locale) ??
-                                              undefined)
+                                            ? (absoluteTime(
+                                                  node.lastHeartbeatAt,
+                                                  locale,
+                                                  timeZone,
+                                              ) ?? undefined)
                                             : undefined
                                     }
                                     suppressHydrationWarning

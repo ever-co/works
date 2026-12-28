@@ -5,7 +5,7 @@ import {
 } from '@/lib/works/app-source-relation';
 import { Work, workAPI, gitProvidersAPI, GitProviderConnectionInfo } from '@/lib/api';
 import { agentsAPI, type Agent } from '@/lib/api/agents';
-import { notFound } from 'next/navigation';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { WorkLayoutClient } from '@/components/works/detail/WorkLayoutClient';
 import type { AppRepositoryMode } from '@ever-works/contracts';
 import { getTranslations } from 'next-intl/server';
@@ -113,7 +113,7 @@ export default async function WorkLayout({ params, children }: LayoutParams) {
         }
     } catch (error) {
         console.error('Failed to fetch Work:', error);
-        notFound();
+        notFoundOrThrow(error);
     }
 
     return (

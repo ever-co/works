@@ -1,6 +1,14 @@
 'use client';
 
-import { ArrowLeft, ArrowRight, Bot, ExternalLink, PauseCircle } from 'lucide-react';
+import {
+    Archive,
+    ArchiveRestore,
+    ArrowLeft,
+    ArrowRight,
+    Bot,
+    ExternalLink,
+    PauseCircle,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
@@ -33,6 +41,11 @@ interface InboxDecisionDetailProps {
     onNext: (() => void) | null;
     onSendingChange: (sending: boolean) => void;
     onReplied: (outcome: InboxReplyOutcome) => void;
+    /** This decision is being archived or restored right now. */
+    archiving: boolean;
+    /** A decision is being archived or answered: one change at a time. */
+    archiveBlocked: boolean;
+    onSetArchived: (decision: InboxDecision, archived: boolean) => void;
 }
 
 /** The risk flags the approvals block already translates; anything newer shows as-is. */
@@ -68,6 +81,9 @@ export function InboxDecisionDetail({
     onNext,
     onSendingChange,
     onReplied,
+    archiving,
+    archiveBlocked,
+    onSetArchived,
 }: InboxDecisionDetailProps) {
     const t = useTranslations('dashboard.inbox');
     const tDecisions = useTranslations('dashboard.inbox.decisions');
@@ -75,6 +91,8 @@ export function InboxDecisionDetail({
     const context = decision.decision;
     const agentName = context.agentName;
     const confidence = decisionConfidencePercent(context.confidence);
+    // An answered decision can be archived afterwards: its answer stays on it.
+    const hasAnswer = decision.status === 'answered' || Boolean(decision.answeredAt);
 
     return (
         <div className="space-y-5" data-testid="decision-detail">
@@ -306,18 +324,54 @@ export function InboxDecisionDetail({
                         onSendingChange={onSendingChange}
                         onReplied={onReplied}
                     />
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border dark:border-border-dark pt-4">
+                        <Button
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => onSetArchived(decision, true)}
+                            loading={archiving}
+                            disabled={archiveBlocked}
+                            aria-describedby="decision-archive-hint"
+                            data-testid="decision-archive"
+                        >
+                            {!archiving && <Archive className="w-4 h-4" />}
+                            {tDecisions('archive.archive')}
+                        </Button>
+                        <p
+                            id="decision-archive-hint"
+                            className="text-xs text-text-secondary dark:text-text-secondary-dark"
+                        >
+                            {tDecisions('archive.hint')}
+                        </p>
+                    </div>
                 </>
             )}
 
-            {decision.status === 'answered' && <InboxAnswerSummary item={decision} />}
+            {hasAnswer && <InboxAnswerSummary item={decision} />}
 
             {decision.status === 'archived' && (
-                <p
-                    className="rounded-lg border border-border dark:border-border-dark bg-surface-secondary dark:bg-white/4 px-4 py-3 text-sm text-text-secondary dark:text-text-secondary-dark"
+                <div
+                    className="space-y-3 rounded-lg border border-border dark:border-border-dark bg-surface-secondary dark:bg-white/4 px-4 py-3 text-sm text-text-secondary dark:text-text-secondary-dark"
                     data-testid="decision-archived-note"
                 >
-                    {tDecisions('detail.archivedNote')}
-                </p>
+                    {decision.archivedReason === 'source-gone' && (
+                        <p data-testid="decision-archived-reason">
+                            {tDecisions('archive.sourceGone')}
+                        </p>
+                    )}
+                    {!hasAnswer && <p>{tDecisions('detail.archivedNote')}</p>}
+                    <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => onSetArchived(decision, false)}
+                        loading={archiving}
+                        disabled={archiveBlocked}
+                        data-testid="decision-restore"
+                    >
+                        {!archiving && <ArchiveRestore className="w-4 h-4" />}
+                        {tDecisions('archive.restore')}
+                    </Button>
+                </div>
             )}
         </div>
     );

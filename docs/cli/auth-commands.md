@@ -68,6 +68,8 @@ This is the OAuth 2.0 device authorization grant, run against Ever ID with the C
 
 The terminal shows only the verification address and the code: the device code, the Ever ID access token and the session are never printed. Every failure prints one line and exits with code `1`, for example `The code expired. Run the command again.`, `Sign-in was declined at Ever ID. Run the command again to retry.`, or `Connect Ever ID to your Ever Works account in Settings → Security first.` An `--api-url` that uses `http:` is refused unless its host is `localhost`, `127.x.x.x` or `[::1]`, and the same rule applies to the Ever ID addresses the API returns (issuer, device and token endpoints, verification page). See [Ever ID](../features/ever-id.md).
 
+A sign-in as the same person on the same API keeps the organization chosen with `works org use`; any other sign-in starts in the personal workspace.
+
 ### `works auth logout`
 
 Remove stored credentials: deletes `~/.ever-works/.credentials.json` and prints `Successfully logged out from <email>!`. When there is no session, it prints `No active session found.`
@@ -81,6 +83,7 @@ Otherwise it displays:
 - Email, and username when the token carried one
 - Email verification status, when known
 - API URL
+- The [organization](./commands.md#organizations-org) you work in and where that choice comes from, or `none, your personal workspace`
 - Token expiry (days, hours, or minutes remaining), when the token carries one
 - A live check of the token against the API (`GET /api/auth/profile/fresh`)
 
@@ -103,6 +106,7 @@ interface Credentials {
 	isActive?: boolean;
 	avatar?: string | null;
 	expiresAt?: string; // ISO 8601 expiration
+	organization?: string; // Short name chosen with `works org use`
 }
 ```
 

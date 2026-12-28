@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import { dateTimeInputOf, instantOfInput } from '@/lib/zoned-input';
 import type { DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import type { MeetingSource } from '@/lib/api/meetings.shared';
 import { MeetingSourceIcon } from './meeting-source-icons';
@@ -78,26 +79,19 @@ export function formatDuration(minutes: number | null, unitText: DurationUnitTex
  * when the field is empty / unparseable. The API validates
  * `@IsDateString()`, so the form never posts a raw local string.
  */
-export function localInputToIso(value: string): string | null {
-    if (!value) return null;
-    const ms = Date.parse(value);
-    if (!Number.isFinite(ms)) return null;
-    return new Date(ms).toISOString();
+export function localInputToIso(value: string, timeZone?: string): string | null {
+    const instant = instantOfInput(value, timeZone);
+    return instant ? instant.toISOString() : null;
 }
 
 /**
  * Inverse of {@link localInputToIso} — an ISO instant rendered as the
  * `YYYY-MM-DDTHH:mm` string a `datetime-local` input expects, in the
- * viewer's own timezone. Returns '' for missing/unparseable input so
+ * time zone of the page. Returns '' for missing/unparseable input so
  * the control stays empty rather than showing `Invalid Date`.
  */
-export function isoToLocalInput(iso: string | null | undefined): string {
-    if (!iso) return '';
-    const ms = Date.parse(iso);
-    if (!Number.isFinite(ms)) return '';
-    const d = new Date(ms);
-    const pad = (n: number) => String(n).padStart(2, '0');
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+export function isoToLocalInput(iso: string | null | undefined, timeZone?: string): string {
+    return dateTimeInputOf(iso, timeZone);
 }
 
 /**

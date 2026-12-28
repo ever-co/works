@@ -7,11 +7,12 @@ description: Install ever-works-cli, sign in, and drive Works, plugins and the K
 
 # CLI Quickstart
 
-The **Ever Works CLI** is a published npm package (`ever-works-cli`, `0.1.5` at the time of writing) that installs one program under two names — `works` and `ever-works` — and talks to the same REST API the dashboard uses, signed in as you. It ships six command groups, wired in `apps/cli/src/main.ts`:
+The **Ever Works CLI** is a published npm package (`ever-works-cli`, `0.1.5` at the time of writing) that installs one program under two names — `works` and `ever-works` — and talks to the same REST API the dashboard uses, signed in as you. It ships seven command groups, wired in `apps/cli/src/main.ts`:
 
 | Group        | Command                              | What it covers                                                                                |
 | ------------ | ------------------------------------ | --------------------------------------------------------------------------------------------- |
 | `auth`       | `works auth …`                       | Browser (OAuth), Ever ID code or manual login, session status, logout                         |
+| `org`        | `works org …`                        | The organization your commands work in: list yours, choose one                                |
 | `work`       | `works work …`                       | Create, generate, update, deploy, delete a Work; submit/remove items                          |
 | `plugins`    | `works plugins …`                    | Enable, configure and (in dynamic mode) install plugins for your user; inspect Agent Plugins  |
 | `kb`         | `works kb …`                         | List, read, upload and lock Knowledge Base documents on a Work                                |
@@ -114,13 +115,25 @@ For a terminal with no browser. The CLI prints Ever ID's verification address an
 ### Check and end the session
 
 ```bash
-works auth status   # email, username, email-verified, API URL, expiry, live token check
+works auth status   # email, username, email-verified, API URL, organization, expiry, live token check
 works auth logout   # deletes ~/.ever-works/.credentials.json
 ```
 
 `auth status` prints the stored identity, then verifies the token against the API. The time left is shown only for a token that says it. If the token is expired or malformed, the credentials file is removed on the spot and you are told to log in again.
 
 One safety rule applies to every request: the client refuses to attach your bearer token to a cleartext `http://` URL for a non-loopback host. `http://localhost:3100` for local development is fine; `http://some-remote-host` is refused.
+
+### Choose the organization you work in
+
+A new sign-in works in your personal workspace. If your company has an [organization](./teams-and-organizations.md) on the platform, choose it before you create anything, because a new Work belongs to the place you work in:
+
+```bash
+works org list          # your organizations; * marks the one you work in
+works org use acme      # from now on
+works org use personal  # back to your own workspace
+```
+
+For one command, add `--org acme`; for a script or a CI job, set `EVER_WORKS_SCOPE_SLUG=acme`. The order is `--org`, then the variable, then `works org use`. Details: [Organizations](../cli/commands.md#organizations-org).
 
 ## 3. Create your first Work
 
@@ -350,6 +363,7 @@ Only some commands are safe in a script. The rest open prompts and will hang on 
 | Scriptable today                                                                                               | Interactive (prompts, no flags)                                                                                                                     |
 | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `auth status`, `auth logout`                                                                                   | `auth login` (browser or manual)                                                                                                                    |
+| `org list`, `org use`                                                                                          | —                                                                                                                                                   |
 | `work list`, `work register`                                                                                   | `work create`, `generate`, `update`, `update-website`, `deploy`, `status`, `submit-item`, `remove-item`, `regenerate-markdown`, `plugins`, `delete` |
 | `plugins catalog`, `plugins install`, `plugins uninstall`, `plugins install-status`, `plugins agent-plugins …` | `plugins` (the browser view)                                                                                                                        |
 | `kb list`, `kb get`, `kb upload`, `kb lock`, `kb unlock`                                                       | —                                                                                                                                                   |
@@ -391,12 +405,12 @@ works kb get "$WORK" brand/voice --json | jq -r '.tags[]'
 
 ### Exit codes and errors
 
-| Code  | Meaning                                                                                                                                     |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `0`   | Success                                                                                                                                     |
-| `1`   | Validation error, file not found, server 4xx/5xx, an expired session, or a request that never reached the API                               |
-| `2`   | `work register`: missing GitHub token, unsafe `--api-url`, or a non-HTTPS `--webhook-url`. `fleet`: a usage error or a missing confirmation |
-| `124` | `fleet` only: a command timed out                                                                                                           |
+| Code  | Meaning                                                                                                                                                                                                                  |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `0`   | Success                                                                                                                                                                                                                  |
+| `1`   | Validation error, file not found, server 4xx/5xx, an expired session, or a request that never reached the API                                                                                                            |
+| `2`   | `work register`: missing GitHub token, unsafe `--api-url`, or a non-HTTPS `--webhook-url`. `fleet`: a usage error or a missing confirmation. Any command: `--org` or `EVER_WORKS_SCOPE_SLUG` that cannot be a short name |
+| `124` | `fleet` only: a command timed out                                                                                                                                                                                        |
 
 API failures are printed by a shared handler that shows the server's message, and a `404` on a Work adds _"Work not found"_. A `401` on any request prints `Authentication failed. Please login again with "works auth login".` and exits `1` at once — re-run `works auth login`.
 
@@ -405,7 +419,7 @@ API failures are printed by a shared handler that shows the server's message, an
 Honest gaps, all of which have another supported route today:
 
 - **No `work import`.** Importing a data repository, an awesome-list README, or linking an existing repo is dashboard and API only — see [Work Import](../features/work-import.md).
-- **No Agents, Tasks, Missions, Ideas, Teams or Memory commands.** The command tree is `auth`, `work`, `plugins`, `kb`, `fleet` and `completion`, and nothing else; Tasks appear only where Fleet hands one to a computer (`fleet tasks handoff-options`, `fleet session start --task`). Drive those over REST ([Agents API](../api/agents.md), [Tasks API](../api/tasks.md)) or from the dashboard chat rail — see [Do Everything From Chat](./do-everything-from-chat.md).
+- **No Agents, Tasks, Missions, Ideas, Teams or Memory commands.** The command tree is `auth`, `org`, `work`, `plugins`, `kb`, `fleet` and `completion`, and nothing else; Tasks appear only where Fleet hands one to a computer (`fleet tasks handoff-options`, `fleet session start --task`). Drive those over REST ([Agents API](../api/agents.md), [Tasks API](../api/tasks.md)) or from the dashboard chat rail — see [Do Everything From Chat](./do-everything-from-chat.md).
 - **No `kb create` / `kb update`.** Body editing lives in the workbench and the MCP tools; `kb upload` covers file-driven creation.
 - **No device-auth subcommand.** Connect Codex — the one pipeline that uses the device-code flow — in `/settings/plugins/pipeline`
   or through `/api/device-auth/codex/*`. The other coding-agent pipelines take a token or API key on the same settings page.

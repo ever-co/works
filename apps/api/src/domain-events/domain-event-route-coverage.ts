@@ -38,12 +38,18 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/tasks/:id/reject': { events: ['task.updated'] },
     // Resolving the escalation closes its Inbox mirror (EW-P3-1 `escalationResolved`).
     'POST /api/tasks/:id/escalations/:escalationId/resolve': { events: ['inbox.item.answered'] },
+    'DELETE /api/tasks/:id/reviewers/:reviewerId': { events: ['task.updated'] },
     'POST /api/tasks/:id/approvers': { events: ['task.updated'] },
+    'DELETE /api/tasks/:id/approvers/:approverId': { events: ['task.updated'] },
+    'POST /api/tasks/:id/approval': { events: ['task.updated'] },
     'POST /api/tasks/:id/blocks': { events: ['task.block.added'] },
     'DELETE /api/tasks/:id/blocks/:blockId': { events: ['task.block.removed'] },
     'POST /api/tasks/:id/attachments': { events: ['task.attachment.added'] },
     'DELETE /api/tasks/:id/attachments/:attachmentId': { events: ['task.attachment.removed'] },
     'POST /api/tasks/:id/relations': { events: ['task.relation.added'] },
+    'DELETE /api/tasks/:id/relations/:relationId': { events: ['task.relation.removed'] },
+    'POST /api/tasks/:id/watch': { events: ['task.watcher.added'] },
+    'DELETE /api/tasks/:id/watch': { events: ['task.watcher.removed'] },
     // APW-08 delivery chain (#3031): Close anyway moves the Task to Done through the transition
     // service; Try once more files the follow-up Task (TasksService.create) and resolves the
     // delivery-failed escalation like the escalation route; Create a fix Task files the follow-up.
@@ -239,6 +245,11 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
         events: ['kb.document.created'],
     },
     'POST /api/organizations/:orgId/kb/documents': { events: ['kb.document.created'] },
+    // A `status` that archives or restores the document records that instead.
+    'PATCH /api/organizations/:orgId/kb/documents/:docId': {
+        events: ['kb.document.updated', 'kb.document.archived', 'kb.document.unarchived'],
+    },
+    'DELETE /api/organizations/:orgId/kb/documents/:docId': { events: ['kb.document.deleted'] },
     'PATCH /api/knowledge/documents/file': { events: ['kb.document.moved'] },
     'POST /api/knowledge/documents/export': {
         exempt: 'Reads documents into one download; no document changes.',
@@ -405,6 +416,7 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/works/:id/import-items/validate': { exempt: WORK_CONTENT },
     'POST /api/works/:id/import-items': { exempt: WORK_CONTENT },
     'PUT /api/works/:id/website-settings': { exempt: WORK_CONTENT },
+    'PUT /api/works/:id/site-content': { exempt: WORK_CONTENT },
     'POST /api/works/generate-details': { exempt: WORK_CONTENT },
     'POST /api/works/:id/generate': { exempt: WORK_CONTENT },
     'POST /api/works/:id/update': { exempt: WORK_CONTENT },
@@ -453,6 +465,7 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'PATCH /api/inbox/:id/read': { events: ['inbox.item.state_changed'] },
     'POST /api/inbox/:id/archive': { events: ['inbox.item.state_changed'] },
     'POST /api/inbox/:id/unarchive': { events: ['inbox.item.state_changed'] },
+    'POST /api/inbox/decisions/archive-all': { events: ['inbox.item.state_changed'] },
     'DELETE /api/inbox/:id': { events: ['inbox.item.deleted'] },
     // A decision taken through another door closes the Inbox mirror (`escalationResolved` /
     // `proposalDecided`).

@@ -274,7 +274,8 @@ Channels are the opposite direction from connectors: they carry alerts, digests 
     | **Novu**     | `novu-channel`     | API Key, Workflow ID, Subscriber ID                         |
 
 4. Save, then press **Test** on the new row. It sends _"Ever Works notification channel test message ✓"_ and marks the row **✓** with the provider's message id, or **✗** with the provider's error.
-5. **Remove** deletes a channel; the row disappears immediately.
+5. If alerts stop later, the row says **Last message failed**. Press **Recent deliveries** for the reason, correct the address with **Edit**, then press **Test**.
+6. **Pause** stops the messages until you press **Resume**. **Remove** deletes a channel; the row disappears immediately.
 
 The same operations on the API:
 
@@ -291,7 +292,7 @@ curl -X POST https://api.ever.works/api/notification-channels/<id>/test \
   -H "Authorization: Bearer <session-token>"
 ```
 
-`GET /api/notification-channels` lists them, `PATCH /api/notification-channels/:id` renames or disables one, and `DELETE /api/notification-channels/:id` removes it. Limits worth knowing: the name is capped at 120 characters, `targetConfig` at **16 KB** serialized, creates at 20 per minute and updates at 30 per minute.
+`GET /api/notification-channels` lists them, `PATCH /api/notification-channels/:id` renames, re-targets or pauses one (`disabled`), `GET /api/notification-channels/:id/deliveries` lists its last 20 attempts, and `DELETE /api/notification-channels/:id` removes it. Limits worth knowing: the name is capped at 120 characters, `targetConfig` at **16 KB** serialized, creates at 20 per minute and updates at 30 per minute.
 
 Two things to know once channels exist:
 

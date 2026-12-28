@@ -7,7 +7,7 @@ import { NotificationChannelsSettings } from '@/components/settings/Notification
 export default async function NotificationChannelsPage() {
     let initialChannels: Awaited<ReturnType<typeof notificationChannelsAPI.list>> = [];
     try {
-        initialChannels = await notificationChannelsAPI.list();
+        initialChannels = await notificationChannelsAPI.list({ includeDisabled: true });
     } catch {
         initialChannels = [];
     }

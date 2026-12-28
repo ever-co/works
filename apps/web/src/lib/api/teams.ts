@@ -130,12 +130,21 @@ export interface OrgUser {
 }
 
 export const teamsAPI = {
-    /** Organizations of the current user's Tenant (server-side). */
+    /** Organizations of the current user's Tenant (server-side). Empty also when the read failed. */
     async listOrganizations(): Promise<TeamsOrganization[]> {
+        const organizations = await teamsAPI.findOrganizations();
+        return organizations ?? [];
+    },
+
+    /**
+     * {@link listOrganizations} for a page that offers to create the first one: `null` when the
+     * read failed, so that somebody who has an Organization is never told that there is none.
+     */
+    async findOrganizations(): Promise<TeamsOrganization[] | null> {
         try {
             return await serverFetch<TeamsOrganization[]>('/organizations', { method: 'GET' });
         } catch {
-            return [];
+            return null;
         }
     },
 

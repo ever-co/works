@@ -12,6 +12,7 @@ jest.mock('@ever-works/agent/services', () => ({
     formatKbContext: jest.fn().mockReturnValue('<kb>\n</kb>'),
 }));
 
+import { BudgetExceededException } from '@ever-works/agent/budgets';
 import { Logger } from '@nestjs/common';
 import {
     DemoModelNotAllowedError,
@@ -691,6 +692,34 @@ describe('OpenAiCompatService', () => {
             // Sensitive sk- token is redacted
             expect(body.error.message).not.toContain('sk-abcdefghijklmnop');
             expect(body.error.message).toContain('[redacted]');
+        });
+
+        it('answers 402 with the cap when the account-wide monthly cap refused the call', async () => {
+            const refusal = new BudgetExceededException({
+                workId: null,
+                scope: 'account',
+                currentSpendCents: 5_012,
+                capCents: 5_000,
+                currency: 'usd',
+            });
+            aiFacade.createStreamingChatCompletion.mockReturnValue(asyncThrow([], refusal) as any);
+            const res = makeRes();
+
+            await service.handleStreamingCompletion(
+                { stream: true, messages: [] } as any,
+                { userId: 'u' },
+                res as any,
+            );
+
+            expect(res.status).toHaveBeenCalledWith(402);
+            const body = JSON.parse(res.end.mock.calls[0][0] as string);
+            expect(body.error).toMatchObject({
+                type: 'budget_exceeded',
+                code: 'account_budget_exceeded',
+                spentCents: 5_012,
+                capCents: 5_000,
+                currency: 'usd',
+            });
         });
 
         it('destroys the stream when error happens after headers are sent', async () => {

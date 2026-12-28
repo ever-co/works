@@ -67,6 +67,8 @@ Activation still succeeds — you get the Work, the Goal, the Agents and the Tas
 6. Click **Start campaign**. The panel above the button (_"What this provisions"_) lists exactly what you are about to get.
 7. You land on the new Work at `/works/:id`, with a success toast. If the pipeline could not be pinned, a second warning toast says so.
 
+If the connection is lost while the campaign starts, the form stays open with everything you typed. The start may still have reached the server, so look under **Works** for the campaign before you click **Start campaign** again.
+
 The same flow is available to any API client — see [Starting a campaign over the API](#starting-a-campaign-over-the-api) below.
 
 ## What one activation provisions

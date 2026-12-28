@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { toast } from 'sonner';
 import { ExternalLink, ListChecks } from 'lucide-react';
 import {
@@ -61,6 +62,7 @@ import {
  */
 export default function ActionsJobsPanel(_props: FleetOverviewBlockProps) {
     const t = useTranslations('fleet.runners.jobs');
+    const timeZone = usePageTimeZone();
     const { data, error, loading, refresh } = useMachineList(
         listFleetActionsJobsAction,
         FLEET_ACTIONS_RUNNERS_OPEN_REFRESH_MS,
@@ -103,8 +105,8 @@ export default function ActionsJobsPanel(_props: FleetOverviewBlockProps) {
 
     const jobs = data?.jobs ?? [];
     const counts = jobCounts(jobs);
-    const checked = formatClock(data?.checkedAt);
-    const next = data?.rateLimitedUntil ? formatClock(data.rateLimitedUntil) : null;
+    const checked = formatClock(data?.checkedAt, timeZone);
+    const next = data?.rateLimitedUntil ? formatClock(data.rateLimitedUntil, timeZone) : null;
     const killSwitch = data?.killSwitch === true;
     const watched = data?.watched ?? [];
     const highlightGone = Boolean(

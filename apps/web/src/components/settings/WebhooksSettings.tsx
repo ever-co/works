@@ -16,6 +16,8 @@ import {
     updateWebhook,
 } from '@/app/actions/webhooks';
 import { useDateTimeText } from '@/components/ui/show-datetime';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 interface Props {
     initialSubscriptions: WebhookSubscription[];
@@ -49,6 +51,7 @@ type T = ReturnType<typeof useTranslations>;
  */
 export function WebhooksSettings({ initialSubscriptions, organizations, loadFailed }: Props) {
     const t = useTranslations('dashboard.settings.webhooksPage');
+    const answerOf = useAnswerOf();
     const [subscriptions, setSubscriptions] = useState(initialSubscriptions);
     const [creating, setCreating] = useState(false);
     const [secret, setSecret] = useState<{ subscriptionId: string; value: string } | null>(null);
@@ -73,7 +76,7 @@ export function WebhooksSettings({ initialSubscriptions, organizations, loadFail
 
     function setStatus(sub: WebhookSubscription, status: 'active' | 'paused') {
         startTransition(async () => {
-            const result = await updateWebhook(sub.id, { status });
+            const result = await answerOf(updateWebhook(sub.id, { status }), { canRepeat: true });
             if (result.success && result.subscription) {
                 replace(result.subscription);
                 note(sub.id, true, status === 'active' ? t('resumed') : t('pausedNotice'));
@@ -85,7 +88,11 @@ export function WebhooksSettings({ initialSubscriptions, organizations, loadFail
 
     function test(sub: WebhookSubscription) {
         startTransition(async () => {
-            const result = await testWebhook(sub.id);
+            const result = await answerOf(testWebhook(sub.id), { canRepeat: true });
+            if (isLostAnswer(result)) {
+                note(sub.id, false, result.error);
+                return;
+            }
             if (result.result) {
                 const outcome = result.result.ok
                     ? t('testDelivered', { outcome: result.result.outcome })
@@ -99,10 +106,11 @@ export function WebhooksSettings({ initialSubscriptions, organizations, loadFail
             }
             // A failed test moves the failure streak (and can fail the
             // subscription): show the subscription as the server has it now.
-            const fresh = await listWebhooks();
+            const fresh = await answerOf(listWebhooks(), { canRepeat: true });
+            setDeliveriesVersion((v) => v + 1);
+            if (isLostAnswer(fresh)) return;
             const updated = fresh.subscriptions?.find((s) => s.id === sub.id);
             if (updated) replace(updated);
-            setDeliveriesVersion((v) => v + 1);
         });
     }
 
@@ -124,7 +132,7 @@ export function WebhooksSettings({ initialSubscriptions, organizations, loadFail
     function rotate(sub: WebhookSubscription) {
         if (!confirmed(sub, 'rotate')) return;
         startTransition(async () => {
-            const result = await rotateWebhookSecret(sub.id);
+            const result = await answerOf(rotateWebhookSecret(sub.id));
             if (result.success && result.signingSecret) {
                 setSecret({ subscriptionId: sub.id, value: result.signingSecret });
                 note(sub.id, true, sub.version === 2 ? t('rotatedV2') : t('rotated'));
@@ -137,7 +145,7 @@ export function WebhooksSettings({ initialSubscriptions, organizations, loadFail
     function remove(sub: WebhookSubscription) {
         if (!confirmed(sub, 'delete')) return;
         startTransition(async () => {
-            const result = await deleteWebhook(sub.id);
+            const result = await answerOf(deleteWebhook(sub.id));
             if (result.success) {
                 setSubscriptions((prev) => prev.filter((s) => s.id !== sub.id));
             } else {
@@ -217,9 +225,9 @@ export function WebhooksSettings({ initialSubscriptions, organizations, loadFail
                 <table className="w-full text-sm">
                     <thead>
                         <tr className="border-b text-start">
-                            <th className="py-2">{t('colEndpoint')}</th>
-                            <th className="py-2">{t('colEvents')}</th>
-                            <th className="py-2">{t('colStatus')}</th>
+                            <th className="py-2 pe-3">{t('colEndpoint')}</th>
+                            <th className="py-2 pe-3">{t('colEvents')}</th>
+                            <th className="py-2 pe-3">{t('colStatus')}</th>
                             <th className="py-2 text-end">{t('colActions')}</th>
                         </tr>
                     </thead>
@@ -303,7 +311,7 @@ function WebhookRow({
     return (
         <>
             <tr className="border-b align-top">
-                <td className="py-2">
+                <td className="py-2 pe-3">
                     <div className="break-all font-medium">{sub.url}</div>
                     {sub.description && (
                         <div dir="auto" className="text-xs text-muted-foreground">
@@ -316,14 +324,14 @@ function WebhookRow({
                         </div>
                     )}
                 </td>
-                <td className="py-2">
+                <td className="py-2 pe-3">
                     {sub.version === 2 ? (
                         <span className="text-xs">{(sub.events ?? []).join(', ')}</span>
                     ) : (
                         <span className="text-xs text-muted-foreground">{t('legacyEvents')}</span>
                     )}
                 </td>
-                <td className="py-2">
+                <td className="py-2 pe-3">
                     <span className={STATUS_STYLE[sub.status]}>{t(`status.${sub.status}`)}</span>
                     {sub.consecutiveFailures > 0 && (
                         <div className="text-xs text-muted-foreground">
@@ -419,6 +427,7 @@ function DeliveriesPanel({
     refreshKey: number;
 }) {
     const dateTimeText = useDateTimeText();
+    const answerOf = useAnswerOf();
     const [deliveries, setDeliveries] = useState<WebhookDelivery[] | null>(null);
     const [error, setError] = useState<string | null>(null);
     /** Per delivery: a redelivery in flight, or the outcome of the last one. */
@@ -428,7 +437,8 @@ function DeliveriesPanel({
 
     useEffect(() => {
         let cancelled = false;
-        void listWebhookDeliveries(subscriptionId).then((result) => {
+        const load = answerOf(listWebhookDeliveries(subscriptionId), { canRepeat: true });
+        void load.then((result) => {
             if (cancelled) return;
             if (result.success) {
                 setDeliveries(result.deliveries ?? []);
@@ -440,14 +450,14 @@ function DeliveriesPanel({
         return () => {
             cancelled = true;
         };
-    }, [subscriptionId, refreshKey, t]);
+    }, [subscriptionId, refreshKey, t, answerOf]);
 
     async function redeliver(id: string) {
         // One request per click: the button stays disabled until it answers,
         // since every call queues a fresh delivery.
         if (redelivery[id]?.state === 'sending') return;
         setRedelivery((prev) => ({ ...prev, [id]: { state: 'sending' } }));
-        const result = await redeliverWebhook(id);
+        const result = await answerOf(redeliverWebhook(id));
         setRedelivery((prev) => ({
             ...prev,
             [id]: result.success
@@ -456,13 +466,15 @@ function DeliveriesPanel({
         }));
     }
 
-    if (error) return <p className="text-sm text-red-600">{error}</p>;
+    const hasDeliveries = deliveries !== null && deliveries.length > 0;
+    if (error && !hasDeliveries) return <p className="text-sm text-red-600">{error}</p>;
     if (deliveries === null) return <p className="text-sm text-muted-foreground">{t('loading')}</p>;
     if (deliveries.length === 0) {
         return <p className="text-sm text-muted-foreground">{t('noDeliveries')}</p>;
     }
     return (
         <table className="w-full text-xs">
+            {error && <caption className="pb-1 text-start text-sm text-red-600">{error}</caption>}
             <thead>
                 <tr className="text-start">
                     <th className="py-1">{t('dEvent')}</th>
@@ -538,6 +550,7 @@ function CreateWebhookDialog({
     const [excludeTags, setExcludeTags] = useState('');
     const [error, setError] = useState<string | null>(null);
     const [submitting, startSubmit] = useTransition();
+    const answerOf = useAnswerOf();
 
     function toggle(list: string[], value: string): string[] {
         return list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
@@ -558,16 +571,18 @@ function CreateWebhookDialog({
             return;
         }
         startSubmit(async () => {
-            const result = await createWebhook({
-                url: url.trim(),
-                description: description.trim() || null,
-                organizationIds: orgIds,
-                events,
-                excludeOriginTags: excludeTags
-                    .split(',')
-                    .map((tag) => tag.trim())
-                    .filter((tag) => tag.length > 0),
-            });
+            const result = await answerOf(
+                createWebhook({
+                    url: url.trim(),
+                    description: description.trim() || null,
+                    organizationIds: orgIds,
+                    events,
+                    excludeOriginTags: excludeTags
+                        .split(',')
+                        .map((tag) => tag.trim())
+                        .filter((tag) => tag.length > 0),
+                }),
+            );
             if (result.success && result.subscription && result.signingSecret) {
                 onCreated(result.subscription, result.signingSecret);
             } else {

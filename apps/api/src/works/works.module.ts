@@ -99,6 +99,7 @@ import { WorkCampaignsController } from './work-campaigns.controller';
 // EW-P2-4 — the repo-less Project Work kind's create route.
 import { WorkProjectsController } from './work-projects.controller';
 import { ExistingWebsiteLinkController } from './existing-website-link.controller';
+import { WorkSiteContentController } from './work-site-content.controller';
 
 // Services
 import { WorksTemplateCatalogService } from './works-template-catalog.service';
@@ -297,6 +298,7 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         WorkCampaignsController,
         WorkProjectsController,
         ExistingWebsiteLinkController,
+        WorkSiteContentController,
         WorkPromptTopicController,
     ],
 })

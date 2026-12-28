@@ -1,6 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { useMounted } from '@/lib/hooks/use-mounted';
@@ -8,8 +9,10 @@ import type { ScheduleEntry, ScheduleSourceType } from '@/lib/api/schedules';
 import { ActivityTimestamp } from '@/components/activity-log/ActivityTimestamp';
 import { SOURCE_META, STATUS_STYLES } from './SchedulesList';
 import { ScheduleCountdown } from './ScheduleCountdown';
+import { ScheduleFailureNote } from './ScheduleFailureNote';
 import { ScheduleHealthBadge } from './ScheduleHealthBadge';
 import { ScheduleRowMenu } from './ScheduleRowMenu';
+import { keepsFailing } from './schedule-failures';
 import { useCadenceText } from './use-cadence-text';
 
 /** Sources that record when they last fired; the others never populate it. */
@@ -45,6 +48,7 @@ export function ScheduleWorkspaceRow({
 }) {
     const t = useTranslations('dashboard.schedules');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const mounted = useMounted();
     const cadenceText = useCadenceText();
     const meta = SOURCE_META[schedule.sourceType];
@@ -53,9 +57,11 @@ export function ScheduleWorkspaceRow({
 
     const localTime =
         mounted && schedule.nextRunAt && schedule.cadenceRaw
-            ? new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(
-                  new Date(schedule.nextRunAt),
-              )
+            ? new Intl.DateTimeFormat(locale, {
+                  timeZone,
+                  hour: '2-digit',
+                  minute: '2-digit',
+              }).format(new Date(schedule.nextRunAt))
             : null;
 
     return (
@@ -159,7 +165,10 @@ export function ScheduleWorkspaceRow({
             </div>
 
             <div role="cell">
-                <ScheduleHealthBadge health={schedule.health} />
+                <ScheduleHealthBadge
+                    health={schedule.health}
+                    isFailing={keepsFailing(schedule.failures)}
+                />
             </div>
 
             <div role="cell">
@@ -173,6 +182,8 @@ export function ScheduleWorkspaceRow({
             <div role="cell" className="justify-self-end">
                 <ScheduleRowMenu schedule={schedule} onChanged={onChanged} />
             </div>
+
+            <ScheduleFailureNote schedule={schedule} onChanged={onChanged} />
         </div>
     );
 }

@@ -20,6 +20,7 @@ import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { NewCompanyDocumentButton } from './company-documents/NewCompanyDocumentButton';
 import { MemoryUploadsPanel } from './MemoryUploadsPanel';
 import { MemoryFilesPanel } from './MemoryFilesPanel';
 import { AgentMemoryPanel } from './AgentMemoryPanel';
@@ -62,6 +63,8 @@ interface MemoryShellProps {
      * then shows its load error with Retry instead of an empty workspace.
      */
     factsLoadFailed?: boolean;
+    /** The fact a `?fact=` link names; the page lists it first in `facts`. */
+    linkedFactId?: string;
     /**
      * The view the page was requested with (`?view=library`). Omitted = the
      * overview, which is the page exactly as it has always rendered.
@@ -105,6 +108,7 @@ export function MemoryShell({
     meetings,
     facts,
     factsLoadFailed,
+    linkedFactId,
     initialView,
     library,
 }: MemoryShellProps) {
@@ -130,6 +134,12 @@ export function MemoryShell({
         }
     }, [initialView]);
 
+    // Global search can open a fact while the Library is showing. `facts` is new with every
+    // answer of the server, so picking the same fact a second time opens it again.
+    useEffect(() => {
+        if (linkedFactId) setView('overview');
+    }, [linkedFactId, facts]);
+
     const [libraryHasUnread, setLibraryHasUnread] = useLibraryUnread(
         library?.tree.hasUnread ?? false,
         view === 'library',
@@ -143,10 +153,15 @@ export function MemoryShell({
             // Storage blocked — the choice lasts this visit.
         }
         // Mirror the view to the URL so a Library link can be shared. Every
-        // other query key (the Meetings filters and page) is kept as-is.
+        // other query key (the Meetings filters and page) is kept as-is, except
+        // the linked fact: it opens the overview, so a reload would leave the Library.
         const url = new URL(window.location.href);
-        if (next === 'library') url.searchParams.set('view', 'library');
-        else url.searchParams.delete('view');
+        if (next === 'library') {
+            url.searchParams.set('view', 'library');
+            url.searchParams.delete('fact');
+        } else {
+            url.searchParams.delete('view');
+        }
         window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
     }, []);
 
@@ -304,6 +319,7 @@ export function MemoryShell({
     const hasActiveFilters = activeCount > 0 || query.length > 0;
 
     const { documents, counts, facets } = data;
+    const organization = data.organization ?? initial.organization;
 
     return (
         <div
@@ -325,13 +341,6 @@ export function MemoryShell({
                         </p>
                     </div>
                 </div>
-                {/*
-                 * TODO(Cortex P1): restore a "New document" action once a
-                 * dedicated org-memory doc-create flow exists. It previously
-                 * linked to ROUTES.DASHBOARD_WORKS (the Works list), which is
-                 * unrelated to creating a KB document — hidden for now rather
-                 * than mis-navigating the user.
-                 */}
                 <div className="flex items-center gap-2 flex-wrap">
                     <div
                         data-testid="memory-view-toggle"
@@ -390,6 +399,9 @@ export function MemoryShell({
                             {t('consolidation.action')}
                         </button>
                     )}
+                    {organization?.canEdit ? (
+                        <NewCompanyDocumentButton organizationId={organization.id} />
+                    ) : null}
                 </div>
             </div>
 
@@ -409,8 +421,10 @@ export function MemoryShell({
                         consolidation pass. */}
                     {facts && (
                         <FactsPanel
+                            key={linkedFactId ?? 'facts'}
                             initial={facts}
                             initialLoadFailed={factsLoadFailed}
+                            linkedFactId={linkedFactId}
                             onTidyUp={() => void runConsolidation(false)}
                         />
                     )}
@@ -839,12 +853,22 @@ function MemoryRow({
             </span>
             <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                    <span
-                        dir="auto"
-                        className="text-sm font-medium text-text dark:text-text-dark truncate"
-                    >
-                        {doc.title}
-                    </span>
+                    {doc.workId ? (
+                        <span
+                            dir="auto"
+                            className="text-sm font-medium text-text dark:text-text-dark truncate"
+                        >
+                            {doc.title}
+                        </span>
+                    ) : (
+                        <Link
+                            dir="auto"
+                            href={ROUTES.DASHBOARD_MEMORY_DOCUMENT(doc.id)}
+                            className="text-sm font-medium text-text dark:text-text-dark truncate hover:underline"
+                        >
+                            {doc.title}
+                        </Link>
+                    )}
                     <span className="inline-flex items-center rounded border border-card-border dark:border-white/9 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
                         {valueLabel('type', doc.class)}
                     </span>

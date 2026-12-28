@@ -141,6 +141,7 @@ function makeDataRepoMock(
         getItemFolder: jest.fn((slug: string) => `data/${slug}`),
         itemExists: jest.fn().mockResolvedValue(true),
         getItem: jest.fn(),
+        getMarkdown: jest.fn().mockResolvedValue(undefined),
         removeItem: jest.fn().mockResolvedValue(true),
         updateItemMetadata: jest.fn(),
         ...overrides,

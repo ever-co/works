@@ -119,7 +119,11 @@ export function resolveLadder(
             // is ignored here as well as refused at write time, so a row that
             // predates a Workspace demotion cannot widen anything.
             const narrowed = minRung(capToCeiling(agentRow.rung, ceiling), rung);
-            if (compareRung(narrowed, rung) < 0) {
+            const isNarrower = compareRung(narrowed, rung) < 0;
+            // A shipped default is only shown, so choosing that same rung for one
+            // Agent is a decision of its own: it holds this Agent to it.
+            const isChosenDefault = !workspaceRow && agentRow.rung === rung;
+            if (isNarrower || isChosenDefault) {
                 rung = narrowed;
                 decidedBy = 'agent';
                 grantId = agentRow.id;
