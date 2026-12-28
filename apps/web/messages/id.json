@@ -6829,6 +6829,21 @@
                         "revokeError": "Gagal mencabut kunci integrasi",
                         "copyError": "Gagal menyalin ke clipboard"
                     }
+                },
+                "assistant": {
+                    "title": "Hubungkan asisten AI Anda",
+                    "description": "Asisten yang sudah Anda pakai dapat membaca ruang kerja Anda serta membuat tugas dan Works untuk Anda. Berikan alamat server ini dan salah satu kunci API Anda.",
+                    "permissions": "Asisten bekerja dengan izin Anda. Persetujuan tetap di tangan Anda di aplikasi.",
+                    "addressLabel": "Alamat server",
+                    "configLabel": "Konfigurasi untuk asisten Anda",
+                    "keyPlaceholder": "Ganti {placeholder} dengan salah satu kunci API Anda. Kunci hanya ditampilkan sekali, saat dibuat.",
+                    "keyFilledIn": "Kunci baru Anda sudah terisi. Salin teks ini sebelum menutup jendela.",
+                    "organization": "Asisten bekerja di organisasi {slug}. Untuk ruang kerja pribadi Anda, ubah nilai {header} menjadi {personal}.",
+                    "personal": "Asisten bekerja di ruang kerja pribadi Anda. Untuk menghubungkannya ke organisasi, buka halaman ini di organisasi tersebut.",
+                    "copy": "Salin konfigurasi",
+                    "copied": "Tersalin",
+                    "copyFailed": "Tidak dapat menyalin. Pilih teksnya dan salin sendiri.",
+                    "guide": "Panduan penyiapan"
                 }
             },
             "everGauzy": {

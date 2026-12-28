@@ -6829,6 +6829,21 @@
                         "revokeError": "Kon de integratiesleutel niet intrekken",
                         "copyError": "Kon niet kopiëren naar klembord"
                     }
+                },
+                "assistant": {
+                    "title": "Verbind je AI-assistent",
+                    "description": "De assistent die je al gebruikt kan je werkruimte lezen en taken en Works voor je aanmaken. Geef hem dit serveradres en een van je API-sleutels.",
+                    "permissions": "Hij werkt met jouw rechten. Goedkeuringen blijven bij jou in de app.",
+                    "addressLabel": "Serveradres",
+                    "configLabel": "Configuratie voor je assistent",
+                    "keyPlaceholder": "Vervang {placeholder} door een van je API-sleutels. Een sleutel wordt maar één keer getoond, bij het aanmaken.",
+                    "keyFilledIn": "Je nieuwe sleutel is al ingevuld. Kopieer deze tekst voordat je het venster sluit.",
+                    "organization": "De assistent werkt in de organisatie {slug}. Voor je persoonlijke werkruimte verander je de waarde van {header} in {personal}.",
+                    "personal": "De assistent werkt in je persoonlijke werkruimte. Open deze pagina in een organisatie om hem daarmee te verbinden.",
+                    "copy": "Configuratie kopiëren",
+                    "copied": "Gekopieerd",
+                    "copyFailed": "Kopiëren lukt niet. Selecteer de tekst en kopieer hem zelf.",
+                    "guide": "Installatiehandleiding"
                 }
             },
             "everGauzy": {

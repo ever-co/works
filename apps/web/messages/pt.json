@@ -6829,6 +6829,21 @@
                         "revokeError": "Falha ao revogar a chave de integração",
                         "copyError": "Falha ao copiar para a área de transferência"
                     }
+                },
+                "assistant": {
+                    "title": "Conecte seu assistente de IA",
+                    "description": "O assistente que você já usa pode ler seu espaço de trabalho e criar tarefas e Works para você. Informe a ele este endereço do servidor e uma das suas chaves de API.",
+                    "permissions": "Ele trabalha com as suas permissões. As aprovações continuam com você no aplicativo.",
+                    "addressLabel": "Endereço do servidor",
+                    "configLabel": "Configuração para o seu assistente",
+                    "keyPlaceholder": "Substitua {placeholder} por uma das suas chaves de API. Uma chave é exibida uma única vez, ao ser criada.",
+                    "keyFilledIn": "Sua nova chave já está preenchida. Copie este texto antes de fechar a janela.",
+                    "organization": "O assistente trabalha na organização {slug}. Para o seu espaço de trabalho pessoal, mude o valor de {header} para {personal}.",
+                    "personal": "O assistente trabalha no seu espaço de trabalho pessoal. Para conectá-lo a uma organização, abra esta página nessa organização.",
+                    "copy": "Copiar configuração",
+                    "copied": "Copiado",
+                    "copyFailed": "Não foi possível copiar. Selecione o texto e copie você mesmo.",
+                    "guide": "Guia de configuração"
                 }
             },
             "everGauzy": {

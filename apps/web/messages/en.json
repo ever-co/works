@@ -7444,6 +7444,21 @@
                         "revokeError": "Failed to revoke the integration key",
                         "copyError": "Failed to copy to clipboard"
                     }
+                },
+                "assistant": {
+                    "title": "Connect your AI assistant",
+                    "description": "The assistant you already use can read your workspace and create Tasks and Works for you. Give it this server address and one of your API keys.",
+                    "permissions": "It works with your permissions. Approvals stay with you in the app.",
+                    "addressLabel": "Server address",
+                    "configLabel": "Configuration for your assistant",
+                    "keyPlaceholder": "Replace {placeholder} with one of your API keys. A key is shown only once, when you create it.",
+                    "keyFilledIn": "Your new key is already filled in. Copy this before you close the window.",
+                    "organization": "The assistant works in the organization {slug}. For your personal workspace, change the value of {header} to {personal}.",
+                    "personal": "The assistant works in your personal workspace. To connect it to an organization, open this page in that organization.",
+                    "copy": "Copy configuration",
+                    "copied": "Copied",
+                    "copyFailed": "Could not copy. Select the text and copy it yourself.",
+                    "guide": "Setup guide"
                 }
             },
             "everGauzy": {

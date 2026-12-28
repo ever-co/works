@@ -56,6 +56,8 @@ Keys are per user, carry your permissions, and are the only credential the stdio
 4. Copy the key **immediately**. It looks like `ew_live_` followed by 64 hex characters (76 characters in total) and it is shown once — after that only the 12-character display prefix (`ew_live_a1b2`) is stored in the clear.
 5. Store it in your secrets manager or your client's env block, never in a repository.
 
+When the installation runs a remote MCP server, the same page and the dialog of the new key show a ready configuration for it: copy it and skip to [step 5](#5-streamable-http-mode-and-the-hosted-endpoint).
+
 Prefer the API? `POST /api/auth/api-keys` with a JWT returns the same envelope:
 
 ```bash
@@ -178,7 +180,7 @@ pnpm --filter=ever-works-mcp start:http
 | MCP endpoint  | `POST /mcp` on the configured port (default `3200`)                                              |
 | Session model | Stateless, JSON responses enabled — no session id to carry between calls                         |
 | Health check  | `GET /health` → `{"status":"ok"}`                                                                |
-| Credentials   | `Authorization: Bearer <shared key>` and/or `x-ever-works-jwt: <user JWT>`                       |
+| Credentials   | `Authorization: Bearer <shared key>` and/or `x-ever-works-jwt: <API key or user JWT>`            |
 | Organization  | `x-ever-works-scope: <slug>` (optional), see [Choose the Organization](#choose-the-organization) |
 | Browser CORS  | Only allow-listed origins are echoed; non-browser clients send no `Origin` and are unaffected    |
 
@@ -191,7 +193,7 @@ A remote-server entry in a client's config file usually looks like this:
 			"type": "http",
 			"url": "https://mcp.ever.works/mcp",
 			"headers": {
-				"x-ever-works-jwt": "<your-ever-works-jwt>"
+				"x-ever-works-jwt": "ew_live_your_key_here"
 			}
 		}
 	}
@@ -209,6 +211,8 @@ The HTTP transport puts a guard in front of every tool call. `EVER_WORKS_MCP_AUT
 | `per-user-jwt`   | **Rejected** if present | Required                             | The caller (JWT forwarded)                      |
 | `hybrid`         | Accepted                | Accepted, and preferred when present | Caller if a JWT is present, else the shared key |
 
+The `x-ever-works-jwt` header takes a personal `ew_live_` API key as well as a user JWT.
+
 Two rules follow from that, and they surprise people:
 
 - **`hybrid` and `shared-key` are refused in production.** Booting with `NODE_ENV=production` and either mode throws at startup, on purpose: a single ambient key with no per-user identity is not an acceptable production posture. Use `per-user-jwt` (recommended) or `shared-key-jwt`.
@@ -225,7 +229,7 @@ Without a choice, every tool call runs in your personal workspace, so a question
 			"type": "http",
 			"url": "https://mcp.ever.works/mcp",
 			"headers": {
-				"x-ever-works-jwt": "<your-ever-works-jwt>",
+				"x-ever-works-jwt": "ew_live_your_key_here",
 				"x-ever-works-scope": "acme"
 			}
 		}
@@ -243,7 +247,9 @@ Without a choice, every tool call runs in your personal workspace, so a question
 
 Ever Works operates a hosted server at **`https://mcp.ever.works`** — the ingress in `.deploy/k8s/k8s-manifest.mcp.prod.yaml` routes it to the MCP service on port 3200, and the A2A Agent Card at `https://api.ever.works/.well-known/agent.json` advertises it as the MCP home of `register_work`.
 
-The production manifest pins `EVER_WORKS_MCP_AUTH_MODE=per-user-jwt`. That has one practical consequence: **the hosted endpoint takes a per-user JWT in `x-ever-works-jwt`, and refuses an `ew_live_` API key** (`Shared API key not accepted in auth mode per-user-jwt`). Your `ew_live_` key is the credential for a server _you_ run — stdio locally, or your own HTTP deployment. If you want key-based access, run the server yourself; the config in step 4 is all it takes.
+The production manifest pins `EVER_WORKS_MCP_AUTH_MODE=per-user-jwt`. That has one practical consequence: **your credential goes into the `x-ever-works-jwt` header**. Your `ew_live_` API key works there: the server passes it on and the API checks it. The same key in the `Authorization` header is refused (`Shared API key not accepted in auth mode per-user-jwt`), because that header is for the shared key of a server's operator.
+
+The quickest way is **Settings → API Keys** in the dashboard: the **Connect your AI assistant** card holds the address and a configuration block to copy, and the dialog of a new key shows the same block with the key filled in.
 
 ## 6. What the server exposes
 
@@ -374,7 +380,7 @@ If a whitelisted endpoint you need is missing, adding one is a small, reviewable
 | Far fewer tools than expected; logs show `not found in OpenAPI spec, skipping`       | The loaded spec does not contain those operations. In any deployed env (`NODE_ENV=production`) the live `/api/openapi.json` is disabled, so `EVER_WORKS_OPENAPI_SPEC_PATH` must point at a bundled spec. |
 | `deploy_work`, `generate_items` and other privileged tools are missing               | `MCP_PRIVILEGED_TOOLS` is off, the default; the HTTP transport logs the tools it held back at startup. The operator sets it to `true` on a server whose clients are trusted with owner-level powers.     |
 | `API Error (401)`                                                                    | Key revoked, expired, or wrong API URL. Re-check the key at `/settings/api-keys` and confirm `EVER_WORKS_API_URL` points at the right API.                                                               |
-| `Shared API key not accepted in auth mode per-user-jwt`                              | You sent an `ew_live_` key to a server pinned to per-user JWTs — the hosted endpoint, for one. Send `x-ever-works-jwt`, or run your own server.                                                          |
+| `Shared API key not accepted in auth mode per-user-jwt`                              | You sent your key in the `Authorization` header of a server that takes one credential per person, such as the hosted endpoint. Send it in `x-ever-works-jwt`.                                            |
 | `Per-user JWT required (x-ever-works-jwt header)`                                    | The server runs in `shared-key-jwt` or `per-user-jwt` mode and your client sent no JWT header.                                                                                                           |
 | `Refused: … unless the operator sets MCP_PRIVILEGED_TOOLS=true.`                     | The call would start agent work: a Task move to `in_progress`, `in_review` or `done`, or an `@mention` in Task chat. Make that move in the app, or write names without the `@`.                          |
 | `API Error (403)`                                                                    | Authenticated, but you have no role on that Work. Ask an owner to add you — see [Work Members](../features/work-members.md).                                                                             |

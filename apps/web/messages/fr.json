@@ -7114,6 +7114,21 @@
                         "revokeError": "Échec de la révocation de la clé d’intégration",
                         "copyError": "Échec de la copie dans le presse-papiers"
                     }
+                },
+                "assistant": {
+                    "title": "Connectez votre assistant IA",
+                    "description": "L’assistant que vous utilisez déjà peut lire votre espace de travail et créer des tâches et des Works pour vous. Donnez-lui cette adresse de serveur et l’une de vos clés API.",
+                    "permissions": "Il travaille avec vos droits. Les approbations restent entre vos mains dans l’application.",
+                    "addressLabel": "Adresse du serveur",
+                    "configLabel": "Configuration pour votre assistant",
+                    "keyPlaceholder": "Remplacez {placeholder} par l’une de vos clés API. Une clé n’est affichée qu’une seule fois, à sa création.",
+                    "keyFilledIn": "Votre nouvelle clé est déjà renseignée. Copiez ce texte avant de fermer la fenêtre.",
+                    "organization": "L’assistant travaille dans l’organisation {slug}. Pour votre espace de travail personnel, remplacez la valeur de {header} par {personal}.",
+                    "personal": "L’assistant travaille dans votre espace de travail personnel. Pour le connecter à une organisation, ouvrez cette page dans cette organisation.",
+                    "copy": "Copier la configuration",
+                    "copied": "Copié",
+                    "copyFailed": "Copie impossible. Sélectionnez le texte et copiez-le vous-même.",
+                    "guide": "Guide de configuration"
                 }
             },
             "everGauzy": {
