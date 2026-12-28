@@ -255,8 +255,8 @@ the lists. When one panel cannot be read, it says so and is tried again alone.
 
 ## Pages the sidebar does not list
 
-Four settings surfaces have no sidebar entry of their own. Three hang off an entry that does, and the
-fourth is reached by its address only. All four are ordinary, linkable URLs.
+Five settings surfaces have no sidebar entry of their own. Four hang off an entry that does, and the
+fifth is reached by its address only. All five are ordinary, linkable URLs.
 
 | Page                            | Route                              | Reached from                                                                                                     |
 | ------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
