@@ -6,19 +6,34 @@ import type {
     SkillReadinessState,
 } from '@ever-works/contracts';
 
+/** Whether the catalog a Skill came from has a newer version of it. */
+export interface SkillUpdateDto {
+    updateAvailable: boolean;
+    /** The version an update installs. Null when there is none. */
+    latestCatalogVersion: string | null;
+}
+
+/** `GET /api/skills/:id`. */
+export type SkillDetailDto = Skill &
+    SkillUpdateDto & {
+        /** Whether an update replaces changes of the person. Null when that is not known. */
+        changedSinceInstall: boolean | null;
+    };
+
 /**
  * Skills shelf — one row of `GET /api/skills`. Every pre-existing Skill field
  * is kept exactly as it was; the shelf fields are added beside them.
  */
-export type SkillShelfRowDto = Skill & {
-    /** Normalised tags, alphabetical. */
-    tags: string[];
-    /** The one badge the card shows: the stored verdict widened by the two switches. */
-    cardState: SkillCardState;
-    provenance: SkillProvenance;
-    /** Bindings the Skill has (any target, muted or not). */
-    boundTargetCount: number;
-};
+export type SkillShelfRowDto = Skill &
+    SkillUpdateDto & {
+        /** Normalised tags, alphabetical. */
+        tags: string[];
+        /** The one badge the card shows: the stored verdict widened by the two switches. */
+        cardState: SkillCardState;
+        provenance: SkillProvenance;
+        /** Bindings the Skill has (any target, muted or not). */
+        boundTargetCount: number;
+    };
 
 /** `GET /api/skills/tags`. */
 export interface SkillTagFacetsDto {

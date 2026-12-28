@@ -3,6 +3,7 @@ import { SkillsModule as AgentSkillsModule } from '@ever-works/agent/skills';
 import { FacadesModule } from '@ever-works/agent/facades';
 import { DatabaseModule } from '@ever-works/agent/database';
 import { DistributedTaskLockService } from '@ever-works/agent/cache';
+import { SkillCatalogUpdatesService } from './skill-catalog-updates.service';
 import { SkillsController } from './skills.controller';
 import { SkillBindingsController } from './skill-bindings.controller';
 import { SkillFileContentReaderService } from './skill-file-content-reader.service';
@@ -36,6 +37,7 @@ import { UploadsModule } from '../uploads/uploads.module';
     controllers: [SkillsController, SkillBindingsController],
     providers: [
         SkillFileContentReaderService,
+        SkillCatalogUpdatesService,
         SkillReadinessSweepCronService,
         DistributedTaskLockService,
     ],
