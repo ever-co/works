@@ -15,6 +15,7 @@ import {
     TaskChatMessageRepository,
 } from '../database/repositories/task-side.repositories';
 import { ChatAuthorNames, chatAuthorNamesFrom } from '../tasks-domain/task-chat-author-names';
+import { textOrFileNames } from '../tasks-domain/task-chat-files';
 import { ExportUnreadParts } from './export-unread-parts';
 import {
     type AccountExportV2Tail,
@@ -327,7 +328,8 @@ async function exportedMessages(
         const message: ExportedTaskChatMessage = {
             authorType: m.authorType,
             authorIdentifier: m.authorId,
-            body: m.body,
+            // An import refuses a message without a text.
+            body: textOrFileNames(m),
             createdAt: m.createdAt.toISOString(),
         };
         const authorName = await authorNames.nameOf(m.authorType, m.authorId);
