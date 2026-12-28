@@ -4460,7 +4460,23 @@
                 "empty": "La Mission source n’a aucun Work dont hériter."
             },
             "activity": {
-                "empty": "La chronologie de l’activité apparaîtra ici dès que les cycles de la Mission commenceront à s’exécuter."
+                "empty": "La chronologie de l’activité apparaîtra ici dès que les cycles de la Mission commenceront à s’exécuter.",
+                "loading": "Chargement…",
+                "tryAgain": "Réessayer",
+                "showMore": "Afficher plus",
+                "created": "Mission créée",
+                "unavailable": "Impossible de charger l’activité de cette Mission.",
+                "ownerOnly": "Seul le propriétaire de cette Mission peut voir son activité.",
+                "completedAs": "Mission terminée : {outcome}",
+                "failed": "Le cycle a échoué et la Mission s’est arrêtée",
+                "ran": "Exécutée selon la planification",
+                "ranNoIdeas": "Exécutée selon la planification, aucune nouvelle Idée",
+                "ranNoTasks": "Exécutée selon la planification, aucune nouvelle tâche",
+                "ideasQueued": "{count, plural, one {# Idée envoyée en construction} other {# Idées envoyées en construction}}",
+                "tasksFiled": "{count, plural, one {# tâche créée} other {# tâches créées}}",
+                "ideasAdded": "{count, plural, one {# nouvelle Idée} other {# nouvelles Idées}}",
+                "capped": "Aucune nouvelle Idée : le plafond d’Idées en attente est atteint ({outstanding} sur {cap})",
+                "nothingToFile": "Aucune tâche créée"
             },
             "spend": {
                 "empty": "Le graphique des dépenses apparaîtra ici dès que les budgets seront configurés."

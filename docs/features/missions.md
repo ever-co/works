@@ -191,6 +191,21 @@ Every Agent row shows its status and **Last run `<time ago>` · `<status>`** (or
 
 `GET /api/me/missions/:id/team` serves it: `{ teams: [{ id, name, slug, agents }], agents: [{ …, via: 'mission' | 'work' | 'standing-tasks', workId, workName }] }`, each Agent with `latestRun: { status, finishedAt } | null`. It is gated like `GET /api/me/missions/:id`: the owner, or anyone the Mission's visibility lets open it (anyone else gets a `404`). Teams are read only in the Mission's own Organization; the attached Works are the owner's, and a viewer who is not the owner only sees those they own or are a member of; and every Agent goes through the same visibility rule as the Agents list's _Organization_ tab — so another member's **private** Agent on a shared Team is never listed.
 
+## Activity: what a Mission did
+
+The **Activity** box in the right-hand rail of `/missions/:id` lists what happened on the Mission, newest first, ten entries at a time with **Show more**:
+
+- the Mission was created, paused, resumed or completed (with its outcome);
+- it ran on its schedule, with the Tasks it filed and the Ideas it sent to build, or with the note that nothing new came out;
+- new Ideas, one entry per batch, from a scheduled run or from **Run now**;
+- a run was held back because the [limit of open Ideas](#outstanding-ideas-cap) is reached;
+- a run filed no Tasks, with the reason;
+- a run failed and stopped the Mission, with the error.
+
+The box reads again after you pause, resume, complete or run the Mission on this page. It is for the Mission's owner: somebody else who may open the Mission sees a note instead.
+
+`GET /api/me/missions/:id/activity?limit=&offset=` serves it (25 per page by default, 100 at most): `{ data: [{ id, actionType, status, createdAt, details }], meta: { total } }`. A Mission that is not yours answers `404`. The same records are part of [Activity](./activity.md), which covers your whole account.
+
 ## Attachments
 
 A Mission can carry uploaded files — a brief, a spreadsheet of competitors, a brand PDF, a CSV of seed data. They live in the **Attachments** section at the bottom of the Mission detail page, rendered as the same tile grid used by Ideas, Agents and Tasks.

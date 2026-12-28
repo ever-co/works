@@ -364,6 +364,20 @@ export const missionsAPI = {
         return serverFetch<MissionTeamView>(`/me/missions/${id}/team`, { method: 'GET' });
     },
 
+    /** `GET /me/missions/:id/activity` → one page of what happened on this Mission, newest first. */
+    async getActivity(
+        id: string,
+        page: { limit: number; offset: number },
+    ): Promise<MissionActivityPage> {
+        const params = new URLSearchParams({
+            limit: String(page.limit),
+            offset: String(page.offset),
+        });
+        return serverFetch<MissionActivityPage>(`/me/missions/${id}/activity?${params}`, {
+            method: 'GET',
+        });
+    },
+
     /** `GET /me/missions/:id/works` → the Works this Mission relates to. */
     async listWorks(id: string): Promise<MissionWorkRelationDto[]> {
         const res = await serverFetch<{ relations: MissionWorkRelationDto[] }>(
@@ -552,6 +566,31 @@ export interface MissionTeamView {
             readonly workName: string | null;
         }
     >;
+}
+
+/** One event of a Mission (agent-side `MissionActivityEntry`; `createdAt` is an ISO string). */
+export interface MissionActivityEntry {
+    readonly id: string;
+    readonly actionType: string;
+    readonly status: string;
+    readonly createdAt: string;
+    readonly details: {
+        readonly outcome?: string;
+        readonly reason?: string;
+        readonly message?: string;
+        readonly count?: number;
+        readonly ideasCreated?: number;
+        readonly ideasQueued?: number;
+        readonly tasksFiled?: number;
+        readonly outstanding?: number;
+        readonly cap?: number;
+    };
+}
+
+/** `GET /me/missions/:id/activity` (agent-side `MissionActivityPage`). */
+export interface MissionActivityPage {
+    readonly data: ReadonlyArray<MissionActivityEntry>;
+    readonly meta: { readonly total: number };
 }
 
 /**

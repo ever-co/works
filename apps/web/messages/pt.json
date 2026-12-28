@@ -4429,7 +4429,23 @@
                 "empty": "A Missão de origem não tem Works para herdar."
             },
             "activity": {
-                "empty": "A linha do tempo de atividade aparecerá aqui quando os ciclos da Missão começarem a ser executados."
+                "empty": "A linha do tempo de atividade aparecerá aqui quando os ciclos da Missão começarem a ser executados.",
+                "loading": "Carregando…",
+                "tryAgain": "Tentar novamente",
+                "showMore": "Mostrar mais",
+                "created": "Missão criada",
+                "unavailable": "Não foi possível carregar a atividade desta Missão.",
+                "ownerOnly": "Somente o proprietário desta Missão pode ver a atividade dela.",
+                "completedAs": "Missão concluída: {outcome}",
+                "failed": "O ciclo falhou e a Missão parou",
+                "ran": "Executada conforme o agendamento",
+                "ranNoIdeas": "Executada conforme o agendamento, sem Ideias novas",
+                "ranNoTasks": "Executada conforme o agendamento, sem tarefas novas",
+                "ideasQueued": "{count, plural, one {# Ideia enviada para construção} other {# Ideias enviadas para construção}}",
+                "tasksFiled": "{count, plural, one {# tarefa registrada} other {# tarefas registradas}}",
+                "ideasAdded": "{count, plural, one {# Ideia nova} other {# Ideias novas}}",
+                "capped": "Sem Ideias novas: o limite de Ideias pendentes foi atingido ({outstanding} de {cap})",
+                "nothingToFile": "Nenhuma tarefa registrada"
             },
             "spend": {
                 "empty": "O gráfico de gastos aparecerá aqui quando os orçamentos forem configurados."

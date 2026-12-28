@@ -4429,7 +4429,23 @@
                 "empty": "원본 미션에 상속할 Works가 없습니다."
             },
             "activity": {
-                "empty": "미션 틱이 실행되기 시작하면 여기에 활동 타임라인이 표시됩니다."
+                "empty": "미션 틱이 실행되기 시작하면 여기에 활동 타임라인이 표시됩니다.",
+                "loading": "불러오는 중…",
+                "tryAgain": "다시 시도",
+                "showMore": "더 보기",
+                "created": "미션이 생성되었습니다",
+                "unavailable": "이 미션의 활동을 불러오지 못했습니다.",
+                "ownerOnly": "이 미션의 활동은 소유자만 볼 수 있습니다.",
+                "completedAs": "미션 완료: {outcome}",
+                "failed": "실행이 실패하여 미션이 중단되었습니다",
+                "ran": "일정에 따라 실행됨",
+                "ranNoIdeas": "일정에 따라 실행됨, 새 아이디어 없음",
+                "ranNoTasks": "일정에 따라 실행됨, 새 작업 없음",
+                "ideasQueued": "아이디어 {count, plural, other {#개}}를 빌드로 보냄",
+                "tasksFiled": "작업 {count, plural, other {#개}} 등록됨",
+                "ideasAdded": "새 아이디어 {count, plural, other {#개}}",
+                "capped": "새 아이디어 없음: 미처리 아이디어 한도에 도달했습니다({cap}개 중 {outstanding}개)",
+                "nothingToFile": "등록된 작업 없음"
             },
             "spend": {
                 "empty": "예산이 설정되면 여기에 지출 차트가 표시됩니다."

@@ -4429,7 +4429,23 @@
                 "empty": "Kaynak Misyonun devralınacak Works’ü yok."
             },
             "activity": {
-                "empty": "Misyon tikleri çalışmaya başladığında etkinlik zaman çizelgesi burada görünecek."
+                "empty": "Misyon tikleri çalışmaya başladığında etkinlik zaman çizelgesi burada görünecek.",
+                "loading": "Yükleniyor…",
+                "tryAgain": "Tekrar dene",
+                "showMore": "Daha fazla göster",
+                "created": "Misyon oluşturuldu",
+                "unavailable": "Bu Misyonun etkinliği yüklenemedi.",
+                "ownerOnly": "Bu Misyonun etkinliğini yalnızca sahibi görebilir.",
+                "completedAs": "Misyon tamamlandı: {outcome}",
+                "failed": "Çalıştırma başarısız oldu ve Misyon durdu",
+                "ran": "Zamanlamaya göre çalıştı",
+                "ranNoIdeas": "Zamanlamaya göre çalıştı, yeni Fikir yok",
+                "ranNoTasks": "Zamanlamaya göre çalıştı, yeni görev yok",
+                "ideasQueued": "{count, plural, one {# Fikir oluşturulmaya gönderildi} other {# Fikir oluşturulmaya gönderildi}}",
+                "tasksFiled": "{count, plural, one {# görev kaydedildi} other {# görev kaydedildi}}",
+                "ideasAdded": "{count, plural, one {# yeni Fikir} other {# yeni Fikir}}",
+                "capped": "Yeni Fikir yok: açık Fikir sınırına ulaşıldı ({outstanding}/{cap})",
+                "nothingToFile": "Kaydedilen görev yok"
             },
             "spend": {
                 "empty": "Bütçeler ayarlandığında harcama grafiği burada görünecek."

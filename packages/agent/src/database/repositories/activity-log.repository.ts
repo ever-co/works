@@ -299,6 +299,40 @@ export class ActivityLogRepository {
         return { activities, total };
     }
 
+    /**
+     * The records that name one Mission, for the Mission page's Activity box.
+     * Their writers stamp `details.missionId`, matched like the Agent's
+     * `resourceId` in {@link findAgentEvents}. The id breaks a tie between two
+     * records of the same second, so "Show more" never skips one.
+     */
+    async findMissionEvents(options: {
+        userId: string;
+        missionId: string;
+        actionTypes: readonly ActivityActionType[];
+        limit?: number;
+        offset?: number;
+    }): Promise<{ activities: ActivityLog[]; total: number }> {
+        if (options.actionTypes.length === 0) return { activities: [], total: 0 };
+        const limit = Math.min(options.limit ?? 25, 100);
+        const offset = options.offset ?? 0;
+        const escapedMissionId = options.missionId.replace(/[\\%_]/g, '\\$&');
+        const [activities, total] = await this.repository
+            .createQueryBuilder('activity')
+            .where('activity.userId = :userId', { userId: options.userId })
+            .andWhere('activity.actionType IN (:...actionTypes)', {
+                actionTypes: options.actionTypes,
+            })
+            .andWhere("activity.details LIKE :needle ESCAPE '\\'", {
+                needle: `%"missionId":"${escapedMissionId}"%`,
+            })
+            .orderBy('activity.createdAt', 'DESC')
+            .addOrderBy('activity.id', 'DESC')
+            .take(limit)
+            .skip(offset)
+            .getManyAndCount();
+        return { activities, total };
+    }
+
     async findLatestByUserWorkActionStatus(params: {
         userId: string;
         workId: string;

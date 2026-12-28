@@ -4429,7 +4429,23 @@
                 "empty": "Misi sumber tidak memiliki Works untuk diwarisi."
             },
             "activity": {
-                "empty": "Lini masa aktivitas akan muncul di sini setelah tick Misi mulai berjalan."
+                "empty": "Lini masa aktivitas akan muncul di sini setelah tick Misi mulai berjalan.",
+                "loading": "Memuat…",
+                "tryAgain": "Coba lagi",
+                "showMore": "Tampilkan lebih banyak",
+                "created": "Misi dibuat",
+                "unavailable": "Aktivitas Misi ini tidak dapat dimuat.",
+                "ownerOnly": "Hanya pemilik Misi ini yang dapat melihat aktivitasnya.",
+                "completedAs": "Misi selesai: {outcome}",
+                "failed": "Proses gagal dan Misi berhenti",
+                "ran": "Berjalan sesuai jadwal",
+                "ranNoIdeas": "Berjalan sesuai jadwal, tidak ada Ide baru",
+                "ranNoTasks": "Berjalan sesuai jadwal, tidak ada tugas baru",
+                "ideasQueued": "{count, plural, other {# Ide dikirim untuk dibangun}}",
+                "tasksFiled": "{count, plural, other {# tugas dicatat}}",
+                "ideasAdded": "{count, plural, other {# Ide baru}}",
+                "capped": "Tidak ada Ide baru: batas Ide terbuka tercapai ({outstanding} dari {cap})",
+                "nothingToFile": "Tidak ada tugas yang dicatat"
             },
             "spend": {
                 "empty": "Grafik pengeluaran akan muncul di sini setelah anggaran diatur."

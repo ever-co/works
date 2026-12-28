@@ -4429,7 +4429,23 @@
                 "empty": "源使命没有可继承的 Works。"
             },
             "activity": {
-                "empty": "使命的各轮运行开始后，活动时间线将显示在这里。"
+                "empty": "使命的各轮运行开始后，活动时间线将显示在这里。",
+                "loading": "加载中…",
+                "tryAgain": "重试",
+                "showMore": "展开更多",
+                "created": "使命已创建",
+                "unavailable": "无法加载此使命的活动。",
+                "ownerOnly": "只有此使命的所有者可以查看其活动。",
+                "completedAs": "使命已完成：{outcome}",
+                "failed": "运行失败，使命已停止",
+                "ran": "已按计划运行",
+                "ranNoIdeas": "已按计划运行，没有新想法",
+                "ranNoTasks": "已按计划运行，没有新任务",
+                "ideasQueued": "已将 {count, plural, other {# 个想法}}送去构建",
+                "tasksFiled": "已录入 {count, plural, other {# 个任务}}",
+                "ideasAdded": "{count, plural, other {# 个新想法}}",
+                "capped": "没有新想法：已达到未处理想法上限（{outstanding}/{cap}）",
+                "nothingToFile": "未录入任务"
             },
             "spend": {
                 "empty": "设置预算后，支出图表将显示在这里。"

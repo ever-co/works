@@ -4429,7 +4429,23 @@
                 "empty": "La Missione di origine non ha Works da ereditare."
             },
             "activity": {
-                "empty": "La cronologia delle attività apparirà qui non appena i cicli della Missione inizieranno a essere eseguiti."
+                "empty": "La cronologia delle attività apparirà qui non appena i cicli della Missione inizieranno a essere eseguiti.",
+                "loading": "Caricamento…",
+                "tryAgain": "Riprova",
+                "showMore": "Mostra altro",
+                "created": "Missione creata",
+                "unavailable": "Impossibile caricare l’attività di questa Missione.",
+                "ownerOnly": "Solo il proprietario di questa Missione può vederne l’attività.",
+                "completedAs": "Missione completata: {outcome}",
+                "failed": "Il ciclo non è riuscito e la Missione si è fermata",
+                "ran": "Eseguita secondo la programmazione",
+                "ranNoIdeas": "Eseguita secondo la programmazione, nessuna nuova Idea",
+                "ranNoTasks": "Eseguita secondo la programmazione, nessun nuovo task",
+                "ideasQueued": "{count, plural, one {# Idea inviata alla costruzione} other {# Idee inviate alla costruzione}}",
+                "tasksFiled": "{count, plural, one {# task registrato} other {# task registrati}}",
+                "ideasAdded": "{count, plural, one {# nuova Idea} other {# nuove Idee}}",
+                "capped": "Nessuna nuova Idea: il limite di Idee in sospeso è stato raggiunto ({outstanding} su {cap})",
+                "nothingToFile": "Nessun task registrato"
             },
             "spend": {
                 "empty": "Il grafico della spesa apparirà qui non appena i budget saranno configurati."

@@ -4460,7 +4460,23 @@
                 "empty": "La Misión de origen no tiene Works que heredar."
             },
             "activity": {
-                "empty": "La cronología de actividad aparecerá aquí cuando empiecen a ejecutarse los ciclos de la Misión."
+                "empty": "La cronología de actividad aparecerá aquí cuando empiecen a ejecutarse los ciclos de la Misión.",
+                "loading": "Cargando…",
+                "tryAgain": "Intentar de nuevo",
+                "showMore": "Mostrar más",
+                "created": "Misión creada",
+                "unavailable": "No se pudo cargar la actividad de esta Misión.",
+                "ownerOnly": "Solo el propietario de esta Misión puede ver su actividad.",
+                "completedAs": "Misión completada: {outcome}",
+                "failed": "El ciclo falló y la Misión se detuvo",
+                "ran": "Se ejecutó según lo programado",
+                "ranNoIdeas": "Se ejecutó según lo programado, sin Ideas nuevas",
+                "ranNoTasks": "Se ejecutó según lo programado, sin tareas nuevas",
+                "ideasQueued": "{count, plural, one {# Idea enviada a construir} other {# Ideas enviadas a construir}}",
+                "tasksFiled": "{count, plural, one {# tarea registrada} other {# tareas registradas}}",
+                "ideasAdded": "{count, plural, one {# Idea nueva} other {# Ideas nuevas}}",
+                "capped": "Sin Ideas nuevas: se alcanzó el límite de Ideas pendientes ({outstanding} de {cap})",
+                "nothingToFile": "No se registraron tareas"
             },
             "spend": {
                 "empty": "El gráfico de gasto aparecerá aquí cuando se configuren los presupuestos."

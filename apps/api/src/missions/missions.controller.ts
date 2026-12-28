@@ -22,6 +22,7 @@ import {
     MissionsService,
     MissionTeamService,
     type MissionTeamView,
+    type MissionActivityPage,
     type CloneMissionResult,
     type MissionDto,
     type MissionGuardrailsOverride,
@@ -56,6 +57,7 @@ import {
  *   GET    /api/me/missions              list mine
  *   POST   /api/me/missions              create
  *   GET    /api/me/missions/:id          get one
+ *   GET    /api/me/missions/:id/activity what happened on it, newest first
  *   PATCH  /api/me/missions/:id          partial update
  *   DELETE /api/me/missions/:id          delete (any status)
  *   POST   /api/me/missions/:id/pause    ACTIVE → PAUSED
@@ -210,6 +212,28 @@ export class MissionsController {
             ownerType: BudgetOwnerType.MISSION,
             ownerId: id,
         });
+    }
+
+    @Get(':id/activity')
+    @ApiOperation({
+        summary:
+            'What happened on this Mission (created / paused / resumed / completed, scheduled runs, new Ideas), newest first. A Mission the caller does not own answers 404.',
+    })
+    @ApiQuery({ name: 'limit', required: false, description: 'Page size (default 25, max 100)' })
+    @ApiQuery({ name: 'offset', required: false, description: 'Pagination offset (default 0)' })
+    @HttpCode(HttpStatus.OK)
+    async listActivity(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Query('limit') limit?: string,
+        @Query('offset') offset?: string,
+    ): Promise<MissionActivityPage> {
+        return this.service.listActivity(
+            auth.userId,
+            id,
+            { limit: this.parseLimit(limit), offset: this.parseOffset(offset) },
+            this.scopeContext?.getScope(),
+        );
     }
 
     @Patch(':id')

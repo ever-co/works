@@ -4674,7 +4674,23 @@
                 "empty": "The source Mission has no Works to inherit."
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "Activity timeline will appear here once Mission ticks start running.",
+                "loading": "Loading…",
+                "tryAgain": "Try again",
+                "showMore": "Show more",
+                "created": "Mission created",
+                "unavailable": "The activity of this Mission could not be loaded.",
+                "ownerOnly": "Only the owner of this Mission can see its activity.",
+                "completedAs": "Mission completed: {outcome}",
+                "failed": "The run failed and the Mission stopped",
+                "ran": "Ran on its schedule",
+                "ranNoIdeas": "Ran on its schedule, no new Ideas",
+                "ranNoTasks": "Ran on its schedule, no new Tasks",
+                "ideasQueued": "{count, plural, one {# Idea sent to build} other {# Ideas sent to build}}",
+                "tasksFiled": "{count, plural, one {# Task filed} other {# Tasks filed}}",
+                "ideasAdded": "{count, plural, one {# new Idea} other {# new Ideas}}",
+                "capped": "No new Ideas: the limit of open Ideas is reached ({outstanding} of {cap})",
+                "nothingToFile": "No Tasks filed"
             },
             "spend": {
                 "empty": "Spend chart will appear here once budgets are set up."

@@ -4460,7 +4460,23 @@
                 "empty": "Die Quell-Mission hat keine Works zum Erben."
             },
             "activity": {
-                "empty": "Die Zeitachse der Aktivität erscheint hier, sobald die Durchläufe der Mission starten."
+                "empty": "Die Zeitachse der Aktivität erscheint hier, sobald die Durchläufe der Mission starten.",
+                "loading": "Wird geladen…",
+                "tryAgain": "Erneut versuchen",
+                "showMore": "Mehr anzeigen",
+                "created": "Mission erstellt",
+                "unavailable": "Die Aktivität dieser Mission konnte nicht geladen werden.",
+                "ownerOnly": "Nur wem diese Mission gehört, kann ihre Aktivität sehen.",
+                "completedAs": "Mission abgeschlossen: {outcome}",
+                "failed": "Der Durchlauf ist fehlgeschlagen und die Mission wurde angehalten",
+                "ran": "Nach Zeitplan gelaufen",
+                "ranNoIdeas": "Nach Zeitplan gelaufen, keine neuen Ideen",
+                "ranNoTasks": "Nach Zeitplan gelaufen, keine neuen Aufgaben",
+                "ideasQueued": "{count, plural, one {# Idee zum Bauen übergeben} other {# Ideen zum Bauen übergeben}}",
+                "tasksFiled": "{count, plural, one {# Aufgabe angelegt} other {# Aufgaben angelegt}}",
+                "ideasAdded": "{count, plural, one {# neue Idee} other {# neue Ideen}}",
+                "capped": "Keine neuen Ideen: Die Obergrenze offener Ideen ist erreicht ({outstanding} von {cap})",
+                "nothingToFile": "Keine Aufgaben angelegt"
             },
             "spend": {
                 "empty": "Das Ausgabendiagramm erscheint hier, sobald Budgets eingerichtet sind."

@@ -4429,7 +4429,23 @@
                 "empty": "Źródłowa Misja nie ma Works do odziedziczenia."
             },
             "activity": {
-                "empty": "Oś czasu aktywności pojawi się tutaj, gdy takty Misji zaczną się wykonywać."
+                "empty": "Oś czasu aktywności pojawi się tutaj, gdy takty Misji zaczną się wykonywać.",
+                "loading": "Ładowanie…",
+                "tryAgain": "Spróbuj ponownie",
+                "showMore": "Pokaż więcej",
+                "created": "Misja utworzona",
+                "unavailable": "Nie udało się wczytać aktywności tej Misji.",
+                "ownerOnly": "Aktywność tej Misji widzi tylko jej właściciel.",
+                "completedAs": "Misja zakończona: {outcome}",
+                "failed": "Przebieg nie powiódł się i Misja została zatrzymana",
+                "ran": "Wykonano zgodnie z harmonogramem",
+                "ranNoIdeas": "Wykonano zgodnie z harmonogramem, brak nowych Pomysłów",
+                "ranNoTasks": "Wykonano zgodnie z harmonogramem, brak nowych zadań",
+                "ideasQueued": "{count, plural, one {Do budowy wysłano # Pomysł} few {Do budowy wysłano # Pomysły} many {Do budowy wysłano # Pomysłów} other {Do budowy wysłano # Pomysłu}}",
+                "tasksFiled": "{count, plural, one {Zapisano # zadanie} few {Zapisano # zadania} many {Zapisano # zadań} other {Zapisano # zadania}}",
+                "ideasAdded": "{count, plural, one {# nowy Pomysł} few {# nowe Pomysły} many {# nowych Pomysłów} other {# nowego Pomysłu}}",
+                "capped": "Brak nowych Pomysłów: osiągnięto limit oczekujących Pomysłów ({outstanding} z {cap})",
+                "nothingToFile": "Nie zapisano żadnych zadań"
             },
             "spend": {
                 "empty": "Wykres wydatków pojawi się tutaj, gdy budżety zostaną skonfigurowane."

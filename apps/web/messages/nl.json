@@ -4429,7 +4429,23 @@
                 "empty": "De oorspronkelijke Missie heeft geen Works om over te nemen."
             },
             "activity": {
-                "empty": "De activiteitentijdlijn verschijnt hier zodra de ticks van de Missie beginnen te draaien."
+                "empty": "De activiteitentijdlijn verschijnt hier zodra de ticks van de Missie beginnen te draaien.",
+                "loading": "Laden…",
+                "tryAgain": "Opnieuw proberen",
+                "showMore": "Meer tonen",
+                "created": "Missie aangemaakt",
+                "unavailable": "De activiteit van deze Missie kon niet worden geladen.",
+                "ownerOnly": "Alleen de eigenaar van deze Missie kan de activiteit zien.",
+                "completedAs": "Missie voltooid: {outcome}",
+                "failed": "De uitvoering is mislukt en de Missie is gestopt",
+                "ran": "Volgens schema uitgevoerd",
+                "ranNoIdeas": "Volgens schema uitgevoerd, geen nieuwe Ideeën",
+                "ranNoTasks": "Volgens schema uitgevoerd, geen nieuwe taken",
+                "ideasQueued": "{count, plural, one {# Idee doorgestuurd om te bouwen} other {# Ideeën doorgestuurd om te bouwen}}",
+                "tasksFiled": "{count, plural, one {# taak aangemaakt} other {# taken aangemaakt}}",
+                "ideasAdded": "{count, plural, one {# nieuw Idee} other {# nieuwe Ideeën}}",
+                "capped": "Geen nieuwe Ideeën: de limiet voor openstaande Ideeën is bereikt ({outstanding} van {cap})",
+                "nothingToFile": "Geen taken aangemaakt"
             },
             "spend": {
                 "empty": "De uitgavengrafiek verschijnt hier zodra er budgetten zijn ingesteld."

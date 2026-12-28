@@ -433,6 +433,20 @@ export class ActivityLogService {
         return this.repository.findResourceEvents(options);
     }
 
+    /**
+     * The records that name one Mission (`details.missionId`), newest first.
+     * User-scoped; the caller checks first that the Mission is this user's.
+     */
+    async findMissionEvents(options: {
+        userId: string;
+        missionId: string;
+        actionTypes: readonly ActivityActionType[];
+        limit?: number;
+        offset?: number;
+    }): Promise<{ activities: ActivityLog[]; total: number }> {
+        return this.repository.findMissionEvents(options);
+    }
+
     async countRunning(userId: string): Promise<number> {
         return this.repository.countByStatus(userId, 'in_progress' as ActivityStatus);
     }

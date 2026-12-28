@@ -4429,7 +4429,23 @@
                 "empty": "継承元のミッションには継承できる Works がありません。"
             },
             "activity": {
-                "empty": "ミッションのティックが実行され始めると、ここにアクティビティのタイムラインが表示されます。"
+                "empty": "ミッションのティックが実行され始めると、ここにアクティビティのタイムラインが表示されます。",
+                "loading": "読み込み中…",
+                "tryAgain": "再試行",
+                "showMore": "もっと見る",
+                "created": "ミッションを作成しました",
+                "unavailable": "このミッションのアクティビティを読み込めませんでした。",
+                "ownerOnly": "このミッションのアクティビティを見られるのは所有者だけです。",
+                "completedAs": "ミッション完了: {outcome}",
+                "failed": "実行に失敗し、ミッションが停止しました",
+                "ran": "スケジュールどおりに実行",
+                "ranNoIdeas": "スケジュールどおりに実行、新しいアイデアなし",
+                "ranNoTasks": "スケジュールどおりに実行、新しいタスクなし",
+                "ideasQueued": "アイデア {count, plural, other {# 件}}をビルドに送信",
+                "tasksFiled": "タスク {count, plural, other {# 件}}を登録",
+                "ideasAdded": "新しいアイデア {count, plural, other {# 件}}",
+                "capped": "新しいアイデアなし: 未処理アイデアの上限に達しています（{cap} 件中 {outstanding} 件）",
+                "nothingToFile": "タスクは登録されませんでした"
             },
             "spend": {
                 "empty": "予算が設定されると、ここに支出のグラフが表示されます。"

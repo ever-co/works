@@ -4429,7 +4429,23 @@
                 "empty": "Sứ mệnh nguồn không có Works nào để kế thừa."
             },
             "activity": {
-                "empty": "Dòng thời gian hoạt động sẽ xuất hiện tại đây khi các tick của Sứ mệnh bắt đầu chạy."
+                "empty": "Dòng thời gian hoạt động sẽ xuất hiện tại đây khi các tick của Sứ mệnh bắt đầu chạy.",
+                "loading": "Đang tải…",
+                "tryAgain": "Thử lại",
+                "showMore": "Hiện thêm",
+                "created": "Đã tạo Sứ mệnh",
+                "unavailable": "Không thể tải hoạt động của Sứ mệnh này.",
+                "ownerOnly": "Chỉ chủ sở hữu Sứ mệnh này mới xem được hoạt động của nó.",
+                "completedAs": "Sứ mệnh đã hoàn thành: {outcome}",
+                "failed": "Lần chạy thất bại và Sứ mệnh đã dừng",
+                "ran": "Đã chạy theo lịch",
+                "ranNoIdeas": "Đã chạy theo lịch, không có Ý tưởng mới",
+                "ranNoTasks": "Đã chạy theo lịch, không có Task mới",
+                "ideasQueued": "{count, plural, other {Đã gửi # Ý tưởng đi xây dựng}}",
+                "tasksFiled": "{count, plural, other {Đã ghi # Task}}",
+                "ideasAdded": "{count, plural, other {# Ý tưởng mới}}",
+                "capped": "Không có Ý tưởng mới: đã đạt giới hạn Ý tưởng chờ xử lý ({outstanding} trên {cap})",
+                "nothingToFile": "Không ghi Task nào"
             },
             "spend": {
                 "empty": "Biểu đồ chi tiêu sẽ xuất hiện tại đây khi ngân sách được thiết lập."
