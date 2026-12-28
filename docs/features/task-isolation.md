@@ -60,6 +60,7 @@ The same branch state appears as a chip on the Task's card on the [board](../api
 A cloud run can end before its work is done: the acceptance checks stay red, somebody stops or cancels it, an AI call fails, or it reaches its [cap for one run](./budgets-and-usage.md#the-cap-for-one-run). What it had changed is then saved on the Task's branch, and the Task's thread names the branch. No pull request is opened and the Task does not move to _In review_. The next run of the Task goes on from there; **Discard branch** throws the work away.
 
 - A run that changed nothing saves nothing and says nothing.
+- A branch you discard while the run is still ending stays discarded. The last changes of that run are not saved.
 - The saved work passes the same checks as finished work, such as the one for GitHub workflow files. Work that is refused, or that cannot be pushed within five minutes, is not saved, and the thread says so.
 - A Task whose pull request is already open gets the work added to it, except where the merge policy lets agents merge it.
 - A machine that is lost in the middle of a run takes its unsaved changes with it.
