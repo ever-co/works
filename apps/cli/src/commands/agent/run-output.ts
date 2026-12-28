@@ -124,6 +124,16 @@ function createPrinter(): RunWatcher {
 
 const SILENT: RunWatcher = { onEntry: () => undefined, onRun: () => undefined };
 
+/** Where a person reads the question an Agent stopped with. */
+async function describeQuestion({ taskId }: AgentRun): Promise<string> {
+    let filter = '--unread';
+    if (taskId) {
+        filter = `--task ${taskId}`;
+    }
+    const address = await webAddress('/inbox');
+    return `See it with: works inbox list ${filter}, or open ${address}`;
+}
+
 /** The run did what it was started for. Everything else ends the command with exit code 1. */
 async function requireSuccess(run: AgentRun): Promise<void> {
     const details = { run };
@@ -133,7 +143,7 @@ async function requireSuccess(run: AgentRun): Promise<void> {
             'The Agent stopped with a question for you.',
             details,
         );
-        throw toRefusal(refusal, `Answer it in the Inbox: ${await webAddress('/inbox')}`);
+        throw toRefusal(refusal, await describeQuestion(run));
     }
     if (run.status === 'failed') {
         const reason = run.errorMessage || 'The run failed.';
