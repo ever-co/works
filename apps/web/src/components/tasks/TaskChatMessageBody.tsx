@@ -51,13 +51,16 @@ export function TaskChatMessageBody({
     }
 
     const canEdit = isInTime && isWrittenBy(message, meId);
+    const hasText = Boolean(message.body || message.messageKey);
 
     return (
         <>
-            <p className="text-sm text-text dark:text-text-dark mt-1 whitespace-pre-wrap">
-                {/* APW-08 T54 — a keyed post in the reader's locale; else the body. */}
-                <TaskChatMessageText message={message} />
-            </p>
+            {hasText && (
+                <p className="text-sm text-text dark:text-text-dark mt-1 whitespace-pre-wrap">
+                    {/* APW-08 T54 — a keyed post in the reader's locale; else the body. */}
+                    <TaskChatMessageText message={message} />
+                </p>
+            )}
             {canEdit && (
                 <button
                     ref={openerRef}

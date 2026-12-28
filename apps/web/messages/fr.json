@@ -3809,6 +3809,12 @@
                 "failed": "La Tâche n’a pas pu être renvoyée. Votre texte est toujours là. Réessayez.",
                 "cancel": "Annuler"
             },
+            "chatFiles": {
+                "list": "Fichiers de ce message",
+                "unnamed": "Fichier sans nom",
+                "unavailable": "N’est plus disponible",
+                "dropHere": "Déposez les fichiers ici"
+            },
             "chatEdit": {
                 "field": "Votre message",
                 "hint": "Vous pouvez modifier un message pendant 5 minutes après son envoi.",

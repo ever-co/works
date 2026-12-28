@@ -20,6 +20,7 @@ import {
     type TaskAssignCandidate,
     type TaskBoardColumn,
     type TaskBoardQuery,
+    type SentTaskChatFile,
     type TaskChatMessage,
     type TaskDiff,
     type TaskPriority,
@@ -712,12 +713,16 @@ export async function discardTaskBranchAction(id: string): Promise<{ ok: true }>
     return res;
 }
 
-export async function postTaskChatAction(taskId: string, body: string): Promise<TaskChatMessage> {
+export async function postTaskChatAction(
+    taskId: string,
+    body: string,
+    attachments?: SentTaskChatFile[],
+): Promise<TaskChatMessage> {
     // Security: verify session server-side before mutating data
     const user = await getAuthFromCookie();
     if (!user) redirect(ROUTES.AUTH_LOGIN);
 
-    const message = await tasksAPI.postChat(taskId, body);
+    const message = await tasksAPI.postChat(taskId, body, attachments);
     revalidatePath(`/tasks/${taskId}`);
     return message;
 }

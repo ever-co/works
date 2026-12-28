@@ -3778,6 +3778,12 @@
                 "failed": "Không thể gửi trả lại Task. Nội dung của bạn vẫn còn ở đây. Hãy thử lại.",
                 "cancel": "Hủy"
             },
+            "chatFiles": {
+                "list": "Tệp của tin nhắn này",
+                "unnamed": "Tệp không có tên",
+                "unavailable": "Không còn khả dụng",
+                "dropHere": "Thả tệp vào đây"
+            },
             "chatEdit": {
                 "field": "Tin nhắn của bạn",
                 "hint": "Bạn có thể sửa tin nhắn trong 5 phút sau khi gửi.",

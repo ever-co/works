@@ -4033,6 +4033,12 @@
                 "failed": "The Task could not be sent back. Your text is still here. Try again.",
                 "cancel": "Cancel"
             },
+            "chatFiles": {
+                "list": "Files of this message",
+                "unnamed": "File without a name",
+                "unavailable": "No longer available",
+                "dropHere": "Drop the files here"
+            },
             "chatEdit": {
                 "field": "Your message",
                 "hint": "You can change a message for 5 minutes after you sent it.",

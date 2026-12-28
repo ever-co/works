@@ -1,5 +1,6 @@
 import { AgentsSkillsTasksExportService } from './agents-skills-tasks-export.service';
 import { ExportUnreadParts } from './export-unread-parts';
+import { restoredCommentBody } from './restored-task';
 
 function makeSvc(over: any = {}) {
     const agents = {
@@ -490,6 +491,23 @@ describe('AgentsSkillsTasksExportService.exportTail', () => {
         expect(names).toEqual(['Lena Hart', 'Scout', undefined, undefined, 'Lena Hart']);
         expect(tail.tasks?.[0].chat?.[2]).not.toHaveProperty('authorName');
         expect(users.findById).toHaveBeenCalledTimes(2);
+    });
+
+    it('writes the names of the files of a message that was sent without a text', async () => {
+        const { svc, tasks, chat } = makeSvc();
+        tasks.findByUserIdFiltered.mockResolvedValue({ rows: [chattyTask()], total: 1 });
+        const [sent] = messagesOfDecember(1);
+        const attachments = [
+            { uploadId: 'upload-1', filename: 'prices.pdf' },
+            { uploadId: 'upload-2', filename: 'old page.png' },
+        ];
+        chat.findNewestByTaskId.mockResolvedValue([{ ...sent, body: '', attachments }]);
+
+        const tail = await svc.exportTail('u1', { includeTasks: true, includeTaskChat: true });
+
+        const message = tail.tasks?.[0].chat?.[0];
+        expect(message?.body).toBe('prices.pdf, old page.png');
+        expect(message && restoredCommentBody(message)).toBe('prices.pdf, old page.png');
     });
 
     it('names each part it could not read and still exports the rest', async () => {

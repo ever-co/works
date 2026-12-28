@@ -3809,6 +3809,12 @@
                 "failed": "No se pudo devolver la Tarea. Tu texto sigue aquí. Inténtalo de nuevo.",
                 "cancel": "Cancelar"
             },
+            "chatFiles": {
+                "list": "Archivos de este mensaje",
+                "unnamed": "Archivo sin nombre",
+                "unavailable": "Ya no está disponible",
+                "dropHere": "Suelta los archivos aquí"
+            },
             "chatEdit": {
                 "field": "Tu mensaje",
                 "hint": "Puedes cambiar un mensaje durante los 5 minutos siguientes a su envío.",

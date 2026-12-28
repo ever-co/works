@@ -3778,6 +3778,12 @@
                 "failed": "Görev geri gönderilemedi. Metniniz hâlâ burada. Yeniden deneyin.",
                 "cancel": "İptal"
             },
+            "chatFiles": {
+                "list": "Bu mesajın dosyaları",
+                "unnamed": "Adsız dosya",
+                "unavailable": "Artık erişilemiyor",
+                "dropHere": "Dosyaları buraya bırakın"
+            },
             "chatEdit": {
                 "field": "Mesajınız",
                 "hint": "Bir mesajı gönderdikten sonra 5 dakika boyunca değiştirebilirsiniz.",

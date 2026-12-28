@@ -18,7 +18,10 @@ export interface TaskChatMention {
 }
 
 export interface TaskChatAttachmentRef {
+    /** An upload of the Work the Task belongs to. */
     uploadId: string;
+    /** The name the file was sent under; equal files are stored once, under the first name. */
+    filename?: string | null;
 }
 
 /**

@@ -748,7 +748,7 @@ export const tasksAPI = {
         });
     },
 
-    async postChat(id: string, body: string, attachments?: { uploadId: string }[]) {
+    async postChat(id: string, body: string, attachments?: SentTaskChatFile[]) {
         return serverMutation<TaskChatMessage>({
             endpoint: `/tasks/${id}/chat`,
             data: { body, attachments },
@@ -1014,6 +1014,22 @@ export interface TaskChatMention {
  */
 export type TaskChatAuthorType = TaskAuthorType | 'system';
 
+/** A file to send with a message: an upload of the Work the Task belongs to. */
+export interface SentTaskChatFile {
+    uploadId: string;
+    /** The name the file has on the sender's device. */
+    filename?: string;
+}
+
+/** A file of a message. Only the id is there when nobody can open the file any more. */
+export interface TaskChatFile {
+    uploadId: string;
+    filename?: string | null;
+    mimeType?: string | null;
+    sizeBytes?: number | null;
+    url?: string;
+}
+
 export interface TaskChatMessage {
     id: string;
     taskId: string;
@@ -1040,7 +1056,7 @@ export interface TaskChatMessage {
     /** APW-08 T54 — the values `messageKey`'s copy takes. */
     messageParams?: Record<string, string | number> | null;
     mentions: TaskChatMention[] | null;
-    attachments: { uploadId: string }[] | null;
+    attachments: TaskChatFile[] | null;
     editedAt: string | null;
     createdAt: string;
     updatedAt: string;

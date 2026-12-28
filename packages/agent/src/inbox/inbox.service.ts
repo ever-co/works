@@ -65,6 +65,7 @@ import {
     type FleetSessionAnswerRouter,
 } from './fleet-session-answer-router.port';
 import { isAgentReviewRunScope } from '../tasks-domain/task-agent-review';
+import { attachedFilesBlock, type AttachedFile } from '../utils/attached-files';
 import type { TaskQuestionAnswerOutcome } from '../tasks-domain/task-question-answer-port';
 import { decodeInboxDecisionCursor, encodeInboxDecisionCursor } from './inbox-decision-cursor';
 import { withUndoStates } from './inbox-undo-state';
@@ -725,7 +726,12 @@ export class InboxService implements InboxProducer {
     async reply(
         userId: string,
         id: string,
-        answer: { text?: string | null; optionId?: string | null; requireReason?: boolean },
+        answer: {
+            text?: string | null;
+            optionId?: string | null;
+            requireReason?: boolean;
+            attachedFiles?: readonly AttachedFile[];
+        },
     ): Promise<InboxReplyOutcome> {
         const row = await this.items.findOwned(id, userId);
         if (!row) throw new NotFoundException(`Inbox item ${id} not found.`);
@@ -839,7 +845,12 @@ export class InboxService implements InboxProducer {
             } else
                 switch (row.kind) {
                     case 'question': {
-                        const outcome = await this.routeQuestionReply(row, userId, composed);
+                        const outcome = await this.routeQuestionReply(
+                            row,
+                            userId,
+                            composed,
+                            answer.attachedFiles,
+                        );
                         routed = outcome.routed;
                         runId = outcome.runId;
                         restart = outcome.restart;
@@ -936,6 +947,7 @@ export class InboxService implements InboxProducer {
         taskId: string;
         userId: string;
         text: string;
+        attachedFiles?: readonly AttachedFile[];
         mentionedAgentIds?: readonly string[];
     }): Promise<TaskQuestionAnswerOutcome> {
         const none: TaskQuestionAnswerOutcome = { answered: false, delivered: false };
@@ -966,7 +978,8 @@ export class InboxService implements InboxProducer {
 
         let outcome: InboxReplyOutcome;
         try {
-            outcome = await this.reply(input.userId, item.id, { text });
+            const { attachedFiles } = input;
+            outcome = await this.reply(input.userId, item.id, { text, attachedFiles });
         } catch (err) {
             // `reply` also refuses BEFORE its claim when the question was decided in the meantime
             // (a second quick message, the Inbox, another tab). That is the `already-decided`
@@ -1318,6 +1331,7 @@ export class InboxService implements InboxProducer {
         row: InboxItem,
         userId: string,
         message: string,
+        attachedFiles?: readonly AttachedFile[],
     ): Promise<AnswerHandOff & { routed: InboxReplyRouted }> {
         if (!row.agentRunId || !this.steering) {
             await this.clearAwaitingInput(row);
@@ -1327,10 +1341,11 @@ export class InboxService implements InboxProducer {
         if (!run) {
             return { routed: 'none', restart: 'none' };
         }
-        const outbound =
-            row.sourceType === 'fleet-run'
-                ? composeFleetAnswerMessage(row.title, message)
-                : message;
+        const isFleetRun = row.sourceType === 'fleet-run';
+        const answered = isFleetRun ? composeFleetAnswerMessage(row.title, message) : message;
+        const fileAccess = isFleetRun ? 'none' : 'tool';
+        const files = attachedFilesBlock(attachedFiles, 'message', fileAccess);
+        const outbound = files ? `${answered}\n\n${files}` : answered;
         if (RunSteeringService.isLive(run)) {
             const outcome = await this.steering.steer({ runId: run.id, userId, message: outbound });
             if (outcome.dispatched === 'injected') {

@@ -1,3 +1,5 @@
+import type { AttachedFile } from '../utils/attached-files';
+
 /**
  * A Task chat message as the answer to the run's parked owner question.
  *
@@ -24,6 +26,8 @@ export interface TaskQuestionAnswerInput {
     userId: string;
     /** The chat message, taken verbatim as the answer. */
     text: string;
+    /** The files sent with the message: the run is told their names, types and sizes. */
+    attachedFiles?: readonly AttachedFile[];
     /**
      * Ids of the agents the message @mentions. Empty, or including the agent that asked,
      * answers the question; a message that mentions only other agents does not.

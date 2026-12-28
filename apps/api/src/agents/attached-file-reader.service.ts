@@ -15,7 +15,11 @@ import {
     KnowledgeBaseBufferExtractorService,
     KnowledgeBaseService,
 } from '@ever-works/agent/services';
-import { TasksService, type TaskInputUpload } from '@ever-works/agent/tasks-domain';
+import {
+    TaskChatService,
+    TasksService,
+    type TaskInputUpload,
+} from '@ever-works/agent/tasks-domain';
 import type { UploadedFile } from '@ever-works/agent/utils';
 import { readObjectWithin } from '../uploads/read-object-within';
 import { UploadsService } from '../uploads/uploads.service';
@@ -30,15 +34,18 @@ export class AttachedFileReaderService implements AttachedFileReader {
         private readonly conversations: ConversationMessageService,
         private readonly uploads: UploadsService,
         private readonly personFiles: PersonFilesService,
+        private readonly taskChat: TaskChatService,
     ) {}
 
     async filesOf(run: AttachedFileRun): Promise<OpenableFile[]> {
-        const [ofTask, ofConversation, standing] = await Promise.all([
+        const [ofTask, ofTaskChat, ofConversation, standing] = await Promise.all([
             this.filesOfTask(run),
+            this.filesOfTaskChat(run),
             this.filesOfConversation(run),
             this.standingFilesOf(run),
         ]);
-        return [...ofTask, ...ofConversation, ...standing.flatMap(({ files }) => files)];
+        const ofPlaces = standing.flatMap(({ files }) => files);
+        return [...ofTask, ...ofTaskChat, ...ofConversation, ...ofPlaces];
     }
 
     async standingFilesOf(run: AttachedFileRun): Promise<PlaceFiles[]> {
@@ -62,6 +69,12 @@ export class AttachedFileReaderService implements AttachedFileReader {
     private async filesOfTask({ taskId, userId }: AttachedFileRun): Promise<OpenableFile[]> {
         if (!taskId) return [];
         const uploads = await this.tasks.listInputUploads(userId, taskId);
+        return uploads.map((upload) => this.fileOfWork(upload, userId));
+    }
+
+    private async filesOfTaskChat({ taskId, userId }: AttachedFileRun): Promise<OpenableFile[]> {
+        if (!taskId) return [];
+        const uploads = await this.taskChat.listChatUploads(userId, taskId);
         return uploads.map((upload) => this.fileOfWork(upload, userId));
     }
 

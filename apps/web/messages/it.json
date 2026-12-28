@@ -3778,6 +3778,12 @@
                 "failed": "Non è stato possibile rimandare indietro il Task. Il tuo testo è ancora qui. Riprova.",
                 "cancel": "Annulla"
             },
+            "chatFiles": {
+                "list": "File di questo messaggio",
+                "unnamed": "File senza nome",
+                "unavailable": "Non più disponibile",
+                "dropHere": "Rilascia qui i file"
+            },
             "chatEdit": {
                 "field": "Il tuo messaggio",
                 "hint": "Puoi modificare un messaggio per 5 minuti dopo averlo inviato.",
