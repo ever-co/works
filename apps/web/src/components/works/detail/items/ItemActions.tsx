@@ -50,6 +50,7 @@ import { MarkdownBodyField } from './MarkdownBodyField';
 import { PriceField } from './PriceField';
 import { TagsField, withTag } from './TagsField';
 import { ToggleRow } from './ToggleRow';
+import { useSavePicture } from './use-save-picture';
 
 type ItemActionsProps = {
     item: ItemData;
@@ -71,7 +72,9 @@ export const ItemActions = memo(function ItemActions({
     const [isContentDialogOpen, setIsContentDialogOpen] = useState(false);
     const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
     const [isScreenshotDialogOpen, setIsScreenshotDialogOpen] = useState(false);
-    const [isCapturingScreenshot, setIsCapturingScreenshot] = useState(false);
+    const [isTakingPicture, setIsTakingPicture] = useState(false);
+    const { isSavingPicture, savePicture } = useSavePicture(item, onUpdate);
+    const isCapturingScreenshot = isTakingPicture || isSavingPicture;
     const [isCheckingHealth, setIsCheckingHealth] = useState(false);
     const [isApplyingSuggestedSource, setIsApplyingSuggestedSource] = useState(false);
     const [selectedScreenshotProvider, setSelectedScreenshotProvider] = useState<string | null>(
@@ -112,7 +115,7 @@ export const ItemActions = memo(function ItemActions({
             return;
         }
 
-        setIsCapturingScreenshot(true);
+        setIsTakingPicture(true);
         try {
             const result = await captureScreenshot(item.source_url, {
                 workId,
@@ -120,17 +123,7 @@ export const ItemActions = memo(function ItemActions({
             });
 
             if (result.success && result.imageUrl) {
-                // Update the item's images with the new screenshot
-                const currentImages = item.images || [];
-                if (!currentImages.includes(result.imageUrl)) {
-                    onUpdate?.({
-                        images: [result.imageUrl, ...currentImages],
-                    });
-                }
-                toast.success(
-                    result.message ||
-                        t('screenshot.success', { defaultValue: 'Screenshot captured' }),
-                );
+                await savePicture(result.imageUrl, result.message || t('screenshot.success'));
             } else {
                 toast.error(
                     result.error ||
@@ -140,7 +133,7 @@ export const ItemActions = memo(function ItemActions({
         } catch (error) {
             toast.error(t('screenshot.error', { defaultValue: 'Screenshot capture error' }));
         } finally {
-            setIsCapturingScreenshot(false);
+            setIsTakingPicture(false);
         }
     };
 
