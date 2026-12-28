@@ -1909,6 +1909,8 @@
             "filters": {
                 "type": "Type",
                 "work": "Work",
+                "mission": "Mission",
+                "team": "Team",
                 "source": "Source",
                 "status": "Status",
                 "clearAll": "Clear all"

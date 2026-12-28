@@ -1693,6 +1693,8 @@
             "filters": {
                 "type": "Tipo",
                 "work": "Work",
+                "mission": "Misión",
+                "team": "Equipo",
                 "source": "Fuente",
                 "status": "Estado",
                 "clearAll": "Borrar todo"

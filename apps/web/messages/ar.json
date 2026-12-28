@@ -1693,6 +1693,8 @@
             "filters": {
                 "type": "النوع",
                 "work": "Work",
+                "mission": "المبادرة",
+                "team": "الفريق",
                 "source": "المصدر",
                 "status": "الحالة",
                 "clearAll": "مسح الكل"

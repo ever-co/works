@@ -35,7 +35,6 @@ import {
     buildMemoryQuery,
     type MemoryConsolidationReport,
     type MemoryFacet,
-    type MemoryFilters,
     type MemoryResponse,
 } from '@/lib/api/memory-types';
 import { directionOfText } from '@/lib/utils/bidi';
@@ -80,7 +79,18 @@ export type MemoryView = 'overview' | 'library';
 const VIEW_STORAGE_KEY = 'memory-tab';
 
 /** Facet kinds that map to a filter chip group. */
-type FacetKind = 'type' | 'work' | 'status' | 'source';
+type FacetKind = 'type' | 'work' | 'mission' | 'team' | 'status' | 'source';
+
+type FacetSelection = Record<FacetKind, string[]>;
+
+const NOTHING_SELECTED: FacetSelection = {
+    type: [],
+    work: [],
+    mission: [],
+    team: [],
+    status: [],
+    source: [],
+};
 
 const DEFAULT_LIMIT = 200;
 
@@ -88,15 +98,15 @@ const DEFAULT_LIMIT = 200;
  * Org-wide Memory (Cortex P1) — the interactive client shell.
  *
  * Renders the search box, header counters, filter chips (Type / Work /
- * Source / Status), and the ranked document list over the active
+ * Mission / Team / Source / Status), and the ranked document list over the active
  * Organization's aggregated Knowledge Base. Re-queries the same-origin
  * BFF proxy (`/api/memory`) on search/filter changes; the Organization
  * itself is resolved server-side from the session scope, so the shell
  * never passes an org id.
  *
- * Mission / Team filters and the Graph view are deliberately deferred
- * (they depend on cross-feature prerequisites — see the Memory spec
- * §2.4 / §4.3).
+ * A Mission or a Team stands for the documents of its Works; its chips are
+ * drawn only when it has some. The Graph view is deliberately deferred (see
+ * the Memory spec §4.3).
  */
 export function MemoryShell({
     initial,
@@ -145,12 +155,7 @@ export function MemoryShell({
 
     const [data, setData] = useState<MemoryResponse>(initial);
     const [query, setQuery] = useState('');
-    const [filters, setFilters] = useState<Required<Pick<MemoryFilters, FacetKind>>>({
-        type: [],
-        work: [],
-        status: [],
-        source: [],
-    });
+    const [filters, setFilters] = useState<FacetSelection>(NOTHING_SELECTED);
     const [isLoading, setIsLoading] = useState(false);
 
     // Memory Consolidation — the dry-run report shown in the confirm
@@ -180,6 +185,8 @@ export function MemoryShell({
             q: nextQuery || undefined,
             type: nextFilters.type,
             work: nextFilters.work,
+            mission: nextFilters.mission,
+            team: nextFilters.team,
             status: nextFilters.status,
             source: nextFilters.source,
             limit: DEFAULT_LIMIT,
@@ -246,7 +253,7 @@ export function MemoryShell({
 
     const clearAll = useCallback(() => {
         setQuery('');
-        setFilters({ type: [], work: [], status: [], source: [] });
+        setFilters(NOTHING_SELECTED);
     }, []);
 
     /**
@@ -292,9 +299,8 @@ export function MemoryShell({
         [filters, query, runFetch],
     );
 
-    const activeCount =
-        filters.type.length + filters.work.length + filters.status.length + filters.source.length;
-    const hasActiveFilters = activeCount > 0 || query.length > 0;
+    const hasSelectedFacet = Object.values(filters).some((values) => values.length > 0);
+    const hasActiveFilters = hasSelectedFacet || query.length > 0;
 
     const { documents, counts, facets } = data;
 
@@ -515,6 +521,20 @@ export function MemoryShell({
                             label={t('filters.work')}
                             facets={facets.works}
                             selected={filters.work}
+                            onToggle={toggleFacet}
+                        />
+                        <FacetRow
+                            kind="mission"
+                            label={t('filters.mission')}
+                            facets={facets.missions ?? []}
+                            selected={filters.mission}
+                            onToggle={toggleFacet}
+                        />
+                        <FacetRow
+                            kind="team"
+                            label={t('filters.team')}
+                            facets={facets.teams ?? []}
+                            selected={filters.team}
                             onToggle={toggleFacet}
                         />
                         <FacetRow

@@ -138,3 +138,41 @@ describe('MemoryShell — filter labels', () => {
         expect(String(browserApiFetch.mock.calls[0][0])).toContain('type=brand');
     });
 });
+
+describe('MemoryShell: Missions and Teams', () => {
+    const spring: MemoryFacet = { value: 'mission-1', label: 'Spring launch', count: 6 };
+    const growth: MemoryFacet = { value: 'team-1', label: 'Growth', count: 5 };
+    const grouped = memoryWith({ missions: [spring], teams: [growth] });
+
+    beforeEach(() => {
+        window.localStorage.clear();
+        browserApiFetch.mockReset();
+        browserApiFetch.mockImplementation(
+            async () =>
+                new Response(JSON.stringify(grouped), {
+                    headers: { 'Content-Type': 'application/json' },
+                }),
+        );
+    });
+
+    const lastRequest = () => String(browserApiFetch.mock.calls.at(-1)?.[0]);
+
+    it('narrows to the chosen Mission and Team, and clears them again', async () => {
+        renderShell('en', grouped);
+
+        fireEvent.click(screen.getByTestId('memory-filter-chip-mission:mission-1'));
+        fireEvent.click(screen.getByTestId('memory-filter-chip-team:team-1'));
+        await waitFor(() => expect(lastRequest()).toContain('mission=mission-1&team=team-1'));
+
+        fireEvent.click(screen.getByRole('button', { name: 'Clear all' }));
+        await waitFor(() => expect(lastRequest()).not.toContain('mission='));
+        expect(lastRequest()).not.toContain('team=');
+    });
+
+    it('draws no empty rows when there are none', () => {
+        renderShell('en', everyValue);
+
+        expect(screen.queryByText('Mission')).not.toBeInTheDocument();
+        expect(screen.queryByText('Team')).not.toBeInTheDocument();
+    });
+});
