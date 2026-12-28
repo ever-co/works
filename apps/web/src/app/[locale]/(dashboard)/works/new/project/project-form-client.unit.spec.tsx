@@ -70,12 +70,23 @@ describe('the Project form', () => {
         expect(push).not.toHaveBeenCalled();
     });
 
-    it('says so when the server gave no answer', async () => {
-        createProjectWork.mockRejectedValue(new Error('offline'));
+    it('asks to look first when the answer of the API was lost', async () => {
+        const error = 'Check whether your change is there';
+        createProjectWork.mockResolvedValue({ success: false, error, isLostAnswer: true });
         render(<ProjectFormClient />);
         await userEvent.type(screen.getByLabelText('nameLabel'), 'Office move');
         await userEvent.click(screen.getByTestId('project-submit'));
 
-        expect(await screen.findByRole('alert')).toHaveTextContent('failed');
+        expect((await screen.findByRole('alert')).textContent).toBe(error);
+    });
+
+    it('asks to look first when the web app gave no answer', async () => {
+        createProjectWork.mockRejectedValue(new TypeError('Failed to fetch'));
+        render(<ProjectFormClient />);
+        await userEvent.type(screen.getByLabelText('nameLabel'), 'Office move');
+        await userEvent.click(screen.getByTestId('project-submit'));
+
+        expect((await screen.findByRole('alert')).textContent).toBe('noAnswerToChange');
+        expect(screen.getByLabelText('nameLabel')).toHaveValue('Office move');
     });
 });

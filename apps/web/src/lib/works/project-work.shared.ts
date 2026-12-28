@@ -1,3 +1,4 @@
+import type { LostAnswer } from '@/lib/lost-answer';
 import { GENERATED_WORK_SLUG_MAX_LENGTH, slugFromName } from './work-slug.shared';
 
 /** The limits of `POST /api/works/projects` (`CreateProjectWorkDto`). */
@@ -9,7 +10,11 @@ export const PROJECT_WORKS_DISABLED = 'project_works_disabled';
 
 export type CreateProjectResult =
     | { success: true; project: { id: string; name: string } }
-    | { success: false; isDisabled: boolean; error?: string };
+    | { success: false; isDisabled: boolean; error?: string }
+    | LostAnswer;
+
+/** A clear "no": there is no new Project. After a `LostAnswer` there may be one. */
+export type CreateProjectRefusal = Exclude<CreateProjectResult, { success: true } | LostAnswer>;
 
 /**
  * The slug a Project's name asks for. Sent with every create because the API keeps only a-z and

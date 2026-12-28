@@ -6,6 +6,7 @@ import { workAPI } from '@/lib/api';
 import { ApiResponseError } from '@/lib/api/server-api';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
+import { NoAnswerError } from '@/lib/no-answer-error';
 import {
     PROJECT_WORKS_DISABLED,
     projectSlugFromName,
@@ -19,6 +20,12 @@ async function freeProjectSlug(name: string): Promise<string | undefined> {
     const { available, slug, suggestion } = await workAPI.checkSlug(wanted);
     if (available) return slug;
     return suggestion;
+}
+
+/** The API gave no clear "no", so the Project may be there all the same. */
+function isWithoutClearAnswer(error: unknown): error is Error {
+    if (error instanceof NoAnswerError) return true;
+    return error instanceof ApiResponseError && error.statusCode >= 500;
 }
 
 /**
@@ -46,6 +53,9 @@ export async function createProjectWork(input: {
         return { success: true, project: { id: work.id, name: work.name } };
     } catch (error) {
         console.error('Failed to create project:', error);
+        if (isWithoutClearAnswer(error)) {
+            return { success: false, error: error.message, isLostAnswer: true };
+        }
         if (!(error instanceof ApiResponseError)) {
             return { success: false, isDisabled: false };
         }

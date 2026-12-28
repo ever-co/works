@@ -27,6 +27,7 @@ vi.mock('@/lib/api/server-api', () => ({
 }));
 
 import { ApiResponseError } from '@/lib/api/server-api';
+import { NoAnswerError } from '@/lib/no-answer-error';
 import { createProjectWork } from './project-works';
 
 describe('createProjectWork', () => {
@@ -94,6 +95,19 @@ describe('createProjectWork', () => {
             success: false,
             isDisabled: false,
             error: 'Too many Works',
+        });
+    });
+
+    it.each([
+        ['no answer', new NoAnswerError('Look first', new TypeError('fetch failed'))],
+        ['a failure of the server', new ApiResponseError('Look first', 502)],
+    ])('does not call it a refusal after %s', async (_what, error) => {
+        createProject.mockRejectedValueOnce(error);
+
+        expect(await createProjectWork({ name: 'Move' })).toEqual({
+            success: false,
+            error: 'Look first',
+            isLostAnswer: true,
         });
     });
 

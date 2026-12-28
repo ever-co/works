@@ -12,10 +12,12 @@ import { PageHeader } from '@/components/common/PageHeader';
 import { useRouter } from '@/i18n/navigation';
 import { createProjectWork } from '@/app/actions/dashboard/project-works';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import {
     PROJECT_DESCRIPTION_MAX_LENGTH,
     PROJECT_NAME_MAX_LENGTH,
-    type CreateProjectResult,
+    type CreateProjectRefusal,
 } from '@/lib/works/project-work.shared';
 
 interface Problem {
@@ -30,6 +32,7 @@ const LABEL_CLASS = 'text-xs font-medium text-text dark:text-text-dark';
 export default function ProjectFormClient() {
     const t = useTranslations('dashboard.workCreation.project');
     const router = useRouter();
+    const answerOf = useAnswerOf();
 
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
@@ -42,7 +45,7 @@ export default function ProjectFormClient() {
     const hasName = name.trim().length > 0;
     const canSubmit = hasName && !isBusy;
 
-    const showFailure = (result: Extract<CreateProjectResult, { success: false }>) => {
+    const showRefusal = (result: CreateProjectRefusal) => {
         if (result.isDisabled) {
             setProblem({ text: t('unavailable') });
             return;
@@ -56,19 +59,19 @@ export default function ProjectFormClient() {
 
         setProblem(null);
         startTransition(async () => {
-            try {
-                const result = await createProjectWork({ name, description });
-                if (!result.success) {
-                    showFailure(result);
-                    return;
-                }
-                setIsCreated(true);
-                toast.success(t('success', { name: result.project.name }));
-                router.push(ROUTES.DASHBOARD_WORK(result.project.id));
-            } catch (error) {
-                console.error('Failed to create project:', error);
-                setProblem({ text: t('failed') });
+            const result = await answerOf(createProjectWork({ name, description }));
+            if (isLostAnswer(result)) {
+                // It asks to look first: "could not be created, try again" would make a second one.
+                setProblem({ text: result.error });
+                return;
             }
+            if (!result.success) {
+                showRefusal(result);
+                return;
+            }
+            setIsCreated(true);
+            toast.success(t('success', { name: result.project.name }));
+            router.push(ROUTES.DASHBOARD_WORK(result.project.id));
         });
     };
 
