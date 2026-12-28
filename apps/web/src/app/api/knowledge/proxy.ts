@@ -1,6 +1,13 @@
 import { API_URL } from '@/lib/constants';
 import type { ScopedBffRequest } from '@/lib/api/bff-proxy';
 
+const RELAYED_HEADERS = [
+    'content-type',
+    'content-length',
+    'content-disposition',
+    'x-export-missing',
+];
+
 /**
  * Shared upstream relay for the `/api/knowledge` BFF routes.
  *
@@ -16,7 +23,7 @@ import type { ScopedBffRequest } from '@/lib/api/bff-proxy';
  * - the upstream status and body are relayed as-is, with `Content-Type` and
  *   `Content-Disposition` intact, so a Markdown export downloads with the
  *   slug filename the API chose and an error reaches the panel with the
- *   API's `code` for its copy.
+ *   API's `code` for its copy; `X-Export-Missing` travels with an archive.
  *
  * | route                                 | upstream                               |
  * | ------------------------------------- | -------------------------------------- |
@@ -27,6 +34,7 @@ import type { ScopedBffRequest } from '@/lib/api/bff-proxy';
  * | `POST  /knowledge/documents/:docId/archive`   | `archive`                      |
  * | `POST  /knowledge/documents/:docId/unarchive` | `unarchive`                    |
  * | `GET   /knowledge/documents/:docId/export`    | `export` (Markdown attachment) |
+ * | `POST  /knowledge/documents/export`           | `exportMany` (`.zip`)          |
  * | `POST  /knowledge/documents/:docId/read`      | `markRead`                     |
  * | `POST  /knowledge/documents/:docId/unread`    | `markUnread`                   |
  * | `POST` / `DELETE /knowledge/documents/:docId/pin` | `pin` / `unpin`            |
@@ -57,7 +65,7 @@ export async function relayKnowledge(
     });
 
     const responseHeaders = new Headers();
-    for (const name of ['content-type', 'content-length', 'content-disposition']) {
+    for (const name of RELAYED_HEADERS) {
         const value = upstream.headers.get(name);
         if (value) responseHeaders.set(name, value);
     }
