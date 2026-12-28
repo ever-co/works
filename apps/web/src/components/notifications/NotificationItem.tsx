@@ -1,6 +1,6 @@
 'use client';
 
-import { X } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { TextArrow } from '@/components/ui/text-arrow';
 import type { Notification } from '@/lib/api/notifications';
@@ -13,16 +13,23 @@ export function NotificationItem({
     onDismiss,
     onNavigate,
     dismissLabel,
+    markReadLabel,
+    showFullMessage = false,
 }: {
     notification: Notification;
     onMarkAsRead: (id: string) => void;
     onDismiss: (id: string) => void;
     onNavigate: (url: string) => void;
     dismissLabel: string;
+    /** Adds a button that marks the row read without following its link. */
+    markReadLabel?: string;
+    /** The bell cuts a message after two lines; the page of all notifications does not. */
+    showFullMessage?: boolean;
 }) {
     const styles = NOTIFICATION_TYPE_STYLES[notification.type];
     const relativeTimeText = useRelativeTimeText();
     const TypeIcon = styles.icon;
+    const offersMarkRead = Boolean(markReadLabel) && !notification.isRead;
 
     const handleClick = () => {
         if (!notification.isRead) {
@@ -60,23 +67,41 @@ export function NotificationItem({
                         >
                             {notification.title}
                         </p>
-                        {!notification.isPersistent && (
-                            <button
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    onDismiss(notification.id);
-                                }}
-                                className="flex-shrink-0 p-1 cursor-pointer rounded hover:bg-gray-200 dark:hover:bg-white/10"
-                                aria-label={dismissLabel}
-                                title={dismissLabel}
-                            >
-                                <X className="w-4 h-4 text-text-muted dark:text-text-muted-dark" />
-                            </button>
-                        )}
+                        <div className="flex flex-shrink-0 items-start gap-1">
+                            {offersMarkRead && (
+                                <button
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        onMarkAsRead(notification.id);
+                                    }}
+                                    className="flex-shrink-0 p-1 cursor-pointer rounded hover:bg-gray-200 dark:hover:bg-white/10"
+                                    aria-label={markReadLabel}
+                                    title={markReadLabel}
+                                >
+                                    <Check className="w-4 h-4 text-text-muted dark:text-text-muted-dark" />
+                                </button>
+                            )}
+                            {!notification.isPersistent && (
+                                <button
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        onDismiss(notification.id);
+                                    }}
+                                    className="flex-shrink-0 p-1 cursor-pointer rounded hover:bg-gray-200 dark:hover:bg-white/10"
+                                    aria-label={dismissLabel}
+                                    title={dismissLabel}
+                                >
+                                    <X className="w-4 h-4 text-text-muted dark:text-text-muted-dark" />
+                                </button>
+                            )}
+                        </div>
                     </div>
                     <p
                         dir="auto"
-                        className="text-xs text-text-secondary dark:text-text-secondary-dark mt-1 line-clamp-2"
+                        className={cn(
+                            'text-xs text-text-secondary dark:text-text-secondary-dark mt-1',
+                            showFullMessage ? 'whitespace-pre-line break-words' : 'line-clamp-2',
+                        )}
                     >
                         {notification.message}
                     </p>
