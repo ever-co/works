@@ -158,6 +158,25 @@ describe('ImportAgentDialog', () => {
         },
     );
 
+    it('says when the teams of an imported Agent were not updated', async () => {
+        mocks.importAgent.mockResolvedValue({
+            ok: true,
+            agentId: 'a-1',
+            name: 'Press contact',
+            replaced: true,
+            scheduleLeftOut: false,
+            teamsNotUpdated: true,
+        });
+        render(inEnglish(<ImportAgentDialog onClose={onClose} />));
+        await choose(JSON.stringify(AGENT_FILE));
+
+        await press('Import Agent');
+
+        expect(mocks.success).toHaveBeenCalledWith(expect.any(String), {
+            description: expect.stringMatching(/^The teams it belongs to were not updated/),
+        });
+    });
+
     it('needs a Mission before an Agent can go into one', async () => {
         render(inEnglish(<ImportAgentDialog onClose={onClose} />));
         await choose(JSON.stringify(AGENT_FILE));

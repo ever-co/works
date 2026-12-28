@@ -3253,6 +3253,7 @@
                 "replaced": "{name} a été remplacé par le contenu du fichier.",
                 "scheduleLeftOut": "Sa planification était inutilisable et a été laissée de côté. Définissez-en une nouvelle dans ses paramètres.",
                 "scheduleKept": "La planification du fichier était inutilisable, celle de l’Agent reste donc comme avant.",
+                "teamsNotUpdated": "Les équipes auxquelles il appartient n'ont pas été mises à jour. Importez à nouveau le fichier et choisissez de remplacer l'agent.",
                 "refusal": {
                     "nameTaken": "Un Agent porte déjà ce nom, donc rien n’a été importé. Choisissez ce qui se passe quand le nom est pris.",
                     "placeMissing": "Cette Mission, cette Idée ou ce Work est introuvable ou ne vous appartient pas. Choisissez un autre endroit.",

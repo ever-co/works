@@ -3222,6 +3222,7 @@
                 "replaced": "{name} is vervangen door het bestand.",
                 "scheduleLeftOut": "Zijn schema was niet bruikbaar en is weggelaten. Stel een nieuw schema in bij de instellingen.",
                 "scheduleKept": "Het schema in het bestand was niet bruikbaar, dus het schema van de Agent blijft zoals het was.",
+                "teamsNotUpdated": "De teams waar de agent bij hoort, zijn niet bijgewerkt. Importeer het bestand opnieuw en kies ervoor de agent te vervangen.",
                 "refusal": {
                     "nameTaken": "Er is al een Agent met deze naam, dus er is niets geïmporteerd. Kies wat er gebeurt als de naam bezet is.",
                     "placeMissing": "Deze Missie, dit Idee of dit Work is niet gevonden of is niet van jou. Kies een andere plek.",
