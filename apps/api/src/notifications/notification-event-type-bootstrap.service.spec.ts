@@ -78,7 +78,7 @@ describe('NotificationEventTypeBootstrap', () => {
         const service = quiet(new NotificationEventTypeBootstrap(undefined, eventTypes as never));
         await service.onApplicationBootstrap();
         // One refused, every one still attempted.
-        expect(eventTypes.upsert).toHaveBeenCalledTimes(34);
+        expect(eventTypes.upsert).toHaveBeenCalledTimes(35);
     });
 
     it('namespaces plugin-contributed events and leaves their defaults to the manifest', async () => {
