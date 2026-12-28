@@ -34,7 +34,7 @@ describeAreaStrings({
         ],
         'help.system.title': ['de', 'pl'],
     },
-    leafCount: 66,
+    leafCount: 69,
 });
 
 describeAreaStrings({
@@ -121,5 +121,5 @@ describeAreaStrings({
 describeAreaStrings({
     name: 'Account deletion block',
     root: 'dashboard.dangerZone',
-    leafCount: 27,
+    leafCount: 36,
 });

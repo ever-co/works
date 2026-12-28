@@ -12,6 +12,7 @@ import type {
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/lib/constants';
+import { formatMoney, SMALL_AMOUNT } from '@/lib/utils/money';
 
 const TEXTS = 'dashboard.agentsPage.promptPreview';
 const MUTED = 'text-xs text-text-muted dark:text-text-muted-dark';
@@ -111,7 +112,9 @@ function ModelSection({ preview }: { preview: AgentPromptPreview }) {
     const { provider, modelId, inputCostUsd } = preview;
     let cost = t('model.costUnknown');
     if (inputCostUsd !== null) {
-        cost = t('model.costAbout', { cost: formatCost(inputCostUsd, locale) });
+        cost = t('model.costAbout', {
+            cost: formatMoney(inputCostUsd, 'USD', locale, SMALL_AMOUNT),
+        });
     }
 
     if (!provider) {
@@ -241,14 +244,4 @@ function TextSection({ title, text }: { title: string; text: string }) {
             </pre>
         </Section>
     );
-}
-
-/** Two digits that say something, however small the amount: a real cost never reads as 0. */
-function formatCost(usd: number, locale: string): string {
-    return new Intl.NumberFormat(locale, {
-        style: 'currency',
-        currency: 'USD',
-        minimumSignificantDigits: 1,
-        maximumSignificantDigits: 2,
-    }).format(usd);
 }

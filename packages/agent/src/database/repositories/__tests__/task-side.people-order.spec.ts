@@ -1,4 +1,3 @@
-import type { Repository } from 'typeorm';
 import {
     TaskApproverRepository,
     TaskAssigneeRepository,
@@ -6,7 +5,7 @@ import {
 } from '../task-side.repositories';
 
 const find = jest.fn().mockResolvedValue([]);
-const repo = { find } as unknown as Repository<never>;
+const repo = { find } as never;
 
 describe('the people of a Task', () => {
     it.each([

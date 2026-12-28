@@ -17,6 +17,7 @@ vi.mock('@/i18n/navigation', () => ({
     ),
 }));
 
+import { Link } from '@/i18n/navigation';
 import { HomePageEditor } from './HomePageEditor';
 
 const CONTENT: WorkSiteContent = {
@@ -49,7 +50,7 @@ type Initial = Parameters<typeof HomePageEditor>[0]['initial'];
 function page(initial: Initial) {
     return (
         <NextIntlClientProvider locale="en" messages={messages}>
-            <a href="/works/w1/tasks">Tasks</a>
+            <Link href="/works/w1/tasks">Tasks</Link>
             <HomePageEditor workId="w1" initial={initial} />
         </NextIntlClientProvider>
     );

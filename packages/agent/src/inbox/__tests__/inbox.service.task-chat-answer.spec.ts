@@ -76,6 +76,7 @@ function makeStore(seed: InboxItem[]) {
             },
         ),
         stampFirstViewed: jest.fn(async () => true),
+        recordAnswerEffect: jest.fn(async () => undefined),
         reopen: jest.fn(async (id: string) => {
             const row = rows.get(id);
             if (!row || row.status !== 'answered') return false;

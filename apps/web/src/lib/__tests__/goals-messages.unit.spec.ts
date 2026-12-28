@@ -80,7 +80,7 @@ describeAreaStrings({
             'zh',
         ],
     },
-    leafCount: 199,
+    leafCount: 212,
 });
 
 /** A Goal without a limit shows "No limit" in place of the amount: "Spent $3.20 of No limit". */

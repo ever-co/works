@@ -55,7 +55,7 @@ function progressText(work: Work, startedAt: number): string {
 }
 
 /** Waits until no generation is running, at most 30 minutes. */
-async function followGeneration(workId: string, spinner: Ora): Promise<GenerationEnd> {
+export async function followGeneration(workId: string, spinner: Ora): Promise<GenerationEnd> {
     const startedAt = Date.now();
     return watchWork<GenerationEnd>(workId, (work) => {
         const outcome = outcomeOf(work);

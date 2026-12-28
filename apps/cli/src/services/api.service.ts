@@ -423,7 +423,7 @@ export class ApiService {
         return response.data;
     }
 
-    async getWorkConfig(workId: string): Promise<WorkConfigResponse> {
+    async readWorkConfig(workId: string): Promise<WorkConfigResponse> {
         const response = await this.httpClient.get<WorkConfigResponse>(`/works/${workId}/config`, {
             timeout: REPOSITORY_TIMEOUT_MS,
         });

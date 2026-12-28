@@ -37,7 +37,7 @@ const IN_THEIR_OWN_PLACE = [
 /** Schedules such as `0 9 * * *`: from right to left their five fields change their order. */
 const SCHEDULES = [
     { file: 'missions/MissionCard.tsx', place: /<code dir="ltr"[^>]*>\s*\{mission\.schedule\}/ },
-    { file: 'missions/MissionDetailClient.tsx', place: /dir="ltr"\s+value=\{scheduleDraft\}/ },
+    { file: 'missions/MissionScheduleFields.tsx', place: /dir="ltr"\s+value=\{schedule\}/ },
     {
         file: 'tasks/TaskRecurringSection.tsx',
         place: /id="task-recurring-cron"\s+type="text"\s+dir="ltr"/,
