@@ -33,7 +33,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
                         'text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark',
                         'border border-card-border dark:border-white/9',
                         'focus:border-primary dark:focus:border-white/9',
-                        'disabled:bg-surface-tertiary dark:disabled:bg-surface-tertiary-dark disabled:text-text-muted dark:disabled:text-text-muted-dark disabled:cursor-not-allowed',
+                        'disabled:bg-surface-tertiary dark:disabled:bg-white/9 disabled:text-text-muted dark:disabled:text-text-muted-dark disabled:cursor-not-allowed',
                         // Variant-specific styles
                         variant === 'form' && ['px-4 py-2', 'bg-white dark:bg-card-primary-dark'],
                         variant === 'default' && [
@@ -45,8 +45,10 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
                         ],
                         error &&
                             variant === 'default' &&
-                            'border-danger/50 focus:border-danger focus:ring-danger/20',
-                        error && variant === 'form' && 'border-danger/50 focus:border-danger',
+                            'border-danger/50 focus:border-danger focus:ring-danger/20 dark:border-danger/50 dark:focus:border-danger',
+                        error &&
+                            variant === 'form' &&
+                            'border-danger/50 focus:border-danger dark:border-danger/50 dark:focus:border-danger',
                         className,
                     )}
                     {...props}

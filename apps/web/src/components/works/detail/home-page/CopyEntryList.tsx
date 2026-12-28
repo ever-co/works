@@ -129,7 +129,7 @@ export function CopyEntryList({
                     disabled={isFull}
                     onClick={() => onChange([...entries, newEntry(blankValues(list))])}
                 >
-                    <Plus className="me-1.5 h-4 w-4" aria-hidden="true" />
+                    <Plus className="h-4 w-4" aria-hidden="true" />
                     {t(`actions.add.${list.entry}`)}
                 </Button>
             )}
