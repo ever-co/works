@@ -35,6 +35,13 @@ export function formatMoney(cents: number, currency = 'usd'): string {
     return format.format(cents / 100);
 }
 
+export function countRuns(count: number): string {
+    if (count === 1) {
+        return '1 run';
+    }
+    return `${count} runs`;
+}
+
 export function formatDuration(ms: number): string {
     const seconds = Math.round(ms / 1000);
     const minutes = Math.floor(seconds / 60);

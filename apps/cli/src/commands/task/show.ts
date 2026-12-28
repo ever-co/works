@@ -4,7 +4,7 @@ import type { AgentRun } from '../../services/agent-runs';
 import { getApiService } from '../../services/api.service';
 import { webAddress } from '../../services/web-address';
 import { oneLine, plainText } from '../../utils/plain-text';
-import { refusedStatus, runPlatformCommand } from '../../utils/platform-command';
+import { orNull, runPlatformCommand } from '../../utils/platform-command';
 import { addJsonOption, type ScriptOptions } from '../../utils/script-command';
 import { loadAgent } from '../agent/agents';
 import { describeRunTotals, formatMoney } from '../agent/run-output';
@@ -49,18 +49,6 @@ interface ShowOptions extends ScriptOptions {
 }
 
 const MESSAGE_PAGE_SIZE = 200;
-
-/** A part that only the owner may read, or that the platform cannot give right now, stays empty. */
-async function orNull<T>(request: Promise<T>): Promise<T | null> {
-    try {
-        return await request;
-    } catch (error) {
-        if (refusedStatus(error) === null) {
-            throw error;
-        }
-        return null;
-    }
-}
 
 async function get<T>(path: string): Promise<T> {
     return fleetRequest<T>({ method: 'GET', path });

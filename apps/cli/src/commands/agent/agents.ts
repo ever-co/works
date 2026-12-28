@@ -9,11 +9,18 @@ export interface Agent {
     slug: string;
     status: string;
     title: string | null;
+    /** What the owner wrote when pausing it. */
+    haltNote?: string | null;
+    /** How often it starts on its own, or null when it does not. */
+    heartbeatCadence?: string | null;
+    nextHeartbeatAt?: string | null;
+    /** How its last run ended, only in a list. */
+    latestRun?: { status: string; finishedAt: string } | null;
 }
 
-interface AgentPage {
+export interface AgentPage {
     data: Agent[];
-    meta: { total: number };
+    meta: { total: number; limit: number; offset: number };
 }
 
 const PAGE_SIZE = 200;
@@ -60,6 +67,14 @@ export async function findAgent(reference: string): Promise<Agent> {
         );
     }
     return matches[0];
+}
+
+/** The name as it is typed after a command, in quotes when it has a space. */
+export function quoteReference(reference: string): string {
+    if (/^[\w.-]+$/.test(reference)) {
+        return reference;
+    }
+    return `"${reference}"`;
 }
 
 /** The id alone, for the commands that send nothing else. An id costs no request. */

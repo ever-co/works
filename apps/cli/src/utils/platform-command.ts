@@ -113,6 +113,18 @@ function stopWith(error: unknown, json: boolean): never {
     process.exit(exitCode);
 }
 
+/** A part that only the owner may read, or that the platform cannot give right now, stays empty. */
+export async function orNull<T>(request: Promise<T>): Promise<T | null> {
+    try {
+        return await request;
+    } catch (error) {
+        if (refusedStatus(error) === null) {
+            throw error;
+        }
+        return null;
+    }
+}
+
 /** Signs in, does the work, prints it for a person or as one JSON object, or says why not. */
 export async function runPlatformCommand<T>(
     options: ScriptOptions,
