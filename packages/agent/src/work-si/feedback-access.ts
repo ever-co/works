@@ -2,8 +2,9 @@ import { ConflictException } from '@nestjs/common';
 import { IsNull, type EntityManager } from 'typeorm';
 import type { Work } from '../entities/work.entity';
 import type { WorkMember } from '../entities/work-member.entity';
-import { WorkSiRelease } from '../entities/work-si-release.entity';
+import type { WorkSiRelease } from '../entities/work-si-release.entity';
 import { verified } from './evidence';
+import type { Release } from './store';
 
 export interface FeedbackWrite {
     key: string;
@@ -20,6 +21,23 @@ export interface FeedbackWrite {
 
 const changed = () => new ConflictException('Feedback access changed. Refresh the Work.');
 
+function readLock(manager: EntityManager) {
+    return manager.connection.options.type === 'postgres'
+        ? { lock: { mode: 'pessimistic_read' as const } }
+        : {};
+}
+
+function checkRelease(scope: FeedbackWrite, manifest: string) {
+    const { release, mac } = JSON.parse(manifest) as { release: Release | null; mac: unknown };
+    if (
+        !release ||
+        release.id !== scope.release ||
+        release.scope !== scope.binding ||
+        !verified(scope.key, [scope.workId, scope.revision, release], mac)
+    )
+        throw changed();
+}
+
 /** Use current, locked rows on PostgreSQL. SQLite serializes the write against its read snapshot. */
 export async function checkFeedbackWrite(
     manager: EntityManager,
@@ -27,10 +45,7 @@ export async function checkFeedbackWrite(
     ownerOnly: boolean,
 ) {
     const { workId, ownerId, tenantId, organizationId, actor, membership, revision } = scope;
-    const lock =
-        manager.connection.options.type === 'postgres'
-            ? { lock: { mode: 'pessimistic_read' as const } }
-            : {};
+    const lock = readLock(manager);
     const work = await manager.getRepository<Work>('Work').findOne({
         select: { id: true },
         where: {
@@ -52,17 +67,11 @@ export async function checkFeedbackWrite(
         });
         if (!member) throw changed();
     }
-    const head = await manager.getRepository(WorkSiRelease).findOne({
+    const head = await manager.getRepository<WorkSiRelease>('WorkSiRelease').findOne({
         select: { manifest: true },
         where: { workId, revision },
         ...lock,
     });
     if (!head) throw changed();
-    const { release, mac } = JSON.parse(head.manifest);
-    if (
-        release?.id !== scope.release ||
-        release?.scope !== scope.binding ||
-        !verified(scope.key, [workId, revision, release], mac)
-    )
-        throw changed();
+    checkRelease(scope, head.manifest);
 }

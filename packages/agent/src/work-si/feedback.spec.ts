@@ -25,7 +25,7 @@ function fixture() {
     const manager = { getRepository: jest.fn().mockReturnValue(repo) };
     const db = {
         ...manager,
-        transaction: (write: (value: typeof manager) => Promise<void>) => write(manager),
+        transaction: jest.fn().mockImplementation((write) => write(manager)),
     };
     return { store: new FeedbackStore(db as unknown as DataSource), repo, db };
 }
