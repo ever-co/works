@@ -962,6 +962,7 @@ export function IdeaDetailClient({
                         onDetach={(attachmentId) =>
                             detachIdeaAttachmentAction(idea.id, attachmentId)
                         }
+                        agentHint="idea"
                         testId="idea-attachments"
                     />
                 </div>

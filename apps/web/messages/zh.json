@@ -17164,6 +17164,13 @@
             "typeMismatch": "此文件的内容与其类型不符。",
             "empty": "此文件为空。"
         },
+        "agentFileHints": {
+            "task": "处理此任务的智能体可以读取输入文件。",
+            "mission": "处理此使命下任务的智能体可以读取这些文件。",
+            "idea": "处理此想法下任务的智能体可以读取这些文件。",
+            "agent": "此智能体在工作时可以读取这些文件。",
+            "ownComputer": "在您自己的计算机上运行时，只会获得文件名。"
+        },
         "recordEdit": {
             "titleLabel": "标题",
             "descriptionLabel": "描述",

@@ -17164,6 +17164,13 @@
             "typeMismatch": "Isi berkas ini tidak sesuai dengan jenisnya.",
             "empty": "Berkas ini kosong."
         },
+        "agentFileHints": {
+            "task": "Agen yang mengerjakan tugas ini dapat membaca file masukan.",
+            "mission": "Agen yang mengerjakan tugas dari Misi ini dapat membaca file ini.",
+            "idea": "Agen yang mengerjakan tugas dari Ide ini dapat membaca file ini.",
+            "agent": "Agen ini dapat membaca file ini saat bekerja.",
+            "ownComputer": "Proses di salah satu komputer Anda sendiri hanya menerima namanya."
+        },
         "recordEdit": {
             "titleLabel": "Judul",
             "descriptionLabel": "Deskripsi",

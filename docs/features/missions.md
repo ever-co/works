@@ -216,6 +216,12 @@ What to know about the limits and the storage model:
 
 The same affordance exists earlier in the flow: the prompt composer on `/missions`, `/ideas`, `/new` and `/works/new` can attach files while you are still writing the prompt, so a Mission can arrive with its brief already on it.
 
+**What the files are used for.** Add your market study, and the Ideas and the work can follow it:
+
+- An Agent that works on a Task of this Mission is told the name, type and size of each file and opens the ones it needs with its `getAttachedFile` tool. It gets only the files of a Mission that belongs to the person the run belongs to. [What an Agent can read](./tasks.md#files-for-the-agent) is the same as for the files of a Task.
+- When the Mission generates Ideas, the names of its files are part of the request. The content is not, so put what every Idea must respect into the description of the Mission.
+- A run on an App Work is not told of these files, because such a run reads code that others wrote.
+
 | Request                                                           | Answer                                                                                                                                            |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `GET /api/me/missions/:id/attachments`                            | The Mission's attachment rows.                                                                                                                    |

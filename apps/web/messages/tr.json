@@ -17164,6 +17164,13 @@
             "typeMismatch": "Bu dosyanın içeriği türüyle eşleşmiyor.",
             "empty": "Bu dosya boş."
         },
+        "agentFileHints": {
+            "task": "Bu görev üzerinde çalışan Ajanlar girdi dosyalarını okuyabilir.",
+            "mission": "Bu Misyonun görevleri üzerinde çalışan Ajanlar bu dosyaları okuyabilir.",
+            "idea": "Bu Fikrin görevleri üzerinde çalışan Ajanlar bu dosyaları okuyabilir.",
+            "agent": "Bu Ajan çalışırken bu dosyaları okuyabilir.",
+            "ownComputer": "Kendi bilgisayarlarınızdan birindeki çalıştırma yalnızca dosya adlarını alır."
+        },
         "recordEdit": {
             "titleLabel": "Başlık",
             "descriptionLabel": "Açıklama",

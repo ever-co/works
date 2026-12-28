@@ -56,8 +56,16 @@ describe('attachedFilesBlock', () => {
         expect(attachedFilesBlock(files, 'task')).toContain('belong to this Task');
         expect(attachedFilesBlock(files, 'task')).toContain('with the getAttachedFile tool');
         expect(attachedFilesBlock(files, 'task')).not.toContain('this message');
-        expect(attachedFilesBlock(files, 'taskOnComputer')).toContain('You cannot open them');
-        expect(attachedFilesBlock(files, 'taskOnComputer')).not.toContain('getAttachedFile');
+        expect(attachedFilesBlock(files, 'mission')).toContain('the Mission of this Task');
+        expect(attachedFilesBlock(files, 'idea')).toContain('the Idea of this Task');
+        expect(attachedFilesBlock(files, 'agent')).toContain('on your own page');
+    });
+
+    it('offers no tool to a run that has none', () => {
+        const block = attachedFilesBlock([{ filename: 'notes.txt' }], 'task', 'none');
+
+        expect(block).toContain('belong to this Task. You cannot open them');
+        expect(block).not.toContain('getAttachedFile');
     });
 
     it('marks the names as data a name cannot break out of', () => {

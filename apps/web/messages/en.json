@@ -17341,6 +17341,13 @@
             "typeMismatch": "This file's content doesn't match its type.",
             "empty": "This file is empty."
         },
+        "agentFileHints": {
+            "task": "Agents that work on this Task can read the input files.",
+            "mission": "Agents that work on Tasks of this Mission can read these files.",
+            "idea": "Agents that work on Tasks of this Idea can read these files.",
+            "agent": "This Agent can read these files when it works.",
+            "ownComputer": "A run on one of your own computers gets only their names."
+        },
         "recordEdit": {
             "titleLabel": "Title",
             "descriptionLabel": "Description",

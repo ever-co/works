@@ -17163,6 +17163,13 @@
             "typeMismatch": "Der Inhalt dieser Datei passt nicht zu ihrem Typ.",
             "empty": "Diese Datei ist leer."
         },
+        "agentFileHints": {
+            "task": "Agenten, die an dieser Aufgabe arbeiten, können die Eingabedateien lesen.",
+            "mission": "Agenten, die an Aufgaben dieser Mission arbeiten, können diese Dateien lesen.",
+            "idea": "Agenten, die an Aufgaben dieser Idee arbeiten, können diese Dateien lesen.",
+            "agent": "Dieser Agent kann diese Dateien bei seiner Arbeit lesen.",
+            "ownComputer": "Ein Lauf auf einem Ihrer eigenen Computer erhält nur ihre Namen."
+        },
         "recordEdit": {
             "titleLabel": "Titel",
             "descriptionLabel": "Beschreibung",

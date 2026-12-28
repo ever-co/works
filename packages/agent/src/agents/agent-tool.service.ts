@@ -567,9 +567,8 @@ export class AgentToolService {
         );
         tools.push(
             createGetAttachedFileTool(this.attachedFileReader, {
+                ...ownWorkRun,
                 agentId: agent.id,
-                userId: agent.userId,
-                taskId: runContext.taskId,
                 conversationMessageId: runContext.conversationMessageId,
             }) as AgentToolDescriptor,
         );

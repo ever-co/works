@@ -24,6 +24,7 @@ export function AgentAttachmentsPanel({
                 attachUploadToAgentAction(agentId, uploadId, filename)
             }
             onDetach={(attachmentId) => detachAgentAttachmentAction(agentId, attachmentId)}
+            agentHint="agent"
             testId="agent-attachments"
         />
     );
