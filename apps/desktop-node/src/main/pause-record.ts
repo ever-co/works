@@ -21,7 +21,10 @@ export interface PauseRecord {
 }
 
 function describeChoice(paused: boolean): string {
-	return paused ? 'paused' : 'resumed';
+	if (paused) {
+		return 'paused';
+	}
+	return 'resumed';
 }
 
 export function createPauseRecord(deps: PauseRecordDeps): PauseRecord {

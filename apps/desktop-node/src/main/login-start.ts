@@ -65,13 +65,16 @@ export interface LoginStart {
  * so its own file is the one to start. The two variables also reach a program started from another
  * AppImage, so they count only when this program runs inside that mount.
  */
-export function loginStartExecutable(execPath: string, env: { APPIMAGE?: string; APPDIR?: string }): string {
+export function loginStartExecutable(execPath: string, env: Readonly<Record<string, string | undefined>>): string {
 	const { APPIMAGE: appImage, APPDIR: mount } = env;
 	if (!appImage || !mount) {
 		return execPath;
 	}
 	const runsInMount = execPath.startsWith(`${mount}/`);
-	return runsInMount ? appImage : execPath;
+	if (!runsInMount) {
+		return execPath;
+	}
+	return appImage;
 }
 
 /** One argument of an `Exec` line, quoted and escaped as the Desktop Entry Specification asks. */
@@ -169,7 +172,7 @@ export function createLoginStart(deps: LoginStartDeps): LoginStart {
 				deps.logger.warn('The system did not keep the change of the start at sign-in.');
 				return { ok: false, loginStart: after, error: SAVE_FAILED };
 			}
-			deps.logger.info(`Start at sign-in: ${enabled ? 'on' : 'off'}`);
+			deps.logger.info(`Start at sign-in is on: ${enabled}`);
 			return { ok: true, loginStart: after };
 		},
 		refresh: async () => {
