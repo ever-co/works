@@ -73,6 +73,8 @@ export interface PaletteRow {
     /** The name a title starts with when a translated text follows it: it sets the reading order. */
     name?: string;
     subtitle: string | null;
+    /** ISO 8601. Shown after the subtitle, on the reader's own clock. */
+    startsAt?: string;
     badge: string | null;
     action: PaletteRowAction;
     /** The group `Tab` narrows to from this row, or null when it cannot narrow. */
@@ -176,13 +178,24 @@ interface Candidate {
     hasExact: boolean;
 }
 
+const MEETING_START = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC$/;
+
+/** The server says in UTC when a meeting starts. The row says it on the reader's own clock. */
+function meetingStart(target: PaletteRecordTarget): string | undefined {
+    if (target.kind !== 'meeting') return undefined;
+    const start = target.subtitle?.match(MEETING_START);
+    return start ? `${start[1]}T${start[2]}Z` : undefined;
+}
+
 function recordRow(t: PaletteTranslator, prefix: string, target: PaletteRecordTarget): PaletteRow {
     const descriptor = PALETTE_KINDS[target.kind];
+    const startsAt = meetingStart(target);
     return {
         key: `${prefix}:${target.kind}:${target.sourceId}`,
         icon: descriptor?.icon ?? FileText,
         title: target.title,
-        subtitle: target.subtitle,
+        subtitle: startsAt ? null : target.subtitle,
+        startsAt,
         badge: statusBadge(t, target.kind, target.statusLabel),
         action: { type: 'record', record: target },
         filter: target.kind,
@@ -192,7 +205,7 @@ function recordRow(t: PaletteTranslator, prefix: string, target: PaletteRecordTa
 function recentRow(t: PaletteTranslator, entry: PaletteRecentEntry): PaletteRow {
     const row = recordRow(t, 'recent', entry);
     const kindLabel = PALETTE_KINDS[entry.kind]?.groupLabel(t) ?? null;
-    const parts = [kindLabel, entry.subtitle].filter((part): part is string => Boolean(part));
+    const parts = [kindLabel, row.subtitle].filter((part): part is string => Boolean(part));
     return { ...row, subtitle: parts.length > 0 ? parts.join(' · ') : null };
 }
 
