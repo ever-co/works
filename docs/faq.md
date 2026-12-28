@@ -53,7 +53,7 @@ You do not have to create one to get started: the built-in **Work Agent** turns 
 
 1. Sidebar → **Teams** → **Agents** tab → **+ New Agent**.
 2. Give it a name, a title and a `capabilities` description.
-3. Pick a provider and model, or keep your account default.
+3. Pick a provider and model, or keep the workspace default.
 4. Choose the scope — Tenant for a company-wide role, or one Mission / Idea / Work.
 5. Create it (it starts in `draft`), open the **Dashboard** tab and click **Start**, then set a heartbeat cadence and a budget.
 
