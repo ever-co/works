@@ -11,6 +11,7 @@ vi.mock('next-intl', () => ({
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ push: vi.fn(), back: vi.fn(), refresh: vi.fn() }),
+    Link: ({ children }: { children?: React.ReactNode }) => <a>{children}</a>,
 }));
 
 const analyzeRepository = vi.fn();
