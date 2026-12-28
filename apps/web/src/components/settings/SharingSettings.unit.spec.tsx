@@ -95,6 +95,13 @@ async function confirm() {
     });
 }
 
+/** The `z-…` layer of the pinned row an element is in. */
+function pinnedLayerOf(element: HTMLElement): number {
+    const row = element.closest('.sticky');
+    const layer = row?.className.match(/(?:^| )z-(\d+)/)?.[1];
+    return Number(layer);
+}
+
 function expectNoChangeYet() {
     expect(actions.createSharedView).not.toHaveBeenCalled();
     expect(actions.updateSharedView).not.toHaveBeenCalled();
@@ -171,6 +178,18 @@ describe('Settings, Sharing', () => {
         press('Close', preview);
         await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
         expectNoChangeYet();
+    });
+
+    it('keeps Close above the column names that also stay in view on a phone', async () => {
+        actions.previewSharedView.mockResolvedValue({ success: true, data: BOARD });
+        openPage(NEVER_ON);
+        press('Preview as a visitor');
+
+        const preview = await screen.findByRole('dialog', { name: /Sharing is off\./ });
+        const columnName = await within(preview).findByRole('heading', { name: 'Backlog' });
+        const close = within(preview).getByRole('button', { name: 'Close' });
+
+        expect(pinnedLayerOf(close)).toBeGreaterThan(pinnedLayerOf(columnName));
     });
 
     it('offers to try again when the settings could not be read', async () => {

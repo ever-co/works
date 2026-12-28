@@ -21,7 +21,7 @@ function PreviewBanner({ isOn, onClose }: { isOn: boolean; onClose: () => void }
     const tUi = useTranslations('common.ui');
 
     return (
-        <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border dark:border-border-dark bg-surface-secondary dark:bg-surface-secondary-dark px-4 py-3 sm:px-6">
+        <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border dark:border-border-dark bg-surface-secondary dark:bg-surface-secondary-dark px-4 py-3 sm:px-6">
             <DialogTitle className="text-sm font-medium text-text dark:text-text-dark">
                 {t(bannerKey(isOn))}
             </DialogTitle>
