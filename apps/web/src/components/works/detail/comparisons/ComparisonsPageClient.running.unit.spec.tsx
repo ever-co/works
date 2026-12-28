@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextIntlClientProvider } from 'next-intl';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
+import { lostConnection, noAnswerToChange } from '@/lib/__tests__/lost-connection';
 
 const generateNextComparison = vi.hoisted(() => vi.fn());
 const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn(), info: vi.fn() }));
@@ -112,5 +113,23 @@ describe('ComparisonsPageClient while another comparison is running', () => {
         await waitFor(() =>
             expect(toast.success).toHaveBeenCalledWith('Done! Generated 0 comparisons.'),
         );
+    });
+});
+
+describe('ComparisonsPageClient when the connection drops during Generate All', () => {
+    it('stops and says the comparison may have started, instead of starting another one', async () => {
+        generateNextComparison.mockRejectedValue(lostConnection());
+        renderPage('en');
+
+        await generateAll();
+
+        await waitFor(() =>
+            expect(toast.error).toHaveBeenCalledWith(
+                noAnswerToChange,
+                expect.objectContaining({ description: 'It may have started all the same.' }),
+            ),
+        );
+        expect(generateNextComparison).toHaveBeenCalledTimes(1);
+        expect(toast.success).not.toHaveBeenCalled();
     });
 });
