@@ -81,7 +81,7 @@ Commands:
 `ever-works ...` does the same.
 ```
 
-Running `works` with no arguments prints the same help on stdout and exits `0`, like `works --help`. Running `works work` with no subcommand prints that group's own menu of thirteen commands and exits `0`; the other groups (`auth`, `org`, `plugins agent-plugins`, `fleet` and its families, `kb`) print their help and exit `1`. Every group accepts `--help`, and so does every subcommand: `works kb upload --help`.
+Running `works` with no arguments prints the same help on stdout and exits `0`, like `works --help`. Running `works work` with no subcommand prints that group's own menu of fifteen commands and exits `0`; the other groups (`auth`, `org`, `plugins agent-plugins`, `fleet` and its families, `kb`) print their help and exit `1`. Every group accepts `--help`, and so does every subcommand: `works kb upload --help`.
 
 ## Command groups
 
