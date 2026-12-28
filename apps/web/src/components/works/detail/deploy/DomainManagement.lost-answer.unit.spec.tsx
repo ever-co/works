@@ -12,7 +12,10 @@ const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 
 vi.mock('@/app/actions/dashboard/deploy', () => actions);
 vi.mock('sonner', () => ({ toast }));
-vi.mock('@/i18n/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
+vi.mock('@/i18n/navigation', () => ({
+    Link: () => null,
+    useRouter: () => ({ refresh: vi.fn() }),
+}));
 // One stable function, so the list is not read again on every render.
 const translate = (key: string) => key;
 vi.mock('next-intl', () => ({ useTranslations: () => translate }));

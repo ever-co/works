@@ -11,7 +11,7 @@ const router = vi.hoisted(() => ({ push: vi.fn(), back: vi.fn() }));
 
 vi.mock('@/app/actions/dashboard/works', () => actions);
 vi.mock('sonner', () => ({ toast }));
-vi.mock('@/i18n/navigation', () => ({ useRouter: () => router }));
+vi.mock('@/i18n/navigation', () => ({ Link: () => null, useRouter: () => router }));
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 vi.mock('./import', () => ({
     ImportSourceStep: (props: {
@@ -57,7 +57,7 @@ const URL = 'https://git.example.com/ana/restaurants';
 const ANALYZED = { owner: 'ana', repo: 'restaurants', sourceUrl: URL, structure: {} };
 const lostConnection = () => new TypeError('Failed to fetch');
 
-async function analyze() {
+function analyze() {
     render(<WorkImportForm user={{} as never} gitProvider="git" />);
     fireEvent.change(screen.getByLabelText('url'), { target: { value: URL } });
     fireEvent.click(screen.getByText('analyze'));
@@ -69,7 +69,7 @@ describe('WorkImportForm: no answer', () => {
 
     it('goes back to the address that was typed when the analysis got no answer', async () => {
         actions.analyzeRepository.mockRejectedValue(lostConnection());
-        await analyze();
+        analyze();
 
         await waitFor(() => expect(toast.error).toHaveBeenCalledWith('noAnswer'));
         expect(screen.getByLabelText('url')).toHaveValue(URL);
@@ -81,7 +81,7 @@ describe('WorkImportForm: no answer', () => {
             data: { ...ANALYZED, detectedType: 'awesome_readme' },
         });
         actions.importWork.mockRejectedValue(lostConnection());
-        await analyze();
+        analyze();
         fireEvent.change(await screen.findByLabelText('name'), {
             target: { value: 'Vegan restaurants' },
         });
@@ -100,7 +100,7 @@ describe('WorkImportForm: no answer', () => {
         actions.analyzeForLinking.mockRejectedValueOnce(lostConnection());
         actions.analyzeForLinking.mockResolvedValueOnce({ success: true, data: {} });
         actions.importWork.mockRejectedValue(lostConnection());
-        await analyze();
+        analyze();
 
         fireEvent.click(await screen.findByText('link'));
         await waitFor(() => expect(toast.error).toHaveBeenLastCalledWith('noAnswer'));
