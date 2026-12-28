@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import messages from '../../../messages/en.json';
 import { renderInEnglish } from '@/lib/__tests__/english-texts';
@@ -58,7 +58,10 @@ describe('creating a Work when the connection drops', () => {
         expect(router.push).not.toHaveBeenCalled();
     });
 
+    afterEach(() => window.history.replaceState(null, '', '/'));
+
     it('keeps the prompt and offers to look for the Work instead of a second generation', async () => {
+        window.history.replaceState(null, '', '/org/acme/works/new');
         const openTab = vi.spyOn(window, 'open').mockReturnValue(null);
         renderInEnglish(<WorkAICreator websiteTemplates={[]} initialPrompt={PROMPT} />);
         type(screen.getByPlaceholderText(namePlaceholder), 'Garden tools');
@@ -69,7 +72,7 @@ describe('creating a Work when the connection drops', () => {
         expect(text).toBe(noAnswerToChange);
         expect(options.description).toBe('It may have started all the same.');
         options.action.onClick();
-        expect(openTab).toHaveBeenCalledWith('/works', '_blank', 'noopener');
+        expect(openTab).toHaveBeenCalledWith('/org/acme/works', '_blank', 'noopener');
         expect(screen.getByDisplayValue(PROMPT)).toBeInTheDocument();
         expect(actions.createWorkWithAI).toHaveBeenCalledTimes(1);
     });

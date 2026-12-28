@@ -19,11 +19,6 @@ import {
 /** Debounce window for the live slug-availability check (ms). */
 const SLUG_CHECK_DEBOUNCE_MS = 400;
 
-/** In a new tab, so the prompt typed here stays. */
-const openWorksInNewTab = () => {
-    window.open(ROUTES.DASHBOARD_WORKS, '_blank', 'noopener');
-};
-
 /**
  * Live slug-availability state, mirroring the GitHub "create a new
  * repository" name check. `available`/`taken` carry the server-normalized
@@ -71,6 +66,7 @@ import {
 import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
 import { isLostAnswer } from '@/lib/lost-answer';
+import { openInNewTab } from '@/lib/open-in-new-tab';
 
 type InitialWorkKind =
     | 'website'
@@ -374,7 +370,7 @@ export function WorkAICreator({
             );
 
             if (isLostAnswer(result)) {
-                tellLostStart(result.error, openWorksInNewTab);
+                tellLostStart(result.error, () => openInNewTab(ROUTES.DASHBOARD_WORKS));
                 return;
             }
             const createdWithoutGeneration = Boolean(result.generationNotStarted && result.work);
