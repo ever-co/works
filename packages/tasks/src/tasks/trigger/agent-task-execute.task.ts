@@ -22,6 +22,7 @@ import {
     detectDoomLoop,
     fingerprintFailures,
     runBudgetStopSentence,
+    type AgentRunBudgetCheck,
     type DoomLoopVerdict,
     type LoopAttemptSample,
 } from '@ever-works/agent/agents';
@@ -254,6 +255,28 @@ export interface AgentTaskExecutePayload {
     runId?: string;
     /** Deduplication key — `${taskId}:${agentId}:${generation}`. */
     dedupKey: string;
+}
+
+/** The refusal's own sentence when the account's cap stopped the run, not the Agent's budget. */
+function accountCapRefusal(refusal: AgentRunBudgetCheck | null): string | null {
+    if (refusal?.scope !== 'account') return null;
+    return refusal.message ?? null;
+}
+
+/** Why the fix loop stopped at a cap, for the Task's thread. */
+function describeBudgetStop(refusal: AgentRunBudgetCheck | null): string {
+    const accountSentence = accountCapRefusal(refusal);
+    if (accountSentence) return `Iteration stopped early. ${accountSentence}`;
+    return "Iteration stopped early: the Agent's budget cap for this period was reached.";
+}
+
+/** What a person can do about a fix loop stopped at a cap. */
+function describeBudgetDecision(refusal: AgentRunBudgetCheck | null): string {
+    const accountSentence = accountCapRefusal(refusal);
+    if (accountSentence) {
+        return `${accountSentence} The fix loop stopped before the checks went green, so you can also fix the failures by hand or narrow the task.`;
+    }
+    return "The Agent's budget cap stopped the fix loop before the checks went green. Decide whether to raise the budget, fix the failures by hand, or narrow the task.";
 }
 
 /**
@@ -785,6 +808,7 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
             // 'run-budget' = the run reached its own spend cap, between
             // attempts or inside one.
             let iterateStop: 'budget' | 'run-budget' | 'agent-loop' | 'loop-detected' | null = null;
+            let budgetRefusal: AgentRunBudgetCheck | null = null;
             // Judgment layer G2 — the acceptance-criteria judge's latest
             // opinion, and the verdict it collapses to together with the
             // check results. `null` judgement = no judge ran (the default),
@@ -929,6 +953,7 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                             const budget = await runner.checkBudget(agent);
                             if (budget && budget.allowed === false) {
                                 iterateStop = 'budget';
+                                budgetRefusal = budget;
                                 break;
                             }
                         } catch {
@@ -1142,10 +1167,7 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                     // rejected the work.
                     const stopNote =
                         iterateStop === 'budget'
-                            ? [
-                                  '',
-                                  "Iteration stopped early: the Agent's budget cap for this period was reached.",
-                              ]
+                            ? ['', describeBudgetStop(budgetRefusal)]
                             : iterateStop === 'loop-detected'
                               ? [
                                     '',
@@ -1231,7 +1253,7 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                                       : resolvedChecks.length === 0
                                         ? 'This Work requires acceptance checks but none are configured. Add checks to the Task or the Work defaults, or change the checks policy.'
                                         : iterateStop === 'budget'
-                                          ? "The Agent's budget cap stopped the fix loop before the checks went green. Decide whether to raise the budget, fix the failures by hand, or narrow the task."
+                                          ? describeBudgetDecision(budgetRefusal)
                                           : 'The agent could not get the required checks green within its attempt budget. Decide whether to fix the failures by hand, adjust the checks, or raise the attempt budget.',
                             attempted: judgeEscalated
                                 ? (judgement?.unmet ?? []).map((entry, index) => ({
