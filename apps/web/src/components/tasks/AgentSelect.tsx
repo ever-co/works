@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Activity, Archive, Bot, BotOff, Pause, PencilLine, TriangleAlert } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -80,6 +80,8 @@ export interface AgentSelectProps {
     readonly testId?: string;
     /** Lands on the trigger button so a `<label htmlFor>` can address it. */
     readonly id?: string;
+    /** Told once what the list offers, for a form that names the chosen Agent. */
+    readonly onAgentsLoaded?: (agents: AgentPickerOption[]) => void;
 }
 
 /**
@@ -101,19 +103,26 @@ export function AgentSelect({
     placeholder,
     testId,
     id,
+    onAgentsLoaded,
 }: AgentSelectProps) {
     const [agents, setAgents] = useState<AgentPickerOption[]>([]);
     const [loading, setLoading] = useState(true);
     const tUi = useTranslations('common.ui');
     /** Empty when the failure came without a text of its own. */
     const [loadError, setLoadError] = useState<string | null>(null);
+    const onAgentsLoadedRef = useRef(onAgentsLoaded);
+    useEffect(() => {
+        onAgentsLoadedRef.current = onAgentsLoaded;
+    }, [onAgentsLoaded]);
 
     useEffect(() => {
         let cancelled = false;
         void (async () => {
             try {
                 const rows = await listAgentOptionsAction(AGENT_PICKER_LIMIT);
-                if (!cancelled) setAgents(rows);
+                if (cancelled) return;
+                setAgents(rows);
+                onAgentsLoadedRef.current?.(rows);
             } catch (err) {
                 if (!cancelled) {
                     setLoadError(readableErrorMessage(err, ''));
