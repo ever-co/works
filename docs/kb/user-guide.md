@@ -254,8 +254,9 @@ organization. The pattern:
    organization** section of its KB tree, each row labelled
    _Inherited (read-only)_. Opening one shows an "Inherited from
    organization" banner and the document is read-only in that Work,
-   with an **Override locally** action beside it. Agents pull it on
-   every relevant run.
+   with an **Override locally** action beside it. The AI reads the
+   `legal` and `style` ones whenever that Work generates content or a
+   pull request of it is reviewed.
 3. A Work can **override** the inherited doc by creating a doc with
    the same path at the Work scope. The Work-scoped version wins for
    that Work; the org-scoped version still applies everywhere else.

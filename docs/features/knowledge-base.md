@@ -156,7 +156,7 @@ How this differs from file storage — and why one never implies the other — i
 
 ## How Agents use it
 
-- **Pull request review** puts documents into its prompt: the `brand`, `legal`, `glossary`, `style`, `personas` and page-matched `seo` documents, plus the `research`, `freeform` and `output` documents most similar to the change, capped by a token budget with class-precedence truncation.
+- **Pull request review** puts documents into its prompt: the `brand`, `legal`, `style` and `glossary` documents, the accepted decisions and the documents that fit the subject of the pull request best, up to 16,000 characters together.
 - **On demand**: Agents search and read documents with their KB tools (below), and the AI chat reads the documents you name with `@kb`.
 - **Generation of items** reads the `brand`, `legal`, `style` and `glossary` documents, the ones most similar to the prompt and the files attached to the start of the Work, up to 16,000 characters together. The standard pipeline reads them when it works out the subject, writes the search queries and lets the AI name items first. The items a document lists become items of the Work.
 - **Not yet**: a blog post is written from the prompt, the Work's name and its description only. An agent run gets no documents in its prompt; a Task run can recall from an outside agent-memory provider when one is configured.
@@ -168,6 +168,7 @@ In-platform Agents reach the KB through their own tool names — `kb_search`, `k
 
 - **Per-document locks** (`full` or `additions-only`) protect a document from being changed by scheduled regeneration or Agent runs.
 - **Org-level inheritance** — `legal`, `style`, and `seo` documents can be published once at the organization level and inherited by every Work, with per-Work override. (See [Tenants & Organizations](../advanced/multi-tenancy.md).)
+- **Company documents in every prompt** — when a Work generates content or a pull request is reviewed, the AI reads the organization's active `legal` and `style` documents right after the Work's own. A document of the Work at the same path stands in for the company's; one that waits for review, a draft or an archived one is left out. Together they fill at most 8,000 of the 16,000 characters, so there is room for the Work's documents and for attached files: short texts are kept whole, the longest one is cut. `seo` documents of the organization are listed in the Work and not read automatically.
 - **One file per document** — a document created at a path that is taken gets the next free name (`terms-2.md`), in a Work and in an organization, so no document replaces another one in a repository. Two names that differ only in their extension (`voice.md` and `voice.txt`) count as taken too: both would keep their details in `voice.yml`.
 - **Full audit** — every KB mutation flows through the activity log and Git history.
 
