@@ -15839,6 +15839,7 @@
             "undo": "Cofnij",
             "couldNotCheck": "Nie udało się sprawdzić",
             "waitingOnAdmin": "Czeka na administratora",
+            "nothingToApprove": "Nie ma jeszcze nic do zatwierdzenia",
             "close": "Zamknij",
             "hide": "Ukryj",
             "hidden": "Ukryto. Możesz to przywrócić z Pomocy.",

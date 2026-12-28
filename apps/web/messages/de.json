@@ -15838,6 +15838,7 @@
             "undo": "Rückgängig",
             "couldNotCheck": "Nicht prüfbar",
             "waitingOnAdmin": "Wartet auf einen Admin",
+            "nothingToApprove": "Noch nichts freizugeben",
             "close": "Schließen",
             "hide": "Ausblenden",
             "hidden": "Ausgeblendet. Über die Hilfe holen Sie es zurück.",

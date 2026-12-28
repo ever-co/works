@@ -15839,6 +15839,7 @@
             "undo": "撤销",
             "couldNotCheck": "无法检查",
             "waitingOnAdmin": "等待管理员处理",
+            "nothingToApprove": "暂无需要审批的事项",
             "close": "关闭",
             "hide": "隐藏",
             "hidden": "已隐藏。您可以从“帮助”中恢复显示。",

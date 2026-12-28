@@ -15839,6 +15839,7 @@
             "undo": "Desfazer",
             "couldNotCheck": "Não foi possível verificar",
             "waitingOnAdmin": "Aguardando um administrador",
+            "nothingToApprove": "Nada para aprovar ainda",
             "close": "Fechar",
             "hide": "Ocultar",
             "hidden": "Oculto. Você pode trazer de volta pela Ajuda.",

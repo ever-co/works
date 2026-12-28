@@ -15887,6 +15887,7 @@
             "undo": "Undo",
             "couldNotCheck": "Couldn't check",
             "waitingOnAdmin": "Waiting on an admin",
+            "nothingToApprove": "Nothing to approve yet",
             "close": "Close",
             "hide": "Hide this",
             "hidden": "Hidden. You can bring it back from Help.",

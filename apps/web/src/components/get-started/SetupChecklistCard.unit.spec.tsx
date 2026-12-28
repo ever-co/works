@@ -120,11 +120,11 @@ describe('SetupChecklistCard', () => {
         );
     });
 
-    it('offers no button when nothing waits for a decision', () => {
+    it('offers no button when nothing waits for an approval', () => {
         render(ui(checklist({}, { openDecisions: 0 })));
 
         expect(row('resolveDecision').queryByRole('link')).toBeNull();
-        expect(row('resolveDecision').getByText('Nothing needs you right now.')).toBeVisible();
+        expect(row('resolveDecision').getByText('Nothing to approve yet')).toBeVisible();
     });
 
     it('opens the roster step on this page, and reads the checklist again when it closes', async () => {

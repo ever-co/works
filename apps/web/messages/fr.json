@@ -15838,6 +15838,7 @@
             "undo": "Annuler",
             "couldNotCheck": "Vérification impossible",
             "waitingOnAdmin": "En attente d'un administrateur",
+            "nothingToApprove": "Rien à approuver pour l'instant",
             "close": "Fermer",
             "hide": "Masquer",
             "hidden": "Masqué. Vous pouvez le retrouver depuis l'aide.",

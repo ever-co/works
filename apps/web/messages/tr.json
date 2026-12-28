@@ -15839,6 +15839,7 @@
             "undo": "Geri al",
             "couldNotCheck": "Kontrol edilemedi",
             "waitingOnAdmin": "Bir yönetici bekleniyor",
+            "nothingToApprove": "Henüz onaylanacak bir şey yok",
             "close": "Kapat",
             "hide": "Gizle",
             "hidden": "Gizlendi. Yardım bölümünden geri getirebilirsiniz.",

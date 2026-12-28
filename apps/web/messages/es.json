@@ -15838,6 +15838,7 @@
             "undo": "Deshacer",
             "couldNotCheck": "No se pudo comprobar",
             "waitingOnAdmin": "A la espera de un administrador",
+            "nothingToApprove": "Aún no hay nada que aprobar",
             "close": "Cerrar",
             "hide": "Ocultar",
             "hidden": "Oculto. Puedes recuperarlo desde la ayuda.",

@@ -182,7 +182,6 @@ interface StepProps {
 
 function Step({ milestone, checklist, isNext, onOpenRoster, ...controls }: StepProps) {
     const t = useTranslations('dashboard.getSetUp');
-    const tHome = useTranslations('dashboard.home.needsYou');
     const tRoster = useTranslations('onboarding.rosterStep');
     const { openDecisions, canCreateAgents } = checklist.context;
     const record = checklist.milestones[milestone];
@@ -201,7 +200,7 @@ function Step({ milestone, checklist, isNext, onOpenRoster, ...controls }: StepP
         action = <Waiting text={t('waitingOnAdmin')} />;
         note = tRoster('readOnlyNotice');
     } else if (milestone === 'resolveDecision' && openDecisions === 0) {
-        action = <Waiting text={tHome('emptyTitle')} />;
+        action = <Waiting text={t('nothingToApprove')} />;
     } else {
         action = (
             <Button size="sm" {...look} href={STEP_HREF[milestone]}>

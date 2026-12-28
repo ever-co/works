@@ -15839,6 +15839,7 @@
             "undo": "元に戻す",
             "couldNotCheck": "確認できませんでした",
             "waitingOnAdmin": "管理者の対応待ち",
+            "nothingToApprove": "承認が必要なものはまだありません",
             "close": "閉じる",
             "hide": "非表示にする",
             "hidden": "非表示にしました。ヘルプから再表示できます。",
