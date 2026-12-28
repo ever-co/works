@@ -148,12 +148,19 @@ function printItem(item: SubmitItemDto, print: Print): void {
     print(chalk.gray('Featured:'), chalk.white(featured));
 }
 
+interface SentItem {
+    item: string | null;
+    name: string;
+    status: string;
+    message: string | null;
+}
+
 async function sendItem(
     workId: string,
     item: SubmitItemDto,
     options: SubmitItemOptions,
     label: string,
-) {
+): Promise<SentItem> {
     const response = await runStep(
         {
             start: `Submitting ${label}...`,
@@ -205,7 +212,7 @@ async function submitOne(
 
 /** One after the other, and one that is refused does not keep the rest away. */
 async function sendAll(workId: string, items: SubmitItemDto[], options: SubmitItemOptions) {
-    const results = [];
+    const results: SentItem[] = [];
     for (const [index, item] of items.entries()) {
         const label = `${item.name} (${index + 1} of ${items.length})`;
         try {
