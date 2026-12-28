@@ -12,6 +12,7 @@ import { useTranslations } from 'next-intl';
 import { Grid as GridIcon, List as ListIcon, ListChecks } from 'lucide-react';
 import { BulkItemsBar } from './BulkItemsBar';
 import { ItemCard, type ItemPicking } from './ItemCard';
+import { useItemWords } from './item-words';
 import { useItemsContext } from './ItemsContext';
 import { useItemSelection, type ItemSelection } from './use-item-selection';
 import { getCategoryName, getCategoryNames } from '@/lib/utils/items';
@@ -73,7 +74,8 @@ export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: It
     const [scrollContainer, setScrollContainer] = useState<HTMLElement | null>(null);
     const searchInputRef = useRef<HTMLInputElement>(null);
     const columns = useColumnCount(viewMode);
-    const { canEdit } = useItemsContext();
+    const { canEdit, itemsName = 'items' } = useItemsContext();
+    const words = useItemWords(itemsName);
     const selection = useItemSelection();
     const clearSelection = selection.clear;
 
@@ -212,7 +214,7 @@ export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: It
                 <div className="flex-1">
                     <Input
                         type="text"
-                        placeholder={t('searchPlaceholder')}
+                        placeholder={words.search}
                         value={searchQuery}
                         onChange={(e) => handleSearch(e.target.value)}
                         variant="form"
@@ -259,7 +261,7 @@ export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: It
             {/* Items Count */}
             <div className="flex items-center justify-between">
                 <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
-                    {t('showing', { current: filteredItems.length, total: items.length })}
+                    {words.showing({ current: filteredItems.length, total: items.length })}
                 </p>
                 {canEdit && !selection.isSelecting && (
                     <Button variant="ghost" size="sm" onClick={selection.start}>
@@ -283,7 +285,7 @@ export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: It
             {filteredItems.length === 0 ? (
                 <div className="text-center py-12">
                     <p className="text-text-secondary dark:text-text-secondary-dark">
-                        {t('noMatch')}
+                        {words.noMatch}
                     </p>
                 </div>
             ) : (

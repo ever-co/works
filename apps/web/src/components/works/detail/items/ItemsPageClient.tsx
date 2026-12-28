@@ -30,6 +30,7 @@ import { ItemsEmptyState } from './ItemsEmptyState';
 import { ItemsLoadFailed } from './ItemsLoadFailed';
 import { checkScreenshotAvailability, loadItemsForList } from '@/app/actions/dashboard/items';
 import { ItemsProvider } from './ItemsContext';
+import { itemsNameOf, useAddItemWords, useItemWords } from './item-words';
 import { siteEntryOf } from './site-entry';
 import type { ProviderOption } from '@/lib/api/types-only';
 
@@ -46,7 +47,9 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
     const { work } = useWorkDetail();
     const entry = siteEntryOf(work.kind);
     const hasPrice = getWorkCapabilities(work.kind).items.hasPrice === true;
-    const addLabel = entry === null ? t('addItem') : t(`addEntry.${entry}.submit`);
+    const itemsName = itemsNameOf(work.kind);
+    const words = useItemWords(itemsName);
+    const addWords = useAddItemWords(itemsName);
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [activeTab, setActiveTab] = useState<TabType>('items');
     const [screenshotAvailable, setScreenshotAvailable] = useState(false);
@@ -207,6 +210,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
             screenshotProviders,
             activeScreenshotProvider,
             hasPrice,
+            itemsName,
         }),
         [
             activeScreenshotProvider,
@@ -218,11 +222,12 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
             screenshotAvailable,
             screenshotProviders,
             hasPrice,
+            itemsName,
         ],
     );
 
     const tabs = [
-        { id: 'items' as const, label: t('tabs.browseItems'), icon: Package },
+        { id: 'items' as const, label: words.listTab, icon: Package },
         { id: 'categories' as const, label: t('tabs.categories'), icon: FolderTree },
         { id: 'tags' as const, label: t('tabs.tags'), icon: TagsIcon },
         { id: 'collections' as const, label: t('tabs.collections'), icon: Bookmark },
@@ -235,10 +240,10 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0 flex-1 basis-60">
                         <h2 className="text-2xl font-semibold text-text dark:text-text-dark">
-                            {t('title')}
+                            {words.heading}
                         </h2>
                         <p className="text-text-secondary dark:text-text-secondary-dark mt-1">
-                            {t('subtitle')}
+                            {words.subtitle}
                         </p>
                     </div>
                     {activeTab === 'items' && (
@@ -255,7 +260,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
                                     )}
                                 >
                                     <Plus className="w-4 h-4" />
-                                    {addLabel}
+                                    {addWords.submit}
                                 </Button>
                             )}
                         </div>

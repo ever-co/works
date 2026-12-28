@@ -28,6 +28,7 @@ import {
     itemWithDetails,
     type ItemDetailsForm,
 } from './item-details-form';
+import { useItemFieldWords } from './item-words';
 import { useItemsContext } from './ItemsContext';
 import { ToggleRow } from './ToggleRow';
 
@@ -43,7 +44,8 @@ type EditDetailsDialogProps = {
 /** Everything a card shows about an item, except its tags and its page text, which have their own dialogs. */
 export function EditDetailsDialog({ onClose, item, onUpdate }: EditDetailsDialogProps) {
     const t = useTranslations('dashboard.workDetail.items');
-    const { workId, categoryChoices } = useItemsContext();
+    const { workId, categoryChoices, itemsName = 'items' } = useItemsContext();
+    const labels = useItemFieldWords(itemsName);
     const [saved] = useState<ItemDetailsForm>(() => itemDetailsForm(item));
     const [form, setForm] = useState<ItemDetailsForm>(saved);
     const [imageInput, setImageInput] = useState('');
@@ -144,11 +146,11 @@ export function EditDetailsDialog({ onClose, item, onUpdate }: EditDetailsDialog
                 <div className="space-y-4 py-2">
                     <FieldSetByHand item={item} field="name">
                         <Input
-                            label={`${t('addModal.name')} *`}
+                            label={`${labels.name} *`}
                             type="text"
                             value={form.name}
                             onChange={(event) => changeForm({ name: event.target.value })}
-                            placeholder={t('addModal.namePlaceholder')}
+                            placeholder={labels.namePlaceholder}
                             maxLength={NAME_LENGTH}
                             error={problemOf('name')}
                             variant="form"
@@ -158,10 +160,10 @@ export function EditDetailsDialog({ onClose, item, onUpdate }: EditDetailsDialog
 
                     <FieldSetByHand item={item} field="description">
                         <Textarea
-                            label={`${t('addModal.description')} *`}
+                            label={`${labels.description} *`}
                             value={form.description}
                             onChange={(event) => changeForm({ description: event.target.value })}
-                            placeholder={t('addModal.descriptionPlaceholder')}
+                            placeholder={labels.descriptionPlaceholder}
                             rows={4}
                             maxLength={DESCRIPTION_LENGTH}
                             error={problemOf('description')}
@@ -205,7 +207,7 @@ export function EditDetailsDialog({ onClose, item, onUpdate }: EditDetailsDialog
                             type="url"
                             value={form.source_url}
                             onChange={(event) => changeForm({ source_url: event.target.value })}
-                            placeholder={t('addModal.sourceUrlPlaceholder')}
+                            placeholder={labels.linkExample}
                             error={problemOf('source_url')}
                             variant="form"
                             disabled={isSubmitting}

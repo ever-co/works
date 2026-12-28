@@ -11,6 +11,8 @@ import { AddItemForm, ItemFormData } from './AddItemForm';
 import { ItemData } from '@/lib/api/types-only';
 import { filledList } from '@/lib/utils/filled-list';
 import { slugFromName } from '@/lib/works/work-slug.shared';
+import { useAddItemWords } from './item-words';
+import { useItemsContext } from './ItemsContext';
 import { slugPrefixOf, type SiteEntry } from './site-entry';
 
 interface AddItemModalProps {
@@ -23,15 +25,6 @@ interface AddItemModalProps {
     onItemAdded?: (item: ItemData) => void;
 }
 
-function useModalLabels(entry: SiteEntry | null) {
-    const tItem = useTranslations('dashboard.workDetail.items.addModal');
-    const tEntry = useTranslations('dashboard.workDetail.items.addEntry');
-    if (entry === null) {
-        return { title: tItem('title'), submit: tItem('addItem') };
-    }
-    return { title: tEntry(`${entry}.title`), submit: tEntry(`${entry}.submit`) };
-}
-
 export const AddItemModal = memo(function AddItemModal({
     workId,
     entry = null,
@@ -41,7 +34,8 @@ export const AddItemModal = memo(function AddItemModal({
     onItemAdded,
 }: AddItemModalProps) {
     const t = useTranslations('dashboard.workDetail.items.addModal');
-    const labels = useModalLabels(entry);
+    const { itemsName = 'items' } = useItemsContext();
+    const labels = useAddItemWords(entry ?? itemsName);
     const [isPending, startTransition] = useTransition();
     const [updateWithPR, setUpdateWithPR] = useState(false);
 
