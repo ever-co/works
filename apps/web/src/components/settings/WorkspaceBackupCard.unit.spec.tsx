@@ -3,7 +3,12 @@ import { NextIntlClientProvider } from 'next-intl';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 import type { WorkspaceBackupOverview } from '@/lib/api/workspace-backup.types';
-import { aBackup, aRunningBackup, anOverview, completeSummary } from './workspace-backup.test-data';
+import {
+    aBackup,
+    aRunningBackup,
+    anOverview,
+    completeSummary,
+} from './__tests__/workspace-backup.test-data';
 
 const actions = vi.hoisted(() => ({
     getWorkspaceBackupOverview: vi.fn(),

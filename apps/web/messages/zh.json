@@ -9724,8 +9724,8 @@
                 },
                 "price": {
                     "label": "价格（可选）",
-                    "placeholder": "$24.00",
-                    "help": "按您填写的内容显示，例如 $24.00。也可以填写“Price on request”。最多 40 个字符。",
+                    "placeholder": "{amount}",
+                    "help": "按您填写的内容显示，例如 {amount}。也可以填写“Price on request”。最多 40 个字符。",
                     "edit": "编辑价格",
                     "editDescription": "商店会在产品上显示此价格。留空则移除价格。"
                 },
