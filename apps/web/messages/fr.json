@@ -3411,6 +3411,54 @@
                     "cancel": "Annuler"
                 }
             },
+            "people": {
+                "section": "Personnes",
+                "loading": "Chargement des personnes…",
+                "unavailable": "Les personnes de cette Tâche n'ont pas été chargées.",
+                "retry": "Réessayer",
+                "nobody": "Personne pour l’instant.",
+                "nameless": "Nom inconnu",
+                "you": "{name} (vous)",
+                "remove": "Retirer {name}",
+                "failed": "Cela n'a pas fonctionné et rien n'a changé. Réessayez.",
+                "addFailed": "Cette personne ou cet Agent n'a pas pu être ajouté. Réessayez ou choisissez quelqu'un d'autre.",
+                "roles": {
+                    "assignees": "Assignés",
+                    "reviewers": "Relecteurs",
+                    "approvers": "Approbateurs"
+                },
+                "add": {
+                    "assignees": "Ajouter un assigné",
+                    "reviewers": "Ajouter un relecteur",
+                    "approvers": "Ajouter un approbateur"
+                },
+                "hints": {
+                    "assignees": "La personne que vous ajoutez reçoit une notification et peut ouvrir et déplacer cette Tâche, même si elle est privée.",
+                    "reviewers": "La personne que vous ajoutez peut ouvrir et déplacer cette Tâche, même si elle est privée.",
+                    "approvers": "Cette Tâche attend leur approbation avant de pouvoir passer à Terminé. La personne que vous ajoutez peut l'ouvrir, même si elle est privée."
+                },
+                "states": {
+                    "waiting": "En attente",
+                    "approved": "Approuvé",
+                    "rejected": "Refusé",
+                    "changesRequested": "Modifications demandées"
+                },
+                "approval": {
+                    "waiting": "Cette Tâche attend votre approbation.",
+                    "approved": "Vous avez approuvé cette Tâche.",
+                    "rejected": "Vous avez refusé cette Tâche.",
+                    "approve": "Approuver",
+                    "reject": "Refuser"
+                },
+                "dialog": {
+                    "search": "Rechercher des personnes et des Agents…",
+                    "loading": "Chargement…",
+                    "loadFailed": "La liste des personnes n'a pas été chargée.",
+                    "none": "Il n'y a personne d'autre à ajouter.",
+                    "noMatch": "Personne ne correspond à cette recherche.",
+                    "cancel": "Annuler"
+                }
+            },
             "activity": {
                 "section": "Activité",
                 "empty": "Aucune activité enregistrée pour cette Tâche pour l’instant.",

@@ -3411,6 +3411,54 @@
                     "cancel": "Cancelar"
                 }
             },
+            "people": {
+                "section": "Personas",
+                "loading": "Cargando personas…",
+                "unavailable": "No se cargaron las personas de esta Tarea.",
+                "retry": "Intentar de nuevo",
+                "nobody": "Nadie todavía.",
+                "nameless": "Nombre desconocido",
+                "you": "{name} (tú)",
+                "remove": "Quitar a {name}",
+                "failed": "No ha funcionado y no ha cambiado nada. Inténtalo de nuevo.",
+                "addFailed": "No se pudo añadir a esa persona o Agente. Inténtalo de nuevo o elige otro.",
+                "roles": {
+                    "assignees": "Asignados",
+                    "reviewers": "Revisores",
+                    "approvers": "Aprobadores"
+                },
+                "add": {
+                    "assignees": "Añadir un asignado",
+                    "reviewers": "Añadir un revisor",
+                    "approvers": "Añadir un aprobador"
+                },
+                "hints": {
+                    "assignees": "La persona que añadas recibe un aviso y puede abrir y mover esta Tarea, aunque sea privada.",
+                    "reviewers": "La persona que añadas puede abrir y mover esta Tarea, aunque sea privada.",
+                    "approvers": "Esta Tarea espera su aprobación antes de poder pasar a Hecho. La persona que añadas puede abrirla, aunque sea privada."
+                },
+                "states": {
+                    "waiting": "En espera",
+                    "approved": "Aprobado",
+                    "rejected": "Rechazado",
+                    "changesRequested": "Cambios solicitados"
+                },
+                "approval": {
+                    "waiting": "Esta Tarea espera tu aprobación.",
+                    "approved": "Has aprobado esta Tarea.",
+                    "rejected": "Has rechazado esta Tarea.",
+                    "approve": "Aprobar",
+                    "reject": "Rechazar"
+                },
+                "dialog": {
+                    "search": "Buscar personas y Agentes…",
+                    "loading": "Cargando…",
+                    "loadFailed": "No se cargó la lista de personas.",
+                    "none": "No hay nadie más que añadir.",
+                    "noMatch": "Nadie coincide con esa búsqueda.",
+                    "cancel": "Cancelar"
+                }
+            },
             "activity": {
                 "section": "Actividad",
                 "empty": "Aún no hay actividad registrada para esta Tarea.",

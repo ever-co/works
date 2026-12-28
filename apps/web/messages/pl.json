@@ -3380,6 +3380,54 @@
                     "cancel": "Anuluj"
                 }
             },
+            "people": {
+                "section": "Osoby",
+                "loading": "Wczytywanie osób…",
+                "unavailable": "Nie udało się wczytać osób tego zadania.",
+                "retry": "Spróbuj ponownie",
+                "nobody": "Na razie nikt.",
+                "nameless": "Nieznana nazwa",
+                "you": "{name} (Ty)",
+                "remove": "Usuń: {name}",
+                "failed": "Nie udało się i nic się nie zmieniło. Spróbuj ponownie.",
+                "addFailed": "Nie udało się dodać tej osoby lub tego agenta. Spróbuj ponownie albo wybierz kogoś innego.",
+                "roles": {
+                    "assignees": "Osoby przypisane",
+                    "reviewers": "Recenzenci",
+                    "approvers": "Zatwierdzający"
+                },
+                "add": {
+                    "assignees": "Przypisz osobę",
+                    "reviewers": "Dodaj recenzenta",
+                    "approvers": "Dodaj zatwierdzającego"
+                },
+                "hints": {
+                    "assignees": "Dodana osoba dostaje powiadomienie i może otwierać oraz przenosić to zadanie, nawet gdy jest prywatne.",
+                    "reviewers": "Dodana osoba może otwierać i przenosić to zadanie, nawet gdy jest prywatne.",
+                    "approvers": "To zadanie czeka na ich zatwierdzenie, zanim będzie mogło przejść do kolumny Zrobione. Dodana osoba może je otwierać, nawet gdy jest prywatne."
+                },
+                "states": {
+                    "waiting": "Oczekuje",
+                    "approved": "Zatwierdzone",
+                    "rejected": "Odrzucone",
+                    "changesRequested": "Poproszono o zmiany"
+                },
+                "approval": {
+                    "waiting": "To zadanie czeka na Twoje zatwierdzenie.",
+                    "approved": "To zadanie zostało przez Ciebie zatwierdzone.",
+                    "rejected": "To zadanie zostało przez Ciebie odrzucone.",
+                    "approve": "Zatwierdź",
+                    "reject": "Odrzuć"
+                },
+                "dialog": {
+                    "search": "Szukaj osób i agentów…",
+                    "loading": "Wczytywanie…",
+                    "loadFailed": "Nie udało się wczytać listy osób.",
+                    "none": "Nie ma nikogo więcej do dodania.",
+                    "noMatch": "Nikt nie pasuje do tego wyszukiwania.",
+                    "cancel": "Anuluj"
+                }
+            },
             "activity": {
                 "section": "Aktywność",
                 "empty": "Nie zarejestrowano jeszcze aktywności dla tego Zadania.",

@@ -3380,6 +3380,54 @@
                     "cancel": "Annulla"
                 }
             },
+            "people": {
+                "section": "Persone",
+                "loading": "Caricamento delle persone…",
+                "unavailable": "Le persone di questo Task non sono state caricate.",
+                "retry": "Riprova",
+                "nobody": "Ancora nessuno.",
+                "nameless": "Nome sconosciuto",
+                "you": "{name} (tu)",
+                "remove": "Rimuovi {name}",
+                "failed": "Non ha funzionato e non è cambiato nulla. Riprova.",
+                "addFailed": "Non è stato possibile aggiungere questa persona o questo Agente. Riprova o scegli qualcun altro.",
+                "roles": {
+                    "assignees": "Assegnatari",
+                    "reviewers": "Revisori",
+                    "approvers": "Approvatori"
+                },
+                "add": {
+                    "assignees": "Aggiungi un assegnatario",
+                    "reviewers": "Aggiungi un revisore",
+                    "approvers": "Aggiungi un approvatore"
+                },
+                "hints": {
+                    "assignees": "La persona che aggiungi riceve un avviso e può aprire e spostare questo Task, anche se è privato.",
+                    "reviewers": "La persona che aggiungi può aprire e spostare questo Task, anche se è privato.",
+                    "approvers": "Questo Task aspetta la loro approvazione prima di poter passare a Completato. La persona che aggiungi può aprirlo, anche se è privato."
+                },
+                "states": {
+                    "waiting": "In attesa",
+                    "approved": "Approvato",
+                    "rejected": "Respinto",
+                    "changesRequested": "Modifiche richieste"
+                },
+                "approval": {
+                    "waiting": "Questo Task aspetta la tua approvazione.",
+                    "approved": "Hai approvato questo Task.",
+                    "rejected": "Hai respinto questo Task.",
+                    "approve": "Approva",
+                    "reject": "Respingi"
+                },
+                "dialog": {
+                    "search": "Cerca persone e Agenti…",
+                    "loading": "Caricamento…",
+                    "loadFailed": "L'elenco delle persone non è stato caricato.",
+                    "none": "Non c'è nessun altro da aggiungere.",
+                    "noMatch": "Nessuno corrisponde a questa ricerca.",
+                    "cancel": "Annulla"
+                }
+            },
             "activity": {
                 "section": "Attività",
                 "empty": "Nessuna attività registrata per questo Task finora.",
