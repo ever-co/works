@@ -1,0 +1,181 @@
+'use server';
+
+import { redirect, unstable_rethrow } from 'next/navigation';
+import type { RecordListView } from '@ever-works/contracts';
+import { pauseAgentAction, resumeAgentAction } from '@/app/actions/agents';
+import { pauseMissionAction, resumeMissionAction } from '@/app/actions/dashboard/missions';
+import { workAPI } from '@/lib/api';
+import { agentsAPI } from '@/lib/api/agents';
+import { missionsAPI } from '@/lib/api/missions';
+import { tasksAPI } from '@/lib/api/tasks';
+import type { Work } from '@/lib/api/work';
+import { getAuthFromCookie } from '@/lib/auth';
+import { ROUTES } from '@/lib/constants';
+import type {
+    PaletteTarget,
+    PaletteTargetKind,
+    PaletteTargetPage,
+} from '@/lib/palette/command-targets';
+import { canManageSchedule } from '@/lib/permissions';
+
+/** The most records one read of the API returns for every kind. */
+const TARGETS_PER_READ = 100;
+const MAX_SEARCH_LENGTH = 128;
+
+/** Returned as data, not thrown: Next.js redacts Server Action error messages in production. */
+type Refusal = { ok: false; message: string | null };
+export type PaletteTargetsAnswer = { ok: true; page: PaletteTargetPage } | Refusal;
+export type PaletteChangeAnswer = { ok: true } | Refusal;
+
+function toRefusal(error: unknown): Refusal {
+    unstable_rethrow(error);
+    const message = error instanceof Error ? error.message : null;
+    return { ok: false, message };
+}
+
+interface OwnedRecord<T> {
+    record: T;
+    isMine: boolean;
+}
+
+/**
+ * The person's own records, then those of colleagues they may read but not change. A failed read
+ * of the second part leaves the own records usable.
+ */
+async function readOwnAndShared<T extends { id: string }>(
+    read: (view: RecordListView) => Promise<T[]>,
+): Promise<{ records: OwnedRecord<T>[]; isComplete: boolean }> {
+    const [own, readable] = await Promise.all([
+        read('mine'),
+        read('organization').catch((error): T[] => {
+            unstable_rethrow(error);
+            return [];
+        }),
+    ]);
+    const ownIds = new Set(own.map((record) => record.id));
+    const shared = readable.filter((record) => !ownIds.has(record.id));
+    const isComplete = own.length < TARGETS_PER_READ && readable.length < TARGETS_PER_READ;
+    return {
+        records: [
+            ...own.map((record) => ({ record, isMine: true })),
+            ...shared.map((record) => ({ record, isMine: false })),
+        ],
+        isComplete,
+    };
+}
+
+async function readAgents(search?: string): Promise<PaletteTargetPage> {
+    const { records, isComplete } = await readOwnAndShared(async (view) => {
+        const answer = await agentsAPI.list({ view, search, limit: TARGETS_PER_READ });
+        return answer.data ?? [];
+    });
+    const targets = records.map(({ record, isMine }): PaletteTarget => ({
+        kind: 'agent',
+        id: record.id,
+        name: record.name,
+        detail: record.title ?? null,
+        status: record.status,
+        canChange: isMine,
+    }));
+    return { targets, isComplete };
+}
+
+async function readMissions(search?: string): Promise<PaletteTargetPage> {
+    const { records, isComplete } = await readOwnAndShared((view) =>
+        missionsAPI.list({ view, search, limit: TARGETS_PER_READ }),
+    );
+    const targets = records.map(({ record, isMine }): PaletteTarget => ({
+        kind: 'mission',
+        id: record.id,
+        name: record.title,
+        detail: null,
+        status: record.status,
+        canChange: isMine,
+    }));
+    return { targets, isComplete };
+}
+
+async function readTasks(search?: string): Promise<PaletteTargetPage> {
+    const { records, isComplete } = await readOwnAndShared(async (view) => {
+        const answer = await tasksAPI.list({ view, search, limit: TARGETS_PER_READ });
+        return answer.data ?? [];
+    });
+    const targets = records.map(({ record, isMine }): PaletteTarget => ({
+        kind: 'task',
+        id: record.id,
+        name: record.title,
+        detail: record.slug ?? null,
+        status: record.status,
+        canChange: isMine,
+    }));
+    return { targets, isComplete };
+}
+
+/** Without a role in the answer, the API is the one that refuses. */
+function mayRunSchedule(work: Work): boolean {
+    if (!work.userRole) return true;
+    return canManageSchedule(work.userRole);
+}
+
+async function readWorks(search?: string): Promise<PaletteTargetPage> {
+    const { works } = await workAPI.getAll({ search, limit: TARGETS_PER_READ });
+    const targets = works.map((work): PaletteTarget => ({
+        kind: 'work',
+        id: work.id,
+        name: work.name,
+        detail: work.slug,
+        status: work.scheduledStatus ?? null,
+        canChange: mayRunSchedule(work),
+        isWorkPaused: Boolean(work.pausedAt),
+    }));
+    return { targets, isComplete: works.length < TARGETS_PER_READ };
+}
+
+const TARGET_READERS: Record<PaletteTargetKind, (search?: string) => Promise<PaletteTargetPage>> = {
+    agent: readAgents,
+    mission: readMissions,
+    task: readTasks,
+    work: readWorks,
+};
+
+/** The records a command of the search box can act on, newest first. Read-only. */
+export async function listPaletteTargetsAction(
+    kind: PaletteTargetKind,
+    query = '',
+): Promise<PaletteTargetsAnswer> {
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    const search = query.trim().slice(0, MAX_SEARCH_LENGTH) || undefined;
+    try {
+        const page = await TARGET_READERS[kind](search);
+        return { ok: true, page };
+    } catch (error) {
+        return toRefusal(error);
+    }
+}
+
+async function answerOfChange(change: Promise<unknown>): Promise<PaletteChangeAnswer> {
+    try {
+        await change;
+        return { ok: true };
+    } catch (error) {
+        return toRefusal(error);
+    }
+}
+
+export async function pauseAgentFromPaletteAction(id: string): Promise<PaletteChangeAnswer> {
+    return answerOfChange(pauseAgentAction(id));
+}
+
+export async function resumeAgentFromPaletteAction(id: string): Promise<PaletteChangeAnswer> {
+    return answerOfChange(resumeAgentAction(id));
+}
+
+export async function pauseMissionFromPaletteAction(id: string): Promise<PaletteChangeAnswer> {
+    return answerOfChange(pauseMissionAction(id));
+}
+
+export async function resumeMissionFromPaletteAction(id: string): Promise<PaletteChangeAnswer> {
+    return answerOfChange(resumeMissionAction(id));
+}
