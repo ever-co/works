@@ -9139,7 +9139,14 @@
                         "failed": "失败",
                         "expired": "已过期",
                         "withdrawn": "已撤回"
-                    }
+                    },
+                    "checks": {
+                        "passing": "检查已通过",
+                        "failing": "检查未通过",
+                        "pending": "检查正在运行",
+                        "waiting_for_maintainers": "等待维护者启动检查"
+                    },
+                    "trackingStopped": "已停止跟踪：这里 90 天没有任何动静。"
                 }
             },
             "appUpstream": {

@@ -9380,7 +9380,14 @@
                         "failed": "Échec",
                         "expired": "Expirée",
                         "withdrawn": "Retirée"
-                    }
+                    },
+                    "checks": {
+                        "passing": "Vérifications réussies",
+                        "failing": "Vérifications en échec",
+                        "pending": "Vérifications en cours",
+                        "waiting_for_maintainers": "En attente qu’un mainteneur lance les vérifications"
+                    },
+                    "trackingStopped": "Le suivi est arrêté : rien ne s’est passé ici depuis 90 jours."
                 }
             },
             "appUpstream": {

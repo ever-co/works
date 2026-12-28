@@ -9380,7 +9380,14 @@
                         "failed": "Fehlgeschlagen",
                         "expired": "Abgelaufen",
                         "withdrawn": "Zurückgezogen"
-                    }
+                    },
+                    "checks": {
+                        "passing": "Prüfungen bestanden",
+                        "failing": "Prüfungen fehlgeschlagen",
+                        "pending": "Prüfungen laufen",
+                        "waiting_for_maintainers": "Wartet darauf, dass ein Maintainer die Prüfungen startet"
+                    },
+                    "trackingStopped": "Wird nicht mehr abgefragt: Hier ist seit 90 Tagen nichts passiert."
                 }
             },
             "appUpstream": {

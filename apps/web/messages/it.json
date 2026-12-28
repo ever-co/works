@@ -9139,7 +9139,14 @@
                         "failed": "Non riuscita",
                         "expired": "Scaduta",
                         "withdrawn": "Ritirata"
-                    }
+                    },
+                    "checks": {
+                        "passing": "Controlli superati",
+                        "failing": "Controlli non riusciti",
+                        "pending": "Controlli in corso",
+                        "waiting_for_maintainers": "In attesa che un manutentore avvii i controlli"
+                    },
+                    "trackingStopped": "Non viene più controllata: qui non è successo nulla per 90 giorni."
                 }
             },
             "appUpstream": {

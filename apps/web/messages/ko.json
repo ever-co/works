@@ -9139,7 +9139,14 @@
                         "failed": "실패",
                         "expired": "만료됨",
                         "withdrawn": "철회됨"
-                    }
+                    },
+                    "checks": {
+                        "passing": "검사 통과",
+                        "failing": "검사 실패",
+                        "pending": "검사 실행 중",
+                        "waiting_for_maintainers": "관리자가 검사를 시작하기를 기다리는 중"
+                    },
+                    "trackingStopped": "90일 동안 아무 변화가 없어 더 이상 확인하지 않습니다."
                 }
             },
             "appUpstream": {

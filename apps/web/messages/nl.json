@@ -9139,7 +9139,14 @@
                         "failed": "Mislukt",
                         "expired": "Verlopen",
                         "withdrawn": "Ingetrokken"
-                    }
+                    },
+                    "checks": {
+                        "passing": "Controles geslaagd",
+                        "failing": "Controles mislukt",
+                        "pending": "Controles worden uitgevoerd",
+                        "waiting_for_maintainers": "Wacht tot een beheerder de controles start"
+                    },
+                    "trackingStopped": "Wordt niet meer gevolgd: hier is al 90 dagen niets gebeurd."
                 }
             },
             "appUpstream": {

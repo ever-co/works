@@ -9380,7 +9380,14 @@
                         "failed": "נכשלה",
                         "expired": "פג תוקפה",
                         "withdrawn": "בוטלה"
-                    }
+                    },
+                    "checks": {
+                        "passing": "הבדיקות עברו",
+                        "failing": "הבדיקות נכשלו",
+                        "pending": "הבדיקות רצות",
+                        "waiting_for_maintainers": "ממתין שמתחזק הפרויקט יפעיל את הבדיקות"
+                    },
+                    "trackingStopped": "המעקב הופסק: לא קרה כאן דבר במשך 90 יום."
                 }
             },
             "appUpstream": {

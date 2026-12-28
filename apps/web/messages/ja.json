@@ -9139,7 +9139,14 @@
                         "failed": "失敗",
                         "expired": "期限切れ",
                         "withdrawn": "取り下げ済み"
-                    }
+                    },
+                    "checks": {
+                        "passing": "チェックに合格",
+                        "failing": "チェックに失敗",
+                        "pending": "チェックを実行中",
+                        "waiting_for_maintainers": "メンテナーがチェックを開始するのを待っています"
+                    },
+                    "trackingStopped": "90 日間動きがなかったため、確認を終了しました。"
                 }
             },
             "appUpstream": {

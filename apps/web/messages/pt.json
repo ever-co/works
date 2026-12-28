@@ -9139,7 +9139,14 @@
                         "failed": "Falhou",
                         "expired": "Expirado",
                         "withdrawn": "Retirado"
-                    }
+                    },
+                    "checks": {
+                        "passing": "Verificações aprovadas",
+                        "failing": "Verificações com falha",
+                        "pending": "Verificações em andamento",
+                        "waiting_for_maintainers": "Aguardando que um mantenedor inicie as verificações"
+                    },
+                    "trackingStopped": "Não é mais verificado: nada aconteceu aqui em 90 dias."
                 }
             },
             "appUpstream": {

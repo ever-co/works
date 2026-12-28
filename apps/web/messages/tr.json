@@ -9139,7 +9139,14 @@
                         "failed": "Başarısız",
                         "expired": "Süresi doldu",
                         "withdrawn": "Geri çekildi"
-                    }
+                    },
+                    "checks": {
+                        "passing": "Kontroller başarılı",
+                        "failing": "Kontroller başarısız",
+                        "pending": "Kontroller çalışıyor",
+                        "waiting_for_maintainers": "Bir proje sorumlusunun kontrolleri başlatması bekleniyor"
+                    },
+                    "trackingStopped": "Artık izlenmiyor: 90 gündür burada hiçbir şey olmadı."
                 }
             },
             "appUpstream": {
