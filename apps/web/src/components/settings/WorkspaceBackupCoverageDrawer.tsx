@@ -142,7 +142,7 @@ export function WorkspaceBackupCoverageDrawer({
                     <DialogTitle className="text-sm font-semibold text-text dark:text-text-dark">
                         {t('title')}
                     </DialogTitle>
-                    <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark break-all">
+                    <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark break-words">
                         {t('file', {
                             name: backupFileName(backup),
                             version: summary.formatVersion,
