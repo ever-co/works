@@ -6,7 +6,7 @@ import { AlertCircle } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
-import { Button } from '@/components/ui/button';
+import { WindowButton } from '@/components/settings/usage/WindowButton';
 import { ROUTES } from '@/lib/constants';
 import { formatCents } from '@/lib/api/credits.shared';
 import {
@@ -177,16 +177,14 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                     data-testid="costs-window-bar"
                 >
                     {COSTS_WINDOW_DAYS.map((days) => (
-                        <Button
+                        <WindowButton
                             key={days}
-                            variant={windowDays === days ? 'primary' : 'secondary'}
-                            className={cn('text-xs px-3 py-1')}
-                            data-testid={`costs-window-${days}`}
-                            aria-pressed={windowDays === days}
+                            isChosen={windowDays === days}
+                            testId={`costs-window-${days}`}
                             onClick={() => handleWindowChange(days)}
                         >
                             {t('window.days', { days })}
-                        </Button>
+                        </WindowButton>
                     ))}
                 </div>
             </div>

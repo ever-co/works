@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { Button } from '@/components/ui/button';
+import { WindowButton } from '../WindowButton';
 import {
     COSTS_WINDOW_DAYS,
     type CostsBreakdown,
@@ -118,16 +118,14 @@ export function UsageBreakdown({ initialWindowDays, initialSnapshot }: UsageBrea
                     className="flex flex-wrap items-center gap-2"
                 >
                     {COSTS_WINDOW_DAYS.map((days) => (
-                        <Button
+                        <WindowButton
                             key={days}
-                            variant={windowDays === days ? 'primary' : 'secondary'}
-                            className="px-3 py-1 text-xs"
-                            data-testid={`breakdown-window-${days}`}
-                            aria-pressed={windowDays === days}
+                            isChosen={windowDays === days}
+                            testId={`breakdown-window-${days}`}
                             onClick={() => chooseWindow(days)}
                         >
                             {tWindow('days', { days })}
-                        </Button>
+                        </WindowButton>
                     ))}
                 </div>
             </div>
