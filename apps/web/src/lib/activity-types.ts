@@ -60,6 +60,8 @@ export const ACTIVITY_TYPE_KEYS: Record<string, string> = {
     schedule_deleted: 'scheduleDeleted',
     schedule_paused: 'schedulePaused',
     schedule_auto_paused: 'scheduleAutoPaused',
+    schedule_duplicated: 'scheduleDuplicated',
+    schedule_reassigned: 'scheduleReassigned',
     schedule_resumed: 'scheduleResumed',
     export: 'export',
     settings_updated: 'settingsUpdated',

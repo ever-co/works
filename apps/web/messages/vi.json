@@ -4987,6 +4987,8 @@
                     "scheduleDeleted": "Lịch Đã Xóa",
                     "schedulePaused": "Lịch Đã Tạm dừng",
                     "scheduleAutoPaused": "Lịch Đã Tạm dừng Sau Thất bại",
+                    "scheduleDuplicated": "Lịch Đã Nhân bản",
+                    "scheduleReassigned": "Lịch Đã Giao lại",
                     "scheduleResumed": "Lịch Đã Tiếp tục",
                     "export": "Xuất",
                     "settingsUpdated": "Cài đặt Đã Cập nhật",
@@ -14876,6 +14878,7 @@
                 "edit": "Chỉnh sửa",
                 "duplicate": "Nhân bản",
                 "reassign": "Giao lại cho Agent khác…",
+                "moveToComputer": "Chuyển sang máy tính khác…",
                 "openTask": "Mở Task",
                 "openAgent": "Mở Agent",
                 "openMission": "Mở sứ mệnh",
@@ -14897,7 +14900,8 @@
                 "noAuthoredForm": "Lịch trình này không có phần thiết lập riêng để sao chép hoặc chuyển đi",
                 "notAvailableYet": "Chưa khả dụng cho lịch trình này",
                 "nodeOffline": "Máy tính đang ngoại tuyến",
-                "consentMissing": "Máy tính không được khởi động với --manage"
+                "consentMissing": "Máy tính không được khởi động với --manage",
+                "runsOnComputer": "Lịch này chạy như một phiên trên máy tính, nên vẫn thuộc về Agent của máy tính đó"
             },
             "nextReasons": {
                 "paused": "Đã tạm dừng: chu kỳ vẫn được giữ",
@@ -14975,6 +14979,23 @@
                 "openMissionInstead": "Mở sứ mệnh",
                 "confirm": "Tạm dừng sứ mệnh",
                 "cancel": "Hủy"
+            },
+            "duplicateCopy": {
+                "done": "Đã sao chép thành \"{name}\". Bản sao tạm dừng cho đến khi bạn tiếp tục nó.",
+                "open": "Mở bản sao",
+                "failed": "Không thể sao chép lịch trình này. Không có gì bị thay đổi."
+            },
+            "reassignDialog": {
+                "title": "Giao lại \"{name}\"",
+                "body": "Agent bạn chọn sẽ chạy lịch trình này từ bây giờ và thay cho Agent trước đó. Hướng dẫn, chu kỳ và lần chạy tiếp theo vẫn giữ nguyên.",
+                "current": "Agent hiện tại: {agent}",
+                "label": "Agent mới",
+                "choose": "Chọn một Agent",
+                "confirm": "Giao lại",
+                "cancel": "Hủy",
+                "done": "Đã giao lại. Chu kỳ và hướng dẫn vẫn được giữ.",
+                "failed": "Không thể giao lại lịch trình này. Không có gì bị thay đổi.",
+                "archived": "Agent này đã được lưu trữ. Hãy chọn Agent khác."
             },
             "degraded": {
                 "sourceFailed": "Không thể tải một số lịch trình: {sources}. Mọi thứ khác vẫn được hiển thị.",

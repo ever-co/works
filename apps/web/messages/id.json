@@ -4987,6 +4987,8 @@
                     "scheduleDeleted": "Jadwal Dihapus",
                     "schedulePaused": "Jadwal Dijeda",
                     "scheduleAutoPaused": "Jadwal Dijeda Setelah Kegagalan",
+                    "scheduleDuplicated": "Jadwal Diduplikasi",
+                    "scheduleReassigned": "Jadwal Dialihkan",
                     "scheduleResumed": "Jadwal Dilanjutkan",
                     "export": "Ekspor",
                     "settingsUpdated": "Pengaturan Diperbarui",
@@ -14876,6 +14878,7 @@
                 "edit": "Ubah",
                 "duplicate": "Duplikat",
                 "reassign": "Alihkan ke agen lain…",
+                "moveToComputer": "Pindahkan ke komputer lain…",
                 "openTask": "Buka tugas",
                 "openAgent": "Buka agen",
                 "openMission": "Buka misi",
@@ -14897,7 +14900,8 @@
                 "noAuthoredForm": "Jadwal ini tidak memiliki definisi sendiri yang dapat disalin atau dipindahkan",
                 "notAvailableYet": "Belum tersedia untuk jadwal ini",
                 "nodeOffline": "Komputer sedang terputus",
-                "consentMissing": "Komputer tidak dijalankan dengan --manage"
+                "consentMissing": "Komputer tidak dijalankan dengan --manage",
+                "runsOnComputer": "Berjalan sebagai sesi di sebuah komputer, jadi tetap bersama agen komputer itu"
             },
             "nextReasons": {
                 "paused": "Dijeda: frekuensinya tetap disimpan",
@@ -14975,6 +14979,23 @@
                 "openMissionInstead": "Buka misi",
                 "confirm": "Jeda misi",
                 "cancel": "Batal"
+            },
+            "duplicateCopy": {
+                "done": "Disalin sebagai \"{name}\". Salinan dijeda sampai Anda melanjutkannya.",
+                "open": "Buka salinan",
+                "failed": "Tidak dapat menyalin jadwal ini. Tidak ada yang berubah."
+            },
+            "reassignDialog": {
+                "title": "Alihkan \"{name}\"",
+                "body": "Agen yang Anda pilih menjalankan jadwal ini mulai sekarang dan menggantikan agen sebelumnya. Instruksi, frekuensi, dan eksekusi berikutnya tetap sama.",
+                "current": "Agen saat ini: {agent}",
+                "label": "Agen baru",
+                "choose": "Pilih agen",
+                "confirm": "Alihkan",
+                "cancel": "Batal",
+                "done": "Dialihkan. Frekuensi dan instruksinya tetap disimpan.",
+                "failed": "Tidak dapat mengalihkan jadwal ini. Tidak ada yang berubah.",
+                "archived": "Agen ini diarsipkan. Pilih yang lain."
             },
             "degraded": {
                 "sourceFailed": "Beberapa jadwal tidak dapat dimuat: {sources}. Yang lainnya tetap ditampilkan.",

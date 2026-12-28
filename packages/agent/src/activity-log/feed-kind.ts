@@ -118,6 +118,8 @@ export const FEED_KIND_RULES: Readonly<Record<string, FeedKindRule>> = {
     [ActivityActionType.SCHEDULE_SKIPPED]: 'work',
     // Failing schedules: nothing fires again until somebody fixes the cause and resumes it.
     [ActivityActionType.SCHEDULE_AUTO_PAUSED]: 'problem',
+    [ActivityActionType.SCHEDULE_DUPLICATED]: 'system',
+    [ActivityActionType.SCHEDULE_REASSIGNED]: 'system',
 
     // Import / export
     [ActivityActionType.IMPORT]: 'work',

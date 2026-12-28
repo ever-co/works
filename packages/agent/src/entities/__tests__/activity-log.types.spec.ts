@@ -54,6 +54,8 @@ describe('activity-log.types', () => {
             ['SCHEDULE_RESUMED', 'schedule_resumed'],
             ['SCHEDULE_SKIPPED', 'schedule_skipped'],
             ['SCHEDULE_AUTO_PAUSED', 'schedule_auto_paused'],
+            ['SCHEDULE_DUPLICATED', 'schedule_duplicated'],
+            ['SCHEDULE_REASSIGNED', 'schedule_reassigned'],
             // Import / Export
             ['IMPORT', 'import'],
             ['EXPORT', 'export'],
@@ -536,7 +538,9 @@ describe('activity-log.types', () => {
             // +1 schedule_auto_paused (Failing schedules — the platform paused a recurring Task
             //    after five failures in a row), with its `feed-kind.ts` row in the same change
             //    -> 227. Nothing existing moves.
-            expect(literals).toHaveLength(227);
+            // 1 of a copied schedule and 1 of a schedule handed to another Agent, with their
+            //    `feed-kind.ts` rows in the same change -> 229. Nothing existing moves.
+            expect(literals).toHaveLength(229);
         });
 
         it('every literal fits the varchar(50) action_type column', () => {

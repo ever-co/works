@@ -5040,6 +5040,7 @@
                 "edit": "Modifier",
                 "duplicate": "Dupliquer",
                 "reassign": "Réattribuer à un autre agent…",
+                "moveToComputer": "Déplacer vers un autre ordinateur…",
                 "openTask": "Ouvrir la tâche",
                 "openAgent": "Ouvrir l’agent",
                 "openMission": "Ouvrir la mission",
@@ -5061,7 +5062,8 @@
                 "noAuthoredForm": "Cette planification n’a pas été rédigée à la main : il n’y a rien à copier ni à déplacer",
                 "notAvailableYet": "Pas encore disponible pour cette planification",
                 "nodeOffline": "L’ordinateur est hors ligne",
-                "consentMissing": "L’ordinateur n’a pas été démarré avec --manage"
+                "consentMissing": "L’ordinateur n’a pas été démarré avec --manage",
+                "runsOnComputer": "Elle s’exécute comme une session sur un ordinateur, elle reste donc avec l’agent de cet ordinateur"
             },
             "nextReasons": {
                 "paused": "En pause : la cadence est conservée",
@@ -5139,6 +5141,23 @@
                 "openMissionInstead": "Ouvrir la mission",
                 "confirm": "Mettre la mission en pause",
                 "cancel": "Annuler"
+            },
+            "duplicateCopy": {
+                "done": "Copiée sous le nom « {name} ». La copie reste en pause jusqu’à ce que vous la repreniez.",
+                "open": "Ouvrir la copie",
+                "failed": "Impossible de copier cette planification. Rien n’a été modifié."
+            },
+            "reassignDialog": {
+                "title": "Réattribuer « {name} »",
+                "body": "L’agent choisi exécute désormais cette planification et remplace l’agent précédent. Les instructions, la cadence et la prochaine exécution ne changent pas.",
+                "current": "Agent actuel : {agent}",
+                "label": "Nouvel agent",
+                "choose": "Choisir un agent",
+                "confirm": "Réattribuer",
+                "cancel": "Annuler",
+                "done": "Réattribuée. La cadence et les instructions sont conservées.",
+                "failed": "Impossible de réattribuer cette planification. Rien n’a été modifié.",
+                "archived": "Cet agent est archivé. Choisissez-en un autre."
             },
             "degraded": {
                 "sourceFailed": "Certaines planifications n’ont pas pu être chargées : {sources}. Tout le reste est affiché.",
@@ -5234,6 +5253,8 @@
                     "scheduleDeleted": "Planning supprimé",
                     "schedulePaused": "Planning mis en pause",
                     "scheduleAutoPaused": "Planning mis en pause après des échecs",
+                    "scheduleDuplicated": "Planning dupliqué",
+                    "scheduleReassigned": "Planning réattribué",
                     "scheduleResumed": "Planning réactivé",
                     "export": "Export",
                     "settingsUpdated": "Paramètres mis à jour",

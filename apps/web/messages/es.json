@@ -5040,6 +5040,7 @@
                 "edit": "Editar",
                 "duplicate": "Duplicar",
                 "reassign": "Reasignar a otro agente…",
+                "moveToComputer": "Mover a otra computadora…",
                 "openTask": "Abrir la tarea",
                 "openAgent": "Abrir el agente",
                 "openMission": "Abrir la misión",
@@ -5061,7 +5062,8 @@
                 "noAuthoredForm": "Esta programación no se creó a mano, así que no hay nada que copiar ni mover",
                 "notAvailableYet": "Aún no disponible para esta programación",
                 "nodeOffline": "La computadora está sin conexión",
-                "consentMissing": "La computadora no se inició con --manage"
+                "consentMissing": "La computadora no se inició con --manage",
+                "runsOnComputer": "Se ejecuta como una sesión en una computadora, así que se queda con el agente de esa computadora"
             },
             "nextReasons": {
                 "paused": "En pausa: se conserva la cadencia",
@@ -5139,6 +5141,23 @@
                 "openMissionInstead": "Abrir la misión",
                 "confirm": "Pausar la misión",
                 "cancel": "Cancelar"
+            },
+            "duplicateCopy": {
+                "done": "Copiada como \"{name}\". La copia está en pausa hasta que la reanudes.",
+                "open": "Abrir la copia",
+                "failed": "No se pudo copiar esta programación. No se cambió nada."
+            },
+            "reassignDialog": {
+                "title": "Reasignar \"{name}\"",
+                "body": "El agente que elijas ejecuta esta programación a partir de ahora y sustituye al que tenía. Las instrucciones, la cadencia y la próxima ejecución no cambian.",
+                "current": "Agente actual: {agent}",
+                "label": "Nuevo agente",
+                "choose": "Elige un agente",
+                "confirm": "Reasignar",
+                "cancel": "Cancelar",
+                "done": "Reasignada. Se conservan la cadencia y las instrucciones.",
+                "failed": "No se pudo reasignar esta programación. No se cambió nada.",
+                "archived": "Este agente está archivado. Elige otro."
             },
             "degraded": {
                 "sourceFailed": "No se pudieron cargar algunas programaciones: {sources}. Todo lo demás se muestra.",
@@ -5234,6 +5253,8 @@
                     "scheduleDeleted": "Programación eliminada",
                     "schedulePaused": "Programación pausada",
                     "scheduleAutoPaused": "Programación pausada por fallos",
+                    "scheduleDuplicated": "Programación duplicada",
+                    "scheduleReassigned": "Programación reasignada",
                     "scheduleResumed": "Programación reanudada",
                     "export": "Exportación",
                     "settingsUpdated": "Configuración actualizada",

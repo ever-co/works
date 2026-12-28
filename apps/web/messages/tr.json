@@ -4987,6 +4987,8 @@
                     "scheduleDeleted": "Zamanlama Silindi",
                     "schedulePaused": "Zamanlama Duraklatıldı",
                     "scheduleAutoPaused": "Zamanlama Hatalardan Sonra Duraklatıldı",
+                    "scheduleDuplicated": "Zamanlama Çoğaltıldı",
+                    "scheduleReassigned": "Zamanlama Yeniden Atandı",
                     "scheduleResumed": "Zamanlama Sürdürüldü",
                     "export": "Dışa Aktar",
                     "settingsUpdated": "Ayarlar Güncellendi",
@@ -14876,6 +14878,7 @@
                 "edit": "Düzenle",
                 "duplicate": "Çoğalt",
                 "reassign": "Başka bir ajana ata…",
+                "moveToComputer": "Başka bir bilgisayara taşı…",
                 "openTask": "Görevi aç",
                 "openAgent": "Ajanı aç",
                 "openMission": "Misyonu aç",
@@ -14897,7 +14900,8 @@
                 "noAuthoredForm": "Bu zamanlamanın kopyalanabilecek veya taşınabilecek kendi tanımı yok",
                 "notAvailableYet": "Bu zamanlama için henüz kullanılamıyor",
                 "nodeOffline": "Bilgisayar çevrimdışı",
-                "consentMissing": "Bilgisayar --manage ile başlatılmadı"
+                "consentMissing": "Bilgisayar --manage ile başlatılmadı",
+                "runsOnComputer": "Bir bilgisayarda oturum olarak çalışır, bu yüzden o bilgisayarın ajanında kalır"
             },
             "nextReasons": {
                 "paused": "Duraklatıldı: sıklık korunuyor",
@@ -14975,6 +14979,23 @@
                 "openMissionInstead": "Misyonu aç",
                 "confirm": "Misyonu duraklat",
                 "cancel": "İptal"
+            },
+            "duplicateCopy": {
+                "done": "\"{name}\" adıyla kopyalandı. Kopya, siz sürdürene kadar duraklatılmış kalır.",
+                "open": "Kopyayı aç",
+                "failed": "Bu zamanlama kopyalanamadı. Hiçbir şey değiştirilmedi."
+            },
+            "reassignDialog": {
+                "title": "\"{name}\" zamanlamasını yeniden ata",
+                "body": "Seçtiğiniz ajan bundan sonra bu zamanlamayı çalıştırır ve önceki ajanın yerini alır. Talimatlar, sıklık ve sonraki çalışma aynı kalır.",
+                "current": "Şu anki ajan: {agent}",
+                "label": "Yeni ajan",
+                "choose": "Bir ajan seçin",
+                "confirm": "Yeniden ata",
+                "cancel": "İptal",
+                "done": "Yeniden atandı. Sıklık ve talimatlar korunuyor.",
+                "failed": "Bu zamanlama yeniden atanamadı. Hiçbir şey değiştirilmedi.",
+                "archived": "Bu ajan arşivlenmiş. Başka birini seçin."
             },
             "degraded": {
                 "sourceFailed": "Bazı zamanlamalar yüklenemedi: {sources}. Diğer her şey gösteriliyor.",

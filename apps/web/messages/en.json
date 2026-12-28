@@ -5368,6 +5368,7 @@
                 "edit": "Edit",
                 "duplicate": "Duplicate",
                 "reassign": "Reassign to another agent…",
+                "moveToComputer": "Move to another computer…",
                 "openTask": "Open the task",
                 "openAgent": "Open the agent",
                 "openMission": "Open the mission",
@@ -5389,7 +5390,8 @@
                 "noAuthoredForm": "This schedule has no authored form to copy or move",
                 "notAvailableYet": "Not available for this schedule yet",
                 "nodeOffline": "The computer is offline",
-                "consentMissing": "The computer was not started with --manage"
+                "consentMissing": "The computer was not started with --manage",
+                "runsOnComputer": "It runs as a session on a computer, so it stays with that computer's agent"
             },
             "nextReasons": {
                 "paused": "Paused — the cadence is kept",
@@ -5469,6 +5471,23 @@
                 "openMissionInstead": "Open the mission",
                 "confirm": "Pause the mission",
                 "cancel": "Cancel"
+            },
+            "duplicateCopy": {
+                "done": "Copied as \"{name}\". The copy is paused until you resume it.",
+                "open": "Open the copy",
+                "failed": "Could not copy this schedule. Nothing was changed."
+            },
+            "reassignDialog": {
+                "title": "Reassign \"{name}\"",
+                "body": "The agent you pick runs this schedule from now on and replaces the agent it had. The instructions, the cadence and the next run stay the same.",
+                "current": "Current agent: {agent}",
+                "label": "New agent",
+                "choose": "Choose an agent",
+                "confirm": "Reassign",
+                "cancel": "Cancel",
+                "done": "Reassigned. The cadence and instructions are kept.",
+                "failed": "Could not reassign this schedule. Nothing was changed.",
+                "archived": "This agent is archived. Pick another one."
             },
             "degraded": {
                 "sourceFailed": "Some schedules could not be loaded: {sources}. Everything else is shown.",
@@ -5564,6 +5583,8 @@
                     "scheduleDeleted": "Schedule Deleted",
                     "schedulePaused": "Schedule Paused",
                     "scheduleAutoPaused": "Schedule Paused After Failures",
+                    "scheduleDuplicated": "Schedule Duplicated",
+                    "scheduleReassigned": "Schedule Reassigned",
                     "scheduleResumed": "Schedule Resumed",
                     "export": "Export",
                     "settingsUpdated": "Settings Updated",

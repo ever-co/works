@@ -4987,6 +4987,8 @@
                     "scheduleDeleted": "스케줄 삭제됨",
                     "schedulePaused": "스케줄 일시중지됨",
                     "scheduleAutoPaused": "실패 후 스케줄 일시중지됨",
+                    "scheduleDuplicated": "스케줄 복제됨",
+                    "scheduleReassigned": "스케줄 다시 할당됨",
                     "scheduleResumed": "스케줄 재개됨",
                     "export": "내보내기",
                     "settingsUpdated": "설정 업데이트됨",
@@ -14876,6 +14878,7 @@
                 "edit": "편집",
                 "duplicate": "복제",
                 "reassign": "다른 에이전트에 다시 할당…",
+                "moveToComputer": "다른 컴퓨터로 이동…",
                 "openTask": "작업 열기",
                 "openAgent": "에이전트 열기",
                 "openMission": "미션 열기",
@@ -14897,7 +14900,8 @@
                 "noAuthoredForm": "이 일정에는 복제하거나 옮길 수 있는 정의가 없습니다",
                 "notAvailableYet": "이 일정에서는 아직 사용할 수 없습니다",
                 "nodeOffline": "컴퓨터가 오프라인입니다",
-                "consentMissing": "컴퓨터가 --manage 옵션으로 시작되지 않았습니다"
+                "consentMissing": "컴퓨터가 --manage 옵션으로 시작되지 않았습니다",
+                "runsOnComputer": "컴퓨터에서 세션으로 실행되므로 해당 컴퓨터의 에이전트를 유지합니다"
             },
             "nextReasons": {
                 "paused": "일시중지됨: 주기는 유지됩니다",
@@ -14975,6 +14979,23 @@
                 "openMissionInstead": "미션 열기",
                 "confirm": "미션 일시중지",
                 "cancel": "취소"
+            },
+            "duplicateCopy": {
+                "done": "\"{name}\"(으)로 복사했습니다. 사본은 재개할 때까지 일시중지됩니다.",
+                "open": "사본 열기",
+                "failed": "이 일정을 복사하지 못했습니다. 변경된 내용은 없습니다."
+            },
+            "reassignDialog": {
+                "title": "\"{name}\" 다시 할당",
+                "body": "선택한 에이전트가 이제부터 이 일정을 실행하며 기존 에이전트를 대신합니다. 지침, 주기, 다음 실행은 그대로입니다.",
+                "current": "현재 에이전트: {agent}",
+                "label": "새 에이전트",
+                "choose": "에이전트 선택",
+                "confirm": "다시 할당",
+                "cancel": "취소",
+                "done": "다시 할당했습니다. 주기와 지침은 유지됩니다.",
+                "failed": "이 일정을 다시 할당하지 못했습니다. 변경된 내용은 없습니다.",
+                "archived": "보관된 에이전트입니다. 다른 에이전트를 선택하세요."
             },
             "degraded": {
                 "sourceFailed": "일부 일정을 불러오지 못했습니다: {sources}. 나머지는 모두 표시됩니다.",

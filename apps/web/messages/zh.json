@@ -4987,6 +4987,8 @@
                     "scheduleDeleted": "计划已删除",
                     "schedulePaused": "计划已暂停",
                     "scheduleAutoPaused": "计划因失败已暂停",
+                    "scheduleDuplicated": "计划已复制",
+                    "scheduleReassigned": "计划已重新分配",
                     "scheduleResumed": "计划已恢复",
                     "export": "导出",
                     "settingsUpdated": "设置已更新",
@@ -14876,6 +14878,7 @@
                 "edit": "编辑",
                 "duplicate": "创建副本",
                 "reassign": "重新分配给其他智能体…",
+                "moveToComputer": "移动到另一台电脑…",
                 "openTask": "打开任务",
                 "openAgent": "打开智能体",
                 "openMission": "打开使命",
@@ -14897,7 +14900,8 @@
                 "noAuthoredForm": "此计划任务没有可复制或移动的定义",
                 "notAvailableYet": "此计划任务暂不支持该操作",
                 "nodeOffline": "计算机处于离线状态",
-                "consentMissing": "该计算机启动时未使用 --manage"
+                "consentMissing": "该计算机启动时未使用 --manage",
+                "runsOnComputer": "它在一台电脑上以会话方式运行，因此仍由该电脑的智能体负责"
             },
             "nextReasons": {
                 "paused": "已暂停：节奏保持不变",
@@ -14975,6 +14979,23 @@
                 "openMissionInstead": "打开使命",
                 "confirm": "暂停使命",
                 "cancel": "取消"
+            },
+            "duplicateCopy": {
+                "done": "已复制为“{name}”。副本保持暂停，直到你恢复它。",
+                "open": "打开副本",
+                "failed": "无法复制此计划任务。未做任何更改。"
+            },
+            "reassignDialog": {
+                "title": "重新分配“{name}”",
+                "body": "你选择的智能体从现在起运行此计划任务，并取代原来的智能体。指令、节奏和下次运行保持不变。",
+                "current": "当前智能体：{agent}",
+                "label": "新智能体",
+                "choose": "选择智能体",
+                "confirm": "重新分配",
+                "cancel": "取消",
+                "done": "已重新分配。节奏和指令均已保留。",
+                "failed": "无法重新分配此计划任务。未做任何更改。",
+                "archived": "此智能体已归档。请选择其他智能体。"
             },
             "degraded": {
                 "sourceFailed": "部分计划任务无法加载：{sources}。其余内容均已显示。",

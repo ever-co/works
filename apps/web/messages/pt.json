@@ -4987,6 +4987,8 @@
                     "scheduleDeleted": "Agendamento Excluído",
                     "schedulePaused": "Agendamento Pausado",
                     "scheduleAutoPaused": "Agendamento Pausado Após Falhas",
+                    "scheduleDuplicated": "Agendamento Duplicado",
+                    "scheduleReassigned": "Agendamento Reatribuído",
                     "scheduleResumed": "Agendamento Retomado",
                     "export": "Exportação",
                     "settingsUpdated": "Configurações Atualizadas",
@@ -14876,6 +14878,7 @@
                 "edit": "Editar",
                 "duplicate": "Duplicar",
                 "reassign": "Reatribuir a outro agente…",
+                "moveToComputer": "Mover para outro computador…",
                 "openTask": "Abrir a tarefa",
                 "openAgent": "Abrir o agente",
                 "openMission": "Abrir a missão",
@@ -14897,7 +14900,8 @@
                 "noAuthoredForm": "Este agendamento não tem uma definição própria que possa ser copiada ou movida",
                 "notAvailableYet": "Ainda não disponível para este agendamento",
                 "nodeOffline": "O computador está desconectado",
-                "consentMissing": "O computador não foi iniciado com --manage"
+                "consentMissing": "O computador não foi iniciado com --manage",
+                "runsOnComputer": "Ele roda como uma sessão em um computador, por isso fica com o agente desse computador"
             },
             "nextReasons": {
                 "paused": "Pausado: o ritmo foi mantido",
@@ -14975,6 +14979,23 @@
                 "openMissionInstead": "Abrir a missão",
                 "confirm": "Pausar a missão",
                 "cancel": "Cancelar"
+            },
+            "duplicateCopy": {
+                "done": "Copiado como \"{name}\". A cópia fica pausada até você retomá-la.",
+                "open": "Abrir a cópia",
+                "failed": "Não foi possível copiar este agendamento. Nada foi alterado."
+            },
+            "reassignDialog": {
+                "title": "Reatribuir \"{name}\"",
+                "body": "O agente que você escolher executa este agendamento a partir de agora e substitui o anterior. As instruções, o ritmo e a próxima execução continuam iguais.",
+                "current": "Agente atual: {agent}",
+                "label": "Novo agente",
+                "choose": "Escolha um agente",
+                "confirm": "Reatribuir",
+                "cancel": "Cancelar",
+                "done": "Reatribuído. O ritmo e as instruções foram mantidos.",
+                "failed": "Não foi possível reatribuir este agendamento. Nada foi alterado.",
+                "archived": "Este agente está arquivado. Escolha outro."
             },
             "degraded": {
                 "sourceFailed": "Não foi possível carregar alguns agendamentos: {sources}. Todo o resto está sendo mostrado.",

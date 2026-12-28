@@ -5040,6 +5040,7 @@
                 "edit": "ערוך",
                 "duplicate": "שכפל",
                 "reassign": "העבר לסוכן אחר…",
+                "moveToComputer": "העבר למחשב אחר…",
                 "openTask": "פתח את המשימה",
                 "openAgent": "פתח את הסוכן",
                 "openMission": "פתח את היוזמה",
@@ -5061,7 +5062,8 @@
                 "noAuthoredForm": "לתזמון הזה אין הגדרה משלו שאפשר להעתיק או להעביר",
                 "notAvailableYet": "עדיין לא זמין לתזמון הזה",
                 "nodeOffline": "המחשב מנותק",
-                "consentMissing": "המחשב הופעל ללא ‎--manage‎"
+                "consentMissing": "המחשב הופעל ללא ‎--manage‎",
+                "runsOnComputer": "הוא רץ כסשן על מחשב, ולכן הוא נשאר אצל הסוכן של אותו מחשב"
             },
             "nextReasons": {
                 "paused": "מושהה: הקצב נשמר",
@@ -5139,6 +5141,23 @@
                 "openMissionInstead": "פתח את היוזמה",
                 "confirm": "השהה את היוזמה",
                 "cancel": "ביטול"
+            },
+            "duplicateCopy": {
+                "done": "הועתק בשם \"{name}\". העותק מושהה עד שתחדש אותו.",
+                "open": "פתח את העותק",
+                "failed": "לא ניתן היה להעתיק את התזמון הזה. שום דבר לא השתנה."
+            },
+            "reassignDialog": {
+                "title": "העברת \"{name}\"",
+                "body": "הסוכן שתבחר מפעיל את התזמון הזה מעכשיו ומחליף את הסוכן הקודם. ההוראות, הקצב והריצה הבאה נשארים כפי שהם.",
+                "current": "הסוכן הנוכחי: {agent}",
+                "label": "סוכן חדש",
+                "choose": "בחר סוכן",
+                "confirm": "העבר",
+                "cancel": "ביטול",
+                "done": "הועבר. הקצב וההוראות נשמרו.",
+                "failed": "לא ניתן היה להעביר את התזמון הזה. שום דבר לא השתנה.",
+                "archived": "הסוכן הזה בארכיון. בחר סוכן אחר."
             },
             "degraded": {
                 "sourceFailed": "לא ניתן היה לטעון חלק מהתזמונים: {sources}. כל השאר מוצג.",
@@ -5234,6 +5253,8 @@
                     "scheduleDeleted": "לוח זמנים נמחק",
                     "schedulePaused": "לוח זמנים הושהה",
                     "scheduleAutoPaused": "לוח זמנים הושהה אחרי כשלים",
+                    "scheduleDuplicated": "לוח זמנים שוכפל",
+                    "scheduleReassigned": "לוח זמנים הועבר",
                     "scheduleResumed": "לוח זמנים חודש",
                     "export": "ייצוא",
                     "settingsUpdated": "הגדרות עודכנו",
