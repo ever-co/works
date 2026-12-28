@@ -208,6 +208,8 @@ export function ItemsList({ items: initialItems, addItemRef }: ItemsListProps) {
                 </div>
             ) : (
                 <VirtualizedItemsList
+                    // The virtualizer keeps the row heights it knows until the number of rows changes
+                    key={viewMode}
                     items={filteredItems}
                     viewMode={viewMode}
                     columns={columns}
