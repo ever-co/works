@@ -278,6 +278,7 @@ export interface AppLauncherListResponse {
 		catalogAvailable: boolean;
 		scopeKey: string;
 		worksTotal: number;
+		worksHidden?: number; // live Works the person has hidden; S13's "all hidden" line
 		truncated: boolean;
 		pinLimit: 6;
 		/** spec S8/FR-64 — App Works are available to this person (APW-01's fail-closed `works-app` gate, R-6). */
