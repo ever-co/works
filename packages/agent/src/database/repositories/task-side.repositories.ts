@@ -25,12 +25,15 @@ import { optionalTextWithoutNul, withoutNulCharacters } from '../../utils/saniti
  * support the service.
  */
 
+/** The people of a Task in the order they were added, so that an answer never moves a row. */
+const IN_ORDER_ADDED = { createdAt: 'ASC', id: 'ASC' } as const;
+
 @Injectable()
 export class TaskAssigneeRepository {
     constructor(@InjectRepository(TaskAssignee) private readonly repo: Repository<TaskAssignee>) {}
 
     async findByTaskId(taskId: string): Promise<TaskAssignee[]> {
-        return this.repo.find({ where: { taskId } });
+        return this.repo.find({ where: { taskId }, order: IN_ORDER_ADDED });
     }
     async findAgentAssignees(taskId: string): Promise<TaskAssignee[]> {
         return this.repo.find({ where: { taskId, assigneeType: 'agent' } });
@@ -76,7 +79,7 @@ export class TaskReviewerRepository {
     constructor(@InjectRepository(TaskReviewer) private readonly repo: Repository<TaskReviewer>) {}
 
     async findByTaskId(taskId: string): Promise<TaskReviewer[]> {
-        return this.repo.find({ where: { taskId } });
+        return this.repo.find({ where: { taskId }, order: IN_ORDER_ADDED });
     }
     async add(
         taskId: string,
@@ -117,7 +120,7 @@ export class TaskApproverRepository {
     constructor(@InjectRepository(TaskApprover) private readonly repo: Repository<TaskApprover>) {}
 
     async findByTaskId(taskId: string): Promise<TaskApprover[]> {
-        return this.repo.find({ where: { taskId } });
+        return this.repo.find({ where: { taskId }, order: IN_ORDER_ADDED });
     }
     /** Tasks upgrades — batch lookup for the sub-tasks projection
      *  (approval badge per row). Owner-scoping is the caller's job. */
