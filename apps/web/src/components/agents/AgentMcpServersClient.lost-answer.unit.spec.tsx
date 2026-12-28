@@ -35,6 +35,6 @@ describe('the tools of an Agent when the connection drops', () => {
 
         await waitFor(() => expect(toast.error).toHaveBeenCalledWith(noAnswer));
         expect(bindings.listAgentMcpServersAction).not.toHaveBeenCalled();
-        expect(screen.getByTestId('agent-mcp-toggle-garden')).toBeEnabled();
+        await waitFor(() => expect(screen.getByTestId('agent-mcp-toggle-garden')).toBeEnabled());
     });
 });
