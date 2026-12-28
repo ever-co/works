@@ -5015,6 +5015,11 @@
                 "subtitle": "Agents scoped to this Mission.",
                 "empty": "No Agents scoped to this Mission yet."
             },
+            "scheduleSwitch": {
+                "removesSchedule": "When you save, the schedule is removed. The Mission then runs only when you press Run now.",
+                "notActive": "This Mission is not active. It follows the schedule once you press Resume.",
+                "completed": "This Mission is completed, so it does not run on a schedule. Save, then clone it to get one that does."
+            },
             "spendHistory": {
                 "loading": "Loading…",
                 "tryAgain": "Try again",

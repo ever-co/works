@@ -4801,6 +4801,11 @@
                 "subtitle": "Agents rattachés à cette Mission.",
                 "empty": "Aucun Agent rattaché à cette Mission pour l'instant."
             },
+            "scheduleSwitch": {
+                "removesSchedule": "À l’enregistrement, la planification est supprimée. La mission ne s’exécute ensuite que lorsque vous cliquez sur Exécuter maintenant.",
+                "notActive": "Cette mission n’est pas active. Elle suivra la planification dès que vous cliquerez sur Reprendre.",
+                "completed": "Cette mission est terminée, elle ne s’exécute donc pas selon une planification. Enregistrez, puis clonez-la pour en obtenir une qui le fasse."
+            },
             "spendHistory": {
                 "loading": "Chargement…",
                 "tryAgain": "Réessayer",
