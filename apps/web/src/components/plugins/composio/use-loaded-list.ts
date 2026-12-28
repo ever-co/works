@@ -6,21 +6,21 @@ import type { ActionResult } from '@/app/actions/plugins';
 export type LoadedList<T> =
     { state: 'loading' } | { state: 'failed' } | { state: 'ready'; items: T[] };
 
-export type LoadList<T> = () => Promise<ActionResult<T[]>>;
+type LoadList<T> = (of: string) => Promise<ActionResult<T[]>>;
 
-/** Loads a list again whenever `load` changes. Without `load` there is nothing to load yet. */
-export function useLoadedList<T>(load: LoadList<T> | null) {
+/** Loads the list of `of`, and again whenever `of` changes. Without it there is nothing to load yet. */
+export function useLoadedList<T>(load: LoadList<T>, of: string | undefined) {
     const [list, setList] = useState<LoadedList<T>>({ state: 'loading' });
     const [attempt, setAttempt] = useState(0);
 
     useEffect(() => {
-        if (!load) return;
+        if (of === undefined) return;
         let isCurrent = true;
         const take = (next: LoadedList<T>) => {
             if (isCurrent) setList(next);
         };
         take({ state: 'loading' });
-        load().then(
+        load(of).then(
             (result) => {
                 if (result.success && result.data) take({ state: 'ready', items: result.data });
                 else take({ state: 'failed' });
@@ -30,7 +30,7 @@ export function useLoadedList<T>(load: LoadList<T> | null) {
         return () => {
             isCurrent = false;
         };
-    }, [load, attempt]);
+    }, [load, of, attempt]);
 
     const retry = useCallback(() => setAttempt((count) => count + 1), []);
     return { list, retry };

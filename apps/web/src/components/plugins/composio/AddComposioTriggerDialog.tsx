@@ -1,6 +1,6 @@
 'use client';
 
-import { type FormEvent, useMemo, useState } from 'react';
+import { type FormEvent, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Loader2 } from 'lucide-react';
 import { createComposioTrigger, listComposioTriggerTypes } from '@/app/actions/plugins';
@@ -23,7 +23,10 @@ import type {
 import { ComposioEventSettings } from './ComposioEventSettings';
 import { loadTriggerAccounts, type TriggerAccount } from './trigger-accounts';
 import { buildTriggerConfig, type TriggerDraft, type TriggerFieldProblem } from './trigger-config';
-import { itemsOf, type LoadList, useLoadedList } from './use-loaded-list';
+import { itemsOf, useLoadedList } from './use-loaded-list';
+
+/** The person has one list of accounts, whatever the service. */
+const ALL_SERVICES = '';
 
 /** The code of the API for a second trigger on one event. */
 const TRIGGER_EXISTS = 'COMPOSIO_TRIGGER_EXISTS';
@@ -129,16 +132,17 @@ export function AddComposioTriggerDialog({
     const [refusal, setRefusal] = useState<Refusal | null>(null);
     const [isSaving, setIsSaving] = useState(false);
 
-    const { list: accountList, retry: retryAccounts } = useLoadedList(loadTriggerAccounts);
+    const { list: accountList, retry: retryAccounts } = useLoadedList(
+        loadTriggerAccounts,
+        ALL_SERVICES,
+    );
     const accounts = itemsOf(accountList);
     const account = findAccount(accounts, accountId);
 
-    const toolkitSlug = account?.toolkitSlug;
-    const loadEvents = useMemo<LoadList<ComposioTriggerType> | null>(() => {
-        if (!toolkitSlug) return null;
-        return () => listComposioTriggerTypes(toolkitSlug);
-    }, [toolkitSlug]);
-    const { list: eventList, retry: retryEvents } = useLoadedList(loadEvents);
+    const { list: eventList, retry: retryEvents } = useLoadedList(
+        listComposioTriggerTypes,
+        account?.toolkitSlug,
+    );
     const events = itemsOf(eventList);
     const event = events.find((candidate) => candidate.slug === eventSlug);
 
