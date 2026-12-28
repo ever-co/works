@@ -89,6 +89,7 @@ import {
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 import { PaygTierList } from '@/components/settings/billing/PaygTierList';
+import { PriceListLink } from '@/components/settings/billing/PriceListLink';
 
 interface BillingSettingsProps {
     paymentsEnabled: boolean;
@@ -1143,6 +1144,7 @@ export function BillingSettings({
                         {t('credits.balanceLabel')}
                     </span>
                 </div>
+                <PriceListLink testId="billing-price-list-link" />
 
                 {buyEnabled ? (
                     <div className="space-y-3">
