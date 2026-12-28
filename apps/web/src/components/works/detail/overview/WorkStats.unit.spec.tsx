@@ -90,7 +90,7 @@ describe('WorkStats: the numbers the server counts', () => {
         expect(screen.getByTestId('work-stat-value-open-tasks')).toHaveTextContent('12');
         expect(linkOf('openTasks')).toBe('/works/w-1/tasks');
         expect(linkOf('agents')).toBe('/agents?workId=w-1');
-        expect(linkOf('teamMembers')).toBe('/works/w-1/members');
+        expect(linkOf('teamMembers')).toBe('/works/w-1/settings/members');
         expect(linkOf('worksOwned')).toBe('/works?organizationId=org-1');
     });
 
