@@ -63,6 +63,19 @@ it('offers the older chats only while there are some', () => {
     expect(showOlder).toHaveBeenCalledTimes(1);
 });
 
+it('names the delete button of each chat and shows it without a mouse', () => {
+    const deleteConv = vi.fn().mockResolvedValue(undefined);
+    setContext({ deleteConv });
+    render(<ChatHistory onClose={vi.fn()} />);
+
+    const buttons = screen.getAllByRole('button', { name: 'deleteConversation' });
+    expect(buttons).toHaveLength(CHATS.length);
+    expect(buttons[2]).toHaveClass('max-lg:opacity-100', 'focus-visible:opacity-100');
+
+    fireEvent.click(buttons[2]);
+    expect(deleteConv).toHaveBeenCalledWith('c3');
+});
+
 it('says that the chats could not be read instead of "no conversations"', () => {
     setContext({ conversations: [], conversationsFailed: true });
     render(<ChatHistory onClose={vi.fn()} />);
