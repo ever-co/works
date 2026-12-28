@@ -2738,7 +2738,7 @@
                 "create": "Créer",
                 "createNamed": "Créer {name}",
                 "created": "{name} est créé en brouillon. Activez-le quand vous êtes prêt.",
-                "nameTaken": "Vous avez déjà un agent nommé {name}. Renommez-le d'abord pour en créer un autre.",
+                "nameTaken": "Vous avez déjà un agent nommé {name}. Renommez-le d'abord pour en créer un autre. S'il n'est pas dans votre liste, il est archivé ou dans un autre espace de travail.",
                 "seeYourAgents": "Voir vos agents",
                 "createFailed": "Impossible de créer {name}. Réessayez.",
                 "loadFailed": "Impossible de charger les agents prêts à l'emploi.",

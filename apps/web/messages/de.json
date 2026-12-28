@@ -2738,7 +2738,7 @@
                 "create": "Erstellen",
                 "createNamed": "{name} erstellen",
                 "created": "{name} wurde als Entwurf erstellt. Aktivieren Sie ihn, wenn Sie so weit sind.",
-                "nameTaken": "Sie haben bereits einen Agenten namens {name}. Benennen Sie ihn zuerst um, um einen weiteren zu erstellen.",
+                "nameTaken": "Sie haben bereits einen Agenten namens {name}. Benennen Sie ihn zuerst um, um einen weiteren zu erstellen. Wenn er nicht in Ihrer Liste steht, ist er archiviert oder in einem anderen Arbeitsbereich.",
                 "seeYourAgents": "Ihre Agenten ansehen",
                 "createFailed": "{name} konnte nicht erstellt werden. Versuchen Sie es erneut.",
                 "loadFailed": "Die fertigen Agenten konnten nicht geladen werden.",

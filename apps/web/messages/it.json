@@ -2707,7 +2707,7 @@
                 "create": "Crea",
                 "createNamed": "Crea {name}",
                 "created": "{name} è stato creato come bozza. Attivalo quando vuoi.",
-                "nameTaken": "Hai già un agente di nome {name}. Rinominalo prima di crearne un altro.",
+                "nameTaken": "Hai già un agente di nome {name}. Rinominalo prima di crearne un altro. Se non è nel tuo elenco, è archiviato o in un altro spazio di lavoro.",
                 "seeYourAgents": "Vedi i tuoi agenti",
                 "createFailed": "Impossibile creare {name}. Riprova.",
                 "loadFailed": "Impossibile caricare gli agenti pronti all'uso.",

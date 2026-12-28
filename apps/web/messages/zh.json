@@ -2707,7 +2707,7 @@
                 "create": "创建",
                 "createNamed": "创建 {name}",
                 "created": "{name} 已创建为草稿。准备好后即可启用。",
-                "nameTaken": "您已有名为 {name} 的智能体。请先为它改名，再创建另一个。",
+                "nameTaken": "您已有名为 {name} 的智能体。请先为它改名，再创建另一个。如果它不在您的列表中，说明它已归档或位于其他工作区。",
                 "seeYourAgents": "查看您的智能体",
                 "createFailed": "无法创建 {name}。请重试。",
                 "loadFailed": "无法加载现成的智能体。",

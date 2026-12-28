@@ -73,6 +73,7 @@ describe('ReadyMadeAgents', () => {
 
         const alert = await screen.findByRole('alert');
         expect(alert).toHaveTextContent('Content Marketer');
+        expect(alert).toHaveTextContent('it is archived or in another workspace');
         expect(within(alert).getByRole('link')).toHaveAttribute('href', '/agents');
         expect(push).not.toHaveBeenCalled();
         await waitFor(() =>

@@ -2707,7 +2707,7 @@
                 "create": "Oluştur",
                 "createNamed": "{name} oluştur",
                 "created": "{name} taslak olarak oluşturuldu. Hazır olduğunuzda etkinleştirin.",
-                "nameTaken": "{name} adlı bir ajanınız zaten var. Bir tane daha oluşturmak için önce onun adını değiştirin.",
+                "nameTaken": "{name} adlı bir ajanınız zaten var. Bir tane daha oluşturmak için önce onun adını değiştirin. Listenizde yoksa arşivlenmiştir veya başka bir çalışma alanındadır.",
                 "seeYourAgents": "Ajanlarınızı görün",
                 "createFailed": "{name} oluşturulamadı. Tekrar deneyin.",
                 "loadFailed": "Hazır ajanlar yüklenemedi.",

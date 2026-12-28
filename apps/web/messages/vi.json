@@ -2707,7 +2707,7 @@
                 "create": "Tạo",
                 "createNamed": "Tạo {name}",
                 "created": "Đã tạo {name} ở dạng bản nháp. Hãy kích hoạt khi bạn sẵn sàng.",
-                "nameTaken": "Bạn đã có một Agent tên {name}. Hãy đổi tên Agent đó trước để tạo thêm một Agent nữa.",
+                "nameTaken": "Bạn đã có một Agent tên {name}. Hãy đổi tên Agent đó trước để tạo thêm một Agent nữa. Nếu không có trong danh sách, Agent đó đã được lưu trữ hoặc ở một không gian làm việc khác.",
                 "seeYourAgents": "Xem các Agent của bạn",
                 "createFailed": "Không thể tạo {name}. Hãy thử lại.",
                 "loadFailed": "Không tải được các Agent dựng sẵn.",

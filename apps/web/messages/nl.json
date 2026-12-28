@@ -2707,7 +2707,7 @@
                 "create": "Maken",
                 "createNamed": "{name} maken",
                 "created": "{name} is gemaakt als concept. Activeer hem wanneer je klaar bent.",
-                "nameTaken": "Je hebt al een agent met de naam {name}. Geef die eerst een andere naam om er nog een te maken.",
+                "nameTaken": "Je hebt al een agent met de naam {name}. Geef die eerst een andere naam om er nog een te maken. Staat die niet in je lijst, dan is die gearchiveerd of in een andere werkruimte.",
                 "seeYourAgents": "Je agents bekijken",
                 "createFailed": "{name} kon niet worden gemaakt. Probeer het opnieuw.",
                 "loadFailed": "De kant-en-klare agents konden niet worden geladen.",

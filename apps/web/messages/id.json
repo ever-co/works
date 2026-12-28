@@ -2707,7 +2707,7 @@
                 "create": "Buat",
                 "createNamed": "Buat {name}",
                 "created": "{name} dibuat sebagai draf. Aktifkan saat Anda siap.",
-                "nameTaken": "Anda sudah memiliki agen bernama {name}. Ganti dulu namanya untuk membuat satu lagi.",
+                "nameTaken": "Anda sudah memiliki agen bernama {name}. Ganti dulu namanya untuk membuat satu lagi. Jika tidak ada di daftar Anda, agen itu diarsipkan atau berada di ruang kerja lain.",
                 "seeYourAgents": "Lihat agen Anda",
                 "createFailed": "{name} tidak dapat dibuat. Coba lagi.",
                 "loadFailed": "Agen siap pakai tidak dapat dimuat.",

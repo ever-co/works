@@ -200,7 +200,7 @@ The [Ever Works MCP server](./mcp-server.md) has nine Agent tools: `list_agents`
 
 **Agents → Templates** (`/agents/templates`) opens with seven Agents that need no setup: Content Marketer, SEO Auditor, Lead Researcher, Outreach Drafter, Social Scheduler, Competitive Analyst and Ada, who hands work to the right part of the team. Each card says what the Agent does. **Create** makes your own copy and opens it: a draft for your whole Workspace, with its instructions written and set to ask for your approval before it acts. Change what you like, then activate it.
 
-You can have one Agent of a name. If you already have a Content Marketer, rename it before you create another one.
+You can have one Agent of a name. If you already have a Content Marketer, rename it before you create another one. An archived Agent and one in another workspace count too.
 
 The templates of the repository are listed below them, under **More templates**.
 

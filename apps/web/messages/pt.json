@@ -2707,7 +2707,7 @@
                 "create": "Criar",
                 "createNamed": "Criar {name}",
                 "created": "{name} foi criado como rascunho. Ative-o quando quiser.",
-                "nameTaken": "Você já tem um agente chamado {name}. Renomeie-o antes de criar outro.",
+                "nameTaken": "Você já tem um agente chamado {name}. Renomeie-o antes de criar outro. Se ele não estiver na sua lista, está arquivado ou em outro espaço de trabalho.",
                 "seeYourAgents": "Ver seus agentes",
                 "createFailed": "Não foi possível criar {name}. Tente novamente.",
                 "loadFailed": "Não foi possível carregar os agentes prontos para usar.",

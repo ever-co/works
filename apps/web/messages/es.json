@@ -2738,7 +2738,7 @@
                 "create": "Crear",
                 "createNamed": "Crear {name}",
                 "created": "{name} se ha creado como borrador. Actívalo cuando quieras.",
-                "nameTaken": "Ya tienes un agente llamado {name}. Cámbiale el nombre primero para crear otro.",
+                "nameTaken": "Ya tienes un agente llamado {name}. Cámbiale el nombre primero para crear otro. Si no está en tu lista, está archivado o en otro espacio de trabajo.",
                 "seeYourAgents": "Ver tus agentes",
                 "createFailed": "No se pudo crear {name}. Inténtalo de nuevo.",
                 "loadFailed": "No se pudieron cargar los agentes listos para usar.",
