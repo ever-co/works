@@ -16122,6 +16122,13 @@
             "setValue": "החל",
             "whichNumber": "לאיזה מספר התכוונתם?"
         },
+        "searchPicker": {
+            "searchByName": "חיפוש לפי שם…",
+            "searching": "מחפש…",
+            "failed": "החיפוש לא הגיע לשרת. בדוק את החיבור ונסה שוב.",
+            "tryAgain": "נסה שוב",
+            "onlyFirst": "מוצגים רק {count, number} הראשונים. הקלד שם כדי למצוא את השאר."
+        },
         "theme": {
             "toggle": "החלף נושא",
             "switchToLight": "עבור למצב בהיר",

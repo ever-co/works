@@ -16123,6 +16123,13 @@
             "setValue": "設定",
             "whichNumber": "どちらの数値ですか？"
         },
+        "searchPicker": {
+            "searchByName": "名前で検索…",
+            "searching": "検索中…",
+            "failed": "検索がサーバーに届きませんでした。接続を確認してもう一度お試しください。",
+            "tryAgain": "もう一度試す",
+            "onlyFirst": "最初の {count, number} 件だけを表示しています。ほかの項目は名前を入力して探してください。"
+        },
         "theme": {
             "toggle": "テーマの切り替え",
             "switchToLight": "ライトモードに切り替え",

@@ -16123,6 +16123,13 @@
             "setValue": "Terapkan",
             "whichNumber": "Angka mana yang Anda maksud?"
         },
+        "searchPicker": {
+            "searchByName": "Cari berdasarkan nama…",
+            "searching": "Mencari…",
+            "failed": "Pencarian tidak sampai ke server. Periksa koneksi Anda dan coba lagi.",
+            "tryAgain": "Coba lagi",
+            "onlyFirst": "Hanya {count, number} pertama yang ditampilkan. Ketik nama untuk menemukan yang lain."
+        },
         "theme": {
             "toggle": "Ubah tema",
             "switchToLight": "Beralih ke mode terang",

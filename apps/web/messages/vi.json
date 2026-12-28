@@ -16123,6 +16123,13 @@
             "setValue": "Đặt",
             "whichNumber": "Ý bạn là số nào?"
         },
+        "searchPicker": {
+            "searchByName": "Tìm theo tên…",
+            "searching": "Đang tìm kiếm…",
+            "failed": "Yêu cầu tìm kiếm không đến được máy chủ. Hãy kiểm tra kết nối rồi thử lại.",
+            "tryAgain": "Thử lại",
+            "onlyFirst": "Chỉ hiển thị {count, number} mục đầu tiên. Nhập tên để tìm các mục còn lại."
+        },
         "theme": {
             "toggle": "Chuyển đổi chủ đề",
             "switchToLight": "Chuyển sang chế độ sáng",

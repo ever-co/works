@@ -16123,6 +16123,13 @@
             "setValue": "Ayarla",
             "whichNumber": "Hangi sayıyı kastediyorsunuz?"
         },
+        "searchPicker": {
+            "searchByName": "Ada göre ara…",
+            "searching": "Aranıyor…",
+            "failed": "Arama sunucuya ulaşmadı. Bağlantınızı kontrol edip tekrar deneyin.",
+            "tryAgain": "Tekrar dene",
+            "onlyFirst": "Yalnızca ilk {count, number} gösteriliyor. Diğerlerini bulmak için bir ad yazın."
+        },
         "theme": {
             "toggle": "Tema değiştir",
             "switchToLight": "Açık moda geç",
