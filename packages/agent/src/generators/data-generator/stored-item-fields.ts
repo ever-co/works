@@ -78,11 +78,16 @@ function brandToKeep(
         return {};
     }
     const kept: { -readonly [Field in 'brand' | 'brand_logo_url']?: ItemData[Field] } = {};
-    if (isSetByHand || !isEmpty(stored.brand)) {
+    const hasBrand = !isEmpty(stored.brand);
+    if (isSetByHand || hasBrand) {
         kept.brand = stored.brand;
     }
+    const hasPair = hasBrand && !isEmpty(stored.brand_logo_url);
+    const isBrandSettled = hasPair || edited.has('brand');
+    const isLogoWithoutBrand = foundBrand === '' && isBrandSettled;
+    const isLogoOfAnother = isAnotherBrand || isLogoWithoutBrand;
     const keepsLogo =
-        isAnotherBrand || edited.has('brand_logo_url') || isEmpty(found.brand_logo_url);
+        isLogoOfAnother || edited.has('brand_logo_url') || isEmpty(found.brand_logo_url);
     if (keepsLogo) {
         kept.brand_logo_url = stored.brand_logo_url;
     }
