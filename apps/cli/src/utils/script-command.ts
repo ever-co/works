@@ -54,6 +54,45 @@ export function missingOption(option: string, message: string): CommandRefusal {
     return new CommandRefusal('invalid', message, { option });
 }
 
+export interface OptionProblem {
+    option: string;
+    message: string;
+}
+
+/** The check of a question, used on the option that answers it. */
+export function checkOption(
+    option: string,
+    value: string | undefined,
+    check: (text: string) => string | boolean,
+): OptionProblem[] {
+    if (value === undefined) {
+        return [];
+    }
+    const result = check(value);
+    if (result === true) {
+        return [];
+    }
+    return [{ option, message: String(result) }];
+}
+
+/** Names everything that is missing or wrong at once, so a script is corrected in one go. */
+export function refuseProblems(problems: OptionProblem[]): void {
+    if (problems.length === 0) {
+        return;
+    }
+    const lines = problems.map(({ option, message }) => `${option}: ${message}`);
+    throw new CommandRefusal('invalid', lines.join('\n  '), { problems });
+}
+
+/** Reads the options before anything is asked or loaded. A wrong one ends the command. */
+export function readCommandLine<T>(read: () => T, options: ScriptOptions): T {
+    try {
+        return read();
+    } catch (error) {
+        return failCommand(error, Boolean(options.json));
+    }
+}
+
 export type Print = (...parts: unknown[]) => void;
 
 /** Lines for a person. With `--json` they stay away from the one object on standard output. */
@@ -99,6 +138,11 @@ export function failCommand(error: unknown, json = false): never {
         handleCliError(error);
     }
     process.exit(exitCodeOf(error));
+}
+
+/** True when the command goes on with what it has: `--yes`, `--json`, or no terminal. */
+export function asksNothing(options: ScriptOptions): boolean {
+    return Boolean(options.yes) || !canAsk(Boolean(options.json));
 }
 
 interface Confirmation {
