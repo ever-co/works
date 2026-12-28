@@ -38,6 +38,20 @@ export interface ScheduleFailures {
 }
 
 /**
+ * Why a schedule stopped without a person. `unknown`: it was paused before the platform kept the
+ * reason, and its last run failed.
+ */
+export type ScheduleStopReason = 'failures' | 'plan' | 'source' | 'unknown';
+
+export interface ScheduleStop {
+    reason: ScheduleStopReason;
+    /** ISO instant it stopped, null when it was not recorded. */
+    at: string | null;
+    /** Failures in a row, when they are the reason. */
+    failures: number | null;
+}
+
+/**
  * One unified schedule row returned by `GET /api/schedules`. Mirrors the
  * agent-side `ScheduleView` (kept as a local interface, matching the
  * `ActivityLogEntry` convention in `lib/api/activity-log.ts`).
@@ -65,6 +79,8 @@ export interface ScheduleEntry {
     pausedAt?: string | null;
     nextRunReasonKey?: ScheduleNextRunReasonKey | null;
     failures?: ScheduleFailures | null;
+    /** Null when it runs or somebody paused it; absent when the read did not say. */
+    stopped?: ScheduleStop | null;
     // Schedules on computers (FL-13) — workspace reads only.
     nodeId?: string | null;
     nodeName?: string | null;
@@ -173,6 +189,8 @@ export interface GetSchedulePageParams extends GetSchedulesParams {
     agentId?: string;
     status?: ScheduleStatus;
     health?: 'ok' | 'never-runs';
+    /** Only the ones that stopped without a person. */
+    stoppedOnly?: boolean;
     q?: string;
 }
 
@@ -249,6 +267,7 @@ export const schedulesAPI = {
         if (params.agentId) searchParams.set('agentId', params.agentId);
         if (params.status) searchParams.set('status', params.status);
         if (params.health) searchParams.set('health', params.health);
+        if (params.stoppedOnly) searchParams.set('stoppedOnly', 'true');
         if (params.q) searchParams.set('q', params.q);
         const query = searchParams.toString();
         return serverFetch<SchedulePage>(`/schedules/page${query ? `?${query}` : ''}`);
