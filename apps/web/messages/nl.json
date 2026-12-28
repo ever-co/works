@@ -3275,6 +3275,30 @@
                     "workspace-coordinator": {
                         "title": "Brengt werk naar de juiste plek",
                         "description": "Neemt aan wat je overdraagt, zoekt uit welk deel van het team erover gaat en geeft het door. Is dat niet duidelijk, dan vraagt hij het eerst aan jou."
+                    },
+                    "starter-spec-writer": {
+                        "title": "Specificaties waarmee je kunt bouwen",
+                        "description": "Maakt van een idee een specificatie met doelen, grenzen, user stories, gegevens en voorwaarden die zeggen wanneer het klaar is. Vraagt door waar het idee iets openlaat."
+                    },
+                    "starter-planner": {
+                        "title": "Plannen in stappen die je kunt controleren",
+                        "description": "Maakt van een goedgekeurde specificatie een plan: welke bestanden veranderen, in welke volgorde, met welke tests en risico's. Verwerkt de opmerkingen van een review."
+                    },
+                    "starter-review-coordinator": {
+                        "title": "Reviews van plannen en wijzigingen",
+                        "description": "Controleert een plan of wijziging op fouten, gaten, veiligheid en ontbrekende tests en somt op wat er moet veranderen, het ernstigste eerst. Verandert zelf niets."
+                    },
+                    "starter-plan-executor": {
+                        "title": "Bouwt wat een goedgekeurd plan zegt",
+                        "description": "Volgt een goedgekeurd plan van de eerste tot de laatste stap op de branch van de Taak, met tests en kleine commits. Stopt en vraagt waar het plan niet bij de code past."
+                    },
+                    "starter-senior-dev": {
+                        "title": "Oplossingen voor bevestigde bevindingen",
+                        "description": "Controleert de bevindingen van een review, lost de echte op met elk een test en zegt waarom de andere niet veranderen."
+                    },
+                    "starter-librarian": {
+                        "title": "Houdt de kennis actueel",
+                        "description": "Schrijft op wat er is gebouwd, welke keuzes zijn gemaakt en wat er nog te doen is, zodat de volgende het terugvindt. Verbetert pagina's die niet meer kloppen."
                     }
                 }
             },
@@ -4468,6 +4492,12 @@
                 "notPermitted": "Alleen de eigenaar, de toegewezen personen, de goedkeurders en de reviewers van deze Taak kunnen hem verplaatsen. Vraag het een van hen.",
                 "approvalNotAsked": "Alleen iemand aan wie goedkeuring is gevraagd, kan deze Taak goedkeuren of afkeuren. Vraag de eigenaar je als goedkeurder toe te voegen.",
                 "notInReview": "Deze Taak is niet in review. Verplaats hem naar In review en keur hem daarna goed of af."
+            },
+            "stepAgents": {
+                "title": "Wie doet wat",
+                "nobody": "Nog niemand",
+                "add": "{name} toevoegen",
+                "loadFailed": "Wie welke stap doet, kon niet worden geladen. Bij het starten krijgt elke stap toch zijn agent."
             }
         },
         "workflowEditor": {
