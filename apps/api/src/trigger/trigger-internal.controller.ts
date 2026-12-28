@@ -75,7 +75,7 @@ import {
     AppWorkIsolationBackfillRunner,
     type AppWorkIsolationBackfillOptions,
 } from '@ever-works/agent/tasks-domain';
-import { CredentialVersionService } from '@ever-works/agent/tasks';
+import { CredentialVersionService, type SkillCapturePayload } from '@ever-works/agent/tasks';
 import {
     FleetCheckoutReconcileService,
     FleetJobService,
@@ -111,7 +111,11 @@ import {
     MemoryFactEmbedService,
     MemoryFactSweepService,
 } from '@ever-works/agent/services';
-import { GeneratorSkillsService, SkillReadinessService } from '@ever-works/agent/skills';
+import {
+    GeneratorSkillsService,
+    SkillCaptureService,
+    SkillReadinessService,
+} from '@ever-works/agent/skills';
 import { WorkspaceBackupRunner, WorkspaceBackupService } from '@ever-works/agent/account-transfer';
 import { WorkspaceBackupRepository } from '@ever-works/agent/database';
 import {
@@ -873,6 +877,12 @@ export class TriggerInternalController implements OnModuleInit {
         // `UpstreamPullRequestsModule`. Appended LAST + `@Optional()` per the arity rule above.
         @Optional()
         private readonly upstreamStatusService?: UpstreamStatusService,
+        // Skills shelf: backs the `skill-capture-from-run` task. The worker proxy
+        // calls `draftFromRun()` over the internal RPC channel, landing here where
+        // the AI provider plugins are loaded. Provided and exported by the agent
+        // `SkillCaptureModule`. Appended LAST + `@Optional()` per the arity rule above.
+        @Optional()
+        private readonly skillCaptureService?: SkillCaptureService,
     ) {}
 
     onModuleInit() {
@@ -1091,6 +1101,16 @@ export class TriggerInternalController implements OnModuleInit {
             // Skills shelf — `skill-readiness-sweep` calls `sweepStale()`
             // here (allow-list auto-derived).
             SkillReadinessService: this.skillReadinessService,
+            // Skills shelf: `skill-capture-from-run` calls `draftFromRun()` here, and only
+            // that: a one-member facade, so accepting a draft (a person's decision) never
+            // reaches the worker. `undefined` (a loud "Unknown remote target") when the
+            // service is not bound.
+            SkillCaptureService: this.skillCaptureService
+                ? {
+                      draftFromRun: (payload: SkillCapturePayload) =>
+                          this.skillCaptureService!.draftFromRun(payload),
+                  }
+                : undefined,
             // Skills feature: a worker-hosted Work generation calls
             // `resolveForGeneration()` here (allow-list auto-derived).
             GeneratorSkillsService: this.generatorSkillsService,

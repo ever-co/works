@@ -24,7 +24,7 @@ import { DigestModule } from '@ever-works/agent/digest';
 import { SubscriptionsModule as AgentSubscriptionsModule } from '@ever-works/agent/subscriptions';
 import { FleetModule as AgentFleetModule } from '@ever-works/agent/fleet';
 import { ModelRoutingModule } from '@ever-works/agent/model-routing';
-import { SkillsModule as AgentSkillsModule } from '@ever-works/agent/skills';
+import { SkillCaptureModule, SkillsModule as AgentSkillsModule } from '@ever-works/agent/skills';
 import { AccountTransferModule } from '@ever-works/agent/account-transfer';
 import { WorkProposalsModule } from '../work-proposals/work-proposals.module';
 import { DataSyncModule } from '../data-sync/data-sync.module';
@@ -152,6 +152,9 @@ import { AppDependenciesModule } from '@ever-works/agent/app-dependencies';
         // packages/tasks) can drive `sweepStale()` over the internal RPC
         // channel every hour.
         AgentSkillsModule,
+        // Skills shelf: exposes SkillCaptureService through the remote-proxy
+        // controller for the skill-capture-from-run task.
+        SkillCaptureModule,
         // Advanced prompts feature: exposes GenerationAdvancedPromptsService
         // through the remote-proxy controller so a Work generation the
         // Trigger.dev worker runs reads the Work's saved custom prompts.

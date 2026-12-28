@@ -33,6 +33,23 @@ All routes are `@CurrentUser()`-scoped. Cross-user reads return 404.
 | DELETE | `/api/skills/:id`     | Delete (cascades to bindings). (30/min)                                                      |
 | POST   | `/api/skills/install` | Install a catalog skill at the requested scope. Body: `{slug, ownerType, ownerId}`. (60/min) |
 
+## A Skill from a finished run
+
+| Method | Path                          | Description                                                                                                                       |
+| ------ | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| POST   | `/api/skills/from-run`        | Draft a Skill from a run of yours that finished cleanly. Body: `{runId, ownerType?, ownerId?, title?, emphasis?}`. 202. (10/hour) |
+| GET    | `/api/skills/from-run/:runId` | Where it stands: `{runId, state, skillId, title, lastOutcome}`.                                                                   |
+| POST   | `/api/skills/:id/accept`      | Accept the draft. Until then no run reads it. (30/min)                                                                            |
+
+`state` is `none`, `drafting`, `needs_review` or `accepted`. `lastOutcome` is
+`drafted`, `nothing_usable`, `rejected`, `failed` or `null`. A second `POST`
+for the same run answers with the same Skill. A draft is thrown away with
+`DELETE /api/skills/:id`.
+
+A refusal is a `422` with a `code`: `runNotCompleted` (the run is still open,
+failed or was cancelled), `notProposed` (the Skill waits for no review) or
+`stillDrafting` (its text is not there yet).
+
 ## Bindings
 
 Many-to-many between Skills and targets (Agent / Work / Mission /

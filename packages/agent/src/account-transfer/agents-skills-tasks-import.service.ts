@@ -1,6 +1,6 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { AgentExportService } from '../agents/agent-export.service';
-import { SkillsService } from '../skills/skills.service';
+import { SkillsService, type CreateSkillInput } from '../skills/skills.service';
 import { SkillFilesService } from '../skills/skill-files.service';
 import {
     TasksService,
@@ -310,7 +310,7 @@ export class AgentsSkillsTasksImportService {
                         summary.skills.errors.push(scopedSkillWarning(skill.slug, skill.ownerType));
                         continue;
                     }
-                    const created = await this.skillsService.create(userId, {
+                    const input: CreateSkillInput = {
                         ownerType: 'tenant',
                         ownerId: userId,
                         title: skill.title,
@@ -319,7 +319,9 @@ export class AgentsSkillsTasksImportService {
                         frontmatter: skill.frontmatter as any,
                         slug: skill.slug,
                         version: skill.version,
-                    });
+                    };
+                    if (skill.awaitsReview === true) input.awaitsReview = true;
+                    const created = await this.skillsService.create(userId, input);
                     summary.skills.imported += 1;
 
                     // Skill files feature — the second/third whitelist places

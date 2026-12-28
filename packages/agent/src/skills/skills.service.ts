@@ -14,6 +14,7 @@ import { Repository } from 'typeorm';
 import {
     deriveSkillCardState,
     normalizeSkillTags,
+    SKILL_REVIEW_STATE_PROPOSED,
     type SkillCardState,
 } from '@ever-works/contracts';
 import type { Skill, SkillFrontmatter, SkillOwnerType } from '../entities/skill.entity';
@@ -30,6 +31,8 @@ import { assertNoSecrets } from '../utils/secret-scan';
 import { assertNoInjectionTokens } from '../utils/content-policy';
 import { findFreeSlug } from '../utils/free-slug';
 import { hasLetterOrDigit, slugifyOrHash, slugifyText } from '../utils/text.utils';
+import { newDraftMark } from './skill-capture-mark';
+import type { SkillDraft } from './skill-capture-draft';
 import { normalizeInvocationSlug } from './skill-invocation';
 import { skillBadRequest, skillConflict } from './skill-refusals';
 import { AgentRepository } from '../database/repositories/agent.repository';
@@ -54,6 +57,19 @@ export interface CreateSkillInput {
     version?: string;
     /** Optional slash command (`plan` or `/plan`); unique per user. */
     invocationSlug?: string | null;
+    /** Restored from an export where no person had accepted it yet: no run reads it before that. */
+    awaitsReview?: boolean;
+}
+
+/** The empty Skill a finished run is written into. */
+export interface CreateRunDraftInput {
+    ownerType: SkillOwnerType;
+    ownerId: string;
+    runId: string;
+    /** What the person typed, else what the Skill is called until it is written. */
+    title: string;
+    /** The person typed the title, so the Skill takes its slug from it at once. */
+    titleIsTyped: boolean;
 }
 
 export interface UpdateSkillInput {
@@ -89,6 +105,8 @@ export interface CreateBindingInput {
     priority?: number;
     injectIntoAgent?: boolean;
     injectIntoGenerator?: boolean;
+    /** For a caller outside a request. Within one, the row belongs to the workspace of the request. */
+    workspace?: { tenantId: string | null; organizationId: string | null };
 }
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -248,7 +266,7 @@ export class SkillsService {
             name: slug,
             description: input.description,
         };
-        const created = await this.skills.create({
+        const row: Partial<Skill> = {
             userId,
             ownerType: input.ownerType,
             ownerId: input.ownerId,
@@ -260,7 +278,9 @@ export class SkillsService {
             contentHash: hashBody(input.instructionsMd),
             version: input.version ?? '1.0.0',
             invocationSlug,
-        });
+        };
+        if (input.awaitsReview) row.reviewState = SKILL_REVIEW_STATE_PROPOSED;
+        const created = await this.skills.create(row);
         await this.afterSkillWrite(created);
         return created;
     }
@@ -289,6 +309,138 @@ export class SkillsService {
         if (!refreshed) throw new NotFoundException(`Skill ${id} vanished after update.`);
         await this.afterSkillWrite(refreshed);
         return refreshed;
+    }
+
+    // ── Skills drafted from a run ─────────────────────────────────
+
+    /**
+     * An empty Skill for the text of a run, waiting for a review. No run reads
+     * it before a person accepts it.
+     */
+    async createRunDraft(userId: string, input: CreateRunDraftInput): Promise<Skill> {
+        await this.assertOwnedScope(userId, input.ownerType, input.ownerId);
+        const slug = await this.runDraftSlug(input);
+        return this.skills.create({
+            userId,
+            ownerType: input.ownerType,
+            ownerId: input.ownerId,
+            slug,
+            title: input.title,
+            description: '',
+            instructionsMd: '',
+            frontmatter: { name: slug, description: '' },
+            contentHash: newDraftMark('waiting'),
+            version: '1.0.0',
+            reviewState: SKILL_REVIEW_STATE_PROPOSED,
+            capturedFromRunId: input.runId,
+        });
+    }
+
+    /**
+     * Take over a draft nobody writes any more, under the title and the owner
+     * the person asks for now. Returns `null` when somebody else took it over
+     * or deleted it in the meantime.
+     */
+    async restartRunDraft(
+        userId: string,
+        stranded: Skill,
+        input: CreateRunDraftInput,
+    ): Promise<Skill | null> {
+        await this.assertOwnedScope(userId, input.ownerType, input.ownerId);
+        const slug = await this.restartedDraftSlug(stranded, input);
+        const asked = {
+            ownerType: input.ownerType,
+            ownerId: input.ownerId,
+            slug,
+            title: input.title,
+            frontmatter: { name: slug, description: '' },
+            contentHash: newDraftMark('waiting'),
+        };
+        const isTaken = await this.skills.updateUnwrittenDraft(
+            stranded.id,
+            userId,
+            stranded.contentHash,
+            asked,
+        );
+        if (!isTaken) return null;
+        return { ...stranded, ...asked };
+    }
+
+    /**
+     * Write the text of a run into its empty Skill. Returns `null` when the
+     * Skill was deleted, taken over or written by a person since `mark` was
+     * read: their version stays.
+     */
+    async fillRunDraft(
+        userId: string,
+        id: string,
+        mark: string,
+        draft: SkillDraft,
+    ): Promise<Skill | null> {
+        assertBody(draft.body, 'instructionsMd');
+        const empty = await this.skills.findByIdAndUser(id, userId);
+        if (!empty) return null;
+        const slug = await this.writtenDraftSlug(empty, draft.title);
+        const typedDescription = empty.description;
+        const description = typedDescription || draft.description;
+        const written = await this.skills.updateUnwrittenDraft(id, userId, mark, {
+            slug,
+            title: draft.title,
+            description,
+            instructionsMd: draft.body,
+            frontmatter: { name: slug, description, tags: draft.tags },
+            contentHash: hashBody(draft.body),
+        });
+        if (!written) return null;
+        const skill = await this.skills.findByIdAndUser(id, userId);
+        if (!skill) return null;
+        await this.afterSkillWrite(skill);
+        return skill;
+    }
+
+    /** A person read the draft: from now on every run it is attached to reads it. */
+    async acceptRunDraft(userId: string, skill: Skill): Promise<Skill> {
+        await this.skills.updateByIdAndUser(skill.id, userId, { reviewState: null });
+        await this.logActivity({
+            userId,
+            skillId: skill.id,
+            actionType: ActivityActionType.SKILL_ENABLED,
+        });
+        await this.refreshReadiness(userId, skill.id);
+        return this.getOne(userId, skill.id);
+    }
+
+    private async runDraftSlug(input: CreateRunDraftInput): Promise<string> {
+        const ownSlug = `run-${input.runId.slice(0, 8)}`;
+        if (!input.titleIsTyped) return ownSlug;
+        return this.titleSlugOr(ownSlug, input.title, input.ownerType, input.ownerId);
+    }
+
+    /** Asked for the same again, the draft keeps its slug: only the draft itself has it. */
+    private async restartedDraftSlug(stranded: Skill, input: CreateRunDraftInput): Promise<string> {
+        const hasSameOwner =
+            stranded.ownerType === input.ownerType && stranded.ownerId === input.ownerId;
+        const isSameRequest = hasSameOwner && stranded.title === input.title;
+        if (isSameRequest) return stranded.slug;
+        return this.runDraftSlug(input);
+    }
+
+    private async writtenDraftSlug(empty: Skill, title: string): Promise<string> {
+        if (empty.title === title) return empty.slug;
+        return this.titleSlugOr(empty.slug, title, empty.ownerType, empty.ownerId);
+    }
+
+    /** The slug the title gives, or `fallback` when another Skill there has it. */
+    private async titleSlugOr(
+        fallback: string,
+        title: string,
+        ownerType: SkillOwnerType,
+        ownerId: string,
+    ): Promise<string> {
+        const wantedSlug = skillSlugOf({ title });
+        if (!wantedSlug) return fallback;
+        const slug = await this.findFreeSlugFor({ title }, wantedSlug, ownerType, ownerId);
+        return slug ?? fallback;
     }
 
     async remove(userId: string, id: string): Promise<{ deleted: true }> {
@@ -361,6 +513,7 @@ export class SkillsService {
             priority: input.priority ?? 100,
             injectIntoAgent: input.injectIntoAgent ?? true,
             injectIntoGenerator: input.injectIntoGenerator ?? false,
+            ...input.workspace,
         });
 
         await this.logActivity({

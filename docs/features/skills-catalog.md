@@ -242,6 +242,25 @@ description). This keeps templates forward-compatible with Skills that
 haven't landed in the catalog.
 :::
 
+## Saving a finished run as a Skill
+
+A run that went well can become a Skill, so the next run repeats it. The
+text is drafted from what the run did, and **no run uses it before a
+person has read and accepted it**.
+
+- Only a run that finished cleanly can be saved, and only by the person it
+  belongs to. One run gives one Skill: asking again answers with the same one.
+- The draft is attached to the Agent of the run unless you name something
+  else. You can also give it a title and one thing it should stress.
+- What the run saw is treated as untrusted text. Secrets, e-mail addresses,
+  phone numbers and similar personal data are taken out before the text is
+  drafted, and the draft is checked again before it is stored.
+- When a run holds nothing worth repeating, no Skill is kept.
+- An account export marks a Skill nobody has accepted yet, and an import
+  brings it back as one that still waits.
+
+The routes are on the [Skills API](/api/skills) page.
+
 ## Related pages
 
 - [Skills API](/api/skills) — catalog reads and per-user install endpoints.
