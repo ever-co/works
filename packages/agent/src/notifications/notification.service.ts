@@ -832,6 +832,8 @@ export class NotificationService {
         currentSpendCents: number;
         capCents: number;
         currency: string;
+        /** Start of the month the spend belongs to: every month is told on its own. */
+        periodStart: Date;
     }): Promise<void> {
         const isError = args.threshold === '100' || args.threshold === 'overage';
         // Security: strip HTML from pluginId (defence-in-depth vs XSS in notification messages).
@@ -853,6 +855,7 @@ export class NotificationService {
         // EW-602 review fix (Codex P2 + Greptile P1): per-Work page,
         // not the per-User /settings namespace.
         const actionUrl = `/works/${args.workId}/settings/budgets-usage`;
+        const month = args.periodStart.toISOString().slice(0, 7);
         const inApp = await this.writeInApp({
             eventKey: budgetEventKey,
             userId: args.userId,
@@ -870,7 +873,7 @@ export class NotificationService {
                 scope: args.scope,
                 pluginId: args.pluginId,
             },
-            deduplicationKey: `budget_${args.budgetId}_${args.threshold}`,
+            deduplicationKey: `budget_${args.budgetId}_${args.threshold}_${month}`,
         });
         await this.dispatchFanout({
             userId: args.userId,
