@@ -3448,7 +3448,9 @@
                 "clear": "Xóa bộ lọc",
                 "activeCount": "{count} đang áp dụng",
                 "archivedSuffix": "{name} (đã lưu trữ)",
-                "searchTooShort": "Nhập ít nhất 2 ký tự"
+                "searchTooShort": "Nhập ít nhất 2 ký tự",
+                "toolAll": "Tất cả công cụ",
+                "tool": "Công cụ"
             },
             "empty": {
                 "neverTitle": "Chưa có lượt chạy nào",
@@ -3459,7 +3461,9 @@
                 "weekTitle": "Không có gì chạy trong tuần này",
                 "monthTitle": "Không có gì chạy trong tháng này",
                 "windowBody": "Các Agent của bạn không hoạt động trong suốt khoảng thời gian này. Lùi lại hoặc tiến tới để xem các lượt chạy khác.",
-                "filtersTitle": "Không có lượt chạy nào khớp với các bộ lọc này trong khoảng thời gian này"
+                "filtersTitle": "Không có lượt chạy nào khớp với các bộ lọc này trong khoảng thời gian này",
+                "lastDaysTitle": "Không có gì chạy trong {days} ngày qua",
+                "lastDaysBody": "Các Agent của bạn không hoạt động suốt thời gian này. Chọn “Tháng” rồi lùi lại để xem các lượt chạy cũ hơn."
             },
             "errors": {
                 "loadWindow": "Chúng tôi không thể tải các lượt chạy trong khoảng thời gian này.",
@@ -3471,7 +3475,8 @@
             "loading": {
                 "day": "Đang tải các lượt chạy trong ngày này…",
                 "week": "Đang tải các lượt chạy trong tuần này…",
-                "month": "Đang tải các lượt chạy trong tháng này…"
+                "month": "Đang tải các lượt chạy trong tháng này…",
+                "lastDays": "Đang tải các lượt chạy trong {days} ngày qua…"
             },
             "table": {
                 "caption": "Lượt chạy, {window}",
@@ -3571,7 +3576,9 @@
                 "close": "Đóng biên nhận",
                 "search": "Tìm kiếm",
                 "help": "Danh sách này"
-            }
+            },
+            "lastDaysLabel": "Những ngày gần đây đến hiện tại",
+            "lastDays": "{days} ngày qua"
         },
         "shownRows": {
             "tasks": "{shown, number} trong số {total, number} Task",
@@ -8814,7 +8821,8 @@
                     "notMeasured": "Chưa đo: không có lệnh gọi nào trong kỳ này.",
                     "free": "Từ bộ nhớ đệm: {cached, number}. Thất bại: {failed, number}. Cả hai đều không dùng tín dụng.",
                     "unconfirmed": "Lệnh gọi chưa rõ ai đã trả: {count, number}."
-                }
+                },
+                "toolRuns": "Mở các lượt chạy đã dùng mục này"
             },
             "agentPlugins": {
                 "title": "Plugin Agent",
@@ -9628,7 +9636,8 @@
             "topPluginsEmpty": "Chưa có mức sử dụng nào được ghi nhận trong kỳ này.",
             "trendTitle": "Chi tiêu hằng ngày: {period}",
             "trendEmpty": "Chưa có mức sử dụng nào được ghi nhận trong kỳ này.",
-            "trendDayLabel": "Ngày {day}"
+            "trendDayLabel": "Ngày {day}",
+            "spend": "Chi tiêu"
         },
         "workCard": {
             "status": {

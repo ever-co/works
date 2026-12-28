@@ -3448,7 +3448,9 @@
                 "clear": "Filtreleri temizle",
                 "activeCount": "{count} etkin",
                 "archivedSuffix": "{name} (arşivlendi)",
-                "searchTooShort": "En az 2 karakter yazın"
+                "searchTooShort": "En az 2 karakter yazın",
+                "toolAll": "Tüm araçlar",
+                "tool": "Araç"
             },
             "empty": {
                 "neverTitle": "Henüz çalıştırma yok",
@@ -3459,7 +3461,9 @@
                 "weekTitle": "Bu hafta hiçbir şey çalışmadı",
                 "monthTitle": "Bu ay hiçbir şey çalışmadı",
                 "windowBody": "Ajanlarınız bu zaman aralığı boyunca boştaydı. Diğer çalıştırmaları görmek için geri veya ileri gidin.",
-                "filtersTitle": "Bu zaman aralığında bu filtrelerle eşleşen çalıştırma yok"
+                "filtersTitle": "Bu zaman aralığında bu filtrelerle eşleşen çalıştırma yok",
+                "lastDaysTitle": "Son {days} günde hiçbir şey çalışmadı",
+                "lastDaysBody": "Ajanlarınız tüm bu süre boyunca boştaydı. Daha eski çalıştırmaları görmek için “Ay” seçeneğini seçip geri gidin."
             },
             "errors": {
                 "loadWindow": "Bu zaman aralığındaki çalıştırmaları yükleyemedik.",
@@ -3471,7 +3475,8 @@
             "loading": {
                 "day": "Bu günün çalıştırmaları yükleniyor…",
                 "week": "Bu haftanın çalıştırmaları yükleniyor…",
-                "month": "Bu ayın çalıştırmaları yükleniyor…"
+                "month": "Bu ayın çalıştırmaları yükleniyor…",
+                "lastDays": "Son {days} günün çalıştırmaları yükleniyor…"
             },
             "table": {
                 "caption": "Çalıştırmalar, {window}",
@@ -3571,7 +3576,9 @@
                 "close": "Fişi kapat",
                 "search": "Ara",
                 "help": "Bu liste"
-            }
+            },
+            "lastDaysLabel": "Şu ana kadarki son günler",
+            "lastDays": "Son {days} gün"
         },
         "shownRows": {
             "tasks": "Gösterilen Görevler: {shown, number} / {total, number}",
@@ -8814,7 +8821,8 @@
                     "notMeasured": "Ölçülmedi: bu dönemde çağrı yok.",
                     "free": "Önbellekten: {cached, number}. Başarısız: {failed, number}. İkisi de kredi harcamaz.",
                     "unconfirmed": "Kimin ödediği belli olmayan çağrılar: {count, number}."
-                }
+                },
+                "toolRuns": "Bunu kullanan çalıştırmaları aç"
             },
             "agentPlugins": {
                 "title": "Ajan eklentileri",
@@ -9628,7 +9636,8 @@
             "topPluginsEmpty": "Bu dönemde henüz kayıtlı kullanım yok.",
             "trendTitle": "Günlük harcama: {period}",
             "trendEmpty": "Bu dönemde henüz kayıtlı kullanım yok.",
-            "trendDayLabel": "{day}. gün"
+            "trendDayLabel": "{day}. gün",
+            "spend": "Harcama"
         },
         "workCard": {
             "status": {

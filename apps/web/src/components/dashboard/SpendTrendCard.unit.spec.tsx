@@ -11,7 +11,9 @@ vi.mock('next-intl', () => ({
 // pieces so we can verify the empty state and the chart-vs-empty
 // branch without booting full render layout.
 vi.mock('recharts', () => ({
-    Bar: () => null,
+    Bar: ({ name, dataKey }: { name?: string; dataKey: string }) => (
+        <span data-testid="name-in-the-hint">{name ?? dataKey}</span>
+    ),
     BarChart: ({ children }: any) => <div data-testid="bar-chart">{children}</div>,
     ResponsiveContainer: ({ children }: any) => <div>{children}</div>,
     Tooltip: () => null,
@@ -19,6 +21,8 @@ vi.mock('recharts', () => ({
     YAxis: () => null,
 }));
 
+import { UsageBreakdownChart } from '@/components/settings/usage/UsageBreakdownChart';
+import { UsageByDayChart } from '@/components/settings/usage/UsageByDayChart';
 import { SpendTrendCard } from './SpendTrendCard';
 
 /**
@@ -59,5 +63,36 @@ describe('SpendTrendCard', () => {
         );
         expect(container.textContent).toContain('trendTitle');
         expect(container.textContent).toContain('May 2026');
+    });
+});
+
+describe('the hint of a spending chart', () => {
+    const rows = [{ key: '2026-05-01', label: '2026-05-01', units: 1, costCents: 100 }];
+
+    it.each([
+        [
+            'the dashboard',
+            <SpendTrendCard
+                key="dashboard"
+                buckets={[{ day: '2026-05-01', costCents: 100 }]}
+                currency="usd"
+                periodLabel="May 2026"
+            />,
+        ],
+        ['usage by day', <UsageByDayChart key="day" rows={rows} emptyLabel="" />],
+        [
+            'usage by model',
+            <UsageBreakdownChart
+                key="model"
+                rows={rows}
+                emptyLabel=""
+                unattributedLabel=""
+                testId="usage-by-model"
+            />,
+        ],
+    ])('names the amount in words on %s', (_name, chart) => {
+        render(chart);
+
+        expect(screen.getByTestId('name-in-the-hint').textContent).toBe('spend');
     });
 });
