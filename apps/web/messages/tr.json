@@ -14669,6 +14669,7 @@
             "resumeToast": "Sürdürüldü. Her zamanki sıklığında tetiklenir.",
             "pauseFailed": "Bu zamanlama duraklatılamadı. Hiçbir şey değiştirilmedi.",
             "resumeFailed": "Bu zamanlama sürdürülemedi. Hiçbir şey değiştirilmedi.",
+            "noAnswer": "Yanıt gelmedi. İşlemin yapılıp yapılmadığını görmek için sayfayı yenileyin.",
             "missionPause": {
                 "confirmTitle": "\"{name}\" misyonunun tamamı duraklatılsın mı?",
                 "confirmBody": "Bu sıklık misyona aittir, bu yüzden onu duraklatmak misyonun kendisini duraklatır. Misyon yeni fikir üretmeyi, dolayısıyla yeni iş çıkarmayı bırakır.",
