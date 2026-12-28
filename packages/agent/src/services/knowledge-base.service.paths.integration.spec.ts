@@ -25,6 +25,8 @@ describe('KnowledgeBaseService: one file per document', () => {
             synchronize: true,
         });
         await dataSource.initialize();
+        // The Works and organizations of these documents are ids only.
+        await dataSource.query('PRAGMA foreign_keys = OFF');
 
         const users = dataSource.getRepository(User);
         const user = await users.save(
