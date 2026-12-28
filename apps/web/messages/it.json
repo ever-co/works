@@ -3114,6 +3114,15 @@
                 "failed": "Non è stato possibile rimandare indietro il Task. Il tuo testo è ancora qui. Riprova.",
                 "cancel": "Annulla"
             },
+            "chatEdit": {
+                "field": "Il tuo messaggio",
+                "hint": "Puoi modificare un messaggio per 5 minuti dopo averlo inviato.",
+                "timeOver": "I 5 minuti per modificare questo messaggio sono passati. Copia il testo e invialo come nuovo messaggio.",
+                "saveFailed": "Non è stato possibile salvare la modifica. Il tuo testo è ancora qui. Riprova.",
+                "action": "Modifica",
+                "save": "Salva",
+                "cancel": "Annulla"
+            },
             "recurring": {
                 "section": "Programma ricorrente",
                 "promoteToRecurring": "Promuovi a ricorrente",

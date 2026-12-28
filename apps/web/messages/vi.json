@@ -3114,6 +3114,15 @@
                 "failed": "Không thể gửi trả lại Task. Nội dung của bạn vẫn còn ở đây. Hãy thử lại.",
                 "cancel": "Hủy"
             },
+            "chatEdit": {
+                "field": "Tin nhắn của bạn",
+                "hint": "Bạn có thể sửa tin nhắn trong 5 phút sau khi gửi.",
+                "timeOver": "Đã hết 5 phút để sửa tin nhắn này. Hãy sao chép nội dung và gửi thành tin nhắn mới.",
+                "saveFailed": "Không thể lưu thay đổi. Nội dung của bạn vẫn còn ở đây. Hãy thử lại.",
+                "action": "Chỉnh sửa",
+                "save": "Lưu",
+                "cancel": "Hủy"
+            },
             "recurring": {
                 "section": "Lên lịch định kỳ",
                 "promoteToRecurring": "Nâng cấp thành định kỳ",

@@ -3145,6 +3145,15 @@
                 "failed": "Die Aufgabe konnte nicht zurückgegeben werden. Ihr Text ist noch da. Versuchen Sie es noch einmal.",
                 "cancel": "Abbrechen"
             },
+            "chatEdit": {
+                "field": "Ihre Nachricht",
+                "hint": "Sie können eine Nachricht bis 5 Minuten nach dem Senden ändern.",
+                "timeOver": "Die 5 Minuten zum Ändern dieser Nachricht sind vorbei. Kopieren Sie Ihren Text und senden Sie ihn als neue Nachricht.",
+                "saveFailed": "Die Änderung konnte nicht gespeichert werden. Ihr Text ist noch da. Versuchen Sie es erneut.",
+                "action": "Bearbeiten",
+                "save": "Speichern",
+                "cancel": "Abbrechen"
+            },
             "recurring": {
                 "section": "Wiederkehrender Zeitplan",
                 "promoteToRecurring": "In eine wiederkehrende Aufgabe umwandeln",

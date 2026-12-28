@@ -3367,6 +3367,15 @@
                 "failed": "The Task could not be sent back. Your text is still here. Try again.",
                 "cancel": "Cancel"
             },
+            "chatEdit": {
+                "field": "Your message",
+                "hint": "You can change a message for 5 minutes after you sent it.",
+                "timeOver": "The 5 minutes for changing this message are over. Copy your text and send it as a new message.",
+                "saveFailed": "The change could not be saved. Your text is still here. Try again.",
+                "action": "Edit",
+                "save": "Save",
+                "cancel": "Cancel"
+            },
             "recurring": {
                 "section": "Recurring schedule",
                 "promoteToRecurring": "Promote to recurring",

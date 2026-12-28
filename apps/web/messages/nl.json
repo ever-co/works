@@ -3114,6 +3114,15 @@
                 "failed": "De Taak kon niet worden teruggestuurd. Je tekst staat er nog. Probeer het opnieuw.",
                 "cancel": "Annuleren"
             },
+            "chatEdit": {
+                "field": "Je bericht",
+                "hint": "Je kunt een bericht tot 5 minuten na het versturen wijzigen.",
+                "timeOver": "De 5 minuten om dit bericht te wijzigen zijn voorbij. Kopieer je tekst en stuur die als nieuw bericht.",
+                "saveFailed": "De wijziging kon niet worden opgeslagen. Je tekst staat er nog. Probeer het opnieuw.",
+                "action": "Bewerken",
+                "save": "Opslaan",
+                "cancel": "Annuleren"
+            },
             "recurring": {
                 "section": "Terugkerend schema",
                 "promoteToRecurring": "Bevorder naar terugkerend",
