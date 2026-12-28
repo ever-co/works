@@ -73,6 +73,14 @@ function row(id: string, over: Partial<RunLedgerRow> = {}): RunLedgerRow {
 
 describe('runs.shared', () => {
     describe('URL view state', () => {
+        it('keeps the reason a run failed for, and drops one that does not exist', () => {
+            const state = parseRunsViewState(params('g=day&reason=timeout,bad-luck'));
+
+            expect(state.filters).toEqual({ failureCodes: ['timeout'] });
+            expect(buildRunsSearch(state)).toBe('g=day&reason=timeout');
+            expect(countActiveFilters(state.filters)).toBe(1);
+        });
+
         it('round-trips granularity, date, filters and the open receipt', () => {
             const state = parseRunsViewState(
                 params(
