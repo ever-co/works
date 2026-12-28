@@ -39,6 +39,12 @@ async function succeeded(change: Promise<ActionResult>): Promise<boolean> {
     }
 }
 
+/** An unknown count stays unknown. */
+function oneLess(count: number | null): number | null {
+    if (count === null) return null;
+    return Math.max(0, count - 1);
+}
+
 function withoutKnownRows(known: Notification[], older: Notification[]): Notification[] {
     const knownIds = new Set(known.map((row) => row.id));
     return older.filter((row) => !knownIds.has(row.id));
@@ -53,7 +59,8 @@ function withoutKnownRows(known: Notification[], older: Notification[]): Notific
 export function useNotificationList(
     view: NotificationsView,
     initialPage: NotificationsPage | null,
-    initialUnreadCount: number,
+    /** Null when it could not be read. */
+    initialUnreadCount: number | null,
 ) {
     const [rows, setRows] = useState<Notification[]>(initialPage?.rows ?? []);
     const [hasOlder, setHasOlder] = useState(initialPage?.hasOlder ?? false);
@@ -119,7 +126,7 @@ export function useNotificationList(
             setRows((current) =>
                 current.map((known) => (known.id === row.id ? { ...known, isRead: true } : known)),
             );
-            setUnreadCount((count) => Math.max(0, count - 1));
+            setUnreadCount(oneLess);
         });
 
     const dismiss = (row: Notification): Promise<boolean> =>
@@ -127,7 +134,7 @@ export function useNotificationList(
             const wasInServerList = !view.unreadOnly || !row.isRead;
             if (wasInServerList) nextOffset.current -= 1;
             setRows((current) => current.filter((known) => known.id !== row.id));
-            if (!row.isRead) setUnreadCount((count) => Math.max(0, count - 1));
+            if (!row.isRead) setUnreadCount(oneLess);
         });
 
     const markAllRead = async (): Promise<boolean> => {

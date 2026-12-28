@@ -26,7 +26,8 @@ interface NotificationsClientProps {
     view: NotificationsView;
     /** Null when the first page could not be read. */
     initialPage: NotificationsPage | null;
-    initialUnreadCount: number;
+    /** Null when it could not be read. */
+    initialUnreadCount: number | null;
 }
 
 /** Every notification of the signed-in person, newest first, one page at a time. */
@@ -47,6 +48,8 @@ export function NotificationsClient({
     const hasFailed = list.firstRead !== 'idle';
     const isEmpty = !hasFailed && list.rows.length === 0 && !list.hasOlder;
     const isLoadingOlder = list.olderRead === 'loading';
+    const unreadCount = list.unreadCount ?? 0;
+    const hasUnread = unreadCount > 0 || list.rows.some((row) => !row.isRead);
 
     const openView = (next: NotificationsView) => {
         startViewChange(() => router.push(notificationsHref(next)));
@@ -82,9 +85,9 @@ export function NotificationsClient({
                 <div className="min-w-0">
                     <h1 className="text-xl font-semibold text-text dark:text-text-dark">
                         {t('title')}
-                        {list.unreadCount > 0 && (
+                        {unreadCount > 0 && (
                             <span className="ms-2 text-sm font-normal text-text-muted dark:text-text-muted-dark">
-                                {tBell('unreadCount', { count: list.unreadCount })}
+                                {tBell('unreadCount', { count: unreadCount })}
                             </span>
                         )}
                     </h1>
@@ -92,7 +95,7 @@ export function NotificationsClient({
                         {t('subtitle')}
                     </p>
                 </div>
-                {list.unreadCount > 0 && (
+                {hasUnread && (
                     <Button variant="secondary" size="sm" onClick={() => void markAllRead()}>
                         <CheckCheck className="h-3.5 w-3.5" aria-hidden="true" />
                         {tBell('markAllRead')}

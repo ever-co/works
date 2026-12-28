@@ -49,9 +49,19 @@ function notices(from: number, to: number): Notification[] {
     return Array.from({ length: to - from + 1 }, (_, index) => notification(from + index));
 }
 
-function renderList(view: NotificationsView = EVERYTHING, answer: Notification[] | null = null) {
+function renderList(
+    view: NotificationsView = EVERYTHING,
+    answer: Notification[] | null = null,
+    unreadCount: number | null = 60,
+) {
     const initialPage = answer ? toNotificationsPage(answer) : null;
-    render(<NotificationsClient view={view} initialPage={initialPage} initialUnreadCount={60} />);
+    render(
+        <NotificationsClient
+            view={view}
+            initialPage={initialPage}
+            initialUnreadCount={unreadCount}
+        />,
+    );
 }
 
 const olderButton = () => screen.queryByRole('button', { name: 'showOlder' });
@@ -110,6 +120,17 @@ describe('NotificationsClient', () => {
                 category: 'generation',
             }),
         );
+    });
+
+    it('offers to mark all as read when only their number could not be read', async () => {
+        renderList(EVERYTHING, notices(1, 2), null);
+        expect(screen.queryByText('unreadCount')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'markAllRead' }));
+
+        await waitFor(() =>
+            expect(screen.queryByRole('button', { name: 'markAllRead' })).toBeNull(),
+        );
+        expect(markAllNotificationsAsRead).toHaveBeenCalledTimes(1);
     });
 
     it('opens the link of a row from its button, and marks the row read', async () => {
