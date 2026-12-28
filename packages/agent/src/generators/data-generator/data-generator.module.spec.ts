@@ -10,6 +10,9 @@ jest.mock('../../facades/facades.module', () => ({
 jest.mock('../../pipeline/pipeline.module', () => ({
     PipelineModule: class PipelineModule {},
 }));
+jest.mock('../../services/knowledge-base.module', () => ({
+    KnowledgeBaseModule: class KnowledgeBaseModule {},
+}));
 jest.mock('@src/database', () => ({
     DatabaseModule: class DatabaseModule {},
 }));
@@ -60,7 +63,7 @@ describe('DataGeneratorModule', () => {
         expect(exports).toHaveLength(1);
     });
 
-    it('imports the documented 6 modules by name', () => {
+    it('imports the documented 7 modules by name', () => {
         const imports = meta('imports') as Array<{ name?: string }>;
         const names = imports.map((m) => m?.name);
         expect(names).toEqual(
@@ -73,9 +76,12 @@ describe('DataGeneratorModule', () => {
                 // Quality gates (audit W3 M3) — supplies PullRequestGateService.
                 // Dropping it silently un-gates both generation PRs.
                 'PolicyModule',
+                // Supplies the @Optional() KnowledgeBaseService of the site content
+                // writer. Dropping it silently writes blogs without their documents.
+                'KnowledgeBaseModule',
             ]),
         );
-        expect(imports).toHaveLength(6);
+        expect(imports).toHaveLength(7);
     });
 });
 
