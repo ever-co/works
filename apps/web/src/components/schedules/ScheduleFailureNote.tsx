@@ -5,10 +5,8 @@ import { Play, TriangleAlertIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import type { ScheduleEntry } from '@/lib/api/schedules';
+import { keepsFailing } from './schedule-failures';
 import { useResumeSchedule } from './use-resume-schedule';
-
-/** One failure can be bad luck; from two in a row the row says so. */
-const FAILURES_WORTH_SHOWING = 2;
 
 /**
  * Under the row of a recurring Task that keeps failing: how often it failed in a row, the last
@@ -26,9 +24,8 @@ export function ScheduleFailureNote({
     const resume = useResumeSchedule(schedule.id, onChanged);
     const { failures } = schedule;
 
-    if (!failures) return null;
+    if (!keepsFailing(failures)) return null;
     const autoPaused = Boolean(failures.autoPausedAt);
-    if (!autoPaused && failures.streak < FAILURES_WORTH_SHOWING) return null;
 
     const headline = autoPaused
         ? t('failures.pausedAfter', { count: failures.pausesAfter })

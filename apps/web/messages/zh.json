@@ -15780,6 +15780,7 @@
             "health": {
                 "ok": "正常",
                 "neverRuns": "永不运行",
+                "failing": "持续失败",
                 "badgeLabel": "运行状况：{status}",
                 "bannerCount": "{count, plural, other {有 # 个计划任务永远不会运行。}}",
                 "reviewAndFix": "查看",

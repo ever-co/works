@@ -15780,6 +15780,7 @@
             "health": {
                 "ok": "正常",
                 "neverRuns": "実行されません",
+                "failing": "失敗中",
                 "badgeLabel": "ヘルス: {status}",
                 "bannerCount": "{count, plural, other {# 件のスケジュールは今後実行されません。}}",
                 "reviewAndFix": "確認",

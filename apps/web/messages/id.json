@@ -15780,6 +15780,7 @@
             "health": {
                 "ok": "OK",
                 "neverRuns": "TIDAK AKAN BERJALAN",
+                "failing": "GAGAL",
                 "badgeLabel": "Kesehatan: {status}",
                 "bannerCount": "{count, plural, other {# jadwal tidak akan pernah berjalan.}}",
                 "reviewAndFix": "Tinjau",

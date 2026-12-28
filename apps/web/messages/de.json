@@ -5353,6 +5353,7 @@
             "health": {
                 "ok": "OK",
                 "neverRuns": "LÄUFT NIE",
+                "failing": "SCHLÄGT FEHL",
                 "badgeLabel": "Zustand: {status}",
                 "bannerCount": "{count, plural, one {# Zeitplan wird nie laufen.} other {# Zeitpläne werden nie laufen.}}",
                 "reviewAndFix": "Prüfen",
