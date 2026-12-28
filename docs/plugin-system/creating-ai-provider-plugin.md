@@ -56,7 +56,7 @@ When the platform needs AI -- generating a work listing, running the conversatio
 
 ## Prerequisites
 
-- **Node.js** >= 20
+- **Node.js** >= 26
 - **pnpm** as the package manager (never npm or yarn)
 - The Ever Works monorepo cloned and dependencies installed (`pnpm install`)
 - Familiarity with TypeScript and async/await
