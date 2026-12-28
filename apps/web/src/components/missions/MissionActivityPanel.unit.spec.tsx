@@ -29,11 +29,16 @@ function event(
     };
 }
 
-function draw(props: { isOwner?: boolean; version?: number } = {}) {
-    const { isOwner = true, version = 0 } = props;
+function draw(props: { isOwner?: boolean; isScheduled?: boolean; version?: number } = {}) {
+    const { isOwner = true, isScheduled = true, version = 0 } = props;
     return (
         <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
-            <MissionActivityPanel missionId="m1" isOwner={isOwner} version={version} />
+            <MissionActivityPanel
+                missionId="m1"
+                isOwner={isOwner}
+                isScheduled={isScheduled}
+                version={version}
+            />
         </NextIntlClientProvider>
     );
 }
@@ -68,6 +73,18 @@ describe('MissionActivityPanel', () => {
         expect(within(rows[3]).getByText('3 new Ideas')).toBeTruthy();
         expect(within(rows[4]).getByText('Mission created')).toBeTruthy();
         expect(screen.queryByText('Show more')).toBeNull();
+    });
+
+    it('names no schedule for the run of a one-time Mission', async () => {
+        getMissionActivityAction.mockResolvedValue({
+            data: [event('1', 'mission_tick', { outcome: 'tasks-filed', tasksFiled: 3 })],
+            meta: { total: 1 },
+        });
+
+        render(draw({ isScheduled: false }));
+
+        expect(await screen.findByText('3 Tasks filed')).toBeTruthy();
+        expect(screen.queryByText('Ran on its schedule')).toBeNull();
     });
 
     it('adds the next page under the first and shows no event twice', async () => {

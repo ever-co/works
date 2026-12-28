@@ -35,10 +35,12 @@ function withoutRepeats(
 export function MissionActivityPanel({
     missionId,
     isOwner,
+    isScheduled,
     version = 0,
 }: {
     missionId: string;
     isOwner: boolean;
+    isScheduled: boolean;
     /** Changes when the page did something that writes an event; the box then reads again. */
     version?: number;
 }) {
@@ -109,6 +111,7 @@ export function MissionActivityPanel({
                         <ActivityRow
                             key={entry.id}
                             entry={entry}
+                            isScheduled={isScheduled}
                             t={t}
                             when={relativeTimeText(entry.createdAt)}
                             exactTime={dateTimeText(entry.createdAt)}
@@ -148,16 +151,18 @@ export function MissionActivityPanel({
 
 function ActivityRow({
     entry,
+    isScheduled,
     t,
     when,
     exactTime,
 }: {
     entry: MissionActivityEntry;
+    isScheduled: boolean;
     t: MissionTranslator;
     when: string;
     exactTime: string;
 }) {
-    const { title, notes } = missionActivityText(entry, t);
+    const { title, notes } = missionActivityText(entry, isScheduled, t);
     const hasStopped = entry.actionType === STOPPED_ACTION_TYPE;
     const dotColor = hasStopped ? 'bg-danger' : 'bg-border dark:bg-border-dark';
 
