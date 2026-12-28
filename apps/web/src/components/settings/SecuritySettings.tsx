@@ -7,7 +7,9 @@ import {
     type ConnectedIdentitiesCardProps,
 } from '@/components/settings/ConnectedIdentitiesCard';
 import { SignedInPlacesCard } from '@/components/settings/SignedInPlacesCard';
+import { FirstPassword } from '@/components/settings/FirstPassword';
 import type { AccountSessionList } from '@/lib/api/account-sessions';
+import type { PasswordState } from '@/lib/auth/password-state';
 
 interface SecuritySettingsProps {
     user: {
@@ -22,9 +24,10 @@ interface SecuritySettingsProps {
     everId?: ConnectedIdentitiesCardProps;
     /** Where the person is signed in, `null` when it could not be read. */
     sessions: AccountSessionList | null;
+    passwordState: PasswordState;
 }
 
-export function SecuritySettings({ user, everId, sessions }: SecuritySettingsProps) {
+export function SecuritySettings({ user, everId, sessions, passwordState }: SecuritySettingsProps) {
     const t = useTranslations('dashboard.settings.security');
 
     return (
@@ -36,7 +39,11 @@ export function SecuritySettings({ user, everId, sessions }: SecuritySettingsPro
                 <p className="text-text-muted dark:text-text-muted-dark text-sm">{t('subtitle')}</p>
             </div>
 
-            <ChangePasswordForm />
+            {passwordState === 'set' ? (
+                <ChangePasswordForm />
+            ) : (
+                <FirstPassword state={passwordState} email={user.email} />
+            )}
 
             {/* APW-12 — Connected identities (renders nothing when there is nothing to show) */}
             {everId ? <ConnectedIdentitiesCard {...everId} /> : null}

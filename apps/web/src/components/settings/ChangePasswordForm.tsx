@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { PasswordLink } from '@/components/settings/PasswordLink';
 import { updatePassword } from '@/app/actions/settings';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
@@ -85,6 +86,7 @@ export function ChangePasswordForm() {
                         placeholder={t('changePassword.placeholders.current')}
                     />
                 </div>
+                <PasswordLink text={t('firstPassword.unknownCurrent')} />
 
                 {/* New Password */}
                 <div className="relative">
