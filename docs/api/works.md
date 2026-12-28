@@ -48,9 +48,28 @@ All endpoints require [authentication](./authentication.md).
 | `GET`  | `/api/works/:id/config`           | Get work config (cached)           |
 | `GET`  | `/api/works/:id/website-settings` | Get website settings               |
 | `PUT`  | `/api/works/:id/website-settings` | Update website settings            |
+| `GET`  | `/api/works/:id/site-content`     | Read the home page copy            |
+| `PUT`  | `/api/works/:id/site-content`     | Save the home page copy            |
 | `GET`  | `/api/works/:id/count`            | Get item count and status (cached) |
 | `GET`  | `/api/works/:id/categories-tags`  | Get categories and tags (cached)   |
 | `GET`  | `/api/works/:id/history`          | Get generation history (paginated) |
+
+### Home Page Copy
+
+A blog, website, landing page or knowledge base keeps the texts of its home page and its About page in `site.yml` of the data repository. `GET /api/works/:id/site-content` answers them with a `version`; `PUT` saves them. Reading needs access to the work, saving needs the editor role. Every other kind answers `404`.
+
+```bash
+curl -X PUT http://localhost:3100/api/works/:id/site-content \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{"version": "<version of the GET>", "content": {"name": "Harbor Coffee", "tagline": "...", "description": "...", "author": "...", "hero": {"title": "Fresh coffee", "highlight": "every week", "subtitle": "..."}}}'
+```
+
+- Send back the copy you read with your changes. A section you leave out stays as it is; an entry (a plan, a question) you leave out of its list is removed. Keys the API does not name stay in the file.
+- `version` is the one of the copy you changed. When somebody else, a run or a commit changed the file meanwhile, the save answers `409` with `code: "SITE_CONTENT_CHANGED"` and writes nothing.
+- A save commits to the main branch of the data repository and has a live site on the `web` template rebuilt. With `"createPullRequest": true` it opens a pull request instead, and the published copy stays as it is until you merge it.
+- `content` is `null` until the first run has written the copy. A save then answers `409` with `code: "SITE_CONTENT_NOT_GENERATED"`.
+- A text that is missing or too long answers `400` with `code: "SITE_CONTENT_INVALID"`, and `field` names it, for example `pricing.plans.1.price`.
 
 ## AI Generation
 

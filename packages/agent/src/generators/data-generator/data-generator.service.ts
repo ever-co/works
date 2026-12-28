@@ -62,7 +62,11 @@ import { WorksConfigWriterService } from '@src/works-config/services/works-confi
 import { worksConfigSpecSource } from '@src/works-config/works-config-spec';
 import type { ResolvedWorksConfig } from '@src/works-config/services/works-config.service';
 import { redactSecrets } from '../../utils/secret-scan';
-import { commitAndPushChange } from '../../utils/git-push.utils';
+import {
+    commitAndPushChange,
+    commitAndPushOnce,
+    type CheckoutChange,
+} from '../../utils/git-push.utils';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../../utils/shared-checkout.utils';
 import {
     pullAndRead,
@@ -75,6 +79,7 @@ import { SiteContentGeneratorService } from '../site-content/site-content-genera
 import { isSiteContentProfile, resolveGenerationProfile } from '../site-content/generation-profile';
 import { readEntriesPerRun, type EntriesPerRunSource } from '../site-content/entries-per-run';
 import { SITE_CONTENT_OUTPUT_KEY, type SiteContent } from '../site-content/site-content.types';
+import type { SiteContentEdit, StoredSiteCopy } from '../site-content/site-content.edit';
 import { STORE_DATA_CONFIG, withStoreCatalogBrief, withStorePrices } from './store-catalog';
 import { assignItemSlugs, slugOfItem } from './item-slugs';
 import { keepSavedEntries, keepSavedSettings, savedItemSlugs } from './saved-meanwhile';
@@ -213,6 +218,39 @@ export type WebsiteCustomMenu = {
  * the list as the checkout holds it and answers the list to write, and what goes back to the caller.
  */
 export type DataListChange<T, R> = (entries: T[]) => { entries: T[]; result: R };
+
+/** The site copy (`site.yml`) as its file holds it. */
+export type StoredSiteContent = { source: string; content: StoredSiteCopy };
+
+/** What a save of the site copy left behind. */
+export type SavedSiteContent = {
+    /** The copy as written. */
+    content: StoredSiteCopy;
+    /** The text of the published file: the one the save read when it was only proposed. */
+    source: string;
+    changed: SiteContentEdit['changed'];
+    /** The commit that published the change, when the git provider can tell. */
+    commit: string | null;
+    pullRequest: { number: number; url: string; branch: string } | null;
+};
+
+/** How a change that is proposed instead of published is presented. */
+type ProposedChange<T> = {
+    branchPrefix: string;
+    title: string;
+    body: (written: T) => string;
+};
+
+/** The change is on its branch, but the checks of the Work let no pull request open for it. */
+export class PullRequestWithheldError extends Error {
+    constructor(public readonly branch: string) {
+        super(
+            `No pull request was opened because the checks of this Work did not pass. ` +
+                `Your change is on the branch ${branch} of the data repository.`,
+        );
+        this.name = PullRequestWithheldError.name;
+    }
+}
 
 /** What a save of the website settings changes in `.works/works.yml`. */
 type WebsiteSettingsChange = {
@@ -1501,6 +1539,76 @@ export class DataGeneratorService {
     }
 
     /**
+     * The site copy of a content kind as its file stands, or null when no run has written one. A
+     * repository that can't be read, or a file that is no copy any more, throws.
+     */
+    async getSiteContent(work: Work, user: User): Promise<StoredSiteContent | null> {
+        return this.readRepository(readForPage, work, user, (data) =>
+            data.readSiteContentFile<StoredSiteCopy>(),
+        );
+    }
+
+    /**
+     * Change the site copy as its file stands. `edit` gets the stored copy, read again after the
+     * pull that follows a refused push, and may refuse the change by throwing. A change that says
+     * nothing new is not committed. With `propose` the change goes to a branch of its own and a pull
+     * request, and the published copy stays as it is.
+     */
+    async changeSiteContent(
+        work: Work,
+        user: User,
+        edit: (stored: StoredSiteContent | null) => SiteContentEdit,
+        options: { propose?: boolean } = {},
+    ): Promise<SavedSiteContent> {
+        const unchanged: { saved?: SavedSiteContent } = {};
+        const write = async (data: DataRepository, touched: string[]) => {
+            const stored = await data.readSiteContentFile<StoredSiteCopy>();
+            const { next, changed } = edit(stored);
+            if (stored && changed.length === 0) {
+                unchanged.saved = { ...stored, changed, commit: null, pullRequest: null };
+                throw new NothingToCommitError();
+            }
+            const content = this.redactSiteContent(work, next) as StoredSiteCopy;
+            touched.push(SITE_CONTENT_FILE);
+            await data.writeSiteContent(content);
+            return { content, changed, before: stored?.source ?? '' };
+        };
+        const message = 'update home page copy';
+        try {
+            if (options.propose) {
+                const proposed = await this.proposeDataChange(work, user, message, write, {
+                    branchPrefix: 'update-home-page',
+                    title: `Update home page copy - ${format(new Date(), 'MM/dd/yyyy HH:mm')}`,
+                    body: ({ changed }) => this.siteContentPullRequestBody(changed),
+                });
+                const { content, changed, before } = proposed.written;
+                const { pullRequest } = proposed;
+                return { content, source: before, changed, commit: null, pullRequest };
+            }
+            let published = { source: '', commit: null as string | null };
+            const written = await this.commitDataChange(work, user, message, write, async (dir) => {
+                const data = await DataRepository.create(dir, getWorkDefaultDataConfig(work));
+                const file = await data.readSiteContentFile();
+                const commit = await this.gitFacade.resolveRef(work.gitProvider, dir, 'HEAD');
+                published = { source: file?.source ?? '', commit };
+            });
+            const { content, changed } = written;
+            return { content, changed, ...published, pullRequest: null };
+        } catch (error) {
+            if (error instanceof NothingToCommitError && unchanged.saved) {
+                return unchanged.saved;
+            }
+            throw error;
+        }
+    }
+
+    private siteContentPullRequestBody(changed: SiteContentEdit['changed']): string {
+        const parts = changed.map((part) => `- ${part}`).join('\n');
+        const platform = `[${config.branding.getAppName()}](${config.branding.getPlatformWebsite()})`;
+        return `Update the home page copy in \`${SITE_CONTENT_FILE}\`:\n\n${parts}\n\nGenerated by ${platform}`;
+    }
+
+    /**
      * Write a change into the Work's data repository, then commit and push it. A push refused
      * because somebody pushed after the pull is tried once more on top of their commits: `write`
      * runs again on a repository read anew, since this one keeps what it read the first time.
@@ -1508,45 +1616,110 @@ export class DataGeneratorService {
      * back for those only. The change takes the turn of the Work's item calls on the shared copy,
      * so that it is never taken back while one of them is between its write and its commit, and
      * nothing pulls over what one of them staged. A Work without a repository is refused first.
+     * `afterPush` reads the pushed copy while the turn still lasts.
      */
     private async commitDataChange<T>(
         work: Work,
         user: User,
         message: string,
         write: (data: DataRepository, touched: string[]) => Promise<T>,
+        afterPush?: (dir: string) => Promise<void>,
     ): Promise<T> {
         assertWorkHasRepository(work);
+        return inTurnOnSharedCheckout(dataCheckoutOf(work), async () => {
+            const change = await this.dataChangeInCheckout(work, user, message, write);
+            const written = await commitAndPushChange(this.gitFacade, change);
+            await afterPush?.(change.dir);
+            return written;
+        });
+    }
+
+    /**
+     * Write a change into the Work's data repository on a branch of its own and open a pull request
+     * for it, in the Work's turn on the shared copy, which is back on its main branch afterwards.
+     */
+    private async proposeDataChange<T>(
+        work: Work,
+        user: User,
+        message: string,
+        write: (data: DataRepository, touched: string[]) => Promise<T>,
+        proposal: ProposedChange<T>,
+    ): Promise<{ written: T; pullRequest: { number: number; url: string; branch: string } }> {
+        assertWorkHasRepository(work);
+        return inTurnOnSharedCheckout(dataCheckoutOf(work), async () => {
+            const change = await this.dataChangeInCheckout(work, user, message, write);
+            const { provider, owner, repo, dir, gitOptions } = change;
+            const base = await this.gitFacade.getMainBranch(provider, dir);
+            if (!base) {
+                throw new BadRequestException(
+                    `The data repository ${owner}/${repo} has no main branch to open a pull request against.`,
+                );
+            }
+            const branch = await this.gitFacade.switchBranch(
+                provider,
+                dir,
+                `${proposal.branchPrefix}-${Date.now()}`,
+                true,
+            );
+            try {
+                const written = await commitAndPushOnce(this.gitFacade, change);
+                if (!(await this.prAllowed(work, dir))) {
+                    throw new PullRequestWithheldError(branch);
+                }
+                const { number, url } = await this.gitFacade.createPullRequest(
+                    {
+                        owner,
+                        repo,
+                        head: branch,
+                        base,
+                        title: proposal.title,
+                        body: proposal.body(written),
+                    },
+                    gitOptions,
+                );
+                return { written, pullRequest: { number, url, branch } };
+            } finally {
+                await this.gitFacade.switchBranch(provider, dir, base).catch((error: unknown) => {
+                    const reason = error instanceof Error ? error.message : String(error);
+                    this.logger.warn(`${dir} stays on the branch ${branch}: ${reason}`);
+                });
+            }
+        });
+    }
+
+    /** A change of the Work's data repository, in its shared copy pulled up to date. */
+    private async dataChangeInCheckout<T>(
+        work: Work,
+        user: User,
+        message: string,
+        write: (data: DataRepository, touched: string[]) => Promise<T>,
+    ): Promise<CheckoutChange<T>> {
         const workOwner = this.getWorkOwner(work);
         const committer = work.resolveCommitter(user);
+        const owner = work.getRepoOwner();
         const repo = work.getDataRepo();
         const gitOptions = {
             userId: workOwner.id,
             providerId: work.gitProvider,
             workId: work.id,
         };
+        const dir = await this.gitFacade.cloneOrPull({ owner, repo, committer }, gitOptions);
 
-        return inTurnOnSharedCheckout(dataCheckoutOf(work), async () => {
-            const dest = await this.gitFacade.cloneOrPull(
-                { owner: work.getRepoOwner(), repo, committer },
-                gitOptions,
-            );
-
-            return commitAndPushChange(this.gitFacade, {
-                provider: work.gitProvider,
-                owner: work.getRepoOwner(),
-                repo,
-                dir: dest,
-                committer,
-                gitOptions,
-                writeAndStage: async (touched) => {
-                    const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
-                    const written = await write(data, touched);
-                    await this.gitFacade.addAll(work.gitProvider, data.dir, { paths: touched });
-                    return written;
-                },
-                commitMessage: () => message,
-            });
-        });
+        return {
+            provider: work.gitProvider,
+            owner,
+            repo,
+            dir,
+            committer,
+            gitOptions,
+            writeAndStage: async (touched) => {
+                const data = await DataRepository.create(dir, getWorkDefaultDataConfig(work));
+                const written = await write(data, touched);
+                await this.gitFacade.addAll(work.gitProvider, data.dir, { paths: touched });
+                return written;
+            },
+            commitMessage: () => message,
+        };
     }
 
     async count(work: Work, user: User) {
