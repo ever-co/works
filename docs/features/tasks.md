@@ -392,7 +392,7 @@ The Task's owner adds somebody with the **+** next to a list and takes them off 
 
 - **A person** can open the Task from then on, also when it is private, and can [move it](#who-can-move-a-task). Removing them ends that, unless its visibility still lets them in. An assignee is notified at once, an approver when the Task moves to **In review**.
 - **An Agent assignee** starts when the Task [moves to In progress](#moving-to-in-progress), in place of the Task's own **Agent** in the Details panel.
-- **An approver** holds the Task: it cannot move to **Done** until every approver has approved.
+- **An approver** holds the Task: it cannot move to **Done** until every approver has approved. An Agent approves only a Task that has a pull request, and never its own work, so choose a person for any other Task.
 
 When you are asked for your approval and the Task is **In review**, the panel opens with **Approve** and **Reject**. You can change your answer for as long as the Task stays in review. Nobody sees these buttons for somebody else.
 

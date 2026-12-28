@@ -31,11 +31,18 @@ function matches(person: TaskPersonToAdd, search: string): boolean {
     return text.includes(wanted);
 }
 
+/** What the role means here. A Task that needs no approval does not wait for its approvers. */
+function hintOf(role: TaskRole, approvalRequired: boolean): TaskRole {
+    if (role === 'approvers' && !approvalRequired) return 'reviewers';
+    return role;
+}
+
 /** Pick a person or an Agent for one role. Rendered while it is open, so it always starts afresh. */
 export function TaskPersonDialog({
     taskId,
     organizationId,
     role,
+    approvalRequired,
     present,
     onClose,
     onAdded,
@@ -43,6 +50,7 @@ export function TaskPersonDialog({
     taskId: string;
     organizationId: string | null;
     role: TaskRole;
+    approvalRequired: boolean;
     present: readonly TaskPerson[];
     onClose: () => void;
     onAdded: () => void;
@@ -105,7 +113,14 @@ export function TaskPersonDialog({
                     <DialogTitle className="text-sm font-semibold text-text dark:text-text-dark">
                         {t(`add.${role}`)}
                     </DialogTitle>
-                    <DialogDescription className="text-xs">{t(`hints.${role}`)}</DialogDescription>
+                    <DialogDescription className="text-xs">
+                        {t(`hints.${hintOf(role, approvalRequired)}`)}
+                    </DialogDescription>
+                    {role === 'approvers' && (
+                        <p className="mt-1 text-xs text-text-secondary dark:text-text-secondary-dark">
+                            {t('hints.agentApprovers')}
+                        </p>
+                    )}
                 </DialogHeader>
 
                 <div className="relative">

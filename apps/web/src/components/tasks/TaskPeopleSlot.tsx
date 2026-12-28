@@ -26,6 +26,7 @@ async function LoadedTaskPeople({ task }: { task: Task }) {
             inReview={task.status === 'in_review'}
             meId={me?.id ?? null}
             canChange={me?.id === task.userId}
+            approvalRequired={task.requireAllApprovers}
             people={people}
         />
     );
