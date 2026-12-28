@@ -89,6 +89,36 @@ describe('SlackConnectorPlugin', () => {
 		});
 	});
 
+	describe('validateConnection, for a person who waits', () => {
+		const settings = { botToken: 'xoxb-123' };
+
+		it('names the workspace once Slack has taken the token', async () => {
+			authTestMock.mockResolvedValueOnce({ team_id: 'T1', team: 'Garden' });
+			await expect(plugin.validateConnection(settings)).resolves.toEqual({
+				success: true,
+				message: 'Connected to Garden.',
+				details: { team: 'Garden', teamId: 'T1' }
+			});
+			expect(clientOptionsMock.mock.calls[0][0]).toMatchObject({ retryConfig: { retries: 0 }, timeout: 10_000 });
+		});
+
+		it('asks nobody without a token', async () => {
+			const check = await plugin.validateConnection({});
+			expect(check).toMatchObject({ success: false, details: { code: 'token_missing' } });
+			expect(authTestMock).not.toHaveBeenCalled();
+		});
+
+		it.each([
+			['a refused token', 'slack_webapi_platform_error', 'invalid_auth', 'token_refused'],
+			['a problem of Slack', 'slack_webapi_platform_error', 'internal_error', 'not_checked'],
+			['no answer', 'slack_webapi_request_error', undefined, 'not_checked']
+		])('tells %s apart', async (_case, code, error, expected) => {
+			authTestMock.mockRejectedValueOnce(Object.assign(new Error('no'), { code, data: { error } }));
+			const check = await plugin.validateConnection(settings);
+			expect(check).toMatchObject({ success: false, details: { code: expected } });
+		});
+	});
+
 	describe('send', () => {
 		it('posts text + blocks via chat.postMessage and returns the message ts', async () => {
 			postMessageMock.mockResolvedValueOnce({ ok: true, channel: 'C0123456789', ts: '1700000000.000100' });
