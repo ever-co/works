@@ -2859,7 +2859,7 @@
                 "failing": "Recent runs are failing",
                 "errorCount": "{count, plural, one {# error} other {# errors}}",
                 "pausesAfter": "{count, plural, one {pauses after # consecutive failure} other {pauses after # consecutive failures}}",
-                "lastRunStatus": "last run {status}",
+                "lastRunStatus": "last heartbeat run {status}",
                 "capabilities": "Capabilities",
                 "capabilitiesEmpty": "No capabilities set yet."
             },

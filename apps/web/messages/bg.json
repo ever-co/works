@@ -2646,7 +2646,7 @@
                 "failing": "Последните изпълнения са неуспешни",
                 "errorCount": "{count, plural, one {# грешка} other {# грешки}}",
                 "pausesAfter": "{count, plural, one {минава на пауза след # пореден неуспех} other {минава на пауза след # поредни неуспеха}}",
-                "lastRunStatus": "последно изпълнение: {status}",
+                "lastRunStatus": "последно изпълнение по пулс: {status}",
                 "capabilities": "Възможности",
                 "capabilitiesEmpty": "Все още няма зададени възможности."
             },

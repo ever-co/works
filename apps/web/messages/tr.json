@@ -2615,7 +2615,7 @@
                 "failing": "Son çalıştırmalar başarısız oluyor",
                 "errorCount": "{count, plural, one {# hata} other {# hata}}",
                 "pausesAfter": "{count, plural, one {# başarısızlıktan sonra duraklatılır} other {art arda # başarısızlıktan sonra duraklatılır}}",
-                "lastRunStatus": "son çalıştırma: {status}",
+                "lastRunStatus": "kalp atışıyla son çalıştırma: {status}",
                 "capabilities": "Yetkinlikler",
                 "capabilitiesEmpty": "Henüz yetkinlik belirlenmedi."
             },

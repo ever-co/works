@@ -2615,7 +2615,7 @@
                 "failing": "हाल के रन विफल हो रहे हैं",
                 "errorCount": "{count, plural, one {# त्रुटि} other {# त्रुटियाँ}}",
                 "pausesAfter": "{count, plural, one {# विफलता के बाद रुकता है} other {लगातार # विफलताओं के बाद रुकता है}}",
-                "lastRunStatus": "पिछला रन: {status}",
+                "lastRunStatus": "हार्टबीट का पिछला रन: {status}",
                 "capabilities": "क्षमताएँ",
                 "capabilitiesEmpty": "अभी तक कोई क्षमता तय नहीं की गई है।"
             },

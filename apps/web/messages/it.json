@@ -2615,7 +2615,7 @@
                 "failing": "Le ultime esecuzioni non vanno a buon fine",
                 "errorCount": "{count, plural, one {# errore} other {# errori}}",
                 "pausesAfter": "{count, plural, one {va in pausa dopo # errore} other {va in pausa dopo # errori consecutivi}}",
-                "lastRunStatus": "ultima esecuzione: {status}",
+                "lastRunStatus": "ultima esecuzione da heartbeat: {status}",
                 "capabilities": "Capacità",
                 "capabilitiesEmpty": "Nessuna capacità ancora impostata."
             },

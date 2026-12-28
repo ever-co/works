@@ -2615,7 +2615,7 @@
                 "failing": "Các lượt chạy gần đây đang thất bại",
                 "errorCount": "{count, plural, other {# lỗi}}",
                 "pausesAfter": "{count, plural, other {tạm dừng sau # lần thất bại liên tiếp}}",
-                "lastRunStatus": "lượt chạy cuối: {status}",
+                "lastRunStatus": "lượt chạy cuối theo nhịp đập: {status}",
                 "capabilities": "Khả năng",
                 "capabilitiesEmpty": "Chưa đặt khả năng nào."
             },

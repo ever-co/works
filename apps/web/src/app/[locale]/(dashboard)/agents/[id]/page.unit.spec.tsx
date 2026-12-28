@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 
 /**
  * The Dashboard tab's Idle behavior tile names each value the API stores
@@ -29,13 +31,20 @@ vi.mock('next-intl/server', async () => {
     };
 });
 vi.mock('@/lib/api/agents', () => ({
-    agentsAPI: { get: getAgent, listAttachments: vi.fn().mockResolvedValue([]) },
+    agentsAPI: {
+        get: getAgent,
+        getIdentity: vi.fn().mockResolvedValue(null),
+        listAttachments: vi.fn().mockResolvedValue([]),
+    },
 }));
 vi.mock('@/lib/fleet-flags', () => ({ isFleetEnabled: () => false }));
 vi.mock('@/components/agents/AgentAttachmentsPanel', () => ({ AgentAttachmentsPanel: () => null }));
 vi.mock('@/components/agents/AgentGuardrailsCard', () => ({ AgentGuardrailsCard: () => null }));
+vi.mock('@/components/agents/AgentIdentityCard', () => ({ AgentIdentityCard: () => null }));
 vi.mock('@/components/agents/AgentSessionsBlock', () => ({ AgentSessionsBlock: () => null }));
-vi.mock('@/components/ui/show-datetime', () => ({ ShowDateTime: () => null }));
+vi.mock('@/components/ui/show-datetime', () => ({
+    ShowDateTime: ({ value }: { value: string }) => <time>{value}</time>,
+}));
 vi.mock('@/components/ai/conversations/ConversationEntryButtons', () => ({
     MessageAgentButton: () => null,
 }));
@@ -67,8 +76,17 @@ function agent(idleBehavior: string, overrides: Record<string, unknown> = {}) {
     };
 }
 
+async function renderDashboard() {
+    const dashboard = await AgentDashboardPage({ params: Promise.resolve({ id: 'agent-1' }) });
+    render(
+        <NextIntlClientProvider locale={page.locale} messages={localeMessages(page.locale)}>
+            {dashboard}
+        </NextIntlClientProvider>,
+    );
+}
+
 async function idleBehaviorTile(): Promise<HTMLElement> {
-    render(await AgentDashboardPage({ params: Promise.resolve({ id: 'agent-1' }) }));
+    await renderDashboard();
     const tile = screen.getByText('Idle behavior').parentElement?.parentElement;
     if (!tile) throw new Error('The Idle behavior tile is not rendered');
     return tile;
@@ -122,7 +140,7 @@ describe('Agent Dashboard tab in the language of the page', () => {
     async function renderPage(locale: string, overrides: Record<string, unknown>) {
         page.locale = locale;
         getAgent.mockResolvedValue(agent('propose', overrides));
-        render(await AgentDashboardPage({ params: Promise.resolve({ id: 'agent-1' }) }));
+        await renderDashboard();
     }
 
     it('counts one error and several failures with the right form of each', async () => {
@@ -131,7 +149,7 @@ describe('Agent Dashboard tab in the language of the page', () => {
         expect(screen.getByText('Recent runs are failing')).toBeInTheDocument();
         expect(
             screen.getByText(
-                '1 error · pauses after 3 consecutive failures · last run stopped by the budget',
+                '1 error · pauses after 3 consecutive failures · last heartbeat run stopped by the budget',
             ),
         ).toBeInTheDocument();
     });
@@ -141,9 +159,26 @@ describe('Agent Dashboard tab in the language of the page', () => {
 
         expect(
             screen.getByText(
-                '0 errors · pauses after 3 consecutive failures · last run interrupted',
+                '0 errors · pauses after 3 consecutive failures · last heartbeat run interrupted',
             ),
         ).toBeInTheDocument();
+    });
+
+    it('shows the last run of any kind, like the list of Agents', async () => {
+        const latestRun = { status: 'failed', finishedAt: '2026-12-27T21:00:00.000Z' };
+        const heartbeat = { lastRunAt: '2026-12-26T08:00:00.000Z', lastRunStatus: 'completed' };
+        await renderPage('en', { latestRun, ...heartbeat });
+
+        const tile = screen.getByText('Last run').parentElement?.parentElement;
+        expect(tile).toHaveTextContent('2026-12-27T21:00:00.000Z');
+        expect(screen.getByText(/ · last heartbeat run completed$/)).toBeInTheDocument();
+    });
+
+    it('shows the last heartbeat where the newest run is not known', async () => {
+        await renderPage('en', { lastRunAt: '2026-12-26T08:00:00.000Z' });
+
+        const tile = screen.getByText('Last run').parentElement?.parentElement;
+        expect(tile).toHaveTextContent('2026-12-26T08:00:00.000Z');
     });
 
     it('writes nothing in English on a German page', async () => {

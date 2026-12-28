@@ -2646,7 +2646,7 @@
                 "failing": "Die letzten Ausführungen schlagen fehl",
                 "errorCount": "{count, plural, one {# Fehler} other {# Fehler}}",
                 "pausesAfter": "{count, plural, one {pausiert nach # Fehlschlag} other {pausiert nach # Fehlschlägen in Folge}}",
-                "lastRunStatus": "letzte Ausführung: {status}",
+                "lastRunStatus": "letzte Ausführung per Herzschlag: {status}",
                 "capabilities": "Funktionen",
                 "capabilitiesEmpty": "Noch keine Funktionen festgelegt."
             },

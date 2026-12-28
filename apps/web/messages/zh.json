@@ -2615,7 +2615,7 @@
                 "failing": "最近的运行出现失败",
                 "errorCount": "{count, plural, other {# 个错误}}",
                 "pausesAfter": "{count, plural, other {连续失败 # 次后暂停}}",
-                "lastRunStatus": "上次运行：{status}",
+                "lastRunStatus": "上次心跳运行：{status}",
                 "capabilities": "能力",
                 "capabilitiesEmpty": "尚未设置任何能力。"
             },

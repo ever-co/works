@@ -2646,7 +2646,7 @@
                 "failing": "Les dernières exécutions échouent",
                 "errorCount": "{count, plural, one {# erreur} other {# erreurs}}",
                 "pausesAfter": "{count, plural, one {se met en pause après # échec} other {se met en pause après # échecs consécutifs}}",
-                "lastRunStatus": "dernière exécution : {status}",
+                "lastRunStatus": "dernière exécution par battement : {status}",
                 "capabilities": "Capacités",
                 "capabilitiesEmpty": "Aucune capacité définie pour l'instant."
             },

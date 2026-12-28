@@ -2615,7 +2615,7 @@
                 "failing": "Eksekusi terbaru gagal",
                 "errorCount": "{count, plural, other {# kesalahan}}",
                 "pausesAfter": "{count, plural, other {dijeda setelah # kegagalan berturut-turut}}",
-                "lastRunStatus": "eksekusi terakhir: {status}",
+                "lastRunStatus": "eksekusi terakhir oleh detak jantung: {status}",
                 "capabilities": "Kemampuan",
                 "capabilitiesEmpty": "Belum ada kemampuan yang ditetapkan."
             },

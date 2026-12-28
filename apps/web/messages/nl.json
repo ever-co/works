@@ -2615,7 +2615,7 @@
                 "failing": "Recente runs mislukken",
                 "errorCount": "{count, plural, one {# fout} other {# fouten}}",
                 "pausesAfter": "{count, plural, one {pauzeert na # mislukking} other {pauzeert na # mislukkingen op rij}}",
-                "lastRunStatus": "laatste run: {status}",
+                "lastRunStatus": "laatste run door hartslag: {status}",
                 "capabilities": "Mogelijkheden",
                 "capabilitiesEmpty": "Nog geen mogelijkheden ingesteld."
             },

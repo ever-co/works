@@ -2615,7 +2615,7 @@
                 "failing": "การรันในช่วงนี้ล้มเหลว",
                 "errorCount": "{count, plural, other {ข้อผิดพลาด # รายการ}}",
                 "pausesAfter": "{count, plural, other {หยุดชั่วคราวเมื่อล้มเหลวติดต่อกัน # ครั้ง}}",
-                "lastRunStatus": "รันล่าสุด: {status}",
+                "lastRunStatus": "รันล่าสุดจากฮาร์ตบีต: {status}",
                 "capabilities": "ความสามารถ",
                 "capabilitiesEmpty": "ยังไม่ได้กำหนดความสามารถ"
             },
