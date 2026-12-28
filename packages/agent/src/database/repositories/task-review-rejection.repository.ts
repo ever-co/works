@@ -253,4 +253,18 @@ export class TaskReviewRejectionRepository {
         );
         return result.affected ?? 0;
     }
+
+    /**
+     * The run that was given these rows by a RESUME never began: its owner took
+     * back the answer it was started for. A resume writes `consumedAt` at once
+     * ({@link markConsumed}), so {@link releaseCarried} would not find them.
+     * Only for a run that is known never to have read them.
+     */
+    async releaseUnread(runId: string): Promise<number> {
+        const result = await this.repository.update(
+            { consumedByRunId: runId },
+            { consumedByRunId: null, consumedAt: null },
+        );
+        return result.affected ?? 0;
+    }
 }

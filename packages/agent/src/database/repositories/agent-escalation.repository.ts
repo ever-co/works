@@ -261,6 +261,29 @@ export class AgentEscalationRepository {
     }
 
     /**
+     * Open an escalation again because its owner took the resolution back.
+     * Only one THEY resolved: a card an Agent or the platform closed is not
+     * theirs to withdraw. The withdrawn words stay on the Inbox item.
+     */
+    async reopen(id: string, userId: string): Promise<boolean> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(AgentEscalation)
+            .set({
+                status: 'open' as AgentEscalationStatus,
+                resolvedByUserId: null,
+                resolutionNote: null,
+                resolvedAt: null,
+            })
+            .where('id = :id', { id })
+            .andWhere('userId = :userId', { userId })
+            .andWhere('status = :resolved', { resolved: 'resolved' })
+            .andWhere('resolvedByUserId = :resolvedBy', { resolvedBy: userId })
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
      * The open `queued-too-long` escalation of one run, if any. Read by its
      * `dedupKey` — the sweeper files these with the derived default key
      * (`queued-too-long:<runId>`), which is UNIQUE-indexed, so this is one
