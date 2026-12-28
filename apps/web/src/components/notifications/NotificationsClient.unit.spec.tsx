@@ -112,6 +112,15 @@ describe('NotificationsClient', () => {
         );
     });
 
+    it('opens the link of a row from its button, and marks the row read', async () => {
+        const linked = { ...notification(1), actionUrl: '/works/w1', actionLabel: 'Open the Work' };
+        renderList(EVERYTHING, [linked]);
+        fireEvent.click(screen.getByRole('button', { name: /Open the Work/ }));
+
+        expect(push).toHaveBeenCalledWith('/works/w1');
+        await waitFor(() => expect(markNotificationAsRead).toHaveBeenCalledWith('n1'));
+    });
+
     it('says that older ones could not be loaded and keeps the button', async () => {
         renderList(EVERYTHING, notices(1, 51));
         getNotifications.mockRejectedValue(new Error('offline'));

@@ -110,9 +110,13 @@ export function NotificationItem({
                             {relativeTimeText(notification.createdAt)}
                         </span>
                         {notification.actionUrl && notification.actionLabel && (
-                            <span className="text-xs font-medium text-primary dark:text-primary-dark">
+                            // Its click reaches the row, which marks it read and opens the link.
+                            <button
+                                type="button"
+                                className="cursor-pointer text-end text-xs font-medium text-primary dark:text-primary-dark"
+                            >
                                 {notification.actionLabel} <TextArrow />
-                            </span>
+                            </button>
                         )}
                     </div>
                 </div>
