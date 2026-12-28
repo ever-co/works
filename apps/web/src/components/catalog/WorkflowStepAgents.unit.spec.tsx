@@ -11,7 +11,7 @@ const { refresh, saveStepAgentsAction } = vi.hoisted(() => ({
     saveStepAgentsAction: vi.fn(),
 }));
 
-vi.mock('@/i18n/navigation', () => ({ useRouter: () => ({ refresh }) }));
+vi.mock('@/i18n/navigation', () => ({ Link: 'a', useRouter: () => ({ refresh }) }));
 vi.mock('@/app/actions/workflows', () => ({
     saveStepAgentsAction,
     stopWorkflowRunAction: vi.fn(),
