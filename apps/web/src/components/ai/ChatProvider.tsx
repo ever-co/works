@@ -178,6 +178,8 @@ interface ChatContextValue {
     setSelectedModel: (modelId: string | null) => void;
     conversationId: string | null;
     conversations: ConversationSummary[];
+    /** The list was read at least once, so an empty one means that there are no chats. */
+    conversationsKnown: boolean;
     conversationsLoading: boolean;
     /** The latest read of the list failed; `conversations` holds what was there before. */
     conversationsFailed: boolean;
@@ -287,6 +289,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
         removeRow: removeConversation,
     } = usePagedChats<ConversationSummary>(readConversations);
     const conversations = useMemo(() => conversationRows ?? [], [conversationRows]);
+    const conversationsKnown = conversationRows !== null;
     const conversationsLoading = latestRead === 'loading';
     const conversationsFailed = latestRead === 'failed';
     const olderConversations = useMemo<OlderConversations>(
@@ -767,6 +770,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
             setSelectedModel: handleSetSelectedModel,
             conversationId,
             conversations,
+            conversationsKnown,
             conversationsLoading,
             conversationsFailed,
             olderConversations,
@@ -799,6 +803,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
             handleSetSelectedModel,
             conversationId,
             conversations,
+            conversationsKnown,
             conversationsLoading,
             conversationsFailed,
             olderConversations,
