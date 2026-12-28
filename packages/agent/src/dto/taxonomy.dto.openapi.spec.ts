@@ -50,8 +50,10 @@ describe('categories, tags and collections in the OpenAPI document', () => {
         ['UpdateCategoryDto', UpdateCategoryDto, false],
         ['UpdateCollectionDto', UpdateCollectionDto, false],
         ['UpdateTagDto', UpdateTagDto, false],
-    ])('%s needs a name: %s', (_name, dto, isRequired) => {
-        expect(describedField(dto, 'name').required).toBe(isRequired);
+    ])('%s says whether it needs a name', (_name, dto, isRequired) => {
+        // A field nothing is said about counts as required in the document.
+        const { required = true } = describedField(dto, 'name');
+        expect(required).toBe(isRequired);
     });
 
     it.each<[string, Dto]>([
