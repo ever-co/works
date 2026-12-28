@@ -30,6 +30,9 @@ function printPaused(agent: PausedAgent, options: PauseOptions): void {
     const name = plainText(agent.name);
     if (agent.alreadyPaused) {
         console.log(chalk.yellow(`${name} was already paused.`));
+        if (options.note) {
+            console.log(chalk.yellow('Your note is not saved: the one of the first pause stays.'));
+        }
     } else {
         console.log(chalk.green(`✓ ${name} is paused and takes no new work.`));
     }

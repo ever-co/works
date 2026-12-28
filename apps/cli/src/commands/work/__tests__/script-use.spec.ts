@@ -7,6 +7,14 @@ const api = vi.hoisted(() => ({
     getWork: vi.fn(),
     deleteWork: vi.fn(),
     updateWork: vi.fn(),
+    checkDeployCapability: vi.fn(),
+    getDeployProviders: vi.fn(),
+    lookupExistingDeployment: vi.fn(),
+    getDeployTeamsForWork: vi.fn(),
+    deployWebsite: vi.fn(),
+    getWorkPlugins: vi.fn(),
+    enableWorkPlugin: vi.fn(),
+    disableWorkPlugin: vi.fn(),
 }));
 
 vi.mock('inquirer', () => ({ default: { prompt } }));
@@ -25,8 +33,11 @@ vi.mock('../../../services/api.service', () => ({
     GenerationMethod: { CREATE_UPDATE: 'create-update', RECREATE: 'recreate' },
 }));
 vi.mock('../../../utils/terminal', () => ({ canAsk: () => false }));
+vi.mock('../../../utils/wait', () => ({ wait: vi.fn(async () => undefined) }));
 
 import { deleteCommand } from '../delete';
+import { deployCommand } from '../deploy';
+import { pluginsCommand } from '../plugins';
 import { statusCommand } from '../status';
 import { updateCommand } from '../update';
 
@@ -125,5 +136,114 @@ describe('a Work command in a script', () => {
         const waited = await run(statusCommand, ['recipes', '--json', '--wait']);
         expect(waited.code).toBe(1);
         expect(waited.output.error.hint).toBe('No answer from the model.');
+    });
+
+    describe('while it waits for a generation', () => {
+        const withStatus = (status: string) => ({
+            work: { id: 'work-1', slug: 'recipes', name: 'Recipes', generateStatus: { status } },
+        });
+
+        it('goes on when the API does not answer for a moment', async () => {
+            api.getWork
+                .mockResolvedValueOnce(withStatus('generating'))
+                .mockRejectedValueOnce(new Error('timeout of 30000ms exceeded'))
+                .mockRejectedValueOnce({ response: { status: 502 } })
+                .mockResolvedValueOnce(withStatus('generated'));
+
+            const { code, output } = await run(statusCommand, ['recipes', '--json', '--wait']);
+
+            expect(code).toBe(0);
+            expect(output.data.generationStatus).toBe('generated');
+        });
+
+        it('stops at once when it may no longer read the Work', async () => {
+            const refusal = { response: { status: 403 }, message: 'Forbidden' };
+            api.getWork
+                .mockReset()
+                .mockResolvedValueOnce(withStatus('generating'))
+                .mockRejectedValue(refusal);
+
+            const { code } = await run(statusCommand, ['recipes', '--json', '--wait']);
+
+            expect(code).toBe(1);
+            expect(api.getWork).toHaveBeenCalledTimes(2);
+        });
+
+        it.each([
+            { args: ['recipes', '--wait'], code: 130 },
+            { args: ['recipes'], code: 0 },
+        ])('ends with $code after Ctrl+C on $args', async ({ args, code }) => {
+            const listen = vi.spyOn(process, 'on').mockImplementation(() => process);
+            await run(statusCommand, args);
+            const interrupt = listen.mock.calls.find(([event]) => event === 'SIGINT')![1];
+
+            expect(() => interrupt()).toThrow(`exit ${code}`);
+        });
+    });
+
+    describe('that deploys', () => {
+        beforeEach(() => {
+            const work = {
+                id: 'work-1',
+                slug: 'recipes',
+                deployProvider: 'vercel',
+                generateStatus: { status: 'generated' },
+            };
+            api.getWork.mockResolvedValue({ work });
+            api.checkDeployCapability.mockResolvedValue({ canDeploy: true });
+            api.getDeployProviders.mockResolvedValue({ providers: [] });
+            api.lookupExistingDeployment.mockResolvedValue({ found: false });
+            api.deployWebsite.mockReset();
+        });
+
+        it.each([
+            { args: ['--team', 'bakery'], method: api.getDeployTeamsForWork },
+            { args: ['--provider', 'vercel'], method: api.getDeployProviders },
+        ])('says that the list behind $args.0 could not be read', async ({ args, method }) => {
+            method.mockRejectedValue({ response: { status: 503 }, message: 'Unavailable' });
+
+            const { code } = await run(deployCommand, ['recipes', '--yes', '--json', ...args]);
+
+            expect(code).toBe(1);
+            expect(api.deployWebsite).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('that changes two plugins at once', () => {
+        const swap = ['recipes', '--enable', 'new-search', '--disable', 'old-search', '--json'];
+
+        beforeEach(() => {
+            const plugin = { category: 'search', capabilities: ['search'] };
+            const plugins = [
+                { ...plugin, pluginId: 'new-search', name: 'New', workEnabled: false },
+                { ...plugin, pluginId: 'old-search', name: 'Old', workEnabled: true },
+            ];
+            api.getWorkPlugins.mockResolvedValue({ plugins });
+            api.enableWorkPlugin.mockReset().mockResolvedValue({});
+            api.disableWorkPlugin.mockReset().mockResolvedValue({});
+        });
+
+        it('changes nothing before both are confirmed', async () => {
+            const { code } = await run(pluginsCommand, swap);
+
+            expect(code).toBe(2);
+            expect(api.enableWorkPlugin).not.toHaveBeenCalled();
+        });
+
+        it('changes nothing when one of them is unknown', async () => {
+            const args = ['recipes', '--enable', 'new-search', '--disable', 'typo', '--yes'];
+            const { code } = await run(pluginsCommand, [...args, '--json']);
+
+            expect(code).toBe(1);
+            expect(api.enableWorkPlugin).not.toHaveBeenCalled();
+        });
+
+        it('changes both with --yes', async () => {
+            const { code } = await run(pluginsCommand, [...swap, '--yes']);
+
+            expect(code).toBe(0);
+            expect(api.enableWorkPlugin).toHaveBeenCalledWith('work-1', 'new-search', {});
+            expect(api.disableWorkPlugin).toHaveBeenCalledWith('work-1', 'old-search');
+        });
     });
 });

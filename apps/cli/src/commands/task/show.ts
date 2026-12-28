@@ -37,7 +37,8 @@ interface TaskDetail {
     url: string;
     work: (Named & { slug: string }) | null;
     agent: (Named & { status: string }) | null;
-    subtasks: Task[];
+    /** Null when the platform did not give them: only the owner reads them. */
+    subtasks: Task[] | null;
     pullRequest: PullRequest | null;
     lastRun: AgentRun | null;
     spend: { totalCents: number; currency: string } | null;
@@ -113,7 +114,7 @@ async function loadDetail(reference: string, options: ShowOptions): Promise<Task
         url,
         work,
         agent,
-        subtasks: subtasks ?? [],
+        subtasks,
         pullRequest,
         lastRun,
         spend,
@@ -158,8 +159,25 @@ function factsOf(detail: TaskDetail): string[][] {
     return facts.map(([name, value]) => [chalk.gray(`${name}:`), value]);
 }
 
-function printSubtasks(subtasks: Task[]): void {
-    if (subtasks.length === 0) {
+/** A colleague may open the Task and still not see these, which must not read as "there are none". */
+function missingPartsOf({ task, work, agent, subtasks, spend }: TaskDetail): string[] {
+    const parts: [string, boolean][] = [
+        ['Work', Boolean(task.workId) && work === null],
+        ['Agent', Boolean(task.agentId) && agent === null],
+        ['sub-tasks', subtasks === null],
+        ['cost', spend === null],
+    ];
+    return parts.filter(([, isMissing]) => isMissing).map(([name]) => name);
+}
+
+function printMissingParts(names: string[]): void {
+    if (names.length > 0) {
+        console.log(chalk.gray(`\nThe platform did not show you: ${names.join(', ')}.`));
+    }
+}
+
+function printSubtasks(subtasks: Task[] | null): void {
+    if (!subtasks || subtasks.length === 0) {
         return;
     }
     const done = subtasks.filter((task) => task.status === 'done').length;
@@ -186,6 +204,7 @@ function printDetail(detail: TaskDetail): void {
         console.log(`\n${plainText(task.description)}`);
     }
     printSubtasks(detail.subtasks);
+    printMissingParts(missingPartsOf(detail));
     const result = lastRun?.errorMessage ?? lastRun?.summary;
     if (result) {
         console.log(chalk.bold('\nWhat the last run said'));

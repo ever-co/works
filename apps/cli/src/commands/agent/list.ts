@@ -1,6 +1,8 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
 import type { AgentStatusDto } from '@ever-works/contracts';
+import { loadAllPages } from '../../services/all-pages';
+import { readCount, readOffset } from '../../utils/count-option';
 import { oneLine } from '../../utils/plain-text';
 import { runPlatformCommand } from '../../utils/platform-command';
 import { addJsonOption, type ScriptOptions } from '../../utils/script-command';
@@ -18,6 +20,10 @@ interface ListOptions extends ScriptOptions {
     offset?: string;
 }
 
+type Filter = Pick<ListOptions, 'status' | 'search'>;
+
+const MAX_LIMIT = 200;
+
 interface ListedAgent extends Agent {
     state: AgentStatusDto | null;
 }
@@ -27,25 +33,38 @@ interface AgentList {
     total: number;
 }
 
-async function listAgents(options: ListOptions): Promise<AgentList> {
-    let workId: string | undefined;
+/** The Agents made for a Work and the ones assigned to it. The platform lists them apart. */
+async function loadAgentsOfWork(workId: string, filter: Filter): Promise<Agent[]> {
+    const [own, assigned] = await Promise.all([
+        loadAllPages<Agent>('/agents', { ...filter, workId }),
+        loadAllPages<Agent>('/agents', { ...filter, assignedWorkId: workId }),
+    ]);
+    const agents = new Map([...own, ...assigned].map((agent) => [agent.id, agent]));
+    return [...agents.values()];
+}
+
+async function loadPage(options: ListOptions): Promise<{ page: Agent[]; total: number }> {
+    const { status, search } = options;
+    const limit = readCount(options.limit, '--limit', MAX_LIMIT);
+    const offset = readOffset(options.offset) ?? 0;
     if (options.work) {
-        workId = await resolveWorkId(options.work);
+        const workId = await resolveWorkId(options.work);
+        const agents = await loadAgentsOfWork(workId, { status, search });
+        return { page: agents.slice(offset, offset + limit), total: agents.length };
     }
-    const page = await fleetRequest<AgentPage>({
+    const { data, meta } = await fleetRequest<AgentPage>({
         method: 'GET',
         path: '/agents',
-        query: {
-            status: options.status,
-            workId,
-            search: options.search,
-            limit: options.limit,
-            offset: options.offset,
-        },
+        query: { status, search, limit, offset },
     });
-    const states = await loadStates(page.data);
-    const agents = page.data.map((agent) => ({ ...agent, state: states.get(agent.id) ?? null }));
-    return { agents, total: page.meta.total };
+    return { page: data, total: meta.total };
+}
+
+async function listAgents(options: ListOptions): Promise<AgentList> {
+    const { page, total } = await loadPage(options);
+    const states = await loadStates(page);
+    const agents = page.map((agent) => ({ ...agent, state: states.get(agent.id) ?? null }));
+    return { agents, total };
 }
 
 function describeLatestRun({ latestRun }: Agent): string {

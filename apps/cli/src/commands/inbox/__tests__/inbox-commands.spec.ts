@@ -89,6 +89,26 @@ describe('works inbox', () => {
         expect(text).toContain('works agent follow a1 r1');
     });
 
+    it('does not promise that an Agent works on when no run took the answer', async () => {
+        http.post.mockResolvedValue({ data: { item: QUESTION, routed: 'none', restart: 'none' } });
+
+        const { code, text } = await run(replyCommand, ID, 'The staging one');
+
+        expect(code).toBe(0);
+        expect(text).toContain('No run was waiting for it.');
+        expect(text).not.toContain('is sent');
+    });
+
+    it('does not drop the text a session would not get next to a choice', async () => {
+        message = { ...QUESTION, sourceType: 'fleet-session' };
+
+        const { code, text } = await run(replyCommand, ID, 'Only today', '--choose', 'staging');
+
+        expect(code).toBe(2);
+        expect(text).toContain('write a text or use --choose, not both');
+        expect(http.post).not.toHaveBeenCalled();
+    });
+
     it('says when a message was answered and what the answer was', async () => {
         const answered = {
             ...QUESTION,
@@ -123,8 +143,10 @@ describe('works inbox', () => {
         canAsk.mockReturnValue(true);
         prompt.mockResolvedValue({ proceed: false });
 
-        const { text } = await run(replyCommand, ID, '--choose', 'approve');
+        const { text } = await run(replyCommand, ID, 'Only on Monday', '--choose', 'approve');
 
+        const [[question]] = prompt.mock.calls;
+        expect(JSON.stringify(question)).toContain('Approve: Only on Monday');
         expect(text).toContain('Nothing was sent.');
         expect(http.post).not.toHaveBeenCalled();
     });

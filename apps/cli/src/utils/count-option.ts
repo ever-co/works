@@ -14,3 +14,11 @@ export function readCount(value: string, option: string, max?: number): number {
     }
     return count;
 }
+
+/** How many rows `--offset` skips. */
+export function readOffset(value: string | undefined): number | undefined {
+    if (value === undefined || value === '0') {
+        return undefined;
+    }
+    return readCount(value, '--offset');
+}

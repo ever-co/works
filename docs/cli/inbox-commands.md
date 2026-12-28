@@ -30,7 +30,7 @@ works inbox reply 7c0f… "Use the staging database"
 
 ## Answer a question
 
-A question may offer answers. `works inbox show` lists them, and `--choose` takes the short word or the whole label. You can add a text to the choice, or write only a text. When an Agent works on with your answer, the command prints how to follow it.
+A question may offer answers. `works inbox show` lists them, and `--choose` takes the short word or the whole label. You can add a text to the choice, or write only a text. A session on one of your computers takes only one of the two. When an Agent works on with your answer, the command prints how to follow it.
 
 An answer is sent once. When the message was already answered, the command says when, prints the answer it got, and ends with exit code `1`.
 

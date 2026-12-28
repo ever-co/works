@@ -30,12 +30,13 @@ export interface CompletionNode {
     children: CompletionNode[];
 }
 
-/** The tree of a commander program (hidden help commands left out). */
+/** The tree of a commander program (hidden options and help commands left out). */
 export function completionTree(command: Command): CompletionNode {
     return {
         name: command.name(),
         aliases: command.aliases(),
         options: command.options
+            .filter((option) => !option.hidden)
             .map((option) => option.long ?? option.short ?? '')
             .filter((flag) => flag.length > 0),
         children: command.commands

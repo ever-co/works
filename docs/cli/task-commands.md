@@ -65,7 +65,7 @@ works task list --agent Builder --json | jq -r '.data.data[].slug'
 works task run T-12 --wait --timeout 60 && works task diff T-12 > change.patch
 ```
 
-`works task diff` prints the patch alone on standard output and the totals on standard error. The platform cuts a very large change; the command then says so and names the pull request.
+`works task diff` prints the patch alone on standard output and the totals on standard error. A file without lines to show, such as a picture, is named on standard error and stays out of the patch, so `git apply` takes the rest. The platform cuts a very large change; the command then says so and names the pull request.
 
 ## Move it
 

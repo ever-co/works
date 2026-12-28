@@ -15,8 +15,12 @@ const WAITING_REASONS: Record<string, string> = {
     'concurrency-limit': 'as many runs as allowed are going on; it starts when one ends',
     'insufficient-credits': 'there are not enough credits; it starts when you add some',
     'agent-paused': 'the Agent is paused; it starts when you resume it',
+    'work-paused': 'the Work is paused; it starts when you resume it',
+    'work-budget': 'the budget of the Work is used up; it starts when that allows more again',
     'kill-switch': 'all work is stopped under Settings → Fleet; it starts when you clear that',
     'app-changes-paused': 'changes to apps are paused; it starts when they resume',
+    'model-usage-limit': 'the usage limit of the model is reached; it goes on when that resets',
+    'waiting-for-runner': 'none of your computers can take it now; it starts when one can',
 };
 
 /** Why a run has not started, or null when it only waits for its turn. */
