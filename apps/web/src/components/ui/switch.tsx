@@ -10,6 +10,8 @@ export interface SwitchProps {
     label?: string;
     helperText?: string;
     className?: string;
+    /** The name of a switch whose text stands elsewhere on the screen. */
+    'aria-label'?: string;
     /** Forwarded onto the inner `role="switch"` button so tests can target the
      *  actual interactive control (the props interface is closed — without an
      *  explicit passthrough a hyphenated attribute never reaches the DOM). */
@@ -37,6 +39,7 @@ const Switch = React.forwardRef<HTMLDivElement, SwitchProps>(
             label,
             helperText,
             className,
+            'aria-label': ariaLabel,
             'data-testid': dataTestId,
         },
         ref,
@@ -59,6 +62,7 @@ const Switch = React.forwardRef<HTMLDivElement, SwitchProps>(
                 <button
                     type="button"
                     role="switch"
+                    aria-label={ariaLabel}
                     data-testid={dataTestId}
                     aria-checked={checked}
                     disabled={disabled}
