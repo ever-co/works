@@ -764,7 +764,8 @@ export class DataRepository {
         }
     }
 
-    async getItems() {
+    /** The items of the Work. With `articles` off, each one only holds what its own file says. */
+    async getItems({ articles = true }: { articles?: boolean } = {}) {
         const items = await fs.readdir(this.dataDir, { withFileTypes: true });
         const promises = items
             .filter((item) => item.isDirectory())
@@ -776,6 +777,9 @@ export class DataRepository {
                     return null;
                 }
 
+                if (!articles) {
+                    return this.readItemFile(slug);
+                }
                 return this.getItem(slug);
             });
 

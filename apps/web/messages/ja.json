@@ -9747,6 +9747,7 @@
                         "update": "既存の項目を更新",
                         "skipHint": "スキップする重複行: {count}",
                         "updateHint": "上書きする既存の項目: {count}",
+                        "updateKeeps": "ファイルに列がない項目はそのまま残ります。空のセルは値を消します。",
                         "status": "新しい項目の既定ステータス",
                         "pending": "保留中",
                         "published": "公開済み",

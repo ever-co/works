@@ -9747,6 +9747,7 @@
                         "update": "Zaktualizuj istniejące elementy",
                         "skipHint": "Zduplikowane wiersze do pominięcia: {count}",
                         "updateHint": "Istniejące elementy do nadpisania: {count}",
+                        "updateKeeps": "To, co nie ma kolumny w pliku, pozostaje bez zmian. Pusta komórka usuwa wartość.",
                         "status": "Domyślny status nowych elementów",
                         "pending": "Oczekujący",
                         "published": "Opublikowany",

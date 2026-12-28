@@ -9747,6 +9747,7 @@
                         "update": "Mevcut öğeleri güncelle",
                         "skipHint": "Atlanacak yinelenen satırlar: {count}",
                         "updateHint": "Üzerine yazılacak mevcut öğeler: {count}",
+                        "updateKeeps": "Dosyada sütunu olmayan her şey olduğu gibi kalır. Boş hücre değeri kaldırır.",
                         "status": "Yeni öğelerin varsayılan durumu",
                         "pending": "Beklemede",
                         "published": "Yayınlandı",

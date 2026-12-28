@@ -49,6 +49,25 @@ export const ALL_IMPORT_FIELDS = [...REQUIRED_IMPORT_FIELDS, ...OPTIONAL_IMPORT_
 
 export type ImportFieldName = (typeof ALL_IMPORT_FIELDS)[number];
 
+/** Fields an empty cell takes away from an item that an import updates. The slug names the item. */
+export const CLEARABLE_IMPORT_FIELDS: ReadonlyArray<ImportFieldName> = [
+    'tags',
+    'featured',
+    'order',
+    'brand',
+    'brand_logo_url',
+    'images',
+];
+
+/**
+ * Fields whose empty cell a row tells about. An empty `categories` cell takes nothing away by
+ * itself: it says that the required `category` is the only one of the item.
+ */
+export const EMPTIED_IMPORT_FIELDS: ReadonlyArray<ImportFieldName> = [
+    ...CLEARABLE_IMPORT_FIELDS,
+    'categories',
+];
+
 /**
  * Fields whose values are arrays serialised as `value1;value2;value3`.
  */

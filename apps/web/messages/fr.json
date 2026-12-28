@@ -10013,6 +10013,7 @@
                         "update": "Mettre à jour les éléments existants",
                         "skipHint": "Lignes en double à ignorer : {count}",
                         "updateHint": "Éléments existants à remplacer : {count}",
+                        "updateKeeps": "Ce qui n’a pas de colonne dans le fichier reste tel quel. Une cellule vide retire la valeur.",
                         "status": "Statut par défaut des nouveaux éléments",
                         "pending": "En attente",
                         "published": "Publié",

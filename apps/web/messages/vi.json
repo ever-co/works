@@ -9747,6 +9747,7 @@
                         "update": "Cập nhật các mục đã có",
                         "skipHint": "Số hàng trùng lặp sẽ bỏ qua: {count}",
                         "updateHint": "Số mục đã có sẽ bị ghi đè: {count}",
+                        "updateKeeps": "Những gì không có cột trong tệp sẽ giữ nguyên. Ô trống sẽ xóa giá trị.",
                         "status": "Trạng thái mặc định cho mục mới",
                         "pending": "Đang chờ",
                         "published": "Đã xuất bản",

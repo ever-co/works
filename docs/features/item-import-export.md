@@ -113,6 +113,14 @@ On export, an item with exactly one category fills `category` and leaves `catego
 
 A row is an item you already have when it has that item's `slug`, its `source_url` or, with `slug` left empty, its `name`. The preview marks it **Duplicate**, and **Duplicate handling** decides whether it is skipped or written over the item.
 
+**Update existing items** lays the columns of your file over the item, cell by cell:
+
+- A field **without a column** in the file stays as it is. That is so for tags, images or brand when you leave their column out, and always for what the contract has no column for: the price, the collection, the badges, the links to other items, the body and every field somebody added by hand.
+- A column that is there with an **empty cell** takes the value away: no tags, no images, not featured, no order, no brand, no logo.
+- The `category` column **alone** changes the first category of an item, and its other categories stay. With a `categories` column whose cell is empty, the item is only in the one that `category` names.
+- A row that says what the item already says changes nothing, so a commit holds only the items you really edited.
+- A new `source_url` sets the item's health to _unchecked_; with the same one the last check stays.
+
 Different names can lead to the same slug: "C", "C++" and "C#" all give `c`. The first one gets `c` and the next ones `c-2` and `c-3`, so none of them takes the place of another. Two rows with one name and two source URLs are two items as well. A name without Latin letters gets a slug such as `item-3f9a1c07be`. Importing the same file again finds the same items by their source URL.
 
 When the signs disagree, the `slug` counts first, then the source URL together with the name, then the name, then the source URL alone. With `Update existing items` each item is written once per file: a second row for the same item is reported with its row number and not written, and a row with another name becomes an item of its own.
@@ -261,7 +269,7 @@ Use Work Import to bring an existing directory or awesome-list repository onto t
 | `400 code: RowCountExceeded`                               | The file has more rows than `import_max_rows`. Raise the cap (up to 2000) or split the file.                                              |
 | `400 code: ParseError` on an Excel file                    | Legacy `.xls` binary or a password-protected workbook. Re-save as `.xlsx`.                                                                |
 | `400 code: ParseError` on a CSV                            | Not well-formed UTF-8. Re-export from your spreadsheet as UTF-8 CSV.                                                                      |
-| Rows flagged **Duplicate**                                 | An item or an earlier row already has that `slug`, `source_url` or name. Choose `Update existing items` in Confirm to overwrite it.       |
+| Rows flagged **Duplicate**                                 | An item or an earlier row already has that `slug`, `source_url` or name. Choose `Update existing items` in Confirm to change it.          |
 | Import succeeded but the site is unchanged                 | With `autoapproval` off, the rows are in a pull request. Merge it, then wait for the next build.                                          |
 | Counts came back, but no PR link and no direct-commit note | A quality gate withheld the PR. The rows are committed on the `items-import-<timestamp>` branch; see [Quality Gates](./quality-gates.md). |
 | Everything validated, but nothing was created              | All rows were duplicates under `Skip duplicates`. The executor skips the commit entirely when nothing would change.                       |

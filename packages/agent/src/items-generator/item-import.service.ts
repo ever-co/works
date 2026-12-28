@@ -5,6 +5,7 @@ import {
     ALL_IMPORT_FIELDS,
     ARRAY_IMPORT_FIELDS,
     BOOLEAN_IMPORT_FIELDS,
+    EMPTIED_IMPORT_FIELDS,
     INTEGER_IMPORT_FIELDS,
     REQUIRED_IMPORT_FIELDS,
     URL_IMPORT_FIELDS,
@@ -222,8 +223,14 @@ export class ItemImportService {
         const warnings: string[] = [];
         const data: Partial<ImportRowData> = {};
 
+        const emptied: string[] = [];
+
         for (const field of ALL_IMPORT_FIELDS) {
-            this.applyField(field, getField(field), data, errors, warnings);
+            const cell = getField(field);
+            this.applyField(field, cell, data, errors, warnings);
+            if (EMPTIED_IMPORT_FIELDS.includes(field) && isEmptyCell(cell)) {
+                emptied.push(field);
+            }
         }
 
         for (const required of REQUIRED_IMPORT_FIELDS) {
@@ -248,13 +255,17 @@ export class ItemImportService {
         }
 
         const valid = errors.length === 0;
-        return {
+        const validation: ImportRowValidation = {
             rowIndex,
             valid,
             errors,
             warnings,
             data: valid ? (data as ImportRowData) : undefined,
         };
+        if (emptied.length > 0) {
+            validation.emptied = emptied;
+        }
+        return validation;
     }
 
     private applyField(
@@ -328,6 +339,17 @@ function invertMapping(mapping: ColumnMapping): Record<ImportFieldName, string> 
         }
     }
     return reversed as Record<ImportFieldName, string>;
+}
+
+/** A cell that is there and holds nothing. Without its column, or in a row cut short, it is absent. */
+function isEmptyCell(cell: unknown): boolean {
+    if (cell === undefined) {
+        return false;
+    }
+    if (Array.isArray(cell)) {
+        return cell.length === 0;
+    }
+    return String(cell ?? '').trim() === '';
 }
 
 function isImportFieldName(value: string): value is ImportFieldName {

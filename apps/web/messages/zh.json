@@ -9747,6 +9747,7 @@
                         "update": "更新现有项目",
                         "skipHint": "将跳过的重复行：{count}",
                         "updateHint": "将覆盖的现有项目：{count}",
+                        "updateKeeps": "文件中没有对应列的内容保持不变。空单元格会清除该值。",
                         "status": "新项目的默认状态",
                         "pending": "待定",
                         "published": "已发布",

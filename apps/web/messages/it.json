@@ -9747,6 +9747,7 @@
                         "update": "Aggiorna gli elementi esistenti",
                         "skipHint": "Righe duplicate da saltare: {count}",
                         "updateHint": "Elementi esistenti da sovrascrivere: {count}",
+                        "updateKeeps": "Ciò che non ha una colonna nel file resta com’è. Una cella vuota toglie il valore.",
                         "status": "Stato predefinito dei nuovi elementi",
                         "pending": "In sospeso",
                         "published": "Pubblicato",

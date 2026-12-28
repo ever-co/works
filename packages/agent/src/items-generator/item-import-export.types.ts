@@ -23,7 +23,8 @@ export type ColumnMapping = Record<string, string>;
  * `source_url`.
  *
  *   - `skip`   — leave the existing item untouched (the row counts as skipped).
- *   - `update` — overwrite the existing item with the row's fields.
+ *   - `update` — lay the columns of the file over the existing item. What the file has no column
+ *     for stays as it is.
  */
 export type ImportDuplicateStrategy = 'skip' | 'update';
 
@@ -50,6 +51,11 @@ export interface ImportRowValidation {
      * (or partially succeeded — see `errors`/`warnings`).
      */
     data?: ImportRowData;
+    /**
+     * The fields whose column is in the file and whose cell is empty. An update takes their value
+     * away; a field without a column is in neither place and keeps its value.
+     */
+    emptied?: string[];
     /**
      * Set when the row collides with an existing item. The execute step
      * applies the user-selected `ImportDuplicateStrategy`.

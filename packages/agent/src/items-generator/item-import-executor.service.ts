@@ -1,7 +1,7 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import pMap from 'p-map';
 import { format } from 'date-fns';
-import type { ItemData, ItemRelation, MutableItemData } from '@ever-works/contracts';
+import type { ItemData, MutableItemData } from '@ever-works/contracts';
 import { GitFacadeService, type GitFacadeOptions } from '../facades/git.facade';
 import { Work } from '../entities/work.entity';
 import { User } from '../entities/user.entity';
@@ -9,6 +9,7 @@ import { DataRepository } from '../generators/data-generator/data-repository';
 import { config as appConfig } from '../config';
 import { ItemImportService } from './item-import.service';
 import { ImportIdentities } from './item-import-identity';
+import { itemAfterImport } from './item-import-update';
 import { PullRequestGateService } from '../policy/pull-request-gate.service';
 import { commitAndPushChange } from '../utils/git-push.utils';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
@@ -296,7 +297,8 @@ export class ItemImportExecutorService {
     }
 
     private async readExistingItems(data: DataRepository): Promise<ItemData[]> {
-        return (await data.getItems()).filter(
+        // An updated item is written from this, and its article stays in its own file.
+        return (await data.getItems({ articles: false })).filter(
             (entry): entry is NonNullable<typeof entry> => entry !== null,
         );
     }
@@ -313,14 +315,7 @@ export class ItemImportExecutorService {
         existingItems: readonly ItemData[],
         touched: string[],
     ): Promise<ImportWrite> {
-        // An import file has no relations column, so an item it updates keeps
-        // the relations its YAML has.
-        const relationsBySlug = new Map<string, ItemRelation[]>();
-        for (const item of existingItems) {
-            if (item.slug && Array.isArray(item.relations)) {
-                relationsBySlug.set(item.slug, [...item.relations]);
-            }
-        }
+        const existingBySlug = new Map(existingItems.map((item) => [item.slug, item] as const));
 
         const validRows = input.rows.filter(
             (row): row is ImportRowValidation & { data: ImportRowData } =>
@@ -367,16 +362,15 @@ export class ItemImportExecutorService {
                 continue;
             }
 
-            const itemData = this.buildItemData(revalidated.data, slug);
-            if (!duplicate) {
-                plan.push({ kind: 'create', rowIndex: row.rowIndex, itemData });
+            const existing = existingBySlug.get(slug);
+            if (!duplicate || !existing) {
+                const itemData = this.buildItemData(revalidated.data, slug);
+                plan.push({ kind: planKindOf(duplicate), rowIndex: row.rowIndex, itemData });
                 continue;
             }
 
-            const existingRelations = relationsBySlug.get(slug);
-            if (existingRelations) {
-                itemData.relations = existingRelations;
-            }
+            const emptied = [...(revalidated.emptied ?? []), ...emptiedCellsOf(row)];
+            const itemData = itemAfterImport(existing, revalidated.data, emptied);
             plan.push({ kind: 'update', rowIndex: row.rowIndex, itemData });
         }
 
@@ -430,6 +424,21 @@ export class ItemImportExecutorService {
             images: row.images ?? [],
         };
     }
+}
+
+function planKindOf(duplicate: unknown): 'create' | 'update' {
+    if (duplicate) {
+        return 'update';
+    }
+    return 'create';
+}
+
+/** The rows come back from the browser, so what they say about their empty cells is checked. */
+function emptiedCellsOf(row: ImportRowValidation): string[] {
+    if (!Array.isArray(row.emptied)) {
+        return [];
+    }
+    return row.emptied;
 }
 
 function resultOf(input: ExecuteImportInput, written: ImportWrite): ImportResult {
