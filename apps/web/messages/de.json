@@ -7990,6 +7990,7 @@
                     "manyHint": "Das sieht nach einer falschen Einstellung oder Anweisung aus.",
                     "showStops": "Anzeigen",
                     "hideStops": "Ausblenden",
+                    "newestStops": "Hier stehen nur die neuesten {shown} von {count}.",
                     "noMatch": "Zu diesen Filtern wurde nichts gestoppt.",
                     "clearFilters": "Filter zurücksetzen",
                     "empty": "In den letzten {days} Tagen wurde nichts gestoppt.",

@@ -112,6 +112,15 @@ describe('RefusalLog', () => {
         );
     });
 
+    it('leads to the agent when the page has no name for it', () => {
+        show(page({ items: [stop({ agentId: 'agent-archived' })], total: 1 }));
+
+        expect(screen.getByRole('link', { name: 'Open the agent' })).toHaveAttribute(
+            'href',
+            '/agents/agent-archived',
+        );
+    });
+
     it('opens a busy day on request', async () => {
         readGroup.mockResolvedValue({
             success: true,
@@ -125,6 +134,7 @@ describe('RefusalLog', () => {
 
         expect(readGroup).toHaveBeenCalledWith('storm');
         expect(screen.getByTestId('refusal-stop-9')).toHaveTextContent(storm.summary);
+        expect(screen.getByText('Only the newest 1 of 900 are listed here.')).toBeInTheDocument();
     });
 
     it('adds the older rows below the ones on screen', async () => {

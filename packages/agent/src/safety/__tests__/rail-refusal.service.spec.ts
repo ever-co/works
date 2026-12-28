@@ -201,6 +201,25 @@ describe('RailRefusalService.list', () => {
         expect(page.items).toHaveLength(RAIL_REFUSAL_COLLAPSE_THRESHOLD);
     });
 
+    it('asks for pages without the collapsed days, so no page comes back empty', async () => {
+        const storm = Array.from({ length: RAIL_REFUSAL_COLLAPSE_THRESHOLD + 1 }, (_, index) =>
+            refusalRow({ id: `storm-${index}`, collapseKey: 'storm' }),
+        );
+        const older = refusalRow({ id: 'older', collapseKey: 'quiet' });
+        const { service, repository } = makeService({
+            findInWindow: jest.fn().mockResolvedValue([...storm, older]),
+            list: jest.fn().mockResolvedValue({ rows: [older], hasMore: false }),
+        } as never);
+
+        const page = await service.list({ userId: 'user-1', from: new Date('2026-09-01') });
+
+        expect(repository.list).toHaveBeenCalledWith(
+            expect.objectContaining({ withoutCollapseKeys: ['storm'] }),
+        );
+        expect(page.items.map((item) => item.id)).toEqual(['older']);
+        expect(page.nextCursor).toBeNull();
+    });
+
     it('groups and counts only what the chosen rail, category and agent match', async () => {
         const { service, repository } = makeService();
         const from = new Date('2026-09-01');

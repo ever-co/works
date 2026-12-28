@@ -7749,6 +7749,7 @@
                     "manyHint": "Có vẻ là cài đặt hoặc hướng dẫn sai.",
                     "showStops": "Hiện",
                     "hideStops": "Ẩn",
+                    "newestStops": "Ở đây chỉ hiển thị {shown} lần dừng mới nhất trong số {count}.",
                     "noMatch": "Không có gì bị dừng khớp với các bộ lọc này.",
                     "clearFilters": "Xóa bộ lọc",
                     "empty": "Không có gì bị dừng trong {days} ngày qua.",

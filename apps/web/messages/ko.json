@@ -7749,6 +7749,7 @@
                     "manyHint": "설정이나 지침이 잘못된 것 같습니다.",
                     "showStops": "보기",
                     "hideStops": "숨기기",
+                    "newestStops": "여기에는 {count}건 중 최신 {shown}건만 표시됩니다.",
                     "noMatch": "이 필터에 맞는 멈춘 작업이 없습니다.",
                     "clearFilters": "필터 지우기",
                     "empty": "최근 {days}일 동안 멈춘 작업이 없습니다.",

@@ -7749,6 +7749,7 @@
                     "manyHint": "Bu, yanlış bir ayara veya talimata benziyor.",
                     "showStops": "Göster",
                     "hideStops": "Gizle",
+                    "newestStops": "Burada {count} durdurmadan yalnızca en yeni {shown} tanesi listeleniyor.",
                     "noMatch": "Bu filtrelere uyan durdurulmuş bir işlem yok.",
                     "clearFilters": "Filtreleri temizle",
                     "empty": "Son {days} günde hiçbir şey durdurulmadı.",

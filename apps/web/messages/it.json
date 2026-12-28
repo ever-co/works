@@ -7749,6 +7749,7 @@
                     "manyHint": "Sembra un’impostazione o un’istruzione sbagliata.",
                     "showStops": "Mostrali",
                     "hideStops": "Nascondili",
+                    "newestStops": "Qui compaiono solo i {shown} più recenti su {count}.",
                     "noMatch": "Non è stato fermato nulla che corrisponda a questi filtri.",
                     "clearFilters": "Cancella i filtri",
                     "empty": "Negli ultimi {days} giorni non è stato fermato nulla.",

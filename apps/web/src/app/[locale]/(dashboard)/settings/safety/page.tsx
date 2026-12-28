@@ -10,7 +10,8 @@ import { agentsAPI } from '@/lib/api/agents';
 import { safetyAPI } from '@/lib/api/safety';
 import { DEFAULT_REFUSAL_FILTERS } from '@/lib/api/safety.shared';
 
-const AGENT_NAMES = 100;
+/** The most Agents the API lists at once. A stop of any other one still links to its Agent. */
+const AGENT_NAMES = 200;
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('dashboard.settings.safety');

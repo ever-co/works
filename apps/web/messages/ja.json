@@ -7749,6 +7749,7 @@
                     "manyHint": "設定または指示が間違っているようです。",
                     "showStops": "表示する",
                     "hideStops": "隠す",
+                    "newestStops": "ここには {count} 件のうち新しい {shown} 件だけを表示しています。",
                     "noMatch": "これらのフィルターに一致する記録はありません。",
                     "clearFilters": "フィルターを解除",
                     "empty": "過去 {days} 日間に止められた操作はありません。",
