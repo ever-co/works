@@ -3570,6 +3570,55 @@
                     "cancel": "Batal"
                 }
             },
+            "people": {
+                "section": "Orang",
+                "loading": "Memuat orang…",
+                "unavailable": "Orang di Tugas ini tidak dapat dimuat.",
+                "retry": "Coba lagi",
+                "nobody": "Belum ada.",
+                "nameless": "Nama tidak diketahui",
+                "you": "{name} (Anda)",
+                "remove": "Hapus {name}",
+                "failed": "Itu tidak berhasil dan tidak ada yang berubah. Coba lagi.",
+                "addFailed": "Orang atau Agen itu tidak dapat ditambahkan. Coba lagi, atau pilih yang lain.",
+                "roles": {
+                    "assignees": "Penerima tugas",
+                    "reviewers": "Peninjau",
+                    "approvers": "Pemberi persetujuan"
+                },
+                "add": {
+                    "assignees": "Tambah penerima tugas",
+                    "reviewers": "Tambah peninjau",
+                    "approvers": "Tambah pemberi persetujuan"
+                },
+                "hints": {
+                    "assignees": "Orang yang Anda tambahkan mendapat pemberitahuan serta dapat membuka dan memindahkan Tugas ini, meskipun bersifat pribadi.",
+                    "reviewers": "Orang yang Anda tambahkan dapat membuka dan memindahkan Tugas ini, meskipun bersifat pribadi.",
+                    "approvers": "Tugas ini menunggu persetujuan mereka sebelum dapat dipindahkan ke Selesai. Orang yang Anda tambahkan dapat membukanya, meskipun bersifat pribadi.",
+                    "agentApprovers": "Agen hanya dapat menyetujui Tugas yang memiliki pull request, dan tidak pernah pekerjaannya sendiri."
+                },
+                "states": {
+                    "waiting": "Menunggu",
+                    "approved": "Disetujui",
+                    "rejected": "Ditolak",
+                    "changesRequested": "Perubahan diminta"
+                },
+                "approval": {
+                    "waiting": "Tugas ini menunggu persetujuan Anda.",
+                    "approved": "Anda menyetujui Tugas ini.",
+                    "rejected": "Anda menolak Tugas ini.",
+                    "approve": "Setujui",
+                    "reject": "Tolak"
+                },
+                "dialog": {
+                    "search": "Cari orang dan Agen…",
+                    "loading": "Memuat…",
+                    "loadFailed": "Daftar orang tidak dapat dimuat.",
+                    "none": "Tidak ada orang lain untuk ditambahkan.",
+                    "noMatch": "Tidak ada yang cocok dengan pencarian itu.",
+                    "cancel": "Batal"
+                }
+            },
             "activity": {
                 "section": "Aktivitas",
                 "empty": "Belum ada aktivitas yang tercatat untuk Tugas ini.",

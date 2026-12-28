@@ -140,6 +140,7 @@ export function TaskDetailClient({
     upstreamAction = null,
     watchAction = null,
     linksSection = null,
+    peopleSection = null,
 }: {
     task: Task;
     /**
@@ -159,6 +160,8 @@ export function TaskDetailClient({
     watchAction?: ReactNode;
     /** Blocked by, Blocks and Related (spec FR-21), read by the page (`TaskLinksSlot`). */
     linksSection?: ReactNode;
+    /** Assignees, reviewers and approvers (spec FR-21), read by the page (`TaskPeopleSlot`). */
+    peopleSection?: ReactNode;
     initialChat: TaskChatMessage[];
     initialAttachments?: TaskAttachmentRow[];
     initialChatError?: string | null;
@@ -776,6 +779,7 @@ export function TaskDetailClient({
                     >
                         <RecordVisibilityPanel aggregate="task" id={task.id} />
                     </div>
+                    {peopleSection}
                     <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-5">
                         <h2 className="text-xs font-semibold uppercase tracking-wide text-text-muted mb-4">
                             {t('details')}

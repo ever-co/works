@@ -3570,6 +3570,55 @@
                     "cancel": "Hủy"
                 }
             },
+            "people": {
+                "section": "Mọi người",
+                "loading": "Đang tải danh sách người…",
+                "unavailable": "Không tải được những người trong Task này.",
+                "retry": "Thử lại",
+                "nobody": "Chưa có ai.",
+                "nameless": "Không rõ tên",
+                "you": "{name} (bạn)",
+                "remove": "Gỡ {name}",
+                "failed": "Thao tác không thành công và không có gì thay đổi. Hãy thử lại.",
+                "addFailed": "Không thể thêm người hoặc Agent đó. Hãy thử lại hoặc chọn người khác.",
+                "roles": {
+                    "assignees": "Người được giao",
+                    "reviewers": "Người xem xét",
+                    "approvers": "Người phê duyệt"
+                },
+                "add": {
+                    "assignees": "Thêm người được giao",
+                    "reviewers": "Thêm người xem xét",
+                    "approvers": "Thêm người phê duyệt"
+                },
+                "hints": {
+                    "assignees": "Người bạn thêm sẽ nhận thông báo và có thể mở, di chuyển Task này, kể cả khi Task ở chế độ riêng tư.",
+                    "reviewers": "Người bạn thêm có thể mở và di chuyển Task này, kể cả khi Task ở chế độ riêng tư.",
+                    "approvers": "Task này chờ họ phê duyệt rồi mới chuyển sang Hoàn thành được. Người bạn thêm có thể mở Task, kể cả khi Task ở chế độ riêng tư.",
+                    "agentApprovers": "Agent chỉ có thể phê duyệt Task có pull request, và không bao giờ phê duyệt công việc của chính mình."
+                },
+                "states": {
+                    "waiting": "Đang chờ",
+                    "approved": "Đã phê duyệt",
+                    "rejected": "Đã từ chối",
+                    "changesRequested": "Yêu cầu thay đổi"
+                },
+                "approval": {
+                    "waiting": "Task này đang chờ bạn phê duyệt.",
+                    "approved": "Bạn đã phê duyệt Task này.",
+                    "rejected": "Bạn đã từ chối Task này.",
+                    "approve": "Phê duyệt",
+                    "reject": "Từ chối"
+                },
+                "dialog": {
+                    "search": "Tìm người và Agent…",
+                    "loading": "Đang tải…",
+                    "loadFailed": "Không tải được danh sách người.",
+                    "none": "Không còn ai khác để thêm.",
+                    "noMatch": "Không có ai khớp với tìm kiếm đó.",
+                    "cancel": "Hủy"
+                }
+            },
             "activity": {
                 "section": "Hoạt động",
                 "empty": "Chưa có hoạt động nào được ghi lại cho Task này.",

@@ -3815,6 +3815,55 @@
                     "cancel": "Cancel"
                 }
             },
+            "people": {
+                "section": "People",
+                "loading": "Loading people…",
+                "unavailable": "The people on this Task did not load.",
+                "retry": "Try again",
+                "nobody": "Nobody yet.",
+                "nameless": "Name unknown",
+                "you": "{name} (you)",
+                "remove": "Remove {name}",
+                "failed": "That did not work, and nothing changed. Try again.",
+                "addFailed": "That person or Agent could not be added. Try again, or choose another.",
+                "roles": {
+                    "assignees": "Assignees",
+                    "reviewers": "Reviewers",
+                    "approvers": "Approvers"
+                },
+                "add": {
+                    "assignees": "Add an assignee",
+                    "reviewers": "Add a reviewer",
+                    "approvers": "Add an approver"
+                },
+                "hints": {
+                    "assignees": "A person you add gets a notice and can open and move this Task, even when it is private.",
+                    "reviewers": "A person you add can open and move this Task, even when it is private.",
+                    "approvers": "This Task waits for their approval before it can move to Done. A person you add can open it, even when it is private.",
+                    "agentApprovers": "An Agent can approve only a Task that has a pull request, and never its own work."
+                },
+                "states": {
+                    "waiting": "Waiting",
+                    "approved": "Approved",
+                    "rejected": "Rejected",
+                    "changesRequested": "Changes requested"
+                },
+                "approval": {
+                    "waiting": "This Task waits for your approval.",
+                    "approved": "You approved this Task.",
+                    "rejected": "You rejected this Task.",
+                    "approve": "Approve",
+                    "reject": "Reject"
+                },
+                "dialog": {
+                    "search": "Search people and Agents…",
+                    "loading": "Loading…",
+                    "loadFailed": "The list of people did not load.",
+                    "none": "There is nobody else to add.",
+                    "noMatch": "Nobody matches that search.",
+                    "cancel": "Cancel"
+                }
+            },
             "activity": {
                 "section": "Activity",
                 "empty": "No activity recorded for this Task yet.",

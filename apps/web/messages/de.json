@@ -3601,6 +3601,55 @@
                     "cancel": "Abbrechen"
                 }
             },
+            "people": {
+                "section": "Personen",
+                "loading": "Personen werden geladen…",
+                "unavailable": "Die Personen dieser Aufgabe wurden nicht geladen.",
+                "retry": "Noch einmal versuchen",
+                "nobody": "Noch niemand.",
+                "nameless": "Name unbekannt",
+                "you": "{name} (Sie)",
+                "remove": "{name} entfernen",
+                "failed": "Das hat nicht geklappt, und es wurde nichts geändert. Versuchen Sie es noch einmal.",
+                "addFailed": "Diese Person oder dieser Agent konnte nicht hinzugefügt werden. Versuchen Sie es noch einmal oder wählen Sie jemand anderen.",
+                "roles": {
+                    "assignees": "Zuständige",
+                    "reviewers": "Prüfende",
+                    "approvers": "Freigebende"
+                },
+                "add": {
+                    "assignees": "Zuständige Person hinzufügen",
+                    "reviewers": "Prüfende Person hinzufügen",
+                    "approvers": "Freigebende Person hinzufügen"
+                },
+                "hints": {
+                    "assignees": "Eine Person, die Sie hinzufügen, wird benachrichtigt und kann diese Aufgabe öffnen und verschieben, auch wenn sie privat ist.",
+                    "reviewers": "Eine Person, die Sie hinzufügen, kann diese Aufgabe öffnen und verschieben, auch wenn sie privat ist.",
+                    "approvers": "Diese Aufgabe wartet auf ihre Freigabe, bevor sie auf Erledigt gesetzt werden kann. Eine Person, die Sie hinzufügen, kann sie öffnen, auch wenn sie privat ist.",
+                    "agentApprovers": "Ein Agent kann nur eine Aufgabe mit Pull Request freigeben und nie die eigene Arbeit."
+                },
+                "states": {
+                    "waiting": "Ausstehend",
+                    "approved": "Freigegeben",
+                    "rejected": "Abgelehnt",
+                    "changesRequested": "Änderungen angefordert"
+                },
+                "approval": {
+                    "waiting": "Diese Aufgabe wartet auf Ihre Freigabe.",
+                    "approved": "Sie haben diese Aufgabe freigegeben.",
+                    "rejected": "Sie haben diese Aufgabe abgelehnt.",
+                    "approve": "Freigeben",
+                    "reject": "Ablehnen"
+                },
+                "dialog": {
+                    "search": "Personen und Agenten suchen…",
+                    "loading": "Wird geladen…",
+                    "loadFailed": "Die Liste der Personen wurde nicht geladen.",
+                    "none": "Es gibt niemanden mehr zum Hinzufügen.",
+                    "noMatch": "Niemand passt zu dieser Suche.",
+                    "cancel": "Abbrechen"
+                }
+            },
             "activity": {
                 "section": "Aktivität",
                 "empty": "Für diese Aufgabe wurde noch keine Aktivität erfasst.",

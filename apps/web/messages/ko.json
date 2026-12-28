@@ -3570,6 +3570,55 @@
                     "cancel": "취소"
                 }
             },
+            "people": {
+                "section": "사람",
+                "loading": "사람을 불러오는 중…",
+                "unavailable": "이 작업의 사람들을 불러오지 못했습니다.",
+                "retry": "다시 시도",
+                "nobody": "아직 없습니다.",
+                "nameless": "이름 알 수 없음",
+                "you": "{name} (나)",
+                "remove": "{name} 제거",
+                "failed": "처리되지 않았으며 변경된 내용이 없습니다. 다시 시도하세요.",
+                "addFailed": "해당 사람 또는 에이전트를 추가할 수 없습니다. 다시 시도하거나 다른 대상을 선택하세요.",
+                "roles": {
+                    "assignees": "담당자",
+                    "reviewers": "검토자",
+                    "approvers": "승인자"
+                },
+                "add": {
+                    "assignees": "담당자 추가",
+                    "reviewers": "검토자 추가",
+                    "approvers": "승인자 추가"
+                },
+                "hints": {
+                    "assignees": "추가한 사람은 알림을 받고, 이 작업이 비공개여도 열고 이동할 수 있습니다.",
+                    "reviewers": "추가한 사람은 이 작업이 비공개여도 열고 이동할 수 있습니다.",
+                    "approvers": "이 작업은 승인을 받아야 완료됨으로 이동할 수 있습니다. 추가한 사람은 비공개여도 이 작업을 열 수 있습니다.",
+                    "agentApprovers": "에이전트는 풀 리퀘스트가 있는 작업만 승인할 수 있으며, 자신이 한 작업은 승인할 수 없습니다."
+                },
+                "states": {
+                    "waiting": "대기 중",
+                    "approved": "승인됨",
+                    "rejected": "반려됨",
+                    "changesRequested": "변경 요청됨"
+                },
+                "approval": {
+                    "waiting": "이 작업이 내 승인을 기다리고 있습니다.",
+                    "approved": "이 작업을 승인했습니다.",
+                    "rejected": "이 작업을 반려했습니다.",
+                    "approve": "승인",
+                    "reject": "반려"
+                },
+                "dialog": {
+                    "search": "사람 및 에이전트 검색…",
+                    "loading": "불러오는 중…",
+                    "loadFailed": "사람 목록을 불러오지 못했습니다.",
+                    "none": "추가할 다른 사람이 없습니다.",
+                    "noMatch": "검색과 일치하는 사람이 없습니다.",
+                    "cancel": "취소"
+                }
+            },
             "activity": {
                 "section": "활동",
                 "empty": "이 작업에 기록된 활동이 아직 없습니다.",

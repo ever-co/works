@@ -192,6 +192,8 @@ export interface TaskLinkedPullRequest {
 export interface Task {
     id: string;
     userId: string;
+    /** `null` for a personal Task. */
+    organizationId?: string | null;
     slug: string;
     title: string;
     description: string | null;

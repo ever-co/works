@@ -3570,6 +3570,55 @@
                     "cancel": "取消"
                 }
             },
+            "people": {
+                "section": "人员",
+                "loading": "正在加载人员…",
+                "unavailable": "此任务的人员未能加载。",
+                "retry": "重试",
+                "nobody": "暂无人员。",
+                "nameless": "名称未知",
+                "you": "{name}（你）",
+                "remove": "移除 {name}",
+                "failed": "操作未成功，没有任何更改。请重试。",
+                "addFailed": "无法添加该人员或智能体。请重试，或选择其他人。",
+                "roles": {
+                    "assignees": "受理人",
+                    "reviewers": "审阅人",
+                    "approvers": "审批人"
+                },
+                "add": {
+                    "assignees": "添加受理人",
+                    "reviewers": "添加审阅人",
+                    "approvers": "添加审批人"
+                },
+                "hints": {
+                    "assignees": "你添加的人会收到通知，并且即使此任务是私有的，也可以打开和移动它。",
+                    "reviewers": "你添加的人即使在此任务为私有时，也可以打开和移动它。",
+                    "approvers": "此任务需要他们批准后才能移至“完成”。你添加的人即使在任务为私有时也可以打开它。",
+                    "agentApprovers": "智能体只能批准有拉取请求的任务，且不能批准自己的工作。"
+                },
+                "states": {
+                    "waiting": "等待中",
+                    "approved": "已批准",
+                    "rejected": "已拒绝",
+                    "changesRequested": "要求修改"
+                },
+                "approval": {
+                    "waiting": "此任务正在等待你的批准。",
+                    "approved": "你已批准此任务。",
+                    "rejected": "你已拒绝此任务。",
+                    "approve": "批准",
+                    "reject": "拒绝"
+                },
+                "dialog": {
+                    "search": "搜索人员和智能体…",
+                    "loading": "正在加载…",
+                    "loadFailed": "人员列表未能加载。",
+                    "none": "没有其他人可添加。",
+                    "noMatch": "没有匹配该搜索的人员。",
+                    "cancel": "取消"
+                }
+            },
             "activity": {
                 "section": "活动",
                 "empty": "此任务尚无活动记录。",

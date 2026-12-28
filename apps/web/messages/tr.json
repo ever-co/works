@@ -3570,6 +3570,55 @@
                     "cancel": "İptal"
                 }
             },
+            "people": {
+                "section": "Kişiler",
+                "loading": "Kişiler yükleniyor…",
+                "unavailable": "Bu Görevdeki kişiler yüklenmedi.",
+                "retry": "Yeniden dene",
+                "nobody": "Henüz kimse yok.",
+                "nameless": "Adı bilinmiyor",
+                "you": "{name} (siz)",
+                "remove": "{name} adlı kişiyi kaldır",
+                "failed": "İşlem başarısız oldu ve hiçbir şey değişmedi. Yeniden deneyin.",
+                "addFailed": "Bu kişi veya Ajan eklenemedi. Yeniden deneyin ya da başka birini seçin.",
+                "roles": {
+                    "assignees": "Atananlar",
+                    "reviewers": "Gözden geçirenler",
+                    "approvers": "Onaylayanlar"
+                },
+                "add": {
+                    "assignees": "Atanan kişi ekle",
+                    "reviewers": "Gözden geçiren ekle",
+                    "approvers": "Onaylayan ekle"
+                },
+                "hints": {
+                    "assignees": "Eklediğiniz kişi bildirim alır ve özel olsa bile bu Görevi açıp taşıyabilir.",
+                    "reviewers": "Eklediğiniz kişi, özel olsa bile bu Görevi açıp taşıyabilir.",
+                    "approvers": "Bu Görev, Tamamlandı durumuna geçmeden önce onların onayını bekler. Eklediğiniz kişi, özel olsa bile Görevi açabilir.",
+                    "agentApprovers": "Bir Ajan yalnızca pull request'i olan bir Görevi onaylayabilir, kendi işini asla onaylayamaz."
+                },
+                "states": {
+                    "waiting": "Bekliyor",
+                    "approved": "Onaylandı",
+                    "rejected": "Reddedildi",
+                    "changesRequested": "Değişiklik istendi"
+                },
+                "approval": {
+                    "waiting": "Bu Görev onayınızı bekliyor.",
+                    "approved": "Bu Görevi onayladınız.",
+                    "rejected": "Bu Görevi reddettiniz.",
+                    "approve": "Onayla",
+                    "reject": "Reddet"
+                },
+                "dialog": {
+                    "search": "Kişi ve Ajan ara…",
+                    "loading": "Yükleniyor…",
+                    "loadFailed": "Kişi listesi yüklenmedi.",
+                    "none": "Eklenecek başka kimse yok.",
+                    "noMatch": "Bu aramayla eşleşen kimse yok.",
+                    "cancel": "İptal"
+                }
+            },
             "activity": {
                 "section": "Etkinlik",
                 "empty": "Bu Görev için henüz etkinlik kaydedilmedi.",

@@ -3570,6 +3570,55 @@
                     "cancel": "Annuleren"
                 }
             },
+            "people": {
+                "section": "Personen",
+                "loading": "Personen laden…",
+                "unavailable": "De personen van deze Taak zijn niet geladen.",
+                "retry": "Opnieuw proberen",
+                "nobody": "Nog niemand.",
+                "nameless": "Naam onbekend",
+                "you": "{name} (jij)",
+                "remove": "{name} verwijderen",
+                "failed": "Dat is niet gelukt en er is niets veranderd. Probeer het opnieuw.",
+                "addFailed": "Deze persoon of Agent kon niet worden toegevoegd. Probeer het opnieuw of kies iemand anders.",
+                "roles": {
+                    "assignees": "Toegewezen personen",
+                    "reviewers": "Reviewers",
+                    "approvers": "Goedkeurders"
+                },
+                "add": {
+                    "assignees": "Iemand toewijzen",
+                    "reviewers": "Reviewer toevoegen",
+                    "approvers": "Goedkeurder toevoegen"
+                },
+                "hints": {
+                    "assignees": "Wie je toevoegt, krijgt een melding en kan deze Taak openen en verplaatsen, ook als deze privé is.",
+                    "reviewers": "Wie je toevoegt, kan deze Taak openen en verplaatsen, ook als deze privé is.",
+                    "approvers": "Deze Taak wacht op hun goedkeuring voordat deze naar Klaar kan. Wie je toevoegt, kan de Taak openen, ook als deze privé is.",
+                    "agentApprovers": "Een Agent kan alleen een Taak met een pull request goedkeuren, en nooit het eigen werk."
+                },
+                "states": {
+                    "waiting": "Wacht",
+                    "approved": "Goedgekeurd",
+                    "rejected": "Afgekeurd",
+                    "changesRequested": "Wijzigingen gevraagd"
+                },
+                "approval": {
+                    "waiting": "Deze Taak wacht op jouw goedkeuring.",
+                    "approved": "Je hebt deze Taak goedgekeurd.",
+                    "rejected": "Je hebt deze Taak afgekeurd.",
+                    "approve": "Goedkeuren",
+                    "reject": "Afkeuren"
+                },
+                "dialog": {
+                    "search": "Personen en Agents zoeken…",
+                    "loading": "Laden…",
+                    "loadFailed": "De lijst met personen is niet geladen.",
+                    "none": "Er is niemand anders om toe te voegen.",
+                    "noMatch": "Niemand komt overeen met die zoekopdracht.",
+                    "cancel": "Annuleren"
+                }
+            },
             "activity": {
                 "section": "Activiteit",
                 "empty": "Nog geen activiteit vastgelegd voor deze Taak.",

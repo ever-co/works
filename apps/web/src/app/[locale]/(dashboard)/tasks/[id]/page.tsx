@@ -16,6 +16,7 @@ import { FixOnComputerSlot } from '@/components/fleet/tasks/FixOnComputerSlot';
 import { TaskFleetSection } from '@/components/fleet/tasks/TaskFleetSection';
 import { ProposeUpstreamSlot } from '@/components/tasks/ProposeUpstreamSlot';
 import { TaskLinksSlot } from '@/components/tasks/TaskLinksSlot';
+import { TaskPeopleSlot } from '@/components/tasks/TaskPeopleSlot';
 import { TaskWatchSlot } from '@/components/tasks/TaskWatchSlot';
 
 export async function generateMetadata({
@@ -135,6 +136,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
             upstreamAction={<ProposeUpstreamSlot taskId={task.id} workId={task.workId ?? null} />}
             watchAction={<TaskWatchSlot taskId={task.id} taskSlug={task.slug} />}
             linksSection={<TaskLinksSlot taskId={task.id} taskSlug={task.slug} />}
+            peopleSection={<TaskPeopleSlot task={task} />}
             initialChat={chat.data ?? []}
             initialAttachments={attachments}
             initialGateRun={gateRun}

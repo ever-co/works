@@ -3570,6 +3570,55 @@
                     "cancel": "Cancelar"
                 }
             },
+            "people": {
+                "section": "Pessoas",
+                "loading": "Carregando pessoas…",
+                "unavailable": "As pessoas desta tarefa não foram carregadas.",
+                "retry": "Tentar novamente",
+                "nobody": "Ninguém ainda.",
+                "nameless": "Nome desconhecido",
+                "you": "{name} (você)",
+                "remove": "Remover {name}",
+                "failed": "Isso não funcionou e nada mudou. Tente novamente.",
+                "addFailed": "Não foi possível adicionar essa pessoa ou esse Agente. Tente novamente ou escolha outro.",
+                "roles": {
+                    "assignees": "Responsáveis",
+                    "reviewers": "Revisores",
+                    "approvers": "Aprovadores"
+                },
+                "add": {
+                    "assignees": "Adicionar um responsável",
+                    "reviewers": "Adicionar um revisor",
+                    "approvers": "Adicionar um aprovador"
+                },
+                "hints": {
+                    "assignees": "A pessoa que você adiciona recebe um aviso e pode abrir e mover esta tarefa, mesmo que seja privada.",
+                    "reviewers": "A pessoa que você adiciona pode abrir e mover esta tarefa, mesmo que seja privada.",
+                    "approvers": "Esta tarefa espera pela aprovação deles antes de poder ir para Concluído. A pessoa que você adiciona pode abri-la, mesmo que seja privada.",
+                    "agentApprovers": "Um Agente só pode aprovar uma tarefa que tenha um pull request, e nunca o próprio trabalho."
+                },
+                "states": {
+                    "waiting": "Aguardando",
+                    "approved": "Aprovado",
+                    "rejected": "Rejeitado",
+                    "changesRequested": "Alterações solicitadas"
+                },
+                "approval": {
+                    "waiting": "Esta tarefa espera pela sua aprovação.",
+                    "approved": "Você aprovou esta tarefa.",
+                    "rejected": "Você rejeitou esta tarefa.",
+                    "approve": "Aprovar",
+                    "reject": "Rejeitar"
+                },
+                "dialog": {
+                    "search": "Pesquisar pessoas e Agentes…",
+                    "loading": "Carregando…",
+                    "loadFailed": "A lista de pessoas não foi carregada.",
+                    "none": "Não há mais ninguém para adicionar.",
+                    "noMatch": "Ninguém corresponde a essa busca.",
+                    "cancel": "Cancelar"
+                }
+            },
             "activity": {
                 "section": "Atividade",
                 "empty": "Nenhuma atividade registrada para esta Tarefa ainda.",
