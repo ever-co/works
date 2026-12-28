@@ -1,6 +1,10 @@
 import { Injectable, Logger, BadRequestException, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import type { NotificationTextValue } from '@ever-works/contracts';
+import {
+    readNotificationText,
+    type NotificationText,
+    type NotificationTextValue,
+} from '@ever-works/contracts';
 import { ACCOUNT_BUDGET_SETTINGS_PATH } from '@src/budgets/budget-exceeded.exception';
 import { NotificationRepository } from '@src/database/repositories/notification.repository';
 import { Notification } from '@src/entities/notification.entity';
@@ -36,6 +40,8 @@ export interface NotificationFanoutEvent {
     readonly message: string;
     readonly actionUrl?: string;
     readonly actionLabel?: string;
+    /** Which sentences these words are, for whoever writes them in another language. */
+    readonly text?: NotificationText;
     readonly urgent: boolean;
     /**
      * Attention controls (AW-13) — true when the in-app row for this call
@@ -331,6 +337,7 @@ export class NotificationService {
             message: dto.message,
             actionUrl: dto.actionUrl,
             actionLabel: dto.actionLabel,
+            text: readNotificationText(dto.metadata) ?? undefined,
             urgent,
         });
         return !inApp.notification.isSilent;
@@ -498,6 +505,7 @@ export class NotificationService {
             message: words.message,
             actionUrl: '/settings',
             actionLabel: words.actionLabel,
+            text: words.text,
             urgent: true,
         });
     }
@@ -730,6 +738,7 @@ export class NotificationService {
             message: words.message,
             actionUrl: '/settings',
             actionLabel: words.actionLabel,
+            text: words.text,
             urgent: false,
         });
     }
@@ -774,6 +783,7 @@ export class NotificationService {
             message: words.message,
             actionUrl: `/works/${workId}`,
             actionLabel: words.actionLabel,
+            text: words.text,
             urgent: false,
         });
     }
@@ -831,6 +841,7 @@ export class NotificationService {
             message: words.message,
             actionUrl,
             actionLabel: words.actionLabel,
+            text: words.text,
             urgent: false,
         });
     }
@@ -906,6 +917,7 @@ export class NotificationService {
             message: words.message,
             actionUrl: `/works/${workId}/generator/schedule`,
             actionLabel: words.actionLabel,
+            text: words.text,
             urgent: false,
         });
     }
@@ -981,6 +993,7 @@ export class NotificationService {
             message: words.message,
             actionUrl,
             actionLabel: words.actionLabel,
+            text: words.text,
             urgent: isError,
             deduplicated: !inApp.created,
         });
@@ -1044,6 +1057,7 @@ export class NotificationService {
             message: words.message,
             actionUrl: ACCOUNT_BUDGET_SETTINGS_PATH,
             actionLabel: words.actionLabel,
+            text: words.text,
             urgent: reached,
             deduplicated: !inApp.created,
         });
@@ -1717,6 +1731,7 @@ export class NotificationService {
             message: words.message,
             actionUrl: '/settings/oauth',
             actionLabel: words.actionLabel,
+            text: words.text,
             urgent: true,
         });
     }
