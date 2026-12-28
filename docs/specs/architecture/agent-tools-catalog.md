@@ -318,7 +318,7 @@ output:
     | { message: string; files: { id: string; name: string; type: string | null; sizeBytes: number | null }[] };
 ```
 
-The text comes from the extractor the Knowledge base uses (PDF, Word, Excel, PowerPoint, CSV, HTML, plain text); JSON, YAML and XML are read as they are. A part is 20,000 characters, and `note` says which part it is and how to read on. A file over 25 MB is not read. A picture, a scan or a damaged file gets one sentence that no text could be taken from it. Two files with the same name are listed with their ids, and nothing is read until one is chosen.
+The text comes from the extractor the Knowledge base uses (PDF, Word, Excel, PowerPoint, CSV, HTML, plain text); JSON, YAML and XML are read as they are. A part is 20,000 characters, and `note` says which part it is and how to read on. A file over 25 MB is not read. A picture, a scan or a damaged file gets one sentence that no text could be taken from it. Two files with the same name are listed with their ids, and nothing is read until one is chosen. A list names at most 50 files and says how many there are.
 
 **Side-effects**: none.
 
