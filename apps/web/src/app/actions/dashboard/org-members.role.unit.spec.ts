@@ -46,4 +46,13 @@ describe('changeOrgMemberRoleAction', () => {
             code,
         });
     });
+
+    it('says to try again when the API did not answer', async () => {
+        updateRole.mockRejectedValue(new TypeError('fetch failed'));
+
+        expect(await changeOrgMemberRoleAction('org-1', 'tom', 'admin')).toEqual({
+            status: 'error',
+            code: 'roleFailed',
+        });
+    });
 });
