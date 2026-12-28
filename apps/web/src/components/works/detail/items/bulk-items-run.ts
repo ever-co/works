@@ -1,4 +1,4 @@
-import type { BulkItemsFailure } from '@/lib/api/types-only';
+import type { BulkItemsAnswer, BulkItemsFailure } from '@/lib/api/types-only';
 
 /** Each item is a commit of its own, so a larger group could keep one request open for minutes. */
 export const BULK_GROUP_SIZE = 5;
@@ -6,7 +6,7 @@ export const BULK_GROUP_SIZE = 5;
 /** The API takes ten of these calls a minute. */
 export const BULK_CALL_INTERVAL_MS = 6_500;
 
-type BulkCall = (slugs: string[]) => Promise<{ failures: BulkItemsFailure[] }>;
+type BulkCall = (slugs: string[]) => Promise<BulkItemsAnswer>;
 
 type BulkRun = {
     slugs: readonly string[];
@@ -28,14 +28,19 @@ function groupsOf(slugs: readonly string[]): string[][] {
     return groups;
 }
 
-function failuresOf(slugs: readonly string[], error: unknown): BulkItemsFailure[] {
-    const message = error instanceof Error ? error.message : String(error);
-    return slugs.map((item_slug) => ({ item_slug, message }));
+/** A call that never reached the server is a refusal too. */
+async function answerOf(call: BulkCall, group: string[]): Promise<BulkItemsAnswer> {
+    try {
+        return await call(group);
+    } catch (error) {
+        const refusal = error instanceof Error ? error.message : String(error);
+        return { failures: [], refusal };
+    }
 }
 
 /**
  * Change the items group by group and answer the ones that could not be changed, with the reason.
- * A call that never got an answer ends the run: the groups after it stay as they are.
+ * A call that was refused or got no answer ends the run: the groups after it stay as they are.
  */
 export async function runBulkItems({
     slugs,
@@ -47,15 +52,14 @@ export async function runBulkItems({
     const groups = groupsOf(slugs);
     for (const [index, group] of groups.entries()) {
         const startedAt = Date.now();
-        let groupFailures: BulkItemsFailure[];
-        try {
-            groupFailures = (await call(group)).failures;
-        } catch (error) {
+        const answer = await answerOf(call, group);
+        const { refusal } = answer;
+        if (refusal !== undefined) {
             const left = groups.slice(index).flat();
-            return [...failures, ...failuresOf(left, error)];
+            return [...failures, ...left.map((item_slug) => ({ item_slug, message: refusal }))];
         }
-        const failed = new Set(groupFailures.map((failure) => failure.item_slug));
-        failures.push(...groupFailures);
+        const failed = new Set(answer.failures.map((failure) => failure.item_slug));
+        failures.push(...answer.failures);
         const changed = group.filter((slug) => !failed.has(slug));
         onGroupDone(group, changed);
 

@@ -49,4 +49,22 @@ describe('changing several items', () => {
         expect(call).toHaveBeenCalledTimes(1);
         expect(onGroupDone).not.toHaveBeenCalled();
     });
+
+    it('stops when the server says that a whole call was refused', async () => {
+        const call = vi
+            .fn()
+            .mockResolvedValueOnce({ failures: [] })
+            .mockResolvedValue({ failures: [], refusal: 'The server does not answer' });
+        const slugs = [...SLUGS, 'later-1', 'later-2', 'later-3', 'later-4'];
+        const onGroupDone = vi.fn();
+        const wait = vi.fn().mockResolvedValue(undefined);
+
+        const failures = await runBulkItems({ slugs, call, onGroupDone, wait });
+        const left = slugs.slice(BULK_GROUP_SIZE);
+        expect(failures).toEqual(
+            left.map((item_slug) => ({ item_slug, message: 'The server does not answer' })),
+        );
+        expect(call).toHaveBeenCalledTimes(2);
+        expect(onGroupDone).toHaveBeenCalledTimes(1);
+    });
 });

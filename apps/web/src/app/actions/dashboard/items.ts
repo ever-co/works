@@ -2,8 +2,8 @@
 
 import { itemsGeneratorAPI, SubmitItemDto, UpdateItemDto } from '@/lib/api';
 import type {
+    BulkItemsAnswer,
     BulkItemsChange,
-    BulkItemsFailure,
     Category,
     Collection,
     ItemData,
@@ -251,7 +251,7 @@ export async function changeItemsTogether(
     workId: string,
     change: BulkItemsChange,
     itemSlugs: string[],
-): Promise<{ failures: BulkItemsFailure[] }> {
+): Promise<BulkItemsAnswer> {
     const user = await getAuthFromCookie();
     if (!user) {
         redirect(ROUTES.AUTH_LOGIN);
@@ -265,8 +265,8 @@ export async function changeItemsTogether(
     } catch (error) {
         console.error('Bulk item change error:', error);
         const t = await getTranslations('dashboard.workDetail.items');
-        const message = error instanceof Error ? error.message : t('updateError');
-        return { failures: itemSlugs.map((item_slug) => ({ item_slug, message })) };
+        const refusal = error instanceof Error ? error.message : t('updateError');
+        return { failures: [], refusal };
     }
 }
 

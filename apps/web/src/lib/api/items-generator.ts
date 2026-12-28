@@ -73,6 +73,13 @@ export interface BulkItemsFailure {
     message: string;
 }
 
+/** What one call for several items left as it was. */
+export interface BulkItemsAnswer {
+    failures: BulkItemsFailure[];
+    /** Why the call as a whole was refused or got no answer. No item of it is in `failures` then. */
+    refusal?: string;
+}
+
 export interface BulkItemsSummary {
     requested: number;
     succeeded: number;
