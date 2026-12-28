@@ -4578,16 +4578,8 @@
                 "othersKept": "Ta Misja przechowuje też inne bariery ochronne. Pozostają zapisane, ale nie wpływają na jej uruchomienia.",
                 "approvalLabel": "Wymagaj akceptacji przed rozpoczęciem nowych zadań",
                 "approvalNeedsTasks": "Działa tylko wtedy, gdy ta Misja zapisuje zadania. Wybierasz to w sekcji „{section}”.",
-                "budgetOn": "Uruchomienie na jednym z Twoich komputerów może wydać najwyżej {amount}.",
-                "budgetHint": "Uruchomienia na Twoich komputerach zatrzymują się przy tej kwocie. Uruchomienia w chmurze trzymają się budżetu swojego agenta. Zostaw pole puste, jeśli nie chcesz limitu."
-            },
-            "runBudget": {
-                "label": "Limit wydatków na uruchomienie (USD)",
-                "hint": "Każde uruchomienie Zadań tej Misji rozpoczęte od teraz zatrzyma się na tej kwocie. Puste pole lub 0 oznacza brak limitu.",
-                "save": "Zapisz limit",
-                "saved": "Limit zapisany",
-                "saveError": "Nie udało się zapisać limitu",
-                "amountNeeded": "Wpisz kwotę od {min} do {max} albo zostaw pole puste, jeśli nie chcesz limitu."
+                "budgetOn": "Uruchomienie może wydać najwyżej {amount}.",
+                "budgetHint": "Każde uruchomienie Zadań tej Misji rozpoczęte od teraz zatrzyma się na tej kwocie. Zostaw pole puste, jeśli nie chcesz limitu."
             },
             "liveRuns": {
                 "empty": "Brak trwających uruchomień.",

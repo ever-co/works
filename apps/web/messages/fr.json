@@ -4609,16 +4609,8 @@
                 "othersKept": "Cette Mission conserve aussi d’autres barrières de sécurité. Elles restent enregistrées, mais n’ont aucun effet sur ses exécutions.",
                 "approvalLabel": "Demander une approbation avant le début des nouvelles tâches",
                 "approvalNeedsTasks": "Cela ne compte que si cette Mission crée des tâches, ce qui se choisit dans « {section} ».",
-                "budgetOn": "Une exécution sur l’un de vos ordinateurs peut dépenser au maximum {amount}.",
-                "budgetHint": "Les exécutions sur vos ordinateurs s’arrêtent à ce montant. Les exécutions dans le cloud suivent le budget de leur agent. Laissez le champ vide pour ne pas fixer de limite."
-            },
-            "runBudget": {
-                "label": "Plafond de dépenses par exécution (USD)",
-                "hint": "Chaque exécution des Tâches de cette Mission qui démarre à partir de maintenant s’arrête à ce montant. Vide ou 0 signifie sans plafond.",
-                "save": "Enregistrer le plafond",
-                "saved": "Plafond enregistré",
-                "saveError": "Impossible d’enregistrer le plafond",
-                "amountNeeded": "Saisissez un montant entre {min} et {max}, ou laissez le champ vide pour ne pas fixer de plafond."
+                "budgetOn": "Une exécution peut dépenser au maximum {amount}.",
+                "budgetHint": "Chaque exécution des Tâches de cette Mission qui démarre à partir de maintenant s’arrête à ce montant. Laissez le champ vide pour ne pas fixer de limite."
             },
             "liveRuns": {
                 "empty": "Aucune exécution en cours.",

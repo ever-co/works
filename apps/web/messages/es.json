@@ -4609,16 +4609,8 @@
                 "othersKept": "Esta Misión también guarda otras limitaciones. Se conservan, pero no afectan a sus ejecuciones.",
                 "approvalLabel": "Pedir aprobación antes de que empiecen las tareas nuevas",
                 "approvalNeedsTasks": "Solo cuenta cuando esta Misión registra tareas; eso se elige en «{section}».",
-                "budgetOn": "Una ejecución en una de tus computadoras puede gastar como máximo {amount}.",
-                "budgetHint": "Las ejecuciones en tus computadoras se detienen al llegar a este importe. Las ejecuciones en la nube siguen el presupuesto de su agente. Deja el campo vacío si no quieres un límite."
-            },
-            "runBudget": {
-                "label": "Límite de gasto por ejecución (USD)",
-                "hint": "Cada ejecución de las Tareas de esta Misión que empiece a partir de ahora se detiene en este importe. Vacío o 0 significa sin límite.",
-                "save": "Guardar límite",
-                "saved": "Límite guardado",
-                "saveError": "No se pudo guardar el límite",
-                "amountNeeded": "Introduce un importe entre {min} y {max}, o deja el campo vacío para no poner límite."
+                "budgetOn": "Una ejecución puede gastar como máximo {amount}.",
+                "budgetHint": "Cada ejecución de las Tareas de esta Misión que empiece a partir de ahora se detiene en este importe. Deja el campo vacío si no quieres un límite."
             },
             "liveRuns": {
                 "empty": "No hay ejecuciones en curso.",

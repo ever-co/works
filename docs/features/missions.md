@@ -204,7 +204,7 @@ The line is the cap of today: earlier caps are not kept, so an older bar above t
 The **Guardrails** box in the right-hand rail of `/missions/:id` says in words which guardrails the Mission's runs follow. **Edit guardrails** opens a small form with the two that have an effect:
 
 - **Require approval before new Tasks start** (`requireApprovalBeforeCreate`): the Tasks the Mission files wait in **Backlog** until you move them to **To do**. It counts only when the Mission files Tasks (see **Output**).
-- **Max budget per run** (`maxBudgetCentsPerRun`): a run of one of the Mission's Tasks on one of your computers stops at this amount, up to $10,000. A cloud run doesn't read it and keeps to the budget of its Agent. An empty field is no limit.
+- **Max budget per run** (`maxBudgetCentsPerRun`): a run of one of the Mission's Tasks stops at this amount, up to $10,000, in the cloud and on your own computers. See [The cap for one run](./budgets-and-usage.md#the-cap-for-one-run). An empty field is no limit.
 
 **Remove** beside a guardrail clears it at once. Other guardrails a template or the API stored on the Mission stay as they are, and the box says that its runs don't use them. A Mission doesn't fall back to the guardrails under **Settings → Work Agent**: those belong to the Work Agent.
 

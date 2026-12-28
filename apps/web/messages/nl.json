@@ -4578,16 +4578,8 @@
                 "othersKept": "Deze Missie bewaart ook andere vangrails. Ze blijven bewaard, maar hebben geen effect op de runs.",
                 "approvalLabel": "Goedkeuring vragen voordat nieuwe taken starten",
                 "approvalNeedsTasks": "Dit telt alleen als deze Missie taken aanmaakt. Dat kies je onder “{section}”.",
-                "budgetOn": "Een run op een van je computers kan hoogstens {amount} uitgeven.",
-                "budgetHint": "Runs op je computers stoppen bij dit bedrag. Runs in de cloud houden zich aan het budget van hun agent. Laat het veld leeg voor geen limiet."
-            },
-            "runBudget": {
-                "label": "Uitgavenlimiet per uitvoering (USD)",
-                "hint": "Elke uitvoering van de Taken van deze Missie die vanaf nu start, stopt bij dit bedrag. Leeg of 0 betekent geen limiet.",
-                "save": "Limiet opslaan",
-                "saved": "Limiet opgeslagen",
-                "saveError": "De limiet kon niet worden opgeslagen",
-                "amountNeeded": "Voer een bedrag in van {min} tot en met {max}, of laat het veld leeg voor geen limiet."
+                "budgetOn": "Een run kan hoogstens {amount} uitgeven.",
+                "budgetHint": "Elke run van de Taken van deze Missie die vanaf nu start, stopt bij dit bedrag. Laat het veld leeg voor geen limiet."
             },
             "liveRuns": {
                 "empty": "Geen actieve runs.",

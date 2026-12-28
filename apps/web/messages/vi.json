@@ -4578,16 +4578,8 @@
                 "othersKept": "Sứ mệnh này còn lưu các rào chắn khác. Chúng được giữ lại nhưng không ảnh hưởng đến các lượt chạy.",
                 "approvalLabel": "Yêu cầu phê duyệt trước khi Task mới bắt đầu",
                 "approvalNeedsTasks": "Chỉ có tác dụng khi Sứ mệnh này ghi Task, điều bạn chọn trong “{section}”.",
-                "budgetOn": "Một lượt chạy trên một trong các máy tính của bạn có thể chi tối đa {amount}.",
-                "budgetHint": "Các lượt chạy trên máy tính của bạn dừng ở số tiền này. Các lượt chạy trên đám mây theo ngân sách của agent. Để trống trường này nếu không muốn giới hạn."
-            },
-            "runBudget": {
-                "label": "Hạn mức chi tiêu mỗi lượt chạy (USD)",
-                "hint": "Mỗi lượt chạy các Task của Sứ mệnh này bắt đầu từ bây giờ sẽ dừng ở số tiền này. Để trống hoặc 0 nghĩa là không có hạn mức.",
-                "save": "Lưu hạn mức",
-                "saved": "Đã lưu hạn mức",
-                "saveError": "Không thể lưu hạn mức",
-                "amountNeeded": "Nhập số tiền từ {min} đến {max}, hoặc để trống nếu không đặt hạn mức."
+                "budgetOn": "Một lượt chạy có thể chi tối đa {amount}.",
+                "budgetHint": "Mỗi lượt chạy các Task của Sứ mệnh này bắt đầu từ bây giờ sẽ dừng ở số tiền này. Để trống trường này nếu không muốn giới hạn."
             },
             "liveRuns": {
                 "empty": "Không có lượt chạy nào đang diễn ra.",

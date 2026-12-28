@@ -60,7 +60,6 @@ import { BudgetSummaryCard } from '@/components/budgets';
 import { EntityAttachmentsSection } from '@/components/common/EntityAttachmentsSection';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
 import { MISSION_TITLE_MAX_LENGTH, MissionEditDialog } from './MissionEditDialog';
-import { MissionRunBudgetField } from './MissionRunBudgetField';
 import { MissionActivityPanel } from './MissionActivityPanel';
 import { MissionGuardrailsCard } from './MissionGuardrailsCard';
 import { MissionLiveRunsPanel } from './MissionLiveRunsPanel';

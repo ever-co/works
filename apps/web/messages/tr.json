@@ -4578,16 +4578,8 @@
                 "othersKept": "Bu Misyon başka korkuluklar da saklıyor. Bunlar korunur, ancak çalıştırmalarını etkilemez.",
                 "approvalLabel": "Yeni Görevler başlamadan önce onay iste",
                 "approvalNeedsTasks": "Yalnızca bu Misyon görev kaydettiğinde geçerlidir; bunu “{section}” altında seçersiniz.",
-                "budgetOn": "Bilgisayarlarınızdan birindeki bir çalıştırma en fazla {amount} harcayabilir.",
-                "budgetHint": "Bilgisayarlarınızdaki çalıştırmalar bu tutarda durur. Bulut çalıştırmaları kendi ajanlarının bütçesine uyar. Sınır istemiyorsanız alanı boş bırakın."
-            },
-            "runBudget": {
-                "label": "Çalıştırma başına harcama limiti (USD)",
-                "hint": "Bu Misyonun Görevlerinin bundan sonra başlayan her çalıştırması bu tutarda durur. Boş veya 0, limit yok demektir.",
-                "save": "Limiti kaydet",
-                "saved": "Limit kaydedildi",
-                "saveError": "Limit kaydedilemedi",
-                "amountNeeded": "{min} ile {max} arasında bir tutar girin veya limit istemiyorsanız alanı boş bırakın."
+                "budgetOn": "Bir çalıştırma en fazla {amount} harcayabilir.",
+                "budgetHint": "Bu Misyonun Görevlerinin bundan sonra başlayan her çalıştırması bu tutarda durur. Sınır istemiyorsanız alanı boş bırakın."
             },
             "liveRuns": {
                 "empty": "Aktif çalıştırma yok.",

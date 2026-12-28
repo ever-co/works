@@ -4578,16 +4578,8 @@
                 "othersKept": "Misi ini juga menyimpan pagar pengaman lain. Semuanya tetap tersimpan, tetapi tidak memengaruhi eksekusinya.",
                 "approvalLabel": "Minta persetujuan sebelum tugas baru dimulai",
                 "approvalNeedsTasks": "Ini hanya berlaku saat Misi ini mencatat tugas, yang Anda pilih di “{section}”.",
-                "budgetOn": "Eksekusi di salah satu komputer Anda dapat menghabiskan paling banyak {amount}.",
-                "budgetHint": "Eksekusi di komputer Anda berhenti pada jumlah ini. Eksekusi cloud mengikuti anggaran agennya. Kosongkan kolom ini jika tidak ingin ada batas."
-            },
-            "runBudget": {
-                "label": "Batas pengeluaran per eksekusi (USD)",
-                "hint": "Setiap eksekusi Tugas dari Misi ini yang dimulai mulai sekarang berhenti pada jumlah ini. Kosong atau 0 berarti tanpa batas.",
-                "save": "Simpan batas",
-                "saved": "Batas disimpan",
-                "saveError": "Tidak dapat menyimpan batas",
-                "amountNeeded": "Masukkan jumlah dari {min} hingga {max}, atau biarkan kosong jika tidak ingin ada batas."
+                "budgetOn": "Satu eksekusi dapat menghabiskan paling banyak {amount}.",
+                "budgetHint": "Setiap eksekusi Tugas dari Misi ini yang dimulai mulai sekarang berhenti pada jumlah ini. Kosongkan kolom ini jika tidak ingin ada batas."
             },
             "liveRuns": {
                 "empty": "Tidak ada eksekusi aktif.",

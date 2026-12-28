@@ -4609,16 +4609,8 @@
                 "othersKept": "Diese Mission speichert noch weitere Guardrails. Sie bleiben erhalten, wirken sich aber nicht auf ihre Ausführungen aus.",
                 "approvalLabel": "Freigabe verlangen, bevor neue Aufgaben starten",
                 "approvalNeedsTasks": "Das gilt nur, wenn diese Mission Aufgaben anlegt. Das wählen Sie unter „{section}“.",
-                "budgetOn": "Eine Ausführung auf einem Ihrer Computer darf höchstens {amount} ausgeben.",
-                "budgetHint": "Ausführungen auf Ihren Computern stoppen bei diesem Betrag. Für Ausführungen in der Cloud gilt das Budget ihres Agents. Lassen Sie das Feld leer, wenn es keine Grenze geben soll."
-            },
-            "runBudget": {
-                "label": "Ausgabenobergrenze pro Ausführung (USD)",
-                "hint": "Jede Ausführung der Aufgaben dieser Mission, die ab jetzt startet, stoppt bei diesem Betrag. Leer oder 0 bedeutet keine Obergrenze.",
-                "save": "Obergrenze speichern",
-                "saved": "Obergrenze gespeichert",
-                "saveError": "Obergrenze konnte nicht gespeichert werden",
-                "amountNeeded": "Geben Sie einen Betrag von {min} bis {max} ein oder lassen Sie das Feld leer, wenn es keine Obergrenze geben soll."
+                "budgetOn": "Eine Ausführung darf höchstens {amount} ausgeben.",
+                "budgetHint": "Jede Ausführung der Aufgaben dieser Mission, die ab jetzt startet, stoppt bei diesem Betrag. Lassen Sie das Feld leer, wenn es keine Grenze geben soll."
             },
             "liveRuns": {
                 "empty": "Keine laufenden Ausführungen.",

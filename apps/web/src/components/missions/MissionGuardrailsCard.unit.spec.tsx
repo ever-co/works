@@ -95,9 +95,7 @@ describe('MissionGuardrailsCard', () => {
         expect(
             await screen.findByText('New Tasks wait in Backlog for your approval.'),
         ).toBeTruthy();
-        expect(
-            screen.getByText('A run on one of your computers can spend at most $3.'),
-        ).toBeTruthy();
+        expect(screen.getByText('A run can spend at most $3.')).toBeTruthy();
     });
 
     it('reads an amount with a comma on a German page', async () => {

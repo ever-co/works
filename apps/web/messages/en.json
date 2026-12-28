@@ -4823,16 +4823,8 @@
                 "othersKept": "This Mission also stores other guardrails. They are kept, but have no effect on its runs.",
                 "approvalLabel": "Require approval before new Tasks start",
                 "approvalNeedsTasks": "It counts only when this Mission files Tasks, which you choose under “{section}”.",
-                "budgetOn": "A run on one of your computers can spend at most {amount}.",
-                "budgetHint": "Runs on your computers stop at this amount. Cloud runs keep to the budget of their Agent. Leave the field empty for no limit."
-            },
-            "runBudget": {
-                "label": "Spend cap per run (USD)",
-                "hint": "Every run of this Mission's Tasks that starts from now on stops at this amount. Empty or 0 means no cap.",
-                "save": "Save cap",
-                "saved": "Cap saved",
-                "saveError": "Couldn't save the cap",
-                "amountNeeded": "Enter an amount from {min} to {max}, or leave the field empty for no cap."
+                "budgetOn": "A run can spend at most {amount}.",
+                "budgetHint": "Every run of this Mission's Tasks that starts from now on stops at this amount. Leave the field empty for no limit."
             },
             "liveRuns": {
                 "empty": "No active runs.",

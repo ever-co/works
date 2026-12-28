@@ -4578,16 +4578,8 @@
                 "othersKept": "Questa Missione conserva anche altri guardrail. Restano salvati, ma non hanno effetto sulle sue esecuzioni.",
                 "approvalLabel": "Chiedi l’approvazione prima che i nuovi task inizino",
                 "approvalNeedsTasks": "Vale solo quando questa Missione registra task: lo scegli in «{section}».",
-                "budgetOn": "Un’esecuzione su uno dei tuoi computer può spendere al massimo {amount}.",
-                "budgetHint": "Le esecuzioni sui tuoi computer si fermano a questo importo. Le esecuzioni nel cloud seguono il budget del loro agente. Lascia vuoto il campo per non avere limiti."
-            },
-            "runBudget": {
-                "label": "Limite di spesa per esecuzione (USD)",
-                "hint": "Ogni esecuzione dei Task di questa Missione avviata da ora in poi si ferma a questo importo. Vuoto o 0 significa nessun limite.",
-                "save": "Salva limite",
-                "saved": "Limite salvato",
-                "saveError": "Impossibile salvare il limite",
-                "amountNeeded": "Inserisci un importo compreso tra {min} e {max}, oppure lascia il campo vuoto per non avere limiti."
+                "budgetOn": "Un’esecuzione può spendere al massimo {amount}.",
+                "budgetHint": "Ogni esecuzione dei Task di questa Missione avviata da ora in poi si ferma a questo importo. Lascia vuoto il campo per non avere limiti."
             },
             "liveRuns": {
                 "empty": "Nessuna esecuzione in corso.",
