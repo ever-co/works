@@ -6,7 +6,8 @@ import { missionsAPI } from './missions';
 import { workAPI, type Work } from './work';
 import { workProposalsAPI } from './work-proposals';
 
-const WORKS_LIMIT = 100;
+/** The most the API gives in one answer, so that no Work is missing from the choice. */
+const WORKS_LIMIT = 1000;
 const IDEA_LABEL_LENGTH = 80;
 
 function isOwnWork(work: Work): boolean {
