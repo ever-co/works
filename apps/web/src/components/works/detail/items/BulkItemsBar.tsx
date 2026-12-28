@@ -206,7 +206,8 @@ export function BulkItemsBar({
                         <DialogTitle>{t('deleteTitle', { count: picked.length })}</DialogTitle>
                         <DialogDescription>{t('deleteDescription')}</DialogDescription>
                     </DialogHeader>
-                    <ul className="max-h-48 space-y-1 overflow-y-auto text-sm text-text dark:text-text-dark">
+                    {/* The height cuts the ninth name in half, so a longer list looks longer */}
+                    <ul className="max-h-51 space-y-1 overflow-y-auto text-sm text-text dark:text-text-dark">
                         {picked.map((item) => (
                             <li key={item.slug} dir="auto" className="truncate">
                                 {item.name}
