@@ -17,7 +17,7 @@ import { appProvisioningAPI } from '@/lib/api/app-provisioning';
 import { workAppSpecAPI } from '@/lib/api/work-app-spec';
 import { listLatestAppBuilds } from '@/lib/api/app-builds';
 import { canEdit } from '@/lib/permissions';
-import { isAppWorkKind } from '@ever-works/contracts';
+import { isAppWorkKind, workKindHasRepository } from '@ever-works/contracts';
 // The predicate is CALLED in this page's render body, so it must come from a
 // module a server component may import: `AppUpstreamCard` is a client module
 // (`'use client'`), and importing the function through it handed this page a
@@ -110,9 +110,10 @@ export default async function WorkOverviewPage({ params }: Params) {
 
     // An App Work has nothing to generate, so the generation status card —
     // which would read "not generated yet" forever — is replaced by the App
-    // source status card below.
+    // source status card below. A Project has nothing to generate either.
+    const canBeGenerated = !isApp && workKindHasRepository(work.kind);
     const showStatusCard =
-        !isApp &&
+        canBeGenerated &&
         (!work.generateStatus?.status ||
             work.generateStatus?.status === GenerateStatusType.ERROR ||
             work.generateStatus?.status === GenerateStatusType.GENERATING ||

@@ -20,6 +20,7 @@ import { WorkKindBadge } from '../shared/WorkKindBadge';
 import { AppSourceRelation } from '../app/AppSourceRelation';
 import type { AppSourceRelationSummary } from '@/lib/works/app-source-relation';
 import type { Agent } from '@/lib/api/agents';
+import { workKindHasRepository } from '@ever-works/contracts';
 import { safeWebUrl } from '@/lib/utils/safe-link';
 import { workAccount } from '@/lib/works/work-account.shared';
 import { workSiteAddress } from '@/lib/works/work-site';
@@ -167,6 +168,7 @@ export function WorkHeader({
                             )}
 
                             {(() => {
+                                if (!workKindHasRepository(work.kind)) return null;
                                 const inner = (
                                     <>
                                         <Github className="w-3.5 h-3.5 opacity-60" />

@@ -123,4 +123,15 @@ describe('SettingsForm — cards per Work kind', () => {
         expect(screen.getByTestId('card-provider-repository')).toBeInTheDocument();
         expect(screen.getByTestId('card-delete')).toBeInTheDocument();
     });
+
+    it('keeps only the cards that mean something without a repository for a Project', () => {
+        render(<SettingsForm work={makeWork('project')} user={USER} initialRepositories={[]} />);
+
+        const cards = screen.getAllByTestId(/^card-/).map((card) => card.dataset.testid);
+        const kept = ['general', 'default-agent', 'external-refs', 'delete'];
+        // Mounted for every kind: they show nothing for a Work without a repository.
+        const hidesItself = ['source', 'provider-repository'];
+        const expected = [...kept, ...hidesItself].map((name) => `card-${name}`);
+        expect(cards.sort()).toEqual(expected.sort());
+    });
 });
