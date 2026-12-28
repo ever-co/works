@@ -16,6 +16,7 @@ import {
     RUN_NO_AGENT,
     type RunCandidateAgent,
 } from '@/lib/api/tasks.shared';
+import { QueuedReason } from '@/components/runs/QueuedReason';
 import { isRunRefused, runRefusalKey, runRefusalText } from './run-refusal';
 
 /**
@@ -71,7 +72,7 @@ export function RunWithAgentMenu({
 
     const [candidates, setCandidates] = useState<RunCandidateAgent[] | null>(null);
     const [busy, setBusy] = useState(false);
-    const [message, setMessage] = useState<string | null>(null);
+    const [message, setMessage] = useState<ReactNode>(null);
     const [tone, setTone] = useState<'ok' | 'error'>('ok');
     const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -143,11 +144,16 @@ export function RunWithAgentMenu({
                     setOpen(false);
                     setTone('ok');
                     setMessage(
-                        result.run.parked
-                            ? t('queued', {
-                                  reason: result.run.queuedReason ?? t('queuedDefaultReason'),
-                              })
-                            : t('runStarted'),
+                        result.run.parked ? (
+                            <QueuedReason
+                                code={result.run.queuedReason}
+                                agentId={result.run.agentId}
+                                workId={result.work?.id}
+                                workRole={result.work?.role}
+                            />
+                        ) : (
+                            t('runStarted')
+                        ),
                     );
                     onRunStarted?.(result);
                     return;
