@@ -14615,6 +14615,7 @@
             "health": {
                 "ok": "OK",
                 "neverRuns": "NON PARTE MAI",
+                "failing": "IN ERRORE",
                 "badgeLabel": "Salute: {status}",
                 "bannerCount": "{count, plural, one {# pianificazione non partirà mai.} other {# pianificazioni non partiranno mai.}}",
                 "reviewAndFix": "Controlla",
@@ -14665,6 +14666,7 @@
             "resumeToast": "Ripresa. Si attiva con la sua cadenza abituale.",
             "pauseFailed": "Impossibile mettere in pausa questa pianificazione. Non è stato modificato nulla.",
             "resumeFailed": "Impossibile riprendere questa pianificazione. Non è stato modificato nulla.",
+            "noAnswer": "Nessuna risposta ricevuta. Ricarica la pagina per vedere se ha funzionato.",
             "missionPause": {
                 "confirmTitle": "Mettere in pausa l’intera missione «{name}»?",
                 "confirmBody": "Questa cadenza appartiene alla missione, quindi metterla in pausa mette in pausa la missione stessa. La missione smette di proporre nuove idee e quindi di produrre nuovo lavoro.",

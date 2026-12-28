@@ -14615,6 +14615,7 @@
             "health": {
                 "ok": "W porządku",
                 "neverRuns": "NIE URUCHOMI SIĘ",
+                "failing": "Z BŁĘDAMI",
                 "badgeLabel": "Kondycja: {status}",
                 "bannerCount": "{count, plural, one {# harmonogram nigdy się nie uruchomi.} few {# harmonogramy nigdy się nie uruchomią.} many {# harmonogramów nigdy się nie uruchomi.} other {# harmonogramu nigdy się nie uruchomi.}}",
                 "reviewAndFix": "Przejrzyj",
@@ -14665,6 +14666,7 @@
             "resumeToast": "Wznowiono. Uruchamia się w swoim zwykłym interwale.",
             "pauseFailed": "Nie udało się wstrzymać tego harmonogramu. Nic się nie zmieniło.",
             "resumeFailed": "Nie udało się wznowić tego harmonogramu. Nic się nie zmieniło.",
+            "noAnswer": "Brak odpowiedzi. Odśwież stronę, aby sprawdzić, czy się udało.",
             "missionPause": {
                 "confirmTitle": "Wstrzymać całą misję „{name}”?",
                 "confirmBody": "Ten interwał należy do misji, więc jego wstrzymanie wstrzymuje samą misję. Misja przestaje zgłaszać nowe pomysły, a tym samym tworzyć nową pracę.",
