@@ -260,7 +260,7 @@ export function MentionPicker({
                                 {candidate.name}
                             </span>
                             {/* The short name takes what the name leaves, so the name stays whole on a
-                                phone. It keeps a few letters: they tell two long names apart. */}
+                                phone. A few letters of it always show: two people may share a name. */}
                             <span className="ms-auto flex min-w-14 max-w-max flex-1 justify-end font-mono text-[11px] text-text-muted dark:text-text-muted-dark">
                                 <span dir="auto" className="truncate">
                                     @{candidate.slug}
