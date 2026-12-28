@@ -100,6 +100,8 @@ export interface InboxDecisionListResult {
 }
 
 export interface ListInboxDecisionsInput extends Partial<InboxDecisionFilters> {
+    /** Only this decision, wherever it ranks in the queue. */
+    id?: string;
     /** The API refuses above 100 and defaults to 25. */
     limit?: number;
     offset?: number;
@@ -113,6 +115,7 @@ export interface ListInboxDecisionsInput extends Partial<InboxDecisionFilters> {
 
 function buildDecisionsEndpoint(input?: ListInboxDecisionsInput): string {
     const params = new URLSearchParams();
+    if (input?.id) params.set('id', input.id);
     if (input?.tab) params.set('status', input.tab);
     if (input?.kind) params.set('kind', input.kind);
     if (input?.agentId) params.set('agentId', input.agentId);
