@@ -43,6 +43,11 @@ export interface UploadDropZoneProps {
     readonly onDrop: (files: File[], targetClass: KbDocumentClass) => void;
     /** Optional className passthrough for layout integration. */
     readonly className?: string;
+    /**
+     * Says why this person can drop nothing here. A dropped file is then ignored, and still kept
+     * from the browser, which would open it in place of the page.
+     */
+    readonly refusal?: string;
 }
 
 /**
@@ -63,6 +68,7 @@ export function UploadDropZone({
     defaultClass = 'freeform' as KbDocumentClass,
     onDrop,
     className,
+    refusal,
 }: UploadDropZoneProps) {
     const t = useTranslations('dashboard.workDetail.kb.workbench.upload');
     const [active, setActive] = useState(false);
@@ -97,12 +103,12 @@ export function UploadDropZone({
             if (!isFileDrag(ev)) return;
             ev.preventDefault();
             if (ev.dataTransfer) {
-                ev.dataTransfer.dropEffect = 'copy';
+                ev.dataTransfer.dropEffect = refusal ? 'none' : 'copy';
             }
             const cls = resolveTargetClass(ev.target);
             setHoverClass(cls);
         },
-        [isFileDrag],
+        [isFileDrag, refusal],
     );
 
     const handleDragLeave = useCallback((ev: DragEvent<HTMLDivElement>) => {
@@ -122,6 +128,7 @@ export function UploadDropZone({
             setActive(false);
             const cls = resolveTargetClass(ev.target) ?? defaultClass;
             setHoverClass(null);
+            if (refusal) return;
             const dt = ev.dataTransfer;
             const files: File[] = [];
             if (dt?.files && dt.files.length > 0) {
@@ -133,7 +140,7 @@ export function UploadDropZone({
             if (files.length === 0) return;
             onDrop(files, cls);
         },
-        [defaultClass, isFileDrag, onDrop],
+        [defaultClass, isFileDrag, onDrop, refusal],
     );
 
     return (
@@ -160,7 +167,7 @@ export function UploadDropZone({
                     )}
                 >
                     <p className="rounded bg-surface/90 px-3 py-1.5 text-xs font-medium text-text shadow dark:bg-surface-dark/90 dark:text-text-dark">
-                        {t('dropPrompt')}
+                        {refusal ?? t('dropPrompt')}
                     </p>
                 </div>
             ) : null}

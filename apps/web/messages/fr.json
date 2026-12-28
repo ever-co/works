@@ -11861,6 +11861,13 @@
                     "title": "Atelier de la base de connaissances",
                     "metaTitle": "Atelier de la base de connaissances",
                     "empty": "Sélectionnez un document dans l'arborescence, ou glissez un fichier sur l'arborescence pour le téléverser.",
+                    "forViewers": {
+                        "select": "Sélectionnez un document dans l'arborescence pour le lire. Pour ajouter ou modifier des documents, demandez le rôle Éditeur à un gestionnaire de ce Work.",
+                        "empty": "Ce Work n'a pas encore de documents à lui. Dès qu'un Éditeur en ajoute un, vous pouvez le lire ici. Pour ajouter vous-même des documents, demandez le rôle Éditeur à un gestionnaire de ce Work.",
+                        "tree": "Aucun document pour l'instant. Ce qu'un Éditeur ajoute apparaît ici.",
+                        "originals": "Aucun fichier original pour l'instant. Ce qu'un Éditeur téléverse apparaît ici.",
+                        "drop": "Vous pouvez lire ici, mais pas ajouter de fichiers. Demandez le rôle Éditeur à un gestionnaire de ce Work."
+                    },
                     "tab": {
                         "kb": "Base de connaissances",
                         "originals": "Originaux",

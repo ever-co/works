@@ -11593,6 +11593,13 @@
                     "title": "Warsztat bazy wiedzy",
                     "metaTitle": "Warsztat bazy wiedzy",
                     "empty": "Wybierz dokument z drzewa albo przeciągnij plik na drzewo, aby go przesłać.",
+                    "forViewers": {
+                        "select": "Wybierz dokument z drzewa, aby go przeczytać. Aby dodawać lub zmieniać dokumenty, poproś menedżera tego Work o rolę Edytor.",
+                        "empty": "Ten Work nie ma jeszcze własnych dokumentów. Gdy Edytor doda dokument, przeczytasz go tutaj. Aby samodzielnie dodawać dokumenty, poproś menedżera tego Work o rolę Edytor.",
+                        "tree": "Brak dokumentów. To, co doda Edytor, pojawi się tutaj.",
+                        "originals": "Brak oryginalnych plików. To, co prześle Edytor, pojawi się tutaj.",
+                        "drop": "Możesz tu czytać, ale nie możesz dodawać plików. Poproś menedżera tego Work o rolę Edytor."
+                    },
                     "tab": {
                         "kb": "Baza wiedzy",
                         "originals": "Oryginały",

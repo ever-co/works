@@ -11593,6 +11593,13 @@
                     "title": "Meja kerja Basis Pengetahuan",
                     "metaTitle": "Meja kerja Basis Pengetahuan",
                     "empty": "Pilih dokumen dari pohon, atau seret berkas ke pohon untuk mengunggahnya.",
+                    "forViewers": {
+                        "select": "Pilih dokumen dari pohon untuk membacanya. Untuk menambah atau mengubah dokumen, minta peran Editor kepada manajer Work ini.",
+                        "empty": "Work ini belum memiliki dokumen sendiri. Setelah seorang Editor menambahkannya, Anda dapat membacanya di sini. Untuk menambah dokumen sendiri, minta peran Editor kepada manajer Work ini.",
+                        "tree": "Belum ada dokumen. Yang ditambahkan Editor akan muncul di sini.",
+                        "originals": "Belum ada berkas asli. Yang diunggah Editor akan muncul di sini.",
+                        "drop": "Anda dapat membaca di sini, tetapi tidak dapat menambah berkas. Minta peran Editor kepada manajer Work ini."
+                    },
                     "tab": {
                         "kb": "Basis Pengetahuan",
                         "originals": "Berkas asli",

@@ -271,6 +271,21 @@ describe('workbench KbTreePanel', () => {
         });
     });
 
+    it('tells a viewer that they can read here, and an editor to add a document', async () => {
+        mockFetchOnce([]);
+        const { unmount } = render(<KbTreePanel workId="work-1" />);
+        const forViewer = await screen.findByTestId('kb-workbench-tree-empty');
+        expect(forViewer.textContent).toBe('workbench.forViewers.tree');
+        fireEvent.click(screen.getByTestId('kb-workbench-tab-originals'));
+        const originals = await screen.findByTestId('kb-workbench-originals-empty');
+        expect(originals.textContent).toBe('originals');
+        unmount();
+
+        render(<KbTreePanel workId="work-1" canCreateDocument />);
+        const forEditor = await screen.findByTestId('kb-workbench-tree-empty');
+        expect(forEditor.textContent).toBe('panes.tree.empty');
+    });
+
     it('writes nothing in the faint grey that the dark theme makes unreadable', async () => {
         mockFetchOnce([doc({ id: 'd1', status: 'draft' }), doc({ id: 'd2', class: 'legal' })]);
         const { container } = render(

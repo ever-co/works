@@ -12189,6 +12189,13 @@
                     "title": "Knowledge Base workbench",
                     "metaTitle": "Knowledge Base workbench",
                     "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
+                    "forViewers": {
+                        "select": "Select a document from the tree to read it. To add or change documents, ask a manager of this Work for the Editor role.",
+                        "empty": "This Work has no documents of its own yet. Once an Editor adds one, you can read it here. To add documents yourself, ask a manager of this Work for the Editor role.",
+                        "tree": "No documents yet. What an Editor adds appears here.",
+                        "originals": "No original files yet. What an Editor uploads appears here.",
+                        "drop": "You can read here, but not add files. Ask a manager of this Work for the Editor role."
+                    },
                     "tab": {
                         "kb": "Knowledge Base",
                         "originals": "Originals",

@@ -11861,6 +11861,13 @@
                     "title": "Área de trabajo de la base de conocimiento",
                     "metaTitle": "Área de trabajo de la base de conocimiento",
                     "empty": "Selecciona un documento del árbol o arrastra un archivo al árbol para subirlo.",
+                    "forViewers": {
+                        "select": "Selecciona un documento del árbol para leerlo. Para añadir o cambiar documentos, pide el rol de Editor a un administrador de este Work.",
+                        "empty": "Este Work aún no tiene documentos propios. Cuando un Editor añada uno, podrás leerlo aquí. Para añadir documentos tú mismo, pide el rol de Editor a un administrador de este Work.",
+                        "tree": "Aún no hay documentos. Lo que añada un Editor aparecerá aquí.",
+                        "originals": "Aún no hay archivos originales. Lo que suba un Editor aparecerá aquí.",
+                        "drop": "Aquí puedes leer, pero no añadir archivos. Pide el rol de Editor a un administrador de este Work."
+                    },
                     "tab": {
                         "kb": "Base de conocimiento",
                         "originals": "Originales",

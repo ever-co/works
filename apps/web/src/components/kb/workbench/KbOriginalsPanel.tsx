@@ -31,12 +31,19 @@ interface KbOriginalsPanelProps {
     readonly workId: string;
     /** Bumped by the parent after an upload settles, to refetch. */
     readonly refreshToken?: number;
+    /** Whether this person may add a file. The empty list says so only to them. */
+    readonly canUpload?: boolean;
 }
 
 type Status = KbUploadDto['extractionStatus'];
 
-export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelProps) {
+export function KbOriginalsPanel({
+    workId,
+    refreshToken = 0,
+    canUpload = true,
+}: KbOriginalsPanelProps) {
     const t = useTranslations('dashboard.workDetail.kb.workbench.originals');
+    const tViewer = useTranslations('dashboard.workDetail.kb.workbench.forViewers');
     const failedAnswerText = useFailedAnswerText();
     const [items, setItems] = useState<KbUploadDto[]>([]);
     const [loading, setLoading] = useState(true);
@@ -99,7 +106,8 @@ export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelP
         return <PanelNote testId="kb-workbench-originals-error" message={error} tone="error" />;
     }
     if (items.length === 0) {
-        return <PanelNote testId="kb-workbench-originals-empty" message={t('empty')} />;
+        const message = canUpload ? t('empty') : tViewer('originals');
+        return <PanelNote testId="kb-workbench-originals-empty" message={message} />;
     }
 
     return (

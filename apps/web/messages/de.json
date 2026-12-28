@@ -11861,6 +11861,13 @@
                     "title": "Arbeitsbereich der Wissensdatenbank",
                     "metaTitle": "Arbeitsbereich der Wissensdatenbank",
                     "empty": "Wählen Sie ein Dokument im Baum aus oder ziehen Sie eine Datei auf den Baum, um sie hochzuladen.",
+                    "forViewers": {
+                        "select": "Wählen Sie ein Dokument im Baum aus, um es zu lesen. Um Dokumente hinzuzufügen oder zu ändern, bitten Sie einen Verwalter dieses Works um die Rolle „Bearbeiter“.",
+                        "empty": "Dieses Work hat noch keine eigenen Dokumente. Sobald ein Bearbeiter eines hinzufügt, können Sie es hier lesen. Um selbst Dokumente hinzuzufügen, bitten Sie einen Verwalter dieses Works um die Rolle „Bearbeiter“.",
+                        "tree": "Noch keine Dokumente. Was ein Bearbeiter hinzufügt, erscheint hier.",
+                        "originals": "Noch keine Originaldateien. Was ein Bearbeiter hochlädt, erscheint hier.",
+                        "drop": "Sie können hier lesen, aber keine Dateien hinzufügen. Bitten Sie einen Verwalter dieses Works um die Rolle „Bearbeiter“."
+                    },
                     "tab": {
                         "kb": "Wissensdatenbank",
                         "originals": "Originale",

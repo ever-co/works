@@ -69,7 +69,10 @@ export interface KbTreePanelProps {
      * effect's dependency array picks up the change.
      */
     refreshKey?: number;
-    /** Shows "New document" above the tree. Only for people who may edit the Work. */
+    /**
+     * Shows "New document" above the tree. Only for people who may edit the Work: the empty tree
+     * tells everybody else that they can read here.
+     */
     canCreateDocument?: boolean;
 }
 
@@ -176,6 +179,9 @@ export function KbTreePanel({
 
     const filtersActive =
         classFilter.length > 0 || sourceFilter.length > 0 || debouncedSearch.length > 0;
+    const noDocumentsLabel = canCreateDocument
+        ? t('panes.tree.empty')
+        : t('workbench.forViewers.tree');
 
     // A renamed document moves in place: the tree is fetched here, not by the
     // server component `router.refresh()` re-renders, so the row is updated
@@ -345,9 +351,7 @@ export function KbTreePanel({
                             loading={loading}
                             failed={loadFailed}
                             grouped={grouped}
-                            emptyLabel={
-                                filtersActive ? t('facets.noMatches') : t('panes.tree.empty')
-                            }
+                            emptyLabel={filtersActive ? t('facets.noMatches') : noDocumentsLabel}
                             hideEmpty={onlyInheritedMatches}
                             currentDocPath={currentDocPath ?? null}
                             activeClass={activeClass}
@@ -369,7 +373,11 @@ export function KbTreePanel({
                         />
                     </>
                 ) : tab === 'originals' ? (
-                    <KbOriginalsPanel workId={workId} refreshToken={refreshKey} />
+                    <KbOriginalsPanel
+                        workId={workId}
+                        refreshToken={refreshKey}
+                        canUpload={canCreateDocument}
+                    />
                 ) : (
                     <AgentMemoryPanel workId={workId} compact />
                 )}
