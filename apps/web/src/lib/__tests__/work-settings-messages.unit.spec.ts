@@ -59,10 +59,11 @@ describeAreaStrings({
         'worksConfig.fields.model': ['id', 'nl', 'pl', 'tr'],
         'worksConfig.fields.providers': ['nl'],
         'worksConfig.sourceTypes.awesomeReadme': ['nl', 'ru'],
+        'communityPrStatus.repository': ['de', 'it', 'nl'],
     },
     /** The App Works parts of the page. */
     leftOut: ['appSpec', 'appLauncher', 'qualityGates.appChecks'],
-    leafCount: 542,
+    leafCount: 581,
     /** Placeholders that select a plural form or format a number. */
     numericValues: { count: 3, remaining: 2, attempt: 4 },
 });
