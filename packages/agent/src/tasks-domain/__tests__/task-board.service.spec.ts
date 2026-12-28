@@ -292,6 +292,7 @@ describe('task board contract mirrors the Task domain', () => {
     });
 
     describe('what waits for the caller', () => {
+        const NOW = new Date('2026-09-10T12:00:00.000Z');
         const card = { id: 'task-1', status: TaskStatus.TODO };
 
         function makeWithInbox(list: jest.Mock, findOpenDecisionsByTask: jest.Mock) {
