@@ -6039,6 +6039,7 @@
                 "profile": "Profile",
                 "preferences": "Preferences",
                 "organization": "Organization",
+                "sharing": "Sharing",
                 "security": "Security",
                 "apiKeys": "API Keys",
                 "data": "Data",
@@ -16183,6 +16184,109 @@
             "empty": "No allowlist entries yet. Add a package above.",
             "confirmRemove": "Remove \"{name}\" from the allowlist?",
             "changeFailed": "The allowlist couldn't be changed. Please try again."
+        },
+        "sharing": {
+            "title": "Sharing",
+            "subtitle": "Publish a read-only view of this workspace. No account needed to read it.",
+            "live": "Live",
+            "noOrganization": "Create an Organization from the workspace switcher, then you can share its board.",
+            "preview": "Preview as a visitor",
+            "turnOn": "Turn on sharing",
+            "turnOff": "Turn off sharing",
+            "regenerate": "Regenerate link",
+            "cancel": "Cancel",
+            "retry": "Try again",
+            "off": {
+                "title": "Sharing is off",
+                "body": "Turn it on and you get one link. Anyone who opens it sees your Task board updating live, and nothing else until you say otherwise.",
+                "olderLink": "Your link is kept. It works again when you turn sharing on."
+            },
+            "seen": {
+                "title": "Visitors will see",
+                "board": "Task board",
+                "agents": "Agents and their status",
+                "recent": "Recent activity"
+            },
+            "neverSeen": {
+                "title": "Visitors will never see",
+                "chat": "Chat and messages",
+                "decisions": "My Decisions",
+                "runs": "Runs, receipts and costs",
+                "memory": "Email, memory and settings",
+                "names": "Anyone's name"
+            },
+            "link": {
+                "label": "Share link",
+                "copy": "Copy",
+                "copied": "Link copied",
+                "copyFailed": "The link could not be copied. Select it and copy it yourself.",
+                "replaced": "Your new link is ready. The old one no longer works.",
+                "unreadable": "Your link could not be read. Regenerate it to get a new one.",
+                "created": "Created {date}",
+                "regenerated": "Regenerated {date}",
+                "notOpened": "Not opened yet",
+                "opened": "{count, plural, one {Opened # time} other {Opened # times}}",
+                "lastOpened": "Last opened {time}"
+            },
+            "published": {
+                "title": "What's published",
+                "board": "Task board",
+                "boardHelp": "Columns, cards, agents, recent activity",
+                "knowledge": "Knowledge library",
+                "knowledgeHelp": "Documents you choose, listed and searchable",
+                "nothing": "Nothing is published right now, so your link says it is no longer active."
+            },
+            "search": {
+                "title": "Search engines",
+                "blocked": "Blocked",
+                "blockedHelp": "We tell search engines to stay away.",
+                "allowed": "Allowed",
+                "allowedHelp": "This page can appear in search results."
+            },
+            "readOnly": {
+                "notice": "Only the workspace owner can change sharing.",
+                "on": "Sharing is on.",
+                "off": "Sharing is off.",
+                "boardPublished": "The Task board is published, the knowledge library is not.",
+                "nothingPublished": "Nothing is published right now.",
+                "searchAllowed": "Search engines are allowed.",
+                "searchBlocked": "Search engines are blocked."
+            },
+            "questions": {
+                "turnOn": {
+                    "title": "Turn on sharing?",
+                    "body": "Anyone with the link can read the titles and labels of your Tasks, the names of your Agents and your recent activity, without an account.",
+                    "olderLink": "The link you shared before works again."
+                },
+                "turnOff": {
+                    "title": "Turn off sharing?",
+                    "body": "The link stops working at once. It is kept, and works again when you turn sharing on."
+                },
+                "regenerate": {
+                    "title": "Regenerate the share link?",
+                    "body": "The current link stops working at once. Anyone you gave it to, in a message, a document or an email, sees that it is no longer active. This can't be undone."
+                },
+                "allowSearch": {
+                    "title": "Let search engines index this page?",
+                    "body": "Your Task board may start to appear in search results, for anyone.",
+                    "action": "Allow search engines"
+                },
+                "blockSearch": {
+                    "title": "Block search engines?",
+                    "body": "They may keep a copy of what they already saw. Regenerate the link if you need a clean break.",
+                    "action": "Block search engines"
+                }
+            },
+            "previewBanner": {
+                "on": "Preview: this is what a visitor sees.",
+                "off": "Preview: this is what a visitor will see. Sharing is off."
+            },
+            "errors": {
+                "load": "Your sharing settings could not be loaded.",
+                "save": "The change could not be saved. Try again.",
+                "preview": "The preview could not be loaded.",
+                "outOfDate": "The link was already replaced in another window. This is the current one."
+            }
         }
     },
     "anonymousAccount": {

@@ -5468,6 +5468,7 @@
                 "profile": "Profil",
                 "preferences": "Preferencje",
                 "organization": "Organizacja",
+                "sharing": "Udostępnianie",
                 "security": "Bezpieczeństwo",
                 "apiKeys": "Klucze API",
                 "data": "Dane",
@@ -16135,6 +16136,109 @@
             "empty": "Lista jest jeszcze pusta. Dodaj pakiet powyżej.",
             "confirmRemove": "Usunąć „{name}” z listy dozwolonych wtyczek?",
             "changeFailed": "Nie udało się zmienić listy dozwolonych wtyczek. Spróbuj ponownie."
+        },
+        "sharing": {
+            "title": "Udostępnianie",
+            "subtitle": "Opublikuj widok tego obszaru roboczego tylko do odczytu. Do czytania nie trzeba mieć konta.",
+            "live": "Na żywo",
+            "noOrganization": "Utwórz organizację w przełączniku obszarów roboczych, a potem udostępnisz jej tablicę.",
+            "preview": "Podgląd jako gość",
+            "turnOn": "Włącz udostępnianie",
+            "turnOff": "Wyłącz udostępnianie",
+            "regenerate": "Wygeneruj link ponownie",
+            "cancel": "Anuluj",
+            "retry": "Spróbuj ponownie",
+            "off": {
+                "title": "Udostępnianie jest wyłączone",
+                "body": "Włącz je, a otrzymasz jeden link. Każdy, kto go otworzy, zobaczy Twoją tablicę zadań aktualizowaną na żywo i nic więcej, dopóki nie zdecydujesz inaczej.",
+                "olderLink": "Twój link jest zachowany. Zacznie znów działać, gdy włączysz udostępnianie."
+            },
+            "seen": {
+                "title": "Goście zobaczą",
+                "board": "Tablica zadań",
+                "agents": "Agenci i ich stan",
+                "recent": "Ostatnia aktywność"
+            },
+            "neverSeen": {
+                "title": "Goście nigdy nie zobaczą",
+                "chat": "Czat i wiadomości",
+                "decisions": "Moje decyzje",
+                "runs": "Uruchomienia, potwierdzenia i koszty",
+                "memory": "E-maile, Memory i ustawienia",
+                "names": "Niczyje nazwisko"
+            },
+            "link": {
+                "label": "Link do udostępniania",
+                "copy": "Kopiuj",
+                "copied": "Skopiowano link",
+                "copyFailed": "Nie udało się skopiować linku. Zaznacz go i skopiuj samodzielnie.",
+                "replaced": "Nowy link jest gotowy. Stary już nie działa.",
+                "unreadable": "Nie udało się odczytać linku. Wygeneruj go ponownie, aby otrzymać nowy.",
+                "created": "Utworzono {date}",
+                "regenerated": "Wygenerowano ponownie {date}",
+                "notOpened": "Jeszcze nie otwarto",
+                "opened": "{count, plural, one {Otwarto # raz} few {Otwarto # razy} many {Otwarto # razy} other {Otwarto # raza}}",
+                "lastOpened": "Ostatnie otwarcie: {time}"
+            },
+            "published": {
+                "title": "Co jest opublikowane",
+                "board": "Tablica zadań",
+                "boardHelp": "Kolumny, karty, agenci, ostatnia aktywność",
+                "knowledge": "Biblioteka wiedzy",
+                "knowledgeHelp": "Wybrane przez Ciebie dokumenty, na liście i z wyszukiwaniem",
+                "nothing": "Obecnie nic nie jest opublikowane, więc link informuje, że nie jest już aktywny."
+            },
+            "search": {
+                "title": "Wyszukiwarki",
+                "blocked": "Zablokowane",
+                "blockedHelp": "Prosimy wyszukiwarki, aby tu nie zaglądały.",
+                "allowed": "Dozwolone",
+                "allowedHelp": "Ta strona może pojawiać się w wynikach wyszukiwania."
+            },
+            "readOnly": {
+                "notice": "Tylko właściciel obszaru roboczego może zmieniać udostępnianie.",
+                "on": "Udostępnianie jest włączone.",
+                "off": "Udostępnianie jest wyłączone.",
+                "boardPublished": "Tablica zadań jest opublikowana, a biblioteka wiedzy nie.",
+                "nothingPublished": "Obecnie nic nie jest opublikowane.",
+                "searchAllowed": "Wyszukiwarki są dozwolone.",
+                "searchBlocked": "Wyszukiwarki są zablokowane."
+            },
+            "questions": {
+                "turnOn": {
+                    "title": "Włączyć udostępnianie?",
+                    "body": "Każdy, kto ma link, może bez konta czytać tytuły i etykiety Twoich zadań, nazwy Twoich agentów i Twoją ostatnią aktywność.",
+                    "olderLink": "Link udostępniony wcześniej znów zacznie działać."
+                },
+                "turnOff": {
+                    "title": "Wyłączyć udostępnianie?",
+                    "body": "Link natychmiast przestanie działać. Zostanie zachowany i zacznie znów działać, gdy włączysz udostępnianie."
+                },
+                "regenerate": {
+                    "title": "Wygenerować ponownie link do udostępniania?",
+                    "body": "Obecny link natychmiast przestanie działać. Każdy, kto go dostał w wiadomości, dokumencie lub e-mailu, zobaczy, że nie jest już aktywny. Tego nie można cofnąć."
+                },
+                "allowSearch": {
+                    "title": "Pozwolić wyszukiwarkom indeksować tę stronę?",
+                    "body": "Twoja tablica zadań może zacząć pojawiać się w wynikach wyszukiwania, widoczna dla każdego.",
+                    "action": "Zezwól wyszukiwarkom"
+                },
+                "blockSearch": {
+                    "title": "Zablokować wyszukiwarki?",
+                    "body": "Mogą zachować kopię tego, co już widziały. Wygeneruj link ponownie, jeśli chcesz zacząć od nowa.",
+                    "action": "Zablokuj wyszukiwarki"
+                }
+            },
+            "previewBanner": {
+                "on": "Podgląd: to widzi gość.",
+                "off": "Podgląd: to zobaczy gość. Udostępnianie jest wyłączone."
+            },
+            "errors": {
+                "load": "Nie udało się wczytać ustawień udostępniania.",
+                "save": "Nie udało się zapisać zmiany. Spróbuj ponownie.",
+                "preview": "Nie udało się wczytać podglądu.",
+                "outOfDate": "Link został już zastąpiony w innym oknie. To jest aktualny link."
+            }
         }
     },
     "layout": {

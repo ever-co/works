@@ -5468,6 +5468,7 @@
                 "profile": "Profiel",
                 "preferences": "Voorkeuren",
                 "organization": "Organisatie",
+                "sharing": "Delen",
                 "security": "Beveiliging",
                 "apiKeys": "API-sleutels",
                 "data": "Gegevens",
@@ -16135,6 +16136,109 @@
             "empty": "De lijst is nog leeg. Voeg hierboven een pakket toe.",
             "confirmRemove": "\"{name}\" uit de lijst met toegestane plug-ins verwijderen?",
             "changeFailed": "De lijst met toegestane plug-ins kon niet worden gewijzigd. Probeer het opnieuw."
+        },
+        "sharing": {
+            "title": "Delen",
+            "subtitle": "Publiceer een alleen-lezen weergave van deze workspace. Je hebt geen account nodig om die te lezen.",
+            "live": "Live",
+            "noOrganization": "Maak via de werkruimtekiezer een organisatie, dan kun je het bord ervan delen.",
+            "preview": "Bekijken als bezoeker",
+            "turnOn": "Delen inschakelen",
+            "turnOff": "Delen uitschakelen",
+            "regenerate": "Link opnieuw genereren",
+            "cancel": "Annuleren",
+            "retry": "Opnieuw proberen",
+            "off": {
+                "title": "Delen staat uit",
+                "body": "Zet het aan en je krijgt één link. Iedereen die hem opent, ziet je takenbord live bijwerken, en verder niets tot jij anders beslist.",
+                "olderLink": "Je link blijft bewaard. Hij werkt weer zodra je delen inschakelt."
+            },
+            "seen": {
+                "title": "Bezoekers zien",
+                "board": "Takenbord",
+                "agents": "Agenten en hun status",
+                "recent": "Recente activiteit"
+            },
+            "neverSeen": {
+                "title": "Bezoekers zien nooit",
+                "chat": "Chat en berichten",
+                "decisions": "Mijn beslissingen",
+                "runs": "Runs, bonnen en kosten",
+                "memory": "E-mail, Memory en instellingen",
+                "names": "Namen van mensen"
+            },
+            "link": {
+                "label": "Deellink",
+                "copy": "Kopiëren",
+                "copied": "Link gekopieerd",
+                "copyFailed": "De link kon niet worden gekopieerd. Selecteer en kopieer hem zelf.",
+                "replaced": "Je nieuwe link is klaar. De oude werkt niet meer.",
+                "unreadable": "Je link kon niet worden gelezen. Genereer hem opnieuw om een nieuwe te krijgen.",
+                "created": "Gemaakt op {date}",
+                "regenerated": "Opnieuw gegenereerd op {date}",
+                "notOpened": "Nog niet geopend",
+                "opened": "{count, plural, one {# keer geopend} other {# keer geopend}}",
+                "lastOpened": "Laatst geopend: {time}"
+            },
+            "published": {
+                "title": "Wat er gepubliceerd is",
+                "board": "Takenbord",
+                "boardHelp": "Kolommen, kaarten, agenten, recente activiteit",
+                "knowledge": "Kennisbibliotheek",
+                "knowledgeHelp": "Documenten die je kiest, in een lijst en doorzoekbaar",
+                "nothing": "Er is nu niets gepubliceerd, dus je link meldt dat hij niet meer actief is."
+            },
+            "search": {
+                "title": "Zoekmachines",
+                "blocked": "Geblokkeerd",
+                "blockedHelp": "We vragen zoekmachines om weg te blijven.",
+                "allowed": "Toegestaan",
+                "allowedHelp": "Deze pagina kan in zoekresultaten verschijnen."
+            },
+            "readOnly": {
+                "notice": "Alleen de eigenaar van de workspace kan delen wijzigen.",
+                "on": "Delen staat aan.",
+                "off": "Delen staat uit.",
+                "boardPublished": "Het takenbord is gepubliceerd, de kennisbibliotheek niet.",
+                "nothingPublished": "Er is nu niets gepubliceerd.",
+                "searchAllowed": "Zoekmachines zijn toegestaan.",
+                "searchBlocked": "Zoekmachines zijn geblokkeerd."
+            },
+            "questions": {
+                "turnOn": {
+                    "title": "Delen inschakelen?",
+                    "body": "Iedereen met de link kan zonder account de titels en labels van je taken, de namen van je agenten en je recente activiteit lezen.",
+                    "olderLink": "De link die je eerder deelde, werkt dan weer."
+                },
+                "turnOff": {
+                    "title": "Delen uitschakelen?",
+                    "body": "De link werkt meteen niet meer. Hij blijft bewaard en werkt weer zodra je delen inschakelt."
+                },
+                "regenerate": {
+                    "title": "De deellink opnieuw genereren?",
+                    "body": "De huidige link werkt meteen niet meer. Iedereen die hem kreeg, in een bericht, een document of een e-mail, ziet dat hij niet meer actief is. Dit kan niet ongedaan worden gemaakt."
+                },
+                "allowSearch": {
+                    "title": "Zoekmachines deze pagina laten indexeren?",
+                    "body": "Je takenbord kan voor iedereen in zoekresultaten gaan verschijnen.",
+                    "action": "Zoekmachines toestaan"
+                },
+                "blockSearch": {
+                    "title": "Zoekmachines blokkeren?",
+                    "body": "Ze bewaren misschien een kopie van wat ze al hebben gezien. Genereer de link opnieuw als je met een schone lei wilt beginnen.",
+                    "action": "Zoekmachines blokkeren"
+                }
+            },
+            "previewBanner": {
+                "on": "Voorbeeld: dit ziet een bezoeker.",
+                "off": "Voorbeeld: dit gaat een bezoeker zien. Delen staat uit."
+            },
+            "errors": {
+                "load": "Je deelinstellingen konden niet worden geladen.",
+                "save": "De wijziging kon niet worden opgeslagen. Probeer het opnieuw.",
+                "preview": "Het voorbeeld kon niet worden geladen.",
+                "outOfDate": "De link was al vervangen in een ander venster. Dit is de huidige."
+            }
         }
     },
     "layout": {

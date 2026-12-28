@@ -598,6 +598,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/settings/sharing",
+			"file": "apps/web/src/app/[locale]/(dashboard)/settings/sharing/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/settings/usage",
 			"file": "apps/web/src/app/[locale]/(dashboard)/settings/usage/page.tsx",
 			"source": "router"

@@ -5709,6 +5709,7 @@
                 "profile": "Profil",
                 "preferences": "Präferenzen",
                 "organization": "Organisation",
+                "sharing": "Freigabe",
                 "security": "Sicherheit",
                 "apiKeys": "API-Schlüssel",
                 "data": "Daten",
@@ -16134,6 +16135,109 @@
             "empty": "Die Zulassungsliste ist noch leer. Fügen Sie oben ein Paket hinzu.",
             "confirmRemove": "„{name}“ von der Zulassungsliste entfernen?",
             "changeFailed": "Die Zulassungsliste konnte nicht geändert werden. Bitte versuchen Sie es erneut."
+        },
+        "sharing": {
+            "title": "Freigabe",
+            "subtitle": "Veröffentlichen Sie eine schreibgeschützte Ansicht dieses Arbeitsbereichs. Zum Lesen ist kein Konto nötig.",
+            "live": "Live",
+            "noOrganization": "Erstellen Sie über die Arbeitsbereichsauswahl eine Organisation, dann können Sie ihr Board freigeben.",
+            "preview": "Vorschau als Besucher",
+            "turnOn": "Freigabe einschalten",
+            "turnOff": "Freigabe ausschalten",
+            "regenerate": "Link neu erzeugen",
+            "cancel": "Abbrechen",
+            "retry": "Erneut versuchen",
+            "off": {
+                "title": "Die Freigabe ist aus",
+                "body": "Schalten Sie sie ein und Sie erhalten einen Link. Wer ihn öffnet, sieht Ihr Aufgabenboard live und sonst nichts, bis Sie etwas anderes festlegen.",
+                "olderLink": "Ihr Link bleibt erhalten. Er funktioniert wieder, sobald Sie die Freigabe einschalten."
+            },
+            "seen": {
+                "title": "Besucher sehen",
+                "board": "Aufgabenboard",
+                "agents": "Agenten und ihren Status",
+                "recent": "Letzte Aktivitäten"
+            },
+            "neverSeen": {
+                "title": "Besucher sehen nie",
+                "chat": "Chat und Nachrichten",
+                "decisions": "Meine Entscheidungen",
+                "runs": "Ausführungen, Belege und Kosten",
+                "memory": "E-Mails, Memory und Einstellungen",
+                "names": "Namen von Personen"
+            },
+            "link": {
+                "label": "Freigabelink",
+                "copy": "Kopieren",
+                "copied": "Link kopiert",
+                "copyFailed": "Der Link konnte nicht kopiert werden. Markieren und kopieren Sie ihn selbst.",
+                "replaced": "Ihr neuer Link ist bereit. Der alte funktioniert nicht mehr.",
+                "unreadable": "Ihr Link konnte nicht gelesen werden. Erzeugen Sie ihn neu, um einen neuen zu erhalten.",
+                "created": "Erstellt am {date}",
+                "regenerated": "Neu erzeugt am {date}",
+                "notOpened": "Noch nicht geöffnet",
+                "opened": "{count, plural, one {#-mal geöffnet} other {#-mal geöffnet}}",
+                "lastOpened": "Zuletzt geöffnet: {time}"
+            },
+            "published": {
+                "title": "Was veröffentlicht ist",
+                "board": "Aufgabenboard",
+                "boardHelp": "Spalten, Karten, Agenten, letzte Aktivitäten",
+                "knowledge": "Wissensbibliothek",
+                "knowledgeHelp": "Dokumente Ihrer Wahl, aufgelistet und durchsuchbar",
+                "nothing": "Zurzeit ist nichts veröffentlicht, daher meldet Ihr Link, dass er nicht mehr aktiv ist."
+            },
+            "search": {
+                "title": "Suchmaschinen",
+                "blocked": "Blockiert",
+                "blockedHelp": "Wir bitten Suchmaschinen, fernzubleiben.",
+                "allowed": "Erlaubt",
+                "allowedHelp": "Diese Seite kann in Suchergebnissen erscheinen."
+            },
+            "readOnly": {
+                "notice": "Nur der Eigentümer des Arbeitsbereichs kann die Freigabe ändern.",
+                "on": "Die Freigabe ist an.",
+                "off": "Die Freigabe ist aus.",
+                "boardPublished": "Das Aufgabenboard ist veröffentlicht, die Wissensbibliothek nicht.",
+                "nothingPublished": "Zurzeit ist nichts veröffentlicht.",
+                "searchAllowed": "Suchmaschinen sind erlaubt.",
+                "searchBlocked": "Suchmaschinen sind blockiert."
+            },
+            "questions": {
+                "turnOn": {
+                    "title": "Freigabe einschalten?",
+                    "body": "Jeder mit dem Link kann ohne Konto die Titel und Labels Ihrer Aufgaben, die Namen Ihrer Agenten und Ihre letzten Aktivitäten lesen.",
+                    "olderLink": "Der Link, den Sie früher geteilt haben, funktioniert dann wieder."
+                },
+                "turnOff": {
+                    "title": "Freigabe ausschalten?",
+                    "body": "Der Link funktioniert sofort nicht mehr. Er bleibt erhalten und funktioniert wieder, sobald Sie die Freigabe einschalten."
+                },
+                "regenerate": {
+                    "title": "Freigabelink neu erzeugen?",
+                    "body": "Der aktuelle Link funktioniert sofort nicht mehr. Alle, die ihn in einer Nachricht, einem Dokument oder einer E-Mail erhalten haben, sehen dann, dass er nicht mehr aktiv ist. Das lässt sich nicht rückgängig machen."
+                },
+                "allowSearch": {
+                    "title": "Suchmaschinen diese Seite indexieren lassen?",
+                    "body": "Ihr Aufgabenboard kann dann für alle in Suchergebnissen erscheinen.",
+                    "action": "Suchmaschinen erlauben"
+                },
+                "blockSearch": {
+                    "title": "Suchmaschinen blockieren?",
+                    "body": "Sie behalten möglicherweise eine Kopie dessen, was sie schon gesehen haben. Erzeugen Sie den Link neu, wenn Sie einen klaren Schnitt brauchen.",
+                    "action": "Suchmaschinen blockieren"
+                }
+            },
+            "previewBanner": {
+                "on": "Vorschau: Das sieht ein Besucher.",
+                "off": "Vorschau: Das wird ein Besucher sehen. Die Freigabe ist aus."
+            },
+            "errors": {
+                "load": "Ihre Freigabeeinstellungen konnten nicht geladen werden.",
+                "save": "Die Änderung konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+                "preview": "Die Vorschau konnte nicht geladen werden.",
+                "outOfDate": "Der Link wurde schon in einem anderen Fenster ersetzt. Das ist der aktuelle."
+            }
         }
     },
     "layout": {

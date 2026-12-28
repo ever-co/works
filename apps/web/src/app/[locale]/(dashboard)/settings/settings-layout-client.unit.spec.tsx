@@ -191,6 +191,17 @@ describe('SettingsLayoutClient — groups (shared Ever shell, A9)', () => {
         expect(screen.getByText('groups.account').className).not.toContain('uppercase');
     });
 
+    it('puts Sharing right after Organization', () => {
+        render(
+            <SettingsLayoutClient settingsMenu={null}>
+                <div />
+            </SettingsLayoutClient>,
+        );
+        const group = screen.getByTestId('settings-group-organization');
+        const hrefs = [...group.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+        expect(hrefs.slice(0, 2)).toEqual(['/settings/organization', '/settings/sharing']);
+    });
+
     it('renders every tab exactly once, with the gates on and off', () => {
         for (const [flags, expected] of [
             [{ fleetEnabled: true, appLauncherEnabled: true, everPlatformEnabled: true }, 26],

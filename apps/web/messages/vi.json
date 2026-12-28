@@ -5468,6 +5468,7 @@
                 "profile": "Hồ sơ",
                 "preferences": "Tùy chọn",
                 "organization": "Tổ chức",
+                "sharing": "Chia sẻ",
                 "security": "Bảo mật",
                 "apiKeys": "Khóa API",
                 "data": "Dữ liệu",
@@ -16135,6 +16136,109 @@
             "empty": "Danh sách còn trống. Hãy thêm một gói ở trên.",
             "confirmRemove": "Xóa \"{name}\" khỏi danh sách plugin được phép?",
             "changeFailed": "Không thể thay đổi danh sách plugin được phép. Vui lòng thử lại."
+        },
+        "sharing": {
+            "title": "Chia sẻ",
+            "subtitle": "Công khai một bản xem chỉ đọc của không gian làm việc này. Không cần tài khoản để đọc.",
+            "live": "Trực tiếp",
+            "noOrganization": "Tạo một Tổ chức từ trình chuyển đổi không gian làm việc, sau đó bạn có thể chia sẻ bảng của tổ chức.",
+            "preview": "Xem trước như khách",
+            "turnOn": "Bật chia sẻ",
+            "turnOff": "Tắt chia sẻ",
+            "regenerate": "Tạo lại liên kết",
+            "cancel": "Hủy",
+            "retry": "Thử lại",
+            "off": {
+                "title": "Chia sẻ đang tắt",
+                "body": "Khi bật, bạn nhận được một liên kết. Bất kỳ ai mở liên kết đều thấy bảng Task của bạn cập nhật trực tiếp, và không gì khác cho đến khi bạn quyết định khác.",
+                "olderLink": "Liên kết của bạn được giữ lại. Liên kết sẽ hoạt động trở lại khi bạn bật chia sẻ."
+            },
+            "seen": {
+                "title": "Khách sẽ thấy",
+                "board": "Bảng Task",
+                "agents": "Các Agent và trạng thái",
+                "recent": "Hoạt động gần đây"
+            },
+            "neverSeen": {
+                "title": "Khách sẽ không bao giờ thấy",
+                "chat": "Trò chuyện và tin nhắn",
+                "decisions": "Quyết định của tôi",
+                "runs": "Lượt chạy, biên nhận và chi phí",
+                "memory": "Email, Memory và cài đặt",
+                "names": "Tên của bất kỳ ai"
+            },
+            "link": {
+                "label": "Liên kết chia sẻ",
+                "copy": "Sao chép",
+                "copied": "Đã sao chép liên kết",
+                "copyFailed": "Không thể sao chép liên kết. Hãy tự chọn và sao chép.",
+                "replaced": "Liên kết mới đã sẵn sàng. Liên kết cũ không còn hoạt động.",
+                "unreadable": "Không thể đọc liên kết của bạn. Hãy tạo lại để có liên kết mới.",
+                "created": "Tạo ngày {date}",
+                "regenerated": "Tạo lại ngày {date}",
+                "notOpened": "Chưa được mở",
+                "opened": "{count, plural, other {Đã mở # lần}}",
+                "lastOpened": "Mở lần cuối {time}"
+            },
+            "published": {
+                "title": "Nội dung được công khai",
+                "board": "Bảng Task",
+                "boardHelp": "Cột, thẻ, Agent, hoạt động gần đây",
+                "knowledge": "Thư viện kiến thức",
+                "knowledgeHelp": "Các tài liệu bạn chọn, được liệt kê và tìm kiếm được",
+                "nothing": "Hiện không có gì được công khai, nên liên kết của bạn báo là không còn hoạt động."
+            },
+            "search": {
+                "title": "Công cụ tìm kiếm",
+                "blocked": "Bị chặn",
+                "blockedHelp": "Chúng tôi yêu cầu công cụ tìm kiếm không truy cập.",
+                "allowed": "Được phép",
+                "allowedHelp": "Trang này có thể xuất hiện trong kết quả tìm kiếm."
+            },
+            "readOnly": {
+                "notice": "Chỉ chủ sở hữu không gian làm việc mới có thể thay đổi việc chia sẻ.",
+                "on": "Chia sẻ đang bật.",
+                "off": "Chia sẻ đang tắt.",
+                "boardPublished": "Bảng Task được công khai, thư viện kiến thức thì không.",
+                "nothingPublished": "Hiện không có gì được công khai.",
+                "searchAllowed": "Công cụ tìm kiếm được phép.",
+                "searchBlocked": "Công cụ tìm kiếm bị chặn."
+            },
+            "questions": {
+                "turnOn": {
+                    "title": "Bật chia sẻ?",
+                    "body": "Bất kỳ ai có liên kết đều có thể đọc tiêu đề và nhãn của các Task, tên các Agent và hoạt động gần đây của bạn mà không cần tài khoản.",
+                    "olderLink": "Liên kết bạn đã chia sẻ trước đây sẽ hoạt động trở lại."
+                },
+                "turnOff": {
+                    "title": "Tắt chia sẻ?",
+                    "body": "Liên kết ngừng hoạt động ngay. Liên kết được giữ lại và sẽ hoạt động trở lại khi bạn bật chia sẻ."
+                },
+                "regenerate": {
+                    "title": "Tạo lại liên kết chia sẻ?",
+                    "body": "Liên kết hiện tại ngừng hoạt động ngay. Bất kỳ ai đã nhận liên kết trong tin nhắn, tài liệu hoặc email sẽ thấy liên kết không còn hoạt động. Không thể hoàn tác việc này."
+                },
+                "allowSearch": {
+                    "title": "Cho phép công cụ tìm kiếm lập chỉ mục trang này?",
+                    "body": "Bảng Task của bạn có thể bắt đầu xuất hiện trong kết quả tìm kiếm của bất kỳ ai.",
+                    "action": "Cho phép công cụ tìm kiếm"
+                },
+                "blockSearch": {
+                    "title": "Chặn công cụ tìm kiếm?",
+                    "body": "Chúng có thể giữ lại bản sao của những gì đã thấy. Hãy tạo lại liên kết nếu bạn muốn bắt đầu lại từ đầu.",
+                    "action": "Chặn công cụ tìm kiếm"
+                }
+            },
+            "previewBanner": {
+                "on": "Xem trước: đây là những gì khách thấy.",
+                "off": "Xem trước: đây là những gì khách sẽ thấy. Chia sẻ đang tắt."
+            },
+            "errors": {
+                "load": "Không thể tải cài đặt chia sẻ của bạn.",
+                "save": "Không thể lưu thay đổi. Hãy thử lại.",
+                "preview": "Không thể tải bản xem trước.",
+                "outOfDate": "Liên kết đã được thay ở một cửa sổ khác. Đây là liên kết hiện tại."
+            }
         }
     },
     "layout": {

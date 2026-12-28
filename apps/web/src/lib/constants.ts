@@ -353,6 +353,7 @@ export const ROUTES = {
      * (A3) and language (A5), in that order.
      */
     DASHBOARD_SETTINGS_PREFERENCES: '/settings/preferences',
+    DASHBOARD_SETTINGS_SHARING: '/settings/sharing',
     DASHBOARD_SETTINGS_JOB_RUNTIME: '/settings/job-runtime',
     // Agent Plugins (EW-772) — packages in the open cross-vendor format.
     // Sits beside Connections: both are about capabilities the platform

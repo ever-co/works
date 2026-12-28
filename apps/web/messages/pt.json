@@ -5468,6 +5468,7 @@
                 "profile": "Perfil",
                 "preferences": "Preferências",
                 "organization": "Organização",
+                "sharing": "Compartilhamento",
                 "security": "Segurança",
                 "apiKeys": "Chaves de API",
                 "data": "Dados",
@@ -16135,6 +16136,109 @@
             "empty": "A lista ainda está vazia. Adicione um pacote acima.",
             "confirmRemove": "Remover \"{name}\" da lista de plugins permitidos?",
             "changeFailed": "Não foi possível alterar a lista de plugins permitidos. Tente novamente."
+        },
+        "sharing": {
+            "title": "Compartilhamento",
+            "subtitle": "Publique uma visualização somente leitura deste espaço de trabalho. Não é preciso ter conta para ler.",
+            "live": "Ao vivo",
+            "noOrganization": "Crie uma organização no seletor de espaço de trabalho e depois você poderá compartilhar o quadro dela.",
+            "preview": "Ver como visitante",
+            "turnOn": "Ativar compartilhamento",
+            "turnOff": "Desativar compartilhamento",
+            "regenerate": "Regenerar link",
+            "cancel": "Cancelar",
+            "retry": "Tentar novamente",
+            "off": {
+                "title": "O compartilhamento está desativado",
+                "body": "Ative e você recebe um link. Quem o abrir vê seu quadro de tarefas se atualizando ao vivo, e nada mais até você decidir o contrário.",
+                "olderLink": "Seu link é mantido. Ele volta a funcionar quando você ativar o compartilhamento."
+            },
+            "seen": {
+                "title": "Os visitantes verão",
+                "board": "Quadro de tarefas",
+                "agents": "Os agentes e o status deles",
+                "recent": "Atividade recente"
+            },
+            "neverSeen": {
+                "title": "Os visitantes nunca verão",
+                "chat": "O chat e as mensagens",
+                "decisions": "Minhas decisões",
+                "runs": "As execuções, os recibos e os custos",
+                "memory": "O e-mail, a Memory e as configurações",
+                "names": "O nome de ninguém"
+            },
+            "link": {
+                "label": "Link de compartilhamento",
+                "copy": "Copiar",
+                "copied": "Link copiado",
+                "copyFailed": "Não foi possível copiar o link. Selecione e copie você mesmo.",
+                "replaced": "Seu novo link está pronto. O antigo não funciona mais.",
+                "unreadable": "Não foi possível ler seu link. Regenere-o para obter um novo.",
+                "created": "Criado em {date}",
+                "regenerated": "Regenerado em {date}",
+                "notOpened": "Ainda não foi aberto",
+                "opened": "{count, plural, one {Aberto # vez} other {Aberto # vezes}}",
+                "lastOpened": "Última abertura: {time}"
+            },
+            "published": {
+                "title": "O que está publicado",
+                "board": "Quadro de tarefas",
+                "boardHelp": "Colunas, cartões, agentes, atividade recente",
+                "knowledge": "Biblioteca de conhecimento",
+                "knowledgeHelp": "Os documentos que você escolher, listados e pesquisáveis",
+                "nothing": "Nada está publicado agora, então seu link diz que não está mais ativo."
+            },
+            "search": {
+                "title": "Mecanismos de busca",
+                "blocked": "Bloqueados",
+                "blockedHelp": "Pedimos aos mecanismos de busca que fiquem de fora.",
+                "allowed": "Permitidos",
+                "allowedHelp": "Esta página pode aparecer nos resultados de busca."
+            },
+            "readOnly": {
+                "notice": "Só o proprietário do espaço de trabalho pode alterar o compartilhamento.",
+                "on": "O compartilhamento está ativado.",
+                "off": "O compartilhamento está desativado.",
+                "boardPublished": "O quadro de tarefas está publicado; a biblioteca de conhecimento, não.",
+                "nothingPublished": "Nada está publicado agora.",
+                "searchAllowed": "Os mecanismos de busca estão permitidos.",
+                "searchBlocked": "Os mecanismos de busca estão bloqueados."
+            },
+            "questions": {
+                "turnOn": {
+                    "title": "Ativar o compartilhamento?",
+                    "body": "Qualquer pessoa com o link pode ler, sem conta, os títulos e as etiquetas das suas tarefas, os nomes dos seus agentes e sua atividade recente.",
+                    "olderLink": "O link que você compartilhou antes volta a funcionar."
+                },
+                "turnOff": {
+                    "title": "Desativar o compartilhamento?",
+                    "body": "O link para de funcionar na hora. Ele é mantido e volta a funcionar quando você ativar o compartilhamento."
+                },
+                "regenerate": {
+                    "title": "Regenerar o link de compartilhamento?",
+                    "body": "O link atual para de funcionar na hora. Quem o recebeu, em uma mensagem, um documento ou um e-mail, verá que ele não está mais ativo. Isso não pode ser desfeito."
+                },
+                "allowSearch": {
+                    "title": "Permitir que mecanismos de busca indexem esta página?",
+                    "body": "Seu quadro de tarefas pode começar a aparecer nos resultados de busca, para qualquer pessoa.",
+                    "action": "Permitir mecanismos de busca"
+                },
+                "blockSearch": {
+                    "title": "Bloquear os mecanismos de busca?",
+                    "body": "Eles podem manter uma cópia do que já viram. Regenere o link se você precisa de um recomeço.",
+                    "action": "Bloquear mecanismos de busca"
+                }
+            },
+            "previewBanner": {
+                "on": "Prévia: é isto que um visitante vê.",
+                "off": "Prévia: é isto que um visitante verá. O compartilhamento está desativado."
+            },
+            "errors": {
+                "load": "Não foi possível carregar suas configurações de compartilhamento.",
+                "save": "Não foi possível salvar a alteração. Tente novamente.",
+                "preview": "Não foi possível carregar a prévia.",
+                "outOfDate": "O link já tinha sido substituído em outra janela. Este é o atual."
+            }
         }
     },
     "layout": {

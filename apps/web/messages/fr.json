@@ -5709,6 +5709,7 @@
                 "profile": "Profil",
                 "preferences": "Préférences",
                 "organization": "Organisation",
+                "sharing": "Partage",
                 "security": "Sécurité",
                 "apiKeys": "Clés API",
                 "data": "Données",
@@ -16134,6 +16135,109 @@
             "empty": "La liste est encore vide. Ajoutez un paquet ci-dessus.",
             "confirmRemove": "Retirer « {name} » de la liste des plugins autorisés ?",
             "changeFailed": "La liste des plugins autorisés n'a pas pu être modifiée. Veuillez réessayer."
+        },
+        "sharing": {
+            "title": "Partage",
+            "subtitle": "Publiez une vue en lecture seule de cet espace de travail. Aucun compte n’est nécessaire pour la lire.",
+            "live": "En direct",
+            "noOrganization": "Créez une organisation depuis le sélecteur d’espace de travail, puis vous pourrez partager son tableau.",
+            "preview": "Voir comme un visiteur",
+            "turnOn": "Activer le partage",
+            "turnOff": "Désactiver le partage",
+            "regenerate": "Régénérer le lien",
+            "cancel": "Annuler",
+            "retry": "Réessayer",
+            "off": {
+                "title": "Le partage est désactivé",
+                "body": "Activez-le et vous obtenez un lien. Toute personne qui l’ouvre voit votre tableau de tâches se mettre à jour en direct, et rien d’autre tant que vous n’en décidez pas autrement.",
+                "olderLink": "Votre lien est conservé. Il fonctionnera à nouveau quand vous activerez le partage."
+            },
+            "seen": {
+                "title": "Les visiteurs verront",
+                "board": "Tableau de tâches",
+                "agents": "Les agents et leur état",
+                "recent": "Activité récente"
+            },
+            "neverSeen": {
+                "title": "Les visiteurs ne verront jamais",
+                "chat": "Le chat et les messages",
+                "decisions": "Mes décisions",
+                "runs": "Les exécutions, les reçus et les coûts",
+                "memory": "Les e-mails, Memory et les paramètres",
+                "names": "Le nom de qui que ce soit"
+            },
+            "link": {
+                "label": "Lien de partage",
+                "copy": "Copier",
+                "copied": "Lien copié",
+                "copyFailed": "Le lien n’a pas pu être copié. Sélectionnez-le et copiez-le vous-même.",
+                "replaced": "Votre nouveau lien est prêt. L’ancien ne fonctionne plus.",
+                "unreadable": "Votre lien n’a pas pu être lu. Régénérez-le pour en obtenir un nouveau.",
+                "created": "Créé le {date}",
+                "regenerated": "Régénéré le {date}",
+                "notOpened": "Pas encore ouvert",
+                "opened": "{count, plural, one {Ouvert # fois} other {Ouvert # fois}}",
+                "lastOpened": "Dernière ouverture : {time}"
+            },
+            "published": {
+                "title": "Ce qui est publié",
+                "board": "Tableau de tâches",
+                "boardHelp": "Colonnes, cartes, agents, activité récente",
+                "knowledge": "Bibliothèque de connaissances",
+                "knowledgeHelp": "Les documents que vous choisissez, listés et consultables par recherche",
+                "nothing": "Rien n’est publié pour le moment, votre lien indique donc qu’il n’est plus actif."
+            },
+            "search": {
+                "title": "Moteurs de recherche",
+                "blocked": "Bloqués",
+                "blockedHelp": "Nous demandons aux moteurs de recherche de rester à l’écart.",
+                "allowed": "Autorisés",
+                "allowedHelp": "Cette page peut apparaître dans les résultats de recherche."
+            },
+            "readOnly": {
+                "notice": "Seul le propriétaire de l’espace de travail peut modifier le partage.",
+                "on": "Le partage est activé.",
+                "off": "Le partage est désactivé.",
+                "boardPublished": "Le tableau de tâches est publié, la bibliothèque de connaissances ne l’est pas.",
+                "nothingPublished": "Rien n’est publié pour le moment.",
+                "searchAllowed": "Les moteurs de recherche sont autorisés.",
+                "searchBlocked": "Les moteurs de recherche sont bloqués."
+            },
+            "questions": {
+                "turnOn": {
+                    "title": "Activer le partage ?",
+                    "body": "Toute personne qui a le lien peut lire, sans compte, les titres et les étiquettes de vos tâches, les noms de vos agents et votre activité récente.",
+                    "olderLink": "Le lien que vous aviez partagé fonctionnera à nouveau."
+                },
+                "turnOff": {
+                    "title": "Désactiver le partage ?",
+                    "body": "Le lien cesse de fonctionner immédiatement. Il est conservé et fonctionnera à nouveau quand vous activerez le partage."
+                },
+                "regenerate": {
+                    "title": "Régénérer le lien de partage ?",
+                    "body": "Le lien actuel cesse de fonctionner immédiatement. Toute personne à qui vous l’avez donné, dans un message, un document ou un e-mail, verra qu’il n’est plus actif. Cette action est irréversible."
+                },
+                "allowSearch": {
+                    "title": "Laisser les moteurs de recherche indexer cette page ?",
+                    "body": "Votre tableau de tâches pourra apparaître dans les résultats de recherche, pour tout le monde.",
+                    "action": "Autoriser les moteurs de recherche"
+                },
+                "blockSearch": {
+                    "title": "Bloquer les moteurs de recherche ?",
+                    "body": "Ils peuvent garder une copie de ce qu’ils ont déjà vu. Régénérez le lien si vous voulez repartir de zéro.",
+                    "action": "Bloquer les moteurs de recherche"
+                }
+            },
+            "previewBanner": {
+                "on": "Aperçu : voici ce que voit un visiteur.",
+                "off": "Aperçu : voici ce qu’un visiteur verra. Le partage est désactivé."
+            },
+            "errors": {
+                "load": "Vos paramètres de partage n’ont pas pu être chargés.",
+                "save": "La modification n’a pas pu être enregistrée. Réessayez.",
+                "preview": "L’aperçu n’a pas pu être chargé.",
+                "outOfDate": "Le lien a déjà été remplacé dans une autre fenêtre. Voici le lien actuel."
+            }
         }
     },
     "layout": {

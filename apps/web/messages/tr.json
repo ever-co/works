@@ -5468,6 +5468,7 @@
                 "profile": "Profil",
                 "preferences": "Tercihler",
                 "organization": "Kuruluş",
+                "sharing": "Paylaşım",
                 "security": "Güvenlik",
                 "apiKeys": "API Anahtarları",
                 "data": "Veri",
@@ -16135,6 +16136,109 @@
             "empty": "Liste henüz boş. Yukarıdan bir paket ekleyin.",
             "confirmRemove": "\"{name}\" izin verilen eklentiler listesinden kaldırılsın mı?",
             "changeFailed": "İzin verilen eklentiler listesi değiştirilemedi. Lütfen yeniden deneyin."
+        },
+        "sharing": {
+            "title": "Paylaşım",
+            "subtitle": "Bu çalışma alanının salt okunur bir görünümünü yayımlayın. Okumak için hesap gerekmez.",
+            "live": "Canlı",
+            "noOrganization": "Çalışma alanı seçiciden bir kuruluş oluşturun, ardından panosunu paylaşabilirsiniz.",
+            "preview": "Ziyaretçi olarak önizle",
+            "turnOn": "Paylaşımı aç",
+            "turnOff": "Paylaşımı kapat",
+            "regenerate": "Bağlantıyı yeniden oluştur",
+            "cancel": "İptal",
+            "retry": "Tekrar dene",
+            "off": {
+                "title": "Paylaşım kapalı",
+                "body": "Açtığınızda tek bir bağlantı alırsınız. Onu açan herkes görev panonuzun canlı güncellendiğini görür ve siz aksini belirtene kadar başka hiçbir şey görmez.",
+                "olderLink": "Bağlantınız saklanıyor. Paylaşımı açtığınızda yeniden çalışır."
+            },
+            "seen": {
+                "title": "Ziyaretçilerin görecekleri",
+                "board": "Görev panosu",
+                "agents": "Ajanlar ve durumları",
+                "recent": "Son etkinlik"
+            },
+            "neverSeen": {
+                "title": "Ziyaretçilerin asla görmeyecekleri",
+                "chat": "Sohbet ve mesajlar",
+                "decisions": "Kararlarım",
+                "runs": "Çalıştırmalar, fişler ve maliyetler",
+                "memory": "E-posta, Memory ve ayarlar",
+                "names": "Kişilerin adları"
+            },
+            "link": {
+                "label": "Paylaşım bağlantısı",
+                "copy": "Kopyala",
+                "copied": "Bağlantı kopyalandı",
+                "copyFailed": "Bağlantı kopyalanamadı. Seçip kendiniz kopyalayın.",
+                "replaced": "Yeni bağlantınız hazır. Eskisi artık çalışmıyor.",
+                "unreadable": "Bağlantınız okunamadı. Yenisini almak için yeniden oluşturun.",
+                "created": "Oluşturulma: {date}",
+                "regenerated": "Yeniden oluşturulma: {date}",
+                "notOpened": "Henüz açılmadı",
+                "opened": "{count, plural, one {# kez açıldı} other {# kez açıldı}}",
+                "lastOpened": "Son açılma: {time}"
+            },
+            "published": {
+                "title": "Yayımlananlar",
+                "board": "Görev panosu",
+                "boardHelp": "Sütunlar, kartlar, ajanlar, son etkinlik",
+                "knowledge": "Bilgi kitaplığı",
+                "knowledgeHelp": "Seçtiğiniz belgeler, listelenmiş ve aranabilir",
+                "nothing": "Şu anda hiçbir şey yayımlanmıyor, bu yüzden bağlantınız artık etkin olmadığını söylüyor."
+            },
+            "search": {
+                "title": "Arama motorları",
+                "blocked": "Engelli",
+                "blockedHelp": "Arama motorlarından uzak durmalarını istiyoruz.",
+                "allowed": "İzinli",
+                "allowedHelp": "Bu sayfa arama sonuçlarında görünebilir."
+            },
+            "readOnly": {
+                "notice": "Paylaşımı yalnızca çalışma alanının sahibi değiştirebilir.",
+                "on": "Paylaşım açık.",
+                "off": "Paylaşım kapalı.",
+                "boardPublished": "Görev panosu yayımlanıyor, bilgi kitaplığı yayımlanmıyor.",
+                "nothingPublished": "Şu anda hiçbir şey yayımlanmıyor.",
+                "searchAllowed": "Arama motorlarına izin veriliyor.",
+                "searchBlocked": "Arama motorları engelleniyor."
+            },
+            "questions": {
+                "turnOn": {
+                    "title": "Paylaşım açılsın mı?",
+                    "body": "Bağlantıya sahip herkes, hesap olmadan görevlerinizin başlıklarını ve etiketlerini, ajanlarınızın adlarını ve son etkinliğinizi okuyabilir.",
+                    "olderLink": "Daha önce paylaştığınız bağlantı yeniden çalışır."
+                },
+                "turnOff": {
+                    "title": "Paylaşım kapatılsın mı?",
+                    "body": "Bağlantı hemen çalışmaz olur. Saklanır ve paylaşımı açtığınızda yeniden çalışır."
+                },
+                "regenerate": {
+                    "title": "Paylaşım bağlantısı yeniden oluşturulsun mu?",
+                    "body": "Geçerli bağlantı hemen çalışmaz olur. Onu bir mesajda, belgede ya da e-postada verdiğiniz herkes artık etkin olmadığını görür. Bu işlem geri alınamaz."
+                },
+                "allowSearch": {
+                    "title": "Arama motorları bu sayfayı dizine eklesin mi?",
+                    "body": "Görev panonuz herkesin arama sonuçlarında görünmeye başlayabilir.",
+                    "action": "Arama motorlarına izin ver"
+                },
+                "blockSearch": {
+                    "title": "Arama motorları engellensin mi?",
+                    "body": "Daha önce gördüklerinin bir kopyasını saklayabilirler. Temiz bir başlangıç istiyorsanız bağlantıyı yeniden oluşturun.",
+                    "action": "Arama motorlarını engelle"
+                }
+            },
+            "previewBanner": {
+                "on": "Önizleme: Ziyaretçi bunu görür.",
+                "off": "Önizleme: Ziyaretçi bunu görecek. Paylaşım kapalı."
+            },
+            "errors": {
+                "load": "Paylaşım ayarlarınız yüklenemedi.",
+                "save": "Değişiklik kaydedilemedi. Tekrar deneyin.",
+                "preview": "Önizleme yüklenemedi.",
+                "outOfDate": "Bağlantı başka bir pencerede zaten değiştirilmişti. Geçerli bağlantı bu."
+            }
         }
     },
     "layout": {

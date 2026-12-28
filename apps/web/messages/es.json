@@ -5709,6 +5709,7 @@
                 "profile": "Perfil",
                 "preferences": "Preferencias",
                 "organization": "Organización",
+                "sharing": "Compartir",
                 "security": "Seguridad",
                 "apiKeys": "Claves API",
                 "data": "Datos",
@@ -16134,6 +16135,109 @@
             "empty": "La lista aún está vacía. Añade un paquete arriba.",
             "confirmRemove": "¿Quitar «{name}» de la lista de complementos permitidos?",
             "changeFailed": "No se pudo cambiar la lista de complementos permitidos. Vuelve a intentarlo."
+        },
+        "sharing": {
+            "title": "Compartir",
+            "subtitle": "Publica una vista de solo lectura de este espacio de trabajo. No hace falta una cuenta para leerla.",
+            "live": "En vivo",
+            "noOrganization": "Crea una organización desde el selector de espacio de trabajo y podrás compartir su tablero.",
+            "preview": "Ver como visitante",
+            "turnOn": "Activar el uso compartido",
+            "turnOff": "Desactivar el uso compartido",
+            "regenerate": "Regenerar enlace",
+            "cancel": "Cancelar",
+            "retry": "Intentar de nuevo",
+            "off": {
+                "title": "El uso compartido está desactivado",
+                "body": "Actívalo y obtendrás un enlace. Quien lo abra verá tu tablero de tareas actualizarse en vivo, y nada más hasta que decidas otra cosa.",
+                "olderLink": "Tu enlace se conserva. Volverá a funcionar cuando actives el uso compartido."
+            },
+            "seen": {
+                "title": "Los visitantes verán",
+                "board": "Tablero de tareas",
+                "agents": "Los agentes y su estado",
+                "recent": "Actividad reciente"
+            },
+            "neverSeen": {
+                "title": "Los visitantes nunca verán",
+                "chat": "El chat y los mensajes",
+                "decisions": "Mis decisiones",
+                "runs": "Las ejecuciones, los recibos y los costos",
+                "memory": "El correo, Memory y la configuración",
+                "names": "El nombre de nadie"
+            },
+            "link": {
+                "label": "Enlace para compartir",
+                "copy": "Copiar",
+                "copied": "Enlace copiado",
+                "copyFailed": "No se pudo copiar el enlace. Selecciónalo y cópialo tú.",
+                "replaced": "Tu nuevo enlace está listo. El anterior ya no funciona.",
+                "unreadable": "No se pudo leer tu enlace. Regenéralo para obtener uno nuevo.",
+                "created": "Creado el {date}",
+                "regenerated": "Regenerado el {date}",
+                "notOpened": "Aún no se ha abierto",
+                "opened": "{count, plural, one {Abierto # vez} other {Abierto # veces}}",
+                "lastOpened": "Última apertura: {time}"
+            },
+            "published": {
+                "title": "Qué se publica",
+                "board": "Tablero de tareas",
+                "boardHelp": "Columnas, tarjetas, agentes, actividad reciente",
+                "knowledge": "Biblioteca de conocimiento",
+                "knowledgeHelp": "Los documentos que elijas, en una lista y con búsqueda",
+                "nothing": "Ahora no hay nada publicado, así que tu enlace dice que ya no está activo."
+            },
+            "search": {
+                "title": "Motores de búsqueda",
+                "blocked": "Bloqueados",
+                "blockedHelp": "Pedimos a los motores de búsqueda que no entren.",
+                "allowed": "Permitidos",
+                "allowedHelp": "Esta página puede aparecer en los resultados de búsqueda."
+            },
+            "readOnly": {
+                "notice": "Solo el propietario del espacio de trabajo puede cambiar el uso compartido.",
+                "on": "El uso compartido está activado.",
+                "off": "El uso compartido está desactivado.",
+                "boardPublished": "El tablero de tareas está publicado; la biblioteca de conocimiento, no.",
+                "nothingPublished": "Ahora no hay nada publicado.",
+                "searchAllowed": "Los motores de búsqueda están permitidos.",
+                "searchBlocked": "Los motores de búsqueda están bloqueados."
+            },
+            "questions": {
+                "turnOn": {
+                    "title": "¿Activar el uso compartido?",
+                    "body": "Cualquiera que tenga el enlace puede leer, sin cuenta, los títulos y las etiquetas de tus tareas, los nombres de tus agentes y tu actividad reciente.",
+                    "olderLink": "El enlace que compartiste antes volverá a funcionar."
+                },
+                "turnOff": {
+                    "title": "¿Desactivar el uso compartido?",
+                    "body": "El enlace deja de funcionar al instante. Se conserva y volverá a funcionar cuando actives el uso compartido."
+                },
+                "regenerate": {
+                    "title": "¿Regenerar el enlace para compartir?",
+                    "body": "El enlace actual deja de funcionar al instante. Quien lo haya recibido, en un mensaje, un documento o un correo, verá que ya no está activo. Esto no se puede deshacer."
+                },
+                "allowSearch": {
+                    "title": "¿Permitir que los motores de búsqueda indexen esta página?",
+                    "body": "Tu tablero de tareas puede empezar a aparecer en los resultados de búsqueda, para cualquiera.",
+                    "action": "Permitir motores de búsqueda"
+                },
+                "blockSearch": {
+                    "title": "¿Bloquear los motores de búsqueda?",
+                    "body": "Es posible que guarden una copia de lo que ya vieron. Regenera el enlace si necesitas empezar de cero.",
+                    "action": "Bloquear motores de búsqueda"
+                }
+            },
+            "previewBanner": {
+                "on": "Vista previa: esto es lo que ve un visitante.",
+                "off": "Vista previa: esto es lo que verá un visitante. El uso compartido está desactivado."
+            },
+            "errors": {
+                "load": "No se pudo cargar la configuración de uso compartido.",
+                "save": "No se pudo guardar el cambio. Inténtalo de nuevo.",
+                "preview": "No se pudo cargar la vista previa.",
+                "outOfDate": "El enlace ya se había reemplazado en otra ventana. Este es el actual."
+            }
         }
     },
     "layout": {
