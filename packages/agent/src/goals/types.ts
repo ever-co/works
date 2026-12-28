@@ -1,4 +1,4 @@
-import type { RecordListView } from '@ever-works/contracts';
+import type { GoalCheckProblem, RecordListView } from '@ever-works/contracts';
 import { normalizeGoalKind, type GoalKind } from '@ever-works/contracts';
 import type {
     Goal,
@@ -55,6 +55,9 @@ export interface GoalDto {
     baselineValue: number | null;
     currentValue: number | null;
     currentValueAt: Date | null;
+    lastCheckedAt: Date | null;
+    lastCheckError: GoalCheckProblem | null;
+    failedChecks: number;
     deadline: Date | null;
     checkFrequencyMinutes: number;
     nextCheckAt: Date | null;
@@ -118,6 +121,9 @@ export function toGoalDto(goal: Goal): GoalDto {
         baselineValue: goal.baselineValue ?? null,
         currentValue: goal.currentValue ?? null,
         currentValueAt: goal.currentValueAt ?? null,
+        lastCheckedAt: goal.lastCheckedAt ?? null,
+        lastCheckError: goal.lastCheckError ?? null,
+        failedChecks: goal.failedChecks ?? 0,
         deadline: goal.deadline ?? null,
         checkFrequencyMinutes: goal.checkFrequencyMinutes,
         nextCheckAt: goal.nextCheckAt ?? null,
