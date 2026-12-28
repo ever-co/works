@@ -55,6 +55,28 @@ export class NotificationChannelDeliveryLogRepository {
             .getMany();
     }
 
+    /**
+     * The newest attempt of every channel of one person, in one query. The subquery reads one entry
+     * of `idx_ncdl_channel_created` per channel, however long the log is.
+     */
+    async findLastOfEachChannel(userId: string): Promise<NotificationChannelDeliveryLog[]> {
+        return this.repository
+            .createQueryBuilder('log')
+            .innerJoin('log.channel', 'channel', 'channel.userId = :userId', { userId })
+            .where((query) => {
+                const newest = query
+                    .subQuery()
+                    .select('attempt.id')
+                    .from(NotificationChannelDeliveryLog, 'attempt')
+                    .where('attempt.channelId = channel.id')
+                    .orderBy('attempt.createdAt', 'DESC')
+                    .limit(1)
+                    .getQuery();
+                return `log.id = ${newest}`;
+            })
+            .getMany();
+    }
+
     async updateStatus(
         id: string,
         status: NotificationChannelDeliveryStatus,

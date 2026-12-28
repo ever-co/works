@@ -9,6 +9,7 @@ const OWNER = '11111111-1111-4111-8111-111111111111';
 const STRANGER = '22222222-2222-4222-8222-222222222222';
 const CHANNEL = '33333333-3333-4333-8333-333333333333';
 const OTHER_CHANNEL = '44444444-4444-4444-8444-444444444444';
+const UNUSED_CHANNEL = '55555555-5555-4555-8555-555555555555';
 
 describe('NotificationChannelDeliveryLogRepository (real database)', () => {
     let dataSource: DataSource;
@@ -30,6 +31,7 @@ describe('NotificationChannelDeliveryLogRepository (real database)', () => {
         await insertUser(STRANGER, 'lena');
         await insertChannel(CHANNEL, 'Team alerts');
         await insertChannel(OTHER_CHANNEL, 'Ops alerts');
+        await insertChannel(UNUSED_CHANNEL, 'New alerts');
         await insertAttempt(CHANNEL, 'first', '2026-12-01T09:00:00Z');
         await insertAttempt(CHANNEL, 'third', '2026-12-03T09:00:00Z');
         await insertAttempt(CHANNEL, 'second', '2026-12-02T09:00:00Z');
@@ -87,5 +89,14 @@ describe('NotificationChannelDeliveryLogRepository (real database)', () => {
 
     it('gives nothing to somebody who does not own the channel', async () => {
         await expect(deliveries.findRecentByChannel(CHANNEL, STRANGER)).resolves.toEqual([]);
+        await expect(deliveries.findLastOfEachChannel(STRANGER)).resolves.toEqual([]);
+    });
+
+    it('gives the newest attempt of each channel, and nothing for a channel without one', async () => {
+        const last = await deliveries.findLastOfEachChannel(OWNER);
+
+        const refs = Object.fromEntries(last.map((row) => [row.channelId, row.messageRef]));
+        expect(last).toHaveLength(2);
+        expect(refs).toEqual({ [CHANNEL]: 'third', [OTHER_CHANNEL]: 'elsewhere' });
     });
 });
