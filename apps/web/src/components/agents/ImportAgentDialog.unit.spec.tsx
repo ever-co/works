@@ -134,6 +134,30 @@ describe('ImportAgentDialog', () => {
         expect(onClose).not.toHaveBeenCalled();
     });
 
+    it.each([
+        [false, /was left out/],
+        [true, /own schedule stays as it was/],
+    ])(
+        'says what happened to a schedule that cannot be used (replaced: %s)',
+        async (replaced, words) => {
+            mocks.importAgent.mockResolvedValue({
+                ok: true,
+                agentId: 'a-1',
+                name: 'Press contact',
+                replaced,
+                scheduleLeftOut: true,
+            });
+            render(inEnglish(<ImportAgentDialog onClose={onClose} />));
+            await choose(JSON.stringify(AGENT_FILE));
+
+            await press('Import Agent');
+
+            expect(mocks.success).toHaveBeenCalledWith(expect.any(String), {
+                description: expect.stringMatching(words),
+            });
+        },
+    );
+
     it('needs a Mission before an Agent can go into one', async () => {
         render(inEnglish(<ImportAgentDialog onClose={onClose} />));
         await choose(JSON.stringify(AGENT_FILE));

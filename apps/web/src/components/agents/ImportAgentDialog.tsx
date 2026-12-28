@@ -100,7 +100,11 @@ export function ImportAgentDialog({ onClose }: { onClose: () => void }) {
             const message = result.replaced
                 ? t('replaced', { name: result.name })
                 : t('imported', { name: result.name });
-            const description = result.scheduleLeftOut ? t('scheduleLeftOut') : undefined;
+            let description: string | undefined;
+            if (result.scheduleLeftOut) {
+                // A replaced Agent keeps its own schedule, a new one starts without any.
+                description = result.replaced ? t('scheduleKept') : t('scheduleLeftOut');
+            }
             toast.success(message, { description });
             onClose();
             router.push(ROUTES.DASHBOARD_AGENT(result.agentId));
