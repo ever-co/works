@@ -3309,8 +3309,9 @@ export class AgentRunService {
         errorMessage: string | null,
         summary: string | null = null,
     ): Promise<void> {
-        const failed = errorMessage !== null;
         const run = await this.readRunForActivity(context.runId);
+        const reason = errorMessage ?? failureOfStoppedRun(run);
+        const failed = reason !== null;
         if (isScheduledRun(context, run)) {
             await this.logActivity({
                 userId: context.userId,
@@ -3322,7 +3323,7 @@ export class AgentRunService {
                 ownership: agent ? ownershipScopeOf(agent) : undefined,
                 details: {
                     runId: context.runId,
-                    ...(failed ? { errorMessage } : { summary }),
+                    ...(failed ? { errorMessage: reason } : { summary }),
                 },
             });
             return;
@@ -3331,7 +3332,7 @@ export class AgentRunService {
         // Cancelled while the last answer was on its way: the person stopped it, it did not finish.
         if (run?.status === 'cancelled') return;
         if (failed) {
-            await this.logRunEntry(context, agent, run, 'failed', { errorMessage });
+            await this.logRunEntry(context, agent, run, 'failed', { errorMessage: reason });
             return;
         }
         await this.logRunEntry(context, agent, run, 'completed');
@@ -3446,6 +3447,12 @@ const RUN_ENTRY_SLACK_MS = 60_000;
 function isScheduledRun(context: AgentRunContext, run: AgentRun | null): boolean {
     if (context.kind !== 'heartbeat') return false;
     return !run?.triggerKind || run.triggerKind === 'heartbeat';
+}
+
+/** Why a run failed that was stopped, at its time limit for one, while its last answer came in. */
+function failureOfStoppedRun(run: AgentRun | null): string | null {
+    if (run?.status !== 'failed') return null;
+    return run.errorMessage ?? 'Agent run errored';
 }
 
 /** No entry of a run is older than the run. */
