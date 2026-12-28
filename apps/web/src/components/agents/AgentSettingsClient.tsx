@@ -37,6 +37,7 @@ import { AgentScorecardCard } from '@/components/agents/AgentScorecardCard';
 import { ArchiveAgentDialog } from '@/components/agents/ArchiveAgentDialog';
 import { DeleteAgentDialog } from '@/components/agents/DeleteAgentDialog';
 import { RunAgentNowButton } from '@/components/agents/RunAgentNowButton';
+import { AgentPromptPreviewButton } from '@/components/agents/AgentPromptPreviewButton';
 import { AGENT_STATUS_KEY } from '@/components/agents/agent-card.shared';
 import { AGENT_PERMISSION_KEYS } from '@/components/agents/agent-permissions.shared';
 import { canPauseAgent, canResumeAgent } from '@/components/agents/agent-status-actions';
@@ -410,6 +411,7 @@ export function AgentSettingsClient({
                             </Button>
                         ) : null}
                         <RunAgentNowButton agentId={agent.id} status={agent.status} />
+                        <AgentPromptPreviewButton agentId={agent.id} />
                         {/* Archive is reversible (the archived tab restores
                             it), so it stays a secondary control and only
                             Delete carries the danger treatment — otherwise
