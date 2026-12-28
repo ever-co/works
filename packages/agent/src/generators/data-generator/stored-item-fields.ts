@@ -83,7 +83,8 @@ function brandToKeep(
         kept.brand = stored.brand;
     }
     const hasPair = hasBrand && !isEmpty(stored.brand_logo_url);
-    const isLogoWithoutBrand = foundBrand === '' && hasPair;
+    const isBrandSettled = hasPair || edited.has('brand');
+    const isLogoWithoutBrand = foundBrand === '' && isBrandSettled;
     const isLogoOfAnother = isAnotherBrand || isLogoWithoutBrand;
     const keepsLogo =
         isLogoOfAnother || edited.has('brand_logo_url') || isEmpty(found.brand_logo_url);

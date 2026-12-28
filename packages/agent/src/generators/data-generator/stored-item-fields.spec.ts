@@ -146,6 +146,18 @@ describe('stored item fields', () => {
             expect(kept.brand_logo_url).toBeNull();
         });
 
+        it('gets no logo from a run that names no brand', () => {
+            const emptied = {
+                ...stored,
+                brand: undefined,
+                brand_logo_url: null,
+                edited_fields: ['brand'],
+            };
+            const logoOnly = found({ brand_logo_url: 'https://example.com/other.png' });
+
+            expect(keepStoredFields(emptied, logoOnly).brand_logo_url).toBeNull();
+        });
+
         it('stays in a sync, unless the source changed the field by hand too', () => {
             const mine = { ...stored, edited_fields: ['name', 'collection'] };
             const theirs = {
