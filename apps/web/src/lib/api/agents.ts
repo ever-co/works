@@ -9,6 +9,7 @@ import {
     type RecordListView,
 } from '@ever-works/contracts';
 import { ApiResponseError, serverFetch, serverMutation } from './server-api';
+import { nullIfNotThere } from './not-found-or-throw';
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 5 web client mirroring the
@@ -395,16 +396,12 @@ export const agentsAPI = {
     },
 
     async get(id: string): Promise<Agent | null> {
-        try {
-            return await serverFetch<Agent>(`/agents/${id}`, { method: 'GET' });
-        } catch {
-            return null;
-        }
+        return nullIfNotThere(serverFetch<Agent>(`/agents/${id}`, { method: 'GET' }));
     },
 
     /**
      * {@link get} that tells a 404 (`missing`: deleted, or no longer the caller's)
-     * from a read that failed (`unknown`), which `get` answers alike as `null`.
+     * from a read that failed (`unknown`), for a caller that must not throw.
      */
     async lookup(
         id: string,

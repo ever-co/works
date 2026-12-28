@@ -8,6 +8,7 @@ import type {
     SkillShelfSort,
 } from '@ever-works/contracts';
 import { serverFetch, serverMutation } from './server-api';
+import { nullIfNotThere } from './not-found-or-throw';
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 9 web client mirroring the
@@ -213,11 +214,7 @@ export const skillsAPI = {
     },
 
     async get(id: string) {
-        try {
-            return await serverFetch<Skill>(`/skills/${id}`, { method: 'GET' });
-        } catch {
-            return null;
-        }
+        return nullIfNotThere(serverFetch<Skill>(`/skills/${id}`, { method: 'GET' }));
     },
 
     async install(body: { slug: string; ownerType: SkillOwnerType; ownerId: string }) {
