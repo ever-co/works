@@ -351,7 +351,7 @@ describe('TaskPullRequestReferenceService', () => {
                 'u1',
                 'task-42',
                 TaskStatus.DONE,
-                { force: false },
+                { force: false, byPlatform: true },
             );
             expect(chat.post).toHaveBeenCalledTimes(1);
             const [userId, message] = chat.post.mock.calls[0];

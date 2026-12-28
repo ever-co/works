@@ -196,6 +196,16 @@ export interface TransitionOptions {
      */
     actorType?: TaskActorType;
     /**
+     * The Agent that makes the move, from a caller that knows it. Only names it to people, in the
+     * Task's history; no gate reads it.
+     */
+    actorAgentId?: string | null;
+    /**
+     * The platform makes the move by itself, for example because a pull request was merged. It is
+     * filed under the owner, and the history must not say that they did it. No gate reads it.
+     */
+    byPlatform?: boolean;
+    /**
      * Reviewer agent stage (review of Greptile P1-A on PR #2419) — the pull
      * request head the CALLER read from the provider moments ago, for the
      * `→ done` approver gate to bind agent decisions to.

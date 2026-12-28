@@ -2425,6 +2425,7 @@ export class AgentRunService {
             const result = await this.taskFinisher.finishTask({
                 userId: context.userId,
                 taskId,
+                agentId: context.agentId,
                 to,
                 force,
             });
