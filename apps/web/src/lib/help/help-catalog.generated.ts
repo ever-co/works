@@ -173,6 +173,12 @@ export const HELP_ARTICLES = [
         docsUrl: 'https://docs.ever.works/features/dashboard',
         headings: [
             { id: 'the-home-page-at-', text: 'The home page at /', level: 2 },
+            { id: 'get-set-up', text: 'Get set up', level: 3 },
+            {
+                id: 'hide-the-blocks-you-do-not-use',
+                text: 'Hide the blocks you do not use',
+                level: 3,
+            },
             {
                 id: 'which-today-the-page-uses',
                 text: 'Which "today" the page uses',

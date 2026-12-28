@@ -58,6 +58,17 @@ A new account sees a **Get set up** card above everything else, with five steps:
 
 The card looks again once a minute while the page is open. When the server cannot tell in time, the rest of the page is shown and the card fills in on its own. A step that could not be checked says _Couldn't check_ and stays open.
 
+### Hide the blocks you do not use
+
+**Needs you**, **Working now**, **Today**, **This week** and **Recent activity** each have a **⋯** menu in their heading with **Hide this**. A hidden block leaves the page and is no longer loaded.
+
+- At the end of the page, **Show hidden blocks (N)** lists what you have hidden. **Show** brings one block back, **Show all** brings back every one.
+- The prompt box and the **Your workspace** card cannot be hidden. Its **Today** counters keep counting the decisions that wait for you, also when **Needs you** is hidden, and anything broken then shows under **Needs attention**.
+- The choice belongs to your account: it is the same on every device and in every Organization, and nobody else sees it. It also works before you have saved an account.
+- When your choice cannot be read, the page shows every block and offers no **⋯** menu until it can.
+
+Over the API, `GET /api/home/preferences` answers `{ "hiddenBlocks": ["today"] }` for the signed-in person. `PUT /api/home/preferences` with the same body replaces the whole list. The names are `needsYou`, `workingNow`, `today`, `thisWeek` and `recentActivity`; an unknown name is left out, and an empty list shows everything.
+
 ### Which "today" the page uses
 
 The morning read at the top of the page (**Today**, **Needs you**, **Working now**, the done / failed today counters) is computed for one local calendar day, read from `GET /api/home/summary`. The day's timezone is chosen in this order:
