@@ -468,7 +468,7 @@ describe('the knowledge-base work kind', () => {
 
 	it('has articles grouped in sections: items labelled "articles" and taxonomy on', () => {
 		const caps = WORK_KIND_CAPABILITIES['knowledge-base'];
-		expect(caps.items).toEqual({ enabled: true, labelKey: 'articles' });
+		expect(caps.items).toEqual({ enabled: true, labelKey: 'articles', sitePath: '/pages' });
 		expect(caps.taxonomy).toBe(true);
 		expect(workKindHasItems('knowledge-base')).toBe(true);
 	});
