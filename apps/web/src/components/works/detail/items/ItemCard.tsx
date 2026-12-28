@@ -92,7 +92,7 @@ interface ItemCardViewProps {
     picking?: ItemPicking;
 }
 
-const PICKED_CARD = 'ring-2 ring-primary dark:ring-primary-dark';
+const PICKED_CARD = 'outline-2 -outline-offset-2 outline-primary dark:outline-primary-dark';
 
 /** The menu of a card, or its box while several items are picked. */
 function ItemCardControl({ item, canEdit, onDelete, onUpdate, picking }: ItemCardViewProps) {
