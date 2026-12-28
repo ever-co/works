@@ -12,6 +12,9 @@ const api = vi.hoisted(() => ({
     lookupExistingDeployment: vi.fn(),
     getDeployTeamsForWork: vi.fn(),
     deployWebsite: vi.fn(),
+    getWorkPlugins: vi.fn(),
+    enableWorkPlugin: vi.fn(),
+    disableWorkPlugin: vi.fn(),
 }));
 
 vi.mock('inquirer', () => ({ default: { prompt } }));
@@ -33,6 +36,7 @@ vi.mock('../../../utils/terminal', () => ({ canAsk: () => false }));
 
 import { deleteCommand } from '../delete';
 import { deployCommand } from '../deploy';
+import { pluginsCommand } from '../plugins';
 import { statusCommand } from '../status';
 import { updateCommand } from '../update';
 
@@ -158,6 +162,44 @@ describe('a Work command in a script', () => {
 
             expect(code).toBe(1);
             expect(api.deployWebsite).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('that changes two plugins at once', () => {
+        const swap = ['recipes', '--enable', 'new-search', '--disable', 'old-search', '--json'];
+
+        beforeEach(() => {
+            const plugin = { category: 'search', capabilities: ['search'] };
+            const plugins = [
+                { ...plugin, pluginId: 'new-search', name: 'New', workEnabled: false },
+                { ...plugin, pluginId: 'old-search', name: 'Old', workEnabled: true },
+            ];
+            api.getWorkPlugins.mockResolvedValue({ plugins });
+            api.enableWorkPlugin.mockReset().mockResolvedValue({});
+            api.disableWorkPlugin.mockReset().mockResolvedValue({});
+        });
+
+        it('changes nothing before both are confirmed', async () => {
+            const { code } = await run(pluginsCommand, swap);
+
+            expect(code).toBe(2);
+            expect(api.enableWorkPlugin).not.toHaveBeenCalled();
+        });
+
+        it('changes nothing when one of them is unknown', async () => {
+            const args = ['recipes', '--enable', 'new-search', '--disable', 'typo', '--yes'];
+            const { code } = await run(pluginsCommand, [...args, '--json']);
+
+            expect(code).toBe(1);
+            expect(api.enableWorkPlugin).not.toHaveBeenCalled();
+        });
+
+        it('changes both with --yes', async () => {
+            const { code } = await run(pluginsCommand, [...swap, '--yes']);
+
+            expect(code).toBe(0);
+            expect(api.enableWorkPlugin).toHaveBeenCalledWith('work-1', 'new-search', {});
+            expect(api.disableWorkPlugin).toHaveBeenCalledWith('work-1', 'old-search');
         });
     });
 });
