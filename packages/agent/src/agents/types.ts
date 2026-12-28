@@ -70,8 +70,8 @@ export interface AgentDto {
     /**
      * The Agent's most recent ENDED run of any kind (Task, fleet, heartbeat,
      * chat), read from `agent_runs`: when it finished and how. Present on the
-     * Agents LIST only (one batched read per page); `null` = it never ran to
-     * an end; absent = not computed.
+     * Agents LIST (one batched read per page) and on the read of one Agent;
+     * `null` = it never ran to an end; absent = not computed.
      */
     latestRun?: AgentLatestRunSummary | null;
     /**

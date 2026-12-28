@@ -481,11 +481,7 @@ export class AgentsService {
                     ? this.agents.findRecurringTaskDrivers(userId, ids, ownershipScope)
                     : undefined,
             ),
-            this.readListFact('latest-run', () =>
-                typeof this.agents.findLatestEndedRuns === 'function'
-                    ? this.agents.findLatestEndedRuns(ids)
-                    : undefined,
-            ),
+            this.readLatestRuns(ids),
         ]);
         return rows.map((row) => {
             const next: AgentDto = { ...row };
@@ -502,6 +498,23 @@ export class AgentsService {
             }
             return next;
         });
+    }
+
+    private readLatestRuns(ids: string[]) {
+        return this.readListFact('latest-run', () => {
+            const canRead = typeof this.agents.findLatestEndedRuns === 'function';
+            if (!canRead) return undefined;
+            return this.agents.findLatestEndedRuns(ids);
+        });
+    }
+
+    /** One Agent with the last run its card in the list shows. A failed read leaves it out. */
+    private async withLatestRun(agent: AgentDto): Promise<AgentDto> {
+        const latest = await this.readLatestRuns([agent.id]);
+        if (!latest) return agent;
+        const run = latest.get(agent.id);
+        if (!run) return { ...agent, latestRun: null };
+        return { ...agent, latestRun: { status: run.status, finishedAt: run.finishedAt } };
     }
 
     private async readListFact<T>(
@@ -537,7 +550,8 @@ export class AgentsService {
         ownershipScope?: OwnershipScope,
     ): Promise<AgentDto> {
         try {
-            return await this.getOne(userId, id, ownershipScope);
+            const own = await this.getOne(userId, id, ownershipScope);
+            return await this.withLatestRun(own);
         } catch (error) {
             if (
                 !(error instanceof NotFoundException) ||
@@ -557,7 +571,7 @@ export class AgentsService {
                 ownershipScope,
             );
             if (!shared) throw error;
-            return toAgentDto(shared);
+            return this.withLatestRun(toAgentDto(shared));
         }
     }
 
