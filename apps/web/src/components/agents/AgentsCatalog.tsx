@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useOptimistic, useState, useTransition } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { ListLoadFailed } from '@/components/common/ListLoadFailed';
 import { Loader2 } from 'lucide-react';
 import { listMoreAgentsAction } from '@/app/actions/agents';
 import { HelpLink } from '@/components/help/HelpLink';
@@ -81,7 +82,9 @@ function SearchableAgents({
         <section aria-busy={isReading} data-testid="agents-catalog">
             <AgentsFilters filters={chosen} onChange={choose} />
             <div className={cn('transition-opacity', isReading && 'opacity-60')}>
-                {failed && <ReadFailed isReading={isReading} onRetry={readAgain} />}
+                {failed && (
+                    <ListLoadFailed list="agents" onRetry={readAgain} isRetrying={isReading} />
+                )}
                 {matchesNothing && <NoAgentMatches onReset={reset} />}
                 {hasCards && (
                     <AgentCards
@@ -127,27 +130,6 @@ function NoAgentMatches({ onReset }: { onReset: () => void }) {
                 data-testid="agents-reset-filters"
             >
                 {t('reset')}
-            </Button>
-        </div>
-    );
-}
-
-function ReadFailed({ isReading, onRetry }: { isReading: boolean; onRetry: () => void }) {
-    const t = useTranslations('dashboard.agentsPage.find');
-    return (
-        <div className={PANEL_CLASSES} role="alert" data-testid="agents-read-failed">
-            <p className="text-sm text-text dark:text-text-dark">{t('readFailed')}</p>
-            <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
-                {t('readFailedHint')}
-            </p>
-            <Button
-                variant="secondary"
-                size="sm"
-                className="mt-3"
-                onClick={onRetry}
-                disabled={isReading}
-            >
-                {t('tryAgain')}
             </Button>
         </div>
     );

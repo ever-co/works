@@ -3181,10 +3181,7 @@
                 "moreFailed": "Agen lainnya tidak dapat dimuat. Coba lagi.",
                 "noMatch": "Tidak ada Agen yang cocok.",
                 "noMatchHint": "Ubah filter atau pencarian, atau atur ulang untuk melihat semua Agen.",
-                "reset": "Atur ulang filter",
-                "readFailed": "Agen Anda tidak dapat dimuat.",
-                "readFailedHint": "Agen Anda masih ada. Periksa koneksi Anda, lalu coba lagi.",
-                "tryAgain": "Coba lagi"
+                "reset": "Atur ulang filter"
             },
             "transfer": {
                 "export": "Ekspor",

@@ -3212,10 +3212,7 @@
                 "moreFailed": "No se pudieron cargar más Agentes. Inténtalo de nuevo.",
                 "noMatch": "Ningún Agente coincide.",
                 "noMatchHint": "Cambia los filtros o la búsqueda, o restablécelos para ver todos los Agentes.",
-                "reset": "Restablecer filtros",
-                "readFailed": "No se pudieron cargar tus Agentes.",
-                "readFailedHint": "Siguen ahí. Comprueba tu conexión e inténtalo de nuevo.",
-                "tryAgain": "Intentar de nuevo"
+                "reset": "Restablecer filtros"
             },
             "transfer": {
                 "export": "Exportar",

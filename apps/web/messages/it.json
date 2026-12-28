@@ -3181,10 +3181,7 @@
                 "moreFailed": "Impossibile caricare altri Agenti. Riprova.",
                 "noMatch": "Nessun Agente corrisponde.",
                 "noMatchHint": "Cambia i filtri o la ricerca, oppure reimpostali per vedere tutti gli Agenti.",
-                "reset": "Reimposta filtri",
-                "readFailed": "Impossibile caricare i tuoi Agenti.",
-                "readFailedHint": "Ci sono ancora. Controlla la connessione e riprova.",
-                "tryAgain": "Riprova"
+                "reset": "Reimposta filtri"
             },
             "transfer": {
                 "export": "Esporta",

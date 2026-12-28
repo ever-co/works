@@ -3181,10 +3181,7 @@
                 "moreFailed": "Không thể tải thêm Agent. Hãy thử lại.",
                 "noMatch": "Không có Agent nào phù hợp.",
                 "noMatchHint": "Hãy đổi bộ lọc hoặc từ khóa, hoặc đặt lại để xem tất cả Agent.",
-                "reset": "Đặt lại bộ lọc",
-                "readFailed": "Không thể tải các Agent của bạn.",
-                "readFailedHint": "Chúng vẫn còn đó. Hãy kiểm tra kết nối rồi thử lại.",
-                "tryAgain": "Thử lại"
+                "reset": "Đặt lại bộ lọc"
             },
             "transfer": {
                 "export": "Xuất",

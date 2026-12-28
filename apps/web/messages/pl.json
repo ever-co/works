@@ -3181,10 +3181,7 @@
                 "moreFailed": "Nie udało się załadować kolejnych Agentów. Spróbuj ponownie.",
                 "noMatch": "Żaden Agent nie pasuje.",
                 "noMatchHint": "Zmień filtry lub wyszukiwanie albo zresetuj je, aby zobaczyć wszystkich Agentów.",
-                "reset": "Resetuj filtry",
-                "readFailed": "Nie udało się załadować Twoich Agentów.",
-                "readFailedHint": "Nadal tam są. Sprawdź połączenie i spróbuj ponownie.",
-                "tryAgain": "Spróbuj ponownie"
+                "reset": "Resetuj filtry"
             },
             "transfer": {
                 "export": "Eksportuj",

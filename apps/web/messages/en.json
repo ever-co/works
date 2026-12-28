@@ -3425,10 +3425,7 @@
                 "moreFailed": "More Agents could not be loaded. Try again.",
                 "noMatch": "No Agent matches.",
                 "noMatchHint": "Change the filters or the search, or reset them to see every Agent.",
-                "reset": "Reset filters",
-                "readFailed": "Your Agents could not be loaded.",
-                "readFailedHint": "They are still there. Check your connection and try again.",
-                "tryAgain": "Try again"
+                "reset": "Reset filters"
             },
             "transfer": {
                 "export": "Export",

@@ -3181,10 +3181,7 @@
                 "moreFailed": "Er konden niet meer Agenten worden geladen. Probeer het opnieuw.",
                 "noMatch": "Geen Agent komt overeen.",
                 "noMatchHint": "Wijzig de filters of de zoekopdracht, of stel ze opnieuw in om alle Agenten te zien.",
-                "reset": "Filters opnieuw instellen",
-                "readFailed": "Je Agenten konden niet worden geladen.",
-                "readFailedHint": "Ze zijn er nog. Controleer je verbinding en probeer het opnieuw.",
-                "tryAgain": "Opnieuw proberen"
+                "reset": "Filters opnieuw instellen"
             },
             "transfer": {
                 "export": "Exporteren",

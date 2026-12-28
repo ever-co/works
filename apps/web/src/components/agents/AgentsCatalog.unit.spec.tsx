@@ -138,7 +138,7 @@ describe('AgentsCatalog', () => {
         await show({ agents: [], total: 0, failed: true });
 
         expect(screen.queryByText('No Agents yet.')).toBeNull();
-        expect(screen.getByRole('alert')).toHaveTextContent('Your Agents could not be loaded.');
+        expect(screen.getByRole('alert')).toHaveTextContent('We could not load your Agents.');
         await press('Try again');
 
         expect(mocks.refresh).toHaveBeenCalledTimes(1);
