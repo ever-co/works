@@ -22,7 +22,9 @@ function ffmpegEndsWith(end: number | null | NodeJS.ErrnoException): void {
 }
 
 describe('extractSound', () => {
-    beforeEach(() => h.spawn.mockReset());
+    beforeEach(() => {
+        h.spawn.mockReset();
+    });
 
     it('writes small mono sound without the picture', async () => {
         ffmpegEndsWith(0);
