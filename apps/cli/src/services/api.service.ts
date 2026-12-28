@@ -225,10 +225,15 @@ export class ApiService {
     private httpClient = getHttpClient();
 
     // Work operations
-    async getWorks(options?: { limit?: number; offset?: number }): Promise<WorksResponse> {
+    async getWorks(options?: {
+        limit?: number;
+        offset?: number;
+        search?: string;
+    }): Promise<WorksResponse> {
         const queryParams = new URLSearchParams();
         if (options?.limit) queryParams.append('limit', options.limit.toString());
         if (options?.offset) queryParams.append('offset', options.offset.toString());
+        if (options?.search) queryParams.append('search', options.search);
 
         const response = await this.httpClient.get<WorksResponse>(
             `/works?${queryParams.toString()}`,
