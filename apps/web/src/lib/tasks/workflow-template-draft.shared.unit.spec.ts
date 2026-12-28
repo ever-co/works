@@ -51,7 +51,7 @@ function keyOf(steps: WorkflowStepDraft[], title: string): string {
 
 describe('the steps of a workflow while it is written', () => {
     it('gives back what the form does not show exactly as it came', () => {
-        const extraRepos = [{ connectionId: 'connection-1' }] as TaskTemplateStepRow['extraRepos'];
+        const extraRepos = [{ repoConnectionId: 'connection-1' }];
         const stored = {
             ...row(0, 'A', null),
             agentTemplateSlug: 'starter-planner',
