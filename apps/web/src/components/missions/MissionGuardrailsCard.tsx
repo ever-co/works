@@ -102,7 +102,7 @@ export function MissionGuardrailsCard({
                             type="button"
                             size="sm"
                             variant="ghost"
-                            className="mt-3"
+                            className="mt-3 border border-border dark:border-border-dark"
                             disabled={isSaving}
                             onClick={() => setIsEditing(true)}
                             data-testid="mission-guardrails-edit"
