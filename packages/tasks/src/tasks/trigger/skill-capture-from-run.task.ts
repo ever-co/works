@@ -16,8 +16,8 @@ import { TriggerInternalModule } from '../../trigger/worker/modules/trigger-inte
  * Idempotent: the consumer claims the placeholder row before it asks the
  * model, and only an untouched placeholder is ever written.
  *
- * The id stays a literal here (Trigger.dev indexes it at module load);
- * `skill-capture-task.spec.ts` pins it equal to `SKILL_CAPTURE_JOB_ID`.
+ * The id stays a literal here (Trigger.dev indexes it at module load), equal
+ * to `SKILL_CAPTURE_JOB_ID`.
  */
 export const skillCaptureFromRunTask = task<'skill-capture-from-run', SkillCapturePayload>({
     id: 'skill-capture-from-run',
