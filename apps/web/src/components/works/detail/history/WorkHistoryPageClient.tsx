@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, useTransition } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { WorkGenerationHistoryEntry, WorkGenerationHistoryResponse } from '@/lib/api/types-only';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { HistoryTable } from './HistoryTable';
 import { HistoryEmptyState } from './HistoryEmptyState';
 import { Button } from '@/components/ui/button';
@@ -75,6 +76,7 @@ export function WorkHistoryPageClient({ workId, initialHistory }: WorkHistoryPag
 
 function WorkHistoryPageClientContent({ workId, initialHistory }: WorkHistoryPageClientProps) {
     const t = useTranslations('dashboard.workDetail.history');
+    const answerOf = useAnswerOf();
     const locale = useLocale();
 
     const [entries, setEntries] = useState<WorkGenerationHistoryEntry[]>(
@@ -119,11 +121,14 @@ function WorkHistoryPageClientContent({ workId, initialHistory }: WorkHistoryPag
         }
 
         startTransition(async () => {
-            const result = await fetchWorkGenerationHistory(workId, {
-                limit,
-                offset: (page - 1) * limit,
-                activityType: filter === 'all' ? undefined : filter,
-            });
+            const result = await answerOf(
+                fetchWorkGenerationHistory(workId, {
+                    limit,
+                    offset: (page - 1) * limit,
+                    activityType: filter === 'all' ? undefined : filter,
+                }),
+                { canRepeat: true },
+            );
 
             if (!result.success || !result.data?.history) {
                 console.error('Failed to load history page', result.error);
@@ -164,11 +169,14 @@ function WorkHistoryPageClientContent({ workId, initialHistory }: WorkHistoryPag
         }
 
         startTransition(async () => {
-            const result = await fetchWorkGenerationHistory(workId, {
-                limit,
-                offset: 0,
-                activityType: nextFilter === 'all' ? undefined : nextFilter,
-            });
+            const result = await answerOf(
+                fetchWorkGenerationHistory(workId, {
+                    limit,
+                    offset: 0,
+                    activityType: nextFilter === 'all' ? undefined : nextFilter,
+                }),
+                { canRepeat: true },
+            );
 
             if (!result.success || !result.data?.history) {
                 console.error('Failed to load filtered history', result.error);
