@@ -173,7 +173,8 @@ and use the plugin's own id.
 :::
 
 One source needs no plugin: `work-metrics` reads the numbers of a Work you can open. Choose the
-Work in the form and use one of these metric ids: `agents`, `open-tasks`, `days-active` or
+Work in the form, or for a Work shared with you put its id in **Parameters (JSON)** as
+`{ "workId": "…" }`. Use one of these metric ids: `agents`, `open-tasks`, `days-active` or
 `conversions`. The first three are counted by the platform. Conversions come from an analytics
 plugin enabled on that Work, and the Goal's page tells you when one is missing. See
 [Measuring the campaign](./campaigns.md#measuring-the-campaign) for what each number counts.
