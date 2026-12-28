@@ -272,6 +272,32 @@ describe('WorksController — schedule endpoints', () => {
             });
         });
 
+        it('answers the schedule as it is after the plan paused it again', async () => {
+            const saved: any = { id: 's-1', status: 'ACTIVE' };
+            const pausedAgain: any = { id: 's-1', status: 'PAUSED', nextRunAt: null };
+            s.workScheduleService.updateSchedule.mockResolvedValue(saved);
+            s.workScheduleService.getScheduleEntity.mockResolvedValue(saved);
+            s.workScheduleService.getSchedule.mockResolvedValue({
+                workId: 'w-1',
+                schedule: pausedAgain,
+            });
+            s.workGenerationService.skipOfManualRun.mockResolvedValue({
+                reason: 'plan',
+                record: 'Entitlement check failed',
+                message: 'Not started: the plan does not cover this schedule.',
+            });
+
+            const result = await controller.updateWorkSchedule(auth, 'w-1', {
+                runImmediately: true,
+            } as any);
+
+            expect(result).toMatchObject({
+                status: 'success',
+                schedule: { status: 'PAUSED', nextRunAt: null },
+                run: { status: 'skipped', reason: 'plan' },
+            });
+        });
+
         it('does NOT run immediate update when runImmediately=false (even if ACTIVE)', async () => {
             const dto: any = { runImmediately: false };
             s.workScheduleService.updateSchedule.mockResolvedValue({ id: 's-1', status: 'ACTIVE' });

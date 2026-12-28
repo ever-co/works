@@ -1759,9 +1759,14 @@ export class WorksController {
             .catch(() => {});
 
         if (skippedRun) {
+            // The plan paused it after it was saved, so what was saved is no longer true.
+            const isPausedNow = skippedRun.reason === 'plan';
+            const current = isPausedNow
+                ? await this.workScheduleService.getSchedule(id, user)
+                : { schedule };
             return {
                 status: 'success',
-                schedule,
+                schedule: current.schedule,
                 run: {
                     status: 'skipped',
                     reason: skippedRun.reason,
