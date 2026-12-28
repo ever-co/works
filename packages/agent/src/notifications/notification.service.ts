@@ -63,8 +63,14 @@ const GENERATION_FAILURE_TEXTS: Record<
 
 const GENERATION_FAILURE_NEXT_STEP = 'Open the Work to see what happened and to try again.';
 
-function generationFailureKey(workId: string): string {
+/** The key of the notification that names the cause (an account problem). */
+function generationCauseKey(workId: string): string {
     return `generation_error_${workId}`;
+}
+
+/** Without a cause it has a key of its own, so an open one never hides the cause when it is known. */
+function generationFailureKey(workId: string): string {
+    return `generation_failed_${workId}`;
 }
 
 @Injectable()
@@ -596,7 +602,7 @@ export class NotificationService {
                 actionUrl: `/works/${workId}`,
                 actionLabel: 'View Work',
                 metadata: { workId, workName },
-                deduplicationKey: generationFailureKey(workId),
+                deduplicationKey: generationCauseKey(workId),
             },
             { renewWhenDismissed: true },
         );
@@ -619,7 +625,8 @@ export class NotificationService {
      * platform through a channel.
      *
      * One notification per Work until it is dismissed or a run succeeds
-     * ({@link settleGenerationFailure}). The fanout goes out together with the
+     * ({@link settleGenerationFailure}), and none while one with the cause is
+     * still open. The fanout goes out together with the
      * new row only, so a schedule that keeps failing does not post to the
      * person's channels on every run.
      */
@@ -629,6 +636,12 @@ export class NotificationService {
         workName: string;
         operation?: GenerationOperation;
     }): Promise<void> {
+        const withCause = await this.repository.findByDeduplicationKey(
+            args.userId,
+            generationCauseKey(args.workId),
+        );
+        if (withCause && !withCause.isDismissed) return;
+
         const texts = GENERATION_FAILURE_TEXTS[args.operation ?? 'generation'];
         const happened = texts.message(this.sanitizeLabel(args.workName));
         const message = `${happened} ${GENERATION_FAILURE_NEXT_STEP}`;
@@ -665,6 +678,7 @@ export class NotificationService {
      * stays in the bell, and the next failure is told as a new one.
      */
     async settleGenerationFailure(userId: string, workId: string): Promise<void> {
+        await this.repository.releaseDeduplicationKey(userId, generationCauseKey(workId));
         await this.repository.releaseDeduplicationKey(userId, generationFailureKey(workId));
     }
 
