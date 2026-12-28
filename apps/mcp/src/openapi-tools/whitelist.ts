@@ -163,6 +163,78 @@ export const WHITELIST: WhitelistEntry[] = [
 	{ method: 'POST', path: '/api/works/{id}/update-item', toolName: 'update_item' },
 	{ method: 'POST', path: '/api/extract-item-details', toolName: 'extract_item_details' },
 
+	// Categories, tags and collections (9)
+	//
+	// The three lists a work sorts its items by. No call touches an item: an item names its
+	// category, tags and collection by id. The API asks for the right to edit the work, and
+	// answers 409 with the way out when several entries share an id (`currentName`).
+	{
+		method: 'POST',
+		path: '/api/works/{id}/categories',
+		toolName: 'create_category',
+		description:
+			'Add a category to a work. It starts empty: an item is in it once submit_item names it among the categories of the item. A name the work already has is refused.'
+	},
+	{
+		method: 'PUT',
+		path: '/api/works/{id}/categories/{categoryId}',
+		toolName: 'update_category',
+		description:
+			'Rename a category of a work, or change its description, icon or priority. What you leave out stays as it is. Take categoryId from get_categories_tags. The id does not change with the name, so the items stay in the category.'
+	},
+	{
+		method: 'DELETE',
+		path: '/api/works/{id}/categories/{categoryId}',
+		toolName: 'delete_category',
+		description:
+			'Remove a category from the list of a work. The items stay, and each keeps the category it had, which no list names any more: give them another one with submit_item first. This works also while items are in it. There is no undo. Take categoryId from get_categories_tags.',
+		annotations: { destructiveHint: true }
+	},
+	{
+		method: 'POST',
+		path: '/api/works/{id}/tags',
+		toolName: 'create_tag',
+		description:
+			'Add a tag to a work. It starts unused: an item gets it through submit_item or update_item. A name the work already has is refused.'
+	},
+	{
+		method: 'PUT',
+		path: '/api/works/{id}/tags/{tagId}',
+		toolName: 'update_tag',
+		description:
+			'Rename a tag of a work. Take tagId from get_categories_tags. The id does not change with the name, so the items keep the tag.'
+	},
+	{
+		method: 'DELETE',
+		path: '/api/works/{id}/tags/{tagId}',
+		toolName: 'delete_tag',
+		description:
+			'Remove a tag from the list of a work. The items stay, and each keeps the tag it had, which no list names any more: change their tags with update_item first. This works also while items have it. There is no undo. Take tagId from get_categories_tags.',
+		annotations: { destructiveHint: true }
+	},
+	{
+		method: 'POST',
+		path: '/api/works/{id}/collections',
+		toolName: 'create_collection',
+		description:
+			'Add a collection to a work, a group of items picked by hand. It starts empty, and no tool puts an item into it: a generation run (generate_items) can. A name the work already has is refused.'
+	},
+	{
+		method: 'PUT',
+		path: '/api/works/{id}/collections/{collectionId}',
+		toolName: 'update_collection',
+		description:
+			'Rename a collection of a work, or change its description, icon or priority. What you leave out stays as it is. Take collectionId from get_categories_tags. The id does not change with the name, so the items stay in the collection.'
+	},
+	{
+		method: 'DELETE',
+		path: '/api/works/{id}/collections/{collectionId}',
+		toolName: 'delete_collection',
+		description:
+			'Remove a collection from the list of a work. The items stay, and each keeps the collection it had, which no list names any more. This works also while items are in it. There is no undo. Take collectionId from get_categories_tags.',
+		annotations: { destructiveHint: true }
+	},
+
 	// Deploy (4)
 	{ method: 'POST', path: '/api/deploy/works/{id}', toolName: 'deploy_work' },
 	{

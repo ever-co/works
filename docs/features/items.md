@@ -289,17 +289,20 @@ Two practical consequences: give a hand-written item a slug the generator is unl
 
 The [MCP server](./mcp-server.md) exposes the item routes as tools, so an agent or an MCP-capable editor can manage items directly:
 
-| Tool                   | Endpoint behind it                   | What it does                                                                                                                                                                 |
-| ---------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `get_work_items`       | `GET /api/works/:id/items`           | Returns every item in the Work.                                                                                                                                              |
-| `submit_item`          | `POST /api/works/:id/submit-item`    | Adds one item, with the same payload as the Add Item form. With `replace_existing: true` it writes over the item that has the slug; what is left out stays as it is.         |
-| `update_item`          | `POST /api/works/:id/update-item`    | Updates one item's `name`, `description`, `categories`, `source_url`, `collection`, `brand`, `brand_logo_url`, `images`, `tags`, `price`, `markdown`, `featured` or `order`. |
-| `remove_item`          | `POST /api/works/:id/remove-item`    | Removes one item by `item_slug`, with an optional `reason`.                                                                                                                  |
-| `extract_item_details` | `POST /api/extract-item-details`     | The **Retrieve** button: AI-extracts item fields from a URL.                                                                                                                 |
-| `update_items`         | `POST /api/works/:id/update`         | Starts an **AI update run** over the Work's existing items — not a batch edit.                                                                                               |
-| `get_categories_tags`  | `GET /api/works/:id/categories-tags` | Reads the Work's taxonomy.                                                                                                                                                   |
+| Tool                                                 | Endpoint behind it                                         | What it does                                                                                                                                                                 |
+| ---------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_work_items`                                     | `GET /api/works/:id/items`                                 | Returns every item in the Work.                                                                                                                                              |
+| `submit_item`                                        | `POST /api/works/:id/submit-item`                          | Adds one item, with the same payload as the Add Item form. With `replace_existing: true` it writes over the item that has the slug; what is left out stays as it is.         |
+| `update_item`                                        | `POST /api/works/:id/update-item`                          | Updates one item's `name`, `description`, `categories`, `source_url`, `collection`, `brand`, `brand_logo_url`, `images`, `tags`, `price`, `markdown`, `featured` or `order`. |
+| `remove_item`                                        | `POST /api/works/:id/remove-item`                          | Removes one item by `item_slug`, with an optional `reason`.                                                                                                                  |
+| `extract_item_details`                               | `POST /api/extract-item-details`                           | The **Retrieve** button: AI-extracts item fields from a URL.                                                                                                                 |
+| `update_items`                                       | `POST /api/works/:id/update`                               | Starts an **AI update run** over the Work's existing items — not a batch edit.                                                                                               |
+| `get_categories_tags`                                | `GET /api/works/:id/categories-tags`                       | Reads the Work's taxonomy.                                                                                                                                                   |
+| `create_category`, `create_tag`, `create_collection` | `POST /api/works/:id/categories` (`/tags`, `/collections`) | Adds an entry to one of the three lists.                                                                                                                                     |
+| `update_category`, `update_tag`, `update_collection` | `PUT /api/works/:id/categories/:categoryId` (likewise)     | Renames an entry; items keep it, because its id stays.                                                                                                                       |
+| `delete_category`, `delete_tag`, `delete_collection` | `DELETE /api/works/:id/categories/:categoryId` (likewise)  | Removes an entry, also while items use it. Off until the operator of the MCP server turns on its privileged tools.                                                           |
 
-Taxonomy writes and the import/export routes are not exposed as MCP tools — use the dashboard or the REST API for those.
+The import/export routes are not exposed as MCP tools — use the dashboard or the REST API for those.
 
 ### CLI
 
