@@ -177,6 +177,13 @@ export const DASHBOARD_SCREENS: readonly PaletteScreen[] = [
         breadcrumb: settings,
     },
     {
+        id: 'settings.sharing',
+        href: ROUTES.DASHBOARD_SETTINGS_SHARING,
+        icon: Settings,
+        title: (t) => t('dashboard.settings.tabs.sharing'),
+        breadcrumb: settings,
+    },
+    {
         id: 'settings.security',
         href: ROUTES.DASHBOARD_SETTINGS_SECURITY,
         icon: Settings,
