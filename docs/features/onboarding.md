@@ -339,6 +339,7 @@ See [The Settings Map](./settings-map.md) for the full layout.
 
 ## First-hour checklist data
 
+The **Get set up** card on the [Dashboard](./dashboard.md#get-set-up) shows this data.
 `GET /api/onboarding/checklist` answers how far a new person got after the wizard. It holds five
 milestones per person and per workspace, each `pending`, `done` or `skipped`:
 

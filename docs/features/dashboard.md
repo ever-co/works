@@ -47,6 +47,17 @@ flowchart TD
 
 Every number on the page is fetched in parallel when the page loads, and every fetch is caught individually: if one backend call fails you see a zero or a missing block, never a broken home page.
 
+### Get set up
+
+A new account sees a **Get set up** card above everything else, with five steps: connect your AI provider, meet your agents, ship your first task, answer your first decision and put one job on a schedule. The first open step has the filled button. Each step ticks itself off when the platform sees that it happened, see [Onboarding](./onboarding.md#first-hour-checklist-data).
+
+- **Not for me** takes a step out of the count, and **Undo** puts it back.
+- **Set up my agents** opens the team step of the guided setup right on the page. Without the permission to add Agents the row reads _Waiting on an admin_.
+- The **✕** hides the card. When every step that applies is done, it shrinks to one line with **Dismiss**, and leaves by itself after seven days.
+- **Set up Ever Works** in the [Help drawer](#the-help-drawer) brings the card back.
+
+The card looks again once a minute while the page is open. When the server cannot tell in time, the rest of the page is shown and the card fills in on its own. A step that could not be checked says _Couldn't check_ and stays open.
+
 ### Which "today" the page uses
 
 The morning read at the top of the page (**Today**, **Needs you**, **Working now**, the done / failed today counters) is computed for one local calendar day, read from `GET /api/home/summary`. The day's timezone is chosen in this order:
@@ -250,6 +261,8 @@ Directly beneath the header, a self-hosted install without a background job runt
 | **Shortcuts** | The keyboard shortcut table below, with the hint _"Use Cmd on Mac or Ctrl on Windows/Linux"_.                                                                                                                                                                                                                              |
 | **FAQ**       | Three expandable answers — _How does AI generation work?_, _How do I connect GitHub?_, _Can I edit items after generating?_ — each with numbered steps and a **Learn more** link into the documentation.                                                                                                                   |
 | **Resources** | Links to **Documentation**, the **GitHub Repository**, **Report an Issue** and **Community Discussions**; a **Need more help?** card with **Join the discussion**; and a **System** card showing _All systems operational_ (with a status-page link when the operator has configured one) and the running **Environment**. |
+
+The **Manual** and **Tips** tabs also start with **Set up Ever Works**, which shows the [Get set up](#get-set-up) card on the home page again, also after you hid it.
 
 The drawer's footer shows the running version (_Ever Works v…_).
 

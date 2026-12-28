@@ -777,6 +777,9 @@ absent from the tuple.
 ### T-33 · Route constant and layout wiring
 
 **Phase:** P2
+**Built so far:** the Help-drawer entry. It opens Home, because the
+`/get-started` page (T-36) does not exist yet. The checklist is read by the Home
+page itself, not by the layout, so the other pages do not wait for it.
 **Modify:**
 
 - `apps/web/src/lib/constants.ts` — `DASHBOARD_GET_STARTED: '/get-started'` in the
@@ -799,6 +802,8 @@ checklist read leaves every other block on the dashboard untouched.
 ### T-34 · Server actions and API client for the checklist
 
 **Phase:** P2
+**Built so far:** the six routes that T-30 has. Reset and the starter briefs
+come with T-36.
 **Create:** `apps/web/src/app/actions/onboarding/checklist.ts`
 
 `'use server'` wrappers for all eight routes, returning
@@ -811,6 +816,10 @@ checklist read leaves every other block on the dashboard untouched.
 ### T-35 · The Home card
 
 **Phase:** P2
+**Built so far:** all of it, in the frame of the other Home blocks. **Not for
+me** is a button on the row instead of a menu with one entry. The first task and
+the first schedule open the screens that exist today, until T-36 brings the
+starter briefs.
 **Create:**
 
 - `apps/web/src/components/get-started/SetupChecklistCard.tsx`
@@ -856,6 +865,8 @@ message, and the no-provider warning still allows sending.
 ### T-37 · The standalone roster dialog
 
 **Phase:** P2
+**Built so far:** the dialog, opened from the card. The step keeps its own
+**Skip for now**, and the dialog adds **Close**.
 **Create:** `apps/web/src/components/get-started/RosterSetupDialog.tsx`
 
 Hosts `RosterStep` and `RosterProvisionProgress` outside the wizard (spec §6.6):
@@ -870,6 +881,8 @@ card and the page, and the wizard step's own spec still passes unchanged.
 ### T-38 · i18n — P2 keys
 
 **Phase:** P2
+**Built so far:** the keys of the card and of the Help entry
+(`dashboard.header.help.setUp`), translated in every language.
 **Modify:** `apps/web/messages/en.json`, then all 20 sibling locales
 
 Add `dashboard.getSetUp.*` (including `milestones.*` and `briefs.*`) exactly as
