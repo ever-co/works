@@ -199,9 +199,10 @@ function DecisionRow({ row, onAnswered }: DecisionRowProps) {
             <span
                 dir="auto"
                 className={cn(
-                    'flex-1 text-sm text-text dark:text-text-dark',
+                    // On a phone the question gets a line of its own.
+                    'min-w-[min(100%,16rem)] flex-1 text-sm text-text dark:text-text-dark',
                     // Whoever answers here has to be able to read the whole question.
-                    hasOptions ? 'min-w-[min(100%,16rem)] break-words' : 'min-w-0 truncate',
+                    hasOptions ? 'break-words' : 'truncate',
                 )}
             >
                 {row.title}
@@ -230,7 +231,11 @@ function DecisionRow({ row, onAnswered }: DecisionRowProps) {
             ) : null}
             <Link
                 href={buildDecisionsHref({ tab: 'open' }, row.id)}
-                className="shrink-0 rounded-md border border-border/60 px-2 py-0.5 text-xs font-medium text-text hover:border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-white/12 dark:text-text-dark"
+                className={cn(
+                    'inline-flex shrink-0 items-center rounded-md border border-border/60 text-xs font-medium text-text hover:border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-white/12 dark:text-text-dark',
+                    // As tall as the choices it stands beside.
+                    hasOptions ? 'min-h-8 px-2.5 py-1' : 'px-2 py-0.5',
+                )}
             >
                 {t('open')}
             </Link>
