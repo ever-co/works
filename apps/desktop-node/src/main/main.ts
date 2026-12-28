@@ -67,6 +67,7 @@ import { createNodeConfigFile } from './node-config-file';
 import { createPauseRecord } from './pause-record';
 import { startRuntimeInOrder } from './start-order';
 import { createTray } from './tray';
+import { pauseLanes, resumeLanes } from './work-lanes';
 import {
 	DESKTOP_CONSENTS_FILE,
 	describeDesktopConsents,
@@ -409,15 +410,16 @@ function bootstrap(): void {
 	 */
 	const pause = (): void => {
 		void setPausedByOperator(true);
-		void runtime?.worker?.pause();
+		if (runtime) {
+			pauseLanes(runtime);
+		}
 	};
 
 	const resume = async (): Promise<void> => {
 		// The platform first: it refuses the lease of a node it still believes paused.
 		await setPausedByOperator(false);
-		const finishesForReconnect = runtime !== null && finishing === runtime;
-		if (!pausedByOperator && !finishesForReconnect) {
-			runtime?.worker?.resume();
+		if (runtime && !pausedByOperator) {
+			resumeLanes(runtime, { finishesForReconnect: finishing === runtime });
 		}
 	};
 
