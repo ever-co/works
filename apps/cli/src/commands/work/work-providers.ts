@@ -97,6 +97,18 @@ export function connectedOnly(providers: GitProviderState[]): GitProviderState[]
     return providers.filter((provider) => provider.enabled && provider.connected);
 }
 
+/** Stops when no Git account is connected: a generation writes to a repository. */
+export async function requireGitConnection(): Promise<void> {
+    const providers = await loadGitProviders();
+    if (connectedOnly(providers).length > 0) {
+        return;
+    }
+    throw new CommandRefusal(
+        'operation_failed',
+        `No git provider is connected. Please connect your account.\n  ${CONNECT_HINT}`,
+    );
+}
+
 /** The named, picked or only connected Git provider. Null when several are and nobody chose. */
 export async function chooseGitProvider(
     providers: GitProviderState[],

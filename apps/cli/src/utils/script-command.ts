@@ -27,6 +27,15 @@ export function addScriptOptions(command: Command): Command {
     return addJsonOption(command);
 }
 
+/** For a command that asks for more than a confirmation. */
+export function addUnattendedOptions(command: Command): Command {
+    command.option(
+        '-y, --yes',
+        'Ask nothing: use what is given and the usual answers for the rest',
+    );
+    return addJsonOption(command);
+}
+
 type RefusalCode = FleetToolErrorBody['code'] | 'timeout';
 
 /** The command stops here, for a reason the person or the script can act on. */

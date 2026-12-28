@@ -17,7 +17,7 @@ import {
 import { chooseOrganization } from '../../services/organization-scope';
 import { WEB_URL } from '../../utils/constants';
 import {
-    addJsonOption,
+    addUnattendedOptions,
     asksNothing,
     checkOption,
     CommandRefusal,
@@ -326,31 +326,32 @@ const command = new Command('create')
     .option('--description <text>', 'What the Work is about')
     .option('--git-provider <id>', 'Where its repositories go; the connected one when there is one')
     .option('--deploy-provider <id>', 'Where its website goes; the usual one of your account')
-    .option('--owner <login>', 'Your account or an organization at the git provider')
-    .option('-y, --yes', 'Ask nothing: use what is given and the usual answers for the rest');
+    .option('--owner <login>', 'Your account or an organization at the git provider');
 
-export const createCommand = addJsonOption(command).action(async (options: CreateOptions) => {
-    const given = readCommandLine(() => readGiven(options), options);
-    const json = Boolean(options.json);
-    const print = printer(json);
-    try {
-        print(chalk.cyan.bold('\nCreate New Work\n'));
-        const created = await createWork(given, options, print);
-        if (!created) {
-            print(chalk.yellow('\nWork creation cancelled.'));
-            return;
+export const createCommand = addUnattendedOptions(command).action(
+    async (options: CreateOptions) => {
+        const given = readCommandLine(() => readGiven(options), options);
+        const json = Boolean(options.json);
+        const print = printer(json);
+        try {
+            print(chalk.cyan.bold('\nCreate New Work\n'));
+            const created = await createWork(given, options, print);
+            if (!created) {
+                print(chalk.yellow('\nWork creation cancelled.'));
+                return;
+            }
+            if (json) {
+                printJson(created);
+            }
+        } catch (error) {
+            if (error.response?.status === 400) {
+                print(
+                    chalk.yellow(
+                        '\nInvalid input. Please ensure all required fields are correctly filled.',
+                    ),
+                );
+            }
+            failCommand(error, json);
         }
-        if (json) {
-            printJson(created);
-        }
-    } catch (error) {
-        if (error.response?.status === 400) {
-            print(
-                chalk.yellow(
-                    '\nInvalid input. Please ensure all required fields are correctly filled.',
-                ),
-            );
-        }
-        failCommand(error, json);
-    }
-});
+    },
+);
