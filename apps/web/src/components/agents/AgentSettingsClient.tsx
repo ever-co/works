@@ -36,6 +36,7 @@ import { addTeamMemberAction, removeTeamMemberAction } from '@/app/actions/dashb
 import { AgentScorecardCard } from '@/components/agents/AgentScorecardCard';
 import { ArchiveAgentDialog } from '@/components/agents/ArchiveAgentDialog';
 import { DeleteAgentDialog } from '@/components/agents/DeleteAgentDialog';
+import { ExportAgentButton } from '@/components/agents/ExportAgentButton';
 import { RunAgentNowButton } from '@/components/agents/RunAgentNowButton';
 import { AGENT_STATUS_KEY } from '@/components/agents/agent-card.shared';
 import { AGENT_PERMISSION_KEYS } from '@/components/agents/agent-permissions.shared';
@@ -410,6 +411,7 @@ export function AgentSettingsClient({
                             </Button>
                         ) : null}
                         <RunAgentNowButton agentId={agent.id} status={agent.status} />
+                        <ExportAgentButton agentId={agent.id} slug={agent.slug} />
                         {/* Archive is reversible (the archived tab restores
                             it), so it stays a secondary control and only
                             Delete carries the danger treatment — otherwise
