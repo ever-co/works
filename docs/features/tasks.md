@@ -427,7 +427,7 @@ Attachments require a Work: the upload control is disabled on a Task that is not
 
 An Agent that works on the Task is told the name, type and size of each file attached as input, and opens the ones it needs with its `getAttachedFile` tool. Attach a price list, ask for the pricing page, and the Agent reads the prices from the file. Files marked as a result are not listed.
 
-- It reads the text of PDF, Word, Excel, PowerPoint, CSV, HTML, Markdown, JSON, YAML, XML and plain text files, up to 25 MB each. A long file comes in parts of 20,000 characters.
+- It reads the text of PDF, Word, Excel, PowerPoint, CSV, HTML, Markdown, JSON, YAML, XML and plain text files, up to 25 MB each. A long file comes in parts of 20,000 characters. Of a document, table or page with more than 1 MB of text it gets the beginning, and the last part says that the rest is missing.
 - A picture or a scan has no text to read. The Agent says so: paste the part that matters into the description or the chat.
 - It opens only the files of the Task it works on, and only while the person the run belongs to can see the Task and view its Work.
 - A run on one of your own computers still gets the names only.
