@@ -2,13 +2,30 @@ import { Command } from 'commander';
 import chalk from 'chalk';
 import ora from 'ora';
 import inquirer from 'inquirer';
-import { requireAuth } from '../auth';
 import { getApiService } from '../../services/api.service';
-import { WorkPromptService, canEdit } from './work-prompt.service';
-import { handleCliError } from '../../utils/error';
+import {
+    addScriptOptions,
+    CommandRefusal,
+    confirmAction,
+    missingOption,
+    type Print,
+    type ScriptOptions,
+} from '../../utils/script-command';
+import { canAsk } from '../../utils/terminal';
 import { PluginSettingsPromptService } from '../plugins/plugin-settings-prompt.service';
 import { getVisibleProperties, splitSettingsBySecret } from '@ever-works/plugin/api';
-import type { WorkPluginResponse, SettingScopeApi } from '@ever-works/plugin/api';
+import type {
+    WorkPluginListResponse,
+    WorkPluginResponse,
+    SettingScopeApi,
+} from '@ever-works/plugin/api';
+import { addWorkArgument, runOnWork, type WorkContext } from './open-work';
+
+interface WorkPluginsOptions extends ScriptOptions {
+    enable?: string;
+    disable?: string;
+    capability?: string;
+}
 
 function getActiveCapabilities(plugin: WorkPluginResponse): string[] {
     return plugin.activeCapabilities ?? [];
@@ -19,68 +36,198 @@ function getDefaultActiveCapability(plugin: WorkPluginResponse): string | undefi
     return plugin.capabilities?.find((capability) => activeCapabilities.includes(capability));
 }
 
-export const pluginsCommand = new Command('plugins')
-    .description('Manage plugins for a Work')
-    .action(async () => {
-        try {
-            console.log(chalk.cyan.bold('\nWork Plugins\n'));
+async function loadPlugins(workId: string): Promise<WorkPluginListResponse> {
+    const spinner = ora('Loading Work plugins...').start();
+    try {
+        const response = await getApiService().getWorkPlugins(workId);
+        spinner.succeed(`Found ${response.plugins.length} plugins`);
+        return response;
+    } catch (error) {
+        spinner.fail('Failed to load the plugins of the Work');
+        throw error;
+    }
+}
 
-            await requireAuth();
+/** Never the settings: they can hold keys. */
+function describePlugin(plugin: WorkPluginResponse) {
+    return {
+        id: plugin.pluginId,
+        name: plugin.name,
+        category: plugin.category,
+        enabled: plugin.enabled,
+        enabledForWork: plugin.workEnabled,
+        capabilities: plugin.capabilities ?? [],
+        activeCapabilities: getActiveCapabilities(plugin),
+    };
+}
 
-            const apiService = getApiService();
-            const workPrompt = new WorkPromptService();
+function findPlugin(plugins: WorkPluginResponse[], id: string, option: string): WorkPluginResponse {
+    const plugin = plugins.find((candidate) => candidate.pluginId === id);
+    if (!plugin) {
+        throw new CommandRefusal(
+            'not_found',
+            `${option}: this Work has no plugin "${id}". Without an option the command shows their ids.`,
+            { option },
+        );
+    }
+    return plugin;
+}
 
-            // Select work
-            const selection = await workPrompt.promptWorkSelection();
-            if (selection.cancelled || !selection.work) {
-                console.log(chalk.yellow('\nOperation cancelled.'));
-                return;
-            }
-
-            const work = selection.work;
-            const role = selection.role!;
-            const isShared = selection.isShared!;
-
-            console.log(
-                chalk.green(
-                    `\nSelected Work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
-                ),
-            );
-
-            if (!canEdit(role)) {
-                console.log(chalk.yellow('\n⚠ You do not have permission to perform this action.'));
-                console.log(chalk.gray(`  Your role: ${role}. Required: editor or higher.`));
-                return;
-            }
-
-            const spinner = ora('Loading Work plugins...').start();
-            const response = await apiService.getWorkPlugins(work.id);
-            const plugins = response.plugins;
-            spinner.succeed(`Found ${plugins.length} plugins`);
-
-            if (plugins.length === 0) {
-                console.log(chalk.yellow('\nNo plugins configured for this Work.'));
-                return;
-            }
-
-            // Show capability providers
-            if (
-                response.capabilityProviders &&
-                Object.keys(response.capabilityProviders).length > 0
-            ) {
-                console.log(chalk.cyan.bold('\n  Active Providers'));
-                console.log(chalk.gray('  ' + '─'.repeat(50)));
-                for (const [capability, provider] of Object.entries(response.capabilityProviders)) {
-                    console.log(`  ${chalk.white(capability)} → ${chalk.blue(provider)}`);
-                }
-            }
-
-            await showWorkPluginList(work.id, plugins);
-        } catch (error) {
-            handleCliError(error);
-            process.exit(1);
+function readCapability(
+    plugin: WorkPluginResponse,
+    options: WorkPluginsOptions,
+): string | undefined {
+    const capabilities = plugin.capabilities ?? [];
+    const names = capabilities.join(', ');
+    if (options.capability === undefined) {
+        const isChoiceOpen = capabilities.length > 1 && !canAsk(Boolean(options.json));
+        if (isChoiceOpen) {
+            const message = `"${plugin.name}" can do several things. Choose one with --capability: ${names}.`;
+            throw missingOption('--capability', message);
         }
+        return undefined;
+    }
+    if (!capabilities.includes(options.capability)) {
+        const message = `--capability: "${plugin.name}" has no capability "${options.capability}". It has: ${names}.`;
+        throw new CommandRefusal('invalid', message, { option: '--capability' });
+    }
+    return options.capability;
+}
+
+async function enableNamedPlugin(
+    workId: string,
+    plugin: WorkPluginResponse,
+    options: WorkPluginsOptions,
+): Promise<void> {
+    if (!plugin.workEnabled) {
+        await handleWorkEnable(workId, plugin, readCapability(plugin, options));
+        return;
+    }
+    if (options.capability !== undefined) {
+        await setCapability(workId, plugin, readCapability(plugin, options)!);
+    }
+}
+
+async function disableNamedPlugin(
+    workId: string,
+    plugin: WorkPluginResponse,
+    options: WorkPluginsOptions,
+): Promise<boolean> {
+    if (!plugin.workEnabled) {
+        return true;
+    }
+    if (plugin.systemPlugin) {
+        const message = `"${plugin.name}" is always on and cannot be disabled.`;
+        throw new CommandRefusal('operation_failed', message);
+    }
+    const message = `Disable "${plugin.name}" for this Work?`;
+    const isConfirmed = await confirmAction({ message, default: false }, options);
+    if (isConfirmed) {
+        await disableForWork(workId, plugin);
+    }
+    return isConfirmed;
+}
+
+/** The change named with `--enable` or `--disable`. False when the person said no. */
+async function changeNamedPlugin(
+    workId: string,
+    plugins: WorkPluginResponse[],
+    options: WorkPluginsOptions,
+): Promise<boolean> {
+    if (options.enable !== undefined) {
+        const plugin = findPlugin(plugins, options.enable, '--enable');
+        await enableNamedPlugin(workId, plugin, options);
+    }
+    if (options.disable !== undefined) {
+        const plugin = findPlugin(plugins, options.disable, '--disable');
+        return disableNamedPlugin(workId, plugin, options);
+    }
+    return true;
+}
+
+function printActiveProviders({ capabilityProviders }: WorkPluginListResponse, print: Print): void {
+    const providers = Object.entries(capabilityProviders ?? {});
+    if (providers.length === 0) {
+        return;
+    }
+    print(chalk.cyan.bold('\n  Active Providers'));
+    print(chalk.gray('  ' + '─'.repeat(50)));
+    for (const [capability, provider] of providers) {
+        print(`  ${chalk.white(capability)} → ${chalk.blue(provider)}`);
+    }
+}
+
+function printPlugins(plugins: WorkPluginResponse[], print: Print): void {
+    print('');
+    plugins.forEach((plugin) => {
+        print(`${formatPluginLine(plugin)} ${chalk.gray(`(${plugin.pluginId})`)}`);
     });
+}
+
+async function manageWorkPlugins(
+    { work, json, print }: WorkContext,
+    options: WorkPluginsOptions,
+): Promise<object | null> {
+    if (options.capability !== undefined && options.enable === undefined) {
+        const message = '--capability needs the plugin it is for: add --enable <plugin>.';
+        throw missingOption('--enable', message);
+    }
+
+    let response = await loadPlugins(work.id);
+    const isChange = options.enable !== undefined || options.disable !== undefined;
+    if (isChange) {
+        const isDone = await changeNamedPlugin(work.id, response.plugins, options);
+        if (!isDone) {
+            return null;
+        }
+        response = await getApiService().getWorkPlugins(work.id);
+    }
+
+    const { plugins } = response;
+    const listing = {
+        id: work.id,
+        slug: work.slug,
+        activeProviders: response.capabilityProviders ?? {},
+        plugins: plugins.map(describePlugin),
+    };
+    if (isChange) {
+        return listing;
+    }
+    if (plugins.length === 0) {
+        print(chalk.yellow('\nNo plugins configured for this Work.'));
+        return listing;
+    }
+
+    printActiveProviders(response, print);
+    if (canAsk(json)) {
+        await showWorkPluginList(work.id, plugins);
+    } else {
+        printPlugins(plugins, print);
+    }
+    return listing;
+}
+
+const command = addWorkArgument(new Command('plugins').description('Manage plugins for a Work'))
+    .option('--enable <plugin>', 'Enable this plugin for the Work')
+    .option('--capability <name>', 'What the plugin of --enable does for the Work')
+    .option('--disable <plugin>', 'Disable this plugin for the Work');
+
+export const pluginsCommand = addScriptOptions(command).action(
+    async (reference: string | undefined, options: WorkPluginsOptions) => {
+        await runOnWork({ title: 'Work Plugins', reference, options, need: 'edit' }, (context) =>
+            manageWorkPlugins(context, options),
+        );
+    },
+);
+
+function formatPluginLine(plugin: WorkPluginResponse): string {
+    const dirStatus = plugin.workEnabled ? chalk.green('●') : chalk.gray('○');
+    const activeCapabilities = getActiveCapabilities(plugin);
+    const capability = activeCapabilities.length
+        ? chalk.blue(` [${activeCapabilities.join(', ')}]`)
+        : '';
+    return `${dirStatus} ${plugin.name}${capability} ${chalk.gray(`— ${plugin.category}`)}`;
+}
 
 async function showWorkPluginList(
     workId: string,
@@ -92,15 +239,7 @@ async function showWorkPluginList(
     const choices: { name: string; value: string }[] = [];
 
     for (const plugin of plugins) {
-        const dirStatus = plugin.workEnabled ? chalk.green('●') : chalk.gray('○');
-        const activeCapabilities = getActiveCapabilities(plugin);
-        const capability = activeCapabilities.length
-            ? chalk.blue(` [${activeCapabilities.join(', ')}]`)
-            : '';
-        choices.push({
-            name: `${dirStatus} ${plugin.name}${capability} ${chalk.gray(`— ${plugin.category}`)}`,
-            value: plugin.pluginId,
-        });
+        choices.push({ name: formatPluginLine(plugin), value: plugin.pluginId });
     }
 
     choices.push(new inquirer.Separator('') as any);
@@ -226,12 +365,18 @@ async function showWorkPluginActions(
     }
 }
 
-async function handleWorkEnable(workId: string, plugin: WorkPluginResponse): Promise<void> {
+async function handleWorkEnable(
+    workId: string,
+    plugin: WorkPluginResponse,
+    chosenCapability?: string,
+): Promise<void> {
     const apiService = getApiService();
 
     const data: { activeCapability?: string } = {};
 
-    if (plugin.capabilities?.length > 1) {
+    if (chosenCapability) {
+        data.activeCapability = chosenCapability;
+    } else if (plugin.capabilities?.length > 1) {
         const { capability } = await inquirer.prompt([
             {
                 type: 'list',
@@ -254,8 +399,6 @@ async function handleWorkEnable(workId: string, plugin: WorkPluginResponse): Pro
 }
 
 async function handleWorkDisable(workId: string, plugin: WorkPluginResponse): Promise<void> {
-    const apiService = getApiService();
-
     const { confirm } = await inquirer.prompt([
         {
             type: 'confirm',
@@ -269,7 +412,11 @@ async function handleWorkDisable(workId: string, plugin: WorkPluginResponse): Pr
         console.log(chalk.gray('Cancelled.'));
         return;
     }
+    await disableForWork(workId, plugin);
+}
 
+async function disableForWork(workId: string, plugin: WorkPluginResponse): Promise<void> {
+    const apiService = getApiService();
     const spinner = ora('Disabling plugin...').start();
     try {
         await apiService.disableWorkPlugin(workId, plugin.pluginId);
@@ -281,7 +428,6 @@ async function handleWorkDisable(workId: string, plugin: WorkPluginResponse): Pr
 }
 
 async function handleSetCapability(workId: string, plugin: WorkPluginResponse): Promise<void> {
-    const apiService = getApiService();
     const activeCapabilities = getActiveCapabilities(plugin);
     const defaultCapability = getDefaultActiveCapability(plugin);
 
@@ -297,7 +443,15 @@ async function handleSetCapability(workId: string, plugin: WorkPluginResponse): 
             default: defaultCapability,
         },
     ]);
+    await setCapability(workId, plugin, capability);
+}
 
+async function setCapability(
+    workId: string,
+    plugin: WorkPluginResponse,
+    capability: string,
+): Promise<void> {
+    const apiService = getApiService();
     const spinner = ora('Setting capability...').start();
     try {
         await apiService.setWorkPluginCapability(workId, plugin.pluginId, capability);
