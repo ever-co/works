@@ -146,7 +146,7 @@ The chain is the point. _"That tool isn't available"_ is only actionable if the 
 
 Every read and write is owner-checked against the same rules: a Work you cannot reach, an Agent you do not own, an Organization outside your Tenant, or any Tenant that is not your own all resolve to **404** — never 403, so the endpoint can never become a cross-tenant policy oracle.
 
-Enforcement deliberately **fails open** in one narrow case: if the grant lookup itself throws (a transient database blip), the run falls back to the permission gates rather than stripping every Agent of every tool. An access matrix that failed closed on its own infrastructure hiccup would take the product down; the permission flags and the platform's other guardrails still apply.
+When the grants can't be read at all (a short database outage), enforcement **fails closed**. That run keeps only the tools that read inside your workspace. Every tool that writes, sends, publishes or calls another service is withheld, because nobody knows which of them you had switched off. The run goes on, its log names each withheld tool, and the next run reads the grants again.
 
 ## Permissions — the eight flags
 
