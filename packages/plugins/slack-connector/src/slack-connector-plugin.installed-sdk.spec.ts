@@ -137,5 +137,11 @@ describe('SlackConnectorPlugin through the installed Slack Web API SDK', () => {
 
 			expect(Date.now() - startedAt).toBeGreaterThanOrEqual(1_900);
 		}, 20_000);
+
+		it('says that Slack limits the app when waiting did not help', async () => {
+			await serve({ status: 429, headers: { 'Retry-After': '1' }, body: {} });
+
+			await expect(pull()).rejects.toMatchObject({ code: 'slack_webapi_rate_limited_error' });
+		}, 20_000);
 	});
 });
