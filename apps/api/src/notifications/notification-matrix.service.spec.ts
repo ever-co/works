@@ -208,7 +208,7 @@ describe('NotificationMatrixService', () => {
     it('still renders when the organisation default lookup fails', async () => {
         resolver.loadOrgDefaultMap.mockRejectedValue(new Error('db'));
         const matrix = await build().getMatrix('u1');
-        expect(matrix.events).toHaveLength(34);
+        expect(matrix.events).toHaveLength(35);
     });
 
     it('lists in-app, email, then the user’s channels newest first — disabled ones greyed, labels from the registry', async () => {
