@@ -82,8 +82,22 @@ export class WebsiteUpdateService {
         @Optional() private readonly workRepository?: WorkRepository,
     ) {}
 
-    /** Makes the template's branch the default branch of the website, when the website has it. */
-    async ensureTemplateDefaultBranch(work: Work, userId: string): Promise<void> {
+    /**
+     * Makes the template's branch the default branch of the website, where GitHub looks for the
+     * workflows it can start. Refuses a repository that is not this Work's, as
+     * {@link updateRepository} does, so a caller may write to the website after it.
+     */
+    async makeTemplateBranchDefault(work: Work): Promise<void> {
+        assertRepositoryRole(work, 'website');
+        assertNotAppWorkTemplateTarget(work, 'default branch update');
+
+        const workOwner = getWorkOwner(work);
+        const template = await this.websiteTemplateResolver.resolveForWork(work);
+        await this.assertOwnWebsiteRepository(work, workOwner.id, template);
+        await this.ensureTemplateDefaultBranch(work, workOwner.id);
+    }
+
+    private async ensureTemplateDefaultBranch(work: Work, userId: string): Promise<void> {
         const template = await this.websiteTemplateResolver.resolveForWork(work);
         const targetBranch = template.branch;
         const websiteOwner = work.getRepoOwner('website');

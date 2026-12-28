@@ -3461,10 +3461,7 @@ export class DeployService {
             case 'unavailable':
                 return true;
             case 'workflow-not-found':
-                await this.websiteUpdateService.ensureTemplateDefaultBranch(
-                    work,
-                    (work.user as User).id,
-                );
+                await this.websiteUpdateService.makeTemplateBranchDefault(work);
                 await this.createTriggerCommit(work, user);
                 return true;
             case 'workflow-rejected':

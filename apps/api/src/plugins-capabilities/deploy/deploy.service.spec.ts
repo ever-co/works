@@ -171,7 +171,7 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
         const websiteUpdateService = {
             updateRepository: jest.fn().mockResolvedValue(undefined),
             updateDeployWorkflows: jest.fn().mockResolvedValue(true),
-            ensureTemplateDefaultBranch: jest.fn().mockResolvedValue(undefined),
+            makeTemplateBranchDefault: jest.fn().mockResolvedValue(undefined),
         };
 
         const websiteTemplateResolver = {
@@ -730,8 +730,24 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
 
             expect(result.dispatched).toBe(true);
             expect(built.triggerCommit).toHaveBeenCalledTimes(1);
-            expect(built.websiteUpdateService.ensureTemplateDefaultBranch).toHaveBeenCalledTimes(1);
+            expect(built.websiteUpdateService.makeTemplateBranchDefault).toHaveBeenCalledTimes(1);
             expect(built.websiteUpdateService.updateRepository).not.toHaveBeenCalled();
+        });
+
+        it("commits nothing after a 404 when the repository is not this Work's", async () => {
+            const built = buildRefused(always(refusal(404, 'Not Found')));
+            built.websiteUpdateService.makeTemplateBranchDefault.mockRejectedValue(
+                new Error('the website of another Work'),
+            );
+
+            const result = await built.service.deploy('work-1', 'user-1', {});
+
+            expect(result).toMatchObject({
+                dispatched: false,
+                refusal: { reason: 'workflow-not-found' },
+            });
+            expect(built.triggerCommit).not.toHaveBeenCalled();
+            expect(built.githubPlugin.dispatchWorkflow).toHaveBeenCalledTimes(1);
         });
 
         it('still syncs the template when the 404 means that the workflow is missing', async () => {
