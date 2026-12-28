@@ -153,4 +153,26 @@ describe('NeedsYouBlock', () => {
         act(() => vi.advanceTimersByTime(HOME_CACHE_TTL_MS * 3));
         expect(readAgain).toHaveBeenCalledTimes(1);
     });
+
+    it('reads Home once more for a second answer given while the first new list was on its way', async () => {
+        vi.useFakeTimers();
+        const readAgain = vi.fn();
+        const second = decision({ id: 'refund', title: 'Refund the order' });
+        answer.mockResolvedValue({ ok: true, routed: 'approved' });
+        const { rerender } = render(ui(block([decision(), second], 7), readAgain));
+        const approveFirstRow = () =>
+            act(async () => {
+                fireEvent.click(screen.getAllByRole('button', { name: 'Approve it' })[0]);
+            });
+
+        await approveFirstRow();
+        act(() => vi.advanceTimersByTime(HOME_CACHE_TTL_MS));
+        expect(readAgain).toHaveBeenCalledTimes(1);
+
+        await approveFirstRow();
+        rerender(ui(block([second, NO_CHOICES], 6), readAgain));
+        expect(screen.queryByText('Refund the order')).toBeNull();
+        act(() => vi.advanceTimersByTime(HOME_CACHE_TTL_MS));
+        expect(readAgain).toHaveBeenCalledTimes(2);
+    });
 });

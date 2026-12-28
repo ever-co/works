@@ -61,7 +61,8 @@ export function NeedsYouBlock({ block, alsoBroken, onRetry }: NeedsYouBlockProps
     const [answeredIds, setAnsweredIds] = useState<ReadonlySet<string>>(new Set());
     const read = block?.status === 'ok' ? block.data : null;
     const data = read ? withoutAnsweredDecisions(read, answeredIds) : null;
-    useReadAgainWhenBehind(read?.total !== data?.total, onRetry);
+    const answeredButListed = read?.rows.filter((row) => answeredIds.has(row.id)) ?? [];
+    useReadAgainWhenBehind(answeredButListed.map((row) => row.id).join(), onRetry);
     const markAnswered = (id: string) => setAnsweredIds((ids) => new Set(ids).add(id));
     const state = !block
         ? 'loading'
@@ -144,18 +145,22 @@ export function NeedsYouBlock({ block, alsoBroken, onRetry }: NeedsYouBlockProps
 
 /**
  * Reads Home again once the API can no longer serve the summary from before
- * the answer, so the next waiting decision takes the free place.
+ * the last answer, so the next waiting decisions take the free places.
+ *
+ * `answeredButListed`: the ids the summary still lists although they are
+ * answered. The wait starts again when they change: a second answer can come
+ * while the summary for the first one is already on its way.
  */
-function useReadAgainWhenBehind(isBehind: boolean, readAgain: (() => void) | undefined) {
+function useReadAgainWhenBehind(answeredButListed: string, readAgain: (() => void) | undefined) {
     const latestReadAgain = useRef(readAgain);
     useEffect(() => {
         latestReadAgain.current = readAgain;
     });
     useEffect(() => {
-        if (!isBehind) return;
+        if (!answeredButListed) return;
         const timer = setTimeout(() => latestReadAgain.current?.(), HOME_CACHE_TTL_MS);
         return () => clearTimeout(timer);
-    }, [isBehind]);
+    }, [answeredButListed]);
 }
 
 interface DecisionRowProps {
