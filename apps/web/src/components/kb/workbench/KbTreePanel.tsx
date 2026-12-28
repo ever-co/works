@@ -230,7 +230,8 @@ export function KbTreePanel({
 
     return (
         <div data-testid="kb-workbench-tree" className="flex h-full flex-col" data-work-id={workId}>
-            <header className="flex items-center gap-1 border-b border-border px-3 py-2 dark:border-border-dark">
+            {/* The pane is at most 280px wide beside the document: the row wraps. */}
+            <header className="flex flex-wrap items-center gap-1 border-b border-border px-3 py-2 dark:border-border-dark">
                 <h2 className="sr-only">{t('workbench.title')}</h2>
                 <TreeTab
                     label={t('workbench.tab.kb')}
