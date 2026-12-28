@@ -41,6 +41,7 @@ export const PROPOSAL_ACTION_CATEGORY: Readonly<Record<string, LadderedActionCat
         send_message: 'message.external',
         budget_override: 'spend.metered',
         merge_pull_request: 'publish.external',
+        publish: 'publish.external',
     } as Record<string, LadderedActionCategory>);
 
 /**
