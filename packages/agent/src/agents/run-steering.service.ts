@@ -6,9 +6,11 @@ import {
     NotFoundException,
     Optional,
 } from '@nestjs/common';
+import { ModuleRef } from '@nestjs/core';
 import { config } from '../config';
 import {
     AgentRunRepository,
+    endedWithoutStarting,
     ResumeClaimLostError,
     type ResumeSuccessorSnapshot,
     type RunResumeClaim,
@@ -28,6 +30,8 @@ import type {
     RunSteerOutcome,
     RunSteeringPort,
 } from '../tasks-domain/run-steering-port';
+import { AGENT_RUN_CANCELLER, type AgentRunCanceller } from './agent-run-canceller';
+import { getOptionalProvider } from '../utils/optional-provider.util';
 import { RunDispatchGateService } from './run-dispatch-gate.service';
 import { TerminalSessionLauncher } from './terminal-session-launcher.service';
 import { TaskReviewRejectionRepository } from '../database/repositories/task-review-rejection.repository';
@@ -242,6 +246,14 @@ export interface RunInterruptOutcome {
     runId: string;
 }
 
+/** What {@link RunSteeringService.withdrawResume} found of the run an answer had started. */
+export interface RunWithdrawOutcome {
+    /** The run had begun: it was left alone. */
+    began: boolean;
+    /** This call stopped it before it began. */
+    cancelled: boolean;
+}
+
 export interface RunResumeOutcome {
     dispatched: 'new-run';
     /** The NEW run's id. The source run stays terminal — runs are immutable. */
@@ -316,6 +328,11 @@ export class RunSteeringService implements RunSteeringPort {
         // same positional-arity reason as every constructor arg above it;
         // absent = today's plain resume, unchanged.
         @Optional() private readonly rejections?: TaskReviewRejectionRepository,
+        // Reaches the job canceller at CALL time: it stands on the fleet graph,
+        // which a constructor injection would tie to this service at boot.
+        // @Optional() + appended LAST like every one above; absent = the run
+        // row alone is cancelled, and a worker that picks it up finds it so.
+        @Optional() private readonly moduleRef?: ModuleRef,
     ) {}
 
     /** A run that can still receive injected input. */
@@ -854,6 +871,55 @@ export class RunSteeringService implements RunSteeringPort {
         };
     }
 
+    // ── withdraw ───────────────────────────────────────────────────
+
+    /**
+     * The owner took back the answer {@link resume} started `runId` with: stop
+     * that run, but only if it never began. Answers `began` and changes nothing
+     * when it did.
+     *
+     * Everything the resume had taken for the run goes back: the seeded answer
+     * (inside the cancel), the reviewer findings it was given, and its slot.
+     * Repeating it is harmless, so an undo that broke off can be done again.
+     */
+    async withdrawResume(runId: string, userId: string): Promise<RunWithdrawOutcome> {
+        const stopped = await this.runs.cancelUnstarted(runId, userId);
+        if (stopped.outcome === 'began') return { began: true, cancelled: false };
+        await this.releaseUnreadFindings(runId);
+        if (stopped.outcome === 'already-ended') return { began: false, cancelled: false };
+
+        await this.stopRemoteRun(runId, stopped.triggerRunId);
+        await this.stamp(runId, userId, 'withdraw', { reason: 'answer-withdrawn' });
+        if (stopped.workId && this.dispatchGate) {
+            void this.dispatchGate.drainForWork(stopped.workId).catch(() => undefined);
+        }
+        return { began: false, cancelled: true };
+    }
+
+    private async releaseUnreadFindings(runId: string): Promise<void> {
+        if (!this.rejections) return;
+        try {
+            await this.rejections.releaseUnread(runId);
+        } catch (err) {
+            this.logger.warn(`Run ${runId}: could not hand back the findings it was given: ${err}`);
+        }
+    }
+
+    /** The row is cancelled already, so a job that cannot be stopped only finds that out later. */
+    private async stopRemoteRun(runId: string, triggerRunId: string | null): Promise<void> {
+        if (!triggerRunId || !this.moduleRef) return;
+        const canceller = getOptionalProvider<AgentRunCanceller>(
+            this.moduleRef,
+            AGENT_RUN_CANCELLER,
+        );
+        if (!canceller) return;
+        const outcome = await canceller.cancel(triggerRunId);
+        if (outcome === 'cancelled') return;
+        this.logger.warn(
+            `Run ${runId}: cancelled before it began, but stopping its job ${triggerRunId} returned '${outcome}'.`,
+        );
+    }
+
     // ── internals ──────────────────────────────────────────────────
 
     /**
@@ -903,9 +969,10 @@ export class RunSteeringService implements RunSteeringPort {
      * process that died after the create or the enqueue, or a consume (or
      * `awaitingInput` clear) that failed after the successor was dispatched:
      *
-     *  - **never ran** (`failed` without ever starting — the enqueue was
-     *    rolled back, or the sweeper reaped an orphan that was never
-     *    dispatched): nothing answered the source, so this resume goes ahead.
+     *  - **never ran** (`failed` or `cancelled` without ever starting — the
+     *    enqueue was rolled back, the sweeper reaped an orphan that was never
+     *    dispatched, or the owner took the answer back): nothing answered the
+     *    source, so this resume goes ahead.
      *  - **still live** (`queued` / `running`): it may yet run — a gate-parked
      *    row is drained later, an enqueued one is picked up by a worker — so
      *    creating another would be the duplicate. Refuse, and release the
@@ -934,7 +1001,7 @@ export class RunSteeringService implements RunSteeringPort {
             throw err;
         }
         if (!earlier) return;
-        if (earlier.status === 'failed' && !earlier.startedAt) return;
+        if (endedWithoutStarting(earlier)) return;
 
         if (RunSteeringService.isLive(earlier)) {
             this.logger.log(
@@ -1122,7 +1189,7 @@ export class RunSteeringService implements RunSteeringPort {
     private async stamp(
         runId: string,
         userId: string,
-        action: 'steer' | 'interrupt' | 'resume',
+        action: 'steer' | 'interrupt' | 'resume' | 'withdraw',
         metadata: Record<string, unknown>,
     ): Promise<void> {
         if (!this.runLogs) return;

@@ -227,6 +227,17 @@ export class AgentEscalationService {
         return resolved;
     }
 
+    /**
+     * The owner took back their resolution (My Decisions, Undo): the card is
+     * open again. Returns whether it is; `false` when they had not resolved it.
+     */
+    async reopen(id: string, userId: string): Promise<boolean> {
+        const reopened = await this.repository.reopen(id, userId);
+        if (reopened) return true;
+        const row = await this.repository.findOwned(id, userId);
+        return row?.status === 'open';
+    }
+
     async resolveForTask(
         id: string,
         userId: string,

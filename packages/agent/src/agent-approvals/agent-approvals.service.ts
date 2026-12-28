@@ -19,6 +19,7 @@ import {
     type AgentActionProposalStatus,
 } from '../entities/agent-action-proposal.entity';
 import { Agent } from '../entities/agent.entity';
+import { approvalDecisionIsFinal } from './final-decision';
 import { requiresIndividualDecision } from './individual-decision';
 // Leaf token file — no runtime graph (see inbox-producer.port.ts).
 import { INBOX_PRODUCER, type InboxProducer } from '../inbox/inbox-producer.port';
@@ -355,6 +356,42 @@ export class AgentApprovalsService {
     }
 
     /**
+     * The owner took back their own decision (My Decisions, Undo): the proposal
+     * waits again. Refused with a 409 once the decision set something off that
+     * cannot be called back, and for a decision somebody else made. The Inbox
+     * item keeps what was withdrawn. No decision event: nothing was decided.
+     */
+    async reopenDecision(userId: string, id: string): Promise<AgentActionProposalDto> {
+        const row = await this.requireOwned(userId, id);
+        if (row.status === 'pending') return toAgentActionProposalDto(row);
+        if (approvalDecisionIsFinal(row)) {
+            throw new ConflictException(`Proposal ${id} was already acted on.`);
+        }
+        const now = new Date();
+        const result = await this.proposals.update(
+            { id, userId, status: row.status, decidedById: userId, decidedVia: 'user' },
+            {
+                status: 'pending',
+                decidedById: null,
+                decidedAt: null,
+                decidedVia: null,
+                updatedAt: now,
+            },
+        );
+        if ((result.affected ?? 0) === 0) {
+            throw new ConflictException(`Proposal ${id} was not decided by you.`);
+        }
+        return toAgentActionProposalDto({
+            ...row,
+            status: 'pending',
+            decidedById: null,
+            decidedAt: null,
+            decidedVia: null,
+            updatedAt: now,
+        });
+    }
+
+    /**
      * Approve every PENDING proposal owned by the caller — optionally
      * narrowed to `ids` — in a single call (one throttle hit instead of
      * one per row). Already-decided rows in the subset are skipped
@@ -532,3 +569,4 @@ function clampLimit(limit?: number): number {
 // The rule lives in a leaf module (the integration API's inbox relay applies it
 // too); re-exported here for every existing importer.
 export { requiresIndividualDecision } from './individual-decision';
+export { approvalDecisionIsFinal } from './final-decision';
