@@ -212,6 +212,13 @@ describe('Public Work consultations', () => {
     });
 
     it.each([
+        { ...response, evidence: [null] },
+        { ...response, evidence: [evidence[0], 42] },
+        { ...response, evidence: [{ ...evidence[0], text: false }] },
+        { ...response, evidence: [{ ...evidence[0], id: null }] },
+        { ...response, evidence: [{ ...evidence[0], url: [] }] },
+        { ...response, evidence: Array.from({ length: 1 }) },
+        { ...response, evidence: new Array<unknown>(1) },
         { ...response, evidence: [...evidence, evidence[0]] },
         { release: 'v1', evidence: [evidence[0], evidence[0]] },
         { ...response, kind: 'company' },

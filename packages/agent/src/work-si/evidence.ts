@@ -332,13 +332,29 @@ export function groundedAnswer(
 
 export const missing = () => new NotFoundException('Work SI is unavailable for this site.');
 
-type Consultation = {
+interface Consultation {
     release: string;
     evidence: { id: string; text: string; url: string }[];
     audience?: unknown;
     kind?: unknown;
     unknowns?: unknown;
-};
+}
+
+function quotation(row: unknown): row is Consultation['evidence'][number] {
+    if (!row || typeof row !== 'object' || Array.isArray(row)) return false;
+    const { id, text, url } = row as Record<string, unknown>;
+    return typeof id === 'string' && typeof text === 'string' && typeof url === 'string';
+}
+
+function uniqueQuotations(rows: unknown) {
+    if (!Array.isArray(rows) || rows.length > 6) return false;
+    const ids = new Set<string>();
+    for (const row of rows) {
+        if (!quotation(row) || ids.has(row.id)) return false;
+        ids.add(row.id);
+    }
+    return true;
+}
 
 function consistentOutcome({ kind, unknowns, evidence }: Consultation) {
     // Older public quotations have neither SI outcome field.
@@ -349,14 +365,12 @@ function consistentOutcome({ kind, unknowns, evidence }: Consultation) {
 }
 
 function verifiedConsultation(value: unknown, releaseId: string) {
-    const response = value as Consultation;
+    const response = value as Consultation | null | undefined;
     if (
         response?.release !== releaseId ||
         (response.audience !== undefined && response.audience !== 'public') ||
-        !Array.isArray(response.evidence) ||
-        response.evidence.length > 6 ||
-        !consistentOutcome(response) ||
-        new Set(response.evidence.map((row) => row?.id)).size !== response.evidence.length
+        !uniqueQuotations(response.evidence) ||
+        !consistentOutcome(response)
     )
         throw missing();
 
@@ -373,7 +387,7 @@ export function consultationAnswer(
     const response = verifiedConsultation(raw, releaseId);
     if (!response.evidence.length) return abstention(releaseId);
     const citations = response.evidence.map((row) => {
-        const item = approved.find((candidate) => candidate.slug === row?.id);
+        const item = approved.find((candidate) => candidate.slug === row.id);
         if (!item || row.url !== origin + '/item/' + item.slug || row.text !== publicQuote(item))
             throw missing();
         return {
