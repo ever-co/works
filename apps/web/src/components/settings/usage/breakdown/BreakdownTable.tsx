@@ -7,7 +7,7 @@ import {
     type CostsBreakdown,
     type CostsBreakdownRow,
 } from '@/lib/api/costs.shared';
-import { rowKey, sharesAreOfCredits } from './breakdown.shared';
+import { rowKey, shareBase } from './breakdown.shared';
 import { Button } from '@/components/ui/button';
 
 interface BreakdownTableProps {
@@ -40,7 +40,7 @@ export function BreakdownTable({
         return <p className={`py-10 text-center text-xs ${MUTED}`}>{t('empty')}</p>;
     }
 
-    const shareNote = sharesAreOfCredits(breakdown) ? t('shareOfCredits') : t('shareOfCost');
+    const shareNote = t(shareBase(breakdown));
 
     return (
         <div className="space-y-3">

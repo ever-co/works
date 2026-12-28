@@ -22,11 +22,9 @@ function MeterRow({ meter }: { meter: CostsMeterTotals }) {
     const t = useTranslations('dashboard.settings.breakdown');
     const locale = useLocale();
     const count = new Intl.NumberFormat(locale);
-    const { costCents } = meter;
-    const isMeasured = costCents !== null;
+    const isMeasured = meter.costCents !== null;
     const freeCalls = meter.cachedCalls + meter.failedCalls;
     const hasFreeCalls = meter.meter === 'credits' && freeCalls > 0;
-    const notMeasured = <NotMeasured reason={t('meters.notMeasured')} />;
 
     return (
         <tr
@@ -57,10 +55,12 @@ function MeterRow({ meter }: { meter: CostsMeterTotals }) {
                 )}
             </th>
             <td className={NUMBER_CELL}>
-                {isMeasured ? count.format(meter.credits) : notMeasured}
+                {isMeasured && count.format(meter.credits)}
+                {!isMeasured && <NotMeasured reason={t('meters.notMeasured')} />}
             </td>
             <td className={NUMBER_CELL}>
-                {isMeasured ? formatCents(costCents, 'usd', locale) : notMeasured}
+                {meter.costCents !== null && formatCents(meter.costCents, 'usd', locale)}
+                {!isMeasured && <NotMeasured reason={t('meters.notMeasured')} />}
             </td>
             <td className={`${NUMBER_CELL} ${MUTED}`}>{count.format(meter.calls)}</td>
         </tr>

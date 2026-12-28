@@ -85,6 +85,12 @@ export function UsageBreakdown({ initialWindowDays, initialSnapshot }: UsageBrea
         initialSnapshot.byMeter,
     );
 
+    /** With rows on the screen, only the longer list behind "See all" could not be read. */
+    const errorOf = (shown: CostsBreakdown | null, nothingRead: string) => {
+        if (shown) return t('error.fullList');
+        return nothingRead;
+    };
+
     const chooseWindow = (next: CostsWindowDays) => {
         if (next === windowDays) {
             return;
@@ -133,8 +139,7 @@ export function UsageBreakdown({ initialWindowDays, initialSnapshot }: UsageBrea
                     hasData={byTool.data !== null}
                     loading={byTool.loading}
                     failed={byTool.failed}
-                    errorText={t('error.tool')}
-                    partialErrorText={t('error.fullList')}
+                    errorText={errorOf(byTool.data, t('error.tool'))}
                     onRetry={byTool.retry}
                 >
                     {byTool.data && (
@@ -155,8 +160,7 @@ export function UsageBreakdown({ initialWindowDays, initialSnapshot }: UsageBrea
                     hasData={byMission.data !== null}
                     loading={byMission.loading}
                     failed={byMission.failed}
-                    errorText={t('error.mission')}
-                    partialErrorText={t('error.fullList')}
+                    errorText={errorOf(byMission.data, t('error.mission'))}
                     onRetry={byMission.retry}
                 >
                     {byMission.data && (

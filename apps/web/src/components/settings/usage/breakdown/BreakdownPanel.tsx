@@ -14,8 +14,6 @@ interface BreakdownPanelProps {
     failed: boolean;
     /** What could not be read, in words. */
     errorText: string;
-    /** The rows are there, only the longer list could not be read. */
-    partialErrorText?: string;
     onRetry: () => void;
     children: React.ReactNode;
 }
@@ -58,12 +56,10 @@ export function BreakdownPanel({
     loading,
     failed,
     errorText,
-    partialErrorText,
     onRetry,
     children,
 }: BreakdownPanelProps) {
     const t = useTranslations('dashboard.settings.breakdown');
-    const failureText = hasData ? (partialErrorText ?? errorText) : errorText;
 
     return (
         <section
@@ -73,7 +69,7 @@ export function BreakdownPanel({
             className="min-w-0 space-y-3 rounded-lg border border-border p-5 dark:border-border-dark"
         >
             <h3 className="text-sm font-semibold text-text dark:text-text-dark">{title}</h3>
-            {failed && <LoadError text={failureText} onRetry={onRetry} />}
+            {failed && <LoadError text={errorText} onRetry={onRetry} />}
             {loading && !hasData && <Skeleton label={t('loading')} />}
             {hasData && children}
         </section>

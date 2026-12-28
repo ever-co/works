@@ -1,3 +1,4 @@
+import type { RunLedgerGranularity } from '@ever-works/contracts';
 import {
     buildCostsQuery,
     type CostsBreakdown,
@@ -48,8 +49,9 @@ export function breakdownUrl(section: BreakdownSection, query: BreakdownQuery): 
 }
 
 /** Shares are of the credits as soon as any were used; without credits they are of the cost. */
-export function sharesAreOfCredits(breakdown: CostsBreakdown): boolean {
-    return breakdown.totalCredits > 0;
+export function shareBase(breakdown: CostsBreakdown): 'shareOfCredits' | 'shareOfCost' {
+    if (breakdown.totalCredits > 0) return 'shareOfCredits';
+    return 'shareOfCost';
 }
 
 /** What the page says about credits is only true where runs are not charged by the price list. */
@@ -62,11 +64,16 @@ export function rowKey(row: CostsBreakdownRow): string {
     return row.key ?? '__none__';
 }
 
-/** The run list has calendar windows only: the week for 7 days, the month for the longer ones. */
+/** The run list has calendar windows only. */
+const RUNS_WINDOW: Record<CostsWindowDays, RunLedgerGranularity> = {
+    7: 'week',
+    30: 'month',
+    90: 'month',
+};
+
 export function missionRunsHref(missionId: string, windowDays: CostsWindowDays): string {
-    const granularity = windowDays === 7 ? 'week' : 'month';
     const search = buildRunsSearch({
-        granularity,
+        granularity: RUNS_WINDOW[windowDays],
         date: null,
         filters: { missionId },
         runId: null,

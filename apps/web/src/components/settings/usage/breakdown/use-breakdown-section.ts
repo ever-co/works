@@ -16,6 +16,15 @@ async function readSection<T>(section: BreakdownSection, query: BreakdownQuery):
     return (await response.json()) as T;
 }
 
+/** Numbers of another window are never shown under the chosen one. */
+function ofWindow<T extends { windowDays: CostsWindowDays }>(
+    data: T | null,
+    windowDays: CostsWindowDays,
+): T | null {
+    if (data?.windowDays !== windowDays) return null;
+    return data;
+}
+
 export interface BreakdownSectionState<T> {
     data: T | null;
     loading: boolean;
@@ -59,10 +68,8 @@ export function useBreakdownSection<T extends { windowDays: CostsWindowDays }>(
         setLoading(false);
     };
 
-    // Numbers of another window are never shown under the chosen one.
-    const isCurrent = data?.windowDays === windowDays;
     return {
-        data: isCurrent ? data : null,
+        data: ofWindow(data, windowDays),
         loading,
         failed,
         load,
