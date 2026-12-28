@@ -3182,6 +3182,7 @@ export class TaskWorkspaceService {
         const fresh = await this.tasks.findById(task.id);
         return this.transitions.transition(fresh ?? task, TaskStatus.IN_PROGRESS, {
             force: true,
+            actorUserId: userId,
         });
     }
 

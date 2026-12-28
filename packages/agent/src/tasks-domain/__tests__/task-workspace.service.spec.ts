@@ -307,6 +307,18 @@ describe('TaskWorkspaceService', () => {
             };
         });
 
+        it('a person who asks to resolve the conflicts is the one who moves the Task', async () => {
+            const conflicted = makeTask({ branchState: 'conflict' });
+            Object.assign(tasks, { findByIdAndUser: jest.fn().mockResolvedValue(conflicted) });
+
+            await buildFull().resolveConflicts('user-1', conflicted.id);
+
+            expect(transitions.transition).toHaveBeenCalledWith(expect.anything(), 'in_progress', {
+                force: true,
+                actorUserId: 'user-1',
+            });
+        });
+
         it('empty run → no-changes, no push state, no PR', async () => {
             facadeExt.finalize.mockResolvedValue({ pushed: false, headSha: null, empty: true });
             const result = await buildFull().finalizeRun(finalizeInput());
