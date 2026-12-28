@@ -13,6 +13,7 @@ import {
     type KbReaderStateDto,
     type KbUndoFolderReadResultDto,
 } from '@/lib/api/knowledge-library-types';
+import { noteLibraryChange } from './reader-state-signal';
 
 /**
  * Knowledge library — browser transport for the Library view and the
@@ -65,6 +66,13 @@ async function requestJson<T>(url: string, init: RequestInit = {}): Promise<T> {
     return (await res.json()) as T;
 }
 
+/** A write that moves documents or folders: a library opened later loads itself again. */
+async function requestShelfChange<T>(url: string, init: RequestInit): Promise<T> {
+    const answer = await requestJson<T>(url, init);
+    noteLibraryChange();
+    return answer;
+}
+
 /**
  * `attachment; filename="voice.md"` → `voice.md`, stripped of path characters.
  *
@@ -105,22 +113,25 @@ export const knowledgeLibraryClient = {
     },
 
     file(documentIds: string[], folderId: string | null): Promise<KbLibraryFileResultDto> {
-        return requestJson<KbLibraryFileResultDto>(KNOWLEDGE_LIBRARY_BFF.file, {
+        return requestShelfChange<KbLibraryFileResultDto>(KNOWLEDGE_LIBRARY_BFF.file, {
             method: 'PATCH',
             body: JSON.stringify({ documentIds, folderId }),
         });
     },
 
     archive(docId: string): Promise<KbLibraryDocumentDto> {
-        return requestJson<KbLibraryDocumentDto>(KNOWLEDGE_LIBRARY_BFF.archive(docId), {
+        return requestShelfChange<KbLibraryDocumentDto>(KNOWLEDGE_LIBRARY_BFF.archive(docId), {
             method: 'POST',
         });
     },
 
     unarchive(docId: string): Promise<KbLibraryUnarchiveResultDto> {
-        return requestJson<KbLibraryUnarchiveResultDto>(KNOWLEDGE_LIBRARY_BFF.unarchive(docId), {
-            method: 'POST',
-        });
+        return requestShelfChange<KbLibraryUnarchiveResultDto>(
+            KNOWLEDGE_LIBRARY_BFF.unarchive(docId),
+            {
+                method: 'POST',
+            },
+        );
     },
 
     /** Mark the document read for yourself, at the revision you saw. */
@@ -169,21 +180,23 @@ export const knowledgeLibraryClient = {
     createFolder(name: string, parentId: string | null): Promise<SharedFolderRow> {
         const body: Record<string, string> = { name, scope: 'organization' };
         if (parentId) body.parentId = parentId;
-        return requestJson<SharedFolderRow>(KNOWLEDGE_LIBRARY_BFF.createSharedFolder, {
+        return requestShelfChange<SharedFolderRow>(KNOWLEDGE_LIBRARY_BFF.createSharedFolder, {
             method: 'POST',
             body: JSON.stringify(body),
         });
     },
 
     renameFolder(folderId: string, name: string): Promise<SharedFolderRow> {
-        return requestJson<SharedFolderRow>(KNOWLEDGE_LIBRARY_BFF.sharedFolder(folderId), {
+        return requestShelfChange<SharedFolderRow>(KNOWLEDGE_LIBRARY_BFF.sharedFolder(folderId), {
             method: 'PATCH',
             body: JSON.stringify({ name }),
         });
     },
 
     deleteFolder(folderId: string): Promise<{ deletedFolders: number; unfiledDocuments: number }> {
-        return requestJson(KNOWLEDGE_LIBRARY_BFF.sharedFolder(folderId), { method: 'DELETE' });
+        return requestShelfChange(KNOWLEDGE_LIBRARY_BFF.sharedFolder(folderId), {
+            method: 'DELETE',
+        });
     },
 
     /**

@@ -10,6 +10,7 @@ import {
     knowledgeLibraryClient,
     pinErrorKey,
 } from './library-client';
+import { takeReaderStateChange } from './reader-state-signal';
 
 function json(status: number, body: unknown) {
     return new Response(JSON.stringify(body), {
@@ -46,6 +47,29 @@ describe('knowledgeLibraryClient', () => {
         expect(init.method).toBe('PATCH');
         expect(JSON.parse(String(init.body))).toEqual({ documentIds: ['a', 'b'], folderId: 'f1' });
         expect((init.headers as Record<string, string>)['Content-Type']).toBe('application/json');
+    });
+
+    describe('a library that is opened later', () => {
+        beforeEach(() => void takeReaderStateChange());
+
+        const moves: [string, () => Promise<unknown>][] = [
+            ['a move into a folder', () => knowledgeLibraryClient.file(['a'], 'f1')],
+            ['an archive', () => knowledgeLibraryClient.archive('a')],
+            ['a restore', () => knowledgeLibraryClient.unarchive('a')],
+            ['a deleted folder', () => knowledgeLibraryClient.deleteFolder('f1')],
+        ];
+
+        it.each(moves)('loads itself again after %s', async (_name, move) => {
+            browserApiFetchMock.mockResolvedValue(json(200, {}));
+            await move();
+            expect(takeReaderStateChange()).toBe(true);
+        });
+
+        it.each(moves)('keeps its rows after %s that was refused', async (_name, move) => {
+            browserApiFetchMock.mockResolvedValue(json(403, {}));
+            await expect(move()).rejects.toBeInstanceOf(LibraryRequestError);
+            expect(takeReaderStateChange()).toBe(false);
+        });
     });
 
     it('marks and pins one document through its own routes', async () => {
