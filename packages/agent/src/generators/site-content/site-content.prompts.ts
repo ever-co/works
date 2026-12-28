@@ -10,6 +10,22 @@ export interface SitePromptContext {
     workName?: string;
     /** The Work's description, when it has one. */
     workDescription?: string;
+    /** The parts of the page the owner changed, which stay as they are. */
+    keptCopy?: Record<string, unknown>;
+}
+
+/** How much of the kept copy the model reads: a page of the usual size fits several times. */
+const KEPT_COPY_CHARACTERS = 20_000;
+
+function keptCopy(context: SitePromptContext): string[] {
+    if (!context.keptCopy) {
+        return [];
+    }
+    return [
+        '',
+        "The owner changed these parts of the page by hand and they stay as they are. Write the other parts so that they agree with them. Where a name, a price or a fact differs from the brief, the owner's change is right.",
+        JSON.stringify(context.keptCopy).slice(0, KEPT_COPY_CHARACTERS),
+    ];
 }
 
 const SHARED_RULES = [
@@ -59,6 +75,7 @@ export function buildLandingSiteCopyPrompt(
     return [
         'You are the copywriter of a one-page landing site. Write all of its copy.',
         brief(context),
+        ...keptCopy(context),
         '',
         'Return JSON with:',
         "- name: the product or company name (keep the owner's name when one is given), tagline, description (one or two sentences).",

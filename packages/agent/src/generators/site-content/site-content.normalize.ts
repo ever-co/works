@@ -275,11 +275,20 @@ export function buildSiteContent(
             primary: layout.finalCta,
         },
         ...withAbout(copy.about),
-        footer: {
-            columns: layout.footer(name),
-            social: [],
-            legal: `© ${year} ${name}. All rights reserved.`,
-        },
+        footer: buildSiteFooter(kind, name, year),
+    };
+}
+
+/** The footer of a site of this kind, under its name. */
+export function buildSiteFooter(
+    kind: SiteContentProfile,
+    name: string,
+    year: number = new Date().getFullYear(),
+): SiteContent['footer'] {
+    return {
+        columns: SITE_LAYOUTS[kind].footer(name),
+        social: [],
+        legal: `© ${year} ${name}. All rights reserved.`,
     };
 }
 

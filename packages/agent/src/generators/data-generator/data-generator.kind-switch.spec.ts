@@ -11,6 +11,7 @@ import { CategoryIconService } from '../../services/category-icon';
 import { WorksConfigWriterService } from '../../works-config/services/works-config-writer.service';
 import { SiteContentGeneratorService } from '../site-content/site-content-generator.service';
 import { SITE_CONTENT_OUTPUT_KEY } from '../site-content/site-content.types';
+import { markSiteCopy } from '../site-content/site-copy-marks';
 import { DataGeneratorService } from './data-generator.service';
 import { DataRepository } from './data-repository';
 import { STORE_CATALOG_BRIEF } from './store-catalog';
@@ -94,6 +95,8 @@ describe('DataGeneratorService kind switch', () => {
             mergeConfig: jest.fn(),
             getNextVersion: jest.fn().mockResolvedValue('0.1.1'),
             writeSiteContent: jest.fn(),
+            getSiteContentMarks: jest.fn().mockResolvedValue(null),
+            writeSiteContentMarks: jest.fn(),
             createItemDir: jest.fn(),
             writeItem: jest.fn(),
             writeItemMarkdown: jest.fn(),
@@ -237,6 +240,7 @@ describe('DataGeneratorService kind switch', () => {
         });
         dataRepo.assertRuntimeCompatible = jest.fn();
         dataRepo.getSiteContent = jest.fn().mockResolvedValue(landing);
+        dataRepo.getSiteContentMarks = jest.fn().mockResolvedValue(markSiteCopy(landing));
         gitFacade.createPullRequest = jest
             .fn()
             .mockResolvedValue({ number: 7, url: 'https://pr/7' });
