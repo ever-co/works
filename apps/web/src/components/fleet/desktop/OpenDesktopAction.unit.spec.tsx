@@ -36,7 +36,7 @@ const node = (over: Partial<FleetNodeView> = {}): FleetNodeView =>
         ...over,
     }) as FleetNodeView;
 
-const withoutAttend = { work: true, attend: false, manage: false };
+const withoutAttend = { work: true, attend: false, manage: false, usageScan: false };
 const theButton = () => screen.getByTestId('fleet-computer-desktop');
 
 describe('the Desktop button of a computer header', () => {
