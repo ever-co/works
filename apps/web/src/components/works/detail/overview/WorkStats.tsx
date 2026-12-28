@@ -208,6 +208,7 @@ export function WorkStats({
     const linkContext = {
         workId: work.id,
         organizationId: serverMetrics?.organizationId ?? null,
+        isInOrganization: Boolean(work.organizationId),
         permissions: getPermissions(work.userRole),
     };
 

@@ -7,20 +7,27 @@ export interface WorkMetricLinkContext {
     readonly workId: string;
     /** The Organization whose Works are counted, for a company Work. */
     readonly organizationId: string | null;
-    readonly permissions: Pick<WorkPermissions, 'canManageMembers' | 'canAccessSettings'>;
+    /** False for a personal Work, whose Agents only their owner may see. */
+    readonly isInOrganization: boolean;
+    readonly permissions: Pick<
+        WorkPermissions,
+        'canManageMembers' | 'canAccessSettings' | 'isOwner'
+    >;
 }
 
 /** The list behind a number, or `null` when there is none or the person may not open it. */
 function listHref(metric: WorkMetricValue, context: WorkMetricLinkContext): string | null {
     const { workId, organizationId, permissions } = context;
-    if (metric.id === 'open-tasks') {
+    // Only the owner files Tasks on a Work, and the board of anybody else lists only their own.
+    if (metric.id === 'open-tasks' && permissions.isOwner) {
         return `${ROUTES.DASHBOARD_WORK(workId)}/tasks`;
     }
     if (metric.id === 'team-members' && permissions.canManageMembers) {
         return ROUTES.DASHBOARD_WORK_MEMBERS(workId);
     }
     if (metric.value === 0) return null;
-    if (metric.id === 'agents') {
+    const maySeeAgents = permissions.isOwner || context.isInOrganization;
+    if (metric.id === 'agents' && maySeeAgents) {
         // The Agents of teammates count too, so the list opens on the tab that shows them.
         return withRecordTab(`${ROUTES.DASHBOARD_AGENTS}?workId=${workId}`, 'organization');
     }

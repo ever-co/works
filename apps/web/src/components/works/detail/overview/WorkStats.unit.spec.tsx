@@ -101,6 +101,21 @@ describe('WorkStats: the numbers the server counts', () => {
         expect(linkOf('teamMembers')).toBeUndefined();
     });
 
+    it('sends nobody to a list that is empty for them', () => {
+        renderStats(companyFor(WorkMemberRole.MANAGER), ANSWER);
+
+        expect(screen.getByTestId('work-stat-value-open-tasks')).toHaveTextContent('12');
+        expect(linkOf('openTasks')).toBeUndefined();
+        expect(linkOf('agents')).toBeUndefined();
+    });
+
+    it("opens the Agents of an Organization's Work for its members", () => {
+        const work = { ...companyFor(WorkMemberRole.VIEWER), organizationId: 'org-1' } as Work;
+        renderStats(work, ANSWER);
+
+        expect(linkOf('agents')).toBe('/agents?workId=w-1&tab=organization');
+    });
+
     it('says that a number could not be read instead of showing 0', () => {
         renderStats(companyFor(WorkMemberRole.OWNER), null);
 

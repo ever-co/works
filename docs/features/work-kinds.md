@@ -91,14 +91,14 @@ The Overview tile set is also per kind (`metrics` in the registry, rendered by `
 | `campaign`              | Agents · Open Tasks · Conversions\* · Days Active                                |
 | `project`               | Agents · Open Tasks · Days Active                                                |
 
-Four tiles are counted by the platform when the page opens, and a click on one opens the list behind it:
+Four tiles are counted by the platform when the page opens, and a click on one opens the list behind it. A tile whose list would be empty or closed for you shows its number without a link:
 
 | Tile         | What is counted                                                                                     | The tile opens                                                |
 | ------------ | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | Works        | The Works in the company's Organization that you may open. The company itself counts when it is one | The Works page with only the Works of that Organization       |
 | Team Members | The person who created the Work and everybody who joined it                                         | The members page, for people who may manage members           |
 | Agents       | Agents made for the Work and Agents lent to it, without archived ones                               | The Agents page with only the Agents of that Work you may see |
-| Open Tasks   | Tasks on the Work's board that are neither done nor cancelled                                       | The board of the Work                                         |
+| Open Tasks   | Tasks on the Work's board that are neither done nor cancelled                                       | The board of the Work, for its owner                          |
 
 - A number that could not be read says so. It never shows as `0`, and the other tiles keep their numbers.
 - **Registered Users** has no number: a deployed site keeps its own users, and the platform has no copy. The tile links to the Work's Activity, where the site reports its sign-ups.
