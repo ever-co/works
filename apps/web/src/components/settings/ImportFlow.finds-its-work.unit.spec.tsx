@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 import type { ImportConflict, ImportPreview } from '@/lib/api/account-transfer.types';
 
@@ -62,5 +62,41 @@ describe('the choices for a Work whose slug is in use', () => {
 
         expect(choices()).toEqual(['Skip (keep existing)', 'Import with new slug']);
         expect(screen.getByText(reason)).toBeTruthy();
+    });
+});
+
+describe('the result of an import', () => {
+    const scrollIntoView = vi.fn();
+
+    beforeEach(() => {
+        Element.prototype.scrollIntoView = scrollIntoView;
+        applyPull.mockResolvedValue({
+            success: true,
+            data: {
+                success: true,
+                worksCreated: 0,
+                worksUpdated: 0,
+                worksSkipped: 1,
+                userPluginsImported: 0,
+                errors: [],
+                warnings: [],
+            },
+        });
+    });
+
+    afterEach(() => {
+        Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+    });
+
+    it('is scrolled into view and its heading has the focus', async () => {
+        renderPreview();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Apply Import' }));
+
+        const heading = await screen.findByRole('heading', {
+            name: 'Import Completed Successfully',
+        });
+        await waitFor(() => expect(document.activeElement).toBe(heading));
+        expect(scrollIntoView.mock.contexts).toEqual([heading]);
     });
 });

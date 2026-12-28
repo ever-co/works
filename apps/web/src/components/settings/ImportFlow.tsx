@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition, useCallback, useId, useMemo } from 'react';
+import { useState, useTransition, useCallback, useEffect, useId, useMemo, useRef } from 'react';
 import { TextArrow } from '@/components/ui/text-arrow';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
@@ -63,6 +63,14 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
         createdAsIs,
     );
     const otherNameId = useId();
+    const resultHeading = useRef<HTMLHeadingElement>(null);
+
+    // A long list of slug conflicts leaves the page scrolled below the result, which is short.
+    useEffect(() => {
+        if (step !== 'result') return;
+        resultHeading.current?.scrollIntoView?.({ block: 'center' });
+        resultHeading.current?.focus({ preventScroll: true });
+    }, [step]);
 
     const handleFile = useCallback(
         (file: File) => {
@@ -504,7 +512,13 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                         >
                             <ResultIcon className={`w-4 h-4 ${look.icon}`} />
                         </div>
-                        <h3 className="font-semibold text-sm">{t(look.title)}</h3>
+                        <h3
+                            ref={resultHeading}
+                            tabIndex={-1}
+                            className="font-semibold text-sm outline-none"
+                        >
+                            {t(look.title)}
+                        </h3>
                     </div>
 
                     {counts.length > 0 && (
