@@ -20,7 +20,8 @@ import {
     type LucideIcon,
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { teamsAPI, type Team } from '@/lib/api/teams';
+import { teamsAPI } from '@/lib/api/teams';
+import { PageListLoadFailed } from '@/components/common/ListLoadFailed';
 import { PageHeader } from '@/components/common/PageHeader';
 import { TeamsPageTabs } from '@/components/agents/AgentsPageTabs';
 import { HumanAgentIcon } from '@/components/icons/HumanAgentIcon';
@@ -34,10 +35,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Teams & Prebuilt Companies §4.2 — `/teams` list page. Active-org
- * resolution v1: `listOrganizations()` (already defensive), zero orgs
- * renders the create-first-org empty state, else `orgs[0]` is the
- * active org. The team list fetch is defensive (`.catch`) so a flaky
- * API renders the empty state instead of a 500.
+ * resolution v1: zero orgs renders the create-first-org empty state,
+ * else `orgs[0]` is the active org. When the orgs or the teams could not
+ * be read, the page says so and offers to try again: neither may look
+ * like an account that has none.
  *
  * Navigation consolidation (`docs/specs/features/navigation-consolidation`
  * §3.4): this is now **tab 1 of the Teams hub** — Teams | Agents | Sessions
@@ -81,7 +82,17 @@ const SECONDARY_LINK_CLASSES = `${PRIMARY_LINK_CLASSES} border border-border dar
 
 export default async function TeamsPage() {
     const t = await getTranslations('dashboard.teamsPage');
-    const orgs = await teamsAPI.listOrganizations();
+    const orgs = await teamsAPI.findOrganizations();
+
+    if (!orgs) {
+        return (
+            <div className="w-full">
+                <TeamsPageTabs active="teams" />
+                <PageHeader icon={HumanAgentIcon} title={t('title')} subtitle={t('subtitle')} />
+                <PageListLoadFailed list="teams" />
+            </div>
+        );
+    }
 
     if (orgs.length === 0) {
         return (
@@ -109,7 +120,9 @@ export default async function TeamsPage() {
     }
 
     const org = orgs[0];
-    const teams = await teamsAPI.list(org.id).catch(() => [] as Team[]);
+    const loadedTeams = await teamsAPI.list(org.id).catch(() => null);
+    const teams = loadedTeams ?? [];
+    const hasNoTeams = loadedTeams?.length === 0;
     const teamById = new Map(teams.map((team) => [team.id, team]));
 
     return (
@@ -150,7 +163,8 @@ export default async function TeamsPage() {
                 }
             />
 
-            {teams.length === 0 ? (
+            {!loadedTeams && <PageListLoadFailed list="teams" />}
+            {hasNoTeams && (
                 <div
                     data-testid="teams-empty"
                     className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-10 flex flex-col items-center text-center gap-3"
@@ -170,7 +184,8 @@ export default async function TeamsPage() {
                     </Link>
                     <HelpLink target="teams#creating-a-team" variant="emptyState" />
                 </div>
-            ) : (
+            )}
+            {teams.length > 0 && (
                 <div
                     data-testid="teams-list"
                     className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"

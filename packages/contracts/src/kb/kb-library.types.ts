@@ -37,6 +37,9 @@ export const KB_LIBRARY_FILE_BATCH_MAX = 100;
 /** How long a document body must stay on screen before it counts as read. */
 export const KB_LIBRARY_READ_DWELL_MS = 2000;
 
+/** Most documents one call may put back after a folder was marked as read. */
+export const KB_LIBRARY_READ_UNDO_BATCH_MAX = 200;
+
 /** Longest a per-person unread rollup may be served from cache. */
 export const KB_LIBRARY_ROLLUP_CACHE_MS = 30_000;
 
@@ -115,6 +118,12 @@ export interface KbLibraryDocumentDto extends KbDocumentDto {
 /** Cursor-paginated library page. */
 export interface KbLibraryListDto {
 	documents: KbLibraryDocumentDto[];
+	/**
+	 * First page only: the caller's pinned documents that match the same
+	 * filters, most recently pinned first. They keep their usual place in
+	 * `documents` too, so paging and `total` do not depend on pins.
+	 */
+	pinned?: KbLibraryDocumentDto[];
 	/** Opaque cursor for the next page; `null` on the last page. */
 	nextCursor: string | null;
 	/** Rows matching the filters, across every page. */
@@ -150,6 +159,8 @@ export interface KbLibraryTreeDto {
 	archivedCount: number;
 	/** Library-wide unread dot for the navigation entry. */
 	hasUnread: boolean;
+	/** Exact library-wide unread count, the number `KbLibraryListDto.unreadCount` carries. */
+	unreadCount?: number;
 	/** Shared folders the Organization holds, against `KB_LIBRARY_FOLDERS_MAX_PER_ORG`. */
 	folderCount: number;
 	/** Whether the caller may create, rename, move or delete shared folders. */
@@ -186,6 +197,55 @@ export interface KbLibraryUnarchiveResultDto {
 	document: KbLibraryDocumentDto;
 	/** `true` when the folder it was archived from no longer exists. */
 	restoredToUnfiled: boolean;
+}
+
+/** Body of marking one document as read. */
+export interface KbMarkReadRequestDto {
+	/**
+	 * The revision the person saw. Omitted = the current one. A newer
+	 * revision than this one still reads as `updated` afterwards.
+	 */
+	revision?: number;
+}
+
+/** One person's read state and pin of one document, after they changed it. */
+export interface KbReaderStateDto {
+	documentId: string;
+	readState: KbReadState;
+	/** The revision the document stands at. */
+	revision: number;
+	pinnedAt: string | null;
+}
+
+/** Body of marking a folder, Unfiled or the whole library as read. */
+export interface KbMarkFolderReadRequestDto {
+	/** A folder id (with every folder below it), or `KB_LIBRARY_UNFILED`. Omitted = every document. */
+	folderId?: string | null;
+}
+
+/** What a document's read mark was before a folder was marked as read. */
+export interface KbReadMarkUndoEntryDto {
+	documentId: string;
+	/** The revision the mark recorded. A later mark is left alone by the undo. */
+	markedRevision: number;
+	/** The revision read before; `null` = never opened. */
+	previousRevision: number | null;
+}
+
+/** Result of marking a folder as read, with everything its undo needs. */
+export interface KbMarkFolderReadResultDto {
+	marked: number;
+	undo: KbReadMarkUndoEntryDto[];
+}
+
+/** Body of undoing a folder mark, at most `KB_LIBRARY_READ_UNDO_BATCH_MAX` entries a call. */
+export interface KbUndoFolderReadRequestDto {
+	entries: KbReadMarkUndoEntryDto[];
+}
+
+/** Result of undoing a folder mark. */
+export interface KbUndoFolderReadResultDto {
+	restored: number;
 }
 
 /** One row of the `#` reference picker. */

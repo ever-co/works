@@ -11,10 +11,9 @@
  */
 
 /**
- * A single "needs action right now" signal. `schedule-failed` and
- * `schedule-paused` are part of the contract but only start being
- * emitted once the Schedules front ships its aggregation — the compose
- * simply doesn't produce them until then.
+ * A single "needs action right now" signal. `schedule-failed` is a schedule
+ * that still runs but whose last run failed; `schedule-paused` is one the
+ * platform stopped after failed runs.
  */
 export type AttentionKind =
     | 'agent-error'

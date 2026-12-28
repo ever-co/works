@@ -74,6 +74,8 @@ export interface ExportedSkill {
      */
     invocationSlug?: string | null;
     files?: ExportedSkillFile[];
+    /** A Skill drafted from a run that no person accepted yet. Absent for every other one. */
+    awaitsReview?: boolean;
 }
 
 export interface ExportedTaskChatMessage {

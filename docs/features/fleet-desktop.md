@@ -10,7 +10,9 @@ description: The Desktop tab of a Fleet computer — watch the machine's whole d
 A computer's page in the [Fleet hub](./fleet-hub.md) has a **Desktop** tab: the machine's **whole desktop**, live —
 what a person sitting at its keyboard sees, one display at a time — and, when the machine's owner allows it, **control**
 of its mouse and keyboard from your browser. An Agent's **browser** on the same computer is still shown where it always
-was (Agent → Computer); the Desktop tab is the machine itself.
+was (Agent → Computer); the Desktop tab is the machine itself. The **Desktop** button in the computer's header opens the
+same tab. It is disabled while the computer was not started for live viewing, while its kind cannot show a desktop yet,
+and for a person who may not see the screen; its hint gives the reason.
 
 The tab needs:
 

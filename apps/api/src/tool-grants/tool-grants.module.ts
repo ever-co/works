@@ -1,11 +1,12 @@
 import { Module } from '@nestjs/common';
 import { PolicyModule } from '@ever-works/agent/policy';
-import { AgentsModule } from '@ever-works/agent/agents';
+import { AgentsModule, buildAgentToolCatalog } from '@ever-works/agent/agents';
 import { DatabaseModule } from '@ever-works/agent/database';
 import { WorkModule } from '@ever-works/agent/services';
 import { FacadesModule } from '@ever-works/agent/facades';
 import { ToolGrantsController } from './tool-grants.controller';
 import { ToolGrantPresetsService } from './tool-grant-presets.service';
+import { AGENT_TOOL_CATALOG } from './agent-tool-catalog.token';
 
 /**
  * Tool-grant matrix (audit item G4) — thin API module over the agent-side
@@ -30,7 +31,10 @@ import { ToolGrantPresetsService } from './tool-grant-presets.service';
 @Module({
     imports: [PolicyModule, WorkModule, AgentsModule, DatabaseModule, FacadesModule],
     controllers: [ToolGrantsController],
-    providers: [ToolGrantPresetsService],
+    providers: [
+        ToolGrantPresetsService,
+        { provide: AGENT_TOOL_CATALOG, useValue: buildAgentToolCatalog },
+    ],
     exports: [PolicyModule],
 })
 export class ToolGrantsApiModule {}

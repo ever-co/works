@@ -66,25 +66,14 @@ import { seedOrgKbDoc, setWorkOrganizationId } from './helpers/kb-fixtures';
  *   drives orgId from work.organizationId, so an unpaired Work (organizationId
  *   null) resolves to org-scope [] and the inherited section unmounts.
  *
- * UI MIGRATION (EW-641 workbench) — the legacy KB UI this spec targeted
- * (KbShell / KbTreePanel / KbTreeDocRow / KbDocumentView with an "Inherited
- * from organization" tree section) has been replaced by the workbench
- * (apps/web/src/components/kb/workbench/*). The workbench tree
- * (`KbTreePanel.tsx`) does NOT yet render an inherited section — that
- * affordance is deferred to EW-641 slices C/E — so the inherited-TREE UI
- * selectors this spec relied on (`kb-tree-inherited*`,
- * `kb-inherited-banner*`, the `data-inherited` detail-view stamp) have no
- * workbench equivalent. Tests whose CORE assertion is the inherited tree
- * (flows 1, 2, 6) are `test.skip(...)`'d with that reason; the rest keep
- * their full API coverage and migrate to the workbench selectors:
- *   - kb-shell                          → kb-workbench-shell
- *   - kb-tree                           → kb-workbench-tree (data-work-id)
- *   - kb-tree-group-<class>             → kb-workbench-group-<class> (+ toggle
- *                                          kb-workbench-group-toggle-<class>)
- *   - kb-tree-item (data-doc-path)      → kb-workbench-row-<docId> (data-doc-path)
- *   - kb-editor                         → kb-workbench-editor (data-doc-id)
- *   - kb-editor-body / kb-document-body → kb-tiptap-editor-body (contenteditable)
- *   - kb-tree-inherited*                → (no workbench equivalent yet — slices C/E)
+ * WORKBENCH UI (apps/web/src/components/kb/workbench/*):
+ *   - kb-workbench-shell, kb-workbench-tree (data-work-id)
+ *   - kb-workbench-group-<class> and its kb-workbench-group-toggle-<class>:
+ *     the Work's own documents, closed on the start page
+ *   - kb-workbench-row-<docId> (data-doc-path): one of them
+ *   - kb-tree-inherited, kb-tree-inherited-<class>-<slug>: the Organization's
+ *     documents that apply to the Work (`KbInheritedGroup`)
+ *   - kb-workbench-editor (data-doc-id), kb-tiptap-editor-body (contenteditable)
  *
  * ───────────────────────────────────────────────────────────────────────
  * NOTES / GOTCHAS honoured:
@@ -212,19 +201,6 @@ test.describe('Knowledge Base — inherited override lifecycle (deep, #1192)', (
         page,
         request,
     }) => {
-        // The core of this test is the inherited TREE UI re-mounting the
-        // org-scoped row after an override DELETE restores inheritance
-        // (`kb-tree-inherited` / `kb-tree-inherited-legal-privacy`). The new
-        // workbench tree (`KbTreePanel`) has NO inherited section yet — that
-        // affordance is deferred to EW-641 slices C/E — so the UI assertions
-        // that are the point of this test cannot pass against the current
-        // workbench. The pure-API restore-inheritance contract is fully
-        // covered by `re-override after restore` (test 3) below, so we skip
-        // the whole test rather than half-migrate it.
-        test.skip(
-            true,
-            'workbench inherited-tree UI deferred to EW-641 slices C/E — re-enable when built',
-        );
         // First KB-page hit triggers Next dev-mode compilation; budget like the
         // other authenticated KB specs.
         test.setTimeout(KB_PAGE_TIMEOUT);
@@ -277,12 +253,13 @@ test.describe('Knowledge Base — inherited override lifecycle (deep, #1192)', (
         // UI truth (overridden): the inherited section is unmounted (zero
         // org-scoped docs), and the override shows as a Work-owned row.
         await page.goto(`/en/works/${workId}/kb`, { waitUntil: 'domcontentloaded' });
-        await expect(page.getByTestId('kb-shell')).toBeVisible({ timeout: 60_000 });
-        await expect(page.getByTestId('kb-tree')).toBeVisible({ timeout: 30_000 });
-        await expect(page.getByTestId('kb-tree-inherited')).toHaveCount(0, { timeout: 15_000 });
+        await expect(page.getByTestId('kb-workbench-shell')).toBeVisible({ timeout: 60_000 });
+        await expect(page.getByTestId('kb-workbench-tree')).toBeVisible({ timeout: 30_000 });
+        await page.getByTestId('kb-workbench-group-toggle-legal').click();
         await expect(
-            page.locator('[data-testid="kb-tree-item"][data-doc-path="legal/privacy.md"]'),
+            page.locator('[data-testid^="kb-workbench-row-"][data-doc-path="legal/privacy.md"]'),
         ).toBeVisible({ timeout: 15_000 });
+        await expect(page.getByTestId('kb-tree-inherited')).toHaveCount(0, { timeout: 15_000 });
 
         // ── THE NEW BEHAVIOUR ── delete the override (204) → inheritance restored.
         await deleteWorkKbDoc(request, token, workId, override.id);
@@ -312,14 +289,14 @@ test.describe('Knowledge Base — inherited override lifecycle (deep, #1192)', (
         // UI truth (post-delete): reload — the inherited row is BACK in the
         // inherited section, and the Work-owned row at that path is gone.
         await page.goto(`/en/works/${workId}/kb`, { waitUntil: 'domcontentloaded' });
-        await expect(page.getByTestId('kb-shell')).toBeVisible({ timeout: 60_000 });
+        await expect(page.getByTestId('kb-workbench-shell')).toBeVisible({ timeout: 60_000 });
         await expect(page.getByTestId('kb-tree-inherited')).toBeVisible({ timeout: 30_000 });
         const restoredRow = page.getByTestId('kb-tree-inherited-legal-privacy');
         await expect(restoredRow).toBeVisible({ timeout: 15_000 });
         await expect(restoredRow).toHaveAttribute('data-source', 'inherited');
         await expect(restoredRow).toHaveAttribute('data-doc-path', 'legal/privacy.md');
         await expect(
-            page.locator('[data-testid="kb-tree-item"][data-doc-path="legal/privacy.md"]'),
+            page.locator('[data-testid^="kb-workbench-row-"][data-doc-path="legal/privacy.md"]'),
             'no Work-owned row lingers after the override is deleted',
         ).toHaveCount(0);
     });
@@ -328,19 +305,6 @@ test.describe('Knowledge Base — inherited override lifecycle (deep, #1192)', (
         page,
         request,
     }) => {
-        // The point of this test is the UI proving that the two never-overridden
-        // classes stay in the inherited TREE section while the overridden one
-        // leaves it (`kb-tree-inherited-style-voice` / `-seo-meta` remain,
-        // `kb-tree-inherited-legal-privacy` goes away). The new workbench tree
-        // has no inherited section yet (deferred to EW-641 slices C/E), so the
-        // class-isolation-in-the-merge-map invariant that this UI visualises is
-        // not observable through the current workbench. The API-level partial
-        // override isolation is still exercised by the other deep flows, so we
-        // skip the whole test rather than drop its UI coverage.
-        test.skip(
-            true,
-            'workbench inherited-tree UI deferred to EW-641 slices C/E — re-enable when built',
-        );
         test.setTimeout(KB_PAGE_TIMEOUT);
 
         const token = await seededToken(request);
@@ -404,7 +368,7 @@ test.describe('Knowledge Base — inherited override lifecycle (deep, #1192)', (
         // legal/privacy is GONE from it, style/voice + seo/meta remain, and
         // legal/privacy shows as a Work-owned row under the legal group.
         await page.goto(`/en/works/${workId}/kb`, { waitUntil: 'domcontentloaded' });
-        await expect(page.getByTestId('kb-shell')).toBeVisible({ timeout: 60_000 });
+        await expect(page.getByTestId('kb-workbench-shell')).toBeVisible({ timeout: 60_000 });
         await expect(page.getByTestId('kb-tree-inherited')).toBeVisible({ timeout: 30_000 });
 
         await expect(page.getByTestId('kb-tree-inherited-legal-privacy')).toHaveCount(0, {
@@ -426,16 +390,16 @@ test.describe('Knowledge Base — inherited override lifecycle (deep, #1192)', (
             'seo/meta.md',
         );
         // The overridden legal doc is now a Work-owned row in the legal group.
-        await expect(page.getByTestId('kb-tree-group-legal')).toBeVisible({ timeout: 15_000 });
+        await page.getByTestId('kb-workbench-group-toggle-legal').click();
         await expect(
-            page.locator('[data-testid="kb-tree-item"][data-doc-path="legal/privacy.md"]'),
+            page.locator('[data-testid^="kb-workbench-row-"][data-doc-path="legal/privacy.md"]'),
         ).toBeVisible({ timeout: 15_000 });
         // No Work-owned rows leaked for the never-overridden classes.
         await expect(
-            page.locator('[data-testid="kb-tree-item"][data-doc-path="style/voice.md"]'),
+            page.locator('[data-testid^="kb-workbench-row-"][data-doc-path="style/voice.md"]'),
         ).toHaveCount(0);
         await expect(
-            page.locator('[data-testid="kb-tree-item"][data-doc-path="seo/meta.md"]'),
+            page.locator('[data-testid^="kb-workbench-row-"][data-doc-path="seo/meta.md"]'),
         ).toHaveCount(0);
     });
 
@@ -580,11 +544,7 @@ test.describe('Knowledge Base — inherited override lifecycle (deep, #1192)', (
 
         // UI BEST-EFFORT (gated on API truth above): the merged set masks the
         // inherited row (override workId !== null) so the workbench tree shows a
-        // Work-owned row at this path. The new workbench tree (`KbTreePanel`)
-        // has NO inherited section yet (deferred to EW-641 slices C/E), so we no
-        // longer assert the absence of an inherited row — instead we confirm the
-        // Work-owned override row is present (its presence at this path IS the
-        // "override masks inheritance" signal the user sees). Rows are
+        // Work-owned row at this path and none in the inherited group. Rows are
         // `kb-workbench-row-<docId>` and carry `data-doc-path`; we locate by the
         // stable path attribute. The detail route renders in CI but can 404 to
         // the catch-all LOCALLY, so we assert only the stable tree page first,
@@ -605,6 +565,7 @@ test.describe('Knowledge Base — inherited override lifecycle (deep, #1192)', (
             '[data-testid^="kb-workbench-row-"][data-doc-path="legal/privacy.md"]',
         );
         await expect(workOwnedRow).toBeVisible({ timeout: 15_000 });
+        await expect(page.getByTestId('kb-tree-inherited-legal-privacy')).toHaveCount(0);
 
         // ── Detail-view nav: the Work-owned row deep-links to the editable
         // detail route. The detail route mounts `TiptapEditor` (a heavy
@@ -804,20 +765,6 @@ test.describe('Knowledge Base — inherited override lifecycle (deep, #1192)', (
         page,
         request,
     }) => {
-        // The whole assertion of this test is the inherited TREE section
-        // mounting when paired, unmounting on unpair, and re-mounting on re-pair
-        // (`kb-tree-inherited`, `kb-tree-inherited-legal-privacy`,
-        // `kb-tree-inherited-style-voice`). The new workbench tree
-        // (`KbTreePanel`) has no inherited section yet — deferred to EW-641
-        // slices C/E — so the pair-toggle visibility journey cannot be observed
-        // through the current workbench. The pure-API pair/unpair contract is
-        // still exercised inline below for documentation, but with no inherited
-        // tree to assert against there is nothing UI-observable to keep, so we
-        // skip the whole test rather than half-migrate it.
-        test.skip(
-            true,
-            'workbench inherited-tree UI deferred to EW-641 slices C/E — re-enable when built',
-        );
         test.setTimeout(KB_PAGE_TIMEOUT);
 
         const token = await seededToken(request);
@@ -854,7 +801,7 @@ test.describe('Knowledge Base — inherited override lifecycle (deep, #1192)', (
             orgScopedPaths(await resolveInheritableViaAPI(request, token, workId, orgId)),
         ).toEqual(['legal/privacy.md', 'style/voice.md']);
         await page.goto(`/en/works/${workId}/kb`, { waitUntil: 'domcontentloaded' });
-        await expect(page.getByTestId('kb-shell')).toBeVisible({ timeout: 60_000 });
+        await expect(page.getByTestId('kb-workbench-shell')).toBeVisible({ timeout: 60_000 });
         await expect(page.getByTestId('kb-tree-inherited')).toBeVisible({ timeout: 30_000 });
         await expect(page.getByTestId('kb-tree-inherited-legal-privacy')).toBeVisible({
             timeout: 15_000,
@@ -884,8 +831,8 @@ test.describe('Knowledge Base — inherited override lifecycle (deep, #1192)', (
         // UI truth (unpaired): the inherited section unmounts entirely — the page
         // has no orgId to resolve inheritable docs against.
         await page.goto(`/en/works/${workId}/kb`, { waitUntil: 'domcontentloaded' });
-        await expect(page.getByTestId('kb-shell')).toBeVisible({ timeout: 60_000 });
-        await expect(page.getByTestId('kb-tree')).toBeVisible({ timeout: 30_000 });
+        await expect(page.getByTestId('kb-workbench-shell')).toBeVisible({ timeout: 60_000 });
+        await expect(page.getByTestId('kb-workbench-tree')).toBeVisible({ timeout: 30_000 });
         await expect(page.getByTestId('kb-tree-inherited')).toHaveCount(0, { timeout: 15_000 });
         await expect(page.getByTestId('kb-tree-inherited-legal-privacy')).toHaveCount(0, {
             timeout: 15_000,
@@ -904,7 +851,7 @@ test.describe('Knowledge Base — inherited override lifecycle (deep, #1192)', (
 
         // UI truth (re-paired): the inherited section + both rows re-mount.
         await page.goto(`/en/works/${workId}/kb`, { waitUntil: 'domcontentloaded' });
-        await expect(page.getByTestId('kb-shell')).toBeVisible({ timeout: 60_000 });
+        await expect(page.getByTestId('kb-workbench-shell')).toBeVisible({ timeout: 60_000 });
         await expect(page.getByTestId('kb-tree-inherited')).toBeVisible({ timeout: 30_000 });
         await expect(page.getByTestId('kb-tree-inherited-legal-privacy')).toBeVisible({
             timeout: 15_000,

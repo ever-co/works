@@ -14,15 +14,14 @@ import {
     resolveGenerationProfile,
     type SiteContentProfile,
 } from './generation-profile';
-import { entrySlug } from './site-content.normalize';
 import { isRenderableSiteContent } from './imported-site-content';
 import type { SiteContent } from './site-content.types';
+import { publishedSlugOf } from './site-path';
 import {
     WEB_TEMPLATE_BLOG_DIR,
     WEB_TEMPLATE_PAGES_DIR,
     WEB_TEMPLATE_PAGES_INDEX_PATH,
     WEB_TEMPLATE_SITE_CONFIG_PATH,
-    isSafePostSlug,
     postDate,
     renderPageFile,
     renderPostFile,
@@ -321,10 +320,7 @@ export class SiteContentWebsiteRendererService {
         const author = site?.author ?? (site ? `The ${site.name} team` : '');
         const posts: RenderablePost[] = [];
         for (const item of items) {
-            // The stored slug is the item's folder name; an older item may
-            // carry one the template cannot use as a file name.
-            const slug =
-                item.slug && isSafePostSlug(item.slug) ? item.slug : entrySlug(item.name ?? '');
+            const slug = publishedSlugOf(item);
             // The redacted .md body is the one written for publishing.
             const markdown =
                 (item.slug

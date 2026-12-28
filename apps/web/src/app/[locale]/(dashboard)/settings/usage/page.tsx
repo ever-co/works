@@ -13,16 +13,19 @@ import {
 import {
     COSTS_DEFAULT_WINDOW_DAYS,
     parseCostsWindowDays,
+    type CostsBreakdown,
     type CostsByAgent,
+    type CostsByMeter,
     type CostsByModel,
     type CostsDaily,
     type CostsSummary,
     type CostsTopRuns,
 } from '@/lib/api/costs.shared';
-import { parseUsageTab, USAGE_TAB_COSTS } from '@/lib/api/usage-tabs.shared';
+import { parseUsageTab, USAGE_TAB_BREAKDOWN, USAGE_TAB_COSTS } from '@/lib/api/usage-tabs.shared';
 import { UsageCreditsSettings } from '@/components/settings/UsageCreditsSettings';
 import { UsageTabs } from '@/components/settings/usage/UsageTabs';
 import { CostsSettings } from '@/components/settings/costs/CostsSettings';
+import { UsageBreakdown } from '@/components/settings/usage/breakdown/UsageBreakdown';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('metadata.pages');
@@ -51,6 +54,9 @@ interface UsageSettingsPageProps {
  * per-Agent and per-model breakdowns and the most expensive runs. The
  * two tabs fetch DISJOINT endpoint sets and only the active one is
  * loaded, so adding this tab costs the Overview arm nothing.
+ *
+ * Breakdown tab — `?tab=breakdown` renders what the same rolling windows were
+ * spent on: by tool, by Mission and by kind of cost, with its own endpoints.
  */
 export default async function UsageSettingsPage({ searchParams }: UsageSettingsPageProps) {
     const params = await searchParams;
@@ -75,6 +81,24 @@ export default async function UsageSettingsPage({ searchParams }: UsageSettingsP
                 <CostsSettings
                     initialWindowDays={windowDays}
                     initialSnapshot={{ summary, daily, byAgent, byModel, topRuns }}
+                />
+            </UsageTabs>
+        );
+    }
+
+    if (tab === USAGE_TAB_BREAKDOWN) {
+        const windowDays = parseCostsWindowDays(params.windowDays) ?? COSTS_DEFAULT_WINDOW_DAYS;
+        const [byTool, byMission, byMeter] = await Promise.all([
+            costsAPI.byTool({ windowDays }).catch((): CostsBreakdown | null => null),
+            costsAPI.byMission({ windowDays }).catch((): CostsBreakdown | null => null),
+            costsAPI.byMeter({ windowDays }).catch((): CostsByMeter | null => null),
+        ]);
+
+        return (
+            <UsageTabs active={USAGE_TAB_BREAKDOWN}>
+                <UsageBreakdown
+                    initialWindowDays={windowDays}
+                    initialSnapshot={{ byTool, byMission, byMeter }}
                 />
             </UsageTabs>
         );

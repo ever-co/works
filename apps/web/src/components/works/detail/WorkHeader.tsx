@@ -16,6 +16,7 @@ import { ShinyText } from '@/components/ui/ShinyText';
 import { AnimatedClock } from '@/components/ui/AnimatedClock';
 import { WorkAgentsDropdown } from './WorkAgentsDropdown';
 import { WorkPauseControl } from './WorkPauseControl';
+import { WorkHeaderMenu } from './WorkHeaderMenu';
 import { WorkKindBadge } from '../shared/WorkKindBadge';
 import { AppSourceRelation } from '../app/AppSourceRelation';
 import type { AppSourceRelationSummary } from '@/lib/works/app-source-relation';
@@ -131,6 +132,8 @@ export function WorkHeader({
                                     {t(`role.${role}`)}
                                 </span>
                             )}
+
+                            {isShared && <WorkHeaderMenu workId={work.id} workName={work.name} />}
                         </div>
 
                         {/* Description */}

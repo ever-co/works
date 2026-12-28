@@ -18,6 +18,7 @@ import { downloadFromUrl } from './downloadFromUrl';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 import { TextArrow } from '@/components/ui/text-arrow';
+import { useItemsContext } from './ItemsContext';
 
 interface ItemImportWizardProps {
     workId: string;
@@ -41,6 +42,7 @@ interface ImportRowData {
     brand?: string;
     brand_logo_url?: string;
     images?: string[];
+    price?: string;
 }
 
 interface ImportRowValidation {
@@ -90,6 +92,7 @@ const CANONICAL_FIELDS = [
     'brand_logo_url',
     'images',
 ] as const;
+const STORE_FIELDS = [...CANONICAL_FIELDS, 'price'] as const;
 const SKIP_OPTION = '__skip__';
 const PREVIEW_ROWS = 200;
 
@@ -550,6 +553,8 @@ interface MappingStepProps {
 }
 
 function MappingStep({ headers, mapping, onMappingChange }: MappingStepProps) {
+    const { hasPrice } = useItemsContext();
+    const fields = hasPrice ? STORE_FIELDS : CANONICAL_FIELDS;
     const t = useTranslations('dashboard.workDetail.items.import');
     const usedTargets = useMemo(() => {
         const counts: Record<string, number> = {};
@@ -605,7 +610,7 @@ function MappingStep({ headers, mapping, onMappingChange }: MappingStepProps) {
                                         )}
                                     >
                                         <option value={SKIP_OPTION}>{t('mapping.skip')}</option>
-                                        {CANONICAL_FIELDS.map((field) => (
+                                        {fields.map((field) => (
                                             <option key={field} value={field}>
                                                 {field}
                                             </option>
@@ -787,6 +792,11 @@ function ConfirmStep({
                             ? t('confirm.skipHint', { count: summary.duplicates })
                             : t('confirm.updateHint', { count: summary.duplicates })}
                     </p>
+                    {duplicateStrategy === 'update' && (
+                        <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1">
+                            {t('confirm.updateKeeps')}
+                        </p>
+                    )}
                 </div>
                 <div>
                     <label className="block text-xs font-medium text-text-muted dark:text-text-muted-dark mb-1.5">

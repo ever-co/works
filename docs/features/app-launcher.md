@@ -49,7 +49,8 @@ Your arrangement is yours. It is stored per person, and the launcher offers thre
   message telling you the budget is spent.
 - **Hide** takes a tile out of the panel without touching the Work or the app. A hidden tile is still there in
   **Manage apps**, and the Ever app you are currently looking at stays visible while you are looking at it — you
-  cannot hide the surface you are standing on.
+  cannot hide the surface you are standing on. When you have hidden every app of your own, the panel says
+  **You've hidden all your apps.** and **Manage apps** right under it brings you to the list where you show them again.
 - **Order** sets the position of a tile inside its section.
 
 Pins and order for **Works** are per Organization: the same person in two Organizations can arrange the same Work
@@ -74,7 +75,7 @@ read your apps (`apps:read`). That read:
   need your own Ever Works session.
 
 The contract such an app builds against is published as an OpenAPI document,
-[`apw-11.openapi.yaml`](../specs/features/app-works/contracts/openapi/apw-11.openapi.yaml).
+[`apw-11.openapi.yaml`](https://github.com/ever-co/works/blob/develop/docs/specs/features/app-works/contracts/openapi/apw-11.openapi.yaml).
 
 ## What the launcher does not do
 

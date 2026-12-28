@@ -9,8 +9,9 @@
 
 export const USAGE_TAB_OVERVIEW = 'overview';
 export const USAGE_TAB_COSTS = 'costs';
+export const USAGE_TAB_BREAKDOWN = 'breakdown';
 
-export const USAGE_TABS = [USAGE_TAB_OVERVIEW, USAGE_TAB_COSTS] as const;
+export const USAGE_TABS = [USAGE_TAB_OVERVIEW, USAGE_TAB_COSTS, USAGE_TAB_BREAKDOWN] as const;
 export type UsageTab = (typeof USAGE_TABS)[number];
 
 /**

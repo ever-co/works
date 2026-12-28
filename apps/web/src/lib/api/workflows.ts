@@ -66,6 +66,17 @@ export const workflowsAPI = {
         );
     },
 
+    cancelRun(runId: string) {
+        return toApiResult(() =>
+            serverMutation<WorkflowRunDetail>({
+                endpoint: `/workflows/runs/${encodeURIComponent(runId)}/cancel`,
+                data: {},
+                method: 'POST',
+                wrapInData: false,
+            }),
+        );
+    },
+
     setStatus(id: string, status: WorkflowStatus) {
         return toApiResult(() =>
             serverMutation<WorkflowRow>({

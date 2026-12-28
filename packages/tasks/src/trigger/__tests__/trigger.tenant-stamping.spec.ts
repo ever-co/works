@@ -39,6 +39,7 @@ const {
     kbReembedWorkTriggerMock,
     notificationChannelDeliveryTriggerMock,
     memoryFactEmbedTriggerMock,
+    skillCaptureTriggerMock,
 } = vi.hoisted(() => {
     return {
         configureMock: vi.fn(),
@@ -67,6 +68,7 @@ const {
         kbReembedWorkTriggerMock: vi.fn().mockResolvedValue({ id: 'run_kbr' }),
         notificationChannelDeliveryTriggerMock: vi.fn().mockResolvedValue({ id: 'run_ncd' }),
         memoryFactEmbedTriggerMock: vi.fn().mockResolvedValue({ id: 'run_mfe' }),
+        skillCaptureTriggerMock: vi.fn().mockResolvedValue({ id: 'run_skc' }),
     };
 });
 
@@ -138,6 +140,9 @@ vi.mock('../../tasks/trigger/notification-channel-delivery.task', () => ({
 }));
 vi.mock('../../tasks/trigger/memory-fact-embed.task', () => ({
     memoryFactEmbedTask: { trigger: memoryFactEmbedTriggerMock },
+}));
+vi.mock('../../tasks/trigger/skill-capture-from-run.task', () => ({
+    skillCaptureFromRunTask: { trigger: skillCaptureTriggerMock },
 }));
 
 import { TriggerService } from '../trigger.service';
@@ -341,6 +346,28 @@ describe('TriggerService per-tenant stamping (EW-742 P3.2 T22)', () => {
             // so the whole key is the tenantId.
             expect(opts.concurrencyKey).toBe(TENANT_ID);
             expect((opts.tags as string[])[0]).toBe(`tenant:${TENANT_ID}`);
+        });
+
+        it('dispatchSkillCapture gets stamped through the Proxy', async () => {
+            const view = provider.bindToTenant(SNAPSHOT);
+            const dispatchers = view.dispatchers as {
+                dispatchSkillCapture: (p: unknown) => Promise<string | null>;
+            };
+            const draft = { skillId: 's1', runId: 'r1', userId: 'u1' };
+
+            await expect(dispatchers.dispatchSkillCapture(draft)).resolves.toBe('run_skc');
+
+            const [payload, opts] = skillCaptureTriggerMock.mock.calls[0] as [
+                unknown,
+                Record<string, unknown>,
+            ];
+            expect(payload).toEqual(draft);
+            expect(opts.concurrencyKey).toBe(TENANT_ID);
+            expect(opts.tags).toEqual([
+                `tenant:${TENANT_ID}`,
+                'skill-capture-from-run',
+                'skill:s1',
+            ]);
         });
 
         // AW-07 — the memory-fact embed dispatcher is on the same registry

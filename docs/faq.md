@@ -53,7 +53,7 @@ You do not have to create one to get started: the built-in **Work Agent** turns 
 
 1. Sidebar → **Teams** → **Agents** tab → **+ New Agent**.
 2. Give it a name, a title and a `capabilities` description.
-3. Pick a provider and model, or keep your account default.
+3. Pick a provider and model, or keep the workspace default.
 4. Choose the scope — Tenant for a company-wide role, or one Mission / Idea / Work.
 5. Create it (it starts in `draft`), open the **Dashboard** tab and click **Start**, then set a heartbeat cadence and a budget.
 
@@ -84,7 +84,7 @@ Two values must be set before your first `docker compose up`, or the API exits d
 
 Both, and they talk to the same REST API.
 
-**From an AI assistant (MCP).** The Ever Works MCP server (`apps/mcp`) turns the API into tools: **243 whitelisted operations** across Works, generation, items, deployment, plugins, scheduling, comparisons, Tasks, Goals, Agents, the Fleet and more, plus the five `kb.*` Knowledge Base tools, `register_work` and `ping` (250 tools in all with `MCP_PRIVILEGED_TOOLS=true`; the privileged ones stay off by default). See [MCP Server](./features/mcp-server.md). It runs in `stdio` mode for desktop AI assistants and coding agents that speak MCP over stdio, or `streamable-http` for remote clients, and authenticates with an [API key](./features/api-keys.md) (`ew_live_…`).
+**From an AI assistant (MCP).** The Ever Works MCP server (`apps/mcp`) turns the API into tools: **251 whitelisted operations** across Works, generation, items, deployment, plugins, scheduling, comparisons, Tasks, Goals, Agents, the Fleet and more, plus the five `kb.*` Knowledge Base tools, `register_work` and `ping` (258 tools in all with `MCP_PRIVILEGED_TOOLS=true`; the privileged ones stay off by default). See [MCP Server](./features/mcp-server.md). It runs in `stdio` mode for desktop AI assistants and coding agents that speak MCP over stdio, or `streamable-http` for remote clients, and authenticates with an [API key](./features/api-keys.md) (`ew_live_…`).
 
 ```bash
 EVER_WORKS_API_KEY=ew_live_... pnpm --filter=ever-works-mcp start:stdio

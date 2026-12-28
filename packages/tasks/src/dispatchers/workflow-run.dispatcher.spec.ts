@@ -1,15 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-// `tasks` is the only SDK import this adapter should have. The mock factory
+// `tasks` and `runs` are the only SDK imports this adapter should have. The mock factory
 // deliberately does NOT provide `logger`: if the adapter reaches for the SDK
 // logger again, the import resolves to `undefined` and these tests fail rather
 // than quietly writing to a `NoopTaskLogger` in production.
 vi.mock('@trigger.dev/sdk', () => ({
     tasks: { trigger: vi.fn() },
+    runs: { cancel: vi.fn() },
 }));
 
 import { Logger } from '@nestjs/common';
-import { tasks } from '@trigger.dev/sdk';
+import { runs, tasks } from '@trigger.dev/sdk';
 import { workflowRunTriggerAdapter } from './workflow-run.dispatcher';
 
 const PAYLOAD = {
@@ -75,5 +76,20 @@ describe('workflowRunTriggerAdapter', () => {
         expect(result).toBeNull();
         expect(errorSpy).toHaveBeenCalledTimes(1);
         expect(errorSpy.mock.calls[0][0]).toContain('plain-string-failure');
+    });
+
+    it('cancels the job of a stopped run by the id of the job runtime', async () => {
+        vi.mocked(runs.cancel).mockResolvedValue({ id: 'run_abc' } as never);
+
+        await expect(workflowRunTriggerAdapter.cancelWorkflowRun?.('run_abc')).resolves.toBe(true);
+        expect(runs.cancel).toHaveBeenCalledWith('run_abc');
+    });
+
+    it('answers false, and never throws, when the job cannot be cancelled', async () => {
+        const warnSpy = vi.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+        vi.mocked(runs.cancel).mockRejectedValue(new Error('already finished'));
+
+        await expect(workflowRunTriggerAdapter.cancelWorkflowRun?.('run_abc')).resolves.toBe(false);
+        expect(warnSpy.mock.calls[0][0]).toContain('already finished');
     });
 });

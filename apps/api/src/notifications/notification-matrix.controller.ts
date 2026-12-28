@@ -10,15 +10,21 @@ import {
     Put,
     UseGuards,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiOperation, ApiProperty, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation, ApiProperty, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 import { ArrayMaxSize, IsArray, IsOptional, IsString, MaxLength } from 'class-validator';
 import {
     NOTIFICATION_CHOICE_ORIGIN_MATRIX,
+    NOTIFICATION_TEST_EMAIL_LIMIT,
+    NOTIFICATION_TEST_EMAIL_THROTTLED,
     type NotificationMatrixDto,
     type NotificationMatrixResetResultDto,
+    type NotificationTestEmailResultDto,
 } from '@ever-works/contracts';
 import { AuthSessionGuard, CurrentUser } from '../auth';
 import { AuthenticatedUser } from '@src/auth/types/auth.types';
+import { ThrottleRefusal } from '@src/config/throttle-refusal';
+import { NotificationEmailSenderService } from './notification-email-sender.service';
 import { NotificationMatrixService } from './notification-matrix.service';
 import { NotificationPreferencesService } from './notification-preferences.service';
 
@@ -58,6 +64,14 @@ export class SetNotificationMatrixEventBody {
     channelIds: string[];
 }
 
+/** Counted per person: the throttler's own tiers are named, so `default` would limit nothing. */
+const TEST_EMAIL_THROTTLE = {
+    long: {
+        limit: NOTIFICATION_TEST_EMAIL_LIMIT.max,
+        ttl: NOTIFICATION_TEST_EMAIL_LIMIT.minutes * 60_000,
+    },
+};
+
 /**
  * Attention controls (AW-13) — the notification matrix API.
  *
@@ -75,6 +89,7 @@ export class NotificationMatrixController {
     constructor(
         private readonly matrix: NotificationMatrixService,
         private readonly preferences: NotificationPreferencesService,
+        private readonly emailSender: NotificationEmailSenderService,
     ) {}
 
     @Get('matrix')
@@ -114,5 +129,26 @@ export class NotificationMatrixController {
         @Body() body: ResetNotificationMatrixBody,
     ): Promise<NotificationMatrixResetResultDto> {
         return this.matrix.reset(auth.userId, body?.eventKeys);
+    }
+
+    @Post('test-email')
+    @HttpCode(HttpStatus.OK)
+    @Throttle(TEST_EMAIL_THROTTLE)
+    @ThrottleRefusal(NOTIFICATION_TEST_EMAIL_THROTTLED)
+    @ApiOperation({
+        summary: 'Send one test email to my own address, through the sender of real notifications',
+    })
+    @ApiResponse({
+        status: 200,
+        description: 'Whether the email was sent, to which address, and why not otherwise',
+    })
+    @ApiResponse({
+        status: 429,
+        description: '`too_many_test_emails` with `retryAfterSeconds`',
+    })
+    async sendTestEmail(
+        @CurrentUser() auth: AuthenticatedUser,
+    ): Promise<NotificationTestEmailResultDto> {
+        return this.emailSender.sendTest(auth.userId);
     }
 }

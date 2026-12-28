@@ -1,3 +1,5 @@
+import { BadRequestException } from '@nestjs/common';
+import { KB_BASE_CONTENT_HASH_HEADER } from '@ever-works/contracts';
 import type { KbReviewState } from '@ever-works/agent/entities';
 import type { AuthenticatedUser } from '@src/auth/types/auth.types';
 import { isHumanSession } from '../auth/machine-principal';
@@ -25,4 +27,36 @@ export function nonSessionKbReviewState(auth: AuthenticatedUser): { reviewState?
     return !isHumanSession(auth) && kbNonSessionWritesProposed()
         ? { reviewState: 'proposed' as KbReviewState }
         : {};
+}
+
+/**
+ * The `KB_BASE_CONTENT_HASH_HEADER` value: `undefined` when the header is
+ * absent or empty (no check), 400 `KbBaseContentHashInvalid` when it is not a
+ * SHA-256 hex digest (what `KbDocumentDto.contentHash` carries).
+ */
+export function parseKbBaseContentHash(raw: string | string[] | undefined): string | undefined {
+    const value = (Array.isArray(raw) ? raw[0] : raw)?.trim();
+    if (!value) return undefined;
+    if (/^[0-9a-f]{64}$/i.test(value)) return value.toLowerCase();
+    throw new BadRequestException({
+        statusCode: 400,
+        error: 'Bad Request',
+        code: 'KbBaseContentHashInvalid',
+        message: `${KB_BASE_CONTENT_HASH_HEADER} must be a SHA-256 hex digest: ${value.slice(0, 80)}`,
+    });
+}
+
+/** Whether an update touches what a model reads (title, body, description, class). */
+export function changesKbContent(body: {
+    title?: unknown;
+    body?: unknown;
+    description?: unknown;
+    class?: unknown;
+}): boolean {
+    return (
+        body.title !== undefined ||
+        body.body !== undefined ||
+        body.description !== undefined ||
+        body.class !== undefined
+    );
 }

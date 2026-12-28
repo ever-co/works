@@ -22,7 +22,7 @@ vi.mock('../constants', () => ({
     WEB_URL: 'https://app.example',
 }));
 
-import { getLoginDefaultWorkspaceHref, serverFetch } from './server-api';
+import { getLoginDefaultWorkspaceHref, serverFetch, serverMutation } from './server-api';
 
 describe('serverFetch workspace scope transport', () => {
     beforeEach(() => {
@@ -72,6 +72,35 @@ describe('serverFetch workspace scope transport', () => {
         expect(fetch).not.toHaveBeenCalled();
     });
 
+    it('asks for the Organization the person chose on the page, not the one of its address', async () => {
+        headersMock.mockResolvedValue(
+            new Headers({ host: 'app.example', [BROWSER_WORKSPACE_SCOPE_HEADER]: 'org:ever' }),
+        );
+
+        await serverMutation({
+            endpoint: '/email/organization/send-policy',
+            method: 'PATCH',
+            data: { defaultMode: 'draft-review' },
+            wrapInData: false,
+            organizationSlug: 'yo-inc',
+        });
+
+        const init = vi.mocked(fetch).mock.calls[0][1];
+        expect(new Headers(init?.headers).get(API_SCOPE_HEADER)).toBe('yo-inc');
+        expect(init).not.toHaveProperty('organizationSlug');
+    });
+
+    it('sends nothing for a chosen Organization without a valid name', async () => {
+        headersMock.mockResolvedValue(
+            new Headers({ host: 'app.example', [BROWSER_WORKSPACE_SCOPE_HEADER]: 'org:ever' }),
+        );
+
+        await expect(
+            serverFetch('/email/organization/send-policy', { organizationSlug: '' }),
+        ).rejects.toThrow('Invalid workspace scope');
+        expect(fetch).not.toHaveBeenCalled();
+    });
+
     it('allows a server-owned public auth call to select personal scope explicitly', async () => {
         headersMock.mockResolvedValue(new Headers({ host: 'app.example' }));
 
@@ -99,6 +128,20 @@ describe('serverFetch workspace scope transport', () => {
 
         const init = vi.mocked(fetch).mock.calls[0][1];
         expect(new Headers(init?.headers).get('x-ever-locale')).toBe('ar');
+    });
+
+    it('tells the API which browser signs in, and keeps it out of all other calls', async () => {
+        headersMock.mockResolvedValue(
+            new Headers({ host: 'app.example', 'user-agent': 'Firefox/140.0' }),
+        );
+        const call = { method: 'POST', body: '{}', publicRouteScope: 'personal' } as const;
+
+        await serverFetch('/auth/login', call);
+        await serverFetch('/works/public', call);
+
+        const [signIn, other] = vi.mocked(fetch).mock.calls.map(([, init]) => init?.headers);
+        expect(new Headers(signIn).get('user-agent')).toBe('Firefox/140.0');
+        expect(new Headers(other).has('user-agent')).toBe(false);
     });
 
     it('sends no language when the page names none of ours', async () => {

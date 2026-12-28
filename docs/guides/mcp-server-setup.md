@@ -17,7 +17,7 @@ Dashboard routes are written the way the address bar shows them: the dashboard k
 flowchart LR
     K["1 · API key<br/>/settings/api-keys"] --> C["2 · Client config<br/>stdio or HTTP"]
     C --> S["Ever Works MCP server<br/>apps/mcp"]
-    S --> W["OpenAPI tools<br/>243 whitelisted verbs"]
+    S --> W["OpenAPI tools<br/>251 whitelisted verbs"]
     S --> KB["kb.* tools<br/>5 document verbs"]
     S --> R["register_work<br/>+ ping"]
     W --> API["Ever Works API"]
@@ -55,6 +55,8 @@ Keys are per user, carry your permissions, and are the only credential the stdio
 3. Optionally pick an Expiration: 30 days, 90 days or 1 year (the default is Never). Through the API, `expiresAt` must be in the future.
 4. Copy the key **immediately**. It looks like `ew_live_` followed by 64 hex characters (76 characters in total) and it is shown once — after that only the 12-character display prefix (`ew_live_a1b2`) is stored in the clear.
 5. Store it in your secrets manager or your client's env block, never in a repository.
+
+When the installation runs a remote MCP server, the same page and the dialog of the new key show a ready configuration for it: copy it and skip to [step 5](#5-streamable-http-mode-and-the-hosted-endpoint).
 
 Prefer the API? `POST /api/auth/api-keys` with a JWT returns the same envelope:
 
@@ -173,13 +175,14 @@ EVER_WORKS_API_URL=https://api.ever.works \
 pnpm --filter=ever-works-mcp start:http
 ```
 
-| Detail        | Value                                                                                         |
-| ------------- | --------------------------------------------------------------------------------------------- |
-| MCP endpoint  | `POST /mcp` on the configured port (default `3200`)                                           |
-| Session model | Stateless, JSON responses enabled — no session id to carry between calls                      |
-| Health check  | `GET /health` → `{"status":"ok"}`                                                             |
-| Credentials   | `Authorization: Bearer <shared key>` and/or `x-ever-works-jwt: <user JWT>`                    |
-| Browser CORS  | Only allow-listed origins are echoed; non-browser clients send no `Origin` and are unaffected |
+| Detail        | Value                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------ |
+| MCP endpoint  | `POST /mcp` on the configured port (default `3200`)                                              |
+| Session model | Stateless, JSON responses enabled — no session id to carry between calls                         |
+| Health check  | `GET /health` → `{"status":"ok"}`                                                                |
+| Credentials   | `Authorization: Bearer <shared key>` and/or `x-ever-works-jwt: <API key or user JWT>`            |
+| Organization  | `x-ever-works-scope: <slug>` (optional), see [Choose the Organization](#choose-the-organization) |
+| Browser CORS  | Only allow-listed origins are echoed; non-browser clients send no `Origin` and are unaffected    |
 
 A remote-server entry in a client's config file usually looks like this:
 
@@ -190,7 +193,7 @@ A remote-server entry in a client's config file usually looks like this:
 			"type": "http",
 			"url": "https://mcp.ever.works/mcp",
 			"headers": {
-				"x-ever-works-jwt": "<your-ever-works-jwt>"
+				"x-ever-works-jwt": "ew_live_your_key_here"
 			}
 		}
 	}
@@ -208,16 +211,45 @@ The HTTP transport puts a guard in front of every tool call. `EVER_WORKS_MCP_AUT
 | `per-user-jwt`   | **Rejected** if present | Required                             | The caller (JWT forwarded)                      |
 | `hybrid`         | Accepted                | Accepted, and preferred when present | Caller if a JWT is present, else the shared key |
 
+The `x-ever-works-jwt` header takes a personal `ew_live_` API key as well as a user JWT.
+
 Two rules follow from that, and they surprise people:
 
 - **`hybrid` and `shared-key` are refused in production.** Booting with `NODE_ENV=production` and either mode throws at startup, on purpose: a single ambient key with no per-user identity is not an acceptable production posture. Use `per-user-jwt` (recommended) or `shared-key-jwt`.
 - **The shared key is compared in constant time**, and a JWT is never verified by the MCP server — it is forwarded to the API, which is the only thing that validates it. The MCP server is a transport, not an authority.
 
+### Choose the Organization
+
+Without a choice, every tool call runs in your personal workspace, so a question about the Tasks of your company answers with an empty list. Add one header to the entry in your client's config file to work inside an Organization:
+
+```json
+{
+	"mcpServers": {
+		"ever-works": {
+			"type": "http",
+			"url": "https://mcp.ever.works/mcp",
+			"headers": {
+				"x-ever-works-jwt": "ew_live_your_key_here",
+				"x-ever-works-scope": "acme"
+			}
+		}
+	}
+}
+```
+
+- The value is the Organization's slug, the part after `/org/` in the dashboard's address, or `@personal` for your personal workspace. Ask the client to call `list_organizations` to see the slugs you can use.
+- The header belongs to your connection only. Two people who use the same server at the same time each stay in their own Organization.
+- It selects, it never grants: the API refuses an Organization you don't belong to. A value that cannot be a slug (`Acme Inc`) is answered with a `400` that names the header.
+- To work in two Organizations, add the server twice under two names with a different value each.
+- A server whose operator set `EVER_WORKS_SCOPE_SLUG` stays pinned to that Organization and ignores the header. The stdio transport has no headers: set the variable there.
+
 ### The hosted endpoint
 
 Ever Works operates a hosted server at **`https://mcp.ever.works`** — the ingress in `.deploy/k8s/k8s-manifest.mcp.prod.yaml` routes it to the MCP service on port 3200, and the A2A Agent Card at `https://api.ever.works/.well-known/agent.json` advertises it as the MCP home of `register_work`.
 
-The production manifest pins `EVER_WORKS_MCP_AUTH_MODE=per-user-jwt`. That has one practical consequence: **the hosted endpoint takes a per-user JWT in `x-ever-works-jwt`, and refuses an `ew_live_` API key** (`Shared API key not accepted in auth mode per-user-jwt`). Your `ew_live_` key is the credential for a server _you_ run — stdio locally, or your own HTTP deployment. If you want key-based access, run the server yourself; the config in step 4 is all it takes.
+The production manifest pins `EVER_WORKS_MCP_AUTH_MODE=per-user-jwt`. That has one practical consequence: **your credential goes into the `x-ever-works-jwt` header**. Your `ew_live_` API key works there: the server passes it on and the API checks it. The same key in the `Authorization` header is refused (`Shared API key not accepted in auth mode per-user-jwt`), because that header is for the shared key of a server's operator.
+
+The quickest way is **Settings → API Keys** in the dashboard: the **Connect your AI assistant** card holds the address and a configuration block to copy, and the dialog of a new key shows the same block with the key filled in.
 
 ## 6. What the server exposes
 
@@ -225,38 +257,40 @@ Four families of tools, from three different sources.
 
 | Family                    | Count | Source                                    | Examples                                                        |
 | ------------------------- | ----- | ----------------------------------------- | --------------------------------------------------------------- |
-| OpenAPI-whitelisted verbs | 243   | `apps/mcp/src/openapi-tools/whitelist.ts` | `list_works`, `generate_items`, `deploy_work`, `create_mission` |
+| OpenAPI-whitelisted verbs | 251   | `apps/mcp/src/openapi-tools/whitelist.ts` | `list_works`, `generate_items`, `deploy_work`, `create_mission` |
 | Knowledge Base            | 5     | `apps/mcp/src/tools/kb/`                  | `kb.list`, `kb.get`, `kb.create`, `kb.update`, `kb.lock`        |
 | Zero-friction onboarding  | 1     | `apps/mcp/src/register-work.tool.ts`      | `register_work`                                                 |
 | Health                    | 1     | `apps/mcp/src/ping.tool.ts`               | `ping`                                                          |
 
-The 243 whitelisted verbs are not hand-written. At startup the server loads the API's OpenAPI spec, matches each whitelist entry against it, and derives the tool's parameters, types and description from the spec — so a tool's schema is never out of step with the endpoint behind it. An entry with no matching operation is skipped with a warning rather than registered half-formed.
+The 251 whitelisted verbs are not hand-written. At startup the server loads the API's OpenAPI spec, matches each whitelist entry against it, and derives the tool's parameters, types and description from the spec — so a tool's schema is never out of step with the endpoint behind it. An entry with no matching operation is skipped with a warning rather than registered half-formed.
 
-43 of the 243 stay off by default. `apps/mcp/src/openapi-tools/privileged-tools.ts` lists the verbs that deploy, enable a plugin or change its settings, start paid or autonomous runs, delete or hide data, bill a cloud computer, or change a live App Work. While `MCP_PRIVILEGED_TOOLS` is off (the default) they are not registered at all, and the HTTP transport logs which ones it held back, so a default server offers at most 200 whitelisted verbs. With the switch off, a few registered verbs also lose arguments or values: `create_task` and `update_task` lose `agentId` and `scheduledAt`, `create_mission` and `update_mission` lose `schedule`, `autoBuildWorks` and `guardrailsOverride`, `transition_task` refuses a move to `in_progress`, `in_review` or `done`, and `post_task_chat_message` refuses a body with an `@mention`. Turn the switch on only on a server whose clients you trust with owner-level powers.
+43 of the 251 stay off by default. `apps/mcp/src/openapi-tools/privileged-tools.ts` lists the verbs that deploy, enable a plugin or change its settings, start paid or autonomous runs, delete or hide data, bill a cloud computer, or change a live App Work. While `MCP_PRIVILEGED_TOOLS` is off (the default) they are not registered at all, and the HTTP transport logs which ones it held back, so a default server offers at most 208 whitelisted verbs. With the switch off, a few registered verbs also lose arguments or values: `create_task` and `update_task` lose `agentId` and `scheduledAt`, `create_mission` and `update_mission` lose `schedule`, `autoBuildWorks` and `guardrailsOverride`, `transition_task` refuses a move to `in_progress`, `in_review` or `done`, and `post_task_chat_message` refuses a body with an `@mention`. Turn the switch on only on a server whose clients you trust with owner-level powers.
 
 ### The whitelisted verbs, by group
 
-| Group           | Tools | What they cover                                                                                                                                                                                                                                                                                                     |
-| --------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Works**       | 12    | `list_works`, `create_work`, `get_work`, `update_work`, `delete_work`, `get_work_config`, `get_work_items`, `get_categories_tags`, `get_work_history`, `regenerate_markdown`, `update_website`, `process_community_prs`                                                                                             |
-| **Generation**  | 4     | `generate_items`, `update_items`, `generate_work_details`, `get_generator_form`                                                                                                                                                                                                                                     |
-| **Items**       | 4     | `submit_item`, `remove_item`, `update_item`, `extract_item_details`                                                                                                                                                                                                                                                 |
-| **Deploy**      | 4     | `deploy_work`, `list_domains`, `list_deploy_providers`, `check_deploy_capability`                                                                                                                                                                                                                                   |
-| **Plugins**     | 5     | `list_plugins`, `get_plugin`, `enable_plugin`, `disable_plugin`, `update_plugin_settings`                                                                                                                                                                                                                           |
-| **Scheduling**  | 4     | `get_schedule`, `update_schedule`, `cancel_schedule`, `run_scheduled_update`                                                                                                                                                                                                                                        |
-| **Comparisons** | 5     | `list_comparisons`, `get_comparison`, `generate_comparison`, `generate_manual_comparison`, `delete_comparison`                                                                                                                                                                                                      |
-| **Missions**    | 14    | `list_missions`, `create_mission`, `get_mission`, `get_mission_budget`, `update_mission`, `delete_mission`, `pause_mission`, `resume_mission`, `complete_mission`, `clone_mission`, `run_mission_now`, `list_mission_works`, `attach_work_to_mission`, `detach_work_from_mission`                                   |
-| **Ideas**       | 16    | `create_idea`, `list_ideas`, `get_ideas_refresh_status`, `refresh_ideas`, `get_idea_preferences`, `update_idea_preferences`, `get_idea`, `get_idea_budget`, `dismiss_idea`, `get_idea_build_options`, `set_idea_build_choices`, `build_idea`, `retry_idea`, `rebuild_idea`, `improve_work_with_idea`, `accept_idea` |
-| **Usage**       | 1     | `get_account_usage`                                                                                                                                                                                                                                                                                                 |
-| **Tasks**       | 23    | `list_tasks`, `create_task`, `get_task`, `update_task`, `delete_task`, `transition_task`, `assign_task`, `reject_task`, `run_task`, `run_tasks_batch`, plus chat, subtasks, activity, run candidates, reviewers, approvers, relations, escalations, the diff, discarding the branch, pull-request status and spend  |
-| **Inbox**       | 7     | `list_inbox`, `get_inbox_unread_count`, `get_inbox_item`, `mark_inbox_item_read`, `archive_inbox_item`, `unarchive_inbox_item`, `delete_inbox_item`                                                                                                                                                                 |
-| **Goals**       | 10    | `list_goals`, `create_goal`, `get_goal`, `update_goal`, `get_goal_samples`, `activate_goal`, `pause_goal`, `evaluate_goal_now`, `update_goal_limits`, `propose_goal_dod`                                                                                                                                            |
-| **Fleet**       | 8     | `list_fleet_nodes`, `get_fleet_node`, `get_fleet_runner_status`, `get_fleet_execution_preferences`, `get_agent_node_affinity`, `set_agent_node_affinity`, `clear_agent_node_affinity`, `drain_fleet_node`                                                                                                           |
-| **Computers**   | 81    | The `fleet_*` tools for your own computers: status and health, checkouts, sessions, logs, files, desktop displays, commands, schedules, ports, virtual and cloud computers, Actions runners, services, processes, Docker, git identity, usage and long operations, plus `inbound_triggers_github_for_me`            |
-| **Agents**      | 13    | `list_agents`, `get_agent`, `list_agent_runs`, `get_agent_run`, `run_agent_now`, `cancel_agent_run`, `pause_agent`, `resume_agent`, `get_agent_budget`, and four read-only Agent Plugins lists                                                                                                                      |
-| **App Works**   | 32    | From `inspect_app_source` to `retry_app_readiness`: status, logs, deployments and rollback, builds, smoke checks, lifecycle, env, dependencies, spec, blueprints, licenses, the app catalogue, provisioning, changes and upstream sync                                                                              |
+| Group             | Tools | What they cover                                                                                                                                                                                                                                                                                                     |
+| ----------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Works**         | 12    | `list_works`, `create_work`, `get_work`, `update_work`, `delete_work`, `get_work_config`, `get_work_items`, `get_categories_tags`, `get_work_history`, `regenerate_markdown`, `update_website`, `process_community_prs`                                                                                             |
+| **Generation**    | 4     | `generate_items`, `update_items`, `generate_work_details`, `get_generator_form`                                                                                                                                                                                                                                     |
+| **Items**         | 4     | `submit_item`, `remove_item`, `update_item`, `extract_item_details`                                                                                                                                                                                                                                                 |
+| **Deploy**        | 4     | `deploy_work`, `list_domains`, `list_deploy_providers`, `check_deploy_capability`                                                                                                                                                                                                                                   |
+| **Plugins**       | 5     | `list_plugins`, `get_plugin`, `enable_plugin`, `disable_plugin`, `update_plugin_settings`                                                                                                                                                                                                                           |
+| **Scheduling**    | 4     | `get_schedule`, `update_schedule`, `cancel_schedule`, `run_scheduled_update`                                                                                                                                                                                                                                        |
+| **Comparisons**   | 5     | `list_comparisons`, `get_comparison`, `generate_comparison`, `generate_manual_comparison`, `delete_comparison`                                                                                                                                                                                                      |
+| **Missions**      | 14    | `list_missions`, `create_mission`, `get_mission`, `get_mission_budget`, `update_mission`, `delete_mission`, `pause_mission`, `resume_mission`, `complete_mission`, `clone_mission`, `run_mission_now`, `list_mission_works`, `attach_work_to_mission`, `detach_work_from_mission`                                   |
+| **Ideas**         | 16    | `create_idea`, `list_ideas`, `get_ideas_refresh_status`, `refresh_ideas`, `get_idea_preferences`, `update_idea_preferences`, `get_idea`, `get_idea_budget`, `dismiss_idea`, `get_idea_build_options`, `set_idea_build_choices`, `build_idea`, `retry_idea`, `rebuild_idea`, `improve_work_with_idea`, `accept_idea` |
+| **Usage**         | 1     | `get_account_usage`                                                                                                                                                                                                                                                                                                 |
+| **Tasks**         | 23    | `list_tasks`, `create_task`, `get_task`, `update_task`, `delete_task`, `transition_task`, `assign_task`, `reject_task`, `run_task`, `run_tasks_batch`, plus chat, subtasks, activity, run candidates, reviewers, approvers, relations, escalations, the diff, discarding the branch, pull-request status and spend  |
+| **Inbox**         | 7     | `list_inbox`, `get_inbox_unread_count`, `get_inbox_item`, `mark_inbox_item_read`, `archive_inbox_item`, `unarchive_inbox_item`, `delete_inbox_item`                                                                                                                                                                 |
+| **Goals**         | 10    | `list_goals`, `create_goal`, `get_goal`, `update_goal`, `get_goal_samples`, `activate_goal`, `pause_goal`, `evaluate_goal_now`, `update_goal_limits`, `propose_goal_dod`                                                                                                                                            |
+| **Fleet**         | 8     | `list_fleet_nodes`, `get_fleet_node`, `get_fleet_runner_status`, `get_fleet_execution_preferences`, `get_agent_node_affinity`, `set_agent_node_affinity`, `clear_agent_node_affinity`, `drain_fleet_node`                                                                                                           |
+| **Computers**     | 81    | The `fleet_*` tools for your own computers: status and health, checkouts, sessions, logs, files, desktop displays, commands, schedules, ports, virtual and cloud computers, Actions runners, services, processes, Docker, git identity, usage and long operations, plus `inbound_triggers_github_for_me`            |
+| **Activity**      | 7     | `search_workspace`, `list_feed`, `list_runs`, `get_run_stats`, `get_run_receipt`, `list_schedules`, `get_schedules_health`                                                                                                                                                                                          |
+| **Organizations** | 1     | `list_organizations`: the Organizations you belong to, with the slug for the `x-ever-works-scope` header                                                                                                                                                                                                            |
+| **Agents**        | 13    | `list_agents`, `get_agent`, `list_agent_runs`, `get_agent_run`, `run_agent_now`, `cancel_agent_run`, `pause_agent`, `resume_agent`, `get_agent_budget`, and four read-only Agent Plugins lists                                                                                                                      |
+| **App Works**     | 32    | From `inspect_app_source` to `retry_app_readiness`: status, logs, deployments and rollback, builds, smoke checks, lifecycle, env, dependencies, spec, blueprints, licenses, the app catalogue, provisioning, changes and upstream sync                                                                              |
 
-The first seven groups and the Tasks, Inbox, Goals, Fleet, Agents and App Works groups are described one by one in [MCP Server](../features/mcp-server.md); the computer tools follow [Fleet tools for Agents, the MCP server and the CLI](../features/fleet-agent-tools.md). The Mission, Idea and usage tools mirror the [Missions](../features/missions.md) and [Ideas](../features/ideas.md) lifecycles verb for verb, and every `/api/me/*` route behind them is ownership-gated server-side — a tool call can only ever reach your own rows.
+The first seven groups and the Tasks, Inbox, Goals, Fleet, Activity, Organizations, Agents and App Works groups are described one by one in [MCP Server](../features/mcp-server.md); the computer tools follow [Fleet tools for Agents, the MCP server and the CLI](../features/fleet-agent-tools.md). The Mission, Idea and usage tools mirror the [Missions](../features/missions.md) and [Ideas](../features/ideas.md) lifecycles verb for verb, and every `/api/me/*` route behind them is ownership-gated server-side — a tool call can only ever reach your own rows.
 
 `attach_work_to_mission` and `detach_work_from_mission` only record _how_ a Mission relates to a Work (`created`, `improves`, `operates`, `markets`, `researches`, `retires`). Attaching never transfers ownership and detaching never touches the Work itself.
 
@@ -264,7 +298,7 @@ The first seven groups and the Tasks, Inbox, Goals, Fleet, Agents and App Works 
 
 Tools carry MCP annotations, and good clients use them:
 
-- **113 whitelisted tools are marked `readOnlyHint: true`**: every `list_*` / `get_*` verb, the read-only `fleet_*` verbs and `inspect_app_source`. `kb.list` and `kb.get` carry it too. Safe to let a model call freely.
+- **121 whitelisted tools are marked `readOnlyHint: true`**: every `list_*` / `get_*` verb, `search_workspace`, the read-only `fleet_*` verbs and `inspect_app_source`. `kb.list` and `kb.get` carry it too. Safe to let a model call freely.
 - **35 whitelisted tools are marked `destructiveHint: true`**: `delete_work`, `cancel_schedule`, `delete_comparison`, `delete_mission`, `detach_work_from_mission`, `dismiss_idea`, `delete_task`, `discard_task_branch`, `delete_inbox_item`, `clear_agent_node_affinity`, `change_app_lifecycle`, and 24 `fleet_*` verbs that act on your computers. Clients that ask for confirmation ask on these. Ten of them are privileged, so a default server does not register them.
 
 Everything else is a write without a destructive hint: `create_work`, `create_task`, `generate_items`, `deploy_work` and friends change state, and some cost credits. A personal API key takes no scopes, so the limit is set on the server: the verbs that deploy or start paid runs stay off until `MCP_PRIVILEGED_TOOLS=true`.
@@ -319,16 +353,17 @@ Two notes on where this tool runs. Over **stdio** there is no transport guard, s
 
 ## 8. What is not exposed over MCP
 
-The whitelist is a deliberate list. It covers `/api/works/*`, `/api/deploy/*`, `/api/plugins/*`, `/api/extract-item-details`, `/api/me/missions/*`, `/api/me/work-proposals/*`, `/api/me/usage/account-wide`, `/api/tasks/*`, `/api/inbox/*`, `/api/me/goals/*`, `/api/fleet/*`, `/api/agents/*`, `/api/agent-plugins/*` (reads only), `/api/apps-catalog/*` and `/api/inbound-triggers/presets/github-for-me`, and nothing else.
+The whitelist is a deliberate list. It covers `/api/works/*`, `/api/deploy/*`, `/api/plugins/*`, `/api/extract-item-details`, `/api/me/missions/*`, `/api/me/work-proposals/*`, `/api/me/usage/account-wide`, `/api/tasks/*`, `/api/inbox/*`, `/api/me/goals/*`, `/api/fleet/*`, `/api/agents/*`, `/api/agent-plugins/*` (reads only), `/api/apps-catalog/*` and `/api/inbound-triggers/presets/github-for-me`, plus reads of `/api/workspace-search`, `/api/feed`, `/api/runs/*`, `/api/schedules/*` and the list of your Organizations (`GET /api/organizations`), and nothing else.
 
 So there are no MCP tools for:
 
-| Not over MCP                                                               | Use instead                                                                                                         |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Creating or configuring [Agents](../features/agents.md)                    | The dashboard, or the chat rail on any dashboard page — see [Platform Chat & Canvas](../features/platform-chat.md). |
-| Answering the gates on [Tasks](../features/tasks.md), Inbox items or Goals | The app: a person answers. See [MCP Server](../features/mcp-server.md#human-in-the-loop-gates-are-not-tools).       |
-| Teams, organizations, members, notifications, connections                  | The dashboard and the REST API.                                                                                     |
-| Memory decisions and review queues                                         | The dashboard (`/memory`), or the `kb.*` tools for per-Work documents.                                              |
+| Not over MCP                                                                   | Use instead                                                                                                         |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| Creating or configuring [Agents](../features/agents.md)                        | The dashboard, or the chat rail on any dashboard page — see [Platform Chat & Canvas](../features/platform-chat.md). |
+| Answering the gates on [Tasks](../features/tasks.md), Inbox items or Goals     | The app: a person answers. See [MCP Server](../features/mcp-server.md#human-in-the-loop-gates-are-not-tools).       |
+| Teams, creating or changing organizations, members, notifications, connections | The dashboard and the REST API.                                                                                     |
+| Running, pausing or resuming a schedule                                        | The Schedules page of the dashboard.                                                                                |
+| Memory decisions and review queues                                             | The dashboard (`/memory`), or the `kb.*` tools for per-Work documents.                                              |
 
 The chat rail is the intentional counterpart: it carries roughly 440 tools — the whole platform surface — acts as the logged-in user, confirms before anything irreversible, and refuses bulk operations. MCP is the narrower, remote-callable slice of the same platform.
 
@@ -345,12 +380,15 @@ If a whitelisted endpoint you need is missing, adding one is a small, reviewable
 | Far fewer tools than expected; logs show `not found in OpenAPI spec, skipping`       | The loaded spec does not contain those operations. In any deployed env (`NODE_ENV=production`) the live `/api/openapi.json` is disabled, so `EVER_WORKS_OPENAPI_SPEC_PATH` must point at a bundled spec. |
 | `deploy_work`, `generate_items` and other privileged tools are missing               | `MCP_PRIVILEGED_TOOLS` is off, the default; the HTTP transport logs the tools it held back at startup. The operator sets it to `true` on a server whose clients are trusted with owner-level powers.     |
 | `API Error (401)`                                                                    | Key revoked, expired, or wrong API URL. Re-check the key at `/settings/api-keys` and confirm `EVER_WORKS_API_URL` points at the right API.                                                               |
-| `Shared API key not accepted in auth mode per-user-jwt`                              | You sent an `ew_live_` key to a server pinned to per-user JWTs — the hosted endpoint, for one. Send `x-ever-works-jwt`, or run your own server.                                                          |
+| `Shared API key not accepted in auth mode per-user-jwt`                              | You sent your key in the `Authorization` header of a server that takes one credential per person, such as the hosted endpoint. Send it in `x-ever-works-jwt`.                                            |
 | `Per-user JWT required (x-ever-works-jwt header)`                                    | The server runs in `shared-key-jwt` or `per-user-jwt` mode and your client sent no JWT header.                                                                                                           |
 | `Refused: … unless the operator sets MCP_PRIVILEGED_TOOLS=true.`                     | The call would start agent work: a Task move to `in_progress`, `in_review` or `done`, or an `@mention` in Task chat. Make that move in the app, or write names without the `@`.                          |
 | `API Error (403)`                                                                    | Authenticated, but you have no role on that Work. Ask an owner to add you — see [Work Members](../features/work-members.md).                                                                             |
 | `API Error (404)` on a Mission or Idea tool                                          | Ownership-gated routes answer 404 rather than 403 for rows that are not yours. Check the id.                                                                                                             |
-| `API Error (400)` from a node-affinity tool                                          | Those tools need an Organization scope. Set `EVER_WORKS_SCOPE_SLUG` to the Organization slug on the server.                                                                                              |
+| `API Error (400)` from a node-affinity tool                                          | Those tools need an Organization scope. Send the slug in `x-ever-works-scope`, or set `EVER_WORKS_SCOPE_SLUG` on the server.                                                                             |
+| A list is empty although your Organization has rows                                  | The connection runs in your personal workspace. Send the Organization's slug in `x-ever-works-scope` ([step 5](#choose-the-organization)).                                                               |
+| `400` that names the `x-ever-works-scope` header                                     | The value is not a slug. Use the slug from `list_organizations`, or `@personal`.                                                                                                                         |
+| `Organization not found`, or `Slug '…' not found`                                    | The slug in `x-ever-works-scope` is not one of your Organizations. Take it from `list_organizations`, which answers even then.                                                                           |
 | `Request timed out after 30 seconds. The API server may be slow or unreachable.`     | Every upstream call is aborted at 30 seconds. Long generation runs are asynchronous by design: start them, then poll `get_work_history`.                                                                 |
 | A browser-based client is blocked by CORS                                            | Add its origin to `EVER_WORKS_MCP_ALLOWED_ORIGINS` (comma-separated). Non-browser clients send no `Origin` and never hit this.                                                                           |
 | Logs show `Tool name collision … skipping duplicate whitelist entry`                 | Two whitelist entries claim one tool name. The duplicate is skipped, never silently renamed — fix the entry.                                                                                             |

@@ -218,5 +218,11 @@
         "paidPlan": "paid plan",
         "eventTitle": "Billing",
         "action": "Manage billing"
+    },
+    "test-email": {
+        "title": "Test email",
+        "message": "Email works. Notifications you switch on for Email arrive at this address.",
+        "reason": "You get this because you asked for a test email in your notification settings.",
+        "action": "Open notification settings"
     }
 }

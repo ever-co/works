@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/common/PageHeader';
 import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/lib/constants';
 import type { SkillsPageData, SkillsPageFilters } from '@/lib/skills-page-data';
+import { SkillPackageButton } from './SkillPackageButton';
 import { SkillsPageClient } from './SkillsPageClient';
 
 /**
@@ -58,6 +59,7 @@ export async function SkillsSection({
                         >
                             {tSkills('list.browseTemplates')}
                         </Button>
+                        <SkillPackageButton />
                         <Button
                             href={ROUTES.DASHBOARD_SKILL_NEW}
                             size="sm"

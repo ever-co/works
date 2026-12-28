@@ -35,6 +35,7 @@ import { WorkInvitationService } from './work-invitation.service';
 import { WorkImportService } from './work-import.service';
 import { WorkAdvancedPromptsService } from './work-advanced-prompts.service';
 import { WorkTaxonomyService } from './work-taxonomy.service';
+import { WorkSiteContentService } from './work-site-content.service';
 import { GeneratorFormSchemaService } from './generator-form-schema.service';
 import { WorkWebsiteRepositoryStateService } from './work-website-repository-state.service';
 import { WorksConfigImportApplierService } from '@src/works-config/services/works-config-import-applier.service';
@@ -60,6 +61,7 @@ import { SettingsSchemaValidatorService } from '../plugins/services/settings-sch
 import { SubscriptionsModule } from '@src/subscriptions';
 import { RepositoryManagementService } from './repository-management.service';
 import { NotificationsModule } from '@src/notifications';
+import { BudgetsModule } from '@src/budgets/budgets.module';
 import {
     EVER_WORKS_DEPLOY_QUOTA_COUNTER,
     EverWorksDeployQuotaService,
@@ -88,6 +90,8 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         // rows for cron-fired scheduled updates. `@Optional()`-injected,
         // so this import is what makes the emit fire in production.
         ActivityLogModule,
+        // `WorkGenerationService` refuses a generation of an account stopped at its own cap.
+        BudgetsModule,
         DataGeneratorModule,
         ItemsGeneratorModule,
         FacadesModule,
@@ -137,6 +141,7 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         WorkImportService,
         WorkAdvancedPromptsService,
         WorkTaxonomyService,
+        WorkSiteContentService,
         ItemHealthService,
         ItemSourceValidationSchedulerService,
         ItemRelationsFillService,
@@ -214,6 +219,7 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         WorkImportService,
         WorkAdvancedPromptsService,
         WorkTaxonomyService,
+        WorkSiteContentService,
         ItemHealthService,
         ItemSourceValidationSchedulerService,
         ItemRelationsFillService,

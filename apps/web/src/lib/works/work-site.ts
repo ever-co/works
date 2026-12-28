@@ -1,7 +1,7 @@
 import type { Work } from '@/lib/api/types-only';
 
 /** A build that takes longer than this has stopped without telling anyone. */
-const LONGEST_SITE_BUILD_MS = 60 * 60_000;
+export const LONGEST_SITE_BUILD_MS = 60 * 60_000;
 
 type WorkSite = Pick<Work, 'website' | 'appLauncher' | 'currentHealth' | 'lastRun'>;
 

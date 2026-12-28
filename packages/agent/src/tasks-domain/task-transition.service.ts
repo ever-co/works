@@ -41,6 +41,7 @@ import {
 } from './task-dispatcher';
 import { AgentTaskNoticeService, isAgentHandover } from './agent-task-notice.service';
 import { TaskNotificationService } from './task-notification.service';
+import { waitingApproverUserIds } from './task-people';
 import { DomainEventPublisher } from '../domain-events/domain-event-publisher.service';
 import { describeTaskPatch } from '../domain-events/domain-event-task-fields';
 import { TaskRunDenormService } from './task-run-denorm.service';
@@ -786,14 +787,12 @@ export class TaskTransitionService {
         // `blocked`. Best-effort — emit failures log inside
         // TaskNotificationService and don't bubble.
         //
-        // Third-pass fix: populate `blockerTaskId` on `task_blocked`
-        // so the C7 dedup discriminator distinguishes repeat blocks
-        // of the same Task (e.g. blocked → unblocked → blocked).
-        // Without this the discriminator falls back to toStatus
-        // ("blocked") and every repeat firing collapses to the same
-        // dedup key, silently swallowed by NotificationService.
+        // `movedAt` keeps repeats apart (blocked → unblocked → blocked by the
+        // same Task, or review → in progress → review): without it they share
+        // a dedup key and NotificationService silently swallows the later ones.
         const toldUserId = await this.tellOwnerOfHandover(refreshed, from, opts);
         if (this.notifications) {
+            const movedAt = Date.now();
             void this.notifications
                 .emit('task_status_changed', {
                     taskId: refreshed.id,
@@ -801,9 +800,15 @@ export class TaskTransitionService {
                     taskTitle: refreshed.title,
                     fromStatus: from,
                     toStatus: to,
+                    movedAt,
                     alreadyToldUserId: toldUserId,
                 })
                 .catch(() => undefined);
+            if (to === TaskStatus.IN_REVIEW) {
+                void this.askForApprovals(refreshed).catch((err) =>
+                    this.logger.warn(`Approval request failed for task ${refreshed.id}: ${err}`),
+                );
+            }
             if (to === TaskStatus.BLOCKED) {
                 void (async () => {
                     try {
@@ -814,9 +819,9 @@ export class TaskTransitionService {
                             taskTitle: refreshed.title,
                             fromStatus: from,
                             toStatus: to,
-                            // Distinguishes repeat block events; absent only
-                            // when the Task is blocked with zero open blockers
-                            // (rare race window during a block-add transaction).
+                            movedAt,
+                            // Absent only when the Task is blocked with zero open
+                            // blockers (rare race window during a block-add transaction).
                             blockerTaskId: openBlockerIds[0],
                         });
                     } catch (err) {
@@ -827,6 +832,17 @@ export class TaskTransitionService {
         }
 
         return refreshed;
+    }
+
+    /** Spec 5.5 — a Task that enters review tells every person it still waits for. */
+    private async askForApprovals(task: Task): Promise<void> {
+        const waitingFor = waitingApproverUserIds(await this.approvers.findByTaskId(task.id));
+        if (waitingFor.length === 0) return;
+        await this.notifications?.emit(
+            'task_approval_requested',
+            { taskId: task.id, taskSlug: task.slug, taskTitle: task.title },
+            waitingFor,
+        );
     }
 
     /**

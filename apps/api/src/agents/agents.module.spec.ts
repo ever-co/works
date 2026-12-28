@@ -42,6 +42,7 @@ jest.mock('@ever-works/agent/agents', () => ({
     // Skill files (#2080) — the uploads-spine content-reader seam.
     SKILL_FILE_CONTENT_READER: 'SKILL_FILE_CONTENT_READER',
     KB_DOCUMENT_READER: 'KB_DOCUMENT_READER',
+    ATTACHED_FILE_READER: 'ATTACHED_FILE_READER',
     RUN_TASK_READER: 'RUN_TASK_READER',
     WORK_ACTIVITY_READER: 'WORK_ACTIVITY_READER',
     // Panic controls (EW-778) — the global stop flag seam.
@@ -65,6 +66,7 @@ jest.mock('@ever-works/agent/database', () => ({
 jest.mock('@ever-works/agent/facades', () => ({
     FacadesModule: class FacadesModule {},
     NotificationChannelFacadeService: class NotificationChannelFacadeService {},
+    AgentMemoryFacadeService: class AgentMemoryFacadeService {},
     SearchFacadeService: class SearchFacadeService {},
     ScreenshotFacadeService: class ScreenshotFacadeService {},
     BrowserAutomationFacadeService: class BrowserAutomationFacadeService {},
@@ -160,7 +162,11 @@ jest.mock('@ever-works/agent/policy', () => ({
 jest.mock('@ever-works/agent/services', () => ({
     KnowledgeBaseModule: class KnowledgeBaseModule {},
     KnowledgeBaseService: class KnowledgeBaseService {},
+    KnowledgeBaseBufferExtractorService: class KnowledgeBaseBufferExtractorService {},
     WorkOwnershipService: class WorkOwnershipService {},
+    // AW-07 — backs the `memoryFacts` domain tool source.
+    MemoryFactsModule: class MemoryFactsModule {},
+    MemoryFactService: class MemoryFactService {},
 }));
 // Safety rails (AW-24) — the one gate every side-effectful action passes
 // through. Stubbed at module scope like every sibling barrel so the
@@ -203,6 +209,9 @@ jest.mock('./agent-collaborators.controller', () => ({
 jest.mock('./agent-templates.controller', () => ({
     AgentTemplatesController: class AgentTemplatesController {},
 }));
+jest.mock('./agent-prompt-preview.controller', () => ({
+    AgentPromptPreviewController: class AgentPromptPreviewController {},
+}));
 jest.mock('./agent-template-catalog.service', () => ({
     AgentTemplateCatalogService: class AgentTemplateCatalogService {},
 }));
@@ -213,6 +222,7 @@ import 'reflect-metadata';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AgentsModule } from './agents.module';
+import { AttachedFileReaderService } from './attached-file-reader.service';
 import { WorkActivityReaderService } from './work-activity-reader.service';
 import { EventIngestModule, IngestedEventRepository } from '@ever-works/agent/ingest';
 import { DigestModule, DigestService } from '@ever-works/agent/digest';
@@ -248,6 +258,8 @@ import { PolicyModule, MergePolicyService, ToolGrantService } from '@ever-works/
 import {
     KnowledgeBaseModule,
     KnowledgeBaseService,
+    MemoryFactsModule,
+    MemoryFactService,
     WorkOwnershipService,
 } from '@ever-works/agent/services';
 import {
@@ -325,6 +337,7 @@ describe('api-side AgentsModule — domain chat-tool wiring', () => {
         expect(imports).toContain(AgentInboxModule);
         // APW-08 T26 (#2685) — backs the `appChanges` domain (chat-to-modify).
         expect(imports).toContain(AgentAppWorksModule);
+        expect(imports).toContain(MemoryFactsModule);
     });
 
     it('binds AGENT_DOMAIN_TOOL_SOURCES — without it every domain tool is dead code', () => {
@@ -400,21 +413,27 @@ describe('api-side AgentsModule — domain chat-tool wiring', () => {
             // Agent memory — `memory_search` / `memory_save` through the
             // agent-memory facade (Memanto by default). APPENDED LAST, OPTIONAL.
             { token: AgentMemoryFacadeService, optional: true },
+            // AW-07 — `remember_fact`. APPENDED LAST, OPTIONAL.
+            { token: MemoryFactService, optional: true },
         ]);
     });
 
-    it('binds the agent-memory facade as the LAST positional service (backs memory_search / memory_save)', () => {
+    it.each([
+        ['memory', 'facade', AgentMemoryFacadeService],
+        ['memoryFacts', 'service', MemoryFactService],
+    ])('hands the `%s` tools their own %s, and offers none without it', (source, key, token) => {
         const factory = findProvider(AGENT_DOMAIN_TOOL_SOURCES);
         const inject = factory?.inject ?? [];
-        const bundle = factory?.useFactory?.(...inject.map((_, index) => ({ stub: index }))) as {
-            memory?: { facade?: unknown };
-        };
-        expect(bundle?.memory?.facade).toEqual({ stub: inject.length - 1 });
+        const at = inject.findIndex((entry) => (entry as { token?: unknown }).token === token);
+        const bundle = factory?.useFactory?.(
+            ...inject.map((_, index) => ({ stub: index })),
+        ) as Record<string, Record<string, unknown>>;
+        expect(bundle[source][key]).toEqual({ stub: at });
         // Unbound (the optional token resolves to null), the tools are simply not offered.
         const unbound = factory?.useFactory?.(
-            ...inject.map((_, index) => (index === inject.length - 1 ? null : { stub: index })),
+            ...inject.map((_, index) => (index === at ? null : { stub: index })),
         ) as Record<string, unknown>;
-        expect(unbound).not.toHaveProperty('memory');
+        expect(unbound).not.toHaveProperty(source);
     });
 
     it('takes exactly one factory parameter per injected service (the list is positional)', () => {
@@ -531,6 +550,15 @@ describe('api-side AgentsModule — domain chat-tool wiring', () => {
         expect(meta('exports')).toContain('WORK_ACTIVITY_READER');
     });
 
+    it('binds + exports ATTACHED_FILE_READER, without which getAttachedFile opens nothing', () => {
+        expect(meta('providers')).toContain(AttachedFileReaderService);
+        expect(meta('providers')).toContainEqual({
+            provide: 'ATTACHED_FILE_READER',
+            useExisting: AttachedFileReaderService,
+        });
+        expect(meta('exports')).toContain('ATTACHED_FILE_READER');
+    });
+
     /**
      * Panic controls (EW-778) — the dispatch gate reads the GLOBAL STOP
      * FLAG through `@Optional() @Inject(RUN_KILL_SWITCH)`. Unbound, or
@@ -613,6 +641,8 @@ describe('api-side AgentsModule — domain chat-tool wiring', () => {
             'meetings',
             // Agent memory — `memory_search` / `memory_save`.
             'memory',
+            // AW-07 — `remember_fact`, present because the optional service is bound.
+            'memoryFacts',
             'fleet',
             // Audit G22 — headless browsing. Bound with only `read`, so the
             // capability's page-driving `act` is unreachable from chat.

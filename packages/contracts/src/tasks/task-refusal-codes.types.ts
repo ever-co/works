@@ -6,10 +6,16 @@
 export const TASK_REFUSAL_CODES = [
 	/** The move to `in_progress` or `done` waits for the Task's open blockers. */
 	'TASK_BLOCKERS_OPEN',
+	/** The blocking Task asked for already waits for this one, directly or through others. */
+	'TASK_BLOCK_CYCLE',
 	/** No move leads from the Task's status to the one asked for. */
 	'TASK_MOVE_NOT_ALLOWED',
 	/** The caller sees the Task but is not its owner, an assignee, an approver or a reviewer. */
 	'TASK_NOT_PERMITTED',
+	/** The caller approves or rejects a Task nobody asked them to approve. */
+	'TASK_APPROVAL_NOT_ASKED',
+	/** An approval or a rejection of a Task that is not in review. */
+	'TASK_NOT_IN_REVIEW',
 	/** The parent asked for is the Task itself or one of its sub-tasks. */
 	'TASK_PARENT_CYCLE'
 ] as const;

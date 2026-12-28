@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { FolderInput, Loader2, X } from 'lucide-react';
 import { KB_LIBRARY_FILE_BATCH_MAX } from '@ever-works/contracts';
@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils/cn';
 import { LibraryDocumentRow } from './LibraryDocumentRow';
 
 export interface LibraryDocumentListProps {
+    /** The rows in shelf order: the person's pinned documents come first. */
     documents: KbLibraryDocumentDto[];
     selectedIds: ReadonlySet<string>;
     onToggleSelect: (docId: string) => void;
@@ -18,6 +19,9 @@ export interface LibraryDocumentListProps {
     onFile: (document: KbLibraryDocumentDto) => void;
     onArchive: (document: KbLibraryDocumentDto) => void;
     onExport: (document: KbLibraryDocumentDto) => void;
+    onTogglePin?: (document: KbLibraryDocumentDto) => void;
+    onMarkRead?: (document: KbLibraryDocumentDto) => void;
+    onMarkUnread?: (document: KbLibraryDocumentDto) => void;
     hasMore: boolean;
     isLoadingMore: boolean;
     onLoadMore: () => void;
@@ -31,6 +35,9 @@ export interface LibraryDocumentListProps {
  * page as it scrolls into view, and a Load more button does the same for
  * keyboard users and browsers without `IntersectionObserver`. Selection lives
  * here in the list's parent, never in a global store.
+ *
+ * Pinned documents form a group with its own heading. Both groups are one
+ * list, so a row keeps the keyboard focus when it is pinned or unpinned.
  */
 export function LibraryDocumentList({
     documents,
@@ -41,6 +48,9 @@ export function LibraryDocumentList({
     onFile,
     onArchive,
     onExport,
+    onTogglePin,
+    onMarkRead,
+    onMarkUnread,
     hasMore,
     isLoadingMore,
     onLoadMore,
@@ -52,6 +62,14 @@ export function LibraryDocumentList({
     const overLimit = selectedCount > KB_LIBRARY_FILE_BATCH_MAX;
     const selectedDocs = documents.filter((doc) => selectedIds.has(doc.id));
     const selectionBlocked = selectedDocs.some((doc) => !doc.canEdit);
+    const firstPinnedId = documents.find((doc) => doc.pinnedAt)?.id;
+    const firstOtherId = firstPinnedId ? documents.find((doc) => !doc.pinnedAt)?.id : undefined;
+
+    const headingAbove = (docId: string): string | null => {
+        if (docId === firstPinnedId) return t('pinnedHeading');
+        if (docId === firstOtherId) return t('otherDocumentsHeading');
+        return null;
+    };
 
     useEffect(() => {
         const node = sentinelRef.current;
@@ -116,17 +134,23 @@ export function LibraryDocumentList({
 
             <ul data-testid="library-document-list" className="flex flex-col gap-2">
                 {documents.map((doc) => (
-                    <li key={doc.id}>
-                        <LibraryDocumentRow
-                            document={doc}
-                            selected={selectedIds.has(doc.id)}
-                            onToggleSelect={onToggleSelect}
-                            onFile={onFile}
-                            onArchive={onArchive}
-                            onExport={onExport}
-                            busy={busyDocId === doc.id}
-                        />
-                    </li>
+                    <Fragment key={doc.id}>
+                        <GroupHeading text={headingAbove(doc.id)} />
+                        <li>
+                            <LibraryDocumentRow
+                                document={doc}
+                                selected={selectedIds.has(doc.id)}
+                                onToggleSelect={onToggleSelect}
+                                onFile={onFile}
+                                onArchive={onArchive}
+                                onExport={onExport}
+                                onTogglePin={onTogglePin}
+                                onMarkRead={onMarkRead}
+                                onMarkUnread={onMarkUnread}
+                                busy={busyDocId === doc.id}
+                            />
+                        </li>
+                    </Fragment>
                 ))}
             </ul>
 
@@ -147,5 +171,19 @@ export function LibraryDocumentList({
                 </div>
             ) : null}
         </div>
+    );
+}
+
+function GroupHeading({ text }: { text: string | null }) {
+    if (!text) return null;
+    return (
+        <li className="pt-1 first:pt-0">
+            <h3
+                data-testid="library-group-heading"
+                className="text-xs font-semibold text-text-muted dark:text-text-muted-dark"
+            >
+                {text}
+            </h3>
+        </li>
     );
 }

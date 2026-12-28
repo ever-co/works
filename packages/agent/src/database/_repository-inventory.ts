@@ -59,6 +59,7 @@ import { NotificationChannelRepository } from './repositories/notification-chann
 import { NotificationEventTypeRepository } from './repositories/notification-event-type.repository';
 import { NotificationRepository } from './repositories/notification.repository';
 import { OnboardingChecklistRepository } from './repositories/onboarding-checklist.repository';
+import { OnboardingFactsRepository } from './repositories/onboarding-facts.repository';
 import { OnboardingRequestRepository } from './repositories/onboarding-request.repository';
 import { OrganizationNotificationDefaultRepository } from './repositories/organization-notification-default.repository';
 import { OrganizationOnboardingProfileRepository } from './repositories/organization-onboarding-profile.repository';
@@ -129,6 +130,7 @@ export const REPOSITORY_PROVIDERS: ReadonlyArray<Type<unknown>> = [
     NotificationEventTypeRepository,
     NotificationRepository,
     OnboardingChecklistRepository,
+    OnboardingFactsRepository,
     OnboardingRequestRepository,
     OrganizationNotificationDefaultRepository,
     OrganizationOnboardingProfileRepository,

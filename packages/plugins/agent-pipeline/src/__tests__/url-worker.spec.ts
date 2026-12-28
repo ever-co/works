@@ -164,6 +164,16 @@ describe('processUrlWorker', () => {
 		expect(callArgs.tools).toHaveProperty('validateItemJson');
 	});
 
+	it('writes items by the Skills of the run', async () => {
+		mockStreamText.mockImplementation(() => createMockStreamResult());
+		const skillsPrompt = '<skill slug="house-style">Short sentences, no {placeholders}.</skill>';
+
+		await processUrlWorker('https://supertool.com', createMockContext({ skillsPrompt }));
+
+		const { system } = mockStreamText.mock.calls[0][0] as { system: string };
+		expect(system.endsWith(`\n\n${skillsPrompt}`)).toBe(true);
+	});
+
 	it('returns error when content processing fails', async () => {
 		const ctx = createMockContext({
 			contentExtractorFacade: {

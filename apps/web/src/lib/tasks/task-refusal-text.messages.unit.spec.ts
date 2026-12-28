@@ -7,7 +7,13 @@ import { taskRefusalTextKey } from './task-refusal-text.shared';
 // Vitest's root is `apps/web`, so the bundles resolve off the cwd.
 const MESSAGES_DIR = resolve(process.cwd(), 'messages');
 const NAMESPACE = 'dashboard.tasksPage.refusal';
-const CODES_WITH_TEXT = ['TASK_BLOCKERS_OPEN', 'TASK_MOVE_NOT_ALLOWED', 'TASK_NOT_PERMITTED'];
+const CODES_WITH_TEXT = [
+    'TASK_BLOCKERS_OPEN',
+    'TASK_MOVE_NOT_ALLOWED',
+    'TASK_NOT_PERMITTED',
+    'TASK_APPROVAL_NOT_ASKED',
+    'TASK_NOT_IN_REVIEW',
+];
 
 const locales = readdirSync(MESSAGES_DIR)
     .filter((file) => file.endsWith('.json'))

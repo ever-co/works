@@ -19,6 +19,7 @@ import {
     type AgentActionProposalStatus,
 } from '../entities/agent-action-proposal.entity';
 import { Agent } from '../entities/agent.entity';
+import { approvalDecisionIsFinal } from './final-decision';
 import { requiresIndividualDecision } from './individual-decision';
 // Leaf token file — no runtime graph (see inbox-producer.port.ts).
 import { INBOX_PRODUCER, type InboxProducer } from '../inbox/inbox-producer.port';
@@ -276,6 +277,24 @@ export class AgentApprovalsService {
         return this.proposals.count({ where: { userId, agentId, status: 'pending' } });
     }
 
+    /** The same count for a whole page of agents in one query; an agent with none is absent. */
+    async countPendingForAgents(
+        userId: string,
+        agentIds: readonly string[],
+    ): Promise<Map<string, number>> {
+        if (agentIds.length === 0) return new Map();
+        const rows = await this.proposals
+            .createQueryBuilder('proposal')
+            .select('proposal.agentId', 'agentId')
+            .addSelect('COUNT(*)', 'total')
+            .where('proposal.userId = :userId', { userId })
+            .andWhere('proposal.agentId IN (:...agentIds)', { agentIds: [...agentIds] })
+            .andWhere('proposal.status = :pending', { pending: 'pending' })
+            .groupBy('proposal.agentId')
+            .getRawMany<{ agentId: string; total: string | number }>();
+        return new Map(rows.map((row) => [row.agentId, Number(row.total)]));
+    }
+
     /** Filterable list — used by the controller's `?status=` surface. */
     async list(
         userId: string,
@@ -321,8 +340,8 @@ export class AgentApprovalsService {
 
     /**
      * Approve or reject a PENDING proposal. Idempotent guard:
-     * re-deciding an already-decided proposal throws 409 (the decision
-     * is final for this increment; re-opening is not modelled).
+     * re-deciding an already-decided proposal throws 409 (only
+     * {@link reopenDecision} makes one wait again).
      *
      * The decision is a compare-and-set (`UPDATE … WHERE status =
      * 'pending'`), not a read-then-save: two people deciding the same
@@ -352,6 +371,42 @@ export class AgentApprovalsService {
         this.emitDecided(row);
         await this.closeInboxMirror(row.id, decision, userId);
         return toAgentActionProposalDto(row);
+    }
+
+    /**
+     * The owner took back their own decision (My Decisions, Undo): the proposal
+     * waits again. Refused with a 409 once the decision set something off that
+     * cannot be called back, and for a decision somebody else made. The Inbox
+     * item keeps what was withdrawn. No decision event: nothing was decided.
+     */
+    async reopenDecision(userId: string, id: string): Promise<AgentActionProposalDto> {
+        const row = await this.requireOwned(userId, id);
+        if (row.status === 'pending') return toAgentActionProposalDto(row);
+        if (approvalDecisionIsFinal(row)) {
+            throw new ConflictException(`Proposal ${id} was already acted on.`);
+        }
+        const now = new Date();
+        const result = await this.proposals.update(
+            { id, userId, status: row.status, decidedById: userId, decidedVia: 'user' },
+            {
+                status: 'pending',
+                decidedById: null,
+                decidedAt: null,
+                decidedVia: null,
+                updatedAt: now,
+            },
+        );
+        if ((result.affected ?? 0) === 0) {
+            throw new ConflictException(`Proposal ${id} was not decided by you.`);
+        }
+        return toAgentActionProposalDto({
+            ...row,
+            status: 'pending',
+            decidedById: null,
+            decidedAt: null,
+            decidedVia: null,
+            updatedAt: now,
+        });
     }
 
     /**
@@ -532,3 +587,4 @@ function clampLimit(limit?: number): number {
 // The rule lives in a leaf module (the integration API's inbox relay applies it
 // too); re-exported here for every existing importer.
 export { requiresIndividualDecision } from './individual-decision';
+export { approvalDecisionIsFinal } from './final-decision';

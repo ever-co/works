@@ -118,8 +118,9 @@ function getWorkColumn(work: Work): ColumnKey {
 
 // ─── Date formatter ────────────────────────────────────────────────────────
 
-const formatDate = (date: string, locale: string) =>
+const formatDate = (date: string, locale: string, timeZone: string | undefined) =>
     new Date(date).toLocaleDateString(locale, {
+        timeZone,
         month: 'short',
         day: 'numeric',
         year: 'numeric',

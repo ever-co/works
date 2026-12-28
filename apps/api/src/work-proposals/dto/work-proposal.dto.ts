@@ -495,8 +495,11 @@ export class IdeaBuildOptionsResponseDto {
 }
 
 export class RefreshResponseDto {
-    @ApiProperty({ enum: ['queued', 'rate-limited', 'at-limit'] })
-    status: 'queued' | 'rate-limited' | 'at-limit';
+    @ApiProperty({
+        enum: ['queued', 'rate-limited', 'at-limit', 'research-off'],
+        description: '`research-off`: nothing runs, the person turned research about them off.',
+    })
+    status: 'queued' | 'rate-limited' | 'at-limit' | 'research-off';
 
     @ApiProperty({ required: false })
     error?: string;

@@ -135,6 +135,7 @@ export function TaskAttachmentsSection({ taskId, workId, initial, initialError =
                 uploader={uploader}
                 disabled={!workId}
                 disabledMessage={t('attachmentsWorkOnly')}
+                agentHint="task"
                 testId="task-attachments"
             />
         </div>

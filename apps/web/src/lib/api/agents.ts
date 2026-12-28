@@ -1,8 +1,13 @@
 import 'server-only';
-import type {
-    AgentCapabilitiesPayload,
-    MergePolicyOverride,
-    RecordListView,
+import {
+    AGENT_STATUS_BATCH_MAX,
+    type AgentCapabilitiesPayload,
+    type AgentHeldWorkDto,
+    type AgentIdentityDto,
+    type AgentPromptPreview,
+    type AgentStatusDto,
+    type MergePolicyOverride,
+    type RecordListView,
 } from '@ever-works/contracts';
 import { ApiResponseError, serverFetch, serverMutation } from './server-api';
 
@@ -181,6 +186,8 @@ export interface ListAgentsQuery {
     view?: RecordListView;
     scope?: AgentScope;
     status?: AgentStatus;
+    /** Agents in ANY of these statuses. The API reads `status` first when both are sent. */
+    statuses?: AgentStatus[];
     missionId?: string;
     ideaId?: string;
     workId?: string;
@@ -261,6 +268,82 @@ export interface AgentFileBody {
     storage: 'git' | 'db';
 }
 
+/** One text an Agent file had, as the list of its versions shows it. */
+export interface AgentFileVersion {
+    id: string;
+    savedAt: string;
+    /** `system`: the text was there before versions were kept, or it came with an import. */
+    authorKind: 'user' | 'agent' | 'system';
+    byYou: boolean;
+    characters: number;
+    current: boolean;
+}
+
+export interface AgentFileVersionPage {
+    data: AgentFileVersion[];
+    meta: { total: number; limit: number; offset: number };
+}
+
+export type AgentContextLoadState = 'under' | 'near' | 'over';
+
+export type AgentContextSectionName =
+    | 'identity'
+    | 'role'
+    | 'capabilities'
+    | 'operating-loop'
+    | 'tools'
+    | 'skills'
+    | 'scope-advanced-prompts'
+    | 'scope-context'
+    | 'recent-activity'
+    | 'recent-runs'
+    | 'output-contract';
+
+export interface AgentContextUse {
+    usedTokens: number;
+    /** `null` when only the limit of everything together applies. */
+    budgetTokens: number | null;
+    /** What no run reads. */
+    skippedTokens: number;
+    state: AgentContextLoadState;
+}
+
+export interface AgentContextSection extends AgentContextUse {
+    name: AgentContextSectionName;
+}
+
+export interface AgentContextFile {
+    name: AgentFileName;
+    /** `null` for a file whose text no run reads. */
+    section: AgentContextSectionName | null;
+    tokens: number;
+    characters: number;
+    /** How many characters at the start of the file no run reads. */
+    skippedCharacters: number;
+    skippedTokens: number;
+}
+
+/** How much of each section an Agent reads in a scheduled run, measured from the saved texts. */
+export interface AgentContextLoad {
+    total: AgentContextUse & { budgetTokens: number };
+    sections: AgentContextSection[];
+    files: AgentContextFile[];
+    skills: { bound: number; skipped: string[] };
+}
+
+export interface AgentFileVersionText {
+    id: string;
+    savedAt: string;
+    body: string;
+}
+
+export interface RestoredAgentFile {
+    newHash: string;
+    /** The hash of the Agent's files right before the version came back. */
+    replacedHash: string;
+    body: string;
+}
+
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 6a. Per-Agent export
  * envelope (mirrors `AgentExportEnvelope` on the API side). Carried
@@ -271,8 +354,8 @@ export interface AgentExportEnvelope {
     version: 1;
     meta: {
         exportedAt: string;
-        sourceAgentId: string;
-        sourceUserId: string;
+        sourceAgentId?: string;
+        sourceUserId?: string;
         appVersion?: string;
     };
     identity: {
@@ -289,7 +372,7 @@ export interface AgentExportEnvelope {
     };
     runtime: {
         permissions: AgentPermissions;
-        targets: AgentTarget[] | null;
+        targets?: AgentTarget[] | null;
         heartbeatCadence: string | null;
         idleBehavior: AgentIdleBehavior;
         pauseAfterFailures: number;
@@ -334,6 +417,8 @@ export interface AgentImportResult {
     conflictResolution: 'none' | 'skipped' | 'overwritten' | 'renamed';
     originalSlug: string;
     finalSlug: string;
+    /** Parts of the file that were left out. Today that is the schedule only. */
+    warnings?: string[];
 }
 
 /**
@@ -354,10 +439,25 @@ export interface AgentTemplateSummary {
     suggestedRoles: string[];
 }
 
+/** The optional body of `POST /api/agents/:id/pause`. */
+export interface PauseAgentInput {
+    /** Why it is paused, at most `AGENT_HALT_NOTE_MAX` characters. */
+    note?: string;
+    /** Also ask the runs in progress to stop. Without it they finish. */
+    stopInFlight?: boolean;
+}
+
+/** `alreadyPaused` = it was paused before this request, and that pause keeps its note. */
+export type PausedAgent = Agent & { alreadyPaused?: boolean };
+
+/** `releasedCount` = how many held runs this resume let through. */
+export type ResumedAgent = Agent & { releasedCount?: number };
+
 function buildQuery(q: ListAgentsQuery = {}): string {
     const params = new URLSearchParams();
     if (q.scope) params.set('scope', q.scope);
     if (q.status) params.set('status', q.status);
+    if (q.statuses?.length) params.set('statuses', q.statuses.join(','));
     if (q.missionId) params.set('missionId', q.missionId);
     if (q.ideaId) params.set('ideaId', q.ideaId);
     if (q.workId) params.set('workId', q.workId);
@@ -507,21 +607,56 @@ export const agentsAPI = {
         });
     },
 
-    async pause(id: string): Promise<Agent> {
-        return serverMutation<Agent>({
+    async pause(id: string, input: PauseAgentInput = {}): Promise<PausedAgent> {
+        return serverMutation<PausedAgent>({
             endpoint: `/agents/${id}/pause`,
+            data: input,
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    async resume(id: string): Promise<ResumedAgent> {
+        return serverMutation<ResumedAgent>({
+            endpoint: `/agents/${id}/resume`,
             data: {},
             method: 'POST',
             wrapInData: false,
         });
     },
 
-    async resume(id: string): Promise<Agent> {
-        return serverMutation<Agent>({
-            endpoint: `/agents/${id}/resume`,
-            data: {},
-            method: 'POST',
-            wrapInData: false,
+    /** Who the Agent is, what it is doing and why it is not, in one read. */
+    async getIdentity(id: string): Promise<AgentIdentityDto> {
+        return serverFetch<AgentIdentityDto>(`/agents/${encodeURIComponent(id)}/identity`, {
+            method: 'GET',
+        });
+    },
+
+    /**
+     * Live status of several Agents at once. The API refuses a longer list
+     * than {@link AGENT_STATUS_BATCH_MAX}, so one is read in parts. An Agent
+     * that is not the caller's own is absent from the answer.
+     */
+    async getStatuses(ids: readonly string[]): Promise<AgentStatusDto[]> {
+        const parts: string[][] = [];
+        for (let start = 0; start < ids.length; start += AGENT_STATUS_BATCH_MAX) {
+            parts.push(ids.slice(start, start + AGENT_STATUS_BATCH_MAX));
+        }
+        const answers = await Promise.all(
+            parts.map((part) =>
+                serverFetch<{ statuses: AgentStatusDto[] }>(
+                    `/agents/status?ids=${encodeURIComponent(part.join(','))}`,
+                    { method: 'GET' },
+                ),
+            ),
+        );
+        return answers.flatMap((answer) => answer.statuses);
+    },
+
+    /** The runs waiting for a stopped Agent, in the order a resume releases them. */
+    async listHeld(id: string): Promise<AgentHeldWorkDto> {
+        return serverFetch<AgentHeldWorkDto>(`/agents/${encodeURIComponent(id)}/held`, {
+            method: 'GET',
         });
     },
 
@@ -534,17 +669,72 @@ export const agentsAPI = {
         name: AgentFileName,
         body: string,
         expectedHash?: string,
+        /** The replaced text stays a version of its own. */
+        keepReplaced?: boolean,
     ): Promise<{ newHash: string }> {
         return serverMutation<{ newHash: string }>({
             endpoint: `/agents/${id}/files/${name}`,
-            data: { body, expectedHash },
+            data: { body, expectedHash, keepReplaced },
             method: 'PUT',
             wrapInData: false,
         });
     },
 
+    async readContextLoad(id: string): Promise<AgentContextLoad> {
+        return serverFetch<AgentContextLoad>(`/agents/${id}/context-load`);
+    },
+
+    async listFileVersions(
+        id: string,
+        name: AgentFileName,
+        offset: number,
+    ): Promise<AgentFileVersionPage> {
+        return serverFetch<AgentFileVersionPage>(
+            `/agents/${id}/files/${name}/revisions?offset=${offset}`,
+            { method: 'GET' },
+        );
+    },
+
+    async readFileVersion(
+        id: string,
+        name: AgentFileName,
+        versionId: string,
+    ): Promise<AgentFileVersionText> {
+        return serverFetch<AgentFileVersionText>(
+            `/agents/${id}/files/${name}/revisions/${versionId}`,
+            { method: 'GET' },
+        );
+    },
+
+    /** Keep a text among the versions without making it the text of the file. */
+    async keepFileVersion(id: string, name: AgentFileName, body: string): Promise<{ kept: true }> {
+        return serverMutation<{ kept: true }>({
+            endpoint: `/agents/${id}/files/${name}/revisions`,
+            data: { body },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    async restoreFileVersion(
+        id: string,
+        name: AgentFileName,
+        versionId: string,
+    ): Promise<RestoredAgentFile> {
+        return serverMutation<RestoredAgentFile>({
+            endpoint: `/agents/${id}/files/${name}/revisions/${versionId}/restore`,
+            data: {},
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /** The Agent as a file that may leave the workspace: without any id of it. */
     async exportOne(id: string): Promise<AgentExportEnvelope> {
-        return serverFetch<AgentExportEnvelope>(`/agents/${id}/export`, { method: 'GET' });
+        return serverFetch<AgentExportEnvelope>(
+            `/agents/${encodeURIComponent(id)}/export?portable=true`,
+            { method: 'GET' },
+        );
     },
 
     async importOne(
@@ -762,9 +952,35 @@ export const agentsAPI = {
         });
     },
 
+    /**
+     * Starts a run of this Agent on a Task. `queued` when the run waits: the
+     * Agent is paused, or too many runs are going on.
+     */
+    async assignTask(
+        id: string,
+        taskId: string,
+    ): Promise<{ runId: string; queued?: boolean; queuedReason?: string }> {
+        return serverMutation({
+            endpoint: `/agents/${id}/assign-task`,
+            data: { taskId },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
     async runNow(id: string): Promise<{ outcome: string; runId?: string; reason?: string }> {
         return serverMutation({
             endpoint: `/agents/${id}/run-now`,
+            data: {},
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /** What run-now would send. Calls no model and starts no run. */
+    async previewPrompt(id: string): Promise<AgentPromptPreview> {
+        return serverMutation({
+            endpoint: `/agents/${id}/dry-run`,
             data: {},
             method: 'POST',
             wrapInData: false,

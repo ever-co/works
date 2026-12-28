@@ -112,6 +112,34 @@ function harness(setup: Setup = {}) {
 
 const user = { id: 'user-1' } as any;
 
+// A deploy that GitHub answers with "workflow not found" changes the default branch and then commits.
+describe("WebsiteUpdateService.makeTemplateBranchDefault, the Work's own website repository", () => {
+    it('refuses the website of another Work, and leaves its default branch alone', async () => {
+        const { service, gitFacade, work } = harness({
+            otherWorks: ['22222222-0000-4000-8000-000000000002'],
+            commits: [{ sha: TEMPLATE_COMMIT, message: 'Initial template' }],
+        });
+
+        await expect(service.makeTemplateBranchDefault(work as any)).rejects.toMatchObject({
+            response: { code: 'website_repository_shared' },
+        });
+        expect(gitFacade.updateRepository).not.toHaveBeenCalled();
+    });
+
+    it("sets the template's branch on the website of this Work", async () => {
+        const { service, gitFacade, work } = harness({ finishedRun: true });
+
+        await service.makeTemplateBranchDefault(work as any);
+
+        expect(gitFacade.updateRepository).toHaveBeenCalledWith(
+            ORG,
+            'bakery-website',
+            { defaultBranch: 'main' },
+            { userId: 'user-1', providerId: 'github', workId: WORK_ID },
+        );
+    });
+});
+
 describe("WebsiteUpdateService.updateRepository, the Work's own website repository", () => {
     // Develop checked only that the repository exists, then replaced its branches: a repository
     // the website create had just refused was still overwritten by Update Repository.

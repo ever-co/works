@@ -1,4 +1,9 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
+import {
+    TASK_BOARD_DEFAULT_STALL_AFTER_DAYS,
+    taskBoardStallCutoff,
+    taskIdleDays,
+} from '@ever-works/contracts';
 import { TaskRepository } from '../database/repositories/task.repository';
 import {
     TaskAssigneeRepository,
@@ -87,6 +92,22 @@ export function taskDueSoonWindowHours(): number {
     const raw = Number(process.env.TASK_DUE_SOON_WINDOW_HOURS);
     return Number.isFinite(raw) && raw > 0 && raw <= 24 * 30 ? raw : 24;
 }
+
+/** One pass of the stall sweep. */
+export interface StalledSummary {
+    limit: number;
+    stalledCount: number;
+    /** Tasks whose notice is out: sent by this pass, or by an earlier one of the same standstill. */
+    notified: number;
+    failed: number;
+}
+
+/**
+ * How long after a Task stalled its notice may still go out. Bounds the sweep to fresh
+ * standstills: the first pass on an old installation sends no pile of notices about Tasks
+ * forgotten months ago, and a sweep that was off for a few days still catches up.
+ */
+const STALL_NOTICE_WINDOW_MS = 7 * 86_400_000;
 
 export interface ScheduleDispatchSummary {
     limit: number;
@@ -344,11 +365,6 @@ export class TaskRecurrenceDispatcherService {
                     summary.skipped += 1;
                     continue;
                 }
-                const recipients = new Set<string>([task.userId]);
-                const assignees = await this.assignees?.findByTaskId(task.id).catch(() => []);
-                for (const assignee of assignees ?? []) {
-                    if (assignee.assigneeType === 'user') recipients.add(assignee.assigneeId);
-                }
                 const delivery = await this.notifications.emitCounted(
                     'task_due_soon',
                     {
@@ -357,7 +373,7 @@ export class TaskRecurrenceDispatcherService {
                         taskTitle: task.title,
                         extra: { dueAt: task.dueAt!.toISOString() },
                     },
-                    [...recipients],
+                    await this.ownerAndUserAssignees(task),
                 );
                 if (delivery.sent < delivery.recipients) {
                     throw new Error(
@@ -377,6 +393,67 @@ export class TaskRecurrenceDispatcherService {
             }
         }
         return summary;
+    }
+
+    /**
+     * Task board — tell people a Task stopped moving: in progress, nothing running, no change
+     * for {@link TASK_BOARD_DEFAULT_STALL_AFTER_DAYS} days (the rule behind the card's flag).
+     * Goes to the owner and the user assignees; `TaskNotificationService` adds the watchers.
+     *
+     * One notice per standstill with no stored state: the notice is keyed by the Task's last
+     * change, so repeated passes write nothing and a Task that moves and stops again is
+     * noticed again. Lives on this class for the reason {@link notifyDueSoon} does (the
+     * worker already reaches it), but runs on its own six-hour schedule.
+     */
+    async notifyStalled(limit = 500, now: Date = new Date()): Promise<StalledSummary> {
+        const summary: StalledSummary = { limit, stalledCount: 0, notified: 0, failed: 0 };
+        if (!this.notifications?.canDeliver()) return summary;
+        const cutoff = taskBoardStallCutoff(now, TASK_BOARD_DEFAULT_STALL_AFTER_DAYS);
+        const since = new Date(cutoff.getTime() - STALL_NOTICE_WINDOW_MS);
+        const stalled = await this.tasks.findStalledTasks(limit, since, cutoff);
+        summary.stalledCount = stalled.length;
+        for (const task of stalled) {
+            try {
+                await this.sendStalledNotice(this.notifications, task, now);
+                summary.notified += 1;
+            } catch (err) {
+                summary.failed += 1;
+                this.logger.warn(`Stall notice failed for task ${task.id}: ${err}`);
+            }
+        }
+        return summary;
+    }
+
+    private async sendStalledNotice(
+        notifications: TaskNotificationService,
+        task: Task,
+        now: Date,
+    ): Promise<void> {
+        const delivery = await notifications.emitCounted(
+            'task_stalled',
+            {
+                taskId: task.id,
+                taskSlug: task.slug,
+                taskTitle: task.title,
+                extra: {
+                    lastChangedAt: task.updatedAt.toISOString(),
+                    days: taskIdleDays(task.updatedAt, now),
+                },
+            },
+            await this.ownerAndUserAssignees(task),
+        );
+        if (delivery.sent < delivery.recipients) {
+            throw new Error(`delivered ${delivery.sent} of ${delivery.recipients} notices`);
+        }
+    }
+
+    private async ownerAndUserAssignees(task: Task): Promise<string[]> {
+        const recipients = new Set<string>([task.userId]);
+        const assignees = await this.assignees?.findByTaskId(task.id).catch(() => []);
+        for (const assignee of assignees ?? []) {
+            if (assignee.assigneeType === 'user') recipients.add(assignee.assigneeId);
+        }
+        return [...recipients];
     }
 
     /**

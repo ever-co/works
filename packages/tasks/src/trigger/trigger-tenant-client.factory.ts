@@ -87,6 +87,7 @@ import type {
     KbTranscribePayload,
     KbReembedWorkPayload,
     MemoryFactEmbedPayload,
+    SkillCapturePayload,
     AppDependencyProvisionPayload,
     // APW-03 T13 — the payload of the job APW-02 T28 wires below.
     AppSpecEvaluatePayload,
@@ -142,6 +143,8 @@ const TASK_IDS = {
     notificationChannelDelivery: 'notification-channel-delivery',
     // AW-07 — must match `MEMORY_FACT_EMBED_JOB_ID` / the task module id.
     memoryFactEmbed: 'memory-fact-embed',
+    // AW-08: must match `SKILL_CAPTURE_JOB_ID` / the task module id.
+    skillCaptureFromRun: 'skill-capture-from-run',
     // APW-07 T17 — must match the `app-dependency-provision` task's own `id`
     // (and the APW-06 `app-cluster-io` queue it declares).
     appDependencyProvision: 'app-dependency-provision',
@@ -450,6 +453,14 @@ export function dispatchersFromTenantClient(client: TriggerClient): JobRuntimeDi
             );
         },
 
+        /** AW-08: soft dispatch, the caller drafts in its own process on `null`. */
+        async dispatchSkillCapture(payload: SkillCapturePayload): Promise<string | null> {
+            return softDispatch(() =>
+                client.tasks.trigger(TASK_IDS.skillCaptureFromRun, payload, {
+                    tags: ['skill-capture-from-run', `skill:${payload.skillId}`],
+                }),
+            );
+        },
         async dispatchNotificationChannelDelivery(
             payload: NotificationChannelDeliveryPayload,
         ): Promise<string | null> {

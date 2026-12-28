@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { InjectRepository } from '@nestjs/typeorm';
-import { In, Repository, type SelectQueryBuilder } from 'typeorm';
+import { In, IsNull, Repository, type SelectQueryBuilder } from 'typeorm';
 import type { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 import type { GateStatus, TaskAcceptanceCheck, TaskCheckResult } from '@ever-works/contracts';
 import {
@@ -22,6 +22,7 @@ import { ownershipSqlPredicate, ownershipWhereWith, type OwnershipScope } from '
 import { databaseClockOffsetMs } from '../database-clock';
 import { addInsertionOrderTieBreak, isSqliteFamilyDriver } from '../insertion-order';
 import { timeSortKeyColumnSql, timeSortKeyParameterSql } from '../time-sort-key';
+import { findLatestEndedRunsByAgent, type LatestEndedAgentRun } from './latest-agent-run.query';
 import type { SubAgentScope } from '@ever-works/contracts';
 // Pure leaf (type-only imports of its own) — no runtime graph, no cycle.
 import { isAgentReviewRunScope } from '../../tasks-domain/task-agent-review';
@@ -81,6 +82,23 @@ export interface RunResumeClaim {
  * for the next claimant to reconcile.
  */
 export type ResumeSuccessorSnapshot = Pick<AgentRun, 'id' | 'status' | 'startedAt'>;
+
+/**
+ * What {@link AgentRunRepository.cancelUnstarted} found: the run was cancelled
+ * before it began, it was already over without ever beginning, or it began (a
+ * run that is gone counts as begun).
+ */
+export interface UnstartedRunCancellation {
+    outcome: 'cancelled' | 'already-ended' | 'began';
+    triggerRunId: string | null;
+    workId: string | null;
+}
+
+/** A run that is over and never started: its dispatch failed, or it was cancelled in the queue. */
+export function endedWithoutStarting(run: Pick<AgentRun, 'status' | 'startedAt'>): boolean {
+    const failedOrCancelled = run.status === 'failed' || run.status === 'cancelled';
+    return failedOrCancelled && !run.startedAt;
+}
 
 /**
  * Thrown by {@link AgentRunRepository.createQueued} when it was asked to
@@ -559,6 +577,52 @@ export class AgentRunRepository {
             triggerRunId: run.triggerRunId,
             workId: run.workId ?? null,
         };
+    }
+
+    /**
+     * Cancel a run only if it never began. `markStarted` is the one writer
+     * that leaves `queued` behind and it sets `startedAt` with it, so exactly
+     * one of the two wins; a run the capacity gate parked again keeps its
+     * `startedAt` and counts as begun.
+     *
+     * The seeded `pendingInput` goes too: the fleet planner replays the answers
+     * of a Task's earlier runs from it, and this answer was taken back.
+     */
+    async cancelUnstarted(runId: string, userId: string): Promise<UnstartedRunCancellation> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(AgentRun)
+            .set({ status: 'cancelled', finishedAt: new Date(), pendingInput: null })
+            .where('id = :id', { id: runId })
+            .andWhere('userId = :userId', { userId })
+            .andWhere('status = :queued', { queued: 'queued' satisfies AgentRunStatus })
+            .andWhere('startedAt IS NULL')
+            .execute();
+        const run = await this.repository.findOne({
+            where: { id: runId, userId },
+            select: ['id', 'status', 'startedAt', 'triggerRunId', 'workId'],
+        });
+        const carried = { triggerRunId: run?.triggerRunId ?? null, workId: run?.workId ?? null };
+        if ((result.affected ?? 0) > 0) {
+            await this.afterTerminal([runId]);
+            return { outcome: 'cancelled', ...carried };
+        }
+        const neverBegan = run !== null && endedWithoutStarting(run);
+        return { outcome: neverBegan ? 'already-ended' : 'began', ...carried };
+    }
+
+    /**
+     * Which of these runs never began: still queued, or over without a start.
+     * A run that is not in the answer has begun, or is gone.
+     */
+    async findNeverBegan(runIds: readonly string[]): Promise<Set<string>> {
+        if (runIds.length === 0) return new Set();
+        const rows = await this.repository.find({
+            where: { id: In([...runIds]), startedAt: IsNull() },
+            select: ['id', 'status', 'startedAt'],
+        });
+        const waiting = rows.filter((run) => run.status === 'queued' || endedWithoutStarting(run));
+        return new Set(waiting.map((run) => run.id));
     }
 
     /**
@@ -1872,6 +1936,47 @@ export class AgentRunRepository {
         ).getOne();
     }
 
+    /** Every run of this agent that is still going, newest first — what "stop it now" stops. */
+    async listInFlightForAgent(agentId: string): Promise<AgentRun[]> {
+        return addInsertionOrderTieBreak(
+            this.inFlightQb()
+                .andWhere('run.agentId = :agentId', { agentId })
+                .orderBy('run.createdAt', 'DESC'),
+            'DESC',
+        ).getMany();
+    }
+
+    /** The same list for a whole page of agents in one query, keyed by agent. */
+    async listInFlightForAgents(agentIds: readonly string[]): Promise<Map<string, AgentRun[]>> {
+        const byAgent = new Map<string, AgentRun[]>();
+        if (agentIds.length === 0) return byAgent;
+        const runs = await addInsertionOrderTieBreak(
+            this.inFlightQb()
+                .andWhere('run.agentId IN (:...agentIds)', { agentIds: [...agentIds] })
+                .orderBy('run.createdAt', 'DESC'),
+            'DESC',
+        ).getMany();
+        for (const run of runs) {
+            if (!run.agentId) continue;
+            const ofAgent = byAgent.get(run.agentId) ?? [];
+            ofAgent.push(run);
+            byAgent.set(run.agentId, ofAgent);
+        }
+        return byAgent;
+    }
+
+    /**
+     * Per agent, its most recent run of ANY kind that has ended.
+     *
+     * `agents.lastRunAt` is the heartbeat's own last run, so an agent that
+     * only ever worked on assigned tasks has none.
+     */
+    async findLatestEndedForAgents(
+        agentIds: readonly string[],
+    ): Promise<Map<string, LatestEndedAgentRun>> {
+        return findLatestEndedRunsByAgent(this.repository.manager, agentIds);
+    }
+
     /**
      * AW-23 — the newest FAILED run of this agent, so "Hit an error" can
      * link to the run that caused it in one click.
@@ -2682,9 +2787,7 @@ export class AgentRunRepository {
         const key = this.ledgerInstantKeySql();
         const fromKey = this.ledgerInstantParameterKeySql('ledgerFrom');
         const toKey = this.ledgerInstantParameterKeySql('ledgerTo');
-        const qb = this.repository
-            .createQueryBuilder('run')
-            .where('run.userId = :userId', { userId })
+        return this.ledgerFilterQuery(userId, filters, ownershipScope)
             .andWhere(
                 key && fromKey ? `${key} >= ${fromKey}` : `${LEDGER_INSTANT} >= :ledgerFrom`,
                 {
@@ -2694,6 +2797,17 @@ export class AgentRunRepository {
             .andWhere(key && toKey ? `${key} < ${toKey}` : `${LEDGER_INSTANT} < :ledgerTo`, {
                 ledgerTo: window.to,
             });
+    }
+
+    /** One user's runs narrowed by the ledger filters, whatever day they began. */
+    private ledgerFilterQuery(
+        userId: string,
+        filters: RunLedgerQueryFilters,
+        ownershipScope?: OwnershipScope,
+    ) {
+        const qb = this.repository
+            .createQueryBuilder('run')
+            .where('run.userId = :userId', { userId });
         const ownership = ownershipSqlPredicate('run', ownershipScope, 'ledger');
         if (ownership) {
             qb.andWhere(ownership.clause, ownership.parameters);
@@ -2782,6 +2896,29 @@ export class AgentRunRepository {
                 .limit(take)
                 .getMany()
         );
+    }
+
+    /**
+     * The runs that are going on now, newest first, and how many there are.
+     * No window: a run that began before midnight is still going today. A run
+     * that asked a person a question is stored as `completed` with
+     * `awaitingInput`, so it counts as going on until it is answered.
+     */
+    async listOpenLedgerRuns(
+        userId: string,
+        filters: RunLedgerQueryFilters,
+        limit: number,
+        ownershipScope?: OwnershipScope,
+    ): Promise<[AgentRun[], number]> {
+        return this.ledgerFilterQuery(userId, filters, ownershipScope)
+            .andWhere('(run.status IN (:...openStatuses) OR run.awaitingInput = :openAwaiting)', {
+                openStatuses: ['queued', 'running'],
+                openAwaiting: true,
+            })
+            .orderBy(this.ledgerInstantKeySql() ?? LEDGER_INSTANT, 'DESC')
+            .addOrderBy('run.id', 'DESC')
+            .limit(limit)
+            .getManyAndCount();
     }
 
     /**

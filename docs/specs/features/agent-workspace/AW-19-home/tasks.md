@@ -429,7 +429,7 @@ vi, zh`) with real translations. No half-translated locale. - **Every leaf key n
 
 ## Phase 2 — Answer without leaving, and personalisation
 
-- [ ] **T29.** Inline decision answering.
+- [x] **T29.** Inline decision answering.
     - Modify `apps/web/src/components/home/NeedsYouBlock.tsx` to call
       `replyToInboxItemAction` from
       `apps/web/src/app/actions/dashboard/inbox.ts` with the chosen `optionId`.

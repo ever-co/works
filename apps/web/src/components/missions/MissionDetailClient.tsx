@@ -1,9 +1,8 @@
 'use client';
 
 import { RecordVisibilityPanel } from '@/components/record-visibility';
-import { useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useState, useTransition } from 'react';
 import {
-    Activity,
     ArrowRight,
     BarChart3,
     CalendarClock,
@@ -15,16 +14,13 @@ import {
     Pencil,
     Play,
     PlayCircle,
-    Radio,
     Settings as SettingsIcon,
-    Shield,
     Target,
     Trash2,
     TriangleAlertIcon,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { Textarea } from '@/components/ui/textarea';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
@@ -48,8 +44,10 @@ import type {
     MissionAttachmentRow,
     MissionGoalLinkDto,
     MissionOutcome,
+    MissionType,
     MissionWorkRelationDto,
     OwnerBudgetSummary,
+    UpdateMissionInput,
 } from '@/lib/api/missions';
 import type { WorkProposal } from '@/lib/api/work-proposals';
 import { readableErrorMessage } from '@/lib/readable-error-message';
@@ -63,6 +61,11 @@ import { BudgetSummaryCard } from '@/components/budgets';
 import { EntityAttachmentsSection } from '@/components/common/EntityAttachmentsSection';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
 import { MISSION_TITLE_MAX_LENGTH, MissionEditDialog } from './MissionEditDialog';
+import { MissionActivityPanel } from './MissionActivityPanel';
+import { MissionGuardrailsCard } from './MissionGuardrailsCard';
+import { MissionLiveRunsPanel } from './MissionLiveRunsPanel';
+import { MissionScheduleFields } from './MissionScheduleFields';
+import { MissionSpendHistory } from './MissionSpendHistory';
 import { MissionTeamPanel } from './MissionTeamPanel';
 import {
     Dialog,
@@ -96,7 +99,7 @@ export interface MissionDetailClientProps {
     attachableGoals?: ReadonlyArray<AttachableGoalOption>;
     /**
      * Whether the viewer may change this Mission (the owner — the API's
-     * record-visibility answer). Gates the Edit action; defaults to `true`
+     * record-visibility answer). Gates Edit and the cap per run; defaults to `true`
      * so the API stays the one that refuses when the answer is unknown.
      */
     canEdit?: boolean;
@@ -208,11 +211,17 @@ export function MissionDetailClient({
     const router = useRouter();
 
     const [mission, setMission] = useState<Mission>(initial);
+    // The search box can pause or resume this Mission and then refresh the page.
+    useEffect(() => setMission(initial), [initial]);
     const [pendingLifecycle, startLifecycle] = useTransition();
     const [pendingSettings, startSettings] = useTransition();
     const [pendingRunNow, startRunNow] = useTransition();
     const [pendingDelete, startDelete] = useTransition();
     const [pendingClone, startClone] = useTransition();
+
+    // Counts the actions of this page that write an event, so that the Activity box reads again.
+    const [activityVersion, setActivityVersion] = useState(0);
+    const noteNewActivity = () => setActivityVersion((version) => version + 1);
 
     const [editOpen, setEditOpen] = useState(false);
     const [cloneOpen, setCloneOpen] = useState(false);
@@ -229,7 +238,10 @@ export function MissionDetailClient({
     const [completeOpen, setCompleteOpen] = useState(false);
     const [outcomeDraft, setOutcomeDraft] = useState<'' | MissionOutcome>('');
 
+    const [typeDraft, setTypeDraft] = useState<MissionType>(mission.type);
     const [scheduleDraft, setScheduleDraft] = useState<string>(mission.schedule ?? '');
+    const [scheduleAsked, setScheduleAsked] = useState(false);
+    const isScheduleEmpty = typeDraft === 'scheduled' && scheduleDraft.trim() === '';
     const [autoBuildDraft, setAutoBuildDraft] = useState<boolean>(mission.autoBuildWorks);
     const [capInherit, setCapInherit] = useState<boolean>(mission.outstandingIdeasCap === null);
     const [capValue, setCapValue] = useState<FieldNumber>(mission.outstandingIdeasCap ?? 20);
@@ -274,6 +286,8 @@ export function MissionDetailClient({
     const taskOutputWorks = missionTaskOutputWorks(workRelations);
 
     const saveSettings = () => {
+        setScheduleAsked(isScheduleEmpty);
+        if (isScheduleEmpty) return;
         const numbers = numbersToSave({
             cap: {
                 label: t('fields.outstandingCap'),
@@ -283,13 +297,15 @@ export function MissionDetailClient({
             },
         });
         if (!numbers) return;
+        const changes: UpdateMissionInput = {
+            schedule: typeDraft === 'scheduled' ? scheduleDraft.trim() : null,
+            autoBuildWorks: autoBuildDraft,
+            outstandingIdeasCap: capInherit ? null : numbers.cap,
+        };
+        if (typeDraft !== mission.type) changes.type = typeDraft;
         startSettings(async () => {
             try {
-                const updated = await updateMissionAction(mission.id, {
-                    schedule: mission.type === 'scheduled' ? scheduleDraft.trim() || null : null,
-                    autoBuildWorks: autoBuildDraft,
-                    outstandingIdeasCap: capInherit ? null : numbers.cap,
-                });
+                const updated = await updateMissionAction(mission.id, changes);
                 setMission(updated);
                 toast.success(t('toasts.settingsSaved'));
             } catch (err) {
@@ -303,6 +319,7 @@ export function MissionDetailClient({
             try {
                 const updated = await action();
                 setMission(updated);
+                noteNewActivity();
                 toast.success(t(`toasts.${verb}d`));
             } catch (err) {
                 toast.error(readableErrorMessage(err, t(`toasts.${verb}Error`)));
@@ -329,6 +346,7 @@ export function MissionDetailClient({
                     outcomeDraft === '' ? undefined : outcomeDraft,
                 );
                 setMission(updated);
+                noteNewActivity();
                 setCompleteOpen(false);
                 setOutcomeDraft('');
                 toast.success(t('toasts.completed'));
@@ -342,6 +360,7 @@ export function MissionDetailClient({
         startRunNow(async () => {
             try {
                 const result = await runMissionNowAction(mission.id);
+                noteNewActivity();
                 // APW-08 (review of #3061) — a `both` Mission that spawned Ideas AND filed Tasks
                 // says so, instead of naming only the Ideas half.
                 const toastStatus =
@@ -741,6 +760,7 @@ export function MissionDetailClient({
                         onDetach={(attachmentId) =>
                             detachMissionAttachmentAction(mission.id, attachmentId)
                         }
+                        agentHint="mission"
                         testId="mission-attachments"
                     />
                 </div>
@@ -763,41 +783,46 @@ export function MissionDetailClient({
                     {/* ── Spend ────────────────────────────────────────── */}
                     <section className={sectionCard}>
                         <SectionHeader icon={BarChart3} title={t('sections.spend')} />
-                        {budget ? (
-                            <BudgetSummaryCard summary={budget} />
-                        ) : (
+                        {budget && <BudgetSummaryCard summary={budget} />}
+                        {!budget && canEdit && (
                             <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                                {t('spend.empty')}
+                                {t('spendHistory.monthUnavailable')}
                             </p>
+                        )}
+                        {!budget && !canEdit && (
+                            <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                                {t('spendHistory.ownerOnly')}
+                            </p>
+                        )}
+                        {canEdit && (
+                            <MissionSpendHistory
+                                missionId={mission.id}
+                                currentSpendCents={budget?.currentSpendCents}
+                            />
                         )}
                     </section>
 
                     {/* ── Live runs ────────────────────────────────────── */}
-                    <section className={sectionCard}>
-                        <SectionHeader icon={Radio} title={t('sections.liveRuns')} />
-                        <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                            {t('liveRuns.empty')}
-                        </p>
-                    </section>
+                    <MissionLiveRunsPanel
+                        missionId={mission.id}
+                        isOwner={canEdit}
+                        version={activityVersion}
+                    />
 
                     {/* ── Activity ─────────────────────────────────────── */}
-                    <section className={sectionCard}>
-                        <SectionHeader icon={Activity} title={t('sections.activity')} />
-                        <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                            {t('activity.empty')}
-                        </p>
-                    </section>
+                    <MissionActivityPanel
+                        missionId={mission.id}
+                        isOwner={canEdit}
+                        isScheduled={isScheduled}
+                        version={activityVersion}
+                    />
 
                     {/* ── Guardrails ───────────────────────────────────── */}
-                    <section className={sectionCard}>
-                        <SectionHeader icon={Shield} title={t('sections.guardrails')} />
-                        <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                            {mission.guardrailsOverride &&
-                            Object.keys(mission.guardrailsOverride).length > 0
-                                ? t('guardrails.activeOverride')
-                                : t('guardrails.inheriting')}
-                        </p>
-                    </section>
+                    <MissionGuardrailsCard
+                        mission={mission}
+                        canEdit={canEdit}
+                        onMissionChange={setMission}
+                    />
 
                     {/* ── Settings ─────────────────────────────────────── */}
                     <section className={sectionCard}>
@@ -819,21 +844,15 @@ export function MissionDetailClient({
 
                             {/* Inputs below */}
                             <div className="grid gap-4">
-                                {isScheduled && (
-                                    <label className="space-y-1.5">
-                                        <span className="text-xs text-text-muted dark:text-text-muted-dark">
-                                            {t('fields.schedule')}
-                                        </span>
-                                        <Textarea
-                                            dir="ltr"
-                                            value={scheduleDraft}
-                                            onChange={(e) => setScheduleDraft(e.target.value)}
-                                            rows={1}
-                                            placeholder="0 9 * * MON"
-                                            className="font-mono text-xs"
-                                        />
-                                    </label>
-                                )}
+                                <MissionScheduleFields
+                                    mission={mission}
+                                    type={typeDraft}
+                                    onTypeChange={setTypeDraft}
+                                    schedule={scheduleDraft}
+                                    onScheduleChange={setScheduleDraft}
+                                    canEdit={canEdit}
+                                    isScheduleMissing={scheduleAsked && isScheduleEmpty}
+                                />
                                 {!capInherit && (
                                     <NumberInput
                                         label={t('fields.outstandingCap')}

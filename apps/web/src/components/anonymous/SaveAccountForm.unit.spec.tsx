@@ -161,4 +161,25 @@ describe('SaveAccountForm', () => {
         expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/login');
         expect(screen.queryByTestId('save-account-submit')).toBeNull();
     });
+
+    it('keeps what was typed when the connection is lost', async () => {
+        mocks.save.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderForm();
+        await fillAndSubmit();
+
+        expect(await screen.findByText(messages.api.errors.noAnswer)).toBeInTheDocument();
+        expect(screen.getByTestId('save-account-submit')).toBeEnabled();
+        expect(screen.getByLabelText('Email address')).toHaveValue('jane@example.com');
+    });
+
+    it('brings the sentence above the fields into view', async () => {
+        const scrolled = vi.fn();
+        Element.prototype.scrollIntoView = scrolled;
+        mocks.save.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderForm();
+        await fillAndSubmit();
+
+        const sentence = await screen.findByText(messages.api.errors.noAnswer);
+        expect(scrolled.mock.contexts).toEqual([sentence]);
+    });
 });

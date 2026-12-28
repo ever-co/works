@@ -27,16 +27,14 @@ import { loadSeededTestUser } from './helpers/seeded-test-user';
  *                                           current state, never mutates).
  *       - { optOut: "yes" } (bad type)    → 400 ["optOut must be a boolean value"]
  *   POST /api/me/work-proposals/refresh     (@Throttle 3/60s, @HttpCode 202)
- *       → 202 { status: 'queued' | 'rate-limited' | 'at-limit', error? }.
- *       The opt-out gate lives INSIDE UserResearchService.research(): the
- *       refresh endpoint STILL returns 202 'queued' when opted out (it
- *       dispatches the pipeline async), but research() short-circuits with
- *       status 'no-data' and persists NOTHING. A second concurrent refresh
+ *       → 202 { status: 'queued' | 'rate-limited' | 'at-limit' | 'research-off', error? }.
+ *       Opted out → 202 'research-off': nothing is dispatched. research() keeps
+ *       its own gate for every other caller. A second concurrent refresh
  *       returns { status:'queued', error:'already in flight' } (in-flight
  *       guard short-circuits before the 3/60s throttle trips).
  *   GET  /api/me/work-proposals/status
  *       → 200 { researching: boolean, canRefresh: boolean,
- *               refreshDisabledReason?: 'rate-limited' | 'at-limit' }.
+ *               refreshDisabledReason?: 'rate-limited' | 'at-limit' | 'research-off' }.
  *
  *   Unauth GET/PUT preferences → 401 { message:'Unauthorized', statusCode:401 }.
  *
@@ -71,11 +69,11 @@ interface ResearchPreferences {
 interface RefreshStatus {
     researching: boolean;
     canRefresh: boolean;
-    refreshDisabledReason?: 'rate-limited' | 'at-limit';
+    refreshDisabledReason?: 'rate-limited' | 'at-limit' | 'research-off';
 }
 
 interface RefreshResult {
-    status: 'queued' | 'rate-limited' | 'at-limit';
+    status: 'queued' | 'rate-limited' | 'at-limit' | 'research-off';
     error?: string;
 }
 
@@ -258,7 +256,7 @@ test.describe('Account research opt-out — preferences persistence + gating', (
 });
 
 test.describe('Account research opt-out — refresh gating + inference persistence', () => {
-    test('opted-out refresh accepts the dispatch but persists no inferredInterests/suggestedVerticals', async ({
+    test('opted-out refresh says that research is off and persists no inferredInterests/suggestedVerticals', async ({
         request,
     }) => {
         const u = await registerUserViaAPI(request);
@@ -269,13 +267,14 @@ test.describe('Account research opt-out — refresh gating + inference persisten
         //    Ideas are only generated AFTER a completed research run).
         expect(await listProposals(request, token)).toEqual([]);
 
-        // 2. Opt OUT, then trigger a refresh. The endpoint dispatches the pipeline
-        //    asynchronously and still returns 202 'queued' — the opt-out gate is
-        //    inside research(), which short-circuits with 'no-data'. So opting out
-        //    does NOT surface as a refresh rejection; it surfaces as "no inference".
+        // 2. Opt OUT, then trigger a refresh. Nothing starts, and both the refresh
+        //    and the status say why, so the screen can tell the person.
         expect((await putPreferencesOk(request, token, { optOut: true })).optOut).toBe(true);
         const refresh = await postRefresh(request, token);
-        expect(['queued', 'rate-limited', 'at-limit']).toContain(refresh.status);
+        expect(refresh.status).toBe('research-off');
+        const status = await getStatus(request, token);
+        expect(status.canRefresh).toBe(false);
+        expect(status.refreshDisabledReason).toBe('research-off');
 
         // 3. Give the async pipeline time to run-and-bail, then confirm NOTHING was
         //    inferred or proposed: no Ideas appear. (In CI there is no AI provider,

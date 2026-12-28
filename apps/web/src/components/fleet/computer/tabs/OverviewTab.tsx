@@ -1,4 +1,4 @@
-import { getLocale, getTranslations } from 'next-intl/server';
+import { getLocale, getTimeZone, getTranslations } from 'next-intl/server';
 import { fleetAPI, type FleetNeedsALookResult } from '@/lib/api/fleet';
 import { loadErrorText } from '@/lib/api/load-error-text';
 import { fetchFleetNodeNeedsALookAction } from '@/app/actions/settings/fleet';
@@ -23,6 +23,7 @@ const KIND_KEYS = { 'desktop-node': 'desktopNode', node: 'node', k8s: 'k8s' } as
 export default async function OverviewTab({ node, flags }: FleetComputerTabProps) {
     const t = await getTranslations('fleet.computer.overview');
     const locale = await getLocale();
+    const timeZone = await getTimeZone();
     let look: FleetNeedsALookResult | null = null;
     let lookError: string | null = null;
     try {
@@ -41,7 +42,7 @@ export default async function OverviewTab({ node, flags }: FleetComputerTabProps
             t('facts.capabilities'),
             node.capabilities.length > 0 ? node.capabilities.join(', ') : t('facts.none'),
         ],
-        [t('facts.enrolled'), absoluteTime(node.createdAt, locale) ?? t('facts.unknown')],
+        [t('facts.enrolled'), absoluteTime(node.createdAt, locale, timeZone) ?? t('facts.unknown')],
     ];
 
     return (

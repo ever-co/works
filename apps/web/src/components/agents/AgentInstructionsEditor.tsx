@@ -1,22 +1,44 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { writeAgentFileAction } from '@/app/actions/agents';
+import { History } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { AgentContextReport } from '@/components/memory/AgentContextReport';
 import type { AgentFileBody, AgentFileName } from '@/lib/api/agents';
+import { AgentFileConflict } from './AgentFileConflict';
+import { AgentFileLoad } from './AgentFileLoad';
+import { AgentFileVersionsDialog } from './AgentFileVersionsDialog';
 import { AgentFleetActionsSection } from './AgentFleetActionsSection';
+import { useAgentContextLoad, type AgentFileTexts } from './use-agent-context-load';
+import { useAgentFileDrafts, type AgentFileDrafts } from './use-agent-file-drafts';
 
-const AUTOSAVE_DELAY_MS = 800;
+const FILE_TABS: AgentFileName[] = [
+    'SOUL.md',
+    'AGENTS.md',
+    'HEARTBEAT.md',
+    'TOOLS.md',
+    'agent.yml',
+];
 
-type Status = 'idle' | 'saving' | 'saved' | 'conflict' | 'error';
+/** What the server holds of each file, as far as the page knows. */
+function savedTextsOf(drafts: AgentFileDrafts): AgentFileTexts {
+    const texts: AgentFileTexts = {};
+    for (const name of FILE_TABS) {
+        const draft = drafts[name];
+        texts[name] = draft?.otherText ?? draft?.savedText ?? '';
+    }
+    return texts;
+}
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 5.6. 5-pill instructions
- * editor. Tabs across the 5 canonical files. Each pill keeps a
- * working buffer + the last-confirmed hash; PUT goes out 800ms
- * after the last keystroke, carrying `expectedHash` so a
- * concurrent edit elsewhere surfaces as a CONFLICT banner that
- * tells the user to refresh.
+ * editor. Tabs across the 5 canonical files. `useAgentFileDrafts`
+ * holds the texts and saves them: 800 ms after the last key, and at
+ * once when the person opens another file or leaves the page. A file
+ * that changed elsewhere shows both texts to choose from, and
+ * "Earlier versions" brings back an older one (AW-07). Below the
+ * text a meter says how much of it a run reads.
  *
  * v1 uses textarea — Tiptap reuse of `KbEditor.tsx` lands in a
  * later sub-tick once the shared editor toolbar is extracted.
@@ -32,95 +54,48 @@ export function AgentInstructionsEditor({
     fleetActions?: boolean;
 }) {
     const t = useTranslations('dashboard.agentsPage.instructions');
-    const initialMap = useMemo(() => {
-        const map: Record<AgentFileName, AgentFileBody> = {} as Record<
-            AgentFileName,
-            AgentFileBody
-        >;
-        for (const f of files) map[f.name] = f;
-        return map;
-    }, [files]);
-
+    const tVersions = useTranslations('dashboard.agentsPage.instructionVersions');
+    const { drafts, edit, save, savedElsewhere, keepMine, takeOther, restore } = useAgentFileDrafts(
+        agentId,
+        files,
+    );
     const [active, setActive] = useState<AgentFileName>('SOUL.md');
-    const [buffers, setBuffers] = useState<Record<AgentFileName, string>>(() => {
-        const b: Record<AgentFileName, string> = {} as Record<AgentFileName, string>;
-        for (const f of files) b[f.name] = f.body;
-        return b;
-    });
-    const [hashes, setHashes] = useState<Record<AgentFileName, string>>(() => {
-        const h: Record<AgentFileName, string> = {} as Record<AgentFileName, string>;
-        for (const f of files) h[f.name] = f.hash;
-        return h;
-    });
-    const [status, setStatus] = useState<Record<AgentFileName, Status>>(() => {
-        const s: Record<AgentFileName, Status> = {} as Record<AgentFileName, Status>;
-        for (const f of files) s[f.name] = 'idle';
-        return s;
-    });
+    const [versionsOpen, setVersionsOpen] = useState(false);
+    const [choosing, setChoosing] = useState(false);
 
-    const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const savedVersion = FILE_TABS.map((name) => drafts[name]?.hash ?? '').join(' ');
+    const measured = useAgentContextLoad(agentId, savedTextsOf(drafts), savedVersion);
 
-    const activeBody = buffers[active] ?? '';
-    const activeStatus = status[active] ?? 'idle';
-    // Review-fix I15: drop the `activeBody !== ''` clause. Previously
-    // an intentional clear (e.g. user erasing HEARTBEAT.md to reset
-    // the heartbeat preamble) couldn't be saved because the dirty
-    // flag was false. Empty bodies are valid — the 64KB cap is an
-    // upper bound, not a lower one.
-    const dirty = activeBody !== (initialMap[active]?.body ?? '');
+    const activeDraft = drafts[active];
+    const activeBody = activeDraft?.text ?? '';
+    const activeStatus = activeDraft?.status ?? 'idle';
+    const otherText = activeDraft?.otherText ?? null;
 
-    async function persist(name: AgentFileName, body: string) {
-        setStatus((s) => ({ ...s, [name]: 'saving' }));
-        try {
-            // Expected failures (etag conflict, validation) arrive as DATA —
-            // production Next.js redacts thrown Server Action messages, so the
-            // old `/etag/i.test(err.message)` classification only ever worked
-            // in dev. The action now classifies server-side and returns
-            // { ok:false, conflict } so the conflict banner survives prod.
-            const res = await writeAgentFileAction(agentId, name, body, hashes[name]);
-            if (res.ok) {
-                setHashes((h) => ({ ...h, [name]: res.newHash }));
-                setStatus((s) => ({ ...s, [name]: 'saved' }));
-            } else {
-                setStatus((s) => ({ ...s, [name]: res.conflict ? 'conflict' : 'error' }));
-            }
-        } catch {
-            // Unexpected transport/render failure — generic error state.
-            setStatus((s) => ({ ...s, [name]: 'error' }));
-        }
-    }
+    const saveActive = useCallback(() => save(active), [active, save]);
 
-    useEffect(() => {
-        if (!dirty) return;
-        if (timerRef.current) clearTimeout(timerRef.current);
-        timerRef.current = setTimeout(() => {
-            void persist(active, activeBody);
-        }, AUTOSAVE_DELAY_MS);
-        return () => {
-            if (timerRef.current) clearTimeout(timerRef.current);
-        };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [activeBody, active]);
+    const openFile = (name: AgentFileName) => {
+        void save(active);
+        setActive(name);
+    };
 
-    const FILE_TABS: AgentFileName[] = [
-        'SOUL.md',
-        'AGENTS.md',
-        'HEARTBEAT.md',
-        'TOOLS.md',
-        'agent.yml',
-    ];
+    const takeOtherText = async () => {
+        setChoosing(true);
+        const taken = await takeOther(active);
+        setChoosing(false);
+        return taken;
+    };
 
     return (
         <div className="p-6 space-y-4 max-w-screen-2xl mx-auto">
             <div className="flex items-center gap-2 flex-wrap">
                 {FILE_TABS.map((name) => {
                     const isActive = active === name;
-                    const s = status[name] ?? 'idle';
+                    const s = drafts[name]?.status ?? 'idle';
                     return (
                         <button
                             key={name}
                             type="button"
-                            onClick={() => setActive(name)}
+                            onClick={() => openFile(name)}
                             className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
                                 isActive
                                     ? 'border-primary bg-primary/10 text-primary'
@@ -135,44 +110,80 @@ export function AgentInstructionsEditor({
                         </button>
                     );
                 })}
+                <Button
+                    size="sm"
+                    variant="ghost"
+                    className="ms-auto"
+                    onClick={() => setVersionsOpen(true)}
+                    data-testid="agent-file-versions-open"
+                >
+                    <History aria-hidden="true" className="h-3.5 w-3.5" />
+                    {tVersions('open')}
+                </Button>
             </div>
 
-            {activeStatus === 'conflict' && (
-                <div
-                    role="alert"
-                    className="rounded-md border border-warning/40 bg-warning/10 text-warning text-xs px-3 py-2"
-                >
-                    {t('conflict')}
-                </div>
+            {otherText !== null && (
+                <AgentFileConflict
+                    key={active}
+                    mine={activeBody}
+                    other={otherText}
+                    busy={choosing}
+                    onKeepMine={() => void keepMine(active)}
+                    onTakeOther={takeOtherText}
+                />
             )}
             {activeStatus === 'error' && (
                 <div
                     role="alert"
-                    className="rounded-md border border-danger/40 bg-danger/10 text-danger text-xs px-3 py-2"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-danger/40 bg-danger/10 text-danger text-xs px-3 py-2"
                 >
-                    {t('saveFailed')}
+                    <span className="min-w-0">{t('saveFailed')}</span>
+                    <Button size="sm" onClick={() => void save(active)}>
+                        {tVersions('retry')}
+                    </Button>
                 </div>
             )}
 
             <textarea
                 value={activeBody}
-                onChange={(e) => setBuffers((b) => ({ ...b, [active]: e.target.value }))}
+                onChange={(e) => edit(active, e.target.value)}
+                readOnly={choosing}
                 className="w-full min-h-[480px] rounded-lg border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-4 font-mono text-xs text-text dark:text-text-dark"
                 spellCheck={false}
                 aria-label={active}
             />
+            {measured.load ? (
+                <AgentFileLoad
+                    name={active}
+                    load={measured.load}
+                    text={measured.texts[active] ?? ''}
+                />
+            ) : null}
             {/* FL-06 P3 (spec FR-27): the Fleet actions section over agent.yml's `fleet` block. */}
             {active === 'agent.yml' && fleetActions ? (
                 <AgentFleetActionsSection
                     agentId={agentId}
-                    expectedHash={hashes['agent.yml']}
-                    onSaved={(body, hash) => {
-                        setBuffers((b) => ({ ...b, 'agent.yml': body }));
-                        setHashes((h) => ({ ...h, 'agent.yml': hash }));
-                        setStatus((s) => ({ ...s, 'agent.yml': 'saved' }));
-                    }}
+                    expectedHash={drafts['agent.yml']?.hash}
+                    onSaved={(body, hash) => savedElsewhere('agent.yml', body, hash)}
                 />
             ) : null}
+
+            <AgentContextReport
+                load={measured.load}
+                failed={measured.failed}
+                onRetry={measured.retry}
+            />
+
+            <AgentFileVersionsDialog
+                key={`versions-${active}`}
+                agentId={agentId}
+                file={active}
+                currentText={activeBody}
+                open={versionsOpen}
+                onOpenChange={setVersionsOpen}
+                saveTyped={saveActive}
+                onRestore={(versionId) => restore(active, versionId)}
+            />
         </div>
     );
 }

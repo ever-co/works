@@ -2,6 +2,12 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import type {
+    AgentHeldWorkDto,
+    AgentIdentityDto,
+    AgentStatusDto,
+    RecordListView,
+} from '@ever-works/contracts';
 import {
     agentsAPI,
     type Agent,
@@ -11,12 +17,23 @@ import {
     type AgentPickerOption,
     type AgentGuardrails,
     type AgentImportOptions,
-    type AgentImportResult,
     type CreateAgentInput,
     type UpdateAgentInput,
     type AgentFileName,
     type ListRunSessionsQuery,
+    type PauseAgentInput,
+    type ResumedAgent,
 } from '@/lib/api/agents';
+import { readAgentPlaces } from '@/lib/api/agent-places';
+import { ApiResponseError } from '@/lib/api/server-api';
+import type { AgentPlace, AgentPlaceScope } from '@/lib/agent-places';
+import {
+    AGENTS_LIST_PAGE_SIZE,
+    agentsListQuery,
+    parseAgentsListFilters,
+    type AgentsListFilters,
+} from '@/lib/agents-list-filters';
+import type { AgentPromptPreview } from '@ever-works/contracts';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
 
@@ -81,12 +98,69 @@ export async function pauseAgentAction(id: string): Promise<Agent> {
     return agent;
 }
 
-export async function resumeAgentAction(id: string): Promise<Agent> {
+/** Returned as data, not thrown: Next.js redacts Server Action error messages in production. */
+export type PauseAgentWithNoteResult =
+    { ok: true; alreadyPaused: boolean } | { ok: false; reason: 'noteLooksSecret' | 'failed' };
+
+function isSecretRefusal(error: unknown): boolean {
+    if (!(error instanceof ApiResponseError)) return false;
+    return error.statusCode === 400 && /secret/i.test(error.message);
+}
+
+export async function pauseAgentWithNoteAction(
+    id: string,
+    input: PauseAgentInput,
+): Promise<PauseAgentWithNoteResult> {
+    await ensureAuth();
+    try {
+        const agent = await agentsAPI.pause(id, input);
+        revalidatePath(`/agents/${id}`);
+        revalidatePath('/agents');
+        return { ok: true, alreadyPaused: agent.alreadyPaused === true };
+    } catch (error) {
+        const reason = isSecretRefusal(error) ? 'noteLooksSecret' : 'failed';
+        return { ok: false, reason };
+    }
+}
+
+export async function resumeAgentAction(id: string): Promise<ResumedAgent> {
     await ensureAuth();
     const agent = await agentsAPI.resume(id);
     revalidatePath(`/agents/${id}`);
     revalidatePath('/agents');
     return agent;
+}
+
+/** A poll, so nothing is revalidated; `null` = the read failed and the caller keeps what it has. */
+export async function getAgentIdentityAction(id: string): Promise<AgentIdentityDto | null> {
+    await ensureAuth();
+    try {
+        return await agentsAPI.getIdentity(id);
+    } catch {
+        return null;
+    }
+}
+
+/** One read for a whole list of Agents. A poll like the one above, with the same `null`. */
+export async function getAgentStatusesAction(
+    ids: readonly string[],
+): Promise<AgentStatusDto[] | null> {
+    await ensureAuth();
+    try {
+        return await agentsAPI.getStatuses(ids);
+    } catch {
+        return null;
+    }
+}
+
+/** `null` = the read failed, which is not the same as nothing being held. */
+export async function listAgentHeldAction(id: string): Promise<AgentHeldWorkDto | null> {
+    await ensureAuth();
+    try {
+        return await agentsAPI.listHeld(id);
+    } catch {
+        return null;
+    }
 }
 
 export async function archiveAgentAction(id: string): Promise<{ archived?: true; deleted?: true }> {
@@ -137,10 +211,11 @@ export async function writeAgentFileAction(
     name: AgentFileName,
     body: string,
     expectedHash?: string,
+    keepReplaced?: boolean,
 ): Promise<WriteAgentFileResult> {
     await ensureAuth();
     try {
-        const res = await agentsAPI.writeFile(id, name, body, expectedHash);
+        const res = await agentsAPI.writeFile(id, name, body, expectedHash, keepReplaced);
         revalidatePath(`/agents/${id}/instructions`);
         return { ok: true, newHash: res.newHash };
     } catch (err) {
@@ -149,19 +224,68 @@ export async function writeAgentFileAction(
     }
 }
 
-export async function exportAgentAction(id: string): Promise<AgentExportEnvelope> {
+export type ExportAgentResult =
+    { ok: true; file: AgentExportEnvelope } | { ok: false; reason: 'looksSecret' | 'failed' };
+
+/** The Agent as a file for another workspace, or for a copy in this one. */
+export async function exportAgentAction(id: string): Promise<ExportAgentResult> {
     await ensureAuth();
-    return agentsAPI.exportOne(id);
+    try {
+        return { ok: true, file: await agentsAPI.exportOne(id) };
+    } catch (error) {
+        return { ok: false, reason: isSecretRefusal(error) ? 'looksSecret' : 'failed' };
+    }
+}
+
+export type ImportAgentRefusal =
+    'nameTaken' | 'placeMissing' | 'looksSecret' | 'refused' | 'failed';
+
+export type ImportAgentResult =
+    | { ok: true; agentId: string; name: string; replaced: boolean; scheduleLeftOut: boolean }
+    | { ok: false; reason: ImportAgentRefusal };
+
+const IMPORT_REFUSAL_OF_STATUS: Record<number, ImportAgentRefusal | undefined> = {
+    400: 'refused',
+    404: 'placeMissing',
+    409: 'nameTaken',
+    413: 'refused',
+};
+
+function importRefusalOf(error: unknown): ImportAgentRefusal {
+    if (isSecretRefusal(error)) return 'looksSecret';
+    if (!(error instanceof ApiResponseError)) return 'failed';
+    return IMPORT_REFUSAL_OF_STATUS[error.statusCode] ?? 'failed';
 }
 
 export async function importAgentAction(
     envelope: AgentExportEnvelope,
     options: AgentImportOptions = {},
-): Promise<AgentImportResult> {
+): Promise<ImportAgentResult> {
     await ensureAuth();
-    const res = await agentsAPI.importOne(envelope, options);
-    revalidatePath('/agents');
-    return res;
+    try {
+        const result = await agentsAPI.importOne(envelope, options);
+        revalidatePath('/agents');
+        revalidatePath(`/agents/${result.created.id}`);
+        return {
+            ok: true,
+            agentId: result.created.id,
+            name: result.created.name,
+            replaced: result.conflictResolution === 'overwritten',
+            scheduleLeftOut: (result.warnings ?? []).length > 0,
+        };
+    } catch (error) {
+        return { ok: false, reason: importRefusalOf(error) };
+    }
+}
+
+/** `null` = the read failed, which is not the same as having none. */
+export async function listAgentPlacesAction(scope: AgentPlaceScope): Promise<AgentPlace[] | null> {
+    await ensureAuth();
+    try {
+        return await readAgentPlaces(scope);
+    } catch {
+        return null;
+    }
 }
 
 // FU-2 / FU-4 post-CI fix: client-side surfaces on `/agents/[id]/*`
@@ -189,6 +313,28 @@ export async function listAgentOptionsAction(limit = 100): Promise<AgentPickerOp
             slug: agent.slug,
             status: agent.status,
         }));
+}
+
+/** Returned as data: `null` = the read failed, and the list keeps the Agents it shows. */
+export interface MoreAgents {
+    agents: Agent[];
+    total: number;
+}
+
+/** The next part of the Agents tab, with the same tab and filters as the part before it. */
+export async function listMoreAgentsAction(
+    view: RecordListView,
+    filters: AgentsListFilters,
+    offset: number,
+): Promise<MoreAgents | null> {
+    await ensureAuth();
+    const query = agentsListQuery(parseAgentsListFilters(filters));
+    try {
+        const page = await agentsAPI.list({ ...query, view, limit: AGENTS_LIST_PAGE_SIZE, offset });
+        return { agents: page.data, total: page.meta.total };
+    } catch {
+        return null;
+    }
 }
 
 /** Bulk read matching the other Agent picker surfaces. */
@@ -383,6 +529,19 @@ export async function runAgentNowAction(id: string): Promise<RunAgentNowResult> 
     } catch (err) {
         const message = err instanceof Error ? err.message : String(err);
         return { ok: false, message };
+    }
+}
+
+export type PreviewAgentPromptResult = { ok: true; preview: AgentPromptPreview } | { ok: false };
+
+/** `POST /agents/:id/dry-run`. A failure is data: the panel has its own line for it. */
+export async function previewAgentPromptAction(id: string): Promise<PreviewAgentPromptResult> {
+    await ensureAuth();
+    try {
+        const preview = await agentsAPI.previewPrompt(id);
+        return { ok: true, preview };
+    } catch {
+        return { ok: false };
     }
 }
 

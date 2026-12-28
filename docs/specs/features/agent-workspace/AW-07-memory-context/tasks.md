@@ -298,11 +298,11 @@ pnpm test && pnpm build`.
       Columns per plan §3.2; unique `(userId, organizationId, slug)`. No seed
       migration — rows are created lazily on first read.
 
-- [ ] **T26. `ContextFileRevision` entity + migration.**
+- [x] **T26. `ContextFileRevision` entity + migration.**
       Create `packages/agent/src/entities/context-file-revision.entity.ts` and
-      `apps/api/src/migrations/1791070200000-CreateContextFileRevisions.ts`.
+      `apps/api/src/migrations/1798760000000-CreateContextFileRevisions.ts`.
       Columns per plan §3.3; index
-      `(targetType, targetId, fileKey, createdAt DESC)`.
+      `(targetType, targetId, fileKey, savedAt)`.
 
 - [ ] **T27. `agents.notes_md` + migration.**
       Modify `packages/agent/src/entities/agent.entity.ts` to add `notesMd`
@@ -316,6 +316,9 @@ pnpm test && pnpm build`.
       and `.../context-file-revision.repository.ts` with owner-scoped queries and
       the retention prune (`keep newest 20 OR younger than 30 days`).
       **Test**: a spec each under the repositories' `__tests__/` folder.
+      _Built: the revision repository, with its rules in
+      `packages/agent/src/agents/context-file-history.service.ts`. Open: the
+      workspace-file repository and the nightly sweep._
 
 ### P2.b — The assembler and the meter
 
@@ -328,13 +331,15 @@ pnpm test && pnpm build`.
       — under cap, exactly at cap, one char over, far over, empty, marker length
       counted inside the cap, idempotence.
 
-- [ ] **T30. Extract `measureSegments`.**
+- [x] **T30. Extract `measureSegments`.**
       Modify `prompt-assembler.service.ts` to hoist the pure segment-measurement
       logic into an exported `measureSegments(input): SegmentMeasurement[]`, and
       make `assemble()` call it. Behaviour must be unchanged for every existing
       input.
       **Done when**: `packages/agent/src/agents/__tests__/prompt-assembler.service.spec.ts`
       and `prompt-assembler-file-manifest.spec.ts` pass without edits.
+      _Built as `PromptAssemblerService.measure()`: it writes the system message
+      and the numbers together, and `assemble()` takes both from it._
 
 - [ ] **T31. New segments and caps.**
       Modify `prompt-assembler.service.ts`: add `notes`, `workspace-context` and
@@ -363,7 +368,7 @@ pnpm test && pnpm build`.
       split of the shared 1,500-token budget, and a revision row on every write.
       **Test**: `packages/agent/src/services/__tests__/context-file.service.spec.ts`.
 
-- [ ] **T33. `ContextBudgetService`.**
+- [x] **T33. `ContextBudgetService`.**
       Create `packages/agent/src/agents/context-budget.service.ts`.
       Builds a `ContextLoadReport` for one agent from saved bodies by calling
       `measureSegments` — **no second implementation of the budget maths.**
@@ -372,6 +377,10 @@ pnpm test && pnpm build`.
       including an equivalence test that the report equals `assemble()`'s own
       numbers for identical inputs (spec FR-50), and boundary tests at 89.9 /
       90 / 100.1 %.
+      _Built with the limits of today (T31 is open) for a scheduled run, the one
+      kind whose prompt depends on saved texts alone. Today a text that is too
+      long loses its beginning, so the report counts skipped characters from the
+      start of a file; T29 and T31 move the cut to the middle._
 
 - [ ] **T34. `NOTES.md` in the agent-file service.**
       Modify `packages/agent/src/agents/agent-file.service.ts`: add `'NOTES.md'`
@@ -385,7 +394,7 @@ pnpm test && pnpm build`.
       The existing `packages/agent/src/agents/__tests__/agent-file.service.spec.ts`
       must stay green unmodified.
 
-- [ ] **T35. Facts recall into the run.**
+- [x] **T35. Facts recall into the run.**
       Create `packages/agent/src/services/memory-fact-recall.service.ts` and wire
       it into `packages/agent/src/agents/agent-run.service.ts` as the
       `memory-facts` segment input (the provider-backed `resolveMemoryRecall`
@@ -425,6 +434,8 @@ pnpm test && pnpm build`.
       (`agents.controller.environment.spec.ts`, `.runtime.spec.ts`,
       `.session-detail.spec.ts`); there is no single `agents.controller.spec.ts`
       to extend.
+      _Built: the revision routes and `context-load`, which also answers per
+      file. Open: `NOTES.md` and the separate `load-report` route._
 
 - [ ] **T39. Agent tools for context files.**
       Modify `packages/agent/src/agents/agent-tool.service.ts` beside the pushes
@@ -433,7 +444,7 @@ pnpm test && pnpm build`.
       `updateContextFile({ slug, body })` gated on
       `AgentPermissions.canEditAgentFiles` — not offered at all without the
       grant. Add a `rememberFact` run-time tool that writes **proposed** facts
-      only.
+      only (done as `remember_fact`; the two context-file tools are still open).
       **Test**: extend the agent-tool suite under
       `packages/agent/src/agents/__tests__/` — unknown slug returns a typed
       refusal rather than throwing; the write tool is absent without the grant;
@@ -451,7 +462,7 @@ truncatedTokens, skippedChars }`) and the `memory-recall` /
 
 ### P2.d — Web surface
 
-- [ ] **T41. `LoadMeter`.**
+- [x] **T41. `LoadMeter`.**
       Create `apps/web/src/components/memory/LoadMeter.tsx` (+
       `LoadMeter.unit.spec.tsx`). The **only** place the three states are styled.
       Renders used / budget / percentage / skipped tokens, the authoring rule
@@ -466,10 +477,13 @@ truncatedTokens, skippedChars }`) and the `memory-recall` /
       block — hatched fill plus strike-through plus label, never colour alone
       (WCAG 2.2 AA 1.4.1). `n` / `N` jump between skipped blocks.
       **Done when**: the marked block states its character count and line range.
+      _Built for the five agent files in `AgentInstructionsEditor`: the conflict
+      banner that keeps both texts (`AgentFileConflict`) and the history link._
 
-- [ ] **T43. `AgentContextReport`.**
+- [x] **T43. `AgentContextReport`.**
       Create `apps/web/src/components/memory/AgentContextReport.tsx` (+ spec)
       rendering the fourteen segments of spec §6.7 with empty and error states.
+      _Built for the eleven sections a run has today; empty ones share one line._
 
 - [ ] **T44. Web clients, actions and BFF routes for context files.**
       Create `apps/web/src/lib/api/context-files.ts`,
@@ -499,6 +513,9 @@ truncatedTokens, skippedChars }`) and the `memory-recall` /
       themselves do not change**.
       **Done when**: `apps/web/e2e/agent-instruction-files-ui.spec.ts` still
       passes, adjusted only for the added pill.
+      _Built: the meter with the marked skipped part under the textarea
+      (`AgentFileLoad`) and `AgentContextReport` below it. Open: the Notes pill,
+      the Write/Preview toggle and the captions._
 
 - [ ] **T47. i18n keys for P2.**
       Add `dashboard.memoryPage.contextFiles`,
@@ -570,6 +587,8 @@ truncatedTokens, skippedChars }`) and the `memory-recall` /
 - [ ] **T56. Revision history dialog.**
       Create `apps/web/src/components/memory/ContextFileHistoryDialog.tsx` (+
       spec); mount from `ContextFilePanel` and `AgentInstructionsEditor`.
+      _Built for `AgentInstructionsEditor` as `AgentFileVersionsDialog`. Open:
+      the workspace files, which do not exist yet._
       Lists revisions with author and time; restore writes a new revision.
 
 - [ ] **T57. Proposed-fact review surface.**

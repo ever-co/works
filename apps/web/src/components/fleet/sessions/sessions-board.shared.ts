@@ -5,6 +5,7 @@ import {
     type FleetSessionBoardResponse,
     type FleetSessionView,
 } from '@ever-works/contracts';
+import { wallClock } from '@/lib/tasks/recurrence-ends-at.shared';
 
 /**
  * The Sessions board and list (FL-05 P3, spec FR-41 … FR-47, §5.4, §5.5) —
@@ -152,18 +153,20 @@ export interface SessionsListGroup {
     sessions: FleetSessionView[];
 }
 
-function dayKey(at: Date): string {
-    return `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, '0')}-${String(at.getDate()).padStart(2, '0')}`;
-}
-
-function periodOf(session: FleetSessionView, grouping: SessionsGrouping): string {
+function periodOf(
+    session: FleetSessionView,
+    grouping: SessionsGrouping,
+    timeZone: string | undefined,
+): string {
     const at = new Date(session.stateChangedAt ?? session.lastActivityAt ?? session.createdAt);
     if (Number.isNaN(at.getTime())) return '0000-00-00';
-    if (grouping === 'day') return dayKey(at);
-    const monday = new Date(at);
-    const weekday = (monday.getDay() + 6) % 7;
-    monday.setDate(monday.getDate() - weekday);
-    return dayKey(monday);
+    // Its UTC fields are the clock of the zone.
+    const day = new Date(wallClock(at, timeZone));
+    if (grouping !== 'day') {
+        const daysSinceMonday = (day.getUTCDay() + 6) % 7;
+        day.setUTCDate(day.getUTCDate() - daysSinceMonday);
+    }
+    return day.toISOString().slice(0, 10);
 }
 
 /**
@@ -175,13 +178,14 @@ function periodOf(session: FleetSessionView, grouping: SessionsGrouping): string
 export function groupSessionsList(
     sessions: readonly FleetSessionView[],
     grouping: SessionsGrouping,
+    timeZone?: string,
 ): SessionsListGroup[] {
     const movedAt = (session: FleetSessionView) =>
         Date.parse(session.stateChangedAt ?? session.lastActivityAt ?? session.createdAt) || 0;
     const sorted = [...sessions].sort((a, b) => movedAt(b) - movedAt(a));
     const groups = new Map<string, SessionsListGroup>();
     for (const session of sorted) {
-        const period = periodOf(session, grouping);
+        const period = periodOf(session, grouping, timeZone);
         const whoKey = session.agentId ?? (session.provider === 'shell' ? 'shell' : 'you');
         const key = `${period}|${whoKey}`;
         const group = groups.get(key) ?? { period, whoKey, sessions: [] };

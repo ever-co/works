@@ -1,7 +1,14 @@
 'use server';
 
 import { itemsGeneratorAPI, SubmitItemDto, UpdateItemDto } from '@/lib/api';
-import type { Category, Collection, ItemData, Tag } from '@/lib/api';
+import type {
+    BulkItemsAnswer,
+    BulkItemsChange,
+    Category,
+    Collection,
+    ItemData,
+    Tag,
+} from '@/lib/api';
 import { screenshotAPI } from '@/lib/api';
 import { workAPI } from '@/lib/api';
 import { getAuthFromCookie } from '@/lib/auth';
@@ -229,6 +236,37 @@ export async function removeItem(
             status: 'error',
             message: error instanceof Error ? error.message : t('deleteError'),
         };
+    }
+}
+
+function bulkCall(workId: string, change: BulkItemsChange, itemSlugs: string[]) {
+    if (change === 'delete') {
+        return itemsGeneratorAPI.bulkDeleteItems(workId, itemSlugs);
+    }
+    return itemsGeneratorAPI.bulkFeatureItems(workId, itemSlugs, change === 'feature');
+}
+
+/** Change several items together and answer the ones that stayed as they were, with the reason. */
+export async function changeItemsTogether(
+    workId: string,
+    change: BulkItemsChange,
+    itemSlugs: string[],
+): Promise<BulkItemsAnswer> {
+    const user = await getAuthFromCookie();
+    if (!user) {
+        redirect(ROUTES.AUTH_LOGIN);
+    }
+
+    try {
+        const { errors } = await bulkCall(workId, change, itemSlugs);
+        revalidatePath(`/works/${workId}/items`);
+        revalidatePath(`/works/${workId}`);
+        return { failures: errors };
+    } catch (error) {
+        console.error('Bulk item change error:', error);
+        const t = await getTranslations('dashboard.workDetail.items');
+        const refusal = error instanceof Error ? error.message : t('updateError');
+        return { failures: [], refusal };
     }
 }
 

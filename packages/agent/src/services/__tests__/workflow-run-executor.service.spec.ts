@@ -204,6 +204,93 @@ describe('WorkflowRunExecutorService', () => {
         ).rejects.toThrow(/not found/i);
     });
 
+    describe('stopped by its owner', () => {
+        it('never starts a run that was stopped while it waited', async () => {
+            const { run } = await seed();
+            const runner = jest.fn(async () => ({ ok: true }));
+            await runs.markCancelled(run.id, 'user-1');
+
+            const status = await buildExecutor({ run: runner }).execute({
+                workflowRunId: run.id,
+                userId: 'user-1',
+            });
+
+            expect(status).toBe('cancelled');
+            expect(runner).not.toHaveBeenCalled();
+            const row = await runs.findByIdAndUser(run.id, 'user-1');
+            expect(row?.status).toBe('cancelled');
+            expect(row?.startedAt).toBeNull();
+        });
+
+        it('starts no further step, and keeps the finished one in the trace', async () => {
+            const { run } = await seed();
+            const ran: string[] = [];
+
+            const status = await buildExecutor({
+                run: async (node) => {
+                    ran.push(node.id);
+                    await runs.markCancelled(run.id, 'user-1');
+                    return { ok: true, output: 'first answer' };
+                },
+            }).execute({ workflowRunId: run.id, userId: 'user-1' });
+
+            expect(status).toBe('cancelled');
+            expect(ran).toEqual(['a']);
+            const row = await runs.findByIdAndUser(run.id, 'user-1');
+            expect(row?.status).toBe('cancelled');
+            expect(row?.stepCount).toBe(1);
+            expect(row?.trace?.visited).toEqual(['a']);
+            expect(row?.output).toBe('first answer');
+            expect(row?.finishedAt).toBeInstanceOf(Date);
+            expect(row?.durationMs).toBeGreaterThanOrEqual(0);
+        });
+
+        it('stays stopped when the stop arrives during the last step', async () => {
+            const { run } = await seed();
+
+            const status = await buildExecutor({
+                run: async (node) => {
+                    if (node.id === 'b') await runs.markCancelled(run.id, 'user-1');
+                    return { ok: true };
+                },
+            }).execute({ workflowRunId: run.id, userId: 'user-1' });
+
+            expect(status).toBe('cancelled');
+            const row = await runs.findByIdAndUser(run.id, 'user-1');
+            expect(row?.status).toBe('cancelled');
+            expect(row?.stepCount).toBe(2);
+        });
+
+        it('writes every finished step at once, so a job that is ended hard keeps its trace', async () => {
+            const { run } = await seed();
+            const seen: WorkflowRun[] = [];
+
+            await buildExecutor({
+                run: async (node) => {
+                    const row = await runs.findByIdAndUser(run.id, 'user-1');
+                    if (row) seen.push(row);
+                    return { ok: true, output: node.id };
+                },
+            }).execute({ workflowRunId: run.id, userId: 'user-1' });
+
+            const duringSecondStep = seen[1];
+            expect(duringSecondStep).toMatchObject({ status: 'running', stepCount: 1 });
+            expect(duringSecondStep.trace?.visited).toEqual(['a']);
+        });
+
+        it('goes on when it cannot find out whether it was stopped', async () => {
+            const { run } = await seed();
+            jest.spyOn(runs, 'findStatus').mockRejectedValue(new Error('connection lost'));
+
+            const status = await buildExecutor(runnerOf(() => ({ ok: true }))).execute({
+                workflowRunId: run.id,
+                userId: 'user-1',
+            });
+
+            expect(status).toBe('completed');
+        });
+    });
+
     it('reports `no-node-runner` as a failed row when nothing can execute a node', async () => {
         // The executor calls this `blocked`; the row has no such status,
         // and the distinction survives in the failure code.

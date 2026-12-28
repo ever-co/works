@@ -1,3 +1,4 @@
+import { KB_LIBRARY_READ_UNDO_BATCH_MAX } from '@ever-works/contracts';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import {
     KNOWLEDGE_LIBRARY_BFF,
@@ -7,6 +8,10 @@ import {
     type KbLibraryListQuery,
     type KbLibraryTreeDto,
     type KbLibraryUnarchiveResultDto,
+    type KbMarkFolderReadResultDto,
+    type KbReadMarkUndoEntryDto,
+    type KbReaderStateDto,
+    type KbUndoFolderReadResultDto,
 } from '@/lib/api/knowledge-library-types';
 
 /**
@@ -118,6 +123,49 @@ export const knowledgeLibraryClient = {
         });
     },
 
+    /** Mark the document read for yourself, at the revision you saw. */
+    markRead(docId: string, revision?: number): Promise<KbReaderStateDto> {
+        return requestJson<KbReaderStateDto>(KNOWLEDGE_LIBRARY_BFF.markRead(docId), {
+            method: 'POST',
+            body: JSON.stringify({ revision }),
+        });
+    },
+
+    markUnread(docId: string): Promise<KbReaderStateDto> {
+        return requestJson<KbReaderStateDto>(KNOWLEDGE_LIBRARY_BFF.markUnread(docId), {
+            method: 'POST',
+        });
+    },
+
+    pin(docId: string): Promise<KbReaderStateDto> {
+        return requestJson<KbReaderStateDto>(KNOWLEDGE_LIBRARY_BFF.pin(docId), { method: 'POST' });
+    },
+
+    unpin(docId: string): Promise<KbReaderStateDto> {
+        return requestJson<KbReaderStateDto>(KNOWLEDGE_LIBRARY_BFF.pin(docId), {
+            method: 'DELETE',
+        });
+    },
+
+    /** A folder id, `unfiled`, or `null` for the whole library. */
+    markFolderRead(folderId: string | null): Promise<KbMarkFolderReadResultDto> {
+        return requestJson<KbMarkFolderReadResultDto>(KNOWLEDGE_LIBRARY_BFF.markFolderRead, {
+            method: 'POST',
+            body: JSON.stringify(folderId ? { folderId } : {}),
+        });
+    },
+
+    /** Take a folder mark back, in as many calls as the API's batch limit asks for. */
+    async undoFolderRead(entries: KbReadMarkUndoEntryDto[]): Promise<void> {
+        for (let start = 0; start < entries.length; start += KB_LIBRARY_READ_UNDO_BATCH_MAX) {
+            const batch = entries.slice(start, start + KB_LIBRARY_READ_UNDO_BATCH_MAX);
+            await requestJson<KbUndoFolderReadResultDto>(KNOWLEDGE_LIBRARY_BFF.undoFolderRead, {
+                method: 'POST',
+                body: JSON.stringify({ entries: batch }),
+            });
+        }
+    },
+
     createFolder(name: string, parentId: string | null): Promise<SharedFolderRow> {
         const body: Record<string, string> = { name, scope: 'organization' };
         if (parentId) body.parentId = parentId;
@@ -166,6 +214,12 @@ export const knowledgeLibraryClient = {
         }
     },
 };
+
+/** Text key for a pin or an unpin the API refused. */
+export function pinErrorKey(error: unknown): 'pinLimit' | 'pinFailed' {
+    const isAtLimit = error instanceof LibraryRequestError && error.code === 'PinLimitReached';
+    return isAtLimit ? 'pinLimit' : 'pinFailed';
+}
 
 /** i18n leaf (under `dashboard.memoryPage.library`) for a failed folder write. */
 export type FolderErrorKey =

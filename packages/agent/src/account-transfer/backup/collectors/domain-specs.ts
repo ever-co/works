@@ -191,6 +191,11 @@ export const BACKUP_DOMAIN_SPECS: readonly BackupDomainSpec[] = Object.freeze([
                 entity: 'AgentAttachment',
                 scope: { by: 'parent' as const, column: 'agentId', from: 'agentIds' },
             },
+            {
+                file: 'instruction-versions.jsonl',
+                entity: 'ContextFileRevision',
+                scope: { by: 'parent' as const, column: 'agentId', from: 'agentIds' },
+            },
             { file: 'tool-grants.jsonl', entity: 'ToolGrant', scope: { by: 'workspace' as const } },
             {
                 file: 'skills.jsonl',

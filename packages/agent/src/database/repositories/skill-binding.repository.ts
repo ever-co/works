@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { IsNull, Repository } from 'typeorm';
 import { SkillBinding, type SkillBindingTargetType } from '../../entities/skill-binding.entity';
 import { Skill } from '../../entities/skill.entity';
 
@@ -91,9 +91,36 @@ export class SkillBindingRepository {
         return this.repository.find({ where: { targetType, targetId } });
     }
 
+    /**
+     * One user's bindings on one target with the Skill of each, in the order
+     * a run applies them. `targetId` is `null` for the bindings of the whole
+     * account. Switched off and unreviewed Skills are included, because the
+     * person who attached them has to find them again.
+     */
+    async findByTargetAndUser(
+        userId: string,
+        targetType: SkillBindingTargetType,
+        targetId: string | null,
+    ): Promise<SkillBinding[]> {
+        return this.repository.find({
+            where: { userId, targetType, targetId: targetId ?? IsNull() },
+            relations: { skill: true },
+            order: { priority: 'ASC', createdAt: 'ASC' },
+        });
+    }
+
     async create(data: Partial<SkillBinding>): Promise<SkillBinding> {
         const entity = this.repository.create(data);
         return this.repository.save(entity);
+    }
+
+    /** Ownership-scoped, for the same reason as `deleteByIdAndUser`. */
+    async updateByIdAndUser(
+        id: string,
+        userId: string,
+        patch: Partial<Pick<SkillBinding, 'injectIntoAgent' | 'injectIntoGenerator' | 'priority'>>,
+    ): Promise<void> {
+        await this.repository.update({ id, userId }, patch);
     }
 
     async deleteById(id: string): Promise<void> {

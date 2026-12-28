@@ -31,6 +31,10 @@ vi.mock('@/app/actions/dashboard/app-builds', () => ({
     getAppBuildAction: getMock,
 }));
 
+vi.mock('@/app/actions/dashboard/app-changes', () => ({
+    requestAppChangeAction: vi.fn(),
+}));
+
 vi.mock('sonner', () => ({ toast: toastMock }));
 
 vi.mock('@/i18n/navigation', () => ({

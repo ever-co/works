@@ -38,7 +38,7 @@ export type MilestoneStatus = (typeof MILESTONE_STATUSES)[number];
 export interface MilestoneRecord {
 	readonly status: MilestoneStatus;
 	readonly completedAt?: string | null;
-	/** What satisfied it: 'connection' | 'roster' | 'run' | 'approval' | 'escalation' | 'schedule'. */
+	/** What satisfied it: 'connection' | 'roster' | 'task' | 'run' | 'approval' | 'escalation' | 'schedule'. */
 	readonly evidenceKind?: string | null;
 	/** Opaque id of the satisfying object. Never rendered; used for the "what completed it" line. */
 	readonly evidenceId?: string | null;
@@ -50,6 +50,35 @@ export interface MilestoneRecord {
 	 * and must never fail the whole checklist.
 	 */
 	readonly unknown?: boolean;
+}
+
+/** What the checklist surfaces show next to the milestones, read with them. */
+export interface ChecklistContext {
+	/** Approvals and escalations waiting on this person. Null when it was not read. */
+	readonly openDecisions: number | null;
+	/** Agents that hold a lane in this scope. Null when it was not read. */
+	readonly rosterAgentCount: number | null;
+	readonly hasProvider: boolean;
+	/** When the AI provider last answered a live check. */
+	readonly providerCheckedAt: string | null;
+	/** False puts the "Meet your agents" step on someone else (FR-63). */
+	readonly canCreateAgents: boolean;
+}
+
+/** Every `/api/onboarding/checklist` route answers with this shape. */
+export interface ChecklistResponse {
+	readonly milestones: Readonly<Record<OnboardingMilestoneKey, MilestoneRecord>>;
+	readonly doneCount: number;
+	/** The five milestones minus the skipped ones (FR-40). */
+	readonly applicableCount: number;
+	readonly skippedCount: number;
+	readonly hidden: boolean;
+	/** Dismissed by the person, or complete for more than seven days (FR-42). */
+	readonly dismissed: boolean;
+	readonly completedAt: string | null;
+	/** Null while nothing was evaluated yet, for example on a card that was hidden first. */
+	readonly evaluatedAt: string | null;
+	readonly context: ChecklistContext;
 }
 
 /**

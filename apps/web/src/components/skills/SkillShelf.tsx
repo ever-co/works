@@ -10,6 +10,7 @@ import {
     type SkillShelfSort,
 } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
+import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { SKILL_CARD_STATE_TITLE_KEYS } from '@/lib/skill-readiness';
 import type { Skill, SkillCardStateCounts } from '@/lib/api/skills';
@@ -45,6 +46,9 @@ export interface SkillShelfProps {
     /** Switch the host to the catalogue section (empty-shelf recovery). */
     onBrowseCatalog?: () => void;
 }
+
+/** This month's runs that finished cleanly: the ones a Skill can be drafted from. */
+const FINISHED_RUNS_HREF = `${ROUTES.DASHBOARD_AGENTS_ACTIVITY}?view=ledger&g=month&status=completed`;
 
 const SORTS: SkillShelfSort[] = ['updated', 'name', 'attention'];
 
@@ -339,16 +343,16 @@ function ShelfBody({
                     <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                     {t('emptyNew')}
                 </Button>
-                <span title={t('emptyFromRunTooltip')}>
-                    <Button
-                        size="sm"
-                        variant="ghost"
-                        disabled
+                <Button asChild size="sm" variant="ghost">
+                    <Link
+                        href={FINISHED_RUNS_HREF}
+                        title={t('emptyFromRunTooltip')}
                         aria-describedby="skill-shelf-from-run-hint"
+                        data-testid="skill-shelf-from-run"
                     >
                         {t('emptyFromRun')}
-                    </Button>
-                </span>
+                    </Link>
+                </Button>
                 <span id="skill-shelf-from-run-hint" className="sr-only">
                     {t('emptyFromRunTooltip')}
                 </span>

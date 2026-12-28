@@ -6,6 +6,7 @@ import type { WorkPlugin } from '@/lib/api/plugins';
 import { GeneratorForm } from '@/components/works/detail/generator/GeneratorForm';
 import { GenerationProgress } from '@/components/works/detail/generator/GenerationProgress';
 import { GenerateStatusType } from '@/lib/api/enums';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { canGenerate } from '@/lib/permissions';
 import { isAppWorkKind, isRepositoryWorkKind } from '@ever-works/contracts';
 import { getDemoConfig } from '@/lib/feature-flags/demo';
@@ -30,8 +31,8 @@ export default async function WorkGeneratorPage({ params, searchParams }: Params
     try {
         const workRes = await workAPI.get(id);
         work = workRes.work;
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     // Server-side permission check: only editors+ can access generator

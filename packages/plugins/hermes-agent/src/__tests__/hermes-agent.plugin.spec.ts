@@ -262,7 +262,7 @@ describe('HermesAgentPlugin', () => {
 		expect(capturedOptions?.provider).toBe('openrouter');
 	});
 
-	it('gives the model the Knowledge Base text of the Work', async () => {
+	it('gives the model the Skills and the Knowledge Base text of the Work', async () => {
 		await plugin.onLoad(createMockContext());
 		vi.mocked(processRunner.executeHermes).mockImplementation(() => ({
 			promise: Promise.resolve({ stdout: '', stderr: '', exitCode: 0, killed: false, duration: 0 }),
@@ -270,11 +270,11 @@ describe('HermesAgentPlugin', () => {
 		}));
 
 		await plugin.execute(work as never, request as never, existing as never, {
-			execContext: { kbPrompt: '<kb>brand voice</kb>' } as never
+			execContext: { skillsPrompt: '<skill>house style</skill>', kbPrompt: '<kb>brand voice</kb>' } as never
 		});
 
 		const [{ prompt }] = vi.mocked(processRunner.executeHermes).mock.calls.at(-1)!;
-		expect(prompt).toContain('\n\n<kb>brand voice</kb>\n</system_instructions>');
+		expect(prompt).toContain('\n\n<skill>house style</skill>\n\n<kb>brand voice</kb>\n</system_instructions>');
 	});
 
 	it('rejects concurrent execute calls on the same plugin instance', async () => {

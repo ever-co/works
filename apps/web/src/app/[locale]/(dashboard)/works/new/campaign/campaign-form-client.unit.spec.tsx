@@ -197,6 +197,21 @@ describe('CampaignFormClient', () => {
         expect(toastError).toHaveBeenCalledWith('slug already taken');
         expect(push).not.toHaveBeenCalled();
     });
+
+    it('keeps the brief when the connection is lost on Start', async () => {
+        const user = userEvent.setup();
+        createCampaignWork.mockRejectedValue(new TypeError('Failed to fetch'));
+        render(<CampaignFormClient />);
+
+        await user.type(screen.getByLabelText('nameLabel'), 'Q3 launch');
+        await user.type(screen.getByLabelText('objectiveLabel'), 'Book demos');
+        await user.click(screen.getByTestId('campaign-submit'));
+
+        expect(toastError).toHaveBeenCalledWith('noAnswerToChange');
+        expect(screen.getByLabelText('nameLabel')).toHaveValue('Q3 launch');
+        expect(screen.getByLabelText('objectiveLabel')).toHaveValue('Book demos');
+        expect(screen.getByTestId('campaign-submit')).toBeEnabled();
+    });
 });
 
 describe('parseChannels', () => {

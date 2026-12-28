@@ -47,6 +47,7 @@ import {
     KnowledgeBaseService,
     MemoryConsolidationService,
     MemoryHealthService,
+    OrgMemoryGroupsService,
     type MemoryConsolidationReport,
 } from '@ever-works/agent/services';
 import type {
@@ -119,6 +120,18 @@ export class MemoryQueryDto {
     @IsString({ each: true })
     @MaxLength(64, { each: true })
     work?: string[];
+
+    @IsOptional()
+    @Transform(({ value }) => toStringArray(value))
+    @IsString({ each: true })
+    @MaxLength(64, { each: true })
+    mission?: string[];
+
+    @IsOptional()
+    @Transform(({ value }) => toStringArray(value))
+    @IsString({ each: true })
+    @MaxLength(64, { each: true })
+    team?: string[];
 
     @IsOptional()
     @Transform(({ value }) => toStringArray(value))
@@ -274,6 +287,7 @@ export class OrgMemoryController {
         private readonly health: MemoryHealthService,
         private readonly uploads: UploadsService,
         private readonly userUploads: UserUploadRepository,
+        private readonly groups: OrgMemoryGroupsService,
     ) {}
 
     private readonly logger = new Logger(OrgMemoryController.name);
@@ -327,7 +341,7 @@ export class OrgMemoryController {
     @ApiOperation({
         summary: 'Org-wide Memory — faceted aggregation of KB documents',
         description:
-            'Aggregates every Knowledge Base document across all Works in the active Organization (∪ the org-level documents), faceted by Type / Work / Source / Status and lexically searchable. The Organization is taken from the request scope context, not a param.',
+            'Aggregates every Knowledge Base document across all Works in the active Organization (∪ the org-level documents), faceted by Type / Work / Mission / Team / Source / Status and lexically searchable. A Mission or Team narrows to the documents of its Works. Missions are only those the caller may read. The Organization is taken from the request scope context, not a param.',
     })
     @ApiQuery({
         name: 'q',
@@ -341,6 +355,8 @@ export class OrgMemoryController {
         description: 'KB document class filter',
     })
     @ApiQuery({ name: 'work', required: false, isArray: true, description: 'Work id filter' })
+    @ApiQuery({ name: 'mission', required: false, isArray: true, description: 'Mission id filter' })
+    @ApiQuery({ name: 'team', required: false, isArray: true, description: 'Team id filter' })
     @ApiQuery({ name: 'status', required: false, isArray: true })
     @ApiQuery({ name: 'source', required: false, isArray: true })
     @ApiResponse({ status: 200, description: 'Aggregated Memory feed + counts + facets' })
@@ -352,7 +368,14 @@ export class OrgMemoryController {
             return {
                 documents: [],
                 counts: { documents: 0, indexed: 0 },
-                facets: { types: [], works: [], statuses: [], sources: [] },
+                facets: {
+                    types: [],
+                    works: [],
+                    missions: [],
+                    teams: [],
+                    statuses: [],
+                    sources: [],
+                },
             };
         }
 
@@ -378,20 +401,28 @@ export class OrgMemoryController {
         //
         // Throws NotFound (not Forbidden) on a mismatch, matching the
         // existence-leak contract.
-        await this.membership.ensureMember(organizationId, auth.userId);
+        const organization = await this.membership.ensureMember(organizationId, auth.userId);
 
-        return this.kb.aggregateOrgMemory(organizationId, {
-            classes: query.type,
-            statuses: query.status,
-            sources: query.source,
-            workIds: query.work,
-            q: query.q,
-            // Default the page size server-side so an omitted `limit` can't
-            // fall through to an unbounded scan of the whole org's KB (the
-            // repository skips its LIMIT clause when `limit` is undefined).
-            limit: query.limit ?? MEMORY_MAX_LIMIT,
-            offset: query.offset,
-        });
+        const groups = await this.groups.forOrganization(auth.userId, this.scopeContext.getScope());
+        const [memory, canEdit] = await Promise.all([
+            this.kb.aggregateOrgMemory(organizationId, {
+                classes: query.type,
+                statuses: query.status,
+                sources: query.source,
+                workIds: query.work,
+                groups,
+                missionIds: query.mission,
+                teamIds: query.team,
+                q: query.q,
+                // Default the page size server-side so an omitted `limit` can't
+                // fall through to an unbounded scan of the whole org's KB (the
+                // repository skips its LIMIT clause when `limit` is undefined).
+                limit: query.limit ?? MEMORY_MAX_LIMIT,
+                offset: query.offset,
+            }),
+            this.membership.mayAdminister(organization, auth.userId),
+        ]);
+        return { ...memory, organization: { id: organizationId, canEdit } };
     }
 
     @Post('memory/consolidate')

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { GitPullRequestArrow } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
@@ -56,13 +56,25 @@ type Outcome =
       }
     | { kind: 'refused'; errorKey: AppChangeErrorKey };
 
+export interface RequestChangeDialogProps {
+    workId: string;
+    /** What the field holds when the dialog opens, for the person to edit before sending. */
+    initialText?: string;
+    /** Draws another button than **Request a change**; it calls `open`. */
+    renderTrigger?: (open: () => void) => ReactNode;
+}
+
 /**
  * APW-08 T27 (`RequestChangeDialog`) — **Request a change** on the App Work overview: one text
  * field, `POST /api/works/:id/evolve` through a server action, then the Task it filed (or why it
  * was refused, by the API's own code). The Agent is resolved by the platform's rule (APW-08 T25);
  * a member's request is held for the owner, and the operator's change switch answers `switchOff`.
  */
-export function RequestChangeDialog({ workId }: { workId: string }) {
+export function RequestChangeDialog({
+    workId,
+    initialText = '',
+    renderTrigger,
+}: RequestChangeDialogProps) {
     const t = useTranslations('dashboard.workDetail.appChange');
     const [open, setOpen] = useState(false);
     const [text, setText] = useState('');
@@ -71,6 +83,12 @@ export function RequestChangeDialog({ workId }: { workId: string }) {
 
     const trimmed = text.trim();
     const canSubmit = trimmed.length > 0 && trimmed.length <= APP_CHANGE_REQUEST_MAX && !pending;
+
+    const openDialog = () => {
+        // A text the person already wrote and did not send is kept.
+        if (trimmed.length === 0) setText(initialText);
+        setOpen(true);
+    };
 
     const close = () => {
         setOpen(false);
@@ -101,16 +119,20 @@ export function RequestChangeDialog({ workId }: { workId: string }) {
 
     return (
         <>
-            <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                onClick={() => setOpen(true)}
-                data-testid="app-change-open"
-            >
-                <GitPullRequestArrow className="h-3.5 w-3.5" aria-hidden="true" />
-                {t('button')}
-            </Button>
+            {renderTrigger ? (
+                renderTrigger(openDialog)
+            ) : (
+                <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    onClick={openDialog}
+                    data-testid="app-change-open"
+                >
+                    <GitPullRequestArrow className="h-3.5 w-3.5" aria-hidden="true" />
+                    {t('button')}
+                </Button>
+            )}
 
             {open && (
                 <Dialog open onOpenChange={(next) => (next ? undefined : close())}>
@@ -165,7 +187,7 @@ export function RequestChangeDialog({ workId }: { workId: string }) {
                                         onChange={(event) => setText(event.target.value)}
                                         placeholder={t('placeholder')}
                                         maxLength={APP_CHANGE_REQUEST_MAX}
-                                        rows={5}
+                                        rows={initialText ? 12 : 5}
                                         disabled={pending}
                                         data-testid="app-change-text"
                                     />

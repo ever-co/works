@@ -2,8 +2,11 @@
 
 import {
     schedulesAPI,
+    type GetScheduleCalendarParams,
     type GetSchedulePageParams,
     type GetSchedulesParams,
+    type ScheduleCalendar,
+    type ScheduleCopy,
     type ScheduleEntry,
     type ScheduleHealthSummary,
     type SchedulePage,
@@ -102,6 +105,19 @@ export async function getSchedulePage(
     }
 }
 
+/** The times of the schedules inside a window. Read-only; never throws. */
+export async function getScheduleCalendar(
+    params: GetScheduleCalendarParams,
+): Promise<{ ok: true; calendar: ScheduleCalendar } | { ok: false }> {
+    await requireSession();
+    try {
+        return { ok: true, calendar: await schedulesAPI.getCalendar(params) };
+    } catch (error) {
+        console.error('Failed to get the schedule calendar:', error);
+        return { ok: false };
+    }
+}
+
 /** The NEVER RUNS summary (a dry run). Read-only; never throws. */
 export async function getScheduleHealth(): Promise<
     { ok: true; summary: ScheduleHealthSummary } | { ok: false }
@@ -159,5 +175,34 @@ export async function resumeSchedule(
         return { ok: true, schedule };
     } catch (error) {
         return toFailure(error, 'RESUME_FAILED');
+    }
+}
+
+export async function duplicateSchedule(
+    id: string,
+): Promise<{ ok: true; copy: ScheduleCopy } | ScheduleActionFailure> {
+    await requireSession();
+    try {
+        const copy = await schedulesAPI.duplicate(id);
+        revalidatePath(ROUTES.DASHBOARD_ACTIVITY);
+        revalidatePath(ROUTES.DASHBOARD_SCHEDULES);
+        return { ok: true, copy };
+    } catch (error) {
+        return toFailure(error, 'DUPLICATE_FAILED');
+    }
+}
+
+export async function reassignSchedule(
+    id: string,
+    agentId: string,
+): Promise<{ ok: true; schedule: ScheduleEntry } | ScheduleActionFailure> {
+    await requireSession();
+    try {
+        const schedule = await schedulesAPI.reassign(id, agentId);
+        revalidatePath(ROUTES.DASHBOARD_ACTIVITY);
+        revalidatePath(ROUTES.DASHBOARD_SCHEDULES);
+        return { ok: true, schedule };
+    } catch (error) {
+        return toFailure(error, 'REASSIGN_FAILED');
     }
 }

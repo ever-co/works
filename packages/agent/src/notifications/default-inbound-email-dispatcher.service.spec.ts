@@ -1112,6 +1112,30 @@ describe('DefaultInboundEmailDispatcher', () => {
             );
         });
 
+        it('lists a file the webhook could not keep, with its size and the reason', async () => {
+            const svc = await agentOn('task-spawn');
+            await svc.dispatch({
+                ...basePayload,
+                attachments: [
+                    {
+                        filename: 'film.mp4',
+                        mimeType: 'video/mp4',
+                        content: '',
+                        leftOut: { size: 40_000_000, reason: 'over the per-message size limit' },
+                    },
+                ],
+            });
+            expect(attachmentStore.store).not.toHaveBeenCalled();
+            expect(messages.save.mock.calls[0][0].attachments).toEqual([
+                expect.objectContaining({
+                    filename: 'film.mp4',
+                    size: 40_000_000,
+                    stored: false,
+                    reason: 'over the per-message size limit',
+                }),
+            ]);
+        });
+
         it('lists attachments as not stored when no store is bound', async () => {
             const svc = await agentOn('task-spawn', false);
             await svc.dispatch({

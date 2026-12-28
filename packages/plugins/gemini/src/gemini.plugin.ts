@@ -519,7 +519,10 @@ export class GeminiPlugin implements IPlugin, IPipelinePlugin, IFormSchemaProvid
 					: DEFAULT_SYSTEM_PROMPT
 			) as typeof DEFAULT_SYSTEM_PROMPT;
 			const basePrompt = substituteVariables(sysTemplate, buildSystemPromptVariables(promptOptions));
-			const systemPrompt = withBackground(basePrompt, { kbPrompt: execContext?.kbPrompt });
+			const systemPrompt = withBackground(basePrompt, {
+				skillsPrompt: execContext?.skillsPrompt,
+				kbPrompt: execContext?.kbPrompt
+			});
 
 			const userTemplate = (
 				promptFacade

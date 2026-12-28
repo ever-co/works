@@ -220,7 +220,7 @@ boolean` over HTTP 401/403 plus a small **closed, provider-agnostic** phrase lis
 
 ### P1.d — Web
 
-- [ ] **T16. Client, actions and the idle-behaviour fix.**
+- [x] **T16. Client, actions and the idle-behaviour fix.**
       Modify `apps/web/src/lib/api/agents.ts`: add `getIdentity`, `getStatuses`,
       `listHeld`; widen `pause(id, input?)`.
       **In the same change, correct `AgentIdleBehavior`** from
@@ -234,7 +234,7 @@ boolean` over HTTP 401/403 plus a small **closed, provider-agnostic** phrase lis
       `getAgentStatusesAction`, `listAgentHeldAction`; widen `pauseAgentAction`.
       **Done when**: `pnpm --filter web type-check` passes with no `any` added.
 
-- [ ] **T17. The status polling hook.**
+- [x] **T17. The status polling hook.**
       Create `apps/web/src/lib/hooks/use-agent-status-polling.ts` as a structural copy of
       `apps/web/src/lib/hooks/use-kill-switch-polling.ts`: interval from
       `AGENT_STATUS_POLL_INTERVAL_MS` (imported, never redeclared), an `inFlight` ref
@@ -245,7 +245,7 @@ boolean` over HTTP 401/403 plus a small **closed, provider-agnostic** phrase lis
       Create `apps/web/src/lib/hooks/use-agent-status-polling.unit.spec.tsx`.
       **Done when**: the visibility-pause, keep-last-state and batching cases pass.
 
-- [ ] **T18. `AgentStatusDot`.**
+- [x] **T18. `AgentStatusDot`.**
       Create `apps/web/src/components/agents/AgentStatusDot.tsx` and
       `AgentStatusDot.unit.spec.tsx`; export from
       `apps/web/src/components/agents/index.ts`.
@@ -255,7 +255,8 @@ boolean` over HTTP 401/403 plus a small **closed, provider-agnostic** phrase lis
       **Done when**: there is one test per `AgentStatusReasonCode`, plus an assertion that
       no state renders colour without accompanying text.
 
-- [ ] **T19. `AgentIdentityCard`, `AgentPauseDialog`, `AgentHeldWorkPanel`.**
+- [x] **T19. `AgentIdentityCard`, `AgentPauseDialog`, `AgentHeldWorkPanel`.** (without
+      `AgentCompactIdentity` and the `P` key, which would collide with the global shortcuts)
       Create `apps/web/src/components/agents/AgentIdentityCard.tsx`,
       `AgentCompactIdentity.tsx`, `AgentPauseDialog.tsx`, `AgentHeldWorkPanel.tsx` and the
       unit specs named in plan §5.1; export all from the components barrel.
@@ -267,7 +268,7 @@ boolean` over HTTP 401/403 plus a small **closed, provider-agnostic** phrase lis
       **Done when**: every state in spec §6.1–6.6 and §6.11 renders, and nothing renders
       `undefined`.
 
-- [ ] **T20. Mount the card and the dot.**
+- [x] **T20. Mount the card and the dot.**
       Modify `apps/web/src/app/[locale]/(dashboard)/agents/[id]/page.tsx`: replace the hero
       `<section>` with `<AgentIdentityCard/>` fed by `agentsAPI.getIdentity(id)`; keep the
       stat tiles, `AgentGuardrailsCard` and `AgentAttachmentsPanel` below it untouched. Add
@@ -279,7 +280,7 @@ boolean` over HTTP 401/403 plus a small **closed, provider-agnostic** phrase lis
       `useAgentStatusPolling` once for the visible page and thread results down.
       **Done when**: no tab, no route and no i18n key is removed.
 
-- [ ] **T21. i18n for P1.**
+- [x] **T21. i18n for P1.**
       Modify `apps/web/messages/en.json`: add `dashboard.agentsPage.identity`,
       `.status`, `.pause` and `.held` exactly as listed in plan §8.
       Every leaf name is camelCase and contains **no literal dot**.

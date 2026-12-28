@@ -38,7 +38,7 @@ flowchart LR
 | `/works/new?prompt=…`          | Implies `mode=ai`. The text is trimmed and capped at 4000 characters. |
 | `/works/new?proposal=<id>`     | Builds from an [Idea](#from-an-idea).                                 |
 
-An unrecognized `mode` is ignored — the page falls back to `ai` when a `prompt` is present, and otherwise redirects to `/new`. An unrecognized `kind` is dropped, and so is a kind that a feature flag has switched off for your environment.
+An unrecognized `mode` is ignored — the page falls back to `ai` when a `prompt` is present, and otherwise redirects to `/new`. An unrecognized `kind` is dropped, and so is a kind that a feature flag has switched off for your environment. `/new` adds `&template=<slug>` when you chose a template there, and the form's **Template** picker opens on it; an unknown template is ignored.
 
 ### The entry view
 
@@ -53,7 +53,7 @@ Submitting the prompt does not create anything on its own. The text is handed to
 
 ### Pick a kind
 
-The chip row offers the user-selectable [work kinds](./work-kinds.md): **Website**, **Landing Page**, **Blog**, **Directory**, **Awesome Repo**, **Knowledge Base**, **Repository**, **App** (only where App Works are switched on) and **Store** (an inert **Soon** chip while the `works-store` flag is off), followed by **Company**, which renders here as an inert **Soon** chip (the live Company chip lives on `/new`).
+The chip row offers the user-selectable [work kinds](./work-kinds.md): **Website**, **Landing Page**, **Blog**, **Directory**, **Awesome Repo**, **Knowledge Base**, **Repository**, **App** (only where App Works are switched on) and **Store** (an inert **Soon** chip while the `works-store` flag is off), followed by **Company**. Picking **Company** opens the form to register a company, the same one as on `/new`; the text in the box and the selected kind stay as they are.
 
 - **Picking a chip writes that kind's first example prompt into the box**, so you start from real text you can edit rather than a placeholder hint. It only ever replaces its own seed: once you have edited the text — or arrived with a `?prompt=` handoff — switching chips never overwrites what is in the box.
 - The line under the row explains the selected kind, for example _"A focused one-pager — waitlists, product launches, webinar signups, lead capture."_
@@ -381,7 +381,7 @@ The preselected provider is resolved server-side in this order:
 
 ### Git Provider Picker — Connection States
 
-The **Git Provider** block above the deploy selector lists each available provider with its live connection state, and offers **Connect** for any that is not linked. Connecting starts the OAuth flow; when it completes it brings you back to the form you left, with the kind and mode you had chosen. The AI creator and the Repository form also keep what you typed, for that browser tab only and never a token or a key; the Import and App forms come back empty.
+The **Git Provider** block above the deploy selector lists each available provider with its live connection state, and offers **Connect** for any that is not linked. Connecting starts the OAuth flow; when it completes it brings you back to the form you left, with the kind and mode you had chosen. The AI creator, the Repository form and the Import form also keep what you typed, for that browser tab only and never a token or a key; the App form comes back empty. The Import form comes back on its first step: press **Analyze Repository** again, and the name you typed for that address is still there, together with **Keep synchronized**, **Restore .works/works.yml settings** and the choice between cloning the repository and reusing its README. The owner and the providers are chosen again. A login inside a pasted address is left out.
 
 Two behaviours are worth knowing:
 

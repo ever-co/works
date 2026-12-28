@@ -227,6 +227,21 @@ describe('KbDocumentView', () => {
             expect(cta.textContent).toContain('inherited.overrideCta');
         });
 
+        it('offers no override to somebody who may only view the Work', async () => {
+            render(
+                await KbDocumentView({
+                    doc: doc({ workId: null, organizationId: 'org-1', path: 'legal/privacy.md' }),
+                    isInherited: true,
+                    workId: 'work-1',
+                    canOverride: false,
+                }),
+            );
+            expect(screen.queryByTestId('kb-inherited-override-cta')).toBeNull();
+            expect(screen.getByTestId('kb-inherited-banner-description').textContent).toBe(
+                'inherited.viewerDescription',
+            );
+        });
+
         it('renders the banner above the document header (DOM order)', async () => {
             render(
                 await KbDocumentView({

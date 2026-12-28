@@ -3,6 +3,8 @@ import { CheckCircle2, XCircle } from 'lucide-react';
 import type { WorkflowGraph } from '@ever-works/contracts';
 import type { WorkflowRunDetail } from '@/lib/api/workflows.shared';
 import { cn } from '@/lib/utils/cn';
+import { StopWorkflowRun } from './StopWorkflowRun';
+import { isStoppableRun, stoppedRunMessage } from './workflow-pages';
 
 function stringifyOutput(output: unknown): string {
     if (typeof output === 'string') return output;
@@ -16,13 +18,16 @@ function stringifyOutput(output: unknown): string {
 /**
  * One workflow run's trace: which nodes ran and how each ended, the edges it
  * traversed, the choices made at decision nodes, any errors, and the final
- * output as the run recorded it (already capped server-side).
+ * output as the run recorded it (already capped server-side). A run that waits
+ * or runs can be stopped here; a stopped one says how far it came.
  */
 export function WorkflowRunTrace({ run, graph }: { run: WorkflowRunDetail; graph: WorkflowGraph }) {
     const t = useTranslations('dashboard.catalogPage.workflows');
     const trace = run.trace;
     const kindOf = new Map(graph.nodes.map((node) => [node.id, node.kind]));
     const hasOutput = run.output !== null && run.output !== undefined && run.output !== '';
+    const runName = t('runLabel', { id: run.id.slice(0, 8) });
+    const stopped = stoppedRunMessage(run.stepCount, graph.nodes.length);
 
     return (
         <section
@@ -33,7 +38,7 @@ export function WorkflowRunTrace({ run, graph }: { run: WorkflowRunDetail; graph
         >
             <header className="flex flex-wrap items-baseline gap-2">
                 <h2 id="workflow-run-trace" className="text-sm font-semibold">
-                    {t('runLabel', { id: run.id.slice(0, 8) })}
+                    {runName}
                 </h2>
                 <span data-testid="workflow-run-status" className="text-xs text-text-muted">
                     {t(`runStatus.${run.status}`)} · {t('stepCount', { count: run.stepCount })}
@@ -41,7 +46,21 @@ export function WorkflowRunTrace({ run, graph }: { run: WorkflowRunDetail; graph
                         <> · {t('duration', { seconds: Math.round(run.durationMs / 100) / 10 })}</>
                     )}
                 </span>
+                <StopWorkflowRun
+                    key={run.id}
+                    name={runName}
+                    workflowId={run.workflowId}
+                    runId={run.id}
+                    nodeCount={graph.nodes.length}
+                    stoppable={isStoppableRun(run.status)}
+                />
             </header>
+
+            {run.status === 'cancelled' && (
+                <p data-testid="workflow-run-stopped" className="text-sm font-medium">
+                    {t(`stop.${stopped.key}`, stopped.values)}
+                </p>
+            )}
 
             {run.errorMessage && (
                 <p dir="auto" role="alert" className="text-sm text-danger">

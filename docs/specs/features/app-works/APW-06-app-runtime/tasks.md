@@ -702,7 +702,7 @@ activity-log.listener` are green; Activity summaries name components/jobs/checks
       storage.
       **Done when**: `pnpm --filter ever-works-web test -- AppHistoryTable AppDangerZone AppLogsDrawer` is green.
 
-- [ ] **T40 (parallel with T39). Overview health card.**
+- [x] **T40 (parallel with T39). Overview health card.**
       **Create** `apps/web/src/components/works/detail/overview/AppHealthCard.tsx` _(new)_; **Modify**
       `apps/web/src/app/[locale]/(dashboard)/works/[id]/page.tsx` to render it for kind `app`.
       **Test**: `apps/web/src/components/works/detail/overview/AppHealthCard.unit.spec.tsx` _(new)_ — out-of-memory line

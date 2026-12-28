@@ -6,7 +6,9 @@ vi.mock('next-intl', () => ({
         values ? `${ns}.${key}(${JSON.stringify(values)})` : `${ns}.${key}`,
 }));
 
+const push = vi.fn();
 vi.mock('@/i18n/navigation', () => ({
+    useRouter: () => ({ push }),
     Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
         <a href={href} {...rest}>
             {children}
@@ -17,17 +19,56 @@ vi.mock('@/i18n/navigation', () => ({
 const toastSuccess = vi.fn();
 const toastError = vi.fn();
 vi.mock('sonner', () => ({
-    toast: { success: (m: string) => toastSuccess(m), error: (m: string) => toastError(m) },
+    toast: {
+        success: (...args: unknown[]) => toastSuccess(...args),
+        error: (...args: unknown[]) => toastError(...args),
+    },
 }));
 
 vi.mock('@/app/actions/dashboard/schedules', () => ({
     runScheduleNow: vi.fn(),
     pauseSchedule: vi.fn(),
     resumeSchedule: vi.fn(),
+    duplicateSchedule: vi.fn(),
+    reassignSchedule: vi.fn(),
+}));
+
+vi.mock('@/app/actions/agents', () => ({
+    listAgentOptionsAction: vi.fn(async () => [
+        { id: 'agent-2', name: 'Nora', slug: 'nora', status: 'active' },
+    ]),
+}));
+
+vi.mock('@/components/ui/select', () => ({
+    Select: ({
+        value,
+        onValueChange,
+        children,
+        'data-testid': testId,
+    }: {
+        value: string;
+        onValueChange: (value: string) => void;
+        children: React.ReactNode;
+        'data-testid'?: string;
+    }) => (
+        <select
+            data-testid={testId}
+            value={value}
+            onChange={(event) => onValueChange(event.target.value)}
+        >
+            {children}
+        </select>
+    ),
 }));
 
 import { ScheduleRowMenu, ownerEntryKey } from './ScheduleRowMenu';
-import { pauseSchedule, resumeSchedule, runScheduleNow } from '@/app/actions/dashboard/schedules';
+import {
+    duplicateSchedule,
+    pauseSchedule,
+    reassignSchedule,
+    resumeSchedule,
+    runScheduleNow,
+} from '@/app/actions/dashboard/schedules';
 import type { ScheduleControls, ScheduleEntry } from '@/lib/api/schedules';
 
 const T = 'dashboard.schedules';
@@ -37,11 +78,11 @@ function schedule(
     controls?: Partial<ScheduleControls>,
 ): ScheduleEntry {
     return {
-        id: 'data_sync:work-1',
-        sourceType: 'data_sync',
+        id: 'source_validation:work-1',
+        sourceType: 'source_validation',
         ownerType: 'work',
         ownerId: 'work-1',
-        ownerName: 'Docs data sync',
+        ownerName: 'Docs link check',
         ownerLink: '/works/work-1',
         cadenceRaw: '30m',
         cadenceHuman: 'Every 30 minutes',
@@ -83,9 +124,225 @@ describe('ScheduleRowMenu', () => {
         vi.clearAllMocks();
     });
 
+    describe('duplicate and reassign', () => {
+        const recurring = () =>
+            schedule(
+                {
+                    id: 'recurring_task:task-1',
+                    sourceType: 'recurring_task',
+                    ownerType: 'task',
+                    ownerId: 'task-1',
+                    ownerName: 'Hourly price check',
+                    ownerLink: '/tasks/task-1',
+                    agentId: 'agent-1',
+                    agentName: 'Max',
+                },
+                { duplicate: true, reassign: true, disabledReasons: {} },
+            );
+
+        it('copies the schedule and offers to open the copy', async () => {
+            vi.mocked(duplicateSchedule).mockResolvedValue({
+                ok: true,
+                copy: {
+                    id: 'recurring_task:task-2',
+                    name: 'Hourly price check (copy)',
+                    ownerLink: '/tasks/task-2',
+                },
+            });
+            const onChanged = vi.fn();
+            render(<ScheduleRowMenu schedule={recurring()} onChanged={onChanged} />);
+            await openMenu('Hourly price check');
+            fireEvent.click(screen.getByTestId('schedule-control-duplicate'));
+
+            await waitFor(() => expect(onChanged).toHaveBeenCalled());
+            expect(duplicateSchedule).toHaveBeenCalledWith('recurring_task:task-1');
+            const [message, options] = toastSuccess.mock.calls[0];
+            expect(message).toContain('Hourly price check (copy)');
+            options.action.onClick();
+            expect(push).toHaveBeenCalledWith('/tasks/task-2');
+        });
+
+        it('hands the schedule to the Agent that was picked', async () => {
+            const updated = { ...recurring(), agentId: 'agent-2', agentName: 'Nora' };
+            vi.mocked(reassignSchedule).mockResolvedValue({ ok: true, schedule: updated });
+            const onChanged = vi.fn();
+            render(<ScheduleRowMenu schedule={recurring()} onChanged={onChanged} />);
+            await openMenu('Hourly price check');
+            fireEvent.click(screen.getByTestId('schedule-control-reassign'));
+
+            const confirm = await screen.findByTestId('schedule-reassign-confirm');
+            expect(confirm).toHaveProperty('disabled', true);
+            expect(screen.getByTestId('schedule-reassign-dialog').textContent).toContain('Max');
+            await screen.findByText('Nora');
+            fireEvent.change(screen.getByTestId('schedule-reassign-agent'), {
+                target: { value: 'agent-2' },
+            });
+            fireEvent.click(screen.getByTestId('schedule-reassign-confirm'));
+
+            await waitFor(() => expect(onChanged).toHaveBeenCalledWith(updated));
+            expect(reassignSchedule).toHaveBeenCalledWith('recurring_task:task-1', 'agent-2');
+            await waitFor(() =>
+                expect(screen.queryByTestId('schedule-reassign-dialog')).toBeNull(),
+            );
+        });
+
+        it('keeps the page and says so when the connection drops during a copy', async () => {
+            vi.mocked(duplicateSchedule).mockRejectedValue(new TypeError('Failed to fetch'));
+            const onChanged = vi.fn();
+            render(<ScheduleRowMenu schedule={recurring()} onChanged={onChanged} />);
+            await openMenu('Hourly price check');
+            fireEvent.click(screen.getByTestId('schedule-control-duplicate'));
+
+            await waitFor(() => expect(toastError).toHaveBeenCalledWith(`${T}.noAnswer`));
+            expect(onChanged).not.toHaveBeenCalled();
+        });
+
+        it('keeps the dialog and the picked Agent when the connection drops', async () => {
+            vi.mocked(reassignSchedule).mockRejectedValue(new TypeError('Failed to fetch'));
+            render(<ScheduleRowMenu schedule={recurring()} />);
+            await openMenu('Hourly price check');
+            fireEvent.click(screen.getByTestId('schedule-control-reassign'));
+            await screen.findByText('Nora');
+            fireEvent.change(screen.getByTestId('schedule-reassign-agent'), {
+                target: { value: 'agent-2' },
+            });
+            fireEvent.click(screen.getByTestId('schedule-reassign-confirm'));
+
+            await waitFor(() => expect(toastError).toHaveBeenCalledWith(`${T}.noAnswer`));
+            expect(screen.getByTestId('schedule-reassign-agent')).toHaveProperty(
+                'value',
+                'agent-2',
+            );
+        });
+
+        it("opens the computer's own form for a command on a computer", async () => {
+            const command = schedule(
+                {
+                    id: 'node_schedule:cmd-1',
+                    sourceType: 'node_schedule',
+                    ownerType: 'node',
+                    ownerId: 'cmd-1',
+                    ownerName: 'Nightly backup',
+                    ownerLink: '/fleet/computers/node-1?tab=schedules',
+                },
+                { duplicate: true, reassign: true, disabledReasons: {} },
+            );
+            render(<ScheduleRowMenu schedule={command} />);
+            await openMenu('Nightly backup');
+            const base = '/fleet/computers/node-1?tab=schedules';
+            expect(screen.getByTestId('schedule-control-duplicate').getAttribute('href')).toBe(
+                `${base}&duplicate=cmd-1`,
+            );
+            expect(screen.getByTestId('schedule-control-reassign').getAttribute('href')).toBe(
+                `${base}&edit=cmd-1`,
+            );
+        });
+    });
+
+    describe('the schedules of a Work', () => {
+        const update = (controls: Partial<ScheduleControls>) =>
+            schedule(
+                {
+                    id: 'work_schedule:work-1',
+                    sourceType: 'work_schedule',
+                    ownerName: 'Garden guide',
+                    ownerLink: '/works/work-1/generator/schedule',
+                },
+                controls,
+            );
+        const sync = () =>
+            schedule(
+                { id: 'data_sync:work-1', sourceType: 'data_sync', ownerName: 'Garden guide' },
+                { runNow: true, disabledReasons: { pause: 'managedOnWork' } },
+            );
+        const syncAnswer = (outcome: 'synced' | 'started' | 'skipped', reason: string | null) => ({
+            ok: true as const,
+            result: {
+                kind: 'data-sync' as const,
+                scheduleId: 'data_sync:work-1',
+                workId: 'work-1',
+                ownerLink: '/works/work-1',
+                outcome,
+                reason,
+            },
+        });
+        const NAMED = '({"name":"Garden guide"})';
+
+        it('starts the update of a Work and offers to open the Work', async () => {
+            vi.mocked(runScheduleNow).mockResolvedValue({
+                ok: true,
+                result: {
+                    kind: 'work-update',
+                    scheduleId: 'work_schedule:work-1',
+                    workId: 'work-1',
+                    ownerLink: '/works/work-1/generator/schedule',
+                    nextRunAt: null,
+                },
+            });
+            render(
+                <ScheduleRowMenu
+                    schedule={update({ runNow: true, pause: true, disabledReasons: {} })}
+                />,
+            );
+            await openMenu('Garden guide');
+            fireEvent.click(screen.getByTestId('schedule-control-runNow'));
+
+            await waitFor(() => expect(toastSuccess).toHaveBeenCalled());
+            const [message, options] = toastSuccess.mock.calls[0];
+            expect(message).toBe(`${T}.workControls.updateStarted${NAMED}`);
+            options.action.onClick();
+            expect(push).toHaveBeenCalledWith('/works/work-1');
+        });
+
+        it('says what is missing when a Work cannot be resumed', async () => {
+            const refusal = { ok: false as const, reasonKey: null, status: 400, runId: null };
+            vi.mocked(resumeSchedule)
+                .mockResolvedValueOnce({ ...refusal, code: 'PLAN_LIMIT_EXCEEDED' })
+                .mockResolvedValueOnce({ ...refusal, code: 'RESUME_FAILED' });
+            render(<ScheduleRowMenu schedule={update({ resume: true, disabledReasons: {} })} />);
+            await openMenu('Garden guide');
+            fireEvent.click(screen.getByTestId('schedule-control-resume'));
+            await waitFor(() =>
+                expect(toastError).toHaveBeenCalledWith(`${T}.workControls.planLimit`),
+            );
+
+            await openMenu('Garden guide');
+            fireEvent.click(screen.getByTestId('schedule-control-resume'));
+            await waitFor(() => expect(toastError).toHaveBeenCalledTimes(2));
+            const [message, options] = toastError.mock.calls[1];
+            expect(message).toBe(`${T}.workControls.resumeRefused${NAMED}`);
+            options.action.onClick();
+            expect(push).toHaveBeenCalledWith('/works/work-1/generator/schedule');
+        });
+
+        it('does not blame the Work when the connection drops during a resume', async () => {
+            vi.mocked(resumeSchedule).mockRejectedValueOnce(new TypeError('Failed to fetch'));
+            render(<ScheduleRowMenu schedule={update({ resume: true, disabledReasons: {} })} />);
+            await openMenu('Garden guide');
+            fireEvent.click(screen.getByTestId('schedule-control-resume'));
+
+            await waitFor(() => expect(toastError).toHaveBeenCalledWith(`${T}.noAnswer`));
+            expect(toastError).toHaveBeenCalledTimes(1);
+        });
+
+        it.each([
+            ['synced', null, 'synced', toastSuccess],
+            ['started', null, 'syncStarted', toastSuccess],
+            ['skipped', 'retry-backoff', 'syncRetryLater', toastError],
+            ['skipped', 'data-repo-too-large', 'syncSkipped', toastError],
+        ] as const)('a data sync that was %s (%s) says so', async (outcome, reason, key, toast) => {
+            vi.mocked(runScheduleNow).mockResolvedValue(syncAnswer(outcome, reason));
+            render(<ScheduleRowMenu schedule={sync()} />);
+            await openMenu('Garden guide');
+            fireEvent.click(screen.getByTestId('schedule-control-runNow'));
+            await waitFor(() => expect(toast).toHaveBeenCalled());
+            expect(toast.mock.calls[0][0]).toBe(`${T}.workControls.${key}${NAMED}`);
+        });
+    });
+
     it('lists all six controls in order; disabled ones keep their place and show their reason', async () => {
         render(<ScheduleRowMenu schedule={schedule()} />);
-        await openMenu('Docs data sync');
+        await openMenu('Docs link check');
 
         const order = ['runNow', 'pause', 'resume', 'edit', 'duplicate', 'reassign'].map(
             (control) => screen.getByTestId(`schedule-control-${control}`),

@@ -571,7 +571,10 @@ export class HermesAgentPlugin implements IPlugin, IPipelinePlugin, IFormSchemaP
 			? ((await promptFacade.getPrompt(PROMPT_KEYS.SYSTEM, DEFAULT_SYSTEM_PROMPT, facadeOptions)) as string)
 			: DEFAULT_SYSTEM_PROMPT;
 		const basePrompt = substituteVariables(sysTemplate, buildSystemPromptVariables(promptInput));
-		const systemPrompt = withBackground(basePrompt, { kbPrompt: execContext?.kbPrompt });
+		const systemPrompt = withBackground(basePrompt, {
+			skillsPrompt: execContext?.skillsPrompt,
+			kbPrompt: execContext?.kbPrompt
+		});
 
 		const userTemplate = promptFacade
 			? ((await promptFacade.getPrompt(PROMPT_KEYS.USER, DEFAULT_USER_PROMPT, facadeOptions)) as string)

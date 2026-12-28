@@ -150,6 +150,7 @@ export class SafetyController {
                 ladder.status === 'rejected' ||
                 resolvedLadder?.safeMode === true ||
                 (pause.status === 'fulfilled' && pause.value.unverified),
+            workspaceScopeId,
             canEdit: await this.isWorkspaceOwner(auth),
         };
     }

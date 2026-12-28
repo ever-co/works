@@ -62,6 +62,22 @@ describe('Live Feed over seeded activity (integration)', () => {
         await dataSource.getRepository(Agent).clear();
     });
 
+    it('finds the entry one person already has for an event, and nobody else', async () => {
+        const mine = await seed({ ingestEventId: 'run:r1:ended', minutesAgo: 5 });
+        await seed({ ingestEventId: 'run:r1:started' });
+        await seed({ ingestEventId: 'run:r2:ended', userId: OTHER_USER });
+        const find = (key: string, minutesAgo: number) =>
+            activityLogs.findByUserAndIngestEventId(
+                USER,
+                key,
+                new Date(NOW.getTime() - minutesAgo * 60_000),
+            );
+
+        expect((await find('run:r1:ended', 10))?.id).toBe(mine.id);
+        expect(await find('run:r1:ended', 2)).toBeNull();
+        expect(await find('run:r2:ended', 10)).toBeNull();
+    });
+
     let sequence = 0;
     function seed(overrides: Partial<ActivityLog> & { minutesAgo?: number }): Promise<ActivityLog> {
         const { minutesAgo = 1, ...rest } = overrides;

@@ -211,7 +211,10 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
         React.useEffect(() => {
             if (!open) return;
             const handler = (e: KeyboardEvent) => {
-                if (e.key === 'Escape') setOpen(false);
+                if (e.key !== 'Escape') return;
+                // Inside a dialog the same key would also close the dialog with everything typed in it.
+                e.preventDefault();
+                setOpen(false);
             };
             document.addEventListener('keydown', handler);
             return () => document.removeEventListener('keydown', handler);

@@ -216,6 +216,34 @@ describe('AiFacadeService — model accounts', () => {
         );
     });
 
+    it('names the model a call would use, and makes no call for it', async () => {
+        planner.plan.mockResolvedValue({
+            ...basePlan,
+            providerPluginId: 'provider-b',
+            modelId: 'smart-model',
+            primarySource: 'schedule',
+        });
+        const facade = build();
+        const scope = { userId: 'u1', workId: 'w1', agentId: 'a1' };
+
+        const choice = await facade.describeChatModel({}, scope);
+
+        expect(choice).toEqual({
+            providerId: 'provider-b',
+            providerName: 'Provider provider-b',
+            modelId: 'smart-model',
+        });
+        expect(providerB.createChatCompletion).not.toHaveBeenCalled();
+        expect(budget.checkBudget).not.toHaveBeenCalled();
+        expect(usage.record).not.toHaveBeenCalled();
+
+        await facade.createChatCompletion({ messages: [{ role: 'user', content: 'hi' }] }, scope);
+
+        expect(providerB.createChatCompletion).toHaveBeenCalledWith(
+            expect.objectContaining({ model: choice.modelId }),
+        );
+    });
+
     it("keeps a Work's own selected plugin ahead of the workspace default", async () => {
         workPlugins.findActiveByCapability.mockResolvedValue({ pluginId: 'provider-a' });
         planner.plan.mockResolvedValue({

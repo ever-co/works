@@ -1,5 +1,6 @@
 import 'server-only';
 import type {
+    SkillCaptureStatus,
     SkillCardState,
     SkillProvenance,
     SkillReadinessDetail,
@@ -82,6 +83,11 @@ export interface Skill {
     provenance?: SkillProvenance;
     /** List rows only: how many bindings the Skill has. */
     boundTargetCount?: number;
+    // ── Newer version in the catalog the Skill came from ──
+    updateAvailable?: boolean;
+    latestCatalogVersion?: string | null;
+    /** One Skill only: whether an update replaces the person's changes. Null when not known. */
+    changedSinceInstall?: boolean | null;
 }
 
 /** Skills shelf — how many Skills sit in each card state. */
@@ -112,6 +118,34 @@ export interface SkillBinding {
     priority: number;
     createdAt: string;
 }
+
+/** The Skill of a binding, as the list of one target shows it. */
+export interface TargetSkill {
+    id: string;
+    slug: string;
+    title: string;
+    description: string;
+    version: string;
+    cardState: SkillCardState;
+}
+
+/** A binding in the list of the target it belongs to. */
+export type TargetSkillBinding = Omit<SkillBinding, 'userId' | 'createdAt'> & {
+    skill: TargetSkill;
+};
+
+export interface TargetSkillBindings {
+    /** Attached to the target itself. */
+    data: TargetSkillBinding[];
+    /** Attached to the whole account, so they reach the target too. */
+    inherited: TargetSkillBinding[];
+}
+
+/** What a run takes an attached Skill for. */
+export type SkillBindingUse = Pick<
+    SkillBinding,
+    'injectIntoAgent' | 'injectIntoGenerator' | 'priority'
+>;
 
 export interface SkillCatalogEntry {
     slug: string;
@@ -144,6 +178,15 @@ export interface ListResponse<T> {
     entries?: T[];
     meta?: { total: number; limit: number; offset: number };
     total?: number;
+}
+
+/** What a person asks for when a finished run is saved as a Skill. */
+export interface CaptureSkillInput {
+    runId: string;
+    ownerType: SkillOwnerType;
+    ownerId?: string;
+    title?: string;
+    emphasis?: string;
 }
 
 export const skillsAPI = {
@@ -247,6 +290,15 @@ export const skillsAPI = {
         });
     },
 
+    async updateFromCatalog(id: string, seenContentHash: string) {
+        return serverMutation<Skill>({
+            endpoint: `/skills/${id}/update-from-catalog`,
+            data: { seenContentHash },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
     async update(
         id: string,
         body: Partial<
@@ -265,6 +317,37 @@ export const skillsAPI = {
             endpoint: `/skills/${id}`,
             data: body as Record<string, unknown>,
             method: 'PATCH',
+            wrapInData: false,
+        });
+    },
+
+    // ── A Skill drafted from a finished run ──────────────────────
+
+    async captureFromRun(body: CaptureSkillInput) {
+        return serverMutation<SkillCaptureStatus>({
+            endpoint: '/skills/from-run',
+            data: { ...body },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /** Where the Skill of a run stands; null when that can't be read. */
+    async captureStatus(runId: string) {
+        try {
+            return await serverFetch<SkillCaptureStatus>(`/skills/from-run/${runId}`, {
+                method: 'GET',
+            });
+        } catch {
+            return null;
+        }
+    },
+
+    async accept(id: string) {
+        return serverMutation<Skill>({
+            endpoint: `/skills/${id}/accept`,
+            data: {},
+            method: 'POST',
             wrapInData: false,
         });
     },
@@ -296,6 +379,20 @@ export const skillsAPI = {
             endpoint: `/skills/${skillId}/bindings`,
             data: body,
             method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    async listTargetBindings(targetType: SkillBindingTargetType, targetId: string) {
+        const params = new URLSearchParams({ targetType, targetId });
+        return serverFetch<TargetSkillBindings>(`/skill-bindings?${params}`, { method: 'GET' });
+    },
+
+    async updateBinding(bindingId: string, body: Partial<SkillBindingUse>) {
+        return serverMutation<SkillBinding>({
+            endpoint: `/skill-bindings/${bindingId}`,
+            data: body,
+            method: 'PATCH',
             wrapInData: false,
         });
     },

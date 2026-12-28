@@ -33,6 +33,7 @@ type SessionRepoMock = {
     delete: jest.Mock;
     create: jest.Mock;
     save: jest.Mock;
+    update: jest.Mock;
 };
 
 function createService(opts?: { apiSession?: any; apiSessionError?: Error }) {
@@ -41,6 +42,7 @@ function createService(opts?: { apiSession?: any; apiSessionError?: Error }) {
         delete: jest.fn().mockResolvedValue(undefined),
         create: jest.fn().mockImplementation((d) => d),
         save: jest.fn().mockImplementation(async (d) => d),
+        update: jest.fn().mockResolvedValue(undefined),
     };
     const dataSource = {
         getRepository: jest.fn().mockReturnValue(sessionRepository),
@@ -159,6 +161,40 @@ describe('AuthProviderService', () => {
                 aud: 'ever-works-users',
             });
             expect(typeof result!.iat).toBe('number');
+        });
+
+        it.each([
+            ['records the use of a session last used an hour ago', 60, 1],
+            ['writes nothing for a session used a minute ago', 1, 0],
+        ])('%s', async (_name, minutesAgo, writes) => {
+            const { service, sessionRepository, userRepository } = createService();
+            sessionRepository.findOne.mockResolvedValue({
+                id: 's1',
+                userId: 'u1',
+                expiresAt: new Date(Date.now() + 60_000),
+                updatedAt: new Date(Date.now() - minutesAgo * 60_000),
+            });
+            userRepository.findById.mockResolvedValue({ id: 'u1', isActive: true });
+
+            await service.authenticate(new Headers({ authorization: 'Bearer t' }));
+
+            expect(sessionRepository.update).toHaveBeenCalledTimes(writes);
+        });
+
+        it('answers the request although the use of its session could not be recorded', async () => {
+            const { service, sessionRepository, userRepository } = createService();
+            sessionRepository.findOne.mockResolvedValue({
+                id: 's1',
+                userId: 'u1',
+                expiresAt: new Date(Date.now() + 60_000),
+                updatedAt: new Date(0),
+            });
+            sessionRepository.update.mockRejectedValue(new Error('database is locked'));
+            userRepository.findById.mockResolvedValue({ id: 'u1', isActive: true });
+
+            const result = await service.authenticate(new Headers({ authorization: 'Bearer t' }));
+
+            expect(result?.userId).toBe('u1');
         });
 
         it('falls back to provider:"local" when registrationProvider is null', async () => {
@@ -634,11 +670,17 @@ describe('AuthProviderService', () => {
                 isActive: true,
             });
 
-            const result = await service.signUpEmail('Alice', 'a@b.co', 'pw', new Headers());
+            const result = await service.signUpEmail(
+                'Alice',
+                'a@b.co',
+                'pw',
+                new Headers({ 'user-agent': 'Firefox/140.0' }),
+            );
 
             expect(sessionRepository.create).toHaveBeenCalledTimes(1);
             const created = sessionRepository.create.mock.calls[0][0];
             expect(created.userId).toBe('u1');
+            expect(created.userAgent).toBe('Firefox/140.0');
             // H-01 (sessions): row is keyed on `tokenHash`; legacy column is null.
             expect(created.token).toBeNull();
             expect(typeof created.tokenHash).toBe('string');

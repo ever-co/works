@@ -91,6 +91,7 @@ import { AgentRunLog } from '../entities/agent-run-log.entity';
 import { AgentEscalation } from '../entities/agent-escalation.entity';
 import { AgentBudget } from '../entities/agent-budget.entity';
 import { AgentMembership } from '../entities/agent-membership.entity';
+import { ContextFileRevision } from '../entities/context-file-revision.entity';
 import { AgentCollaborator } from '../entities/agent-collaborator.entity';
 import { Team } from '../entities/team.entity';
 import { TeamMember } from '../entities/team-member.entity';
@@ -332,6 +333,8 @@ export const ENTITIES = [
     AgentEscalation,
     AgentBudget,
     AgentMembership,
+    // Earlier versions of the instruction files (AW-07, FR-38).
+    ContextFileRevision,
     // Agent Collaborators — per-agent sub-agent delegation allow-list.
     AgentCollaborator,
     AgentAttachment,

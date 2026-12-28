@@ -104,6 +104,8 @@ describe('feed narration', () => {
         [ActivityActionType.AGENT_DELETED, 'agentDeleted'],
         [ActivityActionType.TASK_BLOCKER_ADDED, 'taskBlockerAdded'],
         [ActivityActionType.TASK_BLOCKER_REMOVED, 'taskBlockerRemoved'],
+        [ActivityActionType.TASK_APPROVED, 'taskApproved'],
+        [ActivityActionType.TASK_REJECTED, 'taskRejected'],
     ])('narrates %s with its own line, not the English fallback', (actionType, key) => {
         const narration = narrate(row(actionType), 'Ivy');
         expect(narration).toEqual({ key, params: { actor: 'Ivy' } });

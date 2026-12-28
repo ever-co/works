@@ -24,6 +24,8 @@ import {
     Trash2,
     XCircle,
 } from 'lucide-react';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
@@ -50,6 +52,7 @@ export function RuntimeEnvManagement({ work }: RuntimeEnvManagementProps) {
 function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
     const t = useTranslations('dashboard.workDetail.deploy.runtimeEnv');
     const router = useRouter();
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
     const [databaseUrl, setDatabaseUrl] = useState<{
         configured: boolean;
@@ -100,10 +103,13 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
 
     const apply = (nextMode: DbMode, databaseUrlValue?: string) => {
         startTransition(async () => {
-            const result = await setWorkRuntimeEnv(work.id, {
-                mode: nextMode,
-                databaseUrl: databaseUrlValue,
-            });
+            const result = await answerOf(
+                setWorkRuntimeEnv(work.id, {
+                    mode: nextMode,
+                    databaseUrl: databaseUrlValue,
+                }),
+                { canRepeat: true },
+            );
             if (result.success) {
                 setDatabaseUrl(result.databaseUrl);
                 if (result.mode) setMode(result.mode);
@@ -122,7 +128,13 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
         if (!next) return;
         setTest({ status: 'idle' });
         startTransition(async () => {
-            const result = await testWorkDbConnection(work.id, next);
+            const result = await answerOf(testWorkDbConnection(work.id, next), {
+                canRepeat: true,
+            });
+            if (isLostAnswer(result)) {
+                setTest({ status: 'fail', message: result.error });
+                return;
+            }
             setTest(
                 result.ok
                     ? { status: 'ok', message: t('testSucceeded') }
@@ -324,6 +336,7 @@ function EnvVarsSection({
 }) {
     const t = useTranslations('dashboard.workDetail.deploy.runtimeEnvVars');
     const router = useRouter();
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
     const [drafts, setDrafts] = useState<Record<string, string>>({});
     const [pendingKey, setPendingKey] = useState<string | null>(null);
@@ -331,7 +344,9 @@ function EnvVarsSection({
     const submit = (key: string, value: string | null) => {
         setPendingKey(key);
         startTransition(async () => {
-            const result = await setWorkRuntimeEnvVars(workId, { [key]: value });
+            const result = await answerOf(setWorkRuntimeEnvVars(workId, { [key]: value }), {
+                canRepeat: true,
+            });
             setPendingKey(null);
             if (result.success) {
                 onChange(result.env);
