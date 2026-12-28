@@ -121,8 +121,16 @@ export const AGENT_REVIEW_CLAIM_KEY_MAX_CHARS = 200;
  * to the same key and therefore to exactly ONE row and ONE model run. A
  * genuine new push produces a new head and is genuinely new work to read.
  */
-export function agentReviewClaimKey(reviewerAgentId: string, headSha: string): string {
-    return `agent-review:${reviewerAgentId}:${headSha}`;
+export function agentReviewClaimKey(reviewerAgentId: string, headSha: string, attempt = 1): string {
+    return `agent-review:${reviewerAgentId}:${headSha}${agentReviewAttemptSuffix(attempt)}`;
+}
+
+/**
+ * A review a person asked for again is a further review of the same commit. The first one keeps
+ * the plain key, so nothing the platform starts by itself ever buys a second.
+ */
+export function agentReviewAttemptSuffix(attempt: number): string {
+    return attempt > 1 ? `:${attempt}` : '';
 }
 
 // ── approver-row provenance ─────────────────────────────────────────
