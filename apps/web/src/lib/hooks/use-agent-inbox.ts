@@ -30,6 +30,7 @@ import type { EmailMessageListItem } from '@/lib/api/email-addresses';
  *   - `mutate()` — re-runs the fetch + updates all subscribers.
  *   - `filter`, `setFilter()` — both directions, or one.
  *   - `loadOlder()` — adds the next page below the list.
+ *   - `retry()` — reads a list that failed again, with `isLoading` meanwhile.
  */
 
 export type InboxFilter = 'all' | EmailMessageListItem['direction'];
@@ -212,6 +213,13 @@ async function refreshShown(agentId: string): Promise<void> {
     await Promise.all(refreshes);
 }
 
+/** Reads the shown list again after it failed, and says meanwhile that it is loading. */
+async function retryShown(agentId: string): Promise<void> {
+    const store = getStore(agentId);
+    updateList(store, store.filter, { isLoading: true, error: null });
+    await refreshShown(agentId);
+}
+
 async function loadOlderMessages(agentId: string): Promise<void> {
     const store = getStore(agentId);
     const filter = store.filter;
@@ -240,6 +248,7 @@ export interface UseAgentInboxResult extends InboxList {
     filter: InboxFilter;
     setFilter: (filter: InboxFilter) => void;
     loadOlder: () => Promise<void>;
+    retry: () => Promise<void>;
     mutate: () => Promise<void>;
 }
 
@@ -280,6 +289,8 @@ export function useAgentInbox(agentId: string): UseAgentInboxResult {
 
     const loadOlder = useCallback(() => loadOlderMessages(agentId), [agentId]);
 
+    const retry = useCallback(() => retryShown(agentId), [agentId]);
+
     const mutate = useCallback(() => refreshShown(agentId), [agentId]);
 
     useEffect(() => {
@@ -294,6 +305,7 @@ export function useAgentInbox(agentId: string): UseAgentInboxResult {
         filter,
         setFilter,
         loadOlder,
+        retry,
         mutate,
     };
 }

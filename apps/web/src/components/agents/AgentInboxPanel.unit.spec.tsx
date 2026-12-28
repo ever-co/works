@@ -15,6 +15,7 @@ const { inboxState, streamMock, approveMock, discardMock } = vi.hoisted(() => ({
         olderFailed: false,
         setFilter: vi.fn(),
         loadOlder: vi.fn(async () => undefined),
+        retry: vi.fn(async () => undefined),
     },
     streamMock: vi.fn(),
     approveMock: vi.fn(),
@@ -70,6 +71,7 @@ describe('AgentInboxPanel (AW-05)', () => {
         inboxState.olderFailed = false;
         inboxState.setFilter.mockClear();
         inboxState.loadOlder.mockClear();
+        inboxState.retry.mockClear();
         inboxState.mutate.mockClear();
         streamMock.mockClear();
         approveMock.mockReset();
@@ -247,7 +249,7 @@ describe('AgentInboxPanel (AW-05)', () => {
         expect(screen.queryByText('empty')).not.toBeInTheDocument();
         expect(screen.queryByText('summary:{"count":0}')).not.toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: 'list.retry' }));
-        expect(inboxState.mutate).toHaveBeenCalled();
+        expect(inboxState.retry).toHaveBeenCalledTimes(1);
     });
 
     it('stays quiet when a refresh fails after the messages of a direction were loaded', () => {

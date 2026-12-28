@@ -161,7 +161,7 @@ export function AgentInboxPanel({ agentId, initialMessages, initialTotal }: Prop
                 hasFailed={hasFailed}
                 olderFailed={inbox.olderFailed}
                 onLoadOlder={() => void inbox.loadOlder()}
-                onRetry={() => void inbox.mutate()}
+                onRetry={() => void inbox.retry()}
             />
         </div>
     );

@@ -132,4 +132,22 @@ describe('useAgentInbox', () => {
         expect(result.current.olderFailed).toBe(false);
         expect(result.current.messages).toHaveLength(70);
     });
+
+    it('says that it loads again while a list that failed is read once more', async () => {
+        mailbox = mails(3);
+        fetchMock.mockRejectedValueOnce(new Error('offline'));
+        const { result } = await openInbox(nextAgent());
+        expect(result.current.error).not.toBeNull();
+
+        let retried: Promise<void> = Promise.resolve();
+        act(() => {
+            retried = result.current.retry();
+        });
+        expect(result.current.isLoading).toBe(true);
+        expect(result.current.error).toBeNull();
+
+        await act(() => retried);
+        expect(result.current.isLoading).toBe(false);
+        expect(result.current.messages).toHaveLength(3);
+    });
 });
