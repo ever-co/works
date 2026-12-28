@@ -64,20 +64,18 @@ export function DocumentShelfControls({ workId, document }: DocumentShelfControl
                     return;
                 }
                 setStatus(result.data.document.status);
-                let description: string | undefined;
-                if (result.data.document.status === 'draft') description = t('restoredAsDraft');
                 const next = await knowledgeLibraryClient
                     .getDocument(document.id)
                     .catch(() => null);
-                toast.success(
-                    result.data.restoredToUnfiled
-                        ? t('restoredToUnfiledToast', { title: document.title })
-                        : t('restoredToast', {
-                              title: document.title,
-                              folder: formatFolderPath(next?.folderPath) ?? t('unfiled'),
-                          }),
-                    { description },
-                );
+                let message = result.data.restoredToUnfiled
+                    ? t('restoredToUnfiledToast', { title: document.title })
+                    : t('restoredToast', {
+                          title: document.title,
+                          folder: formatFolderPath(next?.folderPath) ?? t('unfiled'),
+                      });
+                const isDraft = result.data.document.status === 'draft';
+                if (isDraft) message = `${message} ${t('restoredAsDraft')}`;
+                toast.success(message);
             } else {
                 const result = await archiveKbDocumentAction({
                     workId,

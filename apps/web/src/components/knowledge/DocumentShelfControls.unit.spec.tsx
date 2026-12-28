@@ -163,6 +163,24 @@ describe('DocumentShelfControls', () => {
         expect(await screen.findByTestId('kb-workbench-archive-button')).toBeTruthy();
     });
 
+    it('says that a restored draft is still a draft', async () => {
+        actions.unarchive.mockResolvedValue({
+            success: true,
+            data: { document: { ...doc, status: 'draft' }, restoredToUnfiled: true },
+        });
+        const archived = { ...doc, status: 'archived' } as KbDocumentDto;
+        render(<DocumentShelfControls workId="work-1" document={archived} />);
+        await screen.findByTestId('kb-workbench-folder-breadcrumb');
+
+        fireEvent.click(screen.getByTestId('kb-workbench-restore-button'));
+
+        await waitFor(() =>
+            expect(toastMock.success).toHaveBeenCalledWith(
+                'restoredToUnfiledToast:{"title":"Refund policy"} restoredAsDraft',
+            ),
+        );
+    });
+
     it('reports a failed archive without changing the control', async () => {
         actions.archive.mockResolvedValue({ success: false, error: 'nope' });
         render(<DocumentShelfControls workId="work-1" document={doc} />);

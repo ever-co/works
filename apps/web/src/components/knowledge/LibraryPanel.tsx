@@ -335,16 +335,15 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
             setBusyDocId(doc.id);
             try {
                 const result = await knowledgeLibraryClient.unarchive(doc.id);
-                const message = result.restoredToUnfiled
+                let message = result.restoredToUnfiled
                     ? t('restoredToUnfiledToast', { title: doc.title })
                     : t('restoredToast', {
                           title: doc.title,
                           folder: folderName(result.document.folderPath),
                       });
-                let description: string | undefined;
-                if (result.document.status === 'draft') description = t('restoredAsDraft');
+                const isDraft = result.document.status === 'draft';
+                if (isDraft) message = `${message} ${t('restoredAsDraft')}`;
                 toast.success(message, {
-                    description,
                     action: {
                         label: t('undo'),
                         onClick: () => void archiveRef.current?.(doc, { silent: true }),
