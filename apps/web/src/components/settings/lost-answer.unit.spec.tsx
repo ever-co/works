@@ -40,6 +40,7 @@ const members = vi.hoisted(() => ({
     removeOrgMemberAction: vi.fn(),
     revokeOrgInvitationAction: vi.fn(),
 }));
+const preferences = vi.hoisted(() => ({ setProfileTimezone: vi.fn() }));
 const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 
 vi.mock('@/app/actions/webhooks', () => webhooks);
@@ -47,6 +48,7 @@ vi.mock('@/app/actions/settings/environments', () => environments);
 vi.mock('@/app/actions/email-addresses', () => emails);
 vi.mock('@/app/actions/api-keys', () => keys);
 vi.mock('@/app/actions/dashboard/org-members', () => members);
+vi.mock('@/app/actions/notification-preferences', () => preferences);
 vi.mock('@/components/anonymous/AccountRequiredNote', () => ({ AccountRequiredNote: () => null }));
 vi.mock('@/i18n/navigation', () => ({ Link: () => null, useRouter: () => ({}) }));
 vi.mock('sonner', () => ({ toast }));
@@ -57,6 +59,7 @@ import { EmailAddressesSettings } from './EmailAddressesSettings';
 import { EnvironmentsSettings } from './EnvironmentsSettings';
 import { IntegrationKeysSection } from './IntegrationKeysSection';
 import { OrganizationMembersSection } from './OrganizationMembersSection';
+import { TimeZoneSetting } from './TimeZoneSetting';
 import { WebhooksSettings } from './WebhooksSettings';
 
 const MESSAGES = localeMessages('en');
@@ -297,6 +300,16 @@ describe('settings: a connection lost while a form is saved', () => {
 
         expect(await screen.findByText('Marie')).toBeInTheDocument();
         expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it('keeps the time zone that was saved before', async () => {
+        preferences.setProfileTimezone.mockRejectedValue(lostConnection());
+        open(<TimeZoneSetting timezone="Asia/Tokyo" />);
+        fireEvent.click(screen.getByRole('radio', { name: 'UTC' }));
+
+        expect(await screen.findByRole('alert')).toHaveTextContent(noAnswer);
+        expect(screen.getByRole('radio', { name: /^My local time/ })).toBeChecked();
+        expect(screen.getByRole('radio', { name: 'UTC' })).toBeEnabled();
     });
 
     it('never shows the members of the organization that was left meanwhile', async () => {

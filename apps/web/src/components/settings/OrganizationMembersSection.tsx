@@ -146,7 +146,9 @@ export function OrganizationMembersSection({ organizationId }: Props) {
         <section className="space-y-4" data-testid="org-members-section">
             <div>
                 <h3 className="text-lg font-medium">{t('title')}</h3>
-                <p className="text-sm text-text-secondary">{t('subtitle')}</p>
+                <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
+                    {t('subtitle')}
+                </p>
             </div>
 
             <AccountRequiredNote action="share" />
@@ -177,11 +179,17 @@ export function OrganizationMembersSection({ organizationId }: Props) {
                 </Button>
             </div>
 
-            <p className="text-xs text-text-secondary">{t('tenantWideNote')}</p>
+            <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                {t('tenantWideNote')}
+            </p>
 
             <div>
                 <h4 className="text-sm font-medium mb-2">{t('membersHeading')}</h4>
-                {loading && <p className="text-sm text-text-secondary">{t('loading')}</p>}
+                {loading && (
+                    <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
+                        {t('loading')}
+                    </p>
+                )}
                 {rosterProblem && (
                     <div role="alert" className="text-sm text-danger">
                         {rosterProblem}{' '}
@@ -195,7 +203,11 @@ export function OrganizationMembersSection({ organizationId }: Props) {
                         </button>
                     </div>
                 )}
-                {isRosterEmpty && <p className="text-sm text-text-secondary">{t('noMembers')}</p>}
+                {isRosterEmpty && (
+                    <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
+                        {t('noMembers')}
+                    </p>
+                )}
                 {hasMembers && (
                     <p className="mb-2 text-xs text-text-secondary dark:text-text-secondary-dark">
                         {t('rolesNote')} {t(whoChangesRolesKey(viewerIsOwner))}
