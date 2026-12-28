@@ -2756,6 +2756,17 @@
                 "unsettled": "{count, plural, other {# eksekusi}} belum dapat ditentukan biayanya",
                 "filterHint": "Tampilkan hanya eksekusi ini"
             },
+            "export": {
+                "button": "Unduh CSV",
+                "busy": "Menyiapkan CSV…",
+                "hint": "Unduh semua eksekusi pada {window} sebagai file CSV",
+                "hintFiltered": "Unduh eksekusi pada {window} yang cocok dengan filter Anda sebagai file CSV",
+                "nothing": "Tidak ada eksekusi untuk diunduh",
+                "done": "File yang diunduh berisi semua eksekusi pada {window}",
+                "doneFiltered": "File yang diunduh berisi eksekusi pada {window} yang cocok dengan filter Anda",
+                "tooManyRuns": "Jumlahnya lebih dari {limit, number} eksekusi. Pilih periode yang lebih pendek atau filter yang lebih sempit, lalu coba lagi.",
+                "failed": "File CSV tidak dapat dibuat. Eksekusi dan filter Anda tidak berubah. Coba lagi sebentar lagi."
+            },
             "filters": {
                 "label": "Filter",
                 "search": "Cari di ringkasan dan kesalahan",

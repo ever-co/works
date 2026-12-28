@@ -2756,6 +2756,17 @@
                 "unsettled": "{count, plural, one {# çalıştırmanın} other {# çalıştırmanın}} maliyeti henüz atanamıyor",
                 "filterHint": "Yalnızca bu çalıştırmaları göster"
             },
+            "export": {
+                "button": "CSV indir",
+                "busy": "CSV hazırlanıyor…",
+                "hint": "{window} için tüm çalıştırmaları CSV dosyası olarak indirin",
+                "hintFiltered": "{window} için filtrelerinizle eşleşen çalıştırmaları CSV dosyası olarak indirin",
+                "nothing": "İndirilecek çalıştırma yok",
+                "done": "İndirilen dosyada {window} için tüm çalıştırmalar var",
+                "doneFiltered": "İndirilen dosyada {window} için filtrelerinizle eşleşen çalıştırmalar var",
+                "tooManyRuns": "{limit, number} çalıştırmadan fazlası var. Daha kısa bir zaman aralığı veya daha dar filtreler seçip yeniden deneyin.",
+                "failed": "CSV dosyasını oluşturamadık. Çalıştırmalarınız ve filtreleriniz değişmedi. Birazdan yeniden deneyin."
+            },
             "filters": {
                 "label": "Filtreler",
                 "search": "Özetlerde ve hatalarda ara",

@@ -2787,6 +2787,17 @@
                 "unsettled": "{count, plural, one {# Ausführung} other {# Ausführungen}}: Kosten noch nicht zuordenbar",
                 "filterHint": "Nur diese Ausführungen anzeigen"
             },
+            "export": {
+                "button": "CSV herunterladen",
+                "busy": "CSV wird vorbereitet…",
+                "hint": "Alle Ausführungen für {window} als CSV-Datei herunterladen",
+                "hintFiltered": "Die Ausführungen für {window}, die Ihren Filtern entsprechen, als CSV-Datei herunterladen",
+                "nothing": "Es gibt keine Ausführungen zum Herunterladen",
+                "done": "Die heruntergeladene Datei enthält alle Ausführungen für {window}",
+                "doneFiltered": "Die heruntergeladene Datei enthält die Ausführungen für {window}, die Ihren Filtern entsprechen",
+                "tooManyRuns": "Das sind mehr als {limit, number} Ausführungen. Wählen Sie einen kürzeren Zeitraum oder engere Filter und versuchen Sie es erneut.",
+                "failed": "Die CSV-Datei konnte nicht erstellt werden. Ihre Ausführungen und Filter sind unverändert. Versuchen Sie es gleich noch einmal."
+            },
             "filters": {
                 "label": "Filter",
                 "search": "Zusammenfassungen und Fehler durchsuchen",
