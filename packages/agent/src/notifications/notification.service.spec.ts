@@ -910,6 +910,25 @@ describe('NotificationService', () => {
             await service.notifyAgentRunFinished(run);
             expect(repository.create).toHaveBeenCalledTimes(1);
         });
+
+        it('tells a run when the notification about its Task is hidden', async () => {
+            const { service, repository } = build();
+            Object.assign(service, { isSwitchedOn: jest.fn().mockResolvedValue(true) });
+            repository.findByDeduplicationKey.mockImplementation(async (_userId, key) => {
+                const isAboutTheTask = key === 'agent_task_completed_run-1';
+                return isAboutTheTask ? { id: 'n0', isSilent: true } : null;
+            });
+
+            await service.notifyAgentRunFinished({
+                userId: 'u',
+                runId: 'run-1',
+                agentName: 'Nova',
+            });
+
+            expect(repository.create).toHaveBeenCalledWith(
+                expect.objectContaining({ eventKey: 'agent_run_finished' }),
+            );
+        });
     });
 
     describe('notifySchedulePaused', () => {

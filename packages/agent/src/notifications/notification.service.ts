@@ -927,7 +927,8 @@ export class NotificationService {
      * An Agent finished a run it worked on by itself. Off until switched on.
      * The Agent's own summary stays out: it is model text, and this message
      * can leave the platform through a channel. A run that already made the
-     * notification about its Task is not told a second time.
+     * notification about its Task is not told a second time, unless In-app is
+     * off for that one.
      */
     async notifyAgentRunFinished(args: {
         userId: string;
@@ -940,7 +941,7 @@ export class NotificationService {
             args.userId,
             agentTaskCompletedKey(args.runId),
         );
-        if (aboutItsTask) return;
+        if (aboutItsTask && !aboutItsTask.isSilent) return;
         const agentName = this.sanitizeLabel(args.agentName) || 'An Agent';
         await this.tell(
             {
