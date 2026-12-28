@@ -15,9 +15,11 @@ import type {
     AgentRunSessionStatus,
     ListRunSessionsQuery,
 } from '@/lib/api/agents.shared';
+import type { WorkMemberRole } from '@/lib/api/enums';
 import { listRunSessionsAction } from '@/app/actions/agents';
 import { useSessionPolling } from '@/lib/hooks/use-session-polling';
 import { formatCompactTokens } from '@/components/tasks/TaskRunChip';
+import { QueuedReason } from '@/components/runs/QueuedReason';
 import { GateChip } from '@/components/tasks/GateChip';
 import { countFailedRequired } from '@/components/tasks/TaskChecksSection';
 import { useRunDurationText } from './use-run-duration-text';
@@ -72,10 +74,12 @@ function SessionRow({
     session,
     agentName,
     workName,
+    workRole,
 }: {
     session: AgentRunSession;
     agentName: string;
     workName: string | null;
+    workRole: WorkMemberRole | undefined;
 }) {
     const t = useTranslations('dashboard.agentsPage.sessions');
     const locale = useLocale();
@@ -87,14 +91,7 @@ function SessionRow({
         ? t(`status.${session.status}`)
         : session.status;
     const durationMs = sessionDurationMs(session);
-    // "Waiting for a concurrency slot" for the gate's concurrency parks;
-    // any other reason renders as plain text.
-    const queuedReason =
-        session.status === 'queued' && session.queuedReason
-            ? session.queuedReason.startsWith('concurrency')
-                ? t('queuedConcurrency')
-                : session.queuedReason
-            : null;
+    const isHeld = session.status === 'queued' && Boolean(session.queuedReason);
 
     return (
         <li
@@ -234,27 +231,37 @@ function SessionRow({
                     </Link>
                 )}
             </div>
-            {queuedReason && (
+            {isHeld && (
                 <p
                     className="mt-1.5 text-[11px] text-text-muted dark:text-text-muted-dark"
                     data-testid="agent-session-queued-reason"
                 >
-                    {queuedReason}
+                    <QueuedReason
+                        code={session.queuedReason}
+                        agentId={session.agentId}
+                        workId={session.workId}
+                        workRole={workRole}
+                    />
                 </p>
             )}
         </li>
     );
 }
 
+const NO_ROLES: Record<string, WorkMemberRole | undefined> = {};
+
 export function AgentSessionsClient({
     initialSessions,
     agentNames,
     workNames,
+    workRoles = NO_ROLES,
 }: {
     initialSessions: AgentRunSession[];
     /** id → display name maps, server-resolved once. */
     agentNames: Record<string, string>;
     workNames: Record<string, string>;
+    /** The person's own role per Work, for what they may change there. */
+    workRoles?: Record<string, WorkMemberRole | undefined>;
 }) {
     const t = useTranslations('dashboard.agentsPage.sessions');
     const [sessions, setSessions] = useState(initialSessions);
@@ -321,6 +328,9 @@ export function AgentSessionsClient({
         agentNames[session.agentId] ?? `${session.agentId.slice(0, 8)}…`;
     const workNameOf = (session: AgentRunSession) =>
         session.workId ? (workNames[session.workId] ?? `${session.workId.slice(0, 8)}…`) : null;
+
+    const workRoleOf = (session: AgentRunSession) =>
+        session.workId ? workRoles[session.workId] : undefined;
 
     return (
         <div data-testid="agent-sessions">
@@ -398,6 +408,7 @@ export function AgentSessionsClient({
                                         session={session}
                                         agentName={agentNameOf(session)}
                                         workName={null}
+                                        workRole={workRoleOf(session)}
                                     />
                                 ))}
                             </ul>
@@ -412,6 +423,7 @@ export function AgentSessionsClient({
                             session={session}
                             agentName={agentNameOf(session)}
                             workName={workNameOf(session)}
+                            workRole={workRoleOf(session)}
                         />
                     ))}
                 </ul>

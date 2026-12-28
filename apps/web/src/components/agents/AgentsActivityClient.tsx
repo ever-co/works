@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { CalendarRange, ListChecks } from 'lucide-react';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
+import type { WorkMemberRole } from '@/lib/api/enums';
 import { AgentSessionsClient } from '@/components/agents/AgentSessionsClient';
 import { RunsClient } from '@/components/runs/RunsClient';
 import {
@@ -59,12 +60,15 @@ export function AgentsActivityClient({
     initialSessions,
     agentNames,
     workNames,
+    workRoles,
     runs,
 }: {
     initialSessions: AgentRunSession[];
     /** id → display name maps, server-resolved once. */
     agentNames: Record<string, string>;
     workNames: Record<string, string>;
+    /** The person's own role per Work, for what they may change there. */
+    workRoles?: Record<string, WorkMemberRole | undefined>;
     runs: AgentsActivityRunsPayload;
 }) {
     const t = useTranslations('dashboard.agentsPage.sessions');
@@ -150,6 +154,7 @@ export function AgentsActivityClient({
                     initialSessions={initialSessions}
                     agentNames={agentNames}
                     workNames={workNames}
+                    workRoles={workRoles}
                 />
             ) : (
                 <RunsClient
