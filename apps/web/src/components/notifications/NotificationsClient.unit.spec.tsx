@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { Notification } from '@/lib/api/notifications';
 import type { NotificationsView } from './notifications-view';
 
@@ -14,17 +14,20 @@ const toastError = vi.fn();
 vi.mock('sonner', () => ({ toast: { error: (text: string) => toastError(text) } }));
 
 const getNotifications = vi.fn();
+const getUnreadNotificationCount = vi.fn();
 const markNotificationAsRead = vi.fn();
 const markAllNotificationsAsRead = vi.fn();
 const dismissNotification = vi.fn();
 vi.mock('@/app/actions/notifications', () => ({
     getNotifications: (options: unknown) => getNotifications(options),
+    getUnreadNotificationCount: () => getUnreadNotificationCount(),
     markNotificationAsRead: (id: string) => markNotificationAsRead(id),
     markAllNotificationsAsRead: () => markAllNotificationsAsRead(),
     dismissNotification: (id: string) => dismissNotification(id),
 }));
 
 import { NotificationsClient } from './NotificationsClient';
+import { announceNotificationsChange } from './notifications-changed';
 import { toNotificationsPage } from './notifications-view';
 
 const EVERYTHING: NotificationsView = { unreadOnly: false, category: null };
@@ -71,6 +74,7 @@ describe('NotificationsClient', () => {
         cleanup();
         vi.clearAllMocks();
         dismissNotification.mockResolvedValue({ success: true });
+        getUnreadNotificationCount.mockResolvedValue({ success: true, count: 59 });
         markNotificationAsRead.mockResolvedValue({ success: true });
         markAllNotificationsAsRead.mockResolvedValue({ success: true });
     });
@@ -120,6 +124,21 @@ describe('NotificationsClient', () => {
                 category: 'generation',
             }),
         );
+    });
+
+    it('follows what is read and dismissed in the bell, and skips nothing', async () => {
+        renderList({ unreadOnly: true, category: null }, notices(1, 51));
+        await act(async () => announceNotificationsChange('bell', { kind: 'read', id: 'n1' }));
+        await act(async () => announceNotificationsChange('bell', { kind: 'dismissed', id: 'n2' }));
+
+        expect(screen.getAllByRole('button', { name: 'markRead' })).toHaveLength(48);
+        expect(screen.queryByText('Notice 2')).toBeNull();
+        expect(getUnreadNotificationCount).toHaveBeenCalledTimes(2);
+
+        getNotifications.mockResolvedValue({ success: true, notifications: notices(51, 60) });
+        fireEvent.click(olderButton() as HTMLElement);
+        expect(await screen.findByText('Notice 51')).toBeTruthy();
+        expect(getNotifications).toHaveBeenCalledWith({ limit: 51, offset: 48, unreadOnly: true });
     });
 
     it('offers to mark all as read when only their number could not be read', async () => {

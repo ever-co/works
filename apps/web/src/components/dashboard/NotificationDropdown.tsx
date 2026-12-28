@@ -17,7 +17,10 @@ import { Bell } from 'lucide-react';
 import { Tooltip } from '@/components/ui/tooltip';
 import { NotificationItem } from '@/components/notifications/NotificationItem';
 import { isSafeNavTarget } from '@/components/notifications/safe-nav-target';
-import { onNotificationsChanged } from '@/components/notifications/notifications-changed';
+import {
+    announceNotificationsChange,
+    onNotificationsChange,
+} from '@/components/notifications/notifications-changed';
 import { HeaderCountBadge } from './HeaderCountBadge';
 import { ROUTES } from '@/lib/constants';
 
@@ -129,7 +132,10 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
     }, [fetchUnreadCount, surfaceNewAiCreditsToasts]);
 
     // The page of all notifications reads and dismisses the same rows.
-    useEffect(() => onNotificationsChanged(() => void fetchUnreadCount()), [fetchUnreadCount]);
+    useEffect(
+        () => onNotificationsChange('page', () => void fetchUnreadCount()),
+        [fetchUnreadCount],
+    );
 
     // Fetch notifications when dropdown opens
     useEffect(() => {
@@ -171,6 +177,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                 prev.map((n) => (n.id === notificationId ? { ...n, isRead: true } : n)),
             );
             setUnreadCount((prev) => Math.max(0, prev - 1));
+            announceNotificationsChange('bell', { kind: 'read', id: notificationId });
         }
     };
 
@@ -179,6 +186,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
         if (result.success) {
             setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
             setUnreadCount(0);
+            announceNotificationsChange('bell', { kind: 'allRead' });
         }
     };
 
@@ -190,6 +198,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
             if (notification && !notification.isRead) {
                 setUnreadCount((prev) => Math.max(0, prev - 1));
             }
+            announceNotificationsChange('bell', { kind: 'dismissed', id: notificationId });
         } else {
             toast.error(result.error || t('notifications.dismissFailed'));
         }

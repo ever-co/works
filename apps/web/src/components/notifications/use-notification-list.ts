@@ -1,13 +1,18 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
     dismissNotification,
     getNotifications,
+    getUnreadNotificationCount,
     markAllNotificationsAsRead,
     markNotificationAsRead,
     type ActionResult,
 } from '@/app/actions/notifications';
 import type { Notification } from '@/lib/api/notifications';
-import { announceNotificationsChanged } from './notifications-changed';
+import {
+    announceNotificationsChange,
+    onNotificationsChange,
+    type NotificationsChange,
+} from './notifications-changed';
 import {
     notificationsQuery,
     toNotificationsPage,
@@ -36,6 +41,15 @@ async function succeeded(change: Promise<ActionResult>): Promise<boolean> {
         return result.success;
     } catch {
         return false;
+    }
+}
+
+async function readUnreadCount(): Promise<number | null> {
+    try {
+        const result = await getUnreadNotificationCount();
+        return result.count ?? null;
+    } catch {
+        return null;
     }
 }
 
@@ -81,15 +95,16 @@ export function useNotificationList(
     const changeRow = async (
         row: Notification,
         request: (id: string) => Promise<ActionResult>,
-        apply: () => void,
+        apply: (row: Notification) => void,
+        kind: 'read' | 'dismissed',
     ): Promise<boolean> => {
         if (rowsBeingChanged.current.has(row.id)) return true;
         rowsBeingChanged.current.add(row.id);
         const done = await send(request(row.id));
         rowsBeingChanged.current.delete(row.id);
         if (!done) return false;
-        apply();
-        announceNotificationsChanged();
+        apply(row);
+        announceNotificationsChange('page', { kind, id: row.id });
         return true;
     };
 
@@ -120,35 +135,59 @@ export function useNotificationList(
         setOlderRead('idle');
     };
 
-    const markRead = (row: Notification): Promise<boolean> =>
-        changeRow(row, markNotificationAsRead, () => {
-            if (view.unreadOnly) nextOffset.current -= 1;
-            setRows((current) =>
-                current.map((known) => (known.id === row.id ? { ...known, isRead: true } : known)),
-            );
-            setUnreadCount(oneLess);
-        });
+    const applyRead = (row: Notification) => {
+        if (row.isRead) return;
+        if (view.unreadOnly) nextOffset.current -= 1;
+        setRows((current) =>
+            current.map((known) => (known.id === row.id ? { ...known, isRead: true } : known)),
+        );
+        setUnreadCount(oneLess);
+    };
 
-    const dismiss = (row: Notification): Promise<boolean> =>
-        changeRow(row, dismissNotification, () => {
-            const wasInServerList = !view.unreadOnly || !row.isRead;
-            if (wasInServerList) nextOffset.current -= 1;
-            setRows((current) => current.filter((known) => known.id !== row.id));
-            if (!row.isRead) setUnreadCount(oneLess);
-        });
+    const applyDismiss = (row: Notification) => {
+        const wasInServerList = !view.unreadOnly || !row.isRead;
+        if (wasInServerList) nextOffset.current -= 1;
+        setRows((current) => current.filter((known) => known.id !== row.id));
+        if (!row.isRead) setUnreadCount(oneLess);
+    };
 
-    const markAllRead = async (): Promise<boolean> => {
-        const done = await send(markAllNotificationsAsRead());
-        if (!done) return false;
+    const applyAllRead = () => {
         if (view.unreadOnly) {
             nextOffset.current = 0;
             setHasOlder(false);
         }
         setRows((current) => current.map((known) => ({ ...known, isRead: true })));
         setUnreadCount(0);
-        announceNotificationsChanged();
+    };
+
+    const markRead = (row: Notification): Promise<boolean> =>
+        changeRow(row, markNotificationAsRead, applyRead, 'read');
+
+    const dismiss = (row: Notification): Promise<boolean> =>
+        changeRow(row, dismissNotification, applyDismiss, 'dismissed');
+
+    const markAllRead = async (): Promise<boolean> => {
+        const done = await send(markAllNotificationsAsRead());
+        if (!done) return false;
+        applyAllRead();
+        announceNotificationsChange('page', { kind: 'allRead' });
         return true;
     };
+
+    /** The bell can also hold a row that is not loaded here, so the count is read again. */
+    const applyBellChange = async (change: NotificationsChange) => {
+        if (change.kind === 'allRead') {
+            applyAllRead();
+            return;
+        }
+        const row = rows.find((known) => known.id === change.id);
+        if (row && change.kind === 'read') applyRead(row);
+        if (row && change.kind === 'dismissed') applyDismiss(row);
+        const count = await readUnreadCount();
+        if (count !== null) setUnreadCount(count);
+    };
+
+    useEffect(() => onNotificationsChange('bell', (change) => void applyBellChange(change)));
 
     return {
         rows,
