@@ -43,6 +43,7 @@ import { AgentScheduleDispatcherService } from './agent-schedule-dispatcher.serv
 import { AgentRunSweeperService } from './agent-run-sweeper.service';
 import { AgentExportService } from './agent-export.service';
 import { PromptAssemblerService } from './prompt-assembler.service';
+import { AgentRunActivityListener } from './agent-run-activity.listener';
 import { AgentRunService } from './agent-run.service';
 import { RunScopeDescriptionService } from './run-scope-description.service';
 import { RunDispatchGateService } from './run-dispatch-gate.service';
@@ -206,6 +207,8 @@ import {
         VisionContextService,
         RunScopeDescriptionService,
         AgentRunService,
+        // Writes how a run ended into the activity list, wherever it ran.
+        AgentRunActivityListener,
         // Wave 4 M2 — concurrency choke point for run dispatch. The
         // AGENT_TASK_EXECUTE_DISPATCHER it drains through is @Optional()
         // and bound by the api-side @Global() TasksModule.

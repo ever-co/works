@@ -1,22 +1,39 @@
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { DataSource, type Repository } from 'typeorm';
 import { ActivityLogService } from '../../activity-log/activity-log.service';
+import { ENTITIES } from '../../database/_entities-inventory';
+import { AGENT_RUN_STARTED_EVENT } from '../../database/agent-run-started.event';
+import { AGENT_RUN_TERMINAL_EVENT } from '../../database/agent-run-terminal.event';
+import { ActivityLogRepository } from '../../database/repositories/activity-log.repository';
+import { AgentRunRepository } from '../../database/repositories/agent-run.repository';
+import { AgentRepository } from '../../database/repositories/agent.repository';
+import { ActivityLog } from '../../entities/activity-log.entity';
 import { ActivityActionType, ActivityStatus } from '../../entities/activity-log.types';
+import { AgentRun } from '../../entities/agent-run.entity';
+import { AgentRunActivityListener } from '../agent-run-activity.listener';
 import { AgentRunService } from '../agent-run.service';
 import { PromptAssemblerService } from '../prompt-assembler.service';
 import {
+    Agent,
     AgentAvatarMode,
     AgentIdleBehavior,
     AgentScope,
     AgentStatus,
 } from '../../entities/agent.entity';
-import type { Agent } from '../../entities/agent.entity';
+
+const USER = '11111111-1111-4111-8111-111111111111';
+const AGENT = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+const TASK = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+const TENANT = '33333333-3333-4333-8333-333333333333';
+const ORG = '44444444-4444-4444-8444-444444444444';
 
 /** AW-04 FR-53..56: the activity list shows when a run starts and how it ends. */
 function makeAgent(over: Partial<Agent> = {}): Agent {
     return {
-        id: 'a1',
-        userId: 'u1',
-        tenantId: 'tenant-1',
-        organizationId: 'org-1',
+        id: AGENT,
+        userId: USER,
+        tenantId: TENANT,
+        organizationId: ORG,
         scope: AgentScope.TENANT,
         missionId: null,
         ideaId: null,
@@ -63,11 +80,14 @@ function makeAgent(over: Partial<Agent> = {}): Agent {
     } as Agent;
 }
 
-describe('AgentRunService: activity of a run', () => {
-    let rows: Array<Record<string, any>>;
-    let runs: any;
+describe('activity of a run', () => {
+    let dataSource: DataSource;
+    let table: Repository<ActivityLog>;
+    let runTable: Repository<AgentRun>;
+    let activityLog: ActivityLogService;
+    let runs: AgentRunRepository;
+    let agents: AgentRepository;
     let dispatch: jest.Mock;
-    let writeEntry: jest.Mock;
 
     const answer = {
         text: 'Done',
@@ -77,41 +97,53 @@ describe('AgentRunService: activity of a run', () => {
         model: 'gpt-4o-mini',
     };
 
-    beforeEach(() => {
-        rows = [];
-        runs = {
-            findById: jest.fn().mockResolvedValue({ triggerKind: 'task' }),
-            findByAgent: jest.fn().mockResolvedValue([]),
-            markFailed: jest.fn().mockResolvedValue(undefined),
-            markCompleted: jest.fn().mockResolvedValue(undefined),
-            addTokens: jest.fn().mockResolvedValue(undefined),
-        };
-        dispatch = jest.fn().mockResolvedValue(answer);
-        writeEntry = jest.fn(async (entry: Record<string, unknown>) => {
-            rows.push(entry);
-            return entry;
+    beforeAll(async () => {
+        dataSource = new DataSource({
+            type: 'better-sqlite3',
+            database: ':memory:',
+            entities: ENTITIES,
+            synchronize: true,
         });
+        await dataSource.initialize();
+        await dataSource.query('PRAGMA foreign_keys = OFF');
+        table = dataSource.getRepository(ActivityLog);
+        runTable = dataSource.getRepository(AgentRun);
+        agents = new AgentRepository(dataSource.getRepository(Agent));
     });
 
-    /** The real service over a table in memory, so a second write is really the same key. */
-    function makeActivityLog(): ActivityLogService {
-        const table = {
-            create: writeEntry,
-            findByUserAndIngestEventId: async (userId: string, key: string) =>
-                rows.find((row) => row.userId === userId && row.ingestEventId === key) ?? null,
-        };
-        return new ActivityLogService(table as never, {} as never, {} as never);
-    }
+    afterAll(async () => {
+        if (dataSource?.isInitialized) await dataSource.destroy();
+    });
+
+    beforeEach(async () => {
+        await table.clear();
+        await runTable.clear();
+        await dataSource.getRepository(Agent).clear();
+        await dataSource.getRepository(Agent).save(makeAgent());
+        activityLog = new ActivityLogService(
+            new ActivityLogRepository(table),
+            {} as never,
+            {} as never,
+        );
+        const events = new EventEmitter2();
+        runs = new AgentRunRepository(runTable, undefined, events);
+        const listener = new AgentRunActivityListener(runs, agents, activityLog);
+        events.on(AGENT_RUN_STARTED_EVENT, (event) => listener.handleRunStarted(event));
+        events.on(AGENT_RUN_TERMINAL_EVENT, (event) => listener.handleRunTerminal(event));
+        dispatch = jest.fn().mockResolvedValue(answer);
+    });
+
+    afterEach(() => jest.restoreAllMocks());
 
     function makeService(): AgentRunService {
         return new AgentRunService(
-            { findById: jest.fn().mockResolvedValue(makeAgent()) } as any,
+            agents,
             runs,
             { append: jest.fn().mockResolvedValue(undefined) } as any,
             { findByAgentId: jest.fn().mockResolvedValue(null) } as any,
             new PromptAssemblerService(),
             { resolveActive: jest.fn().mockResolvedValue([]) } as any,
-            makeActivityLog(),
+            activityLog,
             { postReply: jest.fn().mockResolvedValue({ messageId: 'm1' }) } as any,
             { finishTask: jest.fn().mockResolvedValue({ status: 'done' }) } as any,
             { resolveAllowedTools: jest.fn().mockReturnValue([]) } as any,
@@ -119,8 +151,40 @@ describe('AgentRunService: activity of a run', () => {
         );
     }
 
-    const run = { runId: 'r1', agentId: 'a1', userId: 'u1', immediateInput: 'Write the invoice' };
-    const types = () => rows.map((row) => row.actionType);
+    function seedRun(over: Partial<AgentRun> = {}): Promise<AgentRun> {
+        const row = {
+            agentId: AGENT,
+            userId: USER,
+            taskId: TASK,
+            triggerKind: 'task' as const,
+            status: 'queued' as const,
+            ...over,
+        };
+        return runTable.save(runTable.create(row));
+    }
+
+    /** What a job in the cloud does with its run. */
+    async function runInTheCloud(
+        run: AgentRun,
+        kind: 'task' | 'chat' | 'heartbeat' = 'task',
+        service = makeService(),
+    ) {
+        await runs.markStarted(run.id, null);
+        return service.execute({
+            runId: run.id,
+            agentId: AGENT,
+            userId: USER,
+            immediateInput: 'Write the invoice',
+            kind,
+            taskId: run.taskId ?? undefined,
+        });
+    }
+
+    const entries = () => table.find({ order: { createdAt: 'ASC', actionType: 'DESC' } });
+    const types = async () => (await entries()).map((row) => row.actionType).sort();
+    const typesOf = (...expected: ActivityActionType[]) => [...expected].sort();
+    const endOf = (run: AgentRun) =>
+        table.findOneOrFail({ where: { ingestEventId: `run:${run.id}:ended` } });
 
     it.each([
         ['task', 'task' as const],
@@ -128,31 +192,37 @@ describe('AgentRunService: activity of a run', () => {
         ['conversation', 'chat' as const],
         ['manual', 'heartbeat' as const],
         ['event', 'heartbeat' as const],
-    ])(
+    ] as const)(
         'writes one entry at the start and one at the end of a %s run',
         async (triggerKind, kind) => {
-            runs.findById.mockResolvedValue({ triggerKind });
+            const run = await seedRun({ triggerKind });
 
-            await makeService().execute({ ...run, kind, taskId: 't1' });
+            await runInTheCloud(run, kind);
 
-            expect(types()).toEqual([
-                ActivityActionType.AGENT_RUN_STARTED,
-                ActivityActionType.AGENT_RUN_COMPLETED,
-            ]);
-            expect(rows[1].details).toMatchObject({ runId: 'r1', taskId: 't1', triggerKind });
+            expect(await types()).toEqual(
+                typesOf(
+                    ActivityActionType.AGENT_RUN_STARTED,
+                    ActivityActionType.AGENT_RUN_COMPLETED,
+                ),
+            );
+            expect((await endOf(run)).details).toMatchObject({
+                runId: run.id,
+                taskId: TASK,
+                triggerKind,
+            });
         },
     );
 
     it('names the Agent and puts the entry in its own Organization', async () => {
-        await makeService().execute({ ...run, kind: 'task', taskId: 't1' });
+        await runInTheCloud(await seedRun());
 
-        for (const row of rows) {
+        for (const row of await entries()) {
             expect(row).toMatchObject({
-                userId: 'u1',
-                tenantId: 'tenant-1',
-                organizationId: 'org-1',
+                userId: USER,
+                tenantId: TENANT,
+                organizationId: ORG,
                 actorKind: 'agent',
-                actorAgentId: 'a1',
+                actorAgentId: AGENT,
                 actorLabel: 'Billing',
                 status: ActivityStatus.COMPLETED,
             });
@@ -160,70 +230,166 @@ describe('AgentRunService: activity of a run', () => {
     });
 
     it('says that a run failed, and why', async () => {
+        const run = await seedRun();
         dispatch.mockRejectedValue(new Error('the model did not answer'));
 
-        await makeService().execute({ ...run, kind: 'task', taskId: 't1' });
+        await runInTheCloud(run);
 
-        expect(types()).toEqual([
-            ActivityActionType.AGENT_RUN_STARTED,
-            ActivityActionType.AGENT_RUN_FAILED,
-        ]);
-        expect(rows[1].status).toBe(ActivityStatus.FAILED);
-        expect(rows[1].details.errorMessage).toContain('the model did not answer');
+        const end = await endOf(run);
+        expect(end.actionType).toBe(ActivityActionType.AGENT_RUN_FAILED);
+        expect(end.status).toBe(ActivityStatus.FAILED);
+        expect(end.details?.errorMessage).toContain('the model did not answer');
     });
 
     it('writes nothing more when the same run executes again', async () => {
+        const run = await seedRun();
         const service = makeService();
-        await service.execute({ ...run, kind: 'task', taskId: 't1' });
-        await service.execute({ ...run, kind: 'task', taskId: 't1' });
+        await runInTheCloud(run, 'task', service);
+        dispatch.mockRejectedValue(new Error('the second round failed'));
+        await runInTheCloud(run, 'task', service);
 
-        expect(rows).toHaveLength(2);
+        expect(await types()).toEqual(
+            typesOf(ActivityActionType.AGENT_RUN_STARTED, ActivityActionType.AGENT_RUN_COMPLETED),
+        );
     });
 
     it('keeps the entry a scheduled run always had, and only that one', async () => {
-        runs.findById.mockResolvedValue({ triggerKind: 'heartbeat' });
+        const run = await seedRun({ triggerKind: 'heartbeat', taskId: null });
 
-        await makeService().execute({ ...run, kind: 'heartbeat' });
+        await runInTheCloud(run, 'heartbeat');
 
-        expect(types()).toEqual([ActivityActionType.AGENT_HEARTBEAT_COMPLETED]);
+        const [entry, ...others] = await entries();
+        expect(others).toEqual([]);
+        expect(entry).toMatchObject({
+            actionType: ActivityActionType.AGENT_HEARTBEAT_COMPLETED,
+            tenantId: TENANT,
+            organizationId: ORG,
+            details: { runId: run.id, resourceType: 'agent', resourceId: AGENT },
+        });
     });
 
-    it('puts the entry of a scheduled run in the Organization of the Agent', async () => {
-        runs.findById.mockResolvedValue({ triggerKind: 'heartbeat' });
-
-        await makeService().execute({ ...run, kind: 'heartbeat' });
-
-        expect(rows[0]).toMatchObject({ tenantId: 'tenant-1', organizationId: 'org-1' });
-    });
-
-    it('does not say that a run finished when the person cancelled it meanwhile', async () => {
+    it('says that a run was cancelled, also when the person did it during the last answer', async () => {
+        const run = await seedRun();
         dispatch.mockImplementation(async () => {
-            runs.findById.mockResolvedValue({ triggerKind: 'task', status: 'cancelled' });
+            await runs.cancel(run.id, USER);
             return answer;
         });
 
-        await makeService().execute({ ...run, kind: 'task', taskId: 't1' });
+        await runInTheCloud(run);
 
-        expect(types()).toEqual([ActivityActionType.AGENT_RUN_STARTED]);
+        expect(await types()).toEqual(
+            typesOf(ActivityActionType.AGENT_RUN_STARTED, ActivityActionType.AGENT_RUN_CANCELLED),
+        );
     });
 
-    it('never lets the activity list stop a run', async () => {
-        runs.findById.mockRejectedValue(new Error('database gone'));
+    it('has both entries for a run on a computer of the person', async () => {
+        const run = await seedRun({ runnerKind: 'fleet-node:claude-code' });
 
-        const result = await makeService().execute({ ...run, kind: 'task', taskId: 't1' });
+        await runs.markStarted(run.id, 'job-1');
+        await runs.markStarted(run.id, 'job-1');
+        await runs.markCompleted(run.id, 'Opened a pull request');
 
-        expect(result.status).toBe('dispatched');
-        expect(types()).toHaveLength(2);
+        expect(await types()).toEqual(
+            typesOf(ActivityActionType.AGENT_RUN_STARTED, ActivityActionType.AGENT_RUN_COMPLETED),
+        );
+    });
+
+    it('does not say that a run in the cloud started before its budget let it through', async () => {
+        const run = await seedRun();
+
+        await runs.markStarted(run.id, null);
+
+        expect(await types()).toEqual([]);
+    });
+
+    it('is one entry with what the route knows about the cancel', async () => {
+        const run = await seedRun();
+
+        await runs.cancel(run.id, USER);
+        await activityLog.logRunEnd(run.id, {
+            userId: USER,
+            action: 'agent_run_cancelled',
+            actionType: ActivityActionType.AGENT_RUN_CANCELLED,
+            status: ActivityStatus.COMPLETED,
+            summary: 'cancelled',
+            details: { control: 'cancel' },
+        });
+
+        expect(await types()).toEqual([ActivityActionType.AGENT_RUN_CANCELLED]);
+        expect((await endOf(run)).details).toMatchObject({ control: 'cancel', taskId: TASK });
+    });
+
+    it('says stopped, not finished, for a run that was asked to stop or left half-way', async () => {
+        const asked = await seedRun({ status: 'running', interruptRequested: true });
+        const parked = await seedRun({ status: 'running' });
+
+        await runs.markCompleted(asked.id, 'Stopped after two of five steps');
+        await runs.parkStaleRunning([parked.id], 'No sign of life for two hours');
+
+        expect((await endOf(asked)).actionType).toBe(ActivityActionType.AGENT_RUN_CANCELLED);
+        expect((await endOf(parked)).actionType).toBe(ActivityActionType.AGENT_RUN_CANCELLED);
+    });
+
+    it('replaces an earlier end by the last one and moves it to now', async () => {
+        const run = await seedRun({ status: 'running' });
+        const earlier = new Date(Date.now() - 10 * 60_000);
+        await table.save(
+            table.create({
+                userId: USER,
+                action: 'agent_run_failed',
+                actionType: ActivityActionType.AGENT_RUN_FAILED,
+                status: ActivityStatus.FAILED,
+                summary: 'Billing had a run fail',
+                details: { errorMessage: 'the first try failed' },
+                ingestEventId: `run:${run.id}:ended`,
+                createdAt: earlier,
+            }),
+        );
+        await runTable.update(run.id, { createdAt: earlier });
+
+        await runs.markCompleted(run.id, 'Done');
+
+        const [end, ...others] = await entries();
+        expect(others).toEqual([]);
+        expect(end.actionType).toBe(ActivityActionType.AGENT_RUN_COMPLETED);
+        expect(end.status).toBe(ActivityStatus.COMPLETED);
+        expect(end.details).not.toHaveProperty('errorMessage');
+        expect(end.createdAt.getTime()).toBeGreaterThan(earlier.getTime());
+    });
+
+    it('has one entry for a run its budget refused, and it names the budget', async () => {
+        const run = await seedRun({ triggerKind: 'heartbeat', taskId: null });
+        const service = makeService();
+        jest.spyOn(service, 'checkBudget').mockResolvedValue({
+            allowed: false,
+            reason: 'over-cap',
+            currentSpendCents: 500,
+            capCents: 500,
+            periodStart: new Date(),
+            periodEnd: new Date(),
+        } as never);
+
+        await runInTheCloud(run, 'heartbeat', service);
+
+        expect(await types()).toEqual([ActivityActionType.AGENT_BUDGET_EXCEEDED]);
+    });
+
+    it('says nothing about a scheduled run that gave way to a later one', async () => {
+        const run = await seedRun({ triggerKind: 'heartbeat', taskId: null });
+
+        await runs.markFailed(run.id, 'superseded: a later heartbeat claimed the Agent');
+
+        expect(await types()).toEqual([]);
     });
 
     it('goes on and ends the run when no entry can be written', async () => {
-        writeEntry.mockRejectedValue(new Error('activity table locked'));
+        jest.spyOn(table, 'save').mockRejectedValue(new Error('activity table locked'));
+        const run = await seedRun();
 
-        const result = await makeService().execute({ ...run, kind: 'task', taskId: 't1' });
+        const result = await runInTheCloud(run);
 
-        expect(writeEntry).toHaveBeenCalledTimes(2);
         expect(result.status).toBe('dispatched');
-        expect(runs.markCompleted).toHaveBeenCalled();
-        expect(runs.markFailed).not.toHaveBeenCalled();
+        expect((await runs.findById(run.id))?.status).toBe('completed');
+        expect(await types()).toEqual([]);
     });
 });
