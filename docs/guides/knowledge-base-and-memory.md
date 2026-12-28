@@ -15,7 +15,7 @@ Routes are written the way the address bar shows them: the dashboard keeps your 
 
 ```mermaid
 flowchart TD
-    F["Files you drop<br/>PDF · DOCX · XLSX · PPTX · CSV · audio · video"] --> X["Store original, sniff MIME,<br/>extract or transcribe"]
+    F["Files you drop<br/>PDF · office files · books · CSV · audio · video"] --> X["Store original, sniff MIME,<br/>extract or transcribe"]
     X --> D["KB documents<br/>typed, tagged, Git-backed"]
     W["What you write in the workbench"] --> D
     A["What agents write back<br/>kb_write"] --> P["reviewState: proposed<br/>withheld from every prompt"]
@@ -90,7 +90,7 @@ Uploads are capped at `KB_UPLOAD_MAX_BYTES`, 200 MB by default. The server compu
 
 ### What the platform can read out of the box
 
-Extraction runs on the bytes already in memory after the upload — there is no second fetch — and routes by the MIME type sent with the file (a browser sets it from the file extension), so a file with the wrong extension takes the wrong route.
+Extraction runs on the bytes already in memory after the upload — there is no second fetch — and routes by the MIME type sent with the file. A browser sets it from the file extension, and when it sends none the extension decides here as well, so a file with the wrong extension takes the wrong route.
 
 | You upload                 | What lands in the KB                                                   |
 | -------------------------- | ---------------------------------------------------------------------- |
@@ -99,6 +99,12 @@ Extraction runs on the bytes already in memory after the upload — there is no 
 | `.pdf`                     | The text layer, wrapped as a Markdown body                             |
 | `.docx`                    | Markdown, via a Word OOXML converter                                   |
 | `.xlsx`, `.xlsm`           | One Markdown table per sheet, each under an `##` heading with its name |
+| `.odt`                     | Headings, paragraphs, lists and tables as Markdown                     |
+| `.ods`                     | One Markdown table per sheet, each under an `##` heading with its name |
+| `.odp`                     | One `## Slide N` section per slide, without the speaker notes          |
+| `.epub`                    | The chapters as Markdown, in reading order                             |
+| `.rtf`                     | The text, without its formatting                                       |
+| `.json`, `.yaml`, `.xml`   | The file in a fenced code block                                        |
 | `.csv`, `.tsv`             | A single Markdown table                                                |
 | `.pptx`                    | One `## Slide N` section per slide, from the slide text runs           |
 | Audio, or video with audio | A transcript, filed as a `research` document                           |
@@ -127,8 +133,8 @@ A recording that the speech-to-text provider reads as it is (MP3, M4A, WAV, WebM
 1. Open **`/works/:id/kb`** → **Originals**.
 2. Look at the status on each row: **Pending**, **Extracting…**, **Extracted**, **Not extractable**, or **Extraction failed** — failures carry the reason.
 3. Fix the cause. "No extractor route" means an unrouted MIME type: convert the file to a routed format. A scanned PDF that "produced no text" has no OCR route on upload: upload a version with a text layer.
-4. Press **Retry extraction** on the row. The button appears on **Extraction failed** rows; retry re-reads the stored bytes and runs extraction again, so it never needs a re-upload. Over REST that is `POST /api/works/:id/kb/uploads/:uploadId/retry-extraction`, and it takes manager or owner role.
-5. **Not extractable** rows — where "no extractor route" lands — carry no Retry button in the workbench today. The REST endpoint does accept them, but it runs the same routes again, so the row stays skipped: convert the file to a routed format and upload it again.
+4. Press **Retry extraction** on the row. The button appears on **Extraction failed** rows, and on **Not extractable** rows whose type can be read by now; retry re-reads the stored bytes and runs extraction again, so it never needs a re-upload. Over REST that is `POST /api/works/:id/kb/uploads/:uploadId/retry-extraction`, and it takes manager or owner role.
+5. A **Not extractable** row without the button has a type nothing here reads. The REST endpoint does accept it, but it runs the same routes again, so the row stays skipped: convert the file to a routed format and upload it again.
 6. A row that already produced a document returns `409` on retry. That is not an error to work around: the content is already in the KB.
 
 ### Web pages and Notion pages
