@@ -200,6 +200,19 @@ describe('InboxDecisionsClient — one decision', () => {
 
         expect(buttons.map((button) => button.disabled)).toEqual([false, false]);
     });
+
+    it('leaves the cursor in the answer somebody went on to write', async () => {
+        const answerFromServer = await archiveLastSlowly();
+        const answer = screen.getByTestId('inbox-reply-textarea') as HTMLTextAreaElement;
+        answer.focus();
+        fireEvent.change(answer, { target: { value: 'Keep both' } });
+
+        await answerFromServer();
+
+        expect(titlesOnScreen()).toEqual(['Decision a', 'Decision b']);
+        expect(document.activeElement).toBe(answer);
+        expect(answer.value).toBe('Keep both');
+    });
 });
 
 describe('InboxDecisionsClient — Archive all', () => {

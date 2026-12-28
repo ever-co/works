@@ -367,6 +367,8 @@ export function InboxDecisionsClient({
     useEffect(() => {
         if (!refocusListRef.current) return;
         refocusListRef.current = false;
+        // Somebody who went on to write an answer keeps the cursor there.
+        if (isTypingTarget(document.activeElement)) return;
         const current = listRef.current?.querySelector<HTMLButtonElement>('[aria-current="true"]');
         current?.focus({ preventScroll: true });
     }, [rows]);
