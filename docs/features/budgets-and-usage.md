@@ -68,7 +68,7 @@ These are **additive** — the strictest among Mission / account-wide / per-Work
 
 ### The cap for one run
 
-Set it on the Mission page under **Guardrails override → Spend cap per run (USD)**; a Mission Template can bring one too. It applies to every run of the Mission's Tasks that starts afterwards, in the cloud and on your own computers. A run keeps the cap it started with, also when it is resumed.
+Set it on the Mission page under **Guardrails → Edit guardrails → Max budget per run**; a Mission Template can bring one too. It applies to every run of the Mission's Tasks that starts afterwards, in the cloud and on your own computers. A run keeps the cap it started with, also when it is resumed.
 
 In the cloud, a run compares what it has spent with its cap before each AI call, and again before a new attempt at the acceptance checks. A call that is already running finishes, so the total can end slightly above the cap. When the cap is reached:
 
