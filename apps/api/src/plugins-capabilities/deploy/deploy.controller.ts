@@ -43,6 +43,11 @@ import { TemplateRedeployResponseDto } from './dto/template-redeploy.dto';
 import { ManagedSubdomainService } from './managed-subdomain.service';
 import { SiteRebuildService } from './site-rebuild.service';
 import {
+    DEPLOY_START_REFUSED_CODE,
+    workflowStartRefusalText,
+    type WorkflowStartRefusal,
+} from './workflow-start-refusal';
+import {
     EverWorksDbProvisionService,
     summarizeDbProvisionError,
 } from '@ever-works/agent/ever-works-providers';
@@ -60,6 +65,19 @@ import {
  */
 function platformDomainNotAllowed(root: string): BadRequestException {
     return new BadRequestException(platformDomainNotAllowedBody(root));
+}
+
+/**
+ * The 400 for a deploy GitHub refused to start while the website kept its pages. A screen says it in
+ * its own language by `code` and `reason`; `message` carries the same for every other client.
+ */
+function deployStartRefused(what: string, refusal: WorkflowStartRefusal): BadRequestException {
+    return new BadRequestException({
+        status: 'error',
+        code: DEPLOY_START_REFUSED_CODE,
+        reason: refusal.reason,
+        message: `${what} ${workflowStartRefusalText(refusal)}`,
+    });
 }
 
 /**
@@ -302,12 +320,15 @@ export class DeployController {
             });
         }
 
-        const { dispatched, deploymentId } = await this.deployService.deploy(
+        const { dispatched, deploymentId, refusal } = await this.deployService.deploy(
             id,
             isCreator ? auth.userId : work.user.id,
             { teamScope: deployDto.teamScope },
         );
 
+        if (refusal) {
+            throw deployStartRefused(`Failed to initiate ${providerName} deployment.`, refusal);
+        }
         if (!dispatched) {
             throw new BadRequestException({
                 status: 'error',
@@ -1206,7 +1227,7 @@ export class DeployController {
             });
         }
 
-        const { dispatched, deploymentId } = await this.deployService.deploy(
+        const { dispatched, deploymentId, refusal } = await this.deployService.deploy(
             id,
             isCreator ? auth.userId : work.user.id,
             {
@@ -1217,6 +1238,9 @@ export class DeployController {
             },
         );
 
+        if (refusal) {
+            throw deployStartRefused('Failed to dispatch rollback workflow.', refusal);
+        }
         if (!dispatched) {
             throw new BadRequestException({
                 status: 'error',

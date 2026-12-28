@@ -11841,6 +11841,7 @@
                         "deploySuccess": "Deployment started successfully",
                         "deployPending": "Deployment is queued and will start shortly",
                         "deployFailed": "Failed to deploy",
+                        "deployTryAgain": "Try again",
                         "deployError": "An error occurred during deployment",
                         "saveSettingsFailed": "Failed to save settings",
                         "saveSettingsBeforeDeploymentFailed": "Failed to save settings before deployment",
@@ -17731,6 +17732,13 @@
         },
         "deploy": {
             "deployFailed": "Failed to deploy",
+            "startRefused": {
+                "permission": "GitHub did not start the build: the connected account may not run workflows in this repository. Check the GitHub connection and that Actions are switched on for the repository, then try again. Your pages were not changed.",
+                "rateLimit": "GitHub is limiting requests right now and did not start the build. Try again in a few minutes. Your pages were not changed.",
+                "unavailable": "GitHub did not answer as expected and did not start the build. Try again in a few minutes. Your pages were not changed.",
+                "workflowNotFound": "GitHub does not find the deploy workflow of this repository. Check that Actions are switched on and that the default branch holds the workflow, then try again. Your pages were not changed.",
+                "workflowRejected": "GitHub does not accept the deploy workflow of this repository. Open its Actions tab to see why, then try again. Your pages were not changed."
+            },
             "updateRepositoryFailed": "Failed to update repository",
             "updateSettingsFailed": "Failed to update Work template settings"
         }

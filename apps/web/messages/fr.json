@@ -11513,6 +11513,7 @@
                         "deploySuccess": "Déploiement démarré avec succès",
                         "deployPending": "Déploiement mis en file d'attente et démarrera sous peu",
                         "deployFailed": "Échec du déploiement",
+                        "deployTryAgain": "Réessayer",
                         "deployError": "Une erreur s'est produite pendant le déploiement",
                         "saveSettingsFailed": "Échec de la sauvegarde des paramètres",
                         "saveSettingsBeforeDeploymentFailed": "Échec de la sauvegarde des paramètres avant déploiement",
@@ -17553,6 +17554,13 @@
         },
         "deploy": {
             "deployFailed": "Échec du déploiement",
+            "startRefused": {
+                "permission": "GitHub n'a pas lancé la compilation : le compte connecté ne peut pas exécuter de workflows dans ce dépôt. Vérifiez la connexion à GitHub et que les Actions sont activées pour le dépôt, puis réessayez. Vos pages n'ont pas été modifiées.",
+                "rateLimit": "GitHub limite les requêtes en ce moment et n'a pas lancé la compilation. Réessayez dans quelques minutes. Vos pages n'ont pas été modifiées.",
+                "unavailable": "GitHub n'a pas répondu comme prévu et n'a pas lancé la compilation. Réessayez dans quelques minutes. Vos pages n'ont pas été modifiées.",
+                "workflowNotFound": "GitHub ne trouve pas le workflow de déploiement de ce dépôt. Vérifiez que les Actions sont activées et que la branche par défaut contient le workflow, puis réessayez. Vos pages n'ont pas été modifiées.",
+                "workflowRejected": "GitHub n'accepte pas le workflow de déploiement de ce dépôt. Ouvrez son onglet Actions pour en voir la raison, puis réessayez. Vos pages n'ont pas été modifiées."
+            },
             "updateRepositoryFailed": "Échec de la mise à jour du dépôt",
             "updateSettingsFailed": "Échec de la mise à jour des paramètres du modèle de Work"
         }

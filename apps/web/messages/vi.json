@@ -11246,6 +11246,7 @@
                         "deploySuccess": "Triển khai bắt đầu thành công",
                         "deployPending": "Triển khai đã được xếp hàng và sẽ bắt đầu sớm",
                         "deployFailed": "Thất bại trong triển khai",
+                        "deployTryAgain": "Thử lại",
                         "deployError": "Đã xảy ra lỗi trong quá trình triển khai",
                         "saveSettingsFailed": "Thất bại trong lưu cài đặt",
                         "saveSettingsBeforeDeploymentFailed": "Thất bại trong lưu cài đặt trước triển khai",
@@ -17554,6 +17555,13 @@
         },
         "deploy": {
             "deployFailed": "Triển khai thất bại",
+            "startRefused": {
+                "permission": "GitHub chưa bắt đầu bản dựng: tài khoản đã kết nối không được phép chạy workflow trong kho lưu trữ này. Hãy kiểm tra kết nối GitHub và xem Actions đã được bật cho kho lưu trữ chưa, rồi thử lại. Các trang của bạn không bị thay đổi.",
+                "rateLimit": "GitHub hiện đang giới hạn số yêu cầu và chưa bắt đầu bản dựng. Hãy thử lại sau vài phút. Các trang của bạn không bị thay đổi.",
+                "unavailable": "GitHub không phản hồi như mong đợi và chưa bắt đầu bản dựng. Hãy thử lại sau vài phút. Các trang của bạn không bị thay đổi.",
+                "workflowNotFound": "GitHub không tìm thấy workflow triển khai của kho lưu trữ này. Hãy kiểm tra xem Actions đã được bật và nhánh mặc định có workflow chưa, rồi thử lại. Các trang của bạn không bị thay đổi.",
+                "workflowRejected": "GitHub không chấp nhận workflow triển khai của kho lưu trữ này. Hãy mở thẻ Actions để xem lý do, rồi thử lại. Các trang của bạn không bị thay đổi."
+            },
             "updateRepositoryFailed": "Cập nhật kho lưu trữ thất bại",
             "updateSettingsFailed": "Cập nhật cài đặt mẫu Work thất bại"
         }

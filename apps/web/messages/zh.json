@@ -11246,6 +11246,7 @@
                         "deploySuccess": "部署已成功启动",
                         "deployPending": "部署已排队，很快将启动",
                         "deployFailed": "部署失败",
+                        "deployTryAgain": "重试",
                         "deployError": "部署过程中发生错误",
                         "saveSettingsFailed": "保存设置失败",
                         "saveSettingsBeforeDeploymentFailed": "部署前保存设置失败",
@@ -17554,6 +17555,13 @@
         },
         "deploy": {
             "deployFailed": "部署失败",
+            "startRefused": {
+                "permission": "GitHub 未启动构建：已连接的账户无权在此仓库中运行工作流。请检查 GitHub 连接，并确认仓库已启用 Actions，然后重试。您的页面没有任何更改。",
+                "rateLimit": "GitHub 目前正在限制请求数量，未启动构建。请过几分钟再试。您的页面没有任何更改。",
+                "unavailable": "GitHub 未按预期响应，未启动构建。请过几分钟再试。您的页面没有任何更改。",
+                "workflowNotFound": "GitHub 找不到此仓库的部署工作流。请确认已启用 Actions，且默认分支中包含该工作流，然后重试。您的页面没有任何更改。",
+                "workflowRejected": "GitHub 不接受此仓库的部署工作流。请打开仓库的 Actions 选项卡查看原因，然后重试。您的页面没有任何更改。"
+            },
             "updateRepositoryFailed": "更新仓库失败",
             "updateSettingsFailed": "更新 Work 模板设置失败"
         }

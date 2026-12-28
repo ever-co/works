@@ -11513,6 +11513,7 @@
                         "deploySuccess": "Despliegue iniciado exitosamente",
                         "deployPending": "El despliegue está en cola y comenzará pronto",
                         "deployFailed": "Error al desplegar",
+                        "deployTryAgain": "Intentar de nuevo",
                         "deployError": "Ocurrió un error durante el despliegue",
                         "saveSettingsFailed": "Error al guardar configuración",
                         "saveSettingsBeforeDeploymentFailed": "Error al guardar configuración antes del despliegue",
@@ -17553,6 +17554,13 @@
         },
         "deploy": {
             "deployFailed": "Fallo al desplegar",
+            "startRefused": {
+                "permission": "GitHub no inició la compilación: la cuenta conectada no puede ejecutar flujos de trabajo en este repositorio. Comprueba la conexión con GitHub y que Actions esté activado en el repositorio, y vuelve a intentarlo. Tus páginas no han cambiado.",
+                "rateLimit": "GitHub está limitando las solicitudes en este momento y no inició la compilación. Vuelve a intentarlo en unos minutos. Tus páginas no han cambiado.",
+                "unavailable": "GitHub no respondió como se esperaba y no inició la compilación. Vuelve a intentarlo en unos minutos. Tus páginas no han cambiado.",
+                "workflowNotFound": "GitHub no encuentra el flujo de trabajo de despliegue de este repositorio. Comprueba que Actions esté activado y que la rama predeterminada contenga el flujo de trabajo, y vuelve a intentarlo. Tus páginas no han cambiado.",
+                "workflowRejected": "GitHub no acepta el flujo de trabajo de despliegue de este repositorio. Abre su pestaña Actions para ver el motivo y vuelve a intentarlo. Tus páginas no han cambiado."
+            },
             "updateRepositoryFailed": "Fallo al actualizar repositorio",
             "updateSettingsFailed": "Fallo al actualizar la configuración de la plantilla de Work"
         }

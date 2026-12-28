@@ -11246,6 +11246,7 @@
                         "deploySuccess": "Implantação iniciada com sucesso",
                         "deployPending": "Implantação enfileirada e iniciará em breve",
                         "deployFailed": "Falha ao implantar",
+                        "deployTryAgain": "Tentar novamente",
                         "deployError": "Ocorreu um erro durante a implantação",
                         "saveSettingsFailed": "Falha ao salvar configurações",
                         "saveSettingsBeforeDeploymentFailed": "Falha ao salvar configurações antes da implantação",
@@ -17554,6 +17555,13 @@
         },
         "deploy": {
             "deployFailed": "Falha ao implantar",
+            "startRefused": {
+                "permission": "O GitHub não iniciou a compilação: a conta conectada não pode executar fluxos de trabalho neste repositório. Verifique a conexão com o GitHub e se o Actions está ativado no repositório e tente novamente. Suas páginas não foram alteradas.",
+                "rateLimit": "O GitHub está limitando as solicitações neste momento e não iniciou a compilação. Tente novamente em alguns minutos. Suas páginas não foram alteradas.",
+                "unavailable": "O GitHub não respondeu como esperado e não iniciou a compilação. Tente novamente em alguns minutos. Suas páginas não foram alteradas.",
+                "workflowNotFound": "O GitHub não encontra o fluxo de trabalho de implantação deste repositório. Verifique se o Actions está ativado e se o branch padrão contém o fluxo de trabalho e tente novamente. Suas páginas não foram alteradas.",
+                "workflowRejected": "O GitHub não aceita o fluxo de trabalho de implantação deste repositório. Abra a aba Actions para ver o motivo e tente novamente. Suas páginas não foram alteradas."
+            },
             "updateRepositoryFailed": "Falha ao atualizar repositório",
             "updateSettingsFailed": "Falha ao atualizar configurações do modelo de Work"
         }

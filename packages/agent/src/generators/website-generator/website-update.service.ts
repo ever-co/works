@@ -10,6 +10,7 @@ import { withOwnCheckouts } from '../../utils/own-checkout.utils';
 import { getWorkOwner } from '../../utils/work.utils';
 import { WebsiteTemplateResolverService } from './website-template-resolver.service';
 import { templateCheckoutHasFiles } from './template-checkout.utils';
+import { copyDeployWorkflows } from './deploy-workflow-files';
 import {
     assertNotAppWorkTemplateTarget,
     assertRepositoryRole,
@@ -32,6 +33,12 @@ import {
 export interface WebsiteTemplateSwitch {
     readonly fromTemplateId: string | null;
     readonly lastCommit: string | null;
+}
+
+/** The deploy workflows to bring up to date, and the website branch that is deployed. */
+export interface DeployWorkflowUpdate {
+    readonly branch: string;
+    readonly workflowFiles: readonly string[];
 }
 
 type TemplateRef = { owner: string; repo: string };
@@ -74,6 +81,21 @@ export class WebsiteUpdateService {
         // unbound, the update writes to the repository it finds, as before.
         @Optional() private readonly workRepository?: WorkRepository,
     ) {}
+
+    /**
+     * Makes the template's branch the default branch of the website, where GitHub looks for the
+     * workflows it can start. Refuses a repository that is not this Work's, as
+     * {@link updateRepository} does, so a caller may write to the website after it.
+     */
+    async makeTemplateBranchDefault(work: Work): Promise<void> {
+        assertRepositoryRole(work, 'website');
+        assertNotAppWorkTemplateTarget(work, 'default branch update');
+
+        const workOwner = getWorkOwner(work);
+        const template = await this.websiteTemplateResolver.resolveForWork(work);
+        await this.assertOwnWebsiteRepository(work, workOwner.id, template);
+        await this.ensureTemplateDefaultBranch(work, workOwner.id);
+    }
 
     private async ensureTemplateDefaultBranch(work: Work, userId: string): Promise<void> {
         const template = await this.websiteTemplateResolver.resolveForWork(work);
@@ -218,6 +240,75 @@ export class WebsiteUpdateService {
             ...updateResult,
             branchSync: branchSync || undefined,
         };
+    }
+
+    /**
+     * Brings only the deploy workflows of the template into the website, as one commit on top of
+     * what the branch holds. For a website whose workflow is older than the platform expects:
+     * unlike {@link updateRepository} it keeps every page and every commit of the person, and a
+     * push that would drop one is refused by the Git provider.
+     *
+     * @returns whether a workflow changed.
+     */
+    async updateDeployWorkflows(
+        work: Work,
+        user: User,
+        update: DeployWorkflowUpdate,
+    ): Promise<boolean> {
+        assertRepositoryRole(work, 'website');
+        assertNotAppWorkTemplateTarget(work, 'deploy workflow update');
+
+        const workOwner = getWorkOwner(work);
+        const committer = work.resolveCommitter(user);
+        const template = await this.websiteTemplateResolver.resolveForWork(work);
+        await this.assertOwnWebsiteRepository(work, workOwner.id, template);
+
+        const website = { owner: work.getRepoOwner('website'), repo: work.getWebsiteRepo() };
+        const gitOptions = {
+            userId: workOwner.id,
+            providerId: work.gitProvider,
+            workId: work.id,
+        };
+        const changed = await withOwnCheckouts(
+            this.gitFacade,
+            `work:${work.id}:deploy-workflows`,
+            [
+                {
+                    owner: template.owner,
+                    repo: template.repo,
+                    branch: template.branch,
+                    committer,
+                    expectExisting: true,
+                },
+                { ...website, branch: update.branch, committer, expectExisting: true },
+            ],
+            gitOptions,
+            async ([templateDir, websiteDir]) => {
+                const files = await copyDeployWorkflows(
+                    templateDir,
+                    websiteDir,
+                    update.workflowFiles,
+                );
+                if (files.length === 0) {
+                    return files;
+                }
+                await this.gitFacade.add(work.gitProvider, websiteDir, files);
+                await this.gitFacade.commit(
+                    work.gitProvider,
+                    websiteDir,
+                    'chore: update the deploy workflow from the website template',
+                    committer,
+                );
+                await this.gitFacade.push({ dir: websiteDir }, gitOptions);
+                return files;
+            },
+        );
+
+        const names = changed.join(', ') || 'none, they were up to date';
+        this.logger.log(
+            `Deploy workflows of ${website.owner}/${website.repo}@${update.branch} brought up to date: ${names}`,
+        );
+        return changed.length > 0;
     }
 
     /**

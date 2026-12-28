@@ -11246,6 +11246,7 @@
                         "deploySuccess": "Distribuzione avviata con successo",
                         "deployPending": "Distribuzione in coda e partirà a breve",
                         "deployFailed": "Distribuzione fallita",
+                        "deployTryAgain": "Riprova",
                         "deployError": "Si è verificato un errore durante la distribuzione",
                         "saveSettingsFailed": "Impossibile salvare le impostazioni",
                         "saveSettingsBeforeDeploymentFailed": "Impossibile salvare le impostazioni prima della distribuzione",
@@ -17554,6 +17555,13 @@
         },
         "deploy": {
             "deployFailed": "Impossibile distribuire",
+            "startRefused": {
+                "permission": "GitHub non ha avviato la build: l'account collegato non può eseguire workflow in questo repository. Controlla la connessione a GitHub e che Actions sia attivo per il repository, poi riprova. Le tue pagine non sono state modificate.",
+                "rateLimit": "In questo momento GitHub limita le richieste e non ha avviato la build. Riprova tra qualche minuto. Le tue pagine non sono state modificate.",
+                "unavailable": "GitHub non ha risposto come previsto e non ha avviato la build. Riprova tra qualche minuto. Le tue pagine non sono state modificate.",
+                "workflowNotFound": "GitHub non trova il workflow di distribuzione di questo repository. Controlla che Actions sia attivo e che il branch predefinito contenga il workflow, poi riprova. Le tue pagine non sono state modificate.",
+                "workflowRejected": "GitHub non accetta il workflow di distribuzione di questo repository. Apri la scheda Actions per vedere il motivo, poi riprova. Le tue pagine non sono state modificate."
+            },
             "updateRepositoryFailed": "Impossibile aggiornare repository",
             "updateSettingsFailed": "Impossibile aggiornare le impostazioni del modello di Work"
         }
