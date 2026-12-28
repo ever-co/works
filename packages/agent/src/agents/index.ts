@@ -3,6 +3,7 @@
 export * from './agents.module';
 export * from './agents.service';
 export * from './agent-templates';
+export * from './ready-made-agents';
 export * from './agent-templates.service';
 export * from './agent-template-setup-error';
 export * from './role-seeding';

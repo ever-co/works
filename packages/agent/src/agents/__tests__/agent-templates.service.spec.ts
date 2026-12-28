@@ -65,8 +65,21 @@ describe('AgentTemplatesService', () => {
             // AW-20 — a template activation carries no lane unless the
             // caller asks for one, so an ordinary create is unchanged.
             lane: null,
+            templateSlug: 'outreach-drafter',
             permissions: template.defaultPermissions,
         });
+    });
+
+    it('makes the Agents the steps of the ready-made workflow are written for', async () => {
+        const { service, agents } = makeService();
+
+        await service.createFromTemplate('user-1', 'starter-planner');
+
+        expect(agents.create).toHaveBeenCalledWith(
+            'user-1',
+            expect.objectContaining({ name: 'Planner', templateSlug: 'starter-planner' }),
+        );
+        expect(service.list().map((template) => template.slug)).toContain('starter-planner');
     });
 
     it('passes a requested lane through to the create input (AW-20)', async () => {
