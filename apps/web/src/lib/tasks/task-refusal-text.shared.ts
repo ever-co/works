@@ -13,6 +13,16 @@ const REFUSAL_TEXT_KEYS = {
     TASK_NOT_IN_REVIEW: 'notInReview',
 } as const satisfies Partial<Record<TaskRefusalCode, string>>;
 
+const PART_NEEDS_WORK: TaskRefusalCode = 'TASK_PART_NEEDS_WORK';
+
+/**
+ * Whether the API refused a part of a Task because it shows its Work, which this reader of the
+ * Task is not in. The Task itself stays open to them.
+ */
+export function isTaskPartRefusal(code: string | null | undefined): boolean {
+    return code === PART_NEEDS_WORK;
+}
+
 type KnownRefusalCode = keyof typeof REFUSAL_TEXT_KEYS;
 
 export type TaskRefusalTextKey = (typeof REFUSAL_TEXT_KEYS)[KnownRefusalCode];
