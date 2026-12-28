@@ -13,6 +13,7 @@ import {
     Req,
     Res,
     UseGuards,
+    UseInterceptors,
     HttpCode,
     HttpStatus,
     Logger,
@@ -39,6 +40,11 @@ import {
     UpdateEmailAddressInput,
     SendMessageInput,
 } from './email.service';
+import {
+    InboundEmailFormInterceptor,
+    inboundWebhookRawBody,
+    type InboundWebhookRequest,
+} from './inbound-email-multipart';
 
 const MAX_MESSAGE_OFFSET = MAX_QUERY_OFFSET;
 
@@ -363,13 +369,14 @@ export class EmailController {
     @Post('inbound/:pluginId')
     @Throttle({ long: { ttl: 60_000, limit: 600 } })
     @HttpCode(HttpStatus.ACCEPTED)
+    @UseInterceptors(InboundEmailFormInterceptor)
     @ApiOperation({ summary: 'Provider inbound-email webhook' })
     async inboundWebhook(
         @Param('pluginId') pluginId: string,
-        @Req() req: WebhookRequest,
+        @Req() req: InboundWebhookRequest,
         @Headers() headers: Record<string, string>,
     ) {
-        const rawBody = req.rawBody ?? Buffer.from(JSON.stringify(req.body ?? {}));
+        const rawBody = inboundWebhookRawBody(req);
         const message = await this.emailFacade.parseInbound(pluginId, rawBody, headers);
 
         // EW-670 / T25 — route the parsed inbound message to the agent
