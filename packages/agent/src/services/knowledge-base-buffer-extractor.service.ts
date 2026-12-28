@@ -5,6 +5,11 @@ import JSZip from 'jszip';
 import Papa from 'papaparse';
 // `mammoth` / `exceljs` / `pdf-parse` load lazily — see `lazy-office-libs.ts` for why.
 import { loadExcelJs, loadMammoth, loadPdfParse } from '../utils/lazy-office-libs';
+import type { DocumentPart } from './kb-readers/document-parts';
+import { readEpubChapters } from './kb-readers/epub.reader';
+import { readOpenDocument } from './kb-readers/open-document.reader';
+import { readRtf } from './kb-readers/rtf.reader';
+import { ZipFile } from './kb-readers/zip-file';
 
 /**
  * EW-641 Phase 1B/c — in-process extractor that converts an uploaded
@@ -34,6 +39,12 @@ import { loadExcelJs, loadMammoth, loadPdfParse } from '../utils/lazy-office-lib
  *  - application/vnd.openxmlformats-officedocument.presentationml.presentation
  *    (PPTX) → `jszip` unpack → regex-extract `<a:t>` text per slide →
  *    one `## Slide N` section per slide
+ *  - OpenDocument text, spreadsheet and presentation (ODT / ODS / ODP) → one
+ *    reader of our own over `content.xml`: headings, paragraphs and lists, a
+ *    table per sheet, a section per slide
+ *  - application/epub+zip → each chapter through the HTML route
+ *  - RTF → its text, read by a small reader of our own
+ *  - JSON, YAML and XML → the text itself in a fenced block
  *  - everything else → `null` (caller marks `extractionStatus='skipped'`
  *    with a "no extractor route" reason)
  *
@@ -100,6 +111,35 @@ export class KnowledgeBaseBufferExtractorService {
      */
     private static readonly PPTX_MIMES = new Set([
         'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    ]);
+
+    /** ODT, ODS and ODP keep their text in the same place and in the same elements. */
+    private static readonly OPEN_DOCUMENT_MIMES = new Set([
+        'application/vnd.oasis.opendocument.text',
+        'application/vnd.oasis.opendocument.spreadsheet',
+        'application/vnd.oasis.opendocument.presentation',
+    ]);
+
+    private static readonly EPUB_MIMES = new Set(['application/epub+zip']);
+
+    private static readonly RTF_MIMES = new Set([
+        'application/rtf',
+        'application/x-rtf',
+        'text/rtf',
+        'text/richtext',
+    ]);
+
+    /** Files that are text already, by the name of their language in a fenced block. */
+    private static readonly DATA_MIMES: ReadonlyMap<string, string> = new Map([
+        ['application/json', 'json'],
+        ['text/json', 'json'],
+        ['application/yaml', 'yaml'],
+        ['application/x-yaml', 'yaml'],
+        ['text/yaml', 'yaml'],
+        ['text/x-yaml', 'yaml'],
+        ['text/vnd.yaml', 'yaml'],
+        ['application/xml', 'xml'],
+        ['text/xml', 'xml'],
     ]);
 
     /** Slide XML file path regex inside a PPTX zip. */
@@ -195,6 +235,23 @@ export class KnowledgeBaseBufferExtractorService {
             return { markdown: await this.extractPptx(buffer), via: 'pptx-jszip' };
         }
 
+        if (KnowledgeBaseBufferExtractorService.OPEN_DOCUMENT_MIMES.has(normalized)) {
+            return { markdown: await this.extractOpenDocument(buffer), via: 'open-document' };
+        }
+
+        if (KnowledgeBaseBufferExtractorService.EPUB_MIMES.has(normalized)) {
+            return { markdown: await this.extractEpub(buffer), via: 'epub-turndown' };
+        }
+
+        if (KnowledgeBaseBufferExtractorService.RTF_MIMES.has(normalized)) {
+            return { markdown: this.extractRtf(buffer), via: 'rtf' };
+        }
+
+        const language = KnowledgeBaseBufferExtractorService.DATA_MIMES.get(normalized);
+        if (language) {
+            return { markdown: this.extractData(buffer, language), via: `${language}-fenced` };
+        }
+
         this.logger.debug(
             `KB buffer extractor: no route for ${mimeType} (normalized=${normalized})`,
         );
@@ -217,7 +274,11 @@ export class KnowledgeBaseBufferExtractorService {
             KnowledgeBaseBufferExtractorService.XLSX_MIMES.has(normalized) ||
             KnowledgeBaseBufferExtractorService.CSV_MIMES.has(normalized) ||
             KnowledgeBaseBufferExtractorService.TSV_MIMES.has(normalized) ||
-            KnowledgeBaseBufferExtractorService.PPTX_MIMES.has(normalized)
+            KnowledgeBaseBufferExtractorService.PPTX_MIMES.has(normalized) ||
+            KnowledgeBaseBufferExtractorService.OPEN_DOCUMENT_MIMES.has(normalized) ||
+            KnowledgeBaseBufferExtractorService.EPUB_MIMES.has(normalized) ||
+            KnowledgeBaseBufferExtractorService.RTF_MIMES.has(normalized) ||
+            KnowledgeBaseBufferExtractorService.DATA_MIMES.has(normalized)
         );
     }
 
@@ -483,6 +544,103 @@ export class KnowledgeBaseBufferExtractorService {
             throw new Error('KB PPTX extraction produced empty Markdown');
         }
         return this.capInlineBody(markdown);
+    }
+
+    private async extractOpenDocument(buffer: Buffer): Promise<string> {
+        let parts: DocumentPart[];
+        try {
+            const zip = await ZipFile.open(buffer);
+            const manifest = (await zip.text('META-INF/manifest.xml')) ?? '';
+            if (manifest.includes('encryption-data')) {
+                throw new Error('the file is protected with a password');
+            }
+            parts = readOpenDocument((await zip.text('content.xml')) ?? '');
+        } catch (error) {
+            throw new Error(`KB OpenDocument extraction failed: ${(error as Error).message}`);
+        }
+        if (parts.length === 0) throw new Error('KB OpenDocument extraction found no text');
+        return this.capInlineBody(this.renderParts(parts));
+    }
+
+    private async extractEpub(buffer: Buffer): Promise<string> {
+        const { MAX_INLINE_BYTES } = KnowledgeBaseBufferExtractorService;
+        const chapters: string[] = [];
+        let length = 0;
+        try {
+            const zip = await ZipFile.open(buffer);
+            for await (const html of readEpubChapters(zip)) {
+                const chapter = this.turndown.turndown(html.slice(0, MAX_INLINE_BYTES)).trim();
+                if (chapter) chapters.push(chapter);
+                length += chapter.length;
+                if (length > MAX_INLINE_BYTES) break;
+            }
+        } catch (error) {
+            throw new Error(`KB EPUB extraction failed: ${(error as Error).message}`);
+        }
+        if (chapters.length === 0) throw new Error('KB EPUB extraction found no text');
+        return this.capInlineBody(this.neutralizeBodyText(chapters.join('\n\n')));
+    }
+
+    private extractRtf(buffer: Buffer): string {
+        let text: string;
+        try {
+            text = readRtf(buffer);
+        } catch (error) {
+            throw new Error(`KB RTF extraction failed: ${(error as Error).message}`);
+        }
+        if (!text) throw new Error('KB RTF extraction found no text');
+        return this.capInlineBody(this.neutralizeBodyText(text));
+    }
+
+    /** The fence is longer than any in the file, so the file can't close it. */
+    private extractData(buffer: Buffer, language: string): string {
+        const { MAX_INLINE_BYTES } = KnowledgeBaseBufferExtractorService;
+        const isUtf16 = buffer.length > 1 && buffer[0] === 0xff && buffer[1] === 0xfe;
+        const decoder = new TextDecoder(isUtf16 ? 'utf-16le' : 'utf-8');
+        const text = decoder.decode(buffer.subarray(0, MAX_INLINE_BYTES)).trim();
+        if (!text) throw new Error('KB data extraction found an empty file');
+        if (text.includes('\0')) throw new Error('KB data extraction found no text in the file');
+
+        const runs = text.match(/`{3,}/g) ?? [];
+        const longest = runs.reduce((most, run) => Math.max(most, run.length), 2);
+        const fence = '`'.repeat(longest + 1);
+        const body = `${fence}${language}\n${this.neutralizeBodyText(text)}\n${fence}`;
+        if (buffer.length <= MAX_INLINE_BYTES) return body;
+        return `${body}\n\n<!-- truncated: original exceeded 1 MiB -->`;
+    }
+
+    private renderParts(parts: readonly DocumentPart[]): string {
+        let markdown = '';
+        let last: DocumentPart['kind'] | null = null;
+        for (const part of parts) {
+            const isSameList = part.kind === 'item' && last === 'item';
+            markdown += isSameList ? '\n' : '\n\n';
+            markdown += this.renderPart(part);
+            last = part.kind;
+        }
+        return this.neutralizeBodyText(markdown.trim());
+    }
+
+    private renderPart(part: DocumentPart): string {
+        switch (part.kind) {
+            case 'heading':
+                return `${'#'.repeat(Math.min(part.level, 6))} ${this.sanitizeHeadingText(part.text)}`;
+            case 'item':
+                return `${'  '.repeat(part.depth - 1)}- ${part.text.replace(/\s+/g, ' ')}`;
+            case 'table':
+                return this.renderPartTable(part.rows, part.rowCount);
+            default:
+                return part.text;
+        }
+    }
+
+    private renderPartTable(rows: readonly string[][], rowCount: number): string {
+        const [header, ...body] = rows;
+        const width = rows.reduce((most, row) => Math.max(most, row.length), 0);
+        const headers = Array.from({ length: width }, (_, column) => header[column] ?? '');
+        const table = this.renderMarkdownTable(headers, body);
+        if (rowCount <= rows.length) return table;
+        return `${table}\n\n_(truncated at ${rows.length} of ${rowCount} rows)_`;
     }
 
     /**
