@@ -19,6 +19,11 @@ import {
 /** Debounce window for the live slug-availability check (ms). */
 const SLUG_CHECK_DEBOUNCE_MS = 400;
 
+/** In a new tab, so the prompt typed here stays. */
+const openWorksInNewTab = () => {
+    window.open(ROUTES.DASHBOARD_WORKS, '_blank', 'noopener');
+};
+
 /**
  * Live slug-availability state, mirroring the GitHub "create a new
  * repository" name check. `available`/`taken` carry the server-normalized
@@ -63,6 +68,9 @@ import {
     draftText,
     type CreateWorkDraftProps,
 } from '@/lib/works/create-work-draft.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 type InitialWorkKind =
     | 'website'
@@ -170,6 +178,8 @@ export function WorkAICreator({
     const router = useRouter();
     const t = useTranslations('dashboard.workCreation.ai');
     const pluginT = useTranslations('dashboard.plugins');
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
 
     useEffect(() => {
         onDraftChange?.({
@@ -341,26 +351,32 @@ export function WorkAICreator({
         }
 
         startTransition(async () => {
-            const result = await createWorkWithAI({
-                name: workName,
-                // Submit the same normalized candidate the live check
-                // validated (e.g. "My Work 2" -> "my-work-2"), not the raw
-                // field text — otherwise the server's slug regex rejects it
-                // and the user sees a format error despite the green
-                // "available" badge.
-                slug: slugCandidate || undefined,
-                prompt,
-                organization,
-                owner: organization ? owner : undefined,
-                gitProvider,
-                deployProvider,
-                providers: buildSelectedProviders(formSchema),
-                pluginConfig: sentPluginConfig(pluginConfig),
-                websiteTemplateId: websiteTemplateId || undefined,
-                proposalId: proposal?.id,
-                workKind: aiCreatableKind(initialKind),
-            });
+            const result = await answerOf(
+                createWorkWithAI({
+                    name: workName,
+                    // Submit the same normalized candidate the live check
+                    // validated (e.g. "My Work 2" -> "my-work-2"), not the raw
+                    // field text — otherwise the server's slug regex rejects it
+                    // and the user sees a format error despite the green
+                    // "available" badge.
+                    slug: slugCandidate || undefined,
+                    prompt,
+                    organization,
+                    owner: organization ? owner : undefined,
+                    gitProvider,
+                    deployProvider,
+                    providers: buildSelectedProviders(formSchema),
+                    pluginConfig: sentPluginConfig(pluginConfig),
+                    websiteTemplateId: websiteTemplateId || undefined,
+                    proposalId: proposal?.id,
+                    workKind: aiCreatableKind(initialKind),
+                }),
+            );
 
+            if (isLostAnswer(result)) {
+                tellLostStart(result.error, openWorksInNewTab);
+                return;
+            }
             const createdWithoutGeneration = Boolean(result.generationNotStarted && result.work);
             if (result.success || createdWithoutGeneration) {
                 clearCreateWorkDraft();
