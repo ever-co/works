@@ -4535,9 +4535,6 @@
                 "capped": "Brak nowych Pomysłów: osiągnięto limit oczekujących Pomysłów ({outstanding} z {cap})",
                 "nothingToFile": "Nie zapisano żadnych zadań"
             },
-            "spend": {
-                "empty": "Wykres wydatków pojawi się tutaj, gdy budżety zostaną skonfigurowane."
-            },
             "clone": {
                 "title": "Sklonuj tę Misję",
                 "description": "Pełny fork: kopiuje metadane oraz nieodrzucone Pomysły (jako oczekujące). Works NIE są klonowane: pozostają dołączone do źródłowej Misji.",
@@ -4665,6 +4662,19 @@
                 "pageTitle": "Agenci: Misja",
                 "subtitle": "Agenci przypisani do tej Misji.",
                 "empty": "Do tej Misji nie przypisano jeszcze Agentów."
+            },
+            "spendHistory": {
+                "loading": "Ładowanie…",
+                "tryAgain": "Spróbuj ponownie",
+                "month": "Miesiąc",
+                "spend": "Wydatki",
+                "title": "Ostatnie sześć miesięcy",
+                "empty": "Ta Misja nic nie wydała w ostatnich sześciu miesiącach.",
+                "unavailable": "Nie udało się wczytać wydatków z ostatnich sześciu miesięcy.",
+                "monthUnavailable": "Nie udało się wczytać wydatków z tego miesiąca. Odśwież stronę, aby spróbować ponownie.",
+                "ownerOnly": "Ile wydała ta Misja, widzi tylko jej właściciel.",
+                "capToday": "Limit miesięczny dzisiaj: {amount}",
+                "stillRunning": "Bieżący miesiąc jeszcze się nie skończył."
             }
         },
         "ideasPage": {

@@ -4535,9 +4535,6 @@
                 "capped": "Yeni Fikir yok: açık Fikir sınırına ulaşıldı ({outstanding}/{cap})",
                 "nothingToFile": "Kaydedilen görev yok"
             },
-            "spend": {
-                "empty": "Bütçeler ayarlandığında harcama grafiği burada görünecek."
-            },
             "clone": {
                 "title": "Bu Misyonu klonla",
                 "description": "Tam çatal: meta verileri ve reddedilmemiş Fikirleri (Beklemede durumunda) kopyalar. Works klonlanmaz: kaynak Misyona ekli kalır.",
@@ -4665,6 +4662,19 @@
                 "pageTitle": "Ajanlar: Misyon",
                 "subtitle": "Bu Misyona ait Ajanlar.",
                 "empty": "Bu Misyona ait henüz Ajan yok."
+            },
+            "spendHistory": {
+                "loading": "Yükleniyor…",
+                "tryAgain": "Tekrar dene",
+                "month": "Ay",
+                "spend": "Harcama",
+                "title": "Son altı ay",
+                "empty": "Bu Misyon son altı ayda hiç harcama yapmadı.",
+                "unavailable": "Son altı ayın harcaması yüklenemedi.",
+                "monthUnavailable": "Bu ayın harcaması yüklenemedi. Tekrar denemek için sayfayı yeniden yükleyin.",
+                "ownerOnly": "Bu Misyonun ne harcadığını yalnızca sahibi görebilir.",
+                "capToday": "Bugünkü aylık limit: {amount}",
+                "stillRunning": "İçinde bulunduğumuz ay henüz bitmedi."
             }
         },
         "ideasPage": {

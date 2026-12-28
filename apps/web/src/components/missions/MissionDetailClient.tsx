@@ -64,6 +64,7 @@ import { MissionRunBudgetField } from './MissionRunBudgetField';
 import { MissionActivityPanel } from './MissionActivityPanel';
 import { MissionGuardrailsCard } from './MissionGuardrailsCard';
 import { MissionLiveRunsPanel } from './MissionLiveRunsPanel';
+import { MissionSpendHistory } from './MissionSpendHistory';
 import { MissionTeamPanel } from './MissionTeamPanel';
 import {
     Dialog,
@@ -772,12 +773,22 @@ export function MissionDetailClient({
                     {/* ── Spend ────────────────────────────────────────── */}
                     <section className={sectionCard}>
                         <SectionHeader icon={BarChart3} title={t('sections.spend')} />
-                        {budget ? (
-                            <BudgetSummaryCard summary={budget} />
-                        ) : (
+                        {budget && <BudgetSummaryCard summary={budget} />}
+                        {!budget && canEdit && (
                             <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                                {t('spend.empty')}
+                                {t('spendHistory.monthUnavailable')}
                             </p>
+                        )}
+                        {!budget && !canEdit && (
+                            <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                                {t('spendHistory.ownerOnly')}
+                            </p>
+                        )}
+                        {canEdit && (
+                            <MissionSpendHistory
+                                missionId={mission.id}
+                                currentSpendCents={budget?.currentSpendCents}
+                            />
                         )}
                     </section>
 

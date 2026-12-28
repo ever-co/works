@@ -4535,9 +4535,6 @@
                 "capped": "Tidak ada Ide baru: batas Ide terbuka tercapai ({outstanding} dari {cap})",
                 "nothingToFile": "Tidak ada tugas yang dicatat"
             },
-            "spend": {
-                "empty": "Grafik pengeluaran akan muncul di sini setelah anggaran diatur."
-            },
             "clone": {
                 "title": "Kloning Misi ini",
                 "description": "Fork Penuh: menyalin metadata dan Ide yang tidak ditolak (sebagai Tertunda). Works TIDAK dikloning: Works tetap terlampir pada Misi sumber.",
@@ -4665,6 +4662,19 @@
                 "pageTitle": "Agen: Misi",
                 "subtitle": "Agen yang termasuk dalam Misi ini.",
                 "empty": "Belum ada Agen dalam Misi ini."
+            },
+            "spendHistory": {
+                "loading": "Memuat…",
+                "tryAgain": "Coba lagi",
+                "month": "Bulan",
+                "spend": "Pengeluaran",
+                "title": "Enam bulan terakhir",
+                "empty": "Misi ini tidak mengeluarkan biaya apa pun dalam enam bulan terakhir.",
+                "unavailable": "Pengeluaran enam bulan terakhir tidak dapat dimuat.",
+                "monthUnavailable": "Pengeluaran bulan ini tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi.",
+                "ownerOnly": "Hanya pemilik Misi ini yang dapat melihat pengeluarannya.",
+                "capToday": "Batas bulanan hari ini: {amount}",
+                "stillRunning": "Bulan ini belum berakhir."
             }
         },
         "ideasPage": {

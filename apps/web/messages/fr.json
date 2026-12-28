@@ -4566,9 +4566,6 @@
                 "capped": "Aucune nouvelle Idée : le plafond d’Idées en attente est atteint ({outstanding} sur {cap})",
                 "nothingToFile": "Aucune tâche créée"
             },
-            "spend": {
-                "empty": "Le graphique des dépenses apparaîtra ici dès que les budgets seront configurés."
-            },
             "clone": {
                 "title": "Cloner cette Mission",
                 "description": "Fork complet : copie les métadonnées + les Idées non écartées (au statut En attente). Les Works ne sont PAS clonés : ils restent attachés à la source.",
@@ -4696,6 +4693,19 @@
                 "pageTitle": "Agents : Mission",
                 "subtitle": "Agents rattachés à cette Mission.",
                 "empty": "Aucun Agent rattaché à cette Mission pour l'instant."
+            },
+            "spendHistory": {
+                "loading": "Chargement…",
+                "tryAgain": "Réessayer",
+                "month": "Mois",
+                "spend": "Dépenses",
+                "title": "Six derniers mois",
+                "empty": "Cette Mission n’a rien dépensé au cours des six derniers mois.",
+                "unavailable": "Impossible de charger les dépenses des six derniers mois.",
+                "monthUnavailable": "Impossible de charger les dépenses de ce mois-ci. Rechargez la page pour réessayer.",
+                "ownerOnly": "Seul le propriétaire de cette Mission peut voir ce qu’elle a dépensé.",
+                "capToday": "Plafond mensuel aujourd’hui : {amount}",
+                "stillRunning": "Le mois en cours n’est pas encore terminé."
             }
         },
         "ideasPage": {

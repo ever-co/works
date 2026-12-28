@@ -4566,9 +4566,6 @@
                 "capped": "Sin Ideas nuevas: se alcanzó el límite de Ideas pendientes ({outstanding} de {cap})",
                 "nothingToFile": "No se registraron tareas"
             },
-            "spend": {
-                "empty": "El gráfico de gasto aparecerá aquí cuando se configuren los presupuestos."
-            },
             "clone": {
                 "title": "Clonar esta Misión",
                 "description": "Fork completo: copia los metadatos + las Ideas no descartadas (como Pendientes). Los Works NO se clonan: siguen adjuntos al origen.",
@@ -4696,6 +4693,19 @@
                 "pageTitle": "Agentes: Misión",
                 "subtitle": "Agentes de esta Misión.",
                 "empty": "Esta Misión aún no tiene Agentes."
+            },
+            "spendHistory": {
+                "loading": "Cargando…",
+                "tryAgain": "Intentar de nuevo",
+                "month": "Mes",
+                "spend": "Gasto",
+                "title": "Últimos seis meses",
+                "empty": "Esta Misión no ha gastado nada en los últimos seis meses.",
+                "unavailable": "No se pudo cargar el gasto de los últimos seis meses.",
+                "monthUnavailable": "No se pudo cargar el gasto de este mes. Recarga la página para volver a intentarlo.",
+                "ownerOnly": "Solo el propietario de esta Misión puede ver cuánto ha gastado.",
+                "capToday": "Límite mensual hoy: {amount}",
+                "stillRunning": "El mes actual aún no ha terminado."
             }
         },
         "ideasPage": {

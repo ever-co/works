@@ -4535,9 +4535,6 @@
                 "capped": "没有新想法：已达到未处理想法上限（{outstanding}/{cap}）",
                 "nothingToFile": "未录入任务"
             },
-            "spend": {
-                "empty": "设置预算后，支出图表将显示在这里。"
-            },
             "clone": {
                 "title": "复制此使命",
                 "description": "完整复刻：复制元数据和未忽略的想法（设为待定）。Works 不会被复制，仍关联在源使命上。",
@@ -4665,6 +4662,19 @@
                 "pageTitle": "智能体：使命",
                 "subtitle": "属于此使命的智能体。",
                 "empty": "此使命还没有智能体。"
+            },
+            "spendHistory": {
+                "loading": "加载中…",
+                "tryAgain": "重试",
+                "month": "月",
+                "spend": "支出",
+                "title": "最近六个月",
+                "empty": "此使命在最近六个月内没有任何支出。",
+                "unavailable": "无法加载最近六个月的支出。",
+                "monthUnavailable": "无法加载本月的支出。请刷新页面后重试。",
+                "ownerOnly": "只有此使命的所有者可以查看其支出。",
+                "capToday": "当前每月上限：{amount}",
+                "stillRunning": "本月尚未结束。"
             }
         },
         "ideasPage": {

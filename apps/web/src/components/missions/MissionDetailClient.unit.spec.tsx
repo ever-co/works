@@ -70,6 +70,10 @@ vi.mock('./MissionActivityPanel', () => ({
     ),
 }));
 
+// So does the spend of the last months (`MissionSpendHistory.unit.spec.tsx`).
+vi.mock('./MissionSpendHistory', () => ({
+    MissionSpendHistory: () => <div data-testid="mission-spend-stub" />,
+}));
 // So does the "Live runs" box (`MissionLiveRunsPanel.unit.spec.tsx`).
 vi.mock('./MissionLiveRunsPanel', () => ({
     MissionLiveRunsPanel: ({ isOwner, version }: { isOwner: boolean; version: number }) => (
@@ -344,14 +348,22 @@ describe('MissionDetailClient (Phase 6 PR R)', () => {
     });
 
     describe('PR GG extras', () => {
-        it('the Activity box reads for the owner; the Spend section says there is no budget yet', () => {
+        it('the Activity box reads for the owner; the Spend section says what it could not load', () => {
             render(<MissionDetailClient mission={mkMission()} ideas={[]} />);
             expect(screen.getByTestId('mission-activity-stub')).toHaveAttribute(
                 'data-owner',
                 'true',
             );
             expect(screen.getByText('sections.spend')).toBeTruthy();
-            expect(screen.getByText('spend.empty')).toBeTruthy();
+            expect(screen.getByText('spendHistory.monthUnavailable')).toBeTruthy();
+            expect(screen.getByTestId('mission-spend-stub')).toBeTruthy();
+        });
+
+        it('a colleague reads that only the owner sees the spend, and no months are asked for', () => {
+            render(<MissionDetailClient mission={mkMission()} ideas={[]} canEdit={false} />);
+            expect(screen.getByText('spendHistory.ownerOnly')).toBeTruthy();
+            expect(screen.queryByText('spendHistory.monthUnavailable')).toBeNull();
+            expect(screen.queryByTestId('mission-spend-stub')).toBeNull();
         });
 
         it('Clone button opens the confirmation modal and wires a Cancel button', () => {
