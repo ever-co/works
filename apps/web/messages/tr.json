@@ -5432,7 +5432,8 @@
                     "integrationWrite": "Entegrasyon Yazması",
                     "integrationKeyCreated": "Entegrasyon Anahtarı Oluşturuldu",
                     "integrationKeyRotated": "Entegrasyon Anahtarı Değiştirildi",
-                    "integrationKeyRevoked": "Entegrasyon Anahtarı İptal Edildi"
+                    "integrationKeyRevoked": "Entegrasyon Anahtarı İptal Edildi",
+                    "safetyRungChanged": "Güvenlik Düzeyi Değiştirildi"
                 },
                 "statuses": {
                     "allStatuses": "Tüm Durumlar",
@@ -5672,6 +5673,7 @@
                 "deploymentCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {bir Work}} {status, select, pending {için dağıtım sıraya alındı} in_progress {için dağıtım başladı} failed {dağıtılamadı} cancelled {için dağıtım durduruldu} other {dağıtıldı}}",
                 "generationCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {bir Work}} {status, select, pending {için üretim sıraya alındı} in_progress {için üretim başladı} failed {için üretim yapılamadı} cancelled {için üretim durduruldu} other {için üretim tamamlandı}}",
                 "memoryFolderSynced": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” Memory klasörü} other {bir Memory klasörü}} senkronize edildi",
+                "safetyRungChanged": "<b>{actor}</b> ·{scope, select, agent {{hasAgent, select, yes { {agent} için} other { bir ajan için}}} other {}} “{category, select, read_external {Web’de gezinme} write_internal {Çalışma alanında yazma} write_destructive {Kopyası olmadan silme} message_internal {Ekibime mesaj gönderme} message_external {Dışarıdaki kişilere e-posta gönderme} publish_external {Yayımlama veya birleştirme} spend_metered {Kredi harcama} spend_commitment {Satın alma, iade, para aktarma} access_grant {Kendi erişimini genişletme} machine_run {Bir bilgisayarda komut çalıştırma} machine_admin {Bir bilgisayarda değişiklik yapma} agent_fanout {Ajan işe alma, zamanlama ayarlama} other {bir iş türü}}”: “{before, select, off {Kapalı} draft {Taslak} ask {Önce sorar} auto {Otomatik} start {Başlangıç ayarı} other {başka bir düzey}}” yerine “{after, select, off {Kapalı} draft {Taslak} ask {Önce sorar} auto {Otomatik} start {Başlangıç ayarı} other {başka bir düzey}}” yapıldı{hasNote, select, yes {: “{note}”} other {}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> ·{hasWork, select, yes { “{work}” için} other {}} {hasVersion, select, yes {{version} sürümlü bir App spec dosyası} other {daha yeni bir App spec dosyası}} okunduğu hâliyle kabul edildi"
             }
         },

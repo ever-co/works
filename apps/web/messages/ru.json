@@ -5432,7 +5432,8 @@
                     "integrationWrite": "Запись через интеграцию",
                     "integrationKeyCreated": "Ключ интеграции создан",
                     "integrationKeyRotated": "Ключ интеграции сменён",
-                    "integrationKeyRevoked": "Ключ интеграции отозван"
+                    "integrationKeyRevoked": "Ключ интеграции отозван",
+                    "safetyRungChanged": "Уровень безопасности изменён"
                 },
                 "statuses": {
                     "allStatuses": "Все статусы",
@@ -5672,6 +5673,7 @@
                 "deploymentCompleted": "<b>{actor}</b>: {status, select, pending {поставлено в очередь развертывание} in_progress {начато развертывание} failed {не удалось выполнить развертывание} cancelled {остановлено развертывание} other {завершено развертывание}} {hasWork, select, yes {«{work}»} other {Work}}",
                 "generationCompleted": "<b>{actor}</b>: {status, select, pending {поставлена в очередь генерация} in_progress {начата генерация} failed {не удалась генерация} cancelled {остановлена генерация} other {завершена генерация}} {hasWork, select, yes {«{work}»} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b>: синхронизирована {hasSubject, select, yes {папка Memory «{subject}»} other {папка Memory}}",
+                "safetyRungChanged": "<b>{actor}</b>: «{category, select, read_external {Просматривать веб} write_internal {Писать внутри рабочего пространства} write_destructive {Удалять без копии} message_internal {Писать моей команде} message_external {Отправлять письма наружу} publish_external {Публиковать или сливать} spend_metered {Тратить кредиты} spend_commitment {Покупать, возвращать, переводить деньги} access_grant {Расширять собственный доступ} machine_run {Запускать команды на компьютере} machine_admin {Изменять компьютер} agent_fanout {Нанимать агентов, задавать расписания} other {вид работы}}» изменено с «{before, select, off {Выключено} draft {Черновик} ask {Спрашивать} auto {Авто} start {Начальная настройка} other {другой уровень}}» на «{after, select, off {Выключено} draft {Черновик} ask {Спрашивать} auto {Авто} start {Начальная настройка} other {другой уровень}}»{scope, select, agent {{hasAgent, select, yes { для {agent}} other { для одного агента}}} other {}}{hasNote, select, yes {: «{note}»} other {}}",
                 "appSpecNewerAccepted": "<b>{actor}</b>: принят {hasVersion, select, yes {файл App spec версии {version}} other {более новый файл App spec}} в том виде, в каком он читается{hasWork, select, yes { для «{work}»} other {}}"
             }
         },

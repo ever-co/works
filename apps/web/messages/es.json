@@ -5700,7 +5700,8 @@
                     "integrationWrite": "Escritura de integración",
                     "integrationKeyCreated": "Clave de integración creada",
                     "integrationKeyRotated": "Clave de integración rotada",
-                    "integrationKeyRevoked": "Clave de integración revocada"
+                    "integrationKeyRevoked": "Clave de integración revocada",
+                    "safetyRungChanged": "Nivel de seguridad cambiado"
                 },
                 "statuses": {
                     "allStatuses": "Todos los estados",
@@ -5940,6 +5941,7 @@
                 "deploymentCompleted": "<b>{actor}</b>: despliegue de {hasWork, select, yes {«{work}»} other {un Work}} {status, select, pending {en cola} in_progress {iniciado} failed {fallido} cancelled {detenido} other {completado}}",
                 "generationCompleted": "<b>{actor}</b>: generación de {hasWork, select, yes {«{work}»} other {un Work}} {status, select, pending {en cola} in_progress {iniciada} failed {fallida} cancelled {detenida} other {completada}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {carpeta de Memory «{subject}»} other {carpeta de Memory}} sincronizada",
+                "safetyRungChanged": "<b>{actor}</b>: «{category, select, read_external {Navegar por la web} write_internal {Escribir dentro del espacio de trabajo} write_destructive {Eliminar sin copia} message_internal {Escribir a mi equipo} message_external {Enviar correos a personas externas} publish_external {Publicar o fusionar} spend_metered {Gastar créditos} spend_commitment {Comprar, reembolsar, mover dinero} access_grant {Ampliar su propio acceso} machine_run {Ejecutar comandos en una computadora} machine_admin {Modificar una computadora} agent_fanout {Contratar agentes, definir programaciones} other {tipo de trabajo}}» cambiado de «{before, select, off {Desactivado} draft {Borrador} ask {Preguntar} auto {Automático} start {Ajuste inicial} other {otro nivel}}» a «{after, select, off {Desactivado} draft {Borrador} ask {Preguntar} auto {Automático} start {Ajuste inicial} other {otro nivel}}»{scope, select, agent {{hasAgent, select, yes { para {agent}} other { para un agente}}} other {}}{hasNote, select, yes {: «{note}»} other {}}",
                 "appSpecNewerAccepted": "<b>{actor}</b>: {hasVersion, select, yes {archivo App spec de la versión {version}} other {archivo App spec más reciente}} aceptado tal como se lee{hasWork, select, yes { para «{work}»} other {}}"
             }
         },
