@@ -1,7 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { agentsAPI } from '@/lib/api/agents';
+import { agentsAPI, type Agent } from '@/lib/api/agents';
 import { ApiResponseError } from '@/lib/api/server-api';
 import { taskPeopleAPI } from '@/lib/api/task-people';
 import type {
@@ -18,7 +18,8 @@ import { ROUTES } from '@/lib/constants';
 export type TaskPeopleResult = { ok: true } | { ok: false; code?: string };
 export type PeopleToAddResult = { ok: true; people: TaskPersonToAdd[] } | { ok: false };
 
-const AGENTS_LIMIT = 100;
+/** The most Agents the API answers at once. */
+const AGENTS_PAGE = 200;
 
 async function requireUser() {
     // Security: verify session server-side before reading or changing data
@@ -73,17 +74,27 @@ async function peopleFor(organizationId: string | null, me: NamedUser): Promise<
     return taskPeopleAPI.listOrganizationPeople(organizationId);
 }
 
+/** Every Agent of the caller, so that a search never misses one that is further down the list. */
+async function allAgents(): Promise<Agent[]> {
+    const first = await agentsAPI.list({ limit: AGENTS_PAGE });
+    const offsets: number[] = [];
+    for (let offset = AGENTS_PAGE; offset < first.meta.total; offset += AGENTS_PAGE) {
+        offsets.push(offset);
+    }
+    const others = await Promise.all(
+        offsets.map((offset) => agentsAPI.list({ limit: AGENTS_PAGE, offset })),
+    );
+    return [first, ...others].flatMap((page) => page.data);
+}
+
 /** Who can be given a part in a Task: the people of its Organization and the caller's Agents. */
 export async function listPeopleToAddAction(
     organizationId: string | null,
 ): Promise<PeopleToAddResult> {
     const me = await requireUser();
     try {
-        const [people, agents] = await Promise.all([
-            peopleFor(organizationId, me),
-            agentsAPI.list({ limit: AGENTS_LIMIT }),
-        ]);
-        const usable = agents.data.filter((agent) => agent.status !== 'archived');
+        const [people, agents] = await Promise.all([peopleFor(organizationId, me), allAgents()]);
+        const usable = agents.filter((agent) => agent.status !== 'archived');
         return {
             ok: true,
             people: [
