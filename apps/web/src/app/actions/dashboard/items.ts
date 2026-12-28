@@ -1,7 +1,14 @@
 'use server';
 
 import { itemsGeneratorAPI, SubmitItemDto, UpdateItemDto } from '@/lib/api';
-import type { Category, Collection, ItemData, Tag } from '@/lib/api';
+import type {
+    BulkItemsChange,
+    BulkItemsFailure,
+    Category,
+    Collection,
+    ItemData,
+    Tag,
+} from '@/lib/api';
 import { screenshotAPI } from '@/lib/api';
 import { workAPI } from '@/lib/api';
 import { getAuthFromCookie } from '@/lib/auth';
