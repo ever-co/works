@@ -623,7 +623,7 @@ works kb unlock $WORK legal/disclaimer.md
 
 ### KB Update
 
-`kb update` changes the text, the title, the class or the status of a document, and only what you give. It never replaces a text that somebody else saved in the meantime; `--based-on` extends that to everything since your last run. See the [MCP & CLI Reference](../kb/mcp-cli-reference.md#ever-works-kb-update-work-idorpath).
+`kb update` changes the text, the title, the class or the status of a document, and only what you give. With `--based-on` it saves only when nobody changed the text since your last run. See the [MCP & CLI Reference](../kb/mcp-cli-reference.md#ever-works-kb-update-work-idorpath).
 
 ### KB Upload
 

@@ -315,7 +315,7 @@ works kb unlock $WORK legal/disclaimer.md
 
 `kb upload` guesses the MIME type from the extension (`.md`, `.markdown`, `.txt`, `.json`, `.html`, `.pdf`, `.docx`, `.xlsx`, else `application/octet-stream`) and posts the file as multipart. It prints the upload row — id, filename, MIME, size, SHA-256, extraction status — and the resulting KB document, or a clear notice that no document was created because no extractor matched the MIME.
 
-`kb create` and `kb update` take the text from a Markdown file, or from another command with `--file -`. An update never replaces a text that somebody else saved in the meantime. See the [MCP & CLI reference](../kb/mcp-cli-reference.md) for the full operation-by-operation mapping.
+`kb create` and `kb update` take the text from a Markdown file, or from another command with `--file -`. With `--based-on` an update saves only when nobody changed the text since your last run. See the [MCP & CLI reference](../kb/mcp-cli-reference.md) for the full operation-by-operation mapping.
 
 ## 9. Connect a coding-agent pipeline
 
