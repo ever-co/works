@@ -8,6 +8,7 @@ vi.mock('next-intl', () => {
 });
 
 vi.mock('@/i18n/navigation', () => ({
+    Link: 'a',
     useRouter: () => ({ push: vi.fn() }),
 }));
 
@@ -310,6 +311,49 @@ describe('NotificationDropdown — EW-602 auto-toast', () => {
         getNotifications.mockResolvedValue({ success: true, notifications: [] });
         fireEvent.click(getByRole('button', { name: 'filter' }));
         expect(await findByText('notifications.empty')).toBeTruthy();
+        unmount();
+    });
+
+    it('offers another try, which shows the notifications once they can be read', async () => {
+        getNotifications.mockResolvedValue({ success: false, error: 'Bad gateway' });
+        const { container, getByRole, findByRole, findByText, queryByRole, queryByText, unmount } =
+            render(<NotificationDropdown />);
+        fireEvent.click(container.querySelector('button') as HTMLButtonElement);
+        expect(await findByRole('alert')).toHaveTextContent('notifications.fetchFailed');
+        expect(queryByText('notifications.empty')).toBeNull();
+
+        getNotifications.mockResolvedValue({
+            success: true,
+            notifications: [makeNotif({ title: 'Payment failed' })],
+        });
+        fireEvent.click(getByRole('button', { name: 'tryAgain' }));
+
+        expect(await findByText('Payment failed')).toBeTruthy();
+        expect(queryByRole('alert')).toBeNull();
+        unmount();
+    });
+
+    it('keeps what was loaded before under the line about a failure, without a toast', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => undefined);
+        toastError.mockClear();
+        getNotifications.mockResolvedValue({
+            success: true,
+            notifications: [makeNotif({ title: 'Payment failed' })],
+        });
+        const { container, findByRole, findByText, getByText, unmount } = render(
+            <NotificationDropdown />,
+        );
+        const bell = container.querySelector('button') as HTMLButtonElement;
+        fireEvent.click(bell);
+        await findByText('Payment failed');
+        fireEvent.click(bell);
+
+        getNotifications.mockRejectedValue(new Error('offline'));
+        fireEvent.click(bell);
+
+        expect(await findByRole('alert')).toHaveTextContent('notifications.fetchFailed');
+        expect(getByText('Payment failed')).toBeTruthy();
+        expect(toastError).not.toHaveBeenCalled();
         unmount();
     });
 
