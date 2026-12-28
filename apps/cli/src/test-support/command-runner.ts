@@ -7,10 +7,17 @@ class Exit extends Error {
     }
 }
 
+/** The one object `--json` prints. */
+interface PrintedJson {
+    ok: boolean;
+    data: Record<string, unknown>;
+    error: { code: string; hint: string; details: Record<string, unknown> };
+}
+
 export interface CommandResult {
     code: number;
-    /** The one object `--json` prints, or null. */
-    json: any;
+    /** Empty when the command printed no JSON. */
+    json: PrintedJson;
     /** What a person reads, on both outputs. */
     text: string;
 }
@@ -54,7 +61,7 @@ export function useCommandRunner() {
             if (!(error instanceof Exit)) throw error;
             code = error.code;
         }
-        let json = null;
+        let json = {} as PrintedJson;
         if (output) {
             json = JSON.parse(output);
         }
