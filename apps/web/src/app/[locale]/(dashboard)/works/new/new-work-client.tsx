@@ -7,6 +7,7 @@ import { WorkAICreator } from '@/components/works/WorkAICreator';
 import { WorkImportForm } from '@/components/works/WorkImportForm';
 import { RepositoryWorkForm } from '@/components/works/RepositoryWorkForm';
 import { AppWorkForm } from '@/components/works/app/AppWorkForm';
+import { RegisterCompanyDialog } from '@/components/organizations/RegisterCompanyDialog';
 import type { AppBlueprintHandoff } from '@/lib/works/blueprint-handoff.shared';
 import { isHiddenWhenDisabled } from '@/lib/work-kinds/flag-gated-kinds';
 import { GitProviderSelector } from './git-provider-selector';
@@ -190,7 +191,9 @@ export default function NewWorkClient({
             null,
     );
     const t = useTranslations('dashboard.workCreation');
+    const tNew = useTranslations('dashboard.newPage');
     const router = useRouter();
+    const [companyDialogOpen, setCompanyDialogOpen] = useState(false);
 
     // Composer state used by the entry view (creationMode === null).
     const [prompt, setPrompt] = useState(initialPrompt ?? '');
@@ -228,10 +231,8 @@ export default function NewWorkClient({
         return selected?.connectionInfo?.connected ?? false;
     }, [selectedProviderId, providers]);
 
-    // `store` is flag-controlled via `works-store` like every other kind
-    // (it renders inert "Soon" while that flag is off). `company` stays a
-    // hardcoded inert "Soon" baseline on this surface — the live company
-    // chip lives on `/new`, not `/works/new`.
+    // `store` and `company` are flag-controlled via `works-<value>` like every
+    // other kind (they render inert "Soon" while that flag is off).
     // `comingSoon` per live kind is purely driven by whether its
     // `works-<value>` PostHog flag resolved to `false` server-side.
     // Missing/undefined flags stay enabled (fail-open).
@@ -278,9 +279,9 @@ export default function NewWorkClient({
     const { placeholderExamples, promptFor } = usePromptExamples(effectiveKind);
 
     // Full work-kind chip catalog, in `WORK_KIND_ORDER`. `store` is the
-    // last kind, flag-controlled via `works-store` like every other kind;
-    // `company` stays a hardcoded inert "Soon" baseline after it (the live
-    // Company chip lives on `/new`).
+    // last kind, flag-controlled via `works-store` like every other kind.
+    // `company` comes after it: it opens the Register-Company dialog, the
+    // same one as the Company chip on `/new`, and is never the selection.
     const workKindChips = useMemo<ReadonlyArray<PromptChip<InitialWorkKind | 'company'>>>(
         () => [
             // APW-01 T23 (FR-47, ACC-01-13) — a fail-closed kind that is
@@ -293,11 +294,14 @@ export default function NewWorkClient({
                     comingSoon: disabledSet.has(k),
                 }),
             ),
-            // `company` stays hardcoded coming-soon here (the live company
-            // chip lives on `/new`, not `/works/new`).
-            { value: 'company' as const, label: 'Company', Icon: Building2, comingSoon: true },
+            {
+                value: 'company' as const,
+                label: tNew('chips.company'),
+                Icon: Building2,
+                comingSoon: disabledSet.has('company'),
+            },
         ],
-        [t, disabledSet],
+        [t, tNew, disabledSet],
     );
 
     const submitPrompt = () => {
@@ -365,11 +369,15 @@ export default function NewWorkClient({
                                 chips={workKindChips}
                                 value={effectiveKind}
                                 onChange={(next) => {
-                                    // "Soon" chips (`company`, and any kind
-                                    // whose flag is off) are never emitted —
-                                    // narrow back to InitialWorkKind before
-                                    // persisting.
-                                    if (next === null || next === 'company') {
+                                    // "Soon" chips (any kind whose flag is
+                                    // off) are never emitted.
+                                    if (next === null) {
+                                        return;
+                                    }
+                                    // Opened in place, so a prompt typed
+                                    // above stays where it is.
+                                    if (next === 'company') {
+                                        setCompanyDialogOpen(true);
                                         return;
                                     }
                                     setSelectedKind(next);
@@ -431,6 +439,11 @@ export default function NewWorkClient({
                         </Button>
                     </div>
                 </div>
+
+                <RegisterCompanyDialog
+                    open={companyDialogOpen}
+                    onOpenChange={setCompanyDialogOpen}
+                />
             </div>
         );
     }

@@ -53,7 +53,7 @@ Submitting the prompt does not create anything on its own. The text is handed to
 
 ### Pick a kind
 
-The chip row offers the user-selectable [work kinds](./work-kinds.md): **Website**, **Landing Page**, **Blog**, **Directory**, **Awesome Repo**, **Knowledge Base**, **Repository**, **App** (only where App Works are switched on) and **Store** (an inert **Soon** chip while the `works-store` flag is off), followed by **Company**, which renders here as an inert **Soon** chip (the live Company chip lives on `/new`).
+The chip row offers the user-selectable [work kinds](./work-kinds.md): **Website**, **Landing Page**, **Blog**, **Directory**, **Awesome Repo**, **Knowledge Base**, **Repository**, **App** (only where App Works are switched on) and **Store** (an inert **Soon** chip while the `works-store` flag is off), followed by **Company**. Picking **Company** opens the form to register a company, the same one as on `/new`; the text in the box and the selected kind stay as they are.
 
 - **Picking a chip writes that kind's first example prompt into the box**, so you start from real text you can edit rather than a placeholder hint. It only ever replaces its own seed: once you have edited the text — or arrived with a `?prompt=` handoff — switching chips never overwrites what is in the box.
 - The line under the row explains the selected kind, for example _"A focused one-pager — waitlists, product launches, webinar signups, lead capture."_
