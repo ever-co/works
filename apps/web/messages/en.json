@@ -10797,7 +10797,14 @@
                         "failed": "Failed",
                         "expired": "Expired",
                         "withdrawn": "Withdrawn"
-                    }
+                    },
+                    "checks": {
+                        "passing": "Checks passed",
+                        "failing": "Checks failed",
+                        "pending": "Checks are running",
+                        "waiting_for_maintainers": "Waiting for a maintainer to start the checks"
+                    },
+                    "trackingStopped": "No longer checked: nothing happened here for 90 days."
                 }
             },
             "appEnv": {

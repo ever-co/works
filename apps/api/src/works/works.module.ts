@@ -66,6 +66,7 @@ import { WorkAppRuntimeController } from './work-app-runtime.controller';
 // APW-09 T10/T19 (lane aw-upstream-prs) — `/api/works/:id/upstream-pull-requests[...]`. Its
 // services come from `UpstreamPullRequestsModule`, already imported below for `WorkEvolveController`.
 import { UpstreamPullRequestsController } from './upstream-pull-requests.controller';
+import { UpstreamPrStatusCronService } from './upstream-pr-status-cron.service';
 // Lane aw-ops — refresh status, logs, run a job, run smoke checks, the Deployment history.
 import { WorkAppOpsController } from './work-app-ops.controller';
 import { WorkEvolveController } from './work-evolve.controller';
@@ -198,6 +199,8 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         // APW-03 T30 — `blueprintLatestVersion` + `app.blueprint.upgrade_available`,
         // hourly at `APPS_CATALOG_REFRESH_CRON`, one replica per tick (the lock below).
         AppsCatalogUpgradeNoticeCronService,
+        // APW-09 T18 — merged or closed upstream pull requests, when Trigger.dev is not the runtime.
+        UpstreamPrStatusCronService,
         WorksTemplateCatalogService,
         ExistingWebsiteLinkService,
         WorkCleanupService,

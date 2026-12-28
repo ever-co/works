@@ -38,6 +38,27 @@ const STATE_TONE: Record<string, string> = {
     withdrawn: 'bg-text-muted/10 text-text-muted',
 };
 
+/** The checks of an open pull request; `unknown` means there are none and is not shown. */
+const CHECKS_TONE = {
+    passing: 'text-success',
+    failing: 'text-danger',
+    pending: 'text-info',
+    waiting_for_maintainers: 'text-warning',
+} as const;
+
+type ShownChecks = keyof typeof CHECKS_TONE;
+
+function shownChecks(row: UpstreamPullRequestView): ShownChecks | null {
+    const summary = row.checksSummary;
+    if (row.state !== 'open' || summary === null) return null;
+    return summary in CHECKS_TONE ? (summary as ShownChecks) : null;
+}
+
+/** An open pull request nobody touched for 90 days has no next look any more. */
+function isTrackingStopped(row: UpstreamPullRequestView): boolean {
+    return row.state === 'open' && row.nextCheckAt === null;
+}
+
 /**
  * APW-09 — the **Upstream pull requests** section of the Upstream tab (R-8: APW-02 owns the
  * tab, this epic appends its section in the slot below the card).
@@ -131,6 +152,7 @@ export function UpstreamPullRequestsSection({
                                   })
                                 : null;
                         const when = row.openedAt ?? row.createdAt;
+                        const checks = shownChecks(row);
                         return (
                             <li
                                 key={row.id}
@@ -189,6 +211,22 @@ export function UpstreamPullRequestsSection({
                                         timeZone: 'UTC',
                                     })}
                                 </p>
+                                {checks ? (
+                                    <p
+                                        className={cn('text-xs', CHECKS_TONE[checks])}
+                                        data-testid="upstream-pull-request-checks"
+                                    >
+                                        {t(`checks.${checks}`)}
+                                    </p>
+                                ) : null}
+                                {isTrackingStopped(row) ? (
+                                    <p
+                                        className="text-xs text-text-muted dark:text-text-muted-dark"
+                                        data-testid="upstream-pull-request-tracking-stopped"
+                                    >
+                                        {t('trackingStopped')}
+                                    </p>
+                                ) : null}
                                 {refusal ? (
                                     <p
                                         className="text-xs text-danger"

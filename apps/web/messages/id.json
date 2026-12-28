@@ -10273,7 +10273,14 @@
                         "failed": "Gagal",
                         "expired": "Kedaluwarsa",
                         "withdrawn": "Ditarik"
-                    }
+                    },
+                    "checks": {
+                        "passing": "Pemeriksaan lulus",
+                        "failing": "Pemeriksaan gagal",
+                        "pending": "Pemeriksaan sedang berjalan",
+                        "waiting_for_maintainers": "Menunggu pengelola proyek memulai pemeriksaan"
+                    },
+                    "trackingStopped": "Tidak dipantau lagi: tidak ada yang terjadi di sini selama 90 hari."
                 }
             },
             "appUpstream": {

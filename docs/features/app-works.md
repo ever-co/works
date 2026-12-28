@@ -211,6 +211,12 @@ The sync rules the platform implements:
 
 **Today:** syncs run where Trigger.dev runs background jobs. The scheduled task `app-upstream-sync-dispatcher` looks every ten minutes for App Works whose sync is due and starts one `app-upstream-sync` run for each; **Sync now** starts one straight away. Every run reads the `upstreamSync` block of your App spec afresh, and a private copy is compared and synced by the Git provider itself, as a fork is. The divergence reading and the last-sync time come from those runs. On an installation without Trigger.dev, **Sync now** is still accepted (`202`) but no sync runs, and the tab keeps showing _Divergence unknown_ and _Not synced yet_.
 
+### Pull requests you offered to the original project
+
+The **Upstream** tab of a fork lists the pull requests you opened on the original project, with their state there. Ever Works looks at each open one every 30 minutes in the first week after something happened on it, and every 6 hours after that. When the project merges or closes it, the list says **Merged** or **Closed**, one entry appears in [Activity](./activity.md), and the pull request no longer counts towards the number you may have open on one project at a time (`upstreamPullRequests.maxOpen` in the App spec, 3 by default). While it is open, the row also says how its checks are doing, including when a maintainer still has to start them.
+
+Ever Works only reads: it never merges, closes or comments on a pull request of the original project. The reads use the GitHub connection your fork was made with. While that connection is missing or expired, the list keeps the last known state and catches up once you reconnect. After 90 days without any news on a pull request, Ever Works stops looking at it and the row says so.
+
 ## Evolving the app with agents
 
 [Tasks](./tasks.md) on an App Work act on its real repository, exactly like Tasks on any other Work: each runs on its own branch ([Task Isolation](./task-isolation.md)) and ends in a pull request. What is different is that every change is judged before it can become one.

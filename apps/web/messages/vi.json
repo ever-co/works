@@ -10273,7 +10273,14 @@
                         "failed": "Thất bại",
                         "expired": "Đã hết hạn",
                         "withdrawn": "Đã rút lại"
-                    }
+                    },
+                    "checks": {
+                        "passing": "Các bước kiểm tra đã đạt",
+                        "failing": "Các bước kiểm tra không đạt",
+                        "pending": "Đang chạy kiểm tra",
+                        "waiting_for_maintainers": "Đang chờ người bảo trì dự án bắt đầu kiểm tra"
+                    },
+                    "trackingStopped": "Không còn được theo dõi: 90 ngày qua không có gì xảy ra ở đây."
                 }
             },
             "appUpstream": {

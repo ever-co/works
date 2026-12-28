@@ -166,3 +166,6 @@ export * from './app-upstream-sync-dispatcher.task';
 // (`AppBlueprintApplyRunner` over the internal RPC channel); `APP_BLUEPRINT_APPLY_DISPATCHER`
 // (agent `AppWorksModule`) queues it.
 export * from './app-blueprint-apply.task';
+// APW-09 T18, first half: every ten minutes, what became of the pull requests an App Work opened
+// on its original project. `UpstreamStatusService.runSweep()` over the internal RPC channel.
+export * from './upstream-pr-status.task';

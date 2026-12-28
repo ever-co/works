@@ -10273,7 +10273,14 @@
                         "failed": "Niepowodzenie",
                         "expired": "Wygasł",
                         "withdrawn": "Wycofany"
-                    }
+                    },
+                    "checks": {
+                        "passing": "Testy zaliczone",
+                        "failing": "Testy niezaliczone",
+                        "pending": "Testy w toku",
+                        "waiting_for_maintainers": "Czeka, aż opiekun projektu uruchomi testy"
+                    },
+                    "trackingStopped": "Nie jest już sprawdzany: od 90 dni nic się tu nie wydarzyło."
                 }
             },
             "appUpstream": {

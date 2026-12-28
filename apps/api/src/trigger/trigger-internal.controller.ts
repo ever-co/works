@@ -142,6 +142,8 @@ import {
     AppBuildSweepService,
     AppBuildWatchRunner,
 } from '@ever-works/agent/app-builds';
+// APW-09 T18 — the `upstream-pr-status` task's service.
+import { UpstreamStatusService } from '@ever-works/agent/upstream-pull-requests';
 // APW-06 §5.1 — the Build source the isolated App runtime worker's
 // `APP_DEPLOY_BUILD_SOURCE` proxies (it owns no DataSource). The adapter CLASS, as
 // `AppDeployRequestModule` exports it, so the allow-list is its two reads.
@@ -867,6 +869,10 @@ export class TriggerInternalController implements OnModuleInit {
         // per the arity rule above.
         @Optional()
         private readonly knowledgeBaseService?: KnowledgeBaseService,
+        // APW-09 T18 — backs the `upstream-pr-status` cron. Provided and exported by the agent
+        // `UpstreamPullRequestsModule`. Appended LAST + `@Optional()` per the arity rule above.
+        @Optional()
+        private readonly upstreamStatusService?: UpstreamStatusService,
     ) {}
 
     onModuleInit() {
@@ -1148,6 +1154,11 @@ export class TriggerInternalController implements OnModuleInit {
             // remote target") when the service is not bound, same rule as above.
             AppBuildSweepService: this.appBuildSweepService
                 ? { runSweep: () => this.appBuildSweepService!.runSweep() }
+                : undefined,
+            // APW-09 T18 — `upstream-pr-status` calls `runSweep()` here, and only that; the API
+            // reads its own clock. `undefined` (a loud "Unknown remote target") without the service.
+            UpstreamStatusService: this.upstreamStatusService
+                ? { runSweep: () => this.upstreamStatusService!.runSweep() }
                 : undefined,
             // APW-06 §5.1 — the isolated App runtime worker's Build reads (`getBuild`,
             // `listDeployableBuilds`; allow-list auto-derived), same rule: a name that

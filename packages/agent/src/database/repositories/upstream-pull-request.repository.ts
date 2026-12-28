@@ -195,6 +195,18 @@ export class UpstreamPullRequestRepository {
         return (result.affected ?? 0) === 1;
     }
 
+    /** The open records whose next look at the provider is due, oldest first (`idx_upr_due`). */
+    async findDueOpen(now: Date, take: number): Promise<UpstreamPullRequest[]> {
+        return this.repository
+            .createQueryBuilder('upr')
+            .where('upr.state = :state', { state: 'open' })
+            .andWhere('upr.nextCheckAt <= :now', { now })
+            .orderBy('upr.nextCheckAt', 'ASC')
+            .addOrderBy('upr.id', 'ASC')
+            .take(take)
+            .getMany();
+    }
+
     // ── FR-26 / FR-39 windows ────────────────────────────────────────────
 
     /** Pull requests this member opened on one upstream since `since` (FR-26, per upstream). */

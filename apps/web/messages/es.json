@@ -10541,7 +10541,14 @@
                         "failed": "Fallida",
                         "expired": "Caducada",
                         "withdrawn": "Retirada"
-                    }
+                    },
+                    "checks": {
+                        "passing": "Comprobaciones superadas",
+                        "failing": "Comprobaciones fallidas",
+                        "pending": "Comprobaciones en curso",
+                        "waiting_for_maintainers": "A la espera de que un mantenedor inicie las comprobaciones"
+                    },
+                    "trackingStopped": "Ya no se consulta: aquí no ha pasado nada en 90 días."
                 }
             },
             "appUpstream": {
