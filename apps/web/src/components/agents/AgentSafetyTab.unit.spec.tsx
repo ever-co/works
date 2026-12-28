@@ -57,12 +57,12 @@ function ladderOf(...entries: ResolvedLadderEntry[]): ResolvedLadder {
     return { agentId: 'agent-1', entries, safeMode: false };
 }
 
-function show({
+function tab({
     ladder = ladderOf(commands, publish),
     workspaceLadder = ladderOf(commands, publish),
     canEdit = true,
 } = {}) {
-    render(
+    return (
         <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
             <AgentSafetyTab
                 agentId="agent-1"
@@ -71,8 +71,12 @@ function show({
                 workspaceLadder={workspaceLadder}
                 canEdit={canEdit}
             />
-        </NextIntlClientProvider>,
+        </NextIntlClientProvider>
     );
+}
+
+function show(props: Parameters<typeof tab>[0] = {}) {
+    return render(tab(props));
 }
 
 const cell = (id: string) => screen.getByTestId(`rung-${id}`);
@@ -181,6 +185,15 @@ describe('AgentSafetyTab', () => {
 
         expect(screen.getByTestId('rung-dialog-name')).toHaveValue('Publish or merge');
         expect(screen.getByTestId('rung-dialog-confirm')).toBeEnabled();
+    });
+
+    it('drops the question when the page shows that the rung is gone already', async () => {
+        const { rerender } = show({ ladder: ladderOf(commands, narrowedPublish) });
+        await click(screen.getByTestId('revert-publish.external'));
+        expect(screen.getByTestId('rung-dialog')).toBeInTheDocument();
+
+        rerender(tab({ ladder: ladderOf(commands, publish) }));
+        expect(screen.queryByTestId('rung-dialog')).toBeNull();
     });
 
     it('needs no typing when the workspace rung holds the agent again', async () => {

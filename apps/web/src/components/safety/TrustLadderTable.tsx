@@ -15,6 +15,7 @@ import {
     canGoBackToStart,
     isNeverAvailable,
     isNotEnforcedYet,
+    isStillGranted,
     readinessOf,
     workspaceChoice,
 } from './ladder.shared';
@@ -134,7 +135,7 @@ export function TrustLadderTable({
                     onCancel={() => setPromotion(null)}
                 />
             )}
-            {goingBack && (
+            {goingBack && isStillGranted(ladder, goingBack) && (
                 <GoBackDialog
                     entry={goingBack}
                     saving={isSaving}

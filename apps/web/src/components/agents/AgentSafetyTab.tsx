@@ -18,7 +18,11 @@ import {
     isSetHere,
     type AgentRungChoice,
 } from '@/components/safety/agent-ladder.shared';
-import { isNeverAvailable, isNotEnforcedYet } from '@/components/safety/ladder.shared';
+import {
+    isNeverAvailable,
+    isNotEnforcedYet,
+    isStillGranted,
+} from '@/components/safety/ladder.shared';
 import { LadderGrid } from '@/components/safety/LadderGrid';
 import { LadderNote } from '@/components/safety/LadderNote';
 import { RungDialog } from '@/components/safety/RungDialog';
@@ -125,7 +129,7 @@ export function AgentSafetyTab({
                     )
                 }
             />
-            {reverting && (
+            {reverting && isStillGranted(ladder, reverting) && (
                 <RevertDialog
                     entry={reverting}
                     agentName={agentName}

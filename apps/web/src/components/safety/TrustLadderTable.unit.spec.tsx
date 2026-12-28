@@ -70,8 +70,8 @@ const ready: ReadinessDto = {
     blockedBy: null,
 };
 
-function show({ canEdit = true, ladder = ladderOf(publish, browse, money) } = {}) {
-    render(
+function table({ canEdit = true, ladder = ladderOf(publish, browse, money) } = {}) {
+    return (
         <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
             <TrustLadderTable
                 ladder={ladder}
@@ -79,8 +79,12 @@ function show({ canEdit = true, ladder = ladderOf(publish, browse, money) } = {}
                 workspaceScopeId="org-1"
                 canEdit={canEdit}
             />
-        </NextIntlClientProvider>,
+        </NextIntlClientProvider>
     );
+}
+
+function show(props: Parameters<typeof table>[0] = {}) {
+    return render(table(props));
 }
 
 const cell = (id: string) => screen.getByTestId(`rung-${id}`);
@@ -210,6 +214,22 @@ describe('TrustLadderTable', () => {
         expect(toast.success).toHaveBeenCalledWith(
             'Publish or merge: Ask, starting setting, not enforced yet',
         );
+    });
+
+    it('drops the question when the page shows that the rung is gone already', async () => {
+        const onAsk = { ...publish, rung: 'ask' as const };
+        const starting = { ...onAsk, decidedBy: 'default' as const, grantId: null };
+        revertRung.mockResolvedValue({ success: false, data: null, error: 'Rung not found' });
+        const { rerender } = show({ ladder: ladderOf(onAsk) });
+        await click(screen.getByTestId('go-back-publish.external'));
+        fireEvent.change(screen.getByTestId('rung-dialog-name'), {
+            target: { value: 'Publish or merge' },
+        });
+        await click(screen.getByTestId('rung-dialog-confirm'));
+        expect(screen.getByTestId('rung-dialog')).toBeInTheDocument();
+
+        rerender(table({ ladder: ladderOf(starting) }));
+        expect(screen.queryByTestId('rung-dialog')).toBeNull();
     });
 
     it('shows everything and changes nothing for a member who is not the owner', async () => {
