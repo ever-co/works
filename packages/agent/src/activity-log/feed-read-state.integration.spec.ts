@@ -279,7 +279,9 @@ describe('Live Feed reading mark and away summary (integration)', () => {
             started();
             return new Promise(() => undefined);
         });
-        jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
+        jest.useFakeTimers({
+            doNotFake: ['Date', 'nextTick', 'setImmediate', 'queueMicrotask'],
+        });
         const slow = away.getSummary(USER, PERSONAL, MONDAY);
         await scanning;
         await jest.advanceTimersByTimeAsync(FEED_AWAY_BUDGET_MS);
