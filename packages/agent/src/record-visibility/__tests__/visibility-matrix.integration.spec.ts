@@ -350,6 +350,75 @@ describe('record visibility matrix (visibleTo, better-sqlite3)', () => {
             { tenantId: ids.tenant, organizationId: ids.org },
         );
 
+    describe('the readers of a Task to pick from', () => {
+        const everyone = () => [
+            ids.owner,
+            ids.participant,
+            ids.teamMember,
+            ids.workMember,
+            ids.orgMember,
+            ids.tenantOwner,
+            ids.outsider,
+        ];
+        const taskWith = (visibility: RecordVisibility) =>
+            repo(Task).findOneByOrFail({ id: records.get(key('task', visibility)) });
+
+        it.each(VISIBILITIES)('are the people the rule lets read a %s Task', async (visibility) => {
+            const readable: string[] = [];
+            for (const userId of everyone()) {
+                const seen = await visibleVisibilities('task', await userContext(userId));
+                if (seen.includes(visibility)) readable.push(userId);
+            }
+
+            const readers = await policy.findTaskReaders(await taskWith(visibility), { limit: 50 });
+
+            expect(readers.map((person) => person.id).sort()).toEqual(readable.sort());
+        });
+
+        it('are only its owner without an Organization', async () => {
+            const task = await taskWith('organization');
+
+            const readers = await policy.findTaskReaders(
+                { ...task, organizationId: null },
+                { limit: 50 },
+            );
+
+            expect(readers.map((person) => person.id)).toEqual([ids.owner]);
+        });
+
+        it('are found by a part of a name, without the person asking', async () => {
+            const task = await taskWith('organization');
+            const search = async (options: { search?: string; exceptUserId?: string }) => {
+                const readers = await policy.findTaskReaders(task, { ...options, limit: 50 });
+                return readers.map((person) => person.id).sort();
+            };
+
+            expect(await search({ search: 'MEMBER' })).toEqual(
+                [ids.teamMember, ids.workMember, ids.orgMember].sort(),
+            );
+            expect(await search({ search: 'member', exceptUserId: ids.orgMember })).toEqual(
+                [ids.teamMember, ids.workMember].sort(),
+            );
+            expect(await search({ search: '%' })).toEqual([]);
+        });
+
+        it('leave out a closed account and one named by its e-mail address', async () => {
+            const task = await taskWith('organization');
+            await repo(User).update(ids.teamMember, { isActive: false });
+            const before = await repo(User).findOneByOrFail({ id: ids.workMember });
+            await repo(User).update(ids.workMember, { username: 'work@example.com' });
+
+            const readers = await policy.findTaskReaders(task, { limit: 50 });
+
+            await repo(User).update(ids.teamMember, { isActive: true });
+            await repo(User).update(ids.workMember, { username: before.username });
+            const readerIds = readers.map((person) => person.id);
+            expect(readerIds).not.toContain(ids.teamMember);
+            expect(readerIds).not.toContain(ids.workMember);
+            expect(readerIds).toContain(ids.orgMember);
+        });
+    });
+
     const ALL: RecordVisibility[] = ['private', 'team', 'organization'];
     const CONNECTED: RecordVisibility[] = ['team', 'organization'];
     const ORG_ONLY: RecordVisibility[] = ['organization'];

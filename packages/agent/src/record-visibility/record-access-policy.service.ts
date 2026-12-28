@@ -1,6 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { In, type Repository, type SelectQueryBuilder, type ObjectLiteral } from 'typeorm';
+import {
+    Brackets,
+    In,
+    type Repository,
+    type SelectQueryBuilder,
+    type ObjectLiteral,
+} from 'typeorm';
 import {
     normalizeRecordListView,
     type RecordListView,
@@ -18,7 +24,9 @@ import { TaskReviewer } from '../entities/task-reviewer.entity';
 import { TaskWatcher } from '../entities/task-watcher.entity';
 import { Team } from '../entities/team.entity';
 import { TeamMember } from '../entities/team-member.entity';
+import { TeamResource } from '../entities/team-resource.entity';
 import { Tenant } from '../entities/tenant.entity';
+import { User } from '../entities/user.entity';
 import { Work } from '../entities/work.entity';
 import { WorkMember } from '../entities/work-member.entity';
 import { WorkProposal } from '../entities/work-proposal.entity';
@@ -39,6 +47,21 @@ export const ALL_TASK_PARTICIPANT_KINDS: readonly TaskParticipantKind[] = [
     'reviewer',
     'watcher',
 ];
+
+/** What decides who reads a Task. */
+export type TaskReadBy = Pick<
+    Task,
+    'id' | 'userId' | 'organizationId' | 'visibility' | 'teamId' | 'workId'
+>;
+
+/** A person who may read a Task, with the names to find them by. */
+export type TaskReader = Pick<User, 'id' | 'username' | 'displayName' | 'slug'>;
+
+const TASK_READER_NAME_COLUMNS = ['username', 'displayName', 'slug'] as const;
+
+function isReadByOrganization(task: TaskReadBy): boolean {
+    return Boolean(task.organizationId) && task.visibility === 'organization';
+}
 
 /**
  * `RecordAccessPolicy` — who may read, comment on and transition a task, goal,
@@ -373,5 +396,123 @@ export class RecordAccessPolicy {
         }
         const counts = await Promise.all(checks);
         return counts.some((count) => count > 0);
+    }
+
+    /**
+     * The people who may read a Task, by name: the rule of `visibleTo` turned around, for a
+     * list to pick from. Active accounts only, and none whose username is an e-mail address,
+     * which the list would give away. Before a person is told anything about the Task, the
+     * rule itself is asked for that person.
+     */
+    async findTaskReaders(
+        task: TaskReadBy,
+        options: { search?: string; exceptUserId?: string; limit: number },
+    ): Promise<TaskReader[]> {
+        const readerIds = await this.connectedReaderIds(task);
+        const query = this.taskRows.manager
+            .createQueryBuilder(User, 'person')
+            .select(['person.id', 'person.username', 'person.displayName', 'person.slug']);
+        const onRoster = query
+            .subQuery()
+            .select('1')
+            .from(OrganizationMember, 'roster')
+            .where('roster.organizationId = :readerOrganizationId')
+            .andWhere('roster.userId = person.id')
+            .getQuery();
+        query
+            .where(
+                new Brackets((reader) => {
+                    reader.where('person.id IN (:...readerIds)', { readerIds });
+                    if (!isReadByOrganization(task)) return;
+                    reader.orWhere(`EXISTS ${onRoster}`, {
+                        readerOrganizationId: task.organizationId,
+                    });
+                }),
+            )
+            .andWhere('person.isActive = :readerIsActive', { readerIsActive: true })
+            .andWhere('person.username NOT LIKE :readerEmail', { readerEmail: '%@%' });
+        if (options.exceptUserId) {
+            query.andWhere('person.id <> :exceptReader', { exceptReader: options.exceptUserId });
+        }
+        const pattern = prepareCaseInsensitiveContainsPattern(options.search);
+        if (pattern) {
+            const matches = TASK_READER_NAME_COLUMNS.map((column) =>
+                buildCaseInsensitiveLikeClause(`person.${column}`, 'readerSearch'),
+            );
+            query.andWhere(`(${matches.join(' OR ')})`, { readerSearch: pattern });
+        }
+        return query.orderBy('person.username', 'ASC').take(options.limit).getMany();
+    }
+
+    /** Every reader of a Task except those it reaches only through the Organization's roster. */
+    private async connectedReaderIds(task: TaskReadBy): Promise<string[]> {
+        if (!task.organizationId) return [task.userId];
+        const groups = [[task.userId], await this.participantIds(task.id)];
+        if (task.visibility !== 'private') {
+            groups.push(await this.teamReaderIds(task, task.organizationId));
+            groups.push(await this.workReaderIds(task.workId));
+        }
+        if (isReadByOrganization(task)) {
+            groups.push(await this.tenantOwnerIds(task.organizationId));
+        }
+        return [...new Set(groups.flat())];
+    }
+
+    private async participantIds(taskId: string): Promise<string[]> {
+        const [assignees, approvers, reviewers, watchers] = await Promise.all([
+            this.assignees.find({ where: { taskId, assigneeType: 'user' } }),
+            this.approvers.find({ where: { taskId, approverType: 'user' } }),
+            this.reviewers.find({ where: { taskId, reviewerType: 'user' } }),
+            this.watchers.find({ where: { taskId } }),
+        ]);
+        return [
+            ...assignees.map((row) => row.assigneeId),
+            ...approvers.map((row) => row.approverId),
+            ...reviewers.map((row) => row.reviewerId),
+            ...watchers.map((row) => row.userId),
+        ];
+    }
+
+    private async teamReaderIds(task: TaskReadBy, organizationId: string): Promise<string[]> {
+        const shared = await this.taskRows.manager.find(TeamResource, {
+            where: { resourceType: 'task', resourceId: task.id },
+        });
+        const teamIds = shared.map((row) => row.teamId);
+        if (task.teamId) teamIds.push(task.teamId);
+        if (teamIds.length === 0) return [];
+        const teams = await this.teams.find({
+            where: { id: In(teamIds), organizationId },
+            select: { id: true },
+        });
+        if (teams.length === 0) return [];
+        const members = await this.teamMembers.find({
+            where: { teamId: In(teams.map((team) => team.id)), memberType: 'user' },
+        });
+        return members.map((member) => member.memberId);
+    }
+
+    private async workReaderIds(workId?: string | null): Promise<string[]> {
+        if (!workId) return [];
+        const [work, members] = await Promise.all([
+            this.works.findOne({ where: { id: workId }, select: { id: true, userId: true } }),
+            this.workMembers.find({ where: { workId } }),
+        ]);
+        const readers = members.map((member) => member.userId);
+        if (work) readers.push(work.userId);
+        return readers;
+    }
+
+    private async tenantOwnerIds(organizationId: string): Promise<string[]> {
+        const organization = await this.organizations.findOne({
+            where: { id: organizationId },
+            select: { id: true, tenantId: true },
+        });
+        if (!organization?.tenantId) return [];
+        const tenant = await this.tenants.findOne({
+            where: { id: organization.tenantId },
+            select: { id: true, ownerUserId: true },
+        });
+        if (!tenant?.ownerUserId) return [];
+        return [tenant.ownerUserId];
     }
 }
