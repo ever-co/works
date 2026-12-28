@@ -75,7 +75,18 @@ import { LicenceMembersNotice } from '@/components/dashboard/LicenceMembersNotic
 import { connectSuggestionOf } from '@/lib/ever-platform/licence-suggestions';
 import type { EverLicenceSummaryView } from '@ever-works/contracts';
 import { ScrollTopOnNavigate } from '@/components/dashboard/ScrollTopOnNavigate';
+import {
+    offersSetupWizard,
+    opensSetupWizard,
+} from '@/components/onboarding/setup-wizard-visibility';
 import { FleetHubFlagProvider } from '@/components/fleet/FleetHubFlagProvider';
+
+/** Where the setup wizard starts when it is opened by hand and its state could not be read. */
+const UNREAD_ONBOARDING_STATE: OnboardingStateResponse = {
+    completedAt: null,
+    dismissedAt: null,
+    state: ONBOARDING_DEFAULT_STATE,
+};
 
 interface DashboardLayoutClientProps {
     user: AuthUser;
@@ -89,14 +100,16 @@ interface DashboardLayoutClientProps {
     initialChatOpen?: boolean | null;
     initialSidebarCollapsed?: boolean;
     hasGithubConnected?: boolean;
-    onboardingTotalWorks: number;
+    /** How many Works the person has; `null` when they could not be counted. */
+    onboardingTotalWorks: number | null;
     onboardingPlugins: UserPlugin[];
     initialOnboardingConnections: Record<
         string,
         OAuthConnectionInfo | GitProviderConnectionInfo | null
     >;
     initialOnboardingDeviceAuthStatuses: Record<string, PluginDeviceAuthStatus | null>;
-    initialOnboardingState: OnboardingStateResponse;
+    /** What the person did with the setup wizard before; `null` when that could not be read. */
+    initialOnboardingState: OnboardingStateResponse | null;
     initialOnboardingCatalog: OnboardingCatalogResponse;
     /** Build/release identity of the API, fetched once in the server layout. */
     apiVersion?: ApiVersion | null;
@@ -237,7 +250,12 @@ export function DashboardLayoutClient({
 
     // Server-authoritative onboarding state; mutated optimistically by the
     // wizard's own server-action calls and by close/dismiss handlers below.
-    const [onboardingState, setOnboardingState] = useState(initialOnboardingState);
+    const [onboardingState, setOnboardingState] = useState(
+        initialOnboardingState ?? UNREAD_ONBOARDING_STATE,
+    );
+    // Fixed for as long as the shell stays mounted, like the state above: a later read of the
+    // page does not fill it in.
+    const [isOnboardingStateRead] = useState(initialOnboardingState !== null);
 
     const [isMobile, setIsMobile] = useState<boolean>(false);
 
@@ -258,10 +276,12 @@ export function DashboardLayoutClient({
         onboardingTotalSteps,
     );
 
-    const isOnboardingDismissed = Boolean(onboardingState.dismissedAt);
-    const isOnboardingCompleted = Boolean(onboardingState.completedAt);
-    const shouldAutoOpenOnboarding =
-        onboardingTotalWorks === 0 && !isOnboardingDismissed && !isOnboardingCompleted;
+    const setupWizardFacts = {
+        totalWorks: onboardingTotalWorks,
+        isOnboardingRead: isOnboardingStateRead,
+        onboarding: onboardingState,
+    };
+    const shouldAutoOpenOnboarding = opensSetupWizard(setupWizardFacts);
     const isOnboardingOpen = onboardingOpenManually || shouldAutoOpenOnboarding;
     // Track header-badge dismissal separately from wizard dismissal — both share
     // `dismissedAt` on the server, but dismissing the badge X must not require
@@ -286,11 +306,7 @@ export function DashboardLayoutClient({
         setHeaderHydrated(true);
     }, [headerDismissedKey]);
     const showOnboardingBadge =
-        headerHydrated &&
-        onboardingTotalWorks === 0 &&
-        isOnboardingDismissed &&
-        !isOnboardingCompleted &&
-        !headerDismissed;
+        headerHydrated && offersSetupWizard(setupWizardFacts) && !headerDismissed;
 
     /**
      * Opens or closes Ever SI. Either way it leaves the full page: the panel
