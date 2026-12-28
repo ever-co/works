@@ -1,7 +1,7 @@
 'use client';
 
 import { RecordVisibilityPanel } from '@/components/record-visibility';
-import { useRef, useState, useTransition, type ReactNode } from 'react';
+import { useState, useTransition, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { ArrowLeft, ArrowUpRight, Loader2, Pencil } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -21,11 +21,7 @@ import type {
     TaskSubtasksMeta,
 } from '@/lib/api/tasks';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
-import {
-    postTaskChatAction,
-    transitionTaskBoardAction,
-    updateTaskAction,
-} from '@/app/actions/tasks';
+import { transitionTaskBoardAction, updateTaskAction } from '@/app/actions/tasks';
 import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
 import { TaskScheduleSection } from './TaskScheduleSection';
 import { TaskTitleEditor } from './TaskTitleEditor';
@@ -33,6 +29,8 @@ import { TaskLabelsField, TaskPriorityField } from './TaskPriorityLabelsEditor';
 import { TaskChatMessageBody } from './TaskChatMessageBody';
 import type { TaskChatAuthorWords } from './task-chat-author';
 import { TaskChatAuthorName } from './TaskChatAuthorName';
+import { TaskChatComposer } from './TaskChatComposer';
+import { TaskChatFiles } from './TaskChatFiles';
 import { TaskPlanningSection } from './TaskPlanningSection';
 import { TaskSubtasksSection } from './TaskSubtasksSection';
 import { TaskActivitySection } from './TaskActivitySection';
@@ -53,13 +51,6 @@ import { TaskExtraReposPicker } from './TaskExtraReposPicker';
 import type { TaskExtraRepo } from '@ever-works/contracts';
 import { MissionSelect } from './MissionSelect';
 import { IdeaSelect } from './IdeaSelect';
-// Skills feature — invocation slugs. Task chat is the surface whose
-// messages run through `AgentRunService` with kind='chat', which is
-// where a leading `/<invocation-slug>` is resolved server-side; the
-// popup is the discovery affordance for it.
-import { SlashCommandPopup, useSlashCommands } from '@/components/skills/SlashCommandAutocomplete';
-import { MentionPicker } from '@/components/ai/conversations/MentionPicker';
-import { useTaskMentionPicker } from './use-task-mention-picker';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 
 // Status tones + dots mirror /tasks (TasksList) so colours stay
@@ -221,11 +212,7 @@ export function TaskDetailClient({
     const tStatus = useTranslations('dashboard.tasksPage.status');
     const [messages, setMessages] = useState(initialChat);
     const [currentStatus, setCurrentStatus] = useState<TaskStatus>(task.status);
-    const [draft, setDraft] = useState('');
-    const draftRef = useRef<HTMLTextAreaElement | null>(null);
-    const [pendingPost, startPost] = useTransition();
     const [pendingTransition, startTransition] = useTransition();
-    const [postError, setPostError] = useState<string | null>(null);
     const [transitionError, setTransitionError] = useState<string | null>(null);
     const [description, setDescription] = useState(task.description ?? '');
     const [editingDesc, setEditingDesc] = useState(false);
@@ -254,37 +241,7 @@ export function TaskDetailClient({
     // intent — "created OR its description is edited".
     const [conflictKey, setConflictKey] = useState(0);
 
-    // Skills feature — `/slug` completions for the chat draft.
-    const slash = useSlashCommands({
-        value: draft,
-        onChange: setDraft,
-        disabled: pendingPost,
-        inputRef: draftRef,
-    });
-    const mentions = useTaskMentionPicker({
-        taskId: task.id,
-        textareaRef: draftRef,
-        onInsert: setDraft,
-        disabled: pendingPost,
-    });
-
-    const handlePost = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!draft.trim()) return;
-        setPostError(null);
-        startPost(() => {
-            void (async () => {
-                try {
-                    const message = await postTaskChatAction(task.id, draft.trim());
-                    setMessages((prev) => [...prev, message]);
-                    setDraft('');
-                    mentions.update('', 0);
-                } catch (err) {
-                    setPostError(readableErrorMessage(err, t('postFailed')));
-                }
-            })();
-        });
-    };
+    const handleMessageSent = (sent: TaskChatMessage) => setMessages((prev) => [...prev, sent]);
 
     const handleMessageEdited = (edited: TaskChatMessage) => {
         setMessages((prev) =>
@@ -710,6 +667,7 @@ export function TaskDetailClient({
                                                 meId={meId}
                                                 onEdited={handleMessageEdited}
                                             />
+                                            <TaskChatFiles files={m.attachments ?? []} />
                                             {(m.mentions ?? []).length > 0 && (
                                                 <div className="mt-2 flex flex-wrap gap-1">
                                                     {(m.mentions ?? []).map((mention, i) => (
@@ -730,50 +688,11 @@ export function TaskDetailClient({
                             </ul>
                         )}
 
-                        <form
-                            onSubmit={handlePost}
-                            className="relative mt-5 pt-4 border-t border-border/40 dark:border-border-dark/40 space-y-2"
-                        >
-                            <SlashCommandPopup state={slash} />
-                            <MentionPicker state={mentions} />
-                            <textarea
-                                ref={draftRef}
-                                value={draft}
-                                onChange={(e) => {
-                                    setDraft(e.target.value);
-                                    mentions.update(e.target.value, e.target.selectionStart);
-                                }}
-                                onSelect={(e) =>
-                                    mentions.update(
-                                        e.currentTarget.value,
-                                        e.currentTarget.selectionStart,
-                                    )
-                                }
-                                onKeyDown={(e) => {
-                                    if (mentions.handleKeyDown(e)) return;
-                                    slash.handleKeyDown(e);
-                                }}
-                                // The API's chat body cap (16384 characters).
-                                maxLength={16384}
-                                rows={3}
-                                placeholder={t('draftPlaceholder')}
-                                className="w-full rounded-md border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-3 text-sm text-text dark:text-text-dark"
-                            />
-                            {postError && (
-                                <p className="text-xs text-danger" role="alert">
-                                    {postError}
-                                </p>
-                            )}
-                            <div className="flex justify-end">
-                                <Button
-                                    type="submit"
-                                    size="sm"
-                                    disabled={pendingPost || !draft.trim()}
-                                >
-                                    {pendingPost ? '…' : t('post')}
-                                </Button>
-                            </div>
-                        </form>
+                        <TaskChatComposer
+                            taskId={task.id}
+                            workId={workId}
+                            onSent={handleMessageSent}
+                        />
                     </section>
 
                     {/* APW-08 T27 — Cost, last: the Task's runs, their receipts and the total
