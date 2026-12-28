@@ -124,7 +124,7 @@ A row is an item you already have when it has that item's `slug`, its `source_ur
 
 **Update existing items** lays the columns of your file over the item, cell by cell:
 
-- A field **without a column** in the file stays as it is. That is so for tags, images or brand when you leave their column out, and always for what the contract has no column for: the price, the collection, the badges, the links to other items, the body and every field somebody added by hand.
+- A field **without a column** in the file stays as it is. That is so for tags, images or brand when you leave their column out, and always for what the contract has no column for: the price outside a store, the collection, the badges, the links to other items, the body and every field somebody added by hand.
 - A column that is there with an **empty cell** takes the value away: no tags, no images, not featured, no order, no brand, no logo.
 - The `category` column **alone** changes the first category of an item, and its other categories stay. With a `categories` column whose cell is empty, the item is only in the one that `category` names.
 - A row that says what the item already says changes nothing, so a commit holds only the items you really edited.
