@@ -477,7 +477,7 @@ export const WHITELIST: WhitelistEntry[] = [
 		path: '/api/runs',
 		toolName: 'list_runs',
 		description:
-			'List the runs of all Agents for one day, week or month (granularity, date, timezone), newest first. Filter by agentId, status, kind, workId, missionId or text. A page holds 50 runs unless limit asks for more (at most 200); total counts them all, and nextCursor, sent as cursor, gets the next page. For the runs of a single Agent there is also list_agent_runs.',
+			'List the runs of all Agents for one day, week or month (granularity, date, timezone) or for the last 7, 30 or 90 days (windowDays), newest first. Filter by agentId, status, kind, workId, missionId, tool or text. A page holds 50 runs unless limit asks for more (at most 200); total counts them all, and nextCursor, sent as cursor, gets the next page. For the runs of a single Agent there is also list_agent_runs.',
 		annotations: { readOnlyHint: true }
 	},
 	{
@@ -485,7 +485,7 @@ export const WHITELIST: WhitelistEntry[] = [
 		path: '/api/runs/stats',
 		toolName: 'get_run_stats',
 		description:
-			'Totals for one day, week or month of runs: how many, success rate, errors, agent time, spend, tokens and the schedules that failed repeatedly. Takes the same window and filters as list_runs.',
+			'Totals for the runs of one day, week or month, or of the last 7, 30 or 90 days: how many, success rate, errors, agent time, spend, tokens and the schedules that failed repeatedly. Takes the same window and filters as list_runs.',
 		annotations: { readOnlyHint: true }
 	},
 	{

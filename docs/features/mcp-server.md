@@ -399,7 +399,7 @@ What happened in the workspace, for questions such as "what did my agents do las
 | ---------------------- | ----------------------------------------------------------------------------------------- |
 | `search_workspace`     | Find Missions, Tasks, Agents, Works, Ideas, Skills, Teams and Knowledge documents by text |
 | `list_feed`            | The live feed, newest first; filter by Agent or kind, or show only what failed            |
-| `list_runs`            | The runs of all Agents for one day, week or month                                         |
+| `list_runs`            | The runs of all Agents for a day, week, month or the last 7, 30 or 90 days                |
 | `get_run_stats`        | Totals of that window: runs, success rate, errors, time, spend, tokens                    |
 | `get_run_receipt`      | One run's cost, usage, credits, files touched and Knowledge documents cited               |
 | `list_schedules`       | Every schedule in one list: next run, and the last result where the schedule keeps one    |
