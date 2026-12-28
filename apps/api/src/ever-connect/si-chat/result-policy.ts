@@ -48,40 +48,60 @@ export function validMessage(value: ChatMessage) {
 
 export const denied = () => new Error('Protected answer unavailable');
 
-function epoch(value: number) {
-    return Number.isSafeInteger(value) && value > 0;
+function epoch(value: number | undefined): value is number {
+    return typeof value === 'number' && Number.isSafeInteger(value) && value > 0;
+}
+
+/** Missing, hidden or computed values are not an authoritative snapshot. */
+function field<T extends object, K extends keyof T>(input: T, key: K): T[K] {
+    const property = Object.getOwnPropertyDescriptor(input, key);
+    if (!property?.enumerable || !Object.hasOwn(property, 'value')) throw denied();
+    return property.value as T[K];
 }
 
 function grantEpochs(input: ChatAuthority['grants']) {
-    if (!input || Object.prototype.toString.call(input) !== '[object Object]') throw denied();
+    if (!input || typeof input !== 'object') throw denied();
+    const prototype = Object.getPrototypeOf(input);
+    // A structured clone can have another realm's Object.prototype.
+    if (
+        prototype !== null &&
+        (Object.getPrototypeOf(prototype) !== null || TYPES.some((type) => type in prototype))
+    )
+        throw denied();
     const grants: ChatAuthority['grants'] = {};
-    for (const [type, grant] of Object.entries(input)) {
-        if (!TYPES.includes(type as DataType) || !epoch(grant)) throw denied();
-        grants[type as DataType] = grant;
+    for (const key of Reflect.ownKeys(input)) {
+        const type = TYPES.find((name) => name === key);
+        if (!type) throw denied();
+        const grant = field(input, type);
+        if (!epoch(grant)) throw denied();
+        grants[type] = grant;
     }
     return grants;
 }
 
 export function authority(member: ChatMember, value: ChatAuthority): ChatAuthority {
+    if (!value || typeof value !== 'object') throw denied();
+    const tieEpoch = field(value, 'tieEpoch');
+    const membershipEpoch = field(value, 'membershipEpoch');
+    const sendChoicesVersion = field(value, 'sendChoicesVersion');
     if (
-        value.tenantId !== member.tenantId ||
-        value.organizationId !== member.organizationId ||
-        value.userId !== member.userId ||
-        !epoch(value.tieEpoch) ||
-        !epoch(value.membershipEpoch) ||
-        !identifier(value.sendChoicesVersion) ||
-        value.sendChoicesVersion.length > 40
+        field(value, 'tenantId') !== member.tenantId ||
+        field(value, 'organizationId') !== member.organizationId ||
+        field(value, 'userId') !== member.userId ||
+        !epoch(tieEpoch) ||
+        !epoch(membershipEpoch) ||
+        !identifier(sendChoicesVersion) ||
+        sendChoicesVersion.length > 40
     )
         throw denied();
-    const grants = grantEpochs(value.grants);
     return {
         tenantId: member.tenantId,
         organizationId: member.organizationId,
         userId: member.userId,
-        tieEpoch: value.tieEpoch,
-        membershipEpoch: value.membershipEpoch,
-        sendChoicesVersion: value.sendChoicesVersion,
-        grants,
+        tieEpoch,
+        membershipEpoch,
+        sendChoicesVersion,
+        grants: grantEpochs(field(value, 'grants')),
     };
 }
 

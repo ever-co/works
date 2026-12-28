@@ -277,6 +277,50 @@ it('treats a malformed authorization response as an outage, never a withdrawal',
     expect(await results.read(one)).toMatchObject({ answer: mark });
 });
 
+it.each([
+    'inherited grant',
+    'hidden grant',
+    'grant accessor',
+    'tie accessor',
+    'inherited membership',
+])('keeps the answer sealed for retry on an inconclusive snapshot (%s)', async (issue) => {
+    await (
+        await results.begin(one)
+    )(answer());
+    const before = await rows();
+    let value = { ...rights(), grants: { ...rights().grants } };
+    if (issue === 'inherited grant') value.grants = Object.create({ tasks: 1 });
+    if (issue === 'hidden grant')
+        Object.defineProperty(value.grants, 'tasks', { enumerable: false });
+    if (issue === 'grant accessor') Object.defineProperty(value.grants, 'tasks', { get: () => 1 });
+    if (issue === 'tie accessor') Object.defineProperty(value, 'tieEpoch', { get: () => 1 });
+    if (issue === 'inherited membership') {
+        const { membershipEpoch, ...rest } = value;
+        value = Object.assign(Object.create({ membershipEpoch }), rest);
+    }
+    const broken = fresh(async () => value);
+    await expect(broken.begin(one)).rejects.toThrow('Protected answer unavailable');
+    await expect(broken.read(one)).rejects.toThrow('Protected answer unavailable');
+    expect(await new RemovalSweepJob(broken).sendChoicesChanged(one)).toEqual({
+        checked: 1,
+        removed: 0,
+        pending: 1,
+    });
+    expect(await rows()).toEqual(before);
+    expect(await fresh().read(one)).toMatchObject({ answer: mark });
+});
+
+it('accepts explicit grants with a null prototype and honors a confirmed empty grant set', async () => {
+    rights().grants = Object.assign(Object.create(null), rights().grants);
+    await (
+        await results.begin(one)
+    )(answer());
+    expect(await fresh().read(one)).toMatchObject({ answer: mark });
+    rights().grants = {};
+    expect(await job.sendChoicesChanged(one)).toEqual({ checked: 1, removed: 1, pending: 0 });
+    expect(await fresh().read(one)).toEqual({ handling: DISPLAY_ONLY_CONTEXT, removed: 'tasks' });
+});
+
 it('never serves a previously authorized answer after a concurrent sweep retired it', async () => {
     await db.query(
         "INSERT INTO conversation_participants VALUES ('conversation', 'user', 'member', NULL)",
