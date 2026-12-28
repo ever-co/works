@@ -399,7 +399,8 @@ These are the core event types seeded into the registry. `Urgent` events bypass 
 also when the background worker died and the run was closed later. It names the Work and links to it;
 the error itself is on the Work. Used-up AI credits, an AI provider error and an expired Git sign-in keep
 their own notifications. A run you cancelled says nothing. While the same Work keeps failing you are
-told once: again after you dismissed the notification, or after a run that worked in between.
+told once: again after you dismissed the notification, or after a run that worked in between. An account
+problem names its cause, and comes through even while a notification without a cause is still open.
 
 `work_generation_finished` and `agent_run_finished` are **off** until you switch on In-app, Email or one
 of your channels for them in **Settings → Notifications**. Until then they write nothing, not even in

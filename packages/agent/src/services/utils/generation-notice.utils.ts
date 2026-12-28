@@ -6,7 +6,12 @@ import type {
     NotificationService,
 } from '@src/notifications/notification.service';
 import { isGenerationCancelledError } from '../../utils/generation-cancellation.utils';
-import { classifyGenerationError, notifyForClassifiedError } from './error-classification.utils';
+import {
+    classifyGenerationError,
+    notifyForClassifiedError,
+    UNNAMED_AI_PROVIDER,
+    type ErrorClassification,
+} from './error-classification.utils';
 
 export type GenerationNotice = {
     notificationService?: NotificationService;
@@ -16,6 +21,21 @@ export type GenerationNotice = {
     work: Pick<Work, 'id' | 'name' | 'userId'>;
     operation?: GenerationOperation;
 };
+
+/**
+ * An import and a source update sign in to a Git provider first. When a refused sign-in names no AI
+ * provider, "AI Provider Error" would send the person to the wrong settings.
+ */
+function classifyRunError(error: unknown, operation?: GenerationOperation): ErrorClassification {
+    const classification = classifyGenerationError(error);
+    const readsFromGit = operation === 'import' || operation === 'source-sync';
+    const isAiProviderError = classification.type === 'ai_provider';
+    const isUnnamed = classification.provider === UNNAMED_AI_PROVIDER;
+    if (readsFromGit && isAiProviderError && isUnnamed) {
+        return { ...classification, type: 'unknown', provider: '' };
+    }
+    return classification;
+}
 
 /**
  * Tells a person that their run stopped on an error. Silent when they cancelled it themselves.
@@ -36,7 +56,7 @@ export async function tellGenerationFailed(
             user.id,
             work.id,
             work.name,
-            classifyGenerationError(error),
+            classifyRunError(error, operation),
             operation,
         );
     } catch (notifyError) {
@@ -46,11 +66,10 @@ export async function tellGenerationFailed(
 
 /**
  * A run succeeded, so the next failure of this Work is news again, for whoever ran it and for the
- * owner. Whoever ran it is told too, when they switched that on. Never throws: a run that worked
- * must not end as a failed one.
+ * owner. Never throws: a run that worked must not end as a failed one.
  */
-export async function tellGenerationSucceeded(notice: GenerationNotice): Promise<void> {
-    const { notificationService, logger, user, work, operation } = notice;
+export async function settleFailureNotices(notice: GenerationNotice): Promise<void> {
+    const { notificationService, logger, user, work } = notice;
     if (!notificationService) {
         return;
     }
@@ -60,7 +79,17 @@ export async function tellGenerationSucceeded(notice: GenerationNotice): Promise
         for (const userId of people) {
             await notificationService.settleGenerationFailure(userId, work.id);
         }
-        await notificationService.notifyWorkGenerationFinished({
+    } catch (settleError) {
+        logger.warn(`Failed to settle the failure notice of work ${work.id}: ${settleError}`);
+    }
+}
+
+/** {@link settleFailureNotices}, and tells whoever ran it, when they switched that on. */
+export async function tellGenerationSucceeded(notice: GenerationNotice): Promise<void> {
+    await settleFailureNotices(notice);
+    const { notificationService, logger, user, work, operation } = notice;
+    try {
+        await notificationService?.notifyWorkGenerationFinished({
             userId: user.id,
             workId: work.id,
             workName: work.name,

@@ -1,7 +1,6 @@
 import {
     BadRequestException,
     ConflictException,
-    ForbiddenException,
     HttpException,
     Inject,
     Injectable,
@@ -65,6 +64,7 @@ import { WorkLifecycleService } from './work-lifecycle.service';
 import { demoPipelineId, needsDemoRepositoryAtGeneration } from '../demo';
 import { normalizeGeneratorError } from './utils/error.utils';
 import {
+    settleFailureNotices,
     tellGenerationFailed,
     tellGenerationSucceeded,
     type GenerationNotice,
@@ -1208,14 +1208,16 @@ Only include image URLs that are absolute URLs (starting with http).`;
         error: unknown,
         user: User | null,
         work: Work | null,
+        operation?: GenerationOperation,
     ): Promise<void> {
-        const isClosedToThem =
-            error instanceof ForbiddenException || error instanceof NotFoundException;
         const wasStopped = error instanceof ConflictException;
-        if (!user || !work || isClosedToThem || wasStopped) {
+        if (!user || !work || wasStopped) {
             return;
         }
-        await this.handleErrorNotification(error, user, work);
+        const canOpenWork = await this.ownershipService.hasAccess(work.id, user.id);
+        if (canOpenWork) {
+            await this.handleErrorNotification(error, user, work, operation);
+        }
     }
 
     /**
@@ -1261,13 +1263,10 @@ Only include image URLs that are absolute URLs (starting with http).`;
 
             if (result.success) {
                 await this.handleSyncSuccess(work.id, schedule.id, history.id);
-                await tellGenerationSucceeded({
-                    ...this.noticeFor(user, current),
-                    operation: 'source-sync',
-                });
+                await this.tellSyncSucceeded(user, current);
             } else {
                 await this.handleSyncFailure(work.id, schedule.id, history.id, result.error);
-                await this.handleErrorNotification(
+                await this.tellScheduledRunFailed(
                     new Error(result.error),
                     user,
                     current,
@@ -1277,8 +1276,22 @@ Only include image URLs that are absolute URLs (starting with http).`;
         } catch (error) {
             const errorMessage = (error as Error)?.message || 'Unknown sync error';
             await this.handleSyncFailure(work.id, schedule.id, history.id, errorMessage);
-            await this.handleErrorNotification(error, user, current, 'source-sync');
+            await this.tellScheduledRunFailed(error, user, current, 'source-sync');
             throw error;
+        }
+    }
+
+    /** As for a failure: the name of the Work is only for somebody who may still open it. */
+    private async tellSyncSucceeded(user: User, work: Work): Promise<void> {
+        const notice: GenerationNotice = {
+            ...this.noticeFor(user, work),
+            operation: 'source-sync',
+        };
+        const canOpenWork = await this.ownershipService.hasAccess(work.id, user.id);
+        if (canOpenWork) {
+            await tellGenerationSucceeded(notice);
+        } else {
+            await settleFailureNotices(notice);
         }
     }
 
