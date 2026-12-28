@@ -159,7 +159,7 @@ Today an `admin` can also do what a `member` cannot:
 - link the Organization to Ever Platform, or remove that link;
 - control the computers whose owner shares them with the Organization's admins.
 
-An Organization linked to Ever Platform can also receive role changes from there, when the operator has switched on [membership changes from Ever Platform](../ever-platform/connection.md#membership-changes-from-ever-platform). The latest change wins, wherever it was made.
+An Organization linked to Ever Platform can also receive role changes from there, when the operator has switched on [membership changes from Ever Platform](../ever-platform/connection.md#membership-changes-from-ever-platform). Such a change replaces the role set here.
 
 For everything else the role is **not an authorization input** by default. Authorization for an Organization is a single check: your account's workspace container must be the Organization's. The write-side seam (`ensureAdmin`) exists and is already wired into org-level writes, and by default it resolves to the same check as reading.
 
