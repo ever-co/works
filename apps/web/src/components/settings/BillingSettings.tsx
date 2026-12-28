@@ -88,6 +88,7 @@ import {
     type SubscriptionState,
 } from '@/lib/api/billing.shared';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 
 interface BillingSettingsProps {
@@ -271,6 +272,7 @@ export function BillingSettings({
     initialSeats = null,
 }: BillingSettingsProps) {
     const t = useTranslations('dashboard.settings.billing');
+    const answerOf = useAnswerOf();
     const dateTimeText = useDateTimeText();
     const locale = useLocale();
     const countText = useCallback((count: number) => count.toLocaleString(locale), [locale]);
@@ -357,13 +359,16 @@ export function BillingSettings({
         if (numbers === null) return;
         setPaygSaving(true);
         try {
-            const result = await updatePaygAction(
-                paygOn
-                    ? {
-                          enabled: true,
-                          monthlyCapCredits: numbers.cap ?? undefined,
-                      }
-                    : { enabled: false },
+            const result = await answerOf(
+                updatePaygAction(
+                    paygOn
+                        ? {
+                              enabled: true,
+                              monthlyCapCredits: numbers.cap ?? undefined,
+                          }
+                        : { enabled: false },
+                ),
+                { canRepeat: true },
             );
             if (result.success && result.payg) {
                 setPayg(result.payg);
@@ -376,7 +381,7 @@ export function BillingSettings({
         } finally {
             setPaygSaving(false);
         }
-    }, [paygCap, paygOn, numbersToSave, t]);
+    }, [answerOf, paygCap, paygOn, numbersToSave, t]);
 
     // ── Seats (billing spec §3.6) — employees OR agents ───────────────
     const [seats, setSeats] = useState<SeatsState | null>(initialSeats);
@@ -397,7 +402,7 @@ export function BillingSettings({
         }
         setSeatsSaving(true);
         try {
-            const result = await updateSeatsAction(numbers.seats);
+            const result = await answerOf(updateSeatsAction(numbers.seats));
             if (result.success && result.seats) {
                 setSeats(result.seats);
                 setSeatsInput(result.seats.allowance);
@@ -408,7 +413,7 @@ export function BillingSettings({
         } finally {
             setSeatsSaving(false);
         }
-    }, [seatsInput, numbersToSave, countText, t]);
+    }, [answerOf, seatsInput, numbersToSave, countText, t]);
 
     const invoices = initialInvoices?.invoices ?? [];
     const paymentMethodLabel = formatPaymentMethod(overview?.paymentMethod ?? null);
@@ -438,7 +443,7 @@ export function BillingSettings({
     const handleCancelSubscription = useCallback(async () => {
         setLifecyclePending(true);
         try {
-            const result = await cancelSubscriptionAction();
+            const result = await answerOf(cancelSubscriptionAction());
             if (result.success && result.subscription) {
                 setSubscription(result.subscription);
                 toast.success(t('currentPlan.cancelSuccess'));
@@ -448,12 +453,12 @@ export function BillingSettings({
         } finally {
             setLifecyclePending(false);
         }
-    }, [t]);
+    }, [answerOf, t]);
 
     const handleResumeSubscription = useCallback(async () => {
         setLifecyclePending(true);
         try {
-            const result = await resumeSubscriptionAction();
+            const result = await answerOf(resumeSubscriptionAction());
             if (result.success && result.subscription) {
                 setSubscription(result.subscription);
                 toast.success(t('currentPlan.resumeSuccess'));
@@ -463,12 +468,12 @@ export function BillingSettings({
         } finally {
             setLifecyclePending(false);
         }
-    }, [t]);
+    }, [answerOf, t]);
 
     const handleOpenPortal = useCallback(async () => {
         setLifecyclePending(true);
         try {
-            const result = await openBillingPortalAction();
+            const result = await answerOf(openBillingPortalAction(), { canRepeat: true });
             if (result.success && result.url) {
                 window.location.assign(result.url);
                 return;
@@ -477,7 +482,7 @@ export function BillingSettings({
         } finally {
             setLifecyclePending(false);
         }
-    }, [t]);
+    }, [answerOf, t]);
 
     const handleBuyCredits = useCallback(async () => {
         if (!selectedPackId) {
@@ -486,7 +491,9 @@ export function BillingSettings({
         setCheckoutPending(true);
         try {
             // Only a PACK ID crosses the wire — the server prices it.
-            const result = await startCreditCheckoutAction(selectedPackId);
+            const result = await answerOf(startCreditCheckoutAction(selectedPackId), {
+                canRepeat: true,
+            });
             if (result.success && result.url) {
                 window.location.assign(result.url);
                 return;
@@ -495,7 +502,7 @@ export function BillingSettings({
         } finally {
             setCheckoutPending(false);
         }
-    }, [selectedPackId, t]);
+    }, [answerOf, selectedPackId, t]);
 
     /**
      * Start a recurring plan checkout on the chosen cycle and Members count.
@@ -528,10 +535,13 @@ export function BillingSettings({
             const wantedSeats = numbers.seats ?? 0;
             const buysExtraSeats =
                 planSellsExtraSeats(plan) && planExtraSeats(plan, wantedSeats) > 0;
-            const result = await startPlanCheckoutAction(plan.code, {
-                ...(interval === 'annual' ? { interval } : {}),
-                ...(buysExtraSeats ? { seats: wantedSeats } : {}),
-            });
+            const result = await answerOf(
+                startPlanCheckoutAction(plan.code, {
+                    ...(interval === 'annual' ? { interval } : {}),
+                    ...(buysExtraSeats ? { seats: wantedSeats } : {}),
+                }),
+                { canRepeat: true },
+            );
             if (result.success && result.url) {
                 window.location.assign(result.url);
                 return;
@@ -560,9 +570,12 @@ export function BillingSettings({
         try {
             // `interval: lifetime` selects the one-off SKU; the server still
             // prices it from the catalog.
-            const result = await startPlanCheckoutAction(licence.code, {
-                interval: 'lifetime',
-            });
+            const result = await answerOf(
+                startPlanCheckoutAction(licence.code, {
+                    interval: 'lifetime',
+                }),
+                { canRepeat: true },
+            );
             if (result.success && result.url) {
                 window.location.assign(result.url);
                 return;
@@ -586,11 +599,14 @@ export function BillingSettings({
         if (numbers === null) return;
         setAutoRechargeSaving(true);
         try {
-            const result = await updateAutoRechargeAction({
-                enabled: autoRechargeOn,
-                thresholdCredits: numbers.threshold ?? undefined,
-                packId: autoRechargePackId || undefined,
-            });
+            const result = await answerOf(
+                updateAutoRechargeAction({
+                    enabled: autoRechargeOn,
+                    thresholdCredits: numbers.threshold ?? undefined,
+                    packId: autoRechargePackId || undefined,
+                }),
+                { canRepeat: true },
+            );
             if (result.success) {
                 toast.success(t('autoRecharge.saved'));
             } else {
@@ -599,7 +615,7 @@ export function BillingSettings({
         } finally {
             setAutoRechargeSaving(false);
         }
-    }, [autoRechargeOn, autoRechargeThreshold, autoRechargePackId, numbersToSave, t]);
+    }, [answerOf, autoRechargeOn, autoRechargeThreshold, autoRechargePackId, numbersToSave, t]);
 
     // ── Ledger paging + kind filter (client refetch via web proxy) ──
     const [ledger, setLedger] = useState<CreditsLedgerPage | null>(initialLedger);
@@ -643,7 +659,7 @@ export function BillingSettings({
 
     const handleSwitchPlan = (plan: SubscriptionPlanListItem) => {
         startTransition(async () => {
-            const result = await changePlanAction(plan.code);
+            const result = await answerOf(changePlanAction(plan.code));
             if (result.success) {
                 toast.success(t('plans.changeSuccess', { name: plan.name }));
             } else {
