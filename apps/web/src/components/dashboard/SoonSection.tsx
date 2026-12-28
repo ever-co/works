@@ -174,9 +174,10 @@ const TODAY_KIND_KEY: Record<HomeScheduleKind, string> = {
 
 /**
  * Home (AW-19) — the Today panel: the rows that already fired today, dimmed
- * with a tick (or a mark and a word when the run did not do its work), above a rule; then the rows still due before the end of the
- * local day, soonest first, with a link to the full schedules view when more
- * are due than the panel previews.
+ * with a tick (or a mark and a word when the run did not do its work), above a
+ * rule; then the rows still due before the end of the local day, soonest
+ * first, with a link to the full schedules view when more are due than the
+ * panel previews.
  */
 function SoonToday({
     today,
@@ -318,7 +319,7 @@ function TodayRow({ row, timeZone }: { row: HomeScheduleRow; timeZone?: string }
         <li data-testid="dashboard-soon-today-row" data-state={row.state} data-kind={row.kind}>
             <Link
                 href={row.href}
-                className="flex items-center gap-2 rounded-md px-1 py-1 text-sm no-underline hover:bg-card-hover dark:hover:bg-white/3"
+                className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 rounded-md px-1 py-1 text-sm no-underline hover:bg-card-hover dark:hover:bg-white/3"
             >
                 <span className="flex w-4 shrink-0 justify-center">
                     {ran ? <RanIcon outcome={row.outcome} /> : null}
@@ -333,7 +334,10 @@ function TodayRow({ row, timeZone }: { row: HomeScheduleRow; timeZone?: string }
                         time
                     )}
                 </span>
-                <span dir="auto" className="min-w-0 flex-1 truncate text-text dark:text-text-dark">
+                <span
+                    dir="auto"
+                    className="min-w-0 grow basis-24 truncate text-text dark:text-text-dark"
+                >
                     {row.name}
                 </span>
                 {row.status !== 'active' ? (
