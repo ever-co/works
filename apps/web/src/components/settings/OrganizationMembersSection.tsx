@@ -158,7 +158,7 @@ export function OrganizationMembersSection({ organizationId }: Props) {
             <div>
                 <h4 className="text-sm font-medium mb-2">{t('membersHeading')}</h4>
                 {isRosterShown && (
-                    <p className="text-xs text-text-secondary mb-2">
+                    <p className="mb-2 text-xs text-text-secondary dark:text-text-secondary-dark">
                         {t('rolesNote')} {t(whoChangesRolesKey(viewerIsOwner))}
                     </p>
                 )}
@@ -198,7 +198,7 @@ export function OrganizationMembersSection({ organizationId }: Props) {
                                         // removing them would orphan every
                                         // Organization in the Tenant — so they get a
                                         // label rather than a button, same as you.
-                                        <span className="text-xs text-text-secondary">
+                                        <span className="text-xs text-text-secondary dark:text-text-secondary-dark">
                                             {m.isOwner ? t('owner') : t('you')}
                                         </span>
                                     ) : (
