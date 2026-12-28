@@ -19,6 +19,8 @@ export interface WorkOption {
 interface WorkOptionsQuery {
     kinds?: readonly string[];
     ownedOnly?: boolean;
+    /** Only the Works whose name, description or address matches. */
+    search?: string;
     /** Stops the reading between two pages once nobody waits for it any more. */
     isCancelled?: () => boolean;
 }
@@ -26,18 +28,20 @@ interface WorkOptionsQuery {
 export type WorkOptionsRead =
     | { isRead: false; error: string }
     /** `error` beside Works: a later page failed, so the list may be short. */
-    | { isRead: true; works: WorkOption[]; error: string | null };
+    | { isRead: true; works: WorkOption[]; hasMore: boolean; error: string | null };
 
 /** The Works a picker offers. An empty `error` is a failure that came without a text of its own. */
 export async function readWorkOptions({
     kinds,
     ownedOnly = false,
+    search,
     isCancelled = () => false,
 }: WorkOptionsQuery): Promise<WorkOptionsRead> {
     // One kind asked for: the API filters, so the first page holds only that kind
     // (an account with many Works of other kinds still sees its App Works).
     const kindQuery = kinds && kinds.length === 1 ? { kind: kinds[0] } : {};
-    const first = await getWorks({ limit: WORK_PICKER_LIMIT, ...kindQuery });
+    const query = { limit: WORK_PICKER_LIMIT, ...kindQuery, ...(search ? { search } : {}) };
+    const first = await getWorks(query);
     if (!first.success) return { isRead: false, error: first.error ?? '' };
 
     // Keyed by id: a Work updated between two page reads moves
@@ -53,7 +57,7 @@ export async function readWorkOptions({
         offset < first.total &&
         offset < OWNED_PICKER_MAX_WORKS
     ) {
-        page = await getWorks({ limit: WORK_PICKER_LIMIT, offset, ...kindQuery });
+        page = await getWorks({ ...query, offset });
         if (!page.success) {
             // Keep the Works already read; say the list may be short.
             error = page.error ?? '';
@@ -71,5 +75,6 @@ export async function readWorkOptions({
             userRole: w.userRole,
         }))
         .filter((w) => !kinds || (w.kind !== null && kinds.includes(w.kind)));
-    return { isRead: true, works, error };
+    const hasMore = error === null && offset < first.total;
+    return { isRead: true, works, hasMore, error };
 }
