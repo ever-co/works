@@ -31,6 +31,16 @@ function describeChoice(paused: boolean): string {
 	return 'resumed';
 }
 
+/** "Paused" would replace "disabled" in Fleet, so a pause is only sent once a heartbeat says it may be. */
+function assertPauseMayBeSent(platformStatus: string | null): void {
+	if (platformStatus === null) {
+		throw new Error('this computer is not connected');
+	}
+	if (platformStatus === 'disabled') {
+		throw new Error('this computer is disabled in Fleet');
+	}
+}
+
 export function createPauseRecord(deps: PauseRecordDeps): PauseRecord {
 	let previous: Promise<void> = Promise.resolve();
 	/** Counts the presses: only the newest one is saved and sent. */
@@ -61,9 +71,8 @@ export function createPauseRecord(deps: PauseRecordDeps): PauseRecord {
 	/** The error when the platform could not be told; the choice then waits for `retry`. */
 	const tell = async (paused: boolean, press: number): Promise<unknown> => {
 		try {
-			if (paused && deps.platformStatus() === 'disabled') {
-				// "Paused" would replace "disabled" in Fleet, so it waits until the owner enables this computer.
-				throw new Error('this computer is disabled in Fleet');
+			if (paused) {
+				assertPauseMayBeSent(deps.platformStatus());
 			}
 			await deps.tellPlatform(paused);
 			return null;

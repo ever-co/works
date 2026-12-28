@@ -87,8 +87,11 @@ describe('a pause that lasts', () => {
 		expect(tellPlatform).not.toHaveBeenCalled();
 	});
 
-	it('leaves a computer that is disabled in Fleet disabled, and is told once it is enabled', async () => {
-		let platformStatus = 'disabled';
+	it.each([
+		['disabled in Fleet', 'disabled'],
+		['not connected', null]
+	])('waits while this computer is %s, and is told once a heartbeat says it is online', async (_case, before) => {
+		let platformStatus: string | null = before;
 		const tellPlatform = vi.fn().mockResolvedValue(undefined);
 		const { pause, config } = setup(tellPlatform, () => platformStatus);
 		await pause.record(true);
