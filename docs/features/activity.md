@@ -134,9 +134,16 @@ The menu at the end of each row has **Run now**, **Pause**, **Resume**, **Edit**
 A **Work schedule** runs, pauses and resumes here just as on the Work's own schedule page, for everyone who may change that Work. A **Data sync** has **Run now** only: how often it runs is set on the Work. While the whole Work is paused, both wait until you resume the Work.
 :::
 
-:::note The same schedules as times
-`GET /api/schedules/calendar?from=…&to=…` answers when each schedule runs between two moments, up to 92 days apart, and what became of the times that are past: **ran**, **failed**, **did not run** or **unknown**. It takes the same filters as the list. A time counts as missed only when its source would have left a record; a Mission leaves none, so its quiet times are unknown. Times are drawn from the cadence the schedule has today. For Work schedules and data syncs the past shows the runs on record. At most 500 times per schedule and 2,000 per answer come back, and `truncated` names every schedule that did not fit.
-:::
+### The calendar
+
+**List** and **Calendar** at the top of the view show the same schedules with the same filters. The calendar has a **Week** and a **Month**, with arrows, **Today** and all times in your time zone. Each time is a chip with its hour, the name and a word: **Planned**, **Paused**, **Running**, **Ran**, **Failed**, **Did not run** or **Unknown**. Click a chip for the details and the links to the schedule and its run. A crowded cell shows the first chips and **+5 more**, and never hides a failed one there. A schedule that runs more than twelve times a day gets one chip for the whole day. On a phone the days stand one below the other. The address keeps the calendar and its days, so you can share the link.
+
+- **Did not run** appears only when the source would have left a record. A Mission leaves none when it stays quiet, so those times are **Unknown**, and so are times whose runs are deleted by now.
+- Times are drawn from the cadence the schedule has today. For Work schedules and data syncs the past shows the runs on record.
+- At most 500 times per schedule and 2,000 in all fit. The rare schedules come first, and a line names every schedule that did not fit.
+- Inbound triggers and other schedules that run on an event have no time to show. A line counts them.
+
+The same answer is available from the API as `GET /api/schedules/calendar?from=…&to=…`, for up to 92 days at once.
 
 ### Inbound triggers
 
