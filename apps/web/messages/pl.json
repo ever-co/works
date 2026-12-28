@@ -13789,6 +13789,10 @@
                     "noData": "Nie ma jeszcze danych do tego raportu.",
                     "needsWork": "Dla którego Work ma być ten raport?"
                 }
+            },
+            "olderChats": {
+                "show": "Pokaż starsze rozmowy",
+                "failed": "Nie udało się wczytać starszych rozmów."
             }
         },
         "plugins": {

@@ -14029,6 +14029,10 @@
                     "noData": "Il n’y a pas encore de données pour ce rapport.",
                     "needsWork": "Sur quel Work ce rapport doit-il porter ?"
                 }
+            },
+            "olderChats": {
+                "show": "Afficher les conversations plus anciennes",
+                "failed": "Impossible de charger les conversations plus anciennes."
             }
         },
         "plugins": {

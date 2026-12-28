@@ -13789,6 +13789,10 @@
                     "noData": "Er zijn nog geen gegevens voor dit rapport.",
                     "needsWork": "Voor welk Work moet dit rapport zijn?"
                 }
+            },
+            "olderChats": {
+                "show": "Oudere gesprekken tonen",
+                "failed": "Oudere gesprekken konden niet worden geladen."
             }
         },
         "plugins": {

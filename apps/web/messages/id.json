@@ -13789,6 +13789,10 @@
                     "noData": "Belum ada data untuk laporan ini.",
                     "needsWork": "Laporan ini untuk Work yang mana?"
                 }
+            },
+            "olderChats": {
+                "show": "Tampilkan percakapan lama",
+                "failed": "Percakapan lama tidak dapat dimuat."
             }
         },
         "plugins": {

@@ -13789,6 +13789,10 @@
                     "noData": "Non ci sono ancora dati per questo report.",
                     "needsWork": "Per quale Work deve essere questo report?"
                 }
+            },
+            "olderChats": {
+                "show": "Mostra conversazioni precedenti",
+                "failed": "Impossibile caricare le conversazioni precedenti."
             }
         },
         "plugins": {

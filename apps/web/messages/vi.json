@@ -13789,6 +13789,10 @@
                     "noData": "Chưa có dữ liệu cho báo cáo này.",
                     "needsWork": "Báo cáo này dành cho Work nào?"
                 }
+            },
+            "olderChats": {
+                "show": "Hiển thị các cuộc trò chuyện cũ hơn",
+                "failed": "Không thể tải các cuộc trò chuyện cũ hơn."
             }
         },
         "plugins": {
