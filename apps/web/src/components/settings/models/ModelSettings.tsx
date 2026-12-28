@@ -186,13 +186,30 @@ export function ModelSettings({ list, providers }: ModelSettingsProps) {
             () => updateModelAccountAction(account.id, { enabled }),
             (changed) => {
                 replaceAccount(changed);
-                const name = changed.label;
-                const text = enabled
-                    ? t('messages.resumed', { name })
-                    : t('messages.paused', { name });
-                toast.success(text);
+                if (enabled) {
+                    showResumed(changed);
+                    return;
+                }
+                toast.success(t('messages.paused', { name: changed.label }));
             },
         );
+    };
+
+    /** Resuming does not mend a key: agents still skip an account whose key is refused or expired. */
+    const showResumed = (resumed: ModelAccountView) => {
+        const problem = keyProblemText(resumed);
+        if (problem) {
+            toast.warning(problem);
+            return;
+        }
+        toast.success(t('messages.resumed', { name: resumed.label }));
+    };
+
+    const keyProblemText = (account: ModelAccountView): string | null => {
+        const values = { name: account.label, provider: account.providerName };
+        if (account.health === 'invalid') return t('messages.checkRefused', values);
+        if (account.health === 'expired') return t('messages.checkExpired', values);
+        return null;
     };
 
     const check = (account: ModelAccountView) => {
@@ -207,21 +224,18 @@ export function ModelSettings({ list, providers }: ModelSettingsProps) {
     };
 
     const showCheckResult = (checked: ModelAccountView) => {
-        const values = { name: checked.label, provider: checked.providerName };
-        switch (checked.health) {
-            case 'working':
-            case 'expiring':
-                toast.success(t('messages.checkWorking', values));
-                return;
-            case 'invalid':
-                toast.error(t('messages.checkRefused', values));
-                return;
-            case 'expired':
-                toast.error(t('messages.checkExpired', values));
-                return;
-            default:
-                toast.warning(t('messages.checkUnknown', values));
+        const problem = keyProblemText(checked);
+        if (problem) {
+            toast.error(problem);
+            return;
         }
+        const values = { name: checked.label, provider: checked.providerName };
+        const isWorking = checked.health === 'working' || checked.health === 'expiring';
+        if (isWorking) {
+            toast.success(t('messages.checkWorking', values));
+            return;
+        }
+        toast.warning(t('messages.checkUnknown', values));
     };
 
     const runRowAction = (
