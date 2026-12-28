@@ -56,6 +56,12 @@ export function modelAccountWriteLockKeys(
     return options.lockWorkspace ? [workspace, provider] : [provider];
 }
 
+/** What it takes to say whether an account works: never its credential. */
+export type ModelAccountHealthRow = Pick<
+    ModelAccount,
+    'id' | 'label' | 'health' | 'enabled' | 'credentialExpiresAt'
+>;
+
 /**
  * Model accounts (AW-16) — repository for `model_accounts`.
  *
@@ -172,6 +178,22 @@ export class ModelAccountRepository {
         return this.repository.find({
             where: { id: In(candidates) },
             select: { id: true, workspaceKey: true, providerPluginId: true },
+        });
+    }
+
+    /** Whether these accounts work, without reading a credential. A deleted one is absent. */
+    async findHealthByIds(ids: readonly string[]): Promise<ModelAccountHealthRow[]> {
+        const candidates = [...new Set(ids)].filter((id) => UUID_PATTERN.test(id));
+        if (candidates.length === 0) return [];
+        return this.repository.find({
+            where: { id: In(candidates) },
+            select: {
+                id: true,
+                label: true,
+                health: true,
+                enabled: true,
+                credentialExpiresAt: true,
+            },
         });
     }
 
