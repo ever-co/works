@@ -12,6 +12,7 @@ import { Global, Logger, Module } from '@nestjs/common';
 import {
     AgentsModule as AgentAgentsModule,
     AgentRepository,
+    AgentScorecardService,
     AGENT_HEARTBEAT_TRIGGER,
     AGENT_RUN_CANCELLER,
     AGENT_RUN_CHAT_BACK_POSTER,
@@ -526,6 +527,9 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
         AgentTemplateCatalogService,
         // AW-23 — composes the one payload the identity card paints from.
         AgentIdentityService,
+        // Counts the scorecard metrics nobody types. Provided here because the
+        // person's time zone comes from a DatabaseModule repository.
+        AgentScorecardService,
         // Security: provided LOCALLY (not exported) so the merge-policy
         // chat tool's owner check runs the same `ensureAccess` gate the
         // HTTP surface does. Its deps (WorkRepository / WorkMemberRepository)
