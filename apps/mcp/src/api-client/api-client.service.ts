@@ -122,8 +122,10 @@ export class ApiClientService {
 		// so this header is the only way an upstream call can run under an
 		// Organization (the API resolves it exactly as it does for the web
 		// client, then authorises the caller against it). Absent = personal.
-		if (this.config.scopeSlug) {
-			headers['x-scope-slug'] = this.config.scopeSlug;
+		// The operator's pinned value wins over the caller's own choice.
+		const scopeSlug = this.config.scopeSlug ?? this.callerContext.getCallerScopeSlug();
+		if (scopeSlug) {
+			headers['x-scope-slug'] = scopeSlug;
 		}
 
 		const init: RequestInit = {

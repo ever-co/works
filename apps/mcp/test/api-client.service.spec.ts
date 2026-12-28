@@ -459,6 +459,21 @@ describe('ApiClientService', () => {
 				})
 			);
 		});
+
+		it("keeps the operator's pinned Organization over the one a caller chose", async () => {
+			const callerContext = new CallerContextService();
+			const pinned = new ApiClientService(
+				{ apiUrl: 'http://localhost:3100/api', apiKey: 'ew_test_key', scopeSlug: 'ever' } as McpConfigService,
+				callerContext
+			);
+			mockResponse({ id: '1' });
+			await callerContext.run(() => {
+				callerContext.setCallerScopeSlug('acme');
+				return pinned.request('GET', '/tasks');
+			});
+			const headers = fetchSpy.mock.calls[0][1].headers as Record<string, string>;
+			expect(headers['x-scope-slug']).toBe('ever');
+		});
 	});
 
 	it('parses JSON responses', async () => {

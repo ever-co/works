@@ -34,7 +34,9 @@ Built with [NestJS](https://nestjs.com/) and [@rekog/mcp-nest](https://github.co
 
 ### Organization scope
 
-Every whitelisted route is unprefixed, so without `EVER_WORKS_SCOPE_SLUG` each call runs in the caller's personal scope: lists show personal Tasks / Goals / Agents only, and the Organization-only tools (Fleet node affinity) answer `400`. Set the variable to an Organization slug to run under that Organization; the API resolves and authorises the slug exactly as it does for the web client, so it selects a scope the caller already has and cannot widen one. In HTTP mode the value applies to every caller of the server.
+Every whitelisted route is unprefixed, so without `EVER_WORKS_SCOPE_SLUG` each call runs in the caller's personal scope: lists show personal Tasks / Goals / Agents only, and the Organization-only tools (Fleet node affinity) answer `400`. Set the variable to an Organization slug to run under that Organization; the API resolves and authorises the slug exactly as it does for the web client, so it selects a scope the caller already has and cannot widen one.
+
+In HTTP mode one server serves many people, so each connection can choose for itself: send the header `x-ever-works-scope` with an Organization slug, or `@personal` for the personal workspace. `list_organizations` names the slugs you can use. Without the header the connection runs in the personal scope, as before. A value that cannot be a slug is refused with a `400` that names the header, and an Organization you don't belong to is refused by the API. When the operator set `EVER_WORKS_SCOPE_SLUG`, that value applies to every caller and the header is ignored.
 
 ## Claude Desktop Configuration
 
@@ -99,7 +101,7 @@ The switch also governs two arguments: `create_task` / `update_task` do not offe
 
 Three more rules close the paths that would make a held-back run starter one call away (review of #2804): `create_mission` / `update_mission` do not offer or forward `schedule`, `autoBuildWorks` and `guardrailsOverride` (a one-shot Mission can still be filed and edited; a person starts it in the app); `transition_task` refuses a move to `in_progress`, `in_review` or `done` (those moves dispatch the Task's agents, its reviewers or its dependents; every other move still runs); and `post_task_chat_message` refuses a body with an `@mention` (a mention starts the mentioned Agent; the platform's mention grammar also matches an e-mail address, so write names without the @). A refused call sends nothing upstream and says which switch would allow it.
 
-## Available Tools (243)
+## Available Tools (244)
 
 The authoritative list is `src/openapi-tools/whitelist.ts`; the tables below cover the main domains, and `test/whitelist-tasks-inbox-goals-fleet.spec.ts` checks the counts here against it. The count is the whitelist length, so it is the maximum: with `MCP_PRIVILEGED_TOOLS` off (the default) the privileged tools listed above are not registered.
 
@@ -271,6 +273,12 @@ Agents are the workers; runs are their executions.
 | `pause_agent`      | Pause an Agent                 |
 | `resume_agent`     | Resume a paused Agent          |
 | `get_agent_budget` | Budget and spend of an Agent   |
+
+### Organizations (1)
+
+| Tool                 | Description                                                                                                       |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `list_organizations` | The Organizations you belong to, with the slug for the `x-ever-works-scope` header ([scope](#organization-scope)) |
 
 ### Agent Plugins (4)
 
