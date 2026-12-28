@@ -393,17 +393,19 @@ Resuming a parked run — its Inbox answer, or **Resume** — replays the pendin
 
 ## The people on a Task
 
-The **People** panel on the right of the Task page lists the **Assignees**, the **Reviewers** and the **Approvers**, each of them a person or an Agent. Everybody who can open the Task sees it. An approver shows as _Waiting_, _Approved_ or _Rejected_, and a reviewer shows an answer once there is one.
+The **People** panel on the right of the Task page lists the **Assignees**, the **Reviewers** and the **Approvers**, each of them a person or an Agent. Everybody who can open the Task sees it. An approver shows as _Waiting_, _Approved_ or _Rejected_. A reviewer shows _Waiting_ while the Task is in review, and then the answer with its time and what they asked to change.
 
 The Task's owner adds somebody with the **+** next to a list and takes them off with the cross. The choice is the people of the Task's Organization and your Agents; a personal Task, outside any Organization, accepts only you and your Agents. What adding does:
 
-- **A person** can open the Task from then on, also when it is private, and can [move it](#who-can-move-a-task). Removing them ends that, unless its visibility still lets them in. An assignee is notified at once, an approver when the Task moves to **In review**.
+- **A person** can open the Task from then on, also when it is private, and can [move it](#who-can-move-a-task). Removing them ends that, unless its visibility still lets them in. An assignee is notified at once, a reviewer and an approver when the Task moves to **In review**. Somebody who is both gets one notice.
 - **An Agent assignee** starts when the Task [moves to In progress](#moving-to-in-progress), in place of the Task's own **Agent** in the Details panel.
 - **An approver** holds the Task: it cannot move to **Done** until every approver has approved. An Agent approves only a Task that has a pull request, and never its own work, so choose a person for any other Task.
 
 When you are asked for your approval and the Task is **In review**, the panel opens with **Approve** and **Reject**. You can change your answer for as long as the Task stays in review. Nobody sees these buttons for somebody else.
 
-In the API the panel is `GET /api/tasks/:id/people`. Add with `POST /api/tasks/:id/assignees` (`assigneeType`: `user` or `agent`, and `assigneeId`), `/reviewers` or `/approvers`, and remove with `DELETE` on the same address followed by the id of the entry.
+When you are asked for a review, the panel opens with **Looks good** and **Ask for changes** in the same way. Asking for changes needs a text: the Task's owner is notified, and the next run of the Task gets it. It starts no run and moves nothing. A review is advice, so a Task moves to **Done** with or without it. Saying **Looks good** later takes your request back, unless a run already works on it. When the Task goes back to work and returns to review, you are asked again.
+
+In the API the panel is `GET /api/tasks/:id/people`. Add with `POST /api/tasks/:id/assignees` (`assigneeType`: `user` or `agent`, and `assigneeId`), `/reviewers` or `/approvers`, and remove with `DELETE` on the same address followed by the id of the entry. A reviewer answers with `POST /api/tasks/:id/review` (`state`: `approved`, or `requested-changes` with `feedback`), always for the person who is signed in.
 
 ## The history of a Task
 
