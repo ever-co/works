@@ -54,9 +54,10 @@ Retrieve notifications for the current user with optional filters.
 | `offset`        | number  | `0`     | Pagination offset (clamped to 0-1,000,000)                                            |
 | `category`      | string  | --      | Filter by one of the categories above. An unknown value is ignored                    |
 | `includeSilent` | boolean | `false` | Also return notifications written silently because in-app is off for their event type |
+| `silentOnly`    | boolean | `false` | Return only those silent notifications, whatever `includeSilent` says                 |
 
-The response is `{ "notifications": [...] }`. A `limit`, `offset`, `unreadOnly` or `includeSilent` value that does
-not parse returns `400`.
+The response is `{ "notifications": [...] }`. A `limit`, `offset`, `unreadOnly`, `includeSilent` or `silentOnly` value that
+does not parse returns `400`.
 
 ### GET `/api/notifications/unread-count`
 

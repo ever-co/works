@@ -22,8 +22,9 @@ Novu, and **event subscriptions** decide which event reaches which channel.
 
 The in-app layer is kept by default. A notification is written to the bell first, so nothing you
 muted is lost: you can go back and read it. The exception is an event whose channel list leaves out
-`in-app`. It is written silently and stays out of the bell, and
-`GET /api/notifications?includeSilent=true` still returns it.
+`in-app`. It is written silently and stays out of the bell and of the unread number. The **Muted**
+filter shows it, in the bell and on the page of all notifications, and
+`GET /api/notifications?includeSilent=true` returns it.
 
 ## How a notification travels
 
@@ -71,6 +72,8 @@ The bell sits in the dashboard header on every page.
   same-origin paths, so a notification can never bounce you to an external site.
 - **All notifications**, at the foot of the dropdown, opens the page with every one of them (below).
 - **Mark all as read** appears in the dropdown header while anything is unread.
+- **Muted**, in the dropdown header, shows the 20 most recent notifications of events whose
+  **In-app** switch is off. Each one carries a **Muted** mark. Press it again for the normal list.
 - **Dismiss** is the `×` on each row, which hides it from the list. **Persistent** notifications —
   the critical ones, such as an exhausted credit balance — deliberately have no dismiss button and
   stay until the underlying condition is fixed.
@@ -84,8 +87,10 @@ The bell sits in the dashboard header on every page.
 command palette, lists everything you were notified about, newest first and 50 at a time.
 **Show older** at the end loads the next 50, until the oldest one is on screen.
 
-- **All / Unread** and the **category** choice narrow the list. Both are part of the address
+- **All / Unread / Muted** and the **category** choice narrow the list. Both are part of the address
   (`/notifications?show=unread&category=generation`), so a filtered list can be bookmarked.
+- **Muted** lists what arrived while **In-app** was off for its event, and nothing else. These
+  notifications are in no other list and never count as unread.
 - Each row shows the whole message. The check mark marks it read and leaves you on the page; a click
   on the row follows its action link, as in the bell. `×` dismisses it.
 - **Mark all as read** covers all your unread notifications, the ones not loaded yet included.
@@ -119,14 +124,14 @@ Every notification carries one **type** (which drives the icon and colour) and o
 Every route is under `/api/notifications` and authenticates with a session token or an
 [API key](./api-keys.md).
 
-| Method | Route                             | What it does                                                                                                           |
-| ------ | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `GET`  | `/api/notifications`              | List. Query: `unreadOnly`, `limit` (default 50, capped at 100), `offset`, `category`, `includeSilent` (default false). |
-| `GET`  | `/api/notifications/unread-count` | The number behind the badge.                                                                                           |
-| `GET`  | `/api/notifications/persistent`   | Only the critical, non-dismissible ones.                                                                               |
-| `POST` | `/api/notifications/:id/read`     | Mark one as read.                                                                                                      |
-| `POST` | `/api/notifications/read-all`     | Mark everything as read.                                                                                               |
-| `POST` | `/api/notifications/:id/dismiss`  | Hide one. Persistent notifications cannot be dismissed.                                                                |
+| Method | Route                             | What it does                                                                                                                                         |
+| ------ | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`  | `/api/notifications`              | List. Query: `unreadOnly`, `limit` (default 50, capped at 100), `offset`, `category`, `includeSilent` (default false), `silentOnly` (default false). |
+| `GET`  | `/api/notifications/unread-count` | The number behind the badge.                                                                                                                         |
+| `GET`  | `/api/notifications/persistent`   | Only the critical, non-dismissible ones.                                                                                                             |
+| `POST` | `/api/notifications/:id/read`     | Mark one as read.                                                                                                                                    |
+| `POST` | `/api/notifications/read-all`     | Mark everything as read.                                                                                                                             |
+| `POST` | `/api/notifications/:id/dismiss`  | Hide one. Persistent notifications cannot be dismissed.                                                                                              |
 
 ```bash
 # The five newest unread generation notifications
@@ -285,6 +290,11 @@ the `channelIds` of that event (see [The preferences API](#the-preferences-api))
 drops the email, and quiet hours hold a non-urgent email until the window ends, as for any channel
 other than in-app.
 
+To check that email reaches you, press **Send yourself a test email** under the grid. One message
+goes to your account's address through the same sender as a real notification, and the page then says
+**Sent. Check** with the address, or why it could not be sent. You can send 3 in 10 minutes. The link is not
+shown when the installation sends no mail or your account has no address, such as a temporary one.
+
 With no choice of your own, these events email you as well as landing in the bell:
 `ai_credits_depleted`, `git_auth_expired`, `mission_blocked`, `agent_run_escalated`,
 `inbox_question`, `inbox_approval_requested`, `inbox_escalation`, `fleet_session_needs_you`,
@@ -331,17 +341,18 @@ version — the map exists in the database for operators who seed it directly.
 
 ### The preferences API
 
-| Method   | Route                                            | What it does                                                                                            |
-| -------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| `GET`    | `/api/notifications/event-types`                 | The whole event registry — key, category, title, description, `urgent`, `defaultChannels`.              |
-| `GET`    | `/api/notifications/preferences`                 | Your subscriptions, quiet-hours row, and **active** mutes.                                              |
-| `PUT`    | `/api/notifications/preferences/event/:eventKey` | Set the channel list for one event type.                                                                |
-| `PUT`    | `/api/notifications/preferences/quiet-hours`     | Set or clear the window and timezone.                                                                   |
-| `POST`   | `/api/notifications/preferences/mute`            | Mute a category, optionally until a timestamp.                                                          |
-| `DELETE` | `/api/notifications/preferences/mute/:category`  | Unmute a category (returns `204`).                                                                      |
-| `GET`    | `/api/notifications/matrix`                      | What the Settings grid reads: every event with its delivery targets, quiet hours and mutes in one call. |
-| `PUT`    | `/api/notifications/matrix/event/:eventKey`      | What a grid switch saves: the complete list of delivery targets for one event.                          |
-| `POST`   | `/api/notifications/matrix/reset`                | **Reset to recommended**: put your choices back to the defaults, optionally for some `eventKeys` only.  |
+| Method   | Route                                            | What it does                                                                                                   |
+| -------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/api/notifications/event-types`                 | The whole event registry — key, category, title, description, `urgent`, `defaultChannels`.                     |
+| `GET`    | `/api/notifications/preferences`                 | Your subscriptions, quiet-hours row, and **active** mutes.                                                     |
+| `PUT`    | `/api/notifications/preferences/event/:eventKey` | Set the channel list for one event type.                                                                       |
+| `PUT`    | `/api/notifications/preferences/quiet-hours`     | Set or clear the window and timezone.                                                                          |
+| `POST`   | `/api/notifications/preferences/mute`            | Mute a category, optionally until a timestamp.                                                                 |
+| `DELETE` | `/api/notifications/preferences/mute/:category`  | Unmute a category (returns `204`).                                                                             |
+| `GET`    | `/api/notifications/matrix`                      | What the Settings grid reads: every event with its delivery targets, quiet hours and mutes in one call.        |
+| `PUT`    | `/api/notifications/matrix/event/:eventKey`      | What a grid switch saves: the complete list of delivery targets for one event.                                 |
+| `POST`   | `/api/notifications/matrix/reset`                | **Reset to recommended**: put your choices back to the defaults, optionally for some `eventKeys` only.         |
+| `POST`   | `/api/notifications/test-email`                  | Send one test email to your own address. Answers `status`, `address` and `error`; `429` after 3 in 10 minutes. |
 
 ```bash
 # 1. See what you can subscribe to
