@@ -19367,8 +19367,8 @@
                 "unavailable": "GitHub n'a pas répondu comme prévu et n'a pas lancé la compilation. Réessayez dans quelques minutes. Vos pages n'ont pas été modifiées.",
                 "workflowNotFound": "GitHub ne trouve pas le workflow de déploiement de ce dépôt. Vérifiez que les Actions sont activées et que la branche par défaut contient le workflow, puis réessayez. Vos pages n'ont pas été modifiées.",
                 "workflowRejected": "GitHub n'accepte pas le workflow de déploiement de ce dépôt. Ouvrez son onglet Actions pour en voir la raison, puis réessayez. Vos pages n'ont pas été modifiées.",
-                "startFileNotAdded": "La compilation n’a pas démarré : le fichier de démarrage de cet hébergeur n’a pas pu être ajouté au dépôt du site web. Vérifiez que le compte connecté peut écrire dans la branche et dans les workflows, et que la branche n’est pas protégée. Vos pages n’ont pas été modifiées.",
-                "startFileUnknown": "La compilation n’a pas démarré : le modèle de ce site web n’a pas de fichier de démarrage pour cet hébergeur. Choisissez un autre hébergeur ou un autre modèle. Vos pages n’ont pas été modifiées."
+                "startFileNotAdded": "La compilation n’a pas démarré : le fichier de démarrage de cet hébergeur n’a pas pu être ajouté au dépôt du site web. Vérifiez que le compte connecté peut écrire dans la branche et dans les workflows, et que la branche n’est pas protégée. Vos pages n’ont pas été modifiées.",
+                "startFileUnknown": "La compilation n’a pas démarré : le modèle de ce site web n’a pas de fichier de démarrage pour cet hébergeur. Choisissez un autre hébergeur ou un autre modèle. Vos pages n’ont pas été modifiées."
             },
             "updateRepositoryFailed": "Échec de la mise à jour du dépôt",
             "updateSettingsFailed": "Échec de la mise à jour des paramètres du modèle de Work",
