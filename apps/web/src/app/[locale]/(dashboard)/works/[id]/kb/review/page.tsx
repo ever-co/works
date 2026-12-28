@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { workAPI } from '@/lib/api';
 import { kbAPI } from '@/lib/api/kb';
 import { loadErrorText } from '@/lib/api/load-error-text';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { WorkbenchShell } from '@/components/kb/workbench/WorkbenchShell';
 import { WorkbenchUploadCoordinator } from '@/components/kb/workbench/WorkbenchUploadCoordinator';
 import { KbSearchPalette } from '@/components/kb/workbench/KbSearchPalette';
@@ -38,8 +39,8 @@ export default async function WorkKnowledgeBaseReviewPage({ params }: Params) {
     try {
         const workResponse = await workAPI.get(id);
         if (!workResponse?.work) notFound();
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     let documents: KbDocumentDto[] = [];

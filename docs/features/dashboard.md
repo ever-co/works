@@ -280,6 +280,11 @@ The **Manual** and **Tips** tabs also start with **Set up Ever Works**, which sh
 
 The drawer's footer shows the running version (_Ever Works v…_).
 
+## When a page cannot load
+
+- **Page not found** means that there is nothing at this address for you: the record does not exist, was deleted, or belongs to somebody else. The page never says which of these it is.
+- **Something went wrong**, with **Try again**, means that the server failed or did not answer. Your work is still there: the same page opens as soon as the server answers again. When only one tab of a Work fails, its header and its other tabs stay.
+
 ## Keyboard shortcuts
 
 Four shortcuts are bound, and they work on every dashboard page:

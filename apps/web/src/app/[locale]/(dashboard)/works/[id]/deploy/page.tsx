@@ -16,6 +16,7 @@ import { canDeploy, isOwner } from '@/lib/permissions';
 import { isAppWorkKind } from '@ever-works/contracts';
 import { appRuntimeAPI } from '@/lib/api/app-runtime';
 import { deriveAppTargetFromProvider, type AppTargetView } from '@/lib/api/app-runtime.types';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { AppDeployPage } from '@/components/works/detail/deploy/app/AppDeployPage';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 
@@ -55,7 +56,7 @@ export default async function DeployPage({ params }: DeployPageParams) {
         }
     } catch (error) {
         console.error('Failed to fetch Work or deployment capability:', error);
-        notFound();
+        notFoundOrThrow(error);
     }
 
     // Permission & status checks OUTSIDE try-catch so Next.js

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { workAPI } from '@/lib/api';
 import { kbAPI } from '@/lib/api/kb';
 import { ApiResponseError } from '@/lib/api/server-api';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { decodeAddressPath } from '@/lib/utils/address-part';
 import { WorkbenchShell } from '@/components/kb/workbench/WorkbenchShell';
 import { WorkbenchUploadCoordinator } from '@/components/kb/workbench/WorkbenchUploadCoordinator';
@@ -68,8 +69,8 @@ export default async function WorkKnowledgeBaseDocumentPage({ params }: Params) 
     try {
         const workResponse = await workAPI.get(id);
         if (!workResponse?.work) notFound();
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     let doc;

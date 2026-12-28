@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { adminUsageAPI, type AdminUsageResponse } from '@/lib/api/budgets';
 import { formatPeriodMonth } from '@/lib/api/credits.shared';
 import { authAPI } from '@/lib/api';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { formatMoneyCents } from '@/lib/utils/money';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,9 +17,10 @@ export async function generateMetadata(): Promise<Metadata> {
  * spend for the current billing period. Lives at /admin/usage.
  *
  * The backend's IsPlatformAdminGuard returns 403 to non-admin users.
- * Here we treat any fetch failure as "not allowed" and 404 the page,
- * which keeps the route invisible to regular users without leaking
- * its existence via a distinctive error message.
+ * Here a refusal becomes the ordinary 404 page, which keeps the route
+ * invisible to regular users without leaking its existence via a
+ * distinctive error message. An API that does not answer looks the same
+ * to everyone: the error page, with a way to try again.
  */
 export default async function AdminUsagePage() {
     const t = await getTranslations('dashboard.adminUsage');
@@ -47,8 +49,8 @@ export default async function AdminUsagePage() {
     let data: AdminUsageResponse;
     try {
         data = await adminUsageAPI.list();
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     return (
