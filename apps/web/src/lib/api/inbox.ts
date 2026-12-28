@@ -1,4 +1,6 @@
 import 'server-only';
+import { encodeAddressPart } from '../utils/address-part';
+import { isNotThere } from './not-found-or-throw';
 import { serverFetch, serverMutation } from './server-api';
 
 /**
@@ -204,14 +206,17 @@ export const inboxAPI = {
 
     /**
      * `null` for a missing item AND for another owner's — the API 404s
-     * identically in both cases, so the page turns either into "pick a
-     * message" rather than leaking which ids exist.
+     * identically in both cases, so the page says "not here" for either
+     * rather than leaking which ids exist. A failed read throws: the item
+     * may well be there.
      */
     async get(id: string): Promise<InboxItem | null> {
         try {
-            return await serverFetch<InboxItem>(`/inbox/${id}`, { method: 'GET' });
-        } catch {
-            return null;
+            const endpoint = `/inbox/${encodeAddressPart(id)}`;
+            return await serverFetch<InboxItem>(endpoint, { method: 'GET' });
+        } catch (error) {
+            if (isNotThere(error)) return null;
+            throw error;
         }
     },
 

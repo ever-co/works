@@ -161,7 +161,7 @@ async function isAnsweredElsewhere(id: string, error: unknown): Promise<boolean>
     if (!(error instanceof ApiResponseError)) return false;
     if (error.statusCode !== 409) return false;
     // A 409 can also come from the work behind an item that is still open.
-    const item = await inboxAPI.get(id);
+    const item = await inboxAPI.get(id).catch(() => null);
     if (!item) return false;
     return item.status !== 'open';
 }
