@@ -3121,6 +3121,16 @@
                 "deletedAgentAuthor": "وكيل محذوف",
                 "postFailed": "تعذّر إرسال الرسالة. حاول مرة أخرى."
             },
+            "edit": {
+                "editTitle": "تعديل العنوان",
+                "titleEmpty": "تحتاج المهمة إلى عنوان. اكتب عنوانًا ثم احفظ.",
+                "addLabel": "إضافة علامة",
+                "removeLabel": "إزالة العلامة {label}",
+                "labelExists": "العلامة «{label}» موجودة بالفعل على هذه المهمة.",
+                "titleField": "العنوان",
+                "add": "إضافة",
+                "saveFailed": "لم ينجح ذلك ولم يتغير شيء. حاول مرة أخرى."
+            },
             "recurring": {
                 "section": "جدول متكرر",
                 "promoteToRecurring": "ترقية إلى متكرر",

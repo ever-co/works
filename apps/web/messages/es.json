@@ -3121,6 +3121,16 @@
                 "deletedAgentAuthor": "Agente eliminado",
                 "postFailed": "No se pudo enviar el mensaje. Inténtalo de nuevo."
             },
+            "edit": {
+                "editTitle": "Editar el título",
+                "titleEmpty": "Una Tarea necesita un título. Escribe uno y guarda.",
+                "addLabel": "Añadir una etiqueta",
+                "removeLabel": "Quitar la etiqueta {label}",
+                "labelExists": "Esta Tarea ya tiene la etiqueta «{label}».",
+                "titleField": "Título",
+                "add": "Añadir",
+                "saveFailed": "No ha funcionado y no ha cambiado nada. Inténtalo de nuevo."
+            },
             "recurring": {
                 "section": "Programación recurrente",
                 "promoteToRecurring": "Promover a recurrente",

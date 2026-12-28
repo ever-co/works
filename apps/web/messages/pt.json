@@ -3090,6 +3090,16 @@
                 "deletedAgentAuthor": "Agente excluído",
                 "postFailed": "Não foi possível enviar a mensagem. Tente novamente."
             },
+            "edit": {
+                "editTitle": "Editar o título",
+                "titleEmpty": "Uma tarefa precisa de um título. Digite um e depois salve.",
+                "addLabel": "Adicionar uma etiqueta",
+                "removeLabel": "Remover a etiqueta {label}",
+                "labelExists": "A etiqueta “{label}” já está nesta tarefa.",
+                "titleField": "Título",
+                "add": "Adicionar",
+                "saveFailed": "Isso não funcionou e nada mudou. Tente novamente."
+            },
             "recurring": {
                 "section": "Agenda recorrente",
                 "promoteToRecurring": "Promover para recorrente",
