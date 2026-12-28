@@ -1,5 +1,8 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ActivityLogModule } from '../activity-log/activity-log.module';
+import { DatabaseModule } from '../database/database.module';
+import { AgentRepository } from '../database/repositories/agent.repository';
 import { AgentActionProposal } from '../entities/agent-action-proposal.entity';
 import { AutonomyGrant } from '../entities/autonomy-grant.entity';
 import { RailRefusal } from '../entities/rail-refusal.entity';
@@ -18,9 +21,10 @@ import { WorkspacePauseService } from './workspace-pause.service';
 /**
  * Safety rails and the trust ladder (AW-24) — the agent-side module.
  *
- * Deliberately a LEAF, like `PolicyModule`: it imports only its own three
- * tables, so anything that has to ask "may this happen?" can depend on it
- * without creating a cycle. The two ports it consumes — the platform stop
+ * Deliberately close to a LEAF, like `PolicyModule`: it imports its own three
+ * tables and the activity log (which itself needs only the database), so
+ * anything that has to ask "may this happen?" can depend on it without
+ * creating a cycle. The two ports it consumes — the platform stop
  * flag and, later, the delegating rails — arrive via `@Optional()`
  * injection, bound by whichever runtime has them.
  *
@@ -41,10 +45,16 @@ import { WorkspacePauseService } from './workspace-pause.service';
         // record this platform already keeps. Nothing in this module writes
         // to it — the approvals service still owns every write.
         TypeOrmModule.forFeature([AutonomyGrant, RailRefusal, WorkspacePause, AgentActionProposal]),
+        DatabaseModule,
+        // A changed level leaves one record behind.
+        ActivityLogModule,
     ],
     providers: [
         AutonomyGrantRepository,
         AutonomyGrantService,
+        // Read for an Agent's name only; not in the DatabaseModule inventory,
+        // so it is provided locally as `ActivityLogModule` does.
+        AgentRepository,
         RailRefusalRepository,
         RailRefusalService,
         WorkspacePauseRepository,

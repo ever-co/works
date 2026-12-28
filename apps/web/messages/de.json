@@ -6490,7 +6490,8 @@
                     "integrationWrite": "Schreibzugriff der Integration",
                     "integrationKeyCreated": "Integrationsschlüssel erstellt",
                     "integrationKeyRotated": "Integrationsschlüssel rotiert",
-                    "integrationKeyRevoked": "Integrationsschlüssel widerrufen"
+                    "integrationKeyRevoked": "Integrationsschlüssel widerrufen",
+                    "safetyRungChanged": "Sicherheitsstufe geändert"
                 },
                 "statuses": {
                     "allStatuses": "Alle Status",
@@ -6739,6 +6740,7 @@
                 "deploymentCompleted": "<b>{actor}</b>: Bereitstellung von {hasWork, select, yes {„{work}“} other {einem Work}} {status, select, pending {eingereiht} in_progress {gestartet} failed {fehlgeschlagen} cancelled {abgebrochen} other {abgeschlossen}}",
                 "generationCompleted": "<b>{actor}</b>: Generierung von {hasWork, select, yes {„{work}“} other {einem Work}} {status, select, pending {eingereiht} in_progress {gestartet} failed {fehlgeschlagen} cancelled {abgebrochen} other {abgeschlossen}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {Memory-Ordner „{subject}“} other {Memory-Ordner}} synchronisiert",
+                "safetyRungChanged": "<b>{actor}</b>: „{category, select, read_external {Im Web surfen} write_internal {Im Arbeitsbereich schreiben} write_destructive {Ohne Kopie löschen} message_internal {Meinem Team schreiben} message_external {Personen außerhalb E-Mails senden} publish_external {Veröffentlichen oder zusammenführen} spend_metered {Credits ausgeben} spend_commitment {Kaufen, erstatten, Geld bewegen} access_grant {Den eigenen Zugriff erweitern} machine_run {Befehle auf einem Computer ausführen} machine_admin {Einen Computer ändern} agent_fanout {Agenten einstellen, Zeitpläne festlegen} other {Art von Arbeit}}“ von „{before, select, off {Aus} draft {Entwurf} ask {Nachfragen} auto {Automatisch} start {Starteinstellung} other {andere Stufe}}“ auf „{after, select, off {Aus} draft {Entwurf} ask {Nachfragen} auto {Automatisch} start {Starteinstellung} other {andere Stufe}}“ geändert{scope, select, agent {{hasAgent, select, yes { für {agent}} other { für einen Agenten}}} other {}}{hasNote, select, yes {: „{note}“} other {}}",
                 "appSpecNewerAccepted": "<b>{actor}</b>: {hasVersion, select, yes {App-Spec-Datei der Version {version}} other {neuere App-Spec-Datei}}{hasWork, select, yes { für „{work}“} other {}} so akzeptiert, wie sie gelesen wird"
             },
             "seen": {

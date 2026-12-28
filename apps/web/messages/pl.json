@@ -6107,7 +6107,8 @@
                     "integrationWrite": "Zapis przez integrację",
                     "integrationKeyCreated": "Klucz integracji utworzony",
                     "integrationKeyRotated": "Klucz integracji zmieniony",
-                    "integrationKeyRevoked": "Klucz integracji unieważniony"
+                    "integrationKeyRevoked": "Klucz integracji unieważniony",
+                    "safetyRungChanged": "Poziom bezpieczeństwa zmieniony"
                 },
                 "statuses": {
                     "allStatuses": "Wszystkie statusy",
@@ -6356,6 +6357,7 @@
                 "deploymentCompleted": "<b>{actor}</b>: {status, select, pending {dodano do kolejki wdrożenie} in_progress {rozpoczęto wdrożenie} failed {nie powiodło się wdrożenie} cancelled {zatrzymano wdrożenie} other {zakończono wdrożenie}} {hasWork, select, yes {„{work}”} other {Work}}",
                 "generationCompleted": "<b>{actor}</b>: {status, select, pending {dodano do kolejki generowanie} in_progress {rozpoczęto generowanie} failed {nie powiodło się generowanie} cancelled {zatrzymano generowanie} other {zakończono generowanie}} {hasWork, select, yes {„{work}”} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b>: zsynchronizowano {hasSubject, select, yes {folder Memory „{subject}”} other {folder Memory}}",
+                "safetyRungChanged": "<b>{actor}</b>: zmieniono „{category, select, read_external {Przeglądanie internetu} write_internal {Pisanie w obszarze roboczym} write_destructive {Usuwanie bez kopii} message_internal {Wiadomości do mojego zespołu} message_external {E-maile do osób z zewnątrz} publish_external {Publikowanie lub scalanie} spend_metered {Wydawanie kredytów} spend_commitment {Zakupy, zwroty, przelewy pieniędzy} access_grant {Poszerzanie własnego dostępu} machine_run {Uruchamianie poleceń na komputerze} machine_admin {Zmiana na komputerze} agent_fanout {Zatrudnianie agentów, harmonogramy} other {rodzaj pracy}}” z „{before, select, off {Wyłączone} draft {Szkic} ask {Pytaj} auto {Automatycznie} start {Ustawienie początkowe} other {inny poziom}}” na „{after, select, off {Wyłączone} draft {Szkic} ask {Pytaj} auto {Automatycznie} start {Ustawienie początkowe} other {inny poziom}}”{scope, select, agent {{hasAgent, select, yes { dla {agent}} other { dla jednego agenta}}} other {}}{hasNote, select, yes {: „{note}”} other {}}",
                 "appSpecNewerAccepted": "<b>{actor}</b>: zaakceptowano {hasVersion, select, yes {plik App spec w wersji {version}} other {nowszy plik App spec}} w postaci, w jakiej jest odczytywany{hasWork, select, yes { dla „{work}”} other {}}"
             },
             "seen": {

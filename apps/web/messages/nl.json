@@ -6107,7 +6107,8 @@
                     "integrationWrite": "Schrijfactie via integratie",
                     "integrationKeyCreated": "Integratiesleutel gemaakt",
                     "integrationKeyRotated": "Integratiesleutel geroteerd",
-                    "integrationKeyRevoked": "Integratiesleutel ingetrokken"
+                    "integrationKeyRevoked": "Integratiesleutel ingetrokken",
+                    "safetyRungChanged": "Veiligheidsniveau gewijzigd"
                 },
                 "statuses": {
                     "allStatuses": "Alle statussen",
@@ -6356,6 +6357,7 @@
                 "deploymentCompleted": "<b>{actor}</b>: deployment van {hasWork, select, yes {“{work}”} other {een Work}} {status, select, pending {in de wachtrij gezet} in_progress {gestart} failed {mislukt} cancelled {gestopt} other {voltooid}}",
                 "generationCompleted": "<b>{actor}</b>: generatie van {hasWork, select, yes {“{work}”} other {een Work}} {status, select, pending {in de wachtrij gezet} in_progress {gestart} failed {mislukt} cancelled {gestopt} other {voltooid}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {Memory-map “{subject}”} other {Memory-map}} gesynchroniseerd",
+                "safetyRungChanged": "<b>{actor}</b>: “{category, select, read_external {Op het web surfen} write_internal {Schrijven in de werkruimte} write_destructive {Verwijderen zonder kopie} message_internal {Mijn team een bericht sturen} message_external {Mensen buiten de werkruimte mailen} publish_external {Publiceren of samenvoegen} spend_metered {Credits uitgeven} spend_commitment {Kopen, terugbetalen, geld verplaatsen} access_grant {De eigen toegang uitbreiden} machine_run {Opdrachten uitvoeren op een computer} machine_admin {Een computer wijzigen} agent_fanout {Agenten inhuren, schema’s instellen} other {soort werk}}” gewijzigd van “{before, select, off {Uit} draft {Concept} ask {Vragen} auto {Automatisch} start {Startinstelling} other {ander niveau}}” naar “{after, select, off {Uit} draft {Concept} ask {Vragen} auto {Automatisch} start {Startinstelling} other {ander niveau}}”{scope, select, agent {{hasAgent, select, yes { voor {agent}} other { voor één agent}}} other {}}{hasNote, select, yes {: “{note}”} other {}}",
                 "appSpecNewerAccepted": "<b>{actor}</b>: {hasVersion, select, yes {App-spec-bestand van versie {version}} other {nieuwer App-spec-bestand}}{hasWork, select, yes { voor “{work}”} other {}} geaccepteerd zoals het wordt gelezen"
             },
             "seen": {

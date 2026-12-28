@@ -6107,7 +6107,8 @@
                     "integrationWrite": "Ghi Tích hợp",
                     "integrationKeyCreated": "Khóa Tích hợp Đã Tạo",
                     "integrationKeyRotated": "Khóa Tích hợp Đã Xoay",
-                    "integrationKeyRevoked": "Khóa Tích hợp Đã Thu hồi"
+                    "integrationKeyRevoked": "Khóa Tích hợp Đã Thu hồi",
+                    "safetyRungChanged": "Đã Thay đổi Mức An toàn"
                 },
                 "statuses": {
                     "allStatuses": "Tất cả Trạng thái",
@@ -6356,6 +6357,7 @@
                 "deploymentCompleted": "<b>{actor}</b> {status, select, pending {đã xếp hàng đợi triển khai} in_progress {đã bắt đầu triển khai} failed {không thể triển khai} cancelled {đã dừng triển khai} other {đã triển khai}} {hasWork, select, yes {“{work}”} other {một Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {đã xếp hàng đợi tạo} in_progress {đã bắt đầu tạo} failed {không thể tạo} cancelled {đã dừng tạo} other {đã tạo xong}} {hasWork, select, yes {“{work}”} other {một Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> đã đồng bộ {hasSubject, select, yes {thư mục Memory “{subject}”} other {một thư mục Memory}}",
+                "safetyRungChanged": "<b>{actor}</b> đã đổi “{category, select, read_external {Duyệt web} write_internal {Ghi trong không gian làm việc} write_destructive {Xóa mà không có bản sao} message_internal {Nhắn tin cho nhóm của tôi} message_external {Gửi email cho người bên ngoài} publish_external {Xuất bản hoặc hợp nhất} spend_metered {Tiêu tín dụng} spend_commitment {Mua, hoàn tiền, chuyển tiền} access_grant {Mở rộng quyền truy cập của chính nó} machine_run {Chạy lệnh trên một máy tính} machine_admin {Thay đổi một máy tính} agent_fanout {Thuê Agent, đặt lịch chạy} other {một loại công việc}}” từ “{before, select, off {Tắt} draft {Bản nháp} ask {Hỏi} auto {Tự động} start {Cài đặt ban đầu} other {mức khác}}” thành “{after, select, off {Tắt} draft {Bản nháp} ask {Hỏi} auto {Tự động} start {Cài đặt ban đầu} other {mức khác}}”{scope, select, agent {{hasAgent, select, yes { cho {agent}} other { cho một Agent}}} other {}}{hasNote, select, yes {: “{note}”} other {}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> đã chấp nhận {hasVersion, select, yes {một tệp spec ứng dụng phiên bản {version}} other {một tệp spec ứng dụng mới hơn}} đúng như được đọc{hasWork, select, yes { cho “{work}”} other {}}"
             },
             "seen": {

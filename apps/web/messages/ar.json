@@ -6490,7 +6490,8 @@
                     "integrationWrite": "كتابة التكامل",
                     "integrationKeyCreated": "تم إنشاء مفتاح التكامل",
                     "integrationKeyRotated": "تم تدوير مفتاح التكامل",
-                    "integrationKeyRevoked": "تم إبطال مفتاح التكامل"
+                    "integrationKeyRevoked": "تم إبطال مفتاح التكامل",
+                    "safetyRungChanged": "تم تغيير مستوى الأمان"
                 },
                 "statuses": {
                     "allStatuses": "جميع الحالات",
@@ -6739,6 +6740,7 @@
                 "deploymentCompleted": "<b>{actor}</b> · {status, select, pending {في قائمة الانتظار: نشر} in_progress {بدأ نشر} failed {تعذّر نشر} cancelled {أُوقف نشر} other {تم نشر}} {hasWork, select, yes {«{work}»} other {Work}}",
                 "generationCompleted": "<b>{actor}</b> · {status, select, pending {في قائمة الانتظار: توليد} in_progress {بدأ توليد} failed {تعذّر توليد} cancelled {أُوقف توليد} other {اكتمل توليد}} {hasWork, select, yes {«{work}»} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> · تمت مزامنة {hasSubject, select, yes {مجلد Memory «{subject}»} other {مجلد Memory}}",
+                "safetyRungChanged": "<b>{actor}</b> · تم تغيير «{category, select, read_external {تصفّح الويب} write_internal {الكتابة داخل مساحة العمل} write_destructive {الحذف دون نسخة} message_internal {مراسلة فريقي} message_external {إرسال بريد إلى أشخاص خارجيين} publish_external {النشر أو الدمج} spend_metered {إنفاق الأرصدة} spend_commitment {الشراء ورد الأموال وتحويلها} access_grant {توسيع وصوله الخاص} machine_run {تشغيل أوامر على حاسوب} machine_admin {تغيير إعداد حاسوب} agent_fanout {توظيف وكلاء وضبط جداول زمنية} other {نوع من العمل}}» من «{before, select, off {مُعطَّل} draft {مسودة} ask {يسأل أولًا} auto {تلقائي} start {الإعداد الأولي} other {مستوى آخر}}» إلى «{after, select, off {مُعطَّل} draft {مسودة} ask {يسأل أولًا} auto {تلقائي} start {الإعداد الأولي} other {مستوى آخر}}»{scope, select, agent {{hasAgent, select, yes { لـ {agent}} other { لوكيل واحد}}} other {}}{hasNote, select, yes {: «{note}»} other {}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> · تم قبول {hasVersion, select, yes {ملف App spec بالإصدار {version}} other {ملف App spec أحدث}} كما يُقرأ{hasWork, select, yes { لـ «{work}»} other {}}"
             },
             "seen": {

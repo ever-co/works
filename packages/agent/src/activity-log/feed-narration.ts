@@ -30,7 +30,8 @@ type NarrationSource =
  *  - `text`   a sanitized string, plus a `has<Name>` = `yes` | `no` flag so a
  *             message can phrase the line with or without it;
  *  - `count`  a non-negative integer (for plural rules), plus the flag;
- *  - `choice` a lowercase token for a message `select`, `unknown` when the
+ *  - `choice` a lowercase token for a message `select` (a dotted id reads with
+ *             underscores, which a `select` key can hold), `unknown` when the
  *             value is missing or not token-shaped. Never free text.
  */
 type NarrationParamKind = 'text' | 'count' | 'choice';
@@ -223,6 +224,19 @@ export const FEED_NARRATORS: Readonly<Record<string, NarratorEntry>> = {
         key: 'memoryFolderSynced',
         params: { subject: detailsText('path') },
     },
+
+    // Safety
+    [ActivityActionType.SAFETY_RUNG_CHANGED]: {
+        key: 'safetyRungChanged',
+        params: {
+            category: detailsChoice('category'),
+            before: detailsChoice('before'),
+            after: detailsChoice('after'),
+            scope: detailsChoice('scopeType'),
+            agent: detailsText('agentName'),
+            note: detailsText('note'),
+        },
+    },
 };
 
 /**
@@ -335,7 +349,8 @@ export function narrate(activity: NarratableActivity, actorLabel: string | null)
     for (const [name, spec] of Object.entries(entry.params ?? {})) {
         const raw = readSource(activity, spec.source);
         if (spec.kind === 'choice') {
-            const token = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
+            const word = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
+            const token = word.replace(/\./g, '_');
             params[name] = CHOICE_TOKEN.test(token) ? token : 'unknown';
             continue;
         }

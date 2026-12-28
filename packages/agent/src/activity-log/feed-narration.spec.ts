@@ -199,6 +199,32 @@ describe('feed narration', () => {
         expect(Array.from(subject)).toHaveLength(FEED_NARRATION_PARAM_MAX_CHARS + 1);
     });
 
+    it('narrates a changed safety level with a category a message select can hold', () => {
+        const changed = row(ActivityActionType.SAFETY_RUNG_CHANGED, {
+            details: {
+                category: 'message.external',
+                before: 'ask',
+                after: 'draft',
+                scopeType: 'agent',
+                agentName: 'Scout',
+            },
+        });
+
+        expect(narrate(changed, null)).toEqual({
+            key: 'safetyRungChanged',
+            params: {
+                actor: '',
+                category: 'message_external',
+                before: 'ask',
+                after: 'draft',
+                scope: 'agent',
+                agent: 'Scout',
+                hasAgent: 'yes',
+                hasNote: 'no',
+            },
+        });
+    });
+
     it('emits a select-safe token for choice params and `unknown` for anything else', () => {
         expect(
             narrate(
