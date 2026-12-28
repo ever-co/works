@@ -520,6 +520,32 @@ describe('TasksList: the status filter of a long tab', () => {
         rerender(page({ withStatus: { status: 'blocked', tasks: null, total: 0 } }));
         expect(screen.getByText('We could not load your Tasks.')).toBeInTheDocument();
         expect(screen.queryByText(/No Tasks/)).toBeNull();
+        expect(screen.getByText(/– \/ 180/)).toBeInTheDocument();
+    });
+
+    it('shows the loaded Tasks of the next status while the server answers', async () => {
+        let answer = () => {};
+        replace.mockReturnValue(
+            new Promise<void>((resolve) => {
+                answer = resolve;
+            }),
+        );
+        search = 'status=blocked';
+        render(page({ withStatus: { status: 'blocked', tasks: [], total: 0 } }));
+
+        pick('To do');
+        expect(titles()).toEqual(['Loaded one', 'Loaded two']);
+        await act(async () => answer());
+    });
+
+    it('lets the router see the address that it writes itself', () => {
+        window.history.replaceState({ __NA: true }, '', '/works/work-1/tasks');
+        const write = vi.spyOn(window.history, 'replaceState');
+        render(page({ tasks: [...loaded, blocked[0]], total: 3 }));
+        pick('Blocked');
+        expect(write).toHaveBeenCalledTimes(1);
+        expect(write.mock.calls[0][0]).toBeNull();
+        write.mockRestore();
     });
 
     it('answers without the server once every Task is loaded, and still writes the address', () => {

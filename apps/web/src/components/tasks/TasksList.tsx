@@ -36,7 +36,7 @@ import {
     type TasksView,
 } from '@/lib/tasks-view';
 import { SCOPED_TASKS_STEP } from '@/lib/shown-rows';
-import { PageListLoadFailed } from '@/components/common/ListLoadFailed';
+import { NOT_KNOWN, PageListLoadFailed } from '@/components/common/ListLoadFailed';
 import { ShowMoreRows } from '@/components/common/ShowMoreRows';
 import { useTaskStatusFilter } from './use-task-status-filter';
 import {
@@ -357,8 +357,10 @@ export function TasksList({
     if (hasMoreTasks && !isFiltered) {
         countText = isolateLeftToRight(`${tasks.length} / ${total}`);
     }
+    const statusFailed = isFiltered && statusAnswer?.tasks === null;
     if (isFiltered && statusAnswer) {
-        countText = isolateLeftToRight(`${statusAnswer.total} / ${total}`);
+        const withThisStatus = statusFailed ? NOT_KNOWN : statusAnswer.total;
+        countText = isolateLeftToRight(`${withThisStatus} / ${total}`);
     }
 
     let emptyText = t('empty.title');
@@ -374,7 +376,6 @@ export function TasksList({
         }
     }
 
-    const statusFailed = isFiltered && statusAnswer?.tasks === null;
     // The end of a tab's list: of the Tasks with the chosen status, or of all of them.
     const listEnd =
         isFiltered && statusAnswer

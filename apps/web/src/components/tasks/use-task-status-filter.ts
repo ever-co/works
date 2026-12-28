@@ -25,7 +25,8 @@ function onlyWithStatus(tasks: Task[], status: TaskStatusChoice): Task[] {
 
 /**
  * The status pills of a list. The loaded Tasks answer as long as they are all there. Otherwise the
- * server is asked through the address; until it answers, the list keeps the rows it had.
+ * server is asked through the address; until it answers, the list keeps the rows it had, or shows
+ * the loaded Tasks with that status when it had none.
  */
 export function useTaskStatusFilter({
     tasks,
@@ -51,7 +52,8 @@ export function useTaskStatusFilter({
 
     let rows = loadedRows;
     if (answer) rows = answer.tasks ?? [];
-    if (isLoading) rows = rowsBefore;
+    const hasRowsBefore = rowsBefore.length > 0;
+    if (isLoading && hasRowsBefore) rows = rowsBefore;
 
     const selectStatus = (next: TaskStatusChoice) => {
         setRowsBefore(rows);
@@ -66,7 +68,8 @@ export function useTaskStatusFilter({
 
         const isAnswered = next === 'all' || hasEveryTask || served?.status === next;
         if (isAnswered && !isAsking) {
-            window.history.replaceState(window.history.state, '', address);
+            // With the state that is there the router would not learn the new address.
+            window.history.replaceState(null, '', address);
             return;
         }
         startAsking(() => router.replace(address, { scroll: false }));
