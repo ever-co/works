@@ -9,6 +9,9 @@ import React, { type ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
+vi.mock('./company-documents/NewCompanyDocumentButton', () => ({
+    NewCompanyDocumentButton: () => <button type="button">new company document</button>,
+}));
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
     useLocale: () => 'en',
