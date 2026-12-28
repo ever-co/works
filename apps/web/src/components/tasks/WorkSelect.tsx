@@ -4,26 +4,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Inbox } from 'lucide-react';
 import { Select } from '@/components/ui/select';
-import { getWorks } from '@/app/actions/dashboard/works';
 import { cn } from '@/lib/utils/cn';
 import { normalizeWorkKind, WORK_KINDS, WORK_KIND_PRESENTATION } from '@/lib/work-kinds/catalog';
 import { readableErrorMessage } from '@/lib/readable-error-message';
-
-/** Matches the bulk Work read the Teams page already does. */
-const WORK_PICKER_LIMIT = 100;
-/**
- * `ownedOnly` filters on the client (the list API has no role filter), so a
- * first page full of Works shared with the caller could hide their own. Such a
- * picker reads on, page by page, up to this many Works.
- */
-const OWNED_PICKER_MAX_WORKS = 1000;
-
-interface WorkOption {
-    id: string;
-    name: string;
-    kind: string | null;
-    userRole?: string;
-}
+import { readWorkOptions, type WorkOption } from './work-options';
 
 const NO_WORK_ICON = 'none';
 
@@ -63,6 +47,11 @@ export interface WorkSelectProps {
     readonly ownedOnly?: boolean;
 }
 
+function countOffered(works: readonly WorkOption[], ownedOnly: boolean): number {
+    if (!ownedOnly) return works.length;
+    return works.filter((w) => w.userRole === 'owner').length;
+}
+
 export function WorkSelect({
     value,
     onValueChange,
@@ -86,49 +75,16 @@ export function WorkSelect({
         let cancelled = false;
         void (async () => {
             try {
-                // One kind asked for: the API filters, so the first page holds only that kind
-                // (an account with many Works of other kinds still sees its App Works).
-                const kindQuery = kinds && kinds.length === 1 ? { kind: kinds[0] } : {};
-                const res = await getWorks({ limit: WORK_PICKER_LIMIT, ...kindQuery });
+                const read = await readWorkOptions({
+                    kinds,
+                    ownedOnly,
+                    isCancelled: () => cancelled,
+                });
                 if (cancelled) return;
-                if (res.success) {
-                    // Keyed by id: a Work updated between two page reads moves
-                    // up the `updatedAt` order and could otherwise appear twice.
-                    const byId = new Map(res.works.map((w) => [w.id, w]));
-                    let page: Awaited<ReturnType<typeof getWorks>> = res;
-                    let offset = res.works.length;
-                    while (
-                        ownedOnly &&
-                        page.works.length === WORK_PICKER_LIMIT &&
-                        offset < res.total &&
-                        offset < OWNED_PICKER_MAX_WORKS
-                    ) {
-                        page = await getWorks({ limit: WORK_PICKER_LIMIT, offset, ...kindQuery });
-                        if (cancelled) return;
-                        if (!page.success) {
-                            // Keep the Works already read; say the list may be short.
-                            setLoadError(page.error ?? '');
-                            break;
-                        }
-                        offset += page.works.length;
-                        for (const w of page.works) byId.set(w.id, w);
-                    }
-                    const loaded = [...byId.values()]
-                        .map((w) => ({
-                            id: w.id,
-                            name: w.name,
-                            kind: w.kind ?? null,
-                            userRole: w.userRole,
-                        }))
-                        .filter((w) => !kinds || (w.kind !== null && kinds.includes(w.kind)));
-                    setWorks(loaded);
-                    onLoaded?.(
-                        ownedOnly
-                            ? loaded.filter((w) => w.userRole === 'owner').length
-                            : loaded.length,
-                    );
-                } else {
-                    setLoadError(res.error ?? '');
+                setLoadError(read.error);
+                if (read.isRead) {
+                    setWorks(read.works);
+                    onLoaded?.(countOffered(read.works, ownedOnly));
                 }
             } catch (err) {
                 if (!cancelled) {
