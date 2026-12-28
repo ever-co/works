@@ -430,6 +430,43 @@ describe('EventSourcePullService', () => {
             },
         );
 
+        it('names the parts it could not read, once each, and reads the rest', async () => {
+            const plugin = addBackfillSource('notion-connector');
+            const notShared = Object.assign(new Error('not shared'), { status: 403 });
+            const failedParts = [{ part: 'Orders', error: notShared }];
+            const events = [makeEnvelope('notion-connector', 'old-1')];
+            plugin.backfill
+                .mockResolvedValueOnce({ events: [], failedParts, nextCursor: 'page-2' })
+                .mockResolvedValueOnce({ events, failedParts, complete: true });
+
+            const result = await makeService().backfillSource('user-1', 'notion-connector', WINDOW);
+
+            expect(result).toMatchObject({ inserted: 1, complete: true });
+            expect(result.stoppedBy).toBeUndefined();
+            expect(result.unreadParts).toEqual([{ part: 'Orders', reason: 'permission_missing' }]);
+        });
+
+        it('stops at a part whose refusal concerns the whole source, and asks it again later', async () => {
+            const plugin = addBackfillSource('notion-connector');
+            const slowDown = Object.assign(new Error('slow down'), { status: 429 });
+            plugin.backfill
+                .mockResolvedValueOnce({ events: [], nextCursor: 'page-2' })
+                .mockResolvedValueOnce({
+                    events: [],
+                    failedParts: [{ part: 'Orders', error: slowDown }],
+                    nextCursor: 'page-3',
+                });
+
+            const result = await makeService().backfillSource('user-1', 'notion-connector', WINDOW);
+
+            expect(result).toMatchObject({
+                complete: false,
+                nextCursor: 'page-2',
+                stoppedBy: 'rate_limited',
+                unreadParts: [],
+            });
+        });
+
         it('keeps what was read when the service stops answering, and says why', async () => {
             const plugin = addBackfillSource('zoom-connector');
             const events = [makeEnvelope('zoom-connector', 'old-1')];

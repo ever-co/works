@@ -25,15 +25,24 @@ export interface SourceBackfillSupport {
 /** Why a run stopped before it was through. */
 export type SourceBackfillStop = EventSourceFailureReason | 'not_configured';
 
+/** A part of the source (a calendar, a database) that a run could not read while it read the rest. */
+export interface SourceBackfillUnreadPart {
+	/** Its name for the person, as it stands in the settings of the source. */
+	part: string;
+	reason: EventSourceFailureReason;
+}
+
 export interface SourceBackfillResult {
 	inserted: number;
 	/** Items that were here before the run. */
 	duplicates: number;
 	/** Items that are malformed, too large, or left out by the operator's filter. */
 	leftOut: number;
-	/** True when nothing older is left in the days asked for. */
+	/** True when nothing older is left in the days asked for, apart from the parts in `unreadParts`. */
 	complete: boolean;
 	/** Where the next run goes on. Only handed back as it is. */
 	nextCursor?: string;
 	stoppedBy?: SourceBackfillStop;
+	/** Only present when there are any. */
+	unreadParts?: SourceBackfillUnreadPart[];
 }

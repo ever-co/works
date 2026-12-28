@@ -21,6 +21,7 @@ describe('SourceBackfillService', () => {
         filtered: 2,
         complete: false,
         nextCursor: 'page-21',
+        unreadParts: [],
     };
 
     let heldKeys: Set<string>;
@@ -64,6 +65,15 @@ describe('SourceBackfillService', () => {
             complete: false,
             nextCursor: 'page-21',
         });
+    });
+
+    it('names the parts of the source that could not be read', async () => {
+        const unreadParts = [{ part: 'Orders', reason: 'permission_missing' }];
+        sources.backfillSource.mockResolvedValue({ ...READ, unreadParts });
+
+        const answer = await service.run('tom', 'notion-connector', { days: 7 });
+
+        expect(answer.unreadParts).toEqual(unreadParts);
     });
 
     it('refuses a second run for the same person and source, and only for them', async () => {

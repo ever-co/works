@@ -272,11 +272,22 @@ describe('GoogleWorkspaceConnectorPlugin', () => {
 			await expect(plugin.pullEvents({ since: '2026-07-20T00:00:00.000Z', settings })).rejects.toThrow('no');
 		});
 
-		it('fails a backfill that cannot read a part of what was asked for', async () => {
+		it('names the part a backfill cannot read, and goes on with the next one', async () => {
 			listDriveFilesMock.mockRejectedValueOnce(new Error('no'));
-			await expect(plugin.backfill({ since: '2026-07-20T00:00:00.000Z', settings: SETTINGS })).rejects.toThrow(
-				'no'
-			);
+			const since = '2026-07-20T00:00:00.000Z';
+			const first = await plugin.backfill({ since, settings: SETTINGS });
+			expect(first.failedParts?.map(({ part }) => part)).toEqual(['Google Drive']);
+			expect(first.complete).toBeUndefined();
+
+			listCalendarEventsMock.mockResolvedValueOnce({ items: [] });
+			const second = await plugin.backfill({ since, cursor: first.nextCursor, settings: SETTINGS });
+			expect(second).toEqual({ events: [], complete: true });
+		});
+
+		it('fails a backfill whose only part cannot be read', async () => {
+			listDriveFilesMock.mockRejectedValueOnce(new Error('no'));
+			const backfill = plugin.backfill({ since: '2026-07-20T00:00:00.000Z', settings: DRIVE_ONLY });
+			await expect(backfill).rejects.toThrow('no');
 		});
 
 		it('first pull with backfill off uses a now-anchored window (no history)', async () => {

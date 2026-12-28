@@ -8,6 +8,7 @@ import {
     type EventSourceFailure,
     type EventSourceFailureReason,
     type SourceBackfillStop,
+    type SourceBackfillUnreadPart,
 } from '@ever-works/contracts';
 import type {
     EventSourceBackfillInput,
@@ -83,6 +84,8 @@ export interface BackfillSourceResult {
     nextCursor?: string;
     /** Why the source stopped answering. What was read before is kept, and `nextCursor` goes on there. */
     stoppedBy?: SourceBackfillStop;
+    /** The parts this run could not read while it read the rest. */
+    unreadParts: SourceBackfillUnreadPart[];
 }
 
 /** Whether `backfillSource()` can read anything for a person. */
@@ -639,7 +642,9 @@ export class EventSourcePullService {
      * Bounded: at most `pageBudget` pages per run and no new page after
      * {@link BACKFILL_NEW_PAGES_FOR_MS}; a window that needs more comes
      * back with `nextCursor` for the caller to resume. A source that stops
-     * answering ends the run with `stoppedBy` and keeps what was read.
+     * answering ends the run with `stoppedBy` and keeps what was read. A
+     * part of it that cannot be read is named in `unreadParts`, and the run
+     * goes on with the next one.
      * `supported: false` (not an error) is the answer for a connector
      * that does not implement the optional method.
      *
@@ -661,6 +666,7 @@ export class EventSourcePullService {
             rejected: 0,
             filtered: 0,
             complete: false,
+            unreadParts: [],
         };
 
         if (!this.registry || !this.settingsService) {
@@ -699,6 +705,7 @@ export class EventSourcePullService {
                 const ask = () => plugin.backfill(input);
                 const answer = await this.askSource(source, input, ask, timeLeft);
                 sweep = answer.pull;
+                this.nameUnreadParts(source, sweep, result.unreadParts);
             } catch (error) {
                 if (!(error instanceof EventSourceCallError)) throw error;
                 // The pages before this one are here: the next run takes over the late answer.
@@ -735,6 +742,22 @@ export class EventSourcePullService {
 
         if (cursor) result.nextCursor = cursor;
         return result;
+    }
+
+    /** Throws when the reason concerns the whole source: it would refuse the next parts as well. */
+    private nameUnreadParts(
+        source: string,
+        { failedParts = [] }: EventSourceBackfillResult,
+        unreadParts: SourceBackfillUnreadPart[],
+    ): void {
+        for (const { part, error } of failedParts) {
+            const reason = eventSourceFailureReason(error);
+            if (!REASONS_OF_ONE_PART.includes(reason)) throw new EventSourceCallError(error);
+
+            this.logger.warn(`Part "${part}" of ${source} failed: ${textOf(error)}`);
+            const isNamed = unreadParts.some((unread) => unread.part === part);
+            if (!isNamed) unreadParts.push({ part, reason });
+        }
     }
 
     /** Whether `backfillSource()` can read anything for this person, without asking the service. */

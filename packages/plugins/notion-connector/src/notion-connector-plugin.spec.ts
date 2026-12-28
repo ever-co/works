@@ -621,6 +621,20 @@ describe('NotionConnectorPlugin', () => {
 			expect(later.nextCursor).toBeDefined();
 		});
 
+		it('names a database it cannot read, although the rest is complete', async () => {
+			const notShared = Object.assign(new Error('not shared'), { code: 'object_not_found', status: 404 });
+			databasesRetrieveMock.mockRejectedValueOnce(notShared);
+			dataSourcesQueryMock.mockResolvedValue({ results: [], has_more: false, next_cursor: null });
+
+			const result = await plugin.backfill({
+				since: '2026-05-01T00:00:00.000Z',
+				settings: { ...SETTINGS, databaseIds: 'db-a, db-b' }
+			});
+
+			expect(result.complete).toBe(true);
+			expect(result.failedParts?.map(({ part }) => part)).toEqual(['db-a']);
+		});
+
 		it('rejects a malformed window loudly instead of sweeping something arbitrary', async () => {
 			await expect(plugin.backfill({ since: 'last week', settings: SETTINGS })).rejects.toThrow(/valid ISO 8601/);
 		});

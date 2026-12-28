@@ -656,12 +656,8 @@ export class GoogleWorkspaceConnectorPlugin implements IConnectorPlugin, IEventS
 			cursor,
 			...(input.settings ? { settings: input.settings } : {})
 		});
-		const [failedPart] = page.failedParts ?? [];
-		if (failedPart) throw failedPart.error;
 
-		return page.nextCursor
-			? { events: page.events, nextCursor: page.nextCursor }
-			: { events: page.events, complete: true };
+		return page.nextCursor ? page : { ...page, complete: true };
 	}
 
 	/**

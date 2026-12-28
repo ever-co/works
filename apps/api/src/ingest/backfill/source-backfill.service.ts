@@ -38,6 +38,7 @@ function toAnswer(run: BackfillSourceResult): SourceBackfillResult {
     };
     if (run.nextCursor) answer.nextCursor = run.nextCursor;
     if (run.stoppedBy) answer.stoppedBy = run.stoppedBy;
+    if (run.unreadParts.length > 0) answer.unreadParts = run.unreadParts;
     return answer;
 }
 
