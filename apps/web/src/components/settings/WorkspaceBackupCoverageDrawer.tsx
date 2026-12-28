@@ -18,7 +18,7 @@ import { backupFileName } from './workspace-backup.shared';
 
 const BACKUP_FORMAT_DOCS_URL = 'https://docs.ever.works/features/workspace-backup';
 
-const CELL = 'py-1.5 pe-3 text-start align-top';
+const CELL = 'py-1.5 pe-2 last:pe-0 sm:pe-3 text-start align-top';
 
 function statusClass(status: BackupDomainReport['status']): string {
     if (status === 'failed') return 'text-danger';
@@ -61,7 +61,7 @@ function SectionTable({ sections }: { sections: readonly BackupDomainReport[] })
     const t = useTranslations('dashboard.settings.data.backup.coverage');
     return (
         <div className="overflow-x-auto">
-            <table className="w-full min-w-96 text-xs text-text-secondary dark:text-text-secondary-dark">
+            <table className="w-full text-xs text-text-secondary dark:text-text-secondary-dark">
                 <thead className="text-[11px] text-text-muted dark:text-text-muted-dark">
                     <tr>
                         <th scope="col" className={cn(CELL, 'font-medium')}>
