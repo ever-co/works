@@ -10881,6 +10881,14 @@
                             "succeeded": "Extrahiert",
                             "skipped": "Nicht extrahierbar",
                             "failed": "Extraktion fehlgeschlagen"
+                        },
+                        "recordingProblem": {
+                            "noProvider": "Es ist kein KI-Anbieter eingerichtet, der Sprache in Text umwandelt. Richten Sie unter „Plugins“ einen ein und versuchen Sie es dann erneut.",
+                            "tooLarge": "Die Aufnahme ist zu groß: Auf einmal lassen sich höchstens 25 MB in Text umwandeln. Teilen Sie sie in kürzere Abschnitte und laden Sie jeden davon hoch.",
+                            "noConverter": "Diese Aufnahme müsste konvertiert werden, was diese Installation nicht anbietet. Laden Sie sie als MP3, M4A, WAV oder MP4 mit höchstens 25 MB hoch.",
+                            "noSound": "In dieser Datei wurde kein Ton gefunden, es gibt also nichts in Text umzuwandeln.",
+                            "noSpeech": "In dieser Aufnahme war keine Sprache zu hören.",
+                            "failed": "Die Aufnahme konnte nicht in Text umgewandelt werden. Versuchen Sie es erneut, und prüfen Sie bei einem weiteren Fehler den KI-Anbieter unter „Plugins“."
                         }
                     },
                     "editor": {

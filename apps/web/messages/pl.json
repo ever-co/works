@@ -10640,6 +10640,14 @@
                             "succeeded": "Wyodrębniono",
                             "skipped": "Nie do wyodrębnienia",
                             "failed": "Wyodrębnianie nie powiodło się"
+                        },
+                        "recordingProblem": {
+                            "noProvider": "Nie skonfigurowano dostawcy AI, który zamienia mowę na tekst. Skonfiguruj go w sekcji Wtyczki i spróbuj ponownie.",
+                            "tooLarge": "Nagranie jest za duże: jednorazowo można zamienić na tekst najwyżej 25 MB. Podziel je na krótsze części i prześlij każdą z nich.",
+                            "noConverter": "To nagranie wymaga konwersji, której ta instalacja nie oferuje. Prześlij je jako MP3, M4A, WAV lub MP4 o rozmiarze do 25 MB.",
+                            "noSound": "W tym pliku nie znaleziono dźwięku, więc nie ma czego zamienić na tekst.",
+                            "noSpeech": "W tym nagraniu nie słychać mowy.",
+                            "failed": "Nie udało się zamienić nagrania na tekst. Spróbuj ponownie, a jeśli znów się nie uda, sprawdź dostawcę AI w sekcji Wtyczki."
                         }
                     },
                     "editor": {

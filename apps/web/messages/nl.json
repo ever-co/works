@@ -10640,6 +10640,14 @@
                             "succeeded": "Geëxtraheerd",
                             "skipped": "Niet extraheerbaar",
                             "failed": "Extractie mislukt"
+                        },
+                        "recordingProblem": {
+                            "noProvider": "Er is geen AI-provider ingesteld die spraak in tekst omzet. Stel er een in onder Plug-ins en probeer het daarna opnieuw.",
+                            "tooLarge": "De opname is te groot: er kan maximaal 25 MB tegelijk in tekst worden omgezet. Knip de opname in kortere delen en upload elk deel.",
+                            "noConverter": "Deze opname moet worden geconverteerd en dat biedt deze installatie niet. Upload de opname als MP3, M4A, WAV of MP4 van maximaal 25 MB.",
+                            "noSound": "Er is geen geluid gevonden in dit bestand, dus er is niets om in tekst om te zetten.",
+                            "noSpeech": "Er is geen spraak te horen in deze opname.",
+                            "failed": "De opname kon niet in tekst worden omgezet. Probeer het opnieuw en controleer de AI-provider onder Plug-ins als het weer mislukt."
                         }
                     },
                     "editor": {
