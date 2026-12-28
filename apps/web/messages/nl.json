@@ -4387,7 +4387,6 @@
             },
             "sections": {
                 "settings": "Missie-instellingen",
-                "guardrails": "Overschrijving van vangrails",
                 "liveRuns": "Actieve runs",
                 "ideas": "Ideeën",
                 "relatedWorks": "Gerelateerde Works",
@@ -4425,8 +4424,22 @@
                 "saved": "Missie bijgewerkt"
             },
             "guardrails": {
-                "activeOverride": "Er zijn aangepaste vangrails actief voor deze Missie.",
-                "inheriting": "Geen overschrijvingen ingesteld: je globale vangrails voor Work-agenten worden gebruikt."
+                "title": "Vangrails",
+                "approvalOn": "Nieuwe taken wachten in de Backlog op je goedkeuring.",
+                "budgetLabel": "Max. budget per run",
+                "amountNeeded": "{field}: voer een waarde in van {min} tot en met {max}",
+                "save": "Opslaan",
+                "cancel": "Annuleren",
+                "remove": "Verwijderen",
+                "edit": "Vangrails bewerken",
+                "saved": "Vangrails opgeslagen",
+                "saveError": "De vangrails konden niet worden opgeslagen. Probeer het opnieuw.",
+                "none": "Er zijn geen vangrails ingesteld: nieuwe taken starten meteen en deze Missie begrenst niet wat een run uitgeeft.",
+                "othersKept": "Deze Missie bewaart ook andere vangrails. Ze blijven bewaard, maar hebben geen effect op de runs.",
+                "approvalLabel": "Goedkeuring vragen voordat nieuwe taken starten",
+                "approvalNeedsTasks": "Dit telt alleen als deze Missie taken aanmaakt. Dat kies je onder “{section}”.",
+                "budgetOn": "Een run op een van je computers kan hoogstens {amount} uitgeven.",
+                "budgetHint": "Runs op je computers stoppen bij dit bedrag. Runs in de cloud houden zich aan het budget van hun agent. Laat het veld leeg voor geen limiet."
             },
             "runBudget": {
                 "label": "Uitgavenlimiet per uitvoering (USD)",

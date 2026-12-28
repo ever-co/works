@@ -4418,7 +4418,6 @@
             },
             "sections": {
                 "settings": "Missionseinstellungen",
-                "guardrails": "Guardrail-Überschreibung",
                 "liveRuns": "Laufende Ausführungen",
                 "ideas": "Ideen",
                 "relatedWorks": "Zugehörige Works",
@@ -4456,8 +4455,22 @@
                 "saved": "Mission aktualisiert"
             },
             "guardrails": {
-                "activeOverride": "Für diese Mission sind benutzerdefinierte Guardrail-Überschreibungen aktiv.",
-                "inheriting": "Keine Überschreibungen festgelegt: Es gelten Ihre globalen Guardrails für den Work-Agenten."
+                "title": "Guardrails",
+                "approvalOn": "Neue Aufgaben warten im Backlog auf Ihre Freigabe.",
+                "budgetLabel": "Max. Budget pro Ausführung",
+                "amountNeeded": "{field}: Geben Sie einen Wert von {min} bis {max} ein",
+                "save": "Speichern",
+                "cancel": "Abbrechen",
+                "remove": "Entfernen",
+                "edit": "Guardrails bearbeiten",
+                "saved": "Guardrails gespeichert",
+                "saveError": "Die Guardrails konnten nicht gespeichert werden. Versuchen Sie es erneut.",
+                "none": "Keine Guardrails festgelegt: Neue Aufgaben starten sofort, und diese Mission begrenzt die Kosten einer Ausführung nicht.",
+                "othersKept": "Diese Mission speichert noch weitere Guardrails. Sie bleiben erhalten, wirken sich aber nicht auf ihre Ausführungen aus.",
+                "approvalLabel": "Freigabe verlangen, bevor neue Aufgaben starten",
+                "approvalNeedsTasks": "Das gilt nur, wenn diese Mission Aufgaben anlegt. Das wählen Sie unter „{section}“.",
+                "budgetOn": "Eine Ausführung auf einem Ihrer Computer darf höchstens {amount} ausgeben.",
+                "budgetHint": "Ausführungen auf Ihren Computern stoppen bei diesem Betrag. Für Ausführungen in der Cloud gilt das Budget ihres Agents. Lassen Sie das Feld leer, wenn es keine Grenze geben soll."
             },
             "runBudget": {
                 "label": "Ausgabenobergrenze pro Ausführung (USD)",

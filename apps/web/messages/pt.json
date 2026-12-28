@@ -4387,7 +4387,6 @@
             },
             "sections": {
                 "settings": "Configurações da Missão",
-                "guardrails": "Substituição de salvaguardas",
                 "liveRuns": "Execuções em andamento",
                 "ideas": "Ideias",
                 "relatedWorks": "Works relacionados",
@@ -4425,8 +4424,22 @@
                 "saved": "Missão atualizada"
             },
             "guardrails": {
-                "activeOverride": "Há substituições personalizadas de salvaguardas ativas nesta Missão.",
-                "inheriting": "Nenhuma substituição definida: são usadas as suas salvaguardas globais do Agente Work."
+                "title": "Salvaguardas",
+                "approvalOn": "Novas tarefas aguardam sua aprovação no Backlog.",
+                "budgetLabel": "Orçamento máximo por execução",
+                "amountNeeded": "{field}: digite um valor de {min} a {max}",
+                "save": "Salvar",
+                "cancel": "Cancelar",
+                "remove": "Remover",
+                "edit": "Editar salvaguardas",
+                "saved": "Salvaguardas salvas",
+                "saveError": "Não foi possível salvar as salvaguardas. Tente novamente.",
+                "none": "Nenhuma salvaguarda definida: novas tarefas começam na hora, e esta Missão não limita o gasto de uma execução.",
+                "othersKept": "Esta Missão também guarda outras salvaguardas. Elas são mantidas, mas não afetam as execuções.",
+                "approvalLabel": "Exigir aprovação antes de novas tarefas começarem",
+                "approvalNeedsTasks": "Só vale quando esta Missão registra tarefas, o que você escolhe em “{section}”.",
+                "budgetOn": "Uma execução em um dos seus computadores pode gastar no máximo {amount}.",
+                "budgetHint": "As execuções nos seus computadores param nesse valor. As execuções na nuvem seguem o orçamento do agente. Deixe o campo vazio para não ter limite."
             },
             "runBudget": {
                 "label": "Limite de gasto por execução (USD)",

@@ -4387,7 +4387,6 @@
             },
             "sections": {
                 "settings": "Ustawienia Misji",
-                "guardrails": "Nadpisanie barier ochronnych",
                 "liveRuns": "Trwające uruchomienia",
                 "ideas": "Pomysły",
                 "relatedWorks": "Powiązane Works",
@@ -4425,8 +4424,22 @@
                 "saved": "Misja zaktualizowana"
             },
             "guardrails": {
-                "activeOverride": "W tej Misji obowiązują niestandardowe nadpisania barier ochronnych.",
-                "inheriting": "Brak nadpisań: używane są Twoje globalne bariery ochronne dla agentów Work."
+                "title": "Bariery ochronne",
+                "approvalOn": "Nowe zadania czekają w Backlogu na Twoją akceptację.",
+                "budgetLabel": "Maks. budżet na uruchomienie",
+                "amountNeeded": "{field}: wpisz wartość od {min} do {max}",
+                "save": "Zapisz",
+                "cancel": "Anuluj",
+                "remove": "Usuń",
+                "edit": "Edytuj bariery ochronne",
+                "saved": "Bariery ochronne zapisane",
+                "saveError": "Nie udało się zapisać barier ochronnych. Spróbuj ponownie.",
+                "none": "Nie ustawiono barier ochronnych: nowe zadania zaczynają się od razu, a ta Misja nie ogranicza wydatków uruchomienia.",
+                "othersKept": "Ta Misja przechowuje też inne bariery ochronne. Pozostają zapisane, ale nie wpływają na jej uruchomienia.",
+                "approvalLabel": "Wymagaj akceptacji przed rozpoczęciem nowych zadań",
+                "approvalNeedsTasks": "Działa tylko wtedy, gdy ta Misja zapisuje zadania. Wybierasz to w sekcji „{section}”.",
+                "budgetOn": "Uruchomienie na jednym z Twoich komputerów może wydać najwyżej {amount}.",
+                "budgetHint": "Uruchomienia na Twoich komputerach zatrzymują się przy tej kwocie. Uruchomienia w chmurze trzymają się budżetu swojego agenta. Zostaw pole puste, jeśli nie chcesz limitu."
             },
             "runBudget": {
                 "label": "Limit wydatków na uruchomienie (USD)",

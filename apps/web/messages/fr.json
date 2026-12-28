@@ -4418,7 +4418,6 @@
             },
             "sections": {
                 "settings": "Paramètres de la Mission",
-                "guardrails": "Remplacement des garde-fous",
                 "liveRuns": "Exécutions en cours",
                 "ideas": "Idées",
                 "relatedWorks": "Works associés",
@@ -4456,8 +4455,22 @@
                 "saved": "Mission mise à jour"
             },
             "guardrails": {
-                "activeOverride": "Des remplacements personnalisés des garde-fous sont actifs sur cette Mission.",
-                "inheriting": "Aucun remplacement défini : vos garde-fous globaux de l’Agent Work s’appliquent."
+                "title": "Barrières de sécurité",
+                "approvalOn": "Les nouvelles tâches attendent votre approbation dans « En attente ».",
+                "budgetLabel": "Max de budget par exécution",
+                "amountNeeded": "{field} : saisissez une valeur entre {min} et {max}",
+                "save": "Enregistrer",
+                "cancel": "Annuler",
+                "remove": "Retirer",
+                "edit": "Modifier les barrières de sécurité",
+                "saved": "Barrières de sécurité enregistrées",
+                "saveError": "Impossible d’enregistrer les barrières de sécurité. Réessayez.",
+                "none": "Aucune barrière de sécurité définie : les nouvelles tâches commencent aussitôt et cette Mission ne limite pas les dépenses d’une exécution.",
+                "othersKept": "Cette Mission conserve aussi d’autres barrières de sécurité. Elles restent enregistrées, mais n’ont aucun effet sur ses exécutions.",
+                "approvalLabel": "Demander une approbation avant le début des nouvelles tâches",
+                "approvalNeedsTasks": "Cela ne compte que si cette Mission crée des tâches, ce qui se choisit dans « {section} ».",
+                "budgetOn": "Une exécution sur l’un de vos ordinateurs peut dépenser au maximum {amount}.",
+                "budgetHint": "Les exécutions sur vos ordinateurs s’arrêtent à ce montant. Les exécutions dans le cloud suivent le budget de leur agent. Laissez le champ vide pour ne pas fixer de limite."
             },
             "runBudget": {
                 "label": "Plafond de dépenses par exécution (USD)",

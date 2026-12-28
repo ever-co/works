@@ -4387,7 +4387,6 @@
             },
             "sections": {
                 "settings": "Impostazioni della Missione",
-                "guardrails": "Sostituzione dei guardrail",
                 "liveRuns": "Esecuzioni in corso",
                 "ideas": "Idee",
                 "relatedWorks": "Works correlati",
@@ -4425,8 +4424,22 @@
                 "saved": "Missione aggiornata"
             },
             "guardrails": {
-                "activeOverride": "Su questa Missione sono attive sostituzioni personalizzate dei guardrail.",
-                "inheriting": "Nessuna sostituzione impostata: si usano i tuoi guardrail globali del Work Agent."
+                "title": "Guardrail",
+                "approvalOn": "I nuovi task attendono la tua approvazione nel Backlog.",
+                "budgetLabel": "Budget massimo per esecuzione",
+                "amountNeeded": "{field}: inserisci un valore compreso tra {min} e {max}",
+                "save": "Salva",
+                "cancel": "Annulla",
+                "remove": "Rimuovi",
+                "edit": "Modifica i guardrail",
+                "saved": "Guardrail salvati",
+                "saveError": "Impossibile salvare i guardrail. Riprova.",
+                "none": "Nessun guardrail impostato: i nuovi task iniziano subito e questa Missione non limita la spesa di un’esecuzione.",
+                "othersKept": "Questa Missione conserva anche altri guardrail. Restano salvati, ma non hanno effetto sulle sue esecuzioni.",
+                "approvalLabel": "Chiedi l’approvazione prima che i nuovi task inizino",
+                "approvalNeedsTasks": "Vale solo quando questa Missione registra task: lo scegli in «{section}».",
+                "budgetOn": "Un’esecuzione su uno dei tuoi computer può spendere al massimo {amount}.",
+                "budgetHint": "Le esecuzioni sui tuoi computer si fermano a questo importo. Le esecuzioni nel cloud seguono il budget del loro agente. Lascia vuoto il campo per non avere limiti."
             },
             "runBudget": {
                 "label": "Limite di spesa per esecuzione (USD)",

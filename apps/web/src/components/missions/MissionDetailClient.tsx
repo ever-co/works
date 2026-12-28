@@ -15,7 +15,6 @@ import {
     Play,
     PlayCircle,
     Settings as SettingsIcon,
-    Shield,
     Target,
     Trash2,
     TriangleAlertIcon,
@@ -63,6 +62,7 @@ import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
 import { MISSION_TITLE_MAX_LENGTH, MissionEditDialog } from './MissionEditDialog';
 import { MissionRunBudgetField } from './MissionRunBudgetField';
 import { MissionActivityPanel } from './MissionActivityPanel';
+import { MissionGuardrailsCard } from './MissionGuardrailsCard';
 import { MissionLiveRunsPanel } from './MissionLiveRunsPanel';
 import { MissionTeamPanel } from './MissionTeamPanel';
 import {
@@ -796,18 +796,11 @@ export function MissionDetailClient({
                     />
 
                     {/* ── Guardrails ───────────────────────────────────── */}
-                    <section className={sectionCard}>
-                        <SectionHeader icon={Shield} title={t('sections.guardrails')} />
-                        <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                            {mission.guardrailsOverride &&
-                            Object.keys(mission.guardrailsOverride).length > 0
-                                ? t('guardrails.activeOverride')
-                                : t('guardrails.inheriting')}
-                        </p>
-                        {canEdit && (
-                            <MissionRunBudgetField mission={mission} onMissionChange={setMission} />
-                        )}
-                    </section>
+                    <MissionGuardrailsCard
+                        mission={mission}
+                        canEdit={canEdit}
+                        onMissionChange={setMission}
+                    />
 
                     {/* ── Settings ─────────────────────────────────────── */}
                     <section className={sectionCard}>

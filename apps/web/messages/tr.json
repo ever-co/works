@@ -4387,7 +4387,6 @@
             },
             "sections": {
                 "settings": "Misyon ayarları",
-                "guardrails": "Korkuluk geçersiz kılma",
                 "liveRuns": "Canlı çalıştırmalar",
                 "ideas": "Fikirler",
                 "relatedWorks": "İlgili Works",
@@ -4425,8 +4424,22 @@
                 "saved": "Misyon güncellendi"
             },
             "guardrails": {
-                "activeOverride": "Bu Misyonda özel korkuluk geçersiz kılmaları etkin.",
-                "inheriting": "Geçersiz kılma ayarlanmadı: genel Work ajanı korkuluklarınız kullanılıyor."
+                "title": "Korkuluklar",
+                "approvalOn": "Yeni Görevler Bekleyenler’de onayınızı bekler.",
+                "budgetLabel": "Çalıştırma başına en fazla bütçe",
+                "amountNeeded": "{field}: {min} ile {max} arasında bir değer girin",
+                "save": "Kaydet",
+                "cancel": "İptal",
+                "remove": "Kaldır",
+                "edit": "Korkulukları düzenle",
+                "saved": "Korkuluklar kaydedildi",
+                "saveError": "Korkuluklar kaydedilemedi. Yeniden deneyin.",
+                "none": "Korkuluk ayarlanmadı: yeni Görevler hemen başlar ve bu Misyon bir çalıştırmanın harcamasını sınırlamaz.",
+                "othersKept": "Bu Misyon başka korkuluklar da saklıyor. Bunlar korunur, ancak çalıştırmalarını etkilemez.",
+                "approvalLabel": "Yeni Görevler başlamadan önce onay iste",
+                "approvalNeedsTasks": "Yalnızca bu Misyon görev kaydettiğinde geçerlidir; bunu “{section}” altında seçersiniz.",
+                "budgetOn": "Bilgisayarlarınızdan birindeki bir çalıştırma en fazla {amount} harcayabilir.",
+                "budgetHint": "Bilgisayarlarınızdaki çalıştırmalar bu tutarda durur. Bulut çalıştırmaları kendi ajanlarının bütçesine uyar. Sınır istemiyorsanız alanı boş bırakın."
             },
             "runBudget": {
                 "label": "Çalıştırma başına harcama limiti (USD)",

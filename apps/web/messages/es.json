@@ -4418,7 +4418,6 @@
             },
             "sections": {
                 "settings": "Configuración de la Misión",
-                "guardrails": "Anulación de salvaguardas",
                 "liveRuns": "Ejecuciones en curso",
                 "ideas": "Ideas",
                 "relatedWorks": "Works relacionados",
@@ -4456,8 +4455,22 @@
                 "saved": "Misión actualizada"
             },
             "guardrails": {
-                "activeOverride": "Esta Misión tiene anulaciones personalizadas de salvaguardas activas.",
-                "inheriting": "No hay anulaciones: se usan tus salvaguardas globales del Agente Work."
+                "title": "Limitaciones",
+                "approvalOn": "Las tareas nuevas esperan tu aprobación en «Pendiente».",
+                "budgetLabel": "Máximo de presupuesto por ejecución",
+                "amountNeeded": "{field}: introduce un valor entre {min} y {max}",
+                "save": "Guardar",
+                "cancel": "Cancelar",
+                "remove": "Quitar",
+                "edit": "Editar limitaciones",
+                "saved": "Limitaciones guardadas",
+                "saveError": "No se pudieron guardar las limitaciones. Inténtalo de nuevo.",
+                "none": "No hay limitaciones: las tareas nuevas empiezan enseguida y esta Misión no limita lo que gasta una ejecución.",
+                "othersKept": "Esta Misión también guarda otras limitaciones. Se conservan, pero no afectan a sus ejecuciones.",
+                "approvalLabel": "Pedir aprobación antes de que empiecen las tareas nuevas",
+                "approvalNeedsTasks": "Solo cuenta cuando esta Misión registra tareas; eso se elige en «{section}».",
+                "budgetOn": "Una ejecución en una de tus computadoras puede gastar como máximo {amount}.",
+                "budgetHint": "Las ejecuciones en tus computadoras se detienen al llegar a este importe. Las ejecuciones en la nube siguen el presupuesto de su agente. Deja el campo vacío si no quieres un límite."
             },
             "runBudget": {
                 "label": "Límite de gasto por ejecución (USD)",

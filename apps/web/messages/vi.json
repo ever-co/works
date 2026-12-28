@@ -4387,7 +4387,6 @@
             },
             "sections": {
                 "settings": "Cài đặt Sứ mệnh",
-                "guardrails": "Ghi đè rào chắn",
                 "liveRuns": "Lượt chạy đang diễn ra",
                 "ideas": "Ý tưởng",
                 "relatedWorks": "Works liên quan",
@@ -4425,8 +4424,22 @@
                 "saved": "Đã cập nhật Sứ mệnh"
             },
             "guardrails": {
-                "activeOverride": "Sứ mệnh này đang dùng các thiết lập ghi đè rào chắn tùy chỉnh.",
-                "inheriting": "Chưa đặt ghi đè nào: đang dùng rào chắn Work Agent chung của bạn."
+                "title": "Rào chắn",
+                "approvalOn": "Task mới chờ bạn phê duyệt trong Hàng đợi.",
+                "budgetLabel": "Ngân sách tối đa mỗi lượt chạy",
+                "amountNeeded": "{field}: nhập giá trị từ {min} đến {max}",
+                "save": "Lưu",
+                "cancel": "Hủy",
+                "remove": "Gỡ",
+                "edit": "Chỉnh sửa rào chắn",
+                "saved": "Đã lưu rào chắn",
+                "saveError": "Không thể lưu rào chắn. Hãy thử lại.",
+                "none": "Chưa đặt rào chắn nào: Task mới bắt đầu ngay và Sứ mệnh này không giới hạn chi tiêu của một lượt chạy.",
+                "othersKept": "Sứ mệnh này còn lưu các rào chắn khác. Chúng được giữ lại nhưng không ảnh hưởng đến các lượt chạy.",
+                "approvalLabel": "Yêu cầu phê duyệt trước khi Task mới bắt đầu",
+                "approvalNeedsTasks": "Chỉ có tác dụng khi Sứ mệnh này ghi Task, điều bạn chọn trong “{section}”.",
+                "budgetOn": "Một lượt chạy trên một trong các máy tính của bạn có thể chi tối đa {amount}.",
+                "budgetHint": "Các lượt chạy trên máy tính của bạn dừng ở số tiền này. Các lượt chạy trên đám mây theo ngân sách của agent. Để trống trường này nếu không muốn giới hạn."
             },
             "runBudget": {
                 "label": "Hạn mức chi tiêu mỗi lượt chạy (USD)",

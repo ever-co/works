@@ -4387,7 +4387,6 @@
             },
             "sections": {
                 "settings": "Pengaturan Misi",
-                "guardrails": "Penggantian pagar pengaman",
                 "liveRuns": "Eksekusi langsung",
                 "ideas": "Ide",
                 "relatedWorks": "Works terkait",
@@ -4425,8 +4424,22 @@
                 "saved": "Misi diperbarui"
             },
             "guardrails": {
-                "activeOverride": "Penggantian pagar pengaman khusus aktif pada Misi ini.",
-                "inheriting": "Tidak ada penggantian: menggunakan pagar pengaman agen Work global Anda."
+                "title": "Pagar pengaman",
+                "approvalOn": "Tugas baru menunggu persetujuan Anda di Daftar tunggu.",
+                "budgetLabel": "Maks. anggaran per eksekusi",
+                "amountNeeded": "{field}: masukkan nilai dari {min} hingga {max}",
+                "save": "Simpan",
+                "cancel": "Batal",
+                "remove": "Hapus",
+                "edit": "Ubah pagar pengaman",
+                "saved": "Pagar pengaman disimpan",
+                "saveError": "Pagar pengaman tidak dapat disimpan. Coba lagi.",
+                "none": "Tidak ada pagar pengaman: tugas baru langsung dimulai, dan Misi ini tidak membatasi pengeluaran sebuah eksekusi.",
+                "othersKept": "Misi ini juga menyimpan pagar pengaman lain. Semuanya tetap tersimpan, tetapi tidak memengaruhi eksekusinya.",
+                "approvalLabel": "Minta persetujuan sebelum tugas baru dimulai",
+                "approvalNeedsTasks": "Ini hanya berlaku saat Misi ini mencatat tugas, yang Anda pilih di “{section}”.",
+                "budgetOn": "Eksekusi di salah satu komputer Anda dapat menghabiskan paling banyak {amount}.",
+                "budgetHint": "Eksekusi di komputer Anda berhenti pada jumlah ini. Eksekusi cloud mengikuti anggaran agennya. Kosongkan kolom ini jika tidak ingin ada batas."
             },
             "runBudget": {
                 "label": "Batas pengeluaran per eksekusi (USD)",

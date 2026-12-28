@@ -13,6 +13,7 @@ describeAreaStrings({
     /** Locales whose own word is spelled like the English one. */
     sameAsEnglishIn: {
         'agentsTab.title': ['fr'],
+        'guardrails.title': ['de'],
         'liveRuns.idea': ['es', 'it'],
         'output.ideas': ['es'],
         'output.title': ['it'],
@@ -20,5 +21,5 @@ describeAreaStrings({
         'tabs.agents': ['fr'],
         'team.agents': ['fr'],
     },
-    leafCount: 202,
+    leafCount: 215,
 });

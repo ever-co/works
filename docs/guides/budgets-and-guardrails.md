@@ -85,7 +85,7 @@ The same screen carries a **Guardrails** section that sets the account defaults 
 | **Confirm before deleting items** | The same, for destructive operations                                               |
 | **Dry run by default**            | Run the loop without making real AI calls — the cheapest way to test a new Mission |
 
-A single Mission can override any of these fields on its own. The Mission detail page shows a **Guardrails** section that reads either _"Custom guardrail overrides are active on this Mission"_ or _"No overrides set — using your global Work-agent guardrails"_, so you always know which set is in force. Write an override with `PATCH /api/me/missions/:id` and a `guardrailsOverride` object; any field you leave out falls through to the account default.
+A single Mission can carry its own values. The Mission detail page has a **Guardrails** box that says in words which guardrails the Mission's runs follow, with a form for the two that have an effect: approval before new Tasks start, and the most a run on one of your computers may spend (see [Guardrails](../features/missions.md#guardrails)). `PATCH /api/me/missions/:id` also stores the other fields in a `guardrailsOverride` object, but a Mission's runs don't use them.
 
 Ideas inherit their Mission's guardrails. Their spend rollup is readable at `GET /api/me/work-proposals/:id/budget`, and a Mission's at `GET /api/me/missions/:id/budget`.
 

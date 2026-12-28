@@ -52,14 +52,14 @@ Everything starts again on the first day of the next month (UTC), or as soon as 
 
 ## Per-Mission caps
 
-Each Mission can carry its own budget guardrails (separate from the account-wide cap). Set them at create time, on the detail page, or inherit them from a [Mission Template's manifest](./mission-templates.md#the-worksmissionyml-manifest).
+Each Mission can carry its own guardrails (separate from the account-wide cap). Set `requireApprovalBeforeCreate` and `maxBudgetCentsPerRun` in the [**Guardrails** box](./missions.md#guardrails) of the Mission's page; those are the two its runs follow today. The others are stored when a [Mission Template's manifest](./mission-templates.md#the-worksmissionyml-manifest) or the API sets them, and have no effect on a Mission's runs yet.
 
 | Guardrail                         | What it caps                                                                     |
 | --------------------------------- | -------------------------------------------------------------------------------- |
 | `maxWorksPerRun`                  | How many Works a single Mission tick can spawn / queue.                          |
 | `maxItemsPerWork`                 | How many items each spawned Work's generation can produce.                       |
 | `maxBudgetCentsPerRun`            | Hard spend cap for each run of the Mission's Tasks, see below.                   |
-| `requireApprovalBeforeCreate`     | Hold builds until you click **Approve**.                                         |
+| `requireApprovalBeforeCreate`     | New Tasks wait in **Backlog** until you move them to **To do**.                  |
 | `requireApprovalBeforeDelete`     | Same, for destructive ops.                                                       |
 | `requireApprovalAboveBudgetCents` | Approval kicks in only when the spend forecast crosses this threshold.           |
 | `dryRunByDefault`                 | Run the Mission tick without making real AI calls — useful for testing the loop. |

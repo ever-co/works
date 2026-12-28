@@ -4387,7 +4387,6 @@
             },
             "sections": {
                 "settings": "미션 설정",
-                "guardrails": "가드레일 재정의",
                 "liveRuns": "진행 중인 실행",
                 "ideas": "아이디어",
                 "relatedWorks": "관련 Works",
@@ -4425,8 +4424,22 @@
                 "saved": "미션이 업데이트되었습니다"
             },
             "guardrails": {
-                "activeOverride": "이 미션에는 사용자 지정 가드레일 재정의가 적용되어 있습니다.",
-                "inheriting": "재정의가 설정되지 않았습니다. 전역 Work 에이전트 가드레일을 사용합니다."
+                "title": "가드레일",
+                "approvalOn": "새 작업은 승인될 때까지 대기열에서 대기합니다.",
+                "budgetLabel": "실행당 최대 예산",
+                "amountNeeded": "{field}: {min}에서 {max} 사이의 값을 입력하세요",
+                "save": "저장",
+                "cancel": "취소",
+                "remove": "제거",
+                "edit": "가드레일 편집",
+                "saved": "가드레일이 저장되었습니다",
+                "saveError": "가드레일을 저장하지 못했습니다. 다시 시도하세요.",
+                "none": "설정된 가드레일이 없습니다. 새 작업은 바로 시작되고, 이 미션은 실행의 지출을 제한하지 않습니다.",
+                "othersKept": "이 미션에는 다른 가드레일도 저장되어 있습니다. 그대로 유지되지만 실행에는 영향을 주지 않습니다.",
+                "approvalLabel": "새 작업을 시작하기 전에 승인 필요",
+                "approvalNeedsTasks": "이 미션이 작업을 등록할 때만 적용됩니다. “{section}”에서 선택합니다.",
+                "budgetOn": "내 컴퓨터에서의 실행은 최대 {amount}까지 지출할 수 있습니다.",
+                "budgetHint": "내 컴퓨터에서의 실행은 이 금액에서 멈춥니다. 클라우드 실행은 해당 에이전트의 예산을 따릅니다. 제한이 없도록 하려면 입력란을 비워 두세요."
             },
             "runBudget": {
                 "label": "실행당 지출 한도(USD)",

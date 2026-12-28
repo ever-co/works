@@ -4632,7 +4632,6 @@
             },
             "sections": {
                 "settings": "Mission settings",
-                "guardrails": "Guardrails override",
                 "liveRuns": "Live runs",
                 "ideas": "Ideas",
                 "relatedWorks": "Related Works",
@@ -4670,8 +4669,22 @@
                 "saved": "Mission updated"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "title": "Guardrails",
+                "approvalOn": "New Tasks wait in Backlog for your approval.",
+                "budgetLabel": "Max budget per run",
+                "amountNeeded": "{field}: enter a value from {min} to {max}",
+                "save": "Save",
+                "cancel": "Cancel",
+                "remove": "Remove",
+                "edit": "Edit guardrails",
+                "saved": "Guardrails saved",
+                "saveError": "The guardrails could not be saved. Try again.",
+                "none": "No guardrails are set: new Tasks start right away, and this Mission puts no limit on what a run spends.",
+                "othersKept": "This Mission also stores other guardrails. They are kept, but have no effect on its runs.",
+                "approvalLabel": "Require approval before new Tasks start",
+                "approvalNeedsTasks": "It counts only when this Mission files Tasks, which you choose under “{section}”.",
+                "budgetOn": "A run on one of your computers can spend at most {amount}.",
+                "budgetHint": "Runs on your computers stop at this amount. Cloud runs keep to the budget of their Agent. Leave the field empty for no limit."
             },
             "runBudget": {
                 "label": "Spend cap per run (USD)",
