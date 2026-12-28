@@ -9575,6 +9575,11 @@
                         "disabled": "Scheduled updates are currently disabled.",
                         "setupRequired": "Complete an initial Work setup before enabling scheduled updates.",
                         "checkFailed": "Schedule readiness could not be checked right now. Try again in a moment."
+                    },
+                    "stopped": {
+                        "failures": "Stopped after {count, plural, one {# failure} other {# failures in a row}}. Look at the last runs, then start it again.",
+                        "plan": "Stopped: your plan does not include this schedule. Choose another cadence or pay-per-use, then start it again.",
+                        "source": "Stopped: the settings of this Work could not be read. Run an update by hand, then start it again."
                     }
                 },
                 "actions": {

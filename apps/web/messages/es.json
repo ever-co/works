@@ -9319,6 +9319,11 @@
                         "disabled": "Las actualizaciones programadas están desactivadas en este momento.",
                         "setupRequired": "Completa la configuración inicial del Work antes de activar las actualizaciones programadas.",
                         "checkFailed": "No se ha podido comprobar si la programación está disponible. Inténtalo de nuevo en un momento."
+                    },
+                    "stopped": {
+                        "failures": "Detenida tras {count, plural, one {# fallo} other {# fallos seguidos}}. Revisa las últimas ejecuciones y vuelve a iniciarla.",
+                        "plan": "Detenida: tu plan no incluye esta programación. Elige otra cadencia o el pago por uso y vuelve a iniciarla.",
+                        "source": "Detenida: no se pudieron leer los ajustes de este Work. Haz una actualización a mano y vuelve a iniciarla."
                     }
                 },
                 "actions": {

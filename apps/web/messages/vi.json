@@ -9051,6 +9051,11 @@
                         "disabled": "Cập nhật theo lịch hiện đang tắt.",
                         "setupRequired": "Hãy hoàn tất thiết lập ban đầu của Work trước khi bật cập nhật theo lịch.",
                         "checkFailed": "Hiện chưa kiểm tra được có thể đặt lịch hay không. Hãy thử lại sau giây lát."
+                    },
+                    "stopped": {
+                        "failures": "Đã dừng sau {count, plural, other {# lần thất bại liên tiếp}}. Hãy xem các lần chạy gần nhất rồi bắt đầu lại.",
+                        "plan": "Đã dừng: gói của bạn không bao gồm lịch này. Hãy chọn chu kỳ khác hoặc thanh toán theo sử dụng rồi bắt đầu lại.",
+                        "source": "Đã dừng: không thể đọc cài đặt của Work này. Hãy chạy một lần cập nhật thủ công rồi bắt đầu lại."
                     }
                 },
                 "actions": {

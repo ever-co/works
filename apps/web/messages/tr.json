@@ -9051,6 +9051,11 @@
                         "disabled": "Planlanmış güncellemeler şu anda devre dışı.",
                         "setupRequired": "Planlanmış güncellemeleri açmadan önce Work’ün ilk kurulumunu tamamlayın.",
                         "checkFailed": "Zamanlamanın kullanılabilir olup olmadığı şu anda denetlenemedi. Biraz sonra yeniden deneyin."
+                    },
+                    "stopped": {
+                        "failures": "{count, plural, one {# hatadan} other {Art arda # hatadan}} sonra durdu. Son çalıştırmalara bakın, ardından yeniden başlatın.",
+                        "plan": "Durdu: planınız bu zamanlamayı içermiyor. Başka bir sıklık veya kullanım başına ödeme seçin, ardından yeniden başlatın.",
+                        "source": "Durdu: bu Work’ün ayarları okunamadı. Elle bir güncelleme çalıştırın, ardından yeniden başlatın."
                     }
                 },
                 "actions": {

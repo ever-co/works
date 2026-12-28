@@ -9319,6 +9319,11 @@
                         "disabled": "Les mises à jour programmées sont actuellement désactivées.",
                         "setupRequired": "Terminez la configuration initiale du Work avant d’activer les mises à jour programmées.",
                         "checkFailed": "Impossible de vérifier pour le moment si la programmation est disponible. Réessayez dans un instant."
+                    },
+                    "stopped": {
+                        "failures": "Arrêtée après {count, plural, one {# échec} other {# échecs d’affilée}}. Regardez les dernières exécutions, puis redémarrez-la.",
+                        "plan": "Arrêtée : votre plan n’inclut pas cette programmation. Choisissez une autre cadence ou la facturation à l’usage, puis redémarrez-la.",
+                        "source": "Arrêtée : les paramètres de ce Work n’ont pas pu être lus. Lancez une mise à jour à la main, puis redémarrez-la."
                     }
                 },
                 "actions": {

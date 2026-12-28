@@ -9051,6 +9051,11 @@
                         "disabled": "As atualizações agendadas estão desativadas no momento.",
                         "setupRequired": "Conclua a configuração inicial do Work antes de ativar as atualizações agendadas.",
                         "checkFailed": "Não foi possível verificar agora se o agendamento está disponível. Tente novamente em instantes."
+                    },
+                    "stopped": {
+                        "failures": "Parado após {count, plural, one {# falha} other {# falhas seguidas}}. Veja as últimas execuções e inicie de novo.",
+                        "plan": "Parado: seu plano não inclui este agendamento. Escolha outro ritmo ou o uso por execução e inicie de novo.",
+                        "source": "Parado: não foi possível ler as configurações deste Work. Faça uma atualização manual e inicie de novo."
                     }
                 },
                 "actions": {
