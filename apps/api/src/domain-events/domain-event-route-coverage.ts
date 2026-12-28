@@ -432,6 +432,7 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'PATCH /api/inbox/:id/read': { events: ['inbox.item.state_changed'] },
     'POST /api/inbox/:id/archive': { events: ['inbox.item.state_changed'] },
     'POST /api/inbox/:id/unarchive': { events: ['inbox.item.state_changed'] },
+    'POST /api/inbox/decisions/archive-all': { events: ['inbox.item.state_changed'] },
     'DELETE /api/inbox/:id': { events: ['inbox.item.deleted'] },
     // A decision taken through another door closes the Inbox mirror (`escalationResolved` /
     // `proposalDecided`).

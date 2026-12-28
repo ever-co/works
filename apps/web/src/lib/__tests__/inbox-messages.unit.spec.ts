@@ -10,7 +10,7 @@ import { localeMessages, localeNames, readLocaleBundle } from './locale-messages
  * placeholders and format.
  */
 const ROOT = 'dashboard.inbox';
-const ENGLISH_LEAF_COUNT = 131;
+const ENGLISH_LEAF_COUNT = 154;
 
 /** A position counter made only of placeholders reads the same everywhere. */
 const SAME_IN_EVERY_LOCALE = new Set(['decisions.detail.positionWalker']);
@@ -33,7 +33,7 @@ const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
 };
 
 /** Placeholders formatted as numbers or that select a plural form. */
-const NUMERIC_VALUES = {};
+const NUMERIC_VALUES = { count: 2 };
 
 type Tree = { [key: string]: string | Tree };
 type Wrap = (chunks: string) => string;

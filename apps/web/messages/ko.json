@@ -1348,7 +1348,7 @@
                     "openAgent": "에이전트 열기",
                     "pendingOne": "답하면 {agent}이(가) 멈춘 곳에서 이어서 진행합니다.",
                     "pendingOneUnnamed": "답하면 에이전트가 멈춘 곳에서 이어서 진행합니다.",
-                    "archivedNote": "이 결정은 보관되었습니다. 답하려면 보관됨 탭에서 활성으로 다시 옮기세요.",
+                    "archivedNote": "이 결정은 보관되었습니다. 답하려면 복원하세요.",
                     "keyboardHint": "j 또는 k를 눌러 결정 사이를 이동하세요."
                 },
                 "resolution": {
@@ -1381,7 +1381,32 @@
                     "lastKnown": "마지막으로 확인한 미해결 항목: {count}건."
                 },
                 "loadMore": "{count}개 더 불러오기",
-                "loadMoreError": "결정을 더 불러오지 못했습니다."
+                "loadMoreError": "결정을 더 불러오지 못했습니다.",
+                "archive": {
+                    "archive": "보관",
+                    "restore": "복원",
+                    "hint": "답변 없이 이 결정을 따로 치워 둡니다. 아무것도 다시 시작되거나 승인되지 않습니다.",
+                    "archived": "답변 없이 결정을 보관했습니다. 보관됨 탭에서 복원할 수 있습니다.",
+                    "restored": "결정을 복원했습니다.",
+                    "archiveFailed": "결정을 보관하지 못했습니다. 다시 시도하세요.",
+                    "restoreFailed": "결정을 복원하지 못했습니다. 다시 시도하세요.",
+                    "sourceGone": "관련 작업이 더 이상 없어 자동으로 보관되었습니다.",
+                    "cancel": "취소",
+                    "all": "모두 보관",
+                    "allTitle": "모든 결정을 보관할까요?",
+                    "allTitleCount": "{count, plural, other {결정 #건을 보관할까요?}}",
+                    "allTitleCapped": "결정 {total}건 중 {count}건을 보관할까요?",
+                    "allBody": "답변 없이 닫힙니다. 아무것도 다시 시작되거나 승인되지 않습니다. 보관됨 탭에서 어느 것이든 복원할 수 있습니다.",
+                    "allCounting": "미해결 결정을 세는 중…",
+                    "allCountFailed": "미해결 결정을 세지 못해 아무것도 보관하지 않았습니다.",
+                    "allNothing": "보관할 미해결 결정이 남아 있지 않습니다.",
+                    "allCapped": "가장 오래된 {count}건을 보관합니다. 나머지는 다시 실행하세요.",
+                    "allFiltered": "필터와 일치하는 결정만 보관합니다.",
+                    "allConfirm": "{count}건 보관",
+                    "allArchived": "{count, plural, other {결정 #건을 보관했습니다.}}",
+                    "allSkipped": "{count, plural, other {#건은 이미 미해결 상태가 아니어서 그대로 두었습니다.}}",
+                    "allFailed": "결정을 보관하지 못했습니다. 다시 시도하세요."
+                }
             },
             "sessionSource": {
                 "badge": "세션에서",

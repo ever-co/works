@@ -18,6 +18,8 @@ import { Throttle } from '@nestjs/throttler';
 import { InboxService, type InboxReplyOutcome } from '@ever-works/agent/inbox';
 import {
     INBOX_DECISION_PAGE_SIZE,
+    type InboxDecisionArchivePreview,
+    type InboxDecisionArchiveResult,
     type InboxDecisionCounts,
     type InboxDecisionDto,
     type InboxItemDto,
@@ -32,6 +34,8 @@ import {
 } from '../auth/machine-principal';
 import { fleetRunOrganizationPin } from '../auth/fleet-run-scope';
 import {
+    ArchiveInboxDecisionsDto,
+    InboxDecisionFiltersQueryDto,
     ListInboxDecisionsQueryDto,
     ListInboxQueryDto,
     ReplyInboxItemDto,
@@ -48,6 +52,8 @@ import {
  *   GET    /api/inbox/decisions       My Decisions — the questions, approvals and escalations
  *                                     waiting on me, ranked blocking-first, with filters
  *   GET    /api/inbox/decisions/counts open + blocking decision counts (header, sidebar)
+ *   GET    /api/inbox/decisions/archive-all what "Archive all" would put aside (count + ids)
+ *   POST   /api/inbox/decisions/archive-all put aside the confirmed ids (body {ids})
  *   GET    /api/inbox/:id             one message
  *   POST   /api/inbox/:id/reply       answer it — routed per kind (steer/resume run,
  *                                     approve/reject proposal, resolve escalation)
@@ -117,7 +123,7 @@ export class InboxController {
         };
     }
 
-    // The two decision routes are declared BEFORE `:id`: Nest matches in
+    // The decision routes are declared BEFORE `:id`: Nest matches in
     // declaration order, and `:id` would otherwise swallow `decisions` and
     // 400 it through ParseUUIDPipe.
 
@@ -180,6 +186,44 @@ export class InboxController {
     @Throttle({ long: { limit: 60, ttl: 60_000 } })
     async decisionCounts(@CurrentUser() auth: AuthenticatedUser): Promise<InboxDecisionCounts> {
         return this.inbox.decisionCounts(auth.userId);
+    }
+
+    @Get('decisions/archive-all')
+    @ApiOperation({
+        summary:
+            'What "Archive all" would archive with these filters: how many open decisions match, and the ids of the oldest 200 of them. Reads only.',
+    })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 60, ttl: 60_000 } })
+    async previewArchiveAll(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Query() query: InboxDecisionFiltersQueryDto,
+    ): Promise<InboxDecisionArchivePreview> {
+        const search = query.q?.trim();
+        return this.inbox.previewArchiveAll(auth.userId, {
+            ...(query.kind ? { kind: query.kind } : {}),
+            ...(query.agentId ? { agentId: query.agentId } : {}),
+            ...(query.taskId ? { taskId: query.taskId } : {}),
+            ...(query.missionId ? { missionId: query.missionId } : {}),
+            ...(search ? { search } : {}),
+        });
+    }
+
+    @Post('decisions/archive-all')
+    @ApiOperation({
+        summary:
+            'Archive the listed open decisions, at most 200. Nothing is answered, approved or restarted; decisions that are no longer open are left alone and counted as skipped. Each one can be restored.',
+    })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 5, ttl: 60_000 } })
+    async archiveAll(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Body() body: ArchiveInboxDecisionsDto,
+    ): Promise<InboxDecisionArchiveResult> {
+        // Emptying the queue is the owner's confirmed choice: an agent, a run
+        // or an integration must not hide the questions raised about its work.
+        requireHumanSession(auth, 'archive all decisions');
+        return this.inbox.archiveDecisions(auth.userId, body.ids);
     }
 
     @Get(':id')

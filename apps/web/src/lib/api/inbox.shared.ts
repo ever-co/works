@@ -28,6 +28,9 @@ export type InboxItemKind =
 
 export type InboxItemStatus = 'open' | 'answered' | 'archived';
 
+/** Mirrors the contracts `InboxArchivedReason`: who put an archived item aside. */
+export type InboxArchivedReason = 'user' | 'bulk' | 'source-gone';
+
 export type InboxItemSourceType =
     | 'agent-run'
     | 'escalation'
@@ -133,6 +136,8 @@ export interface InboxItem {
     occurredAt?: string | null;
     /** The Goal it is about. */
     goalId?: string | null;
+    /** On an archived item only; `null` = not recorded. Optional: an older API omits it. */
+    archivedReason?: InboxArchivedReason | null;
 }
 
 /** An item another product filed into this Inbox (integration inbox push). */
@@ -215,6 +220,18 @@ export function isInboxDecisionKind(kind: unknown): kind is InboxDecisionKind {
 
 /** Mirrors `INBOX_DECISION_PAGE_SIZE` — the queue pages at 25. */
 export const INBOX_DECISION_PAGE_SIZE = 25;
+
+/** What "Archive all" would put aside: every match counted, and the ids of the oldest 200. */
+export interface InboxDecisionArchivePreview {
+    total: number;
+    ids: string[];
+}
+
+/** What it did: `skipped` were no longer open when the person confirmed. */
+export interface InboxDecisionArchiveResult {
+    archived: number;
+    skipped: number;
+}
 
 /** Mirrors `INBOX_DECISION_QUIET_WINDOW_DAYS`. */
 export const INBOX_DECISION_QUIET_WINDOW_DAYS = 14;

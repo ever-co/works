@@ -1348,7 +1348,7 @@
                     "openAgent": "Abrir Agente",
                     "pendingOne": "Responde y {agent} retomará donde se detuvo.",
                     "pendingOneUnnamed": "Responde y el agente retomará donde se detuvo.",
-                    "archivedNote": "Esta decisión se archivó. Devuélvela a Activos desde la pestaña Archivadas para responderla.",
+                    "archivedNote": "Esta decisión se archivó. Restáurala para responderla.",
                     "keyboardHint": "Pulsa j o k para moverte entre decisiones."
                 },
                 "resolution": {
@@ -1381,7 +1381,32 @@
                     "lastKnown": "Abiertas según el último dato: {count}."
                 },
                 "loadMore": "Cargar {count} más",
-                "loadMoreError": "No se pudieron cargar más decisiones."
+                "loadMoreError": "No se pudieron cargar más decisiones.",
+                "archive": {
+                    "archive": "Archivar",
+                    "restore": "Restaurar",
+                    "hint": "Aparta esta decisión sin responderla. Nada se reinicia y nada se aprueba.",
+                    "archived": "Decisión archivada sin respuesta. Puedes restaurarla desde Archivadas.",
+                    "restored": "Decisión restaurada.",
+                    "archiveFailed": "La decisión no se archivó. Inténtalo de nuevo.",
+                    "restoreFailed": "La decisión no se restauró. Inténtalo de nuevo.",
+                    "sourceGone": "Archivada automáticamente: el trabajo al que pertenecía ya no existe.",
+                    "cancel": "Cancelar",
+                    "all": "Archivar todas",
+                    "allTitle": "¿Archivar todas las decisiones?",
+                    "allTitleCount": "{count, plural, one {¿Archivar # decisión?} other {¿Archivar # decisiones?}}",
+                    "allTitleCapped": "¿Archivar {count} de {total} decisiones?",
+                    "allBody": "Se cierran sin respuesta. Nada se reinicia y nada se aprueba. Puedes restaurar cualquiera de ellas desde Archivadas.",
+                    "allCounting": "Contando las decisiones abiertas…",
+                    "allCountFailed": "No se pudieron contar las decisiones abiertas, así que no se archivó nada.",
+                    "allNothing": "No quedan decisiones abiertas para archivar.",
+                    "allCapped": "Se archivan las {count} más antiguas. Repítelo para las demás.",
+                    "allFiltered": "Solo se archivan las decisiones que coinciden con tus filtros.",
+                    "allConfirm": "Archivar {count}",
+                    "allArchived": "{count, plural, one {# decisión archivada.} other {# decisiones archivadas.}}",
+                    "allSkipped": "{count, plural, one {# ya no estaba abierta y quedó como estaba.} other {# ya no estaban abiertas y quedaron como estaban.}}",
+                    "allFailed": "Las decisiones no se archivaron. Inténtalo de nuevo."
+                }
             },
             "sessionSource": {
                 "badge": "Desde una sesión",

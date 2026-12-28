@@ -1348,7 +1348,7 @@
                     "openAgent": "打开智能体",
                     "pendingOne": "回答后，{agent} 会从中断处继续。",
                     "pendingOneUnnamed": "回答后，智能体会从中断处继续。",
-                    "archivedNote": "此决策已归档。要回答它，请在“已归档”标签页中将其移回“活跃”。",
+                    "archivedNote": "此决策已归档。恢复后即可回答。",
                     "keyboardHint": "按 j 或 k 在决策之间切换。"
                 },
                 "resolution": {
@@ -1381,7 +1381,32 @@
                     "lastKnown": "上次已知：{count} 个待处理。"
                 },
                 "loadMore": "再加载 {count} 个",
-                "loadMoreError": "无法加载更多决策。"
+                "loadMoreError": "无法加载更多决策。",
+                "archive": {
+                    "archive": "归档",
+                    "restore": "恢复",
+                    "hint": "将此决策搁置而不回答。不会重新启动任何内容，也不会批准任何内容。",
+                    "archived": "决策已归档，未作回答。你可以在“已归档”标签页中恢复它。",
+                    "restored": "决策已恢复。",
+                    "archiveFailed": "决策未归档。请重试。",
+                    "restoreFailed": "决策未恢复。请重试。",
+                    "sourceGone": "已自动归档，因为它所属的工作已不存在。",
+                    "cancel": "取消",
+                    "all": "全部归档",
+                    "allTitle": "归档所有决策？",
+                    "allTitleCount": "{count, plural, other {归档 # 个决策？}}",
+                    "allTitleCapped": "归档 {total} 个决策中的 {count} 个？",
+                    "allBody": "它们会在未回答的情况下关闭。不会重新启动任何内容，也不会批准任何内容。你可以在“已归档”标签页中恢复其中任何一个。",
+                    "allCounting": "正在统计待处理的决策…",
+                    "allCountFailed": "无法统计待处理的决策，因此未归档任何内容。",
+                    "allNothing": "没有可归档的待处理决策了。",
+                    "allCapped": "将归档最早的 {count} 个。其余的请再次执行。",
+                    "allFiltered": "只归档符合你筛选条件的决策。",
+                    "allConfirm": "归档 {count} 个",
+                    "allArchived": "{count, plural, other {已归档 # 个决策。}}",
+                    "allSkipped": "{count, plural, other {# 个已不再待处理，保持原样。}}",
+                    "allFailed": "决策未归档。请重试。"
+                }
             },
             "sessionSource": {
                 "badge": "来自会话",

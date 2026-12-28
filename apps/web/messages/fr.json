@@ -1348,7 +1348,7 @@
                     "openAgent": "Ouvrir l'Agent",
                     "pendingOne": "Répondez, et {agent} reprend là où il s'est arrêté.",
                     "pendingOneUnnamed": "Répondez, et l'agent reprend là où il s'est arrêté.",
-                    "archivedNote": "Cette décision a été archivée. Remettez-la dans Actifs depuis l'onglet Archivées pour y répondre.",
+                    "archivedNote": "Cette décision a été archivée. Restaurez-la pour y répondre.",
                     "keyboardHint": "Appuyez sur j ou k pour passer d'une décision à l'autre."
                 },
                 "resolution": {
@@ -1381,7 +1381,32 @@
                     "lastKnown": "Dernier état connu : {count} en attente."
                 },
                 "loadMore": "Charger {count} de plus",
-                "loadMoreError": "Impossible de charger plus de décisions."
+                "loadMoreError": "Impossible de charger plus de décisions.",
+                "archive": {
+                    "archive": "Archiver",
+                    "restore": "Restaurer",
+                    "hint": "Met cette décision de côté sans y répondre. Rien ne redémarre et rien n'est approuvé.",
+                    "archived": "Décision archivée sans réponse. Vous pouvez la restaurer depuis Archivées.",
+                    "restored": "Décision restaurée.",
+                    "archiveFailed": "La décision n'a pas été archivée. Réessayez.",
+                    "restoreFailed": "La décision n'a pas été restaurée. Réessayez.",
+                    "sourceGone": "Archivée automatiquement : le travail auquel elle appartenait n'existe plus.",
+                    "cancel": "Annuler",
+                    "all": "Tout archiver",
+                    "allTitle": "Archiver toutes les décisions ?",
+                    "allTitleCount": "{count, plural, one {Archiver # décision ?} other {Archiver # décisions ?}}",
+                    "allTitleCapped": "Archiver {count} décisions sur {total} ?",
+                    "allBody": "Elles se ferment sans réponse. Rien ne redémarre et rien n'est approuvé. Vous pouvez restaurer chacune d'elles depuis Archivées.",
+                    "allCounting": "Comptage des décisions ouvertes…",
+                    "allCountFailed": "Impossible de compter les décisions ouvertes : rien n'a été archivé.",
+                    "allNothing": "Il ne reste aucune décision ouverte à archiver.",
+                    "allCapped": "Les {count} plus anciennes sont archivées. Recommencez pour les autres.",
+                    "allFiltered": "Seules les décisions qui correspondent à vos filtres sont archivées.",
+                    "allConfirm": "Archiver {count}",
+                    "allArchived": "{count, plural, one {# décision archivée.} other {# décisions archivées.}}",
+                    "allSkipped": "{count, plural, one {# n'était plus ouverte et reste inchangée.} other {# n'étaient plus ouvertes et restent inchangées.}}",
+                    "allFailed": "Les décisions n'ont pas été archivées. Réessayez."
+                }
             },
             "sessionSource": {
                 "badge": "Depuis une session",

@@ -1348,7 +1348,7 @@
                     "openAgent": "Otwórz agenta",
                     "pendingOne": "Odpowiedz, a {agent} wznowi pracę od miejsca, w którym została przerwana.",
                     "pendingOneUnnamed": "Odpowiedz, a agent wznowi pracę od miejsca, w którym została przerwana.",
-                    "archivedNote": "Ta decyzja została zarchiwizowana. Aby na nią odpowiedzieć, przenieś ją z powrotem do Aktywnych na karcie Zarchiwizowane.",
+                    "archivedNote": "Ta decyzja została zarchiwizowana. Przywróć ją, aby odpowiedzieć.",
                     "keyboardHint": "Naciśnij j lub k, aby przechodzić między decyzjami."
                 },
                 "resolution": {
@@ -1381,7 +1381,32 @@
                     "lastKnown": "Ostatnio znana liczba otwartych: {count}."
                 },
                 "loadMore": "Wczytaj jeszcze {count}",
-                "loadMoreError": "Nie udało się wczytać kolejnych decyzji."
+                "loadMoreError": "Nie udało się wczytać kolejnych decyzji.",
+                "archive": {
+                    "archive": "Archiwizuj",
+                    "restore": "Przywróć",
+                    "hint": "Odkłada tę decyzję bez odpowiedzi. Nic nie zostanie wznowione ani zatwierdzone.",
+                    "archived": "Decyzja zarchiwizowana bez odpowiedzi. Możesz ją przywrócić z karty Zarchiwizowane.",
+                    "restored": "Decyzja przywrócona.",
+                    "archiveFailed": "Decyzja nie została zarchiwizowana. Spróbuj ponownie.",
+                    "restoreFailed": "Decyzja nie została przywrócona. Spróbuj ponownie.",
+                    "sourceGone": "Zarchiwizowano automatycznie, bo praca, której dotyczyła, już nie istnieje.",
+                    "cancel": "Anuluj",
+                    "all": "Archiwizuj wszystkie",
+                    "allTitle": "Zarchiwizować wszystkie decyzje?",
+                    "allTitleCount": "{count, plural, one {Zarchiwizować # decyzję?} few {Zarchiwizować # decyzje?} many {Zarchiwizować # decyzji?} other {Zarchiwizować # decyzji?}}",
+                    "allTitleCapped": "Zarchiwizować {count} z {total} decyzji?",
+                    "allBody": "Zostaną zamknięte bez odpowiedzi. Nic nie zostanie wznowione ani zatwierdzone. Każdą z nich możesz przywrócić z karty Zarchiwizowane.",
+                    "allCounting": "Liczenie otwartych decyzji…",
+                    "allCountFailed": "Nie udało się policzyć otwartych decyzji, więc nic nie zostało zarchiwizowane.",
+                    "allNothing": "Nie ma już otwartych decyzji do zarchiwizowania.",
+                    "allCapped": "Liczba archiwizowanych najstarszych decyzji: {count}. Powtórz dla pozostałych.",
+                    "allFiltered": "Archiwizowane są tylko decyzje pasujące do Twoich filtrów.",
+                    "allConfirm": "Archiwizuj {count}",
+                    "allArchived": "{count, plural, one {Zarchiwizowano # decyzję.} few {Zarchiwizowano # decyzje.} many {Zarchiwizowano # decyzji.} other {Zarchiwizowano # decyzji.}}",
+                    "allSkipped": "{count, plural, one {# nie była już otwarta i pozostała bez zmian.} few {# nie były już otwarte i pozostały bez zmian.} many {# nie było już otwartych i pozostało bez zmian.} other {# nie było już otwartych i pozostało bez zmian.}}",
+                    "allFailed": "Decyzje nie zostały zarchiwizowane. Spróbuj ponownie."
+                }
             },
             "sessionSource": {
                 "badge": "Z sesji",

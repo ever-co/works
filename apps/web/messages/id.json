@@ -1348,7 +1348,7 @@
                     "openAgent": "Buka Agen",
                     "pendingOne": "Jawab ini dan {agent} akan melanjutkan dari titik berhentinya.",
                     "pendingOneUnnamed": "Jawab ini dan agen akan melanjutkan dari titik berhentinya.",
-                    "archivedNote": "Keputusan ini telah diarsipkan. Pindahkan kembali ke Aktif dari tab Diarsipkan untuk menjawabnya.",
+                    "archivedNote": "Keputusan ini telah diarsipkan. Pulihkan untuk menjawabnya.",
                     "keyboardHint": "Tekan j atau k untuk berpindah antar keputusan."
                 },
                 "resolution": {
@@ -1381,7 +1381,32 @@
                     "lastKnown": "Terakhir diketahui: {count} terbuka."
                 },
                 "loadMore": "Muat {count} lagi",
-                "loadMoreError": "Tidak dapat memuat keputusan lainnya."
+                "loadMoreError": "Tidak dapat memuat keputusan lainnya.",
+                "archive": {
+                    "archive": "Arsipkan",
+                    "restore": "Pulihkan",
+                    "hint": "Menyisihkan keputusan ini tanpa jawaban. Tidak ada yang dimulai ulang dan tidak ada yang disetujui.",
+                    "archived": "Keputusan diarsipkan tanpa jawaban. Anda dapat memulihkannya dari tab Diarsipkan.",
+                    "restored": "Keputusan dipulihkan.",
+                    "archiveFailed": "Keputusan tidak diarsipkan. Coba lagi.",
+                    "restoreFailed": "Keputusan tidak dipulihkan. Coba lagi.",
+                    "sourceGone": "Diarsipkan otomatis, pekerjaan yang terkait dengannya sudah tidak ada.",
+                    "cancel": "Batal",
+                    "all": "Arsipkan semua",
+                    "allTitle": "Arsipkan semua keputusan?",
+                    "allTitleCount": "{count, plural, other {Arsipkan # keputusan?}}",
+                    "allTitleCapped": "Arsipkan {count} dari {total} keputusan?",
+                    "allBody": "Keputusan ditutup tanpa jawaban. Tidak ada yang dimulai ulang dan tidak ada yang disetujui. Anda dapat memulihkan masing-masing dari tab Diarsipkan.",
+                    "allCounting": "Menghitung keputusan yang terbuka…",
+                    "allCountFailed": "Keputusan yang terbuka tidak dapat dihitung, jadi tidak ada yang diarsipkan.",
+                    "allNothing": "Tidak ada lagi keputusan terbuka untuk diarsipkan.",
+                    "allCapped": "Ini mengarsipkan {count} keputusan terlama. Ulangi untuk sisanya.",
+                    "allFiltered": "Hanya keputusan yang cocok dengan filter Anda yang diarsipkan.",
+                    "allConfirm": "Arsipkan {count}",
+                    "allArchived": "{count, plural, other {# keputusan diarsipkan.}}",
+                    "allSkipped": "{count, plural, other {# sudah tidak terbuka dan tetap seperti semula.}}",
+                    "allFailed": "Keputusan tidak diarsipkan. Coba lagi."
+                }
             },
             "sessionSource": {
                 "badge": "Dari sesi",
