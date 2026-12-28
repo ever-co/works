@@ -36,6 +36,8 @@ import { optionalTextWithoutNul, withoutNulCharacters } from '../../utils/saniti
 export interface PassedOverRuns {
     runIds?: readonly string[];
     workIds?: readonly string[];
+    /** People whose account can't start a run now: no credits, or no free place. */
+    userIds?: readonly string[];
 }
 
 /**
@@ -1807,8 +1809,8 @@ export class AgentRunRepository {
      * query, so two runs created in the same millisecond still release in
      * the order they arrived.
      *
-     * `passedOver` names the runs, and the Works, a release already looked
-     * at without starting them, so it can ask for the next one behind them.
+     * `passedOver` names the runs, the Works and the people a release already
+     * looked at without starting them, so it can ask for the next one behind.
      */
     async findOldestQueuedForAgent(
         agentId: string,
@@ -1830,6 +1832,12 @@ export class AgentRunRepository {
         if (workIds.length > 0) {
             query.andWhere('(run.workId IS NULL OR run.workId NOT IN (:...passedOverWorkIds))', {
                 passedOverWorkIds: [...workIds],
+            });
+        }
+        const userIds = passedOver.userIds ?? [];
+        if (userIds.length > 0) {
+            query.andWhere('run.userId NOT IN (:...passedOverUserIds)', {
+                passedOverUserIds: [...userIds],
             });
         }
         return addInsertionOrderTieBreak(query.orderBy('run.createdAt', 'ASC'), 'ASC').getOne();

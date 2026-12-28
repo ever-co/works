@@ -19,6 +19,7 @@ import {
  */
 describe('RunDispatchGateService: a Resume starts all runs that wait', () => {
     const USER = '11111111-1111-4111-8111-111111111111';
+    const COLLEAGUE = '22222222-2222-4222-8222-222222222222';
     const AGENT = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
     const WORK_OVER_CAP = '33333333-3333-4333-8333-333333333333';
     const WORK_B = '44444444-4444-4444-8444-444444444444';
@@ -173,6 +174,19 @@ describe('RunDispatchGateService: a Resume starts all runs that wait', () => {
         const full = await makeGate().promoteParkedForAgent(AGENT);
         expect(full.promoted).toBe(0);
         expect((await runNumber(5)).queuedReason).toBe(QUEUED_REASON_AGENT_PAUSED);
+    });
+
+    it('starts the runs of the others when one person has no free place', async () => {
+        process.env.AGENT_MAX_CONCURRENT_RUNS_PER_ORG = '1';
+        await seedHeld(1, WORK_B, { status: 'running', queuedReason: null, userId: COLLEAGUE });
+        await seedHeld(2, WORK_B, { userId: COLLEAGUE });
+        await seedHeld(3, WORK_C);
+
+        const result = await makeGate().promoteParkedForAgent(AGENT);
+
+        expect(result.promoted).toBe(1);
+        expect(enqueue.mock.calls.map(([job]) => job.runId)).toEqual([uuid(3)]);
+        expect((await runNumber(2)).status).toBe('queued');
     });
 
     it('keeps a run that waited for a day out of reach of the stuck sweep', async () => {
