@@ -33,7 +33,7 @@ export default async function NotificationsPage({
         notificationsAPI
             .getUnreadCount()
             .then((answer) => answer.count)
-            .catch(() => 0),
+            .catch(() => null),
     ]);
 
     return (

@@ -30,6 +30,7 @@ const getUnreadNotificationCount = vi.fn();
 const markNotificationAsRead = vi.fn();
 const markAllNotificationsAsRead = vi.fn();
 const dismissNotification = vi.fn();
+vi.mock('@/components/ui/show-datetime', () => ({ useRelativeTimeText: () => () => 'earlier' }));
 vi.mock('@/app/actions/notifications', () => ({
     getNotifications: (...args: any[]) => getNotifications(...args),
     getUnreadNotificationCount: (...args: any[]) => getUnreadNotificationCount(...args),
@@ -38,7 +39,10 @@ vi.mock('@/app/actions/notifications', () => ({
     dismissNotification: (...args: any[]) => dismissNotification(...args),
 }));
 
-import { announceNotificationsChanged } from '@/components/notifications/notifications-changed';
+import {
+    announceNotificationsChange,
+    onNotificationsChange,
+} from '@/components/notifications/notifications-changed';
 import { NotificationDropdown } from './NotificationDropdown';
 
 function makeNotif(overrides: Partial<any> = {}) {
@@ -296,9 +300,27 @@ describe('NotificationDropdown — EW-602 auto-toast', () => {
         const { unmount } = render(<NotificationDropdown />);
         await waitFor(() => expect(getUnreadNotificationCount).toHaveBeenCalledTimes(1));
 
-        act(() => announceNotificationsChanged());
+        act(() => announceNotificationsChange('page', { kind: 'allRead' }));
 
         await waitFor(() => expect(getUnreadNotificationCount).toHaveBeenCalledTimes(2));
+        unmount();
+    });
+
+    it('tells that page which notification was read in the bell', async () => {
+        const heard = vi.fn();
+        const stopListening = onNotificationsChange('bell', heard);
+        getNotifications.mockResolvedValue({
+            success: true,
+            notifications: [makeNotif({ id: 'n7', title: 'Build failed' })],
+        });
+        markNotificationAsRead.mockResolvedValue({ success: true });
+        const { container, findByText, unmount } = render(<NotificationDropdown />);
+
+        fireEvent.click(container.querySelector('button') as HTMLButtonElement);
+        fireEvent.click(await findByText('Build failed'));
+
+        await waitFor(() => expect(heard).toHaveBeenCalledWith({ kind: 'read', id: 'n7' }));
+        stopListening();
         unmount();
     });
 

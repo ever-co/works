@@ -30,7 +30,8 @@ interface NotificationsClientProps {
     view: NotificationsView;
     /** Null when the first page could not be read. */
     initialPage: NotificationsPage | null;
-    initialUnreadCount: number;
+    /** Null when it could not be read. */
+    initialUnreadCount: number | null;
 }
 
 /** Every notification of the signed-in person, newest first, one page at a time. */
@@ -54,6 +55,8 @@ export function NotificationsClient({
     const hasFailed = list.firstRead !== 'idle';
     const isEmpty = !hasFailed && list.rows.length === 0 && !list.hasOlder;
     const isLoadingOlder = list.olderRead === 'loading';
+    const unreadCount = list.unreadCount ?? 0;
+    const hasUnread = unreadCount > 0 || list.rows.some((row) => !row.isRead);
 
     const filterLabel = (filter: ShownNotifications): string => {
         if (filter === 'muted') return tMuted('filter');
@@ -100,9 +103,9 @@ export function NotificationsClient({
                 <div className="min-w-0">
                     <h1 className="text-xl font-semibold text-text dark:text-text-dark">
                         {t('title')}
-                        {list.unreadCount > 0 && (
+                        {unreadCount > 0 && (
                             <span className="ms-2 text-sm font-normal text-text-muted dark:text-text-muted-dark">
-                                {tBell('unreadCount', { count: list.unreadCount })}
+                                {tBell('unreadCount', { count: unreadCount })}
                             </span>
                         )}
                     </h1>
@@ -110,7 +113,7 @@ export function NotificationsClient({
                         {t('subtitle')}
                     </p>
                 </div>
-                {list.unreadCount > 0 && (
+                {hasUnread && (
                     <Button variant="secondary" size="sm" onClick={() => void markAllRead()}>
                         <CheckCheck className="h-3.5 w-3.5" aria-hidden="true" />
                         {tBell('markAllRead')}
@@ -122,19 +125,27 @@ export function NotificationsClient({
                 <div
                     role="group"
                     aria-label={t('filter.label')}
-                    className="flex items-center gap-2"
+                    className="flex items-center gap-0.5 rounded-lg border border-border bg-surface p-0.5 dark:border-border-dark dark:bg-surface-dark"
                 >
-                    {SHOWN_NOTIFICATIONS.map((filter) => (
-                        <Button
-                            key={filter}
-                            size="sm"
-                            variant={shown === filter ? 'primary' : 'secondary'}
-                            aria-pressed={shown === filter}
-                            onClick={() => openView(viewShowing(filter, view.category))}
-                        >
-                            {filterLabel(filter)}
-                        </Button>
-                    ))}
+                    {SHOWN_NOTIFICATIONS.map((filter) => {
+                        const isChosen = shown === filter;
+                        return (
+                            <button
+                                key={filter}
+                                type="button"
+                                aria-pressed={isChosen}
+                                onClick={() => openView(viewShowing(filter, view.category))}
+                                className={cn(
+                                    'cursor-pointer rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors',
+                                    isChosen
+                                        ? 'bg-card text-text shadow-sm dark:bg-card-primary-dark dark:text-text-dark'
+                                        : 'text-text-muted hover:text-text-secondary dark:text-text-muted-dark dark:hover:text-text-secondary-dark',
+                                )}
+                            >
+                                {filterLabel(filter)}
+                            </button>
+                        );
+                    })}
                 </div>
                 <Select
                     size="sm"

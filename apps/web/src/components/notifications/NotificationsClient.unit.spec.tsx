@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { Notification } from '@/lib/api/notifications';
 import type { NotificationsView } from './notifications-view';
 
@@ -20,17 +20,20 @@ const toastError = vi.fn();
 vi.mock('sonner', () => ({ toast: { error: (text: string) => toastError(text) } }));
 
 const getNotifications = vi.fn();
+const getUnreadNotificationCount = vi.fn();
 const markNotificationAsRead = vi.fn();
 const markAllNotificationsAsRead = vi.fn();
 const dismissNotification = vi.fn();
 vi.mock('@/app/actions/notifications', () => ({
     getNotifications: (options: unknown) => getNotifications(options),
+    getUnreadNotificationCount: () => getUnreadNotificationCount(),
     markNotificationAsRead: (id: string) => markNotificationAsRead(id),
     markAllNotificationsAsRead: () => markAllNotificationsAsRead(),
     dismissNotification: (id: string) => dismissNotification(id),
 }));
 
 import { NotificationsClient } from './NotificationsClient';
+import { announceNotificationsChange } from './notifications-changed';
 import {
     notificationsQuery,
     parseNotificationsView,
@@ -59,9 +62,19 @@ function notices(from: number, to: number): Notification[] {
     return Array.from({ length: to - from + 1 }, (_, index) => notification(from + index));
 }
 
-function renderList(view: NotificationsView = EVERYTHING, answer: Notification[] | null = null) {
+function renderList(
+    view: NotificationsView = EVERYTHING,
+    answer: Notification[] | null = null,
+    unreadCount: number | null = 60,
+) {
     const initialPage = answer ? toNotificationsPage(answer) : null;
-    render(<NotificationsClient view={view} initialPage={initialPage} initialUnreadCount={60} />);
+    render(
+        <NotificationsClient
+            view={view}
+            initialPage={initialPage}
+            initialUnreadCount={unreadCount}
+        />,
+    );
 }
 
 const olderButton = () => screen.queryByRole('button', { name: 'showOlder' });
@@ -71,6 +84,7 @@ describe('NotificationsClient', () => {
         cleanup();
         vi.clearAllMocks();
         dismissNotification.mockResolvedValue({ success: true });
+        getUnreadNotificationCount.mockResolvedValue({ success: true, count: 59 });
         markNotificationAsRead.mockResolvedValue({ success: true });
         markAllNotificationsAsRead.mockResolvedValue({ success: true });
     });
@@ -120,6 +134,41 @@ describe('NotificationsClient', () => {
                 category: 'generation',
             }),
         );
+    });
+
+    it('follows what is read and dismissed in the bell, and skips nothing', async () => {
+        renderList({ unreadOnly: true, category: null }, notices(1, 51));
+        await act(async () => announceNotificationsChange('bell', { kind: 'read', id: 'n1' }));
+        await act(async () => announceNotificationsChange('bell', { kind: 'dismissed', id: 'n2' }));
+
+        expect(screen.getAllByRole('button', { name: 'markRead' })).toHaveLength(48);
+        expect(screen.queryByText('Notice 2')).toBeNull();
+        expect(getUnreadNotificationCount).toHaveBeenCalledTimes(2);
+
+        getNotifications.mockResolvedValue({ success: true, notifications: notices(51, 60) });
+        fireEvent.click(olderButton() as HTMLElement);
+        expect(await screen.findByText('Notice 51')).toBeTruthy();
+        expect(getNotifications).toHaveBeenCalledWith({ limit: 51, offset: 48, unreadOnly: true });
+    });
+
+    it('offers to mark all as read when only their number could not be read', async () => {
+        renderList(EVERYTHING, notices(1, 2), null);
+        expect(screen.queryByText('unreadCount')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'markAllRead' }));
+
+        await waitFor(() =>
+            expect(screen.queryByRole('button', { name: 'markAllRead' })).toBeNull(),
+        );
+        expect(markAllNotificationsAsRead).toHaveBeenCalledTimes(1);
+    });
+
+    it('opens the link of a row from its button, and marks the row read', async () => {
+        const linked = { ...notification(1), actionUrl: '/works/w1', actionLabel: 'Open the Work' };
+        renderList(EVERYTHING, [linked]);
+        fireEvent.click(screen.getByRole('button', { name: /Open the Work/ }));
+
+        expect(push).toHaveBeenCalledWith('/works/w1');
+        await waitFor(() => expect(markNotificationAsRead).toHaveBeenCalledWith('n1'));
     });
 
     it('says that older ones could not be loaded and keeps the button', async () => {
