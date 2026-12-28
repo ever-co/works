@@ -99,6 +99,7 @@ describe('KnowledgeBaseService', () => {
             listWorkOverridesForClasses: jest.fn(),
             pathExists: jest.fn().mockResolvedValue(false),
             findPathNestingClash: jest.fn().mockResolvedValue(null),
+            findPathsWithStem: jest.fn().mockResolvedValue([]),
             findExistingPath: jest.fn().mockResolvedValue(null),
             create: jest.fn(),
             update: jest.fn(),

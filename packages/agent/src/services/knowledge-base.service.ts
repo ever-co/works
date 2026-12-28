@@ -20,6 +20,7 @@ import { WorkKnowledgeUpload } from '../entities/work-knowledge-upload.entity';
 import { KbUploadExtractionStatus } from '../entities/kb-types';
 import {
     WorkKnowledgeDocumentRepository,
+    type KbPathOwner,
     type OrgMemoryFacetCount,
 } from '../database/repositories/work-knowledge-document.repository';
 import { WorkKnowledgeUploadRepository } from '../database/repositories/work-knowledge-upload.repository';
@@ -40,6 +41,8 @@ import {
     KB_MIRROR_RETIRED_PATHS_KEY,
     KB_MOVE_PATH_PATTERN,
     kbPathParents,
+    kbPathStem,
+    kbSidecarPath,
     nextRetiredPaths,
     retiredPathsOf,
     rewriteKbDocumentLinks,
@@ -1529,18 +1532,7 @@ export class KnowledgeBaseService {
         // input boundary so a bad row never lands in the DB. The mirror
         // service repeats the check defense-in-depth.
         KnowledgeBaseGitMirrorService.validateRelativeKbPath(input.path);
-        // A `.` or empty segment (`brand/./x.md`, `brand//x.md`, a trailing
-        // `/`) is stored as written, but the git mirror writes it at the
-        // normalized path: the path checks below would look at one path and
-        // the file land at another. A move refuses them too (the move pattern).
-        if (input.path.split('/').some((segment) => segment === '' || segment === '.')) {
-            throw new BadRequestException({
-                statusCode: 400,
-                error: 'Bad Request',
-                code: 'KbPathInvalid',
-                message: `A document path cannot have an empty or "." segment: ${input.path}`,
-            });
-        }
+        this.assertNoEmptySegment(input.path);
 
         const slug = this.slugFromPath(input.path);
         let path = await this.resolvePathCollision(input.workId, input.path, {
@@ -2022,6 +2014,53 @@ export class KnowledgeBaseService {
         return row.kbDocumentClass === KbDocumentClass.DECISION ? { decision: null } : {};
     }
 
+    /**
+     * A `.` or empty segment (`brand/./x.md`, `brand//x.md`, a trailing `/`)
+     * is stored as written, but the git mirror writes it at the normalized
+     * path: the path checks of a create would look at one path and the file
+     * land at another. A move refuses them too (the move pattern).
+     */
+    private assertNoEmptySegment(path: string): void {
+        const segments = path.split('/');
+        if (!segments.some((segment) => segment === '' || segment === '.')) return;
+        throw new BadRequestException({
+            statusCode: 400,
+            error: 'Bad Request',
+            code: 'KbPathInvalid',
+            message: `A document path cannot have an empty or "." segment: ${path}`,
+        });
+    }
+
+    /**
+     * The document whose metadata file in the git mirror would be the one of
+     * `path` too (`brand/voice.md` and `brand/voice.txt` both keep theirs in
+     * `brand/voice.yml`), or `null`.
+     */
+    private async findSidecarClash(
+        owner: KbPathOwner,
+        path: string,
+        excludeId?: string,
+    ): Promise<string | null> {
+        const sidecar = kbSidecarPath(path);
+        const candidates = await this.documentRepository.findPathsWithStem(
+            owner,
+            kbPathStem(path),
+            excludeId,
+        );
+        return candidates.find((candidate) => kbSidecarPath(candidate) === sidecar) ?? null;
+    }
+
+    /** 409 `KbPathTaken`: the document at `clash` has the metadata file `path` would need. */
+    private sidecarTakenError(path: string, clash: string): ConflictException {
+        return new ConflictException({
+            statusCode: 409,
+            error: 'Conflict',
+            code: 'KbPathTaken',
+            message: `${clash} already uses the file name ${kbSidecarPath(path)} for its details; choose another name than ${path}.`,
+            path: clash,
+        });
+    }
+
     /** 409 `KbPathTaken`: another document of the Work is at `path`. */
     private pathTakenError(path: string): ConflictException {
         return new ConflictException({
@@ -2054,6 +2093,8 @@ export class KnowledgeBaseService {
             docId,
         );
         if (clash) throw this.pathNestingError(newPath, clash);
+        const sameSidecar = await this.findSidecarClash(workId, newPath, docId);
+        if (sameSidecar) throw this.sidecarTakenError(newPath, sameSidecar);
     }
 
     /**
@@ -3142,6 +3183,15 @@ export class KnowledgeBaseService {
             );
         }
 
+        // The mirror writes the document to one file per path in every Work, the
+        // same as a Work's own documents: a path another document of the
+        // Organization uses would replace that document's text there.
+        KnowledgeBaseGitMirrorService.validateRelativeKbPath(input.path, {
+            requireClassFolder: false,
+        });
+        this.assertNoEmptySegment(input.path);
+        const path = await this.resolvePathCollision({ organizationId }, input.path);
+
         const slug = this.slugFromPath(input.path);
         const body = input.body ?? '';
         const wordCount = this.countWords(body);
@@ -3150,7 +3200,7 @@ export class KnowledgeBaseService {
         const doc = await this.insertDocument(options.withinCreate, {
             workId: null,
             organizationId,
-            path: input.path,
+            path,
             slug,
             title: input.title,
             description: input.description ?? null,
@@ -4950,14 +5000,16 @@ export class KnowledgeBaseService {
 
     /**
      * The path a new document gets: `path`, or the first free `-2`, `-3`…
-     * variant of it. A path is not free when a document is at it, nor when
+     * variant of it, among the documents of `owner` (a Work, or an
+     * Organization). A path is not free when a document is at it, when
      * documents are stored UNDER it (`brand/notes.md/a.md` makes
-     * `brand/notes.md` a folder in the git mirror): both take the next
+     * `brand/notes.md` a folder in the git mirror), nor when a document has
+     * its metadata file ({@link findSidecarClash}): all take the next
      * variant. A path UNDER a document (`brand/guide.md/voice.md` while
      * `brand/guide.md` exists) has no free variant, since every one is under
      * the same document: 409 `KbPathNesting`. The mirror writes every
-     * document as the file at its path, so either clash made every later
-     * mirror run of the Work fail.
+     * document as the file at its path, so a file and folder clash made every
+     * later mirror run of the Work fail.
      *
      * The suffix goes before the extension of the LAST segment only, so a
      * variant stays in the same folder (`brand/v1.0/notes` → `brand/v1.0/notes-2`)
@@ -4965,11 +5017,11 @@ export class KnowledgeBaseService {
      * a path that is not free is a 409 (`KbPathTaken` / `KbPathNesting`).
      */
     private async resolvePathCollision(
-        workId: string,
+        owner: KbPathOwner,
         path: string,
         options: { readonly exact?: boolean } = {},
     ): Promise<string> {
-        const parent = await this.documentRepository.findExistingPath(workId, kbPathParents(path));
+        const parent = await this.documentRepository.findExistingPath(owner, kbPathParents(path));
         if (parent) throw this.pathNestingError(path, parent);
 
         const slash = path.lastIndexOf('/');
@@ -4981,17 +5033,9 @@ export class KnowledgeBaseService {
 
         let candidate = path;
         for (let n = 2; ; n += 1) {
-            if (await this.documentRepository.pathExists(workId, candidate)) {
-                if (options.exact) throw this.pathTakenError(candidate);
-            } else {
-                const nested = await this.documentRepository.findPathNestingClash(
-                    workId,
-                    candidate,
-                    [],
-                );
-                if (!nested) return candidate;
-                if (options.exact) throw this.pathNestingError(candidate, nested);
-            }
+            const clash = await this.findPathClash(owner, candidate);
+            if (!clash) return candidate;
+            if (options.exact) throw clash;
             if (n > 100) {
                 throw new BadRequestException(
                     `Too many path collisions for '${path}'; refusing to suffix further`,
@@ -4999,6 +5043,20 @@ export class KnowledgeBaseService {
             }
             candidate = `${folder}${stem}-${n}${ext}`;
         }
+    }
+
+    /** Why no document can be created at `path`, or `null` when one can. */
+    private async findPathClash(
+        owner: KbPathOwner,
+        path: string,
+    ): Promise<ConflictException | null> {
+        if (await this.documentRepository.pathExists(owner, path)) {
+            return this.pathTakenError(path);
+        }
+        const nested = await this.documentRepository.findPathNestingClash(owner, path, []);
+        if (nested) return this.pathNestingError(path, nested);
+        const sameSidecar = await this.findSidecarClash(owner, path);
+        return sameSidecar ? this.sidecarTakenError(path, sameSidecar) : null;
     }
 
     private assertNotLockedFull(doc: WorkKnowledgeDocument): void {
