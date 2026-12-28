@@ -14,6 +14,7 @@ import { listCommand } from '../list';
 import { moveCommand } from '../move';
 import { openCommand } from '../open';
 import { runCommand } from '../run';
+import { showCommand } from '../show';
 
 const TASK_ID = '11111111-1111-4111-8111-111111111111';
 const AGENT_ID = '22222222-2222-4222-8222-222222222222';
@@ -107,6 +108,21 @@ describe('works task', () => {
         expect(code).toBe(1);
         expect(json.error).toMatchObject({ hint: message, details: { code: 'APPROVALS_MISSING' } });
         expect(text).not.toContain('force');
+    });
+
+    it('tells sub-tasks it may not read from a Task without any', async () => {
+        const task = { id: TASK_ID, slug: 'T-12', title: 'Login', status: 'todo', priority: 'p1' };
+        http.get.mockImplementation(async (url: string) => {
+            if (url === `/tasks/${TASK_ID}`) return { data: task };
+            if (url.startsWith('/agents/runs')) return { data: { data: [] } };
+            throw refusal(404, { message: 'Task not found' });
+        });
+
+        const { json } = await run(showCommand, TASK_ID, '--json');
+        const { text } = await run(showCommand, TASK_ID);
+
+        expect(json.data.subtasks).toBeNull();
+        expect(text).toContain('did not show you: sub-tasks, cost');
     });
 
     it('keeps a file without lines out of the patch and names it', async () => {
