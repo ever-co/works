@@ -59,7 +59,7 @@ const renderForm = (work: Partial<Work> = {}, canRedeployAfterTemplateUpdates?: 
 
 describe('DeployForm: the address of the published site', () => {
     beforeEach(() => {
-        actions.getDeploymentTeams.mockResolvedValue({ teams: [] });
+        actions.getDeploymentTeams.mockResolvedValue({ success: true, teams: [] });
     });
 
     afterEach(() => {
@@ -84,7 +84,7 @@ describe('DeployForm: the address of the published site', () => {
 
 describe('DeployForm: redeploy after template updates', () => {
     beforeEach(() => {
-        actions.getDeploymentTeams.mockResolvedValue({ teams: [] });
+        actions.getDeploymentTeams.mockResolvedValue({ success: true, teams: [] });
         actions.updateWebsiteTemplateSettings.mockResolvedValue({ success: true });
     });
 
@@ -154,7 +154,7 @@ describe('DeployForm: redeploy after template updates', () => {
 
 describe('DeployForm: words it fills in itself', () => {
     beforeEach(() => {
-        actions.getDeploymentTeams.mockResolvedValue({ teams: [] });
+        actions.getDeploymentTeams.mockResolvedValue({ success: true, teams: [] });
     });
 
     afterEach(() => {

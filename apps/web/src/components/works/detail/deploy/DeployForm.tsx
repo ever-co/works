@@ -104,8 +104,9 @@ export function DeployForm({
     // This uses the user's plugin settings token
     const readTeams = useCallback(async () => {
         const result = await answerOf(getDeploymentTeams(work.id), { canRepeat: true });
-        if (isLostAnswer(result)) {
-            setTeamsError(result.error);
+        if (!result.success) {
+            const reason = 'error' in result ? result.error : undefined;
+            setTeamsError(reason ?? '');
             return;
         }
         setTeamsError(null);
@@ -280,7 +281,7 @@ export function DeployForm({
                             </div>
                         )}
 
-                        {teamsError && (
+                        {teamsError !== null && (
                             <LoadFailedNotice
                                 className="mb-4"
                                 text={t('form.deployment.teamsNotLoaded', {
