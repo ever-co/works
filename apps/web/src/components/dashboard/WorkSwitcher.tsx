@@ -358,9 +358,12 @@ export function WorkSwitcher() {
             return;
         }
 
+        let isClosed = false;
         const readAgain = async () => {
             try {
                 const response = await getWorks({ limit: WORK_SWITCHER_LIMIT });
+                // A list asked for before the menu closed can still hold a Work left since then.
+                if (isClosed) return;
                 if (!response.success) {
                     toast.error(response.error || t('searchFailed'));
                     return;
@@ -371,11 +374,14 @@ export function WorkSwitcher() {
                 setFreshWorks(response.works);
             } catch (error) {
                 console.error('Failed to refresh Works for switcher:', error);
-                toast.error(t('searchFailed'));
+                if (!isClosed) toast.error(t('searchFailed'));
             }
         };
 
         void readAgain();
+        return () => {
+            isClosed = true;
+        };
     }, [isMenuOpen, t]);
 
     // Somebody who searches keeps the results under the pointer until the search ends.

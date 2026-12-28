@@ -115,6 +115,24 @@ describe('a Work the person can no longer open', () => {
         expect(shownWorks()).toHaveLength(3);
     });
 
+    it('stays away when a list asked for earlier arrives after it was left', async () => {
+        await openPage();
+        let answer: (value: unknown) => void = () => undefined;
+        getWorks.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+        letTimePass(TWO_MINUTES);
+        await openMenu();
+        await waitFor(() => expect(getWorks).toHaveBeenCalledTimes(2));
+        await userEvent.keyboard('{Escape}');
+
+        getWorks.mockReturnValue(new Promise(() => undefined));
+        act(() => announceWorkGone('novels'));
+        await act(async () => answer({ success: true, works: [HERBS, NOVELS, RECIPES] }));
+        await openMenu();
+
+        expect(shownWorks()).toHaveLength(2);
+        expect(getWorks).toHaveBeenCalledTimes(3);
+    });
+
     it('keeps the results of a search until the search ends', async () => {
         await openPage();
         let answer: (value: unknown) => void = () => undefined;
