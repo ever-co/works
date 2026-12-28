@@ -64,6 +64,7 @@ describe('OrgMemoryController — memory health', () => {
             health as unknown as MemoryHealthService,
             {} as never,
             {} as never,
+            {} as never,
         );
     });
 
