@@ -381,7 +381,7 @@ The preselected provider is resolved server-side in this order:
 
 ### Git Provider Picker — Connection States
 
-The **Git Provider** block above the deploy selector lists each available provider with its live connection state, and offers **Connect** for any that is not linked. Connecting starts the OAuth flow; when it completes it brings you back to the form you left, with the kind and mode you had chosen. The AI creator, the Repository form and the Import form also keep what you typed, for that browser tab only and never a token or a key; the App form comes back empty. The Import form comes back on its first step: press **Analyze Repository** again, and a name and options you had already set for that address are still there. A login inside a pasted address is left out.
+The **Git Provider** block above the deploy selector lists each available provider with its live connection state, and offers **Connect** for any that is not linked. Connecting starts the OAuth flow; when it completes it brings you back to the form you left, with the kind and mode you had chosen. The AI creator, the Repository form and the Import form also keep what you typed, for that browser tab only and never a token or a key; the App form comes back empty. The Import form comes back on its first step: press **Analyze Repository** again, and the name you typed for that address is still there, together with **Keep synchronized**, **Restore .works/works.yml settings** and the choice between cloning the repository and reusing its README. The owner and the providers are chosen again. A login inside a pasted address is left out.
 
 Two behaviours are worth knowing:
 
