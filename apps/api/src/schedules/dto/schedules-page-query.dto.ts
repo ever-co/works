@@ -4,6 +4,7 @@ import {
     IsBoolean,
     IsIn,
     IsInt,
+    IsISO8601,
     IsOptional,
     IsString,
     IsUUID,
@@ -18,30 +19,17 @@ const STATUSES = ['active', 'paused', 'disabled', 'error', 'ended'] as const;
 const HEALTH = ['ok', 'never-runs'] as const;
 
 /**
- * Query for `GET /api/schedules/page`. Extends the flat list's filters (so
- * `sourceType`, `entityKind` and `enabledOnly` mean exactly the same thing on
- * both endpoints) with paging and the workspace filters. Validated by the
+ * The filters of the Schedules page, the same for its list and its calendar.
+ * Extends the flat list's filters (so `sourceType`, `entityKind` and
+ * `enabledOnly` mean exactly the same thing on every endpoint) with the
+ * workspace filters. Validated by the
  * global ValidationPipe with `forbidNonWhitelisted`, so an unknown parameter
  * is a 400 rather than a silently ignored typo.
  *
  * There is deliberately no parameter naming a user, Organization or tenant:
  * scope comes from the session and the active workspace only.
  */
-export class SchedulePageQueryDto extends ScheduleQueryDto {
-    @ApiPropertyOptional({ description: 'Opaque cursor from the previous page' })
-    @IsOptional()
-    @IsString()
-    @MaxLength(512)
-    cursor?: string;
-
-    @ApiPropertyOptional({ minimum: 1, maximum: 50, default: 50 })
-    @IsOptional()
-    @Type(() => Number)
-    @IsInt()
-    @Min(1)
-    @Max(50)
-    limit?: number;
-
+export class ScheduleWorkspaceQueryDto extends ScheduleQueryDto {
     @ApiPropertyOptional({ description: 'Only Schedules this Agent would run' })
     @IsOptional()
     @IsUUID()
@@ -63,6 +51,40 @@ export class SchedulePageQueryDto extends ScheduleQueryDto {
     @MaxLength(120)
     @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
     q?: string;
+}
+
+/** Query for `GET /api/schedules/page`: the filters, and which page. */
+export class SchedulePageQueryDto extends ScheduleWorkspaceQueryDto {
+    @ApiPropertyOptional({ description: 'Opaque cursor from the previous page' })
+    @IsOptional()
+    @IsString()
+    @MaxLength(512)
+    cursor?: string;
+
+    @ApiPropertyOptional({ minimum: 1, maximum: 50, default: 50 })
+    @IsOptional()
+    @Type(() => Number)
+    @IsInt()
+    @Min(1)
+    @Max(50)
+    limit?: number;
+}
+
+/** Query for `GET /api/schedules/calendar`: the same filters, and the window. */
+export class ScheduleCalendarQueryDto extends ScheduleWorkspaceQueryDto {
+    @ApiProperty({
+        format: 'date-time',
+        description: 'Start of the window, with its offset or Z. Midnight in your time zone.',
+    })
+    @IsISO8601({ strict: true, strictSeparator: true })
+    from!: string;
+
+    @ApiProperty({
+        format: 'date-time',
+        description: 'End of the window, not included. At most 92 days after `from`.',
+    })
+    @IsISO8601({ strict: true, strictSeparator: true })
+    to!: string;
 }
 
 /**
