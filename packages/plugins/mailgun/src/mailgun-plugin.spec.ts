@@ -263,6 +263,18 @@ describe('MailgunPlugin', () => {
 		expect(msg.cc).toEqual(['c1@b.test', 'c2@b.test']);
 	});
 
+	it('reads the addresses the sender wants answers at', async () => {
+		const form = new URLSearchParams({
+			sender: 'noreply@shop.example.com',
+			recipient: 'agent@mg.example.com',
+			subject: 's',
+			'Reply-To': '"Roe, Nina" <nina@example.org>'
+		});
+		const msg = await plugin.parseInboundWebhook(Buffer.from(form.toString()), {}, {});
+		expect(msg.from).toBe('noreply@shop.example.com');
+		expect(msg.replyTo).toEqual(['nina@example.org']);
+	});
+
 	it('keeps a quoted display name with a comma in one Cc mailbox', async () => {
 		const form = new URLSearchParams({
 			sender: 'x@y.test',

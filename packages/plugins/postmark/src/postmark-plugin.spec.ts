@@ -205,6 +205,19 @@ describe('PostmarkPlugin', () => {
 			expect(raw.cc).toEqual(['c1@b.test', 'c2@b.test']);
 		});
 
+		it('reads the addresses the sender wants answers at', async () => {
+			const payload = {
+				MessageID: 'm4',
+				From: 'noreply@shop.example.com',
+				To: 'a@b.test',
+				ReplyTo: '"Roe, Nina" <nina@example.org>, help@example.org',
+				Subject: 's',
+				Date: '2026-12-29T10:00:00Z'
+			};
+			const msg = await plugin.parseInboundWebhook(Buffer.from(JSON.stringify(payload)), {}, {});
+			expect(msg.replyTo).toEqual(['nina@example.org', 'help@example.org']);
+		});
+
 		// Review (#2612): a quoted display name may contain a comma.
 		it('keeps a quoted display name with a comma in one Cc mailbox', async () => {
 			const msg = await plugin.parseInboundWebhook(
