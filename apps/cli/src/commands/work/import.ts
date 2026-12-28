@@ -65,7 +65,7 @@ function readGiven(options: ImportOptions): ImportOptions {
 
 /** Asks only when several Git accounts could hold the repositories. */
 async function pickGitProvider(options: ImportOptions): Promise<GitProviderState> {
-    const { git } = await loadProviders();
+    const { git } = await loadProviders(options);
     const usable = connectedOnly(git);
     const isOnlyChoice = usable.length === 1 && options.gitProvider === undefined;
     if (isOnlyChoice) {
