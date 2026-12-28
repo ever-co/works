@@ -5281,6 +5281,7 @@
             "health": {
                 "ok": "OK",
                 "neverRuns": "NEVER RUNS",
+                "failing": "FAILING",
                 "badgeLabel": "Health: {status}",
                 "bannerCount": "{count, plural, one {# schedule will never run.} other {# schedules will never run.}}",
                 "reviewAndFix": "Review",
