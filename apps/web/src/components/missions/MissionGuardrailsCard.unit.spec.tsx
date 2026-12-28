@@ -32,19 +32,16 @@ function mission(guardrailsOverride: Stored, outputMode: Mission['outputMode'] =
         type: 'scheduled',
         status: 'active',
         schedule: '0 9 * * *',
-        missionRepoGitProvider: null,
-        missionRepoId: null,
-        missionRepoUrl: null,
+        missionRepo: null,
         missionTemplateRepo: null,
         sourceMissionId: null,
         autoBuildWorks: false,
         outstandingIdeasCap: null,
         guardrailsOverride,
         outputMode,
-        lastRunAt: null,
         createdAt: '2026-12-01T00:00:00.000Z',
         updatedAt: '2026-12-01T00:00:00.000Z',
-    } as Mission;
+    };
 }
 
 function Page({ initial, canEdit }: { initial: Mission; canEdit: boolean }) {
