@@ -26,6 +26,7 @@ const EMPTY: ItemFormData = {
     categories: [],
     tags: [],
     price: '',
+    collection: '',
     featured: false,
     pay_and_publish_now: true,
     slug: '',
