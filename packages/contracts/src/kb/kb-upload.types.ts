@@ -36,6 +36,11 @@ export interface KbUploadDto {
 	tags: string[];
 	categories: string[];
 	metadata?: (Record<string, unknown> & { recordingProblem?: KbRecordingProblem }) | null;
+	/**
+	 * A retry can make a document out of the file: there is a reader for its
+	 * type here. Missing in the answer of an older API.
+	 */
+	canBeRead?: boolean;
 	createdAt: string;
 	updatedAt: string;
 }
