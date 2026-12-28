@@ -146,11 +146,11 @@ describe('a list of the settings that could not be read', () => {
     });
 
     it.each([
-        ['teams', reads.teams, 'new team form', () => NewTeamPage()],
-        ['agents', reads.agents, 'new team form', () => NewTeamPage()],
-        ['teams', reads.teams, 'new agent form', () => NewAgentPage()],
-        ['orgChart', reads.orgChart, 'new agent form', () => NewAgentPage()],
-    ])('names the choices that are missing: %s in the %s', async (list, read, form, openPage) => {
+        ['teams', 'new team form', reads.teams, () => NewTeamPage()],
+        ['agents', 'new team form', reads.agents, () => NewTeamPage()],
+        ['teams', 'new agent form', reads.teams, () => NewAgentPage()],
+        ['orgChart', 'new agent form', reads.orgChart, () => NewAgentPage()],
+    ])('names the choices that are missing: %s in the %s', async (list, form, read, openPage) => {
         reads.organizations.mockResolvedValue([{ id: 'org-1', displayName: 'Acme' }]);
         reads.teams.mockResolvedValue([]);
         reads.agents.mockResolvedValue({ data: [] });
