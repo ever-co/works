@@ -109,8 +109,10 @@ export function LibraryDocumentRow({
     const personalActionFor = (event: KeyboardEvent<HTMLDivElement>) => {
         const key = event.key.toLowerCase();
         if (key === 'p') return onTogglePin;
-        if (key !== 'r') return undefined;
-        return event.shiftKey ? onMarkUnread : onMarkRead;
+        // Only a document the person has read can be marked as unread: a new one
+        // would otherwise claim that it changed since they last read it.
+        const isMarkKey = key === 'r' && event.shiftKey === isRead;
+        return isMarkKey ? onMark : undefined;
     };
 
     const onRowKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {

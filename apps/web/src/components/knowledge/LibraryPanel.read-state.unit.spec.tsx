@@ -137,6 +137,26 @@ describe('LibraryPanel — read state and pins', () => {
         expect(onUnreadChange).toHaveBeenLastCalledWith(false);
     });
 
+    it('marks as unread only what was read, and as read only what was not', async () => {
+        renderPanel();
+        client.markUnread.mockResolvedValue({
+            documentId: 'weekly',
+            readState: 'updated',
+            revision: 2,
+            pinnedAt: null,
+        });
+
+        fireEvent.keyDown(row('refunds'), { key: 'R', shiftKey: true });
+        fireEvent.keyDown(row('weekly'), { key: 'r' });
+        expect(badge('refunds')).toBe('badgeNew');
+        expect(client.markUnread).not.toHaveBeenCalled();
+        expect(client.markRead).not.toHaveBeenCalled();
+
+        fireEvent.keyDown(row('weekly'), { key: 'R', shiftKey: true });
+        await waitFor(() => expect(client.markUnread).toHaveBeenCalledWith('weekly'));
+        expect(badge('weekly')).toBe('badgeUpdated');
+    });
+
     it('marks a read row as unread from its menu, and puts it back when the API refuses', async () => {
         renderPanel();
         client.markUnread.mockRejectedValue(new Error('offline'));
