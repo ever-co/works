@@ -326,8 +326,9 @@ email follows **Email me budget alerts** under **Budget alert emails** in your p
 so you never get the same alert twice.
 
 Each email's subject is `[<app name>] <title>`. When the notification points at a page, its button opens that page in the web app,
-and every email links to **Settings → Notifications**. The email is written in the language you chose for Ever Works; the title
-and message of the notification itself stay in English.
+and every email links to **Settings → Notifications**. The email is written in the language you chose for Ever Works, and so are the
+title and message of the notifications that [the bell](#in-app-the-bell) writes in your language. Messages to your chat channels
+use the same language.
 
 ## Event subscriptions: which event goes where
 
