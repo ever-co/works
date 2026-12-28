@@ -3371,6 +3371,22 @@ export class TasksService {
     }
 
     /**
+     * The people who watch by their own choice and may still read the Task. A sync that sets the
+     * list keeps them; somebody who left the workspace is no longer among them.
+     */
+    async listWatchersByChoice(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<string[]> {
+        const rows = await this.listWatchers(userId, taskId, ownershipScope);
+        const chosen = rows.filter((row) => row.selfAdded).map((row) => row.userId);
+        if (chosen.length === 0 || !this.accessPolicy) return chosen;
+        const readers = await this.accessPolicy.taskReadersAmong(taskId, chosen);
+        return chosen.filter((watcherUserId) => readers.has(watcherUserId));
+    }
+
+    /**
      * Add a watcher (records `task.watcher.added`). The watcher must be an
      * active user of the task's tenant — the same rule as a user assignee.
      */

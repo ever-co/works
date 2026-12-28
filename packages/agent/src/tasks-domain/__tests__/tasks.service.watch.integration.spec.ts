@@ -192,6 +192,17 @@ describe('watching a Task by oneself', () => {
         expect(sendNotice).toHaveBeenCalledTimes(1);
     });
 
+    it('knows who watches by their own choice, until they leave the workspace', async () => {
+        const lena = await newUser('lena', scope.tenantId);
+        await tasks.addWatcher(marie, taskId, lena, scope);
+        await tasks.watch(paul, taskId, scope);
+        expect(await tasks.listWatchersByChoice(marie, taskId, scope)).toEqual([paul]);
+
+        await repo(User).update(paul, { tenantId: null });
+        await repo(OrganizationMember).delete({ userId: paul });
+        expect(await tasks.listWatchersByChoice(marie, taskId, scope)).toEqual([]);
+    });
+
     it('refuses somebody who cannot read the Task', async () => {
         await setVisibility('private');
         await expect(tasks.watch(paul, taskId, scope)).rejects.toThrow('not found');
