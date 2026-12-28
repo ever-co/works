@@ -10,11 +10,11 @@ import { UserAwareThrottlerGuard } from './user-aware-throttler.guard';
 
 class HostedRequest {
     @RequireConfiguredThrottle()
-    handle(this: void) {
+    handle() {
         return 'accepted';
     }
 
-    local(this: void) {
+    local() {
         return 'local';
     }
 }
@@ -32,7 +32,9 @@ async function createModule() {
     return { moduleRef, warning };
 }
 
-function request(handler: () => string) {
+function request(action: keyof HostedRequest) {
+    // Nest reads metadata from the original decorated method, so keep its identity.
+    const handler = Reflect.get(HostedRequest.prototype, action);
     return new ExecutionContextHost(
         [
             { ip: '192.0.2.1', headers: {} },
@@ -72,9 +74,7 @@ it('injects the installed shared counter into the global guard without a Redis c
         const call = jest.fn().mockResolvedValue([1, 1000, 0, 0]);
         Object.defineProperty(storage.redis, 'call', { value: call, configurable: true });
         const guard = moduleRef.get(UserAwareThrottlerGuard);
-        await expect(guard.canActivate(request(HostedRequest.prototype.handle))).resolves.toBe(
-            true,
-        );
+        await expect(guard.canActivate(request('handle'))).resolves.toBe(true);
         expect(call).toHaveBeenCalledTimes(3);
         expect(call.mock.calls.map((args) => args[5])).toEqual(['short', 'medium', 'long']);
         expect(connect).not.toHaveBeenCalled();
@@ -96,12 +96,10 @@ it('boots with local counters for ordinary routes and rejects hosted actions whe
             expect(options.storage).toBeUndefined();
             expect(warning).toHaveBeenCalledTimes(1);
             const guard = moduleRef.get(UserAwareThrottlerGuard);
-            await expect(
-                guard.canActivate(request(HostedRequest.prototype.handle)),
-            ).rejects.toBeInstanceOf(ServiceUnavailableException);
-            await expect(guard.canActivate(request(HostedRequest.prototype.local))).resolves.toBe(
-                true,
+            await expect(guard.canActivate(request('handle'))).rejects.toBeInstanceOf(
+                ServiceUnavailableException,
             );
+            await expect(guard.canActivate(request('local'))).resolves.toBe(true);
         } finally {
             await moduleRef.close();
         }
