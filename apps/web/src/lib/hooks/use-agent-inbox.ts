@@ -102,6 +102,12 @@ function emit(store: InboxStore): void {
     for (const l of store.listeners) l();
 }
 
+function showOnly(agentId: string, filter: InboxFilter): void {
+    const store = getStore(agentId);
+    store.filter = filter;
+    emit(store);
+}
+
 function updateList(store: InboxStore, filter: InboxFilter, change: Partial<InboxList>): void {
     store.lists[filter] = { ...store.lists[filter], ...change };
     emit(store);
@@ -279,13 +285,7 @@ export function useAgentInbox(agentId: string): UseAgentInboxResult {
         () => UNREAD_LIST,
     );
 
-    const setFilter = useCallback(
-        (next: InboxFilter) => {
-            store.filter = next;
-            emit(store);
-        },
-        [store],
-    );
+    const setFilter = useCallback((next: InboxFilter) => showOnly(agentId, next), [agentId]);
 
     const loadOlder = useCallback(() => loadOlderMessages(agentId), [agentId]);
 
