@@ -139,9 +139,9 @@ export const WORK_KIND_ORDER: InitialWorkKind[] = [
 
 /**
  * Every work-kind chip value gated by a `works-<value>` PostHog flag
- * (fail-open — see `@/lib/feature-flags/work-kinds`). The kinds plus the
- * baseline coming-soon `company` so the server page resolves one flag set
- * covering the whole catalog.
+ * (fail-open — see `@/lib/feature-flags/work-kinds`). The kinds plus
+ * `company`, which opens the Register-Company dialog, so the server page
+ * resolves one flag set covering the whole catalog.
  */
 export const ALL_WORK_KIND_CHIP_VALUES: ReadonlyArray<InitialWorkKind | 'company'> = [
     ...WORK_KIND_ORDER,

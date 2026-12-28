@@ -8,7 +8,6 @@
  */
 export const KNOWN_COMPONENT_TEXTS: Readonly<Record<string, number>> = {
     'app/[locale]/(dashboard)/agents/[id]/layout.tsx': 1,
-    'app/[locale]/(dashboard)/works/new/new-work-client.tsx': 1,
     'app/[locale]/layout.tsx': 1,
     'app/manifest.ts': 1,
     'components/activity-log/activity-summary.ts': 2,
