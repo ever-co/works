@@ -2892,6 +2892,11 @@
                 "help": "Този списък"
             }
         },
+        "shownRows": {
+            "tasks": "Показани Задачи: {shown, number} от {total, number}",
+            "agents": "Показани архивирани агенти: {shown, number} от {total, number}",
+            "showMore": "Покажи още"
+        },
         "tasksPage": {
             "title": "Задачи",
             "subtitle": "Проследяеми работни елементи, възложени на хора или Агенти.",

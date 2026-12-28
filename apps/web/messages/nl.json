@@ -2861,6 +2861,11 @@
                 "help": "Deze lijst"
             }
         },
+        "shownRows": {
+            "tasks": "{shown, number} van {total, number} Taken",
+            "agents": "{shown, number} van {total, number} gearchiveerde Agenten",
+            "showMore": "Meer tonen"
+        },
         "tasksPage": {
             "title": "Taken",
             "subtitle": "Volgbare werkitems toegewezen aan mensen of Agenten.",

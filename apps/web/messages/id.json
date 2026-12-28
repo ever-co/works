@@ -2861,6 +2861,11 @@
                 "help": "Daftar ini"
             }
         },
+        "shownRows": {
+            "tasks": "{shown, number} dari {total, number} Tugas",
+            "agents": "{shown, number} dari {total, number} agen yang diarsipkan",
+            "showMore": "Tampilkan lebih banyak"
+        },
         "tasksPage": {
             "title": "Tugas",
             "subtitle": "Item pekerjaan yang dapat dilacak yang ditugaskan kepada orang atau Agen.",

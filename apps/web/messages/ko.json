@@ -2861,6 +2861,11 @@
                 "help": "이 목록"
             }
         },
+        "shownRows": {
+            "tasks": "작업 {total, number}개 중 {shown, number}개",
+            "agents": "보관된 에이전트 {total, number}개 중 {shown, number}개",
+            "showMore": "더 보기"
+        },
         "tasksPage": {
             "title": "작업",
             "subtitle": "사람 또는 에이전트에게 할당된 추적 가능한 작업 항목입니다.",

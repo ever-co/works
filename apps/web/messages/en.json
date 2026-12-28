@@ -3106,6 +3106,11 @@
                 "help": "This list"
             }
         },
+        "shownRows": {
+            "tasks": "{shown, number} of {total, number} Tasks",
+            "agents": "{shown, number} of {total, number} archived agents",
+            "showMore": "Show more"
+        },
         "tasksPage": {
             "title": "Tasks",
             "subtitle": "Trackable work items assigned to people or Agents.",

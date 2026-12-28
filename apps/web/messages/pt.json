@@ -2861,6 +2861,11 @@
                 "help": "Esta lista"
             }
         },
+        "shownRows": {
+            "tasks": "{shown, number} de {total, number} tarefas",
+            "agents": "{shown, number} de {total, number} agentes arquivados",
+            "showMore": "Mostrar mais"
+        },
         "tasksPage": {
             "title": "Tarefas",
             "subtitle": "Itens de trabalho atribuíveis a pessoas ou Agentes.",

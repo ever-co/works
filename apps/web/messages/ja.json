@@ -2861,6 +2861,11 @@
                 "help": "この一覧"
             }
         },
+        "shownRows": {
+            "tasks": "タスク {total, number} 件中 {shown, number} 件",
+            "agents": "アーカイブ済みエージェント {total, number} 件中 {shown, number} 件",
+            "showMore": "さらに表示"
+        },
         "tasksPage": {
             "title": "タスク",
             "subtitle": "人またはエージェントに割り当てられた追跡可能な作業項目。",

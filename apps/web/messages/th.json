@@ -2861,6 +2861,11 @@
                 "help": "รายการนี้"
             }
         },
+        "shownRows": {
+            "tasks": "งาน {shown, number} จาก {total, number} งาน",
+            "agents": "เอเจนต์ที่เก็บถาวร {shown, number} จาก {total, number} รายการ",
+            "showMore": "แสดงเพิ่มเติม"
+        },
         "tasksPage": {
             "title": "งาน",
             "subtitle": "รายการงานที่ติดตามได้และมอบหมายให้บุคคลหรือเอเจนต์",

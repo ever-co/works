@@ -2861,6 +2861,11 @@
                 "help": "Bu liste"
             }
         },
+        "shownRows": {
+            "tasks": "Gösterilen Görevler: {shown, number} / {total, number}",
+            "agents": "Gösterilen arşivlenmiş ajanlar: {shown, number} / {total, number}",
+            "showMore": "Daha fazla göster"
+        },
         "tasksPage": {
             "title": "Görevler",
             "subtitle": "Kişilere veya Ajanlara atanan takip edilebilir iş maddeleri.",

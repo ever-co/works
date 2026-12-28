@@ -2861,6 +2861,11 @@
                 "help": "Danh sách này"
             }
         },
+        "shownRows": {
+            "tasks": "{shown, number} trong số {total, number} Task",
+            "agents": "{shown, number} trong số {total, number} Agent đã lưu trữ",
+            "showMore": "Hiện thêm"
+        },
         "tasksPage": {
             "title": "Task",
             "subtitle": "Các mục công việc có thể theo dõi được giao cho người hoặc Agent.",

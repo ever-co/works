@@ -2861,6 +2861,11 @@
                 "help": "Этот список"
             }
         },
+        "shownRows": {
+            "tasks": "Показано задач: {shown, number} из {total, number}",
+            "agents": "Показано архивных агентов: {shown, number} из {total, number}",
+            "showMore": "Показать ещё"
+        },
         "tasksPage": {
             "title": "Задачи",
             "subtitle": "Отслеживаемые рабочие элементы, назначенные людям или агентам.",

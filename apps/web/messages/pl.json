@@ -2861,6 +2861,11 @@
                 "help": "Ta lista"
             }
         },
+        "shownRows": {
+            "tasks": "Wyświetlono zadań: {shown, number} z {total, number}",
+            "agents": "Wyświetlono zarchiwizowanych agentów: {shown, number} z {total, number}",
+            "showMore": "Pokaż więcej"
+        },
         "tasksPage": {
             "title": "Zadania",
             "subtitle": "Śledalne elementy pracy przypisane do osób lub Agentów.",

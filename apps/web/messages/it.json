@@ -2861,6 +2861,11 @@
                 "help": "Questo elenco"
             }
         },
+        "shownRows": {
+            "tasks": "{shown, number} Task su {total, number}",
+            "agents": "{shown, number} agenti archiviati su {total, number}",
+            "showMore": "Mostra altri"
+        },
         "tasksPage": {
             "title": "Task",
             "subtitle": "Elementi di lavoro tracciabili assegnati a persone o Agenti.",
