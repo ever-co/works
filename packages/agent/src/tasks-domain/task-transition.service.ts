@@ -71,8 +71,10 @@ import {
     classifyAgentReviewPlanOutcome,
     decideAgentReviewPlanAttempt,
     resolveCompletionGateHead,
+    type AgentReviewDispatchReason,
     type AgentReviewPlanMode,
 } from './task-agent-review';
+import type { TaskAgentReview } from '../entities/task-agent-review.entity';
 import { resolveTaskDispatchAgentIds } from './task-dispatch-agents';
 import { taskMoverOf, type TaskMover } from './task-mover';
 import { isAppWorkKind, normalizeCommitSha, type SubAgentScope } from '@ever-works/contracts';
@@ -1188,6 +1190,11 @@ export class TaskTransitionService {
             }
             return plan;
         }
+        await this.startPlannedReviews(task, plan);
+        return plan;
+    }
+
+    private async startPlannedReviews(task: Task, plan: AgentReviewPlan): Promise<void> {
         for (const planned of plan.dispatches) {
             const result = await this.dispatchAgentRun(task, planned.reviewerAgentId, {
                 dedupKey: planned.dedupKey,
@@ -1200,9 +1207,27 @@ export class TaskTransitionService {
                 // Bound to its ledger row BEFORE the enqueue.
                 reviewId: planned.reviewId,
             });
-            await this.agentReviews.recordDispatchResult(planned.reviewId, result);
+            await this.agentReviews?.recordDispatchResult(planned.reviewId, result);
         }
-        return plan;
+    }
+
+    /**
+     * Start one further review by the Agent of `review`, because a person asked for it again.
+     * Answers why none was started, or `null` when one was, or one runs or has answered already.
+     */
+    async reviewAgain(
+        task: Task,
+        review: TaskAgentReview,
+    ): Promise<AgentReviewDispatchReason | null> {
+        if (!this.agentReviews || !this.dispatcher) return 'disabled';
+        const plan = await this.agentReviews.planReviewAgain(task, review);
+        if (plan.dispatches.length > 0) {
+            await this.startPlannedReviews(task, plan);
+            return null;
+        }
+        const reason = plan.reason ?? plan.decisions[0]?.reason ?? 'error';
+        const isDone = reason === 'already-claimed' || reason === 'no-agent-approvers';
+        return isDone ? null : reason;
     }
 
     /**

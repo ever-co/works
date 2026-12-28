@@ -173,6 +173,8 @@ export {
 // that plans reviews + records verdicts, and the review ledger.
 export * from './task-agent-review';
 export * from './task-agent-review.service';
+export * from './task-agent-last-review';
+export * from './agent-review-not-run.notice';
 export * from './task-dispatch-agents';
 export {
     TaskAgentReview,

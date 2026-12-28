@@ -3727,6 +3727,20 @@
                     "hint": "Écrivez ce qui ne va pas encore. Le propriétaire est prévenu et la prochaine exécution de cette Tâche reçoit vos remarques.",
                     "send": "Envoyer",
                     "advice": "Votre réponse est un conseil. Seuls les approbateurs peuvent retenir la Tâche."
+                },
+                "agentReview": {
+                    "running": "La relecture est en cours.",
+                    "agentGone": "La relecture n'a pas eu lieu : cet Agent n'existe plus. Choisissez quelqu'un d'autre.",
+                    "ownWork": "La relecture n'a pas eu lieu : cet Agent a lui-même travaillé sur la Tâche. Choisissez quelqu'un d'autre.",
+                    "noRuntime": "La relecture n'a pas eu lieu : rien n'est configuré ici pour exécuter des Agents.",
+                    "ownComputer": "La relecture n'a pas eu lieu : cet Agent travaille sur un ordinateur personnel, et une relecture ne peut pas s'y faire.",
+                    "notStarted": "La relecture n'a pas eu lieu : elle n'a pas pu démarrer.",
+                    "runFailed": "La relecture s'est arrêtée sur une erreur avant de donner une réponse.",
+                    "stopped": "Quelqu'un a arrêté la relecture avant qu'elle donne une réponse.",
+                    "noAnswer": "La relecture s'est terminée sans réponse.",
+                    "newCommit": "Un nouveau commit est arrivé pendant la relecture, sa réponse n'a donc pas compté.",
+                    "limitReached": "Cette Tâche a utilisé toutes ses relectures automatiques.",
+                    "askAgain": "Redemander"
                 }
             },
             "activity": {
@@ -4038,7 +4052,10 @@
                 "notPermitted": "Seuls le propriétaire, les assignés, les approbateurs et les relecteurs de cette Tâche peuvent la déplacer. Demandez à l'un d'eux.",
                 "approvalNotAsked": "Seule une personne dont l'approbation est demandée peut approuver ou refuser cette Tâche. Demandez au propriétaire de vous ajouter comme approbateur.",
                 "reviewNotAsked": "Seule une personne à qui la relecture de cette Tâche est demandée peut répondre. Demandez au propriétaire de vous ajouter comme relecteur.",
-                "notInReview": "Cette Tâche n'est pas en révision. Déplacez-la vers En révision, puis approuvez-la ou refusez-la."
+                "notInReview": "Cette Tâche n'est pas en révision. Déplacez-la vers En révision, puis approuvez-la ou refusez-la.",
+                "reviewLimitReached": "Cette Tâche a utilisé toutes ses relectures automatiques. Demandez à une personne de l'approuver.",
+                "reviewNotPossible": "Un Agent ne peut pas relire cette Tâche en l'état. Vérifiez que sa pull request est ouverte et pas trop grande, ou choisissez quelqu'un d'autre.",
+                "reviewTryLater": "La relecture n'a pas pu démarrer pour le moment. Réessayez dans quelques minutes."
             }
         },
         "skillsPage": {

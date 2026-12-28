@@ -2,6 +2,7 @@ import type { TaskActorType } from '../entities/task.entity';
 import type { TaskApprovalState, TaskApprover } from '../entities/task-approver.entity';
 import type { TaskAssignee } from '../entities/task-assignee.entity';
 import type { TaskReviewer, TaskReviewState } from '../entities/task-reviewer.entity';
+import type { TaskAgentLastReview } from './task-agent-last-review';
 import type { ChatAuthorNames } from './task-chat-author-names';
 
 /** What an approver answers with. */
@@ -37,6 +38,8 @@ export interface TaskReviewingPerson extends TaskPerson {
 export interface TaskApprovingPerson extends TaskPerson {
     state: TaskApprovalState;
     decidedAt: Date | null;
+    /** The newest review by an Agent. `null` for a person, and before the first one. */
+    lastReview: TaskAgentLastReview | null;
 }
 
 export interface TaskPeople {
@@ -75,12 +78,18 @@ export async function reviewerPerson(
 export async function approverPerson(
     row: TaskApprover,
     names: ChatAuthorNames,
+    lastReview: TaskAgentLastReview | null = null,
 ): Promise<TaskApprovingPerson> {
     const person = await personOf(
         { id: row.id, type: row.approverType, actorId: row.approverId },
         names,
     );
-    return { ...person, state: row.approvalState, decidedAt: row.approvedAt ?? null };
+    return {
+        ...person,
+        state: row.approvalState,
+        decidedAt: row.approvedAt ?? null,
+        lastReview,
+    };
 }
 
 /** The approver entry of one person, never an Agent's that carries the same id. */

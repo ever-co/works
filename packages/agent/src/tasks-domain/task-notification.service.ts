@@ -9,6 +9,7 @@ import { TaskWatcherRepository } from '../database/repositories/task-side.reposi
 import { RecordAccessPolicy } from '../record-visibility/record-access-policy.service';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { UserRepository } from '../database/repositories/user.repository';
+import type { AgentReviewProblem } from './task-agent-last-review';
 import { chatAuthorNamesFrom } from './task-chat-author-names';
 
 export type TaskNotificationEvent =
@@ -20,6 +21,8 @@ export type TaskNotificationEvent =
     | 'task_approval_requested'
     // A reviewer asked for changes: the Task's owner decides what happens next.
     | 'task_changes_requested'
+    // An Agent asked to approve gave no answer (`extra.problem`, an `AgentReviewProblem`).
+    | 'task_agent_review_not_run'
     | 'task_blocked'
     | 'task_due_soon'
     | 'task_recurrence_fired'
@@ -61,6 +64,7 @@ const TYPE_BY_EVENT: Record<TaskNotificationEvent, NotificationType> = {
     task_status_changed: NotificationType.INFO,
     task_approval_requested: NotificationType.WARNING,
     task_changes_requested: NotificationType.WARNING,
+    task_agent_review_not_run: NotificationType.WARNING,
     task_blocked: NotificationType.WARNING,
     task_due_soon: NotificationType.WARNING,
     task_recurrence_fired: NotificationType.INFO,
@@ -77,6 +81,7 @@ const EVENTS_FOR_ONE_PERSON: ReadonlySet<TaskNotificationEvent> = new Set([
     'task_mentioned',
     'task_approval_requested',
     'task_changes_requested',
+    'task_agent_review_not_run',
 ]);
 
 function isAskedToReview(ctx: TaskNotificationContext): boolean {
@@ -113,6 +118,27 @@ function moveMessage(ctx: TaskNotificationContext, actor: string): string {
 function blockedMessage(ctx: TaskNotificationContext, actor: string): string {
     if (actor === UNKNOWN_ACTOR) return `"${ctx.taskTitle}" is blocked.`;
     return `${actor} moved "${ctx.taskTitle}" to blocked.`;
+}
+
+const REVIEW_NOT_RUN: Record<AgentReviewProblem, string> = {
+    'agent-gone': 'did not run: the Agent no longer exists',
+    'own-work': 'did not run: the Agent worked on the Task itself',
+    'no-runtime': 'did not run: nothing is set up here to run Agents',
+    'own-computer':
+        'did not run: the Agent works on your own computer, and reviews cannot run there',
+    'not-started': 'did not run: it could not be started',
+    'run-failed': 'stopped with an error',
+    stopped: 'was stopped',
+    'no-answer': 'ended without an answer',
+    'new-commit': 'was about an older commit',
+};
+
+function reviewNotRunMessage(ctx: TaskNotificationContext): string {
+    const problem = ctx.extra?.problem as AgentReviewProblem | undefined;
+    const what = REVIEW_NOT_RUN[problem ?? 'not-started'] ?? REVIEW_NOT_RUN['not-started'];
+    const agentName = ctx.extra?.agentName;
+    const by = typeof agentName === 'string' && agentName ? ` by ${agentName}` : '';
+    return `The review of "${ctx.taskTitle}"${by} ${what}. Open the Task to ask again or to choose somebody else.`;
 }
 
 /**
@@ -212,6 +238,8 @@ export class TaskNotificationService {
                         ? `due:${dueAt}`
                         : new Date().toISOString().slice(0, 10);
                 }
+                case 'task_agent_review_not_run':
+                    return `review:${String(context.extra?.reviewId ?? '')}`;
                 case 'task_stalled':
                     // One notice per standstill: the last change names it, so a Task that
                     // moves and stops again is noticed again.
@@ -315,6 +343,8 @@ export class TaskNotificationService {
                 return `${ctx.taskSlug} waits for your approval`;
             case 'task_changes_requested':
                 return `Changes asked for: ${ctx.taskSlug}`;
+            case 'task_agent_review_not_run':
+                return `${ctx.taskSlug} was not reviewed`;
             case 'task_blocked':
                 return `${ctx.taskSlug} blocked`;
             case 'task_due_soon':
@@ -344,6 +374,8 @@ export class TaskNotificationService {
                 return askMessage(ctx, actor);
             case 'task_changes_requested':
                 return `${actor} reviewed "${ctx.taskTitle}" and asks for changes. Open the Task to read them.`;
+            case 'task_agent_review_not_run':
+                return reviewNotRunMessage(ctx);
             case 'task_blocked':
                 return blockedMessage(ctx, actor);
             case 'task_due_soon':

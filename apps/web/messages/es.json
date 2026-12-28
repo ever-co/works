@@ -3727,6 +3727,20 @@
                     "hint": "Escribe qué no está bien todavía. El propietario recibe un aviso y la próxima ejecución de esta Tarea recibe tus comentarios.",
                     "send": "Enviar",
                     "advice": "Tu respuesta es un consejo. Solo los aprobadores pueden retener la Tarea."
+                },
+                "agentReview": {
+                    "running": "La revisión está en curso.",
+                    "agentGone": "La revisión no se hizo: este Agente ya no existe. Elige a otra persona o Agente.",
+                    "ownWork": "La revisión no se hizo: este Agente trabajó en la propia Tarea. Elige a otra persona o Agente.",
+                    "noRuntime": "La revisión no se hizo: aquí no hay nada configurado para ejecutar Agentes.",
+                    "ownComputer": "La revisión no se hizo: este Agente trabaja en un ordenador personal, y allí no se pueden hacer revisiones.",
+                    "notStarted": "La revisión no se hizo: no se pudo iniciar.",
+                    "runFailed": "La revisión se detuvo con un error antes de dar una respuesta.",
+                    "stopped": "Alguien detuvo la revisión antes de que diera una respuesta.",
+                    "noAnswer": "La revisión terminó sin respuesta.",
+                    "newCommit": "Llegó un commit nuevo durante la revisión, así que su respuesta no contó.",
+                    "limitReached": "Esta Tarea ha usado todas sus revisiones automáticas.",
+                    "askAgain": "Pedir de nuevo"
                 }
             },
             "activity": {
@@ -4038,7 +4052,10 @@
                 "notPermitted": "Solo el propietario, los asignados, los aprobadores y los revisores de esta Tarea pueden moverla. Pídeselo a uno de ellos.",
                 "approvalNotAsked": "Solo una persona a la que se pidió su aprobación puede aprobar o rechazar esta Tarea. Pide al propietario que te añada como aprobador.",
                 "reviewNotAsked": "Solo una persona a la que se pidió revisar esta Tarea puede responder. Pide al propietario que te añada como revisor.",
-                "notInReview": "Esta Tarea no está en revisión. Muévela a En revisión y después apruébala o recházala."
+                "notInReview": "Esta Tarea no está en revisión. Muévela a En revisión y después apruébala o recházala.",
+                "reviewLimitReached": "Esta Tarea ha usado todas sus revisiones automáticas. Pide a una persona que la apruebe.",
+                "reviewNotPossible": "Un Agente no puede revisar esta Tarea tal como está. Comprueba que su pull request esté abierta y no sea demasiado grande, o elige a otra persona o Agente.",
+                "reviewTryLater": "La revisión no se pudo iniciar ahora. Inténtalo de nuevo en unos minutos."
             }
         },
         "skillsPage": {

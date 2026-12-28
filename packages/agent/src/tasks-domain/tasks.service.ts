@@ -2,6 +2,7 @@ import {
     BadRequestException,
     ConflictException,
     ForbiddenException,
+    type HttpException,
     Injectable,
     Logger,
     NotFoundException,
@@ -136,6 +137,11 @@ import {
     type TaskReviewingPerson,
 } from './task-people';
 import { TaskReviewRejectionService } from './task-review-rejection.service';
+import {
+    AGENT_REVIEW_PLAN_REASON_CLASS,
+    type AgentReviewDispatchReason,
+} from './task-agent-review';
+import { TaskAgentReviewService } from './task-agent-review.service';
 import { describeTaskLinks, hiddenBlockerIds, taskLinkRows, type TaskLinks } from './task-links';
 
 /**
@@ -608,6 +614,9 @@ export class TasksService {
         // What a reviewer asks to change, kept for the next run. Appended LAST + @Optional per
         // the positional-spec arity rule; absent, a reviewer's answer is refused.
         @Optional() private readonly reviewFeedback?: TaskReviewRejectionService,
+        // The newest review of each Agent asked to approve, and a further one. Appended LAST +
+        // @Optional per the positional-spec arity rule; absent, none is shown or asked for.
+        @Optional() private readonly agentReviews?: TaskAgentReviewService,
     ) {}
 
     /** Per-process run-now claims, used only when `runNowLock` is unbound. */
@@ -3183,7 +3192,7 @@ export class TasksService {
         taskId: string,
         ownershipScope?: OwnershipScope,
     ): Promise<TaskPeople> {
-        await this.getReadable(userId, taskId, ownershipScope);
+        const task = await this.getReadable(userId, taskId, ownershipScope);
         const [assignees, reviewers, approvers] = await Promise.all([
             this.assignees.findByTaskId(taskId),
             this.reviewers.findByTaskId(taskId),
@@ -3191,13 +3200,70 @@ export class TasksService {
         ]);
         const names = chatAuthorNamesFrom(this.users, this.agents);
         const feedback = await this.feedbackOfReviewers(taskId, reviewers);
+        const lastReviews = await this.agentReviews?.lastReviews(task, approvers);
         return {
             assignees: await Promise.all(assignees.map((row) => assigneePerson(row, names))),
             reviewers: await Promise.all(
                 reviewers.map((row) => reviewerPerson(row, names, feedback.get(row.reviewerId))),
             ),
-            approvers: await Promise.all(approvers.map((row) => approverPerson(row, names))),
+            approvers: await Promise.all(
+                approvers.map((row) => approverPerson(row, names, lastReviews?.get(row.id))),
+            ),
         };
+    }
+
+    /**
+     * The owner of a Task asks an Agent once more for a review that gave no answer. Everything a
+     * first review has to pass is checked again, and it counts among the Task's automatic reviews.
+     * It is about the newest commit, which can be another one than the review that failed.
+     */
+    async retryAgentReview(
+        userId: string,
+        taskId: string,
+        reviewId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskApprovingPerson> {
+        const task = await this.getOne(userId, taskId, ownershipScope);
+        const review = await this.agentReviews?.findReviewOfTask(taskId, reviewId);
+        if (!review) throw new NotFoundException(`Review ${reviewId} not found.`);
+        if (task.status !== TaskStatus.IN_REVIEW) {
+            throw taskRefusal(
+                ConflictException,
+                'TASK_NOT_IN_REVIEW',
+                'This Task is not in review. It can be reviewed once it moves to In review.',
+            );
+        }
+        const refusal = await this.transitions.reviewAgain(task, review);
+        if (refusal) throw this.reviewAgainRefusal(refusal);
+
+        const approvers = await this.approvers.findByTaskId(taskId);
+        const asked = approvers.find((row) => row.id === review.approverId);
+        if (!asked) throw new NotFoundException(`Approver ${review.approverId} not found.`);
+        const names = chatAuthorNamesFrom(this.users, this.agents);
+        const lastReviews = await this.agentReviews?.lastReviews(task, [asked]);
+        return approverPerson(asked, names, lastReviews?.get(asked.id));
+    }
+
+    private reviewAgainRefusal(reason: AgentReviewDispatchReason): HttpException {
+        if (reason === 'budget-spent') {
+            return taskRefusal(
+                ConflictException,
+                'TASK_REVIEW_LIMIT_REACHED',
+                'This Task has used all its automatic reviews.',
+            );
+        }
+        if (AGENT_REVIEW_PLAN_REASON_CLASS[reason] === 'transient') {
+            return taskRefusal(
+                ConflictException,
+                'TASK_REVIEW_TRY_LATER',
+                `The review could not be started right now (${reason}). Try again in a few minutes.`,
+            );
+        }
+        return taskRefusal(
+            ConflictException,
+            'TASK_REVIEW_NOT_POSSIBLE',
+            `An Agent cannot review this Task as it is (${reason}). Choose somebody else.`,
+        );
     }
 
     /** What the people who asked for changes want changed. */

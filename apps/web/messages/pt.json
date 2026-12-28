@@ -3696,6 +3696,20 @@
                     "hint": "Escreva o que ainda não está certo. O proprietário recebe um aviso e a próxima execução desta tarefa recebe o seu texto.",
                     "send": "Enviar",
                     "advice": "A sua resposta é um conselho. Somente aprovadores podem reter a tarefa."
+                },
+                "agentReview": {
+                    "running": "A revisão está em andamento.",
+                    "agentGone": "A revisão não foi feita: este Agente não existe mais. Escolha outra pessoa ou outro Agente.",
+                    "ownWork": "A revisão não foi feita: este Agente trabalhou na própria tarefa. Escolha outra pessoa ou outro Agente.",
+                    "noRuntime": "A revisão não foi feita: não há nada configurado aqui para executar Agentes.",
+                    "ownComputer": "A revisão não foi feita: este Agente trabalha em um computador pessoal, e lá não é possível executar revisões.",
+                    "notStarted": "A revisão não foi feita: não foi possível iniciá-la.",
+                    "runFailed": "A revisão parou com um erro antes de dar uma resposta.",
+                    "stopped": "Alguém parou a revisão antes que ela desse uma resposta.",
+                    "noAnswer": "A revisão terminou sem resposta.",
+                    "newCommit": "Um novo commit chegou durante a revisão, então a resposta dela não contou.",
+                    "limitReached": "Esta tarefa já usou todas as revisões automáticas.",
+                    "askAgain": "Pedir de novo"
                 }
             },
             "activity": {
@@ -4007,7 +4021,10 @@
                 "notPermitted": "Somente o proprietário, os responsáveis, os aprovadores e os revisores desta tarefa podem movê-la. Peça a um deles.",
                 "approvalNotAsked": "Somente uma pessoa a quem a aprovação foi pedida pode aprovar ou rejeitar esta tarefa. Peça ao proprietário para adicionar você como aprovador.",
                 "reviewNotAsked": "Somente uma pessoa a quem a revisão desta tarefa foi pedida pode responder. Peça ao proprietário para adicionar você como revisor.",
-                "notInReview": "Esta tarefa não está em revisão. Mova-a para Em revisão e depois aprove ou rejeite."
+                "notInReview": "Esta tarefa não está em revisão. Mova-a para Em revisão e depois aprove ou rejeite.",
+                "reviewLimitReached": "Esta tarefa já usou todas as revisões automáticas. Peça a uma pessoa que a aprove.",
+                "reviewNotPossible": "Um Agente não pode revisar esta tarefa como ela está. Verifique se o pull request está aberto e não é grande demais, ou escolha outra pessoa ou outro Agente.",
+                "reviewTryLater": "Não foi possível iniciar a revisão agora. Tente de novo em alguns minutos."
             }
         },
         "skillsPage": {

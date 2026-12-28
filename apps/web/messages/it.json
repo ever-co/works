@@ -3696,6 +3696,20 @@
                     "hint": "Scrivi che cosa non va ancora bene. Il proprietario riceve un avviso e la prossima esecuzione di questo Task riceve il tuo testo.",
                     "send": "Invia",
                     "advice": "La tua risposta è un consiglio. Solo gli approvatori possono fermare il Task."
+                },
+                "agentReview": {
+                    "running": "La revisione è in corso.",
+                    "agentGone": "La revisione non è stata fatta: questo Agente non esiste più. Scegli qualcun altro.",
+                    "ownWork": "La revisione non è stata fatta: questo Agente ha lavorato al Task. Scegli qualcun altro.",
+                    "noRuntime": "La revisione non è stata fatta: qui non è configurato nulla per eseguire gli Agenti.",
+                    "ownComputer": "La revisione non è stata fatta: questo Agente lavora su un computer personale, e lì le revisioni non possono essere eseguite.",
+                    "notStarted": "La revisione non è stata fatta: non è stato possibile avviarla.",
+                    "runFailed": "La revisione si è interrotta con un errore prima di dare una risposta.",
+                    "stopped": "Qualcuno ha interrotto la revisione prima che desse una risposta.",
+                    "noAnswer": "La revisione è finita senza una risposta.",
+                    "newCommit": "Durante la revisione è arrivato un nuovo commit, quindi la sua risposta non è stata contata.",
+                    "limitReached": "Questo Task ha usato tutte le sue revisioni automatiche.",
+                    "askAgain": "Chiedi di nuovo"
                 }
             },
             "activity": {
@@ -4007,7 +4021,10 @@
                 "notPermitted": "Solo il proprietario, gli assegnatari, gli approvatori e i revisori di questo Task possono spostarlo. Chiedi a uno di loro.",
                 "approvalNotAsked": "Solo una persona a cui è stata chiesta l'approvazione può approvare o respingere questo Task. Chiedi al proprietario di aggiungerti come approvatore.",
                 "reviewNotAsked": "Solo una persona a cui è stato chiesto di rivedere questo Task può rispondere. Chiedi al proprietario di aggiungerti come revisore.",
-                "notInReview": "Questo Task non è in revisione. Spostalo in In revisione, poi approvalo o respingilo."
+                "notInReview": "Questo Task non è in revisione. Spostalo in In revisione, poi approvalo o respingilo.",
+                "reviewLimitReached": "Questo Task ha usato tutte le sue revisioni automatiche. Chiedi a una persona di approvarlo.",
+                "reviewNotPossible": "Un Agente non può rivedere questo Task così com'è. Controlla che la pull request sia aperta e non troppo grande, oppure scegli qualcun altro.",
+                "reviewTryLater": "Non è stato possibile avviare la revisione in questo momento. Riprova tra qualche minuto."
             }
         },
         "skillsPage": {

@@ -65,6 +65,16 @@ export const taskPeopleAPI = {
         });
     },
 
+    /** The owner asks an Agent once more for a review that gave no answer. */
+    async retryAgentReview(taskId: string, reviewId: string) {
+        return serverMutation<TaskApprovingPerson>({
+            endpoint: `/tasks/${taskId}/agent-reviews/${reviewId}/retry`,
+            data: {},
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
     /** `teamsAPI.listUsers` answers an empty list on a failure; this one lets it be told apart. */
     async listOrganizationPeople(organizationId: string) {
         return serverFetch<OrgUser[]>(`/organizations/${organizationId}/users`, { method: 'GET' });
