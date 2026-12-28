@@ -8822,6 +8822,12 @@
                     "notAllowed": "Rien n’a été enregistré : seuls les administrateurs de l’espace de travail peuvent modifier le modèle par défaut.",
                     "providerGone": "Rien n’a été enregistré : ce fournisseur d’IA n’est plus installé. Choisissez-en un autre.",
                     "generic": "La modification n’a pas pu être enregistrée. Votre choix est toujours là, réessayez."
+                },
+                "keyNotice": {
+                    "missing": "Il n’y a pas de clé pour {provider}. Les exécutions avec ce modèle échoueront tant qu’aucune clé n’est ajoutée.",
+                    "notWorking": "Aucune clé pour {provider} ne fonctionne en ce moment. Les exécutions avec ce modèle échoueront tant que ce sera le cas.",
+                    "add": "Ajouter une clé",
+                    "open": "Afficher les clés"
                 }
             },
             "repositories": {

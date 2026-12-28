@@ -9225,6 +9225,12 @@
                     "notAllowed": "Nothing was saved: only workspace admins can change the default model.",
                     "providerGone": "Nothing was saved: this AI provider is no longer installed. Choose another one.",
                     "generic": "The change couldn’t be saved. Your choice is still here, so try again."
+                },
+                "keyNotice": {
+                    "missing": "There is no key for {provider}. Runs with this model will fail until one is added.",
+                    "notWorking": "No key for {provider} works at the moment. Runs with this model will fail until one does.",
+                    "add": "Add a key",
+                    "open": "Show the keys"
                 }
             },
             "repositories": {

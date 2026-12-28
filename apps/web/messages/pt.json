@@ -8439,6 +8439,12 @@
                     "notAllowed": "Nada foi salvo: somente administradores do espaço de trabalho podem alterar o modelo padrão.",
                     "providerGone": "Nada foi salvo: este provedor de IA não está mais instalado. Escolha outro.",
                     "generic": "Não foi possível salvar a alteração. Sua escolha continua aqui, tente novamente."
+                },
+                "keyNotice": {
+                    "missing": "Não há chave para {provider}. As execuções com este modelo falharão até que uma seja adicionada.",
+                    "notWorking": "Nenhuma chave de {provider} funciona no momento. As execuções com este modelo falharão até que uma funcione.",
+                    "add": "Adicionar uma chave",
+                    "open": "Ver as chaves"
                 }
             },
             "repositories": {

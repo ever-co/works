@@ -8822,6 +8822,12 @@
                     "notAllowed": "Es wurde nichts gespeichert: Nur Admins des Arbeitsbereichs können das Standardmodell ändern.",
                     "providerGone": "Es wurde nichts gespeichert: Dieser KI-Anbieter ist nicht mehr installiert. Wählen Sie einen anderen.",
                     "generic": "Die Änderung konnte nicht gespeichert werden. Ihre Auswahl ist noch da, versuchen Sie es erneut."
+                },
+                "keyNotice": {
+                    "missing": "Für {provider} gibt es keinen Schlüssel. Läufe mit diesem Modell schlagen fehl, bis einer hinzugefügt wird.",
+                    "notWorking": "Für {provider} funktioniert im Moment kein Schlüssel. Läufe mit diesem Modell schlagen fehl, bis einer funktioniert.",
+                    "add": "Schlüssel hinzufügen",
+                    "open": "Schlüssel anzeigen"
                 }
             },
             "repositories": {

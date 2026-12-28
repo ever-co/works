@@ -8822,6 +8822,12 @@
                     "notAllowed": "No se ha guardado nada: solo los administradores del espacio de trabajo pueden cambiar el modelo predeterminado.",
                     "providerGone": "No se ha guardado nada: este proveedor de IA ya no está instalado. Elige otro.",
                     "generic": "No se pudo guardar el cambio. Tu elección sigue aquí, inténtalo de nuevo."
+                },
+                "keyNotice": {
+                    "missing": "No hay ninguna clave para {provider}. Las ejecuciones con este modelo fallarán hasta que se añada una.",
+                    "notWorking": "Ninguna clave de {provider} funciona en este momento. Las ejecuciones con este modelo fallarán hasta que alguna funcione.",
+                    "add": "Añadir una clave",
+                    "open": "Ver las claves"
                 }
             },
             "repositories": {

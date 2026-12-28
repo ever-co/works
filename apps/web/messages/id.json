@@ -8439,6 +8439,12 @@
                     "notAllowed": "Tidak ada yang disimpan: hanya admin ruang kerja yang dapat mengubah model default.",
                     "providerGone": "Tidak ada yang disimpan: penyedia AI ini tidak lagi terpasang. Pilih yang lain.",
                     "generic": "Perubahan tidak dapat disimpan. Pilihan Anda masih ada di sini, jadi coba lagi."
+                },
+                "keyNotice": {
+                    "missing": "Tidak ada kunci untuk {provider}. Proses dengan model ini akan gagal sampai kunci ditambahkan.",
+                    "notWorking": "Saat ini tidak ada kunci {provider} yang berfungsi. Proses dengan model ini akan gagal sampai ada yang berfungsi.",
+                    "add": "Tambah kunci",
+                    "open": "Tampilkan kunci"
                 }
             },
             "repositories": {
