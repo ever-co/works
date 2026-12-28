@@ -16327,9 +16327,9 @@
             "empty": "Dit bestand is leeg."
         },
         "agentFileHints": {
-            "task": "Agents die aan deze taak werken, kunnen de invoerbestanden lezen.",
-            "mission": "Agents die aan taken van deze Missie werken, kunnen deze bestanden lezen.",
-            "idea": "Agents die aan taken van dit Idee werken, kunnen deze bestanden lezen.",
+            "task": "Agenten die aan deze taak werken, kunnen de invoerbestanden lezen.",
+            "mission": "Agenten die aan taken van deze Missie werken, kunnen deze bestanden lezen.",
+            "idea": "Agenten die aan taken van dit Idee werken, kunnen deze bestanden lezen.",
             "agent": "Deze Agent kan deze bestanden lezen tijdens het werk.",
             "ownComputer": "Een run op een van je eigen computers krijgt alleen de namen."
         },
