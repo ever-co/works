@@ -89,7 +89,7 @@ The red-and-amber **Also broken** list, inside the **Needs you** block, collects
 | **Task blocked**           | A Task is in `blocked` and needs input to continue                                                                                                                                      | Warning                                                                                   | `/tasks/:id`                           |
 | **Budget exceeded**        | Account-wide spend has reached its cap                                                                                                                                                  | Danger when the cap hard-stops runs, warning when spend is over the cap but still allowed | `/settings/work-agent#account-budgets` |
 
-A schedule that somebody paused on purpose gets no card: it carries a paused badge in the **Today** panel when it falls on the day, and is listed in the **Schedules** view of [Activity](./activity.md) (`/activity?view=schedules`). An errored Agent has one card, its own, even when it runs on a schedule. If the list of schedules cannot be read, the other cards still show.
+A paused schedule whose last run was fine gets no card: it carries a paused badge in the **Today** panel when it falls on the day, and is listed in the **Schedules** view of [Activity](./activity.md) (`/activity?view=schedules`). A schedule you paused yourself after a failed run does get the **Schedule paused** card, because the platform does not say who paused it. An errored Agent has one card, its own, even when it runs on a schedule. If the list of schedules cannot be read, the other cards still show.
 
 ### Today {#coming-up}
 
