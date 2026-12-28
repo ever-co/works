@@ -420,7 +420,9 @@ export interface SiteContentEdit {
 /**
  * The stored copy with the sent one over it. Only the parts that differ from the stored copy are
  * checked and written, so a section somebody wrote by hand in a way the form would not save stays
- * as it is until a person edits that section. A section that is not sent stays too.
+ * as it is until a person edits that section. A section that is not sent stays too, and so does one
+ * that says the same again once it is checked: a blank at the end of a text, or an emptied button
+ * that gets its usual text back.
  */
 export function editSiteContent(
     stored: StoredSiteCopy,
@@ -439,10 +441,14 @@ export function editSiteContent(
         kind,
     };
 
+    const identity = identityOf(stored);
     const sentIdentity = Object.fromEntries(IDENTITY.map((field) => [field, content[field]]));
-    if (!isDeepStrictEqual(sentIdentity, identityOf(stored))) {
-        changed.push('site');
-        next = { ...next, ...changedIdentity(stored, sentIdentity) };
+    if (!isDeepStrictEqual(sentIdentity, identity)) {
+        const rewritten = { ...next, ...changedIdentity(stored, sentIdentity) };
+        if (!isDeepStrictEqual(identityOf(rewritten), identity)) {
+            changed.push('site');
+            next = rewritten;
+        }
     }
     for (const name of editableSectionsOf(kind)) {
         const isSent = content[name] !== undefined;
@@ -450,9 +456,12 @@ export function editSiteContent(
         if (!isSent || isSame) {
             continue;
         }
-        changed.push(name);
         const change = SECTIONS[name].change(content[name], name, kind);
-        next[name] = withoutUndefined({ ...asRecord(stored[name]), ...change });
+        const section = withoutUndefined({ ...asRecord(stored[name]), ...change });
+        if (!isDeepStrictEqual(SECTIONS[name].read(section), before[name])) {
+            changed.push(name);
+            next[name] = section;
+        }
     }
     return { next, changed };
 }

@@ -59,6 +59,21 @@ describe('editSiteContent', () => {
         expect(changed).toEqual([]);
     });
 
+    it('says nothing changed when what was sent comes down to the stored copy', () => {
+        const stored = storedCopy();
+        stored.author = 'The Rooted team';
+        const sent = sentCopy(stored, (content) => {
+            content.author = '';
+            content.hero!.title = `${content.hero!.title} `;
+            content.pricing!.plans[0].cta = null;
+        });
+
+        const { next, changed } = editSiteContent(stored, sent, 'landing-page');
+
+        expect(changed).toEqual([]);
+        expect(next).toEqual(stored);
+    });
+
     it('keeps keys it does not know, on the file, in a section and on an entry that moved', () => {
         const stored = storedCopy();
         stored.theme = 'dark';
