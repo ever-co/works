@@ -3662,7 +3662,7 @@
                 },
                 "hints": {
                     "assignees": "Orang yang Anda tambahkan mendapat pemberitahuan serta dapat membuka dan memindahkan Tugas ini, meskipun bersifat pribadi.",
-                    "reviewers": "Orang yang Anda tambahkan dapat membuka dan memindahkan Tugas ini, meskipun bersifat pribadi.",
+                    "reviewers": "Orang yang Anda tambahkan dapat membuka dan memindahkan Tugas ini, meskipun bersifat pribadi. Orang itu ditanya saat Tugas masuk peninjauan.",
                     "approvers": "Tugas ini menunggu persetujuan mereka sebelum dapat dipindahkan ke Selesai. Orang yang Anda tambahkan dapat membukanya, meskipun bersifat pribadi.",
                     "agentApprovers": "Agen hanya dapat menyetujui Tugas yang memiliki pull request, dan tidak pernah pekerjaannya sendiri."
                 },
@@ -3686,6 +3686,16 @@
                     "none": "Tidak ada orang lain untuk ditambahkan.",
                     "noMatch": "Tidak ada yang cocok dengan pencarian itu.",
                     "cancel": "Batal"
+                },
+                "review": {
+                    "waiting": "Anda diminta meninjau Tugas ini.",
+                    "approved": "Anda menyatakan hasilnya sudah baik.",
+                    "changesRequested": "Anda meminta perubahan.",
+                    "looksGood": "Sudah baik",
+                    "askForChanges": "Minta perubahan",
+                    "hint": "Tulis apa yang belum benar. Pemiliknya diberi tahu, dan eksekusi berikutnya dari Tugas ini menerima masukan Anda.",
+                    "send": "Kirim",
+                    "advice": "Jawaban Anda adalah saran. Hanya pemberi persetujuan yang dapat menahan Tugas."
                 }
             },
             "activity": {
@@ -3727,6 +3737,8 @@
                     "approverRemoved": "Pemberi persetujuan dihapus",
                     "approved": "Tugas disetujui",
                     "rejected": "Tugas ditolak",
+                    "reviewApproved": "Menyatakan hasilnya sudah baik",
+                    "changesRequested": "Meminta perubahan",
                     "instanceCreated": "Pengulangan dimulai sekarang",
                     "commented": "Komentar ditambahkan",
                     "line": "<task>{name}</task>: {what}",
@@ -3994,6 +4006,7 @@
                 "moveNotAllowed": "Tugas ini sudah berubah sejak halaman dimuat. Muat ulang halaman, lalu pindahkan lagi.",
                 "notPermitted": "Hanya pemilik, penerima tugas, pemberi persetujuan, dan peninjau Tugas ini yang dapat memindahkannya. Mintalah kepada salah satu dari mereka.",
                 "approvalNotAsked": "Hanya orang yang dimintai persetujuan yang dapat menyetujui atau menolak Tugas ini. Mintalah pemiliknya menambahkan Anda sebagai pemberi persetujuan.",
+                "reviewNotAsked": "Hanya orang yang diminta meninjau Tugas ini yang dapat menjawab. Mintalah pemiliknya menambahkan Anda sebagai peninjau.",
                 "notInReview": "Tugas ini tidak sedang diperiksa. Pindahkan ke Diperiksa, lalu setujui atau tolak."
             }
         },

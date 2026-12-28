@@ -3693,7 +3693,7 @@
                 },
                 "hints": {
                     "assignees": "La personne que vous ajoutez reçoit une notification et peut ouvrir et déplacer cette Tâche, même si elle est privée.",
-                    "reviewers": "La personne que vous ajoutez peut ouvrir et déplacer cette Tâche, même si elle est privée.",
+                    "reviewers": "La personne que vous ajoutez peut ouvrir et déplacer cette Tâche, même si elle est privée. Elle est sollicitée dès que la Tâche est en relecture.",
                     "approvers": "Cette Tâche attend leur approbation avant de pouvoir passer à Terminé. La personne que vous ajoutez peut l'ouvrir, même si elle est privée.",
                     "agentApprovers": "Un Agent ne peut approuver qu'une Tâche qui a une pull request, et jamais son propre travail."
                 },
@@ -3717,6 +3717,16 @@
                     "none": "Il n'y a personne d'autre à ajouter.",
                     "noMatch": "Personne ne correspond à cette recherche.",
                     "cancel": "Annuler"
+                },
+                "review": {
+                    "waiting": "On vous demande de relire cette Tâche.",
+                    "approved": "Vous avez dit que c'est bon.",
+                    "changesRequested": "Vous avez demandé des modifications.",
+                    "looksGood": "C'est bon",
+                    "askForChanges": "Demander des modifications",
+                    "hint": "Écrivez ce qui ne va pas encore. Le propriétaire est prévenu et la prochaine exécution de cette Tâche reçoit vos remarques.",
+                    "send": "Envoyer",
+                    "advice": "Votre réponse est un conseil. Seuls les approbateurs peuvent retenir la Tâche."
                 }
             },
             "activity": {
@@ -3758,6 +3768,8 @@
                     "approverRemoved": "Approbateur retiré",
                     "approved": "Tâche approuvée",
                     "rejected": "Tâche refusée",
+                    "reviewApproved": "A dit que le travail est bon",
+                    "changesRequested": "A demandé des modifications",
                     "instanceCreated": "Occurrence lancée maintenant",
                     "commented": "Commentaire ajouté",
                     "line": "<task>{name}</task> : {what}",
@@ -4025,6 +4037,7 @@
                 "moveNotAllowed": "Cette Tâche a changé depuis le chargement de la page. Rechargez la page, puis déplacez-la de nouveau.",
                 "notPermitted": "Seuls le propriétaire, les assignés, les approbateurs et les relecteurs de cette Tâche peuvent la déplacer. Demandez à l'un d'eux.",
                 "approvalNotAsked": "Seule une personne dont l'approbation est demandée peut approuver ou refuser cette Tâche. Demandez au propriétaire de vous ajouter comme approbateur.",
+                "reviewNotAsked": "Seule une personne à qui la relecture de cette Tâche est demandée peut répondre. Demandez au propriétaire de vous ajouter comme relecteur.",
                 "notInReview": "Cette Tâche n'est pas en révision. Déplacez-la vers En révision, puis approuvez-la ou refusez-la."
             }
         },

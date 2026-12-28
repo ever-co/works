@@ -3693,7 +3693,7 @@
                 },
                 "hints": {
                     "assignees": "La persona que añadas recibe un aviso y puede abrir y mover esta Tarea, aunque sea privada.",
-                    "reviewers": "La persona que añadas puede abrir y mover esta Tarea, aunque sea privada.",
+                    "reviewers": "La persona que añadas puede abrir y mover esta Tarea, aunque sea privada. Se le pregunta cuando la Tarea pasa a revisión.",
                     "approvers": "Esta Tarea espera su aprobación antes de poder pasar a Hecho. La persona que añadas puede abrirla, aunque sea privada.",
                     "agentApprovers": "Un Agente solo puede aprobar una Tarea que tenga una pull request, y nunca su propio trabajo."
                 },
@@ -3717,6 +3717,16 @@
                     "none": "No hay nadie más que añadir.",
                     "noMatch": "Nadie coincide con esa búsqueda.",
                     "cancel": "Cancelar"
+                },
+                "review": {
+                    "waiting": "Se te pide que revises esta Tarea.",
+                    "approved": "Has dicho que está bien.",
+                    "changesRequested": "Has pedido cambios.",
+                    "looksGood": "Está bien",
+                    "askForChanges": "Pedir cambios",
+                    "hint": "Escribe qué no está bien todavía. El propietario recibe un aviso y la próxima ejecución de esta Tarea recibe tus comentarios.",
+                    "send": "Enviar",
+                    "advice": "Tu respuesta es un consejo. Solo los aprobadores pueden retener la Tarea."
                 }
             },
             "activity": {
@@ -3758,6 +3768,8 @@
                     "approverRemoved": "Aprobador quitado",
                     "approved": "Tarea aprobada",
                     "rejected": "Tarea rechazada",
+                    "reviewApproved": "Dijo que el trabajo está bien",
+                    "changesRequested": "Pidió cambios",
                     "instanceCreated": "Repetición iniciada ahora",
                     "commented": "Comentario agregado",
                     "line": "<task>{name}</task>: {what}",
@@ -4025,6 +4037,7 @@
                 "moveNotAllowed": "Esta Tarea ha cambiado desde que se cargó la página. Recarga la página y vuelve a moverla.",
                 "notPermitted": "Solo el propietario, los asignados, los aprobadores y los revisores de esta Tarea pueden moverla. Pídeselo a uno de ellos.",
                 "approvalNotAsked": "Solo una persona a la que se pidió su aprobación puede aprobar o rechazar esta Tarea. Pide al propietario que te añada como aprobador.",
+                "reviewNotAsked": "Solo una persona a la que se pidió revisar esta Tarea puede responder. Pide al propietario que te añada como revisor.",
                 "notInReview": "Esta Tarea no está en revisión. Muévela a En revisión y después apruébala o recházala."
             }
         },

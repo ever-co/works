@@ -3907,7 +3907,7 @@
                 },
                 "hints": {
                     "assignees": "A person you add gets a notice and can open and move this Task, even when it is private.",
-                    "reviewers": "A person you add can open and move this Task, even when it is private.",
+                    "reviewers": "A person you add can open and move this Task, even when it is private. They are asked once it is in review.",
                     "approvers": "This Task waits for their approval before it can move to Done. A person you add can open it, even when it is private.",
                     "agentApprovers": "An Agent can approve only a Task that has a pull request, and never its own work."
                 },
@@ -3931,6 +3931,16 @@
                     "none": "There is nobody else to add.",
                     "noMatch": "Nobody matches that search.",
                     "cancel": "Cancel"
+                },
+                "review": {
+                    "waiting": "You are asked to review this Task.",
+                    "approved": "You said that it looks good.",
+                    "changesRequested": "You asked for changes.",
+                    "looksGood": "Looks good",
+                    "askForChanges": "Ask for changes",
+                    "hint": "Write what is not right yet. The owner is told, and the next run of this Task gets your words.",
+                    "send": "Send",
+                    "advice": "Your answer is advice. Only approvers can hold the Task."
                 }
             },
             "activity": {
@@ -3972,6 +3982,8 @@
                     "approverRemoved": "Approver removed",
                     "approved": "Task approved",
                     "rejected": "Task rejected",
+                    "reviewApproved": "Said that the work looks good",
+                    "changesRequested": "Asked for changes",
                     "instanceCreated": "Occurrence started now",
                     "commented": "Comment added",
                     "line": "<task>{name}</task>: {what}",
@@ -4239,6 +4251,7 @@
                 "moveNotAllowed": "This Task has changed since the page loaded. Reload the page, then move it again.",
                 "notPermitted": "Only the owner, assignees, approvers and reviewers of this Task can move it. Ask one of them.",
                 "approvalNotAsked": "Only a person asked to approve this Task can approve or reject it. Ask the owner to add you as an approver.",
+                "reviewNotAsked": "Only a person asked to review this Task can answer the review. Ask the owner to add you as a reviewer.",
                 "notInReview": "This Task is not in review. Move it to In review, then approve or reject it."
             }
         },

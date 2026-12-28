@@ -3662,7 +3662,7 @@
                 },
                 "hints": {
                     "assignees": "Người bạn thêm sẽ nhận thông báo và có thể mở, di chuyển Task này, kể cả khi Task ở chế độ riêng tư.",
-                    "reviewers": "Người bạn thêm có thể mở và di chuyển Task này, kể cả khi Task ở chế độ riêng tư.",
+                    "reviewers": "Người bạn thêm có thể mở và di chuyển Task này, kể cả khi Task ở chế độ riêng tư. Họ được hỏi khi Task vào giai đoạn xem xét.",
                     "approvers": "Task này chờ họ phê duyệt rồi mới chuyển sang Hoàn thành được. Người bạn thêm có thể mở Task, kể cả khi Task ở chế độ riêng tư.",
                     "agentApprovers": "Agent chỉ có thể phê duyệt Task có pull request, và không bao giờ phê duyệt công việc của chính mình."
                 },
@@ -3686,6 +3686,16 @@
                     "none": "Không còn ai khác để thêm.",
                     "noMatch": "Không có ai khớp với tìm kiếm đó.",
                     "cancel": "Hủy"
+                },
+                "review": {
+                    "waiting": "Bạn được nhờ xem xét Task này.",
+                    "approved": "Bạn đã nói rằng kết quả ổn.",
+                    "changesRequested": "Bạn đã yêu cầu thay đổi.",
+                    "looksGood": "Ổn",
+                    "askForChanges": "Yêu cầu thay đổi",
+                    "hint": "Hãy viết điều gì chưa đúng. Chủ sở hữu sẽ được thông báo, và lượt chạy tiếp theo của Task này sẽ nhận góp ý của bạn.",
+                    "send": "Gửi",
+                    "advice": "Câu trả lời của bạn là lời khuyên. Chỉ người phê duyệt mới có thể giữ Task lại."
                 }
             },
             "activity": {
@@ -3727,6 +3737,8 @@
                     "approverRemoved": "Đã gỡ người phê duyệt",
                     "approved": "Đã phê duyệt Task",
                     "rejected": "Đã từ chối Task",
+                    "reviewApproved": "Đã nói rằng kết quả ổn",
+                    "changesRequested": "Đã yêu cầu thay đổi",
                     "instanceCreated": "Đã bắt đầu lần lặp ngay bây giờ",
                     "commented": "Đã thêm bình luận",
                     "line": "<task>{name}</task>: {what}",
@@ -3994,6 +4006,7 @@
                 "moveNotAllowed": "Task này đã thay đổi kể từ khi trang được tải. Hãy tải lại trang, rồi di chuyển lại.",
                 "notPermitted": "Chỉ chủ sở hữu, người được giao, người phê duyệt và người xem xét của Task này mới có thể di chuyển nó. Hãy nhờ một người trong số họ.",
                 "approvalNotAsked": "Chỉ người được yêu cầu phê duyệt mới có thể phê duyệt hoặc từ chối Task này. Hãy nhờ chủ sở hữu thêm bạn làm người phê duyệt.",
+                "reviewNotAsked": "Chỉ người được nhờ xem xét Task này mới có thể trả lời. Hãy nhờ chủ sở hữu thêm bạn làm người xem xét.",
                 "notInReview": "Task này không ở trạng thái xem xét. Hãy chuyển nó sang Đang xem xét, rồi phê duyệt hoặc từ chối."
             }
         },

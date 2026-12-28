@@ -3662,7 +3662,7 @@
                 },
                 "hints": {
                     "assignees": "Wie je toevoegt, krijgt een melding en kan deze Taak openen en verplaatsen, ook als deze privé is.",
-                    "reviewers": "Wie je toevoegt, kan deze Taak openen en verplaatsen, ook als deze privé is.",
+                    "reviewers": "Wie je toevoegt, kan deze Taak openen en verplaatsen, ook als deze privé is. Die krijgt de vraag zodra de Taak in review is.",
                     "approvers": "Deze Taak wacht op hun goedkeuring voordat deze naar Klaar kan. Wie je toevoegt, kan de Taak openen, ook als deze privé is.",
                     "agentApprovers": "Een Agent kan alleen een Taak met een pull request goedkeuren, en nooit het eigen werk."
                 },
@@ -3686,6 +3686,16 @@
                     "none": "Er is niemand anders om toe te voegen.",
                     "noMatch": "Niemand komt overeen met die zoekopdracht.",
                     "cancel": "Annuleren"
+                },
+                "review": {
+                    "waiting": "Je bent gevraagd deze Taak te reviewen.",
+                    "approved": "Je hebt gezegd dat het er goed uitziet.",
+                    "changesRequested": "Je hebt om wijzigingen gevraagd.",
+                    "looksGood": "Ziet er goed uit",
+                    "askForChanges": "Om wijzigingen vragen",
+                    "hint": "Schrijf wat nog niet klopt. De eigenaar krijgt een melding en de volgende uitvoering van deze Taak krijgt je tekst.",
+                    "send": "Versturen",
+                    "advice": "Je antwoord is advies. Alleen goedkeurders kunnen de Taak tegenhouden."
                 }
             },
             "activity": {
@@ -3727,6 +3737,8 @@
                     "approverRemoved": "Goedkeurder verwijderd",
                     "approved": "Taak goedgekeurd",
                     "rejected": "Taak afgekeurd",
+                    "reviewApproved": "Vond dat het werk er goed uitziet",
+                    "changesRequested": "Vroeg om wijzigingen",
                     "instanceCreated": "Herhaling nu gestart",
                     "commented": "Reactie toegevoegd",
                     "line": "<task>{name}</task>: {what}",
@@ -3994,6 +4006,7 @@
                 "moveNotAllowed": "Deze Taak is gewijzigd sinds de pagina is geladen. Laad de pagina opnieuw en verplaats de Taak dan nog een keer.",
                 "notPermitted": "Alleen de eigenaar, de toegewezen personen, de goedkeurders en de reviewers van deze Taak kunnen hem verplaatsen. Vraag het een van hen.",
                 "approvalNotAsked": "Alleen iemand aan wie goedkeuring is gevraagd, kan deze Taak goedkeuren of afkeuren. Vraag de eigenaar je als goedkeurder toe te voegen.",
+                "reviewNotAsked": "Alleen iemand die gevraagd is deze Taak te reviewen, kan antwoorden. Vraag de eigenaar je als reviewer toe te voegen.",
                 "notInReview": "Deze Taak is niet in review. Verplaats hem naar In review en keur hem daarna goed of af."
             }
         },
