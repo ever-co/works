@@ -11,6 +11,7 @@ import { KbDocumentHeader } from '@/components/kb/workbench/KbDocumentHeader';
 import { TiptapEditor } from '@/components/kb/workbench/TiptapEditor';
 import { KbMetadataPanel } from '@/components/kb/workbench/KbMetadataPanel';
 import { KbDocumentViewerSwitch } from '@/components/kb/workbench/KbDocumentViewerSwitch';
+import { showsTextUnderViewer } from '@/components/kb/workbench/file-text';
 import { KbSearchPalette } from '@/components/kb/workbench/KbSearchPalette';
 import { KbReviewBanner } from '@/components/kb/workbench/KbReviewBanner';
 import type { KbUploadDto } from '@ever-works/contracts';
@@ -108,8 +109,7 @@ export default async function WorkKnowledgeBaseDocumentPage({ params }: Params) 
         bareMime.length > 0 &&
         bareMime !== 'text/markdown' &&
         bareMime !== 'text/plain';
-    const isRecording = bareMime.startsWith('audio/') || bareMime.startsWith('video/');
-    const showsTranscript = useInlineViewer && isRecording && doc.body.trim().length > 0;
+    const showsText = useInlineViewer && showsTextUnderViewer(bareMime, doc.body);
     const downloadUrl = upload ? `/api/works/${id}/kb/uploads/${upload.id}/download` : undefined;
 
     return (
@@ -134,7 +134,7 @@ export default async function WorkKnowledgeBaseDocumentPage({ params }: Params) 
                                     filename={upload.originalFilename}
                                     downloadUrl={downloadUrl}
                                 />
-                                {showsTranscript && (
+                                {showsText && (
                                     <TiptapEditor
                                         workId={id}
                                         document={doc}
