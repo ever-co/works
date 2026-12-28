@@ -119,7 +119,7 @@ export async function updateAppEnvAction(
 
 const nameSchema = z.string().regex(new RegExp(APP_ENV_NAME_PATTERN));
 
-/** A paste the API may parse — a string within FR-28's 1 MiB; anything else is `invalidBody`. */
+/** A paste the API may parse — a string within FR-28's limit; anything else is `invalidBody`. */
 function readPaste(dotenv: unknown): string | null {
     if (typeof dotenv !== 'string') return null;
     if (Buffer.byteLength(dotenv, 'utf8') > APP_ENV_IMPORT_MAX_BYTES) return null;

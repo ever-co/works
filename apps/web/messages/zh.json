@@ -13432,7 +13432,7 @@
                     },
                     "missingBuildValue": {
                         "title": "缺少构建值：{names}",
-                        "suggestion": "请在“设置 ▸ 环境”中设置，然后重新构建。"
+                        "suggestion": "请在“部署”页面的“环境”中设置，然后重新构建。"
                     },
                     "secretInImage": {
                         "title": "有一项机密本会被发布到镜像中：{name}",
@@ -13936,7 +13936,7 @@
                             "specUnavailable": "此应用还没有可用的 App spec。",
                             "secureStorageUnavailable": "此安装未配置安全存储，因此无法保存值。",
                             "storeUnavailable": "环境存储目前不可用。未做任何更改。",
-                            "tooLarge": "此文件大于 1 MiB。",
+                            "tooLarge": "此文件大于 {size} KiB 或超过 {lines} 行。",
                             "tooMany": "此文件的行数超出允许范围。",
                             "forbidden": "您需要此应用的编辑权限才能导入值。",
                             "invalid": "这不是 Ever Works 能读取的 .env 文件。"
@@ -13961,6 +13961,10 @@
                             "rateLimited": "轮换次数过多。请稍后再试。",
                             "forbidden": "您需要此应用的编辑权限才能轮换值。"
                         }
+                    },
+                    "asked": {
+                        "set": "{name} 已设置。下一次构建会使用它。",
+                        "readOnly": "{name} 尚未设置。拥有此应用编辑权限的人可以在这里设置。"
                     }
                 },
                 "dependencies": {

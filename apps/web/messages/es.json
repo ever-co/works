@@ -13815,7 +13815,7 @@
                     },
                     "missingBuildValue": {
                         "title": "Falta un valor de compilación: {names}",
-                        "suggestion": "Establécelo en Configuración ▸ Entorno y luego recompila."
+                        "suggestion": "Establécelo en la página Despliegue, en Entorno, y luego recompila."
                     },
                     "secretInImage": {
                         "title": "Se habría publicado un secreto dentro de la imagen: {name}",
@@ -14319,7 +14319,7 @@
                             "specUnavailable": "Esta app aún no tiene una especificación utilizable.",
                             "secureStorageUnavailable": "El almacenamiento seguro no está configurado en esta instalación, así que no se pueden guardar valores.",
                             "storeUnavailable": "El almacén del entorno no está disponible ahora mismo. No se cambió nada.",
-                            "tooLarge": "Este archivo ocupa más de 1 MiB.",
+                            "tooLarge": "Este archivo ocupa más de {size} KiB o tiene más de {lines} líneas.",
                             "tooMany": "Este archivo tiene más líneas de las permitidas.",
                             "forbidden": "Necesitas acceso de edición a esta app para importar valores.",
                             "invalid": "Este no es un archivo .env que Ever Works pueda leer."
@@ -14344,6 +14344,10 @@
                             "rateLimited": "Demasiadas rotaciones. Inténtalo de nuevo más tarde.",
                             "forbidden": "Necesitas acceso de edición a esta app para rotar valores."
                         }
+                    },
+                    "asked": {
+                        "set": "{name} ya está establecido. La próxima compilación lo usará.",
+                        "readOnly": "{name} aún no está establecido. Quien tenga acceso de edición a esta app puede establecerlo aquí."
                     }
                 },
                 "dependencies": {

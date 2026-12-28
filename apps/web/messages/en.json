@@ -14312,7 +14312,7 @@
                     },
                     "missingBuildValue": {
                         "title": "A build value is missing: {names}",
-                        "suggestion": "Set it in Settings ▸ Environment, then rebuild."
+                        "suggestion": "Set it on the Deploy page, under Environment, then rebuild."
                     },
                     "secretInImage": {
                         "title": "A secret would have been published inside the image: {name}",
@@ -14816,7 +14816,7 @@
                             "specUnavailable": "This app has no usable App spec yet.",
                             "secureStorageUnavailable": "Secure storage isn't configured on this installation, so values can't be saved.",
                             "storeUnavailable": "The environment store isn't available right now. Nothing was changed.",
-                            "tooLarge": "This file is larger than 1 MiB.",
+                            "tooLarge": "This file is larger than {size} KiB or has more than {lines} lines.",
                             "tooMany": "This file has more lines than allowed.",
                             "forbidden": "You need edit access to this App to import values.",
                             "invalid": "This isn't a .env file Ever Works can read."
@@ -14841,6 +14841,10 @@
                             "rateLimited": "Too many rotations. Try again later.",
                             "forbidden": "You need edit access to this App to rotate values."
                         }
+                    },
+                    "asked": {
+                        "set": "{name} is set. The next build uses it.",
+                        "readOnly": "{name} is not set yet. People with edit access to this App can set it here."
                     }
                 },
                 "dependencies": {

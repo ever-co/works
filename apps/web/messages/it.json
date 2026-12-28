@@ -13432,7 +13432,7 @@
                     },
                     "missingBuildValue": {
                         "title": "Manca un valore di build: {names}",
-                        "suggestion": "Impostalo in Impostazioni ▸ Ambiente, poi ricompila."
+                        "suggestion": "Impostalo nella pagina Distribuzione, in Ambiente, poi ricompila."
                     },
                     "secretInImage": {
                         "title": "Un segreto sarebbe stato pubblicato all'interno dell'immagine: {name}",
@@ -13936,7 +13936,7 @@
                             "specUnavailable": "Questa app non ha ancora una specifica utilizzabile.",
                             "secureStorageUnavailable": "L'archiviazione sicura non è configurata su questa installazione, quindi i valori non possono essere salvati.",
                             "storeUnavailable": "L'archivio dell'ambiente non è disponibile in questo momento. Non è stato modificato nulla.",
-                            "tooLarge": "Questo file supera 1 MiB.",
+                            "tooLarge": "Questo file supera {size} KiB o ha più di {lines} righe.",
                             "tooMany": "Questo file ha più righe di quelle consentite.",
                             "forbidden": "Per importare valori ti serve l'accesso in modifica a questa app.",
                             "invalid": "Questo non è un file .env che Ever Works può leggere."
@@ -13961,6 +13961,10 @@
                             "rateLimited": "Troppe rotazioni. Riprova più tardi.",
                             "forbidden": "Per ruotare i valori ti serve l'accesso in modifica a questa app."
                         }
+                    },
+                    "asked": {
+                        "set": "{name} è impostato. La prossima build lo userà.",
+                        "readOnly": "{name} non è ancora impostato. Chi ha accesso in modifica a questa app può impostarlo qui."
                     }
                 },
                 "dependencies": {
