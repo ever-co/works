@@ -613,7 +613,7 @@ export async function getTaskPrStatusAction(
  */
 export type TaskDiffActionResult =
     | { ok: true; data: TaskDiff }
-    | { ok: false; code: 'NOT_FOUND' | 'PROVIDER_UNAVAILABLE' | 'DIFF_FAILED' };
+    | { ok: false; code: 'NOT_FOUND' | 'NEEDS_WORK' | 'PROVIDER_UNAVAILABLE' | 'DIFF_FAILED' };
 
 export async function getTaskDiffAction(
     id: string,
