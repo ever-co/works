@@ -27,6 +27,7 @@ import {
     isOutdatedScreen,
     moveAccount,
     reachedLimit,
+    readOnlyHint,
     type MoveDirection,
     type ProviderAccounts,
 } from './model-accounts.shared';
@@ -100,13 +101,13 @@ export function ModelSettings({ list, providers }: ModelSettingsProps) {
     const addable = (providers ?? []).filter((provider) => provider.acceptsAccounts);
     const groups = groupAccountsByProvider(accounts, providers ?? []);
     const isAddBlocked = !canManage || addable.length === 0;
-    const readOnlyTitle = canManage ? undefined : t('readOnly');
+    const readOnlyTitle = readOnlyHint(canManage, t('readOnly'));
 
     const replaceAccount = (changed: ModelAccountView) => {
         setAccounts((current) =>
             current.map((account) => {
-                const isChanged = account.id === changed.id;
-                return isChanged ? changed : account;
+                if (account.id === changed.id) return changed;
+                return account;
             }),
         );
     };

@@ -8,6 +8,7 @@ import { ModelAccountRow, type ModelAccountRowAction } from './ModelAccountRow';
 import {
     accountInUse,
     limitCount,
+    readOnlyHint,
     type AccountLimit,
     type ProviderAccounts,
 } from './model-accounts.shared';
@@ -35,7 +36,7 @@ export function ProviderAccountsSection({
     onRowAction,
 }: ProviderAccountsSectionProps) {
     const t = useTranslations('dashboard.settings.models');
-    const inUse = isUninstalled ? null : accountInUse(group.accounts);
+    const answering = accountInUse(group.accounts);
     const acceptsAccounts = group.provider?.acceptsAccounts === true;
     const titleId = `model-provider-${group.providerPluginId}`;
 
@@ -50,7 +51,7 @@ export function ProviderAccountsSection({
                         variant="ghost"
                         size="sm"
                         disabled={!canManage || limit !== null}
-                        title={canManage ? undefined : t('readOnly')}
+                        title={readOnlyHint(canManage, t('readOnly'))}
                         onClick={onAdd}
                         data-testid={`model-accounts-add-${group.providerPluginId}`}
                     >
@@ -75,7 +76,7 @@ export function ProviderAccountsSection({
                         account={account}
                         isFirst={index === 0}
                         isLast={index === group.accounts.length - 1}
-                        isInUse={inUse?.id === account.id}
+                        isInUse={!isUninstalled && answering?.id === account.id}
                         hasProvider={group.provider !== null}
                         disabled={!canManage || pending}
                         onAction={(action) => onRowAction(account, action)}

@@ -89,13 +89,21 @@ async function change<T>(run: () => Promise<T>): Promise<ModelAccountActionResul
 
 function toRefusal(error: unknown): ModelAccountRefusal {
     if (error instanceof ApiResponseError) {
-        const scope = error.details?.scope;
         return {
             message: error.message,
             code: error.code ?? null,
-            limitScope: typeof scope === 'string' ? scope : null,
+            limitScope: textOrNull(error.details?.scope),
         };
     }
-    const message = error instanceof Error ? error.message : '';
-    return { message, code: null, limitScope: null };
+    return { message: messageOf(error), code: null, limitScope: null };
+}
+
+function textOrNull(value: unknown): string | null {
+    if (typeof value === 'string') return value;
+    return null;
+}
+
+function messageOf(error: unknown): string {
+    if (error instanceof Error) return error.message;
+    return '';
 }

@@ -19,6 +19,8 @@ export interface ProviderAccounts {
 
 export type MoveDirection = 'up' | 'down';
 
+const STEP: Record<MoveDirection, number> = { up: -1, down: 1 };
+
 /** One entry per provider that has accounts, in the order the API lists them. */
 export function groupAccountsByProvider(
     accounts: readonly ModelAccountView[],
@@ -86,8 +88,7 @@ export function moveAccount(
 ): string[] {
     const ids = accounts.map((account) => account.id);
     const from = ids.indexOf(id);
-    const step = direction === 'up' ? -1 : 1;
-    const to = from + step;
+    const to = from + STEP[direction];
     const isInside = to >= 0 && to < ids.length;
     if (from < 0 || !isInside) return ids;
     ids[from] = ids[to];
@@ -137,9 +138,16 @@ const TEXT_OF_CODE: Record<string, RefusalText> = {
 export function refusalText(refusal: ModelAccountRefusal): RefusalText | null {
     if (refusal.code === null) return null;
     if (refusal.code === 'limit_reached') {
-        return refusal.limitScope === 'workspace' ? 'limitWorkspace' : 'limitProvider';
+        if (refusal.limitScope === 'workspace') return 'limitWorkspace';
+        return 'limitProvider';
     }
     return TEXT_OF_CODE[refusal.code] ?? null;
+}
+
+/** Says on a button that is switched off why it is. */
+export function readOnlyHint(canManage: boolean, text: string): string | undefined {
+    if (canManage) return undefined;
+    return text;
 }
 
 /** True when the screen is older than the server: the list has to be read again. */
