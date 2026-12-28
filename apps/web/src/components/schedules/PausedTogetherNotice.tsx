@@ -51,7 +51,9 @@ export function PausedTogetherNotice({
                 refused(response.code);
                 return;
             }
-            toast.success(undoText(response.undone, t));
+            const text = undoText(response.undone, t);
+            if (response.undone.restored > 0) toast.success(text);
+            else toast.error(text);
             onUndone();
         });
 

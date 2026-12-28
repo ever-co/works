@@ -205,6 +205,29 @@ describe('SchedulesBreaker: the way back', () => {
         expect(screen.queryByTestId('schedules-paused-together')).toBeNull();
     });
 
+    it('does not call an undo that resumed nothing a success', async () => {
+        vi.mocked(getUndoableSchedulePause).mockResolvedValue({ ok: true, batch: batch() });
+        vi.mocked(undoSchedulePause).mockResolvedValue({
+            ok: true,
+            undone: {
+                bulkActionId: 'batch-1',
+                restored: 0,
+                skipped: 12,
+                skippedReasons: { failed: 12 },
+            },
+        });
+        show(null);
+
+        fireEvent.click(await screen.findByTestId('schedules-paused-together-undo'));
+
+        await waitFor(() =>
+            expect(toast.error).toHaveBeenCalledWith(
+                'undonePartly {"restored":0,"total":12} undoLeftAlone.failed {"count":12}',
+            ),
+        );
+        expect(toast.success).not.toHaveBeenCalled();
+    });
+
     it('takes Undo away when its time is over, and shows the way to the paused ones', async () => {
         vi.useFakeTimers();
         const almostOver = batch({ undoSecondsLeft: 30 });
