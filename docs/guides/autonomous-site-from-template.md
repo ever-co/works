@@ -113,7 +113,7 @@ Skip this step and the loop looks armed but never builds. **Build** can only tak
     - **Auto-build Works from spawned Ideas** — the switch that removes the human step between an Idea and a Work.
     - **Inherit user-level default cap**, or an explicit **Outstanding-Ideas cap (-1 = unlimited)**.
     - Press **Save settings** (_"Mission settings saved"_).
-4. Open **Guardrails override** if this Mission should be stricter or looser than your account-wide Work-agent guardrails. With nothing set, the panel reads _"No overrides set — using your global Work-agent guardrails."_
+4. Press **Edit guardrails** in the **Guardrails** box if new Tasks should wait for your approval, or if a run on one of your computers should stop at an amount. With nothing set, the box reads _"No guardrails are set: new Tasks start right away, and this Mission puts no limit on what a run spends."_ See [Guardrails](../features/missions.md#guardrails).
 5. Press **Run now** for the first tick instead of waiting for the cron to come round.
 
 The server enforces the type/schedule pairing: a `scheduled` Mission with no cron is rejected with _"scheduled requires a non-empty `schedule`"_, and a `one-shot` Mission that carries one is rejected with _"one-shot must NOT have..."_ — both `400`.
@@ -191,7 +191,7 @@ An autonomous loop with no ceiling is a bill with no ceiling. Three scopes stack
 | Scope       | Where                                                        | What you set                                                                                                                                                                                                                                              |
 | ----------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Account** | `/settings/work-agent#account-budgets`                       | **Set a monthly cap** · **Monthly spend cap (USD)** · **Allow overage past the cap (with warning)**. When the cap is enabled and reached, the platform pauses Idea generation and auto-build until the next cycle — or warns only, if overage is allowed. |
-| **Mission** | `/missions/:id` → **Guardrails override**                    | Max Works per run, max items per Work, max budget per run, the approval switches, and dry-run-by-default. Inherited from a Mission Template's manifest when you forked one.                                                                               |
+| **Mission** | `/missions/:id` → **Guardrails**                             | **Require approval before new Tasks start** and **Max budget per run** (for runs on your own computers). Other guardrails of a Mission Template's manifest are kept, but have no effect on the Mission's runs yet.                                        |
 | **Work**    | `/works/:id/settings/budgets-usage` (Settings → **Budgets**) | A **Global cap** (monthly cap plus **Allow overage**) and optional **Per-plugin caps**, alongside a read-only **Spend by plugin** breakdown.                                                                                                              |
 
 ### How to: cap one Work
