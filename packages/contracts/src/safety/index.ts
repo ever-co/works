@@ -21,3 +21,4 @@ export * from './workspace-pause.types.js';
 export * from './safety-readiness.types.js';
 export * from './safety-overview.types.js';
 export * from './limits.js';
+export * from './held-action.types.js';
