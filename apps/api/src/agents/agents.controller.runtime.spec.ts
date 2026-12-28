@@ -694,7 +694,8 @@ describe('AgentsController — runtime endpoints (FU-2)', () => {
 
         it('interrupt records an activity row for the acting user', async () => {
             await controller.interruptRun(auth, agentId, runId);
-            expect(activityLog.log).toHaveBeenCalledWith(
+            expect(activityLog.logRunEnd).toHaveBeenCalledWith(
+                runId,
                 expect.objectContaining({
                     userId: 'u1',
                     details: expect.objectContaining({ runId, control: 'interrupt' }),
