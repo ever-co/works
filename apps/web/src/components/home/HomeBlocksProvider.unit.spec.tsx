@@ -10,7 +10,7 @@ const { updateHomePreferencesAction, toast } = vi.hoisted(() => ({
     updateHomePreferencesAction: vi.fn(),
     toast: { success: vi.fn(), error: vi.fn() },
 }));
-vi.mock('@/app/actions/dashboard/home', () => ({ updateHomePreferencesAction }));
+vi.mock('@/app/actions/dashboard/home-preferences', () => ({ updateHomePreferencesAction }));
 vi.mock('sonner', () => ({ toast }));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ href, children, ...rest }: { href: string; children: ReactNode }) => (

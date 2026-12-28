@@ -4,7 +4,7 @@ import { useOptimistic, useTransition, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import type { HomeHideableBlockId } from '@ever-works/contracts';
-import { updateHomePreferencesAction } from '@/app/actions/dashboard/home';
+import { updateHomePreferencesAction } from '@/app/actions/dashboard/home-preferences';
 import { HomeBlocksContext, useHomeBlockNames } from './home-blocks';
 
 const NONE_HIDDEN: readonly HomeHideableBlockId[] = [];

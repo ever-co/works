@@ -1,13 +1,7 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import {
-    keepHideableHomeBlocks,
-    type HomeBlockId,
-    type HomeHideableBlockId,
-    type HomeSummaryDto,
-} from '@ever-works/contracts';
+import type { HomeBlockId, HomeSummaryDto } from '@ever-works/contracts';
 import { createTaskAction } from '@/app/actions/tasks';
 import { canSubmitComposer, deriveTaskTitle } from '@/components/home/home.shared';
 import { homeAPI, type HomeSummaryParams } from '@/lib/api/home';
@@ -96,24 +90,6 @@ export async function refreshHomeBlockAction(
     if (tz) params.tz = tz;
     if (browserTz) params.browserTz = browserTz;
     return homeAPI.summary(params);
-}
-
-/**
- * Hide or show blocks of Home. Answers whether it was saved instead of throwing,
- * so the page can return to what is stored and say so.
- */
-export async function updateHomePreferencesAction(
-    hiddenBlocks: readonly HomeHideableBlockId[],
-): Promise<boolean> {
-    await requireHomeAuth();
-    try {
-        await homeAPI.updatePreferences(keepHideableHomeBlocks(hiddenBlocks));
-    } catch (error) {
-        console.error('[home] PUT /api/home/preferences failed', error);
-        return false;
-    }
-    revalidatePath('/[locale]/(dashboard)/(home)', 'page');
-    return true;
 }
 
 export type CreateHomeTaskResult =
