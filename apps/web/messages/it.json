@@ -3622,6 +3622,22 @@
             }
         },
         "skillsPage": {
+            "update": {
+                "badge": "Aggiornamento disponibile",
+                "badgeHint": "Il catalogo ha la versione {version}",
+                "notice": "Il catalogo ha la versione {version} di questa competenza. Tu hai la {installed}.",
+                "open": "Aggiorna alla {version}",
+                "title": "Aggiornare {skill} alla versione {version}?",
+                "description": "La nuova versione sostituisce il titolo, la descrizione, i campi di intestazione e le istruzioni. I collegamenti della competenza, il suo comando e i suoi file restano.",
+                "changed": "Hai modificato questa competenza dopo averla installata. L’aggiornamento sostituisce le tue modifiche. Per conservarle, annulla e copia prima il tuo testo.",
+                "maybeChanged": "Se hai modificato questa competenza dopo averla installata, l’aggiornamento sostituisce le tue modifiche. Per conservarle, annulla e copia prima il tuo testo.",
+                "cancel": "Annulla",
+                "confirm": "Aggiorna",
+                "updated": "{skill} è ora alla versione {version}.",
+                "failed": "La competenza non è stata aggiornata. Riprova.",
+                "changedMeanwhile": "Questa competenza è stata modificata nel frattempo. Ricarica la pagina, poi aggiornala.",
+                "upToDate": "Il catalogo non ha una versione più recente in questo momento. Ricarica la pagina per vedere lo stato attuale."
+            },
             "title": "Competenze",
             "subtitle": "Istruzioni riutilizzabili e versionate che gli Agenti possono utilizzare durante un'esecuzione quando rilevanti.",
             "empty": {

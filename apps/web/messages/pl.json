@@ -3622,6 +3622,22 @@
             }
         },
         "skillsPage": {
+            "update": {
+                "badge": "Dostępna aktualizacja",
+                "badgeHint": "Katalog ma wersję {version}",
+                "notice": "Katalog ma wersję {version} tej umiejętności. Masz {installed}.",
+                "open": "Zaktualizuj do {version}",
+                "title": "Zaktualizować {skill} do wersji {version}?",
+                "description": "Nowa wersja zastąpi tytuł, opis, pola nagłówka i instrukcje. Powiązania umiejętności, jej polecenie i pliki pozostaną.",
+                "changed": "Ta umiejętność została przez Ciebie zmieniona po instalacji. Aktualizacja zastąpi Twoje zmiany. Aby je zachować, anuluj i najpierw skopiuj swój tekst.",
+                "maybeChanged": "Jeśli po instalacji zmieniono tę umiejętność, aktualizacja zastąpi Twoje zmiany. Aby je zachować, anuluj i najpierw skopiuj swój tekst.",
+                "cancel": "Anuluj",
+                "confirm": "Zaktualizuj",
+                "updated": "{skill} ma teraz wersję {version}.",
+                "failed": "Umiejętność nie została zaktualizowana. Spróbuj ponownie.",
+                "changedMeanwhile": "Ta umiejętność została w międzyczasie zmieniona. Odśwież stronę, a potem ją zaktualizuj.",
+                "upToDate": "Katalog nie ma teraz nowszej wersji. Odśwież stronę, aby zobaczyć bieżący stan."
+            },
             "title": "Umiejętności",
             "subtitle": "Wielokrotnie używalne, wersjonowane instrukcje, które Agenci mogą wykorzystać podczas działania, gdy są odpowiednie.",
             "empty": {

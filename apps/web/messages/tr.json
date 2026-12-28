@@ -3622,6 +3622,22 @@
             }
         },
         "skillsPage": {
+            "update": {
+                "badge": "Güncelleme var",
+                "badgeHint": "Katalogda {version} sürümü var",
+                "notice": "Katalogda bu yeteneğin {version} sürümü var. Sizdeki sürüm {installed}.",
+                "open": "{version} sürümüne güncelle",
+                "title": "{skill} yeteneği {version} sürümüne güncellensin mi?",
+                "description": "Yeni sürüm başlığı, açıklamayı, üst bilgi alanlarını ve yönergeleri değiştirir. Yeteneğin bağlantıları, komutu ve dosyaları kalır.",
+                "changed": "Bu yeteneği yükledikten sonra değiştirdiniz. Güncelleme, değişikliklerinizin yerine geçer. Onları korumak için iptal edin ve önce metninizi kopyalayın.",
+                "maybeChanged": "Bu yeteneği yükledikten sonra değiştirdiyseniz güncelleme, değişikliklerinizin yerine geçer. Onları korumak için iptal edin ve önce metninizi kopyalayın.",
+                "cancel": "İptal",
+                "confirm": "Güncelle",
+                "updated": "{skill} artık {version} sürümünde.",
+                "failed": "Yetenek güncellenmedi. Yeniden deneyin.",
+                "changedMeanwhile": "Bu yetenek bu arada değiştirildi. Sayfayı yenileyin, ardından güncelleyin.",
+                "upToDate": "Katalogda şu anda daha yeni bir sürüm yok. Güncel durumu görmek için sayfayı yenileyin."
+            },
             "title": "Yetenekler",
             "subtitle": "Ajanların ilgili olduğunda çalışmaya ekleyebileceği yeniden kullanılabilir, sürümlü talimatlar.",
             "empty": {

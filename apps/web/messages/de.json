@@ -3653,6 +3653,22 @@
             }
         },
         "skillsPage": {
+            "update": {
+                "badge": "Update verfügbar",
+                "badgeHint": "Der Katalog hat Version {version}",
+                "notice": "Der Katalog hat Version {version} dieser Fähigkeit. Sie haben {installed}.",
+                "open": "Auf {version} aktualisieren",
+                "title": "{skill} auf Version {version} aktualisieren?",
+                "description": "Die neue Version ersetzt den Titel, die Beschreibung, die Kopffelder und die Anweisungen. Woran die Fähigkeit angehängt ist, ihr Befehl und ihre Dateien bleiben.",
+                "changed": "Sie haben diese Fähigkeit nach der Installation geändert. Das Update ersetzt Ihre Änderungen. Um sie zu behalten, brechen Sie ab und kopieren Sie zuerst Ihren Text.",
+                "maybeChanged": "Falls Sie diese Fähigkeit nach der Installation geändert haben, ersetzt das Update Ihre Änderungen. Um sie zu behalten, brechen Sie ab und kopieren Sie zuerst Ihren Text.",
+                "cancel": "Abbrechen",
+                "confirm": "Aktualisieren",
+                "updated": "{skill} hat jetzt Version {version}.",
+                "failed": "Die Fähigkeit wurde nicht aktualisiert. Versuchen Sie es erneut.",
+                "changedMeanwhile": "Diese Fähigkeit wurde inzwischen geändert. Laden Sie die Seite neu und aktualisieren Sie sie dann.",
+                "upToDate": "Der Katalog hat derzeit keine neuere Version. Laden Sie die Seite neu, um den aktuellen Stand zu sehen."
+            },
             "title": "Fähigkeiten",
             "subtitle": "Wiederverwendbare, versionierte Anweisungen, die Agenten bei Bedarf in einen Lauf einbinden können.",
             "tabs": {

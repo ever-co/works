@@ -3622,6 +3622,22 @@
             }
         },
         "skillsPage": {
+            "update": {
+                "badge": "Pembaruan tersedia",
+                "badgeHint": "Katalog memiliki versi {version}",
+                "notice": "Katalog memiliki versi {version} dari Keterampilan ini. Anda memiliki {installed}.",
+                "open": "Perbarui ke {version}",
+                "title": "Perbarui {skill} ke versi {version}?",
+                "description": "Versi baru menggantikan judul, deskripsi, kolom header, dan instruksi. Sambungan Keterampilan, perintahnya, dan berkasnya tetap ada.",
+                "changed": "Anda mengubah Keterampilan ini setelah memasangnya. Pembaruan menggantikan perubahan Anda. Untuk menyimpannya, batalkan dan salin teks Anda terlebih dahulu.",
+                "maybeChanged": "Jika Anda mengubah Keterampilan ini setelah memasangnya, pembaruan menggantikan perubahan Anda. Untuk menyimpannya, batalkan dan salin teks Anda terlebih dahulu.",
+                "cancel": "Batal",
+                "confirm": "Perbarui",
+                "updated": "{skill} sekarang memakai versi {version}.",
+                "failed": "Keterampilan tidak diperbarui. Coba lagi.",
+                "changedMeanwhile": "Keterampilan ini telah diubah sementara itu. Muat ulang halaman, lalu perbarui.",
+                "upToDate": "Katalog saat ini tidak memiliki versi yang lebih baru. Muat ulang halaman untuk melihat keadaan terkini."
+            },
             "title": "Keterampilan",
             "subtitle": "Petunjuk yang dapat digunakan kembali dan versi, yang Agen dapat ambil saat berjalan jika relevan.",
             "empty": {
