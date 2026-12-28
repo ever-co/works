@@ -1,4 +1,5 @@
 import * as similarity from './hybrid';
+import { digest } from './bindings';
 import { consultationAnswer, groundedAnswer, retrieve, visitorRequest } from './evidence';
 
 const sources = [
@@ -64,7 +65,7 @@ describe('Directory evidence limits', () => {
 
 describe('Release-scoped hybrid retrieval', () => {
     const catalog = [
-        ...Array.from({ length: 8 }, (_, i) => ({
+        ...Array.from(Array(8).keys(), (i) => ({
             slug: 'generic-' + i,
             title: 'Desk ' + i,
             description: 'Team calendar.',
@@ -175,6 +176,55 @@ describe('Optional similarity availability', () => {
         expect(scorer).toHaveBeenCalledTimes(2);
         expect(retrieve('test', 'v1', sources, query, 'lexical')).toHaveLength(3);
         expect(scorer).toHaveBeenCalledTimes(2);
+    });
+});
+
+describe('Public Work consultations', () => {
+    const origin = 'https://directory.example.com';
+    const render = (response: unknown) => consultationAnswer(response, 'v1', sources, origin);
+    const selected = [sources[1], sources[0]];
+    const evidence = selected.map(({ slug, title, description }) => ({
+        id: slug,
+        text: title + ' — ' + description,
+        url: origin + '/item/' + slug,
+    }));
+    const response = { kind: 'public_work', release: 'v1', evidence, unknowns: [] };
+
+    it('preserves SI selection order and quotes each approved listing without provider prose', () => {
+        expect(render({ ...response, answer: 'Unsupported provider prose.' })).toEqual({
+            work_si_release: 'v1',
+            answer: 'Pilot — Supports offline mode for field teams.\nDesk Mode — Tracks work by project.',
+            claims: selected.map((row) => ({
+                source: row.slug,
+                path: '/item/' + row.slug,
+                digest: digest(row),
+                span: { field: 'description', start: 0, end: row.description.length },
+            })),
+        });
+    });
+
+    it('renders the SI no-current-evidence response without an answer field as an abstention', () => {
+        expect(render({ ...response, evidence: [], unknowns: ['no_current_evidence'] })).toEqual({
+            work_si_release: 'v1',
+            answer: 'The published directory does not have enough evidence to answer this question.',
+            claims: [],
+        });
+    });
+
+    it.each([
+        { ...response, evidence: [...evidence, evidence[0]] },
+        { release: 'v1', evidence: [evidence[0], evidence[0]] },
+        { ...response, kind: 'company' },
+        { ...response, audience: 'private' },
+        { ...response, unknowns: ['no_current_evidence'] },
+        { ...response, evidence: [] },
+        { ...response, evidence: [], unknowns: ['unavailable'] },
+        { ...response, evidence: [], unknowns: ['no_current_evidence', 'unavailable'] },
+        { ...response, unknowns: 'no_current_evidence' },
+        { release: 'v1', evidence, kind: 'public_work' },
+        { release: 'v1', evidence, unknowns: [] },
+    ])('refuses repeated or inconsistent evidence without rendering partial claims (%#)', (raw) => {
+        expect(() => render(raw)).toThrow('Work SI is unavailable for this site.');
     });
 });
 

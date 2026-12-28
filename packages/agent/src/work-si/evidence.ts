@@ -332,15 +332,31 @@ export function groundedAnswer(
 
 export const missing = () => new NotFoundException('Work SI is unavailable for this site.');
 
+type Consultation = {
+    release: string;
+    evidence: { id: string; text: string; url: string }[];
+    audience?: unknown;
+    kind?: unknown;
+    unknowns?: unknown;
+};
+
+function consistentOutcome({ kind, unknowns, evidence }: Consultation) {
+    // Older public quotations have neither SI outcome field.
+    if (kind === undefined && unknowns === undefined) return true;
+    if (kind !== 'public_work' || !Array.isArray(unknowns)) return false;
+    if (evidence.length) return unknowns.length === 0;
+    return unknowns.length === 1 && unknowns[0] === 'no_current_evidence';
+}
+
 function verifiedConsultation(value: unknown, releaseId: string) {
-    const response = value as {
-        release: string;
-        evidence: { id: string; text: string; url: string }[];
-    };
+    const response = value as Consultation;
     if (
         response?.release !== releaseId ||
+        (response.audience !== undefined && response.audience !== 'public') ||
         !Array.isArray(response.evidence) ||
-        response.evidence.length > 6
+        response.evidence.length > 6 ||
+        !consistentOutcome(response) ||
+        new Set(response.evidence.map((row) => row?.id)).size !== response.evidence.length
     )
         throw missing();
 
