@@ -416,6 +416,8 @@ describe('agent/events submodule', () => {
                     'WorkCreatedEvent',
                     'WorkStatusChangedEvent',
                     'WorkGenerationCompletedEvent',
+                    // A background run saved items of a Work; the API drops its cached reads.
+                    'WorkItemsSavedEvent',
                     'WorksConfigSyncFailedEvent',
                     'WorksConfigSyncRequestedEvent',
                 ].sort(),
