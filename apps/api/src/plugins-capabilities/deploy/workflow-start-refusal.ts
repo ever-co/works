@@ -22,6 +22,8 @@ export interface WorkflowStart {
     started: boolean;
     /** Set when GitHub refused and the website was left as it was. */
     refusal?: WorkflowStartRefusal;
+    /** The commit that went online, when the deployment itself could tell. */
+    commitSha?: string;
 }
 
 const RATE_LIMIT_TEXT = /rate limit|abuse detection/i;
@@ -59,6 +61,11 @@ export function workflowStartRefusal(errors: readonly unknown[]): WorkflowStartR
 /** GitHub refused a workflow that is switched off, which another version of its file does not change. */
 export function isWorkflowSwitchedOff(refusal: WorkflowStartRefusal): boolean {
     return refusal.reason === 'workflow-rejected' && SWITCHED_OFF_TEXT.test(refusal.detail);
+}
+
+/** GitHub's workflow file takes no commit, so it can only deploy the newest version. */
+export function isCommitNotAccepted(refusal: WorkflowStartRefusal): boolean {
+    return refusal.reason === 'workflow-rejected' && refusal.detail.includes('commit_sha');
 }
 
 /** What the person reads: the reason, the next step, and that their work is still there. */
