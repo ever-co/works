@@ -102,8 +102,10 @@ Authoring and editing workflow templates is API-only today:
 
 A step that depends on a position which does not exist, on itself, or on a cycle is rejected at write time — so a stored template is always one that can actually expand.
 
-:::note Saved workflow _graphs_ are a separate, API-only feature
-`/api/workflows` stores executable graphs — nodes, edges, `llm_decide` branches, `agent.delegate` steps — validated on every write so a saved graph is a runnable one. `POST /api/workflows/:id/run` answers **202** with a run id and does not wait (a large graph walks for far longer than any HTTP timeout); poll `GET /api/workflows/runs/:runId` for the trace, or `GET /api/workflows/:id/runs` for history. No dashboard screen reads or writes them yet, and Agents can run or check an inline graph through their `run_workflow_graph` / `validate_workflow_graph` tools. Graphs are not Task templates and do not create Tasks.
+:::note Saved workflow _graphs_ are a separate feature
+`/api/workflows` stores executable graphs — nodes, edges, `llm_decide` branches, `agent.delegate` steps — validated on every write so a saved graph is a runnable one. `POST /api/workflows/:id/run` answers **202** with a run id and does not wait (a large graph walks for far longer than any HTTP timeout); poll `GET /api/workflows/runs/:runId` for the trace, or `GET /api/workflows/:id/runs` for history. Graphs are written through the API; the **Workflows** page of the Catalog (`/catalog/workflows`) lists them, runs them and shows the trace of every run. Agents can run or check an inline graph through their `run_workflow_graph` / `validate_workflow_graph` tools. Graphs are not Task templates and do not create Tasks.
+
+**Stop** on that page, or `POST /api/workflows/runs/:runId/cancel`, ends a run that waits or runs. A waiting run never starts. A running one starts no further step and asks no further AI question; the steps it finished stay in its trace, and the page says how far it came (_Stopped after step 3 of 12_). A run that had already ended answers **409** and stays as it was. While a run is going on, every finished step is in the trace at once.
 :::
 
 ### A template step can live in another repository
