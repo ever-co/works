@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import type { SkillCaptureStatus } from '@ever-works/contracts';
 import {
     ArrowLeft,
     Bot,
@@ -26,6 +27,7 @@ import { Select } from '@/components/ui/select';
 import { SkillMarkdownEditor } from '@/components/skills/SkillMarkdownEditor';
 import { SkillBindingTargetPicker } from '@/components/skills/SkillBindingTargetPicker';
 import { SkillReadinessPanel } from '@/components/skills/SkillReadinessPanel';
+import { SkillReviewBanner, isSkillWritten } from '@/components/skills/SkillReviewBanner';
 import { useBindingTargetNames } from '@/components/skills/use-binding-target-names';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
@@ -83,13 +85,18 @@ export function SkillDetailClient({
     skill,
     initialBindings,
     initialFiles = [],
+    captureStatus = null,
 }: {
     skill: Skill;
     initialBindings: SkillBinding[];
     initialFiles?: SkillFile[];
+    /** Where the draft stands, for a Skill that waits for a review. */
+    captureStatus?: SkillCaptureStatus | null;
 }) {
     const t = useTranslations('dashboard.skillsPage.detail');
     const OwnerTypeIcon = TARGET_TYPE_ICONS[skill.ownerType];
+    const awaitsReview = skill.reviewState === 'proposed';
+    const isWritten = !awaitsReview || isSkillWritten(captureStatus);
 
     return (
         <div className="max-w-screen-2xl mx-auto p-6 space-y-6">
@@ -139,13 +146,25 @@ export function SkillDetailClient({
                 </div>
             </header>
 
-            {/* Skills shelf — readiness, requirements and provenance, added
-                above every pre-existing section; nothing below moves. */}
-            <SkillReadinessPanel skill={skill} />
-            <InvocationSlugSection skill={skill} />
-            <BodyEditor skill={skill} />
-            <FilesSection skillId={skill.id} initialFiles={initialFiles} />
-            <BindingsPanel skillId={skill.id} initialBindings={initialBindings} />
+            {awaitsReview ? (
+                <SkillReviewBanner
+                    skill={skill}
+                    isAttached={initialBindings.length > 0}
+                    initialStatus={captureStatus}
+                />
+            ) : null}
+            {/* A draft that is still being written has nothing to edit yet. */}
+            {isWritten ? (
+                <>
+                    {/* Skills shelf — readiness, requirements and provenance, added
+                        above every pre-existing section; nothing below moves. */}
+                    <SkillReadinessPanel key={skill.reviewState ?? 'live'} skill={skill} />
+                    <InvocationSlugSection skill={skill} />
+                    <BodyEditor skill={skill} />
+                    <FilesSection skillId={skill.id} initialFiles={initialFiles} />
+                    <BindingsPanel skillId={skill.id} initialBindings={initialBindings} />
+                </>
+            ) : null}
             <DangerZone skillId={skill.id} />
         </div>
     );
