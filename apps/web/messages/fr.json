@@ -8682,7 +8682,7 @@
                     "looksReady": "Cela semble prêt. C’est à vous de décider de monter.",
                     "notReady": "Le bilan ne montre pas encore que c’est prêt. Vous pouvez monter quand même.",
                     "nothingGraduates": "Rien ne monte tout seul. Vous pouvez redescendre à tout moment, immédiatement.",
-                    "typeName": "Saisissez {name} pour confirmer :",
+                    "typeName": "Saisissez « {name} » pour confirmer :",
                     "cancel": "Annuler",
                     "confirm": "Passer à {rung}"
                 },

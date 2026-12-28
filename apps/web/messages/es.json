@@ -8682,7 +8682,7 @@
                     "looksReady": "Parece listo. Subirlo es decisión tuya.",
                     "notReady": "El historial todavía no muestra que esté listo. Aun así puedes subirlo.",
                     "nothingGraduates": "Nada sube por sí solo. Puedes volver a bajarlo en cualquier momento, al instante.",
-                    "typeName": "Escribe {name} para confirmar:",
+                    "typeName": "Escribe «{name}» para confirmar:",
                     "cancel": "Cancelar",
                     "confirm": "Pasar a {rung}"
                 },

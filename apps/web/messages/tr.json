@@ -8414,7 +8414,7 @@
                     "looksReady": "Hazır görünüyor. Yükseltmek sizin kararınız.",
                     "notReady": "Geçmiş henüz hazır olduğunu göstermiyor. Yine de yükseltebilirsiniz.",
                     "nothingGraduates": "Hiçbir şey kendiliğinden yükselmez. İstediğiniz an hemen geri indirebilirsiniz.",
-                    "typeName": "Onaylamak için {name} yazın:",
+                    "typeName": "Onaylamak için “{name}” yazın:",
                     "cancel": "İptal",
                     "confirm": "Geç: {rung}"
                 },

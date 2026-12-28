@@ -8414,7 +8414,7 @@
                     "looksReady": "Parece pronto. Subir é decisão sua.",
                     "notReady": "O histórico ainda não mostra que está pronto. Mesmo assim, você pode subir.",
                     "nothingGraduates": "Nada sobe sozinho. Você pode baixar de novo a qualquer momento, na hora.",
-                    "typeName": "Digite {name} para confirmar:",
+                    "typeName": "Digite “{name}” para confirmar:",
                     "cancel": "Cancelar",
                     "confirm": "Mudar para {rung}"
                 },

@@ -8682,7 +8682,7 @@
                     "looksReady": "Das sieht bereit aus. Ob es höher geht, entscheiden Sie.",
                     "notReady": "Die Bilanz zeigt noch nicht, dass es bereit ist. Sie können es trotzdem höher setzen.",
                     "nothingGraduates": "Nichts steigt von selbst auf. Sie können es jederzeit sofort wieder herabsetzen.",
-                    "typeName": "Geben Sie zur Bestätigung {name} ein:",
+                    "typeName": "Geben Sie zur Bestätigung „{name}“ ein:",
                     "cancel": "Abbrechen",
                     "confirm": "Auf {rung} setzen"
                 },

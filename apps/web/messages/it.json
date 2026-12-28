@@ -8414,7 +8414,7 @@
                     "looksReady": "Sembra pronto. Farlo salire è una tua decisione.",
                     "notReady": "Lo storico non mostra ancora che è pronto. Puoi farlo salire comunque.",
                     "nothingGraduates": "Nulla sale da solo. Puoi riportarlo giù in qualsiasi momento, subito.",
-                    "typeName": "Digita {name} per confermare:",
+                    "typeName": "Digita «{name}» per confermare:",
                     "cancel": "Annulla",
                     "confirm": "Passa a {rung}"
                 },

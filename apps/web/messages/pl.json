@@ -8414,7 +8414,7 @@
                     "looksReady": "Wygląda na gotowe. O podniesieniu decydujesz Ty.",
                     "notReady": "Historia nie pokazuje jeszcze gotowości. Mimo to możesz podnieść szczebel.",
                     "nothingGraduates": "Nic nie awansuje samo. W każdej chwili możesz od razu obniżyć szczebel.",
-                    "typeName": "Wpisz {name}, aby potwierdzić:",
+                    "typeName": "Wpisz „{name}”, aby potwierdzić:",
                     "cancel": "Anuluj",
                     "confirm": "Ustaw: {rung}"
                 },
