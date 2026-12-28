@@ -8,6 +8,7 @@ import {
 } from '@/components/common/EntityAttachmentsSection';
 import { cn } from '@/lib/utils/cn';
 import { attachUploadAction, detachAttachmentAction } from '@/app/actions/tasks';
+import { uploadWorkFile } from '@/lib/api/uploads';
 import type { TaskAttachmentRole, TaskAttachmentRow } from '@/lib/api/tasks';
 
 interface Props {
@@ -70,23 +71,7 @@ export function TaskAttachmentsSection({ taskId, workId, initial, initialError =
         if (!workId) {
             throw new Error('Attachments are available for Work-scoped tasks.');
         }
-        const form = new FormData();
-        form.append('file', file);
-        // eslint-disable-next-line no-restricted-syntax -- EW-790 ok
-        const resp = await fetch(`/api/works/${workId}/kb/uploads`, {
-            method: 'POST',
-            body: form,
-        });
-        if (!resp.ok) {
-            const text = await resp.text().catch(() => '');
-            throw new Error(text || `Upload failed (${resp.status})`);
-        }
-        const body = (await resp.json()) as { id?: string; upload?: { id?: string } };
-        const uploadId = body.upload?.id ?? body.id;
-        if (!uploadId) {
-            throw new Error('Upload succeeded but response missing upload id.');
-        }
-        return { id: uploadId, url: downloadUrl(uploadId) ?? undefined };
+        return uploadWorkFile(workId, file);
     };
 
     const ROLE_LABEL: Record<TaskAttachmentRole, string> = {
