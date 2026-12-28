@@ -60,6 +60,13 @@ export interface AgentFileVersion {
     current: boolean;
 }
 
+export interface RestoredAgentFile {
+    newHash: string;
+    /** The hash right before: a client that knows it knows the other four files did not change. */
+    replacedHash: string;
+    body: string;
+}
+
 export interface AgentFileVersionPage {
     data: AgentFileVersion[];
     meta: { total: number; limit: number; offset: number };
@@ -358,7 +365,7 @@ export class AgentFileService {
         agentId: string;
         name: AgentFileName;
         versionId: string;
-    }): Promise<{ newHash: string; body: string }> {
+    }): Promise<RestoredAgentFile> {
         const { userId, agentId, name, versionId } = args;
         const { hash } = await this.read(userId, agentId, name);
         const { body } = await this.readVersion(userId, agentId, name, versionId);
@@ -370,7 +377,7 @@ export class AgentFileService {
             expectedHash: hash,
             restoredVersionId: versionId,
         });
-        return { newHash, body };
+        return { newHash, replacedHash: hash, body };
     }
 
     /**

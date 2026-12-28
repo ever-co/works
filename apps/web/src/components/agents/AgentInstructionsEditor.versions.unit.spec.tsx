@@ -79,8 +79,9 @@ vi.mock('@/app/actions/agent-file-versions', () => ({
     }),
     readAgentFileVersionAction: vi.fn(async () => ({ ok: true, data: { body: 'Old soul.' } })),
     restoreAgentFileVersionAction: vi.fn(async (_agentId: string, name: AgentFileName) => {
+        const replacedHash = hash();
         changeOnServer(name, 'Old soul.');
-        return { ok: true, data: { body: 'Old soul.', newHash: hash() } };
+        return { ok: true, data: { body: 'Old soul.', newHash: hash(), replacedHash } };
     }),
 }));
 
@@ -153,6 +154,37 @@ describe('AgentInstructionsEditor', () => {
         await waitFor(() => expect(server.bodies['SOUL.md']).toBe('New soul.'));
         expect(server.bodies['TOOLS.md']).toBe('The Agent wrote this.');
         expect(screen.queryByTestId('agent-file-conflict')).toBeNull();
+    });
+
+    it('does not overwrite a change of another file it came past while saving', async () => {
+        openEditor();
+        changeOnServer('TOOLS.md', 'The Agent wrote this.');
+        write('SOUL.md', 'New soul.');
+        await openAnotherFile('TOOLS.md');
+        await waitFor(() => expect(server.bodies['SOUL.md']).toBe('New soul.'));
+
+        write('TOOLS.md', 'My tools.');
+        await openAnotherFile('SOUL.md');
+        await openAnotherFile('TOOLS.md');
+
+        expect(await screen.findByTestId('agent-file-conflict')).toBeTruthy();
+        expect(server.bodies['TOOLS.md']).toBe('The Agent wrote this.');
+    });
+
+    it('does not overwrite a change of another file after a version came back', async () => {
+        openEditor();
+        changeOnServer('TOOLS.md', 'The Agent wrote this.');
+        fireEvent.click(button('Earlier versions'));
+        fireEvent.click(await screen.findByRole('button', { name: 'Restore' }));
+        await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+
+        await openAnotherFile('TOOLS.md');
+        write('TOOLS.md', 'My tools.');
+        await openAnotherFile('SOUL.md');
+        await openAnotherFile('TOOLS.md');
+
+        expect(await screen.findByTestId('agent-file-conflict')).toBeTruthy();
+        expect(server.bodies['TOOLS.md']).toBe('The Agent wrote this.');
     });
 
     it('keeps both texts when the same file changed, and saves the one the person keeps', async () => {

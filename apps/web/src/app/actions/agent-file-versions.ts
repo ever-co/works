@@ -7,6 +7,7 @@ import {
     type AgentFileName,
     type AgentFileVersionPage,
     type AgentFileVersionText,
+    type RestoredAgentFile,
 } from '@/lib/api/agents';
 import { getAuthFromCookie } from '@/lib/auth';
 
@@ -62,7 +63,7 @@ export async function restoreAgentFileVersionAction(
     id: string,
     name: AgentFileName,
     versionId: string,
-): Promise<AgentFileResult<{ newHash: string; body: string }>> {
+): Promise<AgentFileResult<RestoredAgentFile>> {
     const result = await answer(() => agentsAPI.restoreFileVersion(id, name, versionId));
     if (result.ok) revalidatePath(`/agents/${id}/instructions`);
     return result;

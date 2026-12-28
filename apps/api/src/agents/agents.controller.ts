@@ -47,6 +47,7 @@ import {
     type AgentExportEnvelope,
     type AgentFileName,
     type AgentFileVersionPage,
+    type RestoredAgentFile,
     type AgentHeartbeatTrigger,
     type AgentImportConflictMode,
     type AgentImportResult,
@@ -1403,7 +1404,7 @@ export class AgentsController {
         @Param('id', ParseUUIDPipe) id: string,
         @Param('name') name: string,
         @Param('revisionId', ParseUUIDPipe) revisionId: string,
-    ): Promise<{ newHash: string; body: string }> {
+    ): Promise<RestoredAgentFile> {
         this.assertValidFileName(name);
         await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
         return this.files.restoreVersion({

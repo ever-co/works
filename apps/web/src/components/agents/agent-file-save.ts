@@ -10,7 +10,8 @@ export interface AgentFileSaveInput {
 }
 
 export type AgentFileSaveOutcome =
-    | { kind: 'saved'; hash: string }
+    /** `replacedHash`: what the server held right before this save. */
+    | { kind: 'saved'; hash: string; replacedHash: string }
     | { kind: 'changedElsewhere'; otherText: string; hash: string }
     | { kind: 'failed' };
 
@@ -25,18 +26,18 @@ export async function saveAgentFile(
     { text, savedText, hash }: AgentFileSaveInput,
 ): Promise<AgentFileSaveOutcome> {
     const first = await writeAgentFileAction(agentId, name, text, hash);
-    if (first.ok) return { kind: 'saved', hash: first.newHash };
+    if (first.ok) return { kind: 'saved', hash: first.newHash, replacedHash: hash };
     if (!first.conflict) return { kind: 'failed' };
 
     const read = await readAgentFileAction(agentId, name);
     if (!read.ok) return { kind: 'failed' };
     const file = read.data;
-    if (file.body === text) return { kind: 'saved', hash: file.hash };
+    if (file.body === text) return { kind: 'saved', hash: file.hash, replacedHash: file.hash };
     if (file.body !== savedText) {
         return { kind: 'changedElsewhere', otherText: file.body, hash: file.hash };
     }
 
     const second = await writeAgentFileAction(agentId, name, text, file.hash);
-    if (second.ok) return { kind: 'saved', hash: second.newHash };
+    if (second.ok) return { kind: 'saved', hash: second.newHash, replacedHash: file.hash };
     return { kind: 'failed' };
 }

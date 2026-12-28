@@ -74,7 +74,11 @@ export function useAgentFileDrafts(agentId: string, files: AgentFileBody[]) {
         [draftOf],
     );
 
-    /** The other files were read under the same hash, so they are up to date under the new one. */
+    /**
+     * The hash covers all five files. A file this page read under `from` is up to date under `to`
+     * too. One it read under an older hash may have changed elsewhere, so that one keeps its hash and
+     * its next save asks the server first.
+     */
     const moveHash = useCallback(
         (from: string, to: string) => {
             for (const name of Object.keys(latest.current) as AgentFileName[]) {
@@ -108,7 +112,7 @@ export function useAgentFileDrafts(agentId: string, files: AgentFileBody[]) {
                 () => ({ kind: 'failed' }) as const,
             );
             if (outcome.kind === 'saved') {
-                moveHash(draft.hash, outcome.hash);
+                moveHash(outcome.replacedHash, outcome.hash);
                 change(name, { status: 'saved', savedText: draft.text, hash: outcome.hash });
                 return;
             }
@@ -207,8 +211,8 @@ export function useAgentFileDrafts(agentId: string, files: AgentFileBody[]) {
                     versionId,
                 ).catch(() => null);
                 if (!restored?.ok) return 'failed';
-                const { body, newHash } = restored.data;
-                moveHash(draftOf(name).hash, newHash);
+                const { body, newHash, replacedHash } = restored.data;
+                moveHash(replacedHash, newHash);
                 change(name, {
                     status: 'saved',
                     text: body,
