@@ -160,7 +160,10 @@ export class ActivityLogService {
         }
         const latest = await this.withActorLabel(withDerivedActor(entry));
         const moved = { ...latest, createdAt: new Date() };
-        return (await this.repository.update(existing.id, moved)) ?? existing;
+        const replaced = await this.repository.update(existing.id, moved);
+        if (!replaced) return existing;
+        this.dispatchAnalytics(replaced);
+        return replaced;
     }
 
     /**

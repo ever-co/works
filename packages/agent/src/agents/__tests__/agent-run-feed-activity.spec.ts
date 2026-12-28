@@ -88,6 +88,7 @@ describe('activity of a run', () => {
     let runs: AgentRunRepository;
     let agents: AgentRepository;
     let dispatch: jest.Mock;
+    let track: jest.Mock;
 
     const answer = {
         text: 'Done',
@@ -120,10 +121,12 @@ describe('activity of a run', () => {
         await runTable.clear();
         await dataSource.getRepository(Agent).clear();
         await dataSource.getRepository(Agent).save(makeAgent());
+        track = jest.fn().mockResolvedValue(undefined);
         activityLog = new ActivityLogService(
             new ActivityLogRepository(table),
             {} as never,
             {} as never,
+            { track },
         );
         const events = new EventEmitter2();
         runs = new AgentRunRepository(runTable, undefined, events);
@@ -372,6 +375,12 @@ describe('activity of a run', () => {
         await runInTheCloud(run, 'heartbeat', service);
 
         expect(await types()).toEqual([ActivityActionType.AGENT_BUDGET_EXCEEDED]);
+        expect(track).toHaveBeenLastCalledWith(
+            expect.objectContaining({
+                actionType: ActivityActionType.AGENT_BUDGET_EXCEEDED,
+                details: expect.objectContaining({ runId: run.id }),
+            }),
+        );
     });
 
     it('says nothing about a scheduled run that gave way to a later one', async () => {
