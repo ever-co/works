@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { SubmitItemDto } from '../../services/api.service';
 import { CommandRefusal, refuseProblems } from '../../utils/script-command';
 import { splitList } from './command-line-values';
-import { checkValues, isList, ITEM_FIELDS, type ItemField } from './item-fields';
+import { checkValues, isList, ITEM_FIELDS, kindProblems, type ItemField } from './item-fields';
 
 type Entry = Record<string, unknown>;
 
@@ -128,6 +128,14 @@ function isEntry(value: unknown): value is Entry {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function labelOf(name: unknown, index: number): string {
+    const label = `Item ${index + 1}`;
+    if (isText(name)) {
+        return `${label} (${name})`;
+    }
+    return label;
+}
+
 /** Every item of a JSON file. One wrong item stops all of them, before anything is sent. */
 export function readItemFile(path: string): SubmitItemDto[] {
     const entries = parseFile(path);
@@ -138,12 +146,20 @@ export function readItemFile(path: string): SubmitItemDto[] {
 
     const read = entries.map(readEntry);
     const problems = read.flatMap(({ item, problems }, index) => {
-        let label = `Item ${index + 1}`;
-        if (isText(item.name)) {
-            label = `${label} (${item.name})`;
-        }
+        const label = labelOf(item.name, index);
         return problems.map((problem) => ({ option: '--file', message: `${label}: ${problem}` }));
     });
     refuseProblems(problems);
     return read.map(({ item }) => item as unknown as SubmitItemDto);
+}
+
+/** The items of a file against the Work they are for, once it is known. */
+export function refuseItemsOfAnotherKind(items: SubmitItemDto[], kind: string | undefined): void {
+    const problems = items.flatMap((item, index) =>
+        kindProblems(item, kind).map(({ message }) => ({
+            option: '--file',
+            message: `${labelOf(item.name, index)}: ${message}`,
+        })),
+    );
+    refuseProblems(problems);
 }
