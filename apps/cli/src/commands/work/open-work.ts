@@ -13,6 +13,7 @@ import {
 } from '../../utils/script-command';
 import { canAsk } from '../../utils/terminal';
 import { getCredentials, requireAuth } from '../auth';
+import type { Credentials } from '../auth/credentials.service';
 import { canDelete, canEdit, WorkPromptService } from './work-prompt.service';
 import { findWork } from './works';
 
@@ -24,10 +25,9 @@ export function addWorkArgument(command: Command): Command {
 }
 
 /** Like {@link requireAuth}, but a script with `--json` also gets its object when nobody is signed in. */
-export async function requireSignIn(json: boolean): Promise<void> {
+export async function requireSignIn(json: boolean): Promise<Credentials> {
     if (!json) {
-        await requireAuth();
-        return;
+        return requireAuth();
     }
     const credentials = await getCredentials();
     if (!credentials) {
@@ -36,6 +36,7 @@ export async function requireSignIn(json: boolean): Promise<void> {
             'Not authenticated. Please run "works auth login" first.',
         );
     }
+    return credentials;
 }
 
 async function selectWork(

@@ -6,37 +6,14 @@ import {
     GenerationMethod,
     type UpdateItemsGeneratorDto,
 } from '../../services/api.service';
-import {
-    addScriptOptions,
-    CommandRefusal,
-    confirmAction,
-    type ScriptOptions,
-} from '../../utils/script-command';
+import { addScriptOptions, confirmAction, type ScriptOptions } from '../../utils/script-command';
 import { canAsk } from '../../utils/terminal';
+import { acceptMethod, METHOD_HELP, METHODS, readMethod } from './generation-method';
 import { addWorkArgument, ensureDone, runOnWork, runStep, type WorkContext } from './open-work';
 
 interface UpdateOptions extends ScriptOptions {
     method?: string;
     pullRequest?: boolean;
-}
-
-const METHODS = [
-    { name: 'Create/Update (incremental)', value: GenerationMethod.CREATE_UPDATE },
-    { name: 'Recreate (full rebuild)', value: GenerationMethod.RECREATE },
-];
-const METHOD_NAMES = METHODS.map((method) => method.value).join(' or ');
-
-function readMethod(value: string | undefined): GenerationMethod | undefined {
-    if (value === undefined) {
-        return undefined;
-    }
-    const method = METHODS.find((candidate) => candidate.value === value);
-    if (!method) {
-        throw new CommandRefusal('invalid', `--method must be ${METHOD_NAMES}.`, {
-            option: '--method',
-        });
-    }
-    return method.value;
 }
 
 /** What was left out is asked, or takes the answer the question suggests when nobody is asked. */
@@ -79,14 +56,9 @@ async function updateWork(
 ): Promise<object | null> {
     const update = await readUpdate(options);
 
-    if (update.generation_method === GenerationMethod.RECREATE) {
-        const message = chalk.yellow(
-            'Recreate will delete existing items and regenerate from scratch. This cannot be undone. Continue?',
-        );
-        const isAccepted = await confirmAction({ message, default: false }, options);
-        if (!isAccepted) {
-            return null;
-        }
+    const isAccepted = await acceptMethod(update.generation_method, options);
+    if (!isAccepted) {
+        return null;
     }
 
     let pullRequestLabel = 'No';
@@ -131,7 +103,7 @@ async function updateWork(
 const command = addWorkArgument(
     new Command('update').description('Update a Work and its repository'),
 )
-    .option('--method <method>', `Generation method: ${METHOD_NAMES} (deletes the existing items)`)
+    .option('--method <method>', METHOD_HELP)
     .option('--pull-request', 'Update with a pull request');
 
 export const updateCommand = addScriptOptions(command).action(
