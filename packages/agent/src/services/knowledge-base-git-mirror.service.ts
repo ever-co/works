@@ -321,6 +321,14 @@ export class KnowledgeBaseGitMirrorService {
             );
             return;
         }
+        // Accepting it runs this again. A rejected proposal that is restored
+        // from the archive waits for its review once more.
+        if (doc.reviewState === KbReviewState.PROPOSED) {
+            this.logger.log(
+                `KB org overlay of ${doc.path} (work=${workId}) skipped: the document waits for a review`,
+            );
+            return;
+        }
 
         await this.runInRepo(workId, async ({ dir, work, committer }) => {
             await this.ensureSkeletonOnDisk(dir);
