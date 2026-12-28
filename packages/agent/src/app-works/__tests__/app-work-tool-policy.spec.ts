@@ -487,10 +487,10 @@ describe('APW-08 T47 — AgentRunService classifies the run and re-checks at dis
                 }),
             }),
         );
-        // Every end of a run has one key, so the first entry, the one with the reason, stays.
-        const [entry] = activity.logOnce.mock.calls[0];
-        expect(entry.ingestEventId).toBe('run:r1:ended');
-        expect(entry.details).toMatchObject({
+        // Every end of a run has one key, so the first one, which has the reason, stays.
+        const entries = activity.logOnce.mock.calls.map(([entry]) => entry);
+        const firstEnd = entries.find((entry) => entry.ingestEventId === 'run:r1:ended');
+        expect(firstEnd.details).toMatchObject({
             code: APP_WORK_TOOL_POLICY_REFUSAL_CODE,
             taskId: 't1',
         });
