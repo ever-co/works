@@ -204,6 +204,18 @@ works work deploy [work] [--provider <id>] [--team <slug>] [--yes] [--json]
 
 A deployment that fails ends the command with exit code `1`.
 
+### Items
+
+List the items of a Work, write them to a file, or bring a CSV or Excel file in.
+
+```bash
+works work items list [work] [--search <text>] [--category <name>] [--limit <n>] [--all] [--json]
+works work items export [work] [--output <file>] [--format csv|xlsx] [--force] [--json]
+works work items import [work] --file products.csv [--update-existing] [--check] [--yes] [--json]
+```
+
+See [CLI Work Commands](./work-commands.md#works-work-items).
+
 ### Submit Item
 
 Submit an item to a Work, or every item of a JSON file with `--file`.

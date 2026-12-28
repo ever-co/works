@@ -197,6 +197,9 @@ In state D it looks up any existing deployment, offers the deployment team when 
 | `work update`              | `[work]`, `--method`, `--pull-request`                   | Re-runs an update against an existing Work: generation method, optional pull request, confirmation                      |
 | `work update-website`      | `[work]`                                                 | Updates only the website repository (for example to pick up template changes)                                           |
 | `work deploy`              | `[work]`, `--provider`, `--team`                         | The four-state deploy flow above, with live deployment polling                                                          |
+| `work items list`          | `[work]`, `--search`, `--category`, `--limit`, `--all`   | Lists the items of the Work                                                                                             |
+| `work items export`        | `[work]`, `--output`, `--format`, `--force`              | Writes every item to a CSV or Excel file, or to standard output                                                         |
+| `work items import`        | `[work]`, `--file`, `--update-existing`, `--check`       | Checks a CSV or Excel file, shows what is new and what is refused, then imports it                                      |
 | `work submit-item`         | `[work]`, `--name`, `--url` and more, `--file`           | Adds an item, or every item of a file: URL, name, description, category, tags, brand, brand logo, images, featured flag |
 | `work remove-item`         | `[work]`, `--item`, `--reason`                           | Removes an item by slug, with an optional reason and a confirmation                                                     |
 | `work regenerate-markdown` | `[work]`                                                 | Regenerates the Work's readme markdown from current data                                                                |
@@ -206,7 +209,7 @@ In state D it looks up any existing deployment, offers the deployment team when 
 
 `[work]` is the short name or the id of the Work; without it you pick one from a list you can search. The commands that take it, `work create` and `work import` also take `--yes` and `--json`.
 
-Every one of these requires a login; `generate`, `update`, `update-website`, `deploy`, `submit-item`, `remove-item`, `regenerate-markdown` and `plugins` additionally require the **editor** role or higher and say so (`Your role: <role>. Required: editor or higher.`) when you do not have it.
+Every one of these requires a login; `generate`, `update`, `update-website`, `deploy`, `items import`, `submit-item`, `remove-item`, `regenerate-markdown` and `plugins` additionally require the **editor** role or higher and say so (`Your role: <role>. Required: editor or higher.`) when you do not have it.
 
 `work plugins` is the Work-scoped mirror of the user-scoped `plugins` group: it lists the plugins configured on the selected Work, shows which capability each one is currently providing, and lets you enable, disable, switch capability, or set Work-level settings that override your user-level values — blank fields inherit.
 
@@ -368,6 +371,7 @@ These commands are safe in a script. The rest open prompts and need a terminal.
 | `auth status`, `auth logout`                                                                                                                                                                                                                                | `auth login` (browser or manual) |
 | `org list`, `org use`                                                                                                                                                                                                                                       | —                                |
 | `work list`, `work create`, `work import`, `work register`, and with a named Work: `generate`, `submit-item`, `status`, `deploy`, `delete`, `update`, `update-website`, `regenerate-markdown`, `remove-item`, `plugins` (pass `--yes` where a command asks) | —                                |
+| `work items list`, `work items export`, `work items import` with a named Work (pass `--yes` to `import`)                                                                                                                                                    | —                                |
 | `plugins catalog`, `plugins install`, `plugins uninstall`, `plugins install-status`, `plugins agent-plugins …`                                                                                                                                              | `plugins` (the browser view)     |
 | `kb list`, `kb get`, `kb upload`, `kb lock`, `kb unlock`                                                                                                                                                                                                    | —                                |
 | `fleet …` (pass `--yes`, `--confirm-name` or `--confirm` where a command asks)                                                                                                                                                                              | `fleet session attach`           |
@@ -389,6 +393,12 @@ set -euo pipefail
 work=$(works work create --name "Observability tools" --description "Open source tools to watch your services" --json | jq -r '.data.id')
 works work generate "$work" --prompt-file prompt.txt --yes --wait --json
 works work submit-item "$work" --file items.json --yes --json
+```
+
+Bring a product table into a Work every night. The job fails when a row is refused, and `import.json` names the row and the reason:
+
+```bash
+works work items import products --file products.csv --update-existing --yes --json > import.json
 ```
 
 Register a repo and wait for it, entirely unattended:

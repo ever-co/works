@@ -7,7 +7,7 @@ sidebar_position: 4
 
 # CLI Work Commands
 
-The `work` command group provides 13 subcommands for managing Works through the Ever Works CLI. These commands cover the full Work lifecycle: creation, content generation, deployment, and maintenance, plus `register`, which queues a Work from a GitHub repository in one call.
+The `work` command group provides 15 subcommands for managing Works through the Ever Works CLI. These commands cover the full Work lifecycle: creation, content generation, deployment, and maintenance, plus `register`, which queues a Work from a GitHub repository in one call.
 
 ## Architecture
 
@@ -18,6 +18,7 @@ apps/cli/src/commands/work/
   list.ts                     # List Works with roles
   generate.ts                 # AI content generation flow
   update.ts                   # Update Work and repository
+  items/                      # List, export and import the items of a Work
   submit-item.ts              # Submit an item to a Work
   remove-item.ts              # Remove an item from a Work
   regenerate-markdown.ts      # Regenerate readme markdown
@@ -45,7 +46,7 @@ Most subcommands start with the same Work picker (`Select a Work (type to search
 
 ## Use the commands from a script
 
-`generate`, `submit-item`, `status`, `deploy`, `delete`, `update`, `update-website`, `regenerate-markdown`, `remove-item` and `plugins` take the Work as their first argument: its short name (the slug) or its id. `works work list` prints both. With the argument nobody has to pick a Work from the list.
+`generate`, `submit-item`, `status`, `deploy`, `delete`, `update`, `update-website`, `regenerate-markdown`, `remove-item`, `items` and `plugins` take the Work as their first argument: its short name (the slug) or its id. `works work list` prints both. With the argument nobody has to pick a Work from the list.
 
 ```bash
 works work deploy recipes --yes            # no question
@@ -261,6 +262,73 @@ Monitor Work generation status in real time.
 - Prints a Work summary on completion (name, generation status, deploy provider, deployment state, website URL)
 - `--json` prints the state as it is now, without waiting
 - `--wait` ends with exit code `1` when the generation failed or was cancelled, and makes `--json` wait for the end
+
+### `works work items`
+
+Lists the items of a Work, writes them to a file and brings a file back in. The file has the same columns as in the app: [CSV & Excel Item Import / Export](../features/item-import-export.md#the-column-contract).
+
+#### `works work items list`
+
+```bash
+works work items list products
+works work items list products --search lamp --category Lighting
+works work items list products --all --json | jq -r '.data.items[].source_url'
+```
+
+| Option              | Default | Description                                                            |
+| ------------------- | ------- | ---------------------------------------------------------------------- |
+| `--search <text>`   | none    | Only the items with this text in name, short name or description       |
+| `--category <name>` | none    | Only the items of this category; `Web Tools` finds `web-tools` too     |
+| `--limit <limit>`   | `20`    | Maximum results; a positive integer                                    |
+| `--all`             | off     | Every item, whatever the limit                                         |
+| `--json`            | off     | `{ "id", "slug", "total", "items": [...] }`, each item with its fields |
+
+`total` counts every item that matches, also when fewer are shown.
+
+#### `works work items export`
+
+```bash
+works work items export products > products.csv
+works work items export products --output products.xlsx
+```
+
+| Option                | Description                                                                     |
+| --------------------- | ------------------------------------------------------------------------------- |
+| `-o, --output <file>` | File to write. Without it the items, and nothing else, go to standard output    |
+| `--format <format>`   | `csv` or `xlsx`. Without it the ending of the file decides, and otherwise `csv` |
+| `--force`             | Write over a file that exists. Without it the file stays and the exit code is 2 |
+| `--json`              | Needs `--output`; prints `{ "id", "slug", "format", "file", "bytes" }`          |
+
+Everybody who can open the Work can export its items.
+
+#### `works work items import`
+
+```bash
+works work items import products --file products.csv
+```
+
+The API checks the file first and writes nothing: the command shows how many rows are new, already there and refused, and which columns are not read. Then it asks `Import 12 row(s)?` and imports the rows that are accepted. It needs the editor role.
+
+| Option              | Description                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------ |
+| `--file <path>`     | CSV or Excel file (`.csv`, `.xlsx`), 10 MB at most                                         |
+| `--update-existing` | Change the items the Work has already. Without it they stay as they are                    |
+| `--check`           | Only the check: say what would happen, import nothing, ask nothing                         |
+| `--yes`             | Import without the question                                                                |
+| `--json`            | Prints the counts, the refused rows with their reasons and the address of the pull request |
+
+The exit code is `0` only when every row was accepted. A refused row does not keep the others away: they are imported, the command names each refused row with its reason and ends with `1`. Rows are counted from 1 without the header. A row the Work has already is accepted, so a nightly run of the same file ends with `0`:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+works work items import products --file /data/products.csv --update-existing --yes --json > import.json
+```
+
+Unless [`autoapproval`](../features/item-import-export.md#what-confirm-import-actually-does) is on for the Work, the items wait in a pull request, and until it is merged they are not in the Work. Merge it before the next run, because that run would open a second pull request with the same items.
+
+Export and import are off in a new Work. The command then says so and names the switch: Settings, **Item Import & Export**.
 
 ### `works work submit-item`
 
