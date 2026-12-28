@@ -221,6 +221,34 @@ describe('ItemPicturesCaptureService', () => {
         expect(workGeneration.bulkCaptureImages).toHaveBeenCalledTimes(1);
     });
 
+    it('says what most pages failed with, without the keys in it', async () => {
+        const isSpent = 'Monthly budget cap reached for this Work.';
+        const refused = 'GET https://shots.example/take?access_key=k-123456789 answered 400';
+        const report = (errors: string[]) => ({
+            status: 'error',
+            results: errors.map((error, index) => ({ ...unreachable(`item-${index}`), error })),
+            totalProcessed: errors.length,
+            successCount: 0,
+            errorCount: errors.length,
+            savedCount: 0,
+            stoppedEarly: true,
+        });
+        const detailsOfLastRun = () => activityLog.updateStatus.mock.lastCall?.[2];
+
+        workGeneration.bulkCaptureImages.mockResolvedValueOnce(
+            report(['timeout', isSpent, isSpent]),
+        );
+        await buildService().start('work-1', user, { mode: 'missing' });
+        await backgroundRun();
+        expect(detailsOfLastRun()).toMatchObject({ errorCount: 3, mainError: isSpent });
+
+        workGeneration.bulkCaptureImages.mockResolvedValueOnce(report([refused]));
+        await buildService().start('work-1', user, { mode: 'missing' });
+        await backgroundRun();
+        expect(detailsOfLastRun().mainError).toContain('answered 400');
+        expect(detailsOfLastRun().mainError).not.toContain('k-123456789');
+    });
+
     it('records a run that broke off as failed', async () => {
         workGeneration.bulkCaptureImages.mockRejectedValue(new Error('The repository is gone'));
 

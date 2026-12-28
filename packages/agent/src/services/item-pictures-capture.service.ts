@@ -17,7 +17,7 @@ import { WorkItemsSavedEvent } from '../events/work-items-saved.event';
 import { ScreenshotFacadeService } from '../facades/screenshot.facade';
 import { assertNotAppWork } from '../works/app-work-guard';
 import { assertNotRepositoryWork } from '../works/repository-work-guard';
-import { describeCapturedPictures } from './item-pictures-report';
+import { describeCapturedPictures, mainErrorOf } from './item-pictures-report';
 import { normalizeGeneratorError } from './utils/error.utils';
 import {
     WorkGenerationService,
@@ -136,7 +136,9 @@ export class ItemPicturesCaptureService {
             const report = await this.workGeneration.bulkCaptureImages(work.id, request, user, {
                 onSaved: () => this.tellItemsSaved(work.id),
             });
-            await this.recordEnd(activityId, work, user, endOfCapture(report, asked));
+            const end = endOfCapture(report, asked);
+            this.warnOfErrors(work, end);
+            await this.recordEnd(activityId, work, user, end);
         } catch (error) {
             const message = normalizeGeneratorError(error);
             this.logger.error(`Capturing item pictures failed for work ${work.slug}: ${message}`);
@@ -147,6 +149,15 @@ export class ItemPicturesCaptureService {
                 details: { ...asked, message },
             });
         }
+    }
+
+    /** Nobody waits for the answer that says it page by page. */
+    private warnOfErrors(work: Work, end: CaptureActivity): void {
+        const { mainError } = end.details;
+        if (mainError === undefined) {
+            return;
+        }
+        this.logger.warn(`Item pictures (work ${work.slug}): ${end.summary}. Mostly: ${mainError}`);
     }
 
     private tellItemsSaved(workId: string): void {
@@ -251,7 +262,17 @@ function endOfCapture(
     asked: Record<string, unknown>,
 ): CaptureActivity {
     const { totalProcessed, savedCount = 0, errorCount, stoppedEarly = false } = report;
-    const details = { ...asked, totalProcessed, savedCount, errorCount, stoppedEarly };
+    const details: Record<string, unknown> = {
+        ...asked,
+        totalProcessed,
+        savedCount,
+        errorCount,
+        stoppedEarly,
+    };
+    const mainError = mainErrorOf(report);
+    if (mainError !== undefined) {
+        details.mainError = mainError;
+    }
     const summary = describeCapturedPictures(report);
     const hasFailed = report.status === 'error';
     if (hasFailed) {
