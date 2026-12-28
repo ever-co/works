@@ -857,7 +857,17 @@ export class AuthService {
             ...userProfile,
             oauthTokens: connectedProviders,
             demo: await this.getDemoProfile(user),
+            hasPassword: await this.hasPassword(userId),
         };
+    }
+
+    /**
+     * Whether changing the password can work, which compares with the password of this same row.
+     * `user.password` says nothing: an account made with a social provider holds a random one.
+     */
+    private async hasPassword(userId: string): Promise<boolean> {
+        const account = await this.authAccountRepository.findProviderAccount(userId, 'credential');
+        return Boolean(account?.password);
     }
 
     /**
