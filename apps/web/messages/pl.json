@@ -9584,6 +9584,8 @@
                 "screenshot": {
                     "noSourceUrl": "Brak URL źródła dla tego elementu",
                     "success": "Zrzut ekranu zrobiony pomyślnie",
+                    "notSaved": "Obraz został wykonany, ale nie został zapisany.",
+                    "saveAgain": "Zapisz ponownie",
                     "failed": "Nie udało się zrobić zrzutu ekranu",
                     "error": "Wystąpił błąd podczas robienia zrzutu ekranu",
                     "notConfigured": "Usługa zrzutów ekranu nie jest skonfigurowana",

@@ -9584,6 +9584,8 @@
                 "screenshot": {
                     "noSourceUrl": "此项目无来源 URL",
                     "success": "截图捕获成功",
+                    "notSaved": "图片已截取，但未保存。",
+                    "saveAgain": "再次保存",
                     "failed": "捕获截图失败",
                     "error": "捕获截图时发生错误",
                     "notConfigured": "截图服务未配置",

@@ -9851,6 +9851,8 @@
                 "screenshot": {
                     "noSourceUrl": "No hay URL de fuente disponible para este elemento",
                     "success": "Captura de pantalla capturada exitosamente",
+                    "notSaved": "La imagen se tomó, pero no se guardó.",
+                    "saveAgain": "Guardar de nuevo",
                     "failed": "Error al capturar la captura de pantalla",
                     "error": "Ocurrió un error al capturar la captura de pantalla",
                     "notConfigured": "El servicio de capturas de pantalla no está configurado",

@@ -9584,6 +9584,8 @@
                 "screenshot": {
                     "noSourceUrl": "이 항목에 사용할 소스 URL이 없습니다",
                     "success": "스크린샷이 성공적으로 캡처되었습니다",
+                    "notSaved": "이미지를 캡처했지만 저장하지 못했습니다.",
+                    "saveAgain": "다시 저장",
                     "failed": "스크린샷 캡처에 실패했습니다",
                     "error": "스크린샷 캡처 중 오류가 발생했습니다",
                     "notConfigured": "스크린샷 서비스가 구성되지 않았습니다",
