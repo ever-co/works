@@ -324,45 +324,18 @@ export class KnowledgeBaseBufferExtractorService {
             // Markdown `##` heading below — strip heading/fence chars so a
             // crafted name can't inject a heading or `</kb>` boundary.
             const sheetName = this.sanitizeHeadingText(sheet.name ?? '') || `Sheet ${sheet.id}`;
-            const headerRow = sheet.getRow(1);
-            const headers: string[] = [];
-            headerRow.eachCell({ includeEmpty: false }, (cell) => {
-                headers.push(this.formatExcelCellValue(cell.value));
-            });
-            if (headers.length === 0) {
+            const [headers, ...body] = this.filledExcelRows(sheet);
+            if (!headers) {
                 // Empty sheet — record the heading so the doc still
                 // reflects the workbook structure, then move on.
                 sections.push(`## ${sheetName}\n\n_(empty sheet)_`);
                 continue;
             }
 
-            const rowCount = Math.min(
-                Math.max(sheet.rowCount - 1, 0),
-                KnowledgeBaseBufferExtractorService.TABLE_ROW_CAP,
-            );
-            const rows: string[][] = [];
-            for (let r = 0; r < rowCount; r += 1) {
-                const row = sheet.getRow(r + 2);
-                if (!row || row.cellCount === 0) {
-                    continue;
-                }
-                const cells: string[] = [];
-                let nonEmpty = false;
-                for (let c = 0; c < headers.length; c += 1) {
-                    const value = this.formatExcelCellValue(row.getCell(c + 1).value);
-                    if (value.length > 0) {
-                        nonEmpty = true;
-                    }
-                    cells.push(value);
-                }
-                if (nonEmpty) {
-                    rows.push(cells);
-                }
-            }
-
+            const rows = body.slice(0, KnowledgeBaseBufferExtractorService.TABLE_ROW_CAP);
             const truncationNote =
-                sheet.rowCount - 1 > KnowledgeBaseBufferExtractorService.TABLE_ROW_CAP
-                    ? `\n\n_(truncated at ${KnowledgeBaseBufferExtractorService.TABLE_ROW_CAP} of ${sheet.rowCount - 1} rows)_`
+                body.length > KnowledgeBaseBufferExtractorService.TABLE_ROW_CAP
+                    ? `\n\n_(truncated at ${KnowledgeBaseBufferExtractorService.TABLE_ROW_CAP} of ${body.length} rows)_`
                     : '';
 
             sections.push(
@@ -375,6 +348,20 @@ export class KnowledgeBaseBufferExtractorService {
             throw new Error('KB XLSX extraction produced empty Markdown');
         }
         return this.capInlineBody(markdown);
+    }
+
+    /** The rows that hold something, each value at the position of its column. */
+    private filledExcelRows(sheet: ExcelJS.Worksheet): string[][] {
+        const rows: string[][] = [];
+        sheet.eachRow({ includeEmpty: false }, (row) => {
+            const cells: string[] = [];
+            row.eachCell({ includeEmpty: false }, (cell, column) => {
+                const value = this.formatExcelCellValue(cell.value);
+                if (value.length > 0) cells[column - 1] = value;
+            });
+            if (cells.length > 0) rows.push(cells);
+        });
+        return rows;
     }
 
     private extractDelimitedText(buffer: Buffer, delimiter: ',' | '\t'): string {
@@ -538,18 +525,25 @@ export class KnowledgeBaseBufferExtractorService {
     /**
      * Render a header row + N body rows as a GitHub-flavored Markdown
      * table. Pipes and newlines in cells are escaped so the table
-     * structure stays intact.
+     * structure stays intact. The first row is not always the widest one:
+     * a price list often starts with a title in the first cell.
      */
     private renderMarkdownTable(headers: string[], rows: string[][]): string {
-        const safeHeaders = headers.map((h) => this.escapeTableCell(h));
+        const width = rows.reduce((widest, row) => Math.max(widest, row.length), headers.length);
+        const safeHeaders = this.tableCells(headers, width);
         const lines: string[] = [];
         lines.push(`| ${safeHeaders.join(' | ')} |`);
         lines.push(`| ${safeHeaders.map(() => '---').join(' | ')} |`);
         for (const row of rows) {
-            const cells = safeHeaders.map((_, i) => this.escapeTableCell(row[i] ?? ''));
+            // Not filled up to `width`: one wide row must not multiply the size of all others.
+            const cells = this.tableCells(row, Math.max(headers.length, row.length));
             lines.push(`| ${cells.join(' | ')} |`);
         }
         return lines.join('\n');
+    }
+
+    private tableCells(row: string[], width: number): string[] {
+        return Array.from({ length: width }, (_, i) => this.escapeTableCell(row[i] ?? ''));
     }
 
     private escapeTableCell(value: string): string {

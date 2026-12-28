@@ -272,6 +272,41 @@ describe('KnowledgeBaseBufferExtractorService', () => {
             expect(result!.markdown).toContain('ends\\\\');
         });
 
+        it('keeps every column of a table under a title or a blank row', async () => {
+            const buffer = await buildXlsxBuffer([
+                {
+                    name: 'Titled',
+                    rows: [['Prices 2027'], [], ['Plan', 'Price'], ['Basic', 10], ['Team', 25]],
+                },
+                { name: 'Lower', rows: [[], ['Plan', 'Price'], ['Pro', 40]] },
+            ]);
+
+            const result = await service.extract(buffer, XLSX_MIME);
+
+            expect(result!.markdown).toContain('| Prices 2027 |  |\n| --- | --- |');
+            expect(result!.markdown).toContain('| Basic | 10 |\n| Team | 25 |');
+            expect(result!.markdown).toContain('## Lower\n\n| Plan | Price |');
+            expect(result!.markdown).toContain('| Pro | 40 |');
+            expect(result!.markdown).not.toContain('empty sheet');
+        });
+
+        it('keeps each value under its own heading when the first cell is empty', async () => {
+            const buffer = await buildXlsxBuffer([
+                {
+                    name: 'Compare',
+                    rows: [
+                        [null, 'Basic', 'Team'],
+                        ['Price', 10, 25],
+                    ],
+                },
+            ]);
+
+            const result = await service.extract(buffer, XLSX_MIME);
+
+            expect(result!.markdown).toContain('|  | Basic | Team |');
+            expect(result!.markdown).toContain('| Price | 10 | 25 |');
+        });
+
         it('emits an empty-sheet marker for sheets with no header row', async () => {
             const buffer = await buildXlsxBuffer([{ name: 'Blank', rows: [] }]);
             const result = await service.extract(buffer, XLSX_MIME);
@@ -294,6 +329,16 @@ describe('KnowledgeBaseBufferExtractorService', () => {
             expect(result!.markdown).toMatch(/\|\s+name\s+\|\s+role\s+\|/);
             expect(result!.markdown).toMatch(/\|\s+Alice\s+\|\s+PM\s+\|/);
             expect(result!.markdown).toMatch(/\|\s+Bob\s+\|\s+Eng\s+\|/);
+        });
+
+        it('keeps the columns a title in the first line does not have', async () => {
+            const csv = 'Prices 2027\nPlan,Price\nBasic,10\n';
+
+            const result = await service.extract(Buffer.from(csv, 'utf-8'), 'text/csv');
+
+            expect(result!.markdown).toBe(
+                '| Prices 2027 |  |\n| --- | --- |\n| Plan | Price |\n| Basic | 10 |',
+            );
         });
 
         it('handles a TSV buffer with tab delimiter', async () => {
