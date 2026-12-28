@@ -54,7 +54,7 @@ Four chip groups filter the feed. Each chip carries its own count, toggles on cl
 | **Source** | User, Agent, Imported or Seeded: who or what wrote the document                                                                       |
 | **Status** | Draft, Active or Archived                                                                                                             |
 
-Each row shows the title, a class chip, the description excerpt, the source Work (a link straight into that Work's workbench) or the **Organization** badge, and the last-updated date. Rows also carry the **Promoted** and **Superseded** badges left by the last consolidation pass; a superseded document stays fully readable and simply recedes visually.
+Each row shows the title (for a company document, a link to its page), a class chip, the description excerpt, the source Work (a link straight into that Work's workbench) or the **Organization** badge, and the last-updated date. Rows also carry the **Promoted** and **Superseded** badges left by the last consolidation pass; a superseded document stays fully readable and simply recedes visually.
 
 A page returns at most 200 documents.
 
@@ -91,12 +91,22 @@ Files you already attached to a platform chat message can be pulled in without r
 
 ### Organization-level documents
 
-There is **no `/orgs/:id/kb` screen**. Documents that belong to the Organization rather than to a single Work are created in one of two ways today:
+A company document belongs to the Organization rather than to a single Work: a privacy text, a tone of voice, an SEO rule. There are three ways to make one:
 
-- **Upload into Memory** (above) — the resulting document is organization-scoped.
-- **Over the API** — `POST /api/organizations/:orgId/kb/documents`, which takes the same body as a per-Work document.
+- **Write it in Memory.** Press **New company document** in the Memory header, choose Legal, Style or SEO, and give it a title. It starts as a draft in its editor, and no Work reads it until you press **Publish**. The button is there for people who may change the Organization's documents.
+- **Upload into Memory** (above): the resulting document is organization-scoped.
+- **Over the API**: `POST /api/organizations/:orgId/kb/documents`, which takes the same body as a per-Work document.
 
-The Memory header's **New** document action is intentionally hidden until a dedicated org-memory authoring flow exists; it previously linked to the Works list, which is not where you create a document. Uploading and the API are the two supported paths.
+Click a company document in the list or in the Library to open it at `/memory/documents/:id`. Every member reads it there, and the page says whether the Works read it too. Those who may change it get the editor:
+
+| Action                    | What happens                                                                                                                                 |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Save**                  | Every Work that inherits the document reads the new text. Nothing is sent while you type; an unsaved text is still there when you come back. |
+| **Publish**               | A draft becomes active, and every Work inherits it.                                                                                          |
+| **Archive** / **Restore** | The document leaves every Work and stays in Memory, until you restore it.                                                                    |
+| **Delete**                | The document is gone for good, in every Work that inherits it.                                                                               |
+
+If somebody else changed the text while you were writing, your save waits: you see their text or save yours, as you choose. A locked document opens for reading only.
 
 **Inheritance.** Three classes are inheritable at the organization level: `legal`, `style` and `seo`. Brand identity always stays per-Work. When an inheritable organization document is accepted it is overlaid into every Work in the Organization, and any Work can override it with its own document at the same path.
 

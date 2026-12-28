@@ -232,13 +232,14 @@ already gathered.
 **organization scope** and inherited by every Work in that
 organization. The pattern:
 
-1. An org admin creates the doc. There is **no `/orgs/:id/kb`
-   screen** — the two shipped paths are:
-    - **Upload it into org-wide Memory.** Open **Memory** (`/memory`),
-      drop the file on the **Originals** panel, and the resulting
-      document is organization-scoped. (The Memory header's **New**
-      document action is deliberately hidden until a dedicated
-      org-authoring flow exists.)
+1. An org admin creates the doc. There are three ways:
+    - **Write it in Memory.** Open **Memory** (`/memory`), press
+      **New company document**, choose the class and a title, write the
+      text and press **Publish**. Its page, `/memory/documents/:id`, is
+      also where you change, archive or delete it later.
+    - **Upload it into org-wide Memory.** Drop the file on the
+      **Originals** panel of the same page, and the resulting document is
+      organization-scoped.
     - **Call the API.** `POST /api/organizations/:orgId/kb/documents`
       takes the same body as a per-Work document. The write goes
       through the organization ownership/admin gate — the route's
