@@ -5154,6 +5154,20 @@
                     "ended": "Cette exécution était déjà terminée, il n’y avait rien à arrêter.",
                     "gone": "Cette exécution n’existe plus. Rechargez la page pour voir les exécutions actuelles.",
                     "failed": "Impossible d’arrêter l’exécution. Réessayez dans un instant. Raison : {reason}"
+                },
+                "stepAgents": {
+                    "title": "Agents des étapes",
+                    "hint": "Chacune de ces étapes est faite par l’agent que vous choisissez ici, avec ce qu’il a le droit de faire.",
+                    "choose": "Choisir un agent",
+                    "save": "Enregistrer",
+                    "saving": "Enregistrement…",
+                    "saved": "Enregistré. La prochaine exécution travaille avec ces agents.",
+                    "saveFailed": "Impossible d’enregistrer : {reason}",
+                    "notChosen": "L’étape « {step} » confie du travail à un agent. Choisissez lequel.",
+                    "notFound": "L’agent de l’étape « {step} » n’existe plus.",
+                    "paused": "L’agent de l’étape « {step} » est en pause. Laissez-le reprendre, puis exécutez le workflow.",
+                    "archived": "L’agent de l’étape « {step} » est archivé. Choisissez-en un autre.",
+                    "otherWork": "L’agent de l’étape « {step} » appartient à un autre Work. Choisissez-en un autre."
                 }
             }
         },

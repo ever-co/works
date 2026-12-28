@@ -5123,6 +5123,20 @@
                     "ended": "Lượt chạy này đã kết thúc nên không còn gì để dừng.",
                     "gone": "Lượt chạy này không còn tồn tại. Tải lại trang để xem các lượt chạy hiện tại.",
                     "failed": "Không thể dừng lượt chạy. Hãy thử lại sau giây lát. Lý do: {reason}"
+                },
+                "stepAgents": {
+                    "title": "Agent của các bước",
+                    "hint": "Mỗi bước này do Agent bạn chọn ở đây thực hiện, trong phạm vi Agent đó được phép.",
+                    "choose": "Chọn một Agent",
+                    "save": "Lưu",
+                    "saving": "Đang lưu…",
+                    "saved": "Đã lưu. Lần chạy tiếp theo sẽ dùng các Agent này.",
+                    "saveFailed": "Không thể lưu: {reason}",
+                    "notChosen": "Bước “{step}” giao việc cho một Agent. Hãy chọn Agent nào.",
+                    "notFound": "Agent của bước “{step}” không còn nữa.",
+                    "paused": "Agent của bước “{step}” đang tạm dừng. Hãy để Agent làm việc lại rồi chạy quy trình làm việc.",
+                    "archived": "Agent của bước “{step}” đã được lưu trữ. Hãy chọn Agent khác.",
+                    "otherWork": "Agent của bước “{step}” thuộc về một Work khác. Hãy chọn Agent khác."
                 }
             }
         },

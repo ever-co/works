@@ -6,6 +6,7 @@ import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
 import { workflowsAPI } from '@/lib/api/workflows';
 import type { WorkflowRunStatus } from '@/lib/api/workflows.shared';
+import { withStepAgents, type StepAgentChoices } from '@/components/catalog/workflow-step-agents';
 
 export type RunWorkflowActionResult =
     | { success: true; runId: string; status: WorkflowRunStatus }
@@ -19,6 +20,11 @@ export type StopWorkflowRunProblem = 'ended' | 'gone' | 'failed';
 export type StopWorkflowRunActionResult =
     | { success: true; stepCount: number }
     | { success: false; problem: StopWorkflowRunProblem; error: string };
+
+/** `code` and `stepId` say what is wrong with the Agent of which step, when that is the reason. */
+export type SaveStepAgentsActionResult =
+    | { success: true }
+    | { success: false; code: string | null; stepId: string | null; error: string };
 
 function stopProblem(status: number): StopWorkflowRunProblem {
     if (status === 409) return 'ended';
@@ -80,6 +86,33 @@ export async function reactivateWorkflowAction(
     if (!result.ok) return { success: false, error: result.message };
     revalidatePath(ROUTES.DASHBOARD_CATALOG);
     revalidatePath(ROUTES.DASHBOARD_CATALOG_WORKFLOWS);
+    revalidatePath(ROUTES.DASHBOARD_CATALOG_WORKFLOW(workflowId));
+    return { success: true };
+}
+
+/**
+ * Give the Agent steps of a saved workflow the Agents a person chose, over the existing
+ * `PATCH /api/workflows/:id`. The workflow is read again first, so a change that was made
+ * while the page was open is kept.
+ */
+export async function saveStepAgentsAction(
+    workflowId: string,
+    choices: StepAgentChoices,
+): Promise<SaveStepAgentsActionResult> {
+    // Security: verify session server-side before mutating data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    const current = await workflowsAPI.get(workflowId);
+    if (!current.ok) {
+        return { success: false, code: null, stepId: null, error: current.message };
+    }
+
+    const graph = withStepAgents(current.data.graph, choices);
+    const saved = await workflowsAPI.setGraph(workflowId, graph);
+    if (!saved.ok) {
+        return { success: false, code: saved.code, stepId: saved.stepId, error: saved.message };
+    }
     revalidatePath(ROUTES.DASHBOARD_CATALOG_WORKFLOW(workflowId));
     return { success: true };
 }
