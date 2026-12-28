@@ -37,7 +37,8 @@ All routes are `@CurrentUser()`-scoped. Cross-user reads return 404.
 List rows and `GET /api/skills/:id` carry `updateAvailable` and
 `latestCatalogVersion`: whether the catalog the Skill came from has a newer
 version. When the catalog does not answer within 1.5 seconds, they say no
-update, and the next read has the answer. One Skill also carries
+update, and the next read has the answer. The versions of a catalog are kept for
+five minutes, so a new one can show that much later. One Skill also carries
 `changedSinceInstall`: `true` when it was edited after it was installed, `null`
 when that is not known.
 
