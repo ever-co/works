@@ -141,6 +141,11 @@ describe('KnowledgeBaseService: one document of an Organization', () => {
         await expect(kb.editOrgDocument(ORG, docId, ADMIN, editAndArchive)).rejects.toMatchObject({
             status: 403,
         });
+        const archiveOnly = { status: KbDocumentStatus.ARCHIVED };
+        await expect(kb.editOrgDocument(ORG, docId, ADMIN, archiveOnly)).rejects.toMatchObject({
+            status: 403,
+        });
         expect((await kb.getOrgDocument(ORG, docId))?.status).toBe('active');
+        expect(fanout).not.toHaveBeenCalled();
     });
 });

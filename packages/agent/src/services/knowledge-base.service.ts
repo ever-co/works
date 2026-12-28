@@ -3310,10 +3310,10 @@ export class KnowledgeBaseService {
         const edit: UpdateDocumentInput = movesStatus ? content : input;
         const hasEdit = Object.values(edit).some((value) => value !== undefined);
 
+        // Before anything is written: a refused edit must not leave the
+        // document archived.
+        if (hasEdit || movesStatus) this.assertNotLockedFull(existing);
         if (hasEdit) {
-            // Before anything is written: a refused edit must not leave the
-            // document archived.
-            this.assertNotLockedFull(existing);
             this.assertBaseContent(existing, options.baseContentHash);
             this.assertAdditionsOnlyKept(existing, edit.body);
         }
