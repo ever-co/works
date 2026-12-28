@@ -346,11 +346,13 @@ test.describe('Per-event notification production (REAL integration)', () => {
             work_generation_finished: 'generation',
             git_auth_expired: 'integrations',
         };
+        // The two "finished" events are off until the person switches them on.
+        const offByDefault = ['agent_run_finished', 'work_generation_finished'];
         for (const [key, cat] of Object.entries(expectedCategory)) {
             const et = byKey.get(key);
             expect(et, `event-type "${key}" must be registered`).toBeTruthy();
             expect(et!.category, `category of ${key}`).toBe(cat);
-            expect(et!.defaultChannels).toContain('in-app');
+            expect(et!.defaultChannels.includes('in-app')).toBe(!offByDefault.includes(key));
         }
         // The urgent flag distinguishes persistent/critical producers.
         expect(byKey.get('ai_credits_depleted')!.urgent).toBe(true);

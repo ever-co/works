@@ -600,7 +600,7 @@ test.describe('Notification channels × events × subscriptions — multi-step i
     }) => {
         const { token } = await freshUser(request);
 
-        // The catalogue read carries a defaultChannels of ['in-app'] for core events.
+        // `agent_run_finished` is off until the person switches it on: no default channel.
         const catRes = await request.get(`${API_BASE}/api/notifications/event-types`, {
             headers: authedHeaders(token),
             timeout: TIMEOUT,
@@ -613,7 +613,7 @@ test.describe('Notification channels × events × subscriptions — multi-step i
             pluginId: string | null;
         }>;
         const before = catalogue.find((e) => e.key === 'agent_run_finished')!;
-        expect(before.defaultChannels).toContain('in-app');
+        expect(before.defaultChannels).toEqual([]);
         expect(before.source).toBe('core');
         expect(before.pluginId).toBeNull();
 

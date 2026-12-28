@@ -14,6 +14,7 @@ import {
     deriveNotificationMatrixGroup,
     effectiveNotificationTargets,
     findCoreNotificationEvent,
+    isOffByDefault,
     resolveMuteCategory,
     type StoredNotificationChoice,
 } from '@ever-works/agent/notifications';
@@ -148,6 +149,7 @@ export class NotificationMatrixService {
             stored,
             orgDefaults?.[row.key],
             defaultTargets,
+            row.source === 'core' && isOffByDefault(row.key),
         );
         const muteCategory = resolveMuteCategory(row.category);
         const muted = muteCategory !== null && mutesByCategory.has(muteCategory);

@@ -18,7 +18,13 @@ import { NotificationCategory } from '../entities/notification.types';
  *
  * - Every row ships **in-app on**. The in-app record is what reaches people
  *   today, and a new default may add a way to be told, never remove one.
- * - Rows only the owner can unblock (`urgent`) also ship **email on**.
+ *   The Routine rows are the exception: they are **off** until the person
+ *   switches them on, because the same information is already on screen
+ *   elsewhere. Their producers ask {@link isOffByDefault} first and write
+ *   nothing for a person who did not choose them.
+ * - Rows only the owner can unblock (`urgent`) also ship **email on**, except
+ *   `mission_blocked`: it had a row here long before anything sent it, so its
+ *   e-mail waits until the person switches it on.
  * - Rows whose email is already sent by a dedicated producer governed by a
  *   profile setting (`emailGovernedByProfile`) do NOT add email here, so the
  *   owner never receives the same alert twice.
@@ -58,6 +64,7 @@ export interface CoreNotificationEvent {
 
 const IN_APP = ['in-app'] as const;
 const IN_APP_AND_EMAIL = ['in-app', 'email'] as const;
+const OFF_UNTIL_CHOSEN = [] as const;
 
 export const CORE_NOTIFICATION_EVENTS: readonly CoreNotificationEvent[] = [
     {
@@ -114,7 +121,7 @@ export const CORE_NOTIFICATION_EVENTS: readonly CoreNotificationEvent[] = [
         title: 'Work generation finished',
         description: 'A scheduled or manual content generation run for a Work finished.',
         urgent: false,
-        defaultChannels: IN_APP,
+        defaultChannels: OFF_UNTIL_CHOSEN,
         alternativeSurface: 'liveFeedWorkActivity',
     },
     {
@@ -126,17 +133,18 @@ export const CORE_NOTIFICATION_EVENTS: readonly CoreNotificationEvent[] = [
         title: 'Agent run finished',
         description: 'An autonomous agent run completed.',
         urgent: false,
-        defaultChannels: IN_APP,
+        defaultChannels: OFF_UNTIL_CHOSEN,
         alternativeSurface: 'liveFeedRunsHome',
     },
     {
         key: 'mission_blocked',
         category: 'system',
         title: 'Mission blocked',
-        description: 'A mission can no longer progress — review its blocking task to unblock.',
+        description:
+            'A Mission stopped after a failed run. Nothing more happens until you resume it.',
         urgent: true,
         quietHoursBypassNeedsOptIn: true,
-        defaultChannels: IN_APP_AND_EMAIL,
+        defaultChannels: IN_APP,
     },
     {
         key: 'agent_run_queued_too_long',
@@ -339,6 +347,11 @@ const CORE_EVENTS_BY_KEY: ReadonlyMap<string, CoreNotificationEvent> = new Map(
 /** The catalogue row for a core event key, or undefined for plugin / unknown keys. */
 export function findCoreNotificationEvent(key: string): CoreNotificationEvent | undefined {
     return CORE_EVENTS_BY_KEY.get(key);
+}
+
+/** A core event nobody is told about until they, or their organization, switch it on. */
+export function isOffByDefault(key: string): boolean {
+    return findCoreNotificationEvent(key)?.defaultChannels.length === 0;
 }
 
 /**
