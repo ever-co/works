@@ -15860,6 +15860,12 @@
                 "filtered": "Nenhuma notificação corresponde a este filtro.",
                 "showAll": "Mostrar todas as notificações"
             }
+        },
+        "mutedNotifications": {
+            "filter": "Silenciadas",
+            "badge": "Silenciada",
+            "explain": "Elas chegaram enquanto “No aplicativo” estava desativado para o evento.",
+            "empty": "Nenhuma notificação silenciada. Uma notificação vem para cá quando “No aplicativo” está desativado para o evento."
         }
     },
     "layout": {
@@ -16747,6 +16753,19 @@
             "announce": {
                 "saved": "Salvo",
                 "failed": "Não foi possível salvar {event}"
+            },
+            "testEmail": {
+                "button": "Enviar um e-mail de teste para você →",
+                "sending": "Enviando…",
+                "sent": "Enviado. Confira {address}.",
+                "throttled": "Você pode enviar {max} e-mails de teste a cada {minutes} minutos. Tente novamente em {wait, plural, one {# minuto} other {# minutos}}.",
+                "failed": {
+                    "notConfigured": "Não foi possível enviar: o e-mail não está configurado neste espaço de trabalho. Peça ao administrador para configurá-lo.",
+                    "noAddress": "Não foi possível enviar: sua conta ainda não tem um endereço de e-mail.",
+                    "addressUnverified": "Não foi possível enviar: seu endereço de e-mail ainda não foi verificado. Verifique-o e tente novamente.",
+                    "refused": "Não foi possível enviar: o serviço de e-mail não aceitou a mensagem. Tente novamente em alguns minutos.",
+                    "serverProblem": "Não foi possível enviar: ocorreu um problema no servidor. Tente novamente."
+                }
             }
         },
         "inbox": {

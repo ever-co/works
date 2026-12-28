@@ -15860,6 +15860,12 @@
                 "filtered": "Tidak ada pemberitahuan yang cocok dengan filter ini.",
                 "showAll": "Tampilkan semua pemberitahuan"
             }
+        },
+        "mutedNotifications": {
+            "filter": "Dibisukan",
+            "badge": "Dibisukan",
+            "explain": "Pemberitahuan ini tiba saat Dalam aplikasi dimatikan untuk peristiwanya.",
+            "empty": "Tidak ada pemberitahuan yang dibisukan. Pemberitahuan masuk ke sini saat Dalam aplikasi dimatikan untuk peristiwanya."
         }
     },
     "layout": {
@@ -16747,6 +16753,19 @@
             "announce": {
                 "saved": "Tersimpan",
                 "failed": "{event} tidak dapat disimpan"
+            },
+            "testEmail": {
+                "button": "Kirim email uji coba ke diri sendiri →",
+                "sending": "Mengirim…",
+                "sent": "Terkirim. Periksa {address}.",
+                "throttled": "Anda dapat mengirim {max} email uji coba setiap {minutes} menit. Coba lagi dalam {wait, plural, other {# menit}}.",
+                "failed": {
+                    "notConfigured": "Tidak dapat mengirim: email belum dikonfigurasi di ruang kerja ini. Minta administrator Anda untuk mengaturnya.",
+                    "noAddress": "Tidak dapat mengirim: akun Anda belum memiliki alamat email.",
+                    "addressUnverified": "Tidak dapat mengirim: alamat email Anda belum diverifikasi. Verifikasi dahulu, lalu coba lagi.",
+                    "refused": "Tidak dapat mengirim: layanan email tidak menerima pesan. Coba lagi dalam beberapa menit.",
+                    "serverProblem": "Tidak dapat mengirim: terjadi masalah di server. Coba lagi."
+                }
             }
         },
         "inbox": {

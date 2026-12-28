@@ -15859,6 +15859,12 @@
                 "filtered": "Aucune notification ne correspond à ce filtre.",
                 "showAll": "Afficher toutes les notifications"
             }
+        },
+        "mutedNotifications": {
+            "filter": "En sourdine",
+            "badge": "En sourdine",
+            "explain": "Elles sont arrivées alors que « Dans l'application » était désactivé pour leur événement.",
+            "empty": "Aucune notification en sourdine. Une notification arrive ici quand « Dans l'application » est désactivé pour son événement."
         }
     },
     "layout": {
@@ -16746,6 +16752,19 @@
             "announce": {
                 "saved": "Enregistré",
                 "failed": "Impossible d'enregistrer {event}"
+            },
+            "testEmail": {
+                "button": "Vous envoyer un e-mail de test →",
+                "sending": "Envoi…",
+                "sent": "Envoyé. Vérifiez {address}.",
+                "throttled": "Vous pouvez envoyer {max} e-mails de test toutes les {minutes} minutes. Réessayez dans {wait, plural, one {# minute} other {# minutes}}.",
+                "failed": {
+                    "notConfigured": "Envoi impossible : l'e-mail n'est pas configuré dans cet espace de travail. Demandez à votre administrateur de le configurer.",
+                    "noAddress": "Envoi impossible : votre compte n'a pas encore d'adresse e-mail.",
+                    "addressUnverified": "Envoi impossible : votre adresse e-mail n'est pas encore vérifiée. Vérifiez-la, puis réessayez.",
+                    "refused": "Envoi impossible : le service de messagerie n'a pas accepté le message. Réessayez dans quelques minutes.",
+                    "serverProblem": "Envoi impossible : le serveur a rencontré un problème. Réessayez."
+                }
             }
         },
         "inbox": {

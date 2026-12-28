@@ -15859,6 +15859,12 @@
                 "filtered": "Keine Benachrichtigung passt zu diesem Filter.",
                 "showAll": "Alle Benachrichtigungen anzeigen"
             }
+        },
+        "mutedNotifications": {
+            "filter": "Stumm",
+            "badge": "Stumm",
+            "explain": "Diese kamen an, während In-App für ihr Ereignis ausgeschaltet war.",
+            "empty": "Keine stummen Benachrichtigungen. Eine Benachrichtigung landet hier, wenn In-App für ihr Ereignis aus ist."
         }
     },
     "layout": {
@@ -16746,6 +16752,19 @@
             "announce": {
                 "saved": "Gespeichert",
                 "failed": "{event} konnte nicht gespeichert werden"
+            },
+            "testEmail": {
+                "button": "Sich selbst eine Test-E-Mail senden →",
+                "sending": "Wird gesendet…",
+                "sent": "Gesendet. Sehen Sie bei {address} nach.",
+                "throttled": "Sie können alle {minutes} Minuten {max} Test-E-Mails senden. Versuchen Sie es in {wait, plural, one {# Minute} other {# Minuten}} erneut.",
+                "failed": {
+                    "notConfigured": "Senden nicht möglich: E-Mail ist in diesem Arbeitsbereich nicht eingerichtet. Bitten Sie Ihren Administrator, es einzurichten.",
+                    "noAddress": "Senden nicht möglich: Ihr Konto hat noch keine E-Mail-Adresse.",
+                    "addressUnverified": "Senden nicht möglich: Ihre E-Mail-Adresse ist noch nicht verifiziert. Verifizieren Sie sie und versuchen Sie es dann erneut.",
+                    "refused": "Senden nicht möglich: Der Maildienst hat die Nachricht nicht angenommen. Versuchen Sie es in einigen Minuten erneut.",
+                    "serverProblem": "Senden nicht möglich: Auf dem Server ist ein Problem aufgetreten. Versuchen Sie es erneut."
+                }
             }
         },
         "inbox": {
