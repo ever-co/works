@@ -180,6 +180,34 @@ describe('what can be done with a channel after it was added', () => {
         expect(actions.listNotificationChannelDeliveries).toHaveBeenCalledWith('channel-1');
     });
 
+    it('does not call the last message failed after a test arrived, also once the name was changed', async () => {
+        const failed = {
+            id: 'attempt-1',
+            status: 'failed' as const,
+            error: 'Webhook failed (404): no_service',
+            createdAt: '2026-12-20T09:00:00.000Z',
+        };
+        actions.sendNotificationChannelTest.mockResolvedValue({
+            success: true,
+            status: 'delivered',
+        });
+        actions.updateNotificationChannel.mockResolvedValue({
+            success: true,
+            channel: { id: TEAM_CHANNEL.id, name: 'Shop alerts' },
+        });
+        renderPage([{ ...TEAM_CHANNEL, lastDelivery: failed }]);
+
+        press('Test');
+        expect(await screen.findByRole('button', { name: 'Test' })).toBeEnabled();
+        press('Edit');
+        await screen.findByRole('dialog');
+        type('Name', 'Shop alerts');
+        press('Save changes');
+
+        expect(await screen.findByText('Shop alerts')).toBeVisible();
+        expect(screen.queryByText('Last message failed')).toBeNull();
+    });
+
     it('offers another try when the deliveries could not be loaded', async () => {
         actions.listNotificationChannelDeliveries.mockResolvedValueOnce({ success: false });
         actions.listNotificationChannelDeliveries.mockResolvedValueOnce({

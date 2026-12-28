@@ -104,6 +104,8 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
         startTransition(async () => {
             const result = await sendNotificationChannelTest(id);
             setTestResults((prev) => ({ ...prev, [id]: toTestState(result) }));
+            // The failure that came with the page is no longer the last message.
+            if (result.success) changeChannel(id, { lastDelivery: null });
             setPendingTestIds((prev) => withId(prev, id, false));
         });
     }
