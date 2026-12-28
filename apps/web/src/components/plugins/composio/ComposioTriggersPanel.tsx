@@ -6,6 +6,7 @@ import { Loader2, RefreshCw, Trash2, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { deleteComposioTrigger, listComposioTriggers } from '@/app/actions/plugins';
 import type { ComposioTrigger } from '@/lib/api/plugins-capabilities/composio-triggers';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 
 /**
@@ -20,6 +21,7 @@ import { useDateTimeText } from '@/components/ui/show-datetime';
  */
 export function ComposioTriggersPanel() {
     const t = useTranslations('dashboard.plugins.composio.triggers');
+    const answerOf = useAnswerOf();
     const [items, setItems] = useState<ComposioTrigger[]>([]);
     const dateTimeText = useDateTimeText();
     const [loading, setLoading] = useState(true);
@@ -29,11 +31,11 @@ export function ComposioTriggersPanel() {
     const refresh = useCallback(async () => {
         setLoading(true);
         setError(null);
-        const result = await listComposioTriggers();
+        const result = await answerOf(listComposioTriggers(), { canRepeat: true });
         if (result.success && result.data) setItems(result.data);
         else if (!result.success) setError(result.error ?? t('loadFailed'));
         setLoading(false);
-    }, [t]);
+    }, [answerOf, t]);
 
     useEffect(() => {
         void refresh();
@@ -43,7 +45,7 @@ export function ComposioTriggersPanel() {
         async (id: string) => {
             setDeletingId(id);
             try {
-                const result = await deleteComposioTrigger(id);
+                const result = await answerOf(deleteComposioTrigger(id));
                 if (!result.success) {
                     setError(result.error ?? t('deleteFailed'));
                     return;
@@ -53,7 +55,7 @@ export function ComposioTriggersPanel() {
                 setDeletingId(null);
             }
         },
-        [t],
+        [answerOf, t],
     );
 
     if (loading) {
