@@ -9,6 +9,7 @@ import { AgentRunRepository } from '../../database/repositories/agent-run.reposi
 import { TaskRepository } from '../../database/repositories/task.repository';
 import { AgentRun } from '../../entities/agent-run.entity';
 import { Task, TaskStatus } from '../../entities/task.entity';
+import { FLEET_SESSION_SCHEDULE_LABEL } from '../../tasks-domain/task-session-schedule.port';
 import { RecurringTaskFailuresListener } from '../recurring-task-failures.listener';
 
 const USER = '11111111-1111-4111-8111-111111111111';
@@ -91,13 +92,14 @@ describe('RecurringTaskFailuresListener', () => {
     }
 
     /** One more fire of the schedule, an hour after the one before. */
-    function fire(): Promise<Task> {
+    function fire(over: Partial<Task> = {}): Promise<Task> {
         fires += 1;
         return saveTask({
             slug: `T-1-${fires}`,
             title: template.title,
             parentRecurringTaskId: template.id,
             createdAt: new Date(Date.UTC(2027, 0, 1, fires)),
+            ...over,
         });
     }
 
@@ -188,6 +190,27 @@ describe('RecurringTaskFailuresListener', () => {
             await runs.markFailed(run.id, ERROR);
         }
         expect((await reload()).recurrenceFailureStreak).toBe(1);
+    });
+
+    it('counts the sessions an Agent-session schedule starts on a computer', async () => {
+        for (let count = 0; count < 2; count += 1) {
+            const task = await fire({ labels: [FLEET_SESSION_SCHEDULE_LABEL] });
+            const session = await startRun(task, { triggerKind: 'session' });
+            await runs.markFailed(session.id, ERROR);
+        }
+        expect((await reload()).recurrenceFailureStreak).toBe(2);
+        expect(notifications.notifyTaskScheduleFailing).toHaveBeenCalledTimes(1);
+
+        const good = await fire({ labels: [FLEET_SESSION_SCHEDULE_LABEL] });
+        const session = await startRun(good, { triggerKind: 'session' });
+        await runs.markCompleted(session.id, 'done');
+        expect((await reload()).recurrenceFailureStreak).toBe(0);
+    });
+
+    it('leaves a session somebody opens on a fired Task alone', async () => {
+        const session = await startRun(await fire(), { triggerKind: 'session' });
+        await runs.markFailed(session.id, ERROR);
+        expect((await reload()).recurrenceFailureStreak).toBe(0);
     });
 
     it('leaves cancelled runs, chat runs and Tasks that do not repeat alone', async () => {
