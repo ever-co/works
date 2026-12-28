@@ -2,12 +2,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import type { ScopeToolAccessPayload, ToolGrantSource } from '@ever-works/contracts';
+import type { AgentAccessLevelRow } from '@/components/agents/agent-access-levels.shared';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 import type { ToolAccessView } from '@/lib/tool-access';
 
 const getToolAccess = vi.fn();
 const changeToolAccess = vi.fn();
 const clearToolAccess = vi.fn();
+const setToolAccessLevel = vi.fn();
 
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href }: { children: React.ReactNode; href: string }) => (
@@ -18,7 +20,7 @@ vi.mock('@/app/actions/tool-access', () => ({
     getToolAccessAction: (...args: unknown[]) => getToolAccess(...args),
     changeToolAccessAction: (...args: unknown[]) => changeToolAccess(...args),
     clearToolAccessAction: (...args: unknown[]) => clearToolAccess(...args),
-    setToolAccessLevelAction: vi.fn(),
+    setToolAccessLevelAction: (...args: unknown[]) => setToolAccessLevel(...args),
 }));
 
 import { ToolAccessCard } from './ToolAccessCard';
@@ -58,8 +60,9 @@ function viewWith(deny: string[]): ToolAccessView {
     return { access, levels: [] };
 }
 
-async function showCard(deny: string[]) {
-    getToolAccess.mockResolvedValue({ success: true, view: viewWith(deny) });
+async function showCard(deny: string[], levels: AgentAccessLevelRow[] = []) {
+    const view = { ...viewWith(deny), levels };
+    getToolAccess.mockResolvedValue({ success: true, view });
     render(
         <NextIntlClientProvider locale="en" messages={localeMessages('en')} timeZone="UTC">
             <ToolAccessCard
@@ -139,6 +142,34 @@ describe('ToolAccessCard', () => {
 
         await waitFor(() => expect(screen.queryByTestId('tools-clear')).not.toBeInTheDocument());
         expect(clearToolAccess).toHaveBeenCalledWith(WORK);
+    });
+
+    it('chooses an access level for the whole Work and says when a rule holds it back', async () => {
+        const levels: AgentAccessLevelRow[] = [
+            {
+                providerId: 'github',
+                providerName: 'GitHub',
+                presets: ['read', 'write'],
+                state: {
+                    providerId: 'github',
+                    ...WORK,
+                    presets: ['read', 'write'],
+                    requested: 'read',
+                    effective: 'read',
+                    clampedBy: null,
+                    blockedByExistingDeny: ['commitToRepo'],
+                },
+            },
+        ];
+        await showCard([], levels);
+        setToolAccessLevel.mockResolvedValue({ success: false, reason: 'reapproval' });
+
+        expect(screen.getByText(/a rule you added here/)).toHaveTextContent('commitToRepo');
+        fireEvent.click(screen.getByRole('radio', { name: 'Read and write' }));
+
+        expect(await screen.findByText('Reconnect it in Plugins')).toBeInTheDocument();
+        expect(setToolAccessLevel).toHaveBeenCalledWith(WORK, 'github', 'write');
+        expect(screen.getByRole('radio', { name: 'Read only' })).toBeChecked();
     });
 
     it('offers another try when the tools could not be loaded', async () => {
