@@ -9,6 +9,7 @@ import { TaskWatcherRepository } from '../database/repositories/task-side.reposi
 import { RecordAccessPolicy } from '../record-visibility/record-access-policy.service';
 import { UserRepository } from '../database/repositories/user.repository';
 import { chatAuthorNamesFrom } from './task-chat-author-names';
+import { taskNoticeText } from './task-notice-text';
 
 export type TaskNotificationEvent =
     | 'task_assigned'
@@ -135,6 +136,8 @@ export class TaskNotificationService {
         const actor = await this.actorName(context);
         const message = this.formatMessage(event, context, actor);
         const title = this.formatTitle(event, context);
+        const namedActor = actor === UNKNOWN_ACTOR ? null : actor;
+        const text = taskNoticeText(event, context, namedActor);
         const type = TYPE_BY_EVENT[event];
         // Review-fix C7: the dedup key must be unique per FIRING of an
         // event, not per event-type. With the old `task:<id>:<event>`
@@ -200,6 +203,7 @@ export class TaskNotificationService {
                     fromStatus: context.fromStatus,
                     toStatus: context.toStatus,
                     ...(context.extra ?? {}),
+                    text,
                 },
                 deduplicationKey: dedupKey,
                 isPersistent: false,
