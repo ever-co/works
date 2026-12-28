@@ -2843,6 +2843,7 @@
                 "imported": "{name} diimpor sebagai draf. Periksa, lalu aktifkan.",
                 "replaced": "{name} diganti dengan isi file.",
                 "scheduleLeftOut": "Jadwalnya tidak dapat digunakan dan dilewati. Atur yang baru di pengaturannya.",
+                "scheduleKept": "Jadwal di file tidak dapat digunakan, jadi jadwal Agen tetap seperti semula.",
                 "refusal": {
                     "nameTaken": "Sudah ada Agen dengan nama ini, jadi tidak ada yang diimpor. Pilih apa yang terjadi jika nama sudah dipakai.",
                     "placeMissing": "Misi, Ide, atau Work ini tidak ditemukan, atau bukan milik Anda. Pilih tempat lain.",

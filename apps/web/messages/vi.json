@@ -2843,6 +2843,7 @@
                 "imported": "{name} đã được nhập dưới dạng bản nháp. Hãy kiểm tra rồi kích hoạt.",
                 "replaced": "{name} đã được thay bằng nội dung tệp.",
                 "scheduleLeftOut": "Lịch của Agent không dùng được nên đã bị bỏ qua. Hãy đặt lịch mới trong cài đặt.",
+                "scheduleKept": "Lịch trong tệp không dùng được nên lịch của Agent vẫn giữ nguyên.",
                 "refusal": {
                     "nameTaken": "Đã có Agent trùng tên nên không có gì được nhập. Hãy chọn cách xử lý khi tên đã được dùng.",
                     "placeMissing": "Không tìm thấy Sứ mệnh, Ý tưởng hoặc Work này, hoặc nó không phải của bạn. Hãy chọn nơi khác.",

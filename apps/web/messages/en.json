@@ -3087,6 +3087,7 @@
                 "imported": "{name} was imported as a draft. Check it, then activate it.",
                 "replaced": "{name} was replaced with the file.",
                 "scheduleLeftOut": "Its schedule could not be used and was left out. Set a new one in its settings.",
+                "scheduleKept": "The schedule in the file could not be used, so the Agent's own schedule stays as it was.",
                 "refusal": {
                     "nameTaken": "An Agent with this name is already there, so nothing was imported. Choose what happens to a taken name.",
                     "placeMissing": "This Mission, Idea or Work was not found, or it is not yours. Choose another place.",

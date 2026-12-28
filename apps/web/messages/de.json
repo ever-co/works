@@ -2874,6 +2874,7 @@
                 "imported": "{name} wurde als Entwurf importiert. Prüfen Sie ihn und aktivieren Sie ihn dann.",
                 "replaced": "{name} wurde durch die Datei ersetzt.",
                 "scheduleLeftOut": "Sein Zeitplan war nicht verwendbar und wurde weggelassen. Legen Sie in den Einstellungen einen neuen fest.",
+                "scheduleKept": "Der Zeitplan in der Datei war nicht verwendbar, deshalb bleibt der Zeitplan des Agenten, wie er war.",
                 "refusal": {
                     "nameTaken": "Es gibt dort schon einen Agenten mit diesem Namen, deshalb wurde nichts importiert. Wählen Sie, was bei einem vergebenen Namen geschieht.",
                     "placeMissing": "Diese Mission, Idee oder dieses Work wurde nicht gefunden oder gehört Ihnen nicht. Wählen Sie einen anderen Ort.",

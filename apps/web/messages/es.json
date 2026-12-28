@@ -2874,6 +2874,7 @@
                 "imported": "{name} se importó como borrador. Revísalo y luego actívalo.",
                 "replaced": "{name} se reemplazó con el archivo.",
                 "scheduleLeftOut": "Su horario no se pudo usar y se omitió. Configura uno nuevo en sus ajustes.",
+                "scheduleKept": "El horario del archivo no se pudo usar, así que el horario del Agente se queda como estaba.",
                 "refusal": {
                     "nameTaken": "Ya hay un Agente con este nombre, así que no se importó nada. Elige qué hacer con un nombre ocupado.",
                     "placeMissing": "No se encontró esta Misión, Idea o Work, o no es tuya. Elige otro lugar.",

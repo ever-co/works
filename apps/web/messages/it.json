@@ -2843,6 +2843,7 @@
                 "imported": "{name} è stato importato come bozza. Controllalo, poi attivalo.",
                 "replaced": "{name} è stato sostituito con il file.",
                 "scheduleLeftOut": "La sua pianificazione non era utilizzabile ed è stata tralasciata. Impostane una nuova nelle impostazioni.",
+                "scheduleKept": "La pianificazione nel file non era utilizzabile, quindi quella dell’Agente resta com’era.",
                 "refusal": {
                     "nameTaken": "Esiste già un Agente con questo nome, quindi non è stato importato nulla. Scegli cosa fare quando il nome è occupato.",
                     "placeMissing": "Questa Missione, Idea o Work non è stata trovata o non è tua. Scegli un altro posto.",
