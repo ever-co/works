@@ -4,7 +4,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { BROWSER_WORKSPACE_SCOPE_HEADER } from '@/lib/workspace-scope';
 
 vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
+    useTranslations: () => (key: string, values?: { title?: string }) =>
+        values?.title ? `${key}:${values.title}` : key,
 }));
 vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
 
@@ -125,6 +126,16 @@ describe('MemoryReviewPanel when the queue could not be read', () => {
 
         expect(await screen.findByTestId('memory-review-row')).toBeInTheDocument();
         expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it('opens the document from its title, beside the two answers', async () => {
+        const row = { id: 'doc-1', title: 'Merged notes', path: 'memory/a.md', workId: null };
+        fetchMock.mockImplementation(async () => Response.json({ items: [row] }));
+        render(<MemoryReviewPanel />);
+
+        const link = await screen.findByRole('link', { name: 'openDocument:Merged notes' });
+        expect(link).toHaveAttribute('href', '/memory/documents/doc-1');
+        expect(link).toHaveAttribute('title', 'Merged notes');
     });
 
     it('stays hidden when nothing waits', async () => {

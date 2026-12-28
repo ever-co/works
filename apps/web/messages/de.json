@@ -2058,7 +2058,8 @@
                 "errorInvalid": "Das wurde nicht gespeichert. Prüfen Sie Titel und Text und versuchen Sie es erneut.",
                 "errorFailed": "Das hat nicht geklappt. Versuchen Sie es gleich noch einmal.",
                 "typeInherited": "Jedes Work der Firma übernimmt Dokumente dieses Typs, sobald sie veröffentlicht sind."
-            }
+            },
+            "openDocument": "{title} öffnen"
         },
         "agentsPage": {
             "title": "Agenten",

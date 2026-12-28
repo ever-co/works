@@ -2027,7 +2027,8 @@
                 "errorInvalid": "Dat is niet opgeslagen. Controleer de titel en de tekst en probeer het opnieuw.",
                 "errorFailed": "Dat is niet gelukt. Probeer het zo nog eens.",
                 "typeInherited": "Elk Work van het bedrijf neemt documenten van dit type over zodra ze gepubliceerd zijn."
-            }
+            },
+            "openDocument": "{title} openen"
         },
         "agentsPage": {
             "title": "Agenten",

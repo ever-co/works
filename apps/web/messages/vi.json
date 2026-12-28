@@ -2027,7 +2027,8 @@
                 "errorInvalid": "Chưa lưu được. Kiểm tra tiêu đề và văn bản, rồi thử lại.",
                 "errorFailed": "Không thành công. Hãy thử lại sau giây lát.",
                 "typeInherited": "Mọi Work của công ty đều kế thừa tài liệu thuộc loại này ngay khi được xuất bản."
-            }
+            },
+            "openDocument": "Mở {title}"
         },
         "agentsPage": {
             "title": "Agent",

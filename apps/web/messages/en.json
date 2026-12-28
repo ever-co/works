@@ -2271,7 +2271,8 @@
                 "errorInvalid": "That was not saved. Check the title and the text, then try again.",
                 "errorFailed": "That did not work. Try again in a moment.",
                 "typeInherited": "Every Work of the company inherits documents of this type once they are published."
-            }
+            },
+            "openDocument": "Open {title}"
         },
         "agentsPage": {
             "title": "Agents",

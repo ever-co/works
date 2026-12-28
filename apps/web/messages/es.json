@@ -2058,7 +2058,8 @@
                 "errorInvalid": "No se ha guardado. Revisa el título y el texto, y vuelve a intentarlo.",
                 "errorFailed": "No ha funcionado. Vuelve a intentarlo en un momento.",
                 "typeInherited": "Todos los Works de la empresa heredan los documentos de este tipo en cuanto se publican."
-            }
+            },
+            "openDocument": "Abrir {title}"
         },
         "agentsPage": {
             "title": "Agentes",

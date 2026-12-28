@@ -2027,7 +2027,8 @@
                 "errorInvalid": "저장되지 않았습니다. 제목과 본문을 확인한 뒤 다시 시도하세요.",
                 "errorFailed": "처리하지 못했습니다. 잠시 후 다시 시도하세요.",
                 "typeInherited": "이 유형의 문서는 게시되면 회사의 모든 Work가 물려받습니다."
-            }
+            },
+            "openDocument": "{title} 열기"
         },
         "agentsPage": {
             "title": "에이전트",

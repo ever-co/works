@@ -6,6 +6,7 @@ import { Check, Loader2, ShieldQuestion, X } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import { browserApiFetch } from '@/lib/api/browser-api';
+import { MemoryDocumentTitle } from './MemoryDocumentTitle';
 
 /**
  * The Memory review queue.
@@ -36,6 +37,7 @@ interface ReviewDocument {
     readonly id: string;
     readonly title: string;
     readonly path: string;
+    readonly workId?: string | null;
     readonly description?: string | null;
     readonly class?: string;
     readonly updatedAt?: string;
@@ -159,12 +161,13 @@ export function MemoryReviewPanel() {
                         className="flex items-center justify-between gap-3 py-2"
                     >
                         <div className="min-w-0">
-                            <p
-                                dir="auto"
-                                className="truncate text-sm text-text dark:text-text-dark"
-                            >
-                                {doc.title}
-                            </p>
+                            <MemoryDocumentTitle
+                                // Only documents of the organization itself wait here,
+                                // and every member may open those.
+                                document={{ ...doc, workId: doc.workId ?? null }}
+                                isOpenable
+                                className="block text-sm text-text dark:text-text-dark"
+                            />
                             <p
                                 dir="auto"
                                 className={cn(

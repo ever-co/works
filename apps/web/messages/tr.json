@@ -2027,7 +2027,8 @@
                 "errorInvalid": "Bu kaydedilmedi. Başlığı ve metni kontrol edip yeniden deneyin.",
                 "errorFailed": "Olmadı. Birazdan yeniden deneyin.",
                 "typeInherited": "Şirketin her Work'ü bu türdeki belgeleri yayımlandıkları anda devralır."
-            }
+            },
+            "openDocument": "{title} belgesini aç"
         },
         "agentsPage": {
             "title": "Ajanlar",

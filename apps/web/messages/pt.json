@@ -2027,7 +2027,8 @@
                 "errorInvalid": "Isso não foi salvo. Confira o título e o texto e tente de novo.",
                 "errorFailed": "Isso não funcionou. Tente de novo em instantes.",
                 "typeInherited": "Todos os Works da empresa herdam os documentos deste tipo assim que são publicados."
-            }
+            },
+            "openDocument": "Abrir {title}"
         },
         "agentsPage": {
             "title": "Agentes",

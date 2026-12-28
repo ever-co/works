@@ -2027,7 +2027,8 @@
                 "errorInvalid": "Itu tidak tersimpan. Periksa judul dan teksnya, lalu coba lagi.",
                 "errorFailed": "Itu tidak berhasil. Coba lagi sebentar lagi.",
                 "typeInherited": "Setiap Work perusahaan mewarisi dokumen tipe ini begitu diterbitkan."
-            }
+            },
+            "openDocument": "Buka {title}"
         },
         "agentsPage": {
             "title": "Agen",

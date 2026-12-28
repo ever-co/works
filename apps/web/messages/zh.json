@@ -2027,7 +2027,8 @@
                 "errorInvalid": "未能保存。请检查标题和正文，然后重试。",
                 "errorFailed": "未能完成。请稍后重试。",
                 "typeInherited": "此类型的文档一经发布，公司的每个 Work 都会继承。"
-            }
+            },
+            "openDocument": "打开 {title}"
         },
         "agentsPage": {
             "title": "智能体",

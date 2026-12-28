@@ -2027,7 +2027,8 @@
                 "errorInvalid": "Nie zapisano. Sprawdź tytuł i tekst, a potem spróbuj ponownie.",
                 "errorFailed": "Nie udało się. Spróbuj ponownie za chwilę.",
                 "typeInherited": "Każdy Work firmy dziedziczy dokumenty tego typu, gdy tylko zostaną opublikowane."
-            }
+            },
+            "openDocument": "Otwórz {title}"
         },
         "agentsPage": {
             "title": "Agenci",

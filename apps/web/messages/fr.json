@@ -2058,7 +2058,8 @@
                 "errorInvalid": "Ce n'est pas enregistré. Vérifiez le titre et le texte, puis réessayez.",
                 "errorFailed": "Cela n'a pas fonctionné. Réessayez dans un instant.",
                 "typeInherited": "Chaque Work de l'entreprise hérite des documents de ce type dès leur publication."
-            }
+            },
+            "openDocument": "Ouvrir {title}"
         },
         "agentsPage": {
             "title": "Agents",
