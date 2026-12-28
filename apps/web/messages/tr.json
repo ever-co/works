@@ -3315,6 +3315,16 @@
                 "deletedAgentAuthor": "Silinmiş ajan",
                 "postFailed": "Mesaj gönderilemedi. Tekrar deneyin."
             },
+            "edit": {
+                "editTitle": "Başlığı düzenle",
+                "titleEmpty": "Görevin bir başlığı olmalı. Bir başlık yazın, sonra kaydedin.",
+                "addLabel": "Etiket ekle",
+                "removeLabel": "{label} etiketini kaldır",
+                "labelExists": "“{label}” etiketi bu Görevde zaten var.",
+                "titleField": "Başlık",
+                "add": "Ekle",
+                "saveFailed": "İşlem başarısız oldu ve hiçbir şey değişmedi. Yeniden deneyin."
+            },
             "recurring": {
                 "section": "Tekrarlayan zamanlama",
                 "promoteToRecurring": "Tekrarlayan yükselt",

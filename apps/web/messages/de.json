@@ -3346,6 +3346,16 @@
                 "deletedAgentAuthor": "Gelöschter Agent",
                 "postFailed": "Die Nachricht konnte nicht gesendet werden. Versuchen Sie es erneut."
             },
+            "edit": {
+                "editTitle": "Titel bearbeiten",
+                "titleEmpty": "Eine Aufgabe braucht einen Titel. Geben Sie einen ein und speichern Sie dann.",
+                "addLabel": "Label hinzufügen",
+                "removeLabel": "Label {label} entfernen",
+                "labelExists": "Das Label „{label}“ hat diese Aufgabe schon.",
+                "titleField": "Titel",
+                "add": "Hinzufügen",
+                "saveFailed": "Das hat nicht geklappt, und es wurde nichts geändert. Versuchen Sie es noch einmal."
+            },
             "recurring": {
                 "section": "Wiederkehrender Zeitplan",
                 "promoteToRecurring": "In eine wiederkehrende Aufgabe umwandeln",

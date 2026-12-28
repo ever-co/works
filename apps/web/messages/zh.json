@@ -3315,6 +3315,16 @@
                 "deletedAgentAuthor": "已删除的智能体",
                 "postFailed": "无法发送消息，请重试。"
             },
+            "edit": {
+                "editTitle": "编辑标题",
+                "titleEmpty": "任务需要标题。请输入标题后再保存。",
+                "addLabel": "添加标签",
+                "removeLabel": "移除标签 {label}",
+                "labelExists": "此任务已有标签“{label}”。",
+                "titleField": "标题",
+                "add": "添加",
+                "saveFailed": "操作未成功，没有任何更改。请重试。"
+            },
             "recurring": {
                 "section": "重复计划",
                 "promoteToRecurring": "提升为重复性",

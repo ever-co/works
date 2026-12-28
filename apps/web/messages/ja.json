@@ -3315,6 +3315,16 @@
                 "deletedAgentAuthor": "削除されたエージェント",
                 "postFailed": "メッセージを送信できませんでした。もう一度お試しください。"
             },
+            "edit": {
+                "editTitle": "タイトルを編集",
+                "titleEmpty": "タスクにはタイトルが必要です。入力してから保存してください。",
+                "addLabel": "ラベルを追加",
+                "removeLabel": "ラベル {label} を外す",
+                "labelExists": "ラベル「{label}」はすでにこのタスクに付いています。",
+                "titleField": "タイトル",
+                "add": "追加",
+                "saveFailed": "うまくいかず、何も変更されていません。もう一度お試しください。"
+            },
             "recurring": {
                 "section": "定期的なスケジュール",
                 "promoteToRecurring": "繰り返しに昇格",

@@ -3315,6 +3315,16 @@
                 "deletedAgentAuthor": "Agente eliminato",
                 "postFailed": "Impossibile inviare il messaggio. Riprova."
             },
+            "edit": {
+                "editTitle": "Modifica il titolo",
+                "titleEmpty": "Un Task ha bisogno di un titolo. Scrivine uno, poi salva.",
+                "addLabel": "Aggiungi un'etichetta",
+                "removeLabel": "Rimuovi l'etichetta {label}",
+                "labelExists": "L'etichetta «{label}» è già su questo Task.",
+                "titleField": "Titolo",
+                "add": "Aggiungi",
+                "saveFailed": "Non ha funzionato e non è cambiato nulla. Riprova."
+            },
             "recurring": {
                 "section": "Programma ricorrente",
                 "promoteToRecurring": "Promuovi a ricorrente",
