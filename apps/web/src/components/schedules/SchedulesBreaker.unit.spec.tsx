@@ -146,6 +146,31 @@ describe('SchedulesBreaker: the question', () => {
         await waitFor(() => expect(confirmButton()).toBeEnabled());
     });
 
+    it('says how many stayed on, and calls it a failure when none could be paused', async () => {
+        vi.mocked(pauseAllSchedules).mockResolvedValueOnce({
+            ok: true,
+            paused: batch({ pausedCount: 11, skipped: 1 }),
+        });
+        const { onChanged } = show({ agent: NORA });
+        await count();
+        fireEvent.click(confirmButton());
+        await waitFor(() =>
+            expect(toast.success).toHaveBeenCalledWith('done {"count":11} doneLeftOut {"count":1}'),
+        );
+
+        vi.mocked(toast.success).mockClear();
+        vi.mocked(onChanged).mockClear();
+        vi.mocked(pauseAllSchedules).mockResolvedValueOnce({
+            ok: true,
+            paused: batch({ pausedCount: 0, skipped: 12 }),
+        });
+        await waitFor(() => expect(confirmButton()).toBeEnabled());
+        fireEvent.click(confirmButton());
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith('failed'));
+        expect(toast.success).not.toHaveBeenCalled();
+        expect(onChanged).toHaveBeenCalled();
+    });
+
     it('says that nothing was changed when the schedules cannot be counted', async () => {
         vi.mocked(previewPauseAllSchedules).mockResolvedValueOnce({ ok: false });
         show(EVERYTHING);

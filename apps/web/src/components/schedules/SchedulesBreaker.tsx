@@ -26,11 +26,15 @@ export function SchedulesBreaker({
 
     const onPaused = (result: ScheduleBulkPauseResult) => {
         const { pausedCount, skipped } = result;
-        const sentences = [t('done', { count: pausedCount })];
-        if (skipped > 0) sentences.push(t('leftOut', { count: skipped }));
-        toast.success(sentences.join(' '));
-        if (pausedCount > 0) show(result);
         onChanged();
+        if (pausedCount === 0) {
+            toast.error(t('failed'));
+            return;
+        }
+        const sentences = [t('done', { count: pausedCount })];
+        if (skipped > 0) sentences.push(t('doneLeftOut', { count: skipped }));
+        toast.success(sentences.join(' '));
+        show(result);
     };
 
     const onUndone = () => {
