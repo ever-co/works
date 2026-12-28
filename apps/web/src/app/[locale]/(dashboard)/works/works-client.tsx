@@ -32,6 +32,8 @@ interface WorksClientProps {
     };
     /** Work kinds whose flag resolved to disabled (APW-01 T23 — hides the App chip). */
     disabledKinds?: string[];
+    /** Set while the list shows the Works of one Organization only. */
+    organizationId?: string;
 }
 
 export default function WorksClient({
@@ -39,6 +41,7 @@ export default function WorksClient({
     totalWorks,
     initialStats,
     disabledKinds,
+    organizationId,
 }: WorksClientProps) {
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -100,6 +103,7 @@ export default function WorksClient({
                     search: query || undefined,
                     limit: itemsPerPage,
                     offset: (currentPage - 1) * itemsPerPage,
+                    organizationId,
                 });
 
                 // Only update state if this is still the latest request
@@ -120,7 +124,7 @@ export default function WorksClient({
                 }
             }
         },
-        [itemsPerPage, t],
+        [itemsPerPage, organizationId, t],
     );
 
     const refreshStats = useCallback(async () => {
@@ -147,6 +151,7 @@ export default function WorksClient({
                     search: query || undefined,
                     limit: KANBAN_LIMIT,
                     offset: 0,
+                    organizationId,
                 });
                 if (currentRequestId === kanbanRequestIdRef.current && response.success) {
                     setKanbanWorks(response.works);
@@ -162,7 +167,7 @@ export default function WorksClient({
                 }
             }
         },
-        [t],
+        [organizationId, t],
     );
 
     // Debounce search query
