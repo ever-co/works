@@ -1643,6 +1643,49 @@ describe('AuthService', () => {
             });
         });
 
+        describe('time zone', () => {
+            beforeEach(() => {
+                userRepo.findById.mockResolvedValue({ id: 'u' } as any);
+                authAccountRepo.findProviderAccountsByUserId.mockResolvedValue([] as any);
+            });
+
+            function withSavedTimezone(findByUser: jest.Mock) {
+                return new AuthService(
+                    userRepo as unknown as UserRepository,
+                    authAccountRepo as unknown as AuthAccountRepository,
+                    emitter as unknown as EventEmitter2,
+                    undefined,
+                    { findByUser } as any,
+                );
+            }
+
+            it('says the zone the person chose in Settings', async () => {
+                const findByUser = jest.fn().mockResolvedValue({ timezone: 'Asia/Tokyo' });
+
+                const result = await withSavedTimezone(findByUser).getUserProfile('u');
+
+                expect(result.timezone).toBe('Asia/Tokyo');
+                expect(findByUser).toHaveBeenCalledWith('u');
+            });
+
+            it('is null when none was chosen', async () => {
+                const findByUser = jest.fn().mockResolvedValue(null);
+
+                const result = await withSavedTimezone(findByUser).getUserProfile('u');
+
+                expect(result.timezone).toBeNull();
+            });
+
+            it('is left out, not null, when it cannot be read', async () => {
+                const findByUser = jest.fn().mockRejectedValue(new Error('no answer'));
+
+                const result = await withSavedTimezone(findByUser).getUserProfile('u');
+
+                expect(result.id).toBe('u');
+                expect(result.timezone).toBeUndefined();
+            });
+        });
+
         it('excludes github provider when missing repo scope', async () => {
             userRepo.findById.mockResolvedValue({ id: 'u' } as any);
             authAccountRepo.findProviderAccountsByUserId.mockResolvedValue([

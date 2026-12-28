@@ -14,7 +14,7 @@ import {
     pageParamsFor,
 } from '@/components/schedules/schedules-filters.shared';
 import { agentsAPI } from '@/lib/api/agents';
-import { notificationPreferencesAPI } from '@/lib/api/notification-preferences';
+import { loadLedgerTimeZone } from '@/lib/ledger-time-zone';
 import { runsAPI } from '@/lib/api/runs';
 import { fleetAPI } from '@/lib/api/fleet';
 import { fleetSessionsAPI } from '@/lib/api/fleet-sessions';
@@ -87,10 +87,7 @@ export default async function ActivityPage({
     // either miss the archived Agents the filter marks, or flash a dropdown
     // that offers nothing but "All agents". They ride in the same parallel
     // batch as everything else, so they cost latency no one waits on.
-    const timeZone = notificationPreferencesAPI
-        .getPreferences()
-        .then((prefs) => prefs.preference?.timezone || 'UTC')
-        .catch(() => 'UTC');
+    const timeZone = loadLedgerTimeZone();
 
     const sessionFilters = {
         ...(sessionsView.nodeId ? { nodeId: sessionsView.nodeId } : {}),

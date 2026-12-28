@@ -7,6 +7,7 @@ import {
     UpdateDateColumn,
 } from 'typeorm';
 import type {
+    InboxArchivedReason,
     InboxItemEmailMeta,
     InboxItemKind,
     InboxItemOption,
@@ -172,6 +173,15 @@ export class InboxItem {
      */
     @PortableDateColumn({ nullable: true })
     firstViewedAt?: Date | null;
+
+    /**
+     * How the item was last put aside: `user`, `bulk` or `source-gone` (the
+     * clean-up found its run cancelled and its Task deleted). It STAYS after a
+     * restore: the clean-up only takes rows where it is NULL, so a decision a
+     * person brought back is never put aside again behind their back.
+     */
+    @Column({ type: 'varchar', length: 32, nullable: true })
+    archivedReason?: InboxArchivedReason | null;
 
     // ── Integration inbox push (`POST /api/integrations/v1/inbox/items`) ──
 

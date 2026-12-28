@@ -20,6 +20,7 @@ import {
     X,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
@@ -215,6 +216,7 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
  */
 export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDetailClientProps) {
     const t = useTranslations('dashboard.meetingDetail');
+    const timeZone = usePageTimeZone();
     const unitText = useDurationUnitText();
     const router = useRouter();
 
@@ -240,8 +242,8 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
 
     const [title, setTitle] = useState(initial.title);
     const [sourceUrl, setSourceUrl] = useState(initial.sourceUrl ?? '');
-    const [startedAt, setStartedAt] = useState(isoToLocalInput(initial.startedAt));
-    const [endedAt, setEndedAt] = useState(isoToLocalInput(initial.endedAt));
+    const [startedAt, setStartedAt] = useState(isoToLocalInput(initial.startedAt, timeZone));
+    const [endedAt, setEndedAt] = useState(isoToLocalInput(initial.endedAt, timeZone));
     const [workId, setWorkId] = useState(initial.workId ?? '');
     const [participantRows, setParticipantRows] = useState<ParticipantRow[]>(() =>
         participantRowsFrom(initial.participants ?? []),
@@ -317,8 +319,8 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
     const openEdit = () => {
         setTitle(meeting.title);
         setSourceUrl(meeting.sourceUrl ?? '');
-        setStartedAt(isoToLocalInput(meeting.startedAt));
-        setEndedAt(isoToLocalInput(meeting.endedAt));
+        setStartedAt(isoToLocalInput(meeting.startedAt, timeZone));
+        setEndedAt(isoToLocalInput(meeting.endedAt, timeZone));
         setWorkId(meeting.workId ?? '');
         setParticipantRows(participantRowsFrom(meeting.participants ?? []));
         setEditOpen(true);
@@ -338,7 +340,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
 
         // `startedAt` is REQUIRED by the API and is now editable here, so an
         // emptied or unparseable field is a local error rather than a 400.
-        const startedIso = localInputToIso(startedAt);
+        const startedIso = localInputToIso(startedAt, timeZone);
         if (!startedIso) {
             toast.error(t('errors.startedAtInvalid'));
             return;
@@ -346,7 +348,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
 
         let endedIso: string | null = null;
         if (endedAt) {
-            endedIso = localInputToIso(endedAt);
+            endedIso = localInputToIso(endedAt, timeZone);
             if (!endedIso) {
                 toast.error(t('errors.endedAtInvalid'));
                 return;
@@ -392,8 +394,8 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                 // roster lines) rather than what was typed.
                 setTitle(updated.title);
                 setSourceUrl(updated.sourceUrl ?? '');
-                setStartedAt(isoToLocalInput(updated.startedAt));
-                setEndedAt(isoToLocalInput(updated.endedAt));
+                setStartedAt(isoToLocalInput(updated.startedAt, timeZone));
+                setEndedAt(isoToLocalInput(updated.endedAt, timeZone));
                 setWorkId(updated.workId ?? '');
                 setParticipantRows(participantRowsFrom(updated.participants ?? []));
                 setEditOpen(false);

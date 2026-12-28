@@ -32,6 +32,24 @@ describe('resolveAgentStatusReason', () => {
         expect(resolveAgentStatusReason({ ...base, status: AgentStatus.RUNNING })).toBe('working');
     });
 
+    it('2b. a paused agent states its pause while its last run is still finishing', () => {
+        const status = buildAgentStatus('agent-1', {
+            ...base,
+            status: AgentStatus.PAUSED,
+            haltReason: AgentHaltReason.USER,
+            haltNote: 'holding until the rebrand ships',
+            haltedAt: new Date('2026-09-02T10:00:00.000Z'),
+            inFlightRunId: 'run-1',
+            inFlightCount: 1,
+        });
+
+        expect(status).toMatchObject({
+            reason: 'pausedByYou',
+            note: 'holding until the rebrand ships',
+            inFlightCount: 1,
+        });
+    });
+
     it('3. a paused agent halted on a credential names the credential, not the pause', () => {
         expect(
             resolveAgentStatusReason({

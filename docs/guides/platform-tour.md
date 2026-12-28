@@ -298,6 +298,7 @@ The **Agents** tab is prompt-first: describe the teammate you want, or pick one 
 | **MCP Servers**   | The MCP servers this Agent may call.                                                                         |
 | **Collaborators** | The sub-agents it is allowed to delegate to.                                                                 |
 | **Budgets**       | Its spend cap and what it has spent.                                                                         |
+| **Safety**        | How far this Agent may go with each kind of work, narrowed from the workspace trust ladder.                  |
 | **Inbox**         | The Agent's mailbox: its sending policy, its addresses and its messages.                                     |
 | **Settings**      | Heartbeat cadence, idle behaviour, pause-after-failures, scope, and archiving.                               |
 
@@ -337,7 +338,7 @@ A segmented view of **Log**, **Runs**, **Live Feed** and **Schedules**, plus **S
 
 ## 12. Settings
 
-`/settings` is a page with its own sidebar: entries in four groups, **Account**, **Organization**, **Ever Works** and **Integrations**, then a **Plugins** group built from the plugins your installation actually has, then **Danger Zone** pinned at the bottom.
+`/settings` is a page with its own sidebar: entries in four groups, **Account**, **Organization**, **Ever Works** and **Integrations**, then a **Plugins** group built from the plugins your installation actually has, then **Safety** and **Danger Zone** pinned at the bottom.
 
 | Entry                   | Route                               | One line                                                                                                                                                                  |
 | ----------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -359,6 +360,7 @@ A segmented view of **Log**, **Runs**, **Live Feed** and **Schedules**, plus **S
 | **Environments**        | `/settings/environments`            | The sandbox an Agent's work runs in — packages and networking.                                                                                                            |
 | **Connections**         | `/settings/connections`             | The registry of external MCP servers your Agents may consume.                                                                                                             |
 | **Agent Plugins**       | `/settings/agent-plugins`           | Packages that add skills and MCP servers to this workspace.                                                                                                               |
+| **Models**              | `/settings/models`                  | This workspace's accounts with AI providers, in the order your Agents use them.                                                                                           |
 | **Digest**              | `/settings/digest`                  | Personal and organization briefing cadence; the two are separate settings.                                                                                                |
 | **Ever Platform**       | `/settings/ever-platform`           | The installation's anonymous usage statistics (what is sent, the last payload) and its connection to Ever Platform; listed only where the API runs the statistics module. |
 | **Channels**            | `/settings/integrations/channels`   | Create and manage the channels notifications are delivered through.                                                                                                       |
@@ -366,6 +368,7 @@ A segmented view of **Log**, **Runs**, **Live Feed** and **Schedules**, plus **S
 | **Webhooks**            | `/settings/integrations/webhooks`   | Outbound webhook subscriptions, their deliveries and redelivery.                                                                                                          |
 | **Ever Gauzy**          | `/settings/integrations/ever-gauzy` | Connect this workspace to Ever Gauzy with an integration key.                                                                                                             |
 | **Plugins by category** | `/settings/plugins/:category`       | Configure the plugins of one category; a dot marks a category with required settings missing.                                                                             |
+| **Safety**              | `/settings/safety`                  | What your Agents may do on their own (the trust ladder), what the platform always enforces, and the log of what was stopped.                                              |
 | **Danger Zone**         | `/settings/danger`                  | Export everything, then delete the account behind a typed-email confirmation.                                                                                             |
 
 **Fleet** sits directly above **Job Runtime** on purpose: Fleet is _where_ work can run, Job Runtime is _how_ it is dispatched. The Fleet entry disappears entirely on installations where the operator turned Fleet off.

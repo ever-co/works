@@ -14,7 +14,7 @@ The **Capabilities** tab is the one page that answers "what can this Agent actua
 :::note Where to find it
 **Sidebar → Teams → Agents** tab → open any Agent → **Capabilities** (`/agents/:id/capabilities`).
 
-An Agent detail page carries these tabs: **Dashboard**, **Activity**, **Terminal**, **Computer** (while the fleet is on, which is the default), **Instructions**, **Skills**, **Capabilities**, **MCP Servers**, **Collaborators**, **Budgets**, **Inbox**, **Settings**.
+An Agent detail page carries these tabs: **Dashboard**, **Activity**, **Terminal**, **Computer** (while the fleet is on, which is the default), **Instructions**, **Skills**, **Capabilities**, **MCP Servers**, **Collaborators**, **Budgets**, **Safety**, **Inbox**, **Settings**.
 :::
 
 ## The sections {#the-seven-sections}

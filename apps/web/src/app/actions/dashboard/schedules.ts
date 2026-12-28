@@ -4,6 +4,7 @@ import {
     schedulesAPI,
     type GetSchedulePageParams,
     type GetSchedulesParams,
+    type ScheduleCopy,
     type ScheduleEntry,
     type ScheduleHealthSummary,
     type SchedulePage,
@@ -159,5 +160,34 @@ export async function resumeSchedule(
         return { ok: true, schedule };
     } catch (error) {
         return toFailure(error, 'RESUME_FAILED');
+    }
+}
+
+export async function duplicateSchedule(
+    id: string,
+): Promise<{ ok: true; copy: ScheduleCopy } | ScheduleActionFailure> {
+    await requireSession();
+    try {
+        const copy = await schedulesAPI.duplicate(id);
+        revalidatePath(ROUTES.DASHBOARD_ACTIVITY);
+        revalidatePath(ROUTES.DASHBOARD_SCHEDULES);
+        return { ok: true, copy };
+    } catch (error) {
+        return toFailure(error, 'DUPLICATE_FAILED');
+    }
+}
+
+export async function reassignSchedule(
+    id: string,
+    agentId: string,
+): Promise<{ ok: true; schedule: ScheduleEntry } | ScheduleActionFailure> {
+    await requireSession();
+    try {
+        const schedule = await schedulesAPI.reassign(id, agentId);
+        revalidatePath(ROUTES.DASHBOARD_ACTIVITY);
+        revalidatePath(ROUTES.DASHBOARD_SCHEDULES);
+        return { ok: true, schedule };
+    } catch (error) {
+        return toFailure(error, 'REASSIGN_FAILED');
     }
 }

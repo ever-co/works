@@ -488,7 +488,20 @@ asks })`: validates each ask's kind↔question pairing, applies `capAsks`,
 
 ## P2.D — Archive
 
-- [ ] **T30. Add `DecisionArchiveService`.**
+> **As built (FR-43 to FR-49).** A decision is an Inbox item, so T30 to T33 extend
+> the Inbox instead of adding a `decisions/` module: `InboxService.archiveDecisions`
+> and `archiveSourceGoneDecisions` on `InboxItemRepository`, one new nullable
+> column `inbox_items.archivedReason`, and the existing archive and unarchive
+> endpoints for one decision. Two deliberate differences from the plan:
+>
+> - **Archive all confirms ids.** `GET /api/inbox/decisions/archive-all` counts and
+>   returns the oldest 200 ids for the filters, `POST` archives exactly those. A
+>   decision raised while the dialog is open is not archived unseen.
+> - **The sweep runs in the API** (`InboxDecisionSweepCronService`, every 30
+>   minutes, under a distributed lock), like the other multi-replica sweeps, so it
+>   works the same on every job runtime. It leaves alone what a person restored.
+
+- [x] **T30. Add `DecisionArchiveService`.**
     - Create `packages/agent/src/decisions/decision-archive.service.ts` with
       `archive`, `restore` and `archiveAll`. `archiveAll` orders oldest-first, caps
       at `DECISION_ARCHIVE_ALL_MAX`, skips rows that are no longer open and reports
@@ -501,7 +514,7 @@ asks })`: validates each ask's kind↔question pairing, applies `capAsks`,
     - **Done when**: the suite passes and `archiveAll` issues one bulk update, not
       one per row.
 
-- [ ] **T31. Add the P2 endpoints.**
+- [ ] **T31. Add the P2 endpoints.** (archive-all built; undo open)
     - Extend `apps/api/src/decisions/decisions.controller.ts` with
       `POST …/asks/:askId/undo`, `POST …/archive`, `POST …/restore` and
       `POST /api/decisions/archive-all` (throttled **5/min**), plus their DTOs in
@@ -513,7 +526,7 @@ asks })`: validates each ask's kind↔question pairing, applies `capAsks`,
 
 ## P2.E — The sweeper
 
-- [ ] **T32. Add `DecisionSweeperService` and its job.**
+- [x] **T32. Add `DecisionSweeperService` and its job.**
     - Create `packages/agent/src/decisions/decision-sweeper.service.ts` with
       `sweep()`: find open decisions whose linked Run is `cancelled` and whose Task
       no longer exists, archive them with `archivedReason='source-gone'`, capped at
@@ -532,7 +545,7 @@ asks })`: validates each ask's kind↔question pairing, applies `capAsks`,
 
 ## P2.F — Web and tests
 
-- [ ] **T33. Build the undo and archive UI.**
+- [ ] **T33. Build the undo and archive UI.** (archive built; undo open)
     - Create `apps/web/src/components/decisions/DecisionUndoMenu.tsx` (the `⋯` menu
       with both disabled-undo explanations, driven by the shared `canUndo` rule) and
       `DecisionArchiveAllDialog.tsx` (the confirmation naming the count, the filter

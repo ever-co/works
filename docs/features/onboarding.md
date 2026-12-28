@@ -337,6 +337,32 @@ See [The Settings Map](./settings-map.md) for the full layout.
   AI / storage / database / deployment / communication steps.
 - **Roster**: `GET /api/onboarding/roster/blueprints` proposes the starting team for the Your agents step, and `POST /api/onboarding/roster/provision` creates it.
 
+## First-hour checklist data
+
+The **Get set up** card on the [Dashboard](./dashboard.md#get-set-up) shows this data.
+`GET /api/onboarding/checklist` answers how far a new person got after the wizard. It holds five
+milestones per person and per workspace, each `pending`, `done` or `skipped`:
+
+| Milestone         | Done when                                                                                             |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| `connectProvider` | The AI provider your Agents would use answered a live check in the last 24 hours                      |
+| `meetAgents`      | **Create my agents** set up your team, and you read its introduction                                  |
+| `shipTask`        | One of your Tasks is done, or an Agent completed a run on it                                          |
+| `resolveDecision` | You approved or rejected a request, resolved an escalation, or answered an Agent's question, yourself |
+| `scheduleJob`     | At least one schedule of yours is on                                                                  |
+
+- **You cannot mark a milestone done**, and neither can a client of the API: only the facts above
+  can. A done one stays done.
+- `POST /api/onboarding/checklist/skip` and `/unskip` with `{ "milestone": "shipTask" }` take a
+  milestone out of the count and back in.
+- `POST /api/onboarding/checklist/hide`, `/dismiss` and `/show` put the checklist away and bring it
+  back. A completed one is put away by itself after seven days.
+- An answer is served again for up to 60 seconds. Any of the calls above checks again right away.
+- A milestone with `"unknown": true` could not be checked this time. It stays pending, and the rest
+  of the answer is still correct.
+- The provider check is a real, very short call to the provider. It stops once it has worked. After
+  a failed one it runs again when you change a plugin, or ten minutes later.
+
 ## Related pages
 
 - [Creating an Account](./creating-an-account.md) — the signup that leads here.

@@ -11,6 +11,8 @@ import { Button } from '@/components/ui/button';
 import { GitRepo } from './RepositorySelector';
 import { Loader2, ArrowLeft } from 'lucide-react';
 import { analyzeRepository, importWork, analyzeForLinking } from '@/app/actions/dashboard/works';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import {
     ImportModeSelector,
     ImportSourceStep,
@@ -86,6 +88,7 @@ export function WorkImportForm({ gitProvider, deployProvider }: WorkImportFormPr
     const [importPath, setImportPath] = useState<ImportPath>('direct');
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
+    const answerOf = useAnswerOf();
     const t = useTranslations('dashboard.workCreation.import');
 
     const handleRepositorySelect = (repo: GitRepo) => {
@@ -103,7 +106,9 @@ export function WorkImportForm({ gitProvider, deployProvider }: WorkImportFormPr
         setWorkName('');
 
         startTransition(async () => {
-            const result = await analyzeRepository(sourceUrl, gitProvider);
+            const result = await answerOf(analyzeRepository(sourceUrl, gitProvider), {
+                canRepeat: true,
+            });
 
             if (result.success && result.data) {
                 setAnalysisResult(result.data);
@@ -190,7 +195,9 @@ export function WorkImportForm({ gitProvider, deployProvider }: WorkImportFormPr
                 const linkUrl = analysisResult.relatedDataRepo
                     ? buildRelatedRepoUrl(analysisResult.relatedDataRepo)
                     : analysisResult.sourceUrl;
-                const result = await analyzeForLinking(linkUrl, gitProvider);
+                const result = await answerOf(analyzeForLinking(linkUrl, gitProvider), {
+                    canRepeat: true,
+                });
                 if (result.success && result.data) {
                     setLinkAnalysis(result.data);
                     setShowLinkConfirm(true);
@@ -215,16 +222,18 @@ export function WorkImportForm({ gitProvider, deployProvider }: WorkImportFormPr
             const linkSourceUrl = analysisResult.relatedDataRepo
                 ? buildRelatedRepoUrl(analysisResult.relatedDataRepo)
                 : sourceUrl;
-            const result = await importWork({
-                sourceUrl: linkSourceUrl,
-                sourceType: 'link_existing',
-                name: workName,
-                gitProvider,
-                deployProvider,
-                createMissingRepos,
-                owner: organization ? owner : undefined,
-                organization,
-            });
+            const result = await answerOf(
+                importWork({
+                    sourceUrl: linkSourceUrl,
+                    sourceType: 'link_existing',
+                    name: workName,
+                    gitProvider,
+                    deployProvider,
+                    createMissingRepos,
+                    owner: organization ? owner : undefined,
+                    organization,
+                }),
+            );
 
             if (result.success) {
                 toast.success(result.message || t('success.linked'));
@@ -257,21 +266,27 @@ export function WorkImportForm({ gitProvider, deployProvider }: WorkImportFormPr
         }
 
         startTransition(async () => {
-            const result = await importWork({
-                sourceUrl,
-                sourceType,
-                awesomeReadmeImportMode:
-                    sourceType === 'awesome_readme' ? awesomeReadmeImportMode : undefined,
-                name: workName,
-                sync,
-                restoreWorksConfig: analysisResult.worksConfig ? restoreWorksConfig : undefined,
-                gitProvider,
-                deployProvider,
-                providers,
-                owner: organization ? owner : undefined,
-                organization,
-                enrichmentConfig,
-            });
+            const result = await answerOf(
+                importWork({
+                    sourceUrl,
+                    sourceType,
+                    awesomeReadmeImportMode:
+                        sourceType === 'awesome_readme' ? awesomeReadmeImportMode : undefined,
+                    name: workName,
+                    sync,
+                    restoreWorksConfig: analysisResult.worksConfig ? restoreWorksConfig : undefined,
+                    gitProvider,
+                    deployProvider,
+                    providers,
+                    owner: organization ? owner : undefined,
+                    organization,
+                    enrichmentConfig,
+                }),
+            );
+            if (isLostAnswer(result)) {
+                toast.error(result.error);
+                return;
+            }
 
             if (result.success) {
                 toast.success(result.message || t('success.started'));

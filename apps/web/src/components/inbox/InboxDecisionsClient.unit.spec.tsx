@@ -404,6 +404,18 @@ describe('InboxDecisionsClient — walking and answering', () => {
         expect(screen.getByTestId('decision-detail').textContent).toContain('Decision b');
     });
 
+    it('opens another linked decision while one is on screen, and keeps the chosen one on a re-read', () => {
+        const queue = () => [decision('a'), decision('b'), decision('c')];
+        const view = renderClient({ decisions: queue(), selectedId: 'a' });
+
+        view.rerenderClient({ decisions: queue(), selectedId: 'b' });
+        expect(screen.getByTestId('decision-detail').textContent).toContain('Decision b');
+
+        fireEvent.click(screen.getAllByTestId('decision-row')[2]);
+        view.rerenderClient({ decisions: queue(), selectedId: 'b' });
+        expect(screen.getByTestId('decision-detail').textContent).toContain('Decision c');
+    });
+
     it('records the first view of the decision on screen without a click: first row or deep link', () => {
         const unreadPair = () => [decision('a', { unread: true }), decision('b', { unread: true })];
         const first = renderClient({ decisions: unreadPair() });

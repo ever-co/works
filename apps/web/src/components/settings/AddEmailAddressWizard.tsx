@@ -19,6 +19,7 @@ import {
     createEmailAddressAction,
     sendEmailAddressVerificationAction,
 } from '@/app/actions/email-addresses';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import type { EmailAddress, EmailAddressDirection } from '@/lib/api/email-addresses';
 import { EMAIL_PROVIDERS, providersFor, receivingProviderNames } from './email-providers';
 
@@ -58,6 +59,7 @@ export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: P
     const t = useTranslations('notifications-v2.emails.wizard');
     const locale = useLocale();
     const tEmails = useTranslations('notifications-v2.emails');
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
     const [step, setStep] = useState<Step>(1);
     const [direction, setDirection] = useState<EmailAddressDirection>('outbound');
@@ -122,13 +124,15 @@ export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: P
         startTransition(async () => {
             const providerSettings: Record<string, unknown> = {};
             if (sends && fromName.trim()) providerSettings.fromName = fromName.trim();
-            const result = await createEmailAddressAction({
-                address: trimmed,
-                direction,
-                pluginId,
-                providerSettings,
-                defaultForReplies: sends ? defaultForReplies : false,
-            });
+            const result = await answerOf(
+                createEmailAddressAction({
+                    address: trimmed,
+                    direction,
+                    pluginId,
+                    providerSettings,
+                    defaultForReplies: sends ? defaultForReplies : false,
+                }),
+            );
             if (result.success) {
                 // The address exists whether or not the wizard is still open.
                 onCreated(result.data);
@@ -149,7 +153,9 @@ export function AddEmailAddressWizard({ open, onClose, onCreated, apiOrigin }: P
         const started = session.current;
         const target = created;
         startTransition(async () => {
-            const result = await sendEmailAddressVerificationAction(target.id);
+            const result = await answerOf(sendEmailAddressVerificationAction(target.id), {
+                canRepeat: true,
+            });
             if (result.success) {
                 toast.success(tEmails('toasts.confirmationSent', { address: target.address }));
             }

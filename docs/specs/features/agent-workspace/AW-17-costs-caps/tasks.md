@@ -280,7 +280,7 @@ the truth about money without stopping anything new._
       is non-zero.
       **Done when**: killing the by-Mission endpoint in a test leaves by-tool and by-Agent intact.
 
-- [ ] **T21** (parallel with T20). **The Breakdown tab on Usage.**
+- [x] **T21** (parallel with T20). **The Breakdown tab on Usage.**
       **Modify** `apps/web/src/components/settings/usage/UsageTabs.tsx` and its
       `usage-tabs.shared.ts` to add a third tab `breakdown`, and
       **modify** `apps/web/src/app/[locale]/(dashboard)/settings/usage/page.tsx` to server-fetch only

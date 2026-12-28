@@ -12,6 +12,9 @@ import { MemoryConsolidationSettings } from './MemoryConsolidationSettings';
 import { MemoryFilesPanel } from './MemoryFilesPanel';
 import { MemoryShell } from './MemoryShell';
 
+vi.mock('./company-documents/NewCompanyDocumentButton', () => ({
+    NewCompanyDocumentButton: () => <button type="button">new company document</button>,
+}));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href }: { children: ReactNode; href: string }) => (
         <a href={href}>{children}</a>

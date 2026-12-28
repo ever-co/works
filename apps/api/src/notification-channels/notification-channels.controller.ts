@@ -9,6 +9,7 @@ import {
     ParseUUIDPipe,
     Patch,
     Post,
+    Query,
     Req,
     UseGuards,
     HttpCode,
@@ -102,9 +103,31 @@ export class NotificationChannelsController {
     @ApiBearerAuth('JWT-auth')
     @Get()
     @ApiOperation({ summary: 'List my notification channels' })
-    async list(@CurrentUser() auth: AuthenticatedUser) {
+    async list(
+        @CurrentUser() auth: AuthenticatedUser,
+        // `includeDisabled=true` (exact string): the settings page. Paused channels too, and the
+        // last delivery of each.
+        @Query('includeDisabled') includeDisabled?: string,
+    ) {
+        if (includeDisabled === 'true') {
+            const channels = await this.service.listWithPaused(auth.userId);
+            return { channels };
+        }
         const channels = await this.service.list(auth.userId);
         return { channels };
+    }
+
+    @UseGuards(AuthSessionGuard)
+    @ApiBearerAuth('JWT-auth')
+    @Get(':id/deliveries')
+    @ApiOperation({ summary: 'List the last deliveries of a notification channel' })
+    async listDeliveries(
+        @CurrentUser() auth: AuthenticatedUser,
+        // Security: ParseUUIDPipe, so a non-UUID id is rejected with a clean 400.
+        @Param('id', ParseUUIDPipe) id: string,
+    ) {
+        const deliveries = await this.service.listDeliveries(auth.userId, id);
+        return { deliveries };
     }
 
     @UseGuards(AuthSessionGuard)

@@ -10,6 +10,8 @@ const {
     getMatrixMock,
     setQuietHoursMock,
     unmuteCategoryMock,
+    getPreferencesMock,
+    rememberSavedTimeZoneMock,
 } = vi.hoisted(() => ({
     redirectMock: vi.fn((_path: string) => {
         throw new Error('__REDIRECT__');
@@ -22,6 +24,8 @@ const {
     getMatrixMock: vi.fn(),
     setQuietHoursMock: vi.fn(),
     unmuteCategoryMock: vi.fn(),
+    getPreferencesMock: vi.fn(),
+    rememberSavedTimeZoneMock: vi.fn(),
 }));
 
 vi.mock('next/cache', () => ({ revalidatePath: revalidatePathMock }));
@@ -36,7 +40,11 @@ vi.mock('@/lib/api/notification-preferences', () => ({
         getMatrix: getMatrixMock,
         setQuietHours: setQuietHoursMock,
         unmuteCategory: unmuteCategoryMock,
+        getPreferences: getPreferencesMock,
     },
+}));
+vi.mock('@/lib/remember-saved-time-zone', () => ({
+    rememberSavedTimeZone: rememberSavedTimeZoneMock,
 }));
 
 import {
@@ -44,6 +52,7 @@ import {
     resetNotificationMatrix,
     setNotificationEventTargets,
     setNotificationQuietHours,
+    setProfileTimezone,
     unmuteNotificationCategory,
 } from './notification-preferences';
 
@@ -172,6 +181,34 @@ describe('notification matrix server actions', () => {
             quietHoursEnd: '07:00:00',
             timezone: 'UTC',
             urgentBypassesQuietHours: true,
+        });
+    });
+
+    describe('the time zone the pages show', () => {
+        it('follows a choice in Settings at once, and leaves the quiet hours alone', async () => {
+            getPreferencesMock.mockResolvedValue({
+                preference: { quietHoursStart: '22:00', quietHoursEnd: '07:00', timezone: 'UTC' },
+            });
+            await expect(setProfileTimezone('Asia/Tokyo')).resolves.toEqual({
+                success: true,
+                data: { timezone: 'Asia/Tokyo' },
+            });
+            expect(setQuietHoursMock).toHaveBeenCalledWith({
+                quietHoursStart: '22:00',
+                quietHoursEnd: '07:00',
+                timezone: 'Asia/Tokyo',
+            });
+            expect(rememberSavedTimeZoneMock).toHaveBeenCalledWith('Asia/Tokyo');
+            expect(revalidatePathMock).toHaveBeenCalledWith('/', 'layout');
+        });
+
+        it('stays as it is when the choice could not be saved', async () => {
+            getPreferencesMock.mockResolvedValue({ preference: null });
+            setQuietHoursMock.mockRejectedValue(new Error('down'));
+            await expect(setProfileTimezone('Asia/Tokyo')).resolves.toMatchObject({
+                success: false,
+            });
+            expect(rememberSavedTimeZoneMock).not.toHaveBeenCalled();
         });
     });
 });

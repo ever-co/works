@@ -44,7 +44,7 @@ Open a Work, then **Settings → Members** (`/works/<id>/settings/members`). The
 The screen lists:
 
 - the Owner first, with a **Creator** badge;
-- each member, with their email and role. Pick another role (Viewer, Editor or Manager) from the menu on the row to change it. The delete button removes the member after you confirm;
+- each member, with their email and role. Pick another role (Viewer, Editor or Manager) from the menu on the row to change it. The delete button removes the member after you confirm. A Manager finds **Leave this Work** on their own row instead of the delete button; see [Leaving a Work](#leaving-a-work);
 - **Pending invitations**: the claim links nobody has accepted yet, each with its role, the email or git login it was made for, and when it expires. **Revoke** cancels one. The section is hidden while there are none.
 
 **Invite Member** opens the **Invite Team Member** dialog. It has two modes:
@@ -112,6 +112,14 @@ The page then shows the outcome:
 | Failed    | The transfer did not go through. The acceptance is recorded, and the recipient is asked to contact the inviter to retry.     |
 
 Accepting the claim makes the recipient the Work's Owner at once, even while a repository transfer still waits on the git provider, and the page links to the Work. The previous Owner stays on the Work as a Manager, and the new Owner can remove them like any other member. A personal Work moves into the new Owner's personal workspace. A Work of an Organization stays in that Organization, so only an account of the same workspace can claim it; anyone else sees "This Work belongs to an organization you are not part of, so it cannot move to your account. Ask the person who invited you to add you to the Work as a manager instead." The Work's activity feed records the hand-over.
+
+## Leaving a Work
+
+A Manager, an Editor or a Viewer can leave a Work somebody shared with them. Open the Work, press the **…** button next to your role under its name, and choose **Leave this Work**. A Manager can also do it from their own row on the Members screen.
+
+A dialog asks first. After you confirm, you lose access at once, the Work disappears from your list, and you land on your Works. Nothing in the Work is deleted. Only a new invitation from the Owner or a Manager brings you back.
+
+If you cannot leave, the dialog stays open and says why. The Owner does not have the button: they [hand the Work over](#owner-claim-links) first.
 
 ## API
 

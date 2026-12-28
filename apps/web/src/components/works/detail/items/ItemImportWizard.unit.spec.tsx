@@ -6,6 +6,7 @@ import { localeMessages } from '@/lib/__tests__/locale-messages';
 vi.mock('@/i18n/navigation', () => ({ Link: () => null, useRouter: () => ({}) }));
 
 import { ItemImportWizard } from './ItemImportWizard';
+import { ItemsProvider } from './ItemsContext';
 
 /**
  * The import of items was written in English in its code, from the first step to the result, on
@@ -69,10 +70,13 @@ afterEach(() => {
     vi.unstubAllGlobals();
 });
 
-function open(locale: string): void {
+function open(locale: string, hasPrice = false): void {
+    const items = { workId: 'work-1', canEdit: true, screenshotAvailable: false, hasPrice };
     render(
         <NextIntlClientProvider locale={locale} messages={localeMessages(locale)}>
-            <ItemImportWizard workId="work-1" isOpen onClose={vi.fn()} />
+            <ItemsProvider value={{ ...items, screenshotProviders: [] }}>
+                <ItemImportWizard workId="work-1" isOpen onClose={vi.fn()} />
+            </ItemsProvider>
         </NextIntlClientProvider>,
     );
 }
@@ -119,6 +123,24 @@ describe('ItemImportWizard', () => {
         expect(screen.getByText('Pull Request #7 geöffnet')).toBeInTheDocument();
         expect(screen.getByText('Zeile 3:').parentElement).toHaveTextContent('Zeile 3: name fehlt');
         expect(document.body).not.toHaveTextContent(ENGLISH);
+    });
+
+    it.each([
+        [true, 1],
+        [false, 0],
+    ])('offers a column for the price in a store only', async (hasPrice, count) => {
+        answers['/import-items/validate'] = answer({
+            headers: ['Titel'],
+            suggestedMapping: {},
+            validationResults,
+            summary,
+        });
+        open('de', hasPrice);
+
+        chooseFile('rezepte.csv');
+
+        await screen.findByText('Spalte der Datei');
+        expect(screen.queryAllByRole('option', { name: 'price' })).toHaveLength(count);
     });
 
     it('keeps all five steps in the window on a phone', async () => {

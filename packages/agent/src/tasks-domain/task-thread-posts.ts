@@ -54,6 +54,14 @@ export const TASK_THREAD_POST_ENGLISH = Object.freeze({
         'Saved, but it could not be sent to the run as the answer to the question. Check the question in the Inbox and answer there if it is still open.',
     answerTooLong:
         'Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox.',
+    // The run reached its own spend cap: with changes saved on the Task's branch, with none to
+    // save, or with changes that could not be saved there.
+    runBudgetReachedSaved:
+        "Stopped at the cap of {cap} for one run. The changes so far are saved on this Task's branch. Resume the run to go on with the same cap.",
+    runBudgetReached:
+        'Stopped at the cap of {cap} for one run. Resume the run to go on with the same cap.',
+    runBudgetReachedNotSaved:
+        "Stopped at the cap of {cap} for one run. The changes of this run could not be saved on this Task's branch. Resume the run to go on with the same cap.",
 } as const);
 
 export type TaskThreadPostLeaf = keyof typeof TASK_THREAD_POST_ENGLISH;

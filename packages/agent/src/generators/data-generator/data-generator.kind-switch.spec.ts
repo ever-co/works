@@ -386,6 +386,33 @@ describe('DataGeneratorService kind switch', () => {
         expect(plain).not.toHaveProperty('price');
     });
 
+    it('keeps the price of a product when an update run finds none, and takes one it finds', async () => {
+        const product = { ...post, source_url: 'https://kiln.example/mug' };
+        const mug = { ...product, name: 'Mug', slug: 'mug' };
+        const bowl = { ...product, name: 'Bowl', slug: 'bowl' };
+        dataRepo.assertRuntimeCompatible = jest.fn();
+        (dataRepo.getItems as jest.Mock).mockResolvedValue([
+            { ...mug, price: '$24.00' },
+            { ...bowl, price: '$30.00' },
+        ]);
+        pipelineOrchestrator.execute.mockResolvedValueOnce({
+            ...resultWith(),
+            outputs: {
+                ...resultWith().outputs,
+                items: [mug, { ...bowl, description: 'A bowl. Price: $35.00' }],
+            },
+        });
+
+        await service.initialize(workOf('store'), user, {
+            ...recreate,
+            generation_method: GenerationMethod.CREATE_UPDATE,
+        });
+
+        const written = (dataRepo.writeItem as jest.Mock).mock.calls.map(([item]) => item);
+        const pricesBySlug = Object.fromEntries(written.map((item) => [item.slug, item.price]));
+        expect(pricesBySlug).toEqual({ mug: '$24.00', bowl: '$35.00' });
+    });
+
     it('never writes a price for a directory item, not even one the pipeline returned', async () => {
         pipelineOrchestrator.execute.mockResolvedValueOnce({
             ...resultWith(),

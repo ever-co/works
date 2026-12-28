@@ -41,6 +41,9 @@ export class NotificationChannelFacadeError extends FacadeError {
  */
 const MAX_DELIVERY_ERROR_MESSAGE_LENGTH = 500;
 
+/** The stated reason when a channel is paused: nothing was sent, and nothing is broken. */
+const CHANNEL_PAUSED_ERROR = 'channel disabled';
+
 /**
  * Attention controls (AW-13) — reserved id of the built-in email target.
  * Like `in-app`, it is not a `notification_channels` row: it delivers to the
@@ -347,6 +350,11 @@ export class NotificationChannelFacadeService extends BaseFacadeService {
         ) {
             return result;
         }
+        // A paused channel sends nothing. Trying again would only deliver a stale
+        // message after its owner resumes it.
+        if (result.error === CHANNEL_PAUSED_ERROR) {
+            return result;
+        }
         if (result.status === 'failed') {
             throw new NotificationChannelFacadeError(
                 result.error ?? 'channel delivery failed',
@@ -400,7 +408,7 @@ export class NotificationChannelFacadeService extends BaseFacadeService {
                 channelId,
                 pluginId: channel.pluginId,
                 status: 'failed',
-                error: 'channel disabled',
+                error: CHANNEL_PAUSED_ERROR,
             };
         }
 

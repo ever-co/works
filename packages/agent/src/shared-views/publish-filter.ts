@@ -1,4 +1,5 @@
 import {
+    PUBLISHED_COLUMN_KEYS,
     SHARED_VIEW_LIMITS,
     type PublishedActivityLineDto,
     type PublishedActorKind,
@@ -11,8 +12,10 @@ import {
     type PublishedTaskPriority,
 } from '@ever-works/contracts/api';
 import {
+    isTaskBoardStatus,
     isTaskStalled,
     TASK_BOARD_DEFAULT_STALL_AFTER_DAYS,
+    taskBoardColumnForStatus,
     type FeedEntryDto,
 } from '@ever-works/contracts';
 import { sanitizeNarrationParam } from '../activity-log/feed-narration';
@@ -178,6 +181,44 @@ export function publishActivityLine(entry: FeedEntryDto): PublishedActivityLineD
         narration: { key: sanitizeNarrationParam(key), params },
         at: toIso(entry.createdAt, new Date()),
     };
+}
+
+/** A title as the strip carries it, so that a line and a card can be compared. */
+export function publishedStripTitle(title: string): string {
+    return sanitizeNarrationParam(title);
+}
+
+function publishedColumnOf(status: unknown): PublishedColumnKey | null {
+    if (!isTaskBoardStatus(status)) return null;
+    const columnKey = taskBoardColumnForStatus('focus', status);
+    return PUBLISHED_COLUMN_KEYS.find((key) => key === columnKey) ?? null;
+}
+
+/**
+ * Hold a strip line to what the board beside it shows: a move names the published column and
+ * never the status behind it, a move off the board is dropped, and a title appears only when
+ * one of the published cards carries it.
+ */
+export function keepLineToBoard(
+    line: PublishedActivityLineDto,
+    stripTitles: ReadonlySet<string>,
+): PublishedActivityLineDto | null {
+    const params = { ...line.narration.params };
+
+    if (line.narration.key === 'taskTransitioned') {
+        const column = publishedColumnOf(params.to);
+        if (!column) return null;
+        params.to = column;
+    }
+
+    const namesHiddenTask =
+        params.subject !== undefined && !stripTitles.has(String(params.subject));
+    if (namesHiddenTask) {
+        delete params.subject;
+        params.hasSubject = 'no';
+    }
+
+    return { ...line, narration: { key: line.narration.key, params } };
 }
 
 /** The minimal Knowledge Base document a published summary reads. */

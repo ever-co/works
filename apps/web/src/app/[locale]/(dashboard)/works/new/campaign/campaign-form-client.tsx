@@ -11,6 +11,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { PageHeader } from '@/components/common/PageHeader';
 import { useRouter } from '@/i18n/navigation';
 import { createCampaignWork } from '@/app/actions/dashboard/works';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { useNumberDraft } from '@/lib/hooks/use-number-draft';
 import type { TypedNumber } from '@/lib/utils/typed-number';
 
@@ -60,6 +61,7 @@ function campaignTarget(value: number | null, unit: string) {
 export default function CampaignFormClient() {
     const t = useTranslations('dashboard.workCreation.campaign');
     const router = useRouter();
+    const answerOf = useAnswerOf();
 
     const [name, setName] = useState('');
     const [objective, setObjective] = useState('');
@@ -88,12 +90,14 @@ export default function CampaignFormClient() {
         }
 
         startTransition(async () => {
-            const result = await createCampaignWork({
-                name: name.trim(),
-                objective: objective.trim(),
-                target: campaignTarget(targetValue, targetUnit),
-                channels: parseChannels(channels),
-            });
+            const result = await answerOf(
+                createCampaignWork({
+                    name: name.trim(),
+                    objective: objective.trim(),
+                    target: campaignTarget(targetValue, targetUnit),
+                    channels: parseChannels(channels),
+                }),
+            );
 
             if (!result.success) {
                 toast.error(result.error || t('failed'));

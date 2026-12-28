@@ -130,6 +130,8 @@ export const FEED_NARRATORS: Readonly<Record<string, NarratorEntry>> = {
     [ActivityActionType.TASK_ASSIGNEE_ADDED]: { key: 'taskAssigned' },
     [ActivityActionType.TASK_BLOCKER_ADDED]: { key: 'taskBlockerAdded' },
     [ActivityActionType.TASK_BLOCKER_REMOVED]: { key: 'taskBlockerRemoved' },
+    [ActivityActionType.TASK_APPROVED]: { key: 'taskApproved' },
+    [ActivityActionType.TASK_REJECTED]: { key: 'taskRejected' },
     [ActivityActionType.TASK_TRANSITIONED]: {
         key: 'taskTransitioned',
         params: { to: detailsChoice('to') },

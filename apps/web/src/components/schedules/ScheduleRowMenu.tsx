@@ -6,6 +6,7 @@ import {
     Copy,
     History,
     Lightbulb,
+    MonitorUp,
     MoreVertical,
     Pause,
     Pencil,
@@ -17,10 +18,12 @@ import {
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Link } from '@/i18n/navigation';
-import { ACCOUNT_REQUIRED_CODE } from '@/lib/anonymous/account-required';
 import { cn } from '@/lib/utils/cn';
-import { pauseSchedule, resumeSchedule } from '@/app/actions/dashboard/schedules';
+import { pauseSchedule } from '@/app/actions/dashboard/schedules';
 import { runScheduleNowAskingPastLimit } from './run-schedule-now';
+import { ReassignScheduleDialog } from './ReassignScheduleDialog';
+import { useDuplicateSchedule } from './use-duplicate-schedule';
+import { useResumeSchedule } from './use-resume-schedule';
 import type {
     ScheduleControlName,
     ScheduleControlReasonKey,
@@ -88,6 +91,13 @@ function historyLink(
     }
 }
 
+/** A Command schedule is copied and moved in its computer's own form (FL-13). */
+function computerDialogLink(schedule: ScheduleEntry, dialog: 'duplicate' | 'edit'): string {
+    const separator = schedule.ownerLink.includes('?') ? '&' : '?';
+    const commandId = encodeURIComponent(schedule.ownerId);
+    return `${schedule.ownerLink}${separator}${dialog}=${commandId}`;
+}
+
 const REFUSAL_KEYS: Record<string, 'alreadyRunning' | 'noAgent' | 'ownerArchived' | 'rateLimited'> =
     {
         SCHEDULE_ALREADY_RUNNING: 'alreadyRunning',
@@ -113,9 +123,11 @@ export function ScheduleRowMenu({
     onChanged?: (updated?: ScheduleEntry) => void;
 }) {
     const t = useTranslations('dashboard.schedules');
-    const tRequired = useTranslations('anonymousAccount.required');
+    const resumeThisSchedule = useResumeSchedule(schedule.id, onChanged);
     const [pending, startTransition] = useTransition();
     const [missionConfirmOpen, setMissionConfirmOpen] = useState(false);
+    const [reassignOpen, setReassignOpen] = useState(false);
+    const duplicateThisSchedule = useDuplicateSchedule(schedule.id, onChanged);
     const controls = schedule.controls;
 
     const reasonFor = (control: ScheduleControlName): string | null => {
@@ -179,17 +191,8 @@ export function ScheduleRowMenu({
             onChanged?.(response.schedule);
         });
 
-    const resume = () =>
-        startTransition(async () => {
-            const response = await resumeSchedule(schedule.id);
-            if (!response.ok) {
-                const needsAccount = response.code === ACCOUNT_REQUIRED_CODE;
-                toast.error(needsAccount ? tRequired('schedule') : t('resumeFailed'));
-                return;
-            }
-            toast.success(t('resumeToast'));
-            onChanged?.(response.schedule);
-        });
+    const resume = () => startTransition(resumeThisSchedule);
+    const duplicate = () => startTransition(duplicateThisSchedule);
 
     const onPause = () => {
         if (controls?.pauseNeedsAcknowledgement) {
@@ -200,6 +203,7 @@ export function ScheduleRowMenu({
     };
 
     const history = historyLink(schedule);
+    const isOnComputer = schedule.sourceType === 'node_schedule';
 
     const item = (
         control: ScheduleControlName,
@@ -230,6 +234,20 @@ export function ScheduleRowMenu({
             </DropdownMenuItem>
         );
     };
+
+    const linkItem = (
+        control: ScheduleControlName,
+        icon: React.ReactNode,
+        label: string,
+        href: string,
+    ) => (
+        <DropdownMenuItem asChild className="gap-2 text-xs">
+            <Link href={href} data-testid={`schedule-control-${control}`}>
+                {icon}
+                {label}
+            </Link>
+        </DropdownMenuItem>
+    );
 
     return (
         <>
@@ -275,17 +293,36 @@ export function ScheduleRowMenu({
                                 () => undefined,
                             )
                         )}
-                        {item(
-                            'duplicate',
-                            <Copy className="h-3.5 w-3.5" />,
-                            t('actions.duplicate'),
-                            () => undefined,
-                        )}
-                        {item(
-                            'reassign',
-                            <UserRoundCog className="h-3.5 w-3.5" />,
-                            t('actions.reassign'),
-                            () => undefined,
+                        {isOnComputer ? (
+                            <>
+                                {linkItem(
+                                    'duplicate',
+                                    <Copy className="h-3.5 w-3.5" />,
+                                    t('actions.duplicate'),
+                                    computerDialogLink(schedule, 'duplicate'),
+                                )}
+                                {linkItem(
+                                    'reassign',
+                                    <MonitorUp className="h-3.5 w-3.5" />,
+                                    t('actions.moveToComputer'),
+                                    computerDialogLink(schedule, 'edit'),
+                                )}
+                            </>
+                        ) : (
+                            <>
+                                {item(
+                                    'duplicate',
+                                    <Copy className="h-3.5 w-3.5" />,
+                                    t('actions.duplicate'),
+                                    duplicate,
+                                )}
+                                {item(
+                                    'reassign',
+                                    <UserRoundCog className="h-3.5 w-3.5" />,
+                                    t('actions.reassign'),
+                                    () => setReassignOpen(true),
+                                )}
+                            </>
                         )}
                         <DropdownMenuSeparator />
                         <DropdownMenuItem asChild className="gap-2 text-xs">
@@ -309,6 +346,14 @@ export function ScheduleRowMenu({
                     </DropdownMenuContent>
                 </DropdownMenu>
             </div>
+
+            {reassignOpen && (
+                <ReassignScheduleDialog
+                    schedule={schedule}
+                    onClose={() => setReassignOpen(false)}
+                    onChanged={onChanged}
+                />
+            )}
 
             <Dialog
                 open={missionConfirmOpen}

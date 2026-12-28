@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { notFound } from 'next/navigation';
 import { workAPI } from '@/lib/api';
 import { pullRequestsAPI, type WorkRepoPullRequestsView } from '@/lib/api/pull-requests';
 import { loadErrorText } from '@/lib/api/load-error-text';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { WorkPullRequestsClient } from '@/components/works/detail/pull-requests/WorkPullRequestsClient';
 
 /**
@@ -27,8 +27,8 @@ export default async function WorkPullRequestsPage({ params }: Params) {
 
     try {
         await workAPI.get(id);
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     let repos: WorkRepoPullRequestsView[] = [];

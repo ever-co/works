@@ -67,6 +67,7 @@ export function AgentDetailTabs({
             label: t('collaborators'),
         },
         { key: 'budgets', href: ROUTES.DASHBOARD_AGENT_BUDGETS(agentId), label: t('budgets') },
+        { key: 'safety', href: ROUTES.DASHBOARD_AGENT_SAFETY(agentId), label: t('safety') },
         // Agent email (AW-05) — the inbox pages shipped without a way to
         // reach them by clicking.
         { key: 'inbox', href: ROUTES.DASHBOARD_AGENT_INBOX(agentId), label: t('inbox') },

@@ -302,7 +302,7 @@ Ships FR-1…FR-24 and FR-34…FR-49. The Knowledge toggle renders disabled unti
 
 ### Web
 
-- [ ] **T17**. Add the routes and make the share route public.
+- [x] **T17**. Add the routes and make the share route public.
     - In `apps/web/src/lib/constants.ts`: add
       `DASHBOARD_SETTINGS_SHARING: '/settings/sharing'`, `SHARE_VIEW: '/share/:token'`
       and a `shareView(token)` href helper; add `ROUTES.SHARE_VIEW` to `PUBLIC_ROUTES`
@@ -313,57 +313,61 @@ Ships FR-1…FR-24 and FR-34…FR-49. The Knowledge toggle renders disabled unti
       `apps/web/src/proxy.ts` bounce the visitor **and clear the session cookie** — this
       task exists to stop that shipping.
 
-- [ ] **T18**. Build the published page.
+- [x] **T18**. Build the published page.
     - Create `apps/web/src/app/[locale]/share/[token]/page.tsx` (server component; first
       paint requires no client JS; exchanges the token via `POST /sessions` in a request body
-      and passes only `{ viewSession, expiresAt }` to client components — plan §4.4),
-      `apps/web/src/app/[locale]/share/[token]/not-active.tsx`,
+      and passes only the view session to client components — plan §4.4),
+      `apps/web/src/app/[locale]/share/[token]/not-found.tsx` (a 404 with the not-active text),
       `apps/web/src/components/share/PublishedShell.tsx`,
       `apps/web/src/components/share/PublishedBoard.tsx`.
     - Implement all states from `spec.md` §6.7: loading skeleton, empty board, not
       active, throttled, poll-paused, preview banner, and the ≥360 px single-column
       layout with sticky column headers.
     - Poll every 20 s with `Authorization: Bearer <viewSession>`; never build an API URL from
-      the token. Re-exchange (token in a body) when `expiresAt` is under 60 s away or a read
-      returns the not-active response; a failed re-exchange renders not-active. Pause on
+      the token. Re-exchange (token in a body) when a read returns the not-active response, which
+      is also how a view session ends; a failed re-exchange renders not-active. Pause on
       `document.hidden`; stop after 30 min idle with a **Resume** control; back off to 60 s
       on `429`; keep the last good render on a network error.
     - Keyboard map and polite live region per `spec.md` §6.12.
-    - **Test**: `apps/web/src/components/share/__tests__/PublishedBoard.unit.spec.tsx`
-      for the poll state machine.
+    - **Test**: `apps/web/src/lib/shared-view/published-board-feed.unit.spec.ts` for the poll
+      state machine, `apps/web/src/components/share/PublishedView.unit.spec.tsx` for the page.
 
-- [ ] **T19**. Apply the per-view crawler directive where it can actually vary.
+- [x] **T19**. Apply the per-view crawler directive where it can actually vary.
     - `/robots.txt` is a single site-wide file with no knowledge of which `/share/[token]` a
       crawler will fetch, so it cannot express a per-view choice. Do **not** make it depend on
       `searchIndexable`.
-    - The per-view directive is carried by the resolved response itself: the page and the public
-      API send `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet` and render
-      `<meta name="robots" content="noindex, nofollow">` **unless** the resolved view has
+    - The per-view directive is carried by the resolved response itself: the public API sends
+      `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet` and the page renders the same words
+      in `<meta name="robots">` (a page cannot set a header of its own) **unless** the resolved view has
       `searchIndexable === true` (T14/T18 already emit the header; this task owns the page meta and
       the tests).
     - If a site-wide `robots.ts` is added for other reasons, it stays independent of Shared views and
       must not `Disallow: /share/`, because a disallowed URL is never fetched and so its
       `noindex` header is never seen.
-    - **Done when**: a blocked view returns the header and meta; an indexable view returns
+    - **Done when**: a blocked view returns the header (API) and the meta (page); an indexable view returns
       neither; and `/robots.txt` is byte-identical whatever any Shared view's setting is.
 
-- [ ] **T20**. Build Settings → Sharing.
+- [x] **T20**. Build Settings → Sharing.
     - Create `apps/web/src/app/[locale]/(dashboard)/settings/sharing/page.tsx`,
-      `apps/web/src/components/settings/SharingSettings.tsx`, and
-      `apps/web/src/app/actions/shared-view.ts` (`getSharedView`, `createSharedView`,
-      `regenerateSharedViewLink`, `updateSharedView`, `deleteSharedView`,
-      `getKnowledgeClassCounts`).
+      `apps/web/src/components/settings/SharingSettings.tsx` with its parts in
+      `components/settings/sharing/`, and `apps/web/src/app/actions/shared-view.ts`
+      (`getSharedView`, `createSharedView`, `regenerateSharedViewLink`, `updateSharedView`,
+      `previewSharedView`). Deleting the view has no control in `spec.md` §6 and stays an API
+      route; the class counts come with the knowledge section (P3).
     - Add the `Sharing` entry after `Organization` in
       `apps/web/src/app/[locale]/(dashboard)/settings/settings-layout-client.tsx`.
     - Render all states from `spec.md` §6.2–§6.4, including the non-owner read-only state
-      and all three confirmation dialogs with their exact copy.
+      and a confirmation before turning on, turning off, regenerating, and allowing or
+      blocking search engines. The first one says that Task titles become readable by anyone
+      with the link.
     - The Knowledge toggle renders disabled with the existing "coming soon" treatment
       until P3.
     - **Test**: `apps/web/src/components/settings/SharingSettings.unit.spec.tsx` —
       non-owner never receives the link in props; every destructive action is behind a
       confirmation.
 
-- [ ] **T21**. Add the P1 i18n keys.
+- [ ] **T21**. Add the P1 i18n keys. (`dashboard.sharing` and `share` are in all 21 files; the
+      `notifications-v2` keys are not.)
     - Add the `dashboard.sharing` and top-level `share` namespaces to
       `apps/web/messages/en.json` exactly as listed in
       [`plan.md` §8.1 and §8.3](./plan.md#8-i18n), plus

@@ -57,6 +57,24 @@ export interface OwnerBudgetSummary {
     readonly blocked: boolean;
 }
 
+/** What one owner spent in one calendar month (UTC). */
+export interface OwnerMonthlySpend {
+    /** `YYYY-MM`. */
+    readonly month: string;
+    readonly spendCents: number;
+}
+
+export interface OwnerSpendHistory {
+    /** Oldest first; the last one is the month that is still running. */
+    readonly months: readonly OwnerMonthlySpend[];
+    /** The monthly cap of today. Earlier caps are not kept. NULL when there is none. */
+    readonly capCents: number | null;
+    readonly currency: string;
+}
+
+/** The running month and the five before it. */
+export const SPEND_HISTORY_MONTHS = 6;
+
 export type { BudgetOwnerRef };
 
 export interface BudgetEvaluation {
@@ -230,6 +248,41 @@ export class BudgetService {
             allowOverage,
             blocked,
         };
+    }
+
+    /** What the owner spent in each of the last calendar months, with the rows `summarizeForOwner` counts. */
+    async getSpendHistoryForOwner(
+        owner: BudgetOwnerRef,
+        now: Date = new Date(),
+    ): Promise<OwnerSpendHistory> {
+        const periods = this.getLastPeriods(SPEND_HISTORY_MONTHS, now);
+        const [global, spends] = await Promise.all([
+            this.budgetRepository.findGlobalForOwner(owner),
+            this.usageRepository.getSpendCentsForOwnerByPeriod(
+                owner.ownerType,
+                owner.ownerId,
+                periods,
+            ),
+        ]);
+        return {
+            months: periods.map((period, index) => ({
+                month: period.start.toISOString().slice(0, 7),
+                spendCents: spends[index],
+            })),
+            capCents: global?.monthlyCapCents ?? null,
+            currency: global?.currency ?? 'usd',
+        };
+    }
+
+    /** `count` calendar months in UTC, oldest first, ending with the one `now` is in. */
+    private getLastPeriods(count: number, now: Date): { start: Date; end: Date }[] {
+        return Array.from({ length: count }, (_, index) => {
+            const monthsBack = count - 1 - index;
+            const inMonth = new Date(
+                Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - monthsBack, 1),
+            );
+            return { start: inMonth, end: this.getNextPeriodStart(inMonth) };
+        });
     }
 
     async getCurrentSpendCents(

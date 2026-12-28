@@ -1,6 +1,9 @@
 import 'server-only';
 import { serverFetch, serverMutation } from './server-api';
 
+/** The roles the workspace owner can give somebody on the roster. */
+export type OrgMemberRole = 'admin' | 'member';
+
 export interface OrgMember {
     id: string;
     userId: string;
@@ -84,6 +87,16 @@ export const orgMembersAPI = {
             endpoint: `/organizations/${orgId}/members/${userId}`,
             method: 'DELETE',
             data: {},
+            wrapInData: false,
+        });
+    },
+
+    /** Workspace owner only; the API answers with the member and the new role. */
+    async updateRole(orgId: string, userId: string, role: OrgMemberRole): Promise<OrgMember> {
+        return serverMutation<OrgMember>({
+            endpoint: `/organizations/${orgId}/members/${userId}`,
+            method: 'PATCH',
+            data: { role },
             wrapInData: false,
         });
     },

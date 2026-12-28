@@ -4,7 +4,14 @@ import { serverFetch, serverMutation } from './server-api';
 export type NotificationType = 'info' | 'warning' | 'error' | 'success';
 
 export type NotificationCategory =
-    'ai_credits' | 'subscription' | 'generation' | 'system' | 'security';
+    | 'ai_credits'
+    | 'subscription'
+    | 'generation'
+    | 'system'
+    | 'security'
+    | 'agent'
+    | 'task'
+    | 'digest';
 
 export interface Notification {
     id: string;

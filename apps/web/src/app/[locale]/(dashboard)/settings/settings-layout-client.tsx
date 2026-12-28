@@ -13,6 +13,7 @@ import {
     FolderGit2,
     Bot,
     Boxes,
+    BrainCircuit,
     Cpu,
     Plug,
     Package,
@@ -27,6 +28,8 @@ import {
     LayoutGrid,
     Globe,
     Webhook,
+    ShieldCheck,
+    Share2,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
@@ -98,7 +101,7 @@ export const SETTINGS_GROUPS: ReadonlyArray<{ id: SettingsGroupId; tabs: readonl
             'data',
         ],
     },
-    { id: 'organization', tabs: ['organization', 'billing', 'usage'] },
+    { id: 'organization', tabs: ['organization', 'sharing', 'billing', 'usage'] },
     {
         id: 'product',
         tabs: [
@@ -110,6 +113,7 @@ export const SETTINGS_GROUPS: ReadonlyArray<{ id: SettingsGroupId; tabs: readonl
             'environments',
             'connections',
             'agent-plugins',
+            'models',
             'digest',
             'ever-platform',
         ],
@@ -168,6 +172,12 @@ export function SettingsLayoutClient({
                     label: t('tabs.organization'),
                     icon: Building2,
                     href: `${baseSettingsPath}/organization`,
+                },
+                {
+                    id: 'sharing',
+                    label: t('tabs.sharing'),
+                    icon: Share2,
+                    href: ROUTES.DASHBOARD_SETTINGS_SHARING,
                 },
                 {
                     id: 'security',
@@ -246,6 +256,13 @@ export function SettingsLayoutClient({
                     label: t('tabs.agentPlugins'),
                     icon: Package,
                     href: `${baseSettingsPath}/agent-plugins`,
+                },
+                // Models (AW-16): the workspace's accounts per AI provider.
+                {
+                    id: 'models',
+                    label: t('tabs.models'),
+                    icon: BrainCircuit,
+                    href: ROUTES.DASHBOARD_SETTINGS_MODELS,
                 },
                 // Digest briefings — the personal cadence AND the org-scoped
                 // one live on one page, since they are two records of the
@@ -346,6 +363,17 @@ export function SettingsLayoutClient({
                     (tab.id !== 'ever-platform' || everPlatformEnabled),
             ),
         [t, fleetEnabled, appLauncherEnabled, everPlatformEnabled],
+    );
+
+    // What agents may do on their own: right above the Danger Zone, at the bottom.
+    const safetyTab: StaticTab = useMemo(
+        () => ({
+            id: 'safety',
+            label: t('tabs.safety'),
+            icon: ShieldCheck,
+            href: ROUTES.DASHBOARD_SETTINGS_SAFETY,
+        }),
+        [t],
     );
 
     // Danger zone tab (always at bottom)
@@ -468,8 +496,11 @@ export function SettingsLayoutClient({
                             </div>
                         )}
 
-                        {/* Danger zone at bottom */}
-                        <div className="pt-4">{renderStaticTab(dangerTab)}</div>
+                        {/* Safety and the danger zone at bottom */}
+                        <div className="pt-4">
+                            {renderStaticTab(safetyTab)}
+                            {renderStaticTab(dangerTab)}
+                        </div>
                     </nav>
                 </div>
 

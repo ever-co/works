@@ -16,6 +16,7 @@ export * from './agent-schedule-dispatcher.service';
 export * from './agent-export.service';
 export * from './prompt-assembler.service';
 export * from './agent-run.service';
+export * from './run-budget-stop';
 // Session detail (Feature K) — timeline-capture constants + preview
 // helpers, shared with the api-side detail endpoint.
 export * from './run-capture';
@@ -101,7 +102,13 @@ export * from './agent-plugin-tools-facade';
 export * from './agent-tools-skill';
 export * from './agent-tools-skill-file';
 export * from './agent-tools-kb-document';
+export * from './agent-tools-attached-file';
+export * from './attached-file-text';
+export { isOutsideOwnWork } from './own-work-run';
+export * from './person-files.service';
+export * from './person-files.module';
 export * from './run-task-works';
+export * from './run-scope-description.service';
 export * from './agent-tools-activity';
 export * from './agent-tool.service';
 // Capabilities tab — the static tool catalog, derived from the same

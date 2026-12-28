@@ -6,7 +6,7 @@ import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { Link } from '@/i18n/navigation';
 import { formatFolderPath, type KbLibraryDocumentDto } from '@/lib/api/knowledge-library-types';
 import { cn } from '@/lib/utils/cn';
-import { libraryDocumentHref } from './LibraryDocumentRow';
+import { libraryDocumentHref } from '@/lib/kb/document-href';
 
 export interface LibraryArchivedPanelProps {
     documents: KbLibraryDocumentDto[];
@@ -106,22 +106,13 @@ export function LibraryArchivedPanel({
                                 className="flex flex-wrap items-center gap-3 rounded-lg border border-card-border bg-card p-3 dark:border-white/9 dark:bg-card-primary-dark"
                             >
                                 <div className="min-w-0 flex-1">
-                                    {href ? (
-                                        <Link
-                                            dir="auto"
-                                            href={href}
-                                            className="truncate text-sm font-medium text-text hover:underline dark:text-text-dark"
-                                        >
-                                            {doc.title}
-                                        </Link>
-                                    ) : (
-                                        <span
-                                            dir="auto"
-                                            className="truncate text-sm font-medium text-text dark:text-text-dark"
-                                        >
-                                            {doc.title}
-                                        </span>
-                                    )}
+                                    <Link
+                                        dir="auto"
+                                        href={href}
+                                        className="truncate text-sm font-medium text-text hover:underline dark:text-text-dark"
+                                    >
+                                        {doc.title}
+                                    </Link>
                                     <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-text-muted dark:text-text-muted-dark">
                                         <span className="inline-flex items-center gap-1">
                                             <FolderClosed

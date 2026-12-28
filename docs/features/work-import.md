@@ -256,6 +256,8 @@ The import system uses typed error codes to communicate failures:
 
 Each error is returned with a human-readable message explaining what went wrong and, where possible, how to fix it (e.g., "Repository not found. It may be private — please connect your git provider account.").
 
+If the connection is lost while the form waits for an answer, you keep your place and what you typed. A repository check can simply be repeated. An import may still have started, so look under **Works** first.
+
 ## Prerequisites
 
 - **Git provider plugin configured** — A connected GitHub account with a valid access token. Required for all import types except public Awesome README repos.

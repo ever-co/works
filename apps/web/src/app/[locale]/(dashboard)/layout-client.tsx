@@ -50,6 +50,7 @@ import {
 import { useKeyboardShortcuts } from '@/lib/hooks/use-keyboard-shortcuts';
 import { ConnectGithubModal } from '@/components/auth/connect-github-modal';
 import { BackgroundActivityProvider } from '@/lib/hooks/use-background-activity';
+import { useBringBackChecklist } from '@/components/get-started/use-bring-back-checklist';
 import { EverWorksOnboardingWizard } from '@/components/onboarding/EverWorksOnboardingWizard';
 import { PostHogIdentify } from '@/components/posthog/PostHogIdentify';
 import { computeStepList } from '@/components/onboarding/useOnboardingFlow';
@@ -430,6 +431,7 @@ export function DashboardLayoutClient({
         [setChatOpen],
     );
     const openOnboarding = useCallback(() => setOnboardingOpenManually(true), []);
+    const bringBackChecklist = useBringBackChecklist();
     const closeOnboarding = useCallback(() => {
         setOnboardingOpenManually(false);
         // Optimistically flip dismissedAt so the badge appears and we don't
@@ -807,6 +809,7 @@ export function DashboardLayoutClient({
                                     totalSteps: onboardingTotalSteps,
                                     onOpen: openOnboarding,
                                 }}
+                                onShowChecklist={bringBackChecklist}
                             />
                             <WhatsNewPanel
                                 open={whatsNewOpen}
