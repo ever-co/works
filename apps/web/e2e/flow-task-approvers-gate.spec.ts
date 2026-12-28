@@ -250,8 +250,8 @@ test.describe('Task approver gate — requireAllApprovers on → done (API)', ()
         expect(blocked.status(), 'gate held before toggle').toBe(409);
         expect((await blocked.json()).message).toMatch(/not all approvers/i);
 
-        // Flip the policy off via PATCH — the realistic "remove the gate"
-        // lever (there is no remove-approver endpoint; see the dedicated flow).
+        // Flip the policy off via PATCH: it opens the gate for the whole Task,
+        // where removing an approver only stops the wait for that person.
         const patch = await request.patch(`${API_BASE}/api/tasks/${task.id}`, {
             headers: authedHeaders(token),
             data: { requireAllApprovers: false },
