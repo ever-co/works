@@ -1,8 +1,9 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { serverFetch, ApiResponseError } = vi.hoisted(() => ({
+const { serverFetch, markRead, ApiResponseError } = vi.hoisted(() => ({
     serverFetch: vi.fn(),
+    markRead: vi.fn(async () => undefined),
     ApiResponseError: class extends Error {
         constructor(
             message: string,
@@ -28,12 +29,16 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 vi.mock('@/lib/current-workspace', () => ({ inCurrentWorkspace: async (href: string) => href }));
 vi.mock('@/components/memory/company-documents/CompanyDocumentEditor', () => ({
-    CompanyDocumentEditor: () => <p>editor</p>,
+    CompanyDocumentEditor: ({ readRevision }: { readRevision: number }) => (
+        <p data-read-revision={readRevision}>editor</p>
+    ),
 }));
+vi.mock('@/components/knowledge/library-client', () => ({ knowledgeLibraryClient: { markRead } }));
 vi.mock('@/components/works/detail/kb/KbDocumentView', () => ({
     KbDocumentView: () => <p>text</p>,
 }));
 
+import { KB_LIBRARY_READ_DWELL_MS } from '@ever-works/contracts';
 import CompanyDocumentPage from './page';
 
 const ROW = { id: 'doc-1', organizationId: 'org-1', workId: null, path: 'legal/a.md' };
@@ -73,6 +78,36 @@ describe('the page of a company document', () => {
         answers({ ...ROW, canEdit: true }, { ...DOCUMENT, locked: true, lockMode: 'full' });
         await show('c');
         expect(screen.queryByText('editor')).toBeNull();
+    });
+
+    describe('once it was on screen for two seconds', () => {
+        beforeEach(() => void vi.useFakeTimers());
+        afterEach(() => void vi.useRealTimers());
+
+        const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
+
+        it('counts as read, in the version that was shown', async () => {
+            answers({ ...ROW, revision: 3, readState: 'updated' }, { ...DOCUMENT, revision: 3 });
+            await show('h');
+            await wait(KB_LIBRARY_READ_DWELL_MS - 1);
+            expect(markRead).not.toHaveBeenCalled();
+            await wait(1);
+            await wait(KB_LIBRARY_READ_DWELL_MS);
+            expect(markRead.mock.calls).toEqual([['doc-1', 3]]);
+        });
+
+        it('is not marked again when it was read before', async () => {
+            answers({ ...ROW, revision: 3, readState: 'read' }, { ...DOCUMENT, revision: 3 });
+            await show('i');
+            await wait(KB_LIBRARY_READ_DWELL_MS);
+            expect(markRead).not.toHaveBeenCalled();
+        });
+    });
+
+    it('tells the editor which version was read', async () => {
+        answers({ ...ROW, canEdit: true, revision: 3, readState: 'read' });
+        await show('j');
+        expect(screen.getByText('editor').dataset.readRevision).toBe('3');
     });
 
     it('sends a document of a Work to its workbench', async () => {

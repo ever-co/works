@@ -27,12 +27,15 @@ import {
 } from '@/lib/kb/company-document';
 import { useKeptText, type KeptText } from '@/lib/kb/use-kept-text';
 import { CompanyDocumentNotice } from './CompanyDocumentNotice';
+import { CompanyDocumentReadMark } from './CompanyDocumentReadMark';
 import { CompanyDocumentTypeField } from './CompanyDocumentTypeField';
 import { ConfirmDialog } from './ConfirmDialog';
 
 interface CompanyDocumentEditorProps {
     organizationId: string;
     document: KbDocumentBodyDto;
+    /** The newest version the person has read, 0 for none. Without it nothing is marked. */
+    readRevision?: number;
 }
 
 type Step = 'save' | 'publish' | 'archive' | 'restore' | 'delete';
@@ -47,7 +50,11 @@ const QUIET = 'border border-border dark:border-border-dark';
  * company, so it happens when the person says so, never while they type; what
  * is not saved yet stays in the tab (`useKeptText`).
  */
-export function CompanyDocumentEditor({ organizationId, document }: CompanyDocumentEditorProps) {
+export function CompanyDocumentEditor({
+    organizationId,
+    document,
+    readRevision,
+}: CompanyDocumentEditorProps) {
     const t = useTranslations('dashboard.memoryPage.companyDocument');
     const router = useRouter();
     const textId = useId();
@@ -177,6 +184,13 @@ export function CompanyDocumentEditor({ organizationId, document }: CompanyDocum
                 if (canSave) void save('save', changes);
             }}
         >
+            {readRevision === undefined ? null : (
+                <CompanyDocumentReadMark
+                    documentId={saved.id}
+                    revision={saved.revision ?? 1}
+                    readRevision={readRevision}
+                />
+            )}
             <CompanyDocumentNotice testId="company-document-state">
                 {t(companyDocumentState(saved))}
             </CompanyDocumentNotice>
