@@ -235,9 +235,10 @@ describe('IntegrationMissionsController', () => {
     it('PATCH completes as the owner when the integration acts for the owner', async () => {
         const { controller, missions } = setup('active');
         const actingUser = {
-            ...user,
-            integration: { ...user.integration, actAsUserId: 'owner-1' },
-        } as typeof user;
+            userId: 'owner-1',
+            authMethod: 'integration',
+            integration: { ...principal, actAsUserId: 'owner-1' },
+        } as never;
 
         await controller.update(actingUser, 'mission-1', { status: 'completed' }, undefined, res());
 
