@@ -4,7 +4,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
-import type { Work, WorkOwner } from '@/lib/api';
+import type { Work, WorkMember, WorkOwner } from '@/lib/api';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 import { MembersList } from './MembersList';
 
@@ -24,12 +24,12 @@ afterEach(cleanup);
 const OWNER: WorkOwner = { id: 'user-2', username: 'sam', email: 'sam@example.com' };
 const WORK = { id: 'work-1', userRole: 'owner' } as unknown as Work;
 
-function renderIn(locale: string) {
+function renderIn(locale: string, members: WorkMember[] = []) {
     render(
         <NextIntlClientProvider locale={locale} messages={localeMessages(locale)}>
             <MembersList
                 work={WORK}
-                members={[]}
+                members={members}
                 owner={OWNER}
                 onMemberRemoved={vi.fn()}
                 onMemberUpdated={vi.fn()}
@@ -51,5 +51,27 @@ describe('MembersList owner row', () => {
         renderIn('de');
 
         expect(screen.getByText('Eigentümer')).toBeInTheDocument();
+    });
+});
+
+describe('MembersList member row', () => {
+    const LONG_NAME = 'maximiliane-von-hohenberg-lindau';
+    const VIEWER = {
+        id: 'member-1',
+        userId: 'user-3',
+        username: LONG_NAME,
+        email: `${LONG_NAME}@example.com`,
+        role: 'viewer',
+    } as unknown as WorkMember;
+
+    it('leaves the whole line to the name on a phone, the role stands below it', () => {
+        renderIn('en', [VIEWER]);
+
+        const name = screen.getByText(LONG_NAME);
+        const controls = screen.getByRole('button', { name: /Viewer/ }).closest('.basis-full');
+        expect(controls).not.toBeNull();
+        expect(controls).not.toContainElement(name);
+        expect(controls?.parentElement).toHaveClass('flex-wrap');
+        expect(name).not.toHaveClass('truncate');
     });
 });
