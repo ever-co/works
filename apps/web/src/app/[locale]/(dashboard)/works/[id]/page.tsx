@@ -7,6 +7,7 @@ import { WorkInfo } from '@/components/works/detail/overview/WorkInfo';
 import { WorkStats } from '@/components/works/detail/overview/WorkStats';
 import { WorkConfig } from '@/components/works/detail/overview/WorkConfig';
 import { WorkMissions } from '@/components/works/detail/overview/WorkMissions';
+import { AppHealthSection } from '@/components/works/detail/overview/AppHealthSection';
 import { AppLauncherExposureCard } from '@/components/works/detail/overview/AppLauncherExposureCard';
 import { AppUpstreamCard } from '@/components/works/app/AppUpstreamCard';
 import { AppSourceStatusCard } from '@/components/works/app/AppSourceStatusCard';
@@ -16,7 +17,7 @@ import { AppProvisioningCard } from '@/components/works/app/AppProvisioningCard'
 import { appProvisioningAPI } from '@/lib/api/app-provisioning';
 import { workAppSpecAPI } from '@/lib/api/work-app-spec';
 import { listLatestAppBuilds } from '@/lib/api/app-builds';
-import { canEdit } from '@/lib/permissions';
+import { canDeploy, canEdit } from '@/lib/permissions';
 import { isAppWorkKind } from '@ever-works/contracts';
 // The predicate is CALLED in this page's render body, so it must come from a
 // module a server component may import: `AppUpstreamCard` is a client module
@@ -137,6 +138,9 @@ export default async function WorkOverviewPage({ params }: Params) {
                     }
                 />
             )}
+
+            {/* APW-06 T40 (spec §6.6): is the App live, healthy, and where. */}
+            {isApp && <AppHealthSection workId={id} canDeploy={canDeploy(work.userRole)} />}
 
             {isApp && (
                 <div className="grid @3xl/main:grid-cols-2 gap-6">

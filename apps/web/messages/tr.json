@@ -12898,6 +12898,19 @@
                     "smokeCount": "{passed}/{total} passed"
                 }
             },
+            "appHealth": {
+                "title": "Uygulama durumu",
+                "openDeploy": "Dağıtımı aç",
+                "unavailable": "Uygulamanın durumu okunamadı. Yeniden denemek için sayfayı yenileyin.",
+                "notChecked": "Henüz kontrol edilmedi",
+                "checkedRecently": "Son birkaç dakika içinde kontrol edildi",
+                "down": "Uygulamanız yanıt vermiyor.",
+                "degraded": "Uygulamanızın bir bölümü çalışmıyor.",
+                "unreachable": "Ever Works kümenize erişemiyor, bu yüzden uygulamanın çalışıp çalışmadığını bilemiyor.",
+                "deploying": "Şu anda bir dağıtım sürüyor.",
+                "lastDeploymentFailed": "Son dağıtım başarısız oldu.",
+                "outOfMemory": "{name} son 24 saat içinde belleksiz kaldı."
+            },
             "appEnv": {
                 "errors": {
                     "invalidName": "Adlar bir harf veya alt çizgiyle başlar ve yalnızca A–Z, 0–9 ve _ kullanır.",

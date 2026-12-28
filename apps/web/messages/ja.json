@@ -12898,6 +12898,19 @@
                     "smokeCount": "{passed}/{total} passed"
                 }
             },
+            "appHealth": {
+                "title": "アプリの状態",
+                "openDeploy": "デプロイを開く",
+                "unavailable": "アプリの状態を読み取れませんでした。ページを再読み込みして、もう一度お試しください。",
+                "notChecked": "まだ確認していません",
+                "checkedRecently": "数分以内に確認済み",
+                "down": "アプリが応答していません。",
+                "degraded": "アプリの一部が動作していません。",
+                "unreachable": "Ever Works がクラスターに接続できないため、アプリが動作しているか確認できません。",
+                "deploying": "現在デプロイを実行中です。",
+                "lastDeploymentFailed": "前回のデプロイは失敗しました。",
+                "outOfMemory": "過去 24 時間以内に {name} のメモリが不足しました。"
+            },
             "appEnv": {
                 "errors": {
                     "invalidName": "名前は英字またはアンダースコアで始まり、A–Z、0–9、_ のみを使用します。",

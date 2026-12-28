@@ -13165,6 +13165,19 @@
                     "smokeCount": "{passed}/{total} passed"
                 }
             },
+            "appHealth": {
+                "title": "Estado de la app",
+                "openDeploy": "Abrir Despliegue",
+                "unavailable": "No se pudo leer el estado de la app. Vuelve a cargar la página para intentarlo de nuevo.",
+                "notChecked": "Aún sin comprobar",
+                "checkedRecently": "Comprobado en los últimos minutos",
+                "down": "Tu app no responde.",
+                "degraded": "Una parte de tu app no funciona.",
+                "unreachable": "Ever Works no puede acceder a tu clúster, así que no sabe si la app está activa.",
+                "deploying": "Hay un despliegue en curso.",
+                "lastDeploymentFailed": "El último despliegue falló.",
+                "outOfMemory": "{name} se quedó sin memoria en las últimas 24 horas."
+            },
             "appEnv": {
                 "errors": {
                     "invalidName": "Los nombres empiezan por una letra o un guion bajo y solo usan A–Z, 0–9 y _.",

@@ -12898,6 +12898,19 @@
                     "smokeCount": "{passed}/{total} passed"
                 }
             },
+            "appHealth": {
+                "title": "Trạng thái ứng dụng",
+                "openDeploy": "Mở Triển khai",
+                "unavailable": "Không đọc được trạng thái của ứng dụng. Hãy tải lại trang để thử lại.",
+                "notChecked": "Chưa kiểm tra",
+                "checkedRecently": "Đã kiểm tra trong vài phút qua",
+                "down": "Ứng dụng của bạn không phản hồi.",
+                "degraded": "Một phần ứng dụng của bạn không hoạt động.",
+                "unreachable": "Ever Works không thể kết nối tới cụm của bạn nên không biết ứng dụng có đang chạy hay không.",
+                "deploying": "Đang có một lượt triển khai chạy.",
+                "lastDeploymentFailed": "Lượt triển khai gần nhất đã thất bại.",
+                "outOfMemory": "{name} đã hết bộ nhớ trong 24 giờ qua."
+            },
             "appEnv": {
                 "errors": {
                     "invalidName": "Tên bắt đầu bằng chữ cái hoặc dấu gạch dưới và chỉ dùng A–Z, 0–9 và _.",

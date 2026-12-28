@@ -13165,6 +13165,19 @@
                     "smokeCount": "{passed}/{total} passed"
                 }
             },
+            "appHealth": {
+                "title": "App-Status",
+                "openDeploy": "Bereitstellung öffnen",
+                "unavailable": "Der Status der App konnte nicht gelesen werden. Laden Sie die Seite neu, um es erneut zu versuchen.",
+                "notChecked": "Noch nicht geprüft",
+                "checkedRecently": "In den letzten Minuten geprüft",
+                "down": "Ihre App antwortet nicht.",
+                "degraded": "Ein Teil Ihrer App funktioniert nicht.",
+                "unreachable": "Ever Works erreicht Ihren Cluster nicht und kann deshalb nicht feststellen, ob die App läuft.",
+                "deploying": "Gerade läuft eine Bereitstellung.",
+                "lastDeploymentFailed": "Die letzte Bereitstellung ist fehlgeschlagen.",
+                "outOfMemory": "{name} hatte in den letzten 24 Stunden zu wenig Arbeitsspeicher."
+            },
             "appEnv": {
                 "errors": {
                     "invalidName": "Namen beginnen mit einem Buchstaben oder einem Unterstrich und verwenden nur A–Z, 0–9 und _.",

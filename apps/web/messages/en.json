@@ -13589,6 +13589,19 @@
                     "smokeCount": "{passed}/{total} passed"
                 }
             },
+            "appHealth": {
+                "title": "App status",
+                "openDeploy": "Open Deploy",
+                "unavailable": "The app's status couldn't be read. Reload the page to try again.",
+                "notChecked": "Not checked yet",
+                "checkedRecently": "Checked in the last few minutes",
+                "down": "Your app is not answering.",
+                "degraded": "Part of your app is not working.",
+                "unreachable": "Ever Works can't reach your cluster, so it can't tell whether the app is up.",
+                "deploying": "A Deployment is running now.",
+                "lastDeploymentFailed": "The last Deployment failed.",
+                "outOfMemory": "{name} ran out of memory in the last 24 hours."
+            },
             "requestChange": {
                 "title": "Start a change on {work}?",
                 "titleUnnamed": "Start this change?",

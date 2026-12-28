@@ -12898,6 +12898,19 @@
                     "smokeCount": "{passed}/{total} passed"
                 }
             },
+            "appHealth": {
+                "title": "Stato dell'app",
+                "openDeploy": "Apri Distribuzione",
+                "unavailable": "Impossibile leggere lo stato dell'app. Ricarica la pagina per riprovare.",
+                "notChecked": "Non ancora controllata",
+                "checkedRecently": "Controllata negli ultimi minuti",
+                "down": "La tua app non risponde.",
+                "degraded": "Una parte della tua app non funziona.",
+                "unreachable": "Ever Works non riesce a raggiungere il tuo cluster, quindi non può sapere se l'app è attiva.",
+                "deploying": "È in corso una distribuzione.",
+                "lastDeploymentFailed": "L'ultima distribuzione non è riuscita.",
+                "outOfMemory": "{name} ha esaurito la memoria nelle ultime 24 ore."
+            },
             "appEnv": {
                 "errors": {
                     "invalidName": "I nomi iniziano con una lettera o un trattino basso e usano solo A–Z, 0–9 e _.",
