@@ -10937,6 +10937,30 @@
                         "documentTitle": "Styl pisania",
                         "outline": "## Gramatyka i czasy\n\n## Formatowanie\n"
                     }
+                },
+                "companyDocuments": {
+                    "title": "Dokumenty firmy",
+                    "lead": "Twoja organizacja publikuje te dokumenty dla wszystkich swoich Works. Wybierz, co ma z nimi robić ten Work.",
+                    "count": "{count, plural, =0 {Brak dokumentów firmy} one {# dokument firmy} few {# dokumenty firmy} many {# dokumentów firmy} other {# dokumentu firmy}}",
+                    "modes": {
+                        "inherit": "Używaj dokumentów firmy",
+                        "override": "Tylko dokumenty tego Work",
+                        "disabled": "Nie używaj żadnych"
+                    },
+                    "explain": {
+                        "inherit": "AI czyta dokumenty firmy po dokumentach tego Work. Dokument tego Work pod tym samym adresem zastępuje dokument firmy.",
+                        "override": "AI czyta tylko dokumenty tego typu należące do tego Work.",
+                        "disabled": "AI nie dostaje automatycznie dokumentów tego typu, nawet tych z tego Work."
+                    },
+                    "explainSeo": {
+                        "inherit": "Dokumenty firmy są widoczne na liście w tym Work. AI nie dostaje ich automatycznie.",
+                        "override": "Na liście są tylko własne dokumenty tego Work."
+                    },
+                    "readOnly": "Zmienić to mogą tylko osoby, które mogą edytować ten Work.",
+                    "saved": "Zapisano",
+                    "loadFailed": "Nie udało się wczytać tych ustawień. Odśwież stronę, aby spróbować ponownie.",
+                    "errorForbidden": "Nie możesz już edytować tego Work, więc nic się nie zmieniło. Poproś właściciela o dostęp.",
+                    "errorFailed": "Nie udało się tego zapisać i nic się nie zmieniło. Spróbuj ponownie za chwilę."
                 }
             },
             "runsSummary": {

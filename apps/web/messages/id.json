@@ -10937,6 +10937,30 @@
                         "documentTitle": "Gaya penulisan",
                         "outline": "## Tata bahasa dan kala\n\n## Format\n"
                     }
+                },
+                "companyDocuments": {
+                    "title": "Dokumen perusahaan",
+                    "lead": "Organisasi Anda menerbitkan dokumen ini untuk semua Works miliknya. Pilih apa yang dilakukan Work ini dengannya.",
+                    "count": "{count, plural, =0 {Tidak ada dokumen perusahaan} other {# dokumen perusahaan}}",
+                    "modes": {
+                        "inherit": "Gunakan dokumen perusahaan",
+                        "override": "Hanya dokumen Work ini",
+                        "disabled": "Jangan gunakan satu pun"
+                    },
+                    "explain": {
+                        "inherit": "AI membaca dokumen perusahaan setelah dokumen Work ini. Dokumen Work ini di alamat yang sama menggantikan dokumen perusahaan.",
+                        "override": "AI hanya membaca dokumen jenis ini milik Work ini.",
+                        "disabled": "AI tidak otomatis menerima dokumen jenis ini, termasuk milik Work ini."
+                    },
+                    "explainSeo": {
+                        "inherit": "Dokumen perusahaan tampil di daftar Work ini. AI tidak menerimanya secara otomatis.",
+                        "override": "Di sini hanya tampil dokumen milik Work ini sendiri."
+                    },
+                    "readOnly": "Hanya orang yang bisa mengedit Work ini yang bisa mengubahnya.",
+                    "saved": "Tersimpan",
+                    "loadFailed": "Pengaturan ini tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi.",
+                    "errorForbidden": "Anda tidak bisa lagi mengedit Work ini, jadi tidak ada yang berubah. Minta akses kepada pemiliknya.",
+                    "errorFailed": "Pilihan tidak tersimpan dan tidak ada yang berubah. Coba lagi sebentar lagi."
                 }
             },
             "runsSummary": {

@@ -10937,6 +10937,30 @@
                         "documentTitle": "Yazım tarzı",
                         "outline": "## Dil bilgisi ve zaman\n\n## Biçimlendirme\n"
                     }
+                },
+                "companyDocuments": {
+                    "title": "Şirket belgeleri",
+                    "lead": "Kuruluşunuz bu belgeleri tüm Works için yayımlar. Bu Work'ün onlarla ne yapacağını seçin.",
+                    "count": "{count, plural, =0 {Şirket belgesi yok} one {# şirket belgesi} other {# şirket belgesi}}",
+                    "modes": {
+                        "inherit": "Şirket belgelerini kullan",
+                        "override": "Yalnızca bu Work'ün belgeleri",
+                        "disabled": "Hiçbirini kullanma"
+                    },
+                    "explain": {
+                        "inherit": "Yapay zeka, bu Work'ün belgelerinden sonra şirketin belgelerini okur. Bu Work'ün aynı adresteki belgesi şirketinkinin yerini alır.",
+                        "override": "Yapay zeka bu türden yalnızca bu Work'ün belgelerini okur.",
+                        "disabled": "Bu türdeki belgeler, bu Work'ünkiler dahil, yapay zekaya otomatik olarak verilmez."
+                    },
+                    "explainSeo": {
+                        "inherit": "Şirketin belgeleri bu Work'te listelenir. Yapay zekaya otomatik olarak verilmez.",
+                        "override": "Burada yalnızca bu Work'ün kendi belgeleri listelenir."
+                    },
+                    "readOnly": "Bunu yalnızca bu Work'ü düzenleyebilen kişiler değiştirebilir.",
+                    "saved": "Kaydedildi",
+                    "loadFailed": "Bu ayarlar yüklenemedi. Yeniden denemek için sayfayı yeniden yükleyin.",
+                    "errorForbidden": "Bu Work'ü artık düzenleyemezsiniz, bu yüzden hiçbir şey değişmedi. Sahibinden erişim isteyin.",
+                    "errorFailed": "Bu kaydedilmedi ve hiçbir şey değişmedi. Birazdan yeniden deneyin."
                 }
             },
             "runsSummary": {
