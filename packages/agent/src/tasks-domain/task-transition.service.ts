@@ -202,8 +202,12 @@ export interface TransitionOptions {
      * Task's history; no gate reads it.
      */
     actorAgentId?: string | null;
-    /** The person who makes the move. Only the notices about it name them; no gate reads it. */
-    actorUserId?: string;
+    /**
+     * The person who makes the move. Only the notices about it name them; no gate reads it.
+     * `TasksService` fills in its caller. Set it when the move is made in the name of somebody
+     * else, `null` when nobody stands behind it.
+     */
+    actorUserId?: string | null;
     /**
      * The platform makes the move by itself, for example because a pull request was merged. It is
      * filed under the owner, and the history must not say that they did it. No gate reads it.

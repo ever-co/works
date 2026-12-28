@@ -13,6 +13,7 @@ describe('taskMoverOf', () => {
 
     it.each([
         ['a rule or the platform calls the state machine itself', {}],
+        ['another system synced it for nobody', { actorUserId: null }],
         ['a Task gets its status back after a block', { automaticRestore: true }],
         ['its pull request was merged', { actorType: 'agent', livePullRequestHeadSha: null }],
         ['a linked pull request was merged', { byPlatform: true, actorUserId: 'greta' }],

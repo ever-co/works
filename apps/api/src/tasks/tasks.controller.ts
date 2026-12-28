@@ -1185,16 +1185,20 @@ export class TasksController {
         // moves as an AGENT, so the red-gate refusal on `→ in_review` applies.
         // The Agent of the run is only named by it, no gate reads it.
         const runAgentId = fleetRunBindingOf(req)?.agentId;
-        const runActor = runAgentId ? { actorAgentId: runAgentId } : {};
+        const runActor: { actorAgentId?: string } = {};
+        if (runAgentId) runActor.actorAgentId = runAgentId;
         const runTokenOptions = isFleetRunRequest(req)
             ? { suppressAgentFanOut: true, actorType: 'agent' as const, ...runActor }
             : {};
         if (body.mode === 'sync') {
+            // Without `X-Act-As-User` the move is the other system's, not its key owner's.
+            const syncedFor: { actorUserId?: string | null } = {};
+            if (auth.integration) syncedFor.actorUserId = auth.integration.actAsUserId;
             const result = await this.service.syncTransition(
                 auth.userId,
                 id,
                 body.to,
-                { force: body.force === true, ...runTokenOptions },
+                { force: body.force === true, ...runTokenOptions, ...syncedFor },
                 this.scopeContext.getScope(),
             );
             return result.task;

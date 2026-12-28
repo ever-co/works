@@ -47,6 +47,17 @@ describe('TasksService.syncTransition', () => {
         return { service, tasks, transitions, activityLog };
     }
 
+    it('keeps who the caller names, also when nobody stands behind the move', async () => {
+        const { service, transitions } = build();
+        await service.syncTransition('u1', 't1', TaskStatus.IN_PROGRESS, { actorUserId: null });
+        expect(transitions.transitionSync).toHaveBeenCalledWith(
+            task,
+            TaskStatus.IN_PROGRESS,
+            { actorUserId: null },
+            expect.any(Function),
+        );
+    });
+
     it('walks through TaskTransitionService and logs one row per hop', async () => {
         const { service, transitions, activityLog } = build();
         const result = await service.syncTransition('u1', 't1', TaskStatus.IN_PROGRESS);

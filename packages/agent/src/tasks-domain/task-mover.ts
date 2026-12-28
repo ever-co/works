@@ -18,7 +18,9 @@ export function taskMoverOf(opts: TransitionOptions): TaskMover {
     const isMerged = opts.livePullRequestHeadSha !== undefined;
     if (opts.byPlatform === true || isRestored || isMerged) return { isAutomatic: true };
     if (opts.actorType === 'agent') {
-        return opts.actorAgentId ? { actorAgentId: opts.actorAgentId } : { isByAgent: true };
+        if (opts.actorAgentId) return { actorAgentId: opts.actorAgentId };
+        return { isByAgent: true };
     }
-    return opts.actorUserId ? { actorUserId: opts.actorUserId } : { isAutomatic: true };
+    if (opts.actorUserId) return { actorUserId: opts.actorUserId };
+    return { isAutomatic: true };
 }
