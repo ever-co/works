@@ -4953,6 +4953,7 @@
             "health": {
                 "ok": "Наред",
                 "neverRuns": "НЯМА ДА СЕ ИЗПЪЛНИ",
+                "failing": "С ГРЕШКИ",
                 "badgeLabel": "Състояние: {status}",
                 "bannerCount": "{count, plural, one {# график никога няма да се изпълни.} other {# графика никога няма да се изпълнят.}}",
                 "reviewAndFix": "Прегледай",
