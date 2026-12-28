@@ -59,6 +59,7 @@ export interface ScheduleCalendarEntry {
     sourceType: ScheduleSourceType;
     name: string;
     link: string;
+    cadenceRaw: string | null;
     cadenceHuman: string;
     status: ScheduleStatus;
     agentId: string | null;

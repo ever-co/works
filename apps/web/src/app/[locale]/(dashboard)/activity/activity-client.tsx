@@ -18,6 +18,11 @@ import {
     scheduleFilterParams,
     type SchedulesFilterState,
 } from '@/components/schedules/schedules-filters.shared';
+import {
+    DEFAULT_SCHEDULES_LAYOUT,
+    scheduleLayoutParams,
+    type SchedulesLayout,
+} from '@/components/schedules/schedules-layout.shared';
 import type { ScheduleHealthSummary, SchedulePage } from '@/lib/api/schedules';
 import { LiveFeed } from '@/components/feed/LiveFeed';
 import { SessionsBoardClient } from '@/components/fleet/sessions/SessionsBoardClient';
@@ -90,6 +95,8 @@ export interface ActivityRunsPayload {
  */
 export interface ActivitySchedulesPayload {
     filters: SchedulesFilterState;
+    /** List or calendar, as the link named it. */
+    layout?: SchedulesLayout;
     page: SchedulePage | null;
     failed: boolean;
     health: ScheduleHealthSummary | null;
@@ -234,6 +241,10 @@ export function ActivityClient({
     const [scheduleFilters, setScheduleFilters] = useState<SchedulesFilterState>(
         schedules.filters ?? EMPTY_SCHEDULE_FILTERS,
     );
+    // Beside the filters and for the same reasons: list or calendar, and which days.
+    const [schedulesLayout, setSchedulesLayout] = useState<SchedulesLayout>(
+        schedules.layout ?? DEFAULT_SCHEDULES_LAYOUT,
+    );
     // Lets the list's "Create" menu open the inbound-trigger dialog below it.
     const triggerCreateRef = useRef<(() => void) | null>(null);
 
@@ -311,6 +322,9 @@ export function ActivityClient({
             for (const [key, value] of scheduleFilterParams(scheduleFilters)) {
                 params.set(key, value);
             }
+            for (const [key, value] of scheduleLayoutParams(schedulesLayout)) {
+                params.set(key, value);
+            }
         } else {
             if (actionType) params.set('actionType', actionType);
             if (status) params.set('status', status);
@@ -341,6 +355,7 @@ export function ActivityClient({
         feedQuery,
         sessionsQuery,
         scheduleFilters,
+        schedulesLayout,
         actionType,
         status,
         debouncedSearch,
@@ -772,6 +787,8 @@ export function ActivityClient({
                         syncUrl={false}
                         filters={scheduleFilters}
                         onFiltersChange={setScheduleFilters}
+                        layout={schedulesLayout}
+                        onLayoutChange={setSchedulesLayout}
                         createTriggerRef={triggerCreateRef}
                     />
                     {/* Inbound triggers have no row of their own in that list —

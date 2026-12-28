@@ -5956,6 +5956,55 @@
                 "resumeRefused": "„{name}“ konnte nicht fortgesetzt werden. Die Seite mit seinem Zeitplan zeigt, was fehlt.",
                 "planLimit": "Ihr Tarif erlaubt keine weiteren geplanten Works. Pausieren Sie ein anderes oder ändern Sie Ihren Tarif.",
                 "openSchedule": "Zeitplan öffnen"
+            },
+            "calendar": {
+                "layout": {
+                    "label": "Darstellung der Zeitpläne",
+                    "list": "Liste",
+                    "calendar": "Kalender"
+                },
+                "loading": "Der Kalender wird geladen…",
+                "failedTitle": "Der Kalender konnte nicht geladen werden",
+                "failedBody": "Es wurde nichts geändert, und die Liste funktioniert weiter. Versuchen Sie es gleich noch einmal.",
+                "emptyWeek": "In dieser Woche läuft nichts",
+                "emptyMonth": "In diesem Monat läuft nichts",
+                "nextAt": "Der nächste geplante Zeitpunkt ist {when}.",
+                "nothingNext": "Kein Zeitplan hat einen kommenden Zeitpunkt.",
+                "jump": "Dorthin springen",
+                "times": "{count, plural, one {#-mal} other {#-mal}}",
+                "more": "+{count} weitere",
+                "fewer": "Weniger anzeigen",
+                "wholeDay": "Ganzer Tag",
+                "hour": "Stunde",
+                "week": "Woche",
+                "weekOf": "Woche vom {day}",
+                "chipName": "{schedule}, {when}, {outcome}",
+                "outcomes": {
+                    "upcoming": "Geplant",
+                    "paused": "Pausiert",
+                    "running": "Läuft",
+                    "ran": "Gelaufen",
+                    "failed": "Fehlgeschlagen",
+                    "didNotRun": "Nicht gelaufen",
+                    "unknown": "Unbekannt"
+                },
+                "reasons": {
+                    "pausedAtTheTime": "Der Zeitplan ist pausiert.",
+                    "noAgent": "Die Aufgabe wurde angelegt, aber es war kein Agent da, der sie ausführt.",
+                    "tooManyOpen": "Übersprungen: Zu viele Aufgaben dieses Zeitplans waren noch offen.",
+                    "cancelled": "Die Ausführung wurde abgebrochen.",
+                    "computerOffline": "Der Computer war offline.",
+                    "stillRunning": "Die vorherige Ausführung lief noch.",
+                    "syncSkipped": "Die Synchronisierung wurde übersprungen. Den Grund zeigt die Aktivität."
+                },
+                "unknownBody": "Nichts in den Aufzeichnungen sagt, ob es gelaufen ist.",
+                "plannedFor": "Geplant für {when}",
+                "openSchedule": "Zeitplan öffnen",
+                "openRun": "Ausführung öffnen",
+                "openRecord": "Ansehen, was passiert ist",
+                "cut": "Diese haben mehr Zeitpunkte, als hier Platz finden, daher werden nur die ersten gezeigt: {names}",
+                "eventDriven": "Zeitpläne, die durch ein Ereignis starten und hier keinen Zeitpunkt haben: {count}",
+                "degraded": "Ihre Zeitpunkte fehlen hier oder sind als unbekannt markiert."
             }
         },
         "activity": {

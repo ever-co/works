@@ -2,8 +2,10 @@
 
 import {
     schedulesAPI,
+    type GetScheduleCalendarParams,
     type GetSchedulePageParams,
     type GetSchedulesParams,
+    type ScheduleCalendar,
     type ScheduleCopy,
     type ScheduleEntry,
     type ScheduleHealthSummary,
@@ -99,6 +101,19 @@ export async function getSchedulePage(
         return { ok: true, page: await schedulesAPI.getPage(params) };
     } catch (error) {
         console.error('Failed to get schedule page:', error);
+        return { ok: false };
+    }
+}
+
+/** The times of the schedules inside a window. Read-only; never throws. */
+export async function getScheduleCalendar(
+    params: GetScheduleCalendarParams,
+): Promise<{ ok: true; calendar: ScheduleCalendar } | { ok: false }> {
+    await requireSession();
+    try {
+        return { ok: true, calendar: await schedulesAPI.getCalendar(params) };
+    } catch (error) {
+        console.error('Failed to get the schedule calendar:', error);
         return { ok: false };
     }
 }

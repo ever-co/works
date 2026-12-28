@@ -16639,6 +16639,55 @@
                 "resumeRefused": "Không thể tiếp tục “{name}”. Trang lịch trình của nó cho biết còn thiếu gì.",
                 "planLimit": "Gói của bạn không cho phép thêm Work có lịch trình. Hãy tạm dừng một Work khác hoặc đổi gói.",
                 "openSchedule": "Mở lịch trình của nó"
+            },
+            "calendar": {
+                "layout": {
+                    "label": "Cách hiển thị lịch trình",
+                    "list": "Danh sách",
+                    "calendar": "Lịch"
+                },
+                "loading": "Đang tải lịch…",
+                "failedTitle": "Không tải được lịch",
+                "failedBody": "Không có gì bị thay đổi và danh sách vẫn hoạt động. Hãy thử lại sau giây lát.",
+                "emptyWeek": "Không có gì chạy trong tuần này",
+                "emptyMonth": "Không có gì chạy trong tháng này",
+                "nextAt": "Thời điểm dự kiến tiếp theo là {when}.",
+                "nothingNext": "Không lịch trình nào có thời điểm sắp tới.",
+                "jump": "Đi tới đó",
+                "times": "{count, plural, other {# lần}}",
+                "more": "+{count} mục nữa",
+                "fewer": "Hiện ít hơn",
+                "wholeDay": "Cả ngày",
+                "hour": "Giờ",
+                "week": "Tuần",
+                "weekOf": "Tuần từ {day}",
+                "chipName": "{schedule}, {when}, {outcome}",
+                "outcomes": {
+                    "upcoming": "Dự kiến",
+                    "paused": "Tạm dừng",
+                    "running": "Đang chạy",
+                    "ran": "Đã chạy",
+                    "failed": "Thất bại",
+                    "didNotRun": "Không chạy",
+                    "unknown": "Không rõ"
+                },
+                "reasons": {
+                    "pausedAtTheTime": "Lịch trình đang tạm dừng.",
+                    "noAgent": "Task đã được tạo nhưng không có Agent nào để chạy.",
+                    "tooManyOpen": "Đã bỏ qua: quá nhiều Task của lịch trình này vẫn đang mở.",
+                    "cancelled": "Lượt chạy đã bị hủy.",
+                    "computerOffline": "Máy tính đang ngoại tuyến.",
+                    "stillRunning": "Lượt chạy trước đó vẫn chưa xong.",
+                    "syncSkipped": "Lần đồng bộ đã bị bỏ qua. Hoạt động cho biết lý do."
+                },
+                "unknownBody": "Không có ghi nhận nào cho biết nó đã chạy hay chưa.",
+                "plannedFor": "Dự kiến lúc {when}",
+                "openSchedule": "Mở lịch trình",
+                "openRun": "Mở lượt chạy",
+                "openRecord": "Xem nó đã làm gì",
+                "cut": "Các lịch trình này có nhiều thời điểm hơn chỗ hiển thị, nên chỉ những lần đầu được hiện: {names}",
+                "eventDriven": "Lịch trình kích hoạt theo sự kiện và không có thời điểm ở đây: {count}",
+                "degraded": "Thời điểm của chúng bị thiếu ở đây hoặc được đánh dấu là không rõ."
             }
         },
         "triggers": {

@@ -325,6 +325,7 @@ function entryOf(view: ScheduleView): ScheduleCalendarEntry {
         sourceType: view.sourceType,
         name: view.ownerName,
         link: view.ownerLink,
+        cadenceRaw: view.cadenceRaw,
         cadenceHuman: view.cadenceHuman,
         status: view.status,
         agentId: view.agentId ?? null,

@@ -6359,6 +6359,55 @@
                 "resumeRefused": "“{name}” could not be resumed. Its schedule page shows what is missing.",
                 "planLimit": "Your plan allows no more scheduled Works. Pause another one, or change your plan.",
                 "openSchedule": "Open its schedule"
+            },
+            "calendar": {
+                "layout": {
+                    "label": "How the schedules are shown",
+                    "list": "List",
+                    "calendar": "Calendar"
+                },
+                "loading": "Loading the calendar…",
+                "failedTitle": "The calendar could not be loaded",
+                "failedBody": "Nothing was changed, and the list still works. Try again in a moment.",
+                "emptyWeek": "Nothing runs in this week",
+                "emptyMonth": "Nothing runs in this month",
+                "nextAt": "The next planned time is {when}.",
+                "nothingNext": "No schedule has a time ahead of it.",
+                "jump": "Jump there",
+                "times": "{count, plural, one {# time} other {# times}}",
+                "more": "+{count} more",
+                "fewer": "Show fewer",
+                "wholeDay": "Whole day",
+                "hour": "Hour",
+                "week": "Week",
+                "weekOf": "Week of {day}",
+                "chipName": "{schedule}, {when}, {outcome}",
+                "outcomes": {
+                    "upcoming": "Planned",
+                    "paused": "Paused",
+                    "running": "Running",
+                    "ran": "Ran",
+                    "failed": "Failed",
+                    "didNotRun": "Did not run",
+                    "unknown": "Unknown"
+                },
+                "reasons": {
+                    "pausedAtTheTime": "The schedule is paused.",
+                    "noAgent": "The Task was made, but no Agent was there to run it.",
+                    "tooManyOpen": "Skipped: too many Tasks of this schedule were still open.",
+                    "cancelled": "The run was cancelled.",
+                    "computerOffline": "The computer was offline.",
+                    "stillRunning": "The run before it was still going.",
+                    "syncSkipped": "The sync was skipped. Activity shows the reason."
+                },
+                "unknownBody": "Nothing on record says whether it ran.",
+                "plannedFor": "Planned for {when}",
+                "openSchedule": "Open the schedule",
+                "openRun": "Open the run",
+                "openRecord": "See what it did",
+                "cut": "These have more times than fit here, so only the first ones are shown: {names}",
+                "eventDriven": "Schedules that run on an event and have no time here: {count}",
+                "degraded": "Their times are missing here, or marked as unknown."
             }
         },
         "activity": {

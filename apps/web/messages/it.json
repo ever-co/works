@@ -16639,6 +16639,55 @@
                 "resumeRefused": "Impossibile riprendere “{name}”. La pagina della sua pianificazione mostra che cosa manca.",
                 "planLimit": "Il tuo piano non consente altri Work pianificati. Mettine in pausa un altro o cambia piano.",
                 "openSchedule": "Apri la sua pianificazione"
+            },
+            "calendar": {
+                "layout": {
+                    "label": "Come vengono mostrate le pianificazioni",
+                    "list": "Elenco",
+                    "calendar": "Calendario"
+                },
+                "loading": "Caricamento del calendario…",
+                "failedTitle": "Impossibile caricare il calendario",
+                "failedBody": "Non è stato modificato nulla e l’elenco funziona ancora. Riprova tra un momento.",
+                "emptyWeek": "In questa settimana non viene eseguito nulla",
+                "emptyMonth": "In questo mese non viene eseguito nulla",
+                "nextAt": "Il prossimo orario previsto è {when}.",
+                "nothingNext": "Nessuna pianificazione ha un orario futuro.",
+                "jump": "Vai a quella data",
+                "times": "{count, plural, one {# volta} other {# volte}}",
+                "more": "+{count} in più",
+                "fewer": "Mostra meno",
+                "wholeDay": "Tutto il giorno",
+                "hour": "Ora",
+                "week": "Settimana",
+                "weekOf": "Settimana del {day}",
+                "chipName": "{schedule}, {when}, {outcome}",
+                "outcomes": {
+                    "upcoming": "Prevista",
+                    "paused": "In pausa",
+                    "running": "In esecuzione",
+                    "ran": "Eseguita",
+                    "failed": "Non riuscita",
+                    "didNotRun": "Non eseguita",
+                    "unknown": "Sconosciuto"
+                },
+                "reasons": {
+                    "pausedAtTheTime": "La pianificazione è in pausa.",
+                    "noAgent": "Il task è stato creato, ma non c’era nessun agente a eseguirlo.",
+                    "tooManyOpen": "Saltata: troppi task di questa pianificazione erano ancora aperti.",
+                    "cancelled": "L’esecuzione è stata annullata.",
+                    "computerOffline": "Il computer era offline.",
+                    "stillRunning": "L’esecuzione precedente era ancora in corso.",
+                    "syncSkipped": "La sincronizzazione è stata saltata. L’attività ne mostra il motivo."
+                },
+                "unknownBody": "Nessuna registrazione dice se è stata eseguita.",
+                "plannedFor": "Prevista per {when}",
+                "openSchedule": "Apri la pianificazione",
+                "openRun": "Apri l’esecuzione",
+                "openRecord": "Guarda cosa ha fatto",
+                "cut": "Queste hanno più orari di quanti ne entrino qui, quindi sono mostrati solo i primi: {names}",
+                "eventDriven": "Pianificazioni che si attivano con un evento e qui non hanno un orario: {count}",
+                "degraded": "I loro orari mancano qui o sono indicati come sconosciuti."
             }
         },
         "triggers": {
