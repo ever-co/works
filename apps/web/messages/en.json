@@ -6096,6 +6096,7 @@
                 "repositories": "Repositories",
                 "agentPlugins": "Agent Plugins",
                 "everPlatform": "Ever Platform",
+                "models": "Models",
                 "safety": "Safety"
             },
             "appLauncher": {
@@ -7790,6 +7791,114 @@
                     "insecureTransport": "Unencrypted",
                     "insecureTransportWarning": "Credentials are sent unencrypted over http://.",
                     "httpsRequiredHint": "These credentials are only sent to an https:// address (always for credential references, and for any credential when your organization requires https). Change the server URL to https://."
+                }
+            },
+            "models": {
+                "title": "Models",
+                "subtitle": "Your accounts with AI providers, and the order your agents use them in.",
+                "readOnly": "Only workspace admins can change these accounts.",
+                "orderHint": "For each provider, agents use the first account that works. If it is paused, has expired or its key is refused, the next calls use the one below it.",
+                "providersError": "The list of AI providers couldn't be read, so no account can be added or checked right now.",
+                "providerMissing": "This provider is no longer installed. Its accounts are kept, but no call uses them.",
+                "secretHelp": "Stored encrypted. Nobody can read it again, not even you.",
+                "actions": {
+                    "add": "Add account",
+                    "check": "Check now",
+                    "rename": "Rename",
+                    "replaceKey": "Replace key",
+                    "moveUp": "Move up",
+                    "moveDown": "Move down",
+                    "pause": "Pause",
+                    "resume": "Resume",
+                    "remove": "Remove",
+                    "cancel": "Cancel"
+                },
+                "empty": {
+                    "title": "No provider accounts yet",
+                    "body": "Add one and all your agents can use it. The provider bills you directly.",
+                    "action": "Add your first account",
+                    "noProviders": "No installed AI provider takes accounts."
+                },
+                "loadError": {
+                    "title": "Your provider accounts couldn't be loaded",
+                    "body": "Your agents are not affected: they keep using the accounts they have.",
+                    "retry": "Try again"
+                },
+                "limit": {
+                    "provider": "{provider} has the most accounts it can have here: {limit, number}. Remove one before you add another.",
+                    "workspace": "This workspace has the most provider accounts it can have: {limit, number}. Remove one before you add another."
+                },
+                "row": {
+                    "inUse": "Used first",
+                    "checked": "Checked {when}",
+                    "used": "Last used {when}",
+                    "neverUsed": "Never used",
+                    "menu": "Actions for {name}"
+                },
+                "health": {
+                    "working": "Working",
+                    "expiring": "Expires {date}",
+                    "expiringSoon": "Expires soon",
+                    "expired": "Expired",
+                    "invalid": "Key refused",
+                    "paused": "Paused",
+                    "unknown": "Couldn't be checked",
+                    "notChecked": "Not checked yet"
+                },
+                "fields": {
+                    "name": "Account name",
+                    "nameHelp": "So you can tell your accounts apart, for example “Company key”."
+                },
+                "add": {
+                    "title": "Add an account",
+                    "titleFor": "Add an account for {provider}",
+                    "provider": "AI provider",
+                    "position": "Position",
+                    "first": "First: used before the others",
+                    "last": "Last: used when none of the others works",
+                    "billing": "What agents use on this account is billed to you by {provider}.",
+                    "submit": "Check and add",
+                    "checking": "Checking with {provider}…"
+                },
+                "rename": {
+                    "title": "Rename account",
+                    "submit": "Save name"
+                },
+                "replace": {
+                    "title": "Replace the key of {name}",
+                    "help": "The account keeps its name, its place and its history. If {provider} refuses the new key, the old one stays.",
+                    "submit": "Check and replace"
+                },
+                "remove": {
+                    "title": "Remove {name}?",
+                    "next": "Calls to {provider} will use {next} instead.",
+                    "none": "No other account for {provider} works. Calls will use the key in the provider's own settings under Plugins, if there is one.",
+                    "unchanged": "Agents don't use this account right now, so their calls don't change.",
+                    "key": "The stored key is deleted and can't be brought back.",
+                    "submit": "Remove account"
+                },
+                "messages": {
+                    "added": "{name} is added. {provider} accepted the key.",
+                    "renamed": "Name saved.",
+                    "replaced": "Key replaced. {provider} accepted it.",
+                    "moved": "Order saved.",
+                    "paused": "{name} is paused. Agents skip it until you resume it.",
+                    "resumed": "{name} is in use again.",
+                    "removed": "{name} is removed.",
+                    "checkWorking": "{name} works.",
+                    "checkRefused": "{provider} refused the key of {name}. Replace the key to use this account again.",
+                    "checkExpired": "The key of {name} has expired. Replace the key to use this account again.",
+                    "checkUnknown": "{provider} couldn't be checked right now. Try again in a few minutes."
+                },
+                "errors": {
+                    "keyRefused": "{provider} didn't accept this key or couldn't be reached. Nothing was saved. Check the key and try again.",
+                    "duplicateName": "You already have an account called {name}. Choose another name.",
+                    "staleOrder": "Someone changed the order in the meantime. The list is up to date again, so repeat your change.",
+                    "accountGone": "This account was removed in the meantime.",
+                    "missingKey": "Enter the key.",
+                    "missingName": "Give the account a name.",
+                    "providerGone": "This provider is no longer installed.",
+                    "generic": "That didn't work. Try again."
                 }
             },
             "repositories": {

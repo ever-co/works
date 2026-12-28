@@ -5766,6 +5766,7 @@
                 "repositories": "Repositorios",
                 "agentPlugins": "Complementos de agente",
                 "everPlatform": "Ever Platform",
+                "models": "Modelos",
                 "safety": "Seguridad de los agentes"
             },
             "appLauncher": {
@@ -7460,6 +7461,114 @@
                     "insecureTransport": "Sin cifrar",
                     "insecureTransportWarning": "Las credenciales se envían sin cifrar por http://.",
                     "httpsRequiredHint": "Estas credenciales solo se envían a una dirección https:// (siempre en el caso de las referencias de credenciales y, para cualquier credencial, cuando tu organización exige https). Cambia la URL del servidor a https://."
+                }
+            },
+            "models": {
+                "title": "Modelos",
+                "subtitle": "Tus cuentas con los proveedores de IA y el orden en que las usan tus agentes.",
+                "readOnly": "Solo los administradores del espacio de trabajo pueden cambiar estas cuentas.",
+                "orderHint": "Con cada proveedor, los agentes usan la primera cuenta que funciona. Si está en pausa, ha caducado o se rechaza su clave, las siguientes llamadas usan la que está debajo.",
+                "providersError": "No se pudo leer la lista de proveedores de IA, así que ahora mismo no se puede añadir ni comprobar ninguna cuenta.",
+                "providerMissing": "Este proveedor ya no está instalado. Sus cuentas se conservan, pero ninguna llamada las usa.",
+                "secretHelp": "Se guarda cifrada. Nadie puede volver a leerla, ni siquiera tú.",
+                "actions": {
+                    "add": "Añadir cuenta",
+                    "check": "Comprobar ahora",
+                    "rename": "Cambiar nombre",
+                    "replaceKey": "Sustituir clave",
+                    "moveUp": "Subir",
+                    "moveDown": "Bajar",
+                    "pause": "Pausar",
+                    "resume": "Reanudar",
+                    "remove": "Quitar",
+                    "cancel": "Cancelar"
+                },
+                "empty": {
+                    "title": "Aún no hay cuentas de proveedores",
+                    "body": "Añade una y todos tus agentes podrán usarla. El proveedor te factura directamente.",
+                    "action": "Añadir tu primera cuenta",
+                    "noProviders": "Ningún proveedor de IA instalado admite cuentas."
+                },
+                "loadError": {
+                    "title": "No se pudieron cargar tus cuentas de proveedores",
+                    "body": "Tus agentes no se ven afectados: siguen usando las cuentas que tienen.",
+                    "retry": "Reintentar"
+                },
+                "limit": {
+                    "provider": "{provider} tiene aquí el máximo de cuentas: {limit, number}. Quita una antes de añadir otra.",
+                    "workspace": "Este espacio de trabajo tiene el máximo de cuentas de proveedores: {limit, number}. Quita una antes de añadir otra."
+                },
+                "row": {
+                    "inUse": "Se usa primero",
+                    "checked": "Comprobada {when}",
+                    "used": "Último uso {when}",
+                    "neverUsed": "Nunca usada",
+                    "menu": "Acciones para {name}"
+                },
+                "health": {
+                    "working": "Funciona",
+                    "expiring": "Caduca: {date}",
+                    "expiringSoon": "Caduca pronto",
+                    "expired": "Caducada",
+                    "invalid": "Clave rechazada",
+                    "paused": "En pausa",
+                    "unknown": "No se pudo comprobar",
+                    "notChecked": "Aún sin comprobar"
+                },
+                "fields": {
+                    "name": "Nombre de la cuenta",
+                    "nameHelp": "Para distinguir tus cuentas, por ejemplo «Clave de la empresa»."
+                },
+                "add": {
+                    "title": "Añadir una cuenta",
+                    "titleFor": "Añadir una cuenta para {provider}",
+                    "provider": "Proveedor de IA",
+                    "position": "Posición",
+                    "first": "Primera: se usa antes que las demás",
+                    "last": "Última: se usa cuando ninguna de las demás funciona",
+                    "billing": "Lo que los agentes consumen con esta cuenta te lo factura {provider}.",
+                    "submit": "Comprobar y añadir",
+                    "checking": "Comprobando con {provider}…"
+                },
+                "rename": {
+                    "title": "Cambiar el nombre de la cuenta",
+                    "submit": "Guardar nombre"
+                },
+                "replace": {
+                    "title": "Sustituir la clave de {name}",
+                    "help": "La cuenta conserva su nombre, su lugar y su historial. Si {provider} rechaza la clave nueva, se queda la anterior.",
+                    "submit": "Comprobar y sustituir"
+                },
+                "remove": {
+                    "title": "¿Quitar {name}?",
+                    "next": "Las llamadas a {provider} usarán {next} en su lugar.",
+                    "none": "Ninguna otra cuenta de {provider} funciona. Las llamadas usarán la clave de los ajustes del proveedor, en Complementos, si hay una.",
+                    "unchanged": "Los agentes no usan esta cuenta ahora mismo, así que sus llamadas no cambian.",
+                    "key": "La clave guardada se elimina y no se puede recuperar.",
+                    "submit": "Quitar cuenta"
+                },
+                "messages": {
+                    "added": "{name} se ha añadido. {provider} aceptó la clave.",
+                    "renamed": "Nombre guardado.",
+                    "replaced": "Clave sustituida. {provider} la aceptó.",
+                    "moved": "Orden guardado.",
+                    "paused": "{name} está en pausa. Los agentes la omiten hasta que la reanudes.",
+                    "resumed": "{name} vuelve a usarse.",
+                    "removed": "{name} se ha quitado.",
+                    "checkWorking": "{name} funciona.",
+                    "checkRefused": "{provider} rechazó la clave de {name}. Sustituye la clave para volver a usar esta cuenta.",
+                    "checkExpired": "La clave de {name} ha caducado. Sustituye la clave para volver a usar esta cuenta.",
+                    "checkUnknown": "No se pudo comprobar {provider} ahora mismo. Inténtalo de nuevo en unos minutos."
+                },
+                "errors": {
+                    "keyRefused": "{provider} no aceptó esta clave o no respondió. No se guardó nada. Revisa la clave e inténtalo de nuevo.",
+                    "duplicateName": "Ya tienes una cuenta llamada {name}. Elige otro nombre.",
+                    "staleOrder": "Alguien cambió el orden mientras tanto. La lista vuelve a estar al día, así que repite tu cambio.",
+                    "accountGone": "Esta cuenta se quitó mientras tanto.",
+                    "missingKey": "Escribe la clave.",
+                    "missingName": "Ponle un nombre a la cuenta.",
+                    "providerGone": "Este proveedor ya no está instalado.",
+                    "generic": "No ha funcionado. Inténtalo de nuevo."
                 }
             },
             "repositories": {

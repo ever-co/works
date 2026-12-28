@@ -5500,6 +5500,7 @@
                 "repositories": "Kho lưu trữ",
                 "agentPlugins": "Plugin Agent",
                 "everPlatform": "Ever Platform",
+                "models": "Mô hình",
                 "safety": "An toàn"
             },
             "appLauncher": {
@@ -7194,6 +7195,114 @@
                     "insecureTransport": "Không mã hóa",
                     "insecureTransportWarning": "Thông tin xác thực được gửi qua http:// mà không mã hóa.",
                     "httpsRequiredHint": "Các thông tin xác thực này chỉ được gửi đến địa chỉ https:// (luôn áp dụng với tham chiếu thông tin xác thực, và với mọi thông tin xác thực khi tổ chức của bạn yêu cầu https). Hãy đổi URL máy chủ sang https://."
+                }
+            },
+            "models": {
+                "title": "Mô hình",
+                "subtitle": "Các tài khoản của bạn ở nhà cung cấp AI và thứ tự Agent của bạn dùng chúng.",
+                "readOnly": "Chỉ quản trị viên không gian làm việc mới có thể thay đổi các tài khoản này.",
+                "orderHint": "Với mỗi nhà cung cấp, Agent dùng tài khoản đầu tiên hoạt động được. Nếu tài khoản đó bị tạm dừng, hết hạn hoặc khóa bị từ chối, các lệnh gọi tiếp theo dùng tài khoản bên dưới.",
+                "providersError": "Không đọc được danh sách nhà cung cấp AI nên hiện chưa thể thêm hay kiểm tra tài khoản nào.",
+                "providerMissing": "Nhà cung cấp này không còn được cài đặt. Các tài khoản vẫn được giữ lại nhưng không lệnh gọi nào dùng chúng.",
+                "secretHelp": "Được lưu ở dạng mã hóa. Không ai đọc lại được, kể cả bạn.",
+                "actions": {
+                    "add": "Thêm tài khoản",
+                    "check": "Kiểm tra ngay",
+                    "rename": "Đổi tên",
+                    "replaceKey": "Thay khóa",
+                    "moveUp": "Chuyển lên",
+                    "moveDown": "Chuyển xuống",
+                    "pause": "Tạm dừng",
+                    "resume": "Tiếp tục",
+                    "remove": "Gỡ bỏ",
+                    "cancel": "Hủy"
+                },
+                "empty": {
+                    "title": "Chưa có tài khoản nhà cung cấp nào",
+                    "body": "Thêm một tài khoản để tất cả Agent của bạn dùng được. Nhà cung cấp tính phí trực tiếp với bạn.",
+                    "action": "Thêm tài khoản đầu tiên của bạn",
+                    "noProviders": "Không có nhà cung cấp AI nào đã cài đặt nhận tài khoản."
+                },
+                "loadError": {
+                    "title": "Không tải được các tài khoản nhà cung cấp của bạn",
+                    "body": "Agent của bạn không bị ảnh hưởng: chúng vẫn dùng các tài khoản hiện có.",
+                    "retry": "Thử lại"
+                },
+                "limit": {
+                    "provider": "{provider} đã có số tài khoản tối đa ở đây: {limit, number}. Hãy gỡ một tài khoản trước khi thêm tài khoản khác.",
+                    "workspace": "Không gian làm việc này đã có số tài khoản nhà cung cấp tối đa: {limit, number}. Hãy gỡ một tài khoản trước khi thêm tài khoản khác."
+                },
+                "row": {
+                    "inUse": "Được dùng trước",
+                    "checked": "Đã kiểm tra {when}",
+                    "used": "Dùng lần cuối {when}",
+                    "neverUsed": "Chưa dùng lần nào",
+                    "menu": "Thao tác cho {name}"
+                },
+                "health": {
+                    "working": "Hoạt động",
+                    "expiring": "Hết hạn {date}",
+                    "expiringSoon": "Sắp hết hạn",
+                    "expired": "Đã hết hạn",
+                    "invalid": "Khóa bị từ chối",
+                    "paused": "Đã tạm dừng",
+                    "unknown": "Không kiểm tra được",
+                    "notChecked": "Chưa kiểm tra"
+                },
+                "fields": {
+                    "name": "Tên tài khoản",
+                    "nameHelp": "Để bạn phân biệt các tài khoản, ví dụ “Khóa công ty”."
+                },
+                "add": {
+                    "title": "Thêm tài khoản",
+                    "titleFor": "Thêm tài khoản cho {provider}",
+                    "provider": "Nhà cung cấp AI",
+                    "position": "Vị trí",
+                    "first": "Đầu tiên: được dùng trước các tài khoản khác",
+                    "last": "Cuối cùng: được dùng khi không tài khoản nào khác hoạt động",
+                    "billing": "Phần Agent sử dụng qua tài khoản này do {provider} tính phí với bạn.",
+                    "submit": "Kiểm tra và thêm",
+                    "checking": "Đang kiểm tra với {provider}…"
+                },
+                "rename": {
+                    "title": "Đổi tên tài khoản",
+                    "submit": "Lưu tên"
+                },
+                "replace": {
+                    "title": "Thay khóa của {name}",
+                    "help": "Tài khoản giữ nguyên tên, vị trí và lịch sử. Nếu {provider} từ chối khóa mới, khóa cũ vẫn được giữ.",
+                    "submit": "Kiểm tra và thay"
+                },
+                "remove": {
+                    "title": "Gỡ {name}?",
+                    "next": "Các lệnh gọi tới {provider} sẽ dùng {next}.",
+                    "none": "Không còn tài khoản nào khác của {provider} hoạt động. Các lệnh gọi sẽ dùng khóa trong phần cài đặt của nhà cung cấp ở mục Plugin, nếu có.",
+                    "unchanged": "Hiện Agent không dùng tài khoản này nên các lệnh gọi không thay đổi.",
+                    "key": "Khóa đã lưu sẽ bị xóa và không thể khôi phục.",
+                    "submit": "Gỡ tài khoản"
+                },
+                "messages": {
+                    "added": "Đã thêm {name}. {provider} đã chấp nhận khóa.",
+                    "renamed": "Đã lưu tên.",
+                    "replaced": "Đã thay khóa. {provider} đã chấp nhận khóa mới.",
+                    "moved": "Đã lưu thứ tự.",
+                    "paused": "{name} đã tạm dừng. Agent bỏ qua tài khoản này cho đến khi bạn tiếp tục.",
+                    "resumed": "{name} được dùng trở lại.",
+                    "removed": "Đã gỡ {name}.",
+                    "checkWorking": "{name} hoạt động.",
+                    "checkRefused": "{provider} đã từ chối khóa của {name}. Hãy thay khóa để dùng lại tài khoản này.",
+                    "checkExpired": "Khóa của {name} đã hết hạn. Hãy thay khóa để dùng lại tài khoản này.",
+                    "checkUnknown": "Hiện không kiểm tra được {provider}. Hãy thử lại sau vài phút."
+                },
+                "errors": {
+                    "keyRefused": "{provider} không chấp nhận khóa này hoặc không phản hồi. Chưa lưu gì. Hãy kiểm tra khóa rồi thử lại.",
+                    "duplicateName": "Bạn đã có tài khoản tên {name}. Hãy chọn tên khác.",
+                    "staleOrder": "Có người đã đổi thứ tự trong lúc đó. Danh sách đã được cập nhật, hãy thực hiện lại thay đổi của bạn.",
+                    "accountGone": "Tài khoản này đã bị gỡ trong lúc đó.",
+                    "missingKey": "Hãy nhập khóa.",
+                    "missingName": "Hãy đặt tên cho tài khoản.",
+                    "providerGone": "Nhà cung cấp này không còn được cài đặt.",
+                    "generic": "Không thực hiện được. Hãy thử lại."
                 }
             },
             "repositories": {

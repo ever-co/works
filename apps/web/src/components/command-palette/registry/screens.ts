@@ -2,6 +2,7 @@ import {
     Activity,
     Bot,
     Brain,
+    BrainCircuit,
     Calendar,
     CalendarClock,
     Compass,
@@ -247,6 +248,13 @@ export const DASHBOARD_SCREENS: readonly PaletteScreen[] = [
         href: ROUTES.DASHBOARD_SETTINGS_AGENT_PLUGINS,
         icon: Plug,
         title: (t) => t('dashboard.settings.tabs.agentPlugins'),
+        breadcrumb: settings,
+    },
+    {
+        id: 'settings.models',
+        href: ROUTES.DASHBOARD_SETTINGS_MODELS,
+        icon: BrainCircuit,
+        title: (t) => t('dashboard.settings.tabs.models'),
         breadcrumb: settings,
     },
     {

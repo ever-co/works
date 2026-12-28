@@ -5500,6 +5500,7 @@
                 "repositories": "仓库",
                 "agentPlugins": "智能体插件",
                 "everPlatform": "Ever Platform",
+                "models": "模型",
                 "safety": "智能体安全"
             },
             "appLauncher": {
@@ -7194,6 +7195,114 @@
                     "insecureTransport": "未加密",
                     "insecureTransportWarning": "凭据通过 http:// 以未加密方式发送。",
                     "httpsRequiredHint": "这些凭据只会发送到 https:// 地址（凭据引用始终如此；如果您的组织要求 https，则所有凭据均如此）。请将服务器 URL 改为 https://。"
+                }
+            },
+            "models": {
+                "title": "模型",
+                "subtitle": "您在 AI 提供商处的账户，以及智能体使用它们的顺序。",
+                "readOnly": "只有工作区管理员可以更改这些账户。",
+                "orderHint": "对于每个提供商，智能体使用第一个可用的账户。如果该账户已暂停、已过期或密钥被拒绝，之后的调用会使用它下面的账户。",
+                "providersError": "无法读取 AI 提供商列表，因此现在无法添加或检查账户。",
+                "providerMissing": "此提供商已不再安装。它的账户仍会保留，但不会被任何调用使用。",
+                "secretHelp": "加密存储。任何人都无法再次读取，包括您自己。",
+                "actions": {
+                    "add": "添加账户",
+                    "check": "立即检查",
+                    "rename": "重命名",
+                    "replaceKey": "更换密钥",
+                    "moveUp": "上移",
+                    "moveDown": "下移",
+                    "pause": "暂停",
+                    "resume": "恢复",
+                    "remove": "移除",
+                    "cancel": "取消"
+                },
+                "empty": {
+                    "title": "还没有提供商账户",
+                    "body": "添加一个账户后，您的所有智能体都可以使用它。费用由提供商直接向您收取。",
+                    "action": "添加您的第一个账户",
+                    "noProviders": "已安装的 AI 提供商都不支持账户。"
+                },
+                "loadError": {
+                    "title": "无法加载您的提供商账户",
+                    "body": "您的智能体不受影响，会继续使用现有的账户。",
+                    "retry": "重试"
+                },
+                "limit": {
+                    "provider": "{provider} 在这里的账户数已达上限：{limit, number}。请先移除一个，再添加新的账户。",
+                    "workspace": "此工作区的提供商账户数已达上限：{limit, number}。请先移除一个，再添加新的账户。"
+                },
+                "row": {
+                    "inUse": "优先使用",
+                    "checked": "检查于 {when}",
+                    "used": "上次使用 {when}",
+                    "neverUsed": "从未使用",
+                    "menu": "{name} 的操作"
+                },
+                "health": {
+                    "working": "正常",
+                    "expiring": "{date} 到期",
+                    "expiringSoon": "即将到期",
+                    "expired": "已过期",
+                    "invalid": "密钥被拒绝",
+                    "paused": "已暂停",
+                    "unknown": "无法检查",
+                    "notChecked": "尚未检查"
+                },
+                "fields": {
+                    "name": "账户名称",
+                    "nameHelp": "方便您区分各个账户，例如“公司密钥”。"
+                },
+                "add": {
+                    "title": "添加账户",
+                    "titleFor": "为 {provider} 添加账户",
+                    "provider": "AI 提供商",
+                    "position": "位置",
+                    "first": "首位：先于其他账户使用",
+                    "last": "末位：其他账户都不可用时使用",
+                    "billing": "智能体使用此账户产生的费用由 {provider} 向您收取。",
+                    "submit": "检查并添加",
+                    "checking": "正在向 {provider} 检查…"
+                },
+                "rename": {
+                    "title": "重命名账户",
+                    "submit": "保存名称"
+                },
+                "replace": {
+                    "title": "更换 {name} 的密钥",
+                    "help": "账户的名称、位置和历史记录都会保留。如果 {provider} 拒绝新密钥，则继续保留旧密钥。",
+                    "submit": "检查并更换"
+                },
+                "remove": {
+                    "title": "移除 {name}？",
+                    "next": "对 {provider} 的调用将改用 {next}。",
+                    "none": "{provider} 没有其他可用的账户。如果“插件”下该提供商的设置中有密钥，调用将使用该密钥。",
+                    "unchanged": "智能体目前没有使用此账户，因此它们的调用不会改变。",
+                    "key": "已存储的密钥将被删除，且无法恢复。",
+                    "submit": "移除账户"
+                },
+                "messages": {
+                    "added": "已添加 {name}。{provider} 接受了该密钥。",
+                    "renamed": "名称已保存。",
+                    "replaced": "密钥已更换。{provider} 接受了新密钥。",
+                    "moved": "顺序已保存。",
+                    "paused": "{name} 已暂停。在您恢复之前，智能体会跳过它。",
+                    "resumed": "{name} 已重新启用。",
+                    "removed": "已移除 {name}。",
+                    "checkWorking": "{name} 可以正常使用。",
+                    "checkRefused": "{provider} 拒绝了 {name} 的密钥。更换密钥后即可再次使用此账户。",
+                    "checkExpired": "{name} 的密钥已过期。更换密钥后即可再次使用此账户。",
+                    "checkUnknown": "现在无法检查 {provider}。请几分钟后重试。"
+                },
+                "errors": {
+                    "keyRefused": "{provider} 没有接受此密钥，或者无法连接。未保存任何内容。请检查密钥后重试。",
+                    "duplicateName": "您已经有一个名为 {name} 的账户。请选择其他名称。",
+                    "staleOrder": "在此期间有人更改了顺序。列表已是最新，请重新进行更改。",
+                    "accountGone": "此账户已在此期间被移除。",
+                    "missingKey": "请输入密钥。",
+                    "missingName": "请为账户命名。",
+                    "providerGone": "此提供商已不再安装。",
+                    "generic": "操作未成功，请重试。"
                 }
             },
             "repositories": {

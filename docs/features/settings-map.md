@@ -36,6 +36,7 @@ keeps what you typed and a message says what to do: try again, or first check wh
 | **Environments**    | Named, publishable runtime recipes — pip and npm packages plus a networking posture — that you assign to an Agent. See [Environments](./environments.md).                                                                                                                                                |
 | **Connections**     | External MCP servers your Agents may call as tools. Auth header values are stored encrypted and never shown again. See [MCP Connections](./mcp-connections.md).                                                                                                                                          |
 | **Agent Plugins**   | Packages in the open Agent Plugins format that add skills and MCP servers to this workspace. See [Agent Plugins](./agent-plugins.md).                                                                                                                                                                    |
+| **Models**          | This workspace's accounts with AI providers: which key is used first, which one takes its place, and which one is broken. See [below](#several-accounts-for-one-ai-provider).                                                                                                                            |
 | **Digest**          | Scheduled activity briefings and their cadence. The personal digest and the organization digest are separate settings — turning one on never changes the other.                                                                                                                                          |
 | **Ever Platform**   | This installation's connection to Ever Platform and its anonymous usage statistics. Listed while the API has that module; only a platform administrator can change anything there. See [Anonymous usage statistics](../ever-platform/anonymous-statistics.md).                                           |
 | **Notifications**   | The event × channel preference grid, plus the optional Novu inbox embed. Each switch saves as soon as you change it, with quiet hours and **Reset to recommended** on the same page. See [Notifications](./notifications.md).                                                                            |
@@ -108,6 +109,24 @@ the API:
 The rest of the feature — outbound and inbound addresses, provider plugins,
 routing rules, per-Agent assignment — is described in
 [Agent Email & Inboxes](./agent-email.md).
+
+### Several accounts for one AI provider
+
+**Settings → Models** (`/settings/models`) holds the accounts of the workspace you are in, grouped by AI provider and
+numbered in the order they are used. Agents use the first account that works. When it is paused, has expired or its
+key was refused, the next calls use the one below it; the row marked **Used first** is the one that answers now.
+
+- **Add account** asks for a name and the provider's own secret fields, and checks the key with the provider before
+  anything is saved. A stored key is never shown again, to anyone.
+- The menu of a row has **Move up**, **Move down**, **Check now**, **Rename**, **Replace key**, **Pause** and
+  **Remove**. Replacing a key keeps the name, the place and the history of the account; removing one says first which
+  account the calls use afterwards.
+- A provider can have up to 8 accounts and a workspace up to 32.
+- In an organization everybody can see the accounts; where the installation enforces the admin role, only admins can
+  change them.
+
+A key set for a Work itself still wins for that Work. Without a working account, calls use the key in the provider's
+own settings under **Plugins**, as before.
 
 ## The Plugins section
 

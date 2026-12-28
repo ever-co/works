@@ -5766,6 +5766,7 @@
                 "repositories": "Repositories",
                 "agentPlugins": "Agent-Plugins",
                 "everPlatform": "Ever Platform",
+                "models": "Modelle",
                 "safety": "Agentensicherheit"
             },
             "appLauncher": {
@@ -7460,6 +7461,114 @@
                     "insecureTransport": "Unverschlüsselt",
                     "insecureTransportWarning": "Anmeldedaten werden unverschlüsselt über http:// gesendet.",
                     "httpsRequiredHint": "Diese Anmeldedaten werden nur an eine https://-Adresse gesendet (bei Verweisen auf Anmeldedaten immer, bei allen anderen Anmeldedaten, wenn Ihre Organisation https verlangt). Ändern Sie die Server-URL auf https://."
+                }
+            },
+            "models": {
+                "title": "Modelle",
+                "subtitle": "Ihre Konten bei KI-Anbietern und die Reihenfolge, in der Ihre Agenten sie nutzen.",
+                "readOnly": "Nur Admins des Arbeitsbereichs können diese Konten ändern.",
+                "orderHint": "Agenten nutzen bei jedem Anbieter das erste Konto, das funktioniert. Ist es pausiert, abgelaufen oder wird sein Schlüssel abgelehnt, nutzen die nächsten Aufrufe das Konto darunter.",
+                "providersError": "Die Liste der KI-Anbieter konnte nicht gelesen werden. Deshalb lässt sich gerade kein Konto hinzufügen oder prüfen.",
+                "providerMissing": "Dieser Anbieter ist nicht mehr installiert. Seine Konten bleiben erhalten, aber kein Aufruf nutzt sie.",
+                "secretHelp": "Wird verschlüsselt gespeichert. Niemand kann den Wert wieder lesen, auch Sie nicht.",
+                "actions": {
+                    "add": "Konto hinzufügen",
+                    "check": "Jetzt prüfen",
+                    "rename": "Umbenennen",
+                    "replaceKey": "Schlüssel ersetzen",
+                    "moveUp": "Nach oben",
+                    "moveDown": "Nach unten",
+                    "pause": "Pausieren",
+                    "resume": "Fortsetzen",
+                    "remove": "Entfernen",
+                    "cancel": "Abbrechen"
+                },
+                "empty": {
+                    "title": "Noch keine Konten bei Anbietern",
+                    "body": "Fügen Sie eines hinzu, und alle Ihre Agenten können es nutzen. Der Anbieter rechnet direkt mit Ihnen ab.",
+                    "action": "Erstes Konto hinzufügen",
+                    "noProviders": "Kein installierter KI-Anbieter nimmt Konten an."
+                },
+                "loadError": {
+                    "title": "Ihre Konten bei Anbietern konnten nicht geladen werden",
+                    "body": "Ihre Agenten sind nicht betroffen: Sie nutzen weiter die vorhandenen Konten.",
+                    "retry": "Erneut versuchen"
+                },
+                "limit": {
+                    "provider": "{provider} hat hier die höchste Zahl an Konten erreicht: {limit, number}. Entfernen Sie eines, bevor Sie ein weiteres hinzufügen.",
+                    "workspace": "Dieser Arbeitsbereich hat die höchste Zahl an Konten bei Anbietern erreicht: {limit, number}. Entfernen Sie eines, bevor Sie ein weiteres hinzufügen."
+                },
+                "row": {
+                    "inUse": "Wird zuerst genutzt",
+                    "checked": "Geprüft {when}",
+                    "used": "Zuletzt genutzt {when}",
+                    "neverUsed": "Nie genutzt",
+                    "menu": "Aktionen für {name}"
+                },
+                "health": {
+                    "working": "Funktioniert",
+                    "expiring": "Läuft ab: {date}",
+                    "expiringSoon": "Läuft bald ab",
+                    "expired": "Abgelaufen",
+                    "invalid": "Schlüssel abgelehnt",
+                    "paused": "Pausiert",
+                    "unknown": "Prüfung nicht möglich",
+                    "notChecked": "Noch nicht geprüft"
+                },
+                "fields": {
+                    "name": "Name des Kontos",
+                    "nameHelp": "Damit Sie Ihre Konten unterscheiden können, zum Beispiel „Firmenschlüssel“."
+                },
+                "add": {
+                    "title": "Konto hinzufügen",
+                    "titleFor": "Konto für {provider} hinzufügen",
+                    "provider": "KI-Anbieter",
+                    "position": "Position",
+                    "first": "Zuerst: vor den anderen genutzt",
+                    "last": "Zuletzt: genutzt, wenn keines der anderen funktioniert",
+                    "billing": "Was Agenten über dieses Konto verbrauchen, stellt {provider} Ihnen in Rechnung.",
+                    "submit": "Prüfen und hinzufügen",
+                    "checking": "Prüfung bei {provider}…"
+                },
+                "rename": {
+                    "title": "Konto umbenennen",
+                    "submit": "Namen speichern"
+                },
+                "replace": {
+                    "title": "Schlüssel von {name} ersetzen",
+                    "help": "Das Konto behält seinen Namen, seinen Platz und seinen Verlauf. Lehnt {provider} den neuen Schlüssel ab, bleibt der alte.",
+                    "submit": "Prüfen und ersetzen"
+                },
+                "remove": {
+                    "title": "{name} entfernen?",
+                    "next": "Aufrufe an {provider} nutzen dann {next}.",
+                    "none": "Kein anderes Konto für {provider} funktioniert. Aufrufe nutzen dann den Schlüssel in den Einstellungen des Anbieters unter Plugins, falls dort einer steht.",
+                    "unchanged": "Agenten nutzen dieses Konto gerade nicht. An ihren Aufrufen ändert sich nichts.",
+                    "key": "Der gespeicherte Schlüssel wird gelöscht und lässt sich nicht zurückholen.",
+                    "submit": "Konto entfernen"
+                },
+                "messages": {
+                    "added": "{name} ist hinzugefügt. {provider} hat den Schlüssel angenommen.",
+                    "renamed": "Name gespeichert.",
+                    "replaced": "Schlüssel ersetzt. {provider} hat ihn angenommen.",
+                    "moved": "Reihenfolge gespeichert.",
+                    "paused": "{name} ist pausiert. Agenten überspringen das Konto, bis Sie es fortsetzen.",
+                    "resumed": "{name} wird wieder genutzt.",
+                    "removed": "{name} ist entfernt.",
+                    "checkWorking": "{name} funktioniert.",
+                    "checkRefused": "{provider} hat den Schlüssel von {name} abgelehnt. Ersetzen Sie den Schlüssel, um dieses Konto wieder zu nutzen.",
+                    "checkExpired": "Der Schlüssel von {name} ist abgelaufen. Ersetzen Sie den Schlüssel, um dieses Konto wieder zu nutzen.",
+                    "checkUnknown": "{provider} konnte gerade nicht geprüft werden. Versuchen Sie es in ein paar Minuten erneut."
+                },
+                "errors": {
+                    "keyRefused": "{provider} hat diesen Schlüssel nicht angenommen oder war nicht erreichbar. Es wurde nichts gespeichert. Prüfen Sie den Schlüssel und versuchen Sie es erneut.",
+                    "duplicateName": "Sie haben schon ein Konto mit dem Namen {name}. Wählen Sie einen anderen Namen.",
+                    "staleOrder": "Jemand hat die Reihenfolge inzwischen geändert. Die Liste ist wieder aktuell. Wiederholen Sie bitte Ihre Änderung.",
+                    "accountGone": "Dieses Konto wurde inzwischen entfernt.",
+                    "missingKey": "Geben Sie den Schlüssel ein.",
+                    "missingName": "Geben Sie dem Konto einen Namen.",
+                    "providerGone": "Dieser Anbieter ist nicht mehr installiert.",
+                    "generic": "Das hat nicht geklappt. Versuchen Sie es erneut."
                 }
             },
             "repositories": {

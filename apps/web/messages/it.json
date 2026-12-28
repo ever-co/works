@@ -5500,6 +5500,7 @@
                 "repositories": "Repository",
                 "agentPlugins": "Plugin per agenti",
                 "everPlatform": "Ever Platform",
+                "models": "Modelli",
                 "safety": "Sicurezza degli agenti"
             },
             "appLauncher": {
@@ -7194,6 +7195,114 @@
                     "insecureTransport": "Non cifrata",
                     "insecureTransportWarning": "Le credenziali vengono inviate non cifrate tramite http://.",
                     "httpsRequiredHint": "Queste credenziali vengono inviate solo a un indirizzo https:// (sempre per i riferimenti alle credenziali e per qualsiasi credenziale quando la tua organizzazione richiede https). Cambia l’URL del server in https://."
+                }
+            },
+            "models": {
+                "title": "Modelli",
+                "subtitle": "I tuoi account presso i provider di IA e l’ordine in cui i tuoi agenti li usano.",
+                "readOnly": "Solo gli amministratori dell’area di lavoro possono modificare questi account.",
+                "orderHint": "Per ogni provider, gli agenti usano il primo account che funziona. Se è in pausa, scaduto o la sua chiave viene rifiutata, le chiamate successive usano quello sotto.",
+                "providersError": "Non è stato possibile leggere l’elenco dei provider di IA, quindi al momento non si può aggiungere né verificare alcun account.",
+                "providerMissing": "Questo provider non è più installato. I suoi account restano, ma nessuna chiamata li usa.",
+                "secretHelp": "Salvata in forma cifrata. Nessuno può rileggerla, nemmeno tu.",
+                "actions": {
+                    "add": "Aggiungi account",
+                    "check": "Verifica ora",
+                    "rename": "Rinomina",
+                    "replaceKey": "Sostituisci chiave",
+                    "moveUp": "Sposta su",
+                    "moveDown": "Sposta giù",
+                    "pause": "Metti in pausa",
+                    "resume": "Riprendi",
+                    "remove": "Rimuovi",
+                    "cancel": "Annulla"
+                },
+                "empty": {
+                    "title": "Ancora nessun account presso i provider",
+                    "body": "Aggiungine uno e tutti i tuoi agenti potranno usarlo. Il provider ti fattura direttamente.",
+                    "action": "Aggiungi il tuo primo account",
+                    "noProviders": "Nessun provider di IA installato accetta account."
+                },
+                "loadError": {
+                    "title": "Non è stato possibile caricare i tuoi account presso i provider",
+                    "body": "I tuoi agenti non ne risentono: continuano a usare gli account che hanno.",
+                    "retry": "Riprova"
+                },
+                "limit": {
+                    "provider": "{provider} ha qui il numero massimo di account: {limit, number}. Rimuovine uno prima di aggiungerne un altro.",
+                    "workspace": "Quest’area di lavoro ha il numero massimo di account presso i provider: {limit, number}. Rimuovine uno prima di aggiungerne un altro."
+                },
+                "row": {
+                    "inUse": "Usato per primo",
+                    "checked": "Verificato {when}",
+                    "used": "Ultimo uso {when}",
+                    "neverUsed": "Mai usato",
+                    "menu": "Azioni per {name}"
+                },
+                "health": {
+                    "working": "Funziona",
+                    "expiring": "Scade: {date}",
+                    "expiringSoon": "Scade presto",
+                    "expired": "Scaduto",
+                    "invalid": "Chiave rifiutata",
+                    "paused": "In pausa",
+                    "unknown": "Verifica non riuscita",
+                    "notChecked": "Non ancora verificato"
+                },
+                "fields": {
+                    "name": "Nome dell’account",
+                    "nameHelp": "Per distinguere i tuoi account, ad esempio «Chiave aziendale»."
+                },
+                "add": {
+                    "title": "Aggiungi un account",
+                    "titleFor": "Aggiungi un account per {provider}",
+                    "provider": "Provider di IA",
+                    "position": "Posizione",
+                    "first": "Primo: usato prima degli altri",
+                    "last": "Ultimo: usato quando nessuno degli altri funziona",
+                    "billing": "Quello che gli agenti consumano con questo account ti viene fatturato da {provider}.",
+                    "submit": "Verifica e aggiungi",
+                    "checking": "Verifica con {provider}…"
+                },
+                "rename": {
+                    "title": "Rinomina l’account",
+                    "submit": "Salva nome"
+                },
+                "replace": {
+                    "title": "Sostituisci la chiave di {name}",
+                    "help": "L’account mantiene il nome, il posto e la cronologia. Se {provider} rifiuta la nuova chiave, resta quella vecchia.",
+                    "submit": "Verifica e sostituisci"
+                },
+                "remove": {
+                    "title": "Rimuovere {name}?",
+                    "next": "Le chiamate a {provider} useranno invece {next}.",
+                    "none": "Nessun altro account per {provider} funziona. Le chiamate useranno la chiave nelle impostazioni del provider, sotto Plugin, se ce n’è una.",
+                    "unchanged": "Gli agenti non usano questo account in questo momento, quindi le loro chiamate non cambiano.",
+                    "key": "La chiave salvata viene eliminata e non si può recuperare.",
+                    "submit": "Rimuovi account"
+                },
+                "messages": {
+                    "added": "{name} è stato aggiunto. {provider} ha accettato la chiave.",
+                    "renamed": "Nome salvato.",
+                    "replaced": "Chiave sostituita. {provider} l’ha accettata.",
+                    "moved": "Ordine salvato.",
+                    "paused": "{name} è in pausa. Gli agenti lo saltano finché non lo riprendi.",
+                    "resumed": "{name} è di nuovo in uso.",
+                    "removed": "{name} è stato rimosso.",
+                    "checkWorking": "{name} funziona.",
+                    "checkRefused": "{provider} ha rifiutato la chiave di {name}. Sostituisci la chiave per usare di nuovo questo account.",
+                    "checkExpired": "La chiave di {name} è scaduta. Sostituisci la chiave per usare di nuovo questo account.",
+                    "checkUnknown": "Non è stato possibile verificare {provider} in questo momento. Riprova tra qualche minuto."
+                },
+                "errors": {
+                    "keyRefused": "{provider} non ha accettato questa chiave o non ha risposto. Non è stato salvato nulla. Controlla la chiave e riprova.",
+                    "duplicateName": "Hai già un account chiamato {name}. Scegli un altro nome.",
+                    "staleOrder": "Nel frattempo qualcuno ha cambiato l’ordine. L’elenco è di nuovo aggiornato, quindi ripeti la modifica.",
+                    "accountGone": "Nel frattempo questo account è stato rimosso.",
+                    "missingKey": "Inserisci la chiave.",
+                    "missingName": "Dai un nome all’account.",
+                    "providerGone": "Questo provider non è più installato.",
+                    "generic": "Non ha funzionato. Riprova."
                 }
             },
             "repositories": {

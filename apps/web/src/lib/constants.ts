@@ -363,6 +363,8 @@ export const ROUTES = {
     // has existed since the MCP slice; the Skills shelf links a Skill's
     // missing connection here, so it gets a constant instead of a literal.
     DASHBOARD_SETTINGS_CONNECTIONS: '/settings/connections',
+    // Models (Settings → Models): the workspace's accounts per AI provider.
+    DASHBOARD_SETTINGS_MODELS: '/settings/models',
     // Fleet — enrolled local runners. The page has existed since Wave 12;
     // it simply had no route constant, so every link to it was a literal.
     DASHBOARD_SETTINGS_FLEET: '/settings/fleet',

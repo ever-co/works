@@ -5500,6 +5500,7 @@
                 "repositories": "Depolar",
                 "agentPlugins": "Ajan eklentileri",
                 "everPlatform": "Ever Platform",
+                "models": "Modeller",
                 "safety": "Ajan güvenliği"
             },
             "appLauncher": {
@@ -7194,6 +7195,114 @@
                     "insecureTransport": "Şifrelenmemiş",
                     "insecureTransportWarning": "Kimlik bilgileri http:// üzerinden şifrelenmeden gönderiliyor.",
                     "httpsRequiredHint": "Bu kimlik bilgileri yalnızca bir https:// adresine gönderilir (kimlik bilgisi referansları için her zaman, kuruluşunuz https gerektirdiğinde ise tüm kimlik bilgileri için). Sunucu URL'sini https:// olarak değiştirin."
+                }
+            },
+            "models": {
+                "title": "Modeller",
+                "subtitle": "Yapay zekâ sağlayıcılarındaki hesaplarınız ve ajanlarınızın bunları kullanma sırası.",
+                "readOnly": "Bu hesapları yalnızca çalışma alanı yöneticileri değiştirebilir.",
+                "orderHint": "Ajanlar her sağlayıcı için çalışan ilk hesabı kullanır. Bu hesap duraklatılmışsa, süresi dolmuşsa veya anahtarı reddedilirse sonraki çağrılar altındaki hesabı kullanır.",
+                "providersError": "Yapay zekâ sağlayıcılarının listesi okunamadı. Bu yüzden şu anda hesap eklenemez ve denetlenemez.",
+                "providerMissing": "Bu sağlayıcı artık yüklü değil. Hesapları saklanıyor ama hiçbir çağrı onları kullanmıyor.",
+                "secretHelp": "Şifrelenerek saklanır. Onu bir daha kimse okuyamaz, siz bile.",
+                "actions": {
+                    "add": "Hesap ekle",
+                    "check": "Şimdi denetle",
+                    "rename": "Yeniden adlandır",
+                    "replaceKey": "Anahtarı değiştir",
+                    "moveUp": "Yukarı taşı",
+                    "moveDown": "Aşağı taşı",
+                    "pause": "Duraklat",
+                    "resume": "Sürdür",
+                    "remove": "Kaldır",
+                    "cancel": "İptal"
+                },
+                "empty": {
+                    "title": "Henüz sağlayıcı hesabı yok",
+                    "body": "Bir hesap ekleyin, tüm ajanlarınız onu kullanabilsin. Sağlayıcı faturayı doğrudan size keser.",
+                    "action": "İlk hesabınızı ekleyin",
+                    "noProviders": "Yüklü yapay zekâ sağlayıcılarının hiçbiri hesap kabul etmiyor."
+                },
+                "loadError": {
+                    "title": "Sağlayıcı hesaplarınız yüklenemedi",
+                    "body": "Ajanlarınız etkilenmez: mevcut hesapları kullanmaya devam ederler.",
+                    "retry": "Tekrar dene"
+                },
+                "limit": {
+                    "provider": "{provider} burada en yüksek hesap sayısına ulaştı: {limit, number}. Yenisini eklemeden önce birini kaldırın.",
+                    "workspace": "Bu çalışma alanı en yüksek sağlayıcı hesabı sayısına ulaştı: {limit, number}. Yenisini eklemeden önce birini kaldırın."
+                },
+                "row": {
+                    "inUse": "Önce bu kullanılır",
+                    "checked": "Denetlendi: {when}",
+                    "used": "Son kullanım: {when}",
+                    "neverUsed": "Hiç kullanılmadı",
+                    "menu": "{name} için işlemler"
+                },
+                "health": {
+                    "working": "Çalışıyor",
+                    "expiring": "Bitiş: {date}",
+                    "expiringSoon": "Yakında süresi doluyor",
+                    "expired": "Süresi doldu",
+                    "invalid": "Anahtar reddedildi",
+                    "paused": "Duraklatıldı",
+                    "unknown": "Denetlenemedi",
+                    "notChecked": "Henüz denetlenmedi"
+                },
+                "fields": {
+                    "name": "Hesap adı",
+                    "nameHelp": "Hesaplarınızı ayırt etmeniz için, örneğin “Şirket anahtarı”."
+                },
+                "add": {
+                    "title": "Hesap ekle",
+                    "titleFor": "{provider} için hesap ekle",
+                    "provider": "Yapay zekâ sağlayıcısı",
+                    "position": "Sıra",
+                    "first": "İlk: diğerlerinden önce kullanılır",
+                    "last": "Son: diğerlerinin hiçbiri çalışmadığında kullanılır",
+                    "billing": "Ajanların bu hesapla kullandığının faturasını size {provider} keser.",
+                    "submit": "Denetle ve ekle",
+                    "checking": "{provider} ile denetleniyor…"
+                },
+                "rename": {
+                    "title": "Hesabı yeniden adlandır",
+                    "submit": "Adı kaydet"
+                },
+                "replace": {
+                    "title": "{name} hesabının anahtarını değiştir",
+                    "help": "Hesap adını, yerini ve geçmişini korur. {provider} yeni anahtarı reddederse eskisi kalır.",
+                    "submit": "Denetle ve değiştir"
+                },
+                "remove": {
+                    "title": "{name} kaldırılsın mı?",
+                    "next": "{provider} çağrıları bunun yerine {next} hesabını kullanır.",
+                    "none": "{provider} için çalışan başka hesap yok. Çağrılar, varsa sağlayıcının Eklentiler altındaki ayarlarında bulunan anahtarı kullanır.",
+                    "unchanged": "Ajanlar şu anda bu hesabı kullanmıyor, bu yüzden çağrıları değişmez.",
+                    "key": "Saklanan anahtar silinir ve geri getirilemez.",
+                    "submit": "Hesabı kaldır"
+                },
+                "messages": {
+                    "added": "{name} eklendi. {provider} anahtarı kabul etti.",
+                    "renamed": "Ad kaydedildi.",
+                    "replaced": "Anahtar değiştirildi. {provider} onu kabul etti.",
+                    "moved": "Sıra kaydedildi.",
+                    "paused": "{name} duraklatıldı. Siz sürdürene kadar ajanlar onu atlar.",
+                    "resumed": "{name} yeniden kullanılıyor.",
+                    "removed": "{name} kaldırıldı.",
+                    "checkWorking": "{name} çalışıyor.",
+                    "checkRefused": "{provider}, {name} hesabının anahtarını reddetti. Bu hesabı yeniden kullanmak için anahtarı değiştirin.",
+                    "checkExpired": "{name} hesabının anahtarının süresi doldu. Bu hesabı yeniden kullanmak için anahtarı değiştirin.",
+                    "checkUnknown": "{provider} şu anda denetlenemedi. Birkaç dakika sonra tekrar deneyin."
+                },
+                "errors": {
+                    "keyRefused": "{provider} bu anahtarı kabul etmedi veya yanıt vermedi. Hiçbir şey kaydedilmedi. Anahtarı kontrol edip tekrar deneyin.",
+                    "duplicateName": "{name} adlı bir hesabınız zaten var. Başka bir ad seçin.",
+                    "staleOrder": "Bu arada biri sırayı değiştirdi. Liste yeniden güncel, değişikliğinizi tekrarlayın.",
+                    "accountGone": "Bu hesap bu arada kaldırıldı.",
+                    "missingKey": "Anahtarı girin.",
+                    "missingName": "Hesaba bir ad verin.",
+                    "providerGone": "Bu sağlayıcı artık yüklü değil.",
+                    "generic": "Bu işe yaramadı. Tekrar deneyin."
                 }
             },
             "repositories": {

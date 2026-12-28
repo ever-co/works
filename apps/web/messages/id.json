@@ -5500,6 +5500,7 @@
                 "repositories": "Repositori",
                 "agentPlugins": "Plugin agen",
                 "everPlatform": "Ever Platform",
+                "models": "Model",
                 "safety": "Keamanan agen"
             },
             "appLauncher": {
@@ -7194,6 +7195,114 @@
                     "insecureTransport": "Tidak terenkripsi",
                     "insecureTransportWarning": "Kredensial dikirim tanpa enkripsi melalui http://.",
                     "httpsRequiredHint": "Kredensial ini hanya dikirim ke alamat https:// (selalu untuk referensi kredensial, dan untuk kredensial apa pun saat organisasi Anda mewajibkan https). Ubah URL server ke https://."
+                }
+            },
+            "models": {
+                "title": "Model",
+                "subtitle": "Akun Anda di penyedia AI dan urutan agen Anda memakainya.",
+                "readOnly": "Hanya admin ruang kerja yang dapat mengubah akun ini.",
+                "orderHint": "Untuk setiap penyedia, agen memakai akun pertama yang berfungsi. Jika akun itu dijeda, kedaluwarsa, atau kuncinya ditolak, panggilan berikutnya memakai akun di bawahnya.",
+                "providersError": "Daftar penyedia AI tidak dapat dibaca, jadi saat ini tidak ada akun yang dapat ditambahkan atau diperiksa.",
+                "providerMissing": "Penyedia ini tidak lagi terpasang. Akunnya tetap disimpan, tetapi tidak dipakai oleh panggilan mana pun.",
+                "secretHelp": "Disimpan terenkripsi. Tidak seorang pun dapat membacanya lagi, termasuk Anda.",
+                "actions": {
+                    "add": "Tambah akun",
+                    "check": "Periksa sekarang",
+                    "rename": "Ganti nama",
+                    "replaceKey": "Ganti kunci",
+                    "moveUp": "Pindah ke atas",
+                    "moveDown": "Pindah ke bawah",
+                    "pause": "Jeda",
+                    "resume": "Lanjutkan",
+                    "remove": "Hapus",
+                    "cancel": "Batal"
+                },
+                "empty": {
+                    "title": "Belum ada akun penyedia",
+                    "body": "Tambahkan satu dan semua agen Anda dapat memakainya. Penyedia menagih Anda secara langsung.",
+                    "action": "Tambahkan akun pertama Anda",
+                    "noProviders": "Tidak ada penyedia AI terpasang yang menerima akun."
+                },
+                "loadError": {
+                    "title": "Akun penyedia Anda tidak dapat dimuat",
+                    "body": "Agen Anda tidak terpengaruh: mereka tetap memakai akun yang ada.",
+                    "retry": "Coba lagi"
+                },
+                "limit": {
+                    "provider": "{provider} sudah memiliki jumlah akun terbanyak di sini: {limit, number}. Hapus satu sebelum menambahkan yang lain.",
+                    "workspace": "Ruang kerja ini sudah memiliki jumlah akun penyedia terbanyak: {limit, number}. Hapus satu sebelum menambahkan yang lain."
+                },
+                "row": {
+                    "inUse": "Dipakai lebih dulu",
+                    "checked": "Diperiksa {when}",
+                    "used": "Terakhir dipakai {when}",
+                    "neverUsed": "Belum pernah dipakai",
+                    "menu": "Tindakan untuk {name}"
+                },
+                "health": {
+                    "working": "Berfungsi",
+                    "expiring": "Kedaluwarsa {date}",
+                    "expiringSoon": "Segera kedaluwarsa",
+                    "expired": "Kedaluwarsa",
+                    "invalid": "Kunci ditolak",
+                    "paused": "Dijeda",
+                    "unknown": "Tidak dapat diperiksa",
+                    "notChecked": "Belum diperiksa"
+                },
+                "fields": {
+                    "name": "Nama akun",
+                    "nameHelp": "Agar Anda dapat membedakan akun, misalnya “Kunci perusahaan”."
+                },
+                "add": {
+                    "title": "Tambah akun",
+                    "titleFor": "Tambah akun untuk {provider}",
+                    "provider": "Penyedia AI",
+                    "position": "Posisi",
+                    "first": "Pertama: dipakai sebelum yang lain",
+                    "last": "Terakhir: dipakai jika tidak ada akun lain yang berfungsi",
+                    "billing": "Pemakaian agen dengan akun ini ditagihkan kepada Anda oleh {provider}.",
+                    "submit": "Periksa dan tambahkan",
+                    "checking": "Memeriksa dengan {provider}…"
+                },
+                "rename": {
+                    "title": "Ganti nama akun",
+                    "submit": "Simpan nama"
+                },
+                "replace": {
+                    "title": "Ganti kunci {name}",
+                    "help": "Akun mempertahankan nama, posisi, dan riwayatnya. Jika {provider} menolak kunci baru, kunci lama tetap dipakai.",
+                    "submit": "Periksa dan ganti"
+                },
+                "remove": {
+                    "title": "Hapus {name}?",
+                    "next": "Panggilan ke {provider} akan memakai {next}.",
+                    "none": "Tidak ada akun {provider} lain yang berfungsi. Panggilan akan memakai kunci di pengaturan penyedia pada bagian Plugin, jika ada.",
+                    "unchanged": "Agen sedang tidak memakai akun ini, jadi panggilannya tidak berubah.",
+                    "key": "Kunci yang disimpan akan dihapus dan tidak dapat dikembalikan.",
+                    "submit": "Hapus akun"
+                },
+                "messages": {
+                    "added": "{name} ditambahkan. {provider} menerima kuncinya.",
+                    "renamed": "Nama disimpan.",
+                    "replaced": "Kunci diganti. {provider} menerimanya.",
+                    "moved": "Urutan disimpan.",
+                    "paused": "{name} dijeda. Agen melewatinya sampai Anda melanjutkannya.",
+                    "resumed": "{name} dipakai lagi.",
+                    "removed": "{name} dihapus.",
+                    "checkWorking": "{name} berfungsi.",
+                    "checkRefused": "{provider} menolak kunci {name}. Ganti kuncinya untuk memakai akun ini lagi.",
+                    "checkExpired": "Kunci {name} sudah kedaluwarsa. Ganti kuncinya untuk memakai akun ini lagi.",
+                    "checkUnknown": "{provider} tidak dapat diperiksa saat ini. Coba lagi dalam beberapa menit."
+                },
+                "errors": {
+                    "keyRefused": "{provider} tidak menerima kunci ini atau tidak merespons. Tidak ada yang disimpan. Periksa kuncinya lalu coba lagi.",
+                    "duplicateName": "Anda sudah memiliki akun bernama {name}. Pilih nama lain.",
+                    "staleOrder": "Seseorang mengubah urutannya sementara itu. Daftarnya sudah terbaru lagi, jadi ulangi perubahan Anda.",
+                    "accountGone": "Akun ini sudah dihapus sementara itu.",
+                    "missingKey": "Masukkan kuncinya.",
+                    "missingName": "Beri akun ini nama.",
+                    "providerGone": "Penyedia ini tidak lagi terpasang.",
+                    "generic": "Tidak berhasil. Coba lagi."
                 }
             },
             "repositories": {

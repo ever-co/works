@@ -5766,6 +5766,7 @@
                 "repositories": "Dépôts",
                 "agentPlugins": "Plugins d’agent",
                 "everPlatform": "Ever Platform",
+                "models": "Modèles",
                 "safety": "Sécurité des agents"
             },
             "appLauncher": {
@@ -7460,6 +7461,114 @@
                     "insecureTransport": "Non chiffrée",
                     "insecureTransportWarning": "Les identifiants sont envoyés sans chiffrement via http://.",
                     "httpsRequiredHint": "Ces identifiants ne sont envoyés qu’à une adresse https:// (toujours pour les références d’identifiants, et pour tout identifiant lorsque votre organisation exige https). Passez l’URL du serveur en https://."
+                }
+            },
+            "models": {
+                "title": "Modèles",
+                "subtitle": "Vos comptes chez les fournisseurs d’IA, et l’ordre dans lequel vos agents les utilisent.",
+                "readOnly": "Seuls les administrateurs de l’espace de travail peuvent modifier ces comptes.",
+                "orderHint": "Pour chaque fournisseur, les agents utilisent le premier compte qui fonctionne. S’il est en pause, expiré ou si sa clé est refusée, les appels suivants utilisent celui du dessous.",
+                "providersError": "La liste des fournisseurs d’IA n’a pas pu être lue. Aucun compte ne peut être ajouté ni vérifié pour le moment.",
+                "providerMissing": "Ce fournisseur n’est plus installé. Ses comptes sont conservés, mais aucun appel ne les utilise.",
+                "secretHelp": "Enregistrée chiffrée. Personne ne peut la relire, pas même vous.",
+                "actions": {
+                    "add": "Ajouter un compte",
+                    "check": "Vérifier maintenant",
+                    "rename": "Renommer",
+                    "replaceKey": "Remplacer la clé",
+                    "moveUp": "Monter",
+                    "moveDown": "Descendre",
+                    "pause": "Mettre en pause",
+                    "resume": "Reprendre",
+                    "remove": "Retirer",
+                    "cancel": "Annuler"
+                },
+                "empty": {
+                    "title": "Aucun compte fournisseur pour l’instant",
+                    "body": "Ajoutez-en un et tous vos agents pourront l’utiliser. Le fournisseur vous facture directement.",
+                    "action": "Ajouter votre premier compte",
+                    "noProviders": "Aucun fournisseur d’IA installé n’accepte de comptes."
+                },
+                "loadError": {
+                    "title": "Vos comptes fournisseurs n’ont pas pu être chargés",
+                    "body": "Vos agents ne sont pas touchés : ils continuent d’utiliser les comptes qu’ils ont.",
+                    "retry": "Réessayer"
+                },
+                "limit": {
+                    "provider": "{provider} a ici le nombre maximal de comptes : {limit, number}. Retirez-en un avant d’en ajouter un autre.",
+                    "workspace": "Cet espace de travail a le nombre maximal de comptes fournisseurs : {limit, number}. Retirez-en un avant d’en ajouter un autre."
+                },
+                "row": {
+                    "inUse": "Utilisé en premier",
+                    "checked": "Vérifié {when}",
+                    "used": "Dernière utilisation {when}",
+                    "neverUsed": "Jamais utilisé",
+                    "menu": "Actions pour {name}"
+                },
+                "health": {
+                    "working": "Fonctionne",
+                    "expiring": "Expire le {date}",
+                    "expiringSoon": "Expire bientôt",
+                    "expired": "Expiré",
+                    "invalid": "Clé refusée",
+                    "paused": "En pause",
+                    "unknown": "Vérification impossible",
+                    "notChecked": "Pas encore vérifié"
+                },
+                "fields": {
+                    "name": "Nom du compte",
+                    "nameHelp": "Pour distinguer vos comptes, par exemple « Clé de l’entreprise »."
+                },
+                "add": {
+                    "title": "Ajouter un compte",
+                    "titleFor": "Ajouter un compte pour {provider}",
+                    "provider": "Fournisseur d’IA",
+                    "position": "Position",
+                    "first": "En premier : utilisé avant les autres",
+                    "last": "En dernier : utilisé quand aucun des autres ne fonctionne",
+                    "billing": "Ce que les agents consomment sur ce compte vous est facturé par {provider}.",
+                    "submit": "Vérifier et ajouter",
+                    "checking": "Vérification auprès de {provider}…"
+                },
+                "rename": {
+                    "title": "Renommer le compte",
+                    "submit": "Enregistrer le nom"
+                },
+                "replace": {
+                    "title": "Remplacer la clé de {name}",
+                    "help": "Le compte garde son nom, sa place et son historique. Si {provider} refuse la nouvelle clé, l’ancienne reste en place.",
+                    "submit": "Vérifier et remplacer"
+                },
+                "remove": {
+                    "title": "Retirer {name} ?",
+                    "next": "Les appels à {provider} utiliseront {next} à la place.",
+                    "none": "Aucun autre compte pour {provider} ne fonctionne. Les appels utiliseront la clé des paramètres du fournisseur, sous Plugins, s’il y en a une.",
+                    "unchanged": "Les agents n’utilisent pas ce compte en ce moment, leurs appels ne changent donc pas.",
+                    "key": "La clé enregistrée est supprimée et ne peut pas être récupérée.",
+                    "submit": "Retirer le compte"
+                },
+                "messages": {
+                    "added": "{name} est ajouté. {provider} a accepté la clé.",
+                    "renamed": "Nom enregistré.",
+                    "replaced": "Clé remplacée. {provider} l’a acceptée.",
+                    "moved": "Ordre enregistré.",
+                    "paused": "{name} est en pause. Les agents l’ignorent jusqu’à ce que vous le repreniez.",
+                    "resumed": "{name} est de nouveau utilisé.",
+                    "removed": "{name} est retiré.",
+                    "checkWorking": "{name} fonctionne.",
+                    "checkRefused": "{provider} a refusé la clé de {name}. Remplacez la clé pour utiliser à nouveau ce compte.",
+                    "checkExpired": "La clé de {name} a expiré. Remplacez la clé pour utiliser à nouveau ce compte.",
+                    "checkUnknown": "{provider} n’a pas pu être vérifié pour le moment. Réessayez dans quelques minutes."
+                },
+                "errors": {
+                    "keyRefused": "{provider} n’a pas accepté cette clé ou n’a pas répondu. Rien n’a été enregistré. Vérifiez la clé et réessayez.",
+                    "duplicateName": "Vous avez déjà un compte nommé {name}. Choisissez un autre nom.",
+                    "staleOrder": "Quelqu’un a changé l’ordre entre-temps. La liste est de nouveau à jour, refaites votre modification.",
+                    "accountGone": "Ce compte a été retiré entre-temps.",
+                    "missingKey": "Saisissez la clé.",
+                    "missingName": "Donnez un nom au compte.",
+                    "providerGone": "Ce fournisseur n’est plus installé.",
+                    "generic": "Cela n’a pas fonctionné. Réessayez."
                 }
             },
             "repositories": {

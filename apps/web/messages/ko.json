@@ -5500,6 +5500,7 @@
                 "repositories": "저장소",
                 "agentPlugins": "에이전트 플러그인",
                 "everPlatform": "Ever Platform",
+                "models": "모델",
                 "safety": "안전"
             },
             "appLauncher": {
@@ -7194,6 +7195,114 @@
                     "insecureTransport": "암호화되지 않음",
                     "insecureTransportWarning": "자격 증명이 http://를 통해 암호화되지 않은 상태로 전송됩니다.",
                     "httpsRequiredHint": "이 자격 증명은 https:// 주소로만 전송됩니다(자격 증명 참조는 항상, 조직에서 https를 요구하는 경우에는 모든 자격 증명). 서버 URL을 https://로 변경하세요."
+                }
+            },
+            "models": {
+                "title": "모델",
+                "subtitle": "AI 제공자 계정과 에이전트가 계정을 사용하는 순서입니다.",
+                "readOnly": "워크스페이스 관리자만 이 계정을 변경할 수 있습니다.",
+                "orderHint": "에이전트는 제공자마다 작동하는 첫 번째 계정을 사용합니다. 그 계정이 일시 중지되었거나 만료되었거나 키가 거부되면 다음 호출부터 바로 아래 계정을 사용합니다.",
+                "providersError": "AI 제공자 목록을 읽을 수 없어 지금은 계정을 추가하거나 확인할 수 없습니다.",
+                "providerMissing": "이 제공자는 더 이상 설치되어 있지 않습니다. 계정은 보관되지만 어떤 호출에도 사용되지 않습니다.",
+                "secretHelp": "암호화되어 저장됩니다. 본인을 포함해 아무도 다시 읽을 수 없습니다.",
+                "actions": {
+                    "add": "계정 추가",
+                    "check": "지금 확인",
+                    "rename": "이름 변경",
+                    "replaceKey": "키 교체",
+                    "moveUp": "위로 이동",
+                    "moveDown": "아래로 이동",
+                    "pause": "일시 중지",
+                    "resume": "다시 시작",
+                    "remove": "제거",
+                    "cancel": "취소"
+                },
+                "empty": {
+                    "title": "아직 제공자 계정이 없습니다",
+                    "body": "계정을 추가하면 모든 에이전트가 사용할 수 있습니다. 요금은 제공자가 직접 청구합니다.",
+                    "action": "첫 계정 추가",
+                    "noProviders": "설치된 AI 제공자 중 계정을 받는 곳이 없습니다."
+                },
+                "loadError": {
+                    "title": "제공자 계정을 불러올 수 없습니다",
+                    "body": "에이전트에는 영향이 없습니다. 지금 있는 계정을 계속 사용합니다.",
+                    "retry": "다시 시도"
+                },
+                "limit": {
+                    "provider": "{provider} 계정이 여기서 허용되는 최대 개수에 도달했습니다: {limit, number}. 하나를 제거한 후 추가하세요.",
+                    "workspace": "이 워크스페이스의 제공자 계정이 최대 개수에 도달했습니다: {limit, number}. 하나를 제거한 후 추가하세요."
+                },
+                "row": {
+                    "inUse": "먼저 사용",
+                    "checked": "확인: {when}",
+                    "used": "마지막 사용: {when}",
+                    "neverUsed": "사용한 적 없음",
+                    "menu": "{name} 작업"
+                },
+                "health": {
+                    "working": "작동 중",
+                    "expiring": "{date} 만료",
+                    "expiringSoon": "곧 만료",
+                    "expired": "만료됨",
+                    "invalid": "키 거부됨",
+                    "paused": "일시 중지됨",
+                    "unknown": "확인할 수 없음",
+                    "notChecked": "아직 확인 안 됨"
+                },
+                "fields": {
+                    "name": "계정 이름",
+                    "nameHelp": "계정을 구분하기 위한 이름입니다. 예: “회사 키”"
+                },
+                "add": {
+                    "title": "계정 추가",
+                    "titleFor": "{provider} 계정 추가",
+                    "provider": "AI 제공자",
+                    "position": "위치",
+                    "first": "첫 번째: 다른 계정보다 먼저 사용",
+                    "last": "마지막: 다른 계정이 모두 작동하지 않을 때 사용",
+                    "billing": "에이전트가 이 계정으로 사용한 만큼 {provider}에서 요금을 청구합니다.",
+                    "submit": "확인 후 추가",
+                    "checking": "{provider}에서 확인하는 중…"
+                },
+                "rename": {
+                    "title": "계정 이름 변경",
+                    "submit": "이름 저장"
+                },
+                "replace": {
+                    "title": "{name} 키 교체",
+                    "help": "계정의 이름, 위치, 기록은 그대로 유지됩니다. {provider}에서 새 키를 거부하면 이전 키가 그대로 남습니다.",
+                    "submit": "확인 후 교체"
+                },
+                "remove": {
+                    "title": "{name} 계정을 제거할까요?",
+                    "next": "{provider} 호출은 대신 {next} 계정을 사용합니다.",
+                    "none": "작동하는 다른 {provider} 계정이 없습니다. ‘플러그인’의 제공자 설정에 키가 있으면 호출에 그 키를 사용합니다.",
+                    "unchanged": "에이전트가 지금 이 계정을 사용하지 않으므로 호출은 달라지지 않습니다.",
+                    "key": "저장된 키는 삭제되며 되돌릴 수 없습니다.",
+                    "submit": "계정 제거"
+                },
+                "messages": {
+                    "added": "{name} 계정을 추가했습니다. {provider}에서 키를 승인했습니다.",
+                    "renamed": "이름을 저장했습니다.",
+                    "replaced": "키를 교체했습니다. {provider}에서 승인했습니다.",
+                    "moved": "순서를 저장했습니다.",
+                    "paused": "{name} 계정을 일시 중지했습니다. 다시 시작할 때까지 에이전트가 건너뜁니다.",
+                    "resumed": "{name} 계정을 다시 사용합니다.",
+                    "removed": "{name} 계정을 제거했습니다.",
+                    "checkWorking": "{name} 계정이 작동합니다.",
+                    "checkRefused": "{provider}에서 {name} 키를 거부했습니다. 이 계정을 다시 사용하려면 키를 교체하세요.",
+                    "checkExpired": "{name} 키가 만료되었습니다. 이 계정을 다시 사용하려면 키를 교체하세요.",
+                    "checkUnknown": "지금은 {provider} 계정을 확인할 수 없습니다. 몇 분 후 다시 시도하세요."
+                },
+                "errors": {
+                    "keyRefused": "{provider}에서 이 키를 승인하지 않았거나 연결할 수 없습니다. 아무것도 저장되지 않았습니다. 키를 확인하고 다시 시도하세요.",
+                    "duplicateName": "이름이 {name}인 계정이 이미 있습니다. 다른 이름을 선택하세요.",
+                    "staleOrder": "그사이 누군가 순서를 바꿨습니다. 목록이 다시 최신 상태이니 변경을 다시 해 주세요.",
+                    "accountGone": "이 계정은 그사이 제거되었습니다.",
+                    "missingKey": "키를 입력하세요.",
+                    "missingName": "계정 이름을 입력하세요.",
+                    "providerGone": "이 제공자는 더 이상 설치되어 있지 않습니다.",
+                    "generic": "처리하지 못했습니다. 다시 시도하세요."
                 }
             },
             "repositories": {

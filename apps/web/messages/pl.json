@@ -5500,6 +5500,7 @@
                 "repositories": "Repozytoria",
                 "agentPlugins": "Wtyczki agenta",
                 "everPlatform": "Ever Platform",
+                "models": "Modele",
                 "safety": "Bezpieczeństwo agentów"
             },
             "appLauncher": {
@@ -7194,6 +7195,114 @@
                     "insecureTransport": "Nieszyfrowane",
                     "insecureTransportWarning": "Poświadczenia są wysyłane bez szyfrowania przez http://.",
                     "httpsRequiredHint": "Te poświadczenia są wysyłane tylko na adres https:// (zawsze w przypadku odwołań do poświadczeń, a w przypadku każdego poświadczenia, gdy Twoja organizacja wymaga https). Zmień adres URL serwera na https://."
+                }
+            },
+            "models": {
+                "title": "Modele",
+                "subtitle": "Twoje konta u dostawców AI i kolejność, w jakiej używają ich Twoi agenci.",
+                "readOnly": "Te konta mogą zmieniać tylko administratorzy obszaru roboczego.",
+                "orderHint": "U każdego dostawcy agenci używają pierwszego konta, które działa. Gdy jest wstrzymane, wygasło albo jego klucz został odrzucony, następne wywołania używają konta poniżej.",
+                "providersError": "Nie udało się odczytać listy dostawców AI, więc teraz nie można dodać ani sprawdzić żadnego konta.",
+                "providerMissing": "Ten dostawca nie jest już zainstalowany. Jego konta pozostają zapisane, ale żadne wywołanie ich nie używa.",
+                "secretHelp": "Przechowywany w postaci zaszyfrowanej. Nikt nie może go ponownie odczytać, nawet Ty.",
+                "actions": {
+                    "add": "Dodaj konto",
+                    "check": "Sprawdź teraz",
+                    "rename": "Zmień nazwę",
+                    "replaceKey": "Wymień klucz",
+                    "moveUp": "Przenieś w górę",
+                    "moveDown": "Przenieś w dół",
+                    "pause": "Wstrzymaj",
+                    "resume": "Wznów",
+                    "remove": "Usuń",
+                    "cancel": "Anuluj"
+                },
+                "empty": {
+                    "title": "Nie ma jeszcze kont u dostawców",
+                    "body": "Dodaj konto, a będą mogli go używać wszyscy Twoi agenci. Dostawca rozlicza się bezpośrednio z Tobą.",
+                    "action": "Dodaj pierwsze konto",
+                    "noProviders": "Żaden zainstalowany dostawca AI nie obsługuje kont."
+                },
+                "loadError": {
+                    "title": "Nie udało się wczytać Twoich kont u dostawców",
+                    "body": "Nie ma to wpływu na Twoich agentów: nadal używają kont, które mają.",
+                    "retry": "Spróbuj ponownie"
+                },
+                "limit": {
+                    "provider": "{provider} ma tu już największą dozwoloną liczbę kont: {limit, number}. Usuń jedno, zanim dodasz następne.",
+                    "workspace": "Ten obszar roboczy ma już największą dozwoloną liczbę kont u dostawców: {limit, number}. Usuń jedno, zanim dodasz następne."
+                },
+                "row": {
+                    "inUse": "Używane jako pierwsze",
+                    "checked": "Sprawdzono {when}",
+                    "used": "Ostatnio użyto {when}",
+                    "neverUsed": "Nigdy nie użyto",
+                    "menu": "Działania dla {name}"
+                },
+                "health": {
+                    "working": "Działa",
+                    "expiring": "Wygasa: {date}",
+                    "expiringSoon": "Wkrótce wygaśnie",
+                    "expired": "Wygasło",
+                    "invalid": "Klucz odrzucony",
+                    "paused": "Wstrzymane",
+                    "unknown": "Nie udało się sprawdzić",
+                    "notChecked": "Jeszcze nie sprawdzono"
+                },
+                "fields": {
+                    "name": "Nazwa konta",
+                    "nameHelp": "Dzięki niej odróżnisz swoje konta, na przykład „Klucz firmowy”."
+                },
+                "add": {
+                    "title": "Dodaj konto",
+                    "titleFor": "Dodaj konto dla {provider}",
+                    "provider": "Dostawca AI",
+                    "position": "Pozycja",
+                    "first": "Pierwsze: używane przed pozostałymi",
+                    "last": "Ostatnie: używane, gdy żadne z pozostałych nie działa",
+                    "billing": "Za to, co agenci zużyją na tym koncie, rachunek wystawi Ci {provider}.",
+                    "submit": "Sprawdź i dodaj",
+                    "checking": "Sprawdzanie w {provider}…"
+                },
+                "rename": {
+                    "title": "Zmień nazwę konta",
+                    "submit": "Zapisz nazwę"
+                },
+                "replace": {
+                    "title": "Wymień klucz konta {name}",
+                    "help": "Konto zachowuje nazwę, miejsce i historię. Jeśli {provider} odrzuci nowy klucz, zostanie stary.",
+                    "submit": "Sprawdź i wymień"
+                },
+                "remove": {
+                    "title": "Usunąć {name}?",
+                    "next": "Wywołania do {provider} będą używać konta {next}.",
+                    "none": "Żadne inne konto dla {provider} nie działa. Wywołania użyją klucza z ustawień dostawcy w sekcji Wtyczki, jeśli tam jest.",
+                    "unchanged": "Agenci nie używają teraz tego konta, więc ich wywołania się nie zmienią.",
+                    "key": "Zapisany klucz zostanie usunięty i nie da się go przywrócić.",
+                    "submit": "Usuń konto"
+                },
+                "messages": {
+                    "added": "Dodano {name}. {provider} przyjmuje ten klucz.",
+                    "renamed": "Zapisano nazwę.",
+                    "replaced": "Klucz wymieniony. {provider} go przyjmuje.",
+                    "moved": "Zapisano kolejność.",
+                    "paused": "{name}: konto wstrzymane. Agenci pomijają je, dopóki go nie wznowisz.",
+                    "resumed": "{name}: konto jest znowu używane.",
+                    "removed": "Usunięto {name}.",
+                    "checkWorking": "{name} działa.",
+                    "checkRefused": "{provider} odrzuca klucz konta {name}. Wymień klucz, aby znowu używać tego konta.",
+                    "checkExpired": "Klucz konta {name} wygasł. Wymień klucz, aby znowu używać tego konta.",
+                    "checkUnknown": "Nie udało się teraz sprawdzić {provider}. Spróbuj ponownie za kilka minut."
+                },
+                "errors": {
+                    "keyRefused": "{provider} nie przyjmuje tego klucza albo nie odpowiada. Nic nie zapisano. Sprawdź klucz i spróbuj ponownie.",
+                    "duplicateName": "Masz już konto o nazwie {name}. Wybierz inną nazwę.",
+                    "staleOrder": "Ktoś w międzyczasie zmienił kolejność. Lista jest znowu aktualna, więc powtórz swoją zmianę.",
+                    "accountGone": "To konto zostało w międzyczasie usunięte.",
+                    "missingKey": "Wpisz klucz.",
+                    "missingName": "Nadaj kontu nazwę.",
+                    "providerGone": "Ten dostawca nie jest już zainstalowany.",
+                    "generic": "Nie udało się. Spróbuj ponownie."
                 }
             },
             "repositories": {

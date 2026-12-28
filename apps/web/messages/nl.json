@@ -5500,6 +5500,7 @@
                 "repositories": "Repositories",
                 "agentPlugins": "Agent-plug-ins",
                 "everPlatform": "Ever Platform",
+                "models": "Modellen",
                 "safety": "Veiligheid"
             },
             "appLauncher": {
@@ -7194,6 +7195,114 @@
                     "insecureTransport": "Onversleuteld",
                     "insecureTransportWarning": "Referenties worden onversleuteld verzonden via http://.",
                     "httpsRequiredHint": "Deze referenties worden alleen naar een https://-adres verzonden (altijd bij verwijzingen naar referenties, en bij elke referentie als je organisatie https vereist). Wijzig de server-URL in https://."
+                }
+            },
+            "models": {
+                "title": "Modellen",
+                "subtitle": "Je accounts bij AI-providers en de volgorde waarin je agenten ze gebruiken.",
+                "readOnly": "Alleen beheerders van de werkruimte kunnen deze accounts wijzigen.",
+                "orderHint": "Per provider gebruiken agenten het eerste account dat werkt. Is het gepauzeerd, verlopen of wordt de sleutel geweigerd, dan gebruiken de volgende aanroepen het account eronder.",
+                "providersError": "De lijst met AI-providers kon niet worden gelezen, dus je kunt nu geen account toevoegen of controleren.",
+                "providerMissing": "Deze provider is niet meer geïnstalleerd. De accounts blijven bewaard, maar geen aanroep gebruikt ze.",
+                "secretHelp": "Wordt versleuteld opgeslagen. Niemand kan de waarde teruglezen, jij ook niet.",
+                "actions": {
+                    "add": "Account toevoegen",
+                    "check": "Nu controleren",
+                    "rename": "Naam wijzigen",
+                    "replaceKey": "Sleutel vervangen",
+                    "moveUp": "Omhoog",
+                    "moveDown": "Omlaag",
+                    "pause": "Pauzeren",
+                    "resume": "Hervatten",
+                    "remove": "Verwijderen",
+                    "cancel": "Annuleren"
+                },
+                "empty": {
+                    "title": "Nog geen accounts bij providers",
+                    "body": "Voeg er een toe en al je agenten kunnen het gebruiken. De provider factureert rechtstreeks aan jou.",
+                    "action": "Je eerste account toevoegen",
+                    "noProviders": "Geen enkele geïnstalleerde AI-provider werkt met accounts."
+                },
+                "loadError": {
+                    "title": "Je accounts bij providers konden niet worden geladen",
+                    "body": "Je agenten merken er niets van: ze blijven de accounts gebruiken die ze hebben.",
+                    "retry": "Opnieuw proberen"
+                },
+                "limit": {
+                    "provider": "{provider} heeft hier het maximale aantal accounts: {limit, number}. Verwijder er een voordat je een nieuw account toevoegt.",
+                    "workspace": "Deze werkruimte heeft het maximale aantal accounts bij providers: {limit, number}. Verwijder er een voordat je een nieuw account toevoegt."
+                },
+                "row": {
+                    "inUse": "Wordt eerst gebruikt",
+                    "checked": "Gecontroleerd {when}",
+                    "used": "Laatst gebruikt {when}",
+                    "neverUsed": "Nooit gebruikt",
+                    "menu": "Acties voor {name}"
+                },
+                "health": {
+                    "working": "Werkt",
+                    "expiring": "Verloopt op {date}",
+                    "expiringSoon": "Verloopt binnenkort",
+                    "expired": "Verlopen",
+                    "invalid": "Sleutel geweigerd",
+                    "paused": "Gepauzeerd",
+                    "unknown": "Controle niet gelukt",
+                    "notChecked": "Nog niet gecontroleerd"
+                },
+                "fields": {
+                    "name": "Accountnaam",
+                    "nameHelp": "Zo houd je je accounts uit elkaar, bijvoorbeeld ‘Bedrijfssleutel’."
+                },
+                "add": {
+                    "title": "Een account toevoegen",
+                    "titleFor": "Een account toevoegen voor {provider}",
+                    "provider": "AI-provider",
+                    "position": "Positie",
+                    "first": "Eerste: gebruikt vóór de andere",
+                    "last": "Laatste: gebruikt als geen van de andere werkt",
+                    "billing": "Wat agenten via dit account verbruiken, brengt {provider} bij jou in rekening.",
+                    "submit": "Controleren en toevoegen",
+                    "checking": "Controleren bij {provider}…"
+                },
+                "rename": {
+                    "title": "Naam van account wijzigen",
+                    "submit": "Naam opslaan"
+                },
+                "replace": {
+                    "title": "Sleutel van {name} vervangen",
+                    "help": "Het account houdt zijn naam, plaats en geschiedenis. Weigert {provider} de nieuwe sleutel, dan blijft de oude staan.",
+                    "submit": "Controleren en vervangen"
+                },
+                "remove": {
+                    "title": "{name} verwijderen?",
+                    "next": "Aanroepen naar {provider} gebruiken dan {next}.",
+                    "none": "Geen ander account voor {provider} werkt. Aanroepen gebruiken dan de sleutel in de instellingen van de provider onder Plug-ins, als die er is.",
+                    "unchanged": "Agenten gebruiken dit account nu niet, dus hun aanroepen veranderen niet.",
+                    "key": "De opgeslagen sleutel wordt verwijderd en komt niet terug.",
+                    "submit": "Account verwijderen"
+                },
+                "messages": {
+                    "added": "{name} is toegevoegd. {provider} heeft de sleutel geaccepteerd.",
+                    "renamed": "Naam opgeslagen.",
+                    "replaced": "Sleutel vervangen. {provider} heeft hem geaccepteerd.",
+                    "moved": "Volgorde opgeslagen.",
+                    "paused": "{name} is gepauzeerd. Agenten slaan dit account over tot je het hervat.",
+                    "resumed": "{name} wordt weer gebruikt.",
+                    "removed": "{name} is verwijderd.",
+                    "checkWorking": "{name} werkt.",
+                    "checkRefused": "{provider} heeft de sleutel van {name} geweigerd. Vervang de sleutel om dit account weer te gebruiken.",
+                    "checkExpired": "De sleutel van {name} is verlopen. Vervang de sleutel om dit account weer te gebruiken.",
+                    "checkUnknown": "{provider} kon nu niet worden gecontroleerd. Probeer het over een paar minuten opnieuw."
+                },
+                "errors": {
+                    "keyRefused": "{provider} heeft deze sleutel niet geaccepteerd of was niet bereikbaar. Er is niets opgeslagen. Controleer de sleutel en probeer het opnieuw.",
+                    "duplicateName": "Je hebt al een account met de naam {name}. Kies een andere naam.",
+                    "staleOrder": "Iemand heeft de volgorde intussen gewijzigd. De lijst is weer actueel, dus herhaal je wijziging.",
+                    "accountGone": "Dit account is intussen verwijderd.",
+                    "missingKey": "Voer de sleutel in.",
+                    "missingName": "Geef het account een naam.",
+                    "providerGone": "Deze provider is niet meer geïnstalleerd.",
+                    "generic": "Dat is niet gelukt. Probeer het opnieuw."
                 }
             },
             "repositories": {
