@@ -100,7 +100,7 @@ import { WorkKnowledgeUploadRepository } from '../database/repositories/work-kno
 import { WorkRepository } from '../database/repositories/work.repository';
 import { optionalTextWithoutNul } from '../utils/sanitize.util';
 import type { AttachedFile } from '../utils/attached-files';
-import { readTaskInputFiles } from './task-input-files';
+import { readTaskInputFiles, readTaskInputUploads, type TaskInputUpload } from './task-input-files';
 import { RepoConnectionRepository } from '../database/repositories/repo-connection.repository';
 import { WorkProposalRepository } from '../user-research/work-proposal.repository';
 import {
@@ -114,6 +114,17 @@ import {
 import { isAwaitingOwner, withoutAwaitingOwner } from './awaiting-owner';
 import { resolveWorkDefaultAgent } from './work-default-agent';
 import { withTaskTitle } from './task-activity-details';
+import { chatAuthorNamesFrom } from './task-chat-author-names';
+import {
+    approverPerson,
+    assigneePerson,
+    ownApproverRow,
+    reviewerPerson,
+    type TaskApprovalDecision,
+    type TaskApprovingPerson,
+    type TaskPeople,
+} from './task-people';
+import { describeTaskLinks, hiddenBlockerIds, taskLinkRows, type TaskLinks } from './task-links';
 
 /**
  * Options of {@link TasksService.create} (T17a). `withinCreate` runs right
@@ -361,6 +372,11 @@ export interface TaskRunEmbed {
     /** Quality gates (Wave 3 M6) — latest-run gate verdict for the board
      *  chip. `null` = the run never reached (or has no) gate step. */
     gateStatus: GateStatus | null;
+    /**
+     * The run stopped on a question to a person. Such a run is stored as `completed`,
+     * so its status alone reads as finished work.
+     */
+    awaitingInput: boolean;
 }
 
 export type TaskWithRun = Task & { run?: TaskRunEmbed | null };
@@ -395,6 +411,17 @@ export interface TaskSubtasksProjection {
     total: number;
     /** Checklist numerator — children already in `done`. */
     doneCount: number;
+}
+
+/** Whether one person watches a Task, and how many people do (the Watch button). */
+export interface TaskWatchState {
+    watching: boolean;
+    count: number;
+    /**
+     * The person can open this Task only because somebody put them on its watcher list: once they
+     * stop watching, it is closed to them.
+     */
+    unwatchEndsAccess: boolean;
 }
 
 // ── Board dispatch (kanban M3 / M4) ───────────────────────────────
@@ -487,6 +514,11 @@ function extractErrorCode(err: unknown): string {
     }
     return 'RUN_FAILED';
 }
+
+const APPROVAL_ACTIVITY: Record<TaskApprovalDecision, ActivityActionType> = {
+    approved: ActivityActionType.TASK_APPROVED,
+    rejected: ActivityActionType.TASK_REJECTED,
+};
 
 @Injectable()
 export class TasksService {
@@ -700,6 +732,7 @@ export class TasksService {
                         changedFilesCount: run.changedFilesCount ?? null,
                         startedAt: run.startedAt ?? null,
                         gateStatus: run.gateStatus ?? null,
+                        awaitingInput: run.awaitingInput === true,
                     },
                 ]),
             );
@@ -2923,7 +2956,7 @@ export class TasksService {
         const task = await this.getOne(userId, taskId, ownershipScope);
         // Review-fix I4: validate the actor exists / belongs to user.
         await this.assertActorIsValid(userId, approverType, approverId, task);
-        return this.insertOrConflict(
+        const row = await this.insertOrConflict(
             () =>
                 this.withTaskEvent(
                     (manager) =>
@@ -2940,6 +2973,208 @@ export class TasksService {
                 ),
             `Task ${taskId} already has approver ${approverId}.`,
         );
+        const askedNow = task.status === TaskStatus.IN_REVIEW && approverId !== userId;
+        if (approverType === 'user' && askedNow) {
+            this.askForApproval(task, approverId);
+        }
+        return row;
+    }
+
+    /** Tell a person added to a Task already in review that it waits for their approval. */
+    private askForApproval(task: Task, approverUserId: string): void {
+        void this.notifications
+            ?.emit(
+                'task_approval_requested',
+                { taskId: task.id, taskSlug: task.slug, taskTitle: task.title },
+                [approverUserId],
+            )
+            .catch(() => undefined);
+    }
+
+    /** Take a reviewer off a Task. */
+    async removeReviewer(
+        userId: string,
+        taskId: string,
+        reviewerRowId: string,
+        ownershipScope?: OwnershipScope,
+    ) {
+        const task = await this.getOne(userId, taskId, ownershipScope);
+        const existing = (await this.reviewers.findByTaskId(taskId)).find(
+            (row) => row.id === reviewerRowId,
+        );
+        if (!existing) throw new NotFoundException(`Reviewer ${reviewerRowId} not found.`);
+        const removed = await this.withTaskEvent(
+            (manager) =>
+                this.reviewers.removeForTask(taskId, reviewerRowId, ...managerArg(manager)),
+            async (publisher, manager, gone) => {
+                if (!gone) return;
+                await publisher.changed(manager, 'task', taskId, 'task.updated', {
+                    changedFields: ['reviewers'],
+                });
+            },
+        );
+        if (!removed) throw new NotFoundException(`Reviewer ${reviewerRowId} not found.`);
+        await this.logActivity({
+            userId,
+            taskId,
+            scope: ownershipScopeOf(task),
+            actionType: ActivityActionType.TASK_REVIEWER_REMOVED,
+            title: task.title,
+            details: { reviewerType: existing.reviewerType, reviewerId: existing.reviewerId },
+        });
+        return { deleted: true } as const;
+    }
+
+    /** Take an approver off a Task: the Task no longer waits for their approval. */
+    async removeApprover(
+        userId: string,
+        taskId: string,
+        approverRowId: string,
+        ownershipScope?: OwnershipScope,
+    ) {
+        const task = await this.getOne(userId, taskId, ownershipScope);
+        const existing = (await this.approvers.findByTaskId(taskId)).find(
+            (row) => row.id === approverRowId,
+        );
+        if (!existing) throw new NotFoundException(`Approver ${approverRowId} not found.`);
+        const removed = await this.withTaskEvent(
+            (manager) =>
+                this.approvers.removeForTask(taskId, approverRowId, ...managerArg(manager)),
+            async (publisher, manager, gone) => {
+                if (!gone) return;
+                await publisher.changed(manager, 'task', taskId, 'task.updated', {
+                    changedFields: ['approvers'],
+                });
+            },
+        );
+        if (!removed) throw new NotFoundException(`Approver ${approverRowId} not found.`);
+        await this.logActivity({
+            userId,
+            taskId,
+            scope: ownershipScopeOf(task),
+            actionType: ActivityActionType.TASK_APPROVER_REMOVED,
+            title: task.title,
+            details: { approverType: existing.approverType, approverId: existing.approverId },
+        });
+        return { deleted: true } as const;
+    }
+
+    /** Who works on, reviews and approves a Task, for everyone who may read it. */
+    async listPeople(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskPeople> {
+        await this.getReadable(userId, taskId, ownershipScope);
+        const [assignees, reviewers, approvers] = await Promise.all([
+            this.assignees.findByTaskId(taskId),
+            this.reviewers.findByTaskId(taskId),
+            this.approvers.findByTaskId(taskId),
+        ]);
+        const names = chatAuthorNamesFrom(this.users, this.agents);
+        return {
+            assignees: await Promise.all(assignees.map((row) => assigneePerson(row, names))),
+            reviewers: await Promise.all(reviewers.map((row) => reviewerPerson(row, names))),
+            approvers: await Promise.all(approvers.map((row) => approverPerson(row, names))),
+        };
+    }
+
+    /**
+     * Spec S8 / FR-11 — the signed-in person answers their OWN approval request.
+     *
+     * Reached through the readable check, since an approver is rarely the Task's owner, and
+     * decided on the row that names the caller: no one answers for somebody else, the owner
+     * included. Only while the Task is in review, where the work to look at is. The answer can
+     * be changed for as long as the Task stays there, and is not tied to a commit.
+     */
+    async decideApproval(
+        userId: string,
+        taskId: string,
+        decision: TaskApprovalDecision,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskApprovingPerson> {
+        const task = await this.getReadable(userId, taskId, ownershipScope);
+        const own = await this.requireOwnApproverRow(userId, taskId);
+        if (task.status !== TaskStatus.IN_REVIEW) {
+            throw taskRefusal(
+                ConflictException,
+                'TASK_NOT_IN_REVIEW',
+                'This Task is not in review. It can be approved or rejected once it moves to In review.',
+            );
+        }
+        const names = chatAuthorNamesFrom(this.users, this.agents);
+        if (own.approvalState === decision) return approverPerson(own, names);
+
+        await this.withTaskEvent(
+            (manager) =>
+                this.approvers.setState(
+                    own.id,
+                    decision,
+                    taskId,
+                    { decidedVia: 'user' },
+                    ...managerArg(manager),
+                ),
+            (publisher, manager) =>
+                publisher.changed(manager, 'task', taskId, 'task.updated', {
+                    changedFields: ['approvers'],
+                }),
+        );
+        const decided = await this.requireOwnApproverRow(userId, taskId);
+        await this.logActivity({
+            userId,
+            taskId,
+            scope: ownershipScopeOf(task),
+            actionType: APPROVAL_ACTIVITY[decision],
+            title: task.title,
+        });
+        return approverPerson(decided, names);
+    }
+
+    private async requireOwnApproverRow(userId: string, taskId: string): Promise<TaskApprover> {
+        const own = ownApproverRow(await this.approvers.findByTaskId(taskId), userId);
+        if (own) return own;
+        throw taskRefusal(
+            ForbiddenException,
+            'TASK_APPROVAL_NOT_ASKED',
+            'Only a person asked to approve this Task can approve or reject it.',
+        );
+    }
+
+    /** The Tasks linked to one Task, in both directions, for everyone who may read it. */
+    async listLinks(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskLinks> {
+        const task = await this.getReadable(userId, taskId, ownershipScope);
+        const [blocks, relations] = await Promise.all([
+            this.blocks.findAround(taskId),
+            this.relations.findAround(taskId),
+        ]);
+        const rows = taskLinkRows(taskId, blocks, relations);
+        const otherIds = [...new Set(rows.map((row) => row.otherTaskId))];
+        const readable = await this.findReadableTasks(userId, otherIds, ownershipScope);
+        const waitingFor = await this.tasks.findUnfinishedIds(hiddenBlockerIds(rows, readable));
+        return describeTaskLinks(task, rows, readable, waitingFor.length, userId);
+    }
+
+    /** Those of the Tasks the caller may read. Without the access policy bound, their own. */
+    private async findReadableTasks(
+        userId: string,
+        ids: string[],
+        ownershipScope?: OwnershipScope,
+    ): Promise<Task[]> {
+        if (!this.accessPolicy) {
+            const own = await Promise.all(
+                ids.map((id) => this.tasks.findByIdAndUser(id, userId, ownershipScope)),
+            );
+            return own.filter((task): task is Task => task !== null);
+        }
+        const context = await this.accessPolicy.contextFor(
+            { kind: 'user', userId },
+            ownershipScope,
+        );
+        return this.tasks.findVisibleByIds(ids, context, ownershipScope);
     }
 
     async addBlocker(
@@ -2947,6 +3182,8 @@ export class TasksService {
         taskId: string,
         blockedByTaskId: string,
         ownershipScope?: OwnershipScope,
+        /** For a sync that writes one Task at a time and may turn a link around on the way. */
+        { allowCycle = false }: { allowCycle?: boolean } = {},
     ) {
         const task = await this.getOne(userId, taskId, ownershipScope);
         if (taskId === blockedByTaskId) {
@@ -2955,6 +3192,13 @@ export class TasksService {
         const blocker = await this.tasks.findByIdAndUser(blockedByTaskId, userId, ownershipScope);
         if (!blocker) {
             throw new BadRequestException(`Blocking Task ${blockedByTaskId} not found.`);
+        }
+        if (!allowCycle && (await this.blocks.waitsFor(blockedByTaskId, taskId))) {
+            throw taskRefusal(
+                ConflictException,
+                'TASK_BLOCK_CYCLE',
+                `${blocker.slug} already waits for ${task.slug}, so ${task.slug} cannot wait for it too.`,
+            );
         }
         // Third-pass fix: catch the unique-violation on
         // `(taskId, blockedByTaskId)` so a concurrent duplicate-add
@@ -3142,6 +3386,10 @@ export class TasksService {
         const already = (await watchers.findByTaskId(taskId)).find(
             (row) => row.userId === watcherUserId,
         );
+        if (already?.selfAdded) {
+            await watchers.markAddedBySomebodyElse(already.id, taskId);
+            return { ...already, selfAdded: false };
+        }
         if (already) return already;
         return this.withTaskEvent(
             (manager) => watchers.add(taskId, watcherUserId, manager),
@@ -3165,6 +3413,13 @@ export class TasksService {
         ownershipScope?: OwnershipScope,
     ): Promise<{ removed: boolean }> {
         await this.getOne(userId, taskId, ownershipScope);
+        return this.deleteWatcher(taskId, watcherUserId);
+    }
+
+    private async deleteWatcher(
+        taskId: string,
+        watcherUserId: string,
+    ): Promise<{ removed: boolean }> {
         const watchers = this.requireWatchers();
         const existing = (await watchers.findByTaskId(taskId)).find(
             (row) => row.userId === watcherUserId,
@@ -3183,6 +3438,99 @@ export class TasksService {
                 ),
         );
         return { removed: true };
+    }
+
+    /**
+     * Whether the person watches a Task they may read, and how many people do (spec §5.3).
+     */
+    async getWatchState(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskWatchState> {
+        const task = await this.getReadable(userId, taskId, ownershipScope);
+        return this.describeWatch(userId, task, ownershipScope);
+    }
+
+    /**
+     * The person starts watching a Task they may read (records `task.watcher.added`). It brings
+     * them its notices and no right to read; watching twice changes nothing.
+     */
+    async watch(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskWatchState> {
+        const task = await this.getReadable(userId, taskId, ownershipScope);
+        const watchers = this.requireWatchers();
+        const rows = await watchers.findByTaskId(taskId);
+        if (!rows.some((row) => row.userId === userId)) {
+            await this.insertOrConflict(
+                () =>
+                    this.withTaskEvent(
+                        (manager) => watchers.add(taskId, userId, manager, true),
+                        (publisher, manager) =>
+                            publisher.child(
+                                manager,
+                                'task',
+                                taskId,
+                                'task.watcher.added',
+                                { taskId, userId },
+                                { changedFields: ['watchers'] },
+                            ),
+                    ),
+                `Task ${taskId} is already watched.`,
+            ).catch((error: unknown) => {
+                // A second click got there first: the person watches, which is what they asked for.
+                if (!(error instanceof ConflictException)) throw error;
+            });
+        }
+        return this.describeWatch(userId, task, ownershipScope);
+    }
+
+    /** The person stops watching (records `task.watcher.removed`); a no-op when not watching. */
+    async unwatch(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskWatchState> {
+        const task = await this.getReadable(userId, taskId, ownershipScope);
+        await this.deleteWatcher(taskId, userId);
+        return this.describeWatch(userId, task, ownershipScope);
+    }
+
+    private async describeWatch(
+        userId: string,
+        task: Task,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskWatchState> {
+        const rows = await this.requireWatchers().findByTaskId(task.id);
+        const own = rows.find((row) => row.userId === userId);
+        return {
+            watching: own !== undefined,
+            count: rows.length,
+            unwatchEndsAccess: own
+                ? await this.readsOnlyByWatching(userId, task, own, ownershipScope)
+                : false,
+        };
+    }
+
+    /** Whether being on the watcher list is the only thing that lets this person open the Task. */
+    private async readsOnlyByWatching(
+        userId: string,
+        task: Task,
+        own: { selfAdded: boolean },
+        ownershipScope?: OwnershipScope,
+    ): Promise<boolean> {
+        if (task.userId === userId || own.selfAdded || !this.accessPolicy) return false;
+        const readable = await this.accessPolicy.findVisibleNotOwned({
+            aggregate: 'task',
+            userId,
+            id: task.id,
+            scope: ownershipScope,
+            withoutWatching: true,
+        });
+        return readable === null;
     }
 
     private requireWatchers(): TaskWatcherRepository {
@@ -3208,6 +3556,19 @@ export class TasksService {
     ): Promise<AttachedFile[]> {
         const task = await this.getOne(userId, taskId, ownershipScope);
         return readTaskInputFiles(task, {
+            attachments: this.attachments,
+            uploads: this.workUploads,
+        });
+    }
+
+    /** The same files, with the Work upload behind each: what the run of a Task may open. */
+    async listInputUploads(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskInputUpload[]> {
+        const task = await this.getOne(userId, taskId, ownershipScope);
+        return readTaskInputUploads(task, {
             attachments: this.attachments,
             uploads: this.workUploads,
         });

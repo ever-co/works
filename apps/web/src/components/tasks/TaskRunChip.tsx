@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { formatMoneyCents } from '@/lib/utils/money';
 import { compactCount } from '@/lib/utils/number-text';
-import type { Task, TaskRunStatus } from '@/lib/api/tasks';
+import type { Task, TaskRun, TaskRunStatus } from '@/lib/api/tasks';
 
 /**
  * Kanban run cockpit (Wave 2) — compact live-run chip for Task kanban
@@ -12,7 +12,8 @@ import type { Task, TaskRunStatus } from '@/lib/api/tasks';
  * latest run (`includeRun=true`).
  *
  * Status dot: queued = gray pulse, running = blue pulse, completed =
- * green, failed = red (cancelled = static gray). `currentActivity` is
+ * green, failed = red (cancelled = static gray), stopped on a question =
+ * amber (such a run is stored as completed). `currentActivity` is
  * rendered strictly as a text node — NEVER as markup — and truncated;
  * the token counter is compacted ("12.4k").
  */
@@ -33,8 +34,44 @@ const STATUS_TONES: Record<TaskRunStatus, string> = {
     cancelled: 'bg-slate-100 dark:bg-slate-800/40 text-slate-500 dark:text-slate-400',
 };
 
+const AWAITING_INPUT_DOT = 'bg-amber-500';
+const AWAITING_INPUT_TONE = 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300';
+
 const FALLBACK_DOT = 'bg-slate-400';
 const FALLBACK_TONE = 'bg-slate-100 dark:bg-slate-800/40 text-slate-600 dark:text-slate-300';
+
+/** The run stopped on a question and nothing runs until it is answered. */
+function isAwaitingInput(run: TaskRun): boolean {
+    const live = run.status === 'queued' || run.status === 'running';
+    return run.awaitingInput === true && !live;
+}
+
+interface RunLook {
+    dot: string;
+    tone: string;
+    label: string;
+    title: string;
+}
+
+type RunChipText = ReturnType<typeof useTranslations<'dashboard.tasksPage.runChip'>>;
+
+function runLook(run: TaskRun, t: RunChipText): RunLook {
+    if (isAwaitingInput(run)) {
+        return {
+            dot: AWAITING_INPUT_DOT,
+            tone: AWAITING_INPUT_TONE,
+            label: t('awaitingInput'),
+            title: t('awaitingInputTitle'),
+        };
+    }
+    const label = STATUS_DOTS[run.status] ? t(run.status) : run.status;
+    return {
+        dot: STATUS_DOTS[run.status] ?? FALLBACK_DOT,
+        tone: STATUS_TONES[run.status] ?? FALLBACK_TONE,
+        label,
+        title: run.currentActivity ?? label,
+    };
+}
 
 /** 999 → "999", 12_400 → "12.4k", 3_100_000 → "3.1M". */
 export function formatCompactTokens(count: number, locale: string): string {
@@ -55,22 +92,23 @@ export function TaskRunChip({ task }: { task: Task }) {
     const run = task.run;
     if (!run) return null;
 
-    const dot = STATUS_DOTS[run.status] ?? FALLBACK_DOT;
-    const tone = STATUS_TONES[run.status] ?? FALLBACK_TONE;
-    const statusLabel = STATUS_DOTS[run.status] ? t(run.status) : run.status;
+    const look = runLook(run, t);
 
     return (
         <span
             data-testid="task-run-chip"
             // Plain-text title only — currentActivity must never be markup.
-            title={run.currentActivity ?? statusLabel}
+            title={look.title}
             className={cn(
                 'inline-flex items-center gap-1.5 max-w-full text-[10px] px-1.5 py-0.5 rounded',
-                tone,
+                look.tone,
             )}
         >
-            <span className={cn('w-1.5 h-1.5 rounded-full shrink-0', dot)} aria-hidden="true" />
-            <span className="font-medium uppercase tracking-wide shrink-0">{statusLabel}</span>
+            <span
+                className={cn('w-1.5 h-1.5 rounded-full shrink-0', look.dot)}
+                aria-hidden="true"
+            />
+            <span className="font-medium uppercase tracking-wide shrink-0">{look.label}</span>
             {run.currentActivity ? (
                 <span dir="auto" className="truncate">
                     {run.currentActivity}

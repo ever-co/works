@@ -143,7 +143,7 @@ An escalation is the record written whenever an Agent stops **without finishing*
 | `judge-escalated`   | Every check passed, but the acceptance judge says the Task is not satisfied.                |
 | `gate-exhausted`    | The bounded red→iterate loop used every attempt and required checks are still red.          |
 | `loop-detected`     | The doom-loop detector stopped a run cycling on the same failure.                           |
-| `budget-stop`       | An Agent or Work budget / credit ceiling stopped the work.                                  |
+| `budget-stop`       | An Agent or Work budget, a credit ceiling or the run's own spend cap stopped the work.      |
 | `awaiting-input`    | The Agent parked on a question it cannot answer itself.                                     |
 | `gate-precheck-red` | The cheap pre-check failed and policy refuses to spend a model call on it.                  |
 | `queued-too-long`   | The run never got capacity inside the bound.                                                |

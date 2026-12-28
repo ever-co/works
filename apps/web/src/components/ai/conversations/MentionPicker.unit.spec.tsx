@@ -200,4 +200,18 @@ describe('MentionPicker', () => {
         expect(screen.queryAllByRole('option')).toHaveLength(0);
         expect(screen.queryByRole('alert')).toBeNull();
     });
+
+    it('says the names could not be loaded, not that nobody matches, until a lookup works', async () => {
+        listMentionCandidates.mockRejectedValueOnce(new Error('offline'));
+        render(<Harness />);
+        type('@o');
+        await settle();
+        expect(screen.getByText('loadFailed')).toBeInTheDocument();
+        expect(screen.queryByText(/^noMatch:/)).toBeNull();
+
+        type('@or');
+        await settle();
+        expect(screen.queryByText('loadFailed')).toBeNull();
+        expect(screen.getAllByRole('option')).toHaveLength(2);
+    });
 });

@@ -2,7 +2,9 @@
 
 import { useState } from 'react';
 import { useChatContext } from './ChatProvider';
+import { readAccountBudgetStop } from '@/lib/budgets/account-budget-stop';
 import { useDemoErrorMessage } from '@/lib/demo/use-demo-error-message';
+import { AccountBudgetStopLine } from './AccountBudgetStopLine';
 import { ChatToolbar } from './ChatToolbar';
 import { ChatMessages } from './ChatMessages';
 import { ChatInput } from './ChatInput';
@@ -53,6 +55,8 @@ function AssistantChatInterface({
         selectedProvider,
         setSelectedProvider,
         conversations,
+        conversationsKnown,
+        conversationsFailed,
         conversationId,
         loadConversation,
         deleteConv,
@@ -62,6 +66,7 @@ function AssistantChatInterface({
     const demoErrorMessage = useDemoErrorMessage();
     const [showHistory, setShowHistory] = useState(false);
     const isStreaming = status === 'streaming' || status === 'submitted';
+    const accountBudgetStop = readAccountBudgetStop(error?.message);
 
     if (showHistory) {
         return <ChatHistory onClose={() => setShowHistory(false)} />;
@@ -81,6 +86,8 @@ function AssistantChatInterface({
                     onClose={onClose}
                     history={{
                         conversations,
+                        isListKnown: conversationsKnown,
+                        hasListFailed: conversationsFailed,
                         currentConversationId: conversationId,
                         hasMessages: messages.length > 0,
                         onDeleteConversation: (id) => void deleteConv(id),
@@ -97,7 +104,11 @@ function AssistantChatInterface({
 
                 {error && (
                     <div className="px-4 py-2 text-xs text-danger bg-danger/5 border-t border-danger/10">
-                        {demoErrorMessage(error) ?? error.message}
+                        {accountBudgetStop ? (
+                            <AccountBudgetStopLine stop={accountBudgetStop} />
+                        ) : (
+                            (demoErrorMessage(error) ?? error.message)
+                        )}
                     </div>
                 )}
 

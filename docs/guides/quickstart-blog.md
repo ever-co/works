@@ -128,13 +128,14 @@ Three properties of that writer are worth knowing before you hand-edit anything:
 You need the **editor** role or higher on the Work.
 
 1. Open the **Posts** tab (`/works/:id/items`) and stay on **Browse Items**.
-2. Click **Add Item**. The **Add New Item** modal opens.
-3. Fill in **Source URL**, **Name**, **Description** and at least one **Category** — all four are required by the form. Optionally paste the source URL and click **Retrieve** to have the platform fetch the page and pre-fill the rest.
-4. Write the body in **Content (Markdown, optional)**, up to 100,000 characters. Its **Rich text** / **Markdown** switch picks the editor; either way the body is saved as Markdown. Leave it empty and a stub body is generated from the name, description and source URL.
-5. Leave **Create Pull Request** off to commit straight to the data repository, or switch it on to propose the post as a PR instead.
-6. Click **Add Item**.
+2. Click **Add Post**. The **Add New Post** modal opens.
+3. Fill in the **Title**, the **Short description** and at least one **Category**. These three are required.
+4. Write the body in **Content (Markdown, optional)**, up to 100,000 characters. Its **Rich text** / **Markdown** switch picks the editor; either way the body is saved as Markdown. Leave it empty and the page shows the title and the short description.
+5. Leave **Source link (Optional)** empty for a post you wrote yourself: it links to its own page on your site, for example `/blog/weekly-notes`. When the post is about another page, paste that link; **Retrieve** then fetches the page and pre-fills the rest.
+6. Leave **Create Pull Request** off to commit straight to the data repository, or switch it on to propose the post as a PR instead.
+7. Click **Add Post**.
 
-The **Source URL is mandatory**, which is the sharpest edge of using the items workbench as a blog editor today: a post written from scratch still needs a URL to point at. To rewrite a body later, use the **⋮** row menu → **Edit content**; it writes `data/<slug>/<slug>.md` and mirrors the text onto the item's YAML `markdown` field. Full reference in [Items (Posts, Pages)](../features/items.md).
+To rewrite a body later, use the **⋮** row menu → **Edit content**; it writes `data/<slug>/<slug>.md` and mirrors the text onto the item's YAML `markdown` field. Full reference in [Items (Posts, Pages)](../features/items.md).
 
 ## Step 3 — Seed the Memory tab
 
@@ -159,7 +160,7 @@ The classes that matter most for a blog, and how the runtime treats each:
 
 In a run that reads the knowledge base, `brand`, `legal`, `style` and `glossary` documents are **deterministically injected** under a size budget (the last document is cut when the block overflows); every other class, `personas` and `seo` included, is retrieved by similarity to the run's prompt, and every use is recorded as a citation you can audit afterwards.
 
-There is no "new document" button in the workbench today. Uploading and the chat rail are the two browser paths; from a script, MCP `kb.create` and `POST /api/works/:id/kb/documents` do the same job — see [How to: create a document without uploading a file](knowledge-base-and-memory.md#how-to-create-a-document-without-uploading-a-file).
+Press **New document** above the tree to write one in the browser; uploading a file and the chat rail create one too. From a script, MCP `kb.create` and `POST /api/works/:id/kb/documents` do the same job — see [How to: create a document without uploading a file](knowledge-base-and-memory.md#how-to-create-a-document-without-uploading-a-file).
 
 Everything you write here is committed to `.content/kb/` in the Work's data repository as a `<slug>.md` + `<slug>.yml` pair, so it is diffable and portable, and nothing is locked in. If you run an [Organization](../features/organizations.md), publish `legal`, `style` and `seo` once at the org level and every Work inherits them, with per-Work override.
 
@@ -270,7 +271,6 @@ The blog kind is **partial**. Here is the exact line between what ships and what
 - **The blog writer does not read the Memory tab.** A blog run's prompts carry the Worker Prompt and the Work's name and description only; `brand`, `style` and the other classes reach pull-request reviews and Agent workflows, not the posts.
 - **The blog blueprint is a placeholder.** In the Work Templates catalog the `blog` entry is non-selectable and hidden by the picker; Blog Works use the `web` Website Template instead. See [Work Blueprints](../features/work-blueprints.md).
 - **A scheduled cadence refreshes content; it does not publish on a calendar.** It re-runs the blog's generation, which adds new posts.
-- **Adding a post by hand requires a Source URL**, because the Add Item form is the directory form.
 - **No CSV/Excel import or export of posts, no community-PR intake, no source validation, no comparisons** — all four are off for `blog` in the capability registry. The **Comparisons** sub-tab under Worker still renders for editors, because that sub-tab is gated on your role rather than on the kind; on a Blog Work it has nothing to generate.
 
 **What to do about it, today:**

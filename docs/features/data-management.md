@@ -39,7 +39,8 @@ The data management system has three parts:
 | **Import**      | Upload a previously exported JSON file to restore or migrate data            |
 | **GitHub Sync** | Push/pull configuration to a private GitHub repository for continuous backup |
 
-All three are accessible from **Settings > Data** in the web dashboard.
+All three are accessible from **Settings > Data** in the web dashboard. **Settings > Danger Zone** links there too,
+so you can keep a copy of your data before you delete your account.
 
 ## Export
 
@@ -184,6 +185,11 @@ When a work slug in the import file matches an existing work, you choose a resol
 | **Skip**      | Keep the existing work, do not import the incoming one |
 | **Overwrite** | Update the existing work with the imported data        |
 | **Rename**    | Import with a new slug (e.g., `my-dir-imported`)       |
+
+With **Rename**, a **New slug** field opens below the choice, filled with `<slug>-imported`. Type
+another one if you like: it is checked while you type, and when it is taken you are offered a free
+one. **Apply Import** waits until every new slug is free and used only once in the import. When the
+check does not answer, you can still import, and a Work whose slug turns out to be taken is left out.
 
 ### Step 3: Apply
 

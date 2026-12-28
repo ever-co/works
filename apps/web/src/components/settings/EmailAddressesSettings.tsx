@@ -18,6 +18,7 @@ import {
     sendEmailAddressVerificationAction,
     setEmailAddressDisabledAction,
 } from '@/app/actions/email-addresses';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import type { EmailAddress } from '@/lib/api/email-addresses';
 import { AddEmailAddressWizard } from './AddEmailAddressWizard';
 
@@ -48,6 +49,7 @@ export function EmailAddressesSettings({ initialAddresses, apiOrigin }: Props) {
     const [wizardOpen, setWizardOpen] = useState(false);
     const [removeTarget, setRemoveTarget] = useState<EmailAddress | null>(null);
     const [busyId, setBusyId] = useState<string | null>(null);
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
 
     const replace = (next: EmailAddress) =>
@@ -56,7 +58,9 @@ export function EmailAddressesSettings({ initialAddresses, apiOrigin }: Props) {
     const sendConfirmation = (row: EmailAddress) => {
         setBusyId(row.id);
         startTransition(async () => {
-            const result = await sendEmailAddressVerificationAction(row.id);
+            const result = await answerOf(sendEmailAddressVerificationAction(row.id), {
+                canRepeat: true,
+            });
             setBusyId(null);
             if (!result.success) {
                 toast.error(result.error);
@@ -72,7 +76,9 @@ export function EmailAddressesSettings({ initialAddresses, apiOrigin }: Props) {
     const toggleDisabled = (row: EmailAddress) => {
         setBusyId(row.id);
         startTransition(async () => {
-            const result = await setEmailAddressDisabledAction(row.id, !row.disabledAt);
+            const result = await answerOf(setEmailAddressDisabledAction(row.id, !row.disabledAt), {
+                canRepeat: true,
+            });
             setBusyId(null);
             if (!result.success) {
                 toast.error(result.error);
@@ -87,7 +93,7 @@ export function EmailAddressesSettings({ initialAddresses, apiOrigin }: Props) {
         if (!row) return;
         setBusyId(row.id);
         startTransition(async () => {
-            const result = await removeEmailAddressAction(row.id);
+            const result = await answerOf(removeEmailAddressAction(row.id));
             setBusyId(null);
             setRemoveTarget(null);
             if (!result.success) {

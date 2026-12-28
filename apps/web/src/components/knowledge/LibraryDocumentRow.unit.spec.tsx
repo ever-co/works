@@ -75,11 +75,12 @@ describe('LibraryDocumentRow', () => {
         expect(screen.getByText(/changedAt/)).toBeTruthy();
     });
 
-    it('reads as Unfiled with no folder, and an organization document has no workbench link', () => {
+    it('reads as Unfiled with no folder, and an organization document opens on its own page', () => {
         renderRow(libraryDoc({ folderId: null, folderPath: null, workId: null, workName: null }));
 
         expect(screen.getByTestId('library-doc-folder-doc-1').textContent).toContain('unfiled');
-        expect(screen.getByTestId('library-doc-title-doc-1').tagName).toBe('SPAN');
+        const title = screen.getByTestId('library-doc-title-doc-1');
+        expect(title.getAttribute('href')).toBe('/memory/documents/doc-1');
         expect(screen.getByText('orgScoped')).toBeTruthy();
     });
 

@@ -290,4 +290,49 @@ describe('task board contract mirrors the Task domain', () => {
             }
         }
     });
+
+    describe('what waits for the caller', () => {
+        const NOW = new Date('2026-09-10T12:00:00.000Z');
+        const card = { id: 'task-1', status: TaskStatus.TODO };
+
+        function makeWithInbox(list: jest.Mock, findOpenDecisionsByTask: jest.Mock) {
+            return new TaskBoardService(
+                { list } as unknown as TasksService,
+                { findOpenDecisionsByTask } as never,
+            );
+        }
+
+        it('still shows the board when neither the decisions nor their count can be read', async () => {
+            const list = jest.fn((_userId: string, filter: { waitingOnUserId?: string }) =>
+                filter.waitingOnUserId
+                    ? Promise.reject(new Error('count failed'))
+                    : Promise.resolve({ rows: [card], total: 1 }),
+            );
+            const readDecisions = jest.fn().mockRejectedValue(new Error('inbox failed'));
+
+            const result = await makeWithInbox(list, readDecisions).getBoard('user-1', {
+                now: NOW,
+            });
+
+            expect(result.counters.waitingOnYou).toBeNull();
+            expect(result.columns.every((column) => !column.failed)).toBe(true);
+            expect(result.columns[0].cards[0]).not.toHaveProperty('openDecisions');
+        });
+
+        it('gives a further page of one column its decisions too', async () => {
+            const list = jest.fn().mockResolvedValue({ rows: [card], total: 60 });
+            const decisions = { count: 1, firstId: 'item-1' };
+            const readDecisions = jest.fn().mockResolvedValue(new Map([['task-1', decisions]]));
+
+            const column = await makeWithInbox(list, readDecisions).getColumn(
+                'user-1',
+                { now: NOW },
+                'todo',
+                50,
+            );
+
+            expect(readDecisions).toHaveBeenCalledWith('user-1', ['task-1']);
+            expect(column.cards[0].openDecisions).toEqual(decisions);
+        });
+    });
 });

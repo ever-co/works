@@ -65,6 +65,28 @@ export interface ItemResponse {
     item?: ItemData;
 }
 
+/** What can be done with several items together. */
+export type BulkItemsChange = 'delete' | 'feature' | 'unfeature';
+
+export interface BulkItemsFailure {
+    item_slug: string;
+    message: string;
+}
+
+/** What one call for several items left as it was. */
+export interface BulkItemsAnswer {
+    failures: BulkItemsFailure[];
+    /** Why the call as a whole was refused or got no answer. No item of it is in `failures` then. */
+    refusal?: string;
+}
+
+export interface BulkItemsSummary {
+    requested: number;
+    succeeded: number;
+    failed: number;
+    errors: BulkItemsFailure[];
+}
+
 export interface ExtractItemDetailsResponse {
     status: 'success' | 'error';
     source_url: string;
@@ -148,6 +170,26 @@ export const itemsGeneratorAPI = {
         return serverMutation<ItemResponse>({
             endpoint: `/works/${workId}/update-item`,
             data,
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    // Delete several items, each in a commit of its own
+    bulkDeleteItems: async (workId: string, itemSlugs: string[]) => {
+        return serverMutation<BulkItemsSummary>({
+            endpoint: `/works/${workId}/items/bulk-delete`,
+            data: { item_slugs: itemSlugs },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    // Feature several items, or take them out of the featured ones
+    bulkFeatureItems: async (workId: string, itemSlugs: string[], featured: boolean) => {
+        return serverMutation<BulkItemsSummary>({
+            endpoint: `/works/${workId}/items/bulk-update`,
+            data: { updates: itemSlugs.map((item_slug) => ({ item_slug, featured })) },
             method: 'POST',
             wrapInData: false,
         });

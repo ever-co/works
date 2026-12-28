@@ -127,6 +127,44 @@ describe('ItemExportService', () => {
         });
     });
 
+    describe('the price of a product', () => {
+        async function exported(kind: string) {
+            const mug = makeItem({ price: '$24.00' });
+            const plate = makeItem({ slug: 'plate', price: undefined });
+            const payload = await service.exportItems([mug, plate], 'csv', kind);
+            return Papa.parse<Record<string, string>>(payload.data as string, {
+                header: true,
+                skipEmptyLines: true,
+            });
+        }
+
+        it('has a column of its own in the export of a store', async () => {
+            const { meta, data } = await exported('store');
+
+            expect(meta.fields).toEqual([...ALL_IMPORT_FIELDS, 'price']);
+            expect(data.map((row) => row.price)).toEqual(['$24.00', '']);
+        });
+
+        it('is no column in the export of any other Work', async () => {
+            const { meta } = await exported('directory');
+
+            expect(meta.fields).toEqual(Array.from(ALL_IMPORT_FIELDS));
+        });
+
+        it('is shown in the sample file of a store', async () => {
+            const payload = await service.generateSample('csv', 'store');
+
+            expect(payload.data).toContain('$24.00');
+            expect(payload.data).toContain('Price on request');
+        });
+
+        it('is no column in the sample file of any other Work', async () => {
+            const payload = await service.generateSample('csv', 'directory');
+
+            expect(String(payload.data).toLowerCase()).not.toContain('price');
+        });
+    });
+
     describe('generateSample', () => {
         it('produces a CSV template with the two example rows', async () => {
             const payload = await service.generateSample('csv');

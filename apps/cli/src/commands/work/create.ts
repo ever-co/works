@@ -7,6 +7,7 @@ import {
     CreateWorkDto,
     GitProviderConnectionInfo,
 } from '../../services/api.service';
+import { chooseOrganization } from '../../services/organization-scope';
 import { WorkPromptService, GitProviderChoice, DeployProviderChoice } from './work-prompt.service';
 import { handleCliError } from '../../utils/error';
 import { WEB_URL } from '../../utils/constants';
@@ -48,7 +49,7 @@ export const createCommand = new Command('create')
             console.log(chalk.cyan.bold('\nCreate New Work\n'));
 
             // Ensure user is authenticated
-            await requireAuth();
+            const credentials = await requireAuth();
 
             const apiService = getApiService();
             const workPrompt = new WorkPromptService();
@@ -211,6 +212,10 @@ export const createCommand = new Command('create')
                     console.log(chalk.white(`  Slug: ${response.work.slug}`));
                     console.log(chalk.white(`  Owner: ${response.work.owner}`));
                     console.log(chalk.white(`  Description: ${response.work.description}`));
+                    const workspace = chooseOrganization(credentials.organization);
+                    if (workspace.slug) {
+                        console.log(chalk.white(`  Organization: ${workspace.slug}`));
+                    }
 
                     console.log(chalk.cyan('\nNext Steps:'));
                     console.log(

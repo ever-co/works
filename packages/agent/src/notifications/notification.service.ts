@@ -1,5 +1,9 @@
 import { Injectable, Logger, BadRequestException, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
+import {
+    ACCOUNT_BUDGET_SETTINGS_PATH,
+    formatBudgetAmount,
+} from '@src/budgets/budget-exceeded.exception';
 import { NotificationRepository } from '@src/database/repositories/notification.repository';
 import { Notification } from '@src/entities/notification.entity';
 import {
@@ -214,8 +218,14 @@ export class NotificationService {
     private isUniqueConstraintError(error: unknown): boolean {
         if (error && typeof error === 'object' && 'code' in error) {
             const code = (error as { code: string }).code;
-            // PostgreSQL: 23505, MySQL: ER_DUP_ENTRY (1062), SQLite: SQLITE_CONSTRAINT (19)
-            return code === '23505' || code === 'ER_DUP_ENTRY' || code === 'SQLITE_CONSTRAINT';
+            // PostgreSQL: 23505, MySQL: ER_DUP_ENTRY (1062), SQLite: SQLITE_CONSTRAINT (19), which
+            // better-sqlite3 reports by its extended name
+            return (
+                code === '23505' ||
+                code === 'ER_DUP_ENTRY' ||
+                code === 'SQLITE_CONSTRAINT' ||
+                code === 'SQLITE_CONSTRAINT_UNIQUE'
+            );
         }
         return false;
     }
@@ -674,6 +684,57 @@ export class NotificationService {
             actionUrl,
             actionLabel: 'Manage budgets',
             urgent: isError,
+            deduplicated: !inApp.created,
+        });
+    }
+
+    /**
+     * An account's own monthly cap (Settings, Work Agent, Account-wide budgets)
+     * reached 80% or 100%. One notice per threshold per calendar month, however
+     * many API replicas report it.
+     */
+    async notifyAccountBudgetThreshold(args: {
+        userId: string;
+        threshold: 80 | 100;
+        currentSpendCents: number;
+        capCents: number;
+        currency: string;
+        allowOverage: boolean;
+        periodStart: Date;
+    }): Promise<void> {
+        const reached = args.threshold === 100;
+        const eventKey = reached ? 'budget_threshold_reached' : 'budget_threshold_warning';
+        const title = reached ? 'Monthly spending cap reached' : 'Monthly spending cap at 80%';
+        const message = describeAccountBudget(args);
+        const actionLabel = 'Open account-wide budgets';
+        const month = args.periodStart.toISOString().slice(0, 7);
+        const inApp = await this.writeInApp({
+            eventKey,
+            userId: args.userId,
+            type: NotificationType.WARNING,
+            category: NotificationCategory.AI_CREDITS,
+            title,
+            message,
+            actionUrl: ACCOUNT_BUDGET_SETTINGS_PATH,
+            actionLabel,
+            isPersistent: false,
+            metadata: {
+                scope: 'account',
+                threshold: args.threshold,
+                currentSpendCents: args.currentSpendCents,
+                capCents: args.capCents,
+                currency: args.currency,
+            },
+            deduplicationKey: `account_budget_${args.threshold}_${month}`,
+        });
+        await this.dispatchFanout({
+            userId: args.userId,
+            eventKey,
+            title,
+            message,
+            actionUrl: ACCOUNT_BUDGET_SETTINGS_PATH,
+            actionLabel,
+            urgent: reached,
             deduplicated: !inApp.created,
         });
     }
@@ -1372,4 +1433,23 @@ export class NotificationService {
 
         return { expired, dismissed, old };
     }
+}
+
+function describeAccountBudget(args: {
+    threshold: 80 | 100;
+    currentSpendCents: number;
+    capCents: number;
+    currency: string;
+    allowOverage: boolean;
+}): string {
+    const spent = formatBudgetAmount(args.currentSpendCents, args.currency);
+    const cap = formatBudgetAmount(args.capCents, args.currency);
+    const spentOfCap = `Your account spent ${spent} of its monthly cap of ${cap}.`;
+    if (args.allowOverage) {
+        return `${spentOfCap} Overage is allowed, so nothing stops.`;
+    }
+    if (args.threshold === 80) {
+        return `${spentOfCap} At the cap, new AI calls and Agent runs in the cloud stop until next month or until you raise it.`;
+    }
+    return `${spentOfCap} New AI calls and Agent runs in the cloud are stopped until next month. Raise the cap or allow overage to go on now.`;
 }

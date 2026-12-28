@@ -29,6 +29,7 @@ import {
     type OutgoingMessage,
     type UnsentMessage,
 } from './use-waiting-messages';
+import { CHATS_PAGE_SIZE, usePagedChats } from './use-paged-chats';
 
 import type { ConversationSummary } from '@/lib/api/conversations';
 import type { ConversationContextType } from '@ever-works/contracts';
@@ -143,6 +144,15 @@ export function parseChatPanelState(raw: string | null): ChatPanelState {
     }
 }
 
+interface OlderConversations {
+    exist: boolean;
+    loading: boolean;
+    failed: boolean;
+    show: () => Promise<void>;
+}
+
+const readConversations = (offset: number) => listConversations(CHATS_PAGE_SIZE, offset);
+
 interface ChatContextValue {
     messages: UIMessage[];
     setMessages: (messages: UIMessage[] | ((messages: UIMessage[]) => UIMessage[])) => void;
@@ -168,7 +178,13 @@ interface ChatContextValue {
     setSelectedModel: (modelId: string | null) => void;
     conversationId: string | null;
     conversations: ConversationSummary[];
+    /** The list was read at least once, so an empty one means that there are no chats. */
+    conversationsKnown: boolean;
     conversationsLoading: boolean;
+    /** The latest read of the list failed; `conversations` holds what was there before. */
+    conversationsFailed: boolean;
+    /** The rest of the list, past the chats in `conversations`. */
+    olderConversations: OlderConversations;
     loadConversation: (id: string) => Promise<void>;
     deleteConv: (id: string) => Promise<void>;
     refreshConversations: () => Promise<void>;
@@ -263,8 +279,28 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
     // `conversationId` is set; before the first message there is no row to
     // hold it, so the seed above stands in.
     const [threadModel, setThreadModel] = useState<string | null>(null);
-    const [conversations, setConversations] = useState<ConversationSummary[]>([]);
-    const [conversationsLoading, setConversationsLoading] = useState(false);
+    const {
+        rows: conversationRows,
+        latestRead,
+        olderRead,
+        hasOlder,
+        showLatest: refreshConversations,
+        showOlder,
+        removeRow: removeConversation,
+    } = usePagedChats<ConversationSummary>(readConversations);
+    const conversations = useMemo(() => conversationRows ?? [], [conversationRows]);
+    const conversationsKnown = conversationRows !== null;
+    const conversationsLoading = latestRead === 'loading';
+    const conversationsFailed = latestRead === 'failed';
+    const olderConversations = useMemo<OlderConversations>(
+        () => ({
+            exist: hasOlder,
+            loading: olderRead === 'loading',
+            failed: olderRead === 'failed',
+            show: showOlder,
+        }),
+        [hasOlder, olderRead, showOlder],
+    );
     const [persistedConvId, setPersistedConvId] = useLocalStorage<string>(
         ACTIVE_CONVERSATION_KEY,
         '',
@@ -478,20 +514,8 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
         [setPersistedConvId],
     );
 
-    const refreshConversations = useCallback(async () => {
-        setConversationsLoading(true);
-        try {
-            const result = await listConversations(50, 0);
-            setConversations(result.conversations);
-        } catch {
-            // Silent fail
-        } finally {
-            setConversationsLoading(false);
-        }
-    }, []);
-
     useEffect(() => {
-        refreshConversations();
+        void refreshConversations();
     }, [refreshConversations]);
 
     const { waiting, unsent, hold, release, giveBack, giveAllBack, takeUnsent } =
@@ -652,7 +676,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
         async (id: string) => {
             try {
                 await deleteConversation(id);
-                setConversations((prev) => prev.filter((c) => c.id !== id));
+                removeConversation(id);
                 if (conversationIdRef.current === id) {
                     chatRef.current.setMessages([]);
                     updateConversationId(null);
@@ -661,7 +685,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
                 toast.error(t('errors.unableToSend'));
             }
         },
-        [t, updateConversationId],
+        [t, updateConversationId, removeConversation],
     );
 
     /**
@@ -746,7 +770,10 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
             setSelectedModel: handleSetSelectedModel,
             conversationId,
             conversations,
+            conversationsKnown,
             conversationsLoading,
+            conversationsFailed,
+            olderConversations,
             loadConversation,
             deleteConv,
             refreshConversations,
@@ -776,7 +803,10 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
             handleSetSelectedModel,
             conversationId,
             conversations,
+            conversationsKnown,
             conversationsLoading,
+            conversationsFailed,
+            olderConversations,
             loadConversation,
             deleteConv,
             refreshConversations,

@@ -16,7 +16,7 @@ Novu, and **event subscriptions** decide which event reaches which channel.
 | ------------------------ | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | **In-app notifications** | The bell in the dashboard header                                                               | Shipped — unread count, read/read-all, dismiss, persistent alerts.                                  |
 | **Novu inbox embed**     | Settings → Notifications                                                                       | Shipped, opt-in — renders only when Novu is configured (see below).                                 |
-| **Channels**             | Settings → Channels (`/settings/integrations/channels`)                                        | Shipped — add, test-send, remove; five providers.                                                   |
+| **Channels**             | Settings → Channels (`/settings/integrations/channels`)                                        | Shipped: add, test, edit, pause, recent deliveries, remove; five providers.                         |
 | **Event subscriptions**  | Settings → Notifications, `/api/notifications/matrix/*` and `/api/notifications/preferences/*` | Shipped. The Settings grid saves each switch as you change it; the API does the same from a script. |
 | **Digests**              | Settings → Digest (`/settings/digest`)                                                         | Separate feature — see [Digests](./digests.md).                                                     |
 
@@ -69,6 +69,7 @@ The bell sits in the dashboard header on every page.
   the title, a two-line message, a relative timestamp, and an action link when the producer set one.
 - **Clicking a row** marks it read and follows its action link. Navigation is restricted to
   same-origin paths, so a notification can never bounce you to an external site.
+- **All notifications**, at the foot of the dropdown, opens the page with every one of them (below).
 - **Mark all as read** appears in the dropdown header while anything is unread.
 - **Dismiss** is the `×` on each row, which hides it from the list. **Persistent** notifications —
   the critical ones, such as an exhausted credit balance — deliberately have no dismiss button and
@@ -76,6 +77,19 @@ The bell sits in the dashboard header on every page.
 - **Empty state** reads _"No new notifications"_.
 - **Credit alerts also toast.** When a new `ai_credits` notification arrives between polls, it
   surfaces as a toast even if you never open the dropdown, so a depleted provider is hard to miss.
+
+### All notifications
+
+**All notifications** (`/notifications`), reached from the foot of the bell's dropdown or from the
+command palette, lists everything you were notified about, newest first and 50 at a time.
+**Show older** at the end loads the next 50, until the oldest one is on screen.
+
+- **All / Unread** and the **category** choice narrow the list. Both are part of the address
+  (`/notifications?show=unread&category=generation`), so a filtered list can be bookmarked.
+- Each row shows the whole message. The check mark marks it read and leaves you on the page; a click
+  on the row follows its action link, as in the bell. `×` dismisses it.
+- **Mark all as read** covers all your unread notifications, the ones not loaded yet included.
+- When the list cannot be loaded, the page says so and offers **Try again**.
 
 ### Types and categories
 
@@ -97,7 +111,7 @@ Every notification carries one **type** (which drives the icon and colour) and o
 | `system`       | Platform-level notices.                                                 |
 | `security`     | Authentication and access alerts.                                       |
 | `agent`        | Agent runs, escalations, questions and approvals waiting in your Inbox. |
-| `task`         | Task lifecycle.                                                         |
+| `task`         | Task lifecycle, such as "Marie assigned you to …": who did it, by name. |
 | `digest`       | Scheduled activity briefings — see [Digests](./digests.md).             |
 
 ### The in-app API
@@ -145,7 +159,9 @@ inbox, the channel _delivers_ Ever Works events into a Novu workflow.
 
 **Settings → Channels** (`/settings/integrations/channels`) is the registry of places Ever Works can
 push a notification. The page lists your channels with **Name**, **Provider**, **Verified**, and a
-per-row **Test** and **Remove**; **Add channel** opens the wizard.
+per-row **Test**, **Edit**, **Pause**, **Recent deliveries** and **Remove**; **Add channel** opens
+the wizard. Paused channels stay in the list with a **Paused** badge. A channel whose last message
+did not arrive says **Last message failed** under its name.
 
 ### The five providers
 
@@ -174,6 +190,17 @@ _"Ever Works notification channel test message ✓"_ through the plugin and prin
 `✓ Sent` with the delivery status, or `✗` with the provider's error message. That is the fastest way
 to prove a webhook URL or bot token before you subscribe any real event to it.
 
+**Edit** changes the name and the provider fields, for example after a webhook address was replaced.
+A saved token is never shown: leave its field empty to keep it. The event switches of the channel
+stay as they are, so nothing has to be set up again.
+
+**Pause** stops all messages to the channel until you press **Resume**. Messages that were due in
+the meantime are not sent. A paused channel has no **Test** button.
+
+**Recent deliveries** shows the last 20 attempts, the failed ones first, each with its time and the
+reason the provider gave. A failed message is tried again, so one message can appear several times.
+Addresses and tokens are taken out of the reason before it is shown.
+
 **Remove** deletes the channel. Subscriptions that referenced it stop resolving to it.
 
 ### Limits and delivery mechanics
@@ -189,26 +216,26 @@ to prove a webhook URL or bot token before you subscribe any real event to it.
 Delivery details worth knowing:
 
 - **Every attempt is logged.** Each send writes a `notification_channel_delivery_log` row, keyed on
-  an idempotency reference so a retried delivery cannot double-post. **There is no delivery-log
-  screen in this version** — the per-row `Test` result is the user-facing feedback, and the log is
-  queryable in the database.
+  an idempotency reference so a retried delivery cannot double-post. **Recent deliveries** on the
+  channel's row shows the last 20 of them.
 - **Retries are asynchronous.** Fanout hands each channel to the Trigger.dev
   `notification-channel-delivery` task, which retries with exponential backoff; a terminal failure
-  marks the log row `failed`. When Trigger.dev is not configured (local development), the platform
-  falls back to a synchronous in-process send.
+  marks the log row `failed`. A paused channel is not retried. When Trigger.dev is not configured
+  (local development), the platform falls back to a synchronous in-process send.
 - **One failing channel never blocks the others.** Fanout runs channels in parallel and failures do
   not propagate back to whatever produced the notification.
 - **Errors are truncated.** Provider error bodies are capped before they are stored or returned.
 
 ### The channels API
 
-| Method   | Route                                 | What it does                                     |
-| -------- | ------------------------------------- | ------------------------------------------------ |
-| `GET`    | `/api/notification-channels`          | List your channels.                              |
-| `POST`   | `/api/notification-channels`          | Create one — `pluginId`, `name`, `targetConfig`. |
-| `PATCH`  | `/api/notification-channels/:id`      | Rename, re-target, or set `disabled`.            |
-| `DELETE` | `/api/notification-channels/:id`      | Remove it.                                       |
-| `POST`   | `/api/notification-channels/:id/test` | Send the test message.                           |
+| Method   | Route                                       | What it does                                                                                           |
+| -------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `GET`    | `/api/notification-channels`                | List your active channels. `?includeDisabled=true` adds the paused ones and the last delivery of each. |
+| `POST`   | `/api/notification-channels`                | Create one — `pluginId`, `name`, `targetConfig`.                                                       |
+| `PATCH`  | `/api/notification-channels/:id`            | Rename, re-target, or set `disabled`.                                                                  |
+| `DELETE` | `/api/notification-channels/:id`            | Remove it.                                                                                             |
+| `POST`   | `/api/notification-channels/:id/test`       | Send the test message.                                                                                 |
+| `GET`    | `/api/notification-channels/:id/deliveries` | List the last 20 delivery attempts, newest first.                                                      |
 
 ```bash
 # Add a Slack channel and immediately test it

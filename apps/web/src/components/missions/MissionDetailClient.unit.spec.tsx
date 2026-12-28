@@ -62,6 +62,25 @@ vi.mock('./MissionTeamPanel', () => ({
     ),
 }));
 
+// The "Activity" box does the same (`MissionActivityPanel.unit.spec.tsx`). `version` changes when
+// the page did something that writes an event.
+vi.mock('./MissionActivityPanel', () => ({
+    MissionActivityPanel: ({ isOwner, version }: { isOwner: boolean; version: number }) => (
+        <div data-testid="mission-activity-stub" data-owner={isOwner} data-version={version} />
+    ),
+}));
+
+// So does the spend of the last months (`MissionSpendHistory.unit.spec.tsx`).
+vi.mock('./MissionSpendHistory', () => ({
+    MissionSpendHistory: () => <div data-testid="mission-spend-stub" />,
+}));
+// So does the "Live runs" box (`MissionLiveRunsPanel.unit.spec.tsx`).
+vi.mock('./MissionLiveRunsPanel', () => ({
+    MissionLiveRunsPanel: ({ isOwner, version }: { isOwner: boolean; version: number }) => (
+        <div data-testid="mission-live-runs-stub" data-owner={isOwner} data-version={version} />
+    ),
+}));
+
 import { MissionDetailClient } from './MissionDetailClient';
 import type { Mission } from '@/lib/api/missions';
 import type { WorkProposal } from '@/lib/api/work-proposals';
@@ -157,12 +176,19 @@ describe('MissionDetailClient (Phase 6 PR R)', () => {
         expect(pauseMock).toHaveBeenCalledWith('m1');
     });
 
-    it('run-now action wires to runMissionNowAction', () => {
+    it('run-now action wires to runMissionNowAction, then the Activity and Live runs boxes read again', async () => {
         runNowMock.mockClear();
         runNowMock.mockResolvedValueOnce({ status: 'spawned', missionId: 'm1' });
         render(<MissionDetailClient mission={mkMission()} ideas={[]} />);
         fireEvent.click(screen.getByText('actions.runNow'));
         expect(runNowMock).toHaveBeenCalledWith('m1');
+        await waitFor(() =>
+            expect(screen.getByTestId('mission-activity-stub')).toHaveAttribute(
+                'data-version',
+                '1',
+            ),
+        );
+        expect(screen.getByTestId('mission-live-runs-stub')).toHaveAttribute('data-version', '1');
     });
 
     it('delete opens the confirmation dialog rather than deleting straight away', () => {
@@ -322,12 +348,22 @@ describe('MissionDetailClient (Phase 6 PR R)', () => {
     });
 
     describe('PR GG extras', () => {
-        it('Activity + Spend sections render with v1 placeholder copy', () => {
+        it('the Activity box reads for the owner; the Spend section says what it could not load', () => {
             render(<MissionDetailClient mission={mkMission()} ideas={[]} />);
-            expect(screen.getByText('sections.activity')).toBeTruthy();
-            expect(screen.getByText('activity.empty')).toBeTruthy();
+            expect(screen.getByTestId('mission-activity-stub')).toHaveAttribute(
+                'data-owner',
+                'true',
+            );
             expect(screen.getByText('sections.spend')).toBeTruthy();
-            expect(screen.getByText('spend.empty')).toBeTruthy();
+            expect(screen.getByText('spendHistory.monthUnavailable')).toBeTruthy();
+            expect(screen.getByTestId('mission-spend-stub')).toBeTruthy();
+        });
+
+        it('a colleague reads that only the owner sees the spend, and no months are asked for', () => {
+            render(<MissionDetailClient mission={mkMission()} ideas={[]} canEdit={false} />);
+            expect(screen.getByText('spendHistory.ownerOnly')).toBeTruthy();
+            expect(screen.queryByText('spendHistory.monthUnavailable')).toBeNull();
+            expect(screen.queryByTestId('mission-spend-stub')).toBeNull();
         });
 
         it('Clone button opens the confirmation modal and wires a Cancel button', () => {

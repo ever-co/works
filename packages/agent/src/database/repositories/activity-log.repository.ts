@@ -1,6 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Brackets, MoreThanOrEqual, Repository, type SelectQueryBuilder } from 'typeorm';
+import {
+    Brackets,
+    MoreThanOrEqual,
+    Repository,
+    type FindOptionsWhere,
+    type SelectQueryBuilder,
+} from 'typeorm';
 import { ActivityLog } from '../../entities/activity-log.entity';
 import { buildCaseInsensitiveLikeClause, prepareCaseInsensitiveContainsPattern } from '../utils';
 import { ownershipSqlPredicate, type OwnershipScope } from '../ownership-scope';
@@ -176,6 +182,17 @@ export class ActivityLogRepository {
         });
     }
 
+    /** `since` keeps the lookup on the recent rows of a person with a long history. */
+    async findByUserAndIngestEventId(
+        userId: string,
+        ingestEventId: string,
+        since?: Date,
+    ): Promise<ActivityLog | null> {
+        const where: FindOptionsWhere<ActivityLog> = { userId, ingestEventId };
+        if (since) where.createdAt = MoreThanOrEqual(since);
+        return this.repository.findOne({ where });
+    }
+
     /**
      * Per-Work activity-log lookup that intentionally ignores `userId`.
      *
@@ -306,6 +323,40 @@ export class ActivityLogRepository {
                 idNeedle: `%"resourceId":"${escape(options.resourceId)}"%`,
             })
             .orderBy('activity.createdAt', 'DESC')
+            .take(limit)
+            .skip(offset)
+            .getManyAndCount();
+        return { activities, total };
+    }
+
+    /**
+     * The records that name one Mission, for the Mission page's Activity box.
+     * Their writers stamp `details.missionId`, matched like the Agent's
+     * `resourceId` in {@link findAgentEvents}. The id breaks a tie between two
+     * records of the same second, so "Show more" never skips one.
+     */
+    async findMissionEvents(options: {
+        userId: string;
+        missionId: string;
+        actionTypes: readonly ActivityActionType[];
+        limit?: number;
+        offset?: number;
+    }): Promise<{ activities: ActivityLog[]; total: number }> {
+        if (options.actionTypes.length === 0) return { activities: [], total: 0 };
+        const limit = Math.min(options.limit ?? 25, 100);
+        const offset = options.offset ?? 0;
+        const escapedMissionId = options.missionId.replace(/[\\%_]/g, '\\$&');
+        const [activities, total] = await this.repository
+            .createQueryBuilder('activity')
+            .where('activity.userId = :userId', { userId: options.userId })
+            .andWhere('activity.actionType IN (:...actionTypes)', {
+                actionTypes: options.actionTypes,
+            })
+            .andWhere("activity.details LIKE :needle ESCAPE '\\'", {
+                needle: `%"missionId":"${escapedMissionId}"%`,
+            })
+            .orderBy('activity.createdAt', 'DESC')
+            .addOrderBy('activity.id', 'DESC')
             .take(limit)
             .skip(offset)
             .getManyAndCount();

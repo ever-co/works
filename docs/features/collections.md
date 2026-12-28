@@ -21,6 +21,12 @@ The platform supports three taxonomy dimensions for organizing items:
 
 An item belongs to at least one category, can have multiple tags, and may optionally belong to one collection.
 
+## Putting an item into a collection
+
+As soon as the Work has a collection, the **Add Item** form and the **Edit details** dialog of an item show a **Collection** field with all of them. Choose one, or **No collection** to take the item out. The number next to the collection on the **Collections** tab follows the save.
+
+Through the API, send the collection's id as `collection` to `POST /api/works/:id/submit-item` or `POST /api/works/:id/update-item`. An empty text in an update takes the item out, and leaving the field out keeps the item where it is. An id the Work does not have is refused.
+
 ## Enabling Collections
 
 Collections are controlled by two independent toggles:

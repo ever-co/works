@@ -225,7 +225,7 @@
             "order": 30,
             "summary": "The bell, delivery channels beyond the dashboard, and which events reach you where.",
             "keywords": ["notification", "bell", "channel", "preferences", "alerts"],
-            "documents": ["DASHBOARD_SETTINGS_NOTIFICATIONS"],
+            "documents": ["DASHBOARD_NOTIFICATIONS", "DASHBOARD_SETTINGS_NOTIFICATIONS"],
             "related": ["inbox", "activity", "settings-map"],
             "reviewedAt": "2026-09-14"
         },

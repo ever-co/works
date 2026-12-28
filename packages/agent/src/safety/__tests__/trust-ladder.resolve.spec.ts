@@ -117,6 +117,46 @@ describe('resolveLadder', () => {
         expect(ladderEntry(ladder, 'spend.commitment')?.rung).toBe('off');
     });
 
+    it('holds one agent to the shipped default when that rung was chosen for it', () => {
+        const own = row({
+            scopeType: 'agent',
+            scopeId: AGENT,
+            category: 'machine.run',
+            rung: 'ask',
+        });
+        const target = { workspaceScopeId: WORKSPACE, agentId: AGENT };
+        const entry = ladderEntry(resolveLadder([own], target), 'machine.run');
+
+        expect(entry).toMatchObject({
+            rung: 'ask',
+            decidedBy: 'agent',
+            enforced: true,
+            grantId: own.id,
+        });
+        expect(ladderEntry(resolveLadder([], target), 'machine.run')?.enforced).toBe(false);
+    });
+
+    it('leaves the decision with the workspace when both chose the same rung', () => {
+        const entry = ladderEntry(
+            resolveLadder(
+                [
+                    row({ id: 'workspace-row', category: 'machine.run', rung: 'ask' }),
+                    row({
+                        id: 'agent-row',
+                        scopeType: 'agent',
+                        scopeId: AGENT,
+                        category: 'machine.run',
+                        rung: 'ask',
+                    }),
+                ],
+                { workspaceScopeId: WORKSPACE, agentId: AGENT },
+            ),
+            'machine.run',
+        );
+
+        expect(entry).toMatchObject({ decidedBy: 'workspace', grantId: 'workspace-row' });
+    });
+
     it('ignores rows belonging to another workspace or another agent', () => {
         const ladder = resolveLadder(
             [

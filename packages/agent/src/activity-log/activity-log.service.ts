@@ -120,6 +120,23 @@ export class ActivityLogService {
     }
 
     /**
+     * {@link log} for work that can be repeated: when the person already has a
+     * record with this `ingestEventId`, that record is returned and nothing is
+     * written. `since` is a time before which it can't exist.
+     */
+    async logOnce(
+        entry: CreateActivityLogDto & { ingestEventId: string },
+        since?: Date,
+    ): Promise<ActivityLog> {
+        const existing = await this.repository.findByUserAndIngestEventId(
+            entry.userId,
+            entry.ingestEventId,
+            since,
+        );
+        return existing ?? this.log(entry);
+    }
+
+    /**
      * Capture the acting agent's current name on a record about to be
      * written. A label the caller passed wins (cut to the column's length);
      * a failed lookup never fails the write — the record is kept, and the
@@ -414,6 +431,20 @@ export class ActivityLogService {
         offset?: number;
     }): Promise<{ activities: ActivityLog[]; total: number }> {
         return this.repository.findResourceEvents(options);
+    }
+
+    /**
+     * The records that name one Mission (`details.missionId`), newest first.
+     * User-scoped; the caller checks first that the Mission is this user's.
+     */
+    async findMissionEvents(options: {
+        userId: string;
+        missionId: string;
+        actionTypes: readonly ActivityActionType[];
+        limit?: number;
+        offset?: number;
+    }): Promise<{ activities: ActivityLog[]; total: number }> {
+        return this.repository.findMissionEvents(options);
     }
 
     async countRunning(userId: string): Promise<number> {

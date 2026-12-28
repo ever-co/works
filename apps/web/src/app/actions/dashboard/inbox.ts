@@ -5,10 +5,17 @@ import { redirect } from 'next/navigation';
 import {
     inboxAPI,
     type InboxDecisionListResult,
+    type InboxDecisionNarrowing,
     type ListInboxDecisionsInput,
     type ReplyInboxInput,
 } from '@/lib/api/inbox';
-import type { InboxDecisionCounts, InboxItem, InboxReplyOutcome } from '@/lib/api/inbox.shared';
+import type {
+    InboxDecisionArchivePreview,
+    InboxDecisionArchiveResult,
+    InboxDecisionCounts,
+    InboxItem,
+    InboxReplyOutcome,
+} from '@/lib/api/inbox.shared';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
 
@@ -62,6 +69,7 @@ export async function setInboxItemArchivedAction(
     await requireInboxAuth();
     const item = await inboxAPI.setArchived(id, archived);
     revalidateInbox();
+    revalidatePath(HOME_PATH, 'page');
     return item;
 }
 
@@ -112,4 +120,27 @@ export async function getInboxDecisionCountsAction(): Promise<InboxDecisionCount
     } catch {
         return null;
     }
+}
+
+/**
+ * My Decisions — what "Archive all" would archive with these filters. Throws
+ * on an API failure: the dialog must not offer to archive "0 decisions" when
+ * it could not count them.
+ */
+export async function previewArchiveAllDecisionsAction(
+    filters: InboxDecisionNarrowing,
+): Promise<InboxDecisionArchivePreview> {
+    await requireInboxAuth();
+    return inboxAPI.previewArchiveAll(filters);
+}
+
+/** Archive exactly the decisions the person confirmed. Answers and restarts nothing. */
+export async function archiveAllDecisionsAction(
+    ids: string[],
+): Promise<InboxDecisionArchiveResult> {
+    await requireInboxAuth();
+    const result = await inboxAPI.archiveDecisions(ids);
+    revalidateInbox();
+    revalidatePath(HOME_PATH, 'page');
+    return result;
 }

@@ -103,6 +103,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/agents/:id/safety",
+			"file": "apps/web/src/app/[locale]/(dashboard)/agents/[id]/safety/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/agents/:id/settings",
 			"file": "apps/web/src/app/[locale]/(dashboard)/agents/[id]/settings/page.tsx",
 			"source": "router"
@@ -358,6 +363,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/memory/documents/:docId",
+			"file": "apps/web/src/app/[locale]/(dashboard)/memory/documents/[docId]/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/missions",
 			"file": "apps/web/src/app/[locale]/(dashboard)/missions/page.tsx",
 			"source": "router"
@@ -390,6 +400,11 @@
 		{
 			"path": "/:locale/new",
 			"file": "apps/web/src/app/[locale]/(dashboard)/new/page.tsx",
+			"source": "router"
+		},
+		{
+			"path": "/:locale/notifications",
+			"file": "apps/web/src/app/[locale]/(dashboard)/notifications/page.tsx",
 			"source": "router"
 		},
 		{
@@ -548,6 +563,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/settings/models",
+			"file": "apps/web/src/app/[locale]/(dashboard)/settings/models/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/settings/notifications",
 			"file": "apps/web/src/app/[locale]/(dashboard)/settings/notifications/page.tsx",
 			"source": "router"
@@ -578,6 +598,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/settings/safety",
+			"file": "apps/web/src/app/[locale]/(dashboard)/settings/safety/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/settings/security",
 			"file": "apps/web/src/app/[locale]/(dashboard)/settings/security/page.tsx",
 			"source": "router"
@@ -588,6 +613,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/settings/sharing",
+			"file": "apps/web/src/app/[locale]/(dashboard)/settings/sharing/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/settings/usage",
 			"file": "apps/web/src/app/[locale]/(dashboard)/settings/usage/page.tsx",
 			"source": "router"
@@ -595,6 +625,11 @@
 		{
 			"path": "/:locale/settings/work-agent",
 			"file": "apps/web/src/app/[locale]/(dashboard)/settings/work-agent/page.tsx",
+			"source": "router"
+		},
+		{
+			"path": "/:locale/share/:token",
+			"file": "apps/web/src/app/[locale]/share/[token]/page.tsx",
 			"source": "router"
 		},
 		{
@@ -730,6 +765,11 @@
 		{
 			"path": "/:locale/works/:id/generator/schedule",
 			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/generator/schedule/page.tsx",
+			"source": "router"
+		},
+		{
+			"path": "/:locale/works/:id/home-page",
+			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/home-page/page.tsx",
 			"source": "router"
 		},
 		{

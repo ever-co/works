@@ -66,6 +66,7 @@ export class TaskChatController {
         } catch {
             // Best-effort.
         }
-        return this.chat.edit(auth.userId, id, body.body, { ownedAgentSlugs }, scope);
+        const lookups = { ownedAgentSlugs, mentionPeople: true };
+        return this.chat.edit(auth.userId, id, body.body, lookups, scope);
     }
 }

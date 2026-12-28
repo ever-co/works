@@ -4,6 +4,8 @@ import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { acceptClaim } from '@/app/actions/claim';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import type { ClaimPreview, ClaimAcceptResult, ClaimRepoTransfer } from '@/lib/api/claim';
 
 interface ClaimFormProps {
@@ -13,6 +15,7 @@ interface ClaimFormProps {
 
 export function ClaimForm({ token, preview }: ClaimFormProps) {
     const t = useTranslations('claim');
+    const answerOf = useAnswerOf();
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
     const [result, setResult] = useState<ClaimAcceptResult | null>(null);
@@ -105,8 +108,10 @@ export function ClaimForm({ token, preview }: ClaimFormProps) {
     const onAccept = () => {
         setError(null);
         startTransition(async () => {
-            const outcome = await acceptClaim(token);
-            if (outcome.ok) {
+            const outcome = await answerOf(acceptClaim(token), { canRepeat: true });
+            if (isLostAnswer(outcome)) {
+                setError(outcome.error);
+            } else if (outcome.ok) {
                 setResult(outcome.result);
             } else {
                 setError(describeAcceptError(outcome.error));

@@ -61,7 +61,13 @@ import {
 } from '@ever-works/contracts';
 import { DuplicateKbDocumentDto } from './dto/duplicate-kb-document.dto';
 import { MoveKbDocumentDto } from './dto/move-kb-document.dto';
-import { kbNonSessionWritesProposed, nonSessionKbReviewState } from './kb-write-review';
+import {
+    changesKbContent,
+    kbNonSessionWritesProposed,
+    nonSessionKbReviewState,
+    parseKbBaseContentHash,
+} from './kb-write-review';
+export { parseKbBaseContentHash } from './kb-write-review';
 import type {
     KbDecisionStatus,
     KbDocumentClass,
@@ -100,23 +106,6 @@ function machineAuthoredKbFields(
 }
 
 /**
- * The `KB_BASE_CONTENT_HASH_HEADER` value: `undefined` when the header is
- * absent or empty (no check), 400 `KbBaseContentHashInvalid` when it is not a
- * SHA-256 hex digest (what `KbDocumentDto.contentHash` carries).
- */
-export function parseKbBaseContentHash(raw: string | string[] | undefined): string | undefined {
-    const value = (Array.isArray(raw) ? raw[0] : raw)?.trim();
-    if (!value) return undefined;
-    if (/^[0-9a-f]{64}$/i.test(value)) return value.toLowerCase();
-    throw new BadRequestException({
-        statusCode: 400,
-        error: 'Bad Request',
-        code: 'KbBaseContentHashInvalid',
-        message: `${KB_BASE_CONTENT_HASH_HEADER} must be a SHA-256 hex digest: ${value.slice(0, 80)}`,
-    });
-}
-
-/**
  * What a KB create carries beyond its content: the machine-principal rule
  * above, the non-session rule, and the downgrade a client may ask for itself
  * (`reviewState: 'proposed'`, `source: 'agent'` — the DTO accepts nothing
@@ -140,21 +129,6 @@ function authoredKbFields(
         fields.reviewState = 'proposed' as KbReviewState;
     }
     return { ...fields, ...machineAuthoredKbFields(auth, req) };
-}
-
-/** Whether an update touches what a model reads (title, body, description, class). */
-function changesKbContent(body: {
-    title?: unknown;
-    body?: unknown;
-    description?: unknown;
-    class?: unknown;
-}): boolean {
-    return (
-        body.title !== undefined ||
-        body.body !== undefined ||
-        body.description !== undefined ||
-        body.class !== undefined
-    );
 }
 
 /** Page-size bounds for `GET works/:id/kb/uploads` (limit 1…200, offset 0…100 000). */
