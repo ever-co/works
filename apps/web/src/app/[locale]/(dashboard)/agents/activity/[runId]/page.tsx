@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { ArrowLeft } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
@@ -7,6 +6,7 @@ import { ROUTES } from '@/lib/constants';
 import { agentsAPI } from '@/lib/api/agents';
 import { tasksAPI } from '@/lib/api/tasks';
 import { runsAPI } from '@/lib/api/runs';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { SessionDetailClient } from '@/components/agents/SessionDetailClient';
 import { RunReceiptView } from '@/components/runs/RunReceiptView';
 
@@ -36,8 +36,7 @@ export default async function AgentSessionDetailPage({
     params: Promise<{ runId: string }>;
 }) {
     const { runId } = await params;
-    const detail = await agentsAPI.getSessionDetail(runId).catch(() => null);
-    if (!detail) notFound();
+    const detail = await agentsAPI.getSessionDetail(runId).catch(notFoundOrThrow);
 
     // Runs ledger (AW-09) — the run's receipt (cost from the same usage rows
     // the Costs dashboard reads, related work, cited knowledge) rides along
