@@ -35,14 +35,15 @@ export function priceProblem(
     kind: string | null | undefined,
     price: string | null | undefined,
 ): string | undefined {
-    if (price === undefined) {
+    const isLeftOut = price === undefined;
+    const isTakenAway = price === null || price?.trim() === '';
+    if (isLeftOut || isTakenAway) {
         return undefined;
     }
     if (!hasPrices(kind)) {
         return PRICE_ONLY_IN_STORE;
     }
-    const isTakenAway = price === null || price.trim() === '';
-    if (isTakenAway || priceOf(price)) {
+    if (priceOf(price)) {
         return undefined;
     }
     return `price ${PRICE_NOT_VALID}`;

@@ -35,6 +35,8 @@ describe('the price of a product', () => {
 
     it('can always be left out, and be taken away in a store', () => {
         expect(priceProblem('directory', undefined)).toBeUndefined();
+        expect(priceProblem('directory', null)).toBeUndefined();
+        expect(priceProblem('directory', '')).toBeUndefined();
         expect(priceProblem('store', null)).toBeUndefined();
         expect(priceProblem('store', ' ')).toBeUndefined();
     });
