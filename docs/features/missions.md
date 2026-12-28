@@ -32,7 +32,7 @@ From `/new`:
 
 The Mission is created as **one-shot** by default — it runs once and stops. To make it recurring, use **Create manually** on `/missions` (`/missions/new`), set the type to **Scheduled — run repeatedly** and give a cron expression (e.g. `0 9 * * *` = every day at 09:00 UTC). The detail page edits the schedule of a scheduled Mission.
 
-You can change your mind later. Under **Settings** on the Mission page, **Type** switches between **One-shot** and **Scheduled**, and the Mission keeps its Ideas, Works and history. A scheduled Mission needs a schedule, so the page asks for one before it saves. Going back to one-shot removes the schedule, and the page says so before you save. Only an ACTIVE Mission follows its schedule: a paused one starts again with **Resume**, and a completed one has to be cloned. The same change through the API is `type` together with `schedule` on `PATCH /api/me/missions/:id`.
+You can change your mind later. Under **Settings** on the Mission page, **Type** switches between **One-shot** and **Scheduled**, and the Mission keeps its Ideas, Works and history. A scheduled Mission needs a schedule, so the page asks for one before it saves. Going back to one-shot removes the schedule, and the page says so before you save. Only an ACTIVE Mission follows its schedule: a paused one starts again with **Resume**, and a completed one has to be saved and then cloned. The same change through the API is `type` together with `schedule` on `PATCH /api/me/missions/:id`.
 
 You can also land on `/new` pre-filled by clicking **Use this Template** on any [Mission Template](./mission-templates.md) — the template's name + description seed the prompt and the spawned Mission carries a back-link to the source template.
 

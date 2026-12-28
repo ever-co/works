@@ -4408,7 +4408,7 @@
             "scheduleSwitch": {
                 "removesSchedule": "Als je opslaat, wordt het schema verwijderd. De missie wordt daarna alleen uitgevoerd als je op Nu uitvoeren klikt.",
                 "notActive": "Deze missie is niet actief. Ze volgt het schema zodra je op Hervatten klikt.",
-                "completed": "Deze missie is voltooid en wordt daarom niet volgens een schema uitgevoerd. Kloon haar om er een te krijgen die dat wel doet."
+                "completed": "Deze missie is voltooid en wordt daarom niet volgens een schema uitgevoerd. Sla op en kloon haar daarna om er een te krijgen die dat wel doet."
             },
             "spendHistory": {
                 "loading": "Laden…",

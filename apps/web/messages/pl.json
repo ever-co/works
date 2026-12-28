@@ -4408,7 +4408,7 @@
             "scheduleSwitch": {
                 "removesSchedule": "Po zapisaniu harmonogram zostanie usunięty. Misja będzie wtedy uruchamiana tylko po kliknięciu Uruchom teraz.",
                 "notActive": "Ta misja nie jest aktywna. Zacznie działać według harmonogramu, gdy klikniesz Wznów.",
-                "completed": "Ta misja jest zakończona, więc nie działa według harmonogramu. Sklonuj ją, aby otrzymać taką, która będzie działać."
+                "completed": "Ta misja jest zakończona, więc nie działa według harmonogramu. Zapisz, a potem sklonuj ją, aby otrzymać taką, która będzie działać."
             },
             "spendHistory": {
                 "loading": "Ładowanie…",

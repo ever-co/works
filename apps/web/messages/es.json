@@ -4439,7 +4439,7 @@
             "scheduleSwitch": {
                 "removesSchedule": "Al guardar se elimina la programación. Después, la misión solo se ejecuta cuando pulsas Ejecutar ahora.",
                 "notActive": "Esta misión no está activa. Seguirá la programación en cuanto pulses Reanudar.",
-                "completed": "Esta misión está completada, así que no se ejecuta de forma programada. Clónala para tener una que sí lo haga."
+                "completed": "Esta misión está completada, así que no se ejecuta de forma programada. Guarda y luego clónala para tener una que sí lo haga."
             },
             "spendHistory": {
                 "loading": "Cargando…",

@@ -4408,7 +4408,7 @@
             "scheduleSwitch": {
                 "removesSchedule": "Al salvataggio la programmazione viene rimossa. Da quel momento la missione parte solo quando premi Esegui ora.",
                 "notActive": "Questa missione non è attiva. Seguirà la programmazione appena premi Riprendi.",
-                "completed": "Questa missione è completata, quindi non parte in base a una programmazione. Clonala per averne una che lo faccia."
+                "completed": "Questa missione è completata, quindi non parte in base a una programmazione. Salva e poi clonala per averne una che lo faccia."
             },
             "spendHistory": {
                 "loading": "Caricamento…",

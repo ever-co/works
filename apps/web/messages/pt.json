@@ -4408,7 +4408,7 @@
             "scheduleSwitch": {
                 "removesSchedule": "Ao salvar, o agendamento é removido. Depois disso, a missão só é executada quando você clica em Executar agora.",
                 "notActive": "Esta missão não está ativa. Ela seguirá o agendamento assim que você clicar em Retomar.",
-                "completed": "Esta missão está concluída e por isso não é executada por agendamento. Clone-a para ter uma que seja."
+                "completed": "Esta missão está concluída e por isso não é executada por agendamento. Salve e depois clone-a para ter uma que seja."
             },
             "spendHistory": {
                 "loading": "Carregando…",
