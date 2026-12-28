@@ -10,12 +10,13 @@ import { cutWhole, neutralizeUntrustedLine } from '../utils/untrusted-content';
 import type { RunTask } from './run-task-works';
 
 /**
- * All descriptions of one run together. The prompt keeps 800 tokens for the
- * scope and cuts from the start, where the ids and the names are, so the
- * descriptions stay well below that.
+ * All descriptions of one run together. The prompt keeps 800 tokens (3,200
+ * characters) for the scope and cuts from the start, where the marks around
+ * this text, the ids and the names are. So three long names, the descriptions,
+ * their notes and the line of a chat with a long Task title stay below that.
  */
 export const RUN_SCOPE_DESCRIPTION_MAX_CHARS = 2_000;
-const NAME_MAX_CHARS = 200;
+const NAME_MAX_CHARS = 120;
 
 type ScopeAgent = Pick<
     Agent,

@@ -47,7 +47,7 @@ flowchart TD
 
 A **Tenant-scoped** Agent (like a CEO) is available across everything you own. A **Mission-scoped** Agent only appears inside that Mission. A **Work-scoped** Agent only acts on its one Work. An Agent can only create or assign work to scopes equal to or narrower than its own.
 
-Every run is told what that scope is about: the name and the description of the Agent's Mission, Idea or Work, or of the ones its Task belongs to. A long description is cut to about 2,000 characters, with a note that says how much was left out. A Tenant-scoped Agent gets one only through its Task.
+Every run is told what that scope is about: the name and the description of the Agent's Mission, Idea or Work, or of the ones its Task belongs to. A long description is cut to about 2,000 characters, with a note that says how much was left out. A Tenant-scoped Agent gets one only through its Task. A Task that an Agent does on one of your own computers gets the ids, not the descriptions yet.
 
 ## Agents as an organization
 
