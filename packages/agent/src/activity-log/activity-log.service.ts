@@ -428,6 +428,34 @@ export class ActivityLogService {
         return this.repository.findById(id);
     }
 
+    /** The entries of one `action` a person wrote since a moment, newest first. */
+    async findRecentByAction(options: {
+        userId: string;
+        action: string;
+        since: Date;
+        limit: number;
+    }): Promise<ActivityLog[]> {
+        return this.repository.findRecentByAction(options);
+    }
+
+    /** True for the one caller that renamed the entry. */
+    async changeAction(options: {
+        id: string;
+        userId: string;
+        from: string;
+        to: string;
+    }): Promise<boolean> {
+        return this.repository.changeAction(options);
+    }
+
+    /** Rewrites what an entry says about itself, once its work is finished. */
+    async updateEntry(
+        id: string,
+        data: { summary: string; details: Record<string, unknown> },
+    ): Promise<ActivityLog | null> {
+        return this.repository.update(id, data);
+    }
+
     async findByIdAndUserId(id: string, userId: string): Promise<ActivityLog | null> {
         return this.repository.findByIdAndUserId(id, userId);
     }
