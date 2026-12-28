@@ -5762,6 +5762,16 @@
                         "unexpectedError": "Si è verificato un errore imprevisto"
                     }
                 },
+                "firstPassword": {
+                    "title": "Imposta una password",
+                    "missing": "Questo account non ha una password: accedi in un altro modo. Possiamo inviare a {email} un link con cui sceglierne una.",
+                    "send": "Inviami un link",
+                    "sent": "Il link è in arrivo a {email} e vale un'ora. Se non lo vedi, controlla la cartella spam. Dopo aver impostato la password verrai disconnesso ovunque e dovrai accedere di nuovo.",
+                    "sendAgain": "Invia di nuovo",
+                    "temporary": "Questo è un account temporaneo senza password. Prima salva l'account e scegli lì una password.",
+                    "demo": "Questo è un account demo. Non ha una password.",
+                    "unknownCurrent": "Non conosci la password attuale o non ne hai mai scelta una?"
+                },
                 "twoFactor": {
                     "title": "Autenticazione a due fattori",
                     "subtitle": "Aggiungi un ulteriore livello di sicurezza al tuo account",

@@ -6333,6 +6333,16 @@
                         "unexpectedError": "An unexpected error occurred"
                     }
                 },
+                "firstPassword": {
+                    "title": "Set a password",
+                    "missing": "This account has no password: you sign in another way. We can send a link to {email} where you choose one.",
+                    "send": "Send me a link",
+                    "sent": "The link is on its way to {email} and works for one hour. If you don't see it, check your spam folder. Once your password is set, you are signed out everywhere and sign in again.",
+                    "sendAgain": "Send it again",
+                    "temporary": "This is a temporary account without a password. Save the account first, and choose a password there.",
+                    "demo": "This is a demo account. It has no password.",
+                    "unknownCurrent": "You don't know your current password, or never chose one?"
+                },
                 "twoFactor": {
                     "title": "Two-Factor Authentication",
                     "subtitle": "Add an extra layer of security to your account",

@@ -5762,6 +5762,16 @@
                         "unexpectedError": "Wystąpił nieoczekiwany błąd"
                     }
                 },
+                "firstPassword": {
+                    "title": "Ustaw hasło",
+                    "missing": "To konto nie ma hasła: logujesz się w inny sposób. Możemy wysłać na {email} link, za pomocą którego je wybierzesz.",
+                    "send": "Wyślij mi link",
+                    "sent": "Link jest w drodze na {email} i działa przez godzinę. Jeśli go nie widzisz, sprawdź folder spam. Po ustawieniu hasła nastąpi wylogowanie wszędzie i trzeba będzie zalogować się ponownie.",
+                    "sendAgain": "Wyślij ponownie",
+                    "temporary": "To konto tymczasowe bez hasła. Najpierw zapisz konto i tam wybierz hasło.",
+                    "demo": "To konto demonstracyjne. Nie ma hasła.",
+                    "unknownCurrent": "Nie znasz obecnego hasła albo nigdy go nie wybrano?"
+                },
                 "twoFactor": {
                     "title": "Uwierzytelnianie dwuskładnikowe",
                     "subtitle": "Dodaj dodatkową warstwę bezpieczeństwa do konta",

@@ -6003,6 +6003,16 @@
                         "unexpectedError": "Une erreur inattendue s’est produite"
                     }
                 },
+                "firstPassword": {
+                    "title": "Définir un mot de passe",
+                    "missing": "Ce compte n’a pas de mot de passe : vous vous connectez autrement. Nous pouvons envoyer à {email} un lien pour en choisir un.",
+                    "send": "M’envoyer un lien",
+                    "sent": "Le lien est en route vers {email} et reste valable une heure. Si vous ne le voyez pas, vérifiez votre dossier spam. Une fois le mot de passe défini, vous êtes déconnecté partout et vous vous reconnectez.",
+                    "sendAgain": "Envoyer à nouveau",
+                    "temporary": "Ceci est un compte temporaire sans mot de passe. Enregistrez d’abord le compte et choisissez-y un mot de passe.",
+                    "demo": "Ceci est un compte de démonstration. Il n’a pas de mot de passe.",
+                    "unknownCurrent": "Vous ne connaissez pas votre mot de passe actuel, ou n’en avez jamais choisi ?"
+                },
                 "twoFactor": {
                     "title": "Authentification à deux facteurs",
                     "subtitle": "Ajoutez une couche de sécurité supplémentaire à votre compte",

@@ -6003,6 +6003,16 @@
                         "unexpectedError": "Ha ocurrido un error inesperado"
                     }
                 },
+                "firstPassword": {
+                    "title": "Establecer una contraseña",
+                    "missing": "Esta cuenta no tiene contraseña: inicias sesión de otra forma. Podemos enviar a {email} un enlace para que elijas una.",
+                    "send": "Enviarme un enlace",
+                    "sent": "El enlace va de camino a {email} y sirve durante una hora. Si no lo ves, revisa tu carpeta de spam. Cuando la contraseña esté establecida, se cerrará tu sesión en todas partes y tendrás que iniciarla de nuevo.",
+                    "sendAgain": "Enviar otra vez",
+                    "temporary": "Esta es una cuenta temporal sin contraseña. Primero guarda la cuenta y elige allí una contraseña.",
+                    "demo": "Esta es una cuenta de demostración. No tiene contraseña.",
+                    "unknownCurrent": "¿No sabes tu contraseña actual o nunca elegiste una?"
+                },
                 "twoFactor": {
                     "title": "Autenticación de dos factores",
                     "subtitle": "Añade una capa extra de seguridad a tu cuenta",
