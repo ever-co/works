@@ -29,10 +29,12 @@ import type {
 } from '@ever-works/contracts';
 import { CurrentUser } from '../auth/decorators/user.decorator';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
+import { contentDisposition } from '../common/content-disposition';
 import { OrganizationMembershipService } from '../organizations/organization-membership.service';
 import { ScopeContextService } from '../scope';
 import {
     ExportKnowledgeDocumentQueryDto,
+    ExportKnowledgeDocumentsDto,
     FileKnowledgeDocumentsDto,
     KnowledgeLibraryQueryDto,
     MarkKnowledgeDocumentReadDto,
@@ -326,6 +328,38 @@ export class KnowledgeLibraryController {
     ): Promise<KbLibraryUnarchiveResultDto> {
         const actor = await this.requireActor(auth);
         return this.library.unarchive(actor, docId);
+    }
+
+    @Post('documents/export')
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 10, ttl: 60_000 } })
+    @Header('X-Content-Type-Options', 'nosniff')
+    @Header('Cache-Control', 'private, no-store')
+    @ApiOperation({
+        summary: 'Download several documents, or a folder, as one .zip',
+        description:
+            'Up to 25 documents picked by `documentIds`, or a shared folder (`folderId`) with its subfolders; archived documents of a folder are left out. The archive’s folders are the shared folders, and each document is the Markdown file the single export gives. View access is checked for every document: one that is gone, closed to the caller or unreadable is named in `MISSING.txt` inside the archive, and `X-Export-Missing` says how many there are.',
+    })
+    @ApiResponse({ status: 200, description: 'application/zip attachment' })
+    @ApiResponse({ status: 400, description: 'Neither documents nor a folder, or both' })
+    @ApiResponse({ status: 404, description: 'No such folder, or no document could be included' })
+    @ApiResponse({
+        status: 422,
+        description:
+            '`ExportTooManyDocuments` (over 25), `ExportTooLarge` (over 200 MB) or `ExportEmptyFolder`',
+    })
+    async exportMany(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Body() body: ExportKnowledgeDocumentsDto,
+        @Res() res: ServeResponse,
+    ): Promise<void> {
+        const actor = await this.requireActor(auth);
+        const archive = await this.library.exportArchive(actor, body);
+        res.setHeader('Content-Type', 'application/zip');
+        res.setHeader('Content-Length', archive.content.length);
+        res.setHeader('Content-Disposition', contentDisposition('attachment', archive.filename));
+        res.setHeader('X-Export-Missing', archive.missingCount);
+        res.send(archive.content);
     }
 
     @Get('documents/:docId/export')
