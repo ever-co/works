@@ -125,6 +125,34 @@ describe('PostHogMetricsPlugin', () => {
 		});
 	});
 
+	describe('conversions', () => {
+		it('is offered once the conversion event is named, and counts that event', async () => {
+			const settings = { ...SETTINGS, conversionEvent: ' demo_booked ' };
+			fetchMock.mockResolvedValueOnce(scalarResponse(7));
+
+			const metrics = await plugin.listMetrics(settings);
+			const sample = await plugin.getMetricValue(
+				query({ metricId: POSTHOG_METRIC_IDS.CONVERSIONS, window: 'month', params: undefined }),
+				settings
+			);
+
+			expect(metrics.map((metric) => metric.id)).toContain('conversions');
+			expect(sample.value).toBe(7);
+			expect(sentBody().query.values).toEqual({
+				event: 'demo_booked',
+				date_from: '2026-07-01 00:00:00',
+				date_to: '2026-08-01 00:00:00'
+			});
+		});
+
+		it('asks for the conversion event instead of counting something else', async () => {
+			const promise = plugin.getMetricValue(query({ metricId: POSTHOG_METRIC_IDS.CONVERSIONS }), SETTINGS);
+
+			await expect(promise).rejects.toMatchObject({ code: 'invalid_settings' });
+			expect(fetchMock).not.toHaveBeenCalled();
+		});
+	});
+
 	describe('settings resolution', () => {
 		it('throws invalid_settings without a personal API key and never calls fetch', async () => {
 			const promise = plugin.getMetricValue(query(), { projectId: '12345' });
