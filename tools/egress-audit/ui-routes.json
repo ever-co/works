@@ -548,6 +548,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/settings/models",
+			"file": "apps/web/src/app/[locale]/(dashboard)/settings/models/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/settings/notifications",
 			"file": "apps/web/src/app/[locale]/(dashboard)/settings/notifications/page.tsx",
 			"source": "router"
