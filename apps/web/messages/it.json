@@ -12333,7 +12333,8 @@
                         "byHand": "Avviata a mano",
                         "schedule": "Avviata da una pianificazione",
                         "contentChange": "Avviata dopo una modifica dei contenuti",
-                        "templateUpdate": "Avviata dopo un aggiornamento del modello"
+                        "templateUpdate": "Avviata dopo un aggiornamento del modello",
+                        "formerMember": "Avviata da un ex membro"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub non ha avviato la build del sito web. Controlla la connessione a GitHub, poi distribuisci di nuovo.",
@@ -12342,6 +12343,16 @@
                         "timedOut": "La piattaforma ha smesso di attendere prima che il sito web rispondesse. Potrebbe essere andato online più tardi: aprilo per controllare o distribuisci di nuovo.",
                         "canceled": "Interrotta, o sostituita da una distribuzione più recente.",
                         "unknown": "L’esito di questa distribuzione non è stato registrato. Apri il sito web per controllare o distribuisci di nuovo."
+                    },
+                    "goBack": {
+                        "action": "Torna a questa versione",
+                        "title": "Tornare a una versione precedente?",
+                        "what": "Il sito web del {date} torna online. Gli elementi e i testi restano come sono ora.",
+                        "next": "La prossima distribuzione rimette online la versione più recente.",
+                        "version": "Versione {version}",
+                        "confirm": "Torna indietro",
+                        "cancel": "Annulla",
+                        "noAnswer": "Nessuna risposta. Il ritorno potrebbe essere già in corso: guarda la cronologia prima di riprovare."
                     }
                 },
                 "noProviderAlert": {
@@ -19358,7 +19369,14 @@
                 "workflowRejected": "GitHub non accetta il workflow di distribuzione di questo repository. Apri la scheda Actions per vedere il motivo, poi riprova. Le tue pagine non sono state modificate."
             },
             "updateRepositoryFailed": "Impossibile aggiornare repository",
-            "updateSettingsFailed": "Impossibile aggiornare le impostazioni del modello di Work"
+            "updateSettingsFailed": "Impossibile aggiornare le impostazioni del modello di Work",
+            "goBack": {
+                "versionUnknown": "Questa distribuzione non dice quale versione fosse, quindi non si può usare.",
+                "inProgress": "Una distribuzione di questo sito web è ancora in corso. Aspetta che finisca, poi riprova.",
+                "startFileTooOld": "Il file di avvio di questo sito web è troppo vecchio per farlo: può distribuire solo la versione più recente. Il tuo sito web non è stato modificato.",
+                "notStarted": "Il sito web non è tornato a questa versione. La cronologia delle distribuzioni dice perché. La versione che era online resta online.",
+                "failed": "Il sito web non è tornato a questa versione. Riprova tra qualche minuto."
+            }
         }
     },
     "validation": {

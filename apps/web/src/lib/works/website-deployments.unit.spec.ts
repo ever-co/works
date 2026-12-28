@@ -53,7 +53,60 @@ describe('websiteDeploymentViews', () => {
             note: null,
             report: null,
             address: 'https://gardens.example.com',
+            earlierVersion: null,
         });
+    });
+
+    it('offers the versions that were online before, not the one that is online now', () => {
+        const row = (id: string, state: string, commitSha: string | null): ListedDeployment => ({
+            id,
+            environment: 'production',
+            provider: 'vercel',
+            state,
+            triggerSource: 'manual',
+            createdAt: LAST_NIGHT,
+            commitSha,
+        });
+        const rows = [
+            row('broken', 'ERROR', 'd'.repeat(40)),
+            row('live', 'READY', 'c'.repeat(40)),
+            row('live-before', 'READY', 'c'.repeat(40)),
+            row('yesterday', 'READY', 'b'.repeat(40)),
+            row('old', 'READY', null),
+        ];
+
+        const views = websiteDeploymentViews(rows, names, NOW);
+
+        expect(views.map(({ earlierVersion }) => earlierVersion)).toEqual([
+            null,
+            null,
+            null,
+            'bbbbbbb',
+            null,
+        ]);
+    });
+
+    it('says when the person has left the team, but only when the team is known', () => {
+        const listed = { requestedByUserId: 'person-who-left' };
+        expect(viewOf(listed).startedBy).toBe('formerMember');
+        expect(viewOf({}).startedBy).toBe('person');
+
+        const [view] = websiteDeploymentViews(
+            [
+                {
+                    id: 'd1',
+                    environment: 'production',
+                    provider: 'vercel',
+                    state: 'READY',
+                    triggerSource: 'manual',
+                    createdAt: LAST_NIGHT,
+                    ...listed,
+                },
+            ],
+            { ...names, people: new Map() },
+            NOW,
+        );
+        expect(view.startedBy).toBe('person');
     });
 
     it.each([

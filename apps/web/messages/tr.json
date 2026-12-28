@@ -12333,7 +12333,8 @@
                         "byHand": "Elle başlatıldı",
                         "schedule": "Zamanlama ile başlatıldı",
                         "contentChange": "İçerik değişikliğinden sonra başlatıldı",
-                        "templateUpdate": "Şablon güncellemesinden sonra başlatıldı"
+                        "templateUpdate": "Şablon güncellemesinden sonra başlatıldı",
+                        "formerMember": "Eski bir üye tarafından başlatıldı"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub, web sitesinin derlemesini başlatmadı. GitHub bağlantınızı kontrol edin, ardından yeniden dağıtın.",
@@ -12342,6 +12343,16 @@
                         "timedOut": "Platform, web sitesi yanıt vermeden beklemeyi bıraktı. Site daha sonra yayına alınmış olabilir: kontrol etmek için açın veya yeniden dağıtın.",
                         "canceled": "Durduruldu veya daha yeni bir dağıtımla değiştirildi.",
                         "unknown": "Bu dağıtımın nasıl sona erdiği kaydedilmedi. Kontrol etmek için web sitesini açın veya yeniden dağıtın."
+                    },
+                    "goBack": {
+                        "action": "Bu sürüme geri dön",
+                        "title": "Önceki bir sürüme geri dönülsün mü?",
+                        "what": "{date} tarihli web sitesi yeniden yayına girer. Öğeler ve metinler şimdiki gibi kalır.",
+                        "next": "Bir sonraki dağıtım yine en yeni sürümü yayına alır.",
+                        "version": "Sürüm {version}",
+                        "confirm": "Geri dön",
+                        "cancel": "İptal",
+                        "noAnswer": "Yanıt gelmedi. Web sitesi zaten geri dönüyor olabilir: yeniden denemeden önce geçmişe bakın."
                     }
                 },
                 "noProviderAlert": {
@@ -19358,7 +19369,14 @@
                 "workflowRejected": "GitHub bu deponun dağıtım iş akışını kabul etmiyor. Nedenini görmek için Actions sekmesini açın, sonra tekrar deneyin. Sayfalarınız değişmedi."
             },
             "updateRepositoryFailed": "Depo güncellenemedi",
-            "updateSettingsFailed": "Work şablonu ayarları güncellenemedi"
+            "updateSettingsFailed": "Work şablonu ayarları güncellenemedi",
+            "goBack": {
+                "versionUnknown": "Bu dağıtım hangi sürüm olduğunu söylemiyor, bu yüzden kullanılamaz.",
+                "inProgress": "Bu web sitesinin bir dağıtımı hâlâ sürüyor. Bitmesini bekleyin, sonra yeniden deneyin.",
+                "startFileTooOld": "Bu web sitesinin başlatma dosyası bunun için çok eski: yalnızca en yeni sürümü dağıtabilir. Web siteniz değiştirilmedi.",
+                "notStarted": "Web sitesi bu sürüme geri dönmedi. Nedeni dağıtım geçmişinde yazıyor. Yayında olan sürüm yayında kalır.",
+                "failed": "Web sitesi bu sürüme geri dönmedi. Birkaç dakika sonra yeniden deneyin."
+            }
         }
     },
     "validation": {

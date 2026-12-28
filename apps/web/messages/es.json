@@ -12716,7 +12716,8 @@
                         "byHand": "Iniciado a mano",
                         "schedule": "Iniciado por una programación",
                         "contentChange": "Iniciado tras un cambio de contenido",
-                        "templateUpdate": "Iniciado tras una actualización de la plantilla"
+                        "templateUpdate": "Iniciado tras una actualización de la plantilla",
+                        "formerMember": "Iniciado por un antiguo miembro"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub no inició la compilación del sitio web. Revisa tu conexión con GitHub y vuelve a desplegar.",
@@ -12725,6 +12726,16 @@
                         "timedOut": "La plataforma dejó de esperar antes de que el sitio web respondiera. Puede que se publicara más tarde: ábrelo para comprobarlo o vuelve a desplegar.",
                         "canceled": "Detenido, o sustituido por un despliegue más reciente.",
                         "unknown": "No se registró cómo terminó este despliegue. Abre el sitio web para comprobarlo o vuelve a desplegar."
+                    },
+                    "goBack": {
+                        "action": "Volver a esta versión",
+                        "title": "¿Volver a una versión anterior?",
+                        "what": "El sitio web del {date} vuelve a estar en línea. Los elementos y los textos se quedan como están ahora.",
+                        "next": "El próximo despliegue vuelve a poner en línea la versión más reciente.",
+                        "version": "Versión {version}",
+                        "confirm": "Volver",
+                        "cancel": "Cancelar",
+                        "noAnswer": "No hubo respuesta. Puede que el sitio web ya esté volviendo: mira el historial antes de intentarlo de nuevo."
                     }
                 },
                 "noProviderAlert": {
@@ -19357,7 +19368,14 @@
                 "workflowRejected": "GitHub no acepta el flujo de trabajo de despliegue de este repositorio. Abre su pestaña Actions para ver el motivo y vuelve a intentarlo. Tus páginas no han cambiado."
             },
             "updateRepositoryFailed": "Fallo al actualizar repositorio",
-            "updateSettingsFailed": "Fallo al actualizar la configuración de la plantilla de Work"
+            "updateSettingsFailed": "Fallo al actualizar la configuración de la plantilla de Work",
+            "goBack": {
+                "versionUnknown": "Este despliegue no dice qué versión era, así que no se puede usar.",
+                "inProgress": "Todavía hay un despliegue de este sitio web en curso. Espera a que termine e inténtalo de nuevo.",
+                "startFileTooOld": "El archivo de inicio de este sitio web es demasiado antiguo para esto: solo puede desplegar la versión más reciente. Tu sitio web no ha cambiado.",
+                "notStarted": "El sitio web no volvió a esta versión. El historial de despliegues dice por qué. La versión que estaba en línea sigue en línea.",
+                "failed": "El sitio web no volvió a esta versión. Inténtalo de nuevo en unos minutos."
+            }
         }
     },
     "validation": {

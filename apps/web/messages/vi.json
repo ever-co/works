@@ -12333,7 +12333,8 @@
                         "byHand": "Bắt đầu thủ công",
                         "schedule": "Bắt đầu theo lịch",
                         "contentChange": "Bắt đầu sau khi nội dung thay đổi",
-                        "templateUpdate": "Bắt đầu sau khi cập nhật mẫu"
+                        "templateUpdate": "Bắt đầu sau khi cập nhật mẫu",
+                        "formerMember": "Do một thành viên cũ bắt đầu"
                     },
                     "notes": {
                         "buildNotStarted": "GitHub không bắt đầu bản dựng của trang web. Hãy kiểm tra kết nối GitHub rồi triển khai lại.",
@@ -12342,6 +12343,16 @@
                         "timedOut": "Nền tảng ngừng chờ trước khi trang web trả lời. Có thể trang đã lên mạng sau đó: hãy mở để kiểm tra hoặc triển khai lại.",
                         "canceled": "Đã dừng, hoặc được thay bằng một lần triển khai mới hơn.",
                         "unknown": "Không ghi lại được lần triển khai này kết thúc ra sao. Hãy mở trang web để kiểm tra hoặc triển khai lại."
+                    },
+                    "goBack": {
+                        "action": "Quay lại phiên bản này",
+                        "title": "Quay lại phiên bản trước?",
+                        "what": "Trang web của {date} sẽ trực tuyến trở lại. Các mục và văn bản vẫn giữ nguyên như hiện tại.",
+                        "next": "Lần triển khai tiếp theo sẽ lại đưa phiên bản mới nhất lên mạng.",
+                        "version": "Phiên bản {version}",
+                        "confirm": "Quay lại",
+                        "cancel": "Hủy",
+                        "noAnswer": "Không có phản hồi. Trang web có thể đang quay lại rồi: hãy xem lịch sử trước khi thử lại."
                     }
                 },
                 "noProviderAlert": {
@@ -19358,7 +19369,14 @@
                 "workflowRejected": "GitHub không chấp nhận workflow triển khai của kho lưu trữ này. Hãy mở thẻ Actions để xem lý do, rồi thử lại. Các trang của bạn không bị thay đổi."
             },
             "updateRepositoryFailed": "Cập nhật kho lưu trữ thất bại",
-            "updateSettingsFailed": "Cập nhật cài đặt mẫu Work thất bại"
+            "updateSettingsFailed": "Cập nhật cài đặt mẫu Work thất bại",
+            "goBack": {
+                "versionUnknown": "Lần triển khai này không cho biết đó là phiên bản nào nên không thể sử dụng.",
+                "inProgress": "Một lần triển khai của trang web này vẫn đang chạy. Hãy đợi đến khi xong rồi thử lại.",
+                "startFileTooOld": "Tệp khởi chạy của trang web này quá cũ cho việc này: tệp chỉ có thể triển khai phiên bản mới nhất. Trang web của bạn không bị thay đổi.",
+                "notStarted": "Trang web không quay lại phiên bản này. Lịch sử triển khai cho biết lý do. Phiên bản đang trực tuyến vẫn trực tuyến.",
+                "failed": "Trang web không quay lại phiên bản này. Hãy thử lại sau vài phút."
+            }
         }
     },
     "validation": {
