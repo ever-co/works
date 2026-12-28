@@ -162,6 +162,8 @@ export interface BackupEntityQuery {
     readonly entity: string;
     /** `column = value`, or `column IS NULL` when the value is `null`. */
     readonly equals: Readonly<Record<string, string | null>>;
+    /** Required on Conversation. Explicit null selects unstamped rows. */
+    readonly conversationTenantId?: string | null;
     /**
      * Set when the scope rule cannot be satisfied at all for this run, so the
      * file is written EMPTY rather than queried.

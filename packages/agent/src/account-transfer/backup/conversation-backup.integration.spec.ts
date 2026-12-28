@@ -7,9 +7,9 @@ import { ENTITIES } from '../../database/_entities-inventory';
 import { BackupArchiveWriter } from './backup-archive-writer';
 import { TypeOrmBackupRowSource } from './backup-row-source';
 import { BACKUP_COLLECTORS } from './collectors';
-import type { BackupCollectContext } from './collectors/collector.types';
+import type { BackupCollectContext, BackupEntityQuery } from './collectors/collector.types';
 
-it('keeps only safe conversation history in the downloaded workspace archive', async () => {
+async function withConversations(test: (dataSource: DataSource) => Promise<void>): Promise<void> {
     const dataSource = new DataSource({
         type: 'better-sqlite3',
         database: ':memory:',
@@ -32,6 +32,33 @@ it('keeps only safe conversation history in the downloaded workspace archive', a
         } finally {
             await runner.release();
         }
+        await test(dataSource);
+    } finally {
+        if (dataSource.isInitialized) await dataSource.destroy();
+    }
+}
+
+function contextFor(
+    source: TypeOrmBackupRowSource,
+    scope: BackupCollectContext['scope'],
+    includeFullHistory: boolean,
+): BackupCollectContext {
+    return {
+        source,
+        scope,
+        pageSize: 1,
+        includeFullHistory,
+        now: new Date('2026-09-17T00:00:00.000Z'),
+        enqueueFile: () => undefined,
+        registerIds: () => undefined,
+        idsFor: () => [],
+        shouldStop: () => false,
+        heartbeat: () => Promise.resolve(),
+    };
+}
+
+it('keeps only safe conversation history in the downloaded workspace archive', async () => {
+    await withConversations(async (dataSource) => {
         const source = new TypeOrmBackupRowSource(dataSource);
         const clean = randomUUID();
         const labelled = randomUUID();
@@ -56,6 +83,8 @@ it('keeps only safe conversation history in the downloaded workspace archive', a
                 metadata: { nested: JSON.stringify(receipt) },
             },
             { ...base, id: randomUUID(), title: 'Other member', userId: randomUUID() },
+            { ...base, id: randomUUID(), title: 'Other tenant', tenantId: randomUUID() },
+            { ...base, id: randomUUID(), title: 'No tenant', tenantId: null },
             {
                 ...base,
                 id: randomUUID(),
@@ -63,18 +92,7 @@ it('keeps only safe conversation history in the downloaded workspace archive', a
                 organizationId: randomUUID(),
             },
         ]);
-        const context: BackupCollectContext = {
-            source,
-            scope: base,
-            pageSize: 1,
-            includeFullHistory: false,
-            now: new Date('2026-09-17T00:00:00.000Z'),
-            enqueueFile: () => undefined,
-            registerIds: () => undefined,
-            idsFor: () => [],
-            shouldStop: () => false,
-            heartbeat: () => Promise.resolve(),
-        };
+        const context = contextFor(source, base, false);
         const collector = BACKUP_COLLECTORS.get('communication')!;
         const plan = (await collector.plan(context)).find(
             (file) => file.file === 'conversations.jsonl',
@@ -113,7 +131,68 @@ it('keeps only safe conversation history in the downloaded workspace archive', a
             metadata: { wasSet: true },
         });
         expect(await repository.findOneBy({ id: historical })).toMatchObject({ title: marked });
-    } finally {
-        if (dataSource.isInitialized) await dataSource.destroy();
-    }
+    });
+});
+
+it('matches personal and organization tenant ownership before conversation paging', async () => {
+    await withConversations(async (dataSource) => {
+        const source = new TypeOrmBackupRowSource(dataSource);
+        const userId = randomUUID();
+        const tenantId = randomUUID();
+        const organizationId = randomUUID();
+        const personal = randomUUID();
+        const legacy = randomUUID();
+        const org = randomUUID();
+        const unassigned = randomUUID();
+        const repository = dataSource.getRepository('Conversation');
+        await repository.insert([
+            { userId, id: personal, tenantId, organizationId: null },
+            { userId, id: legacy, tenantId: null, organizationId: null },
+            { userId, id: org, tenantId, organizationId },
+            { userId, id: unassigned, tenantId: null, organizationId },
+            { userId, id: randomUUID(), tenantId: randomUUID(), organizationId: null },
+            { userId, id: randomUUID(), tenantId: randomUUID(), organizationId },
+            { userId: randomUUID(), id: randomUUID(), tenantId: null, organizationId: null },
+        ]);
+
+        const collector = BACKUP_COLLECTORS.get('communication')!;
+        for (const [scope, expected] of [
+            [{ userId, tenantId, organizationId: null }, [personal, legacy]],
+            [{ userId, tenantId: null, organizationId: null }, [legacy]],
+            [{ userId, tenantId, organizationId }, [org]],
+            [{ userId, tenantId: null, organizationId }, [unassigned]],
+        ] as const) {
+            const context = contextFor(source, scope, true);
+            const plan = (await collector.plan(context)).find(
+                (file) => file.file === 'conversations.jsonl',
+            )!;
+            const ids: unknown[] = [];
+            for (let offset = 0; offset <= expected.length; offset++) {
+                const page = await source.page(plan.query, offset, 1);
+                ids.push(...page.map((row) => row.id));
+            }
+            expect(ids.sort()).toEqual([...expected].sort());
+        }
+    });
+});
+
+it('refuses conversation exports with incomplete or blank ownership', async () => {
+    await withConversations(async (dataSource) => {
+        const source = new TypeOrmBackupRowSource(dataSource);
+        const equals = { userId: randomUUID(), organizationId: randomUUID() };
+        const conversationTenantId = randomUUID();
+        const incomplete: Omit<BackupEntityQuery, 'entity'>[] = [
+            { equals },
+            { equals, conversationTenantId: ' ' },
+            { equals: { userId: equals.userId }, conversationTenantId },
+            { equals: { organizationId: equals.organizationId }, conversationTenantId },
+            { equals: { ...equals, userId: '' }, conversationTenantId },
+            { equals: { ...equals, organizationId: '' }, conversationTenantId },
+        ];
+        for (const scope of incomplete) {
+            await expect(source.page({ entity: 'Conversation', ...scope }, 0, 1)).rejects.toThrow(
+                'conversation backup',
+            );
+        }
+    });
 });

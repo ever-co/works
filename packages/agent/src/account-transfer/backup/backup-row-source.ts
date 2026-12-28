@@ -1,4 +1,5 @@
 import type { DataSource, EntityMetadata, SelectQueryBuilder } from 'typeorm';
+import { ownershipSqlPredicate } from '../../database/ownership-scope';
 import type { BackupEntityQuery, BackupRowSource } from './collectors/collector.types';
 
 /**
@@ -207,6 +208,32 @@ export class TypeOrmBackupRowSource implements BackupRowSource {
         return [];
     }
 
+    /** Match the ordinary list before pagination, including legacy personal conversations. */
+    private applyConversationOwnership(
+        builder: SelectQueryBuilder<Record<string, unknown>>,
+        equals: ReadonlyArray<[string, string | null]>,
+        tenantId: BackupEntityQuery['conversationTenantId'],
+    ): void {
+        // Validate the same entries that will be bound to the SQL query.
+        const userId = equals.find(([column]) => column === 'userId')?.[1];
+        const organizationId = equals.find(([column]) => column === 'organizationId')?.[1];
+        const validStamp = (value: unknown): value is string | null =>
+            value === null || (typeof value === 'string' && value.trim().length > 0);
+        if (
+            typeof userId !== 'string' ||
+            !userId.trim() ||
+            !validStamp(organizationId) ||
+            !validStamp(tenantId)
+        ) {
+            throw new Error('Refusing a conversation backup without complete ownership');
+        }
+        const predicate = ownershipSqlPredicate('entity', { tenantId, organizationId });
+        if (!predicate) {
+            throw new Error('Refusing a conversation backup without an ownership predicate');
+        }
+        builder.andWhere(predicate.clause, predicate.parameters);
+    }
+
     /**
      * THE scope predicate. Every row in every archive passed through here.
      *
@@ -232,6 +259,9 @@ export class TypeOrmBackupRowSource implements BackupRowSource {
         query: BackupEntityQuery,
     ): void {
         const equalsEntries = Object.entries(query.equals);
+        if (query.entity === 'Conversation') {
+            this.applyConversationOwnership(builder, equalsEntries, query.conversationTenantId);
+        }
         const narrowing = equalsEntries.filter(([, value]) => value !== null && value !== '');
         if (narrowing.length === 0 && !query.within) {
             throw new Error(
