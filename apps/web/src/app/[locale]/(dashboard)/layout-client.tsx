@@ -71,6 +71,7 @@ import { AccountRequiredToaster } from '@/components/anonymous/AccountRequiredTo
 import type { SaveAccountStripProps } from '@/lib/anonymous/types';
 import { JobRuntimeDegradedBanner } from '@/components/dashboard/JobRuntimeDegradedBanner';
 import { LicenceMembersNotice } from '@/components/dashboard/LicenceMembersNotice';
+import { ModelAccountHealthBanner } from '@/components/dashboard/ModelAccountHealthBanner';
 import { connectSuggestionOf } from '@/lib/ever-platform/licence-suggestions';
 import type { EverLicenceSummaryView } from '@ever-works/contracts';
 import { ScrollTopOnNavigate } from '@/components/dashboard/ScrollTopOnNavigate';
@@ -769,6 +770,7 @@ export function DashboardLayoutClient({
                                             <JobRuntimeDegradedBanner
                                                 configured={jobRuntimeConfigured}
                                             />
+                                            <ModelAccountHealthBanner />
                                             <LicenceMembersNotice
                                                 summary={licenceSummary}
                                                 userId={user.id}
