@@ -107,7 +107,7 @@ The Memory header's **New** document action is intentionally hidden until a dedi
 
 ## The review queue
 
-Anything an agent writes or synthesizes lands as `reviewState: proposed` and is **withheld from context injection** until a human accepts it — an agent cannot bootstrap its own claims into its own future prompts. The **Awaiting review (N)** panel at the top of `/memory` is where the organization-level backlog is cleared. It hides itself when there is nothing waiting.
+Anything an agent writes or synthesizes lands as `reviewState: proposed` and is **withheld from context injection** until a human accepts it — an agent cannot bootstrap its own claims into its own future prompts. The **Awaiting review (N)** panel at the top of `/memory` is where the organization-level backlog is cleared. It hides itself when there is nothing waiting. If the queue cannot be loaded, the page says so and offers **Try again**.
 
 | Action     | Endpoint                                | Effect                                                                                                                                                                            |
 | ---------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -118,7 +118,7 @@ Both are idempotent, and a document belonging to another Organization is indisti
 
 ### How to clear the queue
 
-1. Open `/memory`. If the **Awaiting review** panel is absent, there is nothing to do.
+1. Open `/memory`. If neither the **Awaiting review** panel nor a notice that it could not load is there, there is nothing to do.
 2. Read the row — title, class and description say where the text came from.
 3. **Accept** to let it start feeding agent context, or **Reject** to archive it.
 4. A failed action names the verb that failed and leaves the row in place, so a refusal never reads as a no-op.
