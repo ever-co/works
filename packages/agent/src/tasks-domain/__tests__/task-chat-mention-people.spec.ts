@@ -22,14 +22,16 @@ const TASK = {
     ...SCOPE,
 } as Task;
 
+const COLLEAGUE = { tenantId: SCOPE.tenantId, isActive: true };
 const PEOPLE = [
-    { id: MARIE, slug: 'marie', username: 'marie', isActive: true },
-    { id: PAUL, slug: 'paul', username: 'paul', displayName: 'Paul Martin', isActive: true },
-    { id: 'u-olga', slug: 'olga', username: 'olga', isActive: true },
-    { id: 'u-left', slug: 'left', username: 'left', isActive: false },
+    { ...COLLEAGUE, id: MARIE, slug: 'marie', username: 'marie' },
+    { ...COLLEAGUE, id: PAUL, slug: 'paul', username: 'paul', displayName: 'Paul Martin' },
+    { ...COLLEAGUE, id: 'u-olga', slug: 'olga', username: 'olga' },
+    { ...COLLEAGUE, id: 'u-left', slug: 'left', username: 'left', isActive: false },
+    { ...COLLEAGUE, id: 'u-guest', slug: 'guest', username: 'guest', tenantId: 'tenant-2' },
 ];
 /** Olga has an account and may not read this Task. */
-const READERS = [MARIE, PAUL, 'u-left'];
+const READERS = [MARIE, PAUL, 'u-left', 'u-guest'];
 
 function mentionPeople(task: Task = TASK): TaskMentionPeopleService {
     const tasks = {
@@ -134,6 +136,7 @@ describe('mentioning a person in a Task chat', () => {
     it.each([
         ['somebody who cannot read the Task', 'What does @olga think?'],
         ['a closed account', 'What does @left think?'],
+        ['a Work member of another Tenant', 'What does @guest think?'],
         ['a name nobody has', 'What does @nobody think?'],
         ['an e-mail address', 'Write to sales@paul.example'],
     ])('leaves %s as plain text and tells nobody', async (_who, body) => {

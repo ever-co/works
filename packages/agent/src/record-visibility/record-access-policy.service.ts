@@ -51,7 +51,7 @@ export const ALL_TASK_PARTICIPANT_KINDS: readonly TaskParticipantKind[] = [
 /** What decides who reads a Task. */
 export type TaskReadBy = Pick<
     Task,
-    'id' | 'userId' | 'organizationId' | 'visibility' | 'teamId' | 'workId'
+    'id' | 'userId' | 'tenantId' | 'organizationId' | 'visibility' | 'teamId' | 'workId'
 >;
 
 /** A person who may read a Task, with the names to find them by. */
@@ -61,6 +61,19 @@ const TASK_READER_NAME_COLUMNS = ['username', 'displayName', 'slug'] as const;
 
 function isReadByOrganization(task: TaskReadBy): boolean {
     return Boolean(task.organizationId) && task.visibility === 'organization';
+}
+
+/**
+ * Whether the Task's workspace opens to this person at all. An Organization is open to its
+ * own Tenant only, while a Work of it can have members from anywhere.
+ */
+export function sharesTenantOf(
+    task: Pick<Task, 'tenantId' | 'organizationId'>,
+    person: Pick<User, 'tenantId'>,
+): boolean {
+    if (!task.organizationId) return true;
+    if (!task.tenantId) return false;
+    return person.tenantId === task.tenantId;
 }
 
 /**
@@ -400,7 +413,8 @@ export class RecordAccessPolicy {
 
     /**
      * The people who may read a Task, by name: the rule of `visibleTo` turned around, for a
-     * list to pick from. Active accounts only, and none whose username is an e-mail address,
+     * list to pick from. Active accounts of the Task's own Tenant only (see
+     * {@link sharesTenantOf}), and none whose username is an e-mail address,
      * which the list would give away. Before a person is told anything about the Task, the
      * rule itself is asked for that person.
      */
@@ -431,6 +445,9 @@ export class RecordAccessPolicy {
             )
             .andWhere('person.isActive = :readerIsActive', { readerIsActive: true })
             .andWhere('person.username NOT LIKE :readerEmail', { readerEmail: '%@%' });
+        if (task.organizationId) {
+            query.andWhere('person.tenantId = :readerTenantId', { readerTenantId: task.tenantId });
+        }
         if (options.exceptUserId) {
             query.andWhere('person.id <> :exceptReader', { exceptReader: options.exceptUserId });
         }
