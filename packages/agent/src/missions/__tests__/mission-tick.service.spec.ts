@@ -512,6 +512,30 @@ describe('MissionTickService', () => {
             errorSpy.mockRestore();
         });
 
+        it('tells the owner once that the Mission stopped, without the raw error', async () => {
+            const notifyMissionBlocked = jest.fn().mockResolvedValue(undefined);
+            build();
+            Object.assign(service, { notifications: { notifyMissionBlocked } });
+            proposals.generate.mockRejectedValue(new Error('EACCES: /tmp/ideas'));
+            missionRepo._seed({ id: 'm1', userId: 'u1', title: 'Tea', schedule: '* * * * *' });
+            missionRepo._seed({
+                id: 'm2',
+                userId: 'u1',
+                title: 'Paused',
+                status: MissionStatus.PAUSED,
+            });
+            const errorSpy = jest.spyOn(service['logger'], 'error').mockImplementation(() => {});
+
+            await service.tickDue(new Date('2026-05-24T10:00:00Z'));
+            await service.tickDue(new Date('2026-05-24T10:01:00Z'));
+            await service.runOnce('m2', 'u1');
+
+            expect(notifyMissionBlocked.mock.calls).toEqual([
+                [{ userId: 'u1', missionId: 'm1', missionTitle: 'Tea', cause: 'unknown' }],
+            ]);
+            errorSpy.mockRestore();
+        });
+
         it('no-ops cleanly when activityLog is absent (FAILED still persisted)', async () => {
             build();
             proposals.generate.mockRejectedValueOnce(new Error('boom'));
