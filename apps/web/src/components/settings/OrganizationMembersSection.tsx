@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -48,6 +48,9 @@ export function OrganizationMembersSection({ organizationId }: Props) {
     const [loading, setLoading] = useState(true);
     const [rosterProblem, setRosterProblem] = useState<string | null>(null);
 
+    // An answer about the organization somebody has left meanwhile must not show its people here.
+    const shownOrganization = useRef(organizationId);
+
     const readRoster = () => answerOf(listOrgMembersAction(organizationId), { canRepeat: true });
 
     const showRoster = (data: Roster | LostAnswer) => {
@@ -63,7 +66,8 @@ export function OrganizationMembersSection({ organizationId }: Props) {
 
     const refresh = () => {
         startTransition(async () => {
-            showRoster(await readRoster());
+            const data = await readRoster();
+            if (shownOrganization.current === organizationId) showRoster(data);
         });
     };
 
@@ -80,6 +84,7 @@ export function OrganizationMembersSection({ organizationId }: Props) {
         // The `cancelled` flag also handles the out-of-order case: switch A→B→A
         // quickly and B's slower response would otherwise land last and win.
         let cancelled = false;
+        shownOrganization.current = organizationId;
         setLoading(true);
         setMembers([]);
         setInvitations([]);

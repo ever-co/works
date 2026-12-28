@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import type { ReactElement, ReactNode } from 'react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Environment } from '@/lib/api/environments';
@@ -72,13 +72,15 @@ function savedWebhook(): WebhookSubscription {
     return saved as unknown as WebhookSubscription;
 }
 
-function open(ui: ReactElement) {
-    render(
+function EnglishPage({ children }: { children: ReactNode }) {
+    return (
         <NextIntlClientProvider locale="en" messages={MESSAGES} timeZone="UTC">
-            {ui}
-        </NextIntlClientProvider>,
+            {children}
+        </NextIntlClientProvider>
     );
 }
+
+const open = (ui: ReactElement) => render(ui, { wrapper: EnglishPage });
 
 function press(name: string) {
     fireEvent.click(screen.getByRole('button', { name }));
@@ -279,5 +281,30 @@ describe('settings: a connection lost while a form is saved', () => {
 
         expect(await screen.findByText('Marie')).toBeInTheDocument();
         expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it('never shows the members of the organization that was left meanwhile', async () => {
+        const roster = (username: string) => ({
+            members: [{ id: username, userId: username, username, isOwner: true }],
+            invitations: [],
+        });
+        let answerLate = () => {};
+        const late = new Promise((resolve) => {
+            answerLate = () => resolve(roster('Marie'));
+        });
+        members.listOrgMembersAction.mockRejectedValueOnce(lostConnection());
+        members.listOrgMembersAction.mockReturnValueOnce(late);
+        members.listOrgMembersAction.mockResolvedValueOnce(roster('Paul'));
+        const { rerender } = open(<OrganizationMembersSection organizationId="org-1" />);
+        const again = await screen.findByRole('button', { name: 'Try again' });
+        await waitFor(() => expect(again).toBeEnabled());
+        fireEvent.click(again);
+
+        rerender(<OrganizationMembersSection organizationId="org-2" />);
+        expect(await screen.findByText('Paul')).toBeInTheDocument();
+        await act(async () => answerLate());
+
+        expect(screen.getByText('Paul')).toBeInTheDocument();
+        expect(screen.queryByText('Marie')).toBeNull();
     });
 });
