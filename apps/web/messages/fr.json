@@ -8717,7 +8717,7 @@
                     "workspace": "Cet espace de travail a le nombre maximal de comptes fournisseurs : {limit, number}. Retirez-en un avant d’en ajouter un autre."
                 },
                 "row": {
-                    "inUse": "Utilisé en premier",
+                    "inUse": "Utilisé pour le prochain appel",
                     "checked": "Vérifié {when}",
                     "used": "Dernière utilisation {when}",
                     "neverUsed": "Jamais utilisé",

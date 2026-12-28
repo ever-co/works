@@ -8334,7 +8334,7 @@
                     "workspace": "Bu çalışma alanı en yüksek sağlayıcı hesabı sayısına ulaştı: {limit, number}. Yenisini eklemeden önce birini kaldırın."
                 },
                 "row": {
-                    "inUse": "Önce bu kullanılır",
+                    "inUse": "Sonraki çağrıda kullanılır",
                     "checked": "Denetlendi: {when}",
                     "used": "Son kullanım: {when}",
                     "neverUsed": "Hiç kullanılmadı",

@@ -117,6 +117,28 @@ describe('UsageBreakdown', () => {
         expect(panel('tool').queryByRole('button')).toBeNull();
     });
 
+    it('says below the rows, where the button was pressed, that the full list failed', async () => {
+        fetchMock.mockResolvedValue(answer(null, false));
+        show();
+
+        fireEvent.click(panel('tool').getByRole('button', { name: 'See all tools' }));
+
+        const alert = await panel('tool').findByRole('alert');
+        const total = panel('tool').getByTestId('breakdown-total');
+        const isBelow = total.compareDocumentPosition(alert) & Node.DOCUMENT_POSITION_FOLLOWING;
+        expect(names('tool')).toHaveLength(2);
+        expect(isBelow).toBeTruthy();
+    });
+
+    it('names the role of every part of its tables, which are a grid on a phone', () => {
+        show();
+
+        const parts = [...document.querySelectorAll('table, thead, tbody, tfoot, tr, th, td')];
+        const unnamed = parts.filter((part) => !part.hasAttribute('role'));
+        expect(parts.length).toBeGreaterThan(0);
+        expect(unnamed).toEqual([]);
+    });
+
     it('retries one panel alone and leaves the others as they are', async () => {
         fetchMock.mockResolvedValue(answer(BY_MISSION));
         show({ byMission: null });
