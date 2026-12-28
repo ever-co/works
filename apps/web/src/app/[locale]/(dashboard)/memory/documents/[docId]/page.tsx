@@ -25,14 +25,19 @@ function isNotThere(error: unknown): boolean {
     return error instanceof ApiResponseError && NOT_THERE_STATUSES.includes(error.statusCode);
 }
 
-const findDocument = cache(async (docId: string): Promise<KbLibraryDocumentDto | null> => {
+async function orNull<T>(request: Promise<T>): Promise<T | null> {
     try {
-        return await knowledgeLibraryAPI.getDocument(docId);
+        return await request;
     } catch (error) {
         if (isNotThere(error)) return null;
         throw error;
     }
-});
+}
+
+const findDocument = cache(
+    (docId: string): Promise<KbLibraryDocumentDto | null> =>
+        orNull(knowledgeLibraryAPI.getDocument(docId)),
+);
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
     const { docId } = await params;
@@ -56,9 +61,11 @@ export default async function CompanyDocumentPage({ params }: { params: Params }
     if (!organizationId) notFound();
 
     const [document, t] = await Promise.all([
-        kbAPI.getOrganizationDocument(organizationId, row.id),
+        orNull(kbAPI.getOrganizationDocument(organizationId, row.id)),
         getTranslations('dashboard.memoryPage.companyDocument'),
     ]);
+    // Somebody deleted it between the two requests.
+    if (!document) notFound();
     const isLocked = document.locked && document.lockMode !== 'additions-only';
     const isEditable = row.canEdit && !isLocked;
 

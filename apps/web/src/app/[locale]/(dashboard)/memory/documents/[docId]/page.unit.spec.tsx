@@ -80,6 +80,12 @@ describe('the page of a company document', () => {
         await expect(show('d')).rejects.toThrow('to /works/w-1/kb/legal/a.md');
     });
 
+    it('answers not found for a document deleted while the page opens', async () => {
+        serverFetch.mockResolvedValueOnce({ ...ROW, canEdit: true });
+        serverFetch.mockRejectedValueOnce(new ApiResponseError('gone', 404));
+        await expect(show('g')).rejects.toThrow('not found');
+    });
+
     it('answers not found for an unknown document, and lets a failure through', async () => {
         serverFetch.mockRejectedValueOnce(new ApiResponseError('no', 404));
         await expect(show('e')).rejects.toThrow('not found');
