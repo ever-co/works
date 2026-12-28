@@ -1,3 +1,4 @@
+import { EVENT_SOURCE_UNREAD_PARTS_METADATA_KEY } from '@ever-works/contracts';
 import { EventSourcePullService } from '../event-source-pull.service';
 import type { EventIngestService } from '../event-ingest.service';
 import type { IngestCursorRepository } from '../ingest-cursor.repository';
@@ -45,6 +46,7 @@ describe('EventSourcePullService', () => {
     let settingsService: PluginSettingsService;
     let userRows: Record<string, Array<{ userId: string; enabled: boolean }>>;
     let userPluginRepository: UserPluginRepository;
+    let userPluginMetadata: Record<string, unknown>;
 
     const cursorKey = (userId: string, pluginId: string) => `${userId}\0${pluginId}`;
 
@@ -90,7 +92,9 @@ describe('EventSourcePullService', () => {
         } as unknown as PluginSettingsService;
 
         userRows = {};
+        userPluginMetadata = {};
         userPluginRepository = {
+            findByUserAndPlugin: jest.fn(async () => ({ metadata: userPluginMetadata })),
             findByPlugin: jest
                 .fn()
                 .mockImplementation(async (pluginId: string) => userRows[pluginId] ?? []),
@@ -393,6 +397,38 @@ describe('EventSourcePullService', () => {
                 historyBefore: watermark,
             });
         });
+
+        it.each([
+            ['read before', false, '2026-07-02T00:00:00.000Z'],
+            ['never read', true, '2026-07-10T00:00:00.000Z'],
+        ])(
+            'keeps as new what a part that cannot be read, but was %s, still has to bring',
+            async (_name, backfill, expected) => {
+                const plugin = addBackfillSource('notion-connector');
+                const events = [makeEnvelope('notion-connector', 'old-1')];
+                plugin.backfill.mockResolvedValue({ events, complete: true });
+                cursorRows.set(cursorKey('user-1', 'notion-connector'), {
+                    watermark: new Date('2026-07-20T00:00:00.000Z'),
+                });
+                userPluginMetadata[EVENT_SOURCE_UNREAD_PARTS_METADATA_KEY] = [
+                    {
+                        part: 'Orders',
+                        reason: 'permission_missing',
+                        count: 4,
+                        firstFailedAt: '2026-07-10T00:00:00.000Z',
+                        lastFailedAt: '2026-07-20T00:00:00.000Z',
+                        start: { since: '2026-07-02T00:00:00.000Z', backfill },
+                        failedInThisSweep: true,
+                    },
+                ];
+
+                await makeService().backfillSource('user-1', 'notion-connector', WINDOW);
+
+                expect(ingestMock).toHaveBeenCalledWith('user-1', events, {
+                    historyBefore: new Date(expected),
+                });
+            },
+        );
 
         it('keeps what was read when the service stops answering, and says why', async () => {
             const plugin = addBackfillSource('zoom-connector');

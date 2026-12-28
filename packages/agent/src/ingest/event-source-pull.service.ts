@@ -764,10 +764,21 @@ export class EventSourcePullService {
         return plugin;
     }
 
-    /** Everything before it has been read by the regular sweep, or lies before its first one. */
+    /**
+     * Everything before it has been read by the regular sweep, or lies before its first one. A part
+     * the sweep could not read since is still to be read from its own start. The start of a part that
+     * was never read lies days back by choice: for it, new begins when it was first asked for.
+     */
     private async readingPosition(userId: string, pluginId: string): Promise<Date> {
         const row = await this.cursorRepository.findByUserAndPlugin(userId, pluginId);
-        return row?.watermark ?? row?.sweepStartedAt ?? new Date();
+        const position = row?.watermark ?? row?.sweepStartedAt ?? new Date();
+
+        const userPlugin = await this.userPluginRepository?.findByUserAndPlugin(userId, pluginId);
+        const missedParts = readEventSourceUnreadParts(userPlugin?.metadata);
+        const partStarts = missedParts.map(({ start, firstFailedAt }) =>
+            Date.parse(start.backfill ? firstFailedAt : start.since),
+        );
+        return new Date(Math.min(position.getTime(), ...partStarts));
     }
 
     /**
