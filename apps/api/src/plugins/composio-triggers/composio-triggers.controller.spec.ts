@@ -6,6 +6,7 @@ import { BadRequestException, NotFoundException, UnauthorizedException } from '@
 // `@src/config` alias the api jest config can't resolve) or the Composio
 // SDK. Mirrors the mocking strategy in composio.service.spec.ts.
 jest.mock('../composio/composio.service', () => ({ ComposioService: class {} }));
+jest.mock('@ever-works/agent/ingest', () => ({ EventIngestService: class {} }));
 jest.mock('../../auth', () => ({
     AuthSessionGuard: class {},
     CurrentUser: () => () => undefined,
@@ -15,6 +16,7 @@ jest.mock('@src/auth/decorators/public.decorator', () => ({ Public: () => () => 
 import { ComposioTriggersController } from './composio-triggers.controller';
 import type { ComposioTriggersService } from './composio-triggers.service';
 import type { ComposioService } from '../composio/composio.service';
+import type { EventIngestService } from '@ever-works/agent/ingest';
 import type { AuthenticatedUser } from '@src/auth/types/auth.types';
 
 const auth = { userId: 'user-1' } as AuthenticatedUser;
@@ -29,6 +31,7 @@ describe('ComposioTriggersController', () => {
     let composio: jest.Mocked<
         Pick<ComposioService, 'createTrigger' | 'deleteTrigger' | 'verifyWebhook'>
     >;
+    let eventIngest: jest.Mocked<Pick<EventIngestService, 'ingest'>>;
     let controller: ComposioTriggersController;
 
     beforeEach(() => {
@@ -43,9 +46,15 @@ describe('ComposioTriggersController', () => {
             deleteTrigger: jest.fn().mockResolvedValue(true),
             verifyWebhook: jest.fn(),
         } as never;
+        eventIngest = {
+            ingest: jest
+                .fn()
+                .mockResolvedValue({ inserted: 1, duplicates: 0, rejected: 0, filtered: 0 }),
+        };
         controller = new ComposioTriggersController(
             triggers as unknown as ComposioTriggersService,
             composio as unknown as ComposioService,
+            eventIngest as unknown as EventIngestService,
         );
     });
 
@@ -100,6 +109,15 @@ describe('ComposioTriggersController', () => {
             'webhook-timestamp': '1700000000',
         };
 
+        const subscription = {
+            id: 'sub-1',
+            userId: 'owner-7',
+            toolkitSlug: 'GMAIL',
+            triggerSlug: 'GMAIL_NEW_GMAIL_MESSAGE',
+            composioTriggerId: 'tg_real_1',
+            composioConnectedAccountId: 'ca_1',
+        };
+
         it('400s when the trigger id is missing from the payload', async () => {
             await expect(
                 controller.webhook({ rawBody: '{}' }, {} as never, headers),
@@ -114,10 +132,7 @@ describe('ComposioTriggersController', () => {
         });
 
         it('verifies via the owning user, records accepted, and returns ok', async () => {
-            triggers.findByComposioTriggerId.mockResolvedValue({
-                id: 'sub-1',
-                userId: 'owner-7',
-            } as never);
+            triggers.findByComposioTriggerId.mockResolvedValue(subscription as never);
             composio.verifyWebhook.mockResolvedValue({ version: 'V3', payload: {} });
 
             const result = await controller.webhook(
@@ -137,6 +152,39 @@ describe('ComposioTriggersController', () => {
             expect(result).toEqual({ ok: true });
         });
 
+        it('hands the verified e-mail to the owner of the trigger as an event', async () => {
+            triggers.findByComposioTriggerId.mockResolvedValue(subscription as never);
+            composio.verifyWebhook.mockResolvedValue({
+                version: 'V3',
+                payload: { userId: 'somebody-else', payload: { subject: 'Offer', id: '18f0' } },
+            });
+            const body = { ...v3Body, timestamp: '2026-12-28T09:00:00.000Z' };
+
+            await controller.webhook({ rawBody: JSON.stringify(body) }, body as never, headers);
+
+            expect(eventIngest.ingest).toHaveBeenCalledTimes(1);
+            expect(eventIngest.ingest).toHaveBeenCalledWith('owner-7', [
+                expect.objectContaining({
+                    source: 'composio',
+                    sourceEventId: 'wh_1',
+                    kind: 'composio.gmail_new_gmail_message',
+                    occurredAt: '2026-12-28T09:00:00.000Z',
+                    subject: { type: 'gmail', externalId: '18f0', title: 'Offer' },
+                }),
+            ]);
+        });
+
+        it('fails when the event cannot be saved, so that it is delivered again', async () => {
+            triggers.findByComposioTriggerId.mockResolvedValue(subscription as never);
+            composio.verifyWebhook.mockResolvedValue({ version: 'V3', payload: {} });
+            eventIngest.ingest.mockRejectedValue(new Error('no database'));
+
+            await expect(
+                controller.webhook({ rawBody: JSON.stringify(v3Body) }, v3Body as never, headers),
+            ).rejects.toThrow('no database');
+            expect(triggers.recordDelivery).not.toHaveBeenCalled();
+        });
+
         it('records rejected and rethrows when verification fails', async () => {
             triggers.findByComposioTriggerId.mockResolvedValue({
                 id: 'sub-1',
@@ -148,6 +196,7 @@ describe('ComposioTriggersController', () => {
                 controller.webhook({ rawBody: JSON.stringify(v3Body) }, v3Body as never, headers),
             ).rejects.toBeInstanceOf(UnauthorizedException);
             expect(triggers.recordDelivery).toHaveBeenCalledWith('sub-1', 'rejected');
+            expect(eventIngest.ingest).not.toHaveBeenCalled();
         });
     });
 });

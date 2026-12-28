@@ -219,9 +219,16 @@ The Composio integration is the one aggregator with its own trigger API. Subscri
 
 The webhook secret is configured under **Settings → Plugins → Composio**. Verification **fails closed** when no secret is set: `401` for a bad signature, `404` for an unknown trigger id (returned without a body, so the endpoint does not disclose which triggers exist), `200` on accept so Composio does not retry.
 
-:::caution Deliveries are recorded, not yet fanned out
-An accepted delivery increments the subscription's `deliveriesReceived` and `lastFiredAt` counters — enough to show the trigger is alive. Handing the payload onward into the event spine is an explicit follow-up. Use a first-party connector when you need the event on your Activity feed today.
-:::
+An accepted delivery becomes an event of the person who owns the trigger, on the same road as the events of a connector: a line in Activity, an Agent Memory observation, and the [event rules](./inbound-triggers.md#two-sources-a-signed-url-or-a-platform-event) that turn events into Tasks. Paul has a trigger for new e-mails. An e-mail with the subject "Offer for January" arrives in his Activity with the sender and the subject, and a rule with the source `composio` and the kind `composio.gmail_new_gmail_message` gives him a Task for each one.
+
+| Field of the event | Where it comes from                                                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| source             | `composio`                                                                                                             |
+| kind               | `composio.` and the name of the trigger in lower case. `composio.gmail_*` in a rule matches every Gmail trigger.       |
+| title, actor, link | The subject or title, the author and the `https` link of the payload when it has them, otherwise the start of the text |
+| `payload.text`     | The text of the payload, at most 4,000 characters. The rest of the payload is not stored.                              |
+
+The `webhook-id` of a delivery identifies the event, so a delivery that arrives twice changes nothing. When the event can't be saved, the answer is `500` and Composio sends it again. The texts are written by outsiders, so Tasks and Agents get them marked as untrusted, like those of every connector.
 
 ### Pipeline plugins, not event sources
 
