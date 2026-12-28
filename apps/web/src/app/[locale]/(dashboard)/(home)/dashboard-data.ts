@@ -199,7 +199,7 @@ async function readForAttention(
         const rows = await Promise.race([read(), outOfTime]);
         return Array.isArray(rows) ? rows : [];
     } catch (error) {
-        console.error(`[dashboard] Attention block: GET ${endpoint} failed`, error);
+        console.error(`[dashboard] Attention block: GET /api/${endpoint} failed`, error);
         return [];
     } finally {
         clearTimeout(timer);
@@ -215,8 +215,8 @@ async function readForAttention(
  */
 export async function getAttentionSchedules(): Promise<ScheduleEntry[]> {
     const [rows, pausedTasks] = await Promise.all([
-        readForAttention('/api/schedules', () => schedulesAPI.getAll()),
-        readForAttention('/api/schedules/page', async () => {
+        readForAttention('schedules', () => schedulesAPI.getAll()),
+        readForAttention('schedules/page', async () => {
             const page = await schedulesAPI.getPage({
                 sourceType: 'recurring_task',
                 status: 'paused',

@@ -10035,8 +10035,8 @@
                 },
                 "price": {
                     "label": "Harga (Opsional)",
-                    "placeholder": "$24.00",
-                    "help": "Ditampilkan seperti yang Anda tulis, misalnya $24.00. “Price on request” juga bisa. Maksimal 40 karakter.",
+                    "placeholder": "{amount}",
+                    "help": "Ditampilkan seperti yang Anda tulis, misalnya {amount}. “Price on request” juga bisa. Maksimal 40 karakter.",
                     "edit": "Edit harga",
                     "editDescription": "Toko menampilkan harga ini pada produk. Kosongkan untuk menghapus harga."
                 },

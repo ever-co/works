@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aBackup, aRunningBackup, completeSummary } from './workspace-backup.test-data';
+import { aBackup, aRunningBackup, completeSummary } from './__tests__/workspace-backup.test-data';
 import {
     arrangeBackups,
     backupFailureKey,

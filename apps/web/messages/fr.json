@@ -10320,8 +10320,8 @@
                 },
                 "price": {
                     "label": "Prix (facultatif)",
-                    "placeholder": "$24.00",
-                    "help": "Affiché tel que vous l’écrivez, par exemple $24.00. « Price on request » est aussi accepté. 40 caractères au maximum.",
+                    "placeholder": "{amount}",
+                    "help": "Affiché tel que vous l’écrivez, par exemple {amount}. « Price on request » est aussi accepté. 40 caractères au maximum.",
                     "edit": "Modifier le prix",
                     "editDescription": "La boutique affiche ce prix sur le produit. Laissez le champ vide pour retirer le prix."
                 },
