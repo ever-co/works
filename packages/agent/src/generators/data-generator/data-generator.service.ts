@@ -214,6 +214,12 @@ export type WebsiteCustomMenu = {
  */
 export type DataListChange<T, R> = (entries: T[]) => { entries: T[]; result: R };
 
+/** A picture for one item, taken of the page its source address opened at that moment. */
+export type ItemPicture = { slug: string; sourceUrl: string; image: string };
+
+/** Which items a picture goes onto: only those without one, or also those that have some. */
+export type ItemPictureTarget = 'without-picture' | 'every-item';
+
 /** What a save of the website settings changes in `.works/works.yml`. */
 type WebsiteSettingsChange = {
     settings: WebsiteSettings;
@@ -1498,6 +1504,68 @@ export class DataGeneratorService {
             touched.push(data.getListFile('collections'));
             return data.writeCollections(collections);
         });
+    }
+
+    /**
+     * Put pictures on the items they were taken for, in one commit, and answer the slugs of the
+     * items that got theirs. Taking them lasts minutes, so each item is looked at again as the
+     * repository holds it now: one that was removed, that got another source address or, for
+     * `without-picture`, that somebody gave a picture meanwhile stays as it is. A new picture goes
+     * in front of the ones an item has.
+     */
+    async saveItemPictures(
+        work: Work,
+        user: User,
+        pictures: readonly ItemPicture[],
+        target: ItemPictureTarget,
+    ): Promise<string[]> {
+        try {
+            return await this.commitDataChange(
+                work,
+                user,
+                'add item pictures',
+                async (data, touched) => {
+                    const saved: string[] = [];
+                    for (const picture of pictures) {
+                        const isSaved = await this.writeItemPicture(data, picture, target, touched);
+                        if (isSaved) {
+                            saved.push(picture.slug);
+                        }
+                    }
+                    if (saved.length === 0) {
+                        throw new NothingToCommitError();
+                    }
+                    return saved;
+                },
+            );
+        } catch (error) {
+            if (error instanceof NothingToCommitError) {
+                return [];
+            }
+            throw error;
+        }
+    }
+
+    private async writeItemPicture(
+        data: DataRepository,
+        picture: ItemPicture,
+        target: ItemPictureTarget,
+        touched: string[],
+    ): Promise<boolean> {
+        const item = await data.getItem(picture.slug).catch(() => null);
+        if (item === null || item.source_url !== picture.sourceUrl) {
+            return false;
+        }
+        const images = item.images ?? [];
+        const keepsItsPictures = target === 'without-picture' && images.length > 0;
+        const hasItAlready = images[0] === picture.image;
+        if (keepsItsPictures || hasItAlready) {
+            return false;
+        }
+        touched.push(data.getItemFolder(picture.slug));
+        const others = images.filter((image) => image !== picture.image);
+        await data.updateItem(picture.slug, { images: [picture.image, ...others] });
+        return true;
     }
 
     /**

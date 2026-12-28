@@ -13,6 +13,8 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import {
     DataGeneratorService,
     GenerationStats,
+    type ItemPicture,
+    type ItemPictureTarget,
 } from '@src/generators/data-generator/data-generator.service';
 import { MarkdownGeneratorService } from '@src/generators/markdown-generator/markdown-generator.service';
 import { WebsiteGeneratorService } from '@src/generators/website-generator/website-generator.service';
@@ -85,7 +87,12 @@ import { buildStatsUpdate } from '../work-operations/work-operations.service';
 import { calculateDurationSeconds } from '../utils/time.utils';
 import { PluginOperationsService } from '@src/plugins/services/plugin-operations.service';
 import { PluginRegistryService } from '@src/plugins/services/plugin-registry.service';
-import { getCapabilityFromUIKey, SELECTABLE_PROVIDER_CATEGORIES } from '@ever-works/plugin';
+import {
+    getCapabilityFromUIKey,
+    SELECTABLE_PROVIDER_CATEGORIES,
+    type FacadeOptions,
+} from '@ever-works/plugin';
+import type { ItemData } from '@ever-works/contracts';
 import { ProvidersDto } from '@src/items-generator/dto/create-items-generator.dto';
 import { WorkHistoryActivityType, type WorkHistoryChangeEntry } from '@ever-works/contracts/api';
 import { buildWorkChangelog } from '../utils/work-changelog.utils';
@@ -99,9 +106,15 @@ import {
     isSafeWebhookUrl,
 } from '@src/utils';
 
+/** Items captured between two commits: a long run saves as it goes, without a push per item. */
+export const IMAGE_CAPTURE_BATCH_SIZE = 20;
+
 export interface BulkCaptureImagesDto {
     itemSlugs?: string[];
+    /** `missing`: only items without a picture. `all`: every item; its new picture goes first. */
     mode: 'missing' | 'all';
+    /** Answer at once and go on in the background: the activity log shows the result. */
+    background?: boolean;
 }
 
 export interface BulkCaptureResultDto {
@@ -111,6 +124,8 @@ export interface BulkCaptureResultDto {
     source: 'screenshot' | 'scraped' | 'vision_selected';
     confidence?: number;
     error?: string;
+    /** Whether the picture is on the item now. */
+    saved?: boolean;
 }
 
 export interface BulkCaptureImagesResponseDto {
@@ -120,6 +135,16 @@ export interface BulkCaptureImagesResponseDto {
     successCount: number;
     errorCount: number;
     message?: string;
+    /** Pictures that are on their items now; absent when no page was captured. */
+    savedCount?: number;
+    /** A background run ended before its last item: nothing of a whole batch could be saved. */
+    stoppedEarly?: boolean;
+}
+
+/** A capture that goes on after its request was answered. */
+export interface BackgroundImageCapture {
+    /** Called after each commit that put pictures on items. */
+    onSaved: () => void;
 }
 
 import {
@@ -127,6 +152,14 @@ import {
     DEFAULT_TRIGGER_CONTEXT,
     type ScheduleRunOutcome,
 } from './types/trigger-context.types';
+
+/** Whose items get a picture, and how. */
+interface ImageCaptureRun {
+    readonly work: Work;
+    readonly user: User;
+    readonly target: ItemPictureTarget;
+    readonly background?: BackgroundImageCapture;
+}
 
 export type UpdateItemsGeneratorOptions = {
     workId: string;
@@ -827,10 +860,16 @@ Only include image URLs that are absolute URLs (starting with http).`;
             .replace(/\[INST\]|\[\/INST\]|<\|im_start\|>|<\|im_end\|>|<\|system\|>/gi, '');
     }
 
+    /**
+     * Take a picture of the source page of each selected item and save it on the item. Without
+     * `background` the caller waits for the result. A run in the background gives up after a batch
+     * of which nothing was saved: the provider or the repository is not reachable then.
+     */
     async bulkCaptureImages(
         workId: string,
         dto: BulkCaptureImagesDto,
         user: User,
+        background?: BackgroundImageCapture,
     ): Promise<BulkCaptureImagesResponseDto> {
         try {
             // Require editor role to capture images
@@ -840,7 +879,10 @@ Only include image URLs that are absolute URLs (starting with http).`;
             this.ensureNotRepositoryWork(work, 'bulk image capture');
 
             // Get all items from the work
-            const items = await this.dataGenerator.getItems(work, user);
+            const isInBackground = background !== undefined;
+            const items = await this.dataGenerator.getItems(work, user, {
+                failWhenUnreadable: isInBackground,
+            });
 
             if (!items || items.length === 0) {
                 return {
@@ -896,53 +938,34 @@ Only include image URLs that are absolute URLs (starting with http).`;
                 };
             }
 
-            // Process items sequentially using facade
-            const bulkResults: BulkCaptureResultDto[] = [];
-
-            for (const item of itemsToProcess) {
-                try {
-                    const result = await this.screenshotFacade.capture(
-                        {
-                            url: item.source_url,
-                            blockAds: true,
-                            blockCookieBanners: true,
-                            cache: true,
-                        },
-                        {
-                            userId: user.id,
-                            workId: work.id,
-                        },
-                    );
-
-                    bulkResults.push({
-                        itemSlug: item.slug,
-                        itemName: item.name,
-                        primaryImage: result.cacheUrl || result.imageUrl,
-                        source: 'screenshot',
-                    });
-                } catch (error) {
-                    bulkResults.push({
-                        itemSlug: item.slug,
-                        itemName: item.name,
-                        primaryImage: null,
-                        source: 'screenshot',
-                        error: error instanceof Error ? error.message : 'Unknown error',
-                    });
-                }
+            let target: ItemPictureTarget = 'without-picture';
+            if (dto.mode === 'all') {
+                target = 'every-item';
             }
+            const captured = await this.captureInBatches(
+                { work, user, target, background },
+                itemsToProcess,
+            );
+            const bulkResults = captured.results;
 
             // Calculate stats
-            const successCount = bulkResults.filter((r) => r.primaryImage !== null).length;
+            const successCount = bulkResults.filter((r) => !r.error).length;
             const errorCount = bulkResults.filter((r) => r.error).length;
+            const savedCount = bulkResults.filter((r) => r.saved).length;
 
-            return {
+            const response: BulkCaptureImagesResponseDto = {
                 status: errorCount === 0 ? 'success' : successCount > 0 ? 'partial' : 'error',
                 results: bulkResults,
                 totalProcessed: bulkResults.length,
                 successCount,
                 errorCount,
+                savedCount,
                 message: `Processed ${bulkResults.length} items: ${successCount} successful, ${errorCount} failed`,
             };
+            if (captured.stoppedEarly) {
+                response.stoppedEarly = true;
+            }
+            return response;
         } catch (error) {
             if (error instanceof HttpException) {
                 throw error;
@@ -954,6 +977,121 @@ Only include image URLs that are absolute URLs (starting with http).`;
                 status: 'error',
                 message: normalizeGeneratorError(error),
             });
+        }
+    }
+
+    private async captureInBatches(
+        run: ImageCaptureRun,
+        items: readonly ItemData[],
+    ): Promise<{ results: BulkCaptureResultDto[]; stoppedEarly: boolean }> {
+        const results: BulkCaptureResultDto[] = [];
+        for (let start = 0; start < items.length; start += IMAGE_CAPTURE_BATCH_SIZE) {
+            const end = start + IMAGE_CAPTURE_BATCH_SIZE;
+            const batch = await this.captureBatch(run, items.slice(start, end));
+            results.push(...batch);
+
+            const hasMoreItems = end < items.length;
+            const isFailedBatch = batch.every((result) => result.error);
+            if (run.background && isFailedBatch && hasMoreItems) {
+                return { results, stoppedEarly: true };
+            }
+        }
+        return { results, stoppedEarly: false };
+    }
+
+    /** Capture the pages of a batch one by one, then save their pictures in one commit. */
+    private async captureBatch(
+        run: ImageCaptureRun,
+        items: readonly ItemData[],
+    ): Promise<BulkCaptureResultDto[]> {
+        const results: BulkCaptureResultDto[] = [];
+        const pictures: ItemPicture[] = [];
+        for (const item of items) {
+            const result = await this.captureItemPage(run, item);
+            results.push(result);
+            if (result.primaryImage) {
+                pictures.push({
+                    slug: item.slug!,
+                    sourceUrl: item.source_url,
+                    image: result.primaryImage,
+                });
+            }
+        }
+        if (pictures.length > 0) {
+            await this.savePictures(run, pictures, results);
+        }
+        return results;
+    }
+
+    private async captureItemPage(
+        run: ImageCaptureRun,
+        item: ItemData,
+    ): Promise<BulkCaptureResultDto> {
+        const result: BulkCaptureResultDto = {
+            itemSlug: item.slug,
+            itemName: item.name,
+            primaryImage: null,
+            source: 'screenshot',
+        };
+        try {
+            result.primaryImage = await this.takePicture(item.source_url, {
+                userId: run.user.id,
+                workId: run.work.id,
+            });
+        } catch (error) {
+            result.error = error instanceof Error ? error.message : 'Unknown error';
+        }
+        return result;
+    }
+
+    /**
+     * The address of a picture of `url`. A provider that answers the bytes of the picture only gets
+     * an address of this API for it, as the pictures of a generation do.
+     */
+    private async takePicture(url: string, facadeOptions: FacadeOptions): Promise<string> {
+        const options = { url, blockAds: true, blockCookieBanners: true, cache: true };
+        const capture = await this.screenshotFacade.capture(options, facadeOptions);
+        if (capture.success === false) {
+            throw new Error(capture.error || 'The page could not be captured');
+        }
+        const address = capture.cacheUrl || capture.imageUrl;
+        if (address) {
+            return address;
+        }
+        const ownAddress = await this.screenshotFacade.getScreenshotUrl(options, facadeOptions);
+        if (!ownAddress) {
+            throw new Error('The screenshot provider gave no address for the picture');
+        }
+        return ownAddress;
+    }
+
+    /**
+     * Save the pictures of a batch and mark them in `results`. When they cannot be saved each one
+     * says so and keeps its address: the pictures were taken.
+     */
+    private async savePictures(
+        run: ImageCaptureRun,
+        pictures: readonly ItemPicture[],
+        results: readonly BulkCaptureResultDto[],
+    ): Promise<void> {
+        const taken = results.filter((result) => result.primaryImage);
+        try {
+            const savedSlugs = new Set(
+                await this.dataGenerator.saveItemPictures(run.work, run.user, pictures, run.target),
+            );
+            for (const result of taken) {
+                result.saved = savedSlugs.has(result.itemSlug!);
+            }
+            if (savedSlugs.size > 0) {
+                run.background?.onSaved();
+            }
+        } catch (error) {
+            const reason = normalizeGeneratorError(error);
+            this.logger.error(`Item pictures of work ${run.work.slug} were not saved: ${reason}`);
+            for (const result of taken) {
+                result.saved = false;
+                result.error = `The picture could not be saved: ${reason}`;
+            }
         }
     }
 

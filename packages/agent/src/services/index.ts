@@ -23,6 +23,8 @@ export * from './work-taxonomy.service';
 export * from './item-health.service';
 export * from './item-source-validation-scheduler.service';
 export * from './item-relations-fill.service';
+export * from './item-pictures-capture.service';
+export * from './item-pictures-report';
 export * from './generator-form-schema.service';
 export * from './works-manifest.service';
 export * from './webhook-delivery.service';

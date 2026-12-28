@@ -53,6 +53,7 @@ import { DeployReadyPollerService } from './deploy-ready-poller.service';
 import { ItemHealthService } from './item-health.service';
 import { ItemSourceValidationSchedulerService } from './item-source-validation-scheduler.service';
 import { ItemRelationsFillService } from './item-relations-fill.service';
+import { ItemPicturesCaptureService } from './item-pictures-capture.service';
 import { DistributedTaskLockService } from '../cache/distributed-task-lock.service';
 import { PluginOperationsService } from '../plugins/services/plugin-operations.service';
 import { SettingsSchemaValidatorService } from '../plugins/services/settings-schema-validator.service';
@@ -139,8 +140,9 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         ItemHealthService,
         ItemSourceValidationSchedulerService,
         ItemRelationsFillService,
-        // One relations fill per Work at a time, across API replicas (a row in
-        // `cache_entries`). Internal: not exported.
+        ItemPicturesCaptureService,
+        // One relations fill and one picture capture per Work at a time, across API
+        // replicas (a row in `cache_entries`). Internal: not exported.
         DistributedTaskLockService,
         RepositoryManagementService,
         GeneratorFormSchemaService,
@@ -214,6 +216,7 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         ItemHealthService,
         ItemSourceValidationSchedulerService,
         ItemRelationsFillService,
+        ItemPicturesCaptureService,
         RepositoryManagementService,
         GeneratorFormSchemaService,
         WorksConfigImportPlannerService,

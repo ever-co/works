@@ -106,6 +106,7 @@ import { ExistingWebsiteLinkService } from './existing-website-link.service';
 
 // Tasks
 import { WorkCleanupService } from './tasks/work-cleanup.service';
+import { WorkItemsSavedListener } from './tasks/work-items-saved.listener';
 import { WebsiteTemplateSchedulerService } from './tasks/website-template-scheduler.service';
 import { CommunityPrSchedulerService } from './tasks/community-pr-scheduler.service';
 import { ComparisonSchedulerService } from './tasks/comparison-scheduler.service';
@@ -198,6 +199,7 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         WorksTemplateCatalogService,
         ExistingWebsiteLinkService,
         WorkCleanupService,
+        WorkItemsSavedListener,
         WebsiteTemplateSchedulerService,
         CommunityPrSchedulerService,
         ComparisonSchedulerService,
