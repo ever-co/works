@@ -8552,6 +8552,39 @@
                     "failed": "Non è stato possibile modificare: {count}. Sono ancora selezionati, quindi puoi riprovare.",
                     "notChanged": "Elementi che non è stato possibile modificare: {count}"
                 },
+                "runs": {
+                    "more": "Altro",
+                    "close": "Chiudi",
+                    "busy": "Non avviato: è già in corso per questo Work, oppure il Work è in fase di generazione. Riprova quando sarà terminato.",
+                    "openActivity": "Apri Attività",
+                    "noScreenshotPlugin": "Per questo Work non è attivo alcun plugin per screenshot, quindi non è possibile acquisire le immagini. Attivane uno in Plugin e riprova.",
+                    "openPlugins": "Apri Plugin",
+                    "notStarted": "L’operazione non è stata avviata.",
+                    "started": "Avviato. Attività mostra il risultato al termine."
+                },
+                "pictures": {
+                    "title": "Recupera le immagini mancanti",
+                    "description": "Acquisisce uno screenshot della pagina web di ogni elemento senza immagine e lo salva nell’elemento. Le immagini già presenti restano.",
+                    "noneMissing": "Ogni elemento con URL di origine ha un’immagine.",
+                    "start": "Recupera le immagini mancanti ({count})",
+                    "running": "Recupero delle immagini in corso. Con molti elementi richiede un po’ di tempo. Puoi chiudere questa finestra e continuare a lavorare.",
+                    "menuRunning": "Recupero delle immagini...",
+                    "saved": "Elementi con una nuova immagine: {count}",
+                    "noneSaved": "Nessuna immagine aggiunta.",
+                    "failed": "Elementi per cui non è stato possibile avere un’immagine: {count}",
+                    "stoppedEarly": "Si è fermato prima della fine perché non ha funzionato per molti elementi di seguito. Controlla il plugin per screenshot in Plugin o riprova più tardi.",
+                    "broken": "Il recupero delle immagini si è interrotto. Le immagini salvate prima sono nei rispettivi elementi.",
+                    "show": "Mostra le immagini"
+                },
+                "links": {
+                    "title": "Trova collegamenti tra elementi",
+                    "description": "Legge la pagina web di ogni elemento e aggiunge i collegamenti ad altri prodotti che cita, come alternative e integrazioni. I collegamenti già presenti restano.",
+                    "which": "Quali elementi",
+                    "onlyMissing": "Solo elementi senza collegamenti ({count})",
+                    "all": "Tutti gli elementi ({count})",
+                    "credits": "Un’IA legge ogni pagina. Questo consuma crediti IA.",
+                    "start": "Trova collegamenti ({count})"
+                },
                 "editDetails": {
                     "title": "Modifica dettagli",
                     "description": "Correggi il nome, il testo, le categorie, il link, il marchio o le immagini. L’indirizzo della pagina resta lo stesso, quindi i link che vi portano continuano a funzionare.",

@@ -8552,6 +8552,39 @@
                     "failed": "未能更改：{count}。它们仍处于选中状态，您可以重试。",
                     "notChanged": "未能更改的项目：{count}"
                 },
+                "runs": {
+                    "more": "更多",
+                    "close": "关闭",
+                    "busy": "未开始：此 Work 已在运行该操作，或 Work 正在生成。请在其结束后重试。",
+                    "openActivity": "打开活动",
+                    "noScreenshotPlugin": "此 Work 没有启用截图插件，因此无法获取图片。请在“插件”中启用一个，然后重试。",
+                    "openPlugins": "打开插件",
+                    "notStarted": "未能开始。",
+                    "started": "已开始。结束后可在“活动”中查看结果。"
+                },
+                "pictures": {
+                    "title": "获取缺少的图片",
+                    "description": "为每个没有图片的项目截取其网页，并保存到该项目。已有的图片保持不变。",
+                    "noneMissing": "所有带来源 URL 的项目都已有图片。",
+                    "start": "获取缺少的图片（{count}）",
+                    "running": "正在获取图片。项目较多时需要一些时间。您可以关闭此窗口并继续工作。",
+                    "menuRunning": "正在获取图片...",
+                    "saved": "新增图片的项目：{count}",
+                    "noneSaved": "没有添加任何图片。",
+                    "failed": "未能获取图片的项目：{count}",
+                    "stoppedEarly": "由于连续多个项目失败，操作提前停止。请在“插件”中检查截图插件，或稍后重试。",
+                    "broken": "图片获取中断。此前已保存的图片仍在各自的项目中。",
+                    "show": "显示图片"
+                },
+                "links": {
+                    "title": "查找项目之间的关联",
+                    "description": "读取每个项目的网页，并添加其中提到的其他产品的关联，例如替代品和集成。已有的关联保持不变。",
+                    "which": "哪些项目",
+                    "onlyMissing": "仅没有关联的项目（{count}）",
+                    "all": "所有项目（{count}）",
+                    "credits": "AI 会读取每个网页，这会消耗 AI 额度。",
+                    "start": "查找关联（{count}）"
+                },
                 "editDetails": {
                     "title": "编辑详情",
                     "description": "更正名称、描述、分类、链接、品牌或图片。页面地址保持不变，因此指向它的链接仍然有效。",

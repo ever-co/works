@@ -8793,6 +8793,39 @@
                     "failed": "Konnten nicht geändert werden: {count}. Sie sind noch ausgewählt, Sie können es also erneut versuchen.",
                     "notChanged": "Einträge, die nicht geändert werden konnten: {count}"
                 },
+                "runs": {
+                    "more": "Mehr",
+                    "close": "Schließen",
+                    "busy": "Nicht gestartet: Das läuft bereits für dieses Work, oder das Work wird gerade generiert. Versuchen Sie es erneut, wenn das beendet ist.",
+                    "openActivity": "Aktivität öffnen",
+                    "noScreenshotPlugin": "Für dieses Work ist kein Screenshot-Plugin eingeschaltet, daher können keine Bilder aufgenommen werden. Schalten Sie eines unter Plugins ein und versuchen Sie es erneut.",
+                    "openPlugins": "Plugins öffnen",
+                    "notStarted": "Das wurde nicht gestartet.",
+                    "started": "Gestartet. Die Aktivität zeigt das Ergebnis, sobald es fertig ist."
+                },
+                "pictures": {
+                    "title": "Fehlende Bilder holen",
+                    "description": "Nimmt einen Screenshot der Webseite jedes Eintrags ohne Bild auf und speichert ihn am Eintrag. Vorhandene Bilder bleiben.",
+                    "noneMissing": "Jeder Eintrag mit Quell-URL hat ein Bild.",
+                    "start": "Fehlende Bilder holen ({count})",
+                    "running": "Die Bilder werden geholt. Bei vielen Einträgen dauert das eine Weile. Sie können dieses Fenster schließen und weiterarbeiten.",
+                    "menuRunning": "Bilder werden geholt...",
+                    "saved": "Einträge mit neuem Bild: {count}",
+                    "noneSaved": "Es wurde kein Bild hinzugefügt.",
+                    "failed": "Einträge, für die kein Bild geholt werden konnte: {count}",
+                    "stoppedEarly": "Es wurde vorzeitig beendet, weil es bei vielen Einträgen hintereinander nicht geklappt hat. Prüfen Sie Ihr Screenshot-Plugin unter Plugins oder versuchen Sie es später erneut.",
+                    "broken": "Das Holen der Bilder ist abgebrochen. Bis dahin gespeicherte Bilder sind an ihren Einträgen.",
+                    "show": "Bilder anzeigen"
+                },
+                "links": {
+                    "title": "Verknüpfungen zwischen Einträgen finden",
+                    "description": "Liest die Webseite jedes Eintrags und fügt die Verknüpfungen zu anderen Produkten hinzu, die dort genannt werden, etwa Alternativen und Integrationen. Vorhandene Verknüpfungen bleiben.",
+                    "which": "Welche Einträge",
+                    "onlyMissing": "Nur Einträge ohne Verknüpfungen ({count})",
+                    "all": "Alle Einträge ({count})",
+                    "credits": "Eine KI liest jede Seite. Das verbraucht KI-Guthaben.",
+                    "start": "Verknüpfungen finden ({count})"
+                },
                 "editDetails": {
                     "title": "Angaben bearbeiten",
                     "description": "Korrigieren Sie Name, Text, Kategorien, Link, Marke oder Bilder. Die Adresse der Seite bleibt gleich, Links dorthin funktionieren also weiter.",
