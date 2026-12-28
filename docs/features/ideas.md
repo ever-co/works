@@ -75,7 +75,7 @@ What happens next depends on the choice:
 | New Work, automatic build | **Build** queues the Idea and the platform creates the Work. Offered when the [Work agent and the build executor](./autonomous-operation.md) are both on.                                                          |
 | New Work, otherwise       | **Continue to the Work form** saves your choices on the Idea and opens the form on the chosen type. When you create the Work, the Idea is linked to it and the plugins you ticked are turned on before generation. |
 
-The choices stay on the Idea, so **Retry** and **Rebuild** use the same ones.
+The choices stay on the Idea, so **Retry** and **Rebuild** use the same ones. When the connection drops before the answer comes, **Check now** shows whether the build started, so you don't pay for a second one.
 
 **Builds nobody pressed** (a Mission with auto-build on) use the type the AI suggested as it is, and turn on only the recommended plugins that need no setup. Feature switches for Work types are checked in the web app, so a suggested type that is switched off there is still built when no person is involved.
 
