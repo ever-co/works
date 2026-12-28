@@ -10,8 +10,9 @@ type RunContextOptions = Pick<ContextOptions, 'query' | 'documentIds'>;
  * else of the service.
  *
  * `resolveContext` checks no access. The worker names the Work it generates, which it loaded through
- * `works/:id/context` for the run's user, and every document is looked up within that Work. A lookup
- * without a Work id would match the documents of every Work, so it is refused here.
+ * `works/:id/context` for the run's user, and every document is looked up within that Work and the
+ * organization its own row names. A lookup without a Work id would match the documents of every Work,
+ * so it is refused here.
  */
 export function knowledgeBaseRemoteFacade(service: KnowledgeBaseService) {
     return {
