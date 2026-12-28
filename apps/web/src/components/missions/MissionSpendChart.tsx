@@ -87,7 +87,7 @@ export function MissionSpendChart({
                     <Tooltip
                         formatter={(value) => formatMoneyCents(Number(value), currency, locale)}
                         labelFormatter={(month) => namesByMonth.get(String(month))?.fullName ?? ''}
-                        cursor={{ fill: 'rgba(148, 163, 184, 0.15)' }}
+                        cursor={{ fill: 'rgba(148, 163, 184, 0.15)', stroke: 'none' }}
                         contentStyle={{
                             background: 'rgba(15, 23, 42, 0.9)',
                             border: '1px solid rgba(148, 163, 184, 0.2)',
