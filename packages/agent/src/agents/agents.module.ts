@@ -31,7 +31,6 @@ import { TaskReviewRejectionRepository } from '../database/repositories/task-rev
 import { OnboardingChecklistRepository } from '../database/repositories/onboarding-checklist.repository';
 import { AgentsService } from './agents.service';
 import { AgentBrakeService } from './agent-brake.service';
-import { AgentLiveBlockService } from './agent-live-block.service';
 import { AgentHaltService } from './agent-halt.service';
 import { RUN_AGENT_BRAKE } from './run-agent-brake';
 import { RUN_WORK_PAUSE } from './run-work-pause';
@@ -68,6 +67,7 @@ import { NotificationsModule } from '../notifications/notifications.module';
 import { FacadesModule } from '../facades/facades.module';
 import { BudgetsModule } from '../budgets/budgets.module';
 import { PersonFilesModule } from './person-files.module';
+import { AgentLiveBlockModule } from './agent-live-block.module';
 import {
     AppWorkBudgetAdmissionInstaller,
     AppWorkBudgetService,
@@ -160,6 +160,8 @@ import {
         BudgetsModule,
         // The files of a Mission, an Idea and an Agent. A leaf: it imports only DatabaseModule.
         PersonFilesModule,
+        // What stops an Agent that nobody paused, read by the API's identity service.
+        AgentLiveBlockModule,
     ],
     providers: [
         AgentRepository,
@@ -177,7 +179,6 @@ import {
         // the per-agent brake behind it.
         AgentHaltService,
         AgentBrakeService,
-        AgentLiveBlockService,
         // Binding the brake to its token HERE is what turns Pause from a
         // heartbeat-only suggestion into a platform-enforced stop: the
         // run dispatch gate consumes RUN_AGENT_BRAKE with @Optional(), so
@@ -261,6 +262,7 @@ import {
     ],
     exports: [
         PersonFilesModule,
+        AgentLiveBlockModule,
         AgentRepository,
         AgentRunRepository,
         AgentRunLogRepository,
@@ -274,7 +276,6 @@ import {
         AgentsService,
         AgentHaltService,
         AgentBrakeService,
-        AgentLiveBlockService,
         RUN_AGENT_BRAKE,
         WorkPauseBrakeService,
         RUN_WORK_PAUSE,
