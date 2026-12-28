@@ -113,6 +113,12 @@ describe('NotificationsController', () => {
                 expect.objectContaining({ silentOnly: true }),
             );
 
+            await controller.getNotifications(auth, false, 25, 0, undefined, undefined, true);
+            expect(service.getNotifications).toHaveBeenLastCalledWith(
+                'user-1',
+                expect.objectContaining({ silentOnly: true }),
+            );
+
             await controller.getNotifications(auth, false, 25, 0, undefined, true);
             expect(service.getNotifications.mock.calls.at(-1)?.[1]).not.toHaveProperty(
                 'silentOnly',
