@@ -25,11 +25,12 @@ function isSameId(left: unknown, right: unknown): boolean {
 
 /** The collections to choose from. One the item is in stays a choice after the Work lost it. */
 function choicesFor(collections: readonly Collection[], value: string): Collection[] {
-    const isKnown = collections.some((collection) => isSameId(collection.id, value));
+    const withId = collections.filter((collection) => !isSameId(collection.id, ''));
+    const isKnown = withId.some((collection) => isSameId(collection.id, value));
     if (value === '' || isKnown) {
-        return [...collections];
+        return withId;
     }
-    return [...collections, { id: value, name: value }];
+    return [...withId, { id: value, name: value }];
 }
 
 /** The collection of an item. A Work without collections has nothing to choose, so it shows nothing. */
@@ -47,7 +48,7 @@ export function CollectionField({ value, onChange, isPending }: CollectionFieldP
         <div className="space-y-2">
             <p className="text-sm font-medium text-text dark:text-text-dark">{t('label')}</p>
             <Select
-                value={chosen?.id ?? ''}
+                value={String(chosen?.id ?? '')}
                 onValueChange={onChange}
                 disabled={isPending}
                 aria-label={t('label')}

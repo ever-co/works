@@ -132,6 +132,19 @@ describe('the details of an item that is there already', () => {
             fireEvent.click(await screen.findByRole('option', { name: to }));
         }
 
+        it('can be chosen when the file gives a number or nothing as the id of one', async () => {
+            const byHand = [picks, { id: 7, name: 'Seven' }, { name: 'No id' }] as Collection[];
+            openDetails({ ...post, collection: 7 } as unknown as ItemData, byHand);
+
+            fireEvent.click(screen.getByRole('button', { name: `${field.label}: Seven` }));
+            const offered = await screen.findAllByRole('option');
+            expect(offered.map((option) => option.textContent)).toEqual([
+                field.none,
+                picks.name,
+                'Seven',
+            ]);
+        });
+
         it('is not asked for in a Work without collections', () => {
             const dialog = openDetails();
             expect(dialog.queryByText(field.label)).toBeNull();
