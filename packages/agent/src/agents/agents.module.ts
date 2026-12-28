@@ -44,6 +44,7 @@ import { AgentRunSweeperService } from './agent-run-sweeper.service';
 import { AgentExportService } from './agent-export.service';
 import { PromptAssemblerService } from './prompt-assembler.service';
 import { AgentRunService } from './agent-run.service';
+import { RunScopeDescriptionService } from './run-scope-description.service';
 import { RunDispatchGateService } from './run-dispatch-gate.service';
 import { RunSteeringService } from './run-steering.service';
 import { TerminalSessionLauncher } from './terminal-session-launcher.service';
@@ -200,6 +201,7 @@ import {
         // PR-6 — company-vision prompt context for AgentRunService's
         // appended COMPANY VISION segment (@Optional() injection).
         VisionContextService,
+        RunScopeDescriptionService,
         AgentRunService,
         // Wave 4 M2 — concurrency choke point for run dispatch. The
         // AGENT_TASK_EXECUTE_DISPATCHER it drains through is @Optional()
