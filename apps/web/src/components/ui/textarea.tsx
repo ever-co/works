@@ -45,8 +45,10 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
                         ],
                         error &&
                             variant === 'default' &&
-                            'border-danger/50 focus:border-danger focus:ring-danger/20',
-                        error && variant === 'form' && 'border-danger/50 focus:border-danger',
+                            'border-danger/50 focus:border-danger focus:ring-danger/20 dark:border-danger/50 dark:focus:border-danger',
+                        error &&
+                            variant === 'form' &&
+                            'border-danger/50 focus:border-danger dark:border-danger/50 dark:focus:border-danger',
                         className,
                     )}
                     {...props}
