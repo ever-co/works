@@ -1,4 +1,7 @@
-import type { NotificationService } from '@src/notifications/notification.service';
+import type {
+    GenerationOperation,
+    NotificationService,
+} from '@src/notifications/notification.service';
 import { isMovedRepositoryMessage } from '../../utils/git-repository.utils';
 import { sanitizeDescription } from '../../utils/sanitize.util';
 
@@ -70,6 +73,7 @@ export async function notifyForClassifiedError(
     workId: string,
     workName: string,
     classification: ErrorClassification,
+    operation: GenerationOperation = 'generation',
 ): Promise<void> {
     switch (classification.type) {
         case 'ai_credits':
@@ -99,6 +103,15 @@ export async function notifyForClassifiedError(
                 workName,
                 classification.message,
             );
+            break;
+
+        case 'unknown':
+            await notificationService.notifyGenerationFailed({
+                userId,
+                workId,
+                workName,
+                operation,
+            });
             break;
     }
 }
