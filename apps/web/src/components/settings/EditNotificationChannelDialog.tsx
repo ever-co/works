@@ -165,7 +165,8 @@ export function EditNotificationChannelDialog({ channel, channels, onClose, onSa
                     <DialogFooter>
                         <Button
                             type="button"
-                            variant="secondary"
+                            variant="ghost"
+                            className="border border-border dark:border-border-dark"
                             onClick={onClose}
                             disabled={saving}
                         >
