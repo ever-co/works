@@ -7,6 +7,10 @@ const navigation = vi.hoisted(() => ({ pathname: '/settings/api-keys' }));
 const actions = vi.hoisted(() => ({ createApiKey: vi.fn(), revokeApiKey: vi.fn() }));
 
 vi.mock('next/navigation', () => ({ usePathname: () => navigation.pathname }));
+vi.mock('@/i18n/navigation', () => ({
+    Link: 'a',
+    useRouter: () => ({ refresh: vi.fn() }),
+}));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('@/app/actions/api-keys', () => actions);
 vi.mock('@/components/anonymous/AccountRequiredNote', () => ({ AccountRequiredNote: () => null }));
