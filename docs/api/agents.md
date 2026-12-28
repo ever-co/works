@@ -51,7 +51,7 @@ Per-Agent JSON envelope round-trip (Phase 6a, N5 override).
 
 | Method | Path                                                               | Description                                                                                               |
 | ------ | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| GET    | `/api/agents/:id/export`                                           | Returns `AgentExportEnvelope` (identity / model / runtime / avatar / files / bindings / budget). (30/min) |
+| GET    | `/api/agents/:id/export`                                           | Returns `AgentExportEnvelope` (identity / model / runtime / avatar / files / bindings / budget). `?portable=true` leaves out every id of the workspace. (30/min) |
 | POST   | `/api/agents/import?onConflict=&scope=&missionId=&ideaId=&workId=` | Import an envelope. Conflict modes: `skip` / `overwrite` / `rename` (default rename). (30/min)            |
 
 The import answers `201` with `{ created, conflictResolution, originalSlug, finalSlug, warnings }`.
