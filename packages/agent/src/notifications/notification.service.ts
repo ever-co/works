@@ -941,7 +941,7 @@ export class NotificationService {
     /**
      * An account's own monthly cap (Settings, Work Agent, Account-wide budgets)
      * reached 80% or 100%. One notice per threshold per calendar month, however
-     * many API replicas report it.
+     * many API replicas report it, and one more for each new amount of the cap.
      */
     async notifyAccountBudgetThreshold(args: {
         userId: string;
@@ -975,7 +975,7 @@ export class NotificationService {
                 capCents: args.capCents,
                 currency: args.currency,
             },
-            deduplicationKey: `account_budget_${args.threshold}_${month}`,
+            deduplicationKey: `account_budget_${args.threshold}_${month}_${args.capCents}`,
         });
         await this.dispatchFanout({
             userId: args.userId,

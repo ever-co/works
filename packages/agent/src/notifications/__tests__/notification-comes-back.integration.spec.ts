@@ -84,6 +84,28 @@ describe.each(agentTestDatabaseEngines())(
             expect(isRepeated).toEqual([false, true, false]);
         });
 
+        it('tells about the cap of the account again when it was raised', async () => {
+            const { service } = server();
+            const near = {
+                userId,
+                threshold: 80 as const,
+                currentSpendCents: 4000,
+                capCents: 5000,
+                currency: 'usd',
+                allowOverage: false,
+                periodStart: OCTOBER,
+            };
+            await service.notifyAccountBudgetThreshold(near);
+            await putAway();
+
+            await service.notifyAccountBudgetThreshold({ ...near, currentSpendCents: 4100 });
+            expect(await isOpenPerRow()).toEqual([false]);
+
+            const raised = { ...near, currentSpendCents: 8000, capCents: 10_000 };
+            await service.notifyAccountBudgetThreshold(raised);
+            expect(await isOpenPerRow()).toEqual([false, true]);
+        });
+
         it('tells about a failing AI provider again after a day, not after every call', async () => {
             const { service } = server();
             await service.notifyAiProviderError(userId, 'OpenAI', 'Overloaded');
