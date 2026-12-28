@@ -46,6 +46,18 @@ describe('/api/skills/package', () => {
         expect(skills[200]).toEqual({ id: 'skill-200', title: 'Skill 200', slug: 'skill-200' });
     });
 
+    it('does not cut the list of a large workspace', async () => {
+        fetchMock.mockImplementation(async (url: string) => {
+            const offset = Number(new URL(url).searchParams.get('offset'));
+            return skillPage(offset, Math.min(200, 1201 - offset), 1201);
+        });
+
+        const { skills } = await (await GET(request('GET'))).json();
+
+        expect(skills).toHaveLength(1201);
+        expect(skills[1200].id).toBe('skill-1200');
+    });
+
     it('passes the zip through, and a refusal with its reason', async () => {
         const disposition = 'attachment; filename="maya.zip"';
         fetchMock.mockResolvedValueOnce(

@@ -4,7 +4,6 @@ import type { PackableSkill } from '@/lib/api/skill-package-client';
 import { API_URL } from '@/lib/constants';
 
 const PAGE_SIZE = 200;
-const MAX_PAGES = 5;
 const FALLBACK_DISPOSITION = 'attachment; filename="skills.zip"';
 
 interface SkillPage {
@@ -19,16 +18,16 @@ function toPackable({ id, title, slug }: PackableSkill): PackableSkill {
 /** Every Skill of the workspace, so the list is not cut at the shelf's page or filters. */
 export const GET = bffProxy(async ({ headers }) => {
     const skills: PackableSkill[] = [];
-    for (let page = 0; page < MAX_PAGES; page += 1) {
-        const query = `limit=${PAGE_SIZE}&offset=${page * PAGE_SIZE}&sort=name`;
+    let isLastPage = false;
+    while (!isLastPage) {
+        const query = `limit=${PAGE_SIZE}&offset=${skills.length}&sort=name`;
         const upstream = await fetch(`${API_URL}/skills?${query}`, { headers, cache: 'no-store' });
         if (!upstream.ok) {
             return NextResponse.json({ error: 'Request failed' }, { status: upstream.status });
         }
         const body = (await upstream.json()) as SkillPage;
         skills.push(...body.data.map(toPackable));
-        const isLastPage = body.data.length === 0 || skills.length >= body.meta.total;
-        if (isLastPage) break;
+        isLastPage = body.data.length === 0 || skills.length >= body.meta.total;
     }
     return NextResponse.json({ skills });
 });
