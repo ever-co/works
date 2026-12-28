@@ -231,6 +231,7 @@ import * as request from 'supertest';
 import superjson from 'superjson';
 import { GitHubAppInstallationRepository } from '@ever-works/agent/database';
 import { DemoRateLimitedError } from '@ever-works/agent/demo';
+import { KnowledgeBaseMediaNormalizeService } from '@ever-works/agent/services';
 import { KnowledgeBaseJobsService } from './knowledge-base-jobs.service';
 import { TriggerInternalController } from './trigger-internal.controller';
 
