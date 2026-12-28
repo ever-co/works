@@ -571,6 +571,11 @@ export enum ActivityActionType {
     INTEGRATION_KEY_CREATED = 'integration_key_created',
     INTEGRATION_KEY_ROTATED = 'integration_key_rotated',
     INTEGRATION_KEY_REVOKED = 'integration_key_revoked',
+    // Safety rails (AW-24 T30) — a person changed how far Agents may go with one kind of work, or
+    // took such a level back. `details` carry `{ category, before, after, scopeType, note? }` plus
+    // the Agent (`resourceType: 'agent'`, `resourceId`, `agentName`) when it was for one Agent.
+    // Additive member — `actionType` is a plain varchar, so no migration is needed.
+    SAFETY_RUNG_CHANGED = 'safety_rung_changed',
 }
 
 /**

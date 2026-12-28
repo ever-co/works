@@ -543,7 +543,8 @@ describe('activity-log.types', () => {
             // +4 a Task's approvals (task_approved, task_rejected) and the people taken off it
             //    (task_reviewer_removed, task_approver_removed), each with its `feed-kind.ts` row
             //    in the same change -> 233. Nothing existing moves.
-            expect(literals).toHaveLength(233);
+            // +1 safety_rung_changed (AW-24 T30) -> 234, counted from the merged enum.
+            expect(literals).toHaveLength(234);
         });
 
         it('every literal fits the varchar(50) action_type column', () => {

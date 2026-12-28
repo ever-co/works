@@ -451,6 +451,9 @@ export const FEED_KIND_RULES: Readonly<Record<string, FeedKindRule>> = {
     // `delivery` once it is live (`app.change.live`, written COMPLETED), and a failed build or
     // deployment is a `problem` through the failed-status rule.
     [ActivityActionType.APP_CHANGE]: 'deliveryWhenCompleted',
+
+    // Safety (AW-24) — who may do what changed, like a member's role.
+    [ActivityActionType.SAFETY_RUNG_CHANGED]: 'system',
 };
 
 /** The rule for an action type: the explicit decision, else the suffix rule, else `work`. */

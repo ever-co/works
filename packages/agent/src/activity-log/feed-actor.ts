@@ -198,6 +198,7 @@ export const FEED_USER_ACTION_TYPES: ReadonlySet<string> = new Set<string>([
     ActivityActionType.MCP_CONNECTION_TESTED,
     ActivityActionType.MCP_BINDING_UPDATED,
     ActivityActionType.INBOX_ITEM_ANSWERED,
+    ActivityActionType.SAFETY_RUNG_CHANGED,
 ]);
 
 /** Action types produced by something outside the platform. */
