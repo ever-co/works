@@ -105,7 +105,7 @@ export function KbInheritedGroup({
             <p
                 data-testid="kb-tree-inherited-error"
                 role="status"
-                className="mt-2 px-2 py-1 text-xs text-text-muted dark:text-text-muted-dark/70"
+                className="mt-2 px-2 py-1 text-xs text-text-secondary dark:text-text-secondary-dark/80"
             >
                 {t('inherited.loadFailed')}
             </p>
