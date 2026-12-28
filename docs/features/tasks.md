@@ -415,7 +415,7 @@ A row says that a text was changed, not what it said before. In the API the list
 
 ## Watching a Task
 
-Press **Watch** next to the title of any Task you can open. You then get an in-app notification when it changes status, is blocked or is due soon, also when you have no part in the work. The number on the button is how many people watch the Task. Press **Unwatch** to stop.
+Press **Watch** next to the title of any Task you can open. You then get an in-app notification when it changes status, is blocked or is due soon, also when you have no part in the work. The notification names the person or the Agent that moved the Task, or says that it was moved automatically, for example after its pull request was merged. The number on the button is how many people watch the Task. Press **Unwatch** to stop.
 
 Watching never lets you see more: when the owner makes the Task private, it is closed to you and its notifications stop. Somebody who was added as a watcher by an [integration](./api-keys.md#integration-keys) is different: they can read the Task at any visibility, and the page asks them to confirm before they stop watching a Task they could not open otherwise.
 
