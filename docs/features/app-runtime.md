@@ -53,6 +53,8 @@ A Build runs on GitHub's runners in the repository that holds the App Work, so i
 
 On a fork or a private copy, the workflows inherited from the original project are switched off so they do not run on your account; the Ever Works build workflow is the one exception. See [What happens next](./app-works.md#what-happens-next).
 
+How to read the **Builds** tab, its settings and the reasons a Build is not deployable are on [Builds](./app-builds.md).
+
 **Today:** a Build starts from **Start build** on the App Work's **Builds** tab, or with `POST /api/works/:id/builds` (edit access, at most 10 an hour). A second request for the same commit within 10 seconds answers the same Build. An App spec with `strategy: image` does not need a Build.
 
 ### When a Build fails
@@ -114,7 +116,7 @@ curl -X POST https://api.ever.works/api/works/<id>/deploy \
 | `422 notAnAppWork`             | The Work is not an App Work. Other Works deploy through their own [deploy route](../api/deployment.md).                         |
 | `404`                          | The Work does not exist, is not visible to you, or belongs to another account — one answer for all three.                       |
 
-The preconditions you are most likely to see:
+The preconditions you are most likely to see (the messages on the screen, and what to do about each, are on [When something goes wrong with an app](./app-works-trouble.md#deploying-is-refused)):
 
 | Code                                                               | Meaning                                                                                                                                                                                                                                                                            |
 | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

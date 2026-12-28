@@ -274,6 +274,8 @@ Plus **one article on failure modes**, which is where a person actually needs th
 | ------------------- | --------------------------------------------------------- | --------------------------- | ----------------- | --------------------------------------------------------------------------------------------------------- |
 | `app-works-trouble` | `docs/features/app-works.md` §"When something goes wrong" | `when-something-goes-wrong` | 1                 | A failed build, a failed deployment, an invalid App spec, a missing value, a fork that never became ready |
 
+_(Published 2026-12-28: `app-builds`, `app-env-and-dependencies`, `app-provisioner` and `app-works-trouble`, the last as its own page. They are in the manual with `app-works`, `app-runtime` and `app-launcher`. Still without a page: `app-works-upstream-pull-requests` and `ever-works-apps`.)_
+
 Two constraints on that last row, both additive: a second manual article may share a **page** with another
 article (the id is the page's front-matter `id`, so the second article needs its own front matter or must be a
 distinct page) — the simplest compliant reading is **a distinct page**, `docs/features/app-works-trouble.md`,
