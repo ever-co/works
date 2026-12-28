@@ -112,6 +112,8 @@ export interface AgentScorecardMetric {
 export interface Agent {
     id: string;
     userId: string;
+    /** `false` = a colleague's Agent: only its overview can be read. Older APIs do not say. */
+    viewerCanManage?: boolean;
     scope: AgentScope;
     missionId: string | null;
     ideaId: string | null;
