@@ -1,6 +1,7 @@
 import {
     BadRequestException,
     ConflictException,
+    HttpStatus,
     Injectable,
     Logger,
     Optional,
@@ -27,9 +28,19 @@ import { WorkOwnershipService } from './work-ownership.service';
 
 const PICTURES_CAPTURE_ACTION = 'bulk image capture';
 
+/** The code of the refusal a caller can answer with a way to the plugins. */
+export const NO_SCREENSHOT_PLUGIN = 'NO_SCREENSHOT_PLUGIN';
+
 export interface ItemPicturesCaptureStarted {
     readonly status: 'started';
     readonly message: string;
+    /** The entry of the activity log that shows the result. Absent when it could not be written. */
+    readonly activityId?: string;
+}
+
+/** What is known once a run started. */
+interface CaptureRun {
+    readonly activityId: string | null;
 }
 
 interface CaptureActivity {
@@ -74,32 +85,38 @@ export class ItemPicturesCaptureService {
         this.ensureNotGenerating(work);
         await this.ensureScreenshots(work, user);
 
-        const request = toCaptureRequest(asked);
-        const hasStarted = await this.startAlone(work, () => this.run(work, user, request));
-        if (!hasStarted) {
+        const started = await this.startAlone(work, user, toCaptureRequest(asked));
+        if (started === null) {
             throw new ConflictException(
                 'Item pictures are already being captured for this Work. Wait for that run to end.',
             );
         }
-        return {
-            status: 'started',
-            message: 'Capturing item pictures. The activity log shows the result when it ends.',
-        };
+        const message = 'Capturing item pictures. The activity log shows the result when it ends.';
+        if (started.activityId === null) {
+            return { status: 'started', message };
+        }
+        return { status: 'started', message, activityId: started.activityId };
     }
 
     /**
-     * Run `task` while nobody else captures pictures of this Work. Answers as soon as it is known
-     * whether the task started, not when it ends, so of two starts at once one is refused.
+     * Run a capture while nobody else captures pictures of this Work. Answers as soon as it is
+     * known whether it started, not when it ends, so of two starts at once one is refused: `null`.
      */
-    private startAlone(work: Work, task: () => Promise<void>): Promise<boolean> {
+    private startAlone(
+        work: Work,
+        user: User,
+        request: BulkCaptureImagesDto,
+    ): Promise<CaptureRun | null> {
+        const asked = { mode: request.mode, itemSlugs: request.itemSlugs ?? null };
         return new Promise((resolve, reject) => {
-            const startTask = () => {
-                resolve(true);
-                return task();
+            const capture = async () => {
+                const activityId = await this.recordStart(work, user, asked);
+                resolve({ activityId });
+                await this.run(work, user, request, activityId);
             };
             this.taskLock
-                .runExclusive(picturesCaptureLockKey(work.id), startTask, {
-                    onLocked: () => resolve(false),
+                .runExclusive(picturesCaptureLockKey(work.id), capture, {
+                    onLocked: () => resolve(null),
                 })
                 .catch((error: unknown) => {
                     this.warn(work, 'The lock of the item pictures capture failed', error);
@@ -108,9 +125,13 @@ export class ItemPicturesCaptureService {
         });
     }
 
-    private async run(work: Work, user: User, request: BulkCaptureImagesDto): Promise<void> {
+    private async run(
+        work: Work,
+        user: User,
+        request: BulkCaptureImagesDto,
+        activityId: string | null,
+    ): Promise<void> {
         const asked = { mode: request.mode, itemSlugs: request.itemSlugs ?? null };
-        const activityId = await this.recordStart(work, user, asked);
         try {
             const report = await this.workGeneration.bulkCaptureImages(work.id, request, user, {
                 onSaved: () => this.tellItemsSaved(work.id),
@@ -203,9 +224,12 @@ export class ItemPicturesCaptureService {
             workId: work.id,
         });
         if (!hasProvider) {
-            throw new BadRequestException(
-                'No screenshot plugin is on for this Work. Turn one on under Plugins, then get the pictures.',
-            );
+            throw new BadRequestException({
+                statusCode: HttpStatus.BAD_REQUEST,
+                code: NO_SCREENSHOT_PLUGIN,
+                message:
+                    'No screenshot plugin is on for this Work. Turn one on under Plugins, then get the pictures.',
+            });
         }
     }
 }
