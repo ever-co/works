@@ -1,6 +1,6 @@
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import type { KbDocumentDto } from '@ever-works/contracts';
 
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
@@ -11,6 +11,7 @@ vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
 }));
 
+import { useInheritedSearch } from './KbInheritedGroup';
 import { KbTreePanel } from './KbTreePanel';
 
 function doc(overrides: Partial<KbDocumentDto>): KbDocumentDto {
@@ -131,6 +132,21 @@ describe("the Organization's documents in the tree of a Work", () => {
             answer(new Response(JSON.stringify([TERMS]), { status: 200 }));
             await waitFor(() => expect(screen.queryByTestId(STYLE_ROW)).toBeNull());
             expect(group.getAttribute('aria-busy')).toBe('false');
+        });
+
+        it('are still being searched when they arrive after the words', async () => {
+            const nothing: KbDocumentDto[] = [];
+            const documents = [TERMS];
+            const { result, rerender } = renderHook(
+                (rows: KbDocumentDto[]) => useInheritedSearch('w1', 'refund', rows),
+                { initialProps: nothing },
+            );
+            expect(result.current.searching).toBe(false);
+
+            rerender(documents);
+            expect(result.current).toMatchObject({ rows: documents, searching: true });
+            await waitFor(() => expect(result.current.searching).toBe(false));
+            expect(result.current.rows).toEqual(documents);
         });
 
         it('match by their title when the text cannot be searched, and the group says so', async () => {

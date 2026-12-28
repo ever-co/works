@@ -88,7 +88,10 @@ export function useInheritedSearch(
 
     useEffect(() => {
         if (!asksServer) {
-            setFound({ search, ids: NO_IDS, failed: false });
+            // Words without a document to look at stay unanswered: once there is
+            // one, "nothing found" would be wrong until the server has searched it.
+            const answeredSearch = hasWords ? '' : search;
+            setFound({ search: answeredSearch, ids: NO_IDS, failed: false });
             return undefined;
         }
         let cancelled = false;
@@ -105,7 +108,7 @@ export function useInheritedSearch(
         return () => {
             cancelled = true;
         };
-    }, [workId, search, asksServer]);
+    }, [workId, search, hasWords, asksServer]);
 
     const answered = asksServer ? found : { search, ids: NO_IDS, failed: false };
     const rows = documents.filter(
