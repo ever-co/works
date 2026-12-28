@@ -4218,6 +4218,12 @@
                 "notPermitted": "Only the owner, assignees, approvers and reviewers of this Task can move it. Ask one of them.",
                 "approvalNotAsked": "Only a person asked to approve this Task can approve or reject it. Ask the owner to add you as an approver.",
                 "notInReview": "This Task is not in review. Move it to In review, then approve or reject it."
+            },
+            "partAccess": {
+                "changes": "Only the members of this Task's Work can see its code changes.",
+                "delivery": "Only the members of this Task's Work can see where this change stands.",
+                "fileNames": "You see the names of these files. Only the members of this Task's Work can open them.",
+                "noFiles": "No files yet."
             }
         },
         "skillsPage": {

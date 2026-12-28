@@ -3973,6 +3973,12 @@
                 "notPermitted": "Alleen de eigenaar, de toegewezen personen, de goedkeurders en de reviewers van deze Taak kunnen hem verplaatsen. Vraag het een van hen.",
                 "approvalNotAsked": "Alleen iemand aan wie goedkeuring is gevraagd, kan deze Taak goedkeuren of afkeuren. Vraag de eigenaar je als goedkeurder toe te voegen.",
                 "notInReview": "Deze Taak is niet in review. Verplaats hem naar In review en keur hem daarna goed of af."
+            },
+            "partAccess": {
+                "changes": "Alleen de leden van het Work van deze Taak kunnen de codewijzigingen zien.",
+                "delivery": "Alleen de leden van het Work van deze Taak kunnen zien hoe ver deze wijziging is.",
+                "fileNames": "Je ziet de namen van deze bestanden. Alleen de leden van het Work van deze Taak kunnen ze openen.",
+                "noFiles": "Nog geen bestanden."
             }
         },
         "skillsPage": {

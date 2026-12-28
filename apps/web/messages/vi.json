@@ -3973,6 +3973,12 @@
                 "notPermitted": "Chỉ chủ sở hữu, người được giao, người phê duyệt và người xem xét của Task này mới có thể di chuyển nó. Hãy nhờ một người trong số họ.",
                 "approvalNotAsked": "Chỉ người được yêu cầu phê duyệt mới có thể phê duyệt hoặc từ chối Task này. Hãy nhờ chủ sở hữu thêm bạn làm người phê duyệt.",
                 "notInReview": "Task này không ở trạng thái xem xét. Hãy chuyển nó sang Đang xem xét, rồi phê duyệt hoặc từ chối."
+            },
+            "partAccess": {
+                "changes": "Chỉ thành viên Work của Task này mới xem được các thay đổi mã.",
+                "delivery": "Chỉ thành viên Work của Task này mới xem được thay đổi này đang ở bước nào.",
+                "fileNames": "Bạn thấy tên của các tệp này. Chỉ thành viên Work của Task này mới mở được tệp.",
+                "noFiles": "Chưa có tệp nào."
             }
         },
         "skillsPage": {

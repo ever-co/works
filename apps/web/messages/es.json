@@ -4004,6 +4004,12 @@
                 "notPermitted": "Solo el propietario, los asignados, los aprobadores y los revisores de esta Tarea pueden moverla. Pídeselo a uno de ellos.",
                 "approvalNotAsked": "Solo una persona a la que se pidió su aprobación puede aprobar o rechazar esta Tarea. Pide al propietario que te añada como aprobador.",
                 "notInReview": "Esta Tarea no está en revisión. Muévela a En revisión y después apruébala o recházala."
+            },
+            "partAccess": {
+                "changes": "Solo los miembros del Work de esta Tarea pueden ver los cambios de código.",
+                "delivery": "Solo los miembros del Work de esta Tarea pueden ver en qué punto está este cambio.",
+                "fileNames": "Ves los nombres de estos archivos. Solo los miembros del Work de esta Tarea pueden abrirlos.",
+                "noFiles": "Aún no hay archivos."
             }
         },
         "skillsPage": {

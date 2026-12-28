@@ -4004,6 +4004,12 @@
                 "notPermitted": "Seuls le propriétaire, les assignés, les approbateurs et les relecteurs de cette Tâche peuvent la déplacer. Demandez à l'un d'eux.",
                 "approvalNotAsked": "Seule une personne dont l'approbation est demandée peut approuver ou refuser cette Tâche. Demandez au propriétaire de vous ajouter comme approbateur.",
                 "notInReview": "Cette Tâche n'est pas en révision. Déplacez-la vers En révision, puis approuvez-la ou refusez-la."
+            },
+            "partAccess": {
+                "changes": "Seuls les membres du Work de cette Tâche peuvent voir les modifications du code.",
+                "delivery": "Seuls les membres du Work de cette Tâche peuvent voir où en est cette modification.",
+                "fileNames": "Vous voyez les noms de ces fichiers. Seuls les membres du Work de cette Tâche peuvent les ouvrir.",
+                "noFiles": "Aucun fichier pour l'instant."
             }
         },
         "skillsPage": {

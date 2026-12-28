@@ -3973,6 +3973,12 @@
                 "notPermitted": "Tylko właściciel, osoby przypisane, zatwierdzający i recenzenci tego zadania mogą je przenosić. Poproś jedną z tych osób.",
                 "approvalNotAsked": "Tylko osoba poproszona o zatwierdzenie może zatwierdzić lub odrzucić to zadanie. Poproś właściciela o dodanie Cię jako zatwierdzającego.",
                 "notInReview": "To zadanie nie jest w recenzji. Przenieś je do „W recenzji”, a potem zatwierdź lub odrzuć."
+            },
+            "partAccess": {
+                "changes": "Tylko członkowie Work tego Zadania widzą zmiany w kodzie.",
+                "delivery": "Tylko członkowie Work tego Zadania widzą, na jakim etapie jest ta zmiana.",
+                "fileNames": "Widzisz nazwy tych plików. Otworzyć je mogą tylko członkowie Work tego Zadania.",
+                "noFiles": "Nie ma jeszcze plików."
             }
         },
         "skillsPage": {

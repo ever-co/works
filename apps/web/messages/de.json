@@ -4004,6 +4004,12 @@
                 "notPermitted": "Nur Eigentümer, Zuständige, Freigebende und Prüfende dieser Aufgabe können sie verschieben. Bitten Sie eine dieser Personen darum.",
                 "approvalNotAsked": "Nur wer um eine Freigabe gebeten wurde, kann diese Aufgabe freigeben oder ablehnen. Bitten Sie den Eigentümer, Sie als freigebende Person hinzuzufügen.",
                 "notInReview": "Diese Aufgabe ist nicht in Prüfung. Verschieben Sie sie nach „In Prüfung“ und geben Sie sie dann frei oder lehnen Sie sie ab."
+            },
+            "partAccess": {
+                "changes": "Nur die Mitglieder des Works dieser Aufgabe können die Codeänderungen sehen.",
+                "delivery": "Nur die Mitglieder des Works dieser Aufgabe können sehen, wie weit diese Änderung ist.",
+                "fileNames": "Sie sehen die Namen dieser Dateien. Nur die Mitglieder des Works dieser Aufgabe können sie öffnen.",
+                "noFiles": "Noch keine Dateien."
             }
         },
         "skillsPage": {

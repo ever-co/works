@@ -3973,6 +3973,12 @@
                 "notPermitted": "Bu Görevi yalnızca sahibi, atananlar, onaylayanlar ve gözden geçirenler taşıyabilir. Onlardan birinden isteyin.",
                 "approvalNotAsked": "Bu Görevi yalnızca onayı istenen bir kişi onaylayabilir veya reddedebilir. Sahibinden sizi onaylayan olarak eklemesini isteyin.",
                 "notInReview": "Bu Görev incelemede değil. Önce İncelemede durumuna taşıyın, sonra onaylayın veya reddedin."
+            },
+            "partAccess": {
+                "changes": "Kod değişikliklerini yalnızca bu Görevin Work üyeleri görebilir.",
+                "delivery": "Bu değişikliğin hangi aşamada olduğunu yalnızca bu Görevin Work üyeleri görebilir.",
+                "fileNames": "Bu dosyaların adlarını görüyorsunuz. Dosyaları yalnızca bu Görevin Work üyeleri açabilir.",
+                "noFiles": "Henüz dosya yok."
             }
         },
         "skillsPage": {

@@ -3973,6 +3973,12 @@
                 "notPermitted": "Solo il proprietario, gli assegnatari, gli approvatori e i revisori di questo Task possono spostarlo. Chiedi a uno di loro.",
                 "approvalNotAsked": "Solo una persona a cui è stata chiesta l'approvazione può approvare o respingere questo Task. Chiedi al proprietario di aggiungerti come approvatore.",
                 "notInReview": "Questo Task non è in revisione. Spostalo in In revisione, poi approvalo o respingilo."
+            },
+            "partAccess": {
+                "changes": "Solo i membri del Work di questo Task possono vedere le modifiche al codice.",
+                "delivery": "Solo i membri del Work di questo Task possono vedere a che punto è questa modifica.",
+                "fileNames": "Vedi i nomi di questi file. Solo i membri del Work di questo Task possono aprirli.",
+                "noFiles": "Ancora nessun file."
             }
         },
         "skillsPage": {
