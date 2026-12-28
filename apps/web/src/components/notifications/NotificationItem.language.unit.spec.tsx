@@ -71,10 +71,32 @@ it('writes the reason of a failure in the same language, and keeps names', () =>
     );
 });
 
+it('writes numbers and days the way the language does', () => {
+    const text = shown('de', {
+        title: 'paygNear',
+        message: 'paygNearUntil',
+        action: 'managePayg',
+        values: {
+            percent: { percent: 80 },
+            used: { number: 4000 },
+            cap: { number: 5000 },
+            date: { date: '2026-10-01' },
+        },
+    });
+
+    expect(text).toContain('4.000');
+    expect(text).toContain('5.000');
+    expect(text).toContain('1. Oktober 2026');
+});
+
 it.each<[string, NotificationText | undefined]>([
     ['was stored before the keys', undefined],
     ['names a sentence this build does not have', { ...BUDGET, message: 'fromTheFuture' }],
     ['names something other than a sentence', { ...BUDGET, message: 'messages.budgetWork' }],
+    [
+        'has a day that is none',
+        { ...BUDGET, message: 'trialEnding', values: { plan: 'Pro', date: { date: '?' } } },
+    ],
     ['misses a value', { ...BUDGET, values: { percent: { percent: 90 } } }],
 ])('keeps the English message when the notification %s', (_name, text) => {
     expect(shown('de', text)).toContain(STORED.message);

@@ -77,6 +77,25 @@ describe('NotificationLanguageService', () => {
         expect(words.title).toBe(BUDGET.title);
     });
 
+    it('writes numbers and days the way the language does', async () => {
+        const { service } = serviceFor('de');
+        const values = {
+            percent: { percent: 80 },
+            used: { number: 4000 },
+            cap: { number: 5000 },
+            date: { date: '2026-10-01' },
+        };
+
+        const words = await service.wordsFor({
+            ...BUDGET,
+            text: { message: 'paygNearUntil', values },
+        });
+
+        expect(words.message).toContain('4.000');
+        expect(words.message).toContain('5.000');
+        expect(words.message).toContain('1. Oktober 2026');
+    });
+
     it.each(['en', null, 'tlh'])('keeps the stored words for a profile in %s', async (locale) => {
         const { service } = serviceFor(locale);
 
