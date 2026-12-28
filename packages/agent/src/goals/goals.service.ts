@@ -13,6 +13,7 @@ import {
     type TeamSideChange,
 } from '../record-visibility/record-visibility.service';
 import { InjectRepository } from '@nestjs/typeorm';
+import isEqual from 'lodash/isEqual';
 import { In, IsNull, Not, Repository, type EntityManager, type FindOptionsWhere } from 'typeorm';
 import {
     DomainEventPublisher,
@@ -632,10 +633,13 @@ export class GoalsService {
             existing.description = input.description?.trim() || null;
         }
         if (input.metricSource !== undefined) {
-            existing.metricSource = this.validateMetricSource(input.metricSource, {
+            const metricSource = this.validateMetricSource(input.metricSource, {
                 // An ACTIVE goal must keep an evaluable source.
                 requireProvider: existing.status === GoalStatus.ACTIVE,
             });
+            // What went wrong with another source says nothing about this one.
+            if (!isEqual(metricSource, existing.metricSource)) existing.lastCheckError = null;
+            existing.metricSource = metricSource;
         }
         if (input.comparator !== undefined) {
             this.assertComparator(input.comparator);

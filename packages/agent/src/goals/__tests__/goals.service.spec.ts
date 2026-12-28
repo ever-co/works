@@ -892,6 +892,21 @@ describe('GoalsService — the Goal’s Work (APW-08 T31)', () => {
         );
     });
 
+    it('update: another source forgets why the last check of the old one failed', async () => {
+        const service = build();
+        const failing = { lastCheckError: 'keyRefused', failedChecks: 3 } as const;
+        goalsRepo._rows.push(makeGoalRow({ id: 'g-failing', ...failing }));
+
+        const sameSource = { pluginId: 'stripe', metricId: 'income' };
+        expect(await service.update('u1', 'g-failing', { metricSource: sameSource })).toMatchObject(
+            failing,
+        );
+        const otherSource = { pluginId: 'stripe', metricId: 'balance' };
+        expect(
+            await service.update('u1', 'g-failing', { metricSource: otherSource }),
+        ).toMatchObject({ lastCheckError: null });
+    });
+
     // Review of #3061 — the edit is built on an unlocked read; the write re-reads the row in a
     // transaction (locked on Postgres / MySQL) and takes every column the edit did not change from
     // it, so neither a loop start nor an evaluation that committed in between is undone.
