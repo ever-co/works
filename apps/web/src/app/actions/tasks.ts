@@ -573,6 +573,31 @@ export async function runTasksBatchAction(
     }
 }
 
+/** `message` is the API's own reason for a refusal, empty when it gave none. */
+export type SendTaskBackResult =
+    { ok: true; run: RunBatchItemResult | null } | { ok: false; message: string };
+
+/** Send a Task back with feedback. How the new run started comes back as data in `run`. */
+export async function sendTaskBackAction(
+    id: string,
+    input: { feedback: string; runNow: boolean },
+): Promise<SendTaskBackResult> {
+    // Security: verify session server-side before mutating data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    try {
+        const rejection = await tasksAPI.reject(id, input);
+        revalidatePath('/tasks');
+        revalidatePath(`/tasks/${id}`);
+        return { ok: true, run: rejection.run ?? null };
+    } catch (err) {
+        if (err instanceof ApiResponseError) return { ok: false, message: err.message };
+        console.error('sending a task back failed', err);
+        return { ok: false, message: '' };
+    }
+}
+
 // ── PR insights (kanban M5 / M6) ──────────────────────────────────
 
 /**

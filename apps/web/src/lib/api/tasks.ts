@@ -155,6 +155,15 @@ export type RunBatchItemResult =
     | { taskId: string; ok: true; run: RunTaskResult }
     | { taskId: string; ok: false; error: { code: string; message: string } };
 
+/** A recorded send-back. `run` is there only when a new run was asked for with it. */
+export interface TaskRejection {
+    id: string;
+    taskId: string;
+    source: string;
+    createdAt: string;
+    run?: RunBatchItemResult | null;
+}
+
 /**
  * Hand mirror of `TaskLinkedPullRequest` in `@ever-works/agent`
  * (`entities/task.entity.ts`), which apps/web cannot import: the API returns
@@ -666,6 +675,16 @@ export const tasksAPI = {
                     ...(item.agentId ? { agentId: item.agentId } : {}),
                 })),
             },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /** Keep feedback for the next run of the Task; `runNow` starts that run right away. */
+    async reject(id: string, input: { feedback: string; runNow: boolean }) {
+        return serverMutation<TaskRejection>({
+            endpoint: `/tasks/${id}/reject`,
+            data: input,
             method: 'POST',
             wrapInData: false,
         });
