@@ -20,6 +20,7 @@ import {
 	enrollNode,
 	enrollNodeWithCredentials,
 	loadConfig,
+	pauseNode,
 	saveConfig,
 	statModelCliFile,
 	systemFetch,
@@ -61,6 +62,8 @@ import {
 	registerLoginStartIpc,
 	type LoginStartFiles
 } from './login-start';
+import { createNodeConfigFile } from './node-config-file';
+import { createPauseRecord } from './pause-record';
 import { startRuntimeInOrder } from './start-order';
 import { createTray } from './tray';
 import {
@@ -219,8 +222,8 @@ function bootstrap(): void {
 	let runtime: NodeRuntime | null = null;
 	let status: ConnectionStatusView = { ...IDLE_STATUS };
 	let workerStatus: WorkerStatusView = { ...IDLE_WORKER_STATUS };
-	// Survives disconnect/reconnect: an operator who paused the node expects it
-	// to still be paused after a reconnect, not quietly back at work.
+	// Survives a disconnect, and a restart of the app or the computer (`paused` in the node config): an
+	// operator who paused the node expects it to still be paused, not quietly back at work.
 	let pausedByOperator = false;
 	// Fleet node link (FL-02 T-26): what this computer lets Ever Works do.
 	// Read before the first connect (below); the defaults are how the app
@@ -229,6 +232,18 @@ function bootstrap(): void {
 	// Which API host the stored enrollment points at; undefined for an install enrolled before this was recorded,
 	// whose stored API URL then never moves.
 	let apiHost: ApiHostChoice | undefined;
+
+	const configFile = createNodeConfigFile({
+		load: () => loadConfig(fs, configPath),
+		save: (next) => saveConfig(fs, configPath, next, { platform: process.platform })
+	});
+
+	/** Keep a saved config, unless the machine was un-enrolled or enrolled again meanwhile. */
+	const keepConfig = (saved: NodeConfig | null): void => {
+		if (saved && config?.nodeId === saved.nodeId) {
+			config = saved;
+		}
+	};
 
 	const publishStatus = (next: ConnectionStatusView): void => {
 		status = next;
@@ -254,9 +269,12 @@ function bootstrap(): void {
 		}
 		logger.info(`Ever Works Desktop moved its API: ${config.apiUrl} → ${moved}`);
 		config = { ...config, apiUrl: moved };
-		void saveConfig(fs, configPath, config, { platform: process.platform }).catch((error: unknown) => {
-			logger.warn(`Could not save the moved API URL: ${(error as Error).message}`);
-		});
+		void configFile
+			.change((current) => ({ ...current, apiUrl: moved }))
+			.then(keepConfig)
+			.catch((error: unknown) => {
+				logger.warn(`Could not save the moved API URL: ${(error as Error).message}`);
+			});
 	};
 
 	const connect = (): void => {
@@ -287,20 +305,28 @@ function bootstrap(): void {
 			persistUnsafe: async (unsafe) => {
 				// Re-read the file first so a quarantine records `unsafe` without
 				// reverting a local policy change made since the runtime started.
-				const currentConfig = (await loadConfig(fs, configPath).catch(() => null)) ?? config;
-				if (!currentConfig) throw new Error('Cannot persist worker quarantine without an enrolled node config');
-				const quarantinedConfig = { ...currentConfig, unsafe };
-				await saveConfig(fs, configPath, quarantinedConfig, { platform: process.platform });
-				config = quarantinedConfig;
+				await configFile.alone(async () => {
+					const currentConfig = (await loadConfig(fs, configPath).catch(() => null)) ?? config;
+					if (!currentConfig) {
+						throw new Error('Cannot persist worker quarantine without an enrolled node config');
+					}
+					const quarantinedConfig = { ...currentConfig, unsafe };
+					await saveConfig(fs, configPath, quarantinedConfig, { platform: process.platform });
+					config = quarantinedConfig;
+				});
 			}
 		});
-		created.loop.onChange((state) => publishStatus(toStatusView(state, workerStatus)));
+		created.loop.onChange((state) => {
+			publishStatus(toStatusView(state, workerStatus));
+			if (state.state === 'connected') {
+				void pauseRecord.retry();
+			}
+		});
 		created.worker?.onChange((state) => {
-			workerStatus = toWorkerStatusView(state);
-			pausedByOperator = state.paused;
+			workerStatus = { ...toWorkerStatusView(state), paused: pausedByOperator };
 			republish();
 		});
-		workerStatus = toWorkerStatusView(created.worker?.getState());
+		workerStatus = { ...toWorkerStatusView(created.worker?.getState()), paused: pausedByOperator };
 		runtime = created;
 		// The worker leases only after a heartbeat has been ACCEPTED (#2598 a):
 		// that answer brings the saved limit ceiling and the version verdict,
@@ -338,31 +364,57 @@ function bootstrap(): void {
 		publishStatus({ ...IDLE_STATUS, state: 'stopped', worker: workerStatus });
 	};
 
+	/** One heartbeat now, so the window and Fleet show the status the platform just stored. */
+	const beatNow = async (): Promise<void> => {
+		const current = runtime;
+		if (!current) {
+			return;
+		}
+		await current.loop.settled();
+		if (runtime === current) {
+			await current.loop.tick();
+		}
+	};
+
+	const pauseRecord = createPauseRecord({
+		save: async (paused) => keepConfig(await configFile.change((current) => ({ ...current, paused }))),
+		tellPlatform: async (paused) => {
+			if (!config) {
+				return;
+			}
+			await pauseNode(config, io, paused);
+			void beatNow();
+		},
+		logger
+	});
+
+	/** Show the owner's choice, save it for the next start and tell the platform. Never rejects. */
+	const setPausedByOperator = async (paused: boolean): Promise<void> => {
+		pausedByOperator = paused;
+		workerStatus = { ...workerStatus, paused };
+		republish();
+		if (config) {
+			await pauseRecord.record(paused);
+		}
+	};
+
 	/**
 	 * A18 — pause/resume, wired to the worker loop's real state rather than a
 	 * UI-only flag. Pausing stops LEASING; the heartbeat keeps running so the
 	 * node stays visible in Fleet, and jobs already executing still finish and
-	 * report.
+	 * report. When not connected yet, `connect()` starts with this choice.
 	 */
 	const pause = (): void => {
-		pausedByOperator = true;
-		if (runtime?.worker) {
-			runtime.worker.pause();
-			return;
-		}
-		// Not connected yet: remember the intent so `connect()` starts paused.
-		workerStatus = { ...workerStatus, paused: true };
-		republish();
+		void setPausedByOperator(true);
+		void runtime?.worker?.pause();
 	};
 
-	const resume = (): void => {
-		pausedByOperator = false;
-		if (runtime?.worker) {
-			runtime.worker.resume();
-			return;
+	const resume = async (): Promise<void> => {
+		// The platform first: it refuses the lease of a node it still believes paused.
+		await setPausedByOperator(false);
+		if (!pausedByOperator) {
+			runtime?.worker?.resume();
 		}
-		workerStatus = { ...workerStatus, paused: false };
-		republish();
 	};
 
 	/**
@@ -420,7 +472,8 @@ function bootstrap(): void {
 	const executionPolicyStore: ExecutionPolicyStore = {
 		load: () => loadConfig(fs, configPath),
 		save: (next) => saveConfig(fs, configPath, next, { platform: process.platform }),
-		logger
+		logger,
+		alone: configFile.alone
 	};
 
 	/**
@@ -497,8 +550,11 @@ function bootstrap(): void {
 							nodeName: resolveNodeName(request)
 						})
 					: await enrollNode({ ...common, token: (request.token ?? '').trim() });
-			await saveConfig(fs, configPath, enrolled, { platform: process.platform });
-			config = enrolled;
+			await configFile.alone(async () => {
+				await saveConfig(fs, configPath, enrolled, { platform: process.platform });
+				config = enrolled;
+			});
+			pauseRecord.forget();
 			pausedByOperator = false;
 			// Recorded so a node on the local desktop install follows the desktop's port later. Tied to the node id, so
 			// a record a failed save leaves behind never applies to another enrollment.
@@ -541,10 +597,11 @@ function bootstrap(): void {
 		await disconnect();
 		config = null;
 		apiHost = undefined;
+		pauseRecord.forget();
 		pausedByOperator = false;
 		workerStatus = { ...IDLE_WORKER_STATUS };
 		try {
-			await fsp.rm(configPath, { force: true });
+			await configFile.alone(() => fsp.rm(configPath, { force: true }));
 			await fsp.rm(apiHostPath, { force: true });
 		} catch (error) {
 			logger.warn(`Could not remove the local config: ${(error as Error).message}`);
@@ -644,7 +701,7 @@ function bootstrap(): void {
 		onConnect: () => connect(),
 		onDisconnect: () => void disconnect(),
 		onPause: () => pause(),
-		onResume: () => resume(),
+		onResume: () => void resume(),
 		onToggleConsent: (key, enabled) => void setConsents({ ...consents, [key]: enabled }),
 		onToggleLoginStart: (enabled) =>
 			void setLoginStart(enabled).catch((error: unknown) =>
@@ -685,8 +742,12 @@ function bootstrap(): void {
 			tray.updateConsents?.(consents);
 			apiHost = storedApiHost;
 			config = stored;
+			pausedByOperator = stored?.paused === true;
 			if (stored) {
 				logger.info(`Resuming node ${stored.nodeId} → ${stored.apiUrl}`);
+				if (pausedByOperator) {
+					logger.info('Work is still paused on this computer. Press "Resume work" to take jobs again.');
+				}
 				connect();
 			} else {
 				logger.info('Not enrolled yet — the setup wizard will guide enrollment.');

@@ -1,0 +1,92 @@
+import { describe, expect, it, vi } from 'vitest';
+import type { NodeConfig } from 'ever-works-node';
+import { createNodeConfigFile } from './node-config-file';
+import { createPauseRecord } from './pause-record';
+
+const ENROLLED: NodeConfig = {
+	apiUrl: 'https://api.example.com',
+	nodeId: 'node-1',
+	secret: 'test-secret-of-a-test-node',
+	kind: 'desktop-node',
+	capabilities: ['os:windows'],
+	heartbeatIntervalMs: 60_000,
+	enrolledAt: '2026-12-28T10:00:00.000Z'
+};
+
+function setup(tellPlatform: (paused: boolean) => Promise<void>) {
+	let stored: NodeConfig | null = { ...ENROLLED };
+	const file = createNodeConfigFile({
+		load: async () => stored,
+		save: async (config) => {
+			stored = config;
+		}
+	});
+	const logger = { warn: vi.fn(), redact: (message: string) => message };
+	const pause = createPauseRecord({
+		save: async (paused) => {
+			await file.change((current) => ({ ...current, paused }));
+		},
+		tellPlatform,
+		logger
+	});
+	return { pause, file, logger, config: () => stored };
+}
+
+describe('a pause that lasts', () => {
+	it('is saved with the enrollment and told to the platform', async () => {
+		const told: boolean[] = [];
+		const { pause, config } = setup(async (paused) => void told.push(paused));
+		await pause.record(true);
+		expect(config()).toEqual({ ...ENROLLED, paused: true });
+		await pause.record(false);
+		expect(config()?.paused).toBe(false);
+		expect(told).toEqual([true, false]);
+	});
+
+	it('is saved when the platform cannot be reached, and told after the next heartbeat', async () => {
+		const tellPlatform = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined);
+		const { pause, config, logger } = setup(tellPlatform);
+		await pause.record(true);
+		expect(config()?.paused).toBe(true);
+		expect(logger.warn).toHaveBeenCalledTimes(1);
+
+		await pause.retry();
+		await pause.retry();
+		expect(tellPlatform.mock.calls).toEqual([[true], [true]]);
+	});
+
+	it('sends only the newest press, and nothing for an enrollment that is gone', async () => {
+		const tellPlatform = vi.fn().mockRejectedValue(new Error('offline'));
+		const { pause, config } = setup(tellPlatform);
+		void pause.record(true);
+		void pause.record(false);
+		await pause.record(true);
+		expect(config()?.paused).toBe(true);
+		expect(tellPlatform.mock.calls).toEqual([[true]]);
+
+		pause.forget();
+		await pause.retry();
+		expect(tellPlatform).toHaveBeenCalledTimes(1);
+	});
+});
+
+describe('the node config file', () => {
+	it('keeps both of two changes made together', async () => {
+		const { file, config } = setup(async () => undefined);
+		await Promise.all([
+			file.change((current) => ({ ...current, paused: true })),
+			file.change((current) => ({ ...current, apiUrl: 'http://127.0.0.1:3101' }))
+		]);
+		expect(config()).toMatchObject({ paused: true, apiUrl: 'http://127.0.0.1:3101' });
+	});
+
+	it('goes on after a change that failed', async () => {
+		const { file, config } = setup(async () => undefined);
+		const failed = file.change(() => {
+			throw new Error('refused');
+		});
+		await expect(failed).rejects.toThrow('refused');
+		await file.change((current) => ({ ...current, paused: true }));
+		expect(config()?.paused).toBe(true);
+	});
+});
