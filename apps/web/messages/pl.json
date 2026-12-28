@@ -8610,6 +8610,12 @@
                     "notAllowed": "Nic nie zapisano: model domyślny mogą zmieniać tylko administratorzy obszaru roboczego.",
                     "providerGone": "Nic nie zapisano: ten dostawca AI nie jest już zainstalowany. Wybierz innego.",
                     "generic": "Nie udało się zapisać zmiany. Twój wybór nadal tu jest, spróbuj ponownie."
+                },
+                "keyNotice": {
+                    "missing": "Brak klucza dla {provider}. Uruchomienia z tym modelem będą kończyć się błędem, dopóki klucz nie zostanie dodany.",
+                    "notWorking": "Żaden klucz dla {provider} teraz nie działa. Uruchomienia z tym modelem będą kończyć się błędem, dopóki któryś nie zadziała.",
+                    "add": "Dodaj klucz",
+                    "open": "Pokaż klucze"
                 }
             },
             "repositories": {

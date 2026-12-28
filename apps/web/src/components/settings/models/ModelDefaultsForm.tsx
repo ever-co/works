@@ -11,6 +11,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
 import { ModelChoiceFields } from './ModelChoiceFields';
+import { ModelKeyNotice } from './ModelKeyNotice';
 import {
     isCompleteChoice,
     isEmptyChoice,
@@ -86,6 +87,12 @@ export function ModelDefaultsForm({ policy, providers }: ModelDefaultsFormProps)
                 providers={providers}
                 disabled={pending}
                 onChange={change}
+            />
+            {/* Only a person who may change the keys gets this form. */}
+            <ModelKeyNotice
+                providerPluginId={draft.providerPluginId}
+                providers={providers}
+                canManage
             />
             {isProviderGone && !isChanged && (
                 <p className="text-sm text-warning">{t('providerGone')}</p>

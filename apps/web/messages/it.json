@@ -8610,6 +8610,12 @@
                     "notAllowed": "Non è stato salvato nulla: solo gli amministratori dell’area di lavoro possono modificare il modello predefinito.",
                     "providerGone": "Non è stato salvato nulla: questo provider di IA non è più installato. Scegline un altro.",
                     "generic": "Non è stato possibile salvare la modifica. La tua scelta è ancora qui, riprova."
+                },
+                "keyNotice": {
+                    "missing": "Non c’è una chiave per {provider}. Le esecuzioni con questo modello falliranno finché non ne viene aggiunta una.",
+                    "notWorking": "Al momento nessuna chiave per {provider} funziona. Le esecuzioni con questo modello falliranno finché non ne funziona una.",
+                    "add": "Aggiungi una chiave",
+                    "open": "Mostra le chiavi"
                 }
             },
             "repositories": {

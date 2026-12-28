@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
+import type { ReactNode } from 'react';
 import type { ModelPolicyView, ModelProviderView, ModelSelection } from '@ever-works/contracts';
 import en from '../../../../messages/en.json';
 
@@ -16,7 +17,12 @@ vi.mock('@/app/actions/plugins', () => ({
         data: [{ id: `${pluginId}-big`, name: `${pluginId}-big`, capabilities: {} }],
     })),
 }));
-vi.mock('@/i18n/navigation', () => ({ Link: () => null, useRouter: () => router }));
+vi.mock('@/i18n/navigation', () => ({
+    Link: (props: { href: string; children: ReactNode }) => (
+        <a href={props.href}>{props.children}</a>
+    ),
+    useRouter: () => router,
+}));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 import { ModelDefaultsPanel } from './ModelDefaultsPanel';
@@ -30,6 +36,7 @@ function provider(id: string, name: string): ModelProviderView {
         credentialFields: [],
         acceptsAccounts: true,
         accountCount: 1,
+        isUsable: true,
     };
 }
 
@@ -74,6 +81,41 @@ async function choose(providerName: string, modelId: string) {
 
 describe('ModelDefaultsPanel', () => {
     beforeEach(() => vi.clearAllMocks());
+
+    it('warns that the chosen AI provider has no key, and still saves', async () => {
+        const withoutKey = {
+            ...provider('provider-b', 'Provider B'),
+            accountCount: 0,
+            isUsable: false,
+        };
+        const chosen = { providerPluginId: 'provider-b', modelId: 'provider-b-big' };
+        save.mockResolvedValue({ success: true, policy: policy(chosen) });
+        render(panel({ providers: [PROVIDERS[0], withoutKey] }));
+        expect(screen.queryByTestId('model-key-notice')).toBeNull();
+
+        await choose('Provider B', 'provider-b-big');
+
+        const notice = screen.getByTestId('model-key-notice');
+        expect(notice.textContent).toContain('There is no key for Provider B.');
+        const link = screen.getByRole('link', { name: texts.keyNotice.add });
+        expect(link.getAttribute('href')).toBe('/settings/models?add=provider-b');
+        fireEvent.click(screen.getByTestId('model-defaults-save'));
+        await waitFor(() => expect(save).toHaveBeenCalledWith(chosen));
+    });
+
+    it('tells a member about keys that stopped working, without a link', () => {
+        const refused = { ...provider('provider-a', 'Provider A'), isUsable: false };
+        render(panel({ canManage: false, providers: [refused] }));
+        const notice = screen.getByTestId('model-key-notice');
+        expect(notice.textContent).toContain('No key for Provider A works at the moment.');
+        expect(screen.queryByRole('link')).toBeNull();
+    });
+
+    it('says nothing when it is not known whether there is a key', () => {
+        const unknown = { ...provider('provider-a', 'Provider A'), isUsable: null };
+        render(panel({ providers: [unknown] }));
+        expect(screen.queryByTestId('model-key-notice')).toBeNull();
+    });
 
     it('says that nothing is set, then saves the provider and the model together', async () => {
         const chosen = { providerPluginId: 'provider-b', modelId: 'provider-b-big' };

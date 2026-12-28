@@ -8610,6 +8610,12 @@
                     "notAllowed": "Chưa lưu gì cả: chỉ quản trị viên không gian làm việc mới có thể thay đổi mô hình mặc định.",
                     "providerGone": "Chưa lưu gì cả: nhà cung cấp AI này không còn được cài đặt. Hãy chọn nhà cung cấp khác.",
                     "generic": "Không lưu được thay đổi. Lựa chọn của bạn vẫn còn ở đây, hãy thử lại."
+                },
+                "keyNotice": {
+                    "missing": "Chưa có khóa cho {provider}. Các lần chạy với mô hình này sẽ thất bại cho đến khi có khóa được thêm.",
+                    "notWorking": "Hiện không có khóa nào của {provider} hoạt động. Các lần chạy với mô hình này sẽ thất bại cho đến khi có khóa hoạt động.",
+                    "add": "Thêm khóa",
+                    "open": "Xem các khóa"
                 }
             },
             "repositories": {
