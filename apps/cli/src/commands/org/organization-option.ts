@@ -5,6 +5,7 @@ import {
     PERSONAL_WORKSPACE,
     requestOrganization,
 } from '../../services/organization-scope';
+import { withSubcommands } from '../../utils/command-tree';
 
 const ORGANIZATION_FLAG = '--org';
 const USAGE_ERROR = { exitCode: 2, code: 'works.organization' };
@@ -14,10 +15,6 @@ function organizationOption(): Option {
         `${ORGANIZATION_FLAG} <short-name>`,
         `Organization for this one command, or "${PERSONAL_WORKSPACE}" (default: $${ORGANIZATION_VARIABLE}, then "works org use")`,
     );
-}
-
-function withSubcommands(command: Command): Command[] {
-    return [command, ...command.commands.flatMap(withSubcommands)];
 }
 
 function hasOwnFlag(command: Command): boolean {
