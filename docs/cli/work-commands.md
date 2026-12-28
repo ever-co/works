@@ -220,16 +220,24 @@ Monitor Work generation status in real time.
 
 ### `works work submit-item`
 
-Submit a new item to an existing Work (`POST /api/works/:id/submit-item`). It asks for the item URL, name, description and category (all required), then tags, brand, brand logo URL and image URLs (optional, comma-separated where several are allowed) and `Mark as featured?`, shows a summary, and asks `Submit this item?`. A new item never replaces another one; with `--replace-existing` it writes over the item that already has the slug, for example to correct its source URL. Tags, a brand and images that you do not enter stay as they are, and so does the article.
+Submit a new item to an existing Work (`POST /api/works/:id/submit-item`). It asks for the item URL, name, description and category (all required), in a store for the price (optional), then tags, brand, brand logo URL and image URLs (optional, comma-separated where several are allowed) and `Mark as featured?`, shows a summary, and asks `Submit this item?`. A new item never replaces another one; with `--replace-existing` it writes over the item that already has the slug, for example to correct its source URL. Tags, a brand and images that you do not enter stay as they are, and so does the article.
 
-Each answer has an option: `--url`, `--name`, `--description`, `--category`, `--tags`, `--brand`, `--brand-logo-url`, `--images` and `--featured`. Tags and images are separated by commas.
+In a blog, a website or a knowledge base the URL is optional: an item without one is a page of the Work's own site. Every other kind of Work needs it, and only a store takes a price. A command that breaks one of the two ends with exit code `2` and says which.
+
+Each answer has an option: `--url`, `--name`, `--description`, `--category`, `--price`, `--tags`, `--brand`, `--brand-logo-url`, `--images` and `--featured`. Tags and images are separated by commas.
 
 ```bash
 works work submit-item recipes --name "Pasta al pomodoro" --url https://example.com/pasta \
   --description "Ready in 20 minutes" --category Dinner --tags "easy, vegetarian" --yes
 ```
 
-`--file items.json` submits several items, one after the other. The file is a JSON list; an item takes the fields `name`, `url`, `description`, `category` or `categories`, `tags`, `brand`, `brand_logo_url`, `images`, `featured`, `order`, `slug` and `markdown` (the article).
+```bash
+works work submit-item notes --name "We moved" --description "Our new office" --category News --yes
+works work submit-item mugs --name "Blue mug" --url https://example.com/mug \
+  --description "Holds 300 ml" --category Mugs --price '$24.00' --yes
+```
+
+`--file items.json` submits several items, one after the other. The file is a JSON list; an item takes the fields `name`, `url`, `description`, `category` or `categories`, `price`, `tags`, `brand`, `brand_logo_url`, `images`, `featured`, `order`, `slug` and `markdown` (the article).
 
 ```json
 [
