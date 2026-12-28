@@ -109,10 +109,10 @@ function env(over: Partial<AppEnvListResponse> = {}): AppEnvListResponse {
     };
 }
 
-function renderCard(initialEnv: AppEnvListResponse | null = env()) {
+function renderCard(initialEnv: AppEnvListResponse | null = env(), askedName?: string) {
     render(
         <NextIntlClientProvider locale="en" messages={messages}>
-            <AppEnvironmentCard workId={WORK_ID} initialEnv={initialEnv} />
+            <AppEnvironmentCard workId={WORK_ID} initialEnv={initialEnv} askedName={askedName} />
         </NextIntlClientProvider>,
     );
 }
@@ -289,6 +289,54 @@ describe('AppEnvironmentCard', () => {
 
         await waitFor(() => expect(updateMock).toHaveBeenCalledWith(WORK_ID, { SMTP_HOST: null }));
         await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith('SMTP_HOST removed'));
+    });
+
+    it('opens the value a person came for with the cursor in its field', async () => {
+        renderCard(null, 'FIXTURE_MAIL_TO');
+
+        const dialog = await screen.findByTestId('app-env-value-dialog');
+        expect(dialog).toHaveTextContent('FIXTURE_MAIL_TO');
+        await waitFor(() => expect(screen.getByTestId('app-env-value-input')).toHaveFocus());
+        expect(screen.getByTestId('app-env-card')).toHaveAttribute('id', 'environment');
+    });
+
+    it('does not open the value again after it was saved', async () => {
+        const saved = env({
+            entries: [entry({ name: 'FIXTURE_MAIL_TO', required: true, set: true })],
+        });
+        updateMock.mockResolvedValue({
+            success: true,
+            data: { ...saved, changed: ['FIXTURE_MAIL_TO'], results: [], warnings: [] },
+        });
+        getMock.mockResolvedValue({ success: true, data: saved });
+        renderCard(env(), 'FIXTURE_MAIL_TO');
+
+        const input = await screen.findByTestId('app-env-value-input');
+        fireEvent.change(input, { target: { value: 'jo@example.com' } });
+        fireEvent.click(screen.getByTestId('app-env-value-save'));
+
+        await waitFor(() =>
+            expect(screen.getByTestId('app-env-asked')).toHaveTextContent(
+                'FIXTURE_MAIL_TO is set. The next build uses it.',
+            ),
+        );
+        await waitFor(() => expect(screen.queryByTestId('app-env-value-dialog')).toBeNull());
+    });
+
+    it('tells a person who may only read who can set the value', () => {
+        renderCard(env({ canEdit: false }), 'FIXTURE_MAIL_TO');
+
+        expect(screen.getByTestId('app-env-asked')).toHaveTextContent(
+            'FIXTURE_MAIL_TO is not set yet. People with edit access to this App can set it here.',
+        );
+        expect(screen.queryByTestId('app-env-value-dialog')).toBeNull();
+    });
+
+    it('opens nothing for a name the App does not have', () => {
+        renderCard(env(), 'SOMETHING_ELSE');
+
+        expect(screen.queryByTestId('app-env-value-dialog')).toBeNull();
+        expect(screen.queryByTestId('app-env-asked')).toBeNull();
     });
 
     it('reads the table on mount when the server gave none, and degrades on a missing route', async () => {
