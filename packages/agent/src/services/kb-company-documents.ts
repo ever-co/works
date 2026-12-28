@@ -84,7 +84,8 @@ export function companyDocumentsForPrompt(
 
 /**
  * Cuts `documents` to `maxChars` together. The short ones are kept whole first, so that one long
- * text cannot push out a disclaimer; the order stays as it is.
+ * text cannot push out a disclaimer. What comes after the text that was cut is left out; the order
+ * stays as it is.
  */
 export function fitCompanyDocuments(
     documents: ReadonlyArray<KbDocumentBodyDto>,
