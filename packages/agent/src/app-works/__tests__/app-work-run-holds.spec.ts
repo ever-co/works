@@ -158,6 +158,7 @@ describe('APW-08 T46 — AppWorkRunHoldsService (needs_input → BLOCKED + one e
 
         expect(transitions.transition).toHaveBeenCalledWith(task, TaskStatus.BLOCKED, {
             actorType: 'agent',
+            byPlatform: true,
         });
         expect(escalations.record).toHaveBeenCalledTimes(1);
         const filed = escalations.record.mock.calls[0][0];

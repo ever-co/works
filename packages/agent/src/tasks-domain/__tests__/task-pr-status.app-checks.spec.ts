@@ -308,7 +308,7 @@ describe('TaskPrStatusService — App checks decide the gate (APW-08 T16)', () =
         expect(transitions.transition).toHaveBeenCalledWith(
             expect.objectContaining({ id: 'task-1' }),
             TaskStatus.BLOCKED,
-            { actorType: 'agent' },
+            { actorType: 'agent', byPlatform: true },
         );
         expect(row.status).toBe(TaskStatus.BLOCKED);
         expect(escalations.record).toHaveBeenCalledTimes(1);
