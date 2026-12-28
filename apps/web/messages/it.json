@@ -9948,8 +9948,8 @@
                 },
                 "price": {
                     "label": "Prezzo (facoltativo)",
-                    "placeholder": "$24.00",
-                    "help": "Viene mostrato come lo scrivi, ad esempio $24.00. Va bene anche «Price on request». Massimo 40 caratteri.",
+                    "placeholder": "{amount}",
+                    "help": "Viene mostrato come lo scrivi, ad esempio {amount}. Va bene anche «Price on request». Massimo 40 caratteri.",
                     "edit": "Modifica prezzo",
                     "editDescription": "Il negozio mostra questo prezzo sul prodotto. Lascia vuoto per togliere il prezzo."
                 },
