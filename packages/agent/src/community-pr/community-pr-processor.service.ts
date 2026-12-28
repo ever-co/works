@@ -15,6 +15,7 @@ import {
 import type { GitPullRequest } from '@ever-works/plugin';
 import type { Category, ItemData } from '@ever-works/contracts';
 import { assignItemSlugs } from '../generators/data-generator/item-slugs';
+import { redactErrorText } from '../utils/error-text-redaction';
 import { hasLetterOrDigit } from '../utils/text.utils';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import { GenerateStatusType } from '../entities/types';
@@ -442,7 +443,7 @@ export class CommunityPrProcessorService {
             return await this.checkPullRequests(work, state, autoClose, triggeredBy);
         } catch (error) {
             const message = error instanceof Error ? error.message : String(error);
-            await this.noteCheck(work, message);
+            await this.noteCheck(work, redactErrorText(message));
             throw error;
         }
     }
@@ -544,7 +545,7 @@ export class CommunityPrProcessorService {
                     `Failed to process PR #${pr.number} for work ${work.id}: ${message}`,
                     stack,
                 );
-                lastError = message;
+                lastError = redactErrorText(message);
             }
         }
 

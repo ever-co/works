@@ -132,11 +132,22 @@ describe('What the owner of a Work can know about its community pull requests', 
         expect(status.problem).toEqual({ reason: 'git_connection', message: null });
     });
 
+    it('saves what stopped a check without the key an answer repeats', async () => {
+        const work = await savedWork();
+        git.listPullRequests.mockRejectedValue(new Error('Refused: Bearer abc123def456'));
+
+        await expect(service.processWork(work)).rejects.toThrow('Refused');
+
+        const { communityPrState } = await works.findById(WORK_ID);
+        expect(communityPrState.lastError).toBe('Refused: Bearer [redacted secret]');
+    });
+
     it.each([
         ['Not Found - https://docs.github.com/rest', 'repository_access', null],
         ['insufficient_quota', 'ai_credits', null],
         ['Incorrect API key provided', 'ai_provider', null],
         ['The model answered nothing', 'unknown', 'The model answered nothing'],
+        ['Refused: Bearer abc123def456', 'unknown', 'Refused: Bearer [redacted secret]'],
     ])('explains "%s"', async (lastError, reason, message) => {
         await savedWork({ ...HANDLED, lastError });
 

@@ -1,5 +1,6 @@
 import type { Work } from '../entities/work.entity';
 import { classifyGenerationError } from '../services/utils/error-classification.utils';
+import { redactErrorText } from '../utils/error-text-redaction';
 
 export const NO_WRITE_ACCESS_MESSAGE = 'No write access to the repository of the pull requests';
 
@@ -49,7 +50,8 @@ function problemOf(lastError: string | null | undefined): CommunityPrProblem | n
     if (!lastError) return null;
     const reason = reasonOf(lastError);
     if (reason !== 'unknown') return { reason, message: null };
-    return { reason, message: classifyGenerationError(lastError).message };
+    // An error saved by an older version may still hold a key.
+    return { reason, message: classifyGenerationError(redactErrorText(lastError)).message };
 }
 
 export function communityPrStatus(work: Work, isApplyingOn: boolean): CommunityPrStatus {
