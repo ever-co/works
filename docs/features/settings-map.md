@@ -100,6 +100,10 @@ key was refused, the next calls use the one below it; the row marked **Used firs
 A key set for a Work itself still wins for that Work. Without a working account, calls use the key in the provider's
 own settings under **Plugins**, as before.
 
+People who may change the accounts also see one line under the header of every page when a provider refuses a key, when
+a key has expired, or in its last three days. The line says which account takes over. Closing it lasts until the problem
+changes.
+
 ## The Plugins section
 
 Below the fixed groups, a **Plugins** group lists your plugins by category. Each entry opens the
