@@ -6448,7 +6448,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "Özel"
                         },
-                        "presetHint": "Ever Gauzy ön ayarı, kuruluş oluşturma (org:write) ve e-posta gönderme (email:write) dışındaki tüm kapsamları verir. Bu ikisini yalnızca ihtiyacınız varsa işaretleyin.",
+                        "presetHint": "Ever Gauzy ön ayarı, {scopes} dışındaki tüm kapsamları verir. Bunlardan birini yalnızca ihtiyacınız varsa işaretleyin.",
                         "organizationsLabel": "Kuruluşlar",
                         "organizationsHint": "Anahtar yalnızca seçtiğiniz kuruluşların içinde çalışır.",
                         "noOrganizations": "Önce bir kuruluş oluşturun: entegrasyon anahtarları kuruluşlara sabitlenir.",

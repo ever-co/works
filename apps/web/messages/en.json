@@ -7046,7 +7046,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "Custom"
                         },
-                        "presetHint": "The Ever Gauzy preset grants every scope except creating organizations (org:write) and sending email (email:write). Tick those two only if you need them.",
+                        "presetHint": "The Ever Gauzy preset grants every scope except {scopes}. Tick any of these only if you need it.",
                         "organizationsLabel": "Organizations",
                         "organizationsHint": "The key works only inside the organizations you pick.",
                         "noOrganizations": "Create an organization first: integration keys are pinned to organizations.",

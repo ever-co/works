@@ -6448,7 +6448,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "Aangepast"
                         },
-                        "presetHint": "De voorinstelling Ever Gauzy kent alle bereiken toe, behalve organisaties aanmaken (org:write) en e-mail verzenden (email:write). Vink die twee alleen aan als je ze nodig hebt.",
+                        "presetHint": "De voorinstelling Ever Gauzy kent alle bereiken toe, behalve {scopes}. Vink een daarvan alleen aan als je het nodig hebt.",
                         "organizationsLabel": "Organisaties",
                         "organizationsHint": "De sleutel werkt alleen binnen de organisaties die je kiest.",
                         "noOrganizations": "Maak eerst een organisatie aan: integratiesleutels zijn gekoppeld aan organisaties.",

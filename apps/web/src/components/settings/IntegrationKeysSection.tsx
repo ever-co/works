@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { AlertTriangle, Copy, KeyRound, RefreshCw, Trash2 } from 'lucide-react';
 import {
     INTEGRATION_KEY_PRESETS,
+    INTEGRATION_OPT_IN_SCOPES,
     INTEGRATION_SCOPES,
     type IntegrationKeySummary,
     type IntegrationKind,
@@ -70,7 +71,10 @@ export function IntegrationKeysSection({
     initialPreset = null,
 }: IntegrationKeysSectionProps) {
     const t = useTranslations('dashboard.settings.apiKeys.integration');
+    const tKeys = useTranslations('dashboard.settings.apiKeys');
     const locale = useLocale();
+    const list = new Intl.ListFormat(locale, { type: 'conjunction' });
+    const optInScopes = list.format(INTEGRATION_OPT_IN_SCOPES);
     const dateTimeText = useDateTimeText();
     const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
@@ -454,7 +458,7 @@ export function IntegrationKeysSection({
                                 </Select>
                                 {preset === 'ever-gauzy' ? (
                                     <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1">
-                                        {t('dialog.presetHint')}
+                                        {t('dialog.presetHint', { scopes: optInScopes })}
                                     </p>
                                 ) : null}
                             </div>
@@ -472,7 +476,7 @@ export function IntegrationKeysSection({
                                             key={scope}
                                             label={scope}
                                             checked={scopes.includes(scope)}
-                                            // Ticking an opt-in scope (org:write, email:write) under
+                                            // Ticking an opt-in scope (org:write, for example) under
                                             // the Ever Gauzy preset keeps the Ever Gauzy kind; only
                                             // the scope set grows.
                                             onChange={() =>
@@ -490,7 +494,9 @@ export function IntegrationKeysSection({
                                 <Select value={expirationDays} onValueChange={setExpirationDays}>
                                     {EXPIRATION_DAYS.map((days) => (
                                         <option key={days} value={days}>
-                                            {days ? keyLifetime(Number(days), 'day', locale) : '∞'}
+                                            {days
+                                                ? keyLifetime(Number(days), 'day', locale)
+                                                : tKeys('neverExpires')}
                                         </option>
                                     ))}
                                 </Select>

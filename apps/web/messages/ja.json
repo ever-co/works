@@ -6448,7 +6448,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "カスタム"
                         },
-                        "presetHint": "Ever Gauzy プリセットは、組織の作成 (org:write) とメール送信 (email:write) を除くすべてのスコープを付与します。この2つは必要な場合にのみチェックしてください。",
+                        "presetHint": "Ever Gauzy プリセットは、{scopes} を除くすべてのスコープを付与します。これらは必要な場合にのみチェックしてください。",
                         "organizationsLabel": "組織",
                         "organizationsHint": "このキーは選択した組織の中でのみ機能します。",
                         "noOrganizations": "先に組織を作成してください。統合キーは組織に固定されます。",

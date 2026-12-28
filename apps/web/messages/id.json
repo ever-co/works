@@ -6448,7 +6448,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "Kustom"
                         },
-                        "presetHint": "Prasetel Ever Gauzy memberikan semua cakupan kecuali membuat organisasi (org:write) dan mengirim email (email:write). Centang keduanya hanya jika Anda membutuhkannya.",
+                        "presetHint": "Prasetel Ever Gauzy memberikan semua cakupan kecuali {scopes}. Centang salah satunya hanya jika Anda membutuhkannya.",
                         "organizationsLabel": "Organisasi",
                         "organizationsHint": "Kunci hanya berfungsi di dalam organisasi yang Anda pilih.",
                         "noOrganizations": "Buat organisasi terlebih dahulu: kunci integrasi terikat pada organisasi.",

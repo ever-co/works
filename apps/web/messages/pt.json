@@ -6448,7 +6448,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "Personalizada"
                         },
-                        "presetHint": "A predefinição Ever Gauzy concede todos os escopos, exceto criar organizações (org:write) e enviar e-mails (email:write). Marque esses dois apenas se precisar deles.",
+                        "presetHint": "A predefinição Ever Gauzy concede todos os escopos, exceto {scopes}. Marque um deles apenas se precisar.",
                         "organizationsLabel": "Organizações",
                         "organizationsHint": "A chave funciona apenas dentro das organizações que você escolher.",
                         "noOrganizations": "Crie uma organização primeiro: as chaves de integração ficam vinculadas a organizações.",

@@ -6716,7 +6716,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "Benutzerdefiniert"
                         },
-                        "presetHint": "Die Voreinstellung Ever Gauzy erteilt alle Berechtigungen außer dem Erstellen von Organisationen (org:write) und dem Senden von E-Mails (email:write). Aktivieren Sie diese beiden nur, wenn Sie sie benötigen.",
+                        "presetHint": "Die Voreinstellung Ever Gauzy erteilt alle Berechtigungen außer {scopes}. Aktivieren Sie eine davon nur, wenn Sie sie benötigen.",
                         "organizationsLabel": "Organisationen",
                         "organizationsHint": "Der Schlüssel funktioniert nur in den Organisationen, die Sie auswählen.",
                         "noOrganizations": "Erstellen Sie zuerst eine Organisation: Integrationsschlüssel sind an Organisationen gebunden.",

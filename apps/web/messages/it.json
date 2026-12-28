@@ -6448,7 +6448,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "Personalizzata"
                         },
-                        "presetHint": "La preimpostazione Ever Gauzy concede tutti gli ambiti tranne la creazione di organizzazioni (org:write) e l'invio di email (email:write). Seleziona questi due solo se ti servono.",
+                        "presetHint": "La preimpostazione Ever Gauzy concede tutti gli ambiti tranne {scopes}. Seleziona uno di questi soltanto se ti serve.",
                         "organizationsLabel": "Organizzazioni",
                         "organizationsHint": "La chiave funziona solo all'interno delle organizzazioni che scegli.",
                         "noOrganizations": "Crea prima un'organizzazione: le chiavi di integrazione sono vincolate alle organizzazioni.",

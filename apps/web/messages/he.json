@@ -6716,7 +6716,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "מותאם אישית"
                         },
-                        "presetHint": "ההגדרה הקבועה מראש Ever Gauzy מעניקה את כל ההיקפים מלבד יצירת ארגונים (org:write) ושליחת אימייל (email:write). סמן את שני אלה רק אם אתה צריך אותם.",
+                        "presetHint": "ההגדרה הקבועה מראש Ever Gauzy מעניקה את כל ההיקפים מלבד {scopes}. סמן אחד מהם רק אם אתה צריך אותו.",
                         "organizationsLabel": "ארגונים",
                         "organizationsHint": "המפתח פועל רק בתוך הארגונים שתבחר.",
                         "noOrganizations": "צור קודם ארגון: מפתחות אינטגרציה מוצמדים לארגונים.",

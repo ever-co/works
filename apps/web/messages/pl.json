@@ -6448,7 +6448,7 @@
                             "ever-gauzy": "Ever Gauzy",
                             "custom": "Niestandardowe"
                         },
-                        "presetHint": "Ustawienie wstępne Ever Gauzy przyznaje wszystkie zakresy oprócz tworzenia organizacji (org:write) i wysyłania e-maili (email:write). Zaznacz te dwa tylko wtedy, gdy ich potrzebujesz.",
+                        "presetHint": "Ustawienie wstępne Ever Gauzy przyznaje wszystkie zakresy oprócz {scopes}. Zaznacz któryś z nich tylko wtedy, gdy go potrzebujesz.",
                         "organizationsLabel": "Organizacje",
                         "organizationsHint": "Klucz działa tylko w wybranych przez Ciebie organizacjach.",
                         "noOrganizations": "Najpierw utwórz organizację: klucze integracji są przypisane do organizacji.",
