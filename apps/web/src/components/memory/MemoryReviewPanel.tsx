@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Check, Loader2, ShieldQuestion, X } from 'lucide-react';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { cn } from '@/lib/utils/cn';
 import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import { browserApiFetch } from '@/lib/api/browser-api';
@@ -106,6 +107,7 @@ export function MemoryReviewPanel() {
                 // gone from the queue by definition once acted on, and
                 // a refetch would make the whole list flicker.
                 setItems((prev) => prev.filter((d) => d.id !== docId));
+                noteLibraryChange();
                 return;
             }
             setFailed((prev) => new Map(prev).set(docId, action));
