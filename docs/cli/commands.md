@@ -581,13 +581,15 @@ Prints a completion script for `bash`, `zsh` or `fish`, built from the commands,
 
 Drive a Work's [Knowledge Base](../features/knowledge-base.md), the curated, versioned corpus your agents read before they write, from the terminal. The group is mounted at the **top level** (`works kb ...`, not under `work`), and every subcommand takes the Work as its first argument: its short name or its id, both shown by `works work list`. The id is also in the address bar on `/works/:id`; the browser equivalent of this group is the KB workbench at `/works/:id/kb`.
 
-| Command                       | Arguments                   | Options                                                       | Endpoint                                         |
-| ----------------------------- | --------------------------- | ------------------------------------------------------------- | ------------------------------------------------ |
-| `kb list <work>`              | Work                        | `--class`, `--tag`, `--q`, `--limit` (`20`), `--offset` (`0`) | `GET /api/works/:id/kb/documents`                |
-| `kb get <work> <idOrPath>`    | Work, document UUID or path | `--json`                                                      | `GET /api/works/:id/kb/documents/:docIdOrPath`   |
-| `kb upload <work> <filePath>` | Work, local file            | `--title`, `--class`                                          | `POST /api/works/:id/kb/uploads` (multipart)     |
-| `kb lock <work> <idOrPath>`   | Work, document UUID or path | `--mode <mode>` (required)                                    | `POST /api/works/:id/kb/documents/:docId/lock`   |
-| `kb unlock <work> <idOrPath>` | Work, document UUID or path | none                                                          | `POST /api/works/:id/kb/documents/:docId/unlock` |
+| Command                       | Arguments                   | Options                                                            | Endpoint                                         |
+| ----------------------------- | --------------------------- | ------------------------------------------------------------------ | ------------------------------------------------ |
+| `kb list <work>`              | Work                        | `--class`, `--tag`, `--q`, `--limit` (`20`), `--offset` (`0`)      | `GET /api/works/:id/kb/documents`                |
+| `kb get <work> <idOrPath>`    | Work, document UUID or path | `--json`                                                           | `GET /api/works/:id/kb/documents/:docIdOrPath`   |
+| `kb create <work> <path>`     | Work, path of the document  | `--title`, `--file` (both required), `--class`, `--json`           | `POST /api/works/:id/kb/documents`               |
+| `kb update <work> <document>` | Work, document UUID or path | `--file`, `--title`, `--class`, `--status`, `--based-on`, `--json` | `PATCH /api/works/:id/kb/documents/:docId`       |
+| `kb upload <work> <filePath>` | Work, local file            | `--title`, `--class`                                               | `POST /api/works/:id/kb/uploads` (multipart)     |
+| `kb lock <work> <idOrPath>`   | Work, document UUID or path | `--mode <mode>` (required)                                         | `POST /api/works/:id/kb/documents/:docId/lock`   |
+| `kb unlock <work> <idOrPath>` | Work, document UUID or path | none                                                               | `POST /api/works/:id/kb/documents/:docId/unlock` |
 
 **Example:**
 
@@ -596,11 +598,13 @@ WORK=recipes   # or the id: 5b2f8b1e-7c3a-4f0d-9a11-0f2c3d4e5f6a
 
 works kb list $WORK --class brand --limit 50
 works kb list $WORK --q "tone of voice"
-works kb get $WORK brand/voice
-works kb get $WORK brand/voice --json | jq '.tags'
+works kb get $WORK brand/voice.md
+works kb get $WORK brand/voice.md --json | jq '.tags'
+works kb create $WORK brand/tone.md --title "Tone" --file ./tone.md
+works kb update $WORK brand/tone.md --file ./tone.md
 works kb upload $WORK ./brand-guide.md --class brand --title "Brand guide v3"
-works kb lock $WORK legal/disclaimer --mode full
-works kb unlock $WORK legal/disclaimer
+works kb lock $WORK legal/disclaimer.md --mode full
+works kb unlock $WORK legal/disclaimer.md
 ```
 
 ### KB List
@@ -611,7 +615,15 @@ works kb unlock $WORK legal/disclaimer
 
 ### KB Get
 
-`kb get` accepts either a document UUID or its slash-separated KB path (for example `brand/voice`); path segments are escaped individually so the slashes survive the round trip. It prints the title, ID, path, class, status, lock state, summary, tags and categories, then streams the raw markdown body to stdout; pipe it through `bat` or `glow` for highlighting. Add `--json` to emit the raw DTO instead, which is the shape to pipe into `jq`.
+`kb get` accepts either a document UUID or its whole KB path as `kb list` prints it (for example `brand/voice.md`). It prints the title, ID, path, class, status, lock state, summary, tags and categories, then streams the raw markdown body to stdout; pipe it through `bat` or `glow` for highlighting. Add `--json` to emit the raw DTO instead, which is the shape to pipe into `jq`.
+
+### KB Create
+
+`kb create` writes a new document from a Markdown file, or from another command with `--file -`. The first folder of the path is its class. A path that is taken is refused with exit code `1`.
+
+### KB Update
+
+`kb update` changes the text, the title, the class or the status of a document, and only what you give. It never replaces a text that somebody else saved in the meantime; `--based-on` extends that to everything since your last run. See the [MCP & CLI Reference](../kb/mcp-cli-reference.md#ever-works-kb-update-work-idorpath).
 
 ### KB Upload
 

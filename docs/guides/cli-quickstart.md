@@ -15,7 +15,7 @@ The **Ever Works CLI** is a published npm package (`ever-works-cli`, `0.1.5` at 
 | `org`        | `works org …`                        | The organization your commands work in: list yours, choose one                                |
 | `work`       | `works work …`                       | Create, generate, update, deploy, delete a Work; submit/remove items                          |
 | `plugins`    | `works plugins …`                    | Enable, configure and (in dynamic mode) install plugins for your user; inspect Agent Plugins  |
-| `kb`         | `works kb …`                         | List, read, upload and lock Knowledge Base documents on a Work                                |
+| `kb`         | `works kb …`                         | List, read, write, upload and lock Knowledge Base documents on a Work                         |
 | `fleet`      | `works fleet …`                      | Your computers: status, nodes, sessions, commands, checkouts, logs, services, Docker and more |
 | `completion` | `works completion <bash\|zsh\|fish>` | Shell completion for every command above                                                      |
 
@@ -291,6 +291,8 @@ The `kb` group is mounted at the top level (`works kb …`, not under `work`) an
 | ------------------------------------ | ------------------- | --------------------------------------------------------- |
 | `kb list <work>`                     | Work                | `--class`, `--tag`, `--q`, `--limit` (20), `--offset` (0) |
 | `kb get <work> <idOrPath>`           | Work, doc UUID/path | `--json`                                                  |
+| `kb create <work> <path>`            | Work, new path      | `--title`, `--file` (both required), `--class`, `--json`  |
+| `kb update <work> <document>`        | Work, doc UUID/path | `--file`, `--title`, `--class`, `--status`, `--based-on`  |
 | `kb upload <work> <filePath>`        | Work, local file    | `--title`, `--class`                                      |
 | `kb lock <work> <idOrPath> --mode …` | Work, doc UUID/path | `--mode` (required)                                       |
 | `kb unlock <work> <idOrPath>`        | Work, doc UUID/path | —                                                         |
@@ -300,18 +302,20 @@ WORK=5b2f8b1e-7c3a-4f0d-9a11-0f2c3d4e5f6a
 
 works kb list  $WORK --class brand --limit 50
 works kb list  $WORK --q "tone of voice"
-works kb get   $WORK brand/voice
-works kb get   $WORK brand/voice --json | jq '.tags'
+works kb get   $WORK brand/voice.md
+works kb get   $WORK brand/voice.md --json | jq '.tags'
+works kb create $WORK brand/tone.md --title "Tone" --file ./tone.md
+works kb update $WORK brand/tone.md --file ./tone.md
 works kb upload $WORK ./brand-guide.pdf --class brand --title "Brand guide v3"
-works kb lock  $WORK legal/disclaimer --mode full
-works kb unlock $WORK legal/disclaimer
+works kb lock  $WORK legal/disclaimer.md --mode full
+works kb unlock $WORK legal/disclaimer.md
 ```
 
-`kb get` renders metadata plus the raw markdown body to stdout, so it pipes into `bat`, `glow` or a file; `--json` emits the DTO for `jq`. `kb list` prints a compact table (id, class, status, lock, path, title) and the total. Paths keep their slashes — only the segments are URL-encoded — so `brand/voice` works as an identifier exactly as a UUID does. `kb lock` resolves a path to a UUID before issuing the request, because the lock route is UUID-scoped on the server.
+`kb get` renders metadata plus the raw markdown body to stdout, so it pipes into `bat`, `glow` or a file; `--json` emits the DTO for `jq`. `kb list` prints a compact table (id, class, status, lock, path, title) and the total. The path that `kb list` prints, such as `brand/voice.md`, works as an identifier exactly as a UUID does. `kb lock` resolves a path to a UUID before issuing the request, because the lock route is UUID-scoped on the server.
 
 `kb upload` guesses the MIME type from the extension (`.md`, `.markdown`, `.txt`, `.json`, `.html`, `.pdf`, `.docx`, `.xlsx`, else `application/octet-stream`) and posts the file as multipart. It prints the upload row — id, filename, MIME, size, SHA-256, extraction status — and the resulting KB document, or a clear notice that no document was created because no extractor matched the MIME.
 
-The CLI deliberately has no `kb create` / `kb update` — markdown bodies are miserable to author through flags. Use the workbench, the MCP `kb.create` / `kb.update` tools, or `kb upload` for file-driven creation. See the [MCP & CLI reference](../kb/mcp-cli-reference.md) for the full operation-by-operation mapping.
+`kb create` and `kb update` take the text from a Markdown file, or from another command with `--file -`. An update never replaces a text that somebody else saved in the meantime. See the [MCP & CLI reference](../kb/mcp-cli-reference.md) for the full operation-by-operation mapping.
 
 ## 9. Connect a coding-agent pipeline
 
@@ -369,7 +373,7 @@ These commands are safe in a script. The rest open prompts and need a terminal.
 | `org list`, `org use`                                                                                                                                                                                                                                       | —                                |
 | `work list`, `work create`, `work import`, `work register`, and with a named Work: `generate`, `submit-item`, `status`, `deploy`, `delete`, `update`, `update-website`, `regenerate-markdown`, `remove-item`, `plugins` (pass `--yes` where a command asks) | —                                |
 | `plugins catalog`, `plugins install`, `plugins uninstall`, `plugins install-status`, `plugins agent-plugins …`                                                                                                                                              | `plugins` (the browser view)     |
-| `kb list`, `kb get`, `kb upload`, `kb lock`, `kb unlock`                                                                                                                                                                                                    | —                                |
+| `kb list`, `kb get`, `kb create`, `kb update`, `kb upload`, `kb lock`, `kb unlock`                                                                                                                                                                          | —                                |
 | `fleet …` (pass `--yes`, `--confirm-name` or `--confirm` where a command asks)                                                                                                                                                                              | `fleet session attach`           |
 
 Deploy a site every night. `recipes` is the short name `work list` shows, and the job fails when the deployment does:
@@ -416,13 +420,19 @@ for f in ./kb-seed/*.md; do
 done
 
 works kb list "$WORK" --class legal --limit 100
-works kb lock "$WORK" legal/disclaimer --mode full
+works kb lock "$WORK" legal/disclaimer.md --mode full
+```
+
+Keep a document in version control and put its newest text into the Work:
+
+```bash
+works kb update "$WORK" brand/voice.md --file ./voice.md --json
 ```
 
 Export one document's tags for a downstream job:
 
 ```bash
-works kb get "$WORK" brand/voice --json | jq -r '.tags[]'
+works kb get "$WORK" brand/voice.md --json | jq -r '.tags[]'
 ```
 
 ### Exit codes and errors
@@ -441,7 +451,6 @@ API failures are printed by a shared handler that shows the server's message, an
 Honest gaps, all of which have another supported route today:
 
 - **No Agents, Tasks, Missions, Ideas, Teams or Memory commands.** The command tree is `auth`, `org`, `work`, `plugins`, `kb`, `fleet` and `completion`, and nothing else; Tasks appear only where Fleet hands one to a computer (`fleet tasks handoff-options`, `fleet session start --task`). Drive those over REST ([Agents API](../api/agents.md), [Tasks API](../api/tasks.md)) or from the dashboard chat rail — see [Do Everything From Chat](./do-everything-from-chat.md).
-- **No `kb create` / `kb update`.** Body editing lives in the workbench and the MCP tools; `kb upload` covers file-driven creation.
 - **No device-auth subcommand.** Connect Codex — the one pipeline that uses the device-code flow — in `/settings/plugins/pipeline`
   or through `/api/device-auth/codex/*`. The other coding-agent pipelines take a token or API key on the same settings page.
 - **The default API and web URLs are compiled in.** `--api-url` fixes the API side per login; the web URL used for the OAuth page is fixed at build time (the exception is `work register`, which honours `$EVER_WORKS_API_URL` at runtime).

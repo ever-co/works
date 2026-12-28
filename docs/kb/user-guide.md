@@ -198,8 +198,8 @@ The Markdown editor in the workbench supports:
   the YAML directly or use the metadata side panel.
 
 Creating a document from scratch is `kb.create` (MCP), `ever-works kb
-upload` (CLI, for files), or the "+ New document" button in the
-workbench. Documents are written into the Work's git data repo under
+create` (CLI, from a Markdown file), or the "+ New document" button in
+the workbench. Documents are written into the Work's git data repo under
 `.content/kb/<class>/<slug>.md` + `.content/kb/<class>/<slug>.yml` so
 every change is a git commit with full history.
 
