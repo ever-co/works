@@ -48,6 +48,8 @@ export interface MentionPickerState {
     query: string | null;
     candidates: ConversationMentionCandidate[];
     loading: boolean;
+    /** The names could not be read. */
+    failed: boolean;
     activeIndex: number;
     setActiveIndex: (index: number) => void;
     pick: (candidate: ConversationMentionCandidate) => void;
@@ -97,7 +99,7 @@ export function useMentionPicker({
 
     const dismissed = token !== null && dismissedAt === token.start;
     const query = token && !dismissed && !disabled ? token.query : null;
-    const { candidates, loading, version } = useMentionCandidates(query, undefined, source);
+    const { candidates, loading, failed, version } = useMentionCandidates(query, undefined, source);
     const tokenKey = token ? `${token.start}:${token.query}` : null;
     const activeIndex = active.key === tokenKey ? active.index : 0;
     const setActiveIndex = useCallback(
@@ -174,6 +176,7 @@ export function useMentionPicker({
         query,
         candidates,
         loading,
+        failed,
         activeIndex,
         setActiveIndex,
         pick,
@@ -215,6 +218,9 @@ export function MentionPicker({
 }) {
     const t = useTranslations('dashboard.aiChat.mentions');
     if (!state.open) return null;
+
+    let emptyText = t('noMatch', { query: state.query ?? '' });
+    if (state.failed) emptyText = t('loadFailed');
 
     return (
         <div
@@ -267,9 +273,7 @@ export function MentionPicker({
                 </p>
             ) : (
                 <div className="px-3 py-2 text-xs">
-                    <p className="text-text dark:text-text-dark">
-                        {t('noMatch', { query: state.query ?? '' })}
-                    </p>
+                    <p className="text-text dark:text-text-dark">{emptyText}</p>
                     <p className="mt-0.5 text-text-muted dark:text-text-muted-dark">
                         {t('noMatchHint')}
                     </p>
