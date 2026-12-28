@@ -66,8 +66,11 @@ import {
     AgentRunSweeperService,
     AgentScheduleDispatcherService,
     RunDispatchGateService,
+    SUB_AGENT_DELEGATION_STARTER,
+    type SubAgentDelegationStarter,
     TerminalTranscriptService,
 } from '@ever-works/agent/agents';
+import type { SubAgentDelegationRequest } from '@ever-works/contracts';
 import {
     TaskChatService,
     TaskGateJudgeService,
@@ -902,6 +905,12 @@ export class TriggerInternalController implements OnModuleInit {
         // `@Optional()` per the arity rule above.
         @Optional()
         private readonly recordingFiles?: KnowledgeBaseMediaNormalizeService,
+        // The `workflow-run` job gives the work of a step to an Agent. Making the child
+        // Task and its run needs the Task domain, which lives here. Bound by the @Global()
+        // `TasksModule`. Appended LAST + `@Optional()` per the arity rule above.
+        @Optional()
+        @Inject(SUB_AGENT_DELEGATION_STARTER)
+        private readonly delegationStarter?: SubAgentDelegationStarter,
     ) {}
 
     onModuleInit() {
@@ -946,6 +955,16 @@ export class TriggerInternalController implements OnModuleInit {
             AgentEscalationService: this.agentEscalationService,
             // AW-20 P1 — exposed for the `roster-provision` one-shot task.
             RosterProvisioningService: this.rosterProvisioningService,
+            // `workflow-run` calls `start(request)` here and waits for the end of the run
+            // itself. `start` only: `run` stays open for minutes, and this hop cuts a long
+            // call. It is NOT in `RETRY_SAFE_REMOTE_METHODS`, because a second call makes a
+            // second Task.
+            SubAgentDelegationStarter: this.delegationStarter
+                ? {
+                      start: (request: SubAgentDelegationRequest) =>
+                          this.delegationStarter!.start(request),
+                  }
+                : undefined,
             // Orchestration M9 — agent-task-execute persists the machine
             // gate feedback here so a later resume replays it.
             TaskReviewRejectionService: this.taskReviewRejectionService,
