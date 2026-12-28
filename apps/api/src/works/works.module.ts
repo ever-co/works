@@ -50,6 +50,7 @@ import { AppEnvModule } from '@ever-works/agent/app-env';
 // The same static module `TriggerInternalModule` and `AppDeployRequestModule` import, so the routes, the
 // Deploy preflight and the worker relays share ONE service and one row store.
 import { AppDependenciesModule } from '@ever-works/agent/app-dependencies';
+import { WorkMetricsModule } from '@ever-works/agent/work-metrics';
 
 // Controllers
 import { WorksController } from './works.controller';
@@ -69,6 +70,7 @@ import { UpstreamPullRequestsController } from './upstream-pull-requests.control
 import { WorkAppOpsController } from './work-app-ops.controller';
 import { WorkEvolveController } from './work-evolve.controller';
 import { WorkCostController } from './work-cost.controller';
+import { WorkMetricsController } from './work-metrics.controller';
 import { UpstreamPullRequestsModule } from '@ever-works/agent/upstream-pull-requests';
 import { WorkAppSpecController } from './work-app-spec.controller';
 import { WorkAppEnvController } from './work-app-env.controller';
@@ -178,6 +180,8 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         // APW-09 (lane aw-ai) — `UpstreamPullRequestOpenService` for
         // `POST /api/works/:id/upstream-pr`. The same module instance `ApiModule` imports.
         UpstreamPullRequestsModule,
+        // `WorkMetricsService` for `GET /api/works/:id/metrics`.
+        WorkMetricsModule,
     ],
     providers: [
         CacheEntryRepository,
@@ -279,6 +283,8 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         // APW-08 T56 (lane B2) — `GET /api/works/:id/cost`: the month's spend against the Work's
         // own budget. PluginUsageRepository + WorkBudgetRepository come from DatabaseModule.
         WorkCostController,
+        // `GET /api/works/:id/metrics`: the numbers on the Overview tiles.
+        WorkMetricsController,
         // Wave 4 M3 — per-Work AgentRun summary counts.
         WorkRunsController,
         // Wave 7 feature h (v1) — open PRs across the Work's repos.
