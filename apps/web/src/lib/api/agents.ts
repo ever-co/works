@@ -330,6 +330,13 @@ export interface AgentFileVersionText {
     body: string;
 }
 
+export interface RestoredAgentFile {
+    newHash: string;
+    /** The hash of the Agent's files right before the version came back. */
+    replacedHash: string;
+    body: string;
+}
+
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 6a. Per-Agent export
  * envelope (mirrors `AgentExportEnvelope` on the API side). Carried
@@ -652,8 +659,8 @@ export const agentsAPI = {
         id: string,
         name: AgentFileName,
         versionId: string,
-    ): Promise<{ newHash: string; body: string }> {
-        return serverMutation<{ newHash: string; body: string }>({
+    ): Promise<RestoredAgentFile> {
+        return serverMutation<RestoredAgentFile>({
             endpoint: `/agents/${id}/files/${name}/revisions/${versionId}/restore`,
             data: {},
             method: 'POST',

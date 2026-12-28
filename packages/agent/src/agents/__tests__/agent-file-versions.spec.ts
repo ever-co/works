@@ -119,6 +119,7 @@ describe('AgentFileService: earlier versions of a file', () => {
         await save('Short.');
         wait(MINUTE);
         const [, before] = await list();
+        const replacedHash = row.contentHash;
         const restored = await files.restoreVersion({
             userId: SARA,
             agentId: AGENT,
@@ -126,7 +127,7 @@ describe('AgentFileService: earlier versions of a file', () => {
             versionId: before.id,
         });
 
-        expect(restored).toEqual({ body: LONG_TEXT, newHash: row.contentHash });
+        expect(restored).toEqual({ body: LONG_TEXT, newHash: row.contentHash, replacedHash });
         expect(row.soulMd).toBe(LONG_TEXT);
         expect(await texts()).toEqual([LONG_TEXT, 'Short.', LONG_TEXT]);
         expect((await list()).map((version) => version.current)).toEqual([true, false, false]);

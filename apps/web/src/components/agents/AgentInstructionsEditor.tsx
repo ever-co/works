@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { History } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -70,6 +70,8 @@ export function AgentInstructionsEditor({
     const activeBody = activeDraft?.text ?? '';
     const activeStatus = activeDraft?.status ?? 'idle';
     const otherText = activeDraft?.otherText ?? null;
+
+    const saveActive = useCallback(() => save(active), [active, save]);
 
     const openFile = (name: AgentFileName) => {
         void save(active);
@@ -179,6 +181,7 @@ export function AgentInstructionsEditor({
                 currentText={activeBody}
                 open={versionsOpen}
                 onOpenChange={setVersionsOpen}
+                saveTyped={saveActive}
                 onRestore={(versionId) => restore(active, versionId)}
             />
         </div>

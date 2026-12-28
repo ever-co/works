@@ -16,6 +16,7 @@ const { server } = vi.hoisted(() => ({
         saves: [] as Array<{ name: string; body: string }>,
         keptAside: [] as string[],
         refuseWrites: false,
+        savesBeforeList: 0,
     },
 }));
 
@@ -50,34 +51,38 @@ vi.mock('@/app/actions/agent-file-versions', () => ({
         server.keptAside.push(body);
         return { ok: true, data: {} };
     }),
-    listAgentFileVersionsAction: vi.fn(async () => ({
-        ok: true,
-        data: {
-            data: [
-                {
-                    id: 'v2',
-                    savedAt: '2026-01-02T12:00:00.000Z',
-                    characters: 5,
-                    authorKind: 'user',
-                    byYou: true,
-                    current: true,
-                },
-                {
-                    id: 'v1',
-                    savedAt: '2026-01-01T12:00:00.000Z',
-                    characters: 9,
-                    authorKind: 'agent',
-                    byYou: false,
-                    current: false,
-                },
-            ],
-            meta: { total: 2, limit: 20, offset: 0 },
-        },
-    })),
+    listAgentFileVersionsAction: vi.fn(async () => {
+        server.savesBeforeList = server.saves.length;
+        return {
+            ok: true,
+            data: {
+                data: [
+                    {
+                        id: 'v2',
+                        savedAt: '2026-01-02T12:00:00.000Z',
+                        characters: 5,
+                        authorKind: 'user',
+                        byYou: true,
+                        current: true,
+                    },
+                    {
+                        id: 'v1',
+                        savedAt: '2026-01-01T12:00:00.000Z',
+                        characters: 9,
+                        authorKind: 'agent',
+                        byYou: false,
+                        current: false,
+                    },
+                ],
+                meta: { total: 2, limit: 20, offset: 0 },
+            },
+        };
+    }),
     readAgentFileVersionAction: vi.fn(async () => ({ ok: true, data: { body: 'Old soul.' } })),
     restoreAgentFileVersionAction: vi.fn(async (_agentId: string, name: AgentFileName) => {
+        const replacedHash = hash();
         changeOnServer(name, 'Old soul.');
-        return { ok: true, data: { body: 'Old soul.', newHash: hash() } };
+        return { ok: true, data: { body: 'Old soul.', newHash: hash(), replacedHash } };
     }),
 }));
 
@@ -123,6 +128,7 @@ beforeEach(() => {
     server.saves = [];
     server.keptAside = [];
     server.refuseWrites = false;
+    server.savesBeforeList = 0;
 });
 
 afterEach(cleanup);
@@ -149,6 +155,37 @@ describe('AgentInstructionsEditor', () => {
         await waitFor(() => expect(server.bodies['SOUL.md']).toBe('New soul.'));
         expect(server.bodies['TOOLS.md']).toBe('The Agent wrote this.');
         expect(screen.queryByTestId('agent-file-conflict')).toBeNull();
+    });
+
+    it('does not overwrite a change of another file it came past while saving', async () => {
+        openEditor();
+        changeOnServer('TOOLS.md', 'The Agent wrote this.');
+        write('SOUL.md', 'New soul.');
+        await openAnotherFile('TOOLS.md');
+        await waitFor(() => expect(server.bodies['SOUL.md']).toBe('New soul.'));
+
+        write('TOOLS.md', 'My tools.');
+        await openAnotherFile('SOUL.md');
+        await openAnotherFile('TOOLS.md');
+
+        expect(await screen.findByTestId('agent-file-conflict')).toBeTruthy();
+        expect(server.bodies['TOOLS.md']).toBe('The Agent wrote this.');
+    });
+
+    it('does not overwrite a change of another file after a version came back', async () => {
+        openEditor();
+        changeOnServer('TOOLS.md', 'The Agent wrote this.');
+        fireEvent.click(button('Earlier versions'));
+        fireEvent.click(await screen.findByRole('button', { name: 'Restore' }));
+        await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+
+        await openAnotherFile('TOOLS.md');
+        write('TOOLS.md', 'My tools.');
+        await openAnotherFile('SOUL.md');
+        await openAnotherFile('TOOLS.md');
+
+        expect(await screen.findByTestId('agent-file-conflict')).toBeTruthy();
+        expect(server.bodies['TOOLS.md']).toBe('The Agent wrote this.');
     });
 
     it('keeps both texts when the same file changed, and saves the one the person keeps', async () => {
@@ -215,6 +252,7 @@ describe('AgentInstructionsEditor', () => {
         fireEvent.click(button('Earlier versions'));
 
         expect(await screen.findByText(/The Agent/)).toBeTruthy();
+        expect(server.savesBeforeList).toBe(1);
         fireEvent.click(button('Show changes'));
         expect(await screen.findByText('Old soul.')).toBeTruthy();
 

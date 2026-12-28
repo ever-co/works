@@ -47,7 +47,7 @@ a read always answers `storage: "db"`.
 | GET    | `/api/agents/:id/files/:name/revisions?limit=&offset=`      | The versions of one file, newest first: `{data: [{id, savedAt, characters, authorKind, byYou, current}], meta: {total, limit, offset}}`. `limit` 1-50, default 20. |
 | GET    | `/api/agents/:id/files/:name/revisions/:revisionId`         | The text of one version: `{id, savedAt, body}`.                                                                                                                    |
 | POST   | `/api/agents/:id/files/:name/revisions`                     | Keep a text among the versions and leave the file as it is. Body: `{body}`. Same cap and secret-scan (60/min).                                                     |
-| POST   | `/api/agents/:id/files/:name/revisions/:revisionId/restore` | Make a version the text of the file again. Returns `{newHash, body}`; the replaced text stays a version (60/min).                                                  |
+| POST   | `/api/agents/:id/files/:name/revisions/:revisionId/restore` | Make a version the text of the file again. Returns `{newHash, replacedHash, body}`; the replaced text stays a version (60/min).                                    |
 | GET    | `/api/agents/:id/context-load`                              | How much of each section the Agent reads in a scheduled run, measured from the saved texts. Starts no run.                                                         |
 
 `context-load` answers `{total, sections, files, skills}`. `total` and each of
