@@ -201,6 +201,33 @@ describe('GoogleWorkspaceConnectorPlugin', () => {
 			expect(askedSince).toEqual(['2026-07-20T00:00:00.000Z', '2026-07-01T00:00:00.000Z']);
 		});
 
+		it('reads the files it missed from where it stopped', async () => {
+			listDriveFilesMock.mockResolvedValueOnce({ files: [] });
+			const missedStart = { since: '2026-07-01T00:00:00.000Z', backfill: false };
+			await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				settings: SETTINGS,
+				missedParts: [{ part: 'Google Drive', start: missedStart }]
+			});
+			expect(listDriveFilesMock.mock.calls[0][0].q).toContain("modifiedTime > '2026-07-01T00:00:00.000Z'");
+		});
+
+		it('keeps the page limit for a part whose first days were missed', async () => {
+			listDriveFilesMock.mockResolvedValueOnce({ files: [], nextPageToken: 'more' });
+			const res = await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				cursor: JSON.stringify({
+					p: 'drive',
+					n: 'page',
+					s: '2026-07-20T00:00:00.000Z',
+					b: GOOGLE_BACKFILL_MAX_PAGES - 1
+				}),
+				settings: SETTINGS,
+				missedParts: [{ part: 'Google Drive', start: { since: '2026-05-01T00:00:00.000Z', backfill: true } }]
+			});
+			expect(JSON.parse(res.nextCursor as string).p).toBe('calendar');
+		});
+
 		it.each([
 			['Drive', DRIVE_ONLY, listDriveFilesMock],
 			['calendar', CALENDAR_ONLY, listCalendarEventsMock]

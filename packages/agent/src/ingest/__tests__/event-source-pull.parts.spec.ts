@@ -30,6 +30,10 @@ const minute = (nr: number) => new Date(START + nr * MINUTE).toISOString();
 class Calendars {
     names = ['team', 'sales', 'support'];
     readonly closed = new Map<string, Error>();
+    /** Set for a connector that names the start of the sweep although it was told an earlier one. */
+    namesSweepStart = false;
+    /** The next answer of this calendar comes when `release` is called. */
+    slow: { calendar: string; release: () => void } | null = null;
     readonly asked: Array<{ calendar: string; since: string; backfill: boolean }> = [];
     private readonly entries: Array<{ calendar: string; at: string }> = [];
 
@@ -51,19 +55,36 @@ class Calendars {
             backfill: sweep.backfill,
         });
         this.asked.push({ calendar, ...start });
+        await this.waitWhenSlow(calendar);
 
         const index = sweep.index + 1;
         const nextCursor =
             index < this.names.length ? JSON.stringify({ ...sweep, index }) : undefined;
         const error = this.closed.get(calendar);
         if (error) {
-            return { events: [], nextCursor, failedParts: [{ part: calendar, start, error }] };
+            const named = this.namesSweepStart
+                ? { since: sweep.since, backfill: sweep.backfill }
+                : start;
+            return {
+                events: [],
+                nextCursor,
+                failedParts: [{ part: calendar, start: named, error }],
+            };
         }
         const events = this.entries
             .filter((entry) => entry.calendar === calendar && entry.at >= start.since)
             .map((entry) => `${entry.calendar} ${entry.at}`);
         return { events: events as unknown as IngestedEventEnvelope[], nextCursor };
     };
+
+    private async waitWhenSlow(calendar: string): Promise<void> {
+        const { slow } = this;
+        if (slow?.calendar !== calendar) return;
+        this.slow = null;
+        await new Promise<void>((resolve) => {
+            slow.release = resolve;
+        });
+    }
 }
 
 describe('a part of an event source that cannot be read', () => {
@@ -160,6 +181,42 @@ describe('a part of an event source that cannot be read', () => {
         await pullAtMinute(25);
         const asked = calendars.asked.filter(({ calendar }) => calendar === 'sales');
         expect(asked.at(-1)!.since).toBe(minute(20));
+    });
+
+    it('keeps the start and the day of its first failure', async () => {
+        calendars.namesSweepStart = true;
+        await pullAtMinute(0);
+        calendars.closed.set('sales', notAllowed);
+
+        for (const nr of [5, 10, 15]) await pullAtMinute(nr);
+
+        expect(unreadParts()).toMatchObject([
+            {
+                part: 'sales',
+                start: { since: minute(0), backfill: false },
+                firstFailedAt: minute(5),
+                lastFailedAt: minute(15),
+            },
+        ]);
+    });
+
+    it('does not make the pull ask again for a slow part behind it', async () => {
+        calendars.closed.set('team', notAllowed);
+        await pullAtMinute(5);
+        const slow = { calendar: 'sales', release: () => {} };
+        calendars.slow = slow;
+        calendars.addEverywhere(minute(9));
+        const pull = pullAtMinute(10);
+        await jest.advanceTimersByTimeAsync(2 * MINUTE);
+        await pull;
+        slow.release();
+        calendars.asked.length = 0;
+
+        await pullAtMinute(15);
+
+        expect(calendars.asked.map(({ calendar }) => calendar)).toEqual(['support']);
+        expect([...taken]).toEqual([`sales ${minute(9)}`, `support ${minute(9)}`]);
+        expect(unreadParts()).toMatchObject([{ part: 'team', count: 2 }]);
     });
 
     it('is still the first read of the days a person asked for', async () => {
