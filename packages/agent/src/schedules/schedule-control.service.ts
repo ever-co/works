@@ -22,6 +22,11 @@ import { ActivityActionType, ActivityStatus } from '../entities/activity-log.typ
 import { SchedulesService } from './schedules.service';
 import { NODE_SCHEDULE_PORT, type NodeScheduleControl } from './node-schedule.port';
 import {
+    WORK_SCHEDULE_PORT,
+    type WorkScheduleControl,
+    type WorkSyncOutcome,
+} from './work-schedule.port';
+import {
     MISSION_PAUSE_NOT_ACKNOWLEDGED,
     SCHEDULE_ALREADY_RUNNING,
     SCHEDULE_CONTROL_UNAVAILABLE,
@@ -53,7 +58,8 @@ export interface ParsedScheduleId {
 /**
  * What run-now produced. A recurring Task and a heartbeat produce Runs; a
  * Mission tick raises Ideas instead and carries NO run id — the surface links
- * to the Mission rather than to a receipt it cannot make.
+ * to the Mission rather than to a receipt it cannot make. The two Work-owned
+ * kinds carry none either: the Work keeps its own history.
  */
 export type ScheduleRunNowResult =
     | {
@@ -76,6 +82,23 @@ export type ScheduleRunNowResult =
           outcome: string;
           ideasCreated: number | null;
           ideasQueued: number | null;
+      }
+    | {
+          /** A Work's content update: it fills the Work's own history, not a Run. */
+          kind: 'work-update';
+          scheduleId: string;
+          workId: string;
+          ownerLink: string;
+          nextRunAt: string | null;
+      }
+    | {
+          kind: 'data-sync';
+          scheduleId: string;
+          workId: string;
+          ownerLink: string;
+          outcome: WorkSyncOutcome;
+          /** Machine reason of a skipped or failed sync, else null. */
+          reason: string | null;
       };
 
 /** The copy a Duplicate made. `schedule` is null when the copy could not be read back. */
@@ -139,7 +162,9 @@ function refusalCode(
  *  - inbound Trigger → `InboundTriggersService`;
  *  - Command schedule on a computer (FL-13) → `FleetScheduleService` through
  *    `NODE_SCHEDULE_PORT` (Run now is class `confirm`: without `confirm` it
- *    answers the CONTRACTS §8 `confirmation_required` envelope).
+ *    answers the CONTRACTS §8 `confirmation_required` envelope);
+ *  - a Work's content update and data sync → the services behind the Work's
+ *    own routes, through `WORK_SCHEDULE_PORT`.
  *
  * Every dependency is @Optional(): a reduced module graph answers 503 for
  * the control it cannot perform instead of failing to boot.
@@ -164,6 +189,10 @@ export class ScheduleControlService {
         @Optional()
         @Inject(NODE_SCHEDULE_PORT)
         private readonly nodeSchedules?: NodeScheduleControl,
+        // The schedules a Work owns. Appended LAST + @Optional() like the above.
+        @Optional()
+        @Inject(WORK_SCHEDULE_PORT)
+        private readonly workSchedules?: WorkScheduleControl,
     ) {}
 
     async runNow(
@@ -298,6 +327,33 @@ export class ScheduleControlService {
                     ideasQueued: tick.ideasQueued ?? null,
                 };
             }
+            case 'work_schedule': {
+                const works = this.require(this.workSchedules, 'the updates of a Work');
+                await works.runUpdate(parsed.ownerKey, { userId: ctx.userId });
+                await this.logActivity(ctx, row, ActivityActionType.SCHEDULE_EXECUTED, {
+                    control: 'runNow',
+                });
+                return {
+                    kind: 'work-update',
+                    scheduleId: row.id,
+                    workId: parsed.ownerKey,
+                    ownerLink: row.ownerLink,
+                    nextRunAt: row.nextRunAt,
+                };
+            }
+            case 'data_sync': {
+                const works = this.require(this.workSchedules, 'the data sync of a Work');
+                // The sync writes its own activity entry, whatever it came to.
+                const answer = await works.syncData(parsed.ownerKey, { userId: ctx.userId });
+                return {
+                    kind: 'data-sync',
+                    scheduleId: row.id,
+                    workId: parsed.ownerKey,
+                    ownerLink: row.ownerLink,
+                    outcome: answer.outcome,
+                    reason: answer.reason,
+                };
+            }
             default:
                 // The descriptor already refused every other source.
                 throw this.unavailable(row, 'runNow');
@@ -357,6 +413,12 @@ export class ScheduleControlService {
                     parsed.ownerKey,
                 );
                 break;
+            case 'work_schedule':
+                await this.require(this.workSchedules, 'the updates of a Work').pauseUpdates(
+                    parsed.ownerKey,
+                    { userId: ctx.userId },
+                );
+                break;
             default:
                 throw this.unavailable(row, 'pause');
         }
@@ -410,6 +472,12 @@ export class ScheduleControlService {
                 await this.require(this.inboundTriggers, 'inbound triggers').resume(
                     { userId: ctx.userId, organizationId: ctx.organizationId },
                     parsed.ownerKey,
+                );
+                break;
+            case 'work_schedule':
+                await this.require(this.workSchedules, 'the updates of a Work').resumeUpdates(
+                    parsed.ownerKey,
+                    { userId: ctx.userId },
                 );
                 break;
             default:
@@ -530,6 +598,8 @@ export class ScheduleControlService {
         try {
             await this.activityLog.log({
                 userId: ctx.userId,
+                // The Work's own activity shows it too.
+                ...(row.ownerType === 'work' ? { workId: row.ownerId } : {}),
                 action: actionType,
                 actionType,
                 status: ActivityStatus.COMPLETED,

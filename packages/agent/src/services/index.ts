@@ -7,6 +7,7 @@ export * from './work-lifecycle.service';
 export * from './work-source-repository-refresh.service';
 export * from './work.module';
 export * from './work-generation.service';
+export { isGenerating } from '../works/generation-start';
 export * from './work-prompt-topic.service';
 export * from './work-schedule.service';
 export * from './work-schedule-dispatcher.service';
