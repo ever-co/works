@@ -92,7 +92,7 @@ function Row({ label, value, note }: { label: string; value: string; note?: stri
         <li className="py-1.5">
             <div className="flex items-baseline justify-between gap-3 text-sm">
                 <span className="min-w-0 break-words text-text dark:text-text-dark">{label}</span>
-                <span className="shrink-0 text-end text-xs tabular-nums text-text-secondary dark:text-text-secondary-dark">
+                <span className="max-w-[65%] shrink-0 break-words text-end text-xs tabular-nums text-text-secondary dark:text-text-secondary-dark">
                     {value}
                 </span>
             </div>
