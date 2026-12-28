@@ -26,6 +26,10 @@ import {
     type WorkScheduleControl,
     type WorkSyncOutcome,
 } from './work-schedule.port';
+import type {
+    ScheduledRunSkip,
+    ScheduledRunSkipReason,
+} from '../services/types/scheduled-run-skip.types';
 import {
     MISSION_PAUSE_NOT_ACKNOWLEDGED,
     SCHEDULE_ALREADY_RUNNING,
@@ -90,6 +94,8 @@ export type ScheduleRunNowResult =
           workId: string;
           ownerLink: string;
           nextRunAt: string | null;
+          /** Why nothing started. Absent when the update started. */
+          skipped?: ScheduledRunSkipReason;
       }
     | {
           kind: 'data-sync';
@@ -329,7 +335,8 @@ export class ScheduleControlService {
             }
             case 'work_schedule': {
                 const works = this.require(this.workSchedules, 'the updates of a Work');
-                await works.runUpdate(parsed.ownerKey, { userId: ctx.userId });
+                const skip = await works.runUpdate(parsed.ownerKey, { userId: ctx.userId });
+                if (skip) return this.skippedWorkUpdate(ctx, row, parsed.ownerKey, skip);
                 await this.logActivity(ctx, row, ActivityActionType.SCHEDULE_EXECUTED, {
                     control: 'runNow',
                 });
@@ -588,11 +595,42 @@ export class ScheduleControlService {
         return dependency;
     }
 
+    private async skippedWorkUpdate(
+        ctx: ScheduleControlContext,
+        row: ScheduleView,
+        workId: string,
+        skip: ScheduledRunSkip,
+    ): Promise<ScheduleRunNowResult> {
+        await this.logActivity(
+            ctx,
+            row,
+            ActivityActionType.SCHEDULE_EXECUTED,
+            { control: 'runNow', reason: skip.reason },
+            {
+                status: ActivityStatus.CANCELLED,
+                summary: `Schedule ${row.id}: ${skip.message}`,
+            },
+        );
+        const isPausedNow = skip.reason === 'plan';
+        return {
+            kind: 'work-update',
+            scheduleId: row.id,
+            workId,
+            ownerLink: row.ownerLink,
+            nextRunAt: isPausedNow ? null : row.nextRunAt,
+            skipped: skip.reason,
+        };
+    }
+
     private async logActivity(
         ctx: ScheduleControlContext,
         row: ScheduleView,
         actionType: ActivityActionType,
         details: Record<string, unknown>,
+        entry: { status: ActivityStatus; summary: string } = {
+            status: ActivityStatus.COMPLETED,
+            summary: `Schedule ${row.id} — ${actionType}`,
+        },
     ): Promise<void> {
         if (!this.activityLog) return;
         try {
@@ -602,8 +640,8 @@ export class ScheduleControlService {
                 ...(row.ownerType === 'work' ? { workId: row.ownerId } : {}),
                 action: actionType,
                 actionType,
-                status: ActivityStatus.COMPLETED,
-                summary: `Schedule ${row.id} — ${actionType}`,
+                status: entry.status,
+                summary: entry.summary,
                 details: {
                     ...details,
                     scheduleId: row.id,
