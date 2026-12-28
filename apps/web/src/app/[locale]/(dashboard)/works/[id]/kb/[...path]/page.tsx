@@ -13,6 +13,7 @@ import { KbDocumentHeader } from '@/components/kb/workbench/KbDocumentHeader';
 import { TiptapEditor } from '@/components/kb/workbench/TiptapEditor';
 import { KbMetadataPanel } from '@/components/kb/workbench/KbMetadataPanel';
 import { KbDocumentViewerSwitch } from '@/components/kb/workbench/KbDocumentViewerSwitch';
+import { showsTextUnderViewer } from '@/components/kb/workbench/file-text';
 import { KbSearchPalette } from '@/components/kb/workbench/KbSearchPalette';
 import { KbReviewBanner } from '@/components/kb/workbench/KbReviewBanner';
 import { KbDocumentView } from '@/components/works/detail/kb/KbDocumentView';
@@ -174,6 +175,7 @@ export default async function WorkKnowledgeBaseDocumentPage({ params }: Params) 
         bareMime.length > 0 &&
         bareMime !== 'text/markdown' &&
         bareMime !== 'text/plain';
+    const showsText = useInlineViewer && showsTextUnderViewer(bareMime, doc.body);
     const downloadUrl = upload ? `/api/works/${id}/kb/uploads/${upload.id}/download` : undefined;
 
     return (
@@ -205,6 +207,13 @@ export default async function WorkKnowledgeBaseDocumentPage({ params }: Params) 
                                     filename={upload.originalFilename}
                                     downloadUrl={downloadUrl}
                                 />
+                                {showsText && (
+                                    <TiptapEditor
+                                        workId={id}
+                                        document={doc}
+                                        initialBody={doc.body}
+                                    />
+                                )}
                             </div>
                         ) : (
                             <TiptapEditor workId={id} document={doc} initialBody={doc.body} />

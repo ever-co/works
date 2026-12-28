@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { AlertTriangle, Download, FileText, RefreshCw, UploadCloud } from 'lucide-react';
-import type { KbUploadDto } from '@ever-works/contracts';
+import type { KbRecordingProblem, KbUploadDto } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
 import { useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 import { KbUploadError, listKbUploads, retryKbUploadExtraction } from '@/lib/kb/kb-uploads';
@@ -31,11 +31,35 @@ interface KbOriginalsPanelProps {
     readonly workId: string;
     /** Bumped by the parent after an upload settles, to refetch. */
     readonly refreshToken?: number;
+    /** A file became a document while this panel was open. */
+    readonly onSettled?: () => void;
 }
 
 type Status = KbUploadDto['extractionStatus'];
 
-export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelProps) {
+/** A long recording takes minutes to become text, so the list looks again meanwhile. */
+const LOOK_AGAIN_MS = 5_000;
+
+const RECORDING_PROBLEM_KEY = {
+    'no-provider': 'noProvider',
+    'too-large': 'tooLarge',
+    'no-converter': 'noConverter',
+    'no-sound': 'noSound',
+    'no-speech': 'noSpeech',
+    failed: 'failed',
+} as const satisfies Record<KbRecordingProblem, string>;
+
+function isRunning(upload: KbUploadDto): boolean {
+    return upload.extractionStatus === 'running';
+}
+
+/** A file is skipped when its type has no reader, and a later version may have one. */
+function canRetry(upload: KbUploadDto): boolean {
+    if (upload.extractionStatus === 'failed') return true;
+    return upload.extractionStatus === 'skipped' && upload.canBeRead === true;
+}
+
+export function KbOriginalsPanel({ workId, refreshToken = 0, onSettled }: KbOriginalsPanelProps) {
     const t = useTranslations('dashboard.workDetail.kb.workbench.originals');
     const failedAnswerText = useFailedAnswerText();
     const [items, setItems] = useState<KbUploadDto[]>([]);
@@ -75,6 +99,36 @@ export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelP
         };
     }, [workId, refreshToken, errorText]);
 
+    useEffect(() => {
+        if (!items.some(isRunning)) return;
+        const controller = new AbortController();
+        const lookAgain = async () => {
+            try {
+                const res = await listKbUploads(workId, { signal: controller.signal });
+                if (controller.signal.aborted) return;
+                setItems(res.items);
+                const stillRunning = new Set(res.items.filter(isRunning).map(({ id }) => id));
+                const hasSettled = items.some((u) => isRunning(u) && !stillRunning.has(u.id));
+                if (hasSettled) onSettled?.();
+            } catch {
+                // The rows stay as they are, and the next look may work again.
+                if (!controller.signal.aborted) setItems((prev) => [...prev]);
+            }
+        };
+        const timer = setTimeout(() => void lookAgain(), LOOK_AGAIN_MS);
+        return () => {
+            clearTimeout(timer);
+            controller.abort();
+        };
+    }, [workId, items, onSettled]);
+
+    const problemText = (upload: KbUploadDto): string | null => {
+        const problem = upload.metadata?.recordingProblem;
+        const key = problem && RECORDING_PROBLEM_KEY[problem];
+        if (key) return t(`recordingProblem.${key}`);
+        return upload.extractionError;
+    };
+
     const onRetry = useCallback(
         async (uploadId: string) => {
             setRetryingId(uploadId);
@@ -83,13 +137,14 @@ export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelP
                 // Swap the single row rather than refetching the list: the
                 // response already carries the authoritative post-retry row.
                 setItems((prev) => prev.map((u) => (u.id === uploadId ? res.upload : u)));
+                if (res.upload.extractionStatus === 'succeeded') onSettled?.();
             } catch (err: unknown) {
                 setError(errorText(err, false));
             } finally {
                 setRetryingId(null);
             }
         },
-        [workId, errorText],
+        [workId, errorText, onSettled],
     );
 
     if (loading) {
@@ -131,10 +186,10 @@ export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelP
                         />
                     </div>
 
-                    {upload.extractionStatus === 'failed' && upload.extractionError ? (
+                    {upload.extractionStatus === 'failed' && problemText(upload) ? (
                         <p className="flex items-start gap-1 text-[11px] text-red-600 dark:text-red-400">
                             <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
-                            <span className="break-words">{upload.extractionError}</span>
+                            <span className="break-words">{problemText(upload)}</span>
                         </p>
                     ) : null}
 
@@ -146,7 +201,7 @@ export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelP
                             <Download className="h-3 w-3" aria-hidden="true" />
                             {t('download')}
                         </a>
-                        {upload.extractionStatus === 'failed' ? (
+                        {canRetry(upload) ? (
                             <button
                                 type="button"
                                 data-testid="kb-workbench-originals-retry"

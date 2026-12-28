@@ -274,6 +274,46 @@ describe('KnowledgeBaseMediaNormalizeService', () => {
         expect(transcribeDispatcher.dispatchKbTranscribe).not.toHaveBeenCalled();
     });
 
+    it('hands the job worker the original, and nothing for a deleted upload', async () => {
+        uploadRepo.findById.mockResolvedValue(buildUpload({ mimeType: 'video/quicktime' }));
+        await expect(service.original(WORK_ID, UPLOAD_ID)).resolves.toEqual({
+            buffer: Buffer.from('original-bytes'),
+            mimeType: 'video/quicktime',
+        });
+
+        uploadRepo.findById.mockResolvedValue(null);
+        await expect(service.original(WORK_ID, UPLOAD_ID)).resolves.toBeNull();
+    });
+
+    it("keeps the job worker's sound and sends it on to the transcription", async () => {
+        uploadRepo.findById.mockResolvedValue(buildUpload());
+        storage.putObject.mockResolvedValue({ key: 'kb-originals/normalized/cafe.mp3' });
+        const sound = Buffer.from('sound');
+
+        const result = await service.saveSound(WORK_ID, UPLOAD_ID, sound, 'audio/mpeg');
+
+        expect(result).toEqual({ transcribeRunId: 'run_transcribe_1' });
+        expect(storage.putObject).toHaveBeenCalledWith(
+            expect.objectContaining({
+                buffer: sound,
+                filename: expect.stringMatching(/^kb-originals\/normalized\/[a-f0-9]{64}\.mp3$/),
+            }),
+        );
+        expect(uploadRepo.updateById).toHaveBeenCalledWith(WORK_ID, UPLOAD_ID, {
+            metadata: expect.objectContaining({
+                normalizedStoragePath: 'kb-originals/normalized/cafe.mp3',
+                normalizedMimeType: 'audio/mpeg',
+                normalizedBytes: 5,
+            }),
+        });
+        expect(transcribeDispatcher.dispatchKbTranscribe).toHaveBeenCalledWith(
+            expect.objectContaining({
+                uploadId: UPLOAD_ID,
+                sourceStoragePath: 'kb-originals/normalized/cafe.mp3',
+            }),
+        );
+    });
+
     // EW-742 P3.2 T22 — KB-transcribe dispatcher stamping. Builds a
     // fresh service with WorkRepository + RuntimeBindingStamperService
     // wired and asserts that the (providerId, credentialVersion) pair

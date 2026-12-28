@@ -2,6 +2,7 @@ import { Logger } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import {
     KnowledgeBaseTranscribeService,
+    NoSpeechHeardError,
     TranscriptionNotConfiguredError,
 } from './knowledge-base-transcribe.service';
 import { KB_STORAGE_PLUGIN, KnowledgeBaseService } from './knowledge-base.service';
@@ -10,7 +11,7 @@ import { WorkKnowledgeDocumentRepository } from '../database/repositories/work-k
 import { AiFacadeService } from '../facades/ai.facade';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { WorkKnowledgeUpload } from '../entities/work-knowledge-upload.entity';
-import { KbUploadExtractionStatus } from '../entities/kb-types';
+import { KbReviewState, KbUploadExtractionStatus } from '../entities/kb-types';
 import type { KbTranscribePayload } from '../tasks/kb-transcribe.types';
 import { DemoFeatureDisabledError } from '../demo';
 
@@ -42,7 +43,7 @@ describe('KnowledgeBaseTranscribeService', () => {
     let service: KnowledgeBaseTranscribeService;
     let uploadRepo: jest.Mocked<Pick<WorkKnowledgeUploadRepository, 'findById' | 'updateById'>>;
     let docRepo: jest.Mocked<
-        Pick<WorkKnowledgeDocumentRepository, 'findByMetadataKey' | 'updateById'>
+        Pick<WorkKnowledgeDocumentRepository, 'findById' | 'findByMetadataKey' | 'updateById'>
     >;
     let kb: { createDocument: jest.Mock };
     let aiFacade: { transcribe: jest.Mock };
@@ -63,6 +64,7 @@ describe('KnowledgeBaseTranscribeService', () => {
             updateById: jest.fn().mockResolvedValue(undefined),
         };
         docRepo = {
+            findById: jest.fn().mockResolvedValue(null),
             findByMetadataKey: jest.fn().mockResolvedValue(null),
             updateById: jest.fn().mockResolvedValue(undefined),
         };
@@ -138,6 +140,36 @@ describe('KnowledgeBaseTranscribeService', () => {
         );
         expect(result.documentId).toBe('00000000-0000-0000-0000-000000000010');
         expect(result.providerId).toBe('whisper-1');
+    });
+
+    it('names converted sound by what it is, not by what was uploaded', async () => {
+        uploadRepo.findById.mockResolvedValue(buildUpload({ originalFilename: 'call.mov' }));
+
+        await service.transcribeUpload(payload);
+
+        expect(aiFacade.transcribe).toHaveBeenCalledWith(
+            expect.objectContaining({ filename: 'call.mp3' }),
+            expect.anything(),
+        );
+    });
+
+    it('trusts the transcript as much as the recording', async () => {
+        uploadRepo.findById.mockResolvedValue(buildUpload({ extractedDocumentId: 'player-1' }));
+        docRepo.findById.mockResolvedValue({ reviewState: KbReviewState.ACCEPTED } as any);
+
+        await service.transcribeUpload(payload);
+
+        expect(kb.createDocument).toHaveBeenCalledWith(
+            expect.objectContaining({ reviewState: KbReviewState.ACCEPTED }),
+        );
+    });
+
+    it('creates no empty document when nobody speaks', async () => {
+        aiFacade.transcribe.mockResolvedValue({ text: ' \n', model: 'whisper-1' });
+
+        await expect(service.transcribeUpload(payload)).rejects.toBeInstanceOf(NoSpeechHeardError);
+
+        expect(kb.createDocument).not.toHaveBeenCalled();
     });
 
     it('idempotency: returns the existing document and skips createDocument when a transcript already exists', async () => {

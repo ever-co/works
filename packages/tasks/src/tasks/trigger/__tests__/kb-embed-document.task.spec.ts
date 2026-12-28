@@ -1,25 +1,23 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { DemoFeatureDisabledError } from '@ever-works/agent/demo';
 
 /**
- * `kb-embed-document` — what the task does when the embedder refuses.
+ * `kb-embed-document`: what the task makes of the API's answer. The API does the
+ * work (`KnowledgeBaseEmbedService`, whose spec holds what is embedded, stored
+ * and paid for).
  *
- * On a demo instance (`DEMO=true`) `AiFacadeService.embed` throws
- * `DemoFeatureDisabledError('embeddings')`: the document simply has no
- * semantic signal (KB search runs lexical-only), so the run is skipped and
- * acked, not failed and retried. Any other embedder error still propagates so
- * Trigger.dev's retry/backoff applies.
+ * On a demo instance (`DEMO=true`) there are no embeddings: the document simply
+ * has no semantic signal (KB search runs lexical-only), so the run is skipped
+ * and acked, not failed and retried. A failure of the embedder still fails the
+ * run, so Trigger.dev's retry/backoff applies.
  *
- * The worker / agent modules are mocked (they pull the whole worker graph in);
- * `@ever-works/agent/demo` is the real built module, so the error class the
- * task matches is the one the facade throws.
+ * The worker modules are mocked (they pull the whole worker graph in);
+ * `knowledge-base-jobs.worker.spec.ts` runs the task in the real container.
  */
 
 const h = vi.hoisted(() => ({
     recorded: [] as Array<{ run: (payload: unknown) => Promise<unknown> }>,
-    embed: vi.fn(),
-    replaceForDocument: vi.fn(),
-    getDocumentBodyForEmbedding: vi.fn(),
+    embedDocument: vi.fn(),
+    resolveForWork: vi.fn(),
     logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn(), log: vi.fn() },
 }));
 
@@ -30,20 +28,11 @@ vi.mock('@trigger.dev/sdk', () => ({
     },
     logger: h.logger,
 }));
-vi.mock('@ever-works/agent/tasks', () => ({}));
-vi.mock('@ever-works/agent/services', () => ({
-    KnowledgeBaseService: class KnowledgeBaseService {},
-    chunkMarkdown: (body: string) =>
-        body.trim() ? [{ index: 0, content: body, charStart: 0, charEnd: body.length }] : [],
+vi.mock('../../../trigger/worker/modules/trigger-internal.module', () => ({
+    KNOWLEDGE_BASE_JOBS: 'KnowledgeBaseJobs',
 }));
-vi.mock('@ever-works/agent/database', () => ({
-    WorkKnowledgeChunkRepository: class WorkKnowledgeChunkRepository {},
-}));
-vi.mock('@ever-works/agent/facades', () => ({
-    AiFacadeService: class AiFacadeService {},
-}));
-vi.mock('../../../trigger/worker/services/trigger-plugin-hydrator.service', () => ({
-    TriggerPluginHydratorService: class TriggerPluginHydratorService {},
+vi.mock('../../../trigger/worker/services/trigger-internal-api.client', () => ({
+    TriggerInternalApiError: class TriggerInternalApiError extends Error {},
 }));
 vi.mock('../../../trigger/worker/services/tenant-runtime-binding-resolver.service', () => ({
     TenantRuntimeBindingResolverService: class TenantRuntimeBindingResolverService {},
@@ -51,15 +40,13 @@ vi.mock('../../../trigger/worker/services/tenant-runtime-binding-resolver.servic
 vi.mock('../../../trigger/worker/utils/worker-context.utils', () => ({
     withWorkerContext: async (_name: string, fn: (ctx: unknown) => Promise<unknown>) => {
         const byName: Record<string, unknown> = {
-            TriggerPluginHydratorService: { initialize: vi.fn().mockResolvedValue(undefined) },
-            TenantRuntimeBindingResolverService: {
-                resolveForWork: vi.fn().mockResolvedValue({ status: 'no-binding' }),
-            },
-            KnowledgeBaseService: { getDocumentBodyForEmbedding: h.getDocumentBodyForEmbedding },
-            AiFacadeService: { embed: h.embed },
-            WorkKnowledgeChunkRepository: { replaceForDocument: h.replaceForDocument },
+            TenantRuntimeBindingResolverService: { resolveForWork: h.resolveForWork },
+            KnowledgeBaseJobs: { embedDocument: h.embedDocument },
         };
-        return fn({ get: (token: { name: string }) => byName[token.name] });
+        return fn({
+            get: (token: string | { name: string }) =>
+                byName[typeof token === 'string' ? token : token.name],
+        });
     },
 }));
 
@@ -70,15 +57,15 @@ const run = () => h.recorded[0].run(PAYLOAD);
 
 describe('kb-embed-document task', () => {
     beforeEach(() => {
-        h.embed.mockReset();
-        h.replaceForDocument.mockReset().mockResolvedValue(undefined);
-        h.getDocumentBodyForEmbedding
-            .mockReset()
-            .mockResolvedValue({ body: '# Notes\n\nSome text', createdById: 'u1' });
+        h.embedDocument.mockReset();
+        h.resolveForWork.mockReset().mockResolvedValue({ status: 'no-binding' });
     });
 
-    it('skips and acks when embeddings are disabled in the demo, leaving chunks untouched', async () => {
-        h.embed.mockRejectedValue(new DemoFeatureDisabledError('embeddings'));
+    it('skips and acks when embeddings are disabled in the demo', async () => {
+        h.embedDocument.mockResolvedValue({
+            status: 'done',
+            result: { status: 'skipped', reason: 'embeddings-disabled' },
+        });
 
         await expect(run()).resolves.toEqual({
             status: 'skipped',
@@ -86,25 +73,42 @@ describe('kb-embed-document task', () => {
             workId: 'w1',
             documentId: 'd1',
         });
-        expect(h.replaceForDocument).not.toHaveBeenCalled();
     });
 
-    it('still fails on any other embedder error so Trigger.dev retries it', async () => {
-        const outage = new Error('Embedding call failed: 503');
-        h.embed.mockRejectedValue(outage);
+    it('still fails on any embedder error so Trigger.dev retries it', async () => {
+        h.embedDocument.mockResolvedValue({
+            status: 'failed',
+            message: 'Embedding call failed: 503',
+        });
 
-        await expect(run()).rejects.toBe(outage);
-        expect(h.replaceForDocument).not.toHaveBeenCalled();
+        await expect(run()).rejects.toThrow('Embedding call failed: 503');
     });
 
-    it('persists the chunks when the embedder answers', async () => {
-        h.embed.mockResolvedValue({ model: 'e-model', embeddings: [[0.1, 0.2]] });
+    it('completes when the chunks are stored', async () => {
+        h.embedDocument.mockResolvedValue({
+            status: 'done',
+            result: { status: 'completed', chunkCount: 1, model: 'e-model' },
+        });
 
-        await expect(run()).resolves.toMatchObject({ status: 'completed', chunkCount: 1 });
-        expect(h.replaceForDocument).toHaveBeenCalledWith(
-            'w1',
-            'd1',
-            expect.arrayContaining([expect.objectContaining({ embedding: [0.1, 0.2] })]),
-        );
+        await expect(run()).resolves.toEqual({
+            status: 'completed',
+            chunkCount: 1,
+            model: 'e-model',
+            workId: 'w1',
+            documentId: 'd1',
+        });
+        expect(h.embedDocument).toHaveBeenCalledWith('w1', 'd1', expect.any(String));
+    });
+
+    it('skips without asking the API when the credentials of the run were rotated away', async () => {
+        h.resolveForWork.mockResolvedValue({ status: 'drained', providerId: 'trigger' });
+
+        await expect(run()).resolves.toEqual({
+            status: 'skipped',
+            reason: 'credentials-drained',
+            workId: 'w1',
+            documentId: 'd1',
+        });
+        expect(h.embedDocument).not.toHaveBeenCalled();
     });
 });

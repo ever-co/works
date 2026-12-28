@@ -2732,8 +2732,8 @@ export const config = {
     /**
      * EW-643 Phase 3 — Knowledge Base operator knobs.
      *
-     * Default-on for normalize so an upload of a `.mov` doesn't silently
-     * produce an unplayable workbench viewer entry. Operators flip
+     * Default-on for normalize so the sound of a `.mov` or of a large video
+     * is made small enough to be turned into text. Operators flip
      * `KB_MEDIA_NORMALIZE=false` to bypass the ffmpeg lane entirely
      * (the KB ingest path then dispatches kb-transcribe directly).
      *
@@ -2749,9 +2749,12 @@ export const config = {
             if (v === undefined || v === '') return true;
             return v.toLowerCase() === 'true' || v === '1';
         },
-        /** Path to the ffmpeg binary. Default `ffmpeg` (resolves via $PATH). */
+        /**
+         * Path to the ffmpeg binary. `FFMPEG_PATH` is what the build of the job
+         * worker sets. Default `ffmpeg` (resolves via $PATH).
+         */
         getFfmpegBin(): string {
-            return process.env.KB_FFMPEG_BIN || 'ffmpeg';
+            return process.env.KB_FFMPEG_BIN || process.env.FFMPEG_PATH || 'ffmpeg';
         },
         /** Video codec. libx264 is the broadest browser-compatible default. */
         getVideoOutputCodec(): string {

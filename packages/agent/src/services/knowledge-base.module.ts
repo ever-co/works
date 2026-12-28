@@ -27,6 +27,8 @@ import { KnowledgeBaseGitMirrorService } from './knowledge-base-git-mirror.servi
 import { KnowledgeBaseBufferExtractorService } from './knowledge-base-buffer-extractor.service';
 import { KnowledgeBaseMediaNormalizeService } from './knowledge-base-media-normalize.service';
 import { KnowledgeBaseTranscribeService } from './knowledge-base-transcribe.service';
+import { KnowledgeBaseRecordingService } from './knowledge-base-recording.service';
+import { KnowledgeBaseEmbedService } from './knowledge-base-embed.service';
 import { KnowledgeBaseReembedService } from './knowledge-base-reembed.service';
 import { KnowledgeBaseReconcileService } from './knowledge-base-reconcile.service';
 import { DecisionConflictService } from './decision-conflict.service';
@@ -131,6 +133,8 @@ import { WorkOwnershipService } from './work-ownership.service';
         KnowledgeBaseBufferExtractorService,
         KnowledgeBaseMediaNormalizeService,
         KnowledgeBaseTranscribeService,
+        KnowledgeBaseRecordingService,
+        KnowledgeBaseEmbedService,
         KnowledgeBaseReembedService,
         // EW-643 Phase 3 slice 4a - the daily `kb-reconcile` cron task
         // resolves this service through the remote-proxy controller. It was
@@ -165,6 +169,8 @@ import { WorkOwnershipService } from './work-ownership.service';
         KnowledgeBaseBufferExtractorService,
         KnowledgeBaseMediaNormalizeService,
         KnowledgeBaseTranscribeService,
+        KnowledgeBaseRecordingService,
+        KnowledgeBaseEmbedService,
         KnowledgeBaseReembedService,
         KnowledgeBaseReconcileService,
         DecisionConflictService,
