@@ -13153,7 +13153,7 @@
                     },
                     "missingBuildValue": {
                         "title": "Er ontbreekt een buildwaarde: {names}",
-                        "suggestion": "Stel deze in via Instellingen ▸ Omgeving en bouw daarna opnieuw."
+                        "suggestion": "Stel deze in op de pagina Deployen, onder Omgeving, en bouw daarna opnieuw."
                     },
                     "secretInImage": {
                         "title": "Een secret zou in de image zijn gepubliceerd: {name}",
@@ -13657,7 +13657,7 @@
                             "specUnavailable": "Deze app heeft nog geen bruikbare app-specificatie.",
                             "secureStorageUnavailable": "Beveiligde opslag is op deze installatie niet ingesteld, dus waarden kunnen niet worden opgeslagen.",
                             "storeUnavailable": "De opslag voor omgevingswaarden is nu niet beschikbaar. Er is niets gewijzigd.",
-                            "tooLarge": "Dit bestand is groter dan 1 MiB.",
+                            "tooLarge": "Dit bestand is groter dan {size} KiB of heeft meer dan {lines} regels.",
                             "tooMany": "Dit bestand heeft meer regels dan toegestaan.",
                             "forbidden": "Je hebt bewerkingstoegang tot deze app nodig om waarden te importeren.",
                             "invalid": "Dit is geen .env-bestand dat Ever Works kan lezen."
@@ -13682,6 +13682,10 @@
                             "rateLimited": "Te veel rotaties. Probeer het later opnieuw.",
                             "forbidden": "Je hebt bewerkingstoegang tot deze app nodig om waarden te roteren."
                         }
+                    },
+                    "asked": {
+                        "set": "{name} is ingesteld. De volgende build gebruikt deze waarde.",
+                        "readOnly": "{name} is nog niet ingesteld. Mensen met bewerkingstoegang tot deze app kunnen deze waarde hier instellen."
                     }
                 },
                 "dependencies": {

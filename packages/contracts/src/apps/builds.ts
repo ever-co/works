@@ -1226,7 +1226,7 @@ export const APP_BUILD_FAILURE_COPY_EN = {
 	},
 	missingBuildValue: {
 		title: 'A build value is missing: {names}',
-		suggestion: 'Set it in Settings ▸ Environment, then rebuild.'
+		suggestion: 'Set it on the Deploy page, under Environment, then rebuild.'
 	},
 	secretInImage: {
 		title: 'A secret would have been published inside the image: {name}',

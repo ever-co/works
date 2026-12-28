@@ -13153,7 +13153,7 @@
                     },
                     "missingBuildValue": {
                         "title": "Nilai build tidak ada: {names}",
-                        "suggestion": "Atur di Pengaturan ▸ Lingkungan, lalu build ulang."
+                        "suggestion": "Atur di halaman Penyebaran, di bagian Lingkungan, lalu build ulang."
                     },
                     "secretInImage": {
                         "title": "Sebuah rahasia akan dipublikasikan di dalam image: {name}",
@@ -13657,7 +13657,7 @@
                             "specUnavailable": "Aplikasi ini belum memiliki spesifikasi yang dapat digunakan.",
                             "secureStorageUnavailable": "Penyimpanan aman belum dikonfigurasi di instalasi ini, jadi nilai tidak dapat disimpan.",
                             "storeUnavailable": "Penyimpanan lingkungan tidak tersedia saat ini. Tidak ada yang berubah.",
-                            "tooLarge": "Berkas ini lebih besar dari 1 MiB.",
+                            "tooLarge": "Berkas ini lebih besar dari {size} KiB atau berisi lebih dari {lines} baris.",
                             "tooMany": "Berkas ini memiliki lebih banyak baris daripada yang diizinkan.",
                             "forbidden": "Anda memerlukan akses edit ke aplikasi ini untuk mengimpor nilai.",
                             "invalid": "Ini bukan berkas .env yang dapat dibaca Ever Works."
@@ -13682,6 +13682,10 @@
                             "rateLimited": "Terlalu banyak rotasi. Coba lagi nanti.",
                             "forbidden": "Anda memerlukan akses edit ke aplikasi ini untuk merotasi nilai."
                         }
+                    },
+                    "asked": {
+                        "set": "{name} sudah diatur. Build berikutnya akan memakainya.",
+                        "readOnly": "{name} belum diatur. Orang dengan akses edit ke aplikasi ini dapat mengaturnya di sini."
                     }
                 },
                 "dependencies": {

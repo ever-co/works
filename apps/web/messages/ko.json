@@ -13153,7 +13153,7 @@
                     },
                     "missingBuildValue": {
                         "title": "빌드 값이 누락되었습니다: {names}",
-                        "suggestion": "설정 ▸ 환경에서 설정한 다음 다시 빌드하세요."
+                        "suggestion": "배포 페이지의 환경에서 설정한 다음 다시 빌드하세요."
                     },
                     "secretInImage": {
                         "title": "시크릿이 이미지 안에 게시될 뻔했습니다: {name}",
@@ -13657,7 +13657,7 @@
                             "specUnavailable": "이 앱에는 아직 사용할 수 있는 App spec이 없습니다.",
                             "secureStorageUnavailable": "이 설치에는 보안 저장소가 구성되어 있지 않아 값을 저장할 수 없습니다.",
                             "storeUnavailable": "지금은 환경 저장소를 사용할 수 없습니다. 아무것도 변경되지 않았습니다.",
-                            "tooLarge": "이 파일은 1 MiB보다 큽니다.",
+                            "tooLarge": "이 파일은 {size} KiB보다 크거나 {lines}줄을 넘습니다.",
                             "tooMany": "이 파일의 줄 수가 허용된 것보다 많습니다.",
                             "forbidden": "값을 가져오려면 이 앱의 편집 권한이 필요합니다.",
                             "invalid": "Ever Works가 읽을 수 있는 .env 파일이 아닙니다."
@@ -13682,6 +13682,10 @@
                             "rateLimited": "로테이션 횟수가 너무 많습니다. 나중에 다시 시도해 주세요.",
                             "forbidden": "값을 교체하려면 이 앱의 편집 권한이 필요합니다."
                         }
+                    },
+                    "asked": {
+                        "set": "{name}이(가) 설정되어 있습니다. 다음 빌드에서 사용됩니다.",
+                        "readOnly": "{name}이(가) 아직 설정되지 않았습니다. 이 앱의 편집 권한이 있는 사람이 여기에서 설정할 수 있습니다."
                     }
                 },
                 "dependencies": {
