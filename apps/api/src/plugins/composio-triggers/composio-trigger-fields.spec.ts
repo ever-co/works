@@ -73,6 +73,21 @@ describe('the settings of an event of a Composio toolkit', () => {
         ]);
     });
 
+    it('leaves no setting and no value out', () => {
+        const zones = Array.from({ length: 400 }, (_value, nr) => `Zone/${nr}`);
+        const switches = Array.from({ length: 60 }, (_value, nr) => [
+            `switch_${nr}`,
+            { type: 'boolean' },
+        ]);
+
+        const fields = readTriggerFields({
+            properties: { zone: { type: 'string', enum: zones }, ...Object.fromEntries(switches) },
+        });
+
+        expect(fields).toHaveLength(61);
+        expect(fields[0]).toEqual({ name: 'zone', label: 'zone', kind: 'text', required: false });
+    });
+
     it('asks for JSON when the shape has no field of its own', () => {
         const fields = readTriggerFields({
             properties: {

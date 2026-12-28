@@ -9,7 +9,7 @@ import type { ComposioTriggerFieldDto, ComposioTriggerFieldKind } from './dto/co
 type Schema = Record<string, unknown>;
 type FieldValue = string | number | boolean | string[];
 
-const MAX_FIELDS = 50;
+/** A longer list is typed instead of chosen, so that no value of it is out of reach. */
 const MAX_CHOICES = 200;
 const MAX_TEXT_CHARS = 500;
 
@@ -51,7 +51,9 @@ function isChoice(value: unknown): value is string | number {
 
 function choicesOf(schema: Schema): Array<string | number> {
     if (!Array.isArray(schema.enum)) return [];
-    return schema.enum.filter(isChoice).slice(0, MAX_CHOICES);
+    const choices = schema.enum.filter(isChoice);
+    if (choices.length > MAX_CHOICES) return [];
+    return choices;
 }
 
 function isListOfTexts(schema: Schema): boolean {
@@ -100,5 +102,5 @@ export function readTriggerFields(config: unknown): ComposioTriggerFieldDto[] {
     );
     const first = fields.filter((field) => field.required);
     const rest = fields.filter((field) => !field.required);
-    return [...first, ...rest].slice(0, MAX_FIELDS);
+    return [...first, ...rest];
 }
