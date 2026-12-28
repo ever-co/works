@@ -255,14 +255,17 @@ export class ItemImportService {
         }
 
         const valid = errors.length === 0;
-        return {
+        const validation: ImportRowValidation = {
             rowIndex,
             valid,
             errors,
             warnings,
             data: valid ? (data as ImportRowData) : undefined,
-            emptied,
         };
+        if (emptied.length > 0) {
+            validation.emptied = emptied;
+        }
+        return validation;
     }
 
     private applyField(

@@ -365,8 +365,7 @@ export class ItemImportExecutorService {
             const existing = existingBySlug.get(slug);
             if (!duplicate || !existing) {
                 const itemData = this.buildItemData(revalidated.data, slug);
-                const kind = duplicate ? 'update' : 'create';
-                plan.push({ kind, rowIndex: row.rowIndex, itemData });
+                plan.push({ kind: planKindOf(duplicate), rowIndex: row.rowIndex, itemData });
                 continue;
             }
 
@@ -425,6 +424,13 @@ export class ItemImportExecutorService {
             images: row.images ?? [],
         };
     }
+}
+
+function planKindOf(duplicate: unknown): 'create' | 'update' {
+    if (duplicate) {
+        return 'update';
+    }
+    return 'create';
 }
 
 /** The rows come back from the browser, so what they say about their empty cells is checked. */

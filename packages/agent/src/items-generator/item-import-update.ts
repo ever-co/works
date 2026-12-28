@@ -38,9 +38,15 @@ function detailsOf(stored: ItemData, row: ImportRowData, cleared: Set<string>) {
         name: row.name,
         description: row.description,
         categories: categoriesOf(row),
-        brand: cleared.has('brand') ? '' : row.brand,
-        images: cleared.has('images') ? [] : row.images,
+        brand: row.brand,
+        images: row.images,
     };
+    if (cleared.has('brand')) {
+        details.brand = '';
+    }
+    if (cleared.has('images')) {
+        details.images = [];
+    }
     if (cleared.has('brand_logo_url')) {
         details.brand_logo_url = '';
     } else if (row.brand_logo_url !== brandLogoOf(stored)) {
@@ -70,9 +76,11 @@ export function itemAfterImport(
         item.tags = tagsAfterEdit(stored.tags, row.tags) as MutableItemData['tags'];
     }
 
-    const isFeatured = cleared.has('featured') ? false : row.featured;
-    if (isFeatured !== undefined && isFeatured !== Boolean(stored.featured)) {
-        item.featured = isFeatured;
+    const wasFeatured = Boolean(stored.featured);
+    if (cleared.has('featured')) {
+        item.featured = false;
+    } else if (row.featured !== undefined && row.featured !== wasFeatured) {
+        item.featured = row.featured;
     }
 
     if (cleared.has('order')) {
