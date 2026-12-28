@@ -403,6 +403,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/notifications",
+			"file": "apps/web/src/app/[locale]/(dashboard)/notifications/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/onboarding",
 			"file": "apps/web/src/app/[locale]/onboarding/page.tsx",
 			"source": "router"
@@ -760,6 +765,11 @@
 		{
 			"path": "/:locale/works/:id/generator/schedule",
 			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/generator/schedule/page.tsx",
+			"source": "router"
+		},
+		{
+			"path": "/:locale/works/:id/home-page",
+			"file": "apps/web/src/app/[locale]/(dashboard)/works/[id]/home-page/page.tsx",
 			"source": "router"
 		},
 		{
