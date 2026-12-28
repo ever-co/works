@@ -69,6 +69,7 @@ The bell sits in the dashboard header on every page.
   the title, a two-line message, a relative timestamp, and an action link when the producer set one.
 - **Clicking a row** marks it read and follows its action link. Navigation is restricted to
   same-origin paths, so a notification can never bounce you to an external site.
+- **All notifications**, at the foot of the dropdown, opens the page with every one of them (below).
 - **Mark all as read** appears in the dropdown header while anything is unread.
 - **Dismiss** is the `×` on each row, which hides it from the list. **Persistent** notifications —
   the critical ones, such as an exhausted credit balance — deliberately have no dismiss button and
@@ -76,6 +77,19 @@ The bell sits in the dashboard header on every page.
 - **Empty state** reads _"No new notifications"_.
 - **Credit alerts also toast.** When a new `ai_credits` notification arrives between polls, it
   surfaces as a toast even if you never open the dropdown, so a depleted provider is hard to miss.
+
+### All notifications
+
+**All notifications** (`/notifications`), reached from the foot of the bell's dropdown or from the
+command palette, lists everything you were notified about, newest first and 50 at a time.
+**Show older** at the end loads the next 50, until the oldest one is on screen.
+
+- **All / Unread** and the **category** choice narrow the list. Both are part of the address
+  (`/notifications?show=unread&category=generation`), so a filtered list can be bookmarked.
+- Each row shows the whole message. The check mark marks it read and leaves you on the page; a click
+  on the row follows its action link, as in the bell. `×` dismisses it.
+- **Mark all as read** covers all your unread notifications, the ones not loaded yet included.
+- When the list cannot be loaded, the page says so and offers **Try again**.
 
 ### Types and categories
 
