@@ -11592,6 +11592,7 @@
                 "workbench": {
                     "title": "Banco di lavoro della base di conoscenza",
                     "metaTitle": "Banco di lavoro della base di conoscenza",
+                    "backToList": "Tutti i documenti",
                     "empty": "Seleziona un documento dall'albero oppure trascina un file sull'albero per caricarlo.",
                     "forViewers": {
                         "select": "Seleziona un documento dall'albero per leggerlo. Per aggiungere o modificare documenti, chiedi il ruolo di Editore a un gestore di questo Work.",

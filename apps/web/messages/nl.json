@@ -11592,6 +11592,7 @@
                 "workbench": {
                     "title": "Kennisbankwerkbank",
                     "metaTitle": "Kennisbankwerkbank",
+                    "backToList": "Alle documenten",
                     "empty": "Selecteer een document in de structuur, of sleep een bestand naar de structuur om het te uploaden.",
                     "forViewers": {
                         "select": "Selecteer een document in de structuur om het te lezen. Vraag een beheerder van dit Work om de rol Redacteur als u documenten wilt toevoegen of wijzigen.",

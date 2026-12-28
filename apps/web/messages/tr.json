@@ -11592,6 +11592,7 @@
                 "workbench": {
                     "title": "Bilgi Tabanı çalışma masası",
                     "metaTitle": "Bilgi Tabanı çalışma masası",
+                    "backToList": "Tüm belgeler",
                     "empty": "Ağaçtan bir belge seçin veya yüklemek için ağaca bir dosya sürükleyin.",
                     "forViewers": {
                         "select": "Okumak için ağaçtan bir belge seçin. Belge eklemek veya değiştirmek için bu Work'ün bir yöneticisinden Editör rolünü isteyin.",

@@ -11860,6 +11860,7 @@
                 "workbench": {
                     "title": "Arbeitsbereich der Wissensdatenbank",
                     "metaTitle": "Arbeitsbereich der Wissensdatenbank",
+                    "backToList": "Alle Dokumente",
                     "empty": "Wählen Sie ein Dokument im Baum aus oder ziehen Sie eine Datei auf den Baum, um sie hochzuladen.",
                     "forViewers": {
                         "select": "Wählen Sie ein Dokument im Baum aus, um es zu lesen. Um Dokumente hinzuzufügen oder zu ändern, bitten Sie einen Verwalter dieses Works um die Rolle „Bearbeiter“.",

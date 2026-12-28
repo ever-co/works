@@ -11592,6 +11592,7 @@
                 "workbench": {
                     "title": "Bàn làm việc Cơ sở tri thức",
                     "metaTitle": "Bàn làm việc Cơ sở tri thức",
+                    "backToList": "Tất cả tài liệu",
                     "empty": "Chọn một tài liệu trong cây, hoặc kéo tệp vào cây để tải lên.",
                     "forViewers": {
                         "select": "Chọn một tài liệu trong cây để đọc. Để thêm hoặc thay đổi tài liệu, hãy xin vai trò Biên tập từ người quản lý của Work này.",

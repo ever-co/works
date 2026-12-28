@@ -11860,6 +11860,7 @@
                 "workbench": {
                     "title": "Área de trabajo de la base de conocimiento",
                     "metaTitle": "Área de trabajo de la base de conocimiento",
+                    "backToList": "Todos los documentos",
                     "empty": "Selecciona un documento del árbol o arrastra un archivo al árbol para subirlo.",
                     "forViewers": {
                         "select": "Selecciona un documento del árbol para leerlo. Para añadir o cambiar documentos, pide el rol de Editor a un administrador de este Work.",

@@ -12188,6 +12188,7 @@
                 "workbench": {
                     "title": "Knowledge Base workbench",
                     "metaTitle": "Knowledge Base workbench",
+                    "backToList": "All documents",
                     "empty": "Select a document from the tree, or drag a file onto the tree to upload one.",
                     "forViewers": {
                         "select": "Select a document from the tree to read it. To add or change documents, ask a manager of this Work for the Editor role.",

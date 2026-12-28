@@ -11592,6 +11592,7 @@
                 "workbench": {
                     "title": "Meja kerja Basis Pengetahuan",
                     "metaTitle": "Meja kerja Basis Pengetahuan",
+                    "backToList": "Semua dokumen",
                     "empty": "Pilih dokumen dari pohon, atau seret berkas ke pohon untuk mengunggahnya.",
                     "forViewers": {
                         "select": "Pilih dokumen dari pohon untuk membacanya. Untuk menambah atau mengubah dokumen, minta peran Editor kepada manajer Work ini.",

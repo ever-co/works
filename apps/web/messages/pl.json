@@ -11592,6 +11592,7 @@
                 "workbench": {
                     "title": "Warsztat bazy wiedzy",
                     "metaTitle": "Warsztat bazy wiedzy",
+                    "backToList": "Wszystkie dokumenty",
                     "empty": "Wybierz dokument z drzewa albo przeciągnij plik na drzewo, aby go przesłać.",
                     "forViewers": {
                         "select": "Wybierz dokument z drzewa, aby go przeczytać. Aby dodawać lub zmieniać dokumenty, poproś menedżera tego Work o rolę Edytor.",

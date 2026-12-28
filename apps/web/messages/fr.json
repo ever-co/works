@@ -11860,6 +11860,7 @@
                 "workbench": {
                     "title": "Atelier de la base de connaissances",
                     "metaTitle": "Atelier de la base de connaissances",
+                    "backToList": "Tous les documents",
                     "empty": "Sélectionnez un document dans l'arborescence, ou glissez un fichier sur l'arborescence pour le téléverser.",
                     "forViewers": {
                         "select": "Sélectionnez un document dans l'arborescence pour le lire. Pour ajouter ou modifier des documents, demandez le rôle Éditeur à un gestionnaire de ce Work.",
