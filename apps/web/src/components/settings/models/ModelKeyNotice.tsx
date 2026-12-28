@@ -77,7 +77,12 @@ function KeyLink({ href, opensInNewTab, children }: KeyLinkProps) {
             className="font-medium underline underline-offset-2"
         >
             {children}
-            {opensInNewTab && <span className="sr-only"> {t('opensInNewTab')}</span>}
+            {opensInNewTab && (
+                <>
+                    {' '}
+                    <span className="sr-only">{t('opensInNewTab')}</span>
+                </>
+            )}
         </Link>
     );
 }
