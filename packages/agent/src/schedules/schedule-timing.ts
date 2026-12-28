@@ -1,6 +1,7 @@
 import { nextFleetScheduleFire } from '@ever-works/contracts';
 import { computeNextHeartbeat } from '../agents/heartbeat-cron';
 import { computeNextUpstreamSync } from '../app-works/upstream-schedule';
+import { WorkScheduleCadence } from '../entities/types';
 import { nextWorkCadenceRun } from '../services/work-schedule-cadence';
 import { computeOccurrenceAround } from '../tasks-domain/recurrence-around';
 import type { ScheduleFire } from './schedule-fires';
@@ -41,6 +42,18 @@ export interface CalendarWindow {
 /** The first time a cadence names strictly after `after`. */
 type CadenceStep = (after: Date) => Date | null;
 
+const DAY_MS = 86_400_000;
+
+/** Days after which the times of a Work's cadence repeat. A month has no such number. */
+const WORK_CADENCE_DAYS: Partial<Record<string, number>> = {
+    [WorkScheduleCadence.HOURLY]: 1,
+    [WorkScheduleCadence.EVERY_3_HOURS]: 1,
+    [WorkScheduleCadence.EVERY_8_HOURS]: 1,
+    [WorkScheduleCadence.EVERY_12_HOURS]: 1,
+    [WorkScheduleCadence.DAILY]: 1,
+    [WorkScheduleCadence.WEEKLY]: 7,
+};
+
 /** Sources whose cadence is a length of time. Their past times follow from nothing but their records. */
 const COUNTED_FROM_THE_LAST_RUN = new Set(['work_schedule', 'source_validation', 'data_sync']);
 
@@ -71,7 +84,7 @@ function cadenceStepOf(schedule: TimedSchedule): CadenceStep | null {
             return (after) => computeNextUpstreamSync(cadence, after, view.ownerId);
         case 'work_schedule':
         case 'source_validation':
-            return cadence ? (after) => nextWorkCadenceRun(cadence, after) : null;
+            return workCadenceStep(cadence);
         case 'data_sync':
             return intervalStep(cadence);
         case 'node_schedule':
@@ -81,10 +94,26 @@ function cadenceStepOf(schedule: TimedSchedule): CadenceStep | null {
     }
 }
 
-function intervalStep(cadence: string | null | undefined): CadenceStep | null {
+function workCadenceStep(cadence: string | null | undefined): CadenceStep | null {
+    if (!cadence) return null;
+    return (after) => {
+        const next = nextWorkCadenceRun(cadence, after);
+        // A cadence it does not know gives the same time back.
+        const movesOn = next.getTime() > after.getTime();
+        return movesOn ? next : null;
+    };
+}
+
+function intervalMs(cadence: string | null | undefined): number | null {
     const minutes = Number.parseInt(cadence ?? '', 10);
     if (!Number.isFinite(minutes) || minutes <= 0) return null;
-    return (after) => new Date(after.getTime() + minutes * 60_000);
+    return minutes * 60_000;
+}
+
+function intervalStep(cadence: string | null | undefined): CadenceStep | null {
+    const interval = intervalMs(cadence);
+    if (interval === null) return null;
+    return (after) => new Date(after.getTime() + interval);
 }
 
 function commandStep(view: ScheduleView): CadenceStep | null {
@@ -133,9 +162,28 @@ export function* plannedTimes(schedule: TimedSchedule, window: CalendarWindow): 
         const inWindow = time.getTime() >= window.from.getTime();
         if (inWindow) yield time;
         left -= 1;
-        const canSkipAhead = !inWindow && left === Infinity && !countsFromLastRun(schedule);
-        time = step(canSkipAhead ? justBefore(window.from) : time);
+        const canSkipAhead = !inWindow && left === Infinity;
+        time = step(canSkipAhead ? skipTowards(schedule, time, window.from) : time);
     }
+}
+
+/** Where to go on from, before `from`: a far week needs no step for every time in between. */
+function skipTowards(schedule: TimedSchedule, time: Date, from: Date): Date {
+    if (!countsFromLastRun(schedule)) return justBefore(from);
+    const { view, facts } = schedule;
+    const gap = from.getTime() - time.getTime();
+    if (view.sourceType === 'data_sync') {
+        const interval = intervalMs(facts.cadence);
+        const intervals = Math.ceil(gap / interval) - 1;
+        return new Date(time.getTime() + intervals * interval);
+    }
+    const days = WORK_CADENCE_DAYS[facts.cadence];
+    if (!days) return time;
+    // One round short: the day a clock is set back is longer than the others.
+    const rounds = Math.max(0, Math.ceil(gap / (days * DAY_MS)) - 2);
+    const moved = new Date(time);
+    moved.setDate(moved.getDate() + rounds * days);
+    return moved;
 }
 
 /** How often a recurring Task may still run. */
