@@ -13,7 +13,10 @@ const mocks = vi.hoisted(() => ({
     error: vi.fn(),
 }));
 
-vi.mock('@/i18n/navigation', () => ({ useRouter: () => ({ push: mocks.push }) }));
+vi.mock('@/i18n/navigation', () => ({
+    Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
+    useRouter: () => ({ push: mocks.push }),
+}));
 vi.mock('sonner', () => ({ toast: { success: mocks.success, error: mocks.error } }));
 vi.mock('@/app/actions/agents', () => ({
     importAgentAction: mocks.importAgent,
