@@ -114,6 +114,16 @@ import {
 import { isAwaitingOwner, withoutAwaitingOwner } from './awaiting-owner';
 import { resolveWorkDefaultAgent } from './work-default-agent';
 import { withTaskTitle } from './task-activity-details';
+import { chatAuthorNamesFrom } from './task-chat-author-names';
+import {
+    approverPerson,
+    assigneePerson,
+    ownApproverRow,
+    reviewerPerson,
+    type TaskApprovalDecision,
+    type TaskApprovingPerson,
+    type TaskPeople,
+} from './task-people';
 
 /**
  * Options of {@link TasksService.create} (T17a). `withinCreate` runs right
@@ -498,6 +508,11 @@ function extractErrorCode(err: unknown): string {
     }
     return 'RUN_FAILED';
 }
+
+const APPROVAL_ACTIVITY: Record<TaskApprovalDecision, ActivityActionType> = {
+    approved: ActivityActionType.TASK_APPROVED,
+    rejected: ActivityActionType.TASK_REJECTED,
+};
 
 @Injectable()
 export class TasksService {
@@ -2934,7 +2949,7 @@ export class TasksService {
         const task = await this.getOne(userId, taskId, ownershipScope);
         // Review-fix I4: validate the actor exists / belongs to user.
         await this.assertActorIsValid(userId, approverType, approverId, task);
-        return this.insertOrConflict(
+        const row = await this.insertOrConflict(
             () =>
                 this.withTaskEvent(
                     (manager) =>
@@ -2950,6 +2965,171 @@ export class TasksService {
                         }),
                 ),
             `Task ${taskId} already has approver ${approverId}.`,
+        );
+        const askedNow = task.status === TaskStatus.IN_REVIEW && approverId !== userId;
+        if (approverType === 'user' && askedNow) {
+            this.askForApproval(task, approverId);
+        }
+        return row;
+    }
+
+    /** Tell a person added to a Task already in review that it waits for their approval. */
+    private askForApproval(task: Task, approverUserId: string): void {
+        void this.notifications
+            ?.emit(
+                'task_approval_requested',
+                { taskId: task.id, taskSlug: task.slug, taskTitle: task.title },
+                [approverUserId],
+            )
+            .catch(() => undefined);
+    }
+
+    /** Take a reviewer off a Task. */
+    async removeReviewer(
+        userId: string,
+        taskId: string,
+        reviewerRowId: string,
+        ownershipScope?: OwnershipScope,
+    ) {
+        const task = await this.getOne(userId, taskId, ownershipScope);
+        const existing = (await this.reviewers.findByTaskId(taskId)).find(
+            (row) => row.id === reviewerRowId,
+        );
+        if (!existing) throw new NotFoundException(`Reviewer ${reviewerRowId} not found.`);
+        const removed = await this.withTaskEvent(
+            (manager) =>
+                this.reviewers.removeForTask(taskId, reviewerRowId, ...managerArg(manager)),
+            async (publisher, manager, gone) => {
+                if (!gone) return;
+                await publisher.changed(manager, 'task', taskId, 'task.updated', {
+                    changedFields: ['reviewers'],
+                });
+            },
+        );
+        if (!removed) throw new NotFoundException(`Reviewer ${reviewerRowId} not found.`);
+        await this.logActivity({
+            userId,
+            taskId,
+            scope: ownershipScopeOf(task),
+            actionType: ActivityActionType.TASK_REVIEWER_REMOVED,
+            title: task.title,
+            details: { reviewerType: existing.reviewerType, reviewerId: existing.reviewerId },
+        });
+        return { deleted: true } as const;
+    }
+
+    /** Take an approver off a Task: the Task no longer waits for their approval. */
+    async removeApprover(
+        userId: string,
+        taskId: string,
+        approverRowId: string,
+        ownershipScope?: OwnershipScope,
+    ) {
+        const task = await this.getOne(userId, taskId, ownershipScope);
+        const existing = (await this.approvers.findByTaskId(taskId)).find(
+            (row) => row.id === approverRowId,
+        );
+        if (!existing) throw new NotFoundException(`Approver ${approverRowId} not found.`);
+        const removed = await this.withTaskEvent(
+            (manager) =>
+                this.approvers.removeForTask(taskId, approverRowId, ...managerArg(manager)),
+            async (publisher, manager, gone) => {
+                if (!gone) return;
+                await publisher.changed(manager, 'task', taskId, 'task.updated', {
+                    changedFields: ['approvers'],
+                });
+            },
+        );
+        if (!removed) throw new NotFoundException(`Approver ${approverRowId} not found.`);
+        await this.logActivity({
+            userId,
+            taskId,
+            scope: ownershipScopeOf(task),
+            actionType: ActivityActionType.TASK_APPROVER_REMOVED,
+            title: task.title,
+            details: { approverType: existing.approverType, approverId: existing.approverId },
+        });
+        return { deleted: true } as const;
+    }
+
+    /** Who works on, reviews and approves a Task, for everyone who may read it. */
+    async listPeople(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskPeople> {
+        await this.getReadable(userId, taskId, ownershipScope);
+        const [assignees, reviewers, approvers] = await Promise.all([
+            this.assignees.findByTaskId(taskId),
+            this.reviewers.findByTaskId(taskId),
+            this.approvers.findByTaskId(taskId),
+        ]);
+        const names = chatAuthorNamesFrom(this.users, this.agents);
+        return {
+            assignees: await Promise.all(assignees.map((row) => assigneePerson(row, names))),
+            reviewers: await Promise.all(reviewers.map((row) => reviewerPerson(row, names))),
+            approvers: await Promise.all(approvers.map((row) => approverPerson(row, names))),
+        };
+    }
+
+    /**
+     * Spec S8 / FR-11 — the signed-in person answers their OWN approval request.
+     *
+     * Reached through the readable check, since an approver is rarely the Task's owner, and
+     * decided on the row that names the caller: no one answers for somebody else, the owner
+     * included. Only while the Task is in review, where the work to look at is. The answer can
+     * be changed for as long as the Task stays there, and is not tied to a commit.
+     */
+    async decideApproval(
+        userId: string,
+        taskId: string,
+        decision: TaskApprovalDecision,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskApprovingPerson> {
+        const task = await this.getReadable(userId, taskId, ownershipScope);
+        const own = await this.requireOwnApproverRow(userId, taskId);
+        if (task.status !== TaskStatus.IN_REVIEW) {
+            throw taskRefusal(
+                ConflictException,
+                'TASK_NOT_IN_REVIEW',
+                'This Task is not in review. It can be approved or rejected once it moves to In review.',
+            );
+        }
+        const names = chatAuthorNamesFrom(this.users, this.agents);
+        if (own.approvalState === decision) return approverPerson(own, names);
+
+        await this.withTaskEvent(
+            (manager) =>
+                this.approvers.setState(
+                    own.id,
+                    decision,
+                    taskId,
+                    { decidedVia: 'user' },
+                    ...managerArg(manager),
+                ),
+            (publisher, manager) =>
+                publisher.changed(manager, 'task', taskId, 'task.updated', {
+                    changedFields: ['approvers'],
+                }),
+        );
+        const decided = await this.requireOwnApproverRow(userId, taskId);
+        await this.logActivity({
+            userId,
+            taskId,
+            scope: ownershipScopeOf(task),
+            actionType: APPROVAL_ACTIVITY[decision],
+            title: task.title,
+        });
+        return approverPerson(decided, names);
+    }
+
+    private async requireOwnApproverRow(userId: string, taskId: string): Promise<TaskApprover> {
+        const own = ownApproverRow(await this.approvers.findByTaskId(taskId), userId);
+        if (own) return own;
+        throw taskRefusal(
+            ForbiddenException,
+            'TASK_APPROVAL_NOT_ASKED',
+            'Only a person asked to approve this Task can approve or reject it.',
         );
     }
 

@@ -3586,6 +3586,10 @@
                     "assigneeRemoved": "Bearbeiter entfernt",
                     "blockerAdded": "Durch eine andere Aufgabe blockiert",
                     "blockerRemoved": "Nicht mehr durch eine andere Aufgabe blockiert",
+                    "reviewerRemoved": "Prüfer entfernt",
+                    "approverRemoved": "Freigebende Person entfernt",
+                    "approved": "Aufgabe freigegeben",
+                    "rejected": "Freigabe der Aufgabe abgelehnt",
                     "instanceCreated": "Wiederholung jetzt gestartet",
                     "commented": "Kommentar hinzugefügt",
                     "line": "<task>{name}</task>: {what}",
@@ -3846,7 +3850,9 @@
             "refusal": {
                 "blockersOpen": "Diese Aufgabe hat noch offene Blocker. Erledigen oder entfernen Sie diese und verschieben Sie die Aufgabe dann erneut.",
                 "moveNotAllowed": "Diese Aufgabe hat sich geändert, seit die Seite geladen wurde. Laden Sie die Seite neu und verschieben Sie die Aufgabe dann erneut.",
-                "notPermitted": "Nur Eigentümer, Zuständige, Freigebende und Prüfende dieser Aufgabe können sie verschieben. Bitten Sie eine dieser Personen darum."
+                "notPermitted": "Nur Eigentümer, Zuständige, Freigebende und Prüfende dieser Aufgabe können sie verschieben. Bitten Sie eine dieser Personen darum.",
+                "approvalNotAsked": "Nur wer um eine Freigabe gebeten wurde, kann diese Aufgabe freigeben oder ablehnen. Bitten Sie den Eigentümer, Sie als freigebende Person hinzuzufügen.",
+                "notInReview": "Diese Aufgabe ist nicht in Prüfung. Verschieben Sie sie nach „In Prüfung“ und geben Sie sie dann frei oder lehnen Sie sie ab."
             }
         },
         "skillsPage": {
@@ -5337,6 +5343,10 @@
                     "agentArchived": "Agent archiviert",
                     "agentDeleted": "Agent gelöscht",
                     "taskBlockerRemoved": "Aufgabenblocker entfernt",
+                    "taskReviewerRemoved": "Aufgabenprüfer entfernt",
+                    "taskApproverRemoved": "Freigebende Person einer Aufgabe entfernt",
+                    "taskApproved": "Aufgabe freigegeben",
+                    "taskRejected": "Freigabe der Aufgabe abgelehnt",
                     "taskRecurrenceFired": "Nächste Wiederholung erstellt",
                     "itemAdded": "Eintrag hinzugefügt",
                     "itemUpdated": "Eintrag aktualisiert",
@@ -5741,6 +5751,8 @@
                 "taskAssigned": "<b>{actor}</b>: Aufgabe zugewiesen",
                 "taskBlockerAdded": "<b>{actor}</b>: Blocker zu einer Aufgabe hinzugefügt",
                 "taskBlockerRemoved": "<b>{actor}</b>: Blocker von einer Aufgabe entfernt",
+                "taskApproved": "<b>{actor}</b>: Aufgabe freigegeben",
+                "taskRejected": "<b>{actor}</b>: Freigabe einer Aufgabe abgelehnt",
                 "taskTransitioned": "<b>{actor}</b>: Aufgabe auf {to, select, backlog {„Backlog“} todo {„Zu tun“} in_progress {„In Bearbeitung“} in_review {„In Prüfung“} blocked {„Blockiert“} done {„Erledigt“} cancelled {„Abgebrochen“} other {einen neuen Status}} gesetzt",
                 "taskCommented": "<b>{actor}</b>: Kommentar zu einer Aufgabe hinzugefügt",
                 "taskCompleted": "<b>{actor}</b>: Aufgabe abgeschlossen",

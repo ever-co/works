@@ -3555,6 +3555,10 @@
                     "assigneeRemoved": "Đã gỡ người phụ trách",
                     "blockerAdded": "Bị chặn bởi một Task khác",
                     "blockerRemoved": "Không còn bị chặn bởi Task khác",
+                    "reviewerRemoved": "Đã gỡ người xem xét",
+                    "approverRemoved": "Đã gỡ người phê duyệt",
+                    "approved": "Đã phê duyệt Task",
+                    "rejected": "Đã từ chối Task",
                     "instanceCreated": "Đã bắt đầu lần lặp ngay bây giờ",
                     "commented": "Đã thêm bình luận",
                     "line": "<task>{name}</task>: {what}",
@@ -3815,7 +3819,9 @@
             "refusal": {
                 "blockersOpen": "Task này vẫn còn mục chặn đang mở. Hãy hoàn thành hoặc gỡ chúng, rồi di chuyển lại.",
                 "moveNotAllowed": "Task này đã thay đổi kể từ khi trang được tải. Hãy tải lại trang, rồi di chuyển lại.",
-                "notPermitted": "Chỉ chủ sở hữu, người được giao, người phê duyệt và người xem xét của Task này mới có thể di chuyển nó. Hãy nhờ một người trong số họ."
+                "notPermitted": "Chỉ chủ sở hữu, người được giao, người phê duyệt và người xem xét của Task này mới có thể di chuyển nó. Hãy nhờ một người trong số họ.",
+                "approvalNotAsked": "Chỉ người được yêu cầu phê duyệt mới có thể phê duyệt hoặc từ chối Task này. Hãy nhờ chủ sở hữu thêm bạn làm người phê duyệt.",
+                "notInReview": "Task này không ở trạng thái xem xét. Hãy chuyển nó sang Đang xem xét, rồi phê duyệt hoặc từ chối."
             }
         },
         "skillsPage": {
@@ -5071,6 +5077,10 @@
                     "agentArchived": "Agent Đã Lưu trữ",
                     "agentDeleted": "Agent Đã Xóa",
                     "taskBlockerRemoved": "Đã Gỡ Chặn Task",
+                    "taskReviewerRemoved": "Người Xem xét Task Đã Gỡ",
+                    "taskApproverRemoved": "Người Phê duyệt Task Đã Gỡ",
+                    "taskApproved": "Đã Phê duyệt Task",
+                    "taskRejected": "Đã Từ chối Task",
                     "taskRecurrenceFired": "Đã Tạo Lần Lặp Tiếp theo",
                     "itemAdded": "Mục Đã Thêm",
                     "itemUpdated": "Mục Đã Cập nhật",
@@ -5475,6 +5485,8 @@
                 "taskAssigned": "<b>{actor}</b> đã giao một Task",
                 "taskBlockerAdded": "<b>{actor}</b> đã thêm chặn cho một Task",
                 "taskBlockerRemoved": "<b>{actor}</b> đã gỡ chặn khỏi một Task",
+                "taskApproved": "<b>{actor}</b> đã phê duyệt một Task",
+                "taskRejected": "<b>{actor}</b> đã từ chối một Task",
                 "taskTransitioned": "<b>{actor}</b> đã chuyển một Task sang {to, select, backlog {Hàng đợi} todo {Cần làm} in_progress {Đang tiến hành} in_review {Đang xem xét} blocked {Bị chặn} done {Hoàn thành} cancelled {Đã hủy} other {một trạng thái mới}}",
                 "taskCommented": "<b>{actor}</b> đã bình luận về một Task",
                 "taskCompleted": "<b>{actor}</b> đã hoàn thành một Task",

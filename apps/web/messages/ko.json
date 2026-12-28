@@ -3555,6 +3555,10 @@
                     "assigneeRemoved": "담당자 제거됨",
                     "blockerAdded": "다른 작업에 의해 차단됨",
                     "blockerRemoved": "더 이상 다른 작업에 의해 차단되지 않음",
+                    "reviewerRemoved": "검토자 제거됨",
+                    "approverRemoved": "승인자 제거됨",
+                    "approved": "작업 승인됨",
+                    "rejected": "작업 반려됨",
                     "instanceCreated": "반복을 지금 시작함",
                     "commented": "댓글 추가됨",
                     "line": "<task>{name}</task>: {what}",
@@ -3815,7 +3819,9 @@
             "refusal": {
                 "blockersOpen": "이 작업에 아직 열린 차단 항목이 있습니다. 완료하거나 제거한 뒤 다시 이동하세요.",
                 "moveNotAllowed": "페이지를 불러온 뒤 이 작업이 변경되었습니다. 페이지를 새로 고친 다음 다시 이동하세요.",
-                "notPermitted": "이 작업의 소유자, 담당자, 승인자, 검토자만 이동할 수 있습니다. 그중 한 명에게 요청하세요."
+                "notPermitted": "이 작업의 소유자, 담당자, 승인자, 검토자만 이동할 수 있습니다. 그중 한 명에게 요청하세요.",
+                "approvalNotAsked": "승인을 요청받은 사람만 이 작업을 승인하거나 반려할 수 있습니다. 소유자에게 승인자로 추가해 달라고 요청하세요.",
+                "notInReview": "이 작업은 검토 중이 아닙니다. '검토 중'으로 이동한 다음 승인하거나 반려하세요."
             }
         },
         "skillsPage": {
@@ -5071,6 +5077,10 @@
                     "agentArchived": "에이전트 보관됨",
                     "agentDeleted": "에이전트 삭제됨",
                     "taskBlockerRemoved": "작업 차단 요소 제거됨",
+                    "taskReviewerRemoved": "작업 검토자 제거됨",
+                    "taskApproverRemoved": "작업 승인자 제거됨",
+                    "taskApproved": "작업 승인됨",
+                    "taskRejected": "작업 반려됨",
                     "taskRecurrenceFired": "다음 반복 생성됨",
                     "itemAdded": "항목 추가됨",
                     "itemUpdated": "항목 업데이트됨",
@@ -5475,6 +5485,8 @@
                 "taskAssigned": "<b>{actor}</b> · 작업 할당함",
                 "taskBlockerAdded": "<b>{actor}</b> · 작업에 차단 요소 추가함",
                 "taskBlockerRemoved": "<b>{actor}</b> · 작업의 차단 요소 제거함",
+                "taskApproved": "<b>{actor}</b> · 작업 승인함",
+                "taskRejected": "<b>{actor}</b> · 작업 반려함",
                 "taskTransitioned": "<b>{actor}</b> · 작업을 {to, select, backlog {대기열} todo {할 일} in_progress {진행 중} in_review {검토 중} blocked {차단됨} done {완료됨} cancelled {취소됨} other {새로운}} 상태로 이동함",
                 "taskCommented": "<b>{actor}</b> · 작업에 댓글 작성함",
                 "taskCompleted": "<b>{actor}</b> · 작업 완료함",

@@ -3555,6 +3555,10 @@
                     "assigneeRemoved": "Sorumlu kaldırıldı",
                     "blockerAdded": "Başka bir görev tarafından engellendi",
                     "blockerRemoved": "Artık başka bir görev tarafından engellenmiyor",
+                    "reviewerRemoved": "Gözden geçiren kaldırıldı",
+                    "approverRemoved": "Onaylayan kaldırıldı",
+                    "approved": "Görev onaylandı",
+                    "rejected": "Görev reddedildi",
                     "instanceCreated": "Tekrar şimdi başlatıldı",
                     "commented": "Yorum eklendi",
                     "line": "<task>{name}</task>: {what}",
@@ -3815,7 +3819,9 @@
             "refusal": {
                 "blockersOpen": "Bu Görevin hâlâ açık engelleyicileri var. Onları tamamlayın veya kaldırın, sonra Görevi yeniden taşıyın.",
                 "moveNotAllowed": "Bu Görev, sayfa yüklendiğinden beri değişti. Sayfayı yeniden yükleyin, sonra Görevi tekrar taşıyın.",
-                "notPermitted": "Bu Görevi yalnızca sahibi, atananlar, onaylayanlar ve gözden geçirenler taşıyabilir. Onlardan birinden isteyin."
+                "notPermitted": "Bu Görevi yalnızca sahibi, atananlar, onaylayanlar ve gözden geçirenler taşıyabilir. Onlardan birinden isteyin.",
+                "approvalNotAsked": "Bu Görevi yalnızca onayı istenen bir kişi onaylayabilir veya reddedebilir. Sahibinden sizi onaylayan olarak eklemesini isteyin.",
+                "notInReview": "Bu Görev incelemede değil. Önce İncelemede durumuna taşıyın, sonra onaylayın veya reddedin."
             }
         },
         "skillsPage": {
@@ -5071,6 +5077,10 @@
                     "agentArchived": "Ajan Arşivlendi",
                     "agentDeleted": "Ajan Silindi",
                     "taskBlockerRemoved": "Görev Engeli Kaldırıldı",
+                    "taskReviewerRemoved": "Görevi Gözden Geçiren Kaldırıldı",
+                    "taskApproverRemoved": "Görevi Onaylayan Kaldırıldı",
+                    "taskApproved": "Görev Onaylandı",
+                    "taskRejected": "Görev Reddedildi",
                     "taskRecurrenceFired": "Sonraki Tekrar Oluşturuldu",
                     "itemAdded": "Öğe Eklendi",
                     "itemUpdated": "Öğe Güncellendi",
@@ -5475,6 +5485,8 @@
                 "taskAssigned": "<b>{actor}</b> · bir görev atandı",
                 "taskBlockerAdded": "<b>{actor}</b> · bir göreve engel eklendi",
                 "taskBlockerRemoved": "<b>{actor}</b> · bir görevden engel kaldırıldı",
+                "taskApproved": "<b>{actor}</b> · bir görev onaylandı",
+                "taskRejected": "<b>{actor}</b> · bir görev reddedildi",
                 "taskTransitioned": "<b>{actor}</b> · bir görev şu duruma taşındı: {to, select, backlog {Bekleyenler} todo {Yapılacak} in_progress {Devam ediyor} in_review {İncelemede} blocked {Engellendi} done {Tamamlandı} cancelled {İptal edildi} other {yeni bir durum}}",
                 "taskCommented": "<b>{actor}</b> · bir göreve yorum yapıldı",
                 "taskCompleted": "<b>{actor}</b> · bir görev tamamlandı",

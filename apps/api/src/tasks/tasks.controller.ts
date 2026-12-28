@@ -116,6 +116,7 @@ import {
     AddReviewerDto,
     CloseTaskDeliveryDto,
     CreateTaskDto,
+    DecideTaskApprovalDto,
     RejectTaskDto,
     RequestTaskDeliveryFollowUpDto,
     ResolveEscalationDto,
@@ -148,7 +149,11 @@ import {
  *   POST   /api/tasks/:id/reject               record reviewer rejection (M9)
  *   GET    /api/tasks/:id/escalations          escalation feed (G3)
  *   POST   /api/tasks/:id/escalations/:eid/resolve  close one (G3)
+ *   DELETE /api/tasks/:id/reviewers/:id        remove
  *   POST   /api/tasks/:id/approvers            add approver
+ *   DELETE /api/tasks/:id/approvers/:id        remove
+ *   POST   /api/tasks/:id/approval             the caller's own approve / reject
+ *   GET    /api/tasks/:id/people               assignees, reviewers, approvers with names
  *   POST   /api/tasks/:id/blocks               add blocker
  *   DELETE /api/tasks/:id/blocks/:blockId      remove
  *   POST   /api/tasks/:id/relations            add related/duplicates/follow-up
@@ -1385,6 +1390,22 @@ export class TasksController {
         );
     }
 
+    @Delete(':id/reviewers/:reviewerId')
+    @ApiOperation({ summary: 'Remove a reviewer.' })
+    @HttpCode(HttpStatus.OK)
+    async removeReviewer(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('reviewerId', ParseUUIDPipe) reviewerId: string,
+    ) {
+        return this.service.removeReviewer(
+            auth.userId,
+            id,
+            reviewerId,
+            this.scopeContext.getScope(),
+        );
+    }
+
     /**
      * Orchestration M9 — record a reviewer REJECTION with its feedback.
      *
@@ -1532,6 +1553,80 @@ export class TasksController {
             body.approverId,
             this.scopeContext.getScope(),
         );
+    }
+
+    @Delete(':id/approvers/:approverId')
+    @ApiOperation({ summary: 'Remove an approver; the Task no longer waits for them.' })
+    @HttpCode(HttpStatus.OK)
+    async removeApprover(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('approverId', ParseUUIDPipe) approverId: string,
+        @Req() req?: MachinePrincipalRequest,
+    ) {
+        refuseMachinePrincipalAction(
+            auth,
+            req,
+            'remove an approver',
+            'a person takes approvers off a Task in the app.',
+        );
+        return this.service.removeApprover(
+            auth.userId,
+            id,
+            approverId,
+            this.scopeContext.getScope(),
+        );
+    }
+
+    /**
+     * A person answers their own approval request. An approval a model can give is not an
+     * approval, so the checks are the ones of a chat message that answers a parked question:
+     * the person's own session, and no call an AI relays with that session.
+     */
+    @Post(':id/approval')
+    @ApiOperation({
+        summary:
+            "Approve or reject a Task in review, as the signed-in person asked to approve it. Answers the caller's own approver entry only.",
+    })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 60, ttl: 60_000 } })
+    async decideApproval(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Body() body: DecideTaskApprovalDto,
+        @Req() req?: MachinePrincipalRequest,
+    ) {
+        requireHumanSession(auth, 'approve or reject a Task');
+        refuseMachinePrincipalAction(
+            auth,
+            req,
+            'approve or reject a Task',
+            'a person decides in the app.',
+        );
+        if (isAiRelayedRequest(req)) {
+            throw new ForbiddenException(
+                'An assistant cannot approve or reject a Task; the person asked to approve it decides in the app.',
+            );
+        }
+        return this.service.decideApproval(
+            auth.userId,
+            id,
+            body.decision,
+            this.scopeContext.getScope(),
+        );
+    }
+
+    @Get(':id/people')
+    @ApiOperation({
+        summary:
+            'Assignees, reviewers and approvers of a Task with their names, and what each reviewer and approver decided. For everyone who may read the Task.',
+    })
+    @HttpCode(HttpStatus.OK)
+    async listPeople(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+    ) {
+        return this.service.listPeople(auth.userId, id, this.scopeContext.getScope());
     }
 
     @Post(':id/blocks')

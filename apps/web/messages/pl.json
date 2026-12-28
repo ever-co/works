@@ -3555,6 +3555,10 @@
                     "assigneeRemoved": "Usunięto wykonawcę",
                     "blockerAdded": "Zablokowane przez inne zadanie",
                     "blockerRemoved": "Już nie jest zablokowane przez inne zadanie",
+                    "reviewerRemoved": "Usunięto recenzenta",
+                    "approverRemoved": "Usunięto zatwierdzającego",
+                    "approved": "Zatwierdzono zadanie",
+                    "rejected": "Odrzucono zadanie",
                     "instanceCreated": "Powtórzenie rozpoczęte teraz",
                     "commented": "Dodano komentarz",
                     "line": "<task>{name}</task>: {what}",
@@ -3815,7 +3819,9 @@
             "refusal": {
                 "blockersOpen": "To zadanie ma jeszcze otwarte blokady. Zakończ je lub usuń, a potem przenieś zadanie ponownie.",
                 "moveNotAllowed": "To zadanie zmieniło się od załadowania strony. Odśwież stronę, a potem przenieś zadanie ponownie.",
-                "notPermitted": "Tylko właściciel, osoby przypisane, zatwierdzający i recenzenci tego zadania mogą je przenosić. Poproś jedną z tych osób."
+                "notPermitted": "Tylko właściciel, osoby przypisane, zatwierdzający i recenzenci tego zadania mogą je przenosić. Poproś jedną z tych osób.",
+                "approvalNotAsked": "Tylko osoba poproszona o zatwierdzenie może zatwierdzić lub odrzucić to zadanie. Poproś właściciela o dodanie Cię jako zatwierdzającego.",
+                "notInReview": "To zadanie nie jest w recenzji. Przenieś je do „W recenzji”, a potem zatwierdź lub odrzuć."
             }
         },
         "skillsPage": {
@@ -5071,6 +5077,10 @@
                     "agentArchived": "Agent zarchiwizowany",
                     "agentDeleted": "Agent usunięty",
                     "taskBlockerRemoved": "Blokada zadania usunięta",
+                    "taskReviewerRemoved": "Recenzent zadania usunięty",
+                    "taskApproverRemoved": "Zatwierdzający zadanie usunięty",
+                    "taskApproved": "Zatwierdzono zadanie",
+                    "taskRejected": "Odrzucono zadanie",
                     "taskRecurrenceFired": "Utworzono następne powtórzenie",
                     "itemAdded": "Element dodany",
                     "itemUpdated": "Element zaktualizowany",
@@ -5475,6 +5485,8 @@
                 "taskAssigned": "<b>{actor}</b>: przypisano zadanie",
                 "taskBlockerAdded": "<b>{actor}</b>: dodano blokadę zadania",
                 "taskBlockerRemoved": "<b>{actor}</b>: usunięto blokadę zadania",
+                "taskApproved": "<b>{actor}</b>: zatwierdzono zadanie",
+                "taskRejected": "<b>{actor}</b>: odrzucono zadanie",
                 "taskTransitioned": "<b>{actor}</b>: zmieniono status zadania na {to, select, backlog {„Backlog”} todo {„Do zrobienia”} in_progress {„W toku”} in_review {„W recenzji”} blocked {„Zablokowany”} done {„Zrobione”} cancelled {„Anulowano”} other {nowy}}",
                 "taskCommented": "<b>{actor}</b>: dodano komentarz do zadania",
                 "taskCompleted": "<b>{actor}</b>: ukończono zadanie",

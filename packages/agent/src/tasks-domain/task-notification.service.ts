@@ -12,6 +12,8 @@ export type TaskNotificationEvent =
     | 'task_assigned'
     | 'task_mentioned'
     | 'task_status_changed'
+    // Spec 5.5 — a Task in review waits for this person's approval.
+    | 'task_approval_requested'
     | 'task_blocked'
     | 'task_due_soon'
     | 'task_recurrence_fired'
@@ -43,16 +45,21 @@ const TYPE_BY_EVENT: Record<TaskNotificationEvent, NotificationType> = {
     task_assigned: NotificationType.INFO,
     task_mentioned: NotificationType.INFO,
     task_status_changed: NotificationType.INFO,
+    task_approval_requested: NotificationType.WARNING,
     task_blocked: NotificationType.WARNING,
     task_due_soon: NotificationType.WARNING,
     task_recurrence_fired: NotificationType.INFO,
     task_run_no_agent: NotificationType.WARNING,
 };
 
-/** These notices say "you" to one person, so the people who watch the Task don't get them. */
+/**
+ * These notices say "you" to one person or ask something of the people named, so the people who
+ * watch the Task don't get them.
+ */
 const EVENTS_FOR_ONE_PERSON: ReadonlySet<TaskNotificationEvent> = new Set([
     'task_assigned',
     'task_mentioned',
+    'task_approval_requested',
 ]);
 
 /**
@@ -217,6 +224,8 @@ export class TaskNotificationService {
                 return `Mentioned in ${ctx.taskSlug}`;
             case 'task_status_changed':
                 return `${ctx.taskSlug} → ${ctx.toStatus ?? 'updated'}`;
+            case 'task_approval_requested':
+                return `${ctx.taskSlug} waits for your approval`;
             case 'task_blocked':
                 return `${ctx.taskSlug} blocked`;
             case 'task_due_soon':
@@ -241,6 +250,8 @@ export class TaskNotificationService {
                 return `${actor} mentioned you in "${ctx.taskTitle}".`;
             case 'task_status_changed':
                 return `${actor} moved "${ctx.taskTitle}" from ${ctx.fromStatus ?? '?'} to ${ctx.toStatus ?? '?'}.`;
+            case 'task_approval_requested':
+                return `"${ctx.taskTitle}" is in review and waits for you to approve or reject it.`;
             case 'task_blocked':
                 return `"${ctx.taskTitle}" is blocked.`;
             case 'task_due_soon':

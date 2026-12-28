@@ -540,7 +540,10 @@ describe('activity-log.types', () => {
             //    -> 227. Nothing existing moves.
             // 1 of a copied schedule and 1 of a schedule handed to another Agent, with their
             //    `feed-kind.ts` rows in the same change -> 229. Nothing existing moves.
-            expect(literals).toHaveLength(229);
+            // +4 a Task's approvals (task_approved, task_rejected) and the people taken off it
+            //    (task_reviewer_removed, task_approver_removed), each with its `feed-kind.ts` row
+            //    in the same change -> 233. Nothing existing moves.
+            expect(literals).toHaveLength(233);
         });
 
         it('every literal fits the varchar(50) action_type column', () => {

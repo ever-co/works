@@ -104,6 +104,61 @@ describe('TaskTransitionService', () => {
         });
     });
 
+    describe('asking for approvals', () => {
+        const flush = () => new Promise((resolve) => setImmediate(resolve));
+
+        async function moveTo(to: TaskStatus, rows: unknown[]) {
+            const notifications = { emit: jest.fn().mockResolvedValue(1) };
+            approvers.findByTaskId = jest.fn().mockResolvedValue(rows);
+            const notifying = new TaskTransitionService(
+                tasks,
+                blocks,
+                approvers,
+                undefined,
+                undefined,
+                undefined,
+                notifications as never,
+            );
+            const task = makeTask({ status: TaskStatus.IN_PROGRESS });
+            tasks.findById.mockResolvedValue({ ...task, status: to });
+            await notifying.transition(task, to);
+            await flush();
+            return notifications.emit.mock.calls.filter(
+                ([event]) => event === 'task_approval_requested',
+            );
+        }
+
+        it('tells the people who have not approved yet when the Task enters review', async () => {
+            const requests = await moveTo(TaskStatus.IN_REVIEW, [
+                { approverType: 'user', approverId: 'u-pending', approvalState: 'pending' },
+                { approverType: 'user', approverId: 'u-rejected', approvalState: 'rejected' },
+                { approverType: 'user', approverId: 'u-approved', approvalState: 'approved' },
+                { approverType: 'agent', approverId: 'a-1', approvalState: 'pending' },
+            ]);
+
+            expect(requests).toEqual([
+                [
+                    'task_approval_requested',
+                    { taskId: 't1', taskSlug: 'T-1', taskTitle: 'Write the migration' },
+                    ['u-pending', 'u-rejected'],
+                ],
+            ]);
+        });
+
+        it('asks nobody on another move, or when everyone approved', async () => {
+            const pending = {
+                approverType: 'user',
+                approverId: 'u-pending',
+                approvalState: 'pending',
+            };
+
+            expect(await moveTo(TaskStatus.BLOCKED, [pending])).toEqual([]);
+            expect(
+                await moveTo(TaskStatus.IN_REVIEW, [{ ...pending, approvalState: 'approved' }]),
+            ).toEqual([]);
+        });
+    });
+
     describe('canTransition (pure)', () => {
         it('backlog → todo allowed', () => {
             expect(svc.canTransition(TaskStatus.BACKLOG, TaskStatus.TODO)).toBe(true);

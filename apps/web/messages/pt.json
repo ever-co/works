@@ -3555,6 +3555,10 @@
                     "assigneeRemoved": "Responsável removido",
                     "blockerAdded": "Bloqueada por outra tarefa",
                     "blockerRemoved": "Não está mais bloqueada por outra tarefa",
+                    "reviewerRemoved": "Revisor removido",
+                    "approverRemoved": "Aprovador removido",
+                    "approved": "Tarefa aprovada",
+                    "rejected": "Tarefa rejeitada",
                     "instanceCreated": "Ocorrência iniciada agora",
                     "commented": "Comentário adicionado",
                     "line": "<task>{name}</task>: {what}",
@@ -3815,7 +3819,9 @@
             "refusal": {
                 "blockersOpen": "Esta tarefa ainda tem bloqueios abertos. Conclua-os ou remova-os e mova a tarefa novamente.",
                 "moveNotAllowed": "Esta tarefa mudou desde que a página foi carregada. Recarregue a página e mova a tarefa novamente.",
-                "notPermitted": "Somente o proprietário, os responsáveis, os aprovadores e os revisores desta tarefa podem movê-la. Peça a um deles."
+                "notPermitted": "Somente o proprietário, os responsáveis, os aprovadores e os revisores desta tarefa podem movê-la. Peça a um deles.",
+                "approvalNotAsked": "Somente uma pessoa a quem a aprovação foi pedida pode aprovar ou rejeitar esta tarefa. Peça ao proprietário para adicionar você como aprovador.",
+                "notInReview": "Esta tarefa não está em revisão. Mova-a para Em revisão e depois aprove ou rejeite."
             }
         },
         "skillsPage": {
@@ -5071,6 +5077,10 @@
                     "agentArchived": "Agente Arquivado",
                     "agentDeleted": "Agente Excluído",
                     "taskBlockerRemoved": "Bloqueio de Tarefa Removido",
+                    "taskReviewerRemoved": "Revisor da Tarefa Removido",
+                    "taskApproverRemoved": "Aprovador da Tarefa Removido",
+                    "taskApproved": "Tarefa Aprovada",
+                    "taskRejected": "Tarefa Rejeitada",
                     "taskRecurrenceFired": "Próxima Ocorrência Criada",
                     "itemAdded": "Item Adicionado",
                     "itemUpdated": "Item Atualizado",
@@ -5475,6 +5485,8 @@
                 "taskAssigned": "<b>{actor}</b>: tarefa atribuída",
                 "taskBlockerAdded": "<b>{actor}</b>: bloqueio adicionado a uma tarefa",
                 "taskBlockerRemoved": "<b>{actor}</b>: bloqueio removido de uma tarefa",
+                "taskApproved": "<b>{actor}</b>: tarefa aprovada",
+                "taskRejected": "<b>{actor}</b>: tarefa rejeitada",
                 "taskTransitioned": "<b>{actor}</b>: tarefa movida para {to, select, backlog {“Backlog”} todo {“A fazer”} in_progress {“Em andamento”} in_review {“Em revisão”} blocked {“Bloqueado”} done {“Concluído”} cancelled {“Cancelado”} other {um novo status}}",
                 "taskCommented": "<b>{actor}</b>: comentário adicionado a uma tarefa",
                 "taskCompleted": "<b>{actor}</b>: tarefa concluída",
