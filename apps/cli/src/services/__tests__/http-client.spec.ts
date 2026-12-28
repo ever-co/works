@@ -213,6 +213,68 @@ describe('HttpClient', () => {
     });
 });
 
+describe('HttpClient and the organization you work in', () => {
+    type Handler = (value: unknown) => Promise<{ headers: Record<string, string> }>;
+
+    const signedIn = { token: 'session', apiUrl: 'https://example.com' };
+
+    async function interceptors(): Promise<{ request: Handler; refused: Handler }> {
+        const { HttpClient } = await import('../http-client');
+        new HttpClient('https://example.com');
+        const { request, response } = lastInstance!.interceptors;
+        return { request: request.use.mock.calls[0][0], refused: response.use.mock.calls[0][1] };
+    }
+
+    beforeEach(() => {
+        vi.resetModules();
+        vi.stubEnv('EVER_WORKS_SCOPE_SLUG', '');
+    });
+
+    afterEach(() => {
+        vi.unstubAllEnvs();
+    });
+
+    it('sends no header when no organization is chosen', async () => {
+        (getCredentials as ReturnType<typeof vi.fn>).mockResolvedValue(signedIn);
+        const { request } = await interceptors();
+
+        const sent = await request({ headers: {}, url: '/works' });
+
+        expect(sent.headers).toEqual({ Authorization: 'Bearer session' });
+    });
+
+    it('names the chosen organization, except when it asks about the person', async () => {
+        (getCredentials as ReturnType<typeof vi.fn>).mockResolvedValue({
+            ...signedIn,
+            organization: 'acme',
+        });
+        const { request } = await interceptors();
+
+        const work = await request({ headers: {}, url: '/works' });
+        const profile = await request({ headers: {}, url: '/auth/profile/fresh' });
+
+        expect(work.headers['x-scope-slug']).toBe('acme');
+        expect(profile.headers['x-scope-slug']).toBeUndefined();
+    });
+
+    it('says which organization was refused and how to go back', async () => {
+        (getCredentials as ReturnType<typeof vi.fn>).mockResolvedValue({
+            ...signedIn,
+            organization: 'acme',
+        });
+        const { refused } = await interceptors();
+        const response = { status: 404, data: { message: "Slug 'acme' not found" } };
+
+        const answer = refused({ config: { headers: { 'x-scope-slug': 'acme' } }, response });
+
+        await expect(answer).rejects.toThrow(/"acme".*works org use personal/);
+        await expect(refused({ config: { headers: {} }, response })).rejects.toEqual({
+            config: { headers: {} },
+            response,
+        });
+    });
+});
+
 describe('getHttpClient', () => {
     beforeEach(() => {
         lastInstance = null;
