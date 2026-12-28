@@ -70,10 +70,13 @@ function reachLines(detail: SkillReadinessDetail | null): string[] {
 }
 
 function requirementLines(detail: SkillReadinessDetail | null): string[] {
-    const unmet = (detail?.requirements ?? []).filter((row) => row.status !== 'met');
+    const shown = detail?.requirements ?? [];
+    const unmet = shown.filter((row) => row.status !== 'met');
     const lines = unmet.map(requirementLine);
     const hiddenCount = detail?.truncatedCount ?? 0;
-    if (hiddenCount > 0) {
+    // The rows that are met come last: once one of them is shown, nothing that is missing was cut.
+    const isEveryShownRowUnmet = unmet.length === shown.length;
+    if (hiddenCount > 0 && isEveryShownRowUnmet) {
         lines.push(`More than fits here. The page of the Skill counts ${hiddenCount} more.`);
     }
     return lines;
