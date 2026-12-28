@@ -6,6 +6,9 @@ export type NotificationTextValue =
 	| string
 	| { readonly cents: number; readonly currency: string }
 	| { readonly percent: number }
+	| { readonly number: number }
+	/** A calendar day, `2026-11-05`. */
+	| { readonly date: string }
 	/** A few words of the platform's own, named by their key. */
 	| { readonly phrase: string };
 

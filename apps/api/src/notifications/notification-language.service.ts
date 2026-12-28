@@ -79,6 +79,16 @@ function valueIn(locale: EmailLocale, value: NotificationTextValue): string {
     if ('percent' in value) {
         return formatPercent(locale, value.percent);
     }
+    if ('number' in value) {
+        return new Intl.NumberFormat(intlLocaleOf(locale)).format(value.number);
+    }
+    if ('date' in value) {
+        const day = new Intl.DateTimeFormat(intlLocaleOf(locale), {
+            dateStyle: 'long',
+            timeZone: 'UTC',
+        });
+        return day.format(new Date(value.date));
+    }
     const amount = new Intl.NumberFormat(intlLocaleOf(locale), {
         style: 'currency',
         currency: value.currency.toUpperCase(),
