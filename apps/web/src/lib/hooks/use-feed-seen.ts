@@ -27,12 +27,18 @@ interface FeedVisit {
     away: FeedAwaySummaryResponseDto | null;
 }
 
+interface InterruptedVisit {
+    visit: FeedVisit;
+    unseenCount: number | null;
+    leftAt: number;
+}
+
 /**
  * The visit a person left by opening an entry or another view. Coming back
  * continues it, so the line stays where it was. Written in effects only: it
  * never exists on the server.
  */
-let interrupted: { visit: FeedVisit; leftAt: number } | null = null;
+let interrupted: InterruptedVisit | null = null;
 
 function beginVisit(head: FeedPageDto | null): FeedVisit | null {
     if (!head?.asOf || head.unseenCount === undefined) return null;
@@ -50,13 +56,13 @@ function beginVisit(head: FeedPageDto | null): FeedVisit | null {
 }
 
 /** Only when the server still holds a mark of that visit: another person or workspace never does. */
-function takeInterruptedVisit(head: FeedPageDto): FeedVisit | null {
+function takeInterruptedVisit(head: FeedPageDto): InterruptedVisit | null {
     const left = interrupted;
     interrupted = null;
     if (!left || !head.lastSeenEntryId) return null;
     const isRecent = Date.now() - left.leftAt < FEED_AWAY_MIN_MS;
     const isSameReader = left.visit.marks.includes(head.lastSeenEntryId);
-    return isRecent && isSameReader ? left.visit : null;
+    return isRecent && isSameReader ? left : null;
 }
 
 /** The last visit was no earlier than the mark, so a fresh mark needs no question to the server. */
@@ -101,7 +107,7 @@ export interface FeedSeen {
  */
 export function useFeedSeen({ head, newestId, isNewestOnScreen }: UseFeedSeenOptions): FeedSeen {
     const [visit, setVisit] = useState<FeedVisit | null>(() => beginVisit(head));
-    const [unseenCount, setUnseenCount] = useState<number | null>(head?.unseenCount ?? null);
+    const [unseenCount, setUnseenCount] = useState<number | null>(null);
     const [summarizing, setSummarizing] = useState(false);
     const [marking, setMarking] = useState(false);
 
@@ -115,9 +121,18 @@ export function useFeedSeen({ head, newestId, isNewestOnScreen }: UseFeedSeenOpt
         isNewestOnScreen,
         summarizing,
         marking,
+        unseenCount,
     });
     useEffect(() => {
-        latestRef.current = { head, visit, newestId, isNewestOnScreen, summarizing, marking };
+        latestRef.current = {
+            head,
+            visit,
+            newestId,
+            isNewestOnScreen,
+            summarizing,
+            marking,
+            unseenCount,
+        };
     });
 
     const summarize = useCallback(async (start: FeedVisitStart) => {
@@ -134,9 +149,13 @@ export function useFeedSeen({ head, newestId, isNewestOnScreen }: UseFeedSeenOpt
 
     useEffect(() => {
         if (!head || head === staleHeadRef.current) return;
-        if (head.unseenCount !== undefined) setUnseenCount(head.unseenCount);
+        const resumed = begunRef.current ? null : takeInterruptedVisit(head);
+        // The page a visit is resumed with can be the one it began with: its count is outdated.
+        setUnseenCount((current) =>
+            resumed ? resumed.unseenCount : (head.unseenCount ?? current),
+        );
         if (begunRef.current) return;
-        const next = takeInterruptedVisit(head) ?? beginVisit(head);
+        const next = resumed?.visit ?? beginVisit(head);
         if (!next) return;
         begunRef.current = true;
         setVisit(next);
@@ -145,8 +164,8 @@ export function useFeedSeen({ head, newestId, isNewestOnScreen }: UseFeedSeenOpt
 
     useEffect(
         () => () => {
-            const { visit: left } = latestRef.current;
-            if (left) interrupted = { visit: left, leftAt: Date.now() };
+            const { visit: left, unseenCount: count } = latestRef.current;
+            if (left) interrupted = { visit: left, unseenCount: count, leftAt: Date.now() };
         },
         [],
     );
@@ -207,8 +226,9 @@ export function useFeedSeen({ head, newestId, isNewestOnScreen }: UseFeedSeenOpt
             }
             attentiveSince ??= now;
             const latest = latestRef.current;
-            // The summary counts from the mark, so the mark waits for it.
-            const isBusy = latest.summarizing || latest.marking;
+            // The summary counts from the mark, so the mark waits for it, also while it can be retried.
+            const isSummaryOpen = latest.summarizing || latest.visit?.away?.state === 'failed';
+            const isBusy = isSummaryOpen || latest.marking;
             const isReady = latest.visit !== null && !isBusy && now >= notBefore;
             if (isReady && now - attentiveSince >= FEED_SEEN_DWELL_MS) void advance(now);
         }, CHECK_INTERVAL_MS);

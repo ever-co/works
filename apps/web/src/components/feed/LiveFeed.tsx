@@ -48,7 +48,7 @@ interface LiveFeedProps {
     /** Switches the host page to the Activity log. */
     onOpenActivityLog: () => void;
     /** Reports how many entries are new, so the host page can show it on its Live Feed tab. */
-    onUnseenCountChange?: (count: number | null) => void;
+    onUnseenCountChange?: (count: number) => void;
     /** Replaceable source of "something new" signals; defaults to a 10-second refresh. */
     transport?: FeedUpdateTransport;
 }
@@ -215,7 +215,7 @@ export function LiveFeed({
         onUnseenCountChangeRef.current = onUnseenCountChange;
     });
     useEffect(() => {
-        onUnseenCountChangeRef.current?.(seen.unseenCount);
+        if (seen.unseenCount !== null) onUnseenCountChangeRef.current?.(seen.unseenCount);
     }, [seen.unseenCount]);
 
     const { markAllSeen } = seen;

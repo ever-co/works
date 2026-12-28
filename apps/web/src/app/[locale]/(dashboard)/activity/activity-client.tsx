@@ -708,7 +708,7 @@ export function ActivityClient({
                             {viewTabs.map((tab) => {
                                 const Icon = tab.icon;
                                 const active = activeView === tab.key;
-                                const unseen = tab.key === 'feed' ? (feedUnseen ?? 0) : 0;
+                                const unseen = tab.key === 'feed' ? feedUnseen : 0;
                                 const badge = unseen > 99 ? '99+' : String(unseen);
                                 const label =
                                     unseen > 0

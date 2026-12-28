@@ -10,8 +10,8 @@ export const FEED_UNSEEN_POLL_INTERVAL_MS = 30_000;
  * How many Live Feed entries are new, for a screen that does not show the
  * feed itself. While the feed is open it knows the count and sets it.
  */
-export function useFeedUnseenCount(poll: boolean): [number | null, (count: number | null) => void] {
-    const [count, setCount] = useState<number | null>(null);
+export function useFeedUnseenCount(poll: boolean): [number, (count: number) => void] {
+    const [count, setCount] = useState(0);
 
     useEffect(() => {
         if (!poll) return;

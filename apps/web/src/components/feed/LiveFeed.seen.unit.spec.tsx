@@ -36,6 +36,7 @@ vi.mock('@/components/ui/dialog', () => ({
     DialogContent: () => null,
 }));
 
+import type { FeedUpdateTransport } from '@/lib/hooks/use-feed-updates';
 import { LiveFeed } from './LiveFeed';
 
 const MONDAY = Date.UTC(2026, 11, 28, 8, 0);
@@ -94,7 +95,7 @@ const summary = (extra = {}): FeedAwaySummaryResponseDto => ({
 
 const answer = (data: FeedAwaySummaryResponseDto) => ({ success: true, data });
 
-function renderFeed() {
+function renderFeed(transport: FeedUpdateTransport = () => () => undefined) {
     const onUnseenCountChange = vi.fn();
     const onFiltersChange = vi.fn();
     const utils = render(
@@ -105,7 +106,7 @@ function renderFeed() {
                 onOpenActivityLog={vi.fn()}
                 onFiltersChange={onFiltersChange}
                 onUnseenCountChange={onUnseenCountChange}
-                transport={() => () => undefined}
+                transport={transport}
             />
         </NextIntlClientProvider>,
     );
@@ -172,7 +173,7 @@ describe('LiveFeed: where the person stopped and what happened since', () => {
     it('clears line, count and card with "Mark all seen", and says so when that failed', async () => {
         actions.getFeedAwaySummary.mockResolvedValue(answer(summary()));
         actions.markFeedSeen.mockResolvedValueOnce({ success: false, error: 'load-failed' });
-        const { onUnseenCountChange } = renderFeed();
+        const { onUnseenCountChange, unmount } = renderFeed();
         await pass(0);
 
         fireEvent.click(screen.getByRole('button', { name: 'Mark all seen' }));
@@ -187,6 +188,42 @@ describe('LiveFeed: where the person stopped and what happened since', () => {
         expect(screen.queryByTestId('feed-stop-line')).toBeNull();
         expect(screen.queryByTestId('feed-away-card')).toBeNull();
         expect(onUnseenCountChange).toHaveBeenLastCalledWith(0);
+
+        // Back from another view, with the page as it was when it was first opened.
+        unmount();
+        const again = renderFeed();
+        await pass(0);
+        expect(screen.queryByTestId('feed-new-divider')).toBeNull();
+        expect(again.onUnseenCountChange).toHaveBeenLastCalledWith(0);
+    });
+
+    it('begins a new visit when the tab comes back after half an hour', async () => {
+        let notify: () => void = () => undefined;
+        const { onUnseenCountChange } = renderFeed((listener) => {
+            notify = listener;
+            return () => undefined;
+        });
+        await pass(0);
+        const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+        fireEvent(document, new Event('visibilitychange'));
+        await pass(31 * MINUTE);
+
+        const lastSeenAt = entry('sunday', 20).createdAt;
+        const fresh = page({ unseenCount: 1, lastSeenAt, lastSeenEntryId: 'sunday' });
+        actions.getFeedPage.mockResolvedValue({ success: true, data: fresh });
+        hidden.mockReturnValue(false);
+        fireEvent(document, new Event('visibilitychange'));
+        await pass(0);
+        await act(async () => notify());
+        await pass(0);
+
+        expect(screen.getByTestId('feed-new-divider')).toHaveTextContent('New · 1');
+        expect(screen.getByTestId('feed-stop-line').nextElementSibling).toHaveAttribute(
+            'data-entry-id',
+            'sunday',
+        );
+        expect(onUnseenCountChange).toHaveBeenLastCalledWith(1);
+        expect(actions.getFeedAwaySummary).toHaveBeenCalledTimes(2);
     });
 
     it('shows how long the person was away, and each number filters to exactly its entries', async () => {
@@ -254,6 +291,10 @@ describe('LiveFeed: where the person stopped and what happened since', () => {
         const card = screen.getByTestId('feed-away-card');
         expect(card).toHaveTextContent("We couldn't count what happened while you were away.");
         expect(screen.getAllByTestId('feed-entry')).toHaveLength(4);
+        // A moved mark would leave nothing to count when it is tried again.
+        setInFront(true);
+        await pass(10_000);
+        expect(actions.markFeedSeen).not.toHaveBeenCalled();
 
         fireEvent.click(within(card).getByRole('button', { name: 'Try again' }));
         await pass(0);
