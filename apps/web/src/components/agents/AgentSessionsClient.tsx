@@ -108,7 +108,7 @@ function SessionRow({
                     this Link) so the two targets never nest. */}
                 <Link
                     href={ROUTES.DASHBOARD_AGENT_SESSION(session.id)}
-                    className="flex flex-wrap @3xl/main:flex-nowrap items-center gap-x-3 gap-y-1.5 min-w-0 flex-1"
+                    className="flex flex-wrap items-center gap-x-3 gap-y-1.5 min-w-0 flex-1"
                     data-testid="agent-session-detail-link"
                 >
                     {/* Status pill */}
