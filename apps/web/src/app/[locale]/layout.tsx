@@ -10,6 +10,7 @@ import { themeInitScript } from '@/lib/theme-init';
 import { TopLoader } from '@/components/ui/top-loader';
 import { APP_NAME, localeDirection } from '@/lib/constants';
 import { PostHogProvider } from '@/components/posthog/PostHogProvider';
+import { PageTimeZoneProvider } from '@/components/time-zone/PageTimeZone';
 
 export const metadata: Metadata = {
     title: {
@@ -46,7 +47,7 @@ export default async function RootLayout({
                 <TopLoader />
                 <NextIntlClientProvider>
                     <PostHogProvider>
-                        {children}
+                        <PageTimeZoneProvider>{children}</PageTimeZoneProvider>
                         <Toaster
                             position="top-right"
                             theme="system"

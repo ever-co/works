@@ -1,6 +1,7 @@
 'use client';
 
 import { useMounted } from '@/lib/hooks/use-mounted';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { useFormatter, useLocale } from 'next-intl';
 
 type DateTimeValue = string | number | Date | null | undefined;
@@ -28,11 +29,15 @@ export const CLOCK_TIME: Intl.DateTimeFormatOptions = { hour: '2-digit', minute:
 
 const formatterCache = new Map<string, Intl.DateTimeFormat>();
 
-function formatterFor(locale: string, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
-    const key = `${locale} ${JSON.stringify(options)}`;
+function formatterFor(
+    locale: string,
+    options: Intl.DateTimeFormatOptions,
+    timeZone: string | undefined,
+): Intl.DateTimeFormat {
+    const key = `${locale} ${timeZone} ${JSON.stringify(options)}`;
     const cached = formatterCache.get(key);
     if (cached) return cached;
-    const formatter = new Intl.DateTimeFormat(locale, options);
+    const formatter = new Intl.DateTimeFormat(locale, { timeZone, ...options });
     formatterCache.set(key, formatter);
     return formatter;
 }
@@ -43,25 +48,32 @@ function toDate(value: DateTimeValue): Date | null {
     return Number.isNaN(date.getTime()) ? null : date;
 }
 
-function formatDate(value: DateTimeValue, locale: string, options = DATE_AND_TIME): string {
+function formatDate(
+    value: DateTimeValue,
+    locale: string,
+    timeZone: string | undefined,
+    options = DATE_AND_TIME,
+): string {
     const date = toDate(value);
     if (!date) return '—';
-    return formatterFor(locale, options).format(date);
+    return formatterFor(locale, options, timeZone).format(date);
 }
 
 /**
- * The text `ShowDateTime` shows, for a message that takes the time as a placeholder. Empty until
- * mounted: the server does not know the visitor's time zone.
+ * The text `ShowDateTime` shows, for a message that takes the time as a placeholder: in the page's
+ * language and in the time zone of the page. Empty until mounted: on a first visit the server does
+ * not know the visitor's time zone.
  */
 export function useDateTimeText() {
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const mounted = useMounted();
 
     return (value: DateTimeValue, options?: Intl.DateTimeFormatOptions): string => {
         if (!mounted) {
             return '';
         }
-        return formatDate(value, locale, options);
+        return formatDate(value, locale, timeZone, options);
     };
 }
 
@@ -90,9 +102,10 @@ export function ShowDateTime({
 }: {
     value?: string | null;
     default?: React.ReactNode | string;
-    customFormatter?: (date: string, locale: string) => string;
+    customFormatter?: (date: string, locale: string, timeZone: string | undefined) => string;
 }) {
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const mounted = useMounted();
 
     if (!mounted) {
@@ -101,5 +114,5 @@ export function ShowDateTime({
 
     const formatDateFn = customFormatter || formatDate;
 
-    return <>{value ? formatDateFn(value, locale) : defaultValue}</>;
+    return <>{value ? formatDateFn(value, locale, timeZone) : defaultValue}</>;
 }
