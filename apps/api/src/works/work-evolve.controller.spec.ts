@@ -5,13 +5,20 @@ jest.mock('@ever-works/agent/app-works', () => ({
     EVOLVE_APP_AGENT_TEMPLATE: {},
     PROVISION_LABEL: 'app-provision',
 }));
-jest.mock('@ever-works/agent/database', () => ({ ownershipScopeOf: () => ({}) }));
+jest.mock('@ever-works/agent/database', () => ({
+    ownershipScopeOf: () => ({}),
+    UserRepository: class UserRepository {},
+}));
 jest.mock('@ever-works/agent/inbox', () => ({ INBOX_PRODUCER: 'INBOX_PRODUCER' }));
 jest.mock('@ever-works/agent/agents', () => ({
     AgentScope: { WORK: 'work' },
     AgentTemplatesService: class AgentTemplatesService {},
 }));
-jest.mock('@ever-works/agent/tasks-domain', () => ({ TaskRepository: class TaskRepository {} }));
+const nameOf = jest.fn(async (): Promise<string | undefined> => 'Mateo');
+jest.mock('@ever-works/agent/tasks-domain', () => ({
+    TaskRepository: class TaskRepository {},
+    chatAuthorNamesFrom: () => ({ nameOf }),
+}));
 jest.mock('@ever-works/agent/services', () => ({
     WorkOwnershipService: class WorkOwnershipService {},
 }));
@@ -70,9 +77,30 @@ describe('WorkEvolveController — a held change request reaches the owner', () 
         );
         expect(inbox.notice).toHaveBeenCalledWith(
             'owner',
-            expect.objectContaining({ taskId: 't1', workId: 'w1' }),
+            expect.objectContaining({
+                taskId: 't1',
+                workId: 'w1',
+                body: expect.stringContaining('Mateo, who has edit access, asked for a change.'),
+            }),
         );
         expect(response.status).toHaveBeenCalledWith(202);
+    });
+
+    it('writes no id into the notice when the member has no name to show', async () => {
+        nameOf.mockResolvedValueOnce(undefined);
+        const { controller, inbox, response } = build({ ...accepted, awaitingOwner: true });
+        await controller.evolve(
+            { userId: 'editor' } as AuthenticatedUser,
+            'w1',
+            { request: 'Add dark mode' } as never,
+            response as never,
+        );
+        expect(inbox.notice).toHaveBeenCalledWith(
+            'owner',
+            expect.objectContaining({
+                body: expect.stringMatching(/^A member with edit access asked for a change\./),
+            }),
+        );
     });
 
     it("files no notice for the owner's own (dispatched) request", async () => {

@@ -61,6 +61,7 @@ export {
     followUpKeyOf,
 } from '../app-works/delivery-follow-up.service';
 export { decideDelivery } from '../app-works/task-delivery.rules';
+export { chatAuthorNamesFrom } from './task-chat-author-names';
 // APW-08 T11 / T50 (provided by TasksDomainModule) — the App Work Task columns kept in step with
 // the App spec, and the one-off backfill behind the `app-work-isolation-backfill` task.
 export {

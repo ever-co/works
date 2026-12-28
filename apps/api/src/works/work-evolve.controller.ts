@@ -35,10 +35,10 @@ import {
     type AppChangeRequestResult,
     type AppProvisioningCancelResult,
 } from '@ever-works/agent/app-works';
-import { ownershipScopeOf } from '@ever-works/agent/database';
+import { ownershipScopeOf, UserRepository } from '@ever-works/agent/database';
 import { INBOX_PRODUCER, type InboxProducer } from '@ever-works/agent/inbox';
 import { AgentScope, AgentTemplatesService } from '@ever-works/agent/agents';
-import { TaskRepository } from '@ever-works/agent/tasks-domain';
+import { chatAuthorNamesFrom, TaskRepository } from '@ever-works/agent/tasks-domain';
 import { WorkOwnershipService, type WorkAccessResult } from '@ever-works/agent/services';
 import {
     UpstreamPullRequestOpenService,
@@ -103,6 +103,8 @@ export class WorkEvolveController {
             IsolatedRunAdmissionService,
             'setContainmentAllowance'
         >,
+        // The name of the member in that notice. @Optional() and appended LAST.
+        @Optional() private readonly users?: UserRepository,
     ) {}
 
     private readonly logger = new Logger(WorkEvolveController.name);
@@ -119,10 +121,13 @@ export class WorkEvolveController {
     ): Promise<void> {
         if (!this.inbox || result.status !== 'accepted' || !result.awaitingOwner) return;
         try {
+            const names = chatAuthorNamesFrom(this.users, undefined);
+            const name = await names.nameOf('user', actorUserId);
+            const who = name ? `${name}, who has edit access,` : 'A member with edit access';
             await this.inbox.notice(work.userId, {
                 title: `A change to "${String(work.name ?? work.slug ?? 'your App Work').slice(0, 120)}" is waiting for you`,
                 body:
-                    `A member with edit access (user ${actorUserId}) asked for a change. The Task ` +
+                    `${who} asked for a change. The Task ` +
                     `${result.taskSlug} was filed and assigned but NOT started, because starting it runs ` +
                     'your Agent with your credentials. Review the request on the Task and press Run if ' +
                     'you want it made.',
