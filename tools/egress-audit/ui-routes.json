@@ -678,6 +678,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/whats-new",
+			"file": "apps/web/src/app/[locale]/(dashboard)/whats-new/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/works",
 			"file": "apps/web/src/app/[locale]/(dashboard)/works/page.tsx",
 			"source": "router"
