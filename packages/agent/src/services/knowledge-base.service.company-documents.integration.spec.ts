@@ -122,6 +122,15 @@ describe('KnowledgeBaseService: the documents of the organization in a prompt', 
             expect(await readBy(SHOP)).toEqual(['New']);
         });
 
+        it('does not bring the old text back when the Work has its own version of the new one', async () => {
+            const current = await store({ path: 'legal/new.md', organizationId: ORG, text: 'New' });
+            const consolidation = replacedBy(current);
+            await store({ path: 'legal/old.md', organizationId: ORG, consolidation, text: 'Old' });
+            await store({ path: 'legal/new.md', workId: SHOP, text: 'New for the shop' });
+
+            expect(await readBy(SHOP)).toEqual(['New for the shop']);
+        });
+
         it('keeps a text whose replacement belongs to another Work', async () => {
             const elsewhere = await store({ path: 'legal/terms.md', workId: OTHER_WORK });
             await store({
