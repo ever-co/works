@@ -15,11 +15,17 @@ const CHOSEN_WITH: Record<OrganizationSource, string> = {
 };
 
 function describeOrganization(savedOrganization: string | undefined): string {
-    const { slug, source } = chooseOrganization(savedOrganization);
-    if (!slug || !source) {
-        return 'none, your personal workspace';
+    try {
+        const { slug, source } = chooseOrganization(savedOrganization);
+        if (!slug || !source) {
+            return 'none, your personal workspace';
+        }
+        return `${slug} (chosen with ${CHOSEN_WITH[source]})`;
+    } catch (error) {
+        // An unreadable variable is what a person looks for here, so the rest still has to show.
+        const reason = error instanceof Error ? error.message : String(error);
+        return `not readable. ${reason}`;
     }
-    return `${slug} (chosen with ${CHOSEN_WITH[source]})`;
 }
 
 export const statusCommand = new Command('status')
