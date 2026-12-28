@@ -77,7 +77,7 @@ Chips of one group add up, and groups narrow each other: with the Mission "Sprin
 1. **Sidebar → Memory**.
 2. Type into the search box — results refresh as you type.
 3. Narrow with the chips: **Type** for a class, **Work** to stay inside one Work, **Source** to see only what agents wrote, **Status** to include archived material.
-4. Click the Work name on a row to open that document's home at `/works/:id/kb`.
+4. Click a title to open the document. The Work name on a row opens that Work's Knowledge Base at `/works/:id/kb`. A document of a Work you are not a member of is listed without a link.
 5. **Clear all** to start over.
 
 ## Adding to Memory
@@ -141,7 +141,7 @@ Both are idempotent, and a document belonging to another Organization is indisti
 ### How to clear the queue
 
 1. Open `/memory`. If neither the **Awaiting review** panel nor a notice that it could not load is there, there is nothing to do.
-2. Read the row — title, class and description say where the text came from.
+2. Click the title to read the whole document. The browser's Back returns to the queue.
 3. **Accept** to let it start feeding agent context, or **Reject** to archive it.
 4. A failed action names the verb that failed and leaves the row in place, so a refusal never reads as a no-op.
 
