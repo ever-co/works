@@ -208,6 +208,16 @@ describe('an event source that is read except for some of its parts', () => {
         expect(text).toContain(`Nicht gelesen: team@example.com. ${texts.eventSource.failed}`);
     });
 
+    it('uses the name the service gave a channel, and else the id from the settings', () => {
+        const garden = unread('C012', { name: '#garden', reason: 'not_a_member' });
+        const hidden = unread('C034', { reason: 'not_a_member' });
+        show(<PluginSettings plugin={withUnread(garden, hidden)} />);
+
+        expect(screen.getByRole('status').textContent).toContain(
+            `Nicht gelesen: #garden und C034. ${texts.eventSource.notAMember}`,
+        );
+    });
+
     it('has the label for a part on the card and in Settings, Connectors', () => {
         const plugin = withUnread(unread('deals'));
         show(<PluginCard plugin={plugin} />);

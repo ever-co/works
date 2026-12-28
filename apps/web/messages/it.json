@@ -16521,7 +16521,8 @@
                 "permissionMissing": "La chiave funziona, ma non può leggere questi eventi. Assegnale l’autorizzazione mancante nel servizio oppure inserisci un’altra chiave qui sotto.",
                 "rateLimited": "Il servizio limita la frequenza delle richieste. La lettura prosegue da sola, non devi fare nulla.",
                 "unreachable": "Il servizio non è raggiungibile. La lettura prosegue da sola non appena risponde. Se la situazione persiste, controlla le impostazioni qui sotto.",
-                "failed": "Qualcosa è andato storto durante la lettura. Controlla le impostazioni qui sotto e salvale. Se non basta, avvisa l’operatore di questa installazione."
+                "failed": "Qualcosa è andato storto durante la lettura. Controlla le impostazioni qui sotto e salvale. Se non basta, avvisa l’operatore di questa installazione.",
+                "notAMember": "L’app non è più nel canale, oppure il canale non esiste più. Invitala di nuovo e leggerà ciò che ha perso, oppure togli il canale dalle impostazioni qui sotto."
             },
             "olderItems": {
                 "title": "Elementi meno recenti",
@@ -16549,7 +16550,8 @@
                     "rateLimited": "Il servizio limita la frequenza delle richieste. Attendi qualche minuto e riprova.",
                     "unreachable": "Il servizio non è raggiungibile. Riprova tra qualche minuto.",
                     "failed": "Qualcosa è andato storto durante la lettura. Controlla queste impostazioni e riprova. Se non basta, avvisa l’operatore di questa installazione.",
-                    "notConfigured": "Manca un’impostazione. Compila le impostazioni di {name}, salvale e riprova."
+                    "notConfigured": "Manca un’impostazione. Compila le impostazioni di {name}, salvale e riprova.",
+                    "notAMember": "L’app non è più nel canale, oppure il canale non esiste più. Invitala di nuovo, poi riprova."
                 }
             },
             "builtIn": "Integrato",

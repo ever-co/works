@@ -128,7 +128,7 @@ flowchart TD
 
 **A cursor the service refuses.** Services let a cursor expire. One that is refused three times in a row is dropped, and the next sweep starts again at the watermark, as it does after a pause of the same length. Events already ingested are dropped as duplicates. A very first sweep has no watermark yet: it starts again from `backfillDays` ago when that is set, and otherwise from the moment the stopped sweep began, never from the epoch. A refused key, a missing permission, a rate limit or a service that is down keeps the cursor.
 
-**A part that cannot be read.** HubSpot and Pipedrive read one kind of record after another, Google Workspace reads Drive and then each calendar, and Notion one database after another. When one of them fails because of a missing permission or for an unknown reason, the pull goes on with the next one. The part, the reason and the point it still has to be read from are kept beside the source, so the events it missed arrive as soon as it can be read again. Google keeps the changes of a calendar for a few weeks only: a calendar that was away for longer goes on from the current pull. A refused key, a rate limit and a service that is down still stop the whole pull. Slack stops at a channel it can't read, as before.
+**A part that cannot be read.** HubSpot and Pipedrive read one kind of record after another, Google Workspace reads Drive and then each calendar, Slack one channel after another, and Notion one database after another. When one of them fails because of a missing permission or for an unknown reason, the pull goes on with the next one. The part, the reason and the point it still has to be read from are kept beside the source, so the events it missed arrive as soon as it can be read again. Google keeps the changes of a calendar for a few weeks only: a calendar that was away for longer goes on from the current pull. A refused key, a rate limit and a service that is down still stop the whole pull. When a rate limit comes after some parts were read, the next pull goes on with the part that was refused.
 
 **Push.** `POST /api/ingest/events` takes a batch of envelopes for the authenticated caller. It is the same road: pushed and pulled events are indistinguishable downstream.
 
@@ -149,15 +149,16 @@ Reading events back is `GET /api/ingest/events`, filterable by `workId` and `sou
 
 Mara's Pipedrive token was revoked on 17 December. In **Settings → Connectors** and on the connector's own page, a notice above the form says since when no new events have been read and what to do: _"No new events have been read from Pipedrive since Dec 17, 2026. The service refused the key or token. Enter a new one below and save."_ The label **Not reading events** stands beside **Enabled** and on the connector's card in **Plugins**. When a part of the source is still read, for example one of two Slack channels, the notice says _"Not all events from Slack have been read since Dec 17, 2026."_ and the label **Not reading all events**.
 
-| Reason                       | Shown               | What to do                                                                 |
-| ---------------------------- | ------------------- | -------------------------------------------------------------------------- |
-| Key or token refused         | After the first try | Enter a new one and save.                                                  |
-| A permission is missing      | After three tries   | Give the key the permission at the service, or use another key.            |
-| The service limits requests  | After three tries   | Nothing. Reading goes on by itself.                                        |
-| The service can't be reached | After three tries   | Usually nothing. If it lasts, check the settings.                          |
-| Anything else                | After three tries   | Check the settings and save them, then tell whoever runs the installation. |
+| Reason                       | Shown               | What to do                                                                    |
+| ---------------------------- | ------------------- | ----------------------------------------------------------------------------- |
+| Key or token refused         | After the first try | Enter a new one and save.                                                     |
+| A permission is missing      | After three tries   | Give the key the permission at the service, or use another key.               |
+| The app is not in a channel  | After three tries   | Invite the app to the channel again, or take the channel out of the settings. |
+| The service limits requests  | After three tries   | Nothing. Reading goes on by itself.                                           |
+| The service can't be reached | After three tries   | Usually nothing. If it lasts, check the settings.                             |
+| Anything else                | After three tries   | Check the settings and save them, then tell whoever runs the installation.    |
 
-When the pull goes on without a part, the notice names it: _"Not all events from HubSpot have been read since Dec 17, 2026. Not read: deals."_
+When the pull goes on without a part, the notice names it: _"Not all events from HubSpot have been read since Dec 17, 2026. Not read: deals."_ A Slack channel stands there with its name when the app has the `channels:read` permission, and with the id from the settings when it has not.
 
 The tries follow the pull, so three of them usually take about fifteen minutes. The first pull that works takes the notice and the label away. A connector is never switched off because it fails, and what the service answered word for word is only in the server log. Every person sees this for their own connectors only.
 

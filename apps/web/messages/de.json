@@ -16903,7 +16903,8 @@
                 "permissionMissing": "Der Schlüssel funktioniert, darf diese Ereignisse aber nicht lesen. Geben Sie ihm beim Dienst die fehlende Berechtigung oder tragen Sie unten einen anderen Schlüssel ein.",
                 "rateLimited": "Der Dienst begrenzt, wie oft er abgefragt werden darf. Das Lesen geht von selbst weiter, Sie müssen nichts tun.",
                 "unreachable": "Der Dienst ist nicht erreichbar. Das Lesen geht von selbst weiter, sobald er antwortet. Falls das länger dauert, prüfen Sie die Einstellungen unten.",
-                "failed": "Beim Lesen ist etwas schiefgegangen. Prüfen Sie die Einstellungen unten und speichern Sie sie. Wenn das nicht hilft, informieren Sie bitte den Betreiber dieser Installation."
+                "failed": "Beim Lesen ist etwas schiefgegangen. Prüfen Sie die Einstellungen unten und speichern Sie sie. Wenn das nicht hilft, informieren Sie bitte den Betreiber dieser Installation.",
+                "notAMember": "Die App ist nicht mehr im Kanal, oder den Kanal gibt es nicht mehr. Laden Sie die App wieder ein, dann liest sie das Verpasste nach, oder nehmen Sie den Kanal unten aus den Einstellungen."
             },
             "olderItems": {
                 "title": "Ältere Einträge",
@@ -16931,7 +16932,8 @@
                     "rateLimited": "Der Dienst begrenzt, wie oft er abgefragt werden darf. Warten Sie einige Minuten und versuchen Sie es dann erneut.",
                     "unreachable": "Der Dienst ist nicht erreichbar. Versuchen Sie es in einigen Minuten erneut.",
                     "failed": "Beim Lesen ist etwas schiefgegangen. Prüfen Sie diese Einstellungen und versuchen Sie es dann erneut. Wenn das nicht hilft, informieren Sie bitte den Betreiber dieser Installation.",
-                    "notConfigured": "Eine Einstellung fehlt. Füllen Sie die Einstellungen von {name} aus, speichern Sie sie und versuchen Sie es dann erneut."
+                    "notConfigured": "Eine Einstellung fehlt. Füllen Sie die Einstellungen von {name} aus, speichern Sie sie und versuchen Sie es dann erneut.",
+                    "notAMember": "Die App ist nicht mehr im Kanal, oder den Kanal gibt es nicht mehr. Laden Sie die App wieder ein und versuchen Sie es dann erneut."
                 }
             },
             "builtIn": "Eingebaut",
