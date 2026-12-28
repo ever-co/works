@@ -97,7 +97,7 @@ import { WorkKnowledgeUploadRepository } from '../database/repositories/work-kno
 import { WorkRepository } from '../database/repositories/work.repository';
 import { optionalTextWithoutNul } from '../utils/sanitize.util';
 import type { AttachedFile } from '../utils/attached-files';
-import { readTaskInputFiles } from './task-input-files';
+import { readTaskInputFiles, readTaskInputUploads, type TaskInputUpload } from './task-input-files';
 import { RepoConnectionRepository } from '../database/repositories/repo-connection.repository';
 import { WorkProposalRepository } from '../user-research/work-proposal.repository';
 import {
@@ -3365,6 +3365,19 @@ export class TasksService {
     ): Promise<AttachedFile[]> {
         const task = await this.getOne(userId, taskId, ownershipScope);
         return readTaskInputFiles(task, {
+            attachments: this.attachments,
+            uploads: this.workUploads,
+        });
+    }
+
+    /** The same files, with the Work upload behind each: what the run of a Task may open. */
+    async listInputUploads(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<TaskInputUpload[]> {
+        const task = await this.getOne(userId, taskId, ownershipScope);
+        return readTaskInputUploads(task, {
             attachments: this.attachments,
             uploads: this.workUploads,
         });

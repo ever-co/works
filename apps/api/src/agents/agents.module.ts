@@ -25,6 +25,7 @@ import {
     AGENT_DOMAIN_TOOL_SOURCES,
     AGENT_MCP_TOOL_SOURCE,
     SKILL_FILE_CONTENT_READER,
+    ATTACHED_FILE_READER,
     KB_DOCUMENT_READER,
     RUN_TASK_READER,
     WORK_ACTIVITY_READER,
@@ -249,6 +250,7 @@ import { AuthModule } from '../auth/auth.module';
 // this module is @Global(), so the agent-side AgentToolService's
 // @Optional() @Inject(SKILL_FILE_CONTENT_READER) resolves in production.
 import { SkillsModule as ApiSkillsModule } from '../skills/skills.module';
+import { AttachedFileReaderService } from './attached-file-reader.service';
 import { WorkActivityReaderService } from './work-activity-reader.service';
 // AW-20 P1 — backs the ROSTER_SKILL_BINDER binding below so a provisioned
 // roster agent arrives with its lane's suggested Skills already attached.
@@ -2814,6 +2816,8 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
         { provide: RUN_TASK_READER, useExisting: TaskRepository },
         WorkActivityReaderService,
         { provide: WORK_ACTIVITY_READER, useExisting: WorkActivityReaderService },
+        AttachedFileReaderService,
+        { provide: ATTACHED_FILE_READER, useExisting: AttachedFileReaderService },
         // AW-20 P1 — the seam roster provisioning attaches Skills through.
         // `@Optional()` at the consumer, so WITHOUT this binding a roster
         // is still provisioned and wired, just without its suggested
@@ -2827,6 +2831,7 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
         KB_DOCUMENT_READER,
         RUN_TASK_READER,
         WORK_ACTIVITY_READER,
+        ATTACHED_FILE_READER,
         ROSTER_SKILL_BINDER,
         AGENT_HEARTBEAT_TRIGGER,
         // Goals autonomy layer — GoalOrchestratorService cancels the Goal's

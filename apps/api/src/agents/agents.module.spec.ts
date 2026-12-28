@@ -42,6 +42,7 @@ jest.mock('@ever-works/agent/agents', () => ({
     // Skill files (#2080) — the uploads-spine content-reader seam.
     SKILL_FILE_CONTENT_READER: 'SKILL_FILE_CONTENT_READER',
     KB_DOCUMENT_READER: 'KB_DOCUMENT_READER',
+    ATTACHED_FILE_READER: 'ATTACHED_FILE_READER',
     RUN_TASK_READER: 'RUN_TASK_READER',
     WORK_ACTIVITY_READER: 'WORK_ACTIVITY_READER',
     // Panic controls (EW-778) — the global stop flag seam.
@@ -160,6 +161,7 @@ jest.mock('@ever-works/agent/policy', () => ({
 jest.mock('@ever-works/agent/services', () => ({
     KnowledgeBaseModule: class KnowledgeBaseModule {},
     KnowledgeBaseService: class KnowledgeBaseService {},
+    KnowledgeBaseBufferExtractorService: class KnowledgeBaseBufferExtractorService {},
     WorkOwnershipService: class WorkOwnershipService {},
 }));
 // Safety rails (AW-24) — the one gate every side-effectful action passes
@@ -213,6 +215,7 @@ import 'reflect-metadata';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AgentsModule } from './agents.module';
+import { AttachedFileReaderService } from './attached-file-reader.service';
 import { WorkActivityReaderService } from './work-activity-reader.service';
 import { EventIngestModule, IngestedEventRepository } from '@ever-works/agent/ingest';
 import { DigestModule, DigestService } from '@ever-works/agent/digest';
@@ -529,6 +532,15 @@ describe('api-side AgentsModule — domain chat-tool wiring', () => {
             useExisting: WorkActivityReaderService,
         });
         expect(meta('exports')).toContain('WORK_ACTIVITY_READER');
+    });
+
+    it('binds + exports ATTACHED_FILE_READER, without which getAttachedFile opens nothing', () => {
+        expect(meta('providers')).toContain(AttachedFileReaderService);
+        expect(meta('providers')).toContainEqual({
+            provide: 'ATTACHED_FILE_READER',
+            useExisting: AttachedFileReaderService,
+        });
+        expect(meta('exports')).toContain('ATTACHED_FILE_READER');
     });
 
     /**

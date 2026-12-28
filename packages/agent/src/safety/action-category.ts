@@ -59,6 +59,7 @@ export const ENTRY_POINT_CATEGORY: Readonly<Record<string, ActionCategory>> = Ob
     // second way to express it would be a second thing to get wrong.
     getActivity: 'read.internal',
     getKbDocument: 'read.internal',
+    getAttachedFile: 'read.internal',
     getSkillBody: 'read.internal',
     getSkillFile: 'read.internal',
     list_escalations: 'read.internal',

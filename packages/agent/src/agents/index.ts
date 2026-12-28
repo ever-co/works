@@ -101,6 +101,8 @@ export * from './agent-plugin-tools-facade';
 export * from './agent-tools-skill';
 export * from './agent-tools-skill-file';
 export * from './agent-tools-kb-document';
+export * from './agent-tools-attached-file';
+export * from './attached-file-text';
 export * from './run-task-works';
 export * from './agent-tools-activity';
 export * from './agent-tool.service';
