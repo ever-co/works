@@ -19,7 +19,7 @@ import {
     ValidateIf,
     ValidateNested,
 } from 'class-validator';
-import { Type } from 'class-transformer';
+import { Transform, Type, type TransformFnParams } from 'class-transformer';
 import {
     AGENT_GUARDRAIL_MODES,
     AgentAvatarMode,
@@ -564,6 +564,14 @@ export class UpdateAgentBudgetDto {
     capCents: number | null;
 }
 
+/** `?statuses=active,running` or a repeated param → a list; empty = no filter. */
+const toStatusList = ({ value }: TransformFnParams): unknown => {
+    if (value === undefined || value === null) return undefined;
+    const raw: unknown[] = Array.isArray(value) ? value : String(value).split(',');
+    const list = raw.map((entry) => String(entry).trim()).filter((entry) => entry.length > 0);
+    return list.length > 0 ? list : undefined;
+};
+
 export class ListAgentsQueryDto {
     @ApiProperty({
         required: false,
@@ -584,6 +592,17 @@ export class ListAgentsQueryDto {
     @IsOptional()
     @IsEnum(AgentStatus)
     status?: AgentStatus;
+
+    @ApiProperty({
+        required: false,
+        type: String,
+        description:
+            'Comma-separated statuses: Agents in ANY of them (`active,running` = switched on, busy or not). `status` wins when both are sent.',
+    })
+    @IsOptional()
+    @Transform(toStatusList)
+    @IsEnum(AgentStatus, { each: true })
+    statuses?: AgentStatus[];
 
     @ApiProperty({ required: false }) @IsOptional() @IsUUID() missionId?: string;
     @ApiProperty({ required: false }) @IsOptional() @IsUUID() ideaId?: string;
