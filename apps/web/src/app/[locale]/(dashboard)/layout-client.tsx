@@ -25,6 +25,7 @@ import {
     useCommandPalette,
 } from '@/components/command-palette/CommandPaletteProvider';
 import { WhatsNewPanel } from '@/components/whats-new/WhatsNewPanel';
+import { WhatsNewUnreadContext } from '@/components/whats-new/whats-new-unread-context';
 import { ChatProvider } from '@/components/ai/ChatProvider';
 import {
     ChatPanel,
@@ -214,6 +215,10 @@ export function DashboardLayoutClient({
     // panel's own responses — no polling (spec FR-31).
     const [whatsNewOpen, setWhatsNewOpen] = useState(false);
     const [whatsNewUnread, setWhatsNewUnread] = useState<number | null>(changelogUnreadCount);
+    const whatsNewUnreadShared = useMemo(
+        () => ({ unreadCount: whatsNewUnread, setUnreadCount: setWhatsNewUnread }),
+        [whatsNewUnread],
+    );
     const [onboardingOpenManually, setOnboardingOpenManually] = useState(false);
     // Server and first client render agree on "open" when there is no choice
     // yet; the effect below then closes it in a window too narrow for it.
@@ -796,7 +801,11 @@ export function DashboardLayoutClient({
                                                     <AnonymousAccountContext
                                                         value={saveAccountStrip}
                                                     >
-                                                        {children}
+                                                        <WhatsNewUnreadContext
+                                                            value={whatsNewUnreadShared}
+                                                        >
+                                                            {children}
+                                                        </WhatsNewUnreadContext>
                                                     </AnonymousAccountContext>
                                                 </ChatPanelProvider>
                                             </div>

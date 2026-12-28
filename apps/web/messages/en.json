@@ -5942,6 +5942,17 @@
             "error": {
                 "title": "Couldn't load updates.",
                 "retry": "Try again"
+            },
+            "page": {
+                "subtitle": "Everything we've shipped, newest first.",
+                "seeAll": "See all updates",
+                "copyLink": "Copy link to this update",
+                "linkCopied": "Link copied",
+                "copyFailed": "Couldn't copy the link",
+                "loadMore": "Load more",
+                "capReached": "That's the last {count} updates.",
+                "releaseNotes": "Read the release notes",
+                "unavailable": "That update isn't available on this version."
             }
         },
         "helpCenter": {
@@ -18784,7 +18795,8 @@
             "schedules": "Schedules",
             "deleteAccount": "Delete your account",
             "about": "About",
-            "onboarding": "Get started"
+            "onboarding": "Get started",
+            "whatsNew": "What's new"
         }
     },
     "api": {

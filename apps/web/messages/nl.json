@@ -5697,6 +5697,17 @@
             "error": {
                 "title": "De updates konden niet worden geladen.",
                 "retry": "Opnieuw proberen"
+            },
+            "page": {
+                "subtitle": "Alles wat we hebben uitgebracht, het nieuwste eerst.",
+                "seeAll": "Alle updates bekijken",
+                "copyLink": "Link naar deze update kopiëren",
+                "linkCopied": "Link gekopieerd",
+                "copyFailed": "Kon de link niet kopiëren",
+                "loadMore": "Meer laden",
+                "capReached": "Dit zijn de laatste {count} updates.",
+                "releaseNotes": "Lees de release-opmerkingen",
+                "unavailable": "Die update is niet beschikbaar in deze versie."
             }
         },
         "helpCenter": {
@@ -18607,7 +18618,8 @@
             "help": "Hulp",
             "deleteAccount": "Je account verwijderen",
             "about": "Info",
-            "onboarding": "Aan de slag"
+            "onboarding": "Aan de slag",
+            "whatsNew": "Wat is er nieuw"
         }
     },
     "api": {

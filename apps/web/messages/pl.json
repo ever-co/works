@@ -5697,6 +5697,17 @@
             "error": {
                 "title": "Nie udało się wczytać aktualizacji.",
                 "retry": "Spróbuj ponownie"
+            },
+            "page": {
+                "subtitle": "Wszystko, co wydaliśmy, od najnowszych.",
+                "seeAll": "Zobacz wszystkie aktualizacje",
+                "copyLink": "Kopiuj link do tej aktualizacji",
+                "linkCopied": "Skopiowano link",
+                "copyFailed": "Nie udało się skopiować linku",
+                "loadMore": "Załaduj więcej",
+                "capReached": "To ostatnie {count} aktualizacji.",
+                "releaseNotes": "Przeczytaj informacje o wydaniach",
+                "unavailable": "Ta aktualizacja nie jest dostępna w tej wersji."
             }
         },
         "helpCenter": {
@@ -18607,7 +18618,8 @@
             "help": "Pomoc",
             "deleteAccount": "Usuń swoje konto",
             "about": "O aplikacji",
-            "onboarding": "Pierwsze kroki"
+            "onboarding": "Pierwsze kroki",
+            "whatsNew": "Co nowego"
         }
     },
     "api": {

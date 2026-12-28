@@ -5697,6 +5697,17 @@
             "error": {
                 "title": "Güncellemeler yüklenemedi.",
                 "retry": "Tekrar dene"
+            },
+            "page": {
+                "subtitle": "Yayınladığımız her şey, en yenisi en üstte.",
+                "seeAll": "Tüm güncellemeleri gör",
+                "copyLink": "Bu güncellemenin bağlantısını kopyala",
+                "linkCopied": "Bağlantı kopyalandı",
+                "copyFailed": "Bağlantı kopyalanamadı",
+                "loadMore": "Daha fazla yükle",
+                "capReached": "Son {count} güncelleme bu kadar.",
+                "releaseNotes": "Sürüm notlarını oku",
+                "unavailable": "Bu güncelleme bu sürümde mevcut değil."
             }
         },
         "helpCenter": {
@@ -18607,7 +18618,8 @@
             "help": "Yardım",
             "deleteAccount": "Hesabınızı Silin",
             "about": "Hakkında",
-            "onboarding": "Başlarken"
+            "onboarding": "Başlarken",
+            "whatsNew": "Yenilikler"
         }
     },
     "api": {

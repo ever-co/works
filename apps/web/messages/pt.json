@@ -5697,6 +5697,17 @@
             "error": {
                 "title": "Não foi possível carregar as atualizações.",
                 "retry": "Tentar novamente"
+            },
+            "page": {
+                "subtitle": "Tudo o que lançamos, do mais recente ao mais antigo.",
+                "seeAll": "Ver todas as atualizações",
+                "copyLink": "Copiar o link desta atualização",
+                "linkCopied": "Link copiado",
+                "copyFailed": "Não foi possível copiar o link",
+                "loadMore": "Carregar mais",
+                "capReached": "Estas são as últimas {count} atualizações.",
+                "releaseNotes": "Ler as notas de versão",
+                "unavailable": "Esta atualização não está disponível nesta versão."
             }
         },
         "helpCenter": {
@@ -18607,7 +18618,8 @@
             "help": "Ajuda",
             "deleteAccount": "Excluir sua conta",
             "about": "Sobre",
-            "onboarding": "Primeiros passos"
+            "onboarding": "Primeiros passos",
+            "whatsNew": "Novidades"
         }
     },
     "api": {
