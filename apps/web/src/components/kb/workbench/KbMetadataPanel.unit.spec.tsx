@@ -296,6 +296,21 @@ describe('KbMetadataPanel', () => {
         });
     });
 
+    it('shows the locked banner for the reason the action names', async () => {
+        updateActionMock.mockResolvedValueOnce({
+            success: false,
+            error: 'This document is locked.',
+            problem: 'locked',
+        });
+
+        render(<KbMetadataPanel workId="work-1" document={doc()} />);
+        fireEvent.change(screen.getByTestId('kb-workbench-metadata-status-select'), {
+            target: { value: 'archived' },
+        });
+
+        expect(await screen.findByTestId('kb-workbench-metadata-locked-banner')).toBeTruthy();
+    });
+
     it('clicking a different class chip PATCHes { class }', async () => {
         updateActionMock.mockResolvedValueOnce({
             success: true,

@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Lock } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
-import { updateKbDocumentAction } from '@/app/actions/works/kb-document';
 import { lockKbDocumentAction, unlockKbDocumentAction } from '@/app/actions/works/kb-lock';
 import { KbGitHistoryModal } from './KbGitHistoryModal';
 import { KbAskWhyPanel } from './KbAskWhyPanel';
@@ -19,6 +18,8 @@ import {
     type KbLockMode,
 } from '@ever-works/contracts';
 import { classifyServerError } from '@/lib/kb/use-autosave-status';
+import type { KbActionResult } from '@/app/actions/works/kb-document-error';
+import { useNotSavedText, useSaveDocument } from './use-save-document';
 
 /** `UpdateKbDocumentDto` limits (`packages/agent/src/dto/kb.dto.ts`). */
 const KB_TAGS_MAX = 32;
@@ -256,6 +257,11 @@ function useInlineError() {
     return { error, setError: set };
 }
 
+function isLockedAnswer(result: KbActionResult<unknown>): boolean {
+    const kind = result.problem ?? classifyServerError(result.error);
+    return kind === 'locked';
+}
+
 interface SharedFieldArgs {
     workId: string;
     document: KbDocumentDto;
@@ -280,6 +286,8 @@ function ClassField({
     };
 }) {
     const { error, setError } = useInlineError();
+    const saveDocument = useSaveDocument(workId, document.id);
+    const notSavedText = useNotSavedText();
     const [pending, setPending] = useState(false);
 
     const onSelect = useCallback(
@@ -287,20 +295,24 @@ function ClassField({
             if (cls === document.class) return;
             setPending(true);
             setError(null);
-            const result = await updateKbDocumentAction({
-                workId,
-                docId: document.id,
-                body: { class: cls },
-            });
+            const result = await saveDocument({ class: cls });
             setPending(false);
             if (result.success && result.data) {
                 onPatched(result.data);
             } else {
-                setError(result.error ?? labels.saveFailed);
-                if (classifyServerError(result.error) === 'locked') onLocked?.();
+                setError(notSavedText(result, labels.saveFailed));
+                if (isLockedAnswer(result)) onLocked?.();
             }
         },
-        [workId, document.id, document.class, onPatched, setError, onLocked, labels.saveFailed],
+        [
+            saveDocument,
+            notSavedText,
+            document.class,
+            onPatched,
+            setError,
+            onLocked,
+            labels.saveFailed,
+        ],
     );
 
     return (
@@ -363,6 +375,8 @@ function TagsField({
     const [tags, setTags] = useState<string[]>(document.tags);
     const [input, setInput] = useState('');
     const { error, setError } = useInlineError();
+    const saveDocument = useSaveDocument(workId, document.id);
+    const notSavedText = useNotSavedText();
     const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const lastSavedRef = useRef<string[]>(document.tags);
     const pendingTagsRef = useRef<string[]>(document.tags);
@@ -383,19 +397,15 @@ function TagsField({
         const candidate = pendingTagsRef.current;
         if (sameTags(candidate, lastSavedRef.current)) return;
         setError(null);
-        const result = await updateKbDocumentAction({
-            workId,
-            docId: document.id,
-            body: { tags: candidate },
-        });
+        const result = await saveDocument({ tags: candidate });
         if (result.success && result.data) {
             lastSavedRef.current = result.data.tags;
             onPatched(result.data);
         } else {
-            setError(result.error ?? labels.saveFailed);
-            if (classifyServerError(result.error) === 'locked') onLocked?.();
+            setError(notSavedText(result, labels.saveFailed));
+            if (isLockedAnswer(result)) onLocked?.();
         }
-    }, [workId, document.id, onPatched, setError, onLocked, labels.saveFailed]);
+    }, [saveDocument, notSavedText, onPatched, setError, onLocked, labels.saveFailed]);
 
     const scheduleFlush = useCallback(
         (next: string[]) => {
@@ -533,6 +543,8 @@ function DescriptionField({
 }) {
     const [value, setValue] = useState<string>(document.description ?? '');
     const { error, setError } = useInlineError();
+    const saveDocument = useSaveDocument(workId, document.id);
+    const notSavedText = useNotSavedText();
     const lastSavedRef = useRef<string>(document.description ?? '');
     const pendingRef = useRef<string>(document.description ?? '');
     const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -561,19 +573,15 @@ function DescriptionField({
         const candidate = pendingRef.current;
         if (candidate === lastSavedRef.current) return;
         const body = candidate === '' ? null : candidate;
-        const result = await updateKbDocumentAction({
-            workId,
-            docId: document.id,
-            body: { description: body },
-        });
+        const result = await saveDocument({ description: body });
         if (result.success && result.data) {
             lastSavedRef.current = result.data.description ?? '';
             onPatched(result.data);
         } else {
-            setError(result.error ?? labels.saveFailed);
-            if (classifyServerError(result.error) === 'locked') onLocked?.();
+            setError(notSavedText(result, labels.saveFailed));
+            if (isLockedAnswer(result)) onLocked?.();
         }
-    }, [workId, document.id, onPatched, setError, onLocked, labels.saveFailed]);
+    }, [saveDocument, notSavedText, onPatched, setError, onLocked, labels.saveFailed]);
 
     const schedule = useCallback(
         (next: string) => {
@@ -641,24 +649,30 @@ function StatusField({
     };
 }) {
     const { error, setError } = useInlineError();
+    const saveDocument = useSaveDocument(workId, document.id);
+    const notSavedText = useNotSavedText();
 
     const onChange = useCallback(
         async (status: KbDocumentStatus) => {
             if (status === document.status) return;
             setError(null);
-            const result = await updateKbDocumentAction({
-                workId,
-                docId: document.id,
-                body: { status },
-            });
+            const result = await saveDocument({ status });
             if (result.success && result.data) {
                 onPatched(result.data);
             } else {
-                setError(result.error ?? labels.saveFailed);
-                if (classifyServerError(result.error) === 'locked') onLocked?.();
+                setError(notSavedText(result, labels.saveFailed));
+                if (isLockedAnswer(result)) onLocked?.();
             }
         },
-        [workId, document.id, document.status, onPatched, setError, onLocked, labels.saveFailed],
+        [
+            saveDocument,
+            notSavedText,
+            document.status,
+            onPatched,
+            setError,
+            onLocked,
+            labels.saveFailed,
+        ],
     );
 
     return (
@@ -824,6 +838,8 @@ function LanguageField({
 }) {
     const [value, setValue] = useState<string>(document.language || '');
     const { error, setError } = useInlineError();
+    const saveDocument = useSaveDocument(workId, document.id);
+    const notSavedText = useNotSavedText();
     const lastSavedRef = useRef<string>(document.language || '');
     const pendingRef = useRef<string>(document.language || '');
     const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -849,19 +865,23 @@ function LanguageField({
             setError(labels.invalid);
             return;
         }
-        const result = await updateKbDocumentAction({
-            workId,
-            docId: document.id,
-            body: { language: candidate },
-        });
+        const result = await saveDocument({ language: candidate });
         if (result.success && result.data) {
             lastSavedRef.current = result.data.language;
             onPatched(result.data);
         } else {
-            setError(result.error ?? labels.saveFailed);
-            if (classifyServerError(result.error) === 'locked') onLocked?.();
+            setError(notSavedText(result, labels.saveFailed));
+            if (isLockedAnswer(result)) onLocked?.();
         }
-    }, [workId, document.id, onPatched, setError, onLocked, labels.invalid, labels.saveFailed]);
+    }, [
+        saveDocument,
+        notSavedText,
+        onPatched,
+        setError,
+        onLocked,
+        labels.invalid,
+        labels.saveFailed,
+    ]);
 
     const schedule = useCallback(
         (next: string) => {
