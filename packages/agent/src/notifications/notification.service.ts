@@ -90,7 +90,7 @@ const MISSION_BLOCKED_CAUSES: Readonly<Record<string, string>> = {
 const MISSION_BLOCKED_OTHER_CAUSE = 'its last run failed';
 
 /** A sender writes this field: anything but a bare address is not repeated. */
-const EMAIL_ADDRESS = /^[^\s@<>]{1,64}@[^\s@<>/]{1,255}$/;
+const EMAIL_ADDRESS = /^[^\s@<>()[\]\\,;:"/]{1,64}@[^\s@<>()[\]\\,;:"/]{1,255}$/;
 
 /** One key per run, so a run that moves its Task twice is told once. */
 function agentTaskCompletedKey(runId: string): string {

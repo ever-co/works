@@ -871,7 +871,15 @@ describe('NotificationService', () => {
 
         it.each([
             ['ada@example.com', 'An email from ada@example.com arrived for Nova.'],
+            [
+                'ada.lovelace+news@mail.example.com',
+                'An email from ada.lovelace+news@mail.example.com arrived for Nova.',
+            ],
             ['Click https://bad.example', 'An email from an unknown sender arrived for Nova.'],
+            [
+                'https://bad.example/a@b.example',
+                'An email from an unknown sender arrived for Nova.',
+            ],
         ])('repeats %s only when it is an address', async (from, message) => {
             const { service, repository } = build();
 
