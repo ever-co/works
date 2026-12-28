@@ -18,6 +18,7 @@ import {
     taskReservedLabelsEnforced,
     TASK_RESERVED_LABELS_ENFORCED_ENV,
     type GateStatus,
+    type RecordListView,
     type ReservedTaskLabelChange,
     type TaskAcceptanceCheck,
     type TaskExtraRepo,
@@ -36,7 +37,13 @@ import type { TaskApprover } from '../entities/task-approver.entity';
 import { Mission } from '../entities/mission.entity';
 import { Team } from '../entities/team.entity';
 import { Goal } from '../entities/goal.entity';
-import { TaskRepository, type ListTasksFilter } from '../database/repositories/task.repository';
+import {
+    TaskRepository,
+    type ListTasksFilter,
+    type TaskName,
+    type TaskReader,
+    type TaskSubtaskCount,
+} from '../database/repositories/task.repository';
 import {
     TaskAssigneeRepository,
     TaskApproverRepository,
@@ -768,6 +775,53 @@ export class TasksService {
             ownershipScope,
         );
         return this.tasks.findVisibleFiltered(context, view, filter, ownershipScope);
+    }
+
+    /**
+     * Who reads the family of the Tasks of a list: the parent and the sub-tasks of a shared Task
+     * may belong to anyone, so every view but `mine` reads all the caller may see.
+     */
+    private async familyReader(
+        userId: string,
+        view: RecordListView | undefined,
+        scope?: OwnershipScope,
+    ): Promise<TaskReader> {
+        const isOwnerList = view === undefined || view === 'mine';
+        if (isOwnerList || !this.accessPolicy) return { userId, scope };
+        const context = await this.accessPolicy.contextFor({ kind: 'user', userId }, scope);
+        return { context, view: 'organization', scope };
+    }
+
+    /** Done and all direct sub-tasks of each of these Tasks, counted in one read. */
+    async countSubtasks(
+        userId: string,
+        parentIds: string[],
+        opts: { view?: RecordListView; includeHidden?: boolean } = {},
+        scope?: OwnershipScope,
+    ): Promise<Map<string, TaskSubtaskCount>> {
+        const reader = await this.familyReader(userId, opts.view, scope);
+        return this.tasks.countSubtasks(reader, parentIds, { includeHidden: opts.includeHidden });
+    }
+
+    /** The names of these Tasks by id, without the ones the caller may not see. */
+    async findNames(
+        userId: string,
+        ids: string[],
+        view?: RecordListView,
+        scope?: OwnershipScope,
+    ): Promise<Map<string, TaskName>> {
+        const reader = await this.familyReader(userId, view, scope);
+        const rows = await this.tasks.findNames(reader, ids);
+        return new Map(rows.map(({ id, slug, title }) => [id, { id, slug, title }]));
+    }
+
+    /**
+     * When each of these recurring Tasks last made a Task.
+     *
+     * @internal Unscoped: pass only templates that {@link list} returned to the caller.
+     */
+    async findLastOccurrences(templateIds: string[]): Promise<Map<string, Date>> {
+        return this.tasks.findLastOccurrences(templateIds);
     }
 
     /**
