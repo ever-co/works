@@ -18,11 +18,12 @@ const FLEET_RUNNER_PREFIX = 'fleet-node:';
 const CLOSED_STATUSES: ReadonlySet<TaskStatus> = new Set([TaskStatus.DONE, TaskStatus.CANCELLED]);
 
 /**
- * - An answer in the chat of a Task is read there.
- * - A delegated run reports to the Agent that started it.
+ * - An answer in the chat of a Task is not the work on the Task.
+ * - A run with a narrowed scope is a review, or work another Agent handed on
+ *   and gets the result of.
  * - A failed run on a person's own computer already files an Inbox notice.
  */
-function isToldElsewhere(run: AgentRun): boolean {
+function isLeftOut(run: AgentRun): boolean {
     const isDelegated = Boolean(run.delegationScope);
     const isOnOwnComputer = run.runnerKind?.startsWith(FLEET_RUNNER_PREFIX) ?? false;
     return run.triggerKind !== 'task' || isDelegated || isOnOwnComputer;
@@ -58,7 +59,7 @@ export class AgentTaskFailedListener {
         }
         try {
             const run = await this.runs.findById(event.runId);
-            if (!run?.taskId || isToldElsewhere(run)) {
+            if (!run?.taskId || isLeftOut(run)) {
                 return;
             }
             const task = await this.tasks.findById(run.taskId);
