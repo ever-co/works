@@ -19,6 +19,7 @@ import { accountRequiredKey } from '../anonymous/account-required';
 import { gotNoAnswer, NoAnswerError } from '../no-answer-error';
 import { failureTextKey, failureWithoutReason } from './answer-without-reason';
 import { PAGE_LOCALE_HEADER, pageLocaleOf } from './page-locale';
+import { signInBrowser } from './sign-in-browser';
 
 export class ApiResponseError extends Error {
     constructor(
@@ -179,6 +180,7 @@ async function callApi<T>(
             : parseWorkspaceSelector(requestHeaders.get(BROWSER_WORKSPACE_SCOPE_HEADER));
     const frontendUrl = await getFrontendUrl();
     const pageLocale = pageLocaleOf(requestHeaders);
+    const browser = signInBrowser(endpoint, requestHeaders);
     const t = await getTranslations('api.errors');
 
     const doFetch = async (authToken?: string) => {
@@ -189,6 +191,9 @@ async function callApi<T>(
         reqHeaders.set(API_SCOPE_HEADER, toApiScopeHeader(selectedScope));
         if (pageLocale) {
             reqHeaders.set(PAGE_LOCALE_HEADER, pageLocale);
+        }
+        if (browser) {
+            reqHeaders.set('User-Agent', browser);
         }
 
         if (authToken) {

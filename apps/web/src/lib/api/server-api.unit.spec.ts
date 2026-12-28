@@ -101,6 +101,20 @@ describe('serverFetch workspace scope transport', () => {
         expect(new Headers(init?.headers).get('x-ever-locale')).toBe('ar');
     });
 
+    it('tells the API which browser signs in, and keeps it out of all other calls', async () => {
+        headersMock.mockResolvedValue(
+            new Headers({ host: 'app.example', 'user-agent': 'Firefox/140.0' }),
+        );
+        const call = { method: 'POST', body: '{}', publicRouteScope: 'personal' } as const;
+
+        await serverFetch('/auth/login', call);
+        await serverFetch('/works/public', call);
+
+        const [signIn, other] = vi.mocked(fetch).mock.calls.map(([, init]) => init?.headers);
+        expect(new Headers(signIn).get('user-agent')).toBe('Firefox/140.0');
+        expect(new Headers(other).has('user-agent')).toBe(false);
+    });
+
     it('sends no language when the page names none of ours', async () => {
         headersMock.mockResolvedValue(new Headers({ host: 'app.example' }));
 
