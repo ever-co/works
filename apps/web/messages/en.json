@@ -10362,7 +10362,7 @@
                         "skip": "Skip duplicates (recommended)",
                         "update": "Update existing items",
                         "skipHint": "Duplicate rows to skip: {count}",
-                        "updateHint": "Existing items to overwrite: {count}",
+                        "updateHint": "Existing items to update: {count}",
                         "updateKeeps": "What the file has no column for stays as it is. An empty cell takes the value away.",
                         "status": "Default status for new items",
                         "pending": "Pending",

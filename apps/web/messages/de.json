@@ -10106,7 +10106,7 @@
                         "skip": "Duplikate überspringen (empfohlen)",
                         "update": "Vorhandene Einträge aktualisieren",
                         "skipHint": "Zu überspringende doppelte Zeilen: {count}",
-                        "updateHint": "Zu überschreibende Einträge: {count}",
+                        "updateHint": "Zu aktualisierende Einträge: {count}",
                         "updateKeeps": "Wofür die Datei keine Spalte hat, bleibt unverändert. Eine leere Zelle entfernt den Wert.",
                         "status": "Standardstatus für neue Einträge",
                         "pending": "Ausstehend",

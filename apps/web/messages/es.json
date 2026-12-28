@@ -10106,7 +10106,7 @@
                         "skip": "Omitir duplicados (recomendado)",
                         "update": "Actualizar los elementos existentes",
                         "skipHint": "Filas duplicadas que se omiten: {count}",
-                        "updateHint": "Elementos existentes que se sobrescriben: {count}",
+                        "updateHint": "Elementos existentes que se actualizan: {count}",
                         "updateKeeps": "Lo que no tiene columna en el archivo se queda como está. Una celda vacía quita el valor.",
                         "status": "Estado predeterminado de los elementos nuevos",
                         "pending": "Pendiente",

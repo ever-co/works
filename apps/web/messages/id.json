@@ -9838,7 +9838,7 @@
                         "skip": "Lewati duplikat (disarankan)",
                         "update": "Perbarui item yang sudah ada",
                         "skipHint": "Baris duplikat yang dilewati: {count}",
-                        "updateHint": "Item yang akan ditimpa: {count}",
+                        "updateHint": "Item yang akan diperbarui: {count}",
                         "updateKeeps": "Yang tidak punya kolom di file tetap seperti semula. Sel kosong menghapus nilainya.",
                         "status": "Status bawaan untuk item baru",
                         "pending": "Menunggu",

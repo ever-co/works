@@ -9838,7 +9838,7 @@
                         "skip": "Duplicaten overslaan (aanbevolen)",
                         "update": "Bestaande items bijwerken",
                         "skipHint": "Dubbele rijen die worden overgeslagen: {count}",
-                        "updateHint": "Bestaande items die worden overschreven: {count}",
+                        "updateHint": "Bestaande items die worden bijgewerkt: {count}",
                         "updateKeeps": "Wat geen kolom in het bestand heeft, blijft zoals het is. Een lege cel haalt de waarde weg.",
                         "status": "Standaardstatus voor nieuwe items",
                         "pending": "In afwachting",

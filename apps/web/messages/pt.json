@@ -9838,7 +9838,7 @@
                         "skip": "Ignorar duplicados (recomendado)",
                         "update": "Atualizar itens existentes",
                         "skipHint": "Linhas duplicadas a ignorar: {count}",
-                        "updateHint": "Itens existentes a sobrescrever: {count}",
+                        "updateHint": "Itens existentes a atualizar: {count}",
                         "updateKeeps": "O que não tem coluna no ficheiro fica como está. Uma célula vazia retira o valor.",
                         "status": "Status padrão dos novos itens",
                         "pending": "Pendente",
