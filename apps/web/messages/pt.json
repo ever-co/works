@@ -13610,6 +13610,7 @@
             "mentions": {
                 "noMatch": "Nenhum agente ou colega de equipe corresponde a \"{query}\".",
                 "noMatchHint": "Continue digitando ou pressione Esc para deixar como texto.",
+                "loadFailed": "Não foi possível carregar os nomes.",
                 "pickerHint": "↑↓ mover · ↵ inserir · Esc ✕",
                 "pickerLabel": "Agentes e colegas de equipe para mencionar",
                 "loading": "Procurando…",

@@ -13850,6 +13850,7 @@
             "mentions": {
                 "noMatch": "Aucun agent ni coéquipier ne correspond à « {query} ».",
                 "noMatchHint": "Continuez à taper, ou appuyez sur Échap pour le laisser en texte.",
+                "loadFailed": "Impossible de charger les noms.",
                 "pickerHint": "↑↓ déplacer · ↵ insérer · Échap ✕",
                 "pickerLabel": "Agents et coéquipiers à mentionner",
                 "loading": "Recherche…",

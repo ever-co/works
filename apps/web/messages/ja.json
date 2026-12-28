@@ -13610,6 +13610,7 @@
             "mentions": {
                 "noMatch": "「{query}」に一致するエージェントやチームメンバーはいません。",
                 "noMatchHint": "入力を続けるか、Esc を押してテキストのままにします。",
+                "loadFailed": "名前を読み込めませんでした。",
                 "pickerHint": "↑↓ 移動 · ↵ 挿入 · Esc ✕",
                 "pickerLabel": "メンションするエージェントとチームメンバー",
                 "loading": "検索中…",

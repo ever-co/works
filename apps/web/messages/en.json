@@ -14348,6 +14348,7 @@
             "mentions": {
                 "noMatch": "No agent or teammate matches \"{query}\".",
                 "noMatchHint": "Keep typing, or press esc to leave it as text.",
+                "loadFailed": "The names could not be loaded.",
                 "pickerHint": "↑↓ move · ↵ insert · esc ✕",
                 "pickerLabel": "Agents and teammates to mention",
                 "loading": "Looking…",

@@ -13610,6 +13610,7 @@
             "mentions": {
                 "noMatch": "\"{query}\" ile eşleşen ajan veya ekip arkadaşı yok.",
                 "noMatchHint": "Yazmaya devam edin ya da metin olarak bırakmak için Esc tuşuna basın.",
+                "loadFailed": "Adlar yüklenemedi.",
                 "pickerHint": "↑↓ gezin · ↵ ekle · Esc ✕",
                 "pickerLabel": "Bahsedilecek ajanlar ve ekip arkadaşları",
                 "loading": "Aranıyor…",

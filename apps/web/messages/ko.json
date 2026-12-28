@@ -13610,6 +13610,7 @@
             "mentions": {
                 "noMatch": "\"{query}\"와(과) 일치하는 에이전트나 팀원이 없습니다.",
                 "noMatchHint": "계속 입력하거나 Esc를 눌러 텍스트로 남겨 두세요.",
+                "loadFailed": "이름을 불러오지 못했습니다.",
                 "pickerHint": "↑↓ 이동 · ↵ 삽입 · Esc ✕",
                 "pickerLabel": "멘션할 에이전트와 팀원",
                 "loading": "찾는 중…",

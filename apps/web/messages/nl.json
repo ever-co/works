@@ -13610,6 +13610,7 @@
             "mentions": {
                 "noMatch": "Geen agent of teamgenoot komt overeen met \"{query}\".",
                 "noMatchHint": "Typ verder, of druk op Esc om het als tekst te laten staan.",
+                "loadFailed": "De namen konden niet worden geladen.",
                 "pickerHint": "↑↓ verplaatsen · ↵ invoegen · Esc ✕",
                 "pickerLabel": "Agenten en teamgenoten om te vermelden",
                 "loading": "Zoeken…",

@@ -13850,6 +13850,7 @@
             "mentions": {
                 "noMatch": "Kein Agent und kein Teammitglied passt zu „{query}“.",
                 "noMatchHint": "Tippen Sie weiter oder drücken Sie Esc, um es als Text zu lassen.",
+                "loadFailed": "Die Namen konnten nicht geladen werden.",
                 "pickerHint": "↑↓ bewegen · ↵ einfügen · Esc ✕",
                 "pickerLabel": "Agenten und Teammitglieder zum Erwähnen",
                 "loading": "Suche…",

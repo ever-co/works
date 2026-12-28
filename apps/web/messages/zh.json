@@ -13610,6 +13610,7 @@
             "mentions": {
                 "noMatch": "没有与“{query}”匹配的智能体或队友。",
                 "noMatchHint": "继续输入，或按 Esc 保留为文本。",
+                "loadFailed": "无法加载名称。",
                 "pickerHint": "↑↓ 移动 · ↵ 插入 · Esc ✕",
                 "pickerLabel": "可提及的智能体和队友",
                 "loading": "正在查找…",

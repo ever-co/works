@@ -13610,6 +13610,7 @@
             "mentions": {
                 "noMatch": "Không có Agent hoặc đồng đội nào khớp với \"{query}\".",
                 "noMatchHint": "Tiếp tục gõ, hoặc nhấn Esc để giữ nguyên dạng văn bản.",
+                "loadFailed": "Không thể tải danh sách tên.",
                 "pickerHint": "↑↓ di chuyển · ↵ chèn · Esc ✕",
                 "pickerLabel": "Agent và đồng đội để nhắc đến",
                 "loading": "Đang tìm…",

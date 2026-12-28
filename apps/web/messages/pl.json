@@ -13610,6 +13610,7 @@
             "mentions": {
                 "noMatch": "Żaden agent ani członek zespołu nie pasuje do „{query}”.",
                 "noMatchHint": "Pisz dalej albo naciśnij Esc, aby zostawić to jako tekst.",
+                "loadFailed": "Nie udało się wczytać nazw.",
                 "pickerHint": "↑↓ przesuń · ↵ wstaw · Esc ✕",
                 "pickerLabel": "Agenci i członkowie zespołu do wspomnienia",
                 "loading": "Szukanie…",
