@@ -478,6 +478,7 @@ An Agent that works on the Task is told the name, type and size of each file att
 - A picture or a scan has no text to read. The Agent says so: paste the part that matters into the description or the chat.
 - It opens the files of the Task it works on only while the person the run belongs to can see the Task and view its Work.
 - It is also told of the files of the Task's [Mission](./missions.md#attachments) and Idea, and of the ones on its own page, and opens them in the same way.
+- A sub-task gets the files of the Task above it too, up to three Tasks up. Put the price list on the main Task once, and the Agent of each part can read it. A Task above that belongs to somebody else or to another Organization stays closed.
 - A run on one of your own computers still gets the names only.
 
 ## Scheduling a Task: Run once, Scheduled, Recurring

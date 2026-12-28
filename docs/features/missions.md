@@ -262,6 +262,7 @@ The same affordance exists earlier in the flow: the prompt composer on `/mission
 **What the files are used for.** Add your market study, and the Ideas and the work can follow it:
 
 - An Agent that works on a Task of this Mission is told the name, type and size of each file and opens the ones it needs with its `getAttachedFile` tool. It gets only the files of a Mission that belongs to the person the run belongs to. [What an Agent can read](./tasks.md#files-for-the-agent) is the same as for the files of a Task.
+- An Agent that belongs to this Mission gets them on its own runs as well, such as a scheduled run or a Task that is in no Mission, Idea or Work.
 - When the Mission generates Ideas, the names of its files are part of the request. The content is not, so put what every Idea must respect into the description of the Mission.
 - A run on an App Work is not told of these files, because such a run reads code that others wrote.
 

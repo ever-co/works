@@ -25,7 +25,7 @@
 | `getActivity`     | Read the last activity entries of the Agent's own Work                                               | (none — the person of the run must be able to view the Work) | 1 DB read; capped output                                     |
 | `getMissionState` | Read state summary of a Mission the Agent has access to                                              | (none — must be in Agent's scope)                            | 1 DB read                                                    |
 | `getKbDocument`   | Read a document of the Agent's own Work, or list them                                                | (none — the person of the run must be able to view the Work) | a few DB reads                                               |
-| `getAttachedFile` | Read a file of the run's Task, its Mission or Idea, the conversation it answers, or the Agent's page | (none — the person of the run must be able to view the Work) | a few DB reads + 1 storage read                              |
+| `getAttachedFile` | Read a file of the run's Task or one above, the Mission or Idea, the conversation, the Agent's page  | (none — the person of the run must be able to view the Work) | a few DB reads + 1 storage read                              |
 | `getSkillBody`    | Fetch the full body of a Skill (progressive disclosure)                                              | (none — must be in active set for this Agent)                | 1 DB or Git read                                             |
 | `searchWeb`       | Web search via the active search plugin                                                              | `permissions.canCallExternalTools` AND plugin enabled        | 1 plugin call + 1 PluginUsageEvent                           |
 | `screenshot`      | Capture a screenshot of a URL via the active screenshot plugin                                       | same                                                         | same                                                         |
@@ -326,7 +326,8 @@ The text comes from the extractor the Knowledge base uses (PDF, Word, Excel, Pow
 
 - the input files of the Task the run works on. Each call looks the file up again through that Task, as the person the run belongs to, and reads the bytes only while that person may view the Work,
 - the files people sent in the conversation the run answers, those of the last 50 messages with a file. Each call goes from the answered message to its conversation, which must belong to the person of the run, and takes only uploads of the message's author in the workspace of that conversation. A message that joins a running reply belongs to the same conversation, so its files can be opened too,
-- the files of the Mission and the Idea of that Task, when the Mission or the Idea belongs to the person of the run,
+- the input files of up to three Tasks above it, looked up in the same way. The way up ends at a Task that belongs to somebody else or to another Organization,
+- the files of the Mission and the Idea of that Task, when the Mission or the Idea belongs to the person of the run. Without a Task, or with one that has no Mission, Idea or Work, those of the Agent, unless the Task is not part of the Agent's Work,
 - the files on the Agent's own page, except in a Task that is not part of the Agent's Work.
 
 A run on an App Work opens the files of its Task and of its conversation only, because it reads code that others wrote.
