@@ -678,6 +678,16 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/tasks/templates/:id",
+			"file": "apps/web/src/app/[locale]/(dashboard)/tasks/templates/[id]/page.tsx",
+			"source": "router"
+		},
+		{
+			"path": "/:locale/tasks/templates/new",
+			"file": "apps/web/src/app/[locale]/(dashboard)/tasks/templates/new/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/tasks/triggers",
 			"file": "apps/web/src/app/[locale]/(dashboard)/tasks/triggers/page.tsx",
 			"source": "router"
