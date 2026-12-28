@@ -5069,7 +5069,7 @@
                 },
                 "loading": "Der Kalender wird geladen…",
                 "failedTitle": "Der Kalender konnte nicht geladen werden",
-                "failedBody": "Es wurde nichts geändert, und die Liste funktioniert weiter. Versuche es gleich noch einmal.",
+                "failedBody": "Es wurde nichts geändert, und die Liste funktioniert weiter. Versuchen Sie es gleich noch einmal.",
                 "emptyWeek": "In dieser Woche läuft nichts",
                 "emptyMonth": "In diesem Monat läuft nichts",
                 "nextAt": "Der nächste geplante Zeitpunkt ist {when}.",
