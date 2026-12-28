@@ -740,10 +740,16 @@
                 "action": "Hubungkan Slack",
                 "close": "Tutup",
                 "enable": "Aktifkan Slack",
-                "enabled": "Slack terhubung",
-                "enabledToast": "Slack berhasil dihubungkan",
+                "enabled": "Slack sudah diaktifkan.",
+                "enabledToast": "Slack sudah diaktifkan",
                 "enableFailed": "Slack tidak dapat diaktifkan. Harap coba lagi.",
-                "advancedSettings": "Pengaturan lanjutan"
+                "advancedSettings": "Pengaturan lanjutan",
+                "checking": "Memeriksa koneksi…",
+                "tokenMissing": "Tambahkan token di atas dan simpan untuk menghubungkannya.",
+                "tokenRefused": "Slack tidak menerima token. Masukkan yang baru di atas dan simpan.",
+                "notChecked": "Koneksi tidak dapat diperiksa sekarang. Anda dapat melanjutkan dan mencobanya nanti.",
+                "connectedTo": "Terhubung ke {workspace}.",
+                "opensInNewTab": "(terbuka di tab baru)"
             },
             "discord": {
                 "name": "Discord",

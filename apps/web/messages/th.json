@@ -740,10 +740,16 @@
                 "action": "เชื่อมต่อ Slack",
                 "close": "ปิด",
                 "enable": "เปิดใช้งาน Slack",
-                "enabled": "เชื่อมต่อ Slack อยู่",
-                "enabledToast": "เชื่อมต่อ Slack แล้ว",
+                "enabled": "เปิดใช้ Slack แล้ว",
+                "enabledToast": "เปิดใช้ Slack แล้ว",
                 "enableFailed": "เปิดใช้งาน Slack ไม่สำเร็จ โปรดลองอีกครั้ง",
-                "advancedSettings": "การตั้งค่าขั้นสูง"
+                "advancedSettings": "การตั้งค่าขั้นสูง",
+                "checking": "กำลังตรวจสอบการเชื่อมต่อ…",
+                "tokenMissing": "เพิ่มโทเค็นด้านบนแล้วบันทึกเพื่อเชื่อมต่อ",
+                "tokenRefused": "Slack ไม่ยอมรับโทเค็น ใส่โทเค็นใหม่ด้านบนแล้วบันทึก",
+                "notChecked": "ตรวจสอบการเชื่อมต่อไม่ได้ในตอนนี้ คุณไปต่อได้และลองใหม่ภายหลัง",
+                "connectedTo": "เชื่อมต่อกับ {workspace} แล้ว",
+                "opensInNewTab": "(เปิดในแท็บใหม่)"
             },
             "discord": {
                 "name": "Discord",

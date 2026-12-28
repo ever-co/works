@@ -740,10 +740,16 @@
                 "action": "Подключить Slack",
                 "close": "Закрыть",
                 "enable": "Включить Slack",
-                "enabled": "Slack подключён",
-                "enabledToast": "Slack подключён",
+                "enabled": "Slack включён.",
+                "enabledToast": "Slack включён",
                 "enableFailed": "Не удалось включить Slack. Попробуйте ещё раз.",
-                "advancedSettings": "Дополнительные настройки"
+                "advancedSettings": "Дополнительные настройки",
+                "checking": "Проверяем подключение…",
+                "tokenMissing": "Добавьте токен выше и сохраните его, чтобы подключиться.",
+                "tokenRefused": "Slack не принял токен. Введите новый выше и сохраните его.",
+                "notChecked": "Сейчас проверить подключение не удалось. Можно продолжить и попробовать позже.",
+                "connectedTo": "Подключено к {workspace}.",
+                "opensInNewTab": "(откроется в новой вкладке)"
             },
             "discord": {
                 "name": "Discord",

@@ -103,6 +103,23 @@ export async function updatePluginSettings(
     }
 }
 
+export type PluginConnectionCheck =
+    | { isConnected: true; details?: Record<string, unknown> }
+    | { isConnected: false; code?: string };
+
+/**
+ * Asks the service behind a plugin whether the saved settings work. Without a `code` nobody knows:
+ * the check itself did not get through.
+ */
+export async function checkPluginConnection(pluginId: string): Promise<PluginConnectionCheck> {
+    try {
+        const { details } = await pluginsAPI.validateConnection(pluginId);
+        return { isConnected: true, details };
+    } catch (error) {
+        return { isConnected: false, code: codeOf(error) };
+    }
+}
+
 /**
  * Enable a plugin for a work
  */

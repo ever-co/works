@@ -740,10 +740,16 @@
                 "action": "Slack verbinden",
                 "close": "Schließen",
                 "enable": "Slack aktivieren",
-                "enabled": "Slack ist verbunden",
-                "enabledToast": "Slack verbunden",
+                "enabled": "Slack ist eingeschaltet.",
+                "enabledToast": "Slack ist eingeschaltet",
                 "enableFailed": "Slack konnte nicht aktiviert werden. Bitte versuchen Sie es erneut.",
-                "advancedSettings": "Erweiterte Einstellungen"
+                "advancedSettings": "Erweiterte Einstellungen",
+                "checking": "Die Verbindung wird geprüft…",
+                "tokenMissing": "Tragen Sie oben ein Token ein und speichern Sie es, um die Verbindung herzustellen.",
+                "tokenRefused": "Slack hat das Token nicht angenommen. Tragen Sie oben ein neues ein und speichern Sie es.",
+                "notChecked": "Die Verbindung konnte jetzt nicht geprüft werden. Sie können weitermachen und es später versuchen.",
+                "connectedTo": "Verbunden mit {workspace}.",
+                "opensInNewTab": "(öffnet in einem neuen Tab)"
             },
             "discord": {
                 "name": "Discord",

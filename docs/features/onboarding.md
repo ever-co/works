@@ -261,8 +261,12 @@ Connect the chat workspace your team lives in, so you can follow the
 platform, and in Slack also talk to it, without leaving the conversation.
 
 - **Slack** — expand the card to enter the connector's settings and enable
-  it in place, without leaving the wizard. A link to the full plugin
-  settings page is offered as well.
+  it in place, without leaving the wizard. Once it is enabled, the card asks
+  Slack whether it accepts the token, and again after each save: it says
+  **Connected to** and the name of the workspace, or what is still missing.
+  A token of the installation counts too. When Slack can't be asked, the card
+  says so and you can go on. A link to the full plugin settings page opens in
+  a new tab.
 - **Discord** — expand the card, paste the webhook URL of a channel
   (in Discord: the settings of the channel → **Integrations** →
   **Webhooks**) and press **Connect and send a test message**. The channel
@@ -273,7 +277,7 @@ platform, and in Slack also talk to it, without leaving the conversation.
   it in **Settings → Notifications**.
 
 If your installation ships without the Slack connector, its card links out
-to **Settings → Plugins** instead of connecting inline. Without the
+to **Settings → Plugins** in a new tab instead of connecting inline. Without the
 `discord-channel` plugin, the Discord card says so and offers no button.
 
 ### Step 10 — Plugins & Integrations {#step-9--plugins--integrations}

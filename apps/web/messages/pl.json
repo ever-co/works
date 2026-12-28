@@ -740,10 +740,16 @@
                 "action": "Połącz Slacka",
                 "close": "Zamknij",
                 "enable": "Włącz Slacka",
-                "enabled": "Slack jest połączony",
-                "enabledToast": "Połączono Slacka",
+                "enabled": "Slack jest włączony.",
+                "enabledToast": "Slack jest włączony",
                 "enableFailed": "Nie udało się włączyć Slacka. Spróbuj ponownie.",
-                "advancedSettings": "Ustawienia zaawansowane"
+                "advancedSettings": "Ustawienia zaawansowane",
+                "checking": "Sprawdzanie połączenia…",
+                "tokenMissing": "Dodaj token powyżej i zapisz go, aby się połączyć.",
+                "tokenRefused": "Slack nie przyjął tokenu. Wpisz nowy powyżej i zapisz go.",
+                "notChecked": "Nie udało się teraz sprawdzić połączenia. Możesz przejść dalej i spróbować później.",
+                "connectedTo": "Połączono z {workspace}.",
+                "opensInNewTab": "(otwiera się w nowej karcie)"
             },
             "discord": {
                 "name": "Discord",

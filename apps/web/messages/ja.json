@@ -740,10 +740,16 @@
                 "action": "Slack を接続",
                 "close": "閉じる",
                 "enable": "Slack を有効化",
-                "enabled": "Slack は接続済みです",
-                "enabledToast": "Slack を接続しました",
+                "enabled": "Slack は有効になっています。",
+                "enabledToast": "Slack を有効にしました",
                 "enableFailed": "Slack を有効化できませんでした。もう一度お試しください。",
-                "advancedSettings": "詳細設定"
+                "advancedSettings": "詳細設定",
+                "checking": "接続を確認しています…",
+                "tokenMissing": "接続するには、上にトークンを入力して保存してください。",
+                "tokenRefused": "Slack がトークンを受け付けませんでした。上に新しいトークンを入力して保存してください。",
+                "notChecked": "今は接続を確認できませんでした。このまま先に進み、後でもう一度お試しください。",
+                "connectedTo": "{workspace} に接続しています。",
+                "opensInNewTab": "（新しいタブで開きます）"
             },
             "discord": {
                 "name": "Discord",

@@ -740,10 +740,16 @@
                 "action": "Свържи Slack",
                 "close": "Затвори",
                 "enable": "Включи Slack",
-                "enabled": "Slack е свързан",
-                "enabledToast": "Slack е свързан",
+                "enabled": "Slack е включен.",
+                "enabledToast": "Slack е включен",
                 "enableFailed": "Slack не можа да бъде включен. Опитайте отново.",
-                "advancedSettings": "Разширени настройки"
+                "advancedSettings": "Разширени настройки",
+                "checking": "Връзката се проверява…",
+                "tokenMissing": "Добавете токен по-горе и го запазете, за да се свържете.",
+                "tokenRefused": "Slack не прие токена. Въведете нов по-горе и го запазете.",
+                "notChecked": "Връзката не можа да бъде проверена сега. Можете да продължите и да опитате по-късно.",
+                "connectedTo": "Свързано с {workspace}.",
+                "opensInNewTab": "(отваря се в нов раздел)"
             },
             "discord": {
                 "name": "Discord",
