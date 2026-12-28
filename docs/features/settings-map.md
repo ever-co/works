@@ -178,12 +178,13 @@ rather than guessed.
 
 ## Pages the sidebar does not list
 
-Three settings surfaces have no sidebar entry of their own. Two hang off an entry that does, and the
-third is reached by its address only. All three are ordinary, linkable URLs.
+Four settings surfaces have no sidebar entry of their own. Three hang off an entry that does, and the
+fourth is reached by its address only. All four are ordinary, linkable URLs.
 
 | Page                         | Route                              | Reached from                                                                                                     |
 | ---------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | **Billing → Payment method** | `/settings/billing/payment-method` | The **Manage payment methods** link on the Billing page's payment card.                                          |
+| **Billing → Price list**     | `/settings/billing/price-list`     | The **See what a credit buys** link on Billing and on Usage & Credits.                                           |
 | **Usage & Credits → Costs**  | `/settings/usage?tab=costs`        | The **Costs** tab at the top of Usage & Credits — see [above](#the-costs-tab).                                   |
 | **Ever ID administration**   | `/settings/admin/ever-id`          | Its address only, for platform administrators; others get a 404. See [Ever ID](./ever-id.md#for-administrators). |
 

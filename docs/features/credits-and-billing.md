@@ -51,6 +51,20 @@ All three are read-only and owner-scoped. Credits are **never written over publi
 
 The purchase, payment-method, auto-recharge and pay-as-you-go surfaces are gated behind `PAYMENTS_ENABLED` (default off) AND the provider actually being configured; with either off, the page shows a "coming soon" card in their place. The credit packs are **$10 / 1,000 · $50 / 5,500 · $200 / 25,000** — the server-side table in `credit-packs.ts` is the only source of prices, and checkout only ever accepts a pack id.
 
+## The price list
+
+**See what a credit buys** on the Billing page, and on Usage & Credits, opens the **Price list** (`/settings/billing/price-list`). It shows:
+
+- how many credits one dollar is, and how many credits a call takes when a provider charges one dollar for it, service margin included,
+- the credits you get free every day,
+- what each kind of call costs, such as a web search or a screenshot, with a search field,
+- the credit packs and the pay-as-you-go rates,
+- the version of the list and the day it took effect.
+
+A note above the prices says how runs are charged on your deployment. With `CREDITS_SETTLEMENT_MODE=provider_cost` (the default) each run is charged what the provider really cost, and the fixed prices are a reference. With `price_list` the fixed prices are what you are charged. Calls to models have no fixed price in either case; **See what each model cost you** leads to the Costs tab, where you can compare them.
+
+Nothing can be bought on this page, and it works without a payment provider. It reads `GET /api/credits/pricing`.
+
 ## Pay-as-you-go
 
 When the prepaid balance cannot cover a run and the owner has **opted in**, the remainder is reported to a Stripe Billing Meter and invoiced **monthly in arrears** at graduated per-credit rates (1.00¢ up to 5,000 credits/cycle, 0.91¢ to 25,000, 0.80¢ beyond — packs always match or beat these, so prepaying stays the discount). The whole feature lives behind three rules:

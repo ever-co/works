@@ -258,8 +258,12 @@
             "section": "money-and-limits",
             "order": 20,
             "summary": "Credits, the ledger, the Billing and Usage & Credits pages, plans and seats.",
-            "keywords": ["credits", "billing", "invoice", "plan", "seats", "payment"],
-            "documents": ["DASHBOARD_SETTINGS_BILLING", "DASHBOARD_SETTINGS_PAYMENT_METHOD"],
+            "keywords": ["credits", "billing", "invoice", "plan", "seats", "payment", "price list"],
+            "documents": [
+                "DASHBOARD_SETTINGS_BILLING",
+                "DASHBOARD_SETTINGS_PAYMENT_METHOD",
+                "DASHBOARD_SETTINGS_PRICE_LIST"
+            ],
             "related": ["budgets-and-usage", "settings-map"],
             "reviewedAt": "2026-09-14"
         },
