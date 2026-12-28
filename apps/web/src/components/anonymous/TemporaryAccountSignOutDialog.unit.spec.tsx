@@ -3,9 +3,13 @@ import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import messages from '../../../messages/en.json';
+import { lostConnection, noAnswer } from '@/lib/__tests__/lost-connection';
 
 const mocks = vi.hoisted(() => ({ logout: vi.fn(), push: vi.fn() }));
 
+const toast = vi.hoisted(() => ({ error: vi.fn() }));
+
+vi.mock('sonner', () => ({ toast }));
 vi.mock('@/app/actions/auth', () => ({ logout: mocks.logout }));
 vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ push: mocks.push }),
@@ -64,6 +68,16 @@ describe('TemporaryAccountSignOutDialog', () => {
         const dialog = screen.getByTestId('temporary-account-sign-out-dialog');
         expect(dialog).toHaveTextContent('Sign out of a temporary account?');
         expect(dialog).toHaveTextContent('its Works are deleted with it');
+    });
+
+    it('says that the sign-out got no answer when the connection drops', async () => {
+        mocks.logout.mockRejectedValueOnce(lostConnection());
+        renderDialog();
+
+        await userEvent.click(screen.getByTestId('temporary-account-sign-out-confirm'));
+
+        expect(toast.error).toHaveBeenCalledWith(noAnswer);
+        expect(screen.getByTestId('temporary-account-sign-out-confirm')).toBeEnabled();
     });
 
     it('"Save my account" goes to the save page and does not sign out', async () => {

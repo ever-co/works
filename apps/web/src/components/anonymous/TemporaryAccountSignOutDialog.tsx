@@ -2,7 +2,6 @@
 
 import { useCallback, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
-import { logout } from '@/app/actions/auth';
 import { useRouter } from '@/i18n/navigation';
 import {
     Dialog,
@@ -13,6 +12,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { ROUTES } from '@/lib/constants';
+import { useSignOut } from '@/lib/hooks/use-sign-out';
 import { cn } from '@/lib/utils/cn';
 
 // Plain buttons with the shared look, like `EverIdSignOutDialog`: both dialogs mount in the
@@ -50,6 +50,7 @@ export function TemporaryAccountSignOutDialog({
 }: TemporaryAccountSignOutDialogProps) {
     const t = useTranslations('anonymousAccount.signOut');
     const router = useRouter();
+    const signOut = useSignOut();
     const [isPending, startTransition] = useTransition();
 
     const close = () => {
@@ -87,7 +88,7 @@ export function TemporaryAccountSignOutDialog({
                             aria-busy={isPending}
                             onClick={() =>
                                 startTransition(async () => {
-                                    await logout();
+                                    await signOut();
                                 })
                             }
                             className={cn(
