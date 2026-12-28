@@ -113,7 +113,11 @@ const EPOCH_ISO = new Date(0).toISOString();
 const REFUSALS_BEFORE_RESTART = 3;
 
 /** These stop one part of a source; anything else that goes wrong stops the whole source. */
-const REASONS_OF_ONE_PART: readonly EventSourceFailureReason[] = ['permission_missing', 'failed'];
+const REASONS_OF_ONE_PART: readonly EventSourceFailureReason[] = [
+    'permission_missing',
+    'not_a_member',
+    'failed',
+];
 
 type PullOutcome = 'skipped' | 'stopped-midway' | 'complete';
 
@@ -173,6 +177,12 @@ class SourceTimeLimitError extends Error {
 
 function isTooLate(error: unknown): boolean {
     return error instanceof EventSourceCallError && error.thrown instanceof SourceTimeLimitError;
+}
+
+/** Neither needs a person: the next tick can ask for the same page again. */
+function canGoOnNextTick(error: unknown): boolean {
+    if (!(error instanceof EventSourceCallError)) return false;
+    return isTooLate(error) || eventSourceFailureReason(error.thrown) === 'rate_limited';
 }
 
 function backfillStopOf(error: EventSourceCallError): SourceBackfillStop {
@@ -449,10 +459,12 @@ export class EventSourcePullService {
             const parts = new Map(
                 readEventSourceUnreadParts(metadata).map((unread) => [unread.part, unread]),
             );
-            for (const { part, start, error } of failedParts) {
+            for (const { part, name, start, error } of failedParts) {
                 const before = parts.get(part);
+                const knownName = name ?? before?.name;
                 parts.set(part, {
                     part,
+                    ...(knownName ? { name: knownName } : {}),
                     reason: eventSourceFailureReason(error),
                     count: (before?.count ?? 0) + 1,
                     firstFailedAt: before?.firstFailedAt ?? now,
@@ -564,7 +576,7 @@ export class EventSourcePullService {
                 );
             } catch (error) {
                 // The pages before this one are read: the next tick goes on from here.
-                if (isTooLate(error) && page > 0) break;
+                if (canGoOnNextTick(error) && page > 0) break;
                 if (page === 0) await this.dropRefusedPosition(row, settings, error, metadata);
                 throw error;
             }
@@ -572,13 +584,15 @@ export class EventSourcePullService {
             sweepStartedAt ??= askedAt;
 
             const failedNow = pull.failedParts ?? [];
-            for (const failedPart of failedNow) {
-                const reason = eventSourceFailureReason(failedPart.error);
-                if (!REASONS_OF_ONE_PART.includes(reason)) {
-                    throw new EventSourceCallError(failedPart.error);
-                }
-                failedParts.push(failedPart);
+            const stopping = failedNow.find(({ error }) => {
+                return !REASONS_OF_ONE_PART.includes(eventSourceFailureReason(error));
+            });
+            if (stopping) {
+                const error = new EventSourceCallError(stopping.error);
+                if (canGoOnNextTick(error) && page > 0) break;
+                throw error;
             }
+            failedParts.push(...failedNow);
             // A refused part is no page: when the pull fails later, the notice tells a source of which
             // nothing was read from one that was read in part.
             const hasReadSomething = failedNow.length === 0 || pull.events.length > 0;
@@ -750,13 +764,13 @@ export class EventSourcePullService {
         { failedParts = [] }: EventSourceBackfillResult,
         unreadParts: SourceBackfillUnreadPart[],
     ): void {
-        for (const { part, error } of failedParts) {
+        for (const { part, name, error } of failedParts) {
             const reason = eventSourceFailureReason(error);
             if (!REASONS_OF_ONE_PART.includes(reason)) throw new EventSourceCallError(error);
 
             this.logger.warn(`Part "${part}" of ${source} failed: ${textOf(error)}`);
             const isNamed = unreadParts.some((unread) => unread.part === part);
-            if (!isNamed) unreadParts.push({ part, reason });
+            if (!isNamed) unreadParts.push({ part, ...(name ? { name } : {}), reason });
         }
     }
 

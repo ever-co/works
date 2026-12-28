@@ -31,6 +31,7 @@ const minute = (nr: number) => new Date(START + nr * MINUTE).toISOString();
 class Calendars {
     names = ['team', 'sales', 'support'];
     readonly closed = new Map<string, Error>();
+    readonly titles = new Map<string, string>();
     /** Set for a connector that names the start of the sweep although it was told an earlier one. */
     namesSweepStart = false;
     /** The next answer of this calendar comes when `release` is called. */
@@ -69,7 +70,9 @@ class Calendars {
             return {
                 events: [],
                 nextCursor,
-                failedParts: [{ part: calendar, start: named, error }],
+                failedParts: [
+                    { part: calendar, name: this.titles.get(calendar), start: named, error },
+                ],
             };
         }
         const events = this.entries
@@ -182,6 +185,41 @@ describe('a part of an event source that cannot be read', () => {
         await pullAtMinute(25);
         const asked = calendars.asked.filter(({ calendar }) => calendar === 'sales');
         expect(asked.at(-1)!.since).toBe(minute(20));
+    });
+
+    it('keeps the name the service gave it, also when it gives none the next time', async () => {
+        calendars.closed.set('sales', notAllowed);
+        await pullAtMinute(5);
+        expect(unreadParts()[0]).not.toHaveProperty('name');
+
+        calendars.titles.set('sales', 'Sales team');
+        await pullAtMinute(10);
+        calendars.titles.clear();
+        await pullAtMinute(15);
+
+        expect(unreadParts()).toMatchObject([{ part: 'sales', name: 'Sales team', count: 3 }]);
+    });
+
+    it('is asked again first when the service has had enough questions', async () => {
+        calendars.closed.set('sales', Object.assign(new Error('slow down'), { status: 429 }));
+        calendars.addEverywhere(minute(1));
+
+        await pullAtMinute(5);
+        expect([...taken]).toEqual([`team ${minute(1)}`]);
+        expect(readEventSourceFailure(metadata)).toBeNull();
+
+        calendars.closed.clear();
+        calendars.asked.length = 0;
+        await pullAtMinute(10);
+
+        expect(calendars.asked.map(({ calendar }) => calendar)).toEqual(['sales', 'support']);
+        expect(unreadParts()).toEqual([]);
+    });
+
+    it('is a failure when the service has had enough questions from the start', async () => {
+        calendars.closed.set('team', Object.assign(new Error('slow down'), { status: 429 }));
+        await pullAtMinute(5);
+        expect(readEventSourceFailure(metadata)).toMatchObject({ reason: 'rate_limited' });
     });
 
     it('keeps the start and the day of its first failure', async () => {
