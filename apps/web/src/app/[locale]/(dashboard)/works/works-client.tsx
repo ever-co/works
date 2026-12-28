@@ -122,6 +122,7 @@ export default function WorksClient({
             // Increment request ID to track this specific request
             const currentRequestId = ++requestIdRef.current;
 
+            listed.current = { query, kind };
             setLoading(true);
             try {
                 const response = await getWorks({
@@ -221,7 +222,6 @@ export default function WorksClient({
         const isSearchNeeded = isNewKind || (isNewQuery && isSearchable);
         if (!isSearchNeeded) return;
 
-        listed.current = { query: debouncedQuery, kind };
         setPage(1); // Reset to first page on new search
         performSearch(debouncedQuery, 1);
     }, [debouncedQuery, kind, performSearch]);

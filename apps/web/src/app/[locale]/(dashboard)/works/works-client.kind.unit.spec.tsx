@@ -171,6 +171,31 @@ describe('the type filter of the Works page', () => {
         expect(window.location.search).toBe('?kind=project');
     });
 
+    it('searches again for the same words after a page of shorter ones', async () => {
+        getWorks.mockResolvedValue({ success: true, works: GARDEN, total: 40 });
+        renderPage();
+        const search = screen.getByPlaceholderText('search');
+        const typed = async (value: string) => {
+            fireEvent.change(search, { target: { value } });
+            await act(() => new Promise((resolve) => setTimeout(resolve, 400)));
+        };
+
+        await typed('garden');
+        await typed('ga');
+        fireEvent.click(screen.getByText('pagination.next'));
+        await waitFor(() =>
+            expect(getWorks).toHaveBeenLastCalledWith(
+                expect.objectContaining({ search: 'ga', offset: 20 }),
+            ),
+        );
+        await screen.findByText('Garden tools');
+        await typed('garden');
+
+        expect(getWorks).toHaveBeenLastCalledWith(
+            expect.objectContaining({ search: 'garden', offset: 0 }),
+        );
+    });
+
     it('says that this type has no Works, and shows every type again on request', async () => {
         openPageAt('/works?kind=blog');
         getWorks.mockResolvedValue({ success: true, works: GARDEN, total: 40 });
