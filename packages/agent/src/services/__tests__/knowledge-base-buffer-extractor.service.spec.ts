@@ -112,6 +112,16 @@ describe('KnowledgeBaseBufferExtractorService', () => {
             expect(result!.via).toBe('html-turndown');
             expect(result!.markdown).toBe('hi');
         });
+
+        it('says that a page over the 1 MiB cap was cut', async () => {
+            const page = `<p>start</p>${'<p>more</p>'.repeat(100_000)}<p>end</p>`;
+
+            const result = await service.extract(Buffer.from(page, 'utf-8'), 'text/html');
+
+            expect(result!.markdown).toMatch(/^start/);
+            expect(result!.markdown).not.toContain('end');
+            expect(result!.markdown).toMatch(/truncated: original exceeded 1 MiB -->$/);
+        });
     });
 
     describe('PDF extraction', () => {

@@ -50,6 +50,7 @@ export class KnowledgeBaseBufferExtractorService {
      * 1 MiB body limit on KB documents.
      */
     private static readonly MAX_INLINE_BYTES = 1_048_576;
+    private static readonly CUT_NOTE = '\n\n<!-- truncated: original exceeded 1 MiB -->';
 
     private static readonly TEXT_PASSTHROUGH = new Set([
         'text/markdown',
@@ -232,15 +233,18 @@ export class KnowledgeBaseBufferExtractorService {
         return (
             buffer
                 .slice(0, KnowledgeBaseBufferExtractorService.MAX_INLINE_BYTES)
-                .toString('utf-8') + '\n\n<!-- truncated: original exceeded 1 MiB -->'
+                .toString('utf-8') + KnowledgeBaseBufferExtractorService.CUT_NOTE
         );
     }
 
     private extractHtml(buffer: Buffer): string {
         const html = this.decodeText(buffer);
         try {
-            const markdown = this.turndown.turndown(html);
-            return markdown.trim();
+            const markdown = this.turndown.turndown(html).trim();
+            const isCut = buffer.length > KnowledgeBaseBufferExtractorService.MAX_INLINE_BYTES;
+            if (!isCut) return markdown;
+            // Turndown drops the note `decodeText` left, because it is an HTML comment.
+            return `${markdown}${KnowledgeBaseBufferExtractorService.CUT_NOTE}`;
         } catch (error) {
             // Turndown can throw on degenerate input (e.g. literal '<' in
             // pre blocks with mismatched closing tags). Re-throw with a
