@@ -1663,7 +1663,7 @@ export class FleetAgentTaskPlannerService implements FleetAgentTaskPlanner {
                 attachments: this.taskAttachments,
                 uploads: this.workUploads,
             });
-            return attachedFilesBlock(files, 'taskOnComputer');
+            return attachedFilesBlock(files, 'task', 'none');
         } catch (error) {
             const reason = error instanceof Error ? error.message : String(error);
             this.logger.warn(`Task files skipped for task ${task.id}: ${reason}`);
