@@ -4984,7 +4984,8 @@
                     "actionError": "Azione non riuscita. Riprova."
                 }
             },
-            "loadFailed": "Impossibile caricare le Idee."
+            "loadFailed": "Impossibile caricare le Idee.",
+            "addedByHand": "Aggiunta a mano"
         },
         "header": {
             "welcome": "Bentornato, {username}!",

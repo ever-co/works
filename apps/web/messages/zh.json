@@ -4984,7 +4984,8 @@
                     "actionError": "操作未完成，请重试。"
                 }
             },
-            "loadFailed": "无法加载想法。"
+            "loadFailed": "无法加载想法。",
+            "addedByHand": "手动添加"
         },
         "header": {
             "welcome": "欢迎回来，{username}！",

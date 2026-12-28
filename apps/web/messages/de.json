@@ -5015,7 +5015,8 @@
                     "actionError": "Aktion fehlgeschlagen. Bitte erneut versuchen."
                 }
             },
-            "loadFailed": "Die Ideen konnten nicht geladen werden."
+            "loadFailed": "Die Ideen konnten nicht geladen werden.",
+            "addedByHand": "Von Hand hinzugefügt"
         },
         "header": {
             "welcome": "Willkommen zurück, {username}!",

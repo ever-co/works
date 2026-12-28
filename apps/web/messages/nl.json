@@ -4984,7 +4984,8 @@
                     "actionError": "Actie mislukt. Probeer het opnieuw."
                 }
             },
-            "loadFailed": "De Ideeën konden niet worden geladen."
+            "loadFailed": "De Ideeën konden niet worden geladen.",
+            "addedByHand": "Handmatig toegevoegd"
         },
         "header": {
             "welcome": "Welkom terug, {username}!",

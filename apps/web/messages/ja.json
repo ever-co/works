@@ -4984,7 +4984,8 @@
                     "actionError": "操作を完了できませんでした。もう一度お試しください。"
                 }
             },
-            "loadFailed": "アイデアを読み込めませんでした。"
+            "loadFailed": "アイデアを読み込めませんでした。",
+            "addedByHand": "手動で追加"
         },
         "header": {
             "welcome": "おかえりなさい、{username}！",

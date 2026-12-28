@@ -4984,7 +4984,8 @@
                     "actionError": "İşlem tamamlanamadı. Lütfen tekrar deneyin."
                 }
             },
-            "loadFailed": "Fikirler yüklenemedi."
+            "loadFailed": "Fikirler yüklenemedi.",
+            "addedByHand": "Elle eklendi"
         },
         "header": {
             "welcome": "Tekrar hoş geldiniz, {username}!",

@@ -5229,7 +5229,8 @@
                     "actionError": "Couldn't complete that action. Please try again."
                 }
             },
-            "loadFailed": "Could not load Ideas."
+            "loadFailed": "Could not load Ideas.",
+            "addedByHand": "Added by hand"
         },
         "header": {
             "welcome": "Welcome back, {username}!",

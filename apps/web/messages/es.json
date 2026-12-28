@@ -5015,7 +5015,8 @@
                     "actionError": "No se pudo completar la acción. Inténtalo de nuevo."
                 }
             },
-            "loadFailed": "No se pudieron cargar las Ideas."
+            "loadFailed": "No se pudieron cargar las Ideas.",
+            "addedByHand": "Añadida a mano"
         },
         "header": {
             "welcome": "¡Bienvenido de nuevo, {username}!",

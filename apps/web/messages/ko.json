@@ -4984,7 +4984,8 @@
                     "actionError": "작업을 완료하지 못했습니다. 다시 시도하세요."
                 }
             },
-            "loadFailed": "아이디어를 불러오지 못했습니다."
+            "loadFailed": "아이디어를 불러오지 못했습니다.",
+            "addedByHand": "직접 추가함"
         },
         "header": {
             "welcome": "{username}님, 다시 오신 것을 환영합니다!",

@@ -16,7 +16,7 @@ You'll see Ideas at `/ideas`. They show up from these sources:
 | **user-refresh** | You hit **Suggest more** in the Ideas section of the Dashboard (`/`).                                           |
 | **discover**     | No longer written: the discovery page that created these was removed.                                           |
 | **scheduled**    | A scheduled refresh job (account-level cadence).                                                                |
-| **user-manual**  | You typed one directly via the `+ Add` button or `/new` → Idea chip.                                            |
+| **user-manual**  | You typed one directly via the `+ Add` button or `/new` → Idea chip. The card says _Added by hand_.             |
 | **mission**      | Spawned by a [Mission](./missions.md) tick — carries a `missionId` back-reference.                              |
 | **external**     | Created by an integration connected to your account. It starts as Pending, and the integration never builds it. |
 

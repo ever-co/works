@@ -5015,7 +5015,8 @@
                     "actionError": "Action impossible. Veuillez réessayer."
                 }
             },
-            "loadFailed": "Impossible de charger les Idées."
+            "loadFailed": "Impossible de charger les Idées.",
+            "addedByHand": "Ajoutée à la main"
         },
         "header": {
             "welcome": "Bienvenue de retour, {username} !",

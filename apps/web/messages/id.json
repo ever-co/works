@@ -4984,7 +4984,8 @@
                     "actionError": "Tindakan gagal. Silakan coba lagi."
                 }
             },
-            "loadFailed": "Ide tidak dapat dimuat."
+            "loadFailed": "Ide tidak dapat dimuat.",
+            "addedByHand": "Ditambahkan secara manual"
         },
         "header": {
             "welcome": "Selamat datang kembali, {username}!",

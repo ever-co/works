@@ -4984,7 +4984,8 @@
                     "actionError": "Nie udało się wykonać akcji. Spróbuj ponownie."
                 }
             },
-            "loadFailed": "Nie udało się wczytać Pomysłów."
+            "loadFailed": "Nie udało się wczytać Pomysłów.",
+            "addedByHand": "Dodano ręcznie"
         },
         "header": {
             "welcome": "Witaj z powrotem, {username}!",
