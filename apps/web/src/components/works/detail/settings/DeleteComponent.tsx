@@ -7,6 +7,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
+import { announceWorkGone } from '@/components/works/work-gone';
 import { useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { deleteWork, getAppDeleteTarget, getAppDeletionPreview } from '@/app/actions/dashboard';
@@ -261,6 +262,8 @@ export function DeleteComponent({ work }: { work: Work }) {
                 } else {
                     toast.success(message);
                 }
+                // A Work whose app is still being removed can be opened until that is done.
+                if (!result.deleting) announceWorkGone(work.id);
                 router.push(ROUTES.DASHBOARD_WORKS);
             } else {
                 toast.error(result.error || t('deleteFailed'));

@@ -13,6 +13,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { announceWorkGone } from '@/components/works/work-gone';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 
@@ -47,6 +48,7 @@ export function LeaveWorkDialog({ workId, workName, open, onOpenChange }: LeaveW
             const result = await leaveWork(workId);
             if (result.status === 'success') {
                 toast.success(t('success', { name: workName }));
+                announceWorkGone(workId);
                 onOpenChange(false);
                 router.push(ROUTES.DASHBOARD_WORKS);
                 return;
