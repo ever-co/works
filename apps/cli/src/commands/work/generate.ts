@@ -87,7 +87,7 @@ async function generate(
         return started;
     }
 
-    const end = await watchGeneration(work.id, print);
+    const end = await watchGeneration(work.id, print, true);
     requireSuccess(end);
     return { ...started, ...describeWork(end.work) };
 }

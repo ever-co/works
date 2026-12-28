@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const api = vi.hoisted(() => ({ getWorks: vi.fn(), getWork: vi.fn() }));
 vi.mock('../../../services/api.service', () => ({ getApiService: () => api }));
 
-import { filterWorks } from '../work-prompt.service';
+import { filterWorks, WorkPromptService } from '../work-prompt.service';
 import { findWork, loadAllWorks, resolveWorkId } from '../works';
 
 const ID = '11111111-1111-4111-8111-111111111111';
@@ -56,6 +56,15 @@ describe('the Works a command can name', () => {
         await expect(resolveWorkId(ID)).resolves.toBe(ID);
         expect(api.getWork).toHaveBeenCalledTimes(1);
         expect(api.getWorks).not.toHaveBeenCalled();
+    });
+
+    it('stop the command when they cannot be loaded', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => undefined);
+        api.getWorks.mockRejectedValue(new Error('The API is down'));
+
+        const pick = new WorkPromptService().promptWorkSelection();
+
+        await expect(pick).rejects.toThrow('The API is down');
     });
 
     it('are narrowed in the menu by name or short name', () => {

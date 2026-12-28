@@ -206,7 +206,7 @@ async function createWork(
     print: Print,
 ): Promise<object | null> {
     const credentials = await requireSignIn(Boolean(options.json));
-    const providers = await loadProviders();
+    const providers = await loadProviders(options);
     const gitProvider = await chooseGitProvider(providers.git, options);
     if (asksNothing(options)) {
         refuseProblems(findMissing(given, gitProvider, providers));

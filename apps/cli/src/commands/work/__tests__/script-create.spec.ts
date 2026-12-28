@@ -140,6 +140,20 @@ describe('setting up a Work in a script', () => {
             expect(output.data.address).toMatch(/\/works\/work-1$/);
         });
 
+        it('says that the deploy providers could not be read when one is named', async () => {
+            api.getDeployProviders.mockRejectedValue(new Error('The API is down'));
+            const args = ['--name', 'Recipes', '--description', DESCRIPTION];
+
+            const named = await run(createCommand, [...args, '--deploy-provider', 'vercel']);
+            expect(named.code).toBe(1);
+            expect(named.output.error.hint).toContain('The API is down');
+            expect(api.createWork).not.toHaveBeenCalled();
+
+            api.createWork.mockResolvedValue({ work });
+            const unnamed = await run(createCommand, args);
+            expect(unnamed.code).toBe(0);
+        });
+
         it('stops at a taken short name and suggests a free one', async () => {
             api.createWork.mockRejectedValue({ response: { status: 409 }, message: 'Conflict' });
 

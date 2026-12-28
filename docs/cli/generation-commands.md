@@ -357,7 +357,7 @@ const selection = await workPrompt.promptWorkSelection();
 if (selection.cancelled || !selection.work) return;
 ```
 
-Interactive Work picker (`Select a Work (type to search):`) over every Work you can open, showing each Work's slug and your role, with a `Cancel` entry. With no Works, it suggests `work create`; when the list cannot be fetched, it prints `Could not fetch works from API.` and the command stops.
+Interactive Work picker (`Select a Work (type to search):`) over every Work you can open, showing each Work's slug and your role, with a `Cancel` entry. With no Works, it suggests `work create`; when the list cannot be fetched, it prints `Could not fetch Works from API.` and the command stops with exit code `1`.
 
 ### Permission Check
 

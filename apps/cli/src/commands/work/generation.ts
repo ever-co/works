@@ -7,12 +7,10 @@ import {
     getItemsProcessedText,
     type Work,
 } from '@ever-works/cli-shared';
-import { getApiService } from '../../services/api.service';
 import { CommandRefusal, type Print } from '../../utils/script-command';
-import { wait } from '../../utils/wait';
+import { watchWork } from './watch-work';
 import { describeWork } from './works';
 
-const POLL_INTERVAL = 5000;
 const MAX_WAIT = 30 * 60 * 1000;
 
 type GenerationOutcome = 'generated' | 'failed' | 'cancelled' | 'idle' | 'timeout';
@@ -59,8 +57,7 @@ function progressText(work: Work, startedAt: number): string {
 /** Waits until no generation is running, at most 30 minutes. */
 async function followGeneration(workId: string, spinner: Ora): Promise<GenerationEnd> {
     const startedAt = Date.now();
-    while (true) {
-        const { work } = await getApiService().getWork(workId);
+    return watchWork<GenerationEnd>(workId, (work) => {
         const outcome = outcomeOf(work);
         if (outcome) {
             return { work, outcome };
@@ -69,8 +66,8 @@ async function followGeneration(workId: string, spinner: Ora): Promise<Generatio
             return { work, outcome: 'timeout' };
         }
         spinner.text = progressText(work, startedAt);
-        await wait(POLL_INTERVAL);
-    }
+        return null;
+    });
 }
 
 function formatStatus(status?: string) {
@@ -114,12 +111,22 @@ function printWorkSummary(work: Work, print: Print) {
     }
 }
 
-/** Ctrl+C ends the watching, never the generation. */
-function stopOnInterrupt(spinner: Ora, print: Print): void {
+/** What a shell reports for a command that was stopped with Ctrl+C. */
+const INTERRUPTED = 130;
+
+/**
+ * Ctrl+C ends the watching, never the generation. With `--wait` the end is then unknown, so the
+ * next command of a script must not take it for a success.
+ */
+function stopOnInterrupt(spinner: Ora, print: Print, isEndExpected: boolean): void {
     process.on('SIGINT', () => {
         spinner.stop();
         print(chalk.yellow('\n\n⚠ Status check cancelled by user.'));
-        process.exit(0);
+        let exitCode = 0;
+        if (isEndExpected) {
+            exitCode = INTERRUPTED;
+        }
+        process.exit(exitCode);
     });
 }
 
@@ -164,9 +171,13 @@ export function requireSuccess({ work, outcome }: GenerationEnd): void {
 }
 
 /** Shows the progress of a generation until it ends, then how it ended. */
-export async function watchGeneration(workId: string, print: Print): Promise<GenerationEnd> {
+export async function watchGeneration(
+    workId: string,
+    print: Print,
+    isEndExpected: boolean,
+): Promise<GenerationEnd> {
     const spinner = ora('Fetching Work status...').start();
-    stopOnInterrupt(spinner, print);
+    stopOnInterrupt(spinner, print, isEndExpected);
     try {
         const end = await followGeneration(workId, spinner);
         printEnd(end, spinner, print);

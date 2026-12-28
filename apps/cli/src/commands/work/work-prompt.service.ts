@@ -57,22 +57,18 @@ export class WorkPromptService extends BaseWorkPromptService {
     /** Asks which Work, out of every Work the person can open. */
     async promptWorkSelection(): Promise<WorkSelection> {
         const works = await this.loadWorks();
-        if (!works) {
-            return { work: null, cancelled: true };
-        }
         if (works.length === 0) {
             return super.promptWorkSelection(works);
         }
         return this.searchWork(works);
     }
 
-    private async loadWorks(): Promise<Work[] | null> {
+    private async loadWorks(): Promise<Work[]> {
         try {
             return await loadAllWorks();
         } catch (error) {
-            console.error(chalk.red('Error fetching Works:'), error.message);
-            console.log(chalk.yellow('\n⚠ Could not fetch Works from API.'));
-            return null;
+            console.error(chalk.yellow('\n⚠ Could not fetch Works from API.'));
+            throw error;
         }
     }
 
