@@ -298,6 +298,18 @@ export class InstallCatalogSkillDto {
     ownerId: string;
 }
 
+/** `GET /api/skill-bindings`: the Skills attached to one target. */
+export class ListTargetBindingsQueryDto {
+    @ApiProperty({ enum: SKILL_BINDING_TARGET_TYPES })
+    @IsEnum(SKILL_BINDING_TARGET_TYPES)
+    targetType: SkillBindingTargetType;
+
+    @ApiPropertyOptional({ description: 'Required for every target type but `tenant`.' })
+    @IsOptional()
+    @IsUUID()
+    targetId?: string;
+}
+
 export class CreateSkillBindingDto {
     @ApiProperty({ enum: SKILL_BINDING_TARGET_TYPES })
     @IsEnum(SKILL_BINDING_TARGET_TYPES)
@@ -322,6 +334,26 @@ export class CreateSkillBindingDto {
     injectIntoAgent?: boolean;
 
     @ApiPropertyOptional({ default: false })
+    @IsOptional()
+    @IsBoolean()
+    injectIntoGenerator?: boolean;
+}
+
+/** `PATCH /api/skill-bindings/:id`: what a run takes the attached Skill for. */
+export class UpdateSkillBindingDto {
+    @ApiPropertyOptional({ minimum: 1, maximum: 1000 })
+    @IsOptional()
+    @IsInt()
+    @Min(1)
+    @Max(1000)
+    priority?: number;
+
+    @ApiPropertyOptional()
+    @IsOptional()
+    @IsBoolean()
+    injectIntoAgent?: boolean;
+
+    @ApiPropertyOptional()
     @IsOptional()
     @IsBoolean()
     injectIntoGenerator?: boolean;
