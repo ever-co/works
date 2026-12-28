@@ -223,7 +223,7 @@ The Goal reads only the Work your campaign was created with, and only while you 
 
 | Metric        | What is counted                                                                                       | Window                         |
 | ------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------ |
-| `agents`      | Agents of the Work that are not archived                                                              | Any: always the current number |
+| `agents`      | Agents made for the Work or lent to it, without archived ones                                         | Any: always the current number |
 | `open-tasks`  | Tasks on the Work's board that are neither done nor cancelled                                         | Any: always the current number |
 | `days-active` | Whole days since the Work was created                                                                 | Any: always the current number |
 | `conversions` | The number the analytics plugin of the Work gives for `conversions`. The platform doesn't count these | The windows of that plugin     |
