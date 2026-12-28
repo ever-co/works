@@ -1422,6 +1422,18 @@
                     "allArchived": "{count, plural, one {# decisão arquivada.} other {# decisões arquivadas.}}",
                     "allSkipped": "{count, plural, one {# não estava mais em aberto e ficou como estava.} other {# não estavam mais em aberto e ficaram como estavam.}}",
                     "allFailed": "As decisões não foram arquivadas. Tente novamente."
+                },
+                "undo": {
+                    "undo": "Desfazer",
+                    "hint": "Você pode retirar esta resposta por 10 minutos, desde que o trabalho nela não tenha começado. O que já foi feito continua feito.",
+                    "acted": "{agent} já agiu com base nesta resposta. Desfazer não recupera o que foi enviado ou gasto.",
+                    "actedUnnamed": "Já se agiu com base nesta resposta. Desfazer não recupera o que foi enviado ou gasto.",
+                    "window": "Os 10 minutos para desfazer já passaram.",
+                    "notUndoable": "Esta resposta não pode mais ser retirada. Recarregue a página para ver como ela está agora.",
+                    "failed": "Sua resposta não foi retirada. Tente novamente.",
+                    "openRun": "Abrir a execução",
+                    "done": "Resposta retirada. A decisão está aberta de novo.",
+                    "withdrawn": "Você retirou esta resposta"
                 }
             },
             "sessionSource": {
@@ -4229,7 +4241,8 @@
                 "runBudgetReached": "Parada no limite de {cap} para uma execução. Retome a execução para continuar com o mesmo limite.",
                 "runBudgetReachedNotSaved": "Parada no limite de {cap} para uma execução. Não foi possível salvar as alterações desta execução no branch desta Tarefa. Retome a execução para continuar com o mesmo limite.",
                 "answerRoutingFailed": "Salvo, mas não foi possível enviá-lo à execução como resposta à pergunta. Confira a pergunta na Caixa de entrada e responda lá se ela ainda estiver aberta.",
-                "answerTooLong": "Salvo, mas não enviado como resposta à pergunta: tem mais de {limit} caracteres. Encurte o texto e envie de novo, ou responda na Caixa de entrada."
+                "answerTooLong": "Salvo, mas não enviado como resposta à pergunta: tem mais de {limit} caracteres. Encurte o texto e envie de novo, ou responda na Caixa de entrada.",
+                "answerWithdrawn": "A resposta anterior a \"{question}\" foi retirada. Falta uma nova."
             },
             "changesSheet": {
                 "title": "Alterações",

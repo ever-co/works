@@ -34,6 +34,12 @@ export interface ResolveEscalationOptions {
     agentId?: string | null;
 }
 
+/** What a resolution on the Task page did besides closing the card. */
+export interface ResolveForTaskOptions {
+    /** See `InboxEscalationResolvedInput.workStarted`. */
+    workStarted?: boolean;
+}
+
 /** Most characters of an agent-proposed note kept on the escalation row. */
 const AGENT_RESOLUTION_NOTE_MAX = 2_000;
 
@@ -227,12 +233,24 @@ export class AgentEscalationService {
         return resolved;
     }
 
+    /**
+     * The owner took back their resolution (My Decisions, Undo): the card is
+     * open again. Returns whether it is; `false` when they had not resolved it.
+     */
+    async reopen(id: string, userId: string): Promise<boolean> {
+        const reopened = await this.repository.reopen(id, userId);
+        if (reopened) return true;
+        const row = await this.repository.findOwned(id, userId);
+        return row?.status === 'open';
+    }
+
     async resolveForTask(
         id: string,
         userId: string,
         taskId: string,
         scope: OwnershipScope,
         note?: string | null,
+        options: ResolveForTaskOptions = {},
     ): Promise<boolean> {
         const resolved = await this.repository.resolveForTask(
             id,
@@ -241,7 +259,7 @@ export class AgentEscalationService {
             scope,
             note ?? null,
         );
-        if (resolved) await this.closeInboxMirror(id, userId, note ?? null);
+        if (resolved) await this.closeInboxMirror(id, userId, note ?? null, 'human', options);
         return resolved;
     }
 
@@ -351,6 +369,7 @@ export class AgentEscalationService {
         resolvedByUserId: string | null,
         note: string | null,
         resolvedBy: 'human' | 'agent' | 'system' = 'human',
+        { workStarted }: ResolveForTaskOptions = {},
     ): Promise<void> {
         if (!this.inbox?.escalationResolved) return;
         try {
@@ -361,6 +380,7 @@ export class AgentEscalationService {
                 // Only a person's resolution resumes the parked run (see
                 // `InboxEscalationResolvedInput.resolvedBy`).
                 ...(resolvedBy !== 'human' ? { resolvedBy } : {}),
+                ...(workStarted ? { workStarted } : {}),
             });
         } catch (error) {
             this.logger.warn(

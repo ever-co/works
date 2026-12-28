@@ -468,6 +468,7 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/inbox/:id/reply': {
         events: ['inbox.item.answered', 'inbox.item.updated', 'inbox.item.state_changed'],
     },
+    'POST /api/inbox/:id/undo': { events: ['inbox.item.state_changed'] },
     'PATCH /api/inbox/:id/read': { events: ['inbox.item.state_changed'] },
     'POST /api/inbox/:id/archive': { events: ['inbox.item.state_changed'] },
     'POST /api/inbox/:id/unarchive': { events: ['inbox.item.state_changed'] },

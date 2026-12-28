@@ -1422,6 +1422,18 @@
                     "allArchived": "{count, plural, other {# keputusan diarsipkan.}}",
                     "allSkipped": "{count, plural, other {# sudah tidak terbuka dan tetap seperti semula.}}",
                     "allFailed": "Keputusan tidak diarsipkan. Coba lagi."
+                },
+                "undo": {
+                    "undo": "Urungkan",
+                    "hint": "Anda dapat menarik jawaban ini selama 10 menit, asalkan pekerjaannya belum dimulai. Yang sudah dilakukan tetap berlaku.",
+                    "acted": "{agent} sudah bertindak berdasarkan jawaban ini. Yang sudah terkirim atau terpakai tidak bisa ditarik kembali.",
+                    "actedUnnamed": "Jawaban ini sudah ditindaklanjuti. Yang sudah terkirim atau terpakai tidak bisa ditarik kembali.",
+                    "window": "Batas waktu 10 menit untuk mengurungkan sudah lewat.",
+                    "notUndoable": "Jawaban ini tidak bisa ditarik lagi. Muat ulang halaman untuk melihat keadaannya sekarang.",
+                    "failed": "Jawaban Anda tidak ditarik. Coba lagi.",
+                    "openRun": "Buka eksekusi",
+                    "done": "Jawaban ditarik. Keputusan terbuka kembali.",
+                    "withdrawn": "Anda menarik jawaban ini"
                 }
             },
             "sessionSource": {
@@ -4229,7 +4241,8 @@
                 "runBudgetReached": "Berhenti pada batas {cap} untuk satu eksekusi. Lanjutkan eksekusi untuk meneruskan dengan batas yang sama.",
                 "runBudgetReachedNotSaved": "Berhenti pada batas {cap} untuk satu eksekusi. Perubahan dari eksekusi ini tidak dapat disimpan di branch Tugas ini. Lanjutkan eksekusi untuk meneruskan dengan batas yang sama.",
                 "answerRoutingFailed": "Disimpan, tetapi tidak dapat dikirim ke eksekusi sebagai jawaban atas pertanyaan itu. Periksa pertanyaannya di kotak masuk dan jawab di sana jika masih terbuka.",
-                "answerTooLong": "Disimpan, tetapi tidak dikirim sebagai jawaban atas pertanyaan itu: panjangnya lebih dari {limit} karakter. Persingkat lalu kirim lagi, atau jawab di kotak masuk."
+                "answerTooLong": "Disimpan, tetapi tidak dikirim sebagai jawaban atas pertanyaan itu: panjangnya lebih dari {limit} karakter. Persingkat lalu kirim lagi, atau jawab di kotak masuk.",
+                "answerWithdrawn": "Jawaban sebelumnya untuk \"{question}\" ditarik. Menunggu jawaban baru."
             },
             "changesSheet": {
                 "title": "Perubahan",

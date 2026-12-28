@@ -1422,6 +1422,18 @@
                     "allArchived": "{count, plural, one {# decisión archivada.} other {# decisiones archivadas.}}",
                     "allSkipped": "{count, plural, one {# ya no estaba abierta y quedó como estaba.} other {# ya no estaban abiertas y quedaron como estaban.}}",
                     "allFailed": "Las decisiones no se archivaron. Inténtalo de nuevo."
+                },
+                "undo": {
+                    "undo": "Deshacer",
+                    "hint": "Puedes retirar esta respuesta durante 10 minutos, siempre que no haya empezado el trabajo con ella. Lo que ya se hizo se queda hecho.",
+                    "acted": "{agent} ya actuó según esta respuesta. Deshacer no recupera lo enviado ni lo gastado.",
+                    "actedUnnamed": "Ya se actuó según esta respuesta. Deshacer no recupera lo enviado ni lo gastado.",
+                    "window": "Han pasado los 10 minutos para deshacer.",
+                    "notUndoable": "Esta respuesta ya no se puede retirar. Recarga la página para ver cómo está ahora.",
+                    "failed": "Tu respuesta no se retiró. Inténtalo de nuevo.",
+                    "openRun": "Abrir la ejecución",
+                    "done": "Respuesta retirada. La decisión vuelve a estar abierta.",
+                    "withdrawn": "Retiraste esta respuesta"
                 }
             },
             "sessionSource": {
@@ -4260,7 +4272,8 @@
                 "runBudgetReached": "Detenida en el límite de {cap} para una ejecución. Reanuda la ejecución para seguir con el mismo límite.",
                 "runBudgetReachedNotSaved": "Detenida en el límite de {cap} para una ejecución. No se pudieron guardar los cambios de esta ejecución en la rama de esta Tarea. Reanuda la ejecución para seguir con el mismo límite.",
                 "answerRoutingFailed": "Guardado, pero no se pudo enviar a la ejecución como respuesta a la pregunta. Revisa la pregunta en la Bandeja de entrada y responde allí si sigue abierta.",
-                "answerTooLong": "Guardado, pero no enviado como respuesta a la pregunta: el texto supera los {limit} caracteres. Acórtalo y envíalo de nuevo, o responde en la Bandeja de entrada."
+                "answerTooLong": "Guardado, pero no enviado como respuesta a la pregunta: el texto supera los {limit} caracteres. Acórtalo y envíalo de nuevo, o responde en la Bandeja de entrada.",
+                "answerWithdrawn": "La respuesta anterior a «{question}» se retiró. Falta una nueva."
             },
             "changesSheet": {
                 "title": "Cambios",

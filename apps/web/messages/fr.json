@@ -1422,6 +1422,18 @@
                     "allArchived": "{count, plural, one {# décision archivée.} other {# décisions archivées.}}",
                     "allSkipped": "{count, plural, one {# n'était plus ouverte et reste inchangée.} other {# n'étaient plus ouvertes et restent inchangées.}}",
                     "allFailed": "Les décisions n'ont pas été archivées. Réessayez."
+                },
+                "undo": {
+                    "undo": "Annuler la réponse",
+                    "hint": "Vous pouvez retirer cette réponse pendant 10 minutes, tant que le travail n’a pas commencé. Ce qui est déjà fait reste fait.",
+                    "acted": "{agent} a déjà agi selon cette réponse. L’annulation ne récupère ni les envois ni les dépenses.",
+                    "actedUnnamed": "Cette réponse a déjà été suivie d’effet. L’annulation ne récupère ni les envois ni les dépenses.",
+                    "window": "Le délai d’annulation de 10 minutes est écoulé.",
+                    "notUndoable": "Cette réponse ne peut plus être retirée. Rechargez la page pour voir où elle en est.",
+                    "failed": "Votre réponse n’a pas été retirée. Réessayez.",
+                    "openRun": "Ouvrir l’exécution",
+                    "done": "Réponse retirée. La décision est de nouveau ouverte.",
+                    "withdrawn": "Vous avez retiré cette réponse"
                 }
             },
             "sessionSource": {
@@ -4260,7 +4272,8 @@
                 "runBudgetReached": "Arrêtée au plafond de {cap} pour une exécution. Reprenez l’exécution pour continuer avec le même plafond.",
                 "runBudgetReachedNotSaved": "Arrêtée au plafond de {cap} pour une exécution. Les modifications de cette exécution n’ont pas pu être enregistrées sur la branche de cette Tâche. Reprenez l’exécution pour continuer avec le même plafond.",
                 "answerRoutingFailed": "Enregistré, mais impossible de l’envoyer à l’exécution comme réponse à la question. Consultez la question dans la Boîte de réception et répondez-y si elle est encore ouverte.",
-                "answerTooLong": "Enregistré, mais pas envoyé comme réponse à la question : le texte dépasse {limit} caractères. Raccourcissez-le et renvoyez-le, ou répondez dans la Boîte de réception."
+                "answerTooLong": "Enregistré, mais pas envoyé comme réponse à la question : le texte dépasse {limit} caractères. Raccourcissez-le et renvoyez-le, ou répondez dans la Boîte de réception.",
+                "answerWithdrawn": "La réponse précédente à « {question} » a été retirée. Une nouvelle réponse est attendue."
             },
             "changesSheet": {
                 "title": "Modifications",

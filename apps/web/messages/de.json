@@ -1422,6 +1422,18 @@
                     "allArchived": "{count, plural, one {# Entscheidung archiviert.} other {# Entscheidungen archiviert.}}",
                     "allSkipped": "{count, plural, one {# war nicht mehr offen und blieb unverändert.} other {# waren nicht mehr offen und blieben unverändert.}}",
                     "allFailed": "Die Entscheidungen wurden nicht archiviert. Versuchen Sie es erneut."
+                },
+                "undo": {
+                    "undo": "Rückgängig machen",
+                    "hint": "Sie können diese Antwort 10 Minuten lang zurücknehmen, solange die Arbeit daran nicht begonnen hat. Was schon erledigt ist, bleibt bestehen.",
+                    "acted": "{agent} hat bereits danach gehandelt. Gesendetes und Ausgegebenes lässt sich nicht zurückholen.",
+                    "actedUnnamed": "Danach wurde bereits gehandelt. Gesendetes und Ausgegebenes lässt sich nicht zurückholen.",
+                    "window": "Die 10 Minuten zum Rückgängigmachen sind vorbei.",
+                    "notUndoable": "Diese Antwort lässt sich nicht mehr zurücknehmen. Laden Sie die Seite neu, um den aktuellen Stand zu sehen.",
+                    "failed": "Ihre Antwort wurde nicht zurückgenommen. Versuchen Sie es erneut.",
+                    "openRun": "Ausführung öffnen",
+                    "done": "Antwort zurückgenommen. Die Entscheidung ist wieder offen.",
+                    "withdrawn": "Sie haben diese Antwort zurückgenommen"
                 }
             },
             "sessionSource": {
@@ -4260,7 +4272,8 @@
                 "runBudgetReached": "An der Obergrenze von {cap} für eine Ausführung gestoppt. Setzen Sie die Ausführung fort, um mit derselben Obergrenze weiterzumachen.",
                 "runBudgetReachedNotSaved": "An der Obergrenze von {cap} für eine Ausführung gestoppt. Die Änderungen dieser Ausführung konnten nicht im Branch dieser Aufgabe gespeichert werden. Setzen Sie die Ausführung fort, um mit derselben Obergrenze weiterzumachen.",
                 "answerRoutingFailed": "Gespeichert, konnte aber nicht als Antwort auf die Frage an die Ausführung gesendet werden. Sehen Sie sich die Frage im Posteingang an und antworten Sie dort, falls sie noch offen ist.",
-                "answerTooLong": "Gespeichert, aber nicht als Antwort auf die Frage gesendet: Der Text ist länger als {limit} Zeichen. Kürzen Sie ihn und senden Sie ihn erneut, oder antworten Sie im Posteingang."
+                "answerTooLong": "Gespeichert, aber nicht als Antwort auf die Frage gesendet: Der Text ist länger als {limit} Zeichen. Kürzen Sie ihn und senden Sie ihn erneut, oder antworten Sie im Posteingang.",
+                "answerWithdrawn": "Die frühere Antwort auf „{question}“ wurde zurückgenommen. Eine neue steht noch aus."
             },
             "changesSheet": {
                 "title": "Änderungen",
