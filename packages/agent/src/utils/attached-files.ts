@@ -16,6 +16,9 @@ const FILES_LEADS = {
         'The files below were sent with this message. You have the name, type and size of each, not its ' +
         'content: when you need the content, ask for it.',
     task:
+        'The files below belong to this Task. You have the name, type and size of each. Open the ones ' +
+        'you need with the getAttachedFile tool. Without that tool, say which content you need.',
+    taskOnComputer:
         'The files below belong to this Task. You cannot open them: you have the name, type and size ' +
         'of each, not its content. When you need the content, say so.',
 } as const;
