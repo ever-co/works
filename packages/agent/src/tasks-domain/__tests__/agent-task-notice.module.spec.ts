@@ -4,9 +4,11 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AgentTaskFailedListener } from '@src/agents/agent-task-failed.listener';
 import { BudgetGuardService } from '@src/budgets/budget-guard.service';
 import { ENTITIES } from '@src/database/database.config';
+import { AgentRepository } from '@src/database/repositories/agent.repository';
 import { TaskRepository } from '@src/database/repositories/task.repository';
 import { WorkCustomDomainRepository } from '@src/database/repositories/work-custom-domain.repository';
 import { EverWorksK8sDeployProvider } from '@src/ever-works-providers/ever-works-k8s-deploy.provider';
+import { DefaultInboundEmailDispatcher } from '@src/notifications/default-inbound-email-dispatcher.service';
 import { NotificationService } from '@src/notifications/notification.service';
 import { WorkPluginRepository } from '@src/plugins/repositories/work-plugin.repository';
 import { PluginRegistryService } from '@src/plugins/services/plugin-registry.service';
@@ -78,5 +80,12 @@ describe('TasksDomainModule: what an Agent did reaches the owner', () => {
 
         expect(partsOf(TaskTransitionService).agentTaskNotices === notices).toBe(true);
         expect(partsOf(TaskRunDenormService).agentTaskNotices === notices).toBe(true);
+    });
+
+    it('lets the notification about an email name the Agent', () => {
+        const dispatcher = partsOf(DefaultInboundEmailDispatcher);
+
+        expect(dispatcher.agents instanceof AgentRepository).toBe(true);
+        expect(dispatcher.notifications instanceof NotificationService).toBe(true);
     });
 });
