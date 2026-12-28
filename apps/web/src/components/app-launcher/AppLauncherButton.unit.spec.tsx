@@ -320,6 +320,7 @@ describe('AppLauncherButton (plan §6.4)', () => {
         expect(element.strings.controlLabel).toBe('dashboard.appLauncher.controlLabel');
         expect(element.strings.controlTooltip).toBe('dashboard.appLauncher.controlTooltip');
         expect(element.strings.manageLink).toBe('dashboard.appLauncher.manageLink');
+        expect(element.strings.allHidden).toBe('dashboard.appLauncher.allHidden');
         expect(element.strings.emptyWorksCreateApp).toBe(
             'dashboard.appLauncher.emptyWorksCreateApp',
         );
