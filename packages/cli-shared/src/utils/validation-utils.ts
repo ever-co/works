@@ -107,6 +107,17 @@ export function validateWorkDescription(description: string): string | true {
 	return true;
 }
 
+/** Validates what a generation is asked to make. The upper bound is the one of the API. */
+export function validateGenerationPrompt(prompt: string): string | true {
+	if (prompt.length < 10) {
+		return 'Prompt must be at least 10 characters long';
+	}
+	if (prompt.length > 5000) {
+		return 'Prompt must be at most 5000 characters long';
+	}
+	return true;
+}
+
 /** Validates a number as a person writes it, with the bounds a form gives. */
 export function validateNumberText(input: string, min?: number, max?: number): string | true {
 	const value = parseFloat(input);
