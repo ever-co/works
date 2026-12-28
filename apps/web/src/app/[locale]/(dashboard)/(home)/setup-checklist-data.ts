@@ -8,7 +8,8 @@ import { onboardingAPI } from '@/lib/api/onboarding';
  * The first read of the "Get set up" card (AW-20), within the time one block of
  * the morning read gets. The first check of a new person asks their AI provider,
  * which can take longer: the page then goes out without an answer (`undefined`)
- * and the card asks again from the browser. `null`: it could not be read.
+ * and the card asks again from the browser. The same when the read failed: the
+ * card tries once more, then says so and offers a Retry.
  */
 export async function getSetupChecklist(): Promise<InitialChecklist> {
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -16,11 +17,10 @@ export async function getSetupChecklist(): Promise<InitialChecklist> {
         timer = setTimeout(() => resolve(undefined), HOME_BLOCK_BUDGET_MS);
     });
     try {
-        const answer = onboardingAPI.getChecklist().then((checklist) => checklist ?? null);
-        return await Promise.race([answer, outOfTime]);
+        return await Promise.race([onboardingAPI.getChecklist(), outOfTime]);
     } catch (error) {
         console.error('[dashboard] Get set up: GET /api/onboarding/checklist failed', error);
-        return null;
+        return undefined;
     } finally {
         clearTimeout(timer);
     }

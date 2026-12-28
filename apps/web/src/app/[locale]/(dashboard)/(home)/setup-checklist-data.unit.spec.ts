@@ -23,9 +23,9 @@ describe('getSetupChecklist', () => {
         expect(serverFetch).toHaveBeenCalledWith('/onboarding/checklist');
     });
 
-    it('answers null when the read fails, so Home shows no card', async () => {
+    it('answers undefined when the read fails, so the card tries again and can say so', async () => {
         serverFetch.mockRejectedValueOnce(new Error('503'));
-        await expect(getSetupChecklist()).resolves.toBeNull();
+        await expect(getSetupChecklist()).resolves.toBeUndefined();
     });
 
     it('answers undefined when the API is slow, so the card asks itself', async () => {

@@ -202,11 +202,8 @@ describe('SetupChecklistCard', () => {
         expect(screen.getByRole('button', { name: 'Dismiss' })).toBeInTheDocument();
     });
 
-    it('shows nothing when it was put away or could not be read', () => {
-        const { container, rerender } = render(ui(null));
-        expect(container).toBeEmptyDOMElement();
-
-        rerender(ui(checklist({}, {}, { dismissed: true })));
+    it('shows nothing when it was put away', () => {
+        const { container, rerender } = render(ui(checklist({}, {}, { dismissed: true })));
         expect(container).toBeEmptyDOMElement();
 
         // Help brought it back, and the page was rendered again.

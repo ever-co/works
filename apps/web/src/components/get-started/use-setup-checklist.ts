@@ -20,8 +20,8 @@ const onceAMinute: FeedUpdateTransport = (notify) =>
 
 type LoadState = 'loading' | 'ready' | 'failed';
 
-/** `undefined`: the page did not get an answer in time, so the card asks itself. */
-export type InitialChecklist = ChecklistResponse | null | undefined;
+/** `undefined`: the page did not get an answer, so the card asks itself. */
+export type InitialChecklist = ChecklistResponse | undefined;
 
 export function isChecklistComplete(checklist: ChecklistResponse): boolean {
     return checklist.applicableCount > 0 && checklist.doneCount === checklist.applicableCount;

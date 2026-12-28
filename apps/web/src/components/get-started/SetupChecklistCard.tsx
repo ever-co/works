@@ -47,8 +47,7 @@ interface SetupChecklistCardProps {
 
 /**
  * Home (AW-20 P2): what a new person still has to do, five steps at most. It
- * shows nothing once it is hidden, dismissed or finished for a week, and
- * nothing when the page could not read it.
+ * shows nothing once it is hidden, dismissed or finished for a week.
  */
 export function SetupChecklistCard({ initial }: SetupChecklistCardProps) {
     const t = useTranslations('dashboard.getSetUp');
