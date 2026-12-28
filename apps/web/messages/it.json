@@ -6901,7 +6901,7 @@
                             "api_key_material": "Chiavi API (solo nome, prefisso e data)",
                             "stored_credentials": "Credenziali delle connessioni e altri segreti salvati (solo i nomi dei campi)",
                             "node_enrolment_secrets": "Segreti che collegano un computer a Fleet",
-                            "payment_identifiers": "Numeri di cliente, abbonamento e metodo di pagamento del fornitore di pagamenti",
+                            "payment_identifiers": "Numeri di cliente, abbonamento e metodo di pagamento del fornitore di servizi di pagamento",
                             "platform_admin_flag": "Il contrassegno di amministratore della piattaforma",
                             "vector_embeddings": "Indici di ricerca, che vengono ricreati quando servono",
                             "internal_caches": "Cache interne e messaggi in attesa di invio",
@@ -7564,11 +7564,11 @@
                 "dailyHint": "Questi crediti si aggiungono al tuo saldo ogni giorno e non scadono.",
                 "packsTitle": "Pacchetti di crediti",
                 "pricesTitle": "Quanto costa ogni tipo di chiamata",
-                "reference": "I prezzi fissi qui sotto sono un riferimento, non l’addebito. Ogni esecuzione viene addebitata per quanto è costata davvero al fornitore, convertito in crediti.",
+                "reference": "I prezzi fissi qui sotto sono un riferimento, non l’addebito. Ogni esecuzione viene addebitata per quanto è costata davvero al provider, convertito in crediti.",
                 "charged": "I prezzi fissi qui sotto sono quelli che ti vengono addebitati. Un risultato in cache o una chiamata non riuscita non costa nulla.",
-                "conversion": "Quando un fornitore addebita {amount} per una chiamata, vengono scalati {credits}.",
-                "conversionWithMargin": "Quando un fornitore addebita {amount} per una chiamata, vengono scalati {credits}, incluso un margine di servizio del {margin}%.",
-                "providerCost": "Quanto addebita il fornitore",
+                "conversion": "Quando un provider addebita {amount} per una chiamata, vengono scalati {credits}.",
+                "conversionWithMargin": "Quando un provider addebita {amount} per una chiamata, vengono scalati {credits}, incluso un margine di servizio del {margin}%.",
+                "providerCost": "Quanto addebita il provider",
                 "ownAccounts": "Le chiamate con le tue chiavi o sui tuoi computer non consumano mai crediti.",
                 "earlierVersions": "Le chiamate fatte con una versione precedente mantengono il prezzo di allora.",
                 "modelCosts": "Vedi quanto ti è costato ogni modello",
@@ -11573,8 +11573,8 @@
                         "title": "L'ultimo controllo ha avuto un problema",
                         "gitConnection": "Il collegamento Git del proprietario di questo Work manca o è scaduto. Il proprietario lo ricollega nelle impostazioni dell'account, poi puoi controllare di nuovo.",
                         "repositoryAccess": "Il repository non è stato trovato, oppure l'account Git collegato non può scriverci. Verifica il nome e i permessi dell'account, poi controlla di nuovo.",
-                        "aiCredits": "Il fornitore di IA non ha più crediti o per ora non accetta altre richieste. Aggiungi crediti o scegli un altro fornitore, poi controlla di nuovo.",
-                        "aiProvider": "Il fornitore di IA non ha accettato la sua chiave. Verifica la chiave nelle impostazioni del plugin, poi controlla di nuovo.",
+                        "aiCredits": "Il provider di IA non ha più crediti o per ora non accetta altre richieste. Aggiungi crediti o scegli un altro provider, poi controlla di nuovo.",
+                        "aiProvider": "Il provider di IA non ha accettato la sua chiave. Verifica la chiave nelle impostazioni del plugin, poi controlla di nuovo.",
                         "unknown": "Si è verificato un errore durante il controllo. Controlla di nuovo tra qualche minuto. Il testo dell'errore:"
                     }
                 },
@@ -12600,12 +12600,12 @@
                             "failed": "Estrazione non riuscita"
                         },
                         "recordingProblem": {
-                            "noProvider": "Non è configurato alcun fornitore di IA in grado di trasformare il parlato in testo. Configurane uno in Plugin, poi riprova.",
+                            "noProvider": "Non è configurato alcun provider di IA in grado di trasformare il parlato in testo. Configurane uno in Plugin, poi riprova.",
                             "tooLarge": "La registrazione è troppo grande: si possono trasformare in testo al massimo 25 MB alla volta. Dividila in parti più brevi e carica ciascuna di esse.",
                             "noConverter": "Questa registrazione richiede una conversione che questa installazione non offre. Caricala come MP3, M4A, WAV o MP4 con un massimo di 25 MB.",
                             "noSound": "In questo file non è stato trovato alcun suono, quindi non c'è nulla da trasformare in testo.",
                             "noSpeech": "In questa registrazione non si sente parlare nessuno.",
-                            "failed": "Non è stato possibile trasformare la registrazione in testo. Riprova e, se non riesce ancora, controlla il fornitore di IA in Plugin."
+                            "failed": "Non è stato possibile trasformare la registrazione in testo. Riprova e, se non riesce ancora, controlla il provider di IA in Plugin."
                         }
                     },
                     "editor": {
