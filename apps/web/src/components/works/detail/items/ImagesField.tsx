@@ -99,7 +99,7 @@ export const ImagesField = memo(function ImagesField({
                         ) : (
                             <Camera className="w-4 h-4" />
                         )}
-                        <span className="ms-2">{t('captureScreenshot')}</span>
+                        {t('captureScreenshot')}
                     </Button>
                     <p className="text-xs text-text-muted dark:text-text-muted-dark">
                         {t('captureScreenshotHelp')}

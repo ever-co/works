@@ -315,7 +315,7 @@ export const AddItemForm = memo(function AddItemForm({
                             ) : (
                                 <Link2 className="w-4 h-4" />
                             )}
-                            <span className="ms-2">{t('extract')}</span>
+                            {t('extract')}
                         </Button>
                     )}
                 </div>
