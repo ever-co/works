@@ -244,6 +244,19 @@ describe('the sentences of the notifications', () => {
         });
     });
 
+    it('name no day for a pay-as-you-go cycle whose end is not known', async () => {
+        const { text } = await stored((s) =>
+            s.notifyPaygCapThreshold({ ...PAYG, percent: 100, periodEnd: null }),
+        );
+
+        expect(text.message).toBe('paygReached');
+        expect(text.values).toEqual({
+            percent: { percent: 100 },
+            used: { number: 4000 },
+            cap: { number: 5000 },
+        });
+    });
+
     it('tell the end of a trial with its day', async () => {
         const { row, text } = await stored((s) =>
             s.notifyTrialEnding({

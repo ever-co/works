@@ -581,8 +581,14 @@ export class NotificationService {
         const cycleKey = args.periodEnd?.toISOString().slice(0, 10) ?? 'unknown-period';
         let headline: NotificationSentences['title'] = 'paygNear';
         let sentence: NotificationSentences['message'] = 'paygNear';
+        const values: Record<string, NotificationTextValue> = {
+            percent: { percent: args.percent },
+            used: { number: used },
+            cap: { number: cap },
+        };
         if (args.periodEnd) {
             sentence = 'paygNearUntil';
+            values.date = { date: cycleKey };
         }
         if (reached) {
             headline = 'paygReached';
@@ -595,12 +601,7 @@ export class NotificationService {
             title: headline,
             message: sentence,
             action: 'managePayg',
-            values: {
-                percent: { percent: args.percent },
-                used: { number: used },
-                cap: { number: cap },
-                date: { date: cycleKey },
-            },
+            values,
         });
         const inApp = await this.writeInApp({
             eventKey: `payg_cap_${args.percent}`,
