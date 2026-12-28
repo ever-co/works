@@ -113,6 +113,14 @@ describe('settings: a connection lost while a form is saved', () => {
         expect(await screen.findByText(noAnswer)).toBeInTheDocument();
     });
 
+    it('says that the deliveries of a webhook got no answer', async () => {
+        webhooks.listWebhookDeliveries.mockRejectedValue(lostConnection());
+        open(<WebhooksSettings initialSubscriptions={[savedWebhook()]} organizations={[]} />);
+        press('Deliveries');
+
+        expect(await screen.findByText(noAnswer)).toBeInTheDocument();
+    });
+
     it('keeps the Environment that was typed', async () => {
         environments.createEnvironmentAction.mockRejectedValue(lostConnection());
         open(<EnvironmentsSettings initialEnvironments={[]} loadError={null} />);

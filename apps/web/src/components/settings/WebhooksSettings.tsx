@@ -437,7 +437,8 @@ function DeliveriesPanel({
 
     useEffect(() => {
         let cancelled = false;
-        void listWebhookDeliveries(subscriptionId).then((result) => {
+        const load = answerOf(listWebhookDeliveries(subscriptionId), { canRepeat: true });
+        void load.then((result) => {
             if (cancelled) return;
             if (result.success) {
                 setDeliveries(result.deliveries ?? []);
@@ -449,7 +450,7 @@ function DeliveriesPanel({
         return () => {
             cancelled = true;
         };
-    }, [subscriptionId, refreshKey, t]);
+    }, [subscriptionId, refreshKey, t, answerOf]);
 
     async function redeliver(id: string) {
         // One request per click: the button stays disabled until it answers,
