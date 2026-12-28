@@ -23,6 +23,7 @@ describe('KnowledgeBaseService: the documents of the organization in a prompt', 
     let dataSource: DataSource;
     let documents: Repository<WorkKnowledgeDocument>;
     let kb: KnowledgeBaseService;
+    const retrievalLogRepository = { record: jest.fn(async () => undefined) };
 
     type Stored = Partial<WorkKnowledgeDocument> & { path: string; text?: string };
 
@@ -63,7 +64,7 @@ describe('KnowledgeBaseService: the documents of the organization in a prompt', 
             new (KnowledgeBaseService as unknown as new (...a: unknown[]) => KnowledgeBaseService)(
                 new WorkKnowledgeDocumentRepository(documents),
             ),
-            { workRepository: { findById } },
+            { workRepository: { findById }, retrievalLogRepository },
         );
     });
 
@@ -154,6 +155,19 @@ describe('KnowledgeBaseService: the documents of the organization in a prompt', 
 
             expect(await readBy(SHOP)).toEqual(['Company terms']);
         });
+    });
+
+    it('leaves a question open when only company documents were there to answer it', async () => {
+        await store({ path: 'legal/terms.md', organizationId: ORG, text: 'Company terms' });
+        jest.spyOn(kb, 'semanticSearch').mockResolvedValue([]);
+        const query = 'How do we ship to Norway?';
+        retrievalLogRepository.record.mockClear();
+        await kb.resolveContext(SHOP, { query });
+        await new Promise(setImmediate);
+
+        expect(retrievalLogRepository.record).toHaveBeenCalledWith(
+            expect.objectContaining({ queryText: query, resultCount: 0, documentIds: [] }),
+        );
     });
 
     it('cuts one long company text and keeps the short ones whole', async () => {

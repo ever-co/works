@@ -20,6 +20,14 @@ export const KB_COMPANY_PROMPT_CLASSES: ReadonlyArray<KbDocumentClass> =
  */
 export const KB_COMPANY_PROMPT_MAX_CHARS = 8_000;
 
+/** Whether a document is one of the organization itself, not one of a Work. */
+export function isCompanyDocument({
+    workId,
+    organizationId,
+}: Pick<KbDocumentBodyDto, 'workId' | 'organizationId'>): boolean {
+    return !workId && Boolean(organizationId);
+}
+
 function isAccepted(document: WorkKnowledgeDocument): boolean {
     return document.reviewState !== KbReviewState.PROPOSED;
 }
