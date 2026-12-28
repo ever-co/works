@@ -31,6 +31,8 @@ interface InterruptedVisit {
     visit: FeedVisit;
     unseenCount: number | null;
     leftAt: number;
+    /** When the newest page of that visit was read, by the server's clock (ISO). */
+    readAsOf: string;
 }
 
 /**
@@ -56,13 +58,17 @@ function beginVisit(head: FeedPageDto | null): FeedVisit | null {
 }
 
 /** Only when the server still holds a mark of that visit: another person or workspace never does. */
-function takeInterruptedVisit(head: FeedPageDto): InterruptedVisit | null {
-    const left = interrupted;
-    interrupted = null;
-    if (!left || !head.lastSeenEntryId) return null;
+function mayContinue(left: InterruptedVisit, head: FeedPageDto): boolean {
+    if (!head.lastSeenEntryId) return false;
     const isRecent = Date.now() - left.leftAt < FEED_AWAY_MIN_MS;
     const isSameReader = left.visit.marks.includes(head.lastSeenEntryId);
-    return isRecent && isSameReader ? left : null;
+    return isRecent && isSameReader;
+}
+
+/** A page the router kept from before the last visit ended: its mark and count are from back then. */
+function isKeptPage(head: FeedPageDto, left: InterruptedVisit): boolean {
+    if (!head.asOf) return false;
+    return Date.parse(head.asOf) <= Date.parse(left.readAsOf);
 }
 
 function timeSinceLastSeen({ asOf, lastSeenAt }: FeedVisitStart): number {
@@ -117,7 +123,7 @@ export function useFeedSeen({ head, newestId, isNewestOnScreen }: UseFeedSeenOpt
     const [marking, setMarking] = useState(false);
 
     const begunRef = useRef(false);
-    /** The page read before a long absence: the next visit begins with a newer one. */
+    /** A page read before a long absence: the next visit begins with a newer one. */
     const staleHeadRef = useRef<FeedPageDto | null>(null);
     const latestRef = useRef({
         head,
@@ -156,7 +162,15 @@ export function useFeedSeen({ head, newestId, isNewestOnScreen }: UseFeedSeenOpt
 
     useEffect(() => {
         if (!head || head === staleHeadRef.current) return;
-        const resumed = begunRef.current ? null : takeInterruptedVisit(head);
+        const left = begunRef.current ? null : interrupted;
+        const resumed = left && mayContinue(left, head) ? left : null;
+        if (left && !resumed && isKeptPage(head, left)) {
+            // The next answer of the server says what is new.
+            staleHeadRef.current = head;
+            setVisit(null);
+            return;
+        }
+        if (left) interrupted = null;
         // The page a visit is resumed with can be the one it began with: its count is outdated.
         setUnseenCount((current) =>
             resumed ? resumed.unseenCount : (head.unseenCount ?? current),
@@ -171,8 +185,14 @@ export function useFeedSeen({ head, newestId, isNewestOnScreen }: UseFeedSeenOpt
 
     useEffect(
         () => () => {
-            const { visit: left, unseenCount: count } = latestRef.current;
-            if (left) interrupted = { visit: left, unseenCount: count, leftAt: Date.now() };
+            const { visit: left, unseenCount: count, head: read } = latestRef.current;
+            if (!left) return;
+            interrupted = {
+                visit: left,
+                unseenCount: count,
+                leftAt: Date.now(),
+                readAsOf: read?.asOf ?? left.start.asOf,
+            };
         },
         [],
     );

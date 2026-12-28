@@ -63,12 +63,14 @@ const seenOnFriday: FeedSeenDto = {
     lastSeenEntryId: 'friday',
 };
 
+let hour = 0;
+
 const page = (seen: FeedSeenDto = seenOnFriday): FeedPageDto => ({
     items: [entry('monday', 1), entry('sunday', 20), entry('friday', 63), entry('older', 70)],
     nextCursor: null,
     hasMore: false,
     historyFloor: new Date(MONDAY - 90 * 24 * HOUR).toISOString(),
-    asOf: new Date(MONDAY).toISOString(),
+    asOf: new Date(MONDAY + hour * HOUR).toISOString(),
     ...seen,
 });
 
@@ -122,11 +124,9 @@ function setInFront(isInFront: boolean) {
 }
 
 describe('LiveFeed: where the person stopped and what happened since', () => {
-    let hour = 0;
-
     beforeEach(() => {
-        // An hour after the test before: a visit left there is over by now.
-        hour += 1;
+        // Two hours after the test before: a visit left there is over by now.
+        hour += 2;
         vi.useFakeTimers({ now: MONDAY + hour * HOUR });
         window.localStorage.clear();
         Object.values(actions).forEach((action) => action.mockReset());
@@ -226,6 +226,41 @@ describe('LiveFeed: where the person stopped and what happened since', () => {
         expect(actions.getFeedAwaySummary).toHaveBeenCalledTimes(2);
     });
 
+    it('does not call read entries new when an old page comes back after half an hour', async () => {
+        const { unmount } = renderFeed();
+        await pass(0);
+        setInFront(true);
+        await pass(5_000);
+        expect(actions.markFeedSeen).toHaveBeenCalledOnce();
+        unmount();
+        setInFront(false);
+        await pass(31 * MINUTE);
+
+        // The page the router kept says "2 new, you stopped at Friday": that was read long ago.
+        let notify: () => void = () => undefined;
+        const { onUnseenCountChange } = renderFeed((listener) => {
+            notify = listener;
+            return () => undefined;
+        });
+        await pass(0);
+        expect(screen.queryByTestId('feed-new-divider')).toBeNull();
+        expect(onUnseenCountChange).not.toHaveBeenCalled();
+
+        const now = new Date().toISOString();
+        const seenAll = { unseenCount: 1, lastSeenAt: now, lastSeenEntryId: 'monday' };
+        const items = [entry('tuesday', -hour), ...page().items];
+        const fresh = { ...page(seenAll), asOf: now, items };
+        actions.getFeedPage.mockResolvedValue({ success: true, data: fresh });
+        await act(async () => notify());
+        await pass(0);
+        expect(screen.getByTestId('feed-new-divider')).toHaveTextContent('New · 1');
+        expect(screen.getByTestId('feed-stop-line').nextElementSibling).toHaveAttribute(
+            'data-entry-id',
+            'monday',
+        );
+        expect(onUnseenCountChange).toHaveBeenLastCalledWith(1);
+    });
+
     it('shows how long the person was away, and each number filters to exactly its entries', async () => {
         actions.getFeedAwaySummary.mockResolvedValue(answer(summary()));
         window.localStorage.setItem('activity-feed-filters', '{"kinds":["system"]}');
@@ -251,6 +286,12 @@ describe('LiveFeed: where the person stopped and what happened since', () => {
         );
         expect(onFiltersChange).toHaveBeenLastCalledWith(`kinds=problem&away=${WINDOW}`);
         // The usual filters are kept for the next visit.
+        expect(window.localStorage.getItem('activity-feed-filters')).toContain('system');
+
+        // Selected again, it gives the usual filters back instead of deleting them.
+        fireEvent.click(card.getByRole('button', { name: '3 problems' }));
+        await pass(0);
+        expect(onFiltersChange).toHaveBeenLastCalledWith('kinds=system');
         expect(window.localStorage.getItem('activity-feed-filters')).toContain('system');
 
         fireEvent.click(card.getByRole('button', { name: 'Ivy · 90' }));
@@ -284,6 +325,7 @@ describe('LiveFeed: where the person stopped and what happened since', () => {
     it('says when the summary could not be made, and leaves the feed as it is', async () => {
         actions.getFeedAwaySummary
             .mockResolvedValueOnce(answer({ state: 'failed', awayForMs: 63 * HOUR }))
+            .mockResolvedValueOnce({ success: false, error: 'load-failed' })
             .mockResolvedValueOnce(answer(summary({ truncatedToWindow: true })));
         renderFeed();
         await pass(0);
@@ -304,8 +346,6 @@ describe('LiveFeed: where the person stopped and what happened since', () => {
         expect(screen.getByTestId('feed-away-card')).toHaveTextContent('140 entries');
         expect(screen.getByText('Only the last 7 days are counted.')).toBeInTheDocument();
     });
-});
-            .mockResolvedValueOnce({ success: false, error: 'load-failed' })
 
     it('says so as well when the server did not answer at all', async () => {
         actions.getFeedAwaySummary.mockResolvedValueOnce({ success: false, error: 'load-failed' });
@@ -318,3 +358,4 @@ describe('LiveFeed: where the person stopped and what happened since', () => {
         await pass(0);
         expect(screen.queryByTestId('feed-away-card')).toBeNull();
     });
+});
