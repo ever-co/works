@@ -14,6 +14,7 @@ import { EditNotificationChannelDialog } from './EditNotificationChannelDialog';
 import { NotificationChannelDeliveriesDialog } from './NotificationChannelDeliveriesDialog';
 import { NotificationChannelFields } from './NotificationChannelFields';
 import { isFailure } from './notification-channel-deliveries';
+import { isNameTaken } from './notification-channel-names';
 import { PROVIDERS, providerLabel, type ProviderDef } from './notification-channel-providers';
 
 interface Props {
@@ -327,6 +328,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
 
             {wizardOpen && (
                 <AddChannelWizard
+                    channels={channels}
                     onClose={() => setWizardOpen(false)}
                     onCreated={(channel) => {
                         setChannels((prev) => [...prev, channel]);
@@ -339,9 +341,11 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
 }
 
 function AddChannelWizard({
+    channels,
     onClose,
     onCreated,
 }: {
+    channels: readonly NotificationChannel[];
     onClose: () => void;
     onCreated: (channel: NotificationChannel) => void;
 }) {
@@ -368,6 +372,10 @@ function AddChannelWizard({
         const trimmedName = name.trim();
         if (!trimmedName) {
             setError(t('errors.fieldRequired', { field: t('columns.name') }));
+            return;
+        }
+        if (isNameTaken(channels, provider.id, trimmedName)) {
+            setError(t('errors.nameTaken', { provider: provider.label }));
             return;
         }
         // `let` (not const) per the team style rule for objects whose

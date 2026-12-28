@@ -117,6 +117,23 @@ describe('what can be done with a channel after it was added', () => {
         expect(actions.updateNotificationChannel).not.toHaveBeenCalled();
     });
 
+    it('does not add a channel under the name of a paused one', () => {
+        renderPage([{ ...TEAM_CHANNEL, disabledAt: '2026-12-20T09:00:00.000Z' }]);
+
+        press('Add channel');
+        fireEvent.change(screen.getByRole('combobox'), { target: { value: 'slack-channel' } });
+        type('Name', 'Team alerts');
+        type('Incoming Webhook URL', NEW_ADDRESS);
+        press('Create channel');
+
+        expect(
+            screen.getByText(
+                'Another Slack channel already has this name. Choose a different one.',
+            ),
+        ).toBeVisible();
+        expect(actions.createNotificationChannel).not.toHaveBeenCalled();
+    });
+
     it('pauses a channel, and resumes one that was paused before', async () => {
         const paused = { ...TEAM_CHANNEL, disabledAt: '2026-12-20T09:00:00.000Z' };
         actions.updateNotificationChannel.mockResolvedValueOnce({ success: true, channel: paused });

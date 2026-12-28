@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/dialog';
 import type { NotificationChannel, UpdateChannelDto } from '@/lib/api/notification-channels';
 import { NotificationChannelFields } from './NotificationChannelFields';
+import { isNameTaken } from './notification-channel-names';
 import { findProvider, providerLabel, type ProviderField } from './notification-channel-providers';
 
 interface Props {
@@ -77,17 +78,9 @@ export function EditNotificationChannelDialog({ channel, channels, onClose, onSa
         return typed !== savedValue(channel, field.key);
     }
 
-    function isNameTaken(): boolean {
-        return channels.some((other) => {
-            const isAnotherChannel = other.id !== channel.id;
-            const isSameProvider = other.pluginId === channel.pluginId;
-            return isAnotherChannel && isSameProvider && other.name === newName;
-        });
-    }
-
     function problem(): string | null {
         if (!newName) return t('errors.fieldRequired', { field: t('columns.name') });
-        if (isNameTaken()) {
+        if (isNameTaken(channels, channel.pluginId, newName, channel.id)) {
             return t('errors.nameTaken', { provider: providerLabel(channel.pluginId) });
         }
         const missing = fields.find(isMissing);
