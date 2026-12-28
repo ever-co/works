@@ -27,6 +27,7 @@ describe('describeUserAgent', () => {
             'Firefox',
             'Linux',
         ],
+        ['ever-works-cli', 'Ever Works CLI', null],
         ['node', null, null],
         ['', null, null],
         [null, null, null],

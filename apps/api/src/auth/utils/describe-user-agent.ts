@@ -8,6 +8,7 @@ type NamedPattern = readonly [name: string, pattern: RegExp];
 
 /** In this order: most browsers also carry the names of the ones they descend from. */
 const BROWSERS: readonly NamedPattern[] = [
+    ['Ever Works CLI', /^ever-works-cli/],
     ['Microsoft Edge', /Edg(e|A|iOS)?\//],
     ['Opera', /OPR\/|Opera/],
     ['Samsung Internet', /SamsungBrowser\//],
