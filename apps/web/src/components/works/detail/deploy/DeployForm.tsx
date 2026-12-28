@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useTransition } from 'react';
+import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 import type { Work, WebsiteTemplateOption } from '@/lib/api';
 import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
@@ -17,11 +17,15 @@ import {
 } from '@/app/actions/dashboard/deploy';
 import { RefreshCw, Info, Loader2, Triangle, Settings2, AlertCircle } from 'lucide-react';
 import { useWorkDetail } from '../WorkDetailContext';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { pageIntervalRefresh } from '@/lib/utils';
 import { refreshWhenServerAnswers } from '@/lib/utils/refresh-when-server-answers';
 import { workSiteAddress } from '@/lib/works/work-site';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { TeamSelectionDialog, type DeployTeam } from './TeamSelectionDialog';
 import { DeployConfigDialog, type DeployConfigData } from './DeployConfigDialog';
 import { updateWebsiteSettings } from '@/app/actions/dashboard/works';
@@ -75,12 +79,16 @@ export function DeployForm({
     canRedeployAfterTemplateUpdates = false,
 }: DeployFormProps) {
     const t = useTranslations('dashboard.workDetail.deploy');
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
     const deployProviderName = providerName || t('form.deployment.unknownProvider');
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
     const [isConfigDialogOpen, setIsConfigDialogOpen] = useState(false);
     const [isTeamDialogOpen, setIsTeamDialogOpen] = useState(false);
     const [deployTeams, setDeployTeams] = useState<DeployTeam[]>([]);
+    const [teamsError, setTeamsError] = useState<string | null>(null);
+    const [isReadingTeams, startReadingTeams] = useTransition();
 
     const hasDeployTeams = deployTeams.length > 0;
     const setHasCheckedExisting = useRef(false);
@@ -92,13 +100,21 @@ export function DeployForm({
         }
     }, [isDeploying, router]);
 
+    // Fetch teams using the work-specific endpoint
+    // This uses the user's plugin settings token
+    const readTeams = useCallback(async () => {
+        const result = await answerOf(getDeploymentTeams(work.id), { canRepeat: true });
+        if (isLostAnswer(result)) {
+            setTeamsError(result.error);
+            return;
+        }
+        setTeamsError(null);
+        setDeployTeams(result.teams || []);
+    }, [answerOf, work.id]);
+
     useEffect(() => {
-        // Fetch teams using the work-specific endpoint
-        // This uses the user's plugin settings token
-        getDeploymentTeams(work.id).then((res) => {
-            setDeployTeams(res.teams || []);
-        });
-    }, [work.id]);
+        void readTeams();
+    }, [readTeams]);
 
     useEffect(() => {
         if (work.website || setHasCheckedExisting.current) {
@@ -117,7 +133,12 @@ export function DeployForm({
     const runDeploy = (teamScope?: string) => {
         startTransition(async () => {
             try {
-                const result = await deploy(work.id, teamScope);
+                const result = await answerOf(deploy(work.id, teamScope));
+
+                if (isLostAnswer(result)) {
+                    tellLostStart(result.error, () => router.refresh());
+                    return;
+                }
 
                 if (result.success && result.data) {
                     if (result.data.status === 'pending') {
@@ -152,12 +173,15 @@ export function DeployForm({
         if (settings) {
             startTransition(async () => {
                 try {
-                    const result = await updateWebsiteSettings(work.id, {
-                        company_name: settings.company_name,
-                        company_website: settings.company_website,
-                        ...settings.settings,
-                        custom_menu: settings.custom_menu,
-                    });
+                    const result = await answerOf(
+                        updateWebsiteSettings(work.id, {
+                            company_name: settings.company_name,
+                            company_website: settings.company_website,
+                            ...settings.settings,
+                            custom_menu: settings.custom_menu,
+                        }),
+                        { canRepeat: true },
+                    );
 
                     if (!result.success) {
                         toast.error(result.error || t('form.messages.saveSettingsFailed'));
@@ -256,6 +280,18 @@ export function DeployForm({
                             </div>
                         )}
 
+                        {teamsError && (
+                            <LoadFailedNotice
+                                className="mb-4"
+                                text={t('form.deployment.teamsNotLoaded', {
+                                    provider: deployProviderName,
+                                })}
+                                hint={teamsError}
+                                onRetry={() => startReadingTeams(readTeams)}
+                                isRetrying={isReadingTeams}
+                            />
+                        )}
+
                         <Button
                             onClick={handleDeployClick}
                             disabled={isPending || isDeploying}
@@ -311,6 +347,7 @@ export function DeployForm({
 
 function UpdateWebsiteRepository({ work }: DeployFormProps) {
     const t = useTranslations('dashboard.workDetail.deploy');
+    const answerOf = useAnswerOf();
     const { repoLinks } = useWorkDetail();
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
@@ -318,7 +355,7 @@ function UpdateWebsiteRepository({ work }: DeployFormProps) {
     const handleUpdateRepository = () => {
         startTransition(async () => {
             try {
-                const result = await updateWebsiteRepository(work.id);
+                const result = await answerOf(updateWebsiteRepository(work.id));
 
                 if (result.success) {
                     toast.success(t('form.messages.updateSuccess'));
@@ -392,6 +429,7 @@ function WebsiteTemplateSettings({
     canRedeployAfterTemplateUpdates = false,
 }: Pick<DeployFormProps, 'work' | 'websiteTemplates' | 'canRedeployAfterTemplateUpdates'>) {
     const t = useTranslations('dashboard.workDetail.deploy');
+    const answerOf = useAnswerOf();
     const relativeTimeText = useRelativeTimeText();
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
@@ -405,9 +443,12 @@ function WebsiteTemplateSettings({
         setAutoUpdate(checked);
         startTransition(async () => {
             try {
-                const result = await updateWebsiteTemplateSettings(work.id, {
-                    websiteTemplateAutoUpdate: checked,
-                });
+                const result = await answerOf(
+                    updateWebsiteTemplateSettings(work.id, {
+                        websiteTemplateAutoUpdate: checked,
+                    }),
+                    { canRepeat: true },
+                );
 
                 if (result.success) {
                     toast.success(t('form.websiteTemplate.updateSuccess'));
@@ -431,9 +472,12 @@ function WebsiteTemplateSettings({
         setAutoRedeploy(checked);
         startTransition(async () => {
             try {
-                const result = await updateWebsiteTemplateSettings(work.id, {
-                    websiteTemplateAutoRedeploy: checked,
-                });
+                const result = await answerOf(
+                    updateWebsiteTemplateSettings(work.id, {
+                        websiteTemplateAutoRedeploy: checked,
+                    }),
+                    { canRepeat: true },
+                );
 
                 if (result.success) {
                     toast.success(t('form.websiteTemplate.updateSuccess'));
@@ -454,9 +498,12 @@ function WebsiteTemplateSettings({
         setUseBeta(checked);
         startTransition(async () => {
             try {
-                const result = await updateWebsiteTemplateSettings(work.id, {
-                    websiteTemplateUseBeta: checked,
-                });
+                const result = await answerOf(
+                    updateWebsiteTemplateSettings(work.id, {
+                        websiteTemplateUseBeta: checked,
+                    }),
+                    { canRepeat: true },
+                );
 
                 if (result.success) {
                     toast.success(t('form.websiteTemplate.updateSuccess'));
@@ -499,7 +546,7 @@ function WebsiteTemplateSettings({
 
         startTransition(async () => {
             try {
-                const result = await switchWebsiteTemplate(work.id, selectedTemplateId);
+                const result = await answerOf(switchWebsiteTemplate(work.id, selectedTemplateId));
 
                 if (result.success && result.data) {
                     toast.success(result.data.message || t('form.websiteTemplate.updateSuccess'));
