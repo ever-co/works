@@ -159,7 +159,7 @@ export function LibraryFolderRail({
                         const isShortcut = event.shiftKey && event.key.toLowerCase() === 'a';
                         if (!isShortcut || !node.hasUnread || !onMarkFolderRead) return;
                         event.preventDefault();
-                        onMarkFolderRead(node.id);
+                        if (!event.repeat) onMarkFolderRead(node.id);
                     }}
                 >
                     {node.children.length > 0 ? (

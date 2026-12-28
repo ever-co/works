@@ -120,7 +120,8 @@ export function LibraryDocumentRow({
         const personalAction = personalActionFor(event);
         if (personalAction) {
             event.preventDefault();
-            personalAction(document);
+            // A key held down would pin and unpin until the API refuses.
+            if (!event.repeat) personalAction(document);
             return;
         }
         if (event.key === 'f' && !fileBlocked && !busy) {

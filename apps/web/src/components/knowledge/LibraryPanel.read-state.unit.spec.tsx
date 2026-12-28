@@ -247,6 +247,28 @@ describe('LibraryPanel — read state and pins', () => {
         expect(client.undoFolderRead).toHaveBeenCalledWith(undo);
     });
 
+    it('acts once while a key is held down', async () => {
+        renderPanel();
+        client.pin.mockResolvedValue({
+            documentId: 'voice',
+            readState: 'updated',
+            revision: 2,
+            pinnedAt: '2026-09-04T00:00:00Z',
+        });
+        client.markFolderRead.mockResolvedValue({ marked: 0, undo: [] });
+        const folder = screen.getByTestId('library-folder-select-playbooks');
+
+        fireEvent.keyDown(row('voice'), { key: 'p' });
+        fireEvent.keyDown(row('voice'), { key: 'p', repeat: true });
+        fireEvent.keyDown(folder, { key: 'A', shiftKey: true });
+        fireEvent.keyDown(folder, { key: 'A', shiftKey: true, repeat: true });
+
+        await waitFor(() => expect(toastMock.success).toHaveBeenCalledWith('nothingUnread'));
+        expect(client.pin).toHaveBeenCalledTimes(1);
+        expect(client.unpin).not.toHaveBeenCalled();
+        expect(client.markFolderRead).toHaveBeenCalledTimes(1);
+    });
+
     it('offers to mark the shelf on screen, and not while a search narrows it', async () => {
         renderPanel();
         client.markFolderRead.mockResolvedValue({ marked: 0, undo: [] });
