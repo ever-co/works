@@ -186,7 +186,7 @@ The **Add channel** dialog is one screen: pick **Provider**, type a **Name**, fi
 fields, then **Create channel**. Every field is required; the dialog refuses to submit with a blank
 one.
 
-A newly created channel shows **Verified** as `—`. Press **Test** on its row: Ever Works sends
+A newly created channel shows **None yet** as its last message. Press **Test** on its row: Ever Works sends
 _"Ever Works notification channel test message ✓"_ through the plugin and prints the outcome inline —
 `✓ Sent` with the delivery status, or `✗` with the provider's error message. That is the fastest way
 to prove a webhook URL or bot token before you subscribe any real event to it.
