@@ -1,3 +1,4 @@
+import { NotFoundException } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { ENTITIES } from '../_entities-inventory';
 import { Agent, AgentScope, AgentStatus } from '../../entities/agent.entity';
@@ -6,9 +7,12 @@ import { Conversation } from '../../entities/conversation.entity';
 import { ConversationMessage } from '../../entities/conversation-message.entity';
 import { ConversationParticipant } from '../../entities/conversation-participant.entity';
 import { User } from '../../entities/user.entity';
+import { UserUpload } from '../../entities/user-upload.entity';
 import { AgentRunRepository } from './agent-run.repository';
 import { ConversationParticipantRepository } from './conversation-participant.repository';
 import { ConversationRepository } from './conversation.repository';
+import { UserUploadRepository } from './user-upload.repository';
+import { ConversationAttachmentResolver } from '../../conversations/conversation-attachment.resolver';
 import { ConversationService } from '../../conversations/conversation.service';
 import {
     ConversationMessageService,
@@ -790,6 +794,88 @@ ${'x'.repeat(400)}`,
             authorType: 'agent',
             authorId: agentId,
             replyToMessageId: question.id,
+        });
+    });
+
+    describe('the files a reply may open', () => {
+        const OFFER = 'a'.repeat(64);
+        const SALARIES = 'b'.repeat(64);
+        const files = () =>
+            new ConversationMessageService(
+                conversations,
+                {} as any,
+                {} as any,
+                {} as any,
+                new ConversationAttachmentResolver(
+                    new UserUploadRepository(dataSource.getRepository(UserUpload)),
+                ),
+            );
+        const sendFile = (conversationId: string, uploadId?: string) =>
+            conversations.insertMessage({
+                conversationId,
+                role: 'user',
+                content: 'please read this',
+                authorType: 'user',
+                authorId: userId,
+                attachments: uploadId ? [{ uploadId }] : null,
+            });
+
+        beforeAll(async () => {
+            const uploads = dataSource.getRepository(UserUpload);
+            for (const [sha256, originalFilename] of [
+                [OFFER, 'offer.pdf'],
+                [SALARIES, 'salaries.pdf'],
+            ]) {
+                await uploads.save(
+                    uploads.create({
+                        userId,
+                        tenantId: TENANT,
+                        organizationId: ORG,
+                        sha256,
+                        storageProvider: 'local-fs',
+                        storagePath: `${userId}/${sha256}.pdf`,
+                        originalFilename,
+                        mimeType: 'application/pdf',
+                        fileSize: 2048,
+                    }),
+                );
+            }
+        });
+
+        it('are those of its own Conversation, each once', async () => {
+            const asked = await openDirect(ORG);
+            const other = await openDirect(ORG);
+            const question = await sendFile(asked.id);
+            await sendFile(asked.id, OFFER);
+            await sendFile(asked.id, OFFER);
+            await sendFile(other.id, SALARIES);
+
+            const found = await files().listConversationUploads(userId, question.id);
+
+            expect(found).toEqual([
+                expect.objectContaining({
+                    filename: 'offer.pdf',
+                    sizeBytes: 2048,
+                    storagePath: `${userId}/${OFFER}.pdf`,
+                }),
+            ]);
+        });
+
+        it('are refused to a person whose Conversation it is not', async () => {
+            const asked = await openDirect(ORG);
+            const question = await sendFile(asked.id, OFFER);
+            const stranger = '99999999-9999-4999-8999-999999999999';
+
+            await expect(files().listConversationUploads(stranger, question.id)).rejects.toThrow(
+                NotFoundException,
+            );
+        });
+
+        it('leave out an upload of another Organization', async () => {
+            const elsewhere = await openDirect(OTHER_ORG);
+            const question = await sendFile(elsewhere.id, OFFER);
+
+            await expect(files().listConversationUploads(userId, question.id)).resolves.toEqual([]);
         });
     });
 

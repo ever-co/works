@@ -1,6 +1,7 @@
 import { IDEA_BUILDABLE_WORK_KINDS, type IdeaBuildableWorkKind } from '@ever-works/contracts';
 import type { User } from '../entities';
 import type { WorkProposalStatus } from '../entities/work-proposal.entity';
+import { attachedFileLines, type AttachedFile } from '../utils/attached-files';
 import type { InferredProfile } from './schemas';
 
 /**
@@ -84,6 +85,8 @@ export interface MissionContext {
      * of them instead.
      */
     existingWorks?: MissionWorkContext[];
+    /** The files a person added to the Mission. The model is told of them, not given them. */
+    files?: AttachedFile[];
 }
 
 /**
@@ -374,6 +377,15 @@ export function buildProposalsPrompt(
             if (omitted > 0) {
                 lines.push(`- …and ${omitted} more Work(s) not listed here.`);
             }
+        }
+        const fileLines = attachedFileLines(missionContext.files);
+        if (fileLines.length > 0) {
+            lines.push('');
+            lines.push('### Files a person added to this Mission');
+            lines.push(
+                'You have the name, type and size of each, not its content. Let the names tell you what the Mission is about, and never say what a file contains. When a proposal depends on one of them, name that file in its description.',
+            );
+            fileLines.forEach((line) => lines.push(neutralizePromptBlock(line)));
         }
         lines.push('</untrusted_mission_context>');
         lines.push('');

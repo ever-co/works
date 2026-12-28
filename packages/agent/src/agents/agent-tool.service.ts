@@ -31,6 +31,11 @@ import {
     KB_DOCUMENT_READER,
     type KbDocumentReader,
 } from './agent-tools-kb-document';
+import {
+    ATTACHED_FILE_READER,
+    createGetAttachedFileTool,
+    type AttachedFileReader,
+} from './agent-tools-attached-file';
 import type { OwnWorkRun } from './own-work-run';
 import { SkillFileRepository } from '../database/repositories/skill-file.repository';
 import {
@@ -239,6 +244,7 @@ export interface AgentToolDescriptor<TArgs = unknown, TResult = unknown> {
  *                            permissions all false)
  *   - getActivity           (activity log of the Agent's own Work)
  *   - getKbDocument         (documents of the Agent's own Work)
+ *   - getAttachedFile       (files of the run's Task or of the Conversation it answers)
  *
  * createTask / commentOnTask / transitionTask / commitToRepo /
  * openPullRequest + the plugin pass-throughs (searchWeb /
@@ -343,6 +349,10 @@ export class AgentToolService {
         @Optional()
         @Inject(WORK_ACTIVITY_READER)
         private readonly workActivityReader?: WorkActivityReader,
+        // Bound API-side. Unbound: getAttachedFile says that nothing was read.
+        @Optional()
+        @Inject(ATTACHED_FILE_READER)
+        private readonly attachedFileReader?: AttachedFileReader,
     ) {}
 
     /**
@@ -400,6 +410,8 @@ export class AgentToolService {
              * a Work. Missing with a `taskId`: they could not be read.
              */
             taskWorkIds?: Array<string | null>;
+            /** The Conversation message the run answers, as the run service set it. */
+            conversationMessageId?: string;
         } = {
             runId: 'no-run',
             editsThisRunByFile: new Set(),
@@ -552,6 +564,13 @@ export class AgentToolService {
         );
         tools.push(
             createGetKbDocumentTool(this.kbDocumentReader, ownWorkRun) as AgentToolDescriptor,
+        );
+        tools.push(
+            createGetAttachedFileTool(this.attachedFileReader, {
+                ...ownWorkRun,
+                agentId: agent.id,
+                conversationMessageId: runContext.conversationMessageId,
+            }) as AgentToolDescriptor,
         );
 
         // Domain chat tools — the per-entity surfaces the program's DoD
@@ -1139,6 +1158,8 @@ export class AgentToolService {
             appWorkTask?: boolean;
             /** See {@link resolveAllowedTools}. */
             taskWorkIds?: Array<string | null>;
+            /** See {@link resolveAllowedTools}. */
+            conversationMessageId?: string;
         } = {
             runId: 'no-run',
             editsThisRunByFile: new Set(),

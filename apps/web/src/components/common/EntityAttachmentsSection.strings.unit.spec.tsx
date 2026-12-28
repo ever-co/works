@@ -31,6 +31,7 @@ interface PanelOptions {
     readonly onDetach?: (attachmentId: string) => Promise<{ deleted: true }>;
     readonly uploader?: (file: File) => Promise<{ id: string; url?: string }>;
     readonly title?: string;
+    readonly agentHint?: 'mission';
 }
 
 function renderPanel(options: PanelOptions = {}) {
@@ -42,6 +43,7 @@ function renderPanel(options: PanelOptions = {}) {
                 onDetach={options.onDetach ?? vi.fn()}
                 uploader={options.uploader}
                 title={options.title}
+                agentHint={options.agentHint}
                 testId={TEST_ID}
             />
         </NextIntlClientProvider>,
@@ -67,6 +69,18 @@ describe('EntityAttachmentsSection labels', () => {
         renderPanel({ title: 'Unterlagen' });
 
         expect(screen.getByRole('heading', { name: 'Unterlagen' })).toBeInTheDocument();
+    });
+
+    it('says which Agents can read the files, where the page asks for it', () => {
+        const hint =
+            'Agenten, die an Aufgaben dieser Mission arbeiten, können diese Dateien lesen.';
+
+        renderPanel();
+        expect(screen.queryByText(hint, { exact: false })).not.toBeInTheDocument();
+        cleanup();
+
+        renderPanel({ agentHint: 'mission' });
+        expect(screen.getByText(hint, { exact: false })).toBeInTheDocument();
     });
 
     it('shows the upload in progress in German', async () => {

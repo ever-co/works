@@ -741,6 +741,7 @@ export function MissionDetailClient({
                         onDetach={(attachmentId) =>
                             detachMissionAttachmentAction(mission.id, attachmentId)
                         }
+                        agentHint="mission"
                         testId="mission-attachments"
                     />
                 </div>

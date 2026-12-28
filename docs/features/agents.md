@@ -33,6 +33,7 @@ Every Agent carries:
 - **A budget** — a per-Agent spend cap (hourly / daily / weekly / monthly / unlimited). Its owner sets or removes it on the **Budgets** tab or with `PUT /api/agents/:id/budget`.
 - **A permission set** — granular flags (`canAssignTasks`, `canEditAgentFiles`, `canCommitToRepo`, `canCreateAgents`, `canCallExternalTools`, …) that gate what tools the Agent may call. Every flag defaults to `false`.
 - **An avatar** — initials, a curated icon, or an uploaded image.
+- **Files** — the **Attachments** on its Dashboard, such as a style guide. The Agent is told of them in every run and opens the ones it needs; a run on your own computer gets only their names. An Agent that belongs to a Work does not use them in a Task outside that Work, and no Agent uses them in a run on an App Work.
 
 ### Agent scope
 
