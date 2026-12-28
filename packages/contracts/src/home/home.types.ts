@@ -176,6 +176,9 @@ export const HOME_SCHEDULE_KINDS: readonly HomeScheduleKind[] = [
 /** Disabled and ended schedules never reach Home; paused and errored ones do. */
 export type HomeScheduleStatus = 'active' | 'paused' | 'error';
 
+/** How a run that already happened today ended, when it did not do its work. */
+export type HomeScheduleOutcome = 'failed' | 'skipped' | 'cancelled';
+
 export interface HomeScheduleRow {
 	/** The schedule aggregation's stable key. */
 	id: string;
@@ -188,6 +191,11 @@ export interface HomeScheduleRow {
 	at: string;
 	state: 'ran' | 'due';
 	status: HomeScheduleStatus;
+	/**
+	 * Only on a `ran` row whose run did not do its work. Left out when it did, while it is still
+	 * going, and for a schedule that keeps no outcome.
+	 */
+	outcome?: HomeScheduleOutcome;
 }
 
 export interface HomeToday {
@@ -299,6 +307,31 @@ export function isHomeTimezone(value: unknown): value is string {
 	} catch {
 		return false;
 	}
+}
+
+/**
+ * The words the schedule sources store for a run that did not do its work. A Work's update says
+ * `error`, a computer's Command `failed`, `timeout`, `skipped-overlap` or `skipped-offline`, and an
+ * Agent's heartbeat `failed`, `dispatch-failed` (never started), `recovered-stuck` (gave up),
+ * `budget-blocked` (its spending cap refused it) or `interrupted` (a person stopped it).
+ */
+const HOME_OUTCOME_BY_RUN_STATUS: ReadonlyMap<string, HomeScheduleOutcome> = new Map([
+	['error', 'failed'],
+	['failed', 'failed'],
+	['timeout', 'failed'],
+	['dispatch-failed', 'failed'],
+	['recovered-stuck', 'failed'],
+	['skipped', 'skipped'],
+	['skipped-overlap', 'skipped'],
+	['skipped-offline', 'skipped'],
+	['budget-blocked', 'skipped'],
+	['cancelled', 'cancelled'],
+	['interrupted', 'cancelled']
+]);
+
+/** The outcome a stored last-run status stands for, or `null` when the run is not known to have gone wrong. */
+export function homeScheduleOutcome(lastRunStatus: string | null | undefined): HomeScheduleOutcome | null {
+	return HOME_OUTCOME_BY_RUN_STATUS.get(lastRunStatus ?? '') ?? null;
 }
 
 export function isHomeBlockId(value: unknown): value is HomeBlockId {
