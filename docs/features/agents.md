@@ -200,7 +200,19 @@ There is **no `dry-run` route** on the shipped API. `/api/agents` exposes CRUD, 
 To rehearse an Agent safely today: leave its [guardrails](./approvals-and-escalations.md) on `require_approval` so every side-effectful action queues for you, then press **Run now** on its **Settings** tab and read what happened in the **Activity** tab.
 :::
 
-You can also **export and import** an Agent as a JSON envelope to back it up, share it, or move it between scopes.
+### Take an Agent to another workspace {#export-import}
+
+**Export** on the Agent's **Settings** tab saves the Agent as one file: name, title, capabilities text, model, schedule, idle behavior and the five definition files. The file holds no id of your workspace, and an Agent with a text that looks like a password or a key is not exported until you remove it.
+
+**Import Agent** on the **Agents** tab, beside **Create Agent Manually**, reads such a file. It first shows what is in it, then asks where the Agent goes (your whole Workspace, or one Mission, Idea or Work of yours) and what happens when an Agent with this name is already there:
+
+- **Import under a new name** (the default) adds "(imported)" to the name.
+- **Import nothing** leaves everything as it is.
+- **Replace that Agent** overwrites its name, title, instructions and settings. It keeps its assignments and its budget.
+
+A new Agent starts as a draft and does nothing until you activate it. Its permissions start switched off, whatever they were before, and the preview lists the ones it had. A spending cap, skills and assignments do not come along.
+
+Over the API, `GET /api/agents/:id/export` returns the full envelope and `?portable=true` the file without ids; `POST /api/agents/import` accepts both.
 
 ## Creating an Agent
 

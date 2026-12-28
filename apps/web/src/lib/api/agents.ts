@@ -306,8 +306,8 @@ export interface AgentExportEnvelope {
     version: 1;
     meta: {
         exportedAt: string;
-        sourceAgentId: string;
-        sourceUserId: string;
+        sourceAgentId?: string;
+        sourceUserId?: string;
         appVersion?: string;
     };
     identity: {
@@ -324,7 +324,7 @@ export interface AgentExportEnvelope {
     };
     runtime: {
         permissions: AgentPermissions;
-        targets: AgentTarget[] | null;
+        targets?: AgentTarget[] | null;
         heartbeatCadence: string | null;
         idleBehavior: AgentIdleBehavior;
         pauseAfterFailures: number;
@@ -369,6 +369,8 @@ export interface AgentImportResult {
     conflictResolution: 'none' | 'skipped' | 'overwritten' | 'renamed';
     originalSlug: string;
     finalSlug: string;
+    /** Parts of the file that were left out. Today that is the schedule only. */
+    warnings?: string[];
 }
 
 /**
@@ -675,8 +677,12 @@ export const agentsAPI = {
         });
     },
 
+    /** The Agent as a file that may leave the workspace: without any id of it. */
     async exportOne(id: string): Promise<AgentExportEnvelope> {
-        return serverFetch<AgentExportEnvelope>(`/agents/${id}/export`, { method: 'GET' });
+        return serverFetch<AgentExportEnvelope>(
+            `/agents/${encodeURIComponent(id)}/export?portable=true`,
+            { method: 'GET' },
+        );
     },
 
     async importOne(

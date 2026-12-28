@@ -200,8 +200,10 @@ export interface AgentExportEnvelope {
     version: 1;
     meta: {
         exportedAt: string;
-        sourceAgentId: string;
-        sourceUserId: string;
+        /** Absent in a portable envelope. */
+        sourceAgentId?: string;
+        /** Absent in a portable envelope. */
+        sourceUserId?: string;
         appVersion?: string;
     };
     identity: {
@@ -226,7 +228,11 @@ export interface AgentExportEnvelope {
     };
     runtime: {
         permissions: AgentPermissions;
-        targets: AgentTarget[] | null;
+        /**
+         * The Missions, Ideas and Works the Agent is assigned to. Absent in a portable
+         * envelope: a new Agent then starts without any, and an overwritten one keeps its own.
+         */
+        targets?: AgentTarget[] | null;
         heartbeatCadence: string | null;
         idleBehavior: AgentIdleBehavior;
         pauseAfterFailures: number;
@@ -266,6 +272,24 @@ export interface AgentExportEnvelope {
         capCents: number | null;
         currency: string;
     }>;
+}
+
+export interface AgentExportOptions {
+    /**
+     * A file that may leave the workspace: without the ids of the Agent, of its owner, of what
+     * it is assigned to and of its picture, and refused when a text looks like it holds a secret.
+     */
+    portable?: boolean;
+}
+
+/** The same envelope without any id that means something in the source workspace only. */
+function toPortableEnvelope(envelope: AgentExportEnvelope): AgentExportEnvelope {
+    const { sourceAgentId: _agent, sourceUserId: _user, ...meta } = envelope.meta;
+    const { targets: _targets, ...runtime } = envelope.runtime;
+    const hasPicture = envelope.avatar.mode === AgentAvatarMode.IMAGE;
+    const mode = hasPicture ? AgentAvatarMode.INITIALS : envelope.avatar.mode;
+    const avatar = { mode, icon: envelope.avatar.icon, imageUploadId: null };
+    return { ...envelope, meta, runtime, avatar };
 }
 
 export type AgentImportConflictMode = 'skip' | 'overwrite' | 'rename';
@@ -334,6 +358,7 @@ export class AgentExportService {
         userId: string,
         agentId: string,
         ownershipScope?: OwnershipScope,
+        options: AgentExportOptions = {},
     ): Promise<AgentExportEnvelope> {
         const agent = await this.agents.findByIdAndUser(agentId, userId, ownershipScope);
         if (!agent) {
@@ -354,6 +379,9 @@ export class AgentExportService {
             ['TOOLS.md', agent.toolsMd],
             ['agent.yml', agent.agentYml],
         ];
+        if (options.portable) {
+            fileBodies.push(['title', agent.title], ['capabilities', agent.capabilities]);
+        }
         for (const [name, body] of fileBodies) {
             if (typeof body === 'string' && body.length > 0) {
                 assertNoSecrets(body, `export-envelope:${agent.slug}:${name}`);
@@ -420,6 +448,7 @@ export class AgentExportService {
             actionType: ActivityActionType.AGENT_EXPORTED,
         });
 
+        if (options.portable) return toPortableEnvelope(envelope);
         return envelope;
     }
 
@@ -646,7 +675,7 @@ export class AgentExportService {
                 : {}),
             status: AgentStatus.DRAFT, // imported Agents always start in DRAFT — user vets before activating
             permissions,
-            targets: envelope.runtime.targets,
+            targets: envelope.runtime.targets ?? null,
             heartbeatCadence,
             idleBehavior: envelope.runtime.idleBehavior,
             pauseAfterFailures: envelope.runtime.pauseAfterFailures,
@@ -714,10 +743,11 @@ export class AgentExportService {
         if (!envelope.runtime || typeof envelope.runtime !== 'object') {
             throw new BadRequestException('Envelope runtime is required.');
         }
-        if (envelope.runtime.targets !== null && !Array.isArray(envelope.runtime.targets)) {
+        const targets = envelope.runtime.targets ?? null;
+        if (targets !== null && !Array.isArray(targets)) {
             throw new BadRequestException('Envelope runtime.targets must be an array or null.');
         }
-        for (const target of envelope.runtime.targets ?? []) {
+        for (const target of targets ?? []) {
             if (!target || typeof target !== 'object' || !isSupportedAgentTargetType(target.type)) {
                 throw new BadRequestException('Envelope runtime.targets contains an invalid type.');
             }
@@ -790,7 +820,7 @@ export class AgentExportService {
     /** Imported bulk targets cannot bypass AgentsService.addTarget ownership checks. */
     private async assertTargetsOwned(
         userId: string,
-        targets: AgentTarget[] | null,
+        targets: AgentTarget[] | null | undefined,
         ownershipScope?: OwnershipScope,
     ): Promise<void> {
         for (const target of targets ?? []) {
@@ -886,7 +916,6 @@ export class AgentExportService {
             // create-path clamp in `importOne`; the owner re-grants
             // explicitly after vetting. Deliberately not the envelope value.
             permissions: { ...AGENT_PERMISSIONS_DEFAULT },
-            targets: envelope.runtime.targets,
             idleBehavior: envelope.runtime.idleBehavior,
             pauseAfterFailures: envelope.runtime.pauseAfterFailures,
             soulMd: files.soulMd,
@@ -900,6 +929,9 @@ export class AgentExportService {
             avatarImageUploadId:
                 safeAvatarMode === AgentAvatarMode.IMAGE ? envelope.avatar.imageUploadId : null,
         };
+        if (envelope.runtime.targets !== undefined) {
+            patch.targets = envelope.runtime.targets;
+        }
         if (writeSchedule) {
             patch.heartbeatCadence = envelope.runtime.heartbeatCadence;
             // As on a save: an active Agent given a new schedule runs at its
