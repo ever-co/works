@@ -94,14 +94,14 @@ The API cannot tell an MCP client holding the owner's personal key (or a session
 | Deploy                                   | `deploy_work`                                                                                                                                                                                                                                                                                                                                          |
 | Plugin secrets / model routing           | `enable_plugin`, `update_plugin_settings`                                                                                                                                                                                                                                                                                                              |
 | Starts paid or autonomous work           | `generate_items`, `update_items`, `update_schedule`, `run_scheduled_update`, `run_mission_now`, `resume_mission`, `clone_mission`, `build_idea`, `retry_idea`, `rebuild_idea`, `improve_work_with_idea`, `accept_idea`, `run_tasks_batch`, `run_task`, `activate_goal`, `update_goal_limits`, `run_agent_now`, `resume_agent`, `process_community_prs` |
-| Destroys or hides data                   | `delete_work`, `delete_mission`, `delete_task`, `discard_task_branch`, `delete_inbox_item`, `delete_comparison`, `remove_item`                                                                                                                                                                                                                         |
+| Destroys or hides data                   | `delete_work`, `delete_mission`, `delete_task`, `discard_task_branch`, `delete_inbox_item`, `delete_comparison`, `remove_item`, `delete_category`, `delete_tag`, `delete_collection`                                                                                                                                                                   |
 | App Works (live app, fork, owner's runs) | `run_app_smoke`, `rollback_app`, `change_app_lifecycle`, `cancel_app_build`, `cancel_app_provisioning`, `apply_app_blueprint`, `upgrade_app_blueprint`, `dismiss_app_blueprint_upgrade`, `sync_app_upstream`, `retry_app_readiness`                                                                                                                    |
 
 The switch also governs two arguments: `create_task` / `update_task` do not offer or forward `agentId` and `scheduledAt` (who runs a Task and when) while it is off. And `kb.create` / `kb.update` file their documents as proposals (`reviewState: 'proposed'`, `source: 'agent'` on create; a content edit re-enters review) — the document feeds agent context once a person accepts it in the app; the API applies the same rule to every non-session credential (`KB_NON_SESSION_WRITES_PROPOSED`). The list lives in `src/openapi-tools/privileged-tools.ts`.
 
 Three more rules close the paths that would make a held-back run starter one call away (review of #2804): `create_mission` / `update_mission` do not offer or forward `schedule`, `autoBuildWorks` and `guardrailsOverride` (a one-shot Mission can still be filed and edited; a person starts it in the app); `transition_task` refuses a move to `in_progress`, `in_review` or `done` (those moves dispatch the Task's agents, its reviewers or its dependents; every other move still runs); and `post_task_chat_message` refuses a body with an `@mention` (a mention starts the mentioned Agent; the platform's mention grammar also matches an e-mail address, so write names without the @). A refused call sends nothing upstream and says which switch would allow it.
 
-## Available Tools (251)
+## Available Tools (260)
 
 The authoritative list is `src/openapi-tools/whitelist.ts`; the tables below cover the main domains, and `test/whitelist-tasks-inbox-goals-fleet.spec.ts` checks the counts here against it. The count is the whitelist length, so it is the maximum: with `MCP_PRIVILEGED_TOOLS` off (the default) the privileged tools listed above are not registered.
 
@@ -116,7 +116,7 @@ The authoritative list is `src/openapi-tools/whitelist.ts`; the tables below cov
 | `delete_work`           | Delete a work and optionally its repos    |
 | `get_work_config`       | Get work configuration and metadata       |
 | `get_work_items`        | Get all items in a work                   |
-| `get_categories_tags`   | Get categories and tags for a work        |
+| `get_categories_tags`   | Get categories, tags and collections      |
 | `get_work_history`      | Get generation/update history             |
 | `regenerate_markdown`   | Regenerate markdown files for all items   |
 | `update_website`        | Trigger a website rebuild and update      |
@@ -139,6 +139,20 @@ The authoritative list is `src/openapi-tools/whitelist.ts`; the tables below cov
 | `remove_item`          | Remove an item from a work                                          |
 | `update_item`          | Update item metadata (featured, order, tags)                        |
 | `extract_item_details` | Extract item details from a URL using AI                            |
+
+### Categories, tags and collections (9)
+
+| Tool                | Description                                                     |
+| ------------------- | --------------------------------------------------------------- |
+| `create_category`   | Add a category to a work                                        |
+| `update_category`   | Rename a category or change its description, icon or priority   |
+| `delete_category`   | Remove a category (privileged); its items stay                  |
+| `create_tag`        | Add a tag to a work                                             |
+| `update_tag`        | Rename a tag                                                    |
+| `delete_tag`        | Remove a tag (privileged); its items stay                       |
+| `create_collection` | Add a collection to a work                                      |
+| `update_collection` | Rename a collection or change its description, icon or priority |
+| `delete_collection` | Remove a collection (privileged); its items stay                |
 
 ### Deploy (4)
 
