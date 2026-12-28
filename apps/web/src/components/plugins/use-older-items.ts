@@ -2,6 +2,7 @@ import {
     SOURCE_BACKFILL_ERROR_CODES,
     type SourceBackfillDays,
     type SourceBackfillResult,
+    type SourceBackfillUnreadPart,
 } from '@ever-works/contracts';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
@@ -45,7 +46,17 @@ function addRun(
         inserted: before.inserted + run.inserted,
         duplicates: before.duplicates + run.duplicates,
         leftOut: before.leftOut + run.leftOut,
+        unreadParts: addUnreadParts(before.unreadParts, run.unreadParts),
     };
+}
+
+/** A run begins where the one before it stopped, so it can name the same part again. */
+function addUnreadParts(
+    before: SourceBackfillUnreadPart[] = [],
+    fromRun: SourceBackfillUnreadPart[] = [],
+): SourceBackfillUnreadPart[] {
+    const named = new Set(before.map(({ part }) => part));
+    return [...before, ...fromRun.filter(({ part }) => !named.has(part))];
 }
 
 /** Brings in older items of a connected source. `name` is the service, for the texts. */

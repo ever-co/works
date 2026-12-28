@@ -94,6 +94,27 @@ describe('BringInOlderItems', () => {
         expect(await button('Start over')).toBeTruthy();
     });
 
+    it('names what could not be read, and does not call that everything', async () => {
+        const orders = { part: 'Orders', reason: 'permission_missing' };
+        const returns = { part: 'Returns', reason: 'permission_missing' };
+        client.bringInOlderItems
+            .mockResolvedValueOnce(
+                read({ complete: false, nextCursor: 'page-21', unreadParts: [orders] }),
+            )
+            .mockResolvedValueOnce(read({ unreadParts: [orders, returns] }));
+        const { container } = show();
+
+        await start();
+        await userEvent.click(await button('Continue'));
+
+        await waitFor(() =>
+            expect(container.textContent).toContain(
+                'Not read: Orders and Returns. The key works, but it may not read these items.',
+            ),
+        );
+        expect(screen.queryByText(/Nothing happened|That is everything/)).toBeNull();
+    });
+
     it.each([
         ['a run is going on', refusal(409, { code: 'source_backfill_running' }), /right now/],
         ['the source is off', refusal(404, { code: 'source_not_enabled' }), /is switched off/],

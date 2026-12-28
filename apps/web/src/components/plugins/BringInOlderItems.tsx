@@ -11,7 +11,7 @@ import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import type { UserPlugin } from '@/lib/api/plugins';
-import { serviceName } from './EventSourceFailure';
+import { namesByReason, NotRead, serviceName } from './EventSourceFailure';
 import { useOlderItems, type OlderItemsOutcome } from './use-older-items';
 
 const WHY_STOPPED = {
@@ -149,14 +149,17 @@ interface OutcomeProps {
 function Outcome({ outcome, name, isReading }: OutcomeProps) {
     const t = useTranslations('dashboard.plugins.olderItems');
     const { days, inserted, duplicates, leftOut, complete, nextCursor, stoppedBy } = outcome;
+    const { unreadParts = [] } = outcome;
 
+    const isEverythingRead = complete && unreadParts.length === 0;
     const wasAnythingRead = inserted + duplicates + leftOut > 0;
-    if (complete && !wasAnythingRead) {
+    if (isEverythingRead && !wasAnythingRead) {
         return <Muted>{t('nothing', { name, days })}</Muted>;
     }
 
     const isMoreLeft = Boolean(nextCursor) && !stoppedBy && !isReading;
     const whyStopped = isReading ? undefined : stoppedBy;
+    const partsToName = isReading ? [] : unreadParts;
     return (
         <>
             {wasAnythingRead && (
@@ -165,8 +168,13 @@ function Outcome({ outcome, name, isReading }: OutcomeProps) {
                 </p>
             )}
             {leftOut > 0 && <Muted>{t('leftOut', { count: leftOut })}</Muted>}
-            {complete && <Muted>{t('complete', { days })}</Muted>}
+            {isEverythingRead && <Muted>{t('complete', { days })}</Muted>}
             {isMoreLeft && <Muted>{t('more')}</Muted>}
+            {namesByReason(partsToName).map(([reason, names]) => (
+                <Problem key={reason}>
+                    <NotRead names={names} /> {t(WHY_STOPPED[reason], { name })}
+                </Problem>
+            ))}
             {whyStopped && <Problem>{t(WHY_STOPPED[whyStopped], { name })}</Problem>}
         </>
     );
