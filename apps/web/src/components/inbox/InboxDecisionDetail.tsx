@@ -47,6 +47,8 @@ interface InboxDecisionDetailProps {
     onUndone: (outcome: InboxUndoOutcome) => void;
     /** This decision is being archived or restored right now. */
     archiving: boolean;
+    /** A decision is being archived or answered: one change at a time. */
+    archiveBlocked: boolean;
     onSetArchived: (decision: InboxDecision, archived: boolean) => void;
 }
 
@@ -85,6 +87,7 @@ export function InboxDecisionDetail({
     onReplied,
     onUndone,
     archiving,
+    archiveBlocked,
     onSetArchived,
 }: InboxDecisionDetailProps) {
     const t = useTranslations('dashboard.inbox');
@@ -93,6 +96,8 @@ export function InboxDecisionDetail({
     const context = decision.decision;
     const agentName = context.agentName;
     const confidence = decisionConfidencePercent(context.confidence);
+    // An answered decision can be archived afterwards: its answer stays on it.
+    const hasAnswer = decision.status === 'answered' || Boolean(decision.answeredAt);
 
     return (
         <div className="space-y-5" data-testid="decision-detail">
@@ -332,6 +337,7 @@ export function InboxDecisionDetail({
                             size="sm"
                             onClick={() => onSetArchived(decision, true)}
                             loading={archiving}
+                            disabled={archiveBlocked}
                             aria-describedby="decision-archive-hint"
                             data-testid="decision-archive"
                         >
@@ -348,17 +354,16 @@ export function InboxDecisionDetail({
                 </>
             )}
 
+            {hasAnswer && <InboxAnswerSummary item={decision} />}
+
             {decision.status === 'answered' && (
-                <>
-                    <InboxAnswerSummary item={decision} />
-                    <InboxAnswerUndo
-                        key={`${decision.id}:${decision.answeredAt}`}
-                        item={decision}
-                        agentName={agentName}
-                        onSendingChange={onSendingChange}
-                        onUndone={onUndone}
-                    />
-                </>
+                <InboxAnswerUndo
+                    key={`${decision.id}:${decision.answeredAt}`}
+                    item={decision}
+                    agentName={agentName}
+                    onSendingChange={onSendingChange}
+                    onUndone={onUndone}
+                />
             )}
 
             {decision.status === 'archived' && (
@@ -371,12 +376,13 @@ export function InboxDecisionDetail({
                             {tDecisions('archive.sourceGone')}
                         </p>
                     )}
-                    <p>{tDecisions('detail.archivedNote')}</p>
+                    {!hasAnswer && <p>{tDecisions('detail.archivedNote')}</p>}
                     <Button
                         variant="secondary"
                         size="sm"
                         onClick={() => onSetArchived(decision, false)}
                         loading={archiving}
+                        disabled={archiveBlocked}
                         data-testid="decision-restore"
                     >
                         {!archiving && <ArchiveRestore className="w-4 h-4" />}

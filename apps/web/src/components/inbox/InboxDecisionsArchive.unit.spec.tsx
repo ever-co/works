@@ -173,6 +173,70 @@ describe('InboxDecisionsClient — one decision', () => {
         expect(titlesOnScreen()).toEqual(['Decision b']);
         expect(toasts.success).toHaveBeenCalledWith(`${T}.archive.restored`);
     });
+
+    /** Archives the last of three decisions; the returned function lets the server answer. */
+    async function archiveLastSlowly() {
+        let finish: (item: unknown) => void = () => undefined;
+        actions.setArchived.mockReturnValue(
+            new Promise((resolve) => {
+                finish = resolve;
+            }),
+        );
+        renderQueue([decision('a'), decision('b'), decision('c')]);
+        await click(screen.getAllByTestId('decision-row-archive')[2]);
+        return () => act(async () => finish({}));
+    }
+
+    it('offers no second archive while one is on its way', async () => {
+        const answerFromServer = await archiveLastSlowly();
+        const buttons = [
+            screen.getAllByTestId('decision-row-archive')[0],
+            screen.getByTestId('decision-archive'),
+        ] as HTMLButtonElement[];
+
+        expect(buttons.map((button) => button.disabled)).toEqual([true, true]);
+
+        await answerFromServer();
+
+        expect(buttons.map((button) => button.disabled)).toEqual([false, false]);
+    });
+
+    it('leaves the cursor in the answer somebody went on to write', async () => {
+        const answerFromServer = await archiveLastSlowly();
+        const answer = screen.getByTestId('inbox-reply-textarea') as HTMLTextAreaElement;
+        answer.focus();
+        fireEvent.change(answer, { target: { value: 'Keep both' } });
+
+        await answerFromServer();
+
+        expect(titlesOnScreen()).toEqual(['Decision a', 'Decision b']);
+        expect(document.activeElement).toBe(answer);
+        expect(answer.value).toBe('Keep both');
+    });
+
+    it('does not call an answered decision unanswered', async () => {
+        const answeredAt = '2026-09-04T10:00:00.000Z';
+        actions.setArchived.mockResolvedValue({ status: 'archived', answeredAt });
+        renderQueue([decision('a')]);
+
+        await click(screen.getByTestId('decision-archive'));
+
+        expect(toasts.success).toHaveBeenCalledWith(`${T}.archive.allArchived {"count":1}`);
+    });
+
+    it('shows the answer of a decision that was archived after it was answered', () => {
+        const answered = decision('a', {
+            status: 'archived',
+            answeredAt: '2026-09-04T10:00:00.000Z',
+            answerText: 'Keep both',
+        });
+        renderQueue([answered], { tab: 'archived' });
+
+        expect(screen.getByTestId('inbox-answer').textContent).toContain('Keep both');
+        const note = screen.getByTestId('decision-archived-note');
+        expect(note.textContent).not.toContain('detail.archivedNote');
+        expect(screen.getByTestId('decision-restore')).toBeTruthy();
+    });
 });
 
 describe('InboxDecisionsClient — Archive all', () => {
