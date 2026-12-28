@@ -6,7 +6,8 @@ import { setAppBuildPullTokenAction } from '@/app/actions/dashboard/app-builds';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils/cn';
-import type { AppBuildsPullAccess } from '@/lib/works/app-builds.shared';
+import { appBuildPullTokenExpiry, type AppBuildsPullAccess } from '@/lib/works/app-builds.shared';
+import { APP_BUILD_PULL_TOKEN_FORM_ID, AppBuildPullTokenNotice } from './AppBuildPullTokenNotice';
 
 /**
  * APW-05 T28 — the image pull token (spec §6.5, plan §4.12, `APW05-G07`).
@@ -22,6 +23,8 @@ export interface AppBuildPullTokenFormProps {
     workId: string;
     canEdit: boolean;
     pullAccess: AppBuildsPullAccess | null;
+    /** The time of the page read, for the expiry warning. */
+    now: number;
     /** For the `pullTokenCannotRead` copy. */
     imageRepository?: string | null;
 }
@@ -40,6 +43,7 @@ export function AppBuildPullTokenForm({
     workId,
     canEdit,
     pullAccess: initialPullAccess,
+    now,
     imageRepository,
 }: AppBuildPullTokenFormProps) {
     const t = useTranslations('dashboard.workDetail.builds.pullToken');
@@ -48,6 +52,8 @@ export function AppBuildPullTokenForm({
     const [pending, setPending] = useState(false);
     const [pullAccess, setPullAccess] = useState<AppBuildsPullAccess | null>(initialPullAccess);
     const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
+
+    const needsNewToken = appBuildPullTokenExpiry(pullAccess, now) !== null;
 
     const formatDate = (iso: string) => {
         const date = new Date(iso);
@@ -93,9 +99,10 @@ export function AppBuildPullTokenForm({
 
     return (
         <section
+            id={APP_BUILD_PULL_TOKEN_FORM_ID}
             data-testid="app-build-pull-token"
             className={cn(
-                'rounded-lg p-4 space-y-3',
+                'scroll-mt-20 rounded-lg p-4 space-y-3',
                 'bg-card dark:bg-transparent',
                 'border border-card-border dark:border-border-secondary-dark',
             )}
@@ -113,7 +120,8 @@ export function AppBuildPullTokenForm({
                 </ol>
             </div>
 
-            {pullAccess?.tokenSet && (
+            <AppBuildPullTokenNotice pullAccess={pullAccess} now={now} />
+            {pullAccess?.tokenSet && !needsNewToken && (
                 <p className="text-xs text-text-muted dark:text-text-muted-dark">
                     {pullAccess.tokenExpiresAt
                         ? t('savedExpires', { date: formatDate(pullAccess.tokenExpiresAt) })
