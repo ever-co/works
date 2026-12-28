@@ -63,6 +63,7 @@ import { BudgetSummaryCard } from '@/components/budgets';
 import { EntityAttachmentsSection } from '@/components/common/EntityAttachmentsSection';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
 import { MISSION_TITLE_MAX_LENGTH, MissionEditDialog } from './MissionEditDialog';
+import { MissionRunBudgetField } from './MissionRunBudgetField';
 import { MissionTeamPanel } from './MissionTeamPanel';
 import {
     Dialog,
@@ -797,6 +798,7 @@ export function MissionDetailClient({
                                 ? t('guardrails.activeOverride')
                                 : t('guardrails.inheriting')}
                         </p>
+                        <MissionRunBudgetField mission={mission} onMissionChange={setMission} />
                     </section>
 
                     {/* ── Settings ─────────────────────────────────────── */}
