@@ -276,7 +276,8 @@ function recordedOccurrences(times: CalendarTime[]): ScheduleOccurrence[] {
 
 function assertRange(range: { from: Date; to: Date }): void {
     const length = range.to.getTime() - range.from.getTime();
-    if (length <= 0) {
+    // Not a number for a date that names no day, such as a week of the year.
+    if (!(length > 0)) {
         throw new BadRequestException({
             code: 'CALENDAR_RANGE_INVALID',
             message: 'The end of the calendar must be after its start.',

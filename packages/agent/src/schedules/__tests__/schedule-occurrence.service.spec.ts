@@ -496,6 +496,10 @@ describe('ScheduleOccurrenceService', () => {
         await expect(service.getCalendar(SCOPE, { from, to: from })).rejects.toMatchObject({
             response: { code: 'CALENDAR_RANGE_INVALID' },
         });
+        const noDay = new Date('2026-W38-1');
+        await expect(service.getCalendar(SCOPE, { from: noDay, to: from })).rejects.toMatchObject({
+            response: { code: 'CALENDAR_RANGE_INVALID' },
+        });
         expect(spy).not.toHaveBeenCalled();
         await expect(service.getCalendar(SCOPE, { from, to: after(92) })).resolves.toBeDefined();
     });
