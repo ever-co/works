@@ -18,6 +18,8 @@ const PAUSED = '55555555-5555-4555-8555-555555555555';
 const TWINS = ['66666666-6666-4666-8666-666666666666', '77777777-7777-4777-8777-777777777777'];
 const RUN_ID = '33333333-3333-4333-8333-333333333333';
 
+const PAGE_SIZE = 25;
+
 const AGENTS = [
     { id: BUILDER, name: 'Builder', slug: 'builder', status: 'active' },
     { id: PAUSED, name: 'Night Watch', slug: 'night-watch', status: 'paused' },
@@ -43,8 +45,10 @@ describe('works agent', () => {
                 return { data: { statuses: STATES } };
             }
             if (url.startsWith('/agents/runs')) {
-                const data = url.includes('status=running') ? runningRuns : [];
-                return { data: { data } };
+                const runs = url.includes('status=running') ? runningRuns : [];
+                const offset = Number(new URL(url, 'http://api').searchParams.get('offset'));
+                const data = runs.slice(offset, offset + PAGE_SIZE);
+                return { data: { data, meta: { total: runs.length } } };
             }
             if (url.startsWith('/agents?')) {
                 return { data: { data: AGENTS, meta: { total: 4, limit: 50, offset: 0 } } };
@@ -97,6 +101,15 @@ describe('works agent', () => {
         expect(code).toBe(2);
         expect(text).toContain(RUN_ID);
         expect(http.post).not.toHaveBeenCalled();
+    });
+
+    it('counts every run that goes on, not only the first page of them', async () => {
+        runningRuns = Array.from({ length: 30 }, (_, index) => ({ id: `run-${index}` }));
+
+        const { json } = await run(stopCommand, 'Builder', '--json');
+
+        expect(json.error.hint).toContain('has 30 runs that go on');
+        expect(json.error.details.ids).toHaveLength(30);
     });
 
     it('says that a message for an ended run was read by nobody', async () => {

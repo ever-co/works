@@ -1,23 +1,14 @@
 import type { AgentRun } from '../../services/agent-runs';
+import { loadAllPages } from '../../services/all-pages';
 import { CommandRefusal } from '../../utils/script-command';
-import { fleetRequest } from '../fleet/fleet-client';
 import { FLEET_CLI_UUID } from '../fleet/fleet-output';
 import { quoteReference } from './agents';
-
-async function loadRunsWith(agentId: string, status: AgentRun['status']): Promise<AgentRun[]> {
-    const { data } = await fleetRequest<{ data: AgentRun[] }>({
-        method: 'GET',
-        path: '/agents/runs',
-        query: { agentId, status },
-    });
-    return data;
-}
 
 /** The runs of an Agent that have not ended: the ones at work first, then the waiting ones. */
 export async function loadOpenRuns(agentId: string): Promise<AgentRun[]> {
     const [running, queued] = await Promise.all([
-        loadRunsWith(agentId, 'running'),
-        loadRunsWith(agentId, 'queued'),
+        loadAllPages<AgentRun>('/agents/runs', { agentId, status: 'running' }),
+        loadAllPages<AgentRun>('/agents/runs', { agentId, status: 'queued' }),
     ]);
     return [...running, ...queued];
 }
