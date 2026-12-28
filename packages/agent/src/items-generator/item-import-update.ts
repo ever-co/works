@@ -94,7 +94,8 @@ export function itemAfterImport(
     }
 
     if (cleared.has('order')) {
-        delete item.order;
+        // The key stays: only a field that is there counts as changed by hand.
+        item.order = undefined;
     } else if (row.order !== undefined) {
         item.order = row.order;
     }
