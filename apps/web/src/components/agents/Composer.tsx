@@ -7,6 +7,8 @@ import {
     sendAgentEmailAction,
     type ComposeActionResult,
 } from '@/app/[locale]/(dashboard)/agents/[id]/inbox/compose/actions';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { TextArrow } from '@/components/ui/text-arrow';
 
 interface Props {
@@ -26,12 +28,19 @@ export function Composer({ agentId }: Props) {
     const [subject, setSubject] = useState('');
     const [bodyText, setBodyText] = useState('');
     const [result, setResult] = useState<ComposeActionResult | null>(null);
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
 
     const onSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         startTransition(async () => {
-            const res = await sendAgentEmailAction(agentId, { to, cc, subject, bodyText });
+            const res = await answerOf(
+                sendAgentEmailAction(agentId, { to, cc, subject, bodyText }),
+            );
+            if (isLostAnswer(res)) {
+                setResult({ ok: false, error: res.error });
+                return;
+            }
             setResult(res);
             if (res.ok) {
                 setTo('');
