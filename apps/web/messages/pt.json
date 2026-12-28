@@ -14674,6 +14674,7 @@
             "resumeToast": "Retomado. Ele dispara no ritmo habitual.",
             "pauseFailed": "Não foi possível pausar este agendamento. Nada foi alterado.",
             "resumeFailed": "Não foi possível retomar este agendamento. Nada foi alterado.",
+            "noAnswer": "Nenhuma resposta recebida. Recarregue a página para ver se funcionou.",
             "missionPause": {
                 "confirmTitle": "Pausar toda a missão \"{name}\"?",
                 "confirmBody": "Este ritmo pertence à missão, então pausá-lo pausa a própria missão. A missão deixa de gerar novas ideias e, com isso, de produzir novos trabalhos.",

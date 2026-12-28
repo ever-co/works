@@ -15,6 +15,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import type { ScheduleEntry } from '@/lib/api/schedules';
+import { answerOrNone, NO_ANSWER_CODE } from './schedule-answer';
 
 /** Hand a recurring Task to another Agent. Archived Agents are not in the list. */
 export function ReassignScheduleDialog({
@@ -27,14 +28,19 @@ export function ReassignScheduleDialog({
     onChanged?: (updated?: ScheduleEntry) => void;
 }) {
     const t = useTranslations('dashboard.schedules.reassignDialog');
+    const tSchedules = useTranslations('dashboard.schedules');
     const selectId = useId();
     const [pending, startTransition] = useTransition();
     const [agentId, setAgentId] = useState('');
 
     const reassign = () =>
         startTransition(async () => {
-            const response = await reassignSchedule(schedule.id, agentId);
+            const response = await answerOrNone(reassignSchedule(schedule.id, agentId));
             if (!response.ok) {
+                if (response.code === NO_ANSWER_CODE) {
+                    toast.error(tSchedules('noAnswer'));
+                    return;
+                }
                 const isArchived = response.code === 'AGENT_ARCHIVED';
                 toast.error(isArchived ? t('archived') : t('failed'));
                 return;
