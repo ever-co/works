@@ -335,6 +335,14 @@ export class Agent {
     lane?: string | null;
 
     /**
+     * The ready-made Agent this one was made from (`starter-planner`, ...), stamped by
+     * `AgentTemplatesService`. `null` for every other Agent and for the ones made before the
+     * column existed: their origin is unknown and is not guessed from the name.
+     */
+    @Column({ type: 'varchar', length: 100, nullable: true })
+    templateSlug?: string | null;
+
+    /**
      * Direct manager for the Org Chart + `AGENTS.md reportsTo:` on company
      * import (teams-and-companies spec §1.2). Raw self-reference column —
      * FK ON DELETE SET NULL by migration; same-org + acyclicity are
