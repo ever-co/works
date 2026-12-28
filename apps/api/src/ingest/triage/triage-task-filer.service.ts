@@ -245,6 +245,8 @@ export class TriageTaskFilerService implements OnModuleInit {
     onModuleInit(): void {
         this.eventIngest.registerKindProcessor({
             kinds: TRIAGE_EVENT_KINDS,
+            // An issue from months ago is often done, and hundreds of them would flood the board.
+            skipsHistory: true,
             process: async (event: IngestedEvent) => {
                 await this.process(event);
             },

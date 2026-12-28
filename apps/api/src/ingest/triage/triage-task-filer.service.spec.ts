@@ -167,6 +167,7 @@ describe('TriageTaskFilerService', () => {
         expect(eventIngest.registerKindProcessor).toHaveBeenCalledTimes(1);
         const processor = eventIngest.registerKindProcessor.mock.calls[0][0];
         expect(processor.kinds).toBe(TRIAGE_EVENT_KINDS);
+        expect(processor.skipsHistory).toBe(true);
         // Pinned against the producers' own constants, so a renamed kind
         // cannot silently stop reaching the filer.
         expect(TRIAGE_EVENT_KINDS).toEqual(
