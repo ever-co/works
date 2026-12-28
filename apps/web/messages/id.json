@@ -1703,6 +1703,8 @@
             "filters": {
                 "type": "Tipe",
                 "work": "Work",
+                "mission": "Misi",
+                "team": "Tim",
                 "source": "Sumber",
                 "status": "Status",
                 "clearAll": "Hapus semua"

@@ -1734,6 +1734,8 @@
             "filters": {
                 "type": "Type",
                 "work": "Work",
+                "mission": "Mission",
+                "team": "Équipe",
                 "source": "Source",
                 "status": "Statut",
                 "clearAll": "Tout effacer"

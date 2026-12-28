@@ -90,6 +90,10 @@ export interface MemoryResponse {
     facets: {
         types: MemoryFacet[];
         works: MemoryFacet[];
+        /** Missions with documents. Absent from an API that does not know them yet. */
+        missions?: MemoryFacet[];
+        /** Teams with documents. Absent from an API that does not know them yet. */
+        teams?: MemoryFacet[];
         statuses: MemoryFacet[];
         sources: MemoryFacet[];
     };
@@ -100,6 +104,8 @@ export interface MemoryFilters {
     q?: string;
     type?: string[];
     work?: string[];
+    mission?: string[];
+    team?: string[];
     status?: string[];
     source?: string[];
     limit?: number;
@@ -110,7 +116,7 @@ export interface MemoryFilters {
 export const EMPTY_MEMORY_RESPONSE: MemoryResponse = {
     documents: [],
     counts: { documents: 0, indexed: 0 },
-    facets: { types: [], works: [], statuses: [], sources: [] },
+    facets: { types: [], works: [], missions: [], teams: [], statuses: [], sources: [] },
 };
 
 /**
@@ -123,6 +129,8 @@ export function buildMemoryQuery(filters: MemoryFilters = {}): string {
     if (filters.q) params.set('q', filters.q);
     for (const t of filters.type ?? []) params.append('type', t);
     for (const w of filters.work ?? []) params.append('work', w);
+    for (const m of filters.mission ?? []) params.append('mission', m);
+    for (const team of filters.team ?? []) params.append('team', team);
     for (const s of filters.status ?? []) params.append('status', s);
     for (const s of filters.source ?? []) params.append('source', s);
     if (filters.limit !== undefined) params.set('limit', String(filters.limit));

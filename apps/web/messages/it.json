@@ -1703,6 +1703,8 @@
             "filters": {
                 "type": "Tipo",
                 "work": "Work",
+                "mission": "Missione",
+                "team": "Team",
                 "source": "Fonte",
                 "status": "Stato",
                 "clearAll": "Cancella tutto"

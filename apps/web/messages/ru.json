@@ -1703,6 +1703,8 @@
             "filters": {
                 "type": "Тип",
                 "work": "Work",
+                "mission": "Миссия",
+                "team": "Команда",
                 "source": "Источник",
                 "status": "Статус",
                 "clearAll": "Очистить всё"

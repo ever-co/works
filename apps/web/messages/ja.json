@@ -1703,6 +1703,8 @@
             "filters": {
                 "type": "タイプ",
                 "work": "Work",
+                "mission": "ミッション",
+                "team": "チーム",
                 "source": "ソース",
                 "status": "ステータス",
                 "clearAll": "すべてクリア"

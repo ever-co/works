@@ -1703,6 +1703,8 @@
             "filters": {
                 "type": "प्रकार",
                 "work": "Work",
+                "mission": "मिशन",
+                "team": "टीम",
                 "source": "स्रोत",
                 "status": "स्थिति",
                 "clearAll": "सभी साफ़ करें"

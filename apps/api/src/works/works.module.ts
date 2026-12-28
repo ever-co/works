@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { WorkSiController, WorkSiVisitorController } from './work-si.controller';
 import { DistributedTaskLockService } from '@ever-works/agent/cache';
-import { KnowledgeBaseModule, WorkModule } from '@ever-works/agent/services';
+import { KnowledgeBaseModule, OrgMemoryGroupsModule, WorkModule } from '@ever-works/agent/services';
 import { DatabaseModule } from '@ever-works/agent/database';
 import { AuthModule } from '@src/auth';
 import { CacheEntryRepository } from '@ever-works/agent/cache';
@@ -135,6 +135,8 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         ItemsGeneratorModule,
         ActivityFeedModule,
         KnowledgeBaseModule,
+        // The Missions and Teams the Memory page can be narrowed to.
+        OrgMemoryGroupsModule,
         // Provides OrganizationMembershipService — the reusable
         // tenant-ownership guard OrgKbController uses to authorize its
         // raw `/api/organizations/:orgId/...` routes.

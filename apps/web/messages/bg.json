@@ -1734,6 +1734,8 @@
             "filters": {
                 "type": "Тип",
                 "work": "Work",
+                "mission": "Мисия",
+                "team": "Екип",
                 "source": "Източник",
                 "status": "Статус",
                 "clearAll": "Изчисти всичко"

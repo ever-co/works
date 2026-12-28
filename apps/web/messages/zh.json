@@ -1703,6 +1703,8 @@
             "filters": {
                 "type": "类型",
                 "work": "Work",
+                "mission": "使命",
+                "team": "团队",
                 "source": "来源",
                 "status": "状态",
                 "clearAll": "清除全部"

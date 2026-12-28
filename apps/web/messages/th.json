@@ -1703,6 +1703,8 @@
             "filters": {
                 "type": "ประเภท",
                 "work": "Work",
+                "mission": "ภารกิจ",
+                "team": "ทีม",
                 "source": "แหล่งที่มา",
                 "status": "สถานะ",
                 "clearAll": "ล้างทั้งหมด"

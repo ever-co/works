@@ -1734,6 +1734,8 @@
             "filters": {
                 "type": "סוג",
                 "work": "Work",
+                "mission": "יוזמה",
+                "team": "צוות",
                 "source": "מקור",
                 "status": "סטטוס",
                 "clearAll": "נקה הכול"

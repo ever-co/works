@@ -1703,6 +1703,8 @@
             "filters": {
                 "type": "Loại",
                 "work": "Work",
+                "mission": "Sứ mệnh",
+                "team": "Nhóm",
                 "source": "Nguồn",
                 "status": "Trạng thái",
                 "clearAll": "Xóa tất cả"

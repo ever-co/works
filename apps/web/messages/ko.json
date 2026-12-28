@@ -1703,6 +1703,8 @@
             "filters": {
                 "type": "유형",
                 "work": "Work",
+                "mission": "미션",
+                "team": "팀",
                 "source": "소스",
                 "status": "상태",
                 "clearAll": "모두 지우기"

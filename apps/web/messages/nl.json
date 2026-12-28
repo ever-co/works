@@ -1703,6 +1703,8 @@
             "filters": {
                 "type": "Type",
                 "work": "Work",
+                "mission": "Missie",
+                "team": "Team",
                 "source": "Bron",
                 "status": "Status",
                 "clearAll": "Alles wissen"
