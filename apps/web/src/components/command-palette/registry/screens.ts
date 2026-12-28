@@ -1,5 +1,6 @@
 import {
     Activity,
+    Bell,
     Bot,
     Brain,
     Calendar,
@@ -38,10 +39,6 @@ const settings = (t: PaletteTranslator) => [t('dashboard.settings.title')];
  * `ROUTES` so a moved path cannot drift from the palette. Titles reuse the
  * sidebar and Settings-tab labels that already exist and are already
  * translated.
- *
- * `ROUTES.DASHBOARD_NOTIFICATIONS` is deliberately absent: `constants.ts`
- * documents it as a route with no page (it soft-404s). The Settings →
- * Notifications entry points at `DASHBOARD_SETTINGS_NOTIFICATIONS` instead.
  */
 export const DASHBOARD_SCREENS: readonly PaletteScreen[] = [
     {
@@ -55,6 +52,12 @@ export const DASHBOARD_SCREENS: readonly PaletteScreen[] = [
         href: ROUTES.DASHBOARD_INBOX,
         icon: Inbox,
         title: (t) => t('dashboard.sidebar.navigation.inbox'),
+    },
+    {
+        id: 'notifications',
+        href: ROUTES.DASHBOARD_NOTIFICATIONS,
+        icon: Bell,
+        title: (t) => t('dashboard.notificationsPage.openAll'),
     },
     {
         id: 'missions',
