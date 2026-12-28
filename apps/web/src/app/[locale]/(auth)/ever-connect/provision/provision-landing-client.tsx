@@ -12,6 +12,7 @@ import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { everConnectProvisionFailureKey, readProvisionFragment } from './provision-fragment';
 
 type Landing =
@@ -26,6 +27,7 @@ type Landing =
  */
 export function ProvisionLandingClient() {
     const t = useTranslations('everConnect.provision');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [landing, setLanding] = useState<Landing>({ state: 'checking' });
     const [signInFailed, setSignInFailed] = useState<string | null>(null);
@@ -100,7 +102,7 @@ export function ProvisionLandingClient() {
         }
         startContinue(async () => {
             // Success navigates away to Ever ID.
-            const result = await continueProvisionWithEverId();
+            const result = await answerOf(continueProvisionWithEverId(), { canRepeat: true });
             if (result && !result.success) setSignInFailed(result.error);
         });
     };

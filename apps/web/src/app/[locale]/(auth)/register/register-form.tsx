@@ -17,6 +17,7 @@ import { OAuthProvider } from '@/lib/api/enums';
 import { useEarlyInput } from '@/lib/hooks/use-early-input';
 import { useMounted } from '@/lib/hooks/use-mounted';
 import type { TermsAcceptanceDocument } from '@/lib/api/types-only';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 interface RegisterFormProps {
     availableSocialProviders: OAuthProvider[];
@@ -56,6 +57,7 @@ export default function RegisterForm({
     // keeps the message a user reads BEFORE submit identical to the one they
     // would otherwise have read after.
     const tv = useTranslations('validation.auth');
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
 
@@ -189,19 +191,22 @@ export default function RegisterForm({
         }
 
         startTransition(async () => {
-            const response = await registerAction(
-                formData.name,
-                formData.email,
-                formData.password,
-                // Exactly what was displayed: document id, version, digest and
-                // locale. The API re-checks each against the published corpus
-                // before it becomes a row.
-                termsDocuments.map(({ documentId, version, sha256, locale }) => ({
-                    documentId,
-                    version,
-                    sha256,
-                    locale,
-                })),
+            const response = await answerOf(
+                registerAction(
+                    formData.name,
+                    formData.email,
+                    formData.password,
+                    // Exactly what was displayed: document id, version, digest and
+                    // locale. The API re-checks each against the published corpus
+                    // before it becomes a row.
+                    termsDocuments.map(({ documentId, version, sha256, locale }) => ({
+                        documentId,
+                        version,
+                        sha256,
+                        locale,
+                    })),
+                ),
+                { canRepeat: true },
             );
 
             if (response && !response.success) {

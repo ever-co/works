@@ -10,10 +10,13 @@ import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/lib/constants';
 import { resetPassword as resetPasswordAction } from '@/app/actions/auth';
 import { useEarlyInput } from '@/lib/hooks/use-early-input';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 function ResetPasswordContent() {
     const [isPending, startTransition] = useTransition();
     const t = useTranslations('auth.resetPassword');
+    const answerOf = useAnswerOf();
     const searchParams = useSearchParams();
     const token = searchParams.get('token');
 
@@ -116,7 +119,9 @@ function ResetPasswordContent() {
 
         startTransition(() => {
             void (async () => {
-                const response = await resetPasswordAction(token!, formData.password);
+                const response = await answerOf(resetPasswordAction(token!, formData.password), {
+                    canRepeat: true,
+                });
                 if (!response.success) {
                     // EW-082: `response.error` is now the specific string for
                     // whichever failure actually happened — expired link, a
@@ -124,7 +129,7 @@ function ResetPasswordContent() {
                     // — instead of one "Failed to reset password" for all four.
                     // See `classifyResetPasswordError`.
                     setErrors({ general: response.error || t('errors.failed') });
-                    setLinkIsDead(Boolean(response.linkIsDead));
+                    setLinkIsDead(!isLostAnswer(response) && Boolean(response.linkIsDead));
                     return;
                 }
             })();
