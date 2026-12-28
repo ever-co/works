@@ -8532,7 +8532,13 @@
                     "subtitle": "Wydatki konta osiągnęły limit"
                 }
             },
-            "alsoBroken": "To też nie działa"
+            "alsoBroken": "To też nie działa",
+            "stopped": {
+                "failures": "“{name}” – zatrzymano po {count, plural, one {# błędzie} few {# błędach z rzędu} many {# błędach z rzędu} other {# błędach z rzędu}}",
+                "plan": "“{name}” – zatrzymano: Twój plan nie obejmuje tego harmonogramu",
+                "source": "“{name}” – zatrzymano: nie udało się odczytać ustawień"
+            },
+            "allPaused": "Pokaż wszystkie wstrzymane harmonogramy"
         },
         "soon": {
             "title": "Wkrótce",

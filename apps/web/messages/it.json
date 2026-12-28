@@ -8532,7 +8532,13 @@
                     "subtitle": "La spesa dell’account ha raggiunto il limite"
                 }
             },
-            "alsoBroken": "Anche questi con problemi"
+            "alsoBroken": "Anche questi con problemi",
+            "stopped": {
+                "failures": "“{name}” si è fermata dopo {count, plural, one {# errore} other {# errori di fila}}",
+                "plan": "“{name}” si è fermata: il tuo piano non include questa pianificazione",
+                "source": "“{name}” si è fermata: non è stato possibile leggere le sue impostazioni"
+            },
+            "allPaused": "Mostra tutte le pianificazioni in pausa"
         },
         "soon": {
             "title": "Prossimamente",

@@ -8532,7 +8532,13 @@
                     "subtitle": "Chi tiêu tài khoản đã đạt giới hạn"
                 }
             },
-            "alsoBroken": "Các sự cố khác"
+            "alsoBroken": "Các sự cố khác",
+            "stopped": {
+                "failures": "“{name}” đã dừng sau {count, plural, other {# lần thất bại liên tiếp}}",
+                "plan": "“{name}” đã dừng: gói của bạn không bao gồm lịch này",
+                "source": "“{name}” đã dừng: không thể đọc cài đặt của lịch"
+            },
+            "allPaused": "Hiển thị tất cả lịch đang tạm dừng"
         },
         "soon": {
             "title": "Sắp tới",

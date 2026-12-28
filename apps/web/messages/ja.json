@@ -8532,7 +8532,13 @@
                     "subtitle": "アカウントの支出が上限に達しました"
                 }
             },
-            "alsoBroken": "その他の問題"
+            "alsoBroken": "その他の問題",
+            "stopped": {
+                "failures": "“{name}” は {count, plural, other {# 回連続の失敗}}により停止しました",
+                "plan": "“{name}” は停止しました: ご利用のプランにこのスケジュールは含まれていません",
+                "source": "“{name}” は停止しました: 設定を読み取れませんでした"
+            },
+            "allPaused": "一時停止中のスケジュールをすべて表示"
         },
         "soon": {
             "title": "近日予定",

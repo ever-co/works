@@ -8532,7 +8532,13 @@
                     "subtitle": "Hesap harcaması sınırına ulaştı"
                 }
             },
-            "alsoBroken": "Bunlar da çalışmıyor"
+            "alsoBroken": "Bunlar da çalışmıyor",
+            "stopped": {
+                "failures": "“{name}”, {count, plural, one {# hatadan} other {art arda # hatadan}} sonra durdu",
+                "plan": "“{name}” durdu: planınız bu zamanlamayı içermiyor",
+                "source": "“{name}” durdu: ayarları okunamadı"
+            },
+            "allPaused": "Duraklatılan tüm zamanlamaları göster"
         },
         "soon": {
             "title": "Yakında",

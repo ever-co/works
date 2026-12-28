@@ -8532,7 +8532,13 @@
                     "subtitle": "账户支出已达上限"
                 }
             },
-            "alsoBroken": "其他问题"
+            "alsoBroken": "其他问题",
+            "stopped": {
+                "failures": "“{name}” 在{count, plural, other {连续 # 次失败}}后已停止",
+                "plan": "“{name}” 已停止：您的套餐不包含此计划",
+                "source": "“{name}” 已停止：无法读取其设置"
+            },
+            "allPaused": "显示所有已暂停的计划任务"
         },
         "soon": {
             "title": "即将进行",

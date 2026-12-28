@@ -8532,7 +8532,13 @@
                     "subtitle": "De accountuitgaven hebben hun limiet bereikt"
                 }
             },
-            "alsoBroken": "Ook met problemen"
+            "alsoBroken": "Ook met problemen",
+            "stopped": {
+                "failures": "“{name}” is gestopt na {count, plural, one {# fout} other {# fouten op rij}}",
+                "plan": "“{name}” is gestopt: je abonnement bevat deze planning niet",
+                "source": "“{name}” is gestopt: de instellingen konden niet worden gelezen"
+            },
+            "allPaused": "Alle gepauzeerde planningen tonen"
         },
         "soon": {
             "title": "Binnenkort",

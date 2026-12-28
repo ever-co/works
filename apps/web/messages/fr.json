@@ -8800,7 +8800,13 @@
                     "subtitle": "Les dépenses du compte ont atteint leur plafond"
                 }
             },
-            "alsoBroken": "Également en panne"
+            "alsoBroken": "Également en panne",
+            "stopped": {
+                "failures": "“{name}” s’est arrêtée après {count, plural, one {# échec} other {# échecs d’affilée}}",
+                "plan": "“{name}” s’est arrêtée : votre plan n’inclut pas cette planification",
+                "source": "“{name}” s’est arrêtée : ses paramètres n’ont pas pu être lus"
+            },
+            "allPaused": "Afficher toutes les planifications en pause"
         },
         "soon": {
             "title": "À venir",

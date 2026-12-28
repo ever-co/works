@@ -8532,7 +8532,13 @@
                     "subtitle": "Os gastos da conta atingiram o limite"
                 }
             },
-            "alsoBroken": "Também com problemas"
+            "alsoBroken": "Também com problemas",
+            "stopped": {
+                "failures": "“{name}” parou após {count, plural, one {# falha} other {# falhas seguidas}}",
+                "plan": "“{name}” parou: seu plano não inclui este agendamento",
+                "source": "“{name}” parou: não foi possível ler suas configurações"
+            },
+            "allPaused": "Mostrar todos os agendamentos pausados"
         },
         "soon": {
             "title": "Em breve",

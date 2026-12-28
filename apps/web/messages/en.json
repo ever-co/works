@@ -9130,7 +9130,13 @@
                     "subtitle": "Account spend has reached its cap"
                 }
             },
-            "alsoBroken": "Also broken"
+            "alsoBroken": "Also broken",
+            "stopped": {
+                "failures": "“{name}” stopped after {count, plural, one {# failure} other {# failures in a row}}",
+                "plan": "“{name}” stopped: your plan does not include this schedule",
+                "source": "“{name}” stopped: its settings could not be read"
+            },
+            "allPaused": "Show all paused schedules"
         },
         "soon": {
             "title": "Coming up",

@@ -21,6 +21,8 @@ interface HomeMorningStackProps {
     summary: HomeSummaryDto | null;
     /** Failures the platform raised on its own, composed from the page's existing reads. */
     attentionItems: AttentionItem[];
+    /** Every schedule that stopped without a person, also those without a card. */
+    stoppedSchedules?: number;
     jobRuntimeConfigured: boolean | null;
     /**
      * The `Your workspace` stats card (Today + All), built by the page because
@@ -75,6 +77,7 @@ export function isFirstRunSummary(summary: HomeSummaryDto): boolean {
 export function HomeMorningStack({
     summary,
     attentionItems,
+    stoppedSchedules,
     jobRuntimeConfigured,
     workspaceStats,
     disabledKinds = [],
@@ -114,7 +117,9 @@ export function HomeMorningStack({
                         {t('summaryError.action')}
                     </button>
                 </div>
-                {attentionItems.length > 0 ? <AttentionSection items={attentionItems} /> : null}
+                {attentionItems.length > 0 ? (
+                    <AttentionSection items={attentionItems} stoppedSchedules={stoppedSchedules} />
+                ) : null}
             </div>
         );
     }
@@ -150,7 +155,12 @@ export function HomeMorningStack({
         <div data-testid="home-morning" className="space-y-4">
             {composer}
             {workspaceStats}
-            <NeedsYouBlock block={summary.needsYou} alsoBroken={attentionItems} onRetry={retry} />
+            <NeedsYouBlock
+                block={summary.needsYou}
+                alsoBroken={attentionItems}
+                stoppedSchedules={stoppedSchedules}
+                onRetry={retry}
+            />
             <WorkingNowPanel block={summary.workingNow} onRetry={retry} />
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <SoonSection

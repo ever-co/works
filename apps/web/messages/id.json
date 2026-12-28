@@ -8532,7 +8532,13 @@
                     "subtitle": "Pengeluaran akun telah mencapai batasnya"
                 }
             },
-            "alsoBroken": "Juga bermasalah"
+            "alsoBroken": "Juga bermasalah",
+            "stopped": {
+                "failures": "“{name}” berhenti setelah {count, plural, other {# kegagalan berturut-turut}}",
+                "plan": "“{name}” berhenti: paket Anda tidak mencakup jadwal ini",
+                "source": "“{name}” berhenti: pengaturannya tidak dapat dibaca"
+            },
+            "allPaused": "Tampilkan semua jadwal yang dijeda"
         },
         "soon": {
             "title": "Segera hadir",

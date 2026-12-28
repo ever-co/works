@@ -8532,7 +8532,13 @@
                     "subtitle": "계정 지출이 한도에 도달했습니다"
                 }
             },
-            "alsoBroken": "그 밖의 문제"
+            "alsoBroken": "그 밖의 문제",
+            "stopped": {
+                "failures": "“{name}”이(가) {count, plural, other {#회 연속 실패}} 후 중지되었습니다",
+                "plan": "“{name}”이(가) 중지되었습니다: 현재 요금제에 이 일정이 포함되어 있지 않습니다",
+                "source": "“{name}”이(가) 중지되었습니다: 설정을 읽을 수 없습니다"
+            },
+            "allPaused": "일시중지된 일정 모두 보기"
         },
         "soon": {
             "title": "예정됨",
