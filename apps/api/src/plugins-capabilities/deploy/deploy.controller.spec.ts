@@ -673,6 +673,33 @@ describe('DeployController', () => {
             expect(activityLogService.log).not.toHaveBeenCalled();
         });
 
+        it('says why GitHub refused the start, with a code a screen can translate', async () => {
+            const work = buildWork({ user: { id: 'caller-1' }, deployProvider: 'vercel' });
+            ownershipService.ensureCanEdit.mockResolvedValue({ work, isCreator: true });
+            deployFacade.getAvailableProviders.mockReturnValue([
+                { id: 'vercel', name: 'Vercel', enabled: true },
+            ]);
+            deployFacade.isConfigured.mockResolvedValue(true);
+            deployFacade.validateToken.mockResolvedValue(true);
+            deployService.deploy.mockResolvedValue({
+                dispatched: false,
+                deploymentId: 'dep-1',
+                refusal: { reason: 'rate-limit', detail: 'API rate limit exceeded' },
+            });
+
+            await expect(controller.deploy(auth, dto, 'work-1')).rejects.toMatchObject({
+                status: 400,
+                response: {
+                    code: 'DEPLOY_START_REFUSED',
+                    reason: 'rate-limit',
+                    message: expect.stringMatching(
+                        /^Failed to initiate Vercel deployment\. .*Your pages were not changed\.$/,
+                    ),
+                },
+            });
+            expect(deploymentVerifier.startVerification).not.toHaveBeenCalled();
+        });
+
         it('rejects with failed-to-initiate message when deployService returns falsy', async () => {
             const work = buildWork({ user: { id: 'caller-1' }, deployProvider: 'vercel' });
             ownershipService.ensureCanEdit.mockResolvedValue({ work, isCreator: true });
