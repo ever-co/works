@@ -9,6 +9,7 @@ vi.mock('../../auth', () => ({
 
 import { refusal, useCommandRunner } from '../../../test-support/command-runner';
 import { listCommand } from '../list';
+import { pauseCommand } from '../pause';
 import { runCommand } from '../run';
 import { steerCommand } from '../steer';
 import { stopCommand } from '../stop';
@@ -100,6 +101,15 @@ describe('works agent', () => {
         expect(text).toContain(message);
         expect(text).toContain('works agent resume "Night Watch"');
         expect(http.post).toHaveBeenCalledTimes(1);
+    });
+
+    it('says that the note for an Agent that was already paused is lost', async () => {
+        http.post.mockResolvedValue({ data: { ...AGENTS[1], alreadyPaused: true } });
+
+        const { text } = await run(pauseCommand, PAUSED, '--note', 'new branch');
+
+        expect(text).toContain('was already paused');
+        expect(text).toContain('Your note is not saved');
     });
 
     it('stops the only run that goes on', async () => {
