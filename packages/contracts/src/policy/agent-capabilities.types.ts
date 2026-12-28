@@ -1,4 +1,4 @@
-import type { ResolvedToolGrants, ToolGrantDecision } from './tool-grant.types.js';
+import type { ResolvedToolGrants, ToolGrantDecision, ToolGrantScope } from './tool-grant.types.js';
 
 /**
  * Agent Capabilities tab — the CONTRACT half of the composed
@@ -79,6 +79,28 @@ export interface AgentCapabilitiesPayload {
 	grants: ResolvedToolGrants;
 	/** The stored agent-scope grant row, or null when the Agent inherits. */
 	agentGrantRow: AgentStoredToolGrant | null;
+}
+
+/**
+ * One tool as it stands at a Work or an Organization. No permission flag here:
+ * those belong to each Agent, so only the tool-grant verdict is known.
+ */
+export interface ScopeToolAccessRow {
+	name: string;
+	description: string;
+	source: AgentToolSource;
+	decision: ToolGrantDecision;
+}
+
+/** Response body of `GET /api/tool-grants/tools`. */
+export interface ScopeToolAccessPayload {
+	scopeType: ToolGrantScope;
+	scopeId: string;
+	tools: ScopeToolAccessRow[];
+	/** Resolution chain up to and including this scope. */
+	grants: ResolvedToolGrants;
+	/** The caller's stored row at this scope, or null when it only inherits. */
+	grantRow: AgentStoredToolGrant | null;
 }
 
 /** Byte cap for `agents.initScript` (matches the task-chat 16 KB posture). */
