@@ -2699,6 +2699,69 @@
                 "title": "Template agen",
                 "back": "Agen",
                 "description": "Agen siap pakai yang dapat Anda buat dengan sekali klik. Klik “Gunakan template” untuk membuka alur pembuatan agen baru dengan isi yang sudah terisi."
+            },
+            "promptPreview": {
+                "open": "Lihat prompt",
+                "title": "Pratinjau prompt",
+                "close": "Tutup",
+                "loading": "Menyusun prompt…",
+                "failed": "Pratinjau tidak dapat disusun. Tunggu sebentar lalu coba lagi.",
+                "retry": "Coba lagi",
+                "nothingSent": "Tidak ada yang dikirim",
+                "intro": "Inilah yang akan dikirim “Jalankan sekarang” ke model saat ini. Tidak ada proses yang dimulai dan tidak ada anggaran yang terpakai.",
+                "unsaved": "Perubahan yang belum Anda simpan tidak disertakan.",
+                "size": "Token: {count, number}",
+                "model": {
+                    "title": "Model",
+                    "provider": "Penyedia",
+                    "model": "Model",
+                    "providerDefault": "bawaan penyedia",
+                    "cost": "Panggilan pertama, hanya masukan",
+                    "costAbout": "sekitar {cost}",
+                    "costUnknown": "tidak diketahui",
+                    "none": "Belum ada penyedia AI yang disiapkan, jadi proses akan gagal.",
+                    "connect": "Siapkan penyedia AI"
+                },
+                "parts": {
+                    "title": "Ukuran: sekitar {count, number} token",
+                    "cutFromStart": "Semua bagian bersama-sama terlalu panjang ({before, number} token). Teks kehilangan bagian awalnya dan kini berisi {after, number} token.",
+                    "shortened": "Dipersingkat: bagian ini berisi {count, number} token dan awalnya dihilangkan.",
+                    "factsLater": "Fakta tersimpan yang cocok dengan proses ditambahkan saat proses dimulai.",
+                    "message": "Pesan",
+                    "toolDescriptions": "Deskripsi alat",
+                    "names": {
+                        "identity": "Identitas (SOUL.md)",
+                        "role": "Peran (AGENTS.md)",
+                        "capabilities": "Kemampuan",
+                        "operating-loop": "Siklus kerja (HEARTBEAT.md)",
+                        "tools": "Catatan alat dan izin (TOOLS.md)",
+                        "skills": "Keterampilan",
+                        "scope-advanced-prompts": "Prompt milik Work",
+                        "scope-context": "Misi, ide, atau Work milik agen",
+                        "recent-activity": "Aktivitas terbaru",
+                        "recent-runs": "Proses terbaru",
+                        "output-contract": "Bentuk jawaban",
+                        "company-vision": "Visi perusahaan",
+                        "memory-facts": "Fakta tersimpan",
+                        "files": "Berkas"
+                    }
+                },
+                "skills": {
+                    "title": "Keterampilan",
+                    "none": "Agen ini tidak memiliki keterampilan.",
+                    "included": "Disertakan",
+                    "noRoom": "Tidak disertakan: tidak ada ruang lagi dalam batas keterampilan agen.",
+                    "noTools": "Tidak disertakan: agen tidak boleh memakai alat yang dibutuhkan keterampilan ini."
+                },
+                "tools": {
+                    "title": "Alat ({count, number})",
+                    "none": "Agen ini tidak boleh memakai alat apa pun.",
+                    "later": "Alat dari server yang terhubung ditambahkan saat proses dimulai."
+                },
+                "text": {
+                    "system": "Instruksi untuk model",
+                    "user": "Pesan untuk model"
+                }
             }
         },
         "runsPage": {

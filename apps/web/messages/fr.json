@@ -2730,6 +2730,69 @@
                 "title": "Modèles d'agents",
                 "back": "Agents",
                 "description": "Des agents prêts à l'emploi, à mettre en place en un clic. Cliquez sur « Utiliser le modèle » pour ouvrir la création d'un agent avec le contenu déjà rempli."
+            },
+            "promptPreview": {
+                "open": "Voir le prompt",
+                "title": "Aperçu du prompt",
+                "close": "Fermer",
+                "loading": "Préparation du prompt…",
+                "failed": "Impossible de préparer l'aperçu. Patientez un instant, puis réessayez.",
+                "retry": "Réessayer",
+                "nothingSent": "Rien n'a été envoyé",
+                "intro": "Voici ce que « Exécuter maintenant » enverrait au modèle en ce moment. Aucune exécution n'a été lancée et aucun budget n'a été utilisé.",
+                "unsaved": "Les modifications non enregistrées ne sont pas incluses.",
+                "size": "Jetons : {count, number}",
+                "model": {
+                    "title": "Modèle",
+                    "provider": "Fournisseur",
+                    "model": "Modèle",
+                    "providerDefault": "celui du fournisseur par défaut",
+                    "cost": "Premier appel, entrée seule",
+                    "costAbout": "environ {cost}",
+                    "costUnknown": "inconnu",
+                    "none": "Aucun fournisseur d'IA n'est configuré : une exécution échouerait.",
+                    "connect": "Configurer un fournisseur d'IA"
+                },
+                "parts": {
+                    "title": "Taille : environ {count, number} jetons",
+                    "cutFromStart": "L'ensemble était trop long ({before, number} jetons). Le texte a perdu son début et compte maintenant {after, number} jetons.",
+                    "shortened": "Raccourci : cette partie compte {count, number} jetons, et son début a été retiré.",
+                    "factsLater": "Les faits mémorisés qui correspondent à l'exécution sont ajoutés à son démarrage.",
+                    "message": "Message",
+                    "toolDescriptions": "Descriptions des outils",
+                    "names": {
+                        "identity": "Identité (SOUL.md)",
+                        "role": "Rôle (AGENTS.md)",
+                        "capabilities": "Capacités",
+                        "operating-loop": "Boucle de travail (HEARTBEAT.md)",
+                        "tools": "Notes sur les outils et autorisations (TOOLS.md)",
+                        "skills": "Compétences",
+                        "scope-advanced-prompts": "Prompts du Work",
+                        "scope-context": "Mission, idée ou Work de l'agent",
+                        "recent-activity": "Activité récente",
+                        "recent-runs": "Exécutions récentes",
+                        "output-contract": "Forme de la réponse",
+                        "company-vision": "Vision de l'entreprise",
+                        "memory-facts": "Faits mémorisés",
+                        "files": "Fichiers"
+                    }
+                },
+                "skills": {
+                    "title": "Compétences",
+                    "none": "Cet agent n'a aucune compétence.",
+                    "included": "Incluse",
+                    "noRoom": "Écartée : il n'y a plus de place dans la limite de l'agent pour les compétences.",
+                    "noTools": "Écartée : l'agent ne peut pas utiliser les outils nécessaires à cette compétence."
+                },
+                "tools": {
+                    "title": "Outils ({count, number})",
+                    "none": "Cet agent ne peut utiliser aucun outil.",
+                    "later": "Les outils des serveurs connectés sont ajoutés au démarrage de l'exécution."
+                },
+                "text": {
+                    "system": "Instructions pour le modèle",
+                    "user": "Message pour le modèle"
+                }
             }
         },
         "runsPage": {

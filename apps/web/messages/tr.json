@@ -2699,6 +2699,69 @@
                 "title": "Ajan şablonları",
                 "back": "Ajanlar",
                 "description": "Tek tıkla oluşturabileceğiniz hazır ajanlar. Yeni ajan oluşturma akışını içeriği önceden doldurulmuş olarak açmak için “Şablonu kullan” düğmesine tıklayın."
+            },
+            "promptPreview": {
+                "open": "İstemi önizle",
+                "title": "İstem önizlemesi",
+                "close": "Kapat",
+                "loading": "İstem hazırlanıyor…",
+                "failed": "Önizleme hazırlanamadı. Biraz bekleyip yeniden deneyin.",
+                "retry": "Yeniden dene",
+                "nothingSent": "Hiçbir şey gönderilmedi",
+                "intro": "“Şimdi çalıştır” şu anda modele bunu gönderirdi. Hiçbir çalıştırma başlatılmadı ve bütçe kullanılmadı.",
+                "unsaved": "Henüz kaydetmediğiniz değişiklikler dahil değildir.",
+                "size": "Token: {count, number}",
+                "model": {
+                    "title": "Model",
+                    "provider": "Sağlayıcı",
+                    "model": "Model",
+                    "providerDefault": "sağlayıcının varsayılanı",
+                    "cost": "İlk çağrı, yalnızca girdi",
+                    "costAbout": "yaklaşık {cost}",
+                    "costUnknown": "bilinmiyor",
+                    "none": "Bir yapay zeka sağlayıcısı ayarlanmadığı için çalıştırma başarısız olurdu.",
+                    "connect": "Yapay zeka sağlayıcısı ayarla"
+                },
+                "parts": {
+                    "title": "Boyut: yaklaşık {count, number} token",
+                    "cutFromStart": "Bütün parçalar birlikte çok uzundu ({before, number} token). Metnin başı kesildi, şimdi {after, number} token.",
+                    "shortened": "Kısaltıldı: bu parça {count, number} token, başı çıkarıldı.",
+                    "factsLater": "Çalıştırmaya uyan kayıtlı bilgiler, çalıştırma başladığında eklenir.",
+                    "message": "Mesaj",
+                    "toolDescriptions": "Araçların açıklamaları",
+                    "names": {
+                        "identity": "Kimlik (SOUL.md)",
+                        "role": "Rol (AGENTS.md)",
+                        "capabilities": "Yetkinlikler",
+                        "operating-loop": "Çalışma döngüsü (HEARTBEAT.md)",
+                        "tools": "Araç notları ve izinler (TOOLS.md)",
+                        "skills": "Yetenekler",
+                        "scope-advanced-prompts": "Work istemleri",
+                        "scope-context": "Ajanın misyonu, fikri veya Work'ü",
+                        "recent-activity": "Son etkinlik",
+                        "recent-runs": "Son çalıştırmalar",
+                        "output-contract": "Yanıtın biçimi",
+                        "company-vision": "Şirket vizyonu",
+                        "memory-facts": "Kayıtlı bilgiler",
+                        "files": "Dosyalar"
+                    }
+                },
+                "skills": {
+                    "title": "Yetenekler",
+                    "none": "Bu ajanın yeteneği yok.",
+                    "included": "Dahil",
+                    "noRoom": "Dışarıda kaldı: ajanın yetenek sınırında yer kalmadı.",
+                    "noTools": "Dışarıda kaldı: ajanın bu yeteneğin gerektirdiği araçları kullanma izni yok."
+                },
+                "tools": {
+                    "title": "Araçlar ({count, number})",
+                    "none": "Bu ajanın hiçbir aracı kullanma izni yok.",
+                    "later": "Bağlı sunucuların araçları, çalıştırma başladığında eklenir."
+                },
+                "text": {
+                    "system": "Model için talimatlar",
+                    "user": "Model için mesaj"
+                }
             }
         },
         "runsPage": {

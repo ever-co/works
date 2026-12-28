@@ -2699,6 +2699,69 @@
                 "title": "Mẫu Agent",
                 "back": "Agent",
                 "description": "Các Agent dựng sẵn mà bạn có thể tạo chỉ với một cú nhấp. Nhấp vào “Sử dụng mẫu” để mở quy trình tạo mới với nội dung đã được điền sẵn."
+            },
+            "promptPreview": {
+                "open": "Xem prompt",
+                "title": "Xem trước prompt",
+                "close": "Đóng",
+                "loading": "Đang tạo prompt…",
+                "failed": "Không tạo được bản xem trước. Hãy đợi một lát rồi thử lại.",
+                "retry": "Thử lại",
+                "nothingSent": "Chưa gửi gì cả",
+                "intro": "Đây là nội dung mà “Chạy ngay” sẽ gửi cho mô hình vào lúc này. Không có lượt chạy nào bắt đầu và không dùng ngân sách.",
+                "unsaved": "Những thay đổi bạn chưa lưu không nằm trong bản này.",
+                "size": "{count, number} token",
+                "model": {
+                    "title": "Mô hình",
+                    "provider": "Nhà cung cấp",
+                    "model": "Mô hình",
+                    "providerDefault": "mặc định của nhà cung cấp",
+                    "cost": "Lần gọi đầu tiên, chỉ đầu vào",
+                    "costAbout": "khoảng {cost}",
+                    "costUnknown": "không xác định",
+                    "none": "Chưa thiết lập nhà cung cấp AI nào nên lượt chạy sẽ thất bại.",
+                    "connect": "Thiết lập nhà cung cấp AI"
+                },
+                "parts": {
+                    "title": "Kích thước: khoảng {count, number} token",
+                    "cutFromStart": "Tất cả các phần gộp lại quá dài ({before, number} token). Văn bản đã mất phần đầu và hiện có {after, number} token.",
+                    "shortened": "Đã rút ngắn: phần này có {count, number} token và phần đầu bị lược bỏ.",
+                    "factsLater": "Các dữ kiện đã lưu phù hợp với lượt chạy được thêm vào khi lượt chạy bắt đầu.",
+                    "message": "Tin nhắn",
+                    "toolDescriptions": "Mô tả các công cụ",
+                    "names": {
+                        "identity": "Danh tính (SOUL.md)",
+                        "role": "Vai trò (AGENTS.md)",
+                        "capabilities": "Khả năng",
+                        "operating-loop": "Chu trình làm việc (HEARTBEAT.md)",
+                        "tools": "Ghi chú về công cụ và quyền (TOOLS.md)",
+                        "skills": "Skill",
+                        "scope-advanced-prompts": "Prompt của Work",
+                        "scope-context": "Sứ mệnh, ý tưởng hoặc Work của Agent",
+                        "recent-activity": "Hoạt động gần đây",
+                        "recent-runs": "Các lượt chạy gần đây",
+                        "output-contract": "Dạng câu trả lời",
+                        "company-vision": "Tầm nhìn công ty",
+                        "memory-facts": "Dữ kiện đã lưu",
+                        "files": "Tệp"
+                    }
+                },
+                "skills": {
+                    "title": "Skill",
+                    "none": "Agent này không có Skill nào.",
+                    "included": "Có đưa vào",
+                    "noRoom": "Bị lược bỏ: không còn chỗ trong giới hạn Skill của Agent.",
+                    "noTools": "Bị lược bỏ: Agent không được dùng các công cụ mà Skill này cần."
+                },
+                "tools": {
+                    "title": "Công cụ ({count, number})",
+                    "none": "Agent này không được dùng công cụ nào.",
+                    "later": "Công cụ của các máy chủ đã kết nối được thêm vào khi lượt chạy bắt đầu."
+                },
+                "text": {
+                    "system": "Chỉ dẫn cho mô hình",
+                    "user": "Tin nhắn cho mô hình"
+                }
             }
         },
         "runsPage": {

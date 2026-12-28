@@ -2730,6 +2730,69 @@
                 "title": "Agentenvorlagen",
                 "back": "Agenten",
                 "description": "Fertige Agenten, die Sie mit einem Klick einrichten. Klicken Sie auf „Vorlage verwenden“, um die Erstellung eines neuen Agenten mit bereits ausgefülltem Inhalt zu öffnen."
+            },
+            "promptPreview": {
+                "open": "Prompt ansehen",
+                "title": "Prompt-Vorschau",
+                "close": "Schließen",
+                "loading": "Prompt wird zusammengestellt…",
+                "failed": "Die Vorschau konnte nicht erstellt werden. Warten Sie einen Moment und versuchen Sie es erneut.",
+                "retry": "Erneut versuchen",
+                "nothingSent": "Es wurde nichts gesendet",
+                "intro": "Das würde „Jetzt ausführen“ in diesem Moment an das Modell senden. Es wurde kein Lauf gestartet und kein Budget verbraucht.",
+                "unsaved": "Noch nicht gespeicherte Änderungen sind nicht enthalten.",
+                "size": "Token: {count, number}",
+                "model": {
+                    "title": "Modell",
+                    "provider": "Anbieter",
+                    "model": "Modell",
+                    "providerDefault": "Standard des Anbieters",
+                    "cost": "Erster Aufruf, nur Eingabe",
+                    "costAbout": "etwa {cost}",
+                    "costUnknown": "unbekannt",
+                    "none": "Es ist kein KI-Anbieter eingerichtet, ein Lauf würde also fehlschlagen.",
+                    "connect": "KI-Anbieter einrichten"
+                },
+                "parts": {
+                    "title": "Größe: etwa {count, number} Token",
+                    "cutFromStart": "Alle Teile zusammen waren zu lang ({before, number} Token). Der Text hat seinen Anfang verloren und umfasst jetzt {after, number} Token.",
+                    "shortened": "Gekürzt: Der Teil hat {count, number} Token, sein Anfang wurde weggelassen.",
+                    "factsLater": "Gespeicherte Fakten, die zum Lauf passen, kommen erst beim Start hinzu.",
+                    "message": "Nachricht",
+                    "toolDescriptions": "Beschreibungen der Werkzeuge",
+                    "names": {
+                        "identity": "Identität (SOUL.md)",
+                        "role": "Rolle (AGENTS.md)",
+                        "capabilities": "Funktionen",
+                        "operating-loop": "Arbeitsablauf (HEARTBEAT.md)",
+                        "tools": "Hinweise zu Werkzeugen und Berechtigungen (TOOLS.md)",
+                        "skills": "Fähigkeiten",
+                        "scope-advanced-prompts": "Prompts des Works",
+                        "scope-context": "Mission, Idee oder Work des Agenten",
+                        "recent-activity": "Letzte Aktivitäten",
+                        "recent-runs": "Letzte Läufe",
+                        "output-contract": "Form der Antwort",
+                        "company-vision": "Unternehmensvision",
+                        "memory-facts": "Gespeicherte Fakten",
+                        "files": "Dateien"
+                    }
+                },
+                "skills": {
+                    "title": "Fähigkeiten",
+                    "none": "Dieser Agent hat keine Fähigkeiten.",
+                    "included": "Enthalten",
+                    "noRoom": "Weggelassen: Im Limit des Agenten für Fähigkeiten ist kein Platz mehr.",
+                    "noTools": "Weggelassen: Der Agent darf die Werkzeuge nicht nutzen, die diese Fähigkeit braucht."
+                },
+                "tools": {
+                    "title": "Werkzeuge ({count, number})",
+                    "none": "Dieser Agent darf keine Werkzeuge nutzen.",
+                    "later": "Werkzeuge verbundener Server kommen beim Start des Laufs hinzu."
+                },
+                "text": {
+                    "system": "Anweisungen an das Modell",
+                    "user": "Nachricht an das Modell"
+                }
             }
         },
         "runsPage": {

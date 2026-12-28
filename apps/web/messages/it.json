@@ -2699,6 +2699,69 @@
                 "title": "Modelli di agenti",
                 "back": "Agenti",
                 "description": "Agenti già pronti da creare con un clic. Fai clic su «Usa modello» per aprire la creazione di un nuovo agente con il contenuto già compilato."
+            },
+            "promptPreview": {
+                "open": "Vedi il prompt",
+                "title": "Anteprima del prompt",
+                "close": "Chiudi",
+                "loading": "Preparazione del prompt…",
+                "failed": "Impossibile preparare l'anteprima. Attendi un momento e riprova.",
+                "retry": "Riprova",
+                "nothingSent": "Non è stato inviato nulla",
+                "intro": "Questo è ciò che «Esegui ora» invierebbe al modello in questo momento. Nessuna esecuzione è stata avviata e nessun budget è stato usato.",
+                "unsaved": "Le modifiche non ancora salvate non sono incluse.",
+                "size": "Token: {count, number}",
+                "model": {
+                    "title": "Modello",
+                    "provider": "Provider",
+                    "model": "Modello",
+                    "providerDefault": "quello predefinito del provider",
+                    "cost": "Prima chiamata, solo input",
+                    "costAbout": "circa {cost}",
+                    "costUnknown": "sconosciuto",
+                    "none": "Nessun provider di IA è configurato, quindi un'esecuzione fallirebbe.",
+                    "connect": "Configura un provider di IA"
+                },
+                "parts": {
+                    "title": "Dimensione: circa {count, number} token",
+                    "cutFromStart": "Tutte le parti insieme erano troppo lunghe ({before, number} token). Il testo ha perso l'inizio e ora ha {after, number} token.",
+                    "shortened": "Accorciato: ha {count, number} token e l'inizio è stato tolto.",
+                    "factsLater": "I fatti memorizzati che corrispondono all'esecuzione vengono aggiunti al suo avvio.",
+                    "message": "Messaggio",
+                    "toolDescriptions": "Descrizioni degli strumenti",
+                    "names": {
+                        "identity": "Identità (SOUL.md)",
+                        "role": "Ruolo (AGENTS.md)",
+                        "capabilities": "Capacità",
+                        "operating-loop": "Ciclo di lavoro (HEARTBEAT.md)",
+                        "tools": "Note sugli strumenti e autorizzazioni (TOOLS.md)",
+                        "skills": "Competenze",
+                        "scope-advanced-prompts": "Prompt del Work",
+                        "scope-context": "Missione, idea o Work dell'agente",
+                        "recent-activity": "Attività recente",
+                        "recent-runs": "Esecuzioni recenti",
+                        "output-contract": "Forma della risposta",
+                        "company-vision": "Visione dell'azienda",
+                        "memory-facts": "Fatti memorizzati",
+                        "files": "File"
+                    }
+                },
+                "skills": {
+                    "title": "Competenze",
+                    "none": "Questo agente non ha competenze.",
+                    "included": "Inclusa",
+                    "noRoom": "Esclusa: non c'è più spazio nel limite dell'agente per le competenze.",
+                    "noTools": "Esclusa: l'agente non può usare gli strumenti di cui questa competenza ha bisogno."
+                },
+                "tools": {
+                    "title": "Strumenti ({count, number})",
+                    "none": "Questo agente non può usare alcuno strumento.",
+                    "later": "Gli strumenti dei server collegati vengono aggiunti all'avvio dell'esecuzione."
+                },
+                "text": {
+                    "system": "Istruzioni per il modello",
+                    "user": "Messaggio per il modello"
+                }
             }
         },
         "runsPage": {

@@ -2699,6 +2699,69 @@
                 "title": "Modelos de agentes",
                 "back": "Agentes",
                 "description": "Agentes pré-configurados que você cria com um clique. Clique em “Usar modelo” para abrir a criação de um novo agente com o conteúdo já preenchido."
+            },
+            "promptPreview": {
+                "open": "Ver o prompt",
+                "title": "Prévia do prompt",
+                "close": "Fechar",
+                "loading": "Montando o prompt…",
+                "failed": "Não foi possível montar a prévia. Aguarde um momento e tente de novo.",
+                "retry": "Tentar de novo",
+                "nothingSent": "Nada foi enviado",
+                "intro": "Isto é o que “Executar agora” enviaria ao modelo neste momento. Nenhuma execução foi iniciada e nenhum orçamento foi usado.",
+                "unsaved": "As alterações que você ainda não salvou não estão incluídas.",
+                "size": "Tokens: {count, number}",
+                "model": {
+                    "title": "Modelo",
+                    "provider": "Provedor",
+                    "model": "Modelo",
+                    "providerDefault": "o padrão do provedor",
+                    "cost": "Primeira chamada, só entrada",
+                    "costAbout": "cerca de {cost}",
+                    "costUnknown": "desconhecido",
+                    "none": "Nenhum provedor de IA está configurado, então uma execução falharia.",
+                    "connect": "Configurar um provedor de IA"
+                },
+                "parts": {
+                    "title": "Tamanho: cerca de {count, number} tokens",
+                    "cutFromStart": "Todas as partes juntas ficaram longas demais ({before, number} tokens). O texto perdeu o início e agora tem {after, number} tokens.",
+                    "shortened": "Encurtado: tem {count, number} tokens, e o início ficou de fora.",
+                    "factsLater": "Os fatos salvos que combinam com a execução entram quando ela começa.",
+                    "message": "Mensagem",
+                    "toolDescriptions": "Descrições das ferramentas",
+                    "names": {
+                        "identity": "Identidade (SOUL.md)",
+                        "role": "Papel (AGENTS.md)",
+                        "capabilities": "Capacidades",
+                        "operating-loop": "Ciclo de trabalho (HEARTBEAT.md)",
+                        "tools": "Notas sobre ferramentas e permissões (TOOLS.md)",
+                        "skills": "Habilidades",
+                        "scope-advanced-prompts": "Prompts do Work",
+                        "scope-context": "Missão, ideia ou Work do agente",
+                        "recent-activity": "Atividade recente",
+                        "recent-runs": "Execuções recentes",
+                        "output-contract": "Forma da resposta",
+                        "company-vision": "Visão da empresa",
+                        "memory-facts": "Fatos salvos",
+                        "files": "Arquivos"
+                    }
+                },
+                "skills": {
+                    "title": "Habilidades",
+                    "none": "Este agente não tem habilidades.",
+                    "included": "Incluída",
+                    "noRoom": "De fora: não há mais espaço no limite do agente para habilidades.",
+                    "noTools": "De fora: o agente não pode usar as ferramentas de que esta habilidade precisa."
+                },
+                "tools": {
+                    "title": "Ferramentas ({count, number})",
+                    "none": "Este agente não pode usar nenhuma ferramenta.",
+                    "later": "As ferramentas dos servidores conectados entram quando a execução começa."
+                },
+                "text": {
+                    "system": "Instruções para o modelo",
+                    "user": "Mensagem para o modelo"
+                }
             }
         },
         "runsPage": {
