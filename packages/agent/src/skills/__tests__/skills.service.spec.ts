@@ -366,6 +366,25 @@ describe('SkillsService', () => {
             expect(bindings.deleteByIdAndUser).not.toHaveBeenCalled();
         });
 
+        it('writes the update into the activity with the name and the version', async () => {
+            skills.findByIdAndUser.mockResolvedValue(makeSkill({ title: 'One, better' }));
+
+            await svc.updateFromCatalog('u1', 'sk1', { entry });
+
+            expect(activity.log).toHaveBeenCalledTimes(1);
+            expect(activity.log).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    actionType: ActivityActionType.SKILL_UPDATED,
+                    details: {
+                        skillName: 'One, better',
+                        version: '1.1.0',
+                        resourceType: 'skill',
+                        resourceId: 'sk1',
+                    },
+                }),
+            );
+        });
+
         it('keeps a text that was edited after the person confirmed', async () => {
             skills.findByIdAndUser.mockResolvedValue(makeSkill({ contentHash: 'b'.repeat(64) }));
 

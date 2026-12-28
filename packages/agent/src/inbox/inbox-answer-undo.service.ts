@@ -16,6 +16,8 @@ import {
     DomainEventPublisher,
     recordAfterWrite,
 } from '../domain-events/domain-event-publisher.service';
+import { ActivityLogService } from '../activity-log/activity-log.service';
+import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import type { InboxItem } from '../entities/inbox-item.entity';
 import { INBOX_TASK_THREAD, type InboxTaskThread } from './inbox-task-thread.port';
 import { holdsUndoableAnswer, readUndoStates } from './inbox-undo-state';
@@ -60,6 +62,7 @@ export class InboxAnswerUndoService {
         @Optional() private readonly escalations?: AgentEscalationService,
         @Optional() private readonly domainEvents?: DomainEventPublisher,
         @Optional() @Inject(INBOX_TASK_THREAD) private readonly thread?: InboxTaskThread,
+        @Optional() private readonly activityLog?: ActivityLogService,
     ) {}
 
     async undo(userId: string, id: string): Promise<InboxUndoOutcome> {
@@ -74,6 +77,7 @@ export class InboxAnswerUndoService {
 
         await this.reopenBehind(row, userId);
         await this.recordWithdrawal(row);
+        await this.logWithdrawal(row, userId);
         await this.tellTaskThread(row);
 
         const fresh = await this.items.findOwned(id, userId);
@@ -149,6 +153,29 @@ export class InboxAnswerUndoService {
             (message) => this.logger.warn(message),
             `inbox.item.state_changed for ${row.id}`,
         );
+    }
+
+    /** Its own line beside the answer's, which stays. Names the decision, never the answer. */
+    private async logWithdrawal(row: InboxItem, userId: string): Promise<void> {
+        if (!this.activityLog) return;
+        try {
+            await this.activityLog.log({
+                userId,
+                actionType: ActivityActionType.INBOX_ANSWER_WITHDRAWN,
+                action: 'inbox.answer.withdrawn',
+                status: ActivityStatus.COMPLETED,
+                summary: `Answer taken back: ${row.title}`.slice(0, 500),
+                actorKind: 'user',
+                details: {
+                    inboxItemId: row.id,
+                    kind: row.kind,
+                    agentRunId: row.agentRunId ?? null,
+                    taskId: row.taskId ?? null,
+                },
+            });
+        } catch (err) {
+            this.logger.warn(`Inbox item ${row.id}: activity log failed: ${err}`);
+        }
     }
 
     private async tellTaskThread(row: InboxItem): Promise<void> {
