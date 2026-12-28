@@ -3345,6 +3345,30 @@
                 "deletedAgentAuthor": "Gelöschter Agent",
                 "postFailed": "Die Nachricht konnte nicht gesendet werden. Versuchen Sie es erneut."
             },
+            "edit": {
+                "editTitle": "Titel bearbeiten",
+                "titleEmpty": "Eine Aufgabe braucht einen Titel. Geben Sie einen ein und speichern Sie dann.",
+                "addLabel": "Label hinzufügen",
+                "removeLabel": "Label {label} entfernen",
+                "labelExists": "Das Label „{label}“ hat diese Aufgabe schon.",
+                "titleField": "Titel",
+                "add": "Hinzufügen",
+                "saveFailed": "Das hat nicht geklappt, und es wurde nichts geändert. Versuchen Sie es noch einmal."
+            },
+            "sendBack": {
+                "action": "Zurückgeben",
+                "title": "Diese Aufgabe zurückgeben",
+                "hint": "Schreiben Sie, was noch nicht stimmt. Die nächste Ausführung dieser Aufgabe bekommt Ihr Feedback und verbessert das Ergebnis.",
+                "feedback": "Was soll sich ändern?",
+                "tooLong": "Von einem so langen Text liest der Agent nur den Anfang. Senden Sie den Rest als zweites Feedback.",
+                "runNow": "Jetzt erneut ausführen",
+                "sentRunning": "Zurückgegeben. Der Agent arbeitet wieder daran.",
+                "sentQueued": "Zurückgegeben. Die Ausführung wartet in der Warteschlange und startet von selbst.",
+                "sentSaved": "Zurückgegeben. Die nächste Ausführung dieser Aufgabe bekommt Ihr Feedback.",
+                "sentNotStarted": "Zurückgegeben, aber der Agent ist nicht gestartet. {reason} Die nächste Ausführung dieser Aufgabe bekommt Ihr Feedback.",
+                "failed": "Die Aufgabe konnte nicht zurückgegeben werden. Ihr Text ist noch da. Versuchen Sie es noch einmal.",
+                "cancel": "Abbrechen"
+            },
             "recurring": {
                 "section": "Wiederkehrender Zeitplan",
                 "promoteToRecurring": "In eine wiederkehrende Aufgabe umwandeln",

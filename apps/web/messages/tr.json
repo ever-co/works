@@ -3314,6 +3314,30 @@
                 "deletedAgentAuthor": "Silinmiş ajan",
                 "postFailed": "Mesaj gönderilemedi. Tekrar deneyin."
             },
+            "edit": {
+                "editTitle": "Başlığı düzenle",
+                "titleEmpty": "Görevin bir başlığı olmalı. Bir başlık yazın, sonra kaydedin.",
+                "addLabel": "Etiket ekle",
+                "removeLabel": "{label} etiketini kaldır",
+                "labelExists": "“{label}” etiketi bu Görevde zaten var.",
+                "titleField": "Başlık",
+                "add": "Ekle",
+                "saveFailed": "İşlem başarısız oldu ve hiçbir şey değişmedi. Yeniden deneyin."
+            },
+            "sendBack": {
+                "action": "Geri gönder",
+                "title": "Bu Görevi geri gönder",
+                "hint": "Neyin henüz doğru olmadığını yazın. Bu Görevin sonraki çalıştırması geri bildiriminizi alır ve işi iyileştirir.",
+                "feedback": "Ne değişmeli?",
+                "tooLong": "Ajan bu kadar uzun bir metnin yalnızca başını okur. Kalanını ikinci bir geri bildirim olarak gönderin.",
+                "runNow": "Şimdi yeniden çalıştır",
+                "sentRunning": "Geri gönderildi. Ajan yeniden üzerinde çalışıyor.",
+                "sentQueued": "Geri gönderildi. Çalıştırma sırada bekliyor ve kendiliğinden başlayacak.",
+                "sentSaved": "Geri gönderildi. Bu Görevin sonraki çalıştırması geri bildiriminizi alır.",
+                "sentNotStarted": "Geri gönderildi, ancak Ajan başlamadı. {reason} Bu Görevin sonraki çalıştırması geri bildiriminizi alır.",
+                "failed": "Görev geri gönderilemedi. Metniniz hâlâ burada. Yeniden deneyin.",
+                "cancel": "İptal"
+            },
             "recurring": {
                 "section": "Tekrarlayan zamanlama",
                 "promoteToRecurring": "Tekrarlayan yükselt",
