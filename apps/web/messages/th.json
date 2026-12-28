@@ -11151,7 +11151,8 @@
                             "placeholder": "เลือกทีม",
                             "confirmButton": "ปรับใช้ไปยังทีม",
                             "cancelButton": "ยกเลิก"
-                        }
+                        },
+                        "teamsNotLoaded": "โหลดทีมของ {provider} ไม่ได้ จึงจะไม่มีการถามว่าจะดีพลอยที่ใด"
                     },
                     "updateRepository": {
                         "title": "อัปเดตคลัง Work",
@@ -17677,6 +17678,10 @@
             "pick": "เลือกประเภท",
             "previous": "แสดงตัวเลือกก่อนหน้า",
             "next": "แสดงตัวเลือกถัดไป"
+        },
+        "lostStart": {
+            "mayHaveStarted": "อาจเริ่มทำงานไปแล้วก็ได้",
+            "look": "ตรวจสอบตอนนี้"
         }
     },
     "organizations": {

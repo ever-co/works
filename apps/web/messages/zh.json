@@ -11151,7 +11151,8 @@
                             "placeholder": "选择团队",
                             "confirmButton": "部署到团队",
                             "cancelButton": "取消"
-                        }
+                        },
+                        "teamsNotLoaded": "无法加载 {provider} 的团队，因此不会询问您要部署到哪里。"
                     },
                     "updateRepository": {
                         "title": "更新 Work 仓库",
@@ -17677,6 +17678,10 @@
             "pick": "选择类型",
             "previous": "显示上一组选项",
             "next": "显示下一组选项"
+        },
+        "lostStart": {
+            "mayHaveStarted": "它可能仍然已经启动。",
+            "look": "立即查看"
         }
     },
     "organizations": {

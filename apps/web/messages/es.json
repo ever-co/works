@@ -11419,7 +11419,8 @@
                             "placeholder": "Seleccionar un equipo",
                             "confirmButton": "Desplegar en el equipo",
                             "cancelButton": "Cancelar"
-                        }
+                        },
+                        "teamsNotLoaded": "No se pudieron cargar los equipos de {provider}, así que no se te preguntará dónde desplegar."
                     },
                     "updateRepository": {
                         "title": "Actualizar Repositorio del Work",
@@ -17676,6 +17677,10 @@
             "pick": "Elige un tipo",
             "previous": "Mostrar las opciones anteriores",
             "next": "Mostrar las opciones siguientes"
+        },
+        "lostStart": {
+            "mayHaveStarted": "Puede que se haya iniciado de todos modos.",
+            "look": "Comprobar ahora"
         }
     },
     "organizations": {

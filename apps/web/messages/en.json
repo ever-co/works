@@ -11747,7 +11747,8 @@
                             "placeholder": "Select a team",
                             "confirmButton": "Deploy to team",
                             "cancelButton": "Cancel"
-                        }
+                        },
+                        "teamsNotLoaded": "The teams of {provider} could not be loaded, so you will not be asked where to deploy."
                     },
                     "updateRepository": {
                         "title": "Update Work Repository",
@@ -17854,6 +17855,10 @@
             "pick": "Pick a kind",
             "previous": "Show previous chips",
             "next": "Show next chips"
+        },
+        "lostStart": {
+            "mayHaveStarted": "It may have started all the same.",
+            "look": "Check now"
         }
     },
     "organizations": {

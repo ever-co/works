@@ -11151,7 +11151,8 @@
                             "placeholder": "Selecionar uma equipe",
                             "confirmButton": "Implantar na equipe",
                             "cancelButton": "Cancelar"
-                        }
+                        },
+                        "teamsNotLoaded": "Não foi possível carregar as equipes de {provider}, então não será perguntado onde implantar."
                     },
                     "updateRepository": {
                         "title": "Atualizar Repositório do Work",
@@ -17677,6 +17678,10 @@
             "pick": "Escolha um tipo",
             "previous": "Mostrar as opções anteriores",
             "next": "Mostrar as próximas opções"
+        },
+        "lostStart": {
+            "mayHaveStarted": "Pode ter sido iniciado mesmo assim.",
+            "look": "Verificar agora"
         }
     },
     "organizations": {

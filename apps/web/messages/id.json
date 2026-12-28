@@ -11151,7 +11151,8 @@
                             "placeholder": "Pilih tim",
                             "confirmButton": "Sebarkan ke tim terpilih",
                             "cancelButton": "Batal"
-                        }
+                        },
+                        "teamsNotLoaded": "Tim {provider} tidak dapat dimuat, jadi Anda tidak akan ditanya ke mana harus men-deploy."
                     },
                     "updateRepository": {
                         "title": "Perbarui Repositori Work",
@@ -17677,6 +17678,10 @@
             "pick": "Pilih jenis",
             "previous": "Tampilkan pilihan sebelumnya",
             "next": "Tampilkan pilihan berikutnya"
+        },
+        "lostStart": {
+            "mayHaveStarted": "Mungkin tetap sudah dimulai.",
+            "look": "Periksa sekarang"
         }
     },
     "organizations": {

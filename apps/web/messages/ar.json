@@ -11419,7 +11419,8 @@
                             "placeholder": "حدد فريقًا",
                             "confirmButton": "نشر إلى الفريق",
                             "cancelButton": "إلغاء"
-                        }
+                        },
+                        "teamsNotLoaded": "تعذّر تحميل فرق {provider}، لذلك لن تُسأل عن مكان النشر."
                     },
                     "updateRepository": {
                         "title": "تحديث مستودع الـ Work",
@@ -17676,6 +17677,10 @@
             "pick": "اختر نوعًا",
             "previous": "عرض الخيارات السابقة",
             "next": "عرض الخيارات التالية"
+        },
+        "lostStart": {
+            "mayHaveStarted": "ربما بدأ التشغيل رغم ذلك.",
+            "look": "تحقّق الآن"
         }
     },
     "organizations": {

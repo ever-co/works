@@ -11419,7 +11419,8 @@
                             "placeholder": "Team auswählen",
                             "confirmButton": "Für das Team bereitstellen",
                             "cancelButton": "Abbrechen"
-                        }
+                        },
+                        "teamsNotLoaded": "Die Teams von {provider} konnten nicht geladen werden, deshalb werden Sie nicht gefragt, wohin bereitgestellt wird."
                     },
                     "updateRepository": {
                         "title": "Work-Repository aktualisieren",
@@ -17676,6 +17677,10 @@
             "pick": "Art auswählen",
             "previous": "Vorherige Vorschläge anzeigen",
             "next": "Nächste Vorschläge anzeigen"
+        },
+        "lostStart": {
+            "mayHaveStarted": "Der Start kann trotzdem geklappt haben.",
+            "look": "Jetzt nachsehen"
         }
     },
     "organizations": {

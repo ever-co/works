@@ -11151,7 +11151,8 @@
                             "placeholder": "Bir takım seçin",
                             "confirmButton": "Takıma dağıt",
                             "cancelButton": "İptal"
-                        }
+                        },
+                        "teamsNotLoaded": "{provider} ekipleri yüklenemedi, bu yüzden nereye dağıtılacağı sorulmayacak."
                     },
                     "updateRepository": {
                         "title": "Work Deposunu Güncelle",
@@ -17677,6 +17678,10 @@
             "pick": "Bir tür seçin",
             "previous": "Önceki seçenekleri göster",
             "next": "Sonraki seçenekleri göster"
+        },
+        "lostStart": {
+            "mayHaveStarted": "Yine de başlamış olabilir.",
+            "look": "Şimdi kontrol et"
         }
     },
     "organizations": {

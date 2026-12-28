@@ -11151,7 +11151,8 @@
                             "placeholder": "Selecteer een team",
                             "confirmButton": "Deployen naar team",
                             "cancelButton": "Annuleren"
-                        }
+                        },
+                        "teamsNotLoaded": "De teams van {provider} konden niet worden geladen, dus er wordt niet gevraagd waar je wilt deployen."
                     },
                     "updateRepository": {
                         "title": "Work-repository bijwerken",
@@ -17677,6 +17678,10 @@
             "pick": "Kies een soort",
             "previous": "Vorige opties tonen",
             "next": "Volgende opties tonen"
+        },
+        "lostStart": {
+            "mayHaveStarted": "Het kan toch gestart zijn.",
+            "look": "Nu kijken"
         }
     },
     "organizations": {

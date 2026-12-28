@@ -11151,7 +11151,8 @@
                             "placeholder": "Wybierz zespół",
                             "confirmButton": "Wdróż do zespołu",
                             "cancelButton": "Anuluj"
-                        }
+                        },
+                        "teamsNotLoaded": "Nie udało się wczytać zespołów {provider}, więc nie zapytamy, gdzie wdrożyć."
                     },
                     "updateRepository": {
                         "title": "Aktualizuj repozytorium Work",
@@ -17677,6 +17678,10 @@
             "pick": "Wybierz rodzaj",
             "previous": "Pokaż poprzednie opcje",
             "next": "Pokaż następne opcje"
+        },
+        "lostStart": {
+            "mayHaveStarted": "Mimo to uruchomienie mogło się rozpocząć.",
+            "look": "Sprawdź teraz"
         }
     },
     "organizations": {

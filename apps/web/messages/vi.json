@@ -11151,7 +11151,8 @@
                             "placeholder": "Chọn một nhóm",
                             "confirmButton": "Triển khai đến nhóm",
                             "cancelButton": "Hủy"
-                        }
+                        },
+                        "teamsNotLoaded": "Không thể tải các nhóm của {provider}, vì vậy bạn sẽ không được hỏi triển khai ở đâu."
                     },
                     "updateRepository": {
                         "title": "Cập nhật Kho lưu trữ Work",
@@ -17677,6 +17678,10 @@
             "pick": "Chọn loại",
             "previous": "Hiện các lựa chọn trước",
             "next": "Hiện các lựa chọn tiếp theo"
+        },
+        "lostStart": {
+            "mayHaveStarted": "Có thể việc khởi chạy vẫn đã bắt đầu.",
+            "look": "Kiểm tra ngay"
         }
     },
     "organizations": {
