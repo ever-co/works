@@ -2,10 +2,16 @@ import { ApiResponseError } from '@/lib/api/server-api';
 
 /** Why a company document was not changed; the screen has a text for each. */
 export type CompanyDocumentProblem =
-    'conflict' | 'errorForbidden' | 'errorMissing' | 'errorInvalid' | 'errorFailed';
+    | 'conflict'
+    | 'errorSignedOut'
+    | 'errorForbidden'
+    | 'errorMissing'
+    | 'errorInvalid'
+    | 'errorFailed';
 
 const PROBLEM_BY_STATUS: Record<number, CompanyDocumentProblem> = {
     400: 'errorInvalid',
+    401: 'errorSignedOut',
     403: 'errorForbidden',
     404: 'errorMissing',
     409: 'conflict',
