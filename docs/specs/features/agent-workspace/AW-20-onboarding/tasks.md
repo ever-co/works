@@ -659,6 +659,8 @@ run, and `down()` leaves no orphan index.
 ### T-28 · Checklist DTOs and the starter catalogues
 
 **Phase:** P2
+**Built so far:** `SkipMilestoneDto` and the response DTOs. The starter catalogue
+and its two DTOs come with the starter tasks.
 **Create:**
 
 - `apps/api/src/onboarding/dto/onboarding-checklist.dto.ts` —
@@ -684,6 +686,11 @@ characters when resolved against `en.json`, and each `laneKey` in
 ### T-29 · The checklist service
 
 **Phase:** P2
+**Built so far:** everything but `startStarterTask` and `armStarterSchedule`. A
+decision counts only when the person made it, so one a guardrail approved or the
+platform closed does not. The provider check runs through
+`onboarding-provider-check.service.ts`: never again once it worked, and at most
+every ten minutes while it fails.
 **Create:** `apps/api/src/onboarding/onboarding-checklist.service.ts`
 
 - `getOrCreate(userId, organizationId)` — lazy creation on first read (FR-43).
@@ -709,6 +716,7 @@ Never write a milestone to `done` from a client-supplied value (FR-36).
 ### T-30 · The checklist controller
 
 **Phase:** P2
+**Built so far:** the read, `skip`, `unskip`, `hide`, `show` and `dismiss`.
 **Create:** `apps/api/src/onboarding/onboarding-checklist.controller.ts`
 
 `@ApiTags('onboarding') @Controller('api/onboarding/checklist')` with the eight
@@ -726,6 +734,8 @@ controller and the service.
 ### T-31 · Checklist specs
 
 **Phase:** P2
+**Built so far:** the specs of the parts above, plus
+`onboarding-facts.integration.spec.ts` for the reads against a real database.
 **Create:**
 
 - `apps/api/src/onboarding/onboarding-checklist.controller.spec.ts` — lazy row

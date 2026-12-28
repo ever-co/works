@@ -63,6 +63,8 @@ export type {
 	OnboardingMilestoneKey,
 	MilestoneStatus,
 	MilestoneRecord,
+	ChecklistContext,
+	ChecklistResponse,
 	RosterProvisionState,
 	LaneOutcome,
 	LaneFailureReason,
