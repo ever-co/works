@@ -10,10 +10,11 @@ const { getWorks, getWorkStats } = vi.hoisted(() => ({
     getWorkStats: vi.fn(),
 }));
 
-vi.mock('next-intl', () => ({
-    useLocale: () => 'en',
-    useTranslations: () => (key: string) => key,
-}));
+vi.mock('next-intl', () => {
+    // The page searches again whenever this function changes, so it is the same one on every render.
+    const translate = (key: string) => key;
+    return { useLocale: () => 'en', useTranslations: () => translate };
+});
 vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams() }));
 vi.mock('@/i18n/navigation', () => ({
     Link: 'a',
