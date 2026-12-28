@@ -13508,6 +13508,31 @@
                 "lockedWhileRunning": "Pausa el bucle para cambiar su Work.",
                 "saved": "Work guardado",
                 "saveError": "No se pudo cambiar el Work"
+            },
+            "workMetrics": {
+                "source": "Las cifras del Work",
+                "countedBy": "Contado por",
+                "openPlugins": "Abrir los complementos del Work",
+                "analyticsNotConnected": {
+                    "title": "Conecta analíticas para medir las conversiones",
+                    "body": "Este objetivo cuenta las conversiones de su Work. Activa en el Work un complemento de métricas que cuente conversiones y completa su configuración. Hasta entonces el objetivo no tiene ninguna cifra y no se registra nada."
+                },
+                "windowNotSupported": {
+                    "title": "Este período no se puede medir",
+                    "body": "{provider} cuenta conversiones para: {windows}. Este objetivo usa «{window}». Crea un objetivo nuevo con uno de los períodos que puede contar."
+                },
+                "workMissing": {
+                    "title": "Elige el Work que quieres medir",
+                    "body": "Este objetivo mide un Work, pero no hay ninguno elegido. Abre la pestaña Registro de progreso y elige el Work."
+                },
+                "workUnavailable": {
+                    "title": "No se puede abrir el Work de este objetivo",
+                    "body": "Se eliminó o ya no tienes acceso a él. El objetivo conserva su historial y no recibe cifras nuevas."
+                },
+                "metricUnknown": {
+                    "title": "Un Work no tiene esta cifra",
+                    "body": "No hay ninguna cifra llamada «{metric}». Un objetivo puede medir los agentes, las tareas abiertas, los días activos y las conversiones de un Work. Crea un objetivo nuevo con una de ellas."
+                }
             }
         },
         "sidebar": {

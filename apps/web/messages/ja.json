@@ -13268,6 +13268,31 @@
                 "lockedWhileRunning": "Work を変更するにはループを一時停止してください。",
                 "saved": "Work を保存しました",
                 "saveError": "Work を変更できませんでした"
+            },
+            "workMetrics": {
+                "source": "Work 自体の数値",
+                "countedBy": "集計元",
+                "openPlugins": "Work のプラグインを開く",
+                "analyticsNotConnected": {
+                    "title": "コンバージョンを測定するにはアナリティクスを接続してください",
+                    "body": "このゴールは Work のコンバージョンを数えます。コンバージョンを数えるメトリクスプラグインを Work で有効にし、設定を入力してください。それまではゴールに数値がなく、何も記録されません。"
+                },
+                "windowNotSupported": {
+                    "title": "この集計期間は測定できません",
+                    "body": "{provider} がコンバージョンを数えられる期間: {windows}。このゴールは「{window}」を使用しています。対応している期間で新しいゴールを作成してください。"
+                },
+                "workMissing": {
+                    "title": "測定する Work を選択してください",
+                    "body": "このゴールは Work を測定しますが、まだ選択されていません。「進捗ログ」タブを開いて Work を選択してください。"
+                },
+                "workUnavailable": {
+                    "title": "このゴールの Work を開けません",
+                    "body": "Work が削除されたか、アクセス権がなくなっています。ゴールの履歴は残りますが、新しい数値は記録されません。"
+                },
+                "metricUnknown": {
+                    "title": "Work にこの数値はありません",
+                    "body": "「{metric}」という数値はありません。ゴールで測定できるのは、Work のエージェント、未完了タスク、アクティブ日数、コンバージョンです。いずれかを使って新しいゴールを作成してください。"
+                }
             }
         },
         "sidebar": {

@@ -13508,6 +13508,31 @@
                 "lockedWhileRunning": "Pausieren Sie die Schleife, um ihr Work zu ändern.",
                 "saved": "Work gespeichert",
                 "saveError": "Work konnte nicht geändert werden"
+            },
+            "workMetrics": {
+                "source": "Die Zahlen des Work",
+                "countedBy": "Gezählt von",
+                "openPlugins": "Plugins des Work öffnen",
+                "analyticsNotConnected": {
+                    "title": "Analytics verbinden, um Konversionen zu messen",
+                    "body": "Dieses Ziel zählt die Konversionen seines Work. Aktivieren Sie im Work ein Metrik-Plugin, das Konversionen zählt, und füllen Sie dessen Einstellungen aus. Bis dahin hat das Ziel keine Zahl und es wird nichts aufgezeichnet."
+                },
+                "windowNotSupported": {
+                    "title": "Dieser Zeitraum lässt sich nicht messen",
+                    "body": "{provider} zählt Konversionen für: {windows}. Dieses Ziel verwendet „{window}“. Erstellen Sie ein neues Ziel mit einem der unterstützten Zeiträume."
+                },
+                "workMissing": {
+                    "title": "Wählen Sie das Work, das gemessen werden soll",
+                    "body": "Dieses Ziel misst ein Work, aber es ist keines ausgewählt. Öffnen Sie den Tab „Fortschrittsprotokoll“ und wählen Sie das Work aus."
+                },
+                "workUnavailable": {
+                    "title": "Das Work dieses Ziels lässt sich nicht öffnen",
+                    "body": "Es wurde gelöscht oder Sie haben keinen Zugriff mehr darauf. Das Ziel behält seinen Verlauf und erhält keine neuen Zahlen."
+                },
+                "metricUnknown": {
+                    "title": "Diese Zahl gibt es bei einem Work nicht",
+                    "body": "Es gibt keine Zahl namens „{metric}“. Ein Ziel kann die Agenten, die offenen Aufgaben, die aktiven Tage und die Konversionen eines Work messen. Erstellen Sie ein neues Ziel mit einer davon."
+                }
             }
         },
         "sidebar": {

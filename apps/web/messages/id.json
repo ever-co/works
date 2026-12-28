@@ -13268,6 +13268,31 @@
                 "lockedWhileRunning": "Jeda loop untuk mengganti Work-nya.",
                 "saved": "Work disimpan",
                 "saveError": "Tidak dapat mengganti Work"
+            },
+            "workMetrics": {
+                "source": "Angka milik Work",
+                "countedBy": "Dihitung oleh",
+                "openPlugins": "Buka plugin Work",
+                "analyticsNotConnected": {
+                    "title": "Hubungkan analitik untuk mengukur konversi",
+                    "body": "Sasaran ini menghitung konversi Work-nya. Aktifkan plugin metrik yang menghitung konversi di Work dan isi pengaturannya. Sampai saat itu Sasaran tidak memiliki angka dan tidak ada yang dicatat."
+                },
+                "windowNotSupported": {
+                    "title": "Rentang waktu ini tidak dapat diukur",
+                    "body": "{provider} menghitung konversi untuk: {windows}. Sasaran ini memakai “{window}”. Buat Sasaran baru dengan salah satu rentang waktu yang dapat dihitung."
+                },
+                "workMissing": {
+                    "title": "Pilih Work yang akan diukur",
+                    "body": "Sasaran ini mengukur sebuah Work, tetapi belum ada yang dipilih. Buka tab Log kemajuan dan pilih Work."
+                },
+                "workUnavailable": {
+                    "title": "Work milik Sasaran ini tidak dapat dibuka",
+                    "body": "Work ini sudah dihapus atau Anda tidak lagi memiliki akses. Sasaran tetap menyimpan riwayatnya dan tidak menerima angka baru."
+                },
+                "metricUnknown": {
+                    "title": "Work tidak memiliki angka ini",
+                    "body": "Tidak ada angka bernama “{metric}”. Sasaran dapat mengukur agen, tugas terbuka, hari aktif, dan konversi sebuah Work. Buat Sasaran baru dengan salah satunya."
+                }
             }
         },
         "sidebar": {

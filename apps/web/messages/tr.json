@@ -13268,6 +13268,31 @@
                 "lockedWhileRunning": "Work'ünü değiştirmek için döngüyü duraklatın.",
                 "saved": "Work kaydedildi",
                 "saveError": "Work değiştirilemedi"
+            },
+            "workMetrics": {
+                "source": "Work'ün kendi sayıları",
+                "countedBy": "Sayan",
+                "openPlugins": "Work'ün eklentilerini aç",
+                "analyticsNotConnected": {
+                    "title": "Dönüşümleri ölçmek için analitiği bağlayın",
+                    "body": "Bu Hedef, Work'ünün dönüşümlerini sayar. Work'te dönüşümleri sayan bir metrik eklentisini etkinleştirin ve ayarlarını doldurun. O zamana kadar Hedefin bir sayısı olmaz ve hiçbir şey kaydedilmez."
+                },
+                "windowNotSupported": {
+                    "title": "Bu zaman aralığı ölçülemiyor",
+                    "body": "{provider} dönüşümleri şu aralıklar için sayar: {windows}. Bu Hedef “{window}” kullanıyor. Sayılabilen aralıklardan biriyle yeni bir Hedef oluşturun."
+                },
+                "workMissing": {
+                    "title": "Ölçülecek Work'ü seçin",
+                    "body": "Bu Hedef bir Work'ü ölçer, ancak hiçbiri seçilmemiş. İlerleme günlüğü sekmesini açın ve Work'ü seçin."
+                },
+                "workUnavailable": {
+                    "title": "Bu Hedefin Work'ü açılamıyor",
+                    "body": "Silinmiş ya da artık erişiminiz yok. Hedef geçmişini korur ve yeni sayı almaz."
+                },
+                "metricUnknown": {
+                    "title": "Bir Work'te bu sayı yok",
+                    "body": "“{metric}” adında bir sayı yok. Bir Hedef, Work'ün ajanlarını, açık görevlerini, aktif günlerini ve dönüşümlerini ölçebilir. Bunlardan biriyle yeni bir Hedef oluşturun."
+                }
             }
         },
         "sidebar": {
