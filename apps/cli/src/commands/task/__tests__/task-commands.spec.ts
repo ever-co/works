@@ -144,6 +144,16 @@ describe('works task', () => {
         expect(http.get.mock.calls[2][0]).toContain('cursor=c1');
     });
 
+    it('says in words why a run waits', async () => {
+        const started = { runId: RUN_ID, dispatched: false, parked: true };
+        http.post.mockResolvedValue({ data: { ...started, queuedReason: 'work-paused' } });
+
+        const { code, text } = await run(runCommand, TASK_ID);
+
+        expect(code).toBe(0);
+        expect(text).toContain('waits: the Work is paused');
+    });
+
     it('ends with exit code 1 when the Agent stopped with a question', async () => {
         http.post.mockResolvedValue({ data: { runId: RUN_ID, dispatched: true, parked: false } });
         http.get.mockResolvedValue(runDetail({ status: 'completed', awaitingInput: true }));
