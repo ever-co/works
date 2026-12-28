@@ -43,6 +43,7 @@ import { PaletteFooter, type PaletteBanner } from './PaletteFooter';
 import { PaletteRow } from './PaletteRow';
 import { PaletteStatefulSteps } from './PaletteStatefulSteps';
 import { useIsMac } from './hooks/use-is-mac';
+import { useHelpArticles } from './hooks/use-help-articles';
 import { useIsOffline } from './hooks/use-is-offline';
 import { usePaletteKeyboard } from './hooks/use-palette-keyboard';
 import { PALETTE_RECENT_BOOST_WINDOW_MS, usePaletteRecents } from './hooks/use-palette-recents';
@@ -91,6 +92,8 @@ export interface CommandPaletteProps {
     /** Keys the per-browser Recent list, so two people on one browser never share it. */
     userId: string;
     onOpenHelp: (tab?: 'shortcuts') => void;
+    /** Opens the help panel on an article (`<article>` or `<article>#<heading>`). Absent: its page. */
+    onOpenHelpArticle?: (target: string) => void;
     sidebarCollapsed?: boolean;
     onSidebarCollapsedChange?: (collapsed: boolean) => void;
     chatOpen?: boolean;
@@ -107,12 +110,22 @@ function workspaceKey(pathname: string): string {
     }
 }
 
+function withHeading(address: string, headingId: string | null): string {
+    if (headingId === null) return address;
+    return `${address}#${headingId}`;
+}
+
+function helpPageHref(articleId: string, headingId: string | null): string {
+    return withHeading(ROUTES.DASHBOARD_HELP_ARTICLE(articleId), headingId);
+}
+
 /** Rows that stand for real results, as opposed to "Show all" or fallbacks. */
 function isResultRow(row: PaletteRowModel): boolean {
     return (
         row.action.type === 'record' ||
         row.action.type === 'command' ||
-        row.action.type === 'screen'
+        row.action.type === 'screen' ||
+        row.action.type === 'helpArticle'
     );
 }
 
@@ -128,6 +141,7 @@ function isResultRow(row: PaletteRowModel): boolean {
 export function CommandPalette({
     userId,
     onOpenHelp,
+    onOpenHelpArticle,
     sidebarCollapsed,
     onSidebarCollapsedChange,
     chatOpen,
@@ -210,6 +224,10 @@ export function CommandPalette({
         scopeKey,
     });
     const settled = search.status === 'ready' && !search.stale;
+    const hasNoAnswerYet = search.status === 'idle' || search.status === 'loading';
+    const isAnswerOutdated = search.status === 'ready' && search.stale;
+    const isAnswerPending = hasNoAnswerYet || isAnswerOutdated;
+    const helpArticles = useHelpArticles(open);
 
     const copyLink = useCallback(() => {
         const href = window.location.href;
@@ -361,6 +379,8 @@ export function CommandPalette({
                 recents,
                 response,
                 settled,
+                isAnswerPending,
+                helpArticles,
                 sessions: paletteSessions,
             }),
         [
@@ -374,6 +394,8 @@ export function CommandPalette({
             recents,
             response,
             settled,
+            isAnswerPending,
+            helpArticles,
             paletteSessions,
         ],
     );
@@ -451,9 +473,29 @@ export function CommandPalette({
                     close();
                     onOpenHelp();
                     return;
+                case 'helpArticle': {
+                    const { articleId, headingId } = action;
+                    close();
+                    if (onOpenHelpArticle && !newTab) {
+                        onOpenHelpArticle(withHeading(articleId, headingId));
+                        return;
+                    }
+                    openHref(helpPageHref(articleId, headingId), newTab);
+                    return;
+                }
             }
         },
-        [chat, close, commandContext, onChatOpenChange, onOpenHelp, openHref, record, trimmed],
+        [
+            chat,
+            close,
+            commandContext,
+            onChatOpenChange,
+            onOpenHelp,
+            onOpenHelpArticle,
+            openHref,
+            record,
+            trimmed,
+        ],
     );
 
     const selectedRow = rows.find((row) => row.key === selected) ?? null;
