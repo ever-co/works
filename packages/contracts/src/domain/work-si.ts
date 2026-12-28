@@ -24,7 +24,8 @@ export interface WorkSiStatus {
 	discoverable?: boolean;
 	revision: number;
 	model: typeof WORK_SI_MODEL;
-	profiles: { id: string; label: string }[];
+	/** Local directory-answer eligibility only. Activation still checks the current route and deployment. */
+	profiles: { id: string; label: string; unavailable?: 'unsupported' | 'unconfigured' }[];
 	origin: string;
 	requestLimit: number;
 	release?: {

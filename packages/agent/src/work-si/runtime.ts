@@ -79,14 +79,17 @@ export class WorkSiRuntime {
         private readonly routing: WorkSiRouter = { planWorkSi },
     ) {}
 
+    private supports(binding: Binding, profile: Binding['profiles'][number], schema: WorkSchema) {
+        return this.routing.planWorkSi({
+            payer: binding.payer,
+            policy: profile.workPolicy,
+            schema,
+        });
+    }
+
     private supportedProfile(binding: Binding, profileId: string, schema: WorkSchema) {
         const profile = binding.profiles.find((item) => item.id === profileId);
-        if (
-            profile &&
-            this.routing.planWorkSi({ payer: binding.payer, policy: profile.workPolicy, schema })
-        ) {
-            return profile;
-        }
+        if (profile && this.supports(binding, profile, schema)) return profile;
     }
 
     requireCapability(binding: Binding, profileId: string, schema: WorkSchema) {
@@ -144,7 +147,14 @@ export class WorkSiRuntime {
             origin: binding.origin,
             discoverable: binding.discoverable,
             model: WORK_SI_MODEL,
-            profiles: binding.profiles.map(({ id, label }) => ({ id, label })),
+            profiles: binding.profiles.map((profile) => {
+                const { id, label } = profile;
+                if (!this.supports(binding, profile, 'directory-answer-v1'))
+                    return { id, label, unavailable: 'unsupported' as const };
+                if (!this.registry.token(profile))
+                    return { id, label, unavailable: 'unconfigured' as const };
+                return { id, label };
+            }),
             requestLimit: binding.limit,
             release: release && {
                 id: release.id,

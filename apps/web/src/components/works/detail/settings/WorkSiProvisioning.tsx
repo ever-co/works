@@ -21,6 +21,10 @@ function initialProfile(status: WorkSiStatus) {
     return status.release?.profile ?? status.profiles[0]?.id ?? '';
 }
 
+function canActivateProfile(status: WorkSiStatus, profile: string) {
+    return status.profiles.some((item) => item.id === profile && !item.unavailable);
+}
+
 export function WorkSiProvisioning({
     workId,
     onRefresh,
@@ -65,6 +69,7 @@ export function WorkSiProvisioning({
                 return;
             }
             if (step === 'publish' && preview) {
+                if (!canActivateProfile(status, profile)) return;
                 const result = await publishWorkSi(workId, {
                     profile,
                     slugs: selection,
@@ -216,7 +221,9 @@ function SourceReview({
     reload: () => void;
 }) {
     const t = useTranslations('dashboard.workDetail.settings.workSi');
+    const labels = useTranslations();
     const id = useId();
+    const eligible = canActivateProfile(status, profile);
     const changes = releaseChanges(status, preview, selection);
     if (changes === 'stale')
         return (
@@ -239,11 +246,23 @@ function SourceReview({
                 onChange={(event) => chooseProfile(event.target.value)}
             >
                 {status.profiles.map((item) => (
-                    <option key={item.id} value={item.id}>
+                    <option key={item.id} value={item.id} disabled={Boolean(item.unavailable)}>
                         {item.label}
+                        {item.unavailable === 'unsupported' &&
+                            ` · ${labels('fleet.agents.status.unsupported')}`}
+                        {item.unavailable === 'unconfigured' &&
+                            ` · ${labels('dashboard.workDetail.info.notConfigured')}`}
                     </option>
                 ))}
             </select>
+            {!eligible && (
+                <p role="status" className="text-xs">
+                    {labels('dashboard.workDetail.stats.states.unavailable')}{' '}
+                    <button type="button" className="underline" onClick={reload}>
+                        {t('reload')}
+                    </button>
+                </p>
+            )}
             <p className="text-xs">{t('approve', { limit: status.requestLimit })}</p>
             {status.discoverable && <p className="text-xs">{t('discoverable')}</p>}
             {preview.sources.length === 0 ? (
@@ -299,7 +318,7 @@ function SourceReview({
                     <ReleaseChanges changes={changes} previous={status.release} profile={profile} />
                     <Button
                         type="button"
-                        disabled={!selection.length || !profile || selection.length > 2000}
+                        disabled={!selection.length || !eligible || selection.length > 2000}
                         loading={busy === 'publish'}
                         onClick={publish}
                     >
