@@ -48,6 +48,11 @@ interface HelpDrawerProps {
      * Manual tab at that article; it wins over `initialTab`.
      */
     initialTarget?: string | null;
+    /**
+     * Counts the articles asked for from the command palette, which opens over an open drawer: a
+     * new number shows `initialTarget` in place of what the manual showed.
+     */
+    articleRequest?: number;
 }
 
 export type HelpDrawerTab = 'manual' | 'tips' | 'shortcuts' | 'faq' | 'resources';
@@ -143,6 +148,7 @@ export function HelpDrawer({
     onboarding,
     initialTab,
     initialTarget,
+    articleRequest = 0,
 }: HelpDrawerProps) {
     const t = useTranslations('dashboard.header.help');
     const tCommon = useTranslations('common.ui');
@@ -153,7 +159,7 @@ export function HelpDrawer({
     useEffect(() => {
         if (open && initialTarget) setActiveTab('manual');
         else if (open && initialTab) setActiveTab(initialTab);
-    }, [open, initialTab, initialTarget]);
+    }, [open, initialTab, initialTarget, articleRequest]);
 
     const quickTips = [
         { icon: '1', text: t('quickTips.tip1') },
@@ -312,6 +318,7 @@ export function HelpDrawer({
                                         <div className="flex-1 px-6 py-6 space-y-7">
                                             {activeTab === 'manual' && (
                                                 <HelpCenterPanel
+                                                    key={articleRequest}
                                                     initialTarget={initialTarget}
                                                     onClose={onClose}
                                                     lead={
