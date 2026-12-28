@@ -3203,6 +3203,19 @@ describe('WorkGenerationService', () => {
                 ],
             ]);
         });
+
+        it('but not somebody who left the Work about its source update that worked', async () => {
+            workImportService.syncWork.mockResolvedValue({ success: true });
+            ownershipService.hasAccess.mockResolvedValue(false);
+
+            await buildService().runScheduledUpdate(dueSchedule());
+
+            expect(notificationService.settleGenerationFailure).toHaveBeenCalledWith(
+                'creator-1',
+                'work-1',
+            );
+            expect(notificationService.notifyWorkGenerationFinished).not.toHaveBeenCalled();
+        });
     });
 
     // ════════════════════════════════════════════════════════════════════
