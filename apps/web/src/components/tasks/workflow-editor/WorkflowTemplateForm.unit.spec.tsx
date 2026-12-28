@@ -129,7 +129,10 @@ describe('WorkflowTemplateForm', () => {
         expect(await within(step).findByText('errors.workGone')).toBeTruthy();
         expect(mocks.push).not.toHaveBeenCalled();
 
-        fireEvent.click(within(step).getByText('useTaskWork'));
+        // The buttons of the step stay off until the refused save has ended.
+        const useTaskWork = within(step).getByRole('button', { name: 'useTaskWork' });
+        await waitFor(() => expect(useTaskWork).toHaveProperty('disabled', false));
+        fireEvent.click(useTaskWork);
         expect(within(step).queryByText('errors.workGone')).toBeNull();
     });
 });
