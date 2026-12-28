@@ -9861,6 +9861,7 @@
                         "prOpened": "Відкрито Pull Request #{number}",
                         "prNote": "Елементи з’являться після злиття Pull Request.",
                         "directCommit": "Елементи записано одразу в основну гілку (автоматичне схвалення ввімкнено).",
+                        "pagesNotRenewed": "{count, plural, one {Не вдалося оновити # сторінку} few {Не вдалося оновити # сторінки} many {Не вдалося оновити # сторінок} other {Не вдалося оновити # сторінки}}.",
                         "rowErrors": "Помилки за рядками",
                         "rowError": "<strong>Рядок {row}:</strong> {message}"
                     }

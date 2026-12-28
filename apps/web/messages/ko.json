@@ -9861,6 +9861,7 @@
                         "prOpened": "풀 리퀘스트 #{number} 열림",
                         "prNote": "풀 리퀘스트가 병합되면 항목이 표시됩니다.",
                         "directCommit": "항목이 메인 브랜치에 바로 커밋되었습니다(자동 승인 켜짐).",
+                        "pagesNotRenewed": "{count, plural, other {페이지 #개를 새로 고치지 못했습니다}}.",
                         "rowErrors": "행별 오류",
                         "rowError": "<strong>{row}행:</strong> {message}"
                     }

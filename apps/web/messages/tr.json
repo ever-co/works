@@ -9861,6 +9861,7 @@
                         "prOpened": "Pull Request #{number} açıldı",
                         "prNote": "Öğeler, Pull Request birleştirildikten sonra görünür.",
                         "directCommit": "Öğeler doğrudan ana dala işlendi (otomatik onay açık).",
+                        "pagesNotRenewed": "{count, plural, one {# sayfa yenilenemedi} other {# sayfa yenilenemedi}}.",
                         "rowErrors": "Satır bazında hatalar",
                         "rowError": "<strong>Satır {row}:</strong> {message}"
                     }

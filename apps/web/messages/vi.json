@@ -9861,6 +9861,7 @@
                         "prOpened": "Đã mở Pull Request #{number}",
                         "prNote": "Các mục sẽ xuất hiện sau khi Pull Request được hợp nhất.",
                         "directCommit": "Các mục đã được commit trực tiếp vào nhánh chính (phê duyệt tự động đang bật).",
+                        "pagesNotRenewed": "{count, plural, other {Không thể làm mới # trang}}.",
                         "rowErrors": "Lỗi theo từng hàng",
                         "rowError": "<strong>Hàng {row}:</strong> {message}"
                     }

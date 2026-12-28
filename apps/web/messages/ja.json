@@ -9861,6 +9861,7 @@
                         "prOpened": "プルリクエスト #{number} を開きました",
                         "prNote": "項目は、プルリクエストがマージされると表示されます。",
                         "directCommit": "項目はメインブランチに直接コミットされました（自動承認がオンです）。",
+                        "pagesNotRenewed": "{count, plural, other {# ページを更新できませんでした}}。",
                         "rowErrors": "行ごとのエラー",
                         "rowError": "<strong>{row} 行目:</strong> {message}"
                     }

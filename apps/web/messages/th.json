@@ -9861,6 +9861,7 @@
                         "prOpened": "เปิด Pull Request #{number} แล้ว",
                         "prNote": "รายการจะปรากฏหลังจากรวม Pull Request แล้ว",
                         "directCommit": "บันทึกรายการลงใน branch หลักโดยตรงแล้ว (เปิดการอนุมัติอัตโนมัติอยู่)",
+                        "pagesNotRenewed": "{count, plural, other {ไม่สามารถอัปเดต # หน้าได้}}",
                         "rowErrors": "ข้อผิดพลาดรายแถว",
                         "rowError": "<strong>แถว {row}:</strong> {message}"
                     }

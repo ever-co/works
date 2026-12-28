@@ -9861,6 +9861,7 @@
                         "prOpened": "Pull request #{number} geopend",
                         "prNote": "De items verschijnen zodra de pull request is samengevoegd.",
                         "directCommit": "De items zijn rechtstreeks naar de hoofdbranch gecommit (automatische goedkeuring staat aan).",
+                        "pagesNotRenewed": "{count, plural, one {# pagina kon} other {# pagina''s konden}} niet worden vernieuwd.",
                         "rowErrors": "Fouten per rij",
                         "rowError": "<strong>Rij {row}:</strong> {message}"
                     }

@@ -10128,6 +10128,7 @@
                         "prOpened": "Pull Request #{number} geöffnet",
                         "prNote": "Die Einträge erscheinen, sobald der Pull Request gemergt ist.",
                         "directCommit": "Die Einträge wurden direkt in den Hauptbranch committet (automatische Freigabe ist an).",
+                        "pagesNotRenewed": "{count, plural, one {# Seite konnte} other {# Seiten konnten}} nicht erneuert werden.",
                         "rowErrors": "Fehler pro Zeile",
                         "rowError": "<strong>Zeile {row}:</strong> {message}"
                     }
