@@ -205,6 +205,8 @@ export interface InboxProducer {
     escalationResolved?(input: InboxEscalationResolvedInput): Promise<void>;
     /** My Decisions: the proposal twin of {@link escalationResolved}. */
     proposalDecided?(input: InboxProposalDecidedInput): Promise<void>;
+    /** The platform dropped a proposal nobody had decided: its item is put aside, not answered. */
+    proposalDropped?(proposalId: string): Promise<void>;
     /** FL-05: file (once per attention key) the item for a session that needs its person. */
     sessionAttentionRaised?(input: InboxSessionAttentionRaisedInput): Promise<void>;
     /** FL-05: close that item — answered, or expired with its session. */
