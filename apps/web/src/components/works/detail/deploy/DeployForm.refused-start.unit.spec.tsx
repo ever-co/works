@@ -10,7 +10,12 @@ const actions = vi.hoisted(() => ({
     updateWebsiteRepository: vi.fn(),
     updateWebsiteTemplateSettings: vi.fn(),
 }));
-const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn(), info: vi.fn() }));
+const toast = vi.hoisted(() => ({
+    success: vi.fn(),
+    error: vi.fn(),
+    info: vi.fn(),
+    dismiss: vi.fn(),
+}));
 const translate = vi.hoisted(() => vi.fn((key: string) => key));
 
 vi.mock('next-intl', () => ({
@@ -65,5 +70,29 @@ describe('DeployForm: a deploy that GitHub refused to start', () => {
         await act(async () => options.action.onClick());
         await waitFor(() => expect(actions.deploy).toHaveBeenCalledTimes(2));
         expect(actions.deploy).toHaveBeenLastCalledWith('w1', undefined);
+    });
+
+    it('takes the message away when the next deploy begins, so it starts no second one', async () => {
+        actions.getDeploymentTeams.mockResolvedValue({ teams: [] });
+        const refused = { success: false, data: null, error: 'GitHub is limiting requests' };
+        actions.deploy.mockResolvedValueOnce({ ...refused, canTryAgain: true });
+        actions.deploy.mockResolvedValue({ success: true, data: { status: 'success' } });
+        toast.error.mockReturnValue('refused-1');
+        const work = { id: 'w1', website: 'https://site.example.com' } as Work;
+        render(<DeployForm work={work} />);
+        const pressDeploy = async () => {
+            const button = screen.getByRole('button', { name: 'form.deployment.deployButton' });
+            await waitFor(() => expect(button).toHaveProperty('disabled', false));
+            fireEvent.click(button);
+            fireEvent.click(await screen.findByRole('button', { name: 'confirm' }));
+        };
+
+        await pressDeploy();
+        await waitFor(() => expect(toast.error).toHaveBeenCalled());
+        expect(toast.dismiss).not.toHaveBeenCalled();
+
+        await pressDeploy();
+        await waitFor(() => expect(toast.success).toHaveBeenCalled());
+        expect(toast.dismiss).toHaveBeenCalledWith('refused-1');
     });
 });

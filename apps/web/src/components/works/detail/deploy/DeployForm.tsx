@@ -87,6 +87,7 @@ export function DeployForm({
 
     const hasDeployTeams = deployTeams.length > 0;
     const setHasCheckedExisting = useRef(false);
+    const refusedStartToast = useRef<string | number | null>(null);
 
     useEffect(() => {
         if (isDeploying) {
@@ -117,7 +118,15 @@ export function DeployForm({
         });
     }, [work.id, work.website, router]);
 
+    /** Its "Try again" would start a second deploy next to the one that begins now. */
+    const dismissRefusedStart = () => {
+        if (refusedStartToast.current === null) return;
+        toast.dismiss(refusedStartToast.current);
+        refusedStartToast.current = null;
+    };
+
     const runDeploy = (teamScope?: string) => {
+        dismissRefusedStart();
         startTransition(async () => {
             try {
                 const result = await deploy(work.id, teamScope);
@@ -130,7 +139,7 @@ export function DeployForm({
                         toast.success(t('form.messages.deploySuccess'));
                     }
                 } else if (result.canTryAgain) {
-                    toast.error(result.error, {
+                    refusedStartToast.current = toast.error(result.error, {
                         duration: REFUSED_START_TOAST_MS,
                         action: {
                             label: t('form.messages.deployTryAgain'),
