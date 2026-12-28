@@ -24,13 +24,13 @@ afterEach(cleanup);
 const OWNER: WorkOwner = { id: 'user-2', username: 'sam', email: 'sam@example.com' };
 const WORK = { id: 'work-1', userRole: 'owner' } as unknown as Work;
 
-function renderIn(locale: string, members: WorkMember[] = []) {
+function renderIn(locale: string, members: WorkMember[] = [], owner = OWNER) {
     render(
         <NextIntlClientProvider locale={locale} messages={localeMessages(locale)}>
             <MembersList
                 work={WORK}
                 members={members}
-                owner={OWNER}
+                owner={owner}
                 onMemberRemoved={vi.fn()}
                 onMemberUpdated={vi.fn()}
             />
@@ -51,6 +51,16 @@ describe('MembersList owner row', () => {
         renderIn('de');
 
         expect(screen.getByText('Eigentümer')).toBeInTheDocument();
+    });
+
+    it('never cuts the name or the address of the owner', () => {
+        const username = 'maximiliane-von-hohenberg-lindau';
+        const email = `${username}@example.com`;
+        renderIn('de', [], { ...OWNER, username, email });
+
+        expect(screen.getByText(username)).not.toHaveClass('truncate');
+        expect(screen.getByText(email)).not.toHaveClass('truncate');
+        expect(screen.getByText('Eigentümer')).toHaveClass('shrink-0');
     });
 });
 
