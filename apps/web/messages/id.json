@@ -7716,6 +7716,36 @@
                     "generic": "Tidak berhasil. Coba lagi."
                 }
             },
+            "modelDefaults": {
+                "title": "Model default",
+                "help": "Agen yang tidak punya model sendiri memakai model ini. Di Work yang punya penyedia AI sendiri, penyedia itulah yang menjawab.",
+                "none": "Belum ada default. Setiap penyedia AI memakai model di pengaturannya sendiri.",
+                "readOnly": "Hanya admin ruang kerja yang dapat mengubah model default.",
+                "provider": "Penyedia AI",
+                "providerPlaceholder": "Pilih penyedia AI",
+                "model": "Model",
+                "modelNeedsProvider": "Pilih penyedia AI terlebih dahulu.",
+                "modelNeeded": "Pilih penyedia dan model untuk menyimpan.",
+                "unverified": "{model} tidak ditemukan dalam daftar {provider}. Periksa ejaannya: agen tidak dapat memakai model yang tidak ada.",
+                "providerGone": "Penyedia AI ini tidak lagi terpasang. Pilih yang lain.",
+                "noProviders": "Tidak ada penyedia AI yang terpasang, jadi belum ada model yang dapat dipilih.",
+                "providersError": "Daftar penyedia AI tidak dapat dibaca, jadi model default tidak dapat diubah saat ini.",
+                "save": "Simpan default",
+                "discard": "Buang perubahan",
+                "clear": "Pakai pengaturan penyedia",
+                "saved": "Model default disimpan. Agen memakainya mulai proses berikutnya.",
+                "cleared": "Default dihapus. Setiap penyedia AI kembali memakai model di pengaturannya sendiri.",
+                "loadError": {
+                    "title": "Model default tidak dapat dimuat",
+                    "body": "Agen Anda tidak terpengaruh: mereka tetap memakai model yang ada."
+                },
+                "retry": "Coba lagi",
+                "errors": {
+                    "notAllowed": "Tidak ada yang disimpan: hanya admin ruang kerja yang dapat mengubah model default.",
+                    "providerGone": "Tidak ada yang disimpan: penyedia AI ini tidak lagi terpasang. Pilih yang lain.",
+                    "generic": "Perubahan tidak dapat disimpan. Pilihan Anda masih ada di sini, jadi coba lagi."
+                }
+            },
             "repositories": {
                 "title": "Repositori",
                 "subtitle": "Registri global berisi repositori yang aksesnya dapat diberikan kepada agen Anda, terpisah dari Work.",

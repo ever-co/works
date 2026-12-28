@@ -7716,6 +7716,36 @@
                     "generic": "Nie udało się. Spróbuj ponownie."
                 }
             },
+            "modelDefaults": {
+                "title": "Model domyślny",
+                "help": "Używają go agenci bez własnego modelu. W Work z własnym dostawcą AI odpowiada ten dostawca.",
+                "none": "Nie ustawiono modelu domyślnego. Każdy dostawca AI używa modelu z własnych ustawień.",
+                "readOnly": "Model domyślny mogą zmieniać tylko administratorzy obszaru roboczego.",
+                "provider": "Dostawca AI",
+                "providerPlaceholder": "Wybierz dostawcę AI",
+                "model": "Model",
+                "modelNeedsProvider": "Najpierw wybierz dostawcę AI.",
+                "modelNeeded": "Aby zapisać, wybierz dostawcę i model.",
+                "unverified": "Nie znaleźliśmy {model} na liście {provider}. Sprawdź pisownię: agenci nie mogą używać modelu, który nie istnieje.",
+                "providerGone": "Ten dostawca AI nie jest już zainstalowany. Wybierz innego.",
+                "noProviders": "Nie zainstalowano żadnego dostawcy AI, więc nie ma jeszcze modelu do wyboru.",
+                "providersError": "Nie udało się odczytać listy dostawców AI, więc teraz nie można zmienić modelu domyślnego.",
+                "save": "Zapisz model",
+                "discard": "Odrzuć zmiany",
+                "clear": "Użyj ustawień dostawców",
+                "saved": "Zapisano model domyślny. Agenci używają go od następnego uruchomienia.",
+                "cleared": "Usunięto model domyślny. Każdy dostawca AI znów używa modelu z własnych ustawień.",
+                "loadError": {
+                    "title": "Nie udało się wczytać modelu domyślnego",
+                    "body": "Nie ma to wpływu na Twoich agentów: nadal używają modelu, który mają."
+                },
+                "retry": "Spróbuj ponownie",
+                "errors": {
+                    "notAllowed": "Nic nie zapisano: model domyślny mogą zmieniać tylko administratorzy obszaru roboczego.",
+                    "providerGone": "Nic nie zapisano: ten dostawca AI nie jest już zainstalowany. Wybierz innego.",
+                    "generic": "Nie udało się zapisać zmiany. Twój wybór nadal tu jest, spróbuj ponownie."
+                }
+            },
             "repositories": {
                 "title": "Repozytoria",
                 "subtitle": "Globalny rejestr repozytoriów, do których Twoi agenci mogą otrzymać dostęp, niezależnie od Works.",

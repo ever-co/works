@@ -7984,6 +7984,36 @@
                     "generic": "No ha funcionado. Inténtalo de nuevo."
                 }
             },
+            "modelDefaults": {
+                "title": "Modelo predeterminado",
+                "help": "Lo usan los agentes que no tienen un modelo propio. En un Work con su propio proveedor de IA, responde ese proveedor.",
+                "none": "No hay ningún modelo predeterminado. Cada proveedor de IA usa el modelo de sus propios ajustes.",
+                "readOnly": "Solo los administradores del espacio de trabajo pueden cambiar el modelo predeterminado.",
+                "provider": "Proveedor de IA",
+                "providerPlaceholder": "Elige un proveedor de IA",
+                "model": "Modelo",
+                "modelNeedsProvider": "Elige primero un proveedor de IA.",
+                "modelNeeded": "Elige un proveedor y un modelo para poder guardar.",
+                "unverified": "No encontramos {model} en la lista de {provider}. Revisa cómo está escrito: los agentes no pueden usar un modelo que no existe.",
+                "providerGone": "Este proveedor de IA ya no está instalado. Elige otro.",
+                "noProviders": "No hay ningún proveedor de IA instalado, así que todavía no hay modelos para elegir.",
+                "providersError": "No se pudo leer la lista de proveedores de IA, así que ahora mismo no se puede cambiar el modelo predeterminado.",
+                "save": "Guardar modelo",
+                "discard": "Descartar",
+                "clear": "Usar los ajustes de los proveedores",
+                "saved": "Modelo predeterminado guardado. Los agentes lo usan a partir de su próxima ejecución.",
+                "cleared": "Se ha quitado el modelo predeterminado. Cada proveedor de IA vuelve a usar el modelo de sus propios ajustes.",
+                "loadError": {
+                    "title": "No se pudo cargar el modelo predeterminado",
+                    "body": "Tus agentes no se ven afectados: siguen usando el modelo que tienen."
+                },
+                "retry": "Reintentar",
+                "errors": {
+                    "notAllowed": "No se ha guardado nada: solo los administradores del espacio de trabajo pueden cambiar el modelo predeterminado.",
+                    "providerGone": "No se ha guardado nada: este proveedor de IA ya no está instalado. Elige otro.",
+                    "generic": "No se pudo guardar el cambio. Tu elección sigue aquí, inténtalo de nuevo."
+                }
+            },
             "repositories": {
                 "title": "Repositorios",
                 "subtitle": "Un registro global de repositorios a los que puedes dar acceso a tus agentes, independiente de los Works.",

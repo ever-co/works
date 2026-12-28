@@ -7984,6 +7984,36 @@
                     "generic": "Cela n’a pas fonctionné. Réessayez."
                 }
             },
+            "modelDefaults": {
+                "title": "Modèle par défaut",
+                "help": "Les agents sans modèle à eux utilisent celui-ci. Dans un Work qui a son propre fournisseur d’IA, c’est ce fournisseur qui répond.",
+                "none": "Aucun modèle par défaut n’est défini. Chaque fournisseur d’IA utilise le modèle de ses propres paramètres.",
+                "readOnly": "Seuls les administrateurs de l’espace de travail peuvent modifier le modèle par défaut.",
+                "provider": "Fournisseur d’IA",
+                "providerPlaceholder": "Choisissez un fournisseur d’IA",
+                "model": "Modèle",
+                "modelNeedsProvider": "Choisissez d'abord un fournisseur d'IA.",
+                "modelNeeded": "Choisissez un fournisseur et un modèle pour enregistrer.",
+                "unverified": "{model} est introuvable dans la liste de {provider}. Vérifiez l’orthographe : les agents ne peuvent pas utiliser un modèle qui n’existe pas.",
+                "providerGone": "Ce fournisseur d’IA n’est plus installé. Choisissez-en un autre.",
+                "noProviders": "Aucun fournisseur d’IA n’est installé. Il n’y a donc pas encore de modèle à choisir.",
+                "providersError": "La liste des fournisseurs d’IA n’a pas pu être lue. Le modèle par défaut ne peut pas être modifié pour le moment.",
+                "save": "Enregistrer le modèle",
+                "discard": "Abandonner",
+                "clear": "Utiliser les paramètres des fournisseurs",
+                "saved": "Modèle par défaut enregistré. Les agents l’utilisent dès leur prochaine exécution.",
+                "cleared": "Le modèle par défaut est retiré. Chaque fournisseur d’IA utilise de nouveau le modèle de ses propres paramètres.",
+                "loadError": {
+                    "title": "Le modèle par défaut n’a pas pu être chargé",
+                    "body": "Vos agents ne sont pas touchés : ils continuent d’utiliser le modèle qu’ils ont."
+                },
+                "retry": "Réessayer",
+                "errors": {
+                    "notAllowed": "Rien n’a été enregistré : seuls les administrateurs de l’espace de travail peuvent modifier le modèle par défaut.",
+                    "providerGone": "Rien n’a été enregistré : ce fournisseur d’IA n’est plus installé. Choisissez-en un autre.",
+                    "generic": "La modification n’a pas pu être enregistrée. Votre choix est toujours là, réessayez."
+                }
+            },
             "repositories": {
                 "title": "Dépôts",
                 "subtitle": "Un registre global des dépôts auxquels vos agents peuvent obtenir l’accès, indépendamment des Works.",

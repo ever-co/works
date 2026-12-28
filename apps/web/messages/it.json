@@ -7716,6 +7716,36 @@
                     "generic": "Non ha funzionato. Riprova."
                 }
             },
+            "modelDefaults": {
+                "title": "Modello predefinito",
+                "help": "Lo usano gli agenti che non hanno un modello proprio. In un Work con un proprio provider di IA risponde quel provider.",
+                "none": "Non è impostato alcun modello predefinito. Ogni provider di IA usa il modello delle proprie impostazioni.",
+                "readOnly": "Solo gli amministratori dell’area di lavoro possono modificare il modello predefinito.",
+                "provider": "Provider di IA",
+                "providerPlaceholder": "Scegli un provider di IA",
+                "model": "Modello",
+                "modelNeedsProvider": "Scegli prima un provider IA.",
+                "modelNeeded": "Scegli un provider e un modello per salvare.",
+                "unverified": "{model} non compare nell’elenco di {provider}. Controlla come è scritto: gli agenti non possono usare un modello che non esiste.",
+                "providerGone": "Questo provider di IA non è più installato. Scegline un altro.",
+                "noProviders": "Non è installato alcun provider di IA, quindi non ci sono ancora modelli da scegliere.",
+                "providersError": "Non è stato possibile leggere l’elenco dei provider di IA, quindi al momento il modello predefinito non si può modificare.",
+                "save": "Salva modello",
+                "discard": "Scarta",
+                "clear": "Usa le impostazioni dei provider",
+                "saved": "Modello predefinito salvato. Gli agenti lo usano dalla prossima esecuzione.",
+                "cleared": "Il modello predefinito è stato rimosso. Ogni provider di IA torna a usare il modello delle proprie impostazioni.",
+                "loadError": {
+                    "title": "Non è stato possibile caricare il modello predefinito",
+                    "body": "I tuoi agenti non ne risentono: continuano a usare il modello che hanno."
+                },
+                "retry": "Riprova",
+                "errors": {
+                    "notAllowed": "Non è stato salvato nulla: solo gli amministratori dell’area di lavoro possono modificare il modello predefinito.",
+                    "providerGone": "Non è stato salvato nulla: questo provider di IA non è più installato. Scegline un altro.",
+                    "generic": "Non è stato possibile salvare la modifica. La tua scelta è ancora qui, riprova."
+                }
+            },
             "repositories": {
                 "title": "Repository",
                 "subtitle": "Un registro globale dei repository a cui i tuoi agenti possono ricevere l’accesso, indipendente dai Works.",
