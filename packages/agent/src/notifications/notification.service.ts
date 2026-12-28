@@ -126,6 +126,10 @@ function generationFailureKey(workId: string): string {
     return `generation_failed_${workId}`;
 }
 
+function goalCheckFailingKey(goalId: string): string {
+    return `goal_check_failing_${goalId}`;
+}
+
 @Injectable()
 export class NotificationService {
     private readonly logger = new Logger(NotificationService.name);
@@ -1085,6 +1089,56 @@ export class NotificationService {
             actionLabel: notice.actionLabel,
             urgent: false,
         });
+    }
+
+    /**
+     * A Goal's number could not be read several times in a row. One notice per Goal while it is
+     * open; {@link clearGoalCheckFailing} takes it back once the number is read again.
+     */
+    async notifyGoalCheckFailing(args: {
+        userId: string;
+        goalId: string;
+        goalTitle: string;
+        failures: number;
+        /** One of our own sentences, never the text of the source. */
+        reason: string;
+    }): Promise<void> {
+        const goal = this.sanitizeLabel(args.goalTitle);
+        const title = "A Goal's number cannot be read";
+        const message =
+            `The last ${args.failures} checks of "${goal}" failed. ${args.reason} ` +
+            'The number it shows may be old.';
+        const actionUrl = `/goals/${args.goalId}`;
+        const actionLabel = 'Open the Goal';
+        const inApp = await this.writeInApp(
+            {
+                eventKey: 'goal_check_failing',
+                userId: args.userId,
+                type: NotificationType.WARNING,
+                category: NotificationCategory.AGENT,
+                title,
+                message,
+                actionUrl,
+                actionLabel,
+                metadata: { goalId: args.goalId, failures: args.failures },
+                deduplicationKey: goalCheckFailingKey(args.goalId),
+            },
+            { renewWhenDismissed: true },
+        );
+        await this.dispatchFanout({
+            userId: args.userId,
+            eventKey: 'goal_check_failing',
+            deduplicated: !inApp.created,
+            title,
+            message,
+            actionUrl,
+            actionLabel,
+            urgent: false,
+        });
+    }
+
+    async clearGoalCheckFailing(userId: string, goalId: string): Promise<void> {
+        await this.repository.clearDeduplicationKey(userId, goalCheckFailingKey(goalId));
     }
 
     /**

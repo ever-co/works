@@ -217,8 +217,9 @@ describe('core notification event catalogue', () => {
         // 12 since FL-05 P2 added `fleet_session_finished` and `fleet_session_failed`;
         // 13 since Ever Connect added `ever_platform_install_request`;
         // 14 since a failing recurring Task tells its owner (`task_schedule_failing`);
-        // 19 since the notices of Works, Tasks, Missions and emails to Agents.
-        expect(byGroup.get('signals')).toHaveLength(19);
+        // 19 since the notices of Works, Tasks, Missions and emails to Agents;
+        // 20 since a Goal whose number can't be read tells its owner (`goal_check_failing`).
+        expect(byGroup.get('signals')).toHaveLength(20);
         expect(byGroup.get('signals')).toEqual(
             expect.arrayContaining([
                 'fleet_session_finished',
