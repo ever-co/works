@@ -53,7 +53,9 @@ interface RunLook {
     title: string;
 }
 
-function runLook(run: TaskRun, t: (key: string) => string): RunLook {
+type RunChipText = ReturnType<typeof useTranslations<'dashboard.tasksPage.runChip'>>;
+
+function runLook(run: TaskRun, t: RunChipText): RunLook {
     if (isAwaitingInput(run)) {
         return {
             dot: AWAITING_INPUT_DOT,
