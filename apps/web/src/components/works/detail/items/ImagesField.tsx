@@ -28,7 +28,9 @@ function ImageAddress({ url }: { url: string }) {
     const endStart = Math.max(0, url.length - UNCUT_END);
     return (
         <span dir="auto" title={url} className="flex min-w-0 whitespace-nowrap">
-            <span className="truncate">{url.slice(0, endStart)}</span>
+            <span dir="ltr" className="truncate">
+                {url.slice(0, endStart)}
+            </span>
             <span className="shrink-0">{url.slice(endStart)}</span>
         </span>
     );
