@@ -73,9 +73,9 @@ export function BreakdownTable({
                             >
                                 <th
                                     scope="row"
-                                    className="max-w-56 py-2 text-start font-normal text-text dark:text-text-dark"
+                                    className="min-w-28 max-w-56 py-2 text-start font-normal text-text dark:text-text-dark"
                                 >
-                                    <div dir="auto" className="truncate">
+                                    <div dir="auto" className="break-words">
                                         {renderName(row)}
                                     </div>
                                 </th>
