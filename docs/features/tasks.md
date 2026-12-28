@@ -150,6 +150,8 @@ There are three ways a Task ends up under a scope:
 - **From the scope's Tasks tab** — **New Task** carries the scope through, and **Add existing** opens a picker of your other Tasks. The picker reads up to 200 of your most recently updated Tasks, drops cancelled ones and any already on this scope, and has its own search box.
 - **On the Task detail page**: the **Work**, **Mission** and **Idea** rows in the right rail are editable pickers. Changing one re-files the Task immediately.
 
+The Work, Idea and **Agent** pickers list up to 100 entries. When there are more, a search field appears on top of the list: type part of a name and the server looks through all of them, not only the 100 shown. The arrow keys, **Enter** and **Escape** work as in the list itself, and the entry you chose keeps its name in the field wherever it stands.
+
 Each per-row overflow menu on a scoped Tasks tab also offers a detach, behind a confirmation dialog. It clears just that one owner and leaves the others alone; the Task itself survives and returns to the global list.
 
 :::caution A Task with sub-tasks cannot be re-filed
