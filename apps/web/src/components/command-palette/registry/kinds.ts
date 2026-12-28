@@ -17,7 +17,6 @@ import {
     type LucideIcon,
 } from 'lucide-react';
 import type { WorkspaceSearchKind } from '@ever-works/contracts/api';
-import { buildDecisionsHref } from '@/lib/api/inbox.shared';
 import { ROUTES } from '@/lib/constants';
 import type { PaletteTranslator } from './types';
 
@@ -83,7 +82,7 @@ export const PALETTE_KINDS: Record<WorkspaceSearchKind, PaletteKindDescriptor> =
     decision: {
         icon: Inbox,
         groupLabel: (t) => t('dashboard.commandPalette.groups.decisions'),
-        listHref: buildDecisionsHref({}),
+        listHref: null,
     },
     memory: {
         icon: Brain,
@@ -116,17 +115,10 @@ export function isRecordKind(value: string): value is WorkspaceSearchKind {
     return Object.prototype.hasOwnProperty.call(PALETTE_KINDS, value);
 }
 
-/** Where the screens of a kind already keep the translated words for its status. */
-const STATUS_LABELS: Partial<Record<WorkspaceSearchKind, string>> = {
-    task: 'dashboard.tasksPage.status',
-    goal: 'dashboard.goalsPage.statuses',
-    decision: 'dashboard.inbox.kind',
-};
-
 /**
- * The badge text for a record's raw status. A kind whose own screens translate
- * its statuses reuses those labels; other kinds show the stored value made
- * readable, so the badge always carries text rather than colour alone.
+ * The badge text for a record's raw status. Task statuses reuse the Task
+ * board's translated labels; other kinds show the stored value made readable,
+ * so the badge always carries text rather than colour alone.
  */
 export function statusBadge(
     t: PaletteTranslator,
@@ -134,9 +126,8 @@ export function statusBadge(
     status: string | null | undefined,
 ): string | null {
     if (!status) return null;
-    const labels = STATUS_LABELS[kind];
-    if (labels) {
-        const key = `${labels}.${status}`;
+    if (kind === 'task') {
+        const key = `dashboard.tasksPage.status.${status}`;
         if (t.has(key)) return t(key);
     }
     const readable = status.replace(/[_-]+/g, ' ').trim();

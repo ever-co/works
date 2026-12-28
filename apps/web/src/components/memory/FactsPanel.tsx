@@ -32,8 +32,6 @@ interface FactsPanelProps {
      * placeholder: show the load error with Retry, never an empty workspace.
      */
     initialLoadFailed?: boolean;
-    /** The fact this page was opened on: it is marked and scrolled into view. */
-    linkedFactId?: string;
     /** Opens the existing consolidation review — the "Tidy up" action. */
     onTidyUp?: () => void;
 }
@@ -110,12 +108,7 @@ function reinsertRow(
  *
  * Keys: `/` focuses the search box; `G` then `F` jumps to the first fact.
  */
-export function FactsPanel({
-    initial,
-    initialLoadFailed,
-    linkedFactId,
-    onTidyUp,
-}: FactsPanelProps) {
+export function FactsPanel({ initial, initialLoadFailed, onTidyUp }: FactsPanelProps) {
     const t = useTranslations('dashboard.memoryPage.facts');
     const tForgetAll = useTranslations('dashboard.memoryPage.forgetAllDialog');
 
@@ -136,7 +129,6 @@ export function FactsPanel({
 
     const searchRef = useRef<HTMLInputElement>(null);
     const rowRefs = useRef<Array<HTMLDivElement | null>>([]);
-    const linkedRowRef = useRef<HTMLLIElement>(null);
     const inflightRef = useRef<AbortController | null>(null);
     const didMount = useRef(false);
     // The view and query the panel is showing NOW. A write that finishes after
@@ -217,11 +209,6 @@ export function FactsPanel({
         () => runFetch({ view: viewRef.current, query: queryRef.current }),
         [runFetch, viewRef, queryRef],
     );
-
-    // Scrolled to, never focused: a focused row reads the next F as "forget".
-    useEffect(() => {
-        linkedRowRef.current?.scrollIntoView?.({ block: 'nearest' });
-    }, []);
 
     // Debounced refetch on typing; the server already rendered the first page.
     useEffect(() => {
@@ -717,15 +704,7 @@ export function FactsPanel({
                     ) : facts.length > 0 ? (
                         <ul className="flex flex-col gap-2">
                             {facts.map((fact, index) => (
-                                <li
-                                    key={fact.id}
-                                    ref={fact.id === linkedFactId ? linkedRowRef : undefined}
-                                    aria-current={fact.id === linkedFactId || undefined}
-                                    className={cn(
-                                        fact.id === linkedFactId &&
-                                            'rounded-lg ring-2 ring-primary/40',
-                                    )}
-                                >
+                                <li key={fact.id}>
                                     <FactRow
                                         // A fresh callback each render: React detaches every
                                         // old one (null at its old index) before attaching the

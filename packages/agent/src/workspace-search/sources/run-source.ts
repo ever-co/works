@@ -202,28 +202,6 @@ export function applyOwnerAccess<T extends ObjectLiteral>(
 }
 
 /**
- * Access rule for the caller's records that are often saved without an
- * Organization (a meeting typed in by hand, an Inbox item no run raised).
- * Their pages show such a record everywhere, so search finds it everywhere
- * too; a record of another Organization stays out.
- */
-export function applyOwnerOrganizationAccess<T extends ObjectLiteral>(
-    qb: SelectQueryBuilder<T>,
-    alias: string,
-    scope: WorkspaceSearchScope,
-): void {
-    qb.andWhere(`${alias}.userId = :wsUserId`, { wsUserId: scope.userId });
-    const withoutOrganization = `${alias}.organizationId IS NULL`;
-    if (!scope.organizationId) {
-        qb.andWhere(withoutOrganization);
-        return;
-    }
-    qb.andWhere(`(${withoutOrganization} OR ${alias}.organizationId = :wsOrganizationId)`, {
-        wsOrganizationId: scope.organizationId,
-    });
-}
-
-/**
  * Run one source definition: access rule, portable case-insensitive LIKE
  * across its columns, ordered by relevance then newest first, capped. Every
  * column reference goes through the trusted-identifier builders, so no source
@@ -255,7 +233,7 @@ export async function runSource<T extends ObjectLiteral>(
                     wsContains: query.containsPattern,
                 });
             }
-            if (query.subsequencePattern && definition.fuzzyTitle !== false) {
+            if (query.subsequencePattern) {
                 inner.orWhere(
                     buildCaseInsensitiveLikeClause(
                         `${alias}.${definition.titleColumn}`,

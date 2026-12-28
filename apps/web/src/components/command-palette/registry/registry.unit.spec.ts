@@ -263,8 +263,6 @@ describe('record kinds', () => {
         expect(statusBadge(t, 'mission', 'active')).toBe('Active');
         expect(statusBadge(t, 'work', 'in_progress')).toBe('In progress');
         expect(statusBadge(t, 'agent', null)).toBeNull();
-        expect(statusBadge(t, 'goal', 'paused')).toBe('Paused');
-        expect(statusBadge(t, 'decision', 'escalation')).toBe('Escalation');
     });
 });
 

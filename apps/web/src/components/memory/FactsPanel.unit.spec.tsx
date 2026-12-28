@@ -92,14 +92,6 @@ describe('FactsPanel', () => {
         }));
     }
 
-    it('marks the fact a link opened, and takes no keyboard focus for it', () => {
-        render(<FactsPanel initial={list([fact('a'), fact('b')])} linkedFactId="a" />);
-        const row = screen.getByTestId('fact-row-a');
-        expect(row.closest('li')).toHaveAttribute('aria-current', 'true');
-        expect(row).not.toHaveFocus();
-        expect(screen.getByTestId('fact-row-b').closest('li')).not.toHaveAttribute('aria-current');
-    });
-
     describe('states', () => {
         it('shows the empty state with Add a fact and a copyable starter prompt', () => {
             render(<FactsPanel initial={list([])} />);

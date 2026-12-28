@@ -294,15 +294,11 @@ screen (the palette never paginates past 25 in one group).
     | P1    | **Knowledge**      | document title, path, description, tags         |
     | P2    | **Runs**           | run reference, summary, owning Agent name       |
     | P2    | **My Decisions**   | approval/escalation subject line                |
-    | P2    | **Memory**         | saved fact text; folder and file names later    |
+    | P2    | **Memory**         | folder name, folder path, file name             |
     | P2    | **Goals**          | title                                           |
     | P2    | **Meetings**       | title, summary                                  |
     | P2    | **Computers**      | node name (the Fleet node surface)              |
     | P2    | **Connections**    | installed plugin name + connected account label |
-
-    Shipped from the P2 rows with the live fan-out: **My Decisions** (open ones), **Memory** (active
-    saved facts), **Goals** (not archived) and **Meetings**. Runs wait for the open question in §9,
-    and Computers are answered by the palette's own section.
 
 - **FR-19** Every result row carries: kind, display name, an optional secondary line
   (breadcrumb, status, owner or timestamp), an optional status badge, and a destination. A Task

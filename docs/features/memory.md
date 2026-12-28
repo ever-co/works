@@ -32,7 +32,7 @@ Memory is **additive**: it removes and renames nothing. The per-Work workbench a
 The page is a single column of blocks, in this order:
 
 1. **Header** — the title, the **Overview** / **Library** view switch, and the **Consolidate** action.
-2. **Facts**: short facts kept for the workspace, which you can search, edit and forget one at a time. The [command palette](./command-palette.md) finds active facts too and opens this page on the one you pick.
+2. **Facts**: short facts kept for the workspace, which you can search, edit and forget one at a time.
 3. **Awaiting review** — proposed documents needing a human. Absent when the queue is empty.
 4. **Files** — every file you can see, in folders.
 5. **Originals** — upload files into org-wide Memory.

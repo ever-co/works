@@ -126,21 +126,6 @@ export async function settleInitialMemoryFacts(
 }
 
 /**
- * The first page with one fact on top, so a link to that fact shows it however
- * old it is. A fact that is no longer active leaves the page as it is: the
- * list it opens on holds active facts only.
- */
-export function withFactOnTop(
-    initial: InitialMemoryFacts,
-    fact: MemoryFactDto | null,
-): InitialMemoryFacts {
-    const canShow = fact?.status === 'active' && !initial.loadFailed;
-    if (!fact || !canShow) return initial;
-    const others = initial.facts.facts.filter((row) => row.id !== fact.id);
-    return { ...initial, facts: { ...initial.facts, facts: [fact, ...others] } };
-}
-
-/**
  * Pull the human message out of an API refusal body (`{ message }`, Nest's
  * `{ message: string | string[] }`, or a nested `{ message: { message } }`).
  * Returns `null` when there is nothing presentable, so the caller can fall

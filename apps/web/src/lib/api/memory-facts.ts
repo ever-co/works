@@ -4,9 +4,7 @@ import {
     buildMemoryFactsQuery,
     EMPTY_MEMORY_FACT_LIST,
     settleInitialMemoryFacts,
-    withFactOnTop,
     type InitialMemoryFacts,
-    type MemoryFactDto,
     type MemoryFactListDto,
     type MemoryFactsQuery,
     type MemoryFactStatsDto,
@@ -28,16 +26,10 @@ export const memoryFactsAPI = {
         });
     },
 
-    async get(id: string): Promise<MemoryFactDto> {
-        return serverFetch<MemoryFactDto>(`/memory/facts/${encodeURIComponent(id)}`, {
-            method: 'GET',
-        });
-    },
-
     async stats(): Promise<MemoryFactStatsDto> {
         return serverFetch<MemoryFactStatsDto>('/memory/facts/stats', { method: 'GET' });
     },
 };
 
-export { EMPTY_MEMORY_FACT_LIST, settleInitialMemoryFacts, withFactOnTop };
+export { EMPTY_MEMORY_FACT_LIST, settleInitialMemoryFacts };
 export type { InitialMemoryFacts, MemoryFactListDto, MemoryFactsQuery, MemoryFactStatsDto };

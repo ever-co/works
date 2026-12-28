@@ -6,9 +6,6 @@ import {
     settleInitialMemoryFacts,
     viewFilter,
     viewOfFact,
-    withFactOnTop,
-    type InitialMemoryFacts,
-    type MemoryFactDto,
     type MemoryFactListDto,
 } from './memory-facts-types';
 
@@ -50,30 +47,6 @@ describe('memory facts query helpers', () => {
         expect(buildMemoryFactsQuery({ q: '   ', view: 'forgotten', cursor: 'abc' })).toBe(
             '?status=forgotten&cursor=abc',
         );
-    });
-
-    describe('a link to one fact', () => {
-        const fact = (id: string, status: MemoryFactDto['status'] = 'active') =>
-            ({ id, status }) as MemoryFactDto;
-        const page = (...facts: MemoryFactDto[]): InitialMemoryFacts => ({
-            facts: { ...EMPTY_MEMORY_FACT_LIST, facts, total: 40 },
-            loadFailed: false,
-        });
-        const ids = (value: InitialMemoryFacts) => value.facts.facts.map((row) => row.id);
-
-        it('lists the fact first, once, whether or not the page already held it', () => {
-            expect(ids(withFactOnTop(page(fact('a'), fact('b')), fact('b')))).toEqual(['b', 'a']);
-            expect(ids(withFactOnTop(page(fact('a')), fact('old')))).toEqual(['old', 'a']);
-            expect(withFactOnTop(page(fact('a')), fact('old')).facts.total).toBe(40);
-        });
-
-        it('leaves the page alone for a missing or forgotten fact and after a failed load', () => {
-            const first = page(fact('a'));
-            expect(withFactOnTop(first, null)).toBe(first);
-            expect(withFactOnTop(first, fact('b', 'forgotten'))).toBe(first);
-            const failed = { facts: EMPTY_MEMORY_FACT_LIST, loadFailed: true };
-            expect(withFactOnTop(failed, fact('a'))).toBe(failed);
-        });
     });
 
     it('places a fact in its view', () => {

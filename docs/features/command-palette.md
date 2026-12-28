@@ -31,9 +31,7 @@ The empty palette shows, in this order:
 ## Searching
 
 - One character filters your recent records and the commands.
-- From two characters, the palette also searches the screens and the **Missions**, **Tasks**, **Agents**, **Works**, **Ideas**, **Skills**, **Teams**, **Knowledge**, **My Decisions**, **Memory**, **Goals** and **Meetings** of your workspace. Results come only from the workspace you are in.
-- **My Decisions** lists the questions, approvals and escalations that still wait for you, by their subject line. **Memory** lists the saved facts your agents use, and opens the Memory page on the one you pick. Archived Goals and forgotten facts are left out.
-- **Meetings** are found by title and summary, not by what was said in them. A meeting or a decision saved without an Organization is found from every workspace of yours, as on its own page.
+- From two characters, the palette also searches the screens and the **Missions**, **Tasks**, **Agents**, **Works**, **Ideas**, **Skills**, **Teams** and **Knowledge** of your workspace. Results come only from the workspace you are in.
 - Each group shows its first five rows, then **Show all**. A group that holds an exact match moves to the top.
 - When nothing matches, the palette offers **Ask Ever SI about** your words, **Create a Task from** them, or **Open Help**.
 

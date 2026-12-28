@@ -14,10 +14,6 @@ import {
 import { Skill } from '../../entities/skill.entity';
 import { Team } from '../../entities/team.entity';
 import { WorkKnowledgeDocument } from '../../entities/work-knowledge-document.entity';
-import { Goal, GoalStatus } from '../../entities/goal.entity';
-import { InboxItem } from '../../entities/inbox-item.entity';
-import { Meeting } from '../../entities/meeting.entity';
-import { MemoryFact } from '../../entities/memory-fact.entity';
 import { KbDocumentClass, KbDocumentStatus } from '../../entities/kb-types';
 import { WorkspaceSearchService } from '../workspace-search.service';
 import type { WorkspaceSearchScope } from '../workspace-search.types';
@@ -29,7 +25,7 @@ import type { WorkspaceSearchScope } from '../workspace-search.types';
  * run better-sqlite3; production runs Postgres. A search path that used a
  * Postgres-only operator would 500 on every SQLite deployment, which is the
  * exact defect `work-proposal.search-portability.integration.spec.ts` guards
- * for the Ideas list. This spec executes every source against a real
+ * for the Ideas list. This spec executes every P1 source against a real
  * in-memory SQLite database with LIKE forced case-SENSITIVE, captures every
  * emitted statement, and also pins the workspace-scope boundaries.
  */
@@ -189,54 +185,6 @@ describe('WorkspaceSearchService — live fan-out on SQLite (integration)', () =
         await doc(ownWork.id, 'legal/invoice-policy.md', 'Invoice policy');
         await doc(sharedWork.id, 'glossary/billing.md', 'Invoice glossary');
         await doc(privateWork.id, 'secret/invoice.md', 'Invoice secret');
-
-        const goal = (title: string, scope: Record<string, unknown>, extra = {}) =>
-            save(Goal, { ...scope, title, window: 'month', status: GoalStatus.ACTIVE, ...extra });
-        await goal('Invoice backlog under 10', inScope(ownerId));
-        await goal('Invoice goal put away', inScope(ownerId), { archivedAt: new Date() });
-        await goal('Invoice goal of Organization B', inScope(ownerId, ORG_B));
-        await goal('Invoice goal of a colleague', inScope(otherId));
-
-        const meeting = (title: string, userId: string, organizationId: string | null) =>
-            save(Meeting, {
-                userId,
-                organizationId,
-                title,
-                source: 'manual',
-                startedAt: new Date('2026-12-21T17:05:00.000Z'),
-                participants: [],
-                summary: 'Agreed to send the invoice weekly',
-                transcriptText: 'Somebody mentioned pelicans',
-            });
-        await meeting('Finance weekly', ownerId, ORG_A);
-        await meeting('Finance call typed in by hand', ownerId, null);
-        await meeting('Finance weekly of Organization B', ownerId, ORG_B);
-        await meeting('Finance weekly of a colleague', otherId, ORG_A);
-
-        const fact = (body: string, scope: Record<string, unknown>, status = 'active') =>
-            save(MemoryFact, { ...scope, body, status });
-        await fact('Every invoice goes out on the first Monday', inScope(ownerId));
-        await fact('Invoice numbers restart in January', inScope(ownerId), 'forgotten');
-        await fact('Invoice reminders go out on Friday', inScope(ownerId), 'proposed');
-        await fact('Invoice totals are in euros', inScope(ownerId, ORG_B));
-        await fact('Invoice archive lives in Porto', inScope(otherId));
-
-        const inboxItem = (title: string, scope: Record<string, unknown>, extra = {}) =>
-            save(InboxItem, {
-                ...scope,
-                kind: 'question',
-                title,
-                body: 'Pick one.',
-                sourceType: 'agent-run',
-                status: 'open',
-                ...extra,
-            });
-        await inboxItem('Which invoice layout?', inScope(ownerId));
-        await inboxItem('Approve the invoice run', { userId: ownerId }, { kind: 'approval' });
-        await inboxItem('Answered invoice question', inScope(ownerId), { status: 'answered' });
-        await inboxItem('Invoice run finished', inScope(ownerId), { kind: 'notice' });
-        await inboxItem('Invoice question of Organization B', inScope(ownerId, ORG_B));
-        await inboxItem('Invoice question of a colleague', inScope(otherId));
     });
 
     afterAll(async () => {
@@ -266,24 +214,11 @@ describe('WorkspaceSearchService — live fan-out on SQLite (integration)', () =
         expect(row.hit).toBe(0);
     });
 
-    it('returns a row for every searched kind, case-insensitively, with no degraded source', async () => {
+    it('returns a row for every P1 kind, case-insensitively, with no degraded source', async () => {
         const { response, byKind } = await titlesByKind('INVOICE');
         expect(response.degradedKinds).toEqual([]);
         expect(Object.keys(byKind).sort()).toEqual(
-            [
-                'agent',
-                'decision',
-                'goal',
-                'idea',
-                'knowledge',
-                'meeting',
-                'memory',
-                'mission',
-                'skill',
-                'task',
-                'team',
-                'work',
-            ].sort(),
+            ['agent', 'idea', 'knowledge', 'mission', 'skill', 'task', 'team', 'work'].sort(),
         );
         expect(byKind.mission).toEqual(expect.arrayContaining(['Invoice Reconciliation']));
         expect(byKind.task).toEqual(['Draft the Invoice follow-up']);
@@ -430,49 +365,6 @@ describe('WorkspaceSearchService — live fan-out on SQLite (integration)', () =
             const { response } = await titlesByKind('refunds faq');
             const hit = response.groups.find((g) => g.kind === 'knowledge')?.hits[0];
             expect(hit?.destination).toBe(`/works/${ownWork.id}/kb/faq/refunds%3F%23top.md`);
-        });
-
-        it("returns the caller's Goals of this workspace, without the archived ones", async () => {
-            const { byKind } = await titlesByKind('invoice');
-            expect(byKind.goal).toEqual(['Invoice backlog under 10']);
-        });
-
-        it('returns meetings of this Organization and those saved without one', async () => {
-            const { byKind, response } = await titlesByKind('finance');
-            expect([...byKind.meeting].sort()).toEqual([
-                'Finance call typed in by hand',
-                'Finance weekly',
-            ]);
-            const group = response.groups.find((entry) => entry.kind === 'meeting');
-            const weekly = group?.hits.find((hit) => hit.title === 'Finance weekly');
-            expect(weekly?.subtitle).toBe('2026-12-21 17:05 UTC');
-            expect(weekly?.destination).toBe(`/meetings/${weekly?.sourceId}`);
-        });
-
-        it('never matches what was said in a meeting', async () => {
-            expect((await titlesByKind('pelicans')).byKind.meeting).toBeUndefined();
-        });
-
-        it('returns only the facts agents use now, and links each one', async () => {
-            const { byKind, response } = await titlesByKind('invoice');
-            expect(byKind.memory).toEqual(['Every invoice goes out on the first Monday']);
-            const [hit] = response.groups.find((entry) => entry.kind === 'memory')?.hits ?? [];
-            expect(hit.destination).toBe(`/memory?fact=${hit.sourceId}`);
-        });
-
-        it('does not match scattered letters of a saved fact', async () => {
-            expect((await titlesByKind('evmd')).byKind.memory).toBeUndefined();
-        });
-
-        it("returns the caller's open decisions, never answered ones or notices", async () => {
-            const { byKind, response } = await titlesByKind('invoice');
-            expect([...byKind.decision].sort()).toEqual([
-                'Approve the invoice run',
-                'Which invoice layout?',
-            ]);
-            const group = response.groups.find((entry) => entry.kind === 'decision');
-            const approval = group?.hits.find((hit) => hit.statusLabel === 'approval');
-            expect(approval?.destination).toBe(`/inbox?view=decisions&id=${approval?.sourceId}`);
         });
 
         it('returns Organization Teams to any caller in that Organization, and only that one', async () => {
