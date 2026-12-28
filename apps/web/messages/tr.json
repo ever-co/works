@@ -8549,7 +8549,8 @@
                     "deleted": "Silinen öğeler: {count}",
                     "featured": "Öne çıkarılan öğeler: {count}",
                     "unfeatured": "Artık öne çıkmayan öğeler: {count}",
-                    "failed": "Değiştirilemeyenler: {count}. Hâlâ seçililer, yeniden deneyebilirsiniz."
+                    "failed": "Değiştirilemeyenler: {count}. Hâlâ seçililer, yeniden deneyebilirsiniz.",
+                    "notChanged": "Değiştirilemeyen öğeler: {count}"
                 },
                 "editDetails": {
                     "title": "Ayrıntıları düzenle",

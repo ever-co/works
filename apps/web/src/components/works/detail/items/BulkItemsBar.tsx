@@ -33,6 +33,14 @@ type Progress = { done: number; total: number };
 /** A failure with the name of its item, which the list may not hold any more. */
 type NamedFailure = BulkItemsFailure & { name: string };
 
+const REASONS_IN_NOTE = 3;
+
+/** The first reasons for the note over the page, whose title says how many items failed. */
+function firstReasons(failures: readonly NamedFailure[]): string {
+    const reasons = failures.map((failure) => `${failure.name}: ${failure.message}`);
+    return reasons.slice(0, REASONS_IN_NOTE).join('; ');
+}
+
 const DONE_TEXTS = {
     delete: 'deleted',
     feature: 'featured',
@@ -83,17 +91,21 @@ export function BulkItemsBar({
         });
 
         setProgress(null);
-        setFailures(
-            failed.map((failure) => ({
-                ...failure,
-                name: names.get(failure.item_slug) ?? failure.item_slug,
-            })),
-        );
+        const namedFailures = failed.map((failure) => ({
+            ...failure,
+            name: names.get(failure.item_slug) ?? failure.item_slug,
+        }));
+        setFailures(namedFailures);
         const failedSlugs = new Set(failed.map((failure) => failure.item_slug));
         selection.drop(pickedBefore.filter((slug) => !failedSlugs.has(slug)));
         const count = slugs.length - failed.length;
         if (count > 0) {
             toast.success(t(DONE_TEXTS[kind], { count }));
+        }
+        // The bar is gone when somebody opened another tab meanwhile, this note is not
+        if (failed.length > 0) {
+            const description = firstReasons(namedFailures);
+            toast.error(t('notChanged', { count: failed.length }), { description });
         }
     };
 

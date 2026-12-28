@@ -8549,7 +8549,8 @@
                     "deleted": "Itens eliminados: {count}",
                     "featured": "Itens destacados: {count}",
                     "unfeatured": "Itens que já não estão em destaque: {count}",
-                    "failed": "Não foi possível alterar: {count}. Continuam selecionados, por isso pode tentar de novo."
+                    "failed": "Não foi possível alterar: {count}. Continuam selecionados, por isso pode tentar de novo.",
+                    "notChanged": "Itens que não foi possível alterar: {count}"
                 },
                 "editDetails": {
                     "title": "Editar detalhes",

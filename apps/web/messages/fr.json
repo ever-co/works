@@ -8790,7 +8790,8 @@
                     "deleted": "Éléments supprimés : {count}",
                     "featured": "Éléments mis en avant : {count}",
                     "unfeatured": "Éléments qui ne sont plus mis en avant : {count}",
-                    "failed": "N’ont pas pu être modifiés : {count}. Ils sont toujours sélectionnés, vous pouvez donc réessayer."
+                    "failed": "N’ont pas pu être modifiés : {count}. Ils sont toujours sélectionnés, vous pouvez donc réessayer.",
+                    "notChanged": "Éléments qui n’ont pas pu être modifiés : {count}"
                 },
                 "editDetails": {
                     "title": "Modifier les informations",

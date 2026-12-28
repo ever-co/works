@@ -8549,7 +8549,8 @@
                     "deleted": "삭제된 항목: {count}",
                     "featured": "추천으로 표시된 항목: {count}",
                     "unfeatured": "추천에서 빠진 항목: {count}",
-                    "failed": "변경하지 못한 항목: {count}. 아직 선택되어 있으니 다시 시도할 수 있습니다."
+                    "failed": "변경하지 못한 항목: {count}. 아직 선택되어 있으니 다시 시도할 수 있습니다.",
+                    "notChanged": "변경하지 못한 항목: {count}"
                 },
                 "editDetails": {
                     "title": "세부 정보 편집",

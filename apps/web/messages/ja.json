@@ -8549,7 +8549,8 @@
                     "deleted": "削除したアイテム: {count}",
                     "featured": "注目に設定したアイテム: {count}",
                     "unfeatured": "注目から外したアイテム: {count}",
-                    "failed": "変更できなかったアイテム: {count}。選択されたままなので、もう一度試せます。"
+                    "failed": "変更できなかったアイテム: {count}。選択されたままなので、もう一度試せます。",
+                    "notChanged": "変更できなかったアイテム: {count}"
                 },
                 "editDetails": {
                     "title": "詳細を編集",

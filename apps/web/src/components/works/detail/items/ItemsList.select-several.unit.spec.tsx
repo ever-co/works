@@ -4,9 +4,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 import type { ItemData } from '@/lib/api/types-only';
 
-const mocks = vi.hoisted(() => ({ changeItemsTogether: vi.fn(), success: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+    changeItemsTogether: vi.fn(),
+    success: vi.fn(),
+    error: vi.fn(),
+}));
 
-vi.mock('sonner', () => ({ toast: { success: mocks.success, error: vi.fn() } }));
+vi.mock('sonner', () => ({ toast: { success: mocks.success, error: mocks.error } }));
 vi.mock('@/i18n/navigation', () => ({ Link: 'a', useRouter: () => ({}) }));
 vi.mock('@/app/actions/dashboard/items', () => ({
     changeItemsTogether: mocks.changeItemsTogether,
@@ -41,7 +45,7 @@ function filled(text: string, values: Record<string, string | number>): string {
 
 function renderList(canEdit = true) {
     const context = { workId: 'w-1', canEdit, screenshotAvailable: false, screenshotProviders: [] };
-    render(
+    return render(
         <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
             <ItemsProvider value={context}>
                 <ItemsList items={ITEMS} />
@@ -73,6 +77,7 @@ describe('selecting several items', () => {
         );
         mocks.changeItemsTogether.mockReset().mockResolvedValue({ failures: [] });
         mocks.success.mockReset();
+        mocks.error.mockReset();
     });
 
     it('is not offered to somebody who may only look', () => {
@@ -128,6 +133,24 @@ describe('selecting several items', () => {
         const slugs = ['herb-box', 'tea-tin'];
         expect(mocks.changeItemsTogether).toHaveBeenCalledWith('w-1', 'feature', slugs);
         expect(mocks.success).toHaveBeenCalledWith(filled(texts.featured, { count: 1 }));
+    });
+
+    it('tells about items that failed after somebody left the list', async () => {
+        let answer: (result: object) => void = () => {};
+        mocks.changeItemsTogether.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+        const { unmount } = renderList();
+        click(texts.start);
+        fireEvent.click(box('Tea Tin'));
+        click(texts.feature);
+        unmount();
+        answer({ failures: [{ item_slug: 'tea-tin', message: 'The file is locked' }] });
+
+        await waitFor(() =>
+            expect(mocks.error).toHaveBeenCalledWith(filled(texts.notChanged, { count: 1 }), {
+                description: 'Tea Tin: The file is locked',
+            }),
+        );
+        expect(mocks.success).not.toHaveBeenCalled();
     });
 
     it('offers only the mark that would change something', () => {

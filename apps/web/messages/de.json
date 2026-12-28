@@ -8790,7 +8790,8 @@
                     "deleted": "Gelöschte Einträge: {count}",
                     "featured": "Hervorgehobene Einträge: {count}",
                     "unfeatured": "Nicht mehr hervorgehobene Einträge: {count}",
-                    "failed": "Konnten nicht geändert werden: {count}. Sie sind noch ausgewählt, Sie können es also erneut versuchen."
+                    "failed": "Konnten nicht geändert werden: {count}. Sie sind noch ausgewählt, Sie können es also erneut versuchen.",
+                    "notChanged": "Einträge, die nicht geändert werden konnten: {count}"
                 },
                 "editDetails": {
                     "title": "Angaben bearbeiten",

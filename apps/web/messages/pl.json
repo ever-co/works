@@ -8549,7 +8549,8 @@
                     "deleted": "Usunięte elementy: {count}",
                     "featured": "Polecane elementy: {count}",
                     "unfeatured": "Elementy, które nie są już polecane: {count}",
-                    "failed": "Nie udało się zmienić: {count}. Nadal są zaznaczone, więc możesz spróbować ponownie."
+                    "failed": "Nie udało się zmienić: {count}. Nadal są zaznaczone, więc możesz spróbować ponownie.",
+                    "notChanged": "Elementy, których nie udało się zmienić: {count}"
                 },
                 "editDetails": {
                     "title": "Edytuj szczegóły",

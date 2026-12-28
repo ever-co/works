@@ -8549,7 +8549,8 @@
                     "deleted": "已删除的项目：{count}",
                     "featured": "已设为精选的项目：{count}",
                     "unfeatured": "已取消精选的项目：{count}",
-                    "failed": "未能更改：{count}。它们仍处于选中状态，您可以重试。"
+                    "failed": "未能更改：{count}。它们仍处于选中状态，您可以重试。",
+                    "notChanged": "未能更改的项目：{count}"
                 },
                 "editDetails": {
                     "title": "编辑详情",

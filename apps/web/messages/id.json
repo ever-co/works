@@ -8549,7 +8549,8 @@
                     "deleted": "Item dihapus: {count}",
                     "featured": "Item dijadikan unggulan: {count}",
                     "unfeatured": "Item yang tidak lagi unggulan: {count}",
-                    "failed": "Tidak dapat diubah: {count}. Item itu masih dipilih, jadi Anda bisa mencoba lagi."
+                    "failed": "Tidak dapat diubah: {count}. Item itu masih dipilih, jadi Anda bisa mencoba lagi.",
+                    "notChanged": "Item yang tidak dapat diubah: {count}"
                 },
                 "editDetails": {
                     "title": "Edit detail",

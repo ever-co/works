@@ -9039,14 +9039,15 @@
                     "selectItem": "Select {name}",
                     "feature": "Feature",
                     "unfeature": "Remove from featured",
-                    "running": "{done} of {total} done. Stay on this page until all of them are.",
+                    "running": "{done} of {total} done. Stay on this page until all of them are done.",
                     "deleteTitle": "Delete the selected items ({count})",
                     "deleteDescription": "These items are taken out of the data repository, each one in its own commit.",
                     "deleteConfirm": "Delete items ({count})",
                     "deleted": "Items deleted: {count}",
                     "featured": "Items featured: {count}",
                     "unfeatured": "Items no longer featured: {count}",
-                    "failed": "Could not be changed: {count}. They are still selected, so you can try again."
+                    "failed": "Could not be changed: {count}. They are still selected, so you can try again.",
+                    "notChanged": "Items that could not be changed: {count}"
                 },
                 "editDetails": {
                     "title": "Edit details",

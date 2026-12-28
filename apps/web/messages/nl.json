@@ -8549,7 +8549,8 @@
                     "deleted": "Verwijderde items: {count}",
                     "featured": "Uitgelichte items: {count}",
                     "unfeatured": "Niet langer uitgelichte items: {count}",
-                    "failed": "Konden niet worden gewijzigd: {count}. Ze zijn nog geselecteerd, dus u kunt het opnieuw proberen."
+                    "failed": "Konden niet worden gewijzigd: {count}. Ze zijn nog geselecteerd, dus u kunt het opnieuw proberen.",
+                    "notChanged": "Items die niet konden worden gewijzigd: {count}"
                 },
                 "editDetails": {
                     "title": "Gegevens bewerken",
