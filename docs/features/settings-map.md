@@ -151,6 +151,10 @@ Choose both and click **Save default**; Agents use it from their next run. A mod
 a note when the provider doesn't list it. **Use the providers' own settings** removes the default, and each provider
 uses the model in its own settings under **Plugins** again.
 
+When the AI provider you choose has no key that works, the form says so and **Add a key** opens the dialog for it. You
+can save the default anyway. The model settings of an Agent show the same line, except for an Agent in a Work: the
+Work can hold a key of its own.
+
 An Agent with its own provider or model keeps it, and in a Work with its own AI provider that provider answers. Changing
 the default takes the same right as changing the accounts; everybody else in the workspace sees the value.
 
