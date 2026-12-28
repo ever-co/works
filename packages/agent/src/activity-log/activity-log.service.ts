@@ -3,6 +3,7 @@ import { WorkGenerationHistoryRepository } from '../database/repositories/work-g
 import { ActivityLogRepository } from '../database/repositories/activity-log.repository';
 import { WorkRepository } from '../database/repositories/work.repository';
 import { AgentRepository } from '../database/repositories/agent.repository';
+import type { OwnershipScope } from '../database/ownership-scope';
 import { formatGenerationCountsSummary, formatStoredActivitySummary } from './activity-log-summary';
 import { isUuid, storableActorLabel, withDerivedActor } from './feed-actor';
 import { analyticsActivityOf } from './analytics-activity';
@@ -431,6 +432,23 @@ export class ActivityLogService {
         offset?: number;
     }): Promise<{ activities: ActivityLog[]; total: number }> {
         return this.repository.findResourceEvents(options);
+    }
+
+    /**
+     * What everybody did to one record. The caller checks first that the reader may open it; see
+     * {@link ActivityLogRepository.findResourceEventsForReader} for the rows this leaves out.
+     */
+    async findResourceEventsForReader(options: {
+        readerId: string;
+        ownerId: string;
+        scope: OwnershipScope;
+        since: Date;
+        resourceType: string;
+        resourceId: string;
+        limit?: number;
+        offset?: number;
+    }): Promise<{ activities: ActivityLog[]; total: number }> {
+        return this.repository.findResourceEventsForReader(options);
     }
 
     /**

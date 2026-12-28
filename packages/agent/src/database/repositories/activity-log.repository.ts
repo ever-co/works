@@ -300,6 +300,64 @@ export class ActivityLogRepository {
     }
 
     /**
+     * What everybody did to one record, for a reader the caller already admitted to it. Bounded by
+     * the record's own workspace, so the match on `details` never reads the whole table:
+     *
+     *  - the reader's own rows, exactly as {@link findResourceEvents} finds them;
+     *  - every row filed in the record's Organization since `since`;
+     *  - the owner's rows without any workspace, which writers left before they stamped one.
+     *
+     * A row about the record in another Organization, or in the personal workspace of somebody
+     * else, is in none of the three. The id breaks a tie between two rows of the same second.
+     */
+    async findResourceEventsForReader(options: {
+        readerId: string;
+        ownerId: string;
+        scope: OwnershipScope;
+        since: Date;
+        resourceType: string;
+        resourceId: string;
+        limit?: number;
+        offset?: number;
+    }): Promise<{ activities: ActivityLog[]; total: number }> {
+        const limit = Math.min(options.limit ?? 25, 100);
+        const offset = options.offset ?? 0;
+        const escape = (value: string) => value.replace(/[\\%_]/g, '\\$&');
+        const isInOrganization = Boolean(options.scope.organizationId);
+        const workspace = ownershipSqlPredicate('activity', options.scope, 'resource');
+
+        const [activities, total] = await this.repository
+            .createQueryBuilder('activity')
+            .where("activity.details LIKE :typeNeedle ESCAPE '\\'", {
+                typeNeedle: `%"resourceType":"${escape(options.resourceType)}"%`,
+            })
+            .andWhere("activity.details LIKE :idNeedle ESCAPE '\\'", {
+                idNeedle: `%"resourceId":"${escape(options.resourceId)}"%`,
+            })
+            .andWhere(
+                new Brackets((rows) => {
+                    rows.where('activity.userId = :readerId', { readerId: options.readerId });
+                    if (isInOrganization && workspace) {
+                        rows.orWhere(`(${workspace.clause} AND activity.createdAt >= :since)`, {
+                            ...workspace.parameters,
+                            since: options.since,
+                        });
+                    }
+                    rows.orWhere(
+                        '(activity.userId = :ownerId AND activity.organizationId IS NULL AND activity.tenantId IS NULL)',
+                        { ownerId: options.ownerId },
+                    );
+                }),
+            )
+            .orderBy('activity.createdAt', 'DESC')
+            .addOrderBy('activity.id', 'DESC')
+            .take(limit)
+            .skip(offset)
+            .getManyAndCount();
+        return { activities, total };
+    }
+
+    /**
      * The records that name one Mission, for the Mission page's Activity box.
      * Their writers stamp `details.missionId`, matched like the Agent's
      * `resourceId` in {@link findAgentEvents}. The id breaks a tie between two
