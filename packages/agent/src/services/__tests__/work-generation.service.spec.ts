@@ -3085,7 +3085,7 @@ describe('WorkGenerationService', () => {
                         userId: 'user-1',
                         workId: 'work-1',
                         workName: 'Best Tools',
-                        operation: undefined,
+                        operation: 'generation',
                     },
                 ],
             ]);
