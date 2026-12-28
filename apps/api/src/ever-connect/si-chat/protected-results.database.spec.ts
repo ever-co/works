@@ -236,6 +236,14 @@ async function exercise(driver: 'postgres' | 'better-sqlite3') {
             store.read({ ...message, messageId: message.messageId.toUpperCase() }),
         ).rejects.toThrow();
 
+        // The global catch-up needs only the retained row, even after losing its original event.
+        const later = () => Date.now() + 60 * 60000;
+        const unattended = new RemovalSweepJob(
+            ProtectedResults.create(db, new PluginSecretEncService(), active, opts, later)!,
+        );
+        expect(await unattended.catchUpAll()).toEqual({ checked: 1, removed: 0, pending: 0 });
+        expect(await unattended.catchUpAll()).toEqual({ checked: 0, removed: 0, pending: 0 });
+
         // Both readers see the live row before either can finish its authorization check.
         let release!: () => void;
         const gate = new Promise<void>((complete) => {

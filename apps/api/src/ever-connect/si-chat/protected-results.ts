@@ -37,11 +37,12 @@ const maxPages = 2;
 
 /** Private scheduler checkpoint. Never accept this from a request or event payload. */
 export type SweepCursor = Organization & { mode: SweepMode; after: string };
-export interface SweepResult {
+export type CatchUpCursor = { mode: 'all-due'; cutoff: number; after: string };
+export interface SweepResult<Cursor = SweepCursor> {
     checked: number;
     removed: number;
     pending: number;
-    next?: SweepCursor;
+    next?: Cursor;
 }
 
 export class ProtectedResultStorageError extends Error {
@@ -369,19 +370,21 @@ export class ProtectedResults {
         };
     }
 
-    private page(scope: Organization, cutoff?: string, cursor?: string) {
-        const { tenantId, organizationId, userId } = scope;
+    private page(scope: Organization | null, cutoff?: string, cursor?: string) {
         const query = this.db
             .createQueryBuilder()
             // The recheck never needs the encrypted result body.
             .select([...fields, 'lineage', 'due'].map((field) => 'r.' + field))
             .from(TABLE, 'r')
-            .where('r.tenant_id = :tenantId AND r.organization_id = :organizationId', {
+            .where('r.notice IS NULL');
+        if (scope) {
+            const { tenantId, organizationId, userId } = scope;
+            query.andWhere('r.tenant_id = :tenantId AND r.organization_id = :organizationId', {
                 tenantId,
                 organizationId,
-            })
-            .andWhere('r.notice IS NULL');
-        if (userId) query.andWhere('r.user_id = :userId', { userId });
+            });
+            if (userId) query.andWhere('r.user_id = :userId', { userId });
+        } else if (!cutoff) throw denied();
         if (cutoff) query.andWhere('r.due <= :cutoff', { cutoff });
         if (cursor) query.andWhere('r.message_id > :cursor', { cursor });
         return query
@@ -406,13 +409,33 @@ export class ProtectedResults {
     /** At most two pages per call. Continue only from the same host's durable job state. */
     async sweep(scope: Organization, mode: SweepMode, next?: SweepCursor): Promise<SweepResult> {
         const target = targetScope(scope);
-        let after = resume(target, mode, next);
+        const start = resume(target, mode, next);
         const cutoff = mode === 'due' ? stamp(this.clock()) : undefined;
-        const counts: SweepResult = { checked: 0, removed: 0, pending: 0 };
+        const { counts, after } = await this.scan(target, cutoff, start);
+        return after ? { ...counts, next: { ...target, mode, after } } : counts;
+    }
+
+    /** Server scheduler only. Scan retained messages even when their organization no longer exists. */
+    async catchUpAll(next?: CatchUpCursor): Promise<SweepResult<CatchUpCursor>> {
+        const now = this.clock();
+        if (
+            next !== undefined &&
+            (!next || next.mode !== 'all-due' || !identifier(next.after) || next.cutoff > now)
+        )
+            throw denied();
+        // Keep one cutoff across restarts. Rows becoming due during a pass belong to the next pass.
+        const cutoff = next === undefined ? now : next.cutoff;
+        const { counts, after } = await this.scan(null, stamp(cutoff), next?.after);
+        return after ? { ...counts, next: { mode: 'all-due', cutoff, after } } : counts;
+    }
+
+    private async scan(target: Organization | null, cutoff?: string, start?: string) {
+        let after = start;
+        const counts = { checked: 0, removed: 0, pending: 0 };
         for (let page = 0; page < maxPages; page++) {
             const rows = await this.page(target, cutoff, after);
             for (const row of rows.slice(0, pageSize)) {
-                if (!sameScope(row, target)) continue;
+                if (target && !sameScope(row, target)) continue;
                 counts.checked++;
                 try {
                     if (await this.recheck(row)) counts.removed++;
@@ -420,12 +443,12 @@ export class ProtectedResults {
                     counts.pending++;
                 }
             }
-            if (rows.length <= pageSize) return counts;
+            if (rows.length <= pageSize) return { counts };
             // The query resumes strictly after this key. Advancing past the lookahead
             // row itself would skip the first unchecked message on the following page.
             after = rows[pageSize - 1].message_id;
         }
         if (!after) throw denied();
-        return { ...counts, next: { ...target, mode, after } };
+        return { counts, after };
     }
 }
