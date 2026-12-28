@@ -1733,6 +1733,8 @@
                 "unavailableHint": "Untuk memakainya, aktifkan plugin memori agen di halaman {plugins}."
             },
             "review": {
+                "loadFailed": "Dokumen yang menunggu peninjauan tidak dapat dimuat.",
+                "loadFailedHint": "Mungkin ada yang menunggu jawaban Anda. Coba lagi sebentar lagi.",
                 "accept": "Terima",
                 "acceptFailed": "Gagal menerima — coba lagi",
                 "reject": "Tolak",

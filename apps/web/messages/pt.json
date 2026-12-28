@@ -1733,6 +1733,8 @@
                 "unavailableHint": "Para usar um, ative um plugin de memória de agentes na página {plugins}."
             },
             "review": {
+                "loadFailed": "Não foi possível carregar os documentos a aguardar revisão.",
+                "loadFailedHint": "Alguns podem estar à espera da sua resposta. Tente novamente em instantes.",
                 "accept": "Aceitar",
                 "acceptFailed": "Não foi possível aceitar — tente novamente",
                 "reject": "Rejeitar",

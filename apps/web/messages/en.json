@@ -1980,6 +1980,8 @@
                 "unavailableHint": "To use one, enable an agent-memory plugin on the {plugins} page."
             },
             "review": {
+                "loadFailed": "We could not load the documents awaiting review.",
+                "loadFailedHint": "Some may be waiting for your answer. Try again in a moment.",
                 "accept": "Accept",
                 "acceptFailed": "Couldn't accept — try again",
                 "reject": "Reject",

@@ -1733,6 +1733,8 @@
                 "unavailableHint": "Schakel op de pagina {plugins} een plug-in voor agentgeheugen in om er een te gebruiken."
             },
             "review": {
+                "loadFailed": "De documenten die op beoordeling wachten, konden niet worden geladen.",
+                "loadFailedHint": "Misschien wachten er enkele op je antwoord. Probeer het over een ogenblik opnieuw.",
                 "accept": "Accepteren",
                 "acceptFailed": "Accepteren mislukt — probeer opnieuw",
                 "reject": "Afwijzen",

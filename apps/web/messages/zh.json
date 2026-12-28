@@ -1733,6 +1733,8 @@
                 "unavailableHint": "如需使用，请在“{plugins}”页面启用一个智能体记忆插件。"
             },
             "review": {
+                "loadFailed": "无法加载待审核的文档。",
+                "loadFailedHint": "可能有文档在等待你的答复。请稍后重试。",
                 "accept": "接受",
                 "acceptFailed": "接受失败 — 请重试",
                 "reject": "拒绝",

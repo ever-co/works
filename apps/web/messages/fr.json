@@ -1764,6 +1764,8 @@
                 "unavailableHint": "Pour en utiliser un, activez un plugin de mémoire d’agent sur la page {plugins}."
             },
             "review": {
+                "loadFailed": "Impossible de charger les documents en attente de revue.",
+                "loadFailedHint": "Certains attendent peut-être votre réponse. Réessayez dans un instant.",
                 "accept": "Accepter",
                 "acceptFailed": "Échec de l’acceptation — réessayez",
                 "reject": "Rejeter",

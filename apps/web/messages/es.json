@@ -1764,6 +1764,8 @@
                 "unavailableHint": "Para usar uno, habilita un complemento de memoria de agentes en la página {plugins}."
             },
             "review": {
+                "loadFailed": "No se pudieron cargar los documentos pendientes de revisión.",
+                "loadFailedHint": "Puede que algunos esperen tu respuesta. Inténtalo de nuevo en un momento.",
                 "accept": "Aceptar",
                 "acceptFailed": "No se pudo aceptar; inténtalo de nuevo",
                 "reject": "Rechazar",

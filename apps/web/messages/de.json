@@ -1764,6 +1764,8 @@
                 "unavailableHint": "Aktivieren Sie dafür auf der Seite {plugins} ein Plugin für den Agenten-Speicher."
             },
             "review": {
+                "loadFailed": "Die Dokumente, die auf Prüfung warten, konnten nicht geladen werden.",
+                "loadFailedHint": "Vielleicht warten einige auf Ihre Antwort. Versuchen Sie es gleich noch einmal.",
                 "accept": "Annehmen",
                 "acceptFailed": "Annahme fehlgeschlagen — erneut versuchen",
                 "reject": "Ablehnen",

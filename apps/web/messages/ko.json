@@ -1733,6 +1733,8 @@
                 "unavailableHint": "사용하려면 {plugins} 페이지에서 에이전트 메모리 플러그인을 활성화하세요."
             },
             "review": {
+                "loadFailed": "검토 대기 중인 문서를 불러오지 못했습니다.",
+                "loadFailedHint": "답변을 기다리는 문서가 있을 수 있습니다. 잠시 후 다시 시도하세요.",
                 "accept": "수락",
                 "acceptFailed": "수락하지 못했습니다 — 다시 시도하세요",
                 "reject": "거부",
