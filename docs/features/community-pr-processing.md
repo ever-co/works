@@ -32,7 +32,7 @@ Before enabling Community PR Processing, make sure the following are in place:
 4. **Data Sync** — Extracted items are written to the data repository, committed with a message linking back to the original PR, and pushed.
 5. **Feedback** — A comment is posted on the PR listing the items that were added. If auto-close is enabled, the PR is closed automatically.
 
-Processing runs **automatically every hour** for all works that have the feature enabled. You can also trigger it manually via the API.
+Processing runs **automatically every hour** for all works that have the feature enabled. You can also start it yourself with **Check now** in the Work's settings, or via the API.
 
 ## Configuration
 
@@ -43,7 +43,33 @@ Community PR Processing is configured per-work through the Settings page or the 
 | `communityPrEnabled`   | boolean | `false` | Master switch — enables automatic PR processing   |
 | `communityPrAutoClose` | boolean | `true`  | Automatically close PRs after items are extracted |
 
+### Is it working?
+
+Under the switches, the Settings page shows the repository that is watched, when it was last checked, how many items were added so far, and what stopped the last check, for example a Git account that is no longer connected. **Check now** looks at the open PRs at once and then shows the new state. It is offered to people who may edit the Work.
+
+While auto-apply is off, the page says so and does not offer **Check now**, because a check then adds nothing.
+
 ## API
+
+### Read the State
+
+| Method | Endpoint                              | Auth |
+| ------ | ------------------------------------- | ---- |
+| `GET`  | `/api/works/:id/community-prs/status` | Yes  |
+
+**Response** (`200 OK`):
+
+```json
+{
+	"repository": "acme/tools",
+	"lastCheckedAt": "2026-05-08T12:00:00.000Z",
+	"totalItemsAdded": 12,
+	"problem": null,
+	"isApplyingOn": true
+}
+```
+
+`problem` is `null` or `{ "reason", "message" }`. The reason is `git_connection`, `repository_access`, `ai_credits`, `ai_provider` or `unknown`; only `unknown` carries the text of the error. Everyone who can open the Work can read this state.
 
 ### Manually Trigger Processing
 

@@ -11294,6 +11294,30 @@
                 "communityPrDisabled": "Pemrosesan PR komunitas dinonaktifkan",
                 "communityPrSettingsUpdated": "Pengaturan PR komunitas diperbarui",
                 "communityPrUpdateFailed": "Gagal memperbarui pengaturan PR komunitas",
+                "communityPrStatus": {
+                    "loading": "Membaca pemeriksaan terakhir…",
+                    "loadFailed": "Pemeriksaan terakhir tidak dapat dimuat.",
+                    "retry": "Coba lagi",
+                    "lastCheck": "Pemeriksaan terakhir",
+                    "neverChecked": "Belum diperiksa. Pull request yang terbuka diperiksa setiap jam.",
+                    "paused": "Work ini sedang dijeda, jadi pemeriksaan setiap jam menunggu sampai kamu melanjutkannya.",
+                    "added": "Item yang ditambahkan sejauh ini",
+                    "repository": "Repositori",
+                    "applyingOff": "Penambahan item dari pull request dimatikan di instalasi ini. Pull request tetap terbuka untuk kamu tinjau, dan tidak ada yang ditambahkan. Orang yang mengelola instalasi dapat menyalakannya.",
+                    "checkNow": "Periksa sekarang",
+                    "checking": "Memeriksa…",
+                    "itemsAdded": "{count, plural, other {# item ditambahkan}}",
+                    "nothingNew": "Sudah diperiksa. Tidak ada yang baru untuk ditambahkan.",
+                    "noAnswer": "Pemeriksaan belum menjawab. Mungkin masih berjalan, jadi lihat lagi di sini beberapa menit lagi.",
+                    "problem": {
+                        "title": "Ada masalah pada pemeriksaan terakhir",
+                        "gitConnection": "Koneksi Git pemilik Work ini tidak ada atau sudah kedaluwarsa. Pemilik menghubungkannya lagi di pengaturan akun, lalu kamu bisa memeriksa lagi.",
+                        "repositoryAccess": "Repositori tidak ditemukan, atau akun Git yang terhubung tidak boleh menulis ke sana. Periksa namanya dan hak akun tersebut, lalu periksa lagi.",
+                        "aiCredits": "Penyedia AI kehabisan kredit atau tidak menerima permintaan lagi untuk saat ini. Tambahkan kredit atau pilih penyedia lain, lalu periksa lagi.",
+                        "aiProvider": "Penyedia AI tidak menerima kuncinya. Periksa kunci di pengaturan plugin, lalu periksa lagi.",
+                        "unknown": "Terjadi kesalahan saat pemeriksaan. Periksa lagi beberapa menit lagi. Teks kesalahannya:"
+                    }
+                },
                 "websiteConfig": {
                     "title": "Konfigurasi Situs Web",
                     "subtitle": "Kustomisasi tampilan dan perilaku situs web Work Anda",

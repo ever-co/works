@@ -11294,6 +11294,30 @@
                 "communityPrDisabled": "社区 PR 处理已禁用",
                 "communityPrSettingsUpdated": "社区 PR 设置已更新",
                 "communityPrUpdateFailed": "更新社区 PR 设置失败",
+                "communityPrStatus": {
+                    "loading": "正在读取上次检查…",
+                    "loadFailed": "无法加载上次检查。",
+                    "retry": "重试",
+                    "lastCheck": "上次检查",
+                    "neverChecked": "尚未检查。系统每小时检查一次打开的拉取请求。",
+                    "paused": "此 Work 已暂停，每小时的检查会等到你恢复它之后再进行。",
+                    "added": "目前已添加的项目",
+                    "repository": "代码仓库",
+                    "applyingOff": "此安装已关闭从拉取请求添加项目的功能。拉取请求会保持打开供你审阅，不会添加任何内容。运维此安装的人可以将其开启。",
+                    "checkNow": "立即检查",
+                    "checking": "正在检查…",
+                    "itemsAdded": "{count, plural, other {已添加 # 个项目}}",
+                    "nothingNew": "检查完成，没有新的内容可添加。",
+                    "noAnswer": "检查尚未返回结果，可能仍在运行，请几分钟后再来这里查看。",
+                    "problem": {
+                        "title": "上次检查遇到问题",
+                        "gitConnection": "此 Work 所有者的 Git 连接不存在或已过期。所有者在账户设置中重新连接后，你就可以再次检查。",
+                        "repositoryAccess": "找不到该代码仓库，或已连接的 Git 账户没有写入权限。请核对仓库名称和账户权限，然后再次检查。",
+                        "aiCredits": "AI 提供商的额度已用完，或暂时不再接受请求。请充值额度或选择其他提供商，然后再次检查。",
+                        "aiProvider": "AI 提供商未接受其密钥。请在插件设置中核对密钥，然后再次检查。",
+                        "unknown": "检查过程中出现错误，请几分钟后再次检查。错误内容："
+                    }
+                },
                 "websiteConfig": {
                     "title": "网站配置",
                     "subtitle": "自定义 Work 网站的外观和行为",

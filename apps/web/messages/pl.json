@@ -11294,6 +11294,30 @@
                 "communityPrDisabled": "Przetwarzanie PR społeczności wyłączone",
                 "communityPrSettingsUpdated": "Ustawienia PR społeczności zaktualizowane",
                 "communityPrUpdateFailed": "Nie udało się zaktualizować ustawień PR społeczności",
+                "communityPrStatus": {
+                    "loading": "Wczytywanie ostatniego sprawdzenia…",
+                    "loadFailed": "Nie udało się wczytać ostatniego sprawdzenia.",
+                    "retry": "Spróbuj ponownie",
+                    "lastCheck": "Ostatnie sprawdzenie",
+                    "neverChecked": "Jeszcze nie sprawdzono. Otwarte pull requesty są sprawdzane co godzinę.",
+                    "paused": "Ten Work jest wstrzymany, więc cogodzinne sprawdzanie czeka, aż go wznowisz.",
+                    "added": "Dotychczas dodane elementy",
+                    "repository": "Repozytorium",
+                    "applyingOff": "W tej instalacji dodawanie elementów z pull requestów jest wyłączone. Pull requesty pozostają otwarte do Twojego przeglądu i nic nie jest dodawane. Osoba prowadząca instalację może to włączyć.",
+                    "checkNow": "Sprawdź teraz",
+                    "checking": "Sprawdzanie…",
+                    "itemsAdded": "{count, plural, one {Dodano # element} few {Dodano # elementy} many {Dodano # elementów} other {Dodano # elementu}}",
+                    "nothingNew": "Sprawdzono. Nie było nic nowego do dodania.",
+                    "noAnswer": "Sprawdzanie jeszcze nie odpowiedziało. Być może nadal trwa, więc zajrzyj tu ponownie za kilka minut.",
+                    "problem": {
+                        "title": "Podczas ostatniego sprawdzania wystąpił problem",
+                        "gitConnection": "Brakuje połączenia Git właściciela tego Worka albo ono wygasło. Właściciel łączy je ponownie w ustawieniach konta, a potem możesz sprawdzić jeszcze raz.",
+                        "repositoryAccess": "Nie znaleziono repozytorium albo połączone konto Git nie może w nim zapisywać. Sprawdź jego nazwę i uprawnienia konta, a potem uruchom sprawdzanie ponownie.",
+                        "aiCredits": "Dostawca AI nie ma już środków albo na razie nie przyjmuje kolejnych żądań. Dodaj środki lub wybierz innego dostawcę, a potem uruchom sprawdzanie ponownie.",
+                        "aiProvider": "Dostawca AI nie przyjął swojego klucza. Sprawdź klucz w ustawieniach wtyczki, a potem uruchom sprawdzanie ponownie.",
+                        "unknown": "Podczas sprawdzania wystąpił błąd. Uruchom sprawdzanie ponownie za kilka minut. Treść błędu:"
+                    }
+                },
                 "websiteConfig": {
                     "title": "Konfiguracja strony internetowej",
                     "subtitle": "Dostosuj wygląd i zachowanie strony swojego Work",

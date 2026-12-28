@@ -11628,6 +11628,30 @@
                 "communityPrDisabled": "Community-PR-Bearbeitung deaktiviert",
                 "communityPrSettingsUpdated": "Community-PR-Einstellungen aktualisiert",
                 "communityPrUpdateFailed": "Fehler beim Aktualisieren der Community-PR-Einstellungen",
+                "communityPrStatus": {
+                    "loading": "Letzte Prüfung wird geladen…",
+                    "loadFailed": "Die letzte Prüfung konnte nicht geladen werden.",
+                    "retry": "Erneut versuchen",
+                    "lastCheck": "Letzte Prüfung",
+                    "neverChecked": "Noch nicht geprüft. Offene Pull Requests werden jede Stunde geprüft.",
+                    "paused": "Dieses Work ist pausiert. Die stündliche Prüfung wartet, bis Sie es fortsetzen.",
+                    "added": "Bisher hinzugefügte Einträge",
+                    "repository": "Repository",
+                    "applyingOff": "Das Hinzufügen von Einträgen aus Pull Requests ist in dieser Installation ausgeschaltet. Pull Requests bleiben offen, damit Sie sie selbst prüfen können, und es wird nichts hinzugefügt. Wer die Installation betreibt, kann es einschalten.",
+                    "checkNow": "Jetzt prüfen",
+                    "checking": "Wird geprüft…",
+                    "itemsAdded": "{count, plural, one {# Eintrag hinzugefügt} other {# Einträge hinzugefügt}}",
+                    "nothingNew": "Geprüft. Es gab nichts Neues hinzuzufügen.",
+                    "noAnswer": "Die Prüfung hat noch nicht geantwortet. Vielleicht läuft sie noch. Sehen Sie in ein paar Minuten wieder hier nach.",
+                    "problem": {
+                        "title": "Bei der letzten Prüfung gab es ein Problem",
+                        "gitConnection": "Die Git-Verbindung des Eigentümers dieses Works fehlt oder ist abgelaufen. Der Eigentümer verbindet sie in den Kontoeinstellungen neu, danach können Sie erneut prüfen.",
+                        "repositoryAccess": "Das Repository wurde nicht gefunden, oder das verbundene Git-Konto darf nicht hineinschreiben. Prüfen Sie den Namen und die Rechte des Kontos, und starten Sie die Prüfung dann erneut.",
+                        "aiCredits": "Der KI-Anbieter hat kein Guthaben mehr oder nimmt gerade keine Anfragen an. Laden Sie Guthaben auf oder wählen Sie einen anderen Anbieter, und starten Sie die Prüfung dann erneut.",
+                        "aiProvider": "Der KI-Anbieter hat seinen Schlüssel nicht angenommen. Prüfen Sie den Schlüssel in den Plugin-Einstellungen, und starten Sie die Prüfung dann erneut.",
+                        "unknown": "Bei der Prüfung ist ein Fehler aufgetreten. Prüfen Sie in ein paar Minuten erneut. Der Text des Fehlers:"
+                    }
+                },
                 "websiteConfig": {
                     "title": "Website-Konfiguration",
                     "subtitle": "Passen Sie das Aussehen und Verhalten Ihrer Work-Website an",

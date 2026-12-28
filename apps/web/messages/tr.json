@@ -11294,6 +11294,30 @@
                 "communityPrDisabled": "Topluluk PR işleme devre dışı",
                 "communityPrSettingsUpdated": "Topluluk PR ayarları güncellendi",
                 "communityPrUpdateFailed": "Topluluk PR ayarları güncellenemedi",
+                "communityPrStatus": {
+                    "loading": "Son kontrol okunuyor…",
+                    "loadFailed": "Son kontrol yüklenemedi.",
+                    "retry": "Tekrar dene",
+                    "lastCheck": "Son kontrol",
+                    "neverChecked": "Henüz kontrol edilmedi. Açık çekme istekleri her saat kontrol edilir.",
+                    "paused": "Bu Work duraklatıldı. Saatlik kontrol, siz devam ettirene kadar bekler.",
+                    "added": "Şimdiye kadar eklenen öğeler",
+                    "repository": "Depo",
+                    "applyingOff": "Bu kurulumda çekme isteklerinden öğe ekleme kapalı. Çekme istekleri incelemeniz için açık kalır ve hiçbir şey eklenmez. Kurulumu yöneten kişi bunu açabilir.",
+                    "checkNow": "Şimdi kontrol et",
+                    "checking": "Kontrol ediliyor…",
+                    "itemsAdded": "{count, plural, one {# öğe eklendi} other {# öğe eklendi}}",
+                    "nothingNew": "Kontrol edildi. Eklenecek yeni bir şey yoktu.",
+                    "noAnswer": "Kontrol henüz yanıt vermedi. Hâlâ sürüyor olabilir, birkaç dakika sonra buraya yeniden bakın.",
+                    "problem": {
+                        "title": "Son kontrolde bir sorun oluştu",
+                        "gitConnection": "Bu Work'ün sahibinin Git bağlantısı yok ya da süresi dolmuş. Sahibi hesap ayarlarından yeniden bağlar, ardından tekrar kontrol edebilirsiniz.",
+                        "repositoryAccess": "Depo bulunamadı ya da bağlı Git hesabının oraya yazma izni yok. Adını ve hesabın izinlerini gözden geçirin, ardından tekrar kontrol edin.",
+                        "aiCredits": "Yapay zekâ sağlayıcısının kredisi kalmadı ya da şu anda yeni istek kabul etmiyor. Kredi ekleyin veya başka bir sağlayıcı seçin, ardından tekrar kontrol edin.",
+                        "aiProvider": "Yapay zekâ sağlayıcısı anahtarını kabul etmedi. Eklenti ayarlarındaki anahtarı gözden geçirin, ardından tekrar kontrol edin.",
+                        "unknown": "Kontrol sırasında bir hata oluştu. Birkaç dakika sonra tekrar kontrol edin. Hatanın metni:"
+                    }
+                },
                 "websiteConfig": {
                     "title": "Web Sitesi Yapılandırması",
                     "subtitle": "Work'ünüzün web sitesinin görünümünü ve davranışını özelleştirin",

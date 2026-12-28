@@ -2726,6 +2726,25 @@ export class WorksController {
         return result;
     }
 
+    @Get('works/:id/community-prs/status')
+    @ApiOperation({
+        summary: 'Read the state of community PR processing',
+        description:
+            'When the open pull requests of a work were last looked at, how many items were added so far, what stopped the last check, and whether this installation adds items automatically.',
+    })
+    @ApiParam({ name: 'id', description: 'Work ID' })
+    @ApiResponse({ status: 200, description: 'State of community PR processing' })
+    async getCommunityPrStatus(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
+        const user = await this.authService.getUser(auth.userId);
+        await this.workQueryService.getWork(id, user);
+
+        const work = await this.workRepository.findById(id);
+        if (!work) {
+            throw new NotFoundException('Work not found');
+        }
+        return this.communityPrProcessorService.statusOf(work);
+    }
+
     @Post('works/:id/process-community-prs')
     @HttpCode(HttpStatus.OK)
     @ApiOperation({
