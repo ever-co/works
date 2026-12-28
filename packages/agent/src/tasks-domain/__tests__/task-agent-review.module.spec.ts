@@ -20,6 +20,10 @@ import {
 import { GitFacadeService } from '@src/facades/git.facade';
 import { TasksDomainModule } from '../tasks.module';
 import { TaskAgentReviewService } from '../task-agent-review.service';
+import { AgentReviewNotRunNotice } from '../agent-review-not-run.notice';
+import { TaskNotificationService } from '../task-notification.service';
+import { TaskReviewRejectionService } from '../task-review-rejection.service';
+import { TasksService } from '../tasks.service';
 import { TaskTransitionService } from '../task-transition.service';
 import { TaskPrStatusService } from '../task-pr-status.service';
 import { TaskCiAutoResumeService } from '../task-ci-auto-resume.service';
@@ -121,6 +125,7 @@ describe('TasksDomainModule — the reviewer agent stage is wired', () => {
             ['runs', AgentRunRepository],
             ['agents', AgentRepository],
             ['gitFacade', GitFacadeService],
+            ['notRunNotice', AgentReviewNotRunNotice],
         ];
         for (const [key, type] of expected) {
             expect({ key, resolved: reviews[key] instanceof type }).toEqual({
@@ -143,6 +148,18 @@ describe('TasksDomainModule — the reviewer agent stage is wired', () => {
         // The poll's head-change re-plan reaches reviews through this.
         const prStatus = moduleRef.get(TaskPrStatusService) as unknown as Record<string, unknown>;
         expect(prStatus.transitions).toBe(moduleRef.get(TaskTransitionService));
+        await moduleRef.close();
+    });
+
+    it('hands the Task service both kinds of review, and the notice somebody to tell', async () => {
+        const moduleRef = await compile();
+        const tasks = moduleRef.get(TasksService) as unknown as Record<string, unknown>;
+        expect(tasks.agentReviews).toBe(moduleRef.get(TaskAgentReviewService));
+        expect(tasks.reviewFeedback).toBe(moduleRef.get(TaskReviewRejectionService));
+
+        const notice = moduleRef.get(AgentReviewNotRunNotice) as unknown as Record<string, unknown>;
+        expect(notice.notifications).toBe(moduleRef.get(TaskNotificationService));
+        expect({ runs: notice.runs instanceof AgentRunRepository }).toEqual({ runs: true });
         await moduleRef.close();
     });
 
