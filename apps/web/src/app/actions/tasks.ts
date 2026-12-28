@@ -33,6 +33,7 @@ import { ApiResponseError } from '@/lib/api/server-api';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
 import { taskLabelsAfter, type TaskLabelChange } from '@/lib/tasks/task-labels.shared';
+import { isTaskPartRefusal } from '@/lib/tasks/task-refusal-text.shared';
 
 export async function createTaskAction(input: {
     title: string;
@@ -626,6 +627,7 @@ export async function getTaskDiffAction(
         return { ok: true, data: await tasksAPI.diff(id, opts) };
     } catch (err) {
         if (err instanceof ApiResponseError) {
+            if (isTaskPartRefusal(err.code)) return { ok: false, code: 'NEEDS_WORK' };
             if (err.statusCode === 404) return { ok: false, code: 'NOT_FOUND' };
             if (err.statusCode === 409) return { ok: false, code: 'PROVIDER_UNAVAILABLE' };
         }
