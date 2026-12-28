@@ -2421,7 +2421,6 @@
                     "cancelled": "Geannuleerd"
                 },
                 "awaitingInput": "Wacht op invoer",
-                "queuedConcurrency": "Wacht op een vrije uitvoeringsplek",
                 "tokens": "Tokens: {count}",
                 "attach": "Deelnemen aan terminal",
                 "notStarted": "Niet gestart",
@@ -4114,8 +4113,6 @@
                 "sourceTask": "Agent van de Taak",
                 "sourceWorkDefault": "Standaard van het Work",
                 "runStarted": "Uitvoering gestart.",
-                "queued": "In de wachtrij: wacht op capaciteit ({reason}).",
-                "queuedDefaultReason": "in wachtrij",
                 "noAgentAssigned": "Er is geen Agent aan deze Taak toegewezen en het Work ervan heeft geen standaardagent.",
                 "pickAgent": "Kies welke Agent deze Taak moet uitvoeren.",
                 "alreadyInFlight": "Er loopt al een uitvoering voor deze Agent.",

@@ -2452,7 +2452,6 @@
                     "cancelled": "Cancelada"
                 },
                 "awaitingInput": "Esperando respuesta",
-                "queuedConcurrency": "Esperando un espacio de ejecución libre",
                 "tokens": "Tokens: {count}",
                 "attach": "Unirse a la terminal",
                 "notStarted": "No iniciada",
@@ -4145,8 +4144,6 @@
                 "sourceTask": "Agente de la Tarea",
                 "sourceWorkDefault": "Predeterminado del Work",
                 "runStarted": "Ejecución iniciada.",
-                "queued": "En cola, a la espera de capacidad ({reason}).",
-                "queuedDefaultReason": "en cola",
                 "noAgentAssigned": "Esta Tarea no tiene ningún Agente asignado y su Work no tiene un Agente predeterminado.",
                 "pickAgent": "Elige qué Agente debe ejecutar esta Tarea.",
                 "alreadyInFlight": "Ya hay una ejecución en curso para este Agente.",

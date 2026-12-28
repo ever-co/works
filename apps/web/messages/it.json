@@ -2421,7 +2421,6 @@
                     "cancelled": "Annullata"
                 },
                 "awaitingInput": "In attesa di risposta",
-                "queuedConcurrency": "In attesa di uno slot di esecuzione libero",
                 "tokens": "Token: {count}",
                 "attach": "Entra nel terminale",
                 "notStarted": "Non avviata",
@@ -4114,8 +4113,6 @@
                 "sourceTask": "Agente del Task",
                 "sourceWorkDefault": "Predefinito del Work",
                 "runStarted": "Esecuzione avviata.",
-                "queued": "In coda, in attesa di capacità ({reason}).",
-                "queuedDefaultReason": "in coda",
                 "noAgentAssigned": "Nessun Agente è assegnato a questo Task e il suo Work non ha un Agente predefinito.",
                 "pickAgent": "Scegli quale Agente deve eseguire questo Task.",
                 "alreadyInFlight": "È già in corso un’esecuzione per questo Agente.",

@@ -2421,7 +2421,6 @@
                     "cancelled": "취소됨"
                 },
                 "awaitingInput": "입력 필요",
-                "queuedConcurrency": "동시 실행 슬롯을 기다리는 중",
                 "tokens": "토큰 {count}개",
                 "attach": "터미널 참여",
                 "notStarted": "시작 안 됨",
@@ -4114,8 +4113,6 @@
                 "sourceTask": "작업 에이전트",
                 "sourceWorkDefault": "Work 기본값",
                 "runStarted": "실행을 시작했습니다.",
-                "queued": "대기 중입니다. 여유 용량이 생기기를 기다리고 있습니다({reason}).",
-                "queuedDefaultReason": "대기 중",
                 "noAgentAssigned": "이 작업에 할당된 에이전트가 없고, 해당 Work에도 기본 에이전트가 없습니다.",
                 "pickAgent": "이 작업을 실행할 에이전트를 선택하세요.",
                 "alreadyInFlight": "이 에이전트의 실행이 이미 진행 중입니다.",

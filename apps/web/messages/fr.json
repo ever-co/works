@@ -2452,7 +2452,6 @@
                     "cancelled": "Annulée"
                 },
                 "awaitingInput": "En attente d'une réponse",
-                "queuedConcurrency": "En attente d'un emplacement d'exécution libre",
                 "tokens": "Jetons : {count}",
                 "attach": "Rejoindre le terminal",
                 "notStarted": "Non démarrée",
@@ -4145,8 +4144,6 @@
                 "sourceTask": "Agent de la Tâche",
                 "sourceWorkDefault": "Par défaut du Work",
                 "runStarted": "Exécution démarrée.",
-                "queued": "En file d’attente, en attente de capacité ({reason}).",
-                "queuedDefaultReason": "en file d’attente",
                 "noAgentAssigned": "Aucun Agent n’est assigné à cette Tâche et son Work n’a pas d’Agent par défaut.",
                 "pickAgent": "Choisissez l’Agent qui doit exécuter cette Tâche.",
                 "alreadyInFlight": "Une exécution est déjà en cours pour cet Agent.",

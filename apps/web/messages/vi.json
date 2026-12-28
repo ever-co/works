@@ -2421,7 +2421,6 @@
                     "cancelled": "Đã hủy"
                 },
                 "awaitingInput": "Đang chờ phản hồi",
-                "queuedConcurrency": "Đang chờ chỗ trống để chạy đồng thời",
                 "tokens": "{count} token",
                 "attach": "Tham gia dòng lệnh",
                 "notStarted": "Chưa bắt đầu",
@@ -4114,8 +4113,6 @@
                 "sourceTask": "Agent của Task",
                 "sourceWorkDefault": "Mặc định của Work",
                 "runStarted": "Đã bắt đầu lượt chạy.",
-                "queued": "Đã xếp lượt chờ, sẽ chạy khi có chỗ trống ({reason}).",
-                "queuedDefaultReason": "trong hàng đợi",
                 "noAgentAssigned": "Task này chưa được gán Agent nào và Work của nó không có Agent mặc định.",
                 "pickAgent": "Hãy chọn Agent sẽ chạy Task này.",
                 "alreadyInFlight": "Agent này đang có một lượt chạy diễn ra.",

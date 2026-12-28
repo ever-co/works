@@ -2421,7 +2421,6 @@
                     "cancelled": "İptal edildi"
                 },
                 "awaitingInput": "Girdi bekliyor",
-                "queuedConcurrency": "Eşzamanlı çalıştırma için boş yer bekliyor",
                 "tokens": "Token: {count}",
                 "attach": "Terminale katıl",
                 "notStarted": "Başlamadı",
@@ -4114,8 +4113,6 @@
                 "sourceTask": "Görevin ajanı",
                 "sourceWorkDefault": "Work varsayılanı",
                 "runStarted": "Çalıştırma başladı.",
-                "queued": "Sıraya alındı, kapasite bekleniyor ({reason}).",
-                "queuedDefaultReason": "sırada",
                 "noAgentAssigned": "Bu Göreve atanmış bir Ajan yok ve Görevin Work’ünün varsayılan Ajanı yok.",
                 "pickAgent": "Bu Görevi hangi Ajanın çalıştıracağını seçin.",
                 "alreadyInFlight": "Bu Ajanın zaten süren bir çalıştırması var.",

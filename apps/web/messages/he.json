@@ -2452,7 +2452,6 @@
                     "cancelled": "בוטל"
                 },
                 "awaitingInput": "ממתין לקלט",
-                "queuedConcurrency": "ממתין למקום פנוי להרצה במקביל",
                 "tokens": "טוקנים: {count}",
                 "attach": "הצטרף למסוף",
                 "notStarted": "לא התחיל",
@@ -4145,8 +4144,6 @@
                 "sourceTask": "סוכן המשימה",
                 "sourceWorkDefault": "ברירת המחדל של ה-Work",
                 "runStarted": "ההרצה התחילה.",
-                "queued": "ההרצה ממתינה בתור עד שתתפנה קיבולת ({reason}).",
-                "queuedDefaultReason": "בתור",
                 "noAgentAssigned": "לא משויך סוכן למשימה הזו, ול-Work שלה אין סוכן ברירת מחדל.",
                 "pickAgent": "בחר איזה סוכן יריץ את המשימה הזו.",
                 "alreadyInFlight": "כבר מתבצעת הרצה של הסוכן הזה.",

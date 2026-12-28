@@ -2421,7 +2421,6 @@
                     "cancelled": "キャンセル済み"
                 },
                 "awaitingInput": "入力待ち",
-                "queuedConcurrency": "同時実行枠の空きを待っています",
                 "tokens": "{count} トークン",
                 "attach": "ターミナルに参加",
                 "notStarted": "未開始",
@@ -4114,8 +4113,6 @@
                 "sourceTask": "タスクのエージェント",
                 "sourceWorkDefault": "Work のデフォルト",
                 "runStarted": "実行を開始しました。",
-                "queued": "キューに入りました。空きを待っています ({reason})。",
-                "queuedDefaultReason": "待機中",
                 "noAgentAssigned": "このタスクにはエージェントが割り当てられておらず、その Work にもデフォルトのエージェントがありません。",
                 "pickAgent": "このタスクを実行するエージェントを選んでください。",
                 "alreadyInFlight": "このエージェントはすでに実行中です。",

@@ -2421,7 +2421,6 @@
                     "cancelled": "Cancelada"
                 },
                 "awaitingInput": "Aguardando resposta",
-                "queuedConcurrency": "Aguardando uma vaga de execução simultânea",
                 "tokens": "Tokens: {count}",
                 "attach": "Entrar no terminal",
                 "notStarted": "Não iniciada",
@@ -4114,8 +4113,6 @@
                 "sourceTask": "Agente da tarefa",
                 "sourceWorkDefault": "Padrão do Work",
                 "runStarted": "Execução iniciada.",
-                "queued": "Na fila: aguardando capacidade livre ({reason}).",
-                "queuedDefaultReason": "na fila",
                 "noAgentAssigned": "Nenhum agente está atribuído a esta tarefa, e o Work dela não tem um agente padrão.",
                 "pickAgent": "Escolha qual agente deve executar esta tarefa.",
                 "alreadyInFlight": "Já há uma execução em andamento para este agente.",

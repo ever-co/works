@@ -2670,7 +2670,6 @@
                     "cancelled": "Cancelled"
                 },
                 "awaitingInput": "Awaiting input",
-                "queuedConcurrency": "Waiting for a concurrency slot",
                 "tokens": "{count} tokens",
                 "attach": "Attach",
                 "notStarted": "Not started",
@@ -4359,8 +4358,6 @@
                 "sourceTask": "Task agent",
                 "sourceWorkDefault": "Work default",
                 "runStarted": "Run started.",
-                "queued": "Queued — waiting for capacity ({reason}).",
-                "queuedDefaultReason": "queued",
                 "noAgentAssigned": "No Agent is assigned to this Task and its Work has no default Agent.",
                 "pickAgent": "Pick which Agent should run this Task.",
                 "alreadyInFlight": "A run is already in flight for this Agent.",

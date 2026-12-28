@@ -2452,7 +2452,6 @@
                     "cancelled": "ملغى"
                 },
                 "awaitingInput": "بانتظار مدخلات",
-                "queuedConcurrency": "بانتظار خانة تشغيل متزامن",
                 "tokens": "الرموز: {count}",
                 "attach": "الانضمام إلى الطرفية",
                 "notStarted": "لم يبدأ",
@@ -4145,8 +4144,6 @@
                 "sourceTask": "وكيل المهمة",
                 "sourceWorkDefault": "الافتراضي للـ Work",
                 "runStarted": "بدأ التشغيل.",
-                "queued": "في قائمة الانتظار حتى تتوفر السعة ({reason}).",
-                "queuedDefaultReason": "في قائمة الانتظار",
                 "noAgentAssigned": "لم يُعيَّن وكيل لهذه المهمة، وليس للـ Work الخاص بها وكيل افتراضي.",
                 "pickAgent": "اختر الوكيل الذي سيشغّل هذه المهمة.",
                 "alreadyInFlight": "يوجد تشغيل جارٍ بالفعل لهذا الوكيل.",

@@ -2421,7 +2421,6 @@
                     "cancelled": "Dibatalkan"
                 },
                 "awaitingInput": "Menunggu masukan",
-                "queuedConcurrency": "Menunggu slot eksekusi bersamaan",
                 "tokens": "Token: {count}",
                 "attach": "Gabung ke terminal",
                 "notStarted": "Belum dimulai",
@@ -4114,8 +4113,6 @@
                 "sourceTask": "Agen tugas",
                 "sourceWorkDefault": "Default Work",
                 "runStarted": "Eksekusi dimulai.",
-                "queued": "Dalam antrean, menunggu kapasitas ({reason}).",
-                "queuedDefaultReason": "dalam antrean",
                 "noAgentAssigned": "Belum ada Agen yang ditetapkan untuk Tugas ini dan Work-nya tidak memiliki Agen default.",
                 "pickAgent": "Pilih Agen mana yang akan menjalankan Tugas ini.",
                 "alreadyInFlight": "Agen ini masih memiliki eksekusi yang sedang berjalan.",

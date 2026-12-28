@@ -2452,7 +2452,6 @@
                     "cancelled": "Abgebrochen"
                 },
                 "awaitingInput": "Wartet auf Eingabe",
-                "queuedConcurrency": "Wartet auf einen freien Ausführungsplatz",
                 "tokens": "Token: {count}",
                 "attach": "Terminal beitreten",
                 "notStarted": "Nicht gestartet",
@@ -4145,8 +4144,6 @@
                 "sourceTask": "Agent der Aufgabe",
                 "sourceWorkDefault": "Standard des Works",
                 "runStarted": "Ausführung gestartet.",
-                "queued": "In der Warteschlange: wartet auf freie Kapazität ({reason}).",
-                "queuedDefaultReason": "in der Warteschlange",
                 "noAgentAssigned": "Dieser Aufgabe ist kein Agent zugewiesen, und ihr Work hat keinen Standard-Agenten.",
                 "pickAgent": "Wählen Sie, welcher Agent diese Aufgabe ausführen soll.",
                 "alreadyInFlight": "Für diesen Agenten läuft bereits eine Ausführung.",
