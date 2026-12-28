@@ -21,6 +21,8 @@ export interface AgentFileDraft {
     status: AgentFileStatus;
     /** What the file holds now, when it changed elsewhere before `text` could be saved. */
     otherText: string | null;
+    /** The person chose `text` over `savedText`, so the next save keeps that one as a version. */
+    keepReplaced: boolean;
 }
 
 export type RestoreOutcome = 'restored' | 'conflict' | 'failed';
@@ -33,6 +35,7 @@ const NO_DRAFT: AgentFileDraft = {
     hash: '',
     status: 'idle',
     otherText: null,
+    keepReplaced: false,
 };
 
 function draftsOf(files: AgentFileBody[]): Drafts {
@@ -113,7 +116,12 @@ export function useAgentFileDrafts(agentId: string, files: AgentFileBody[]) {
             );
             if (outcome.kind === 'saved') {
                 moveHash(outcome.replacedHash, outcome.hash);
-                change(name, { status: 'saved', savedText: draft.text, hash: outcome.hash });
+                change(name, {
+                    status: 'saved',
+                    savedText: draft.text,
+                    hash: outcome.hash,
+                    keepReplaced: false,
+                });
                 return;
             }
             if (outcome.kind === 'changedElsewhere') {
@@ -168,7 +176,12 @@ export function useAgentFileDrafts(agentId: string, files: AgentFileBody[]) {
     const keepMine = useCallback(
         (name: AgentFileName) => {
             const { otherText } = draftOf(name);
-            change(name, { status: 'idle', savedText: otherText ?? '', otherText: null });
+            change(name, {
+                status: 'idle',
+                savedText: otherText ?? '',
+                otherText: null,
+                keepReplaced: true,
+            });
             return save(name);
         },
         [change, draftOf, save],

@@ -137,10 +137,11 @@ export async function writeAgentFileAction(
     name: AgentFileName,
     body: string,
     expectedHash?: string,
+    keepReplaced?: boolean,
 ): Promise<WriteAgentFileResult> {
     await ensureAuth();
     try {
-        const res = await agentsAPI.writeFile(id, name, body, expectedHash);
+        const res = await agentsAPI.writeFile(id, name, body, expectedHash, keepReplaced);
         revalidatePath(`/agents/${id}/instructions`);
         return { ok: true, newHash: res.newHash };
     } catch (err) {

@@ -1320,7 +1320,7 @@ export class AgentsController {
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
         @Param('name') name: string,
-        @Body() body: { body: string; expectedHash?: string },
+        @Body() body: { body: string; expectedHash?: string; keepReplaced?: boolean },
     ): Promise<{ newHash: string }> {
         this.assertValidFileName(name);
         await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
@@ -1333,6 +1333,7 @@ export class AgentsController {
             name: name as AgentFileName,
             body: body.body,
             expectedHash: body.expectedHash,
+            keepReplaced: body.keepReplaced,
         });
     }
 

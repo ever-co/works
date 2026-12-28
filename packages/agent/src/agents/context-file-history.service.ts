@@ -44,7 +44,7 @@ export interface ContextFileSave {
     /** When the file, or at least its Agent, was last changed before this save. */
     previousSavedAt: Date | null;
     body: string;
-    /** Never joined with the version before it: a restored version is one of its own. */
+    /** Never joined with the version before it, whose text has to stay. */
     ownVersion?: boolean;
 }
 

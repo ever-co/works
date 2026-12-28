@@ -563,10 +563,12 @@ export const agentsAPI = {
         name: AgentFileName,
         body: string,
         expectedHash?: string,
+        /** The replaced text stays a version of its own. */
+        keepReplaced?: boolean,
     ): Promise<{ newHash: string }> {
         return serverMutation<{ newHash: string }>({
             endpoint: `/agents/${id}/files/${name}`,
-            data: { body, expectedHash },
+            data: { body, expectedHash, keepReplaced },
             method: 'PUT',
             wrapInData: false,
         });

@@ -40,14 +40,14 @@ Mission/Work/Idea-scope Agents use the same columns: storing their files
 in the scope repo at `.works/agents/<slug>/<file>` is not built yet, so
 a read always answers `storage: "db"`.
 
-| Method | Path                                                        | Description                                                                                                                                                        |
-| ------ | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| GET    | `/api/agents/:id/files/:name`                               | Read one file. Returns `{name, body, hash, storage}`.                                                                                                              |
-| PUT    | `/api/agents/:id/files/:name`                               | Replace one file body. Body: `{body, expectedHash?}`. 64 KB cap + secret-scan + ETag (60/min).                                                                     |
-| GET    | `/api/agents/:id/files/:name/revisions?limit=&offset=`      | The versions of one file, newest first: `{data: [{id, savedAt, characters, authorKind, byYou, current}], meta: {total, limit, offset}}`. `limit` 1-50, default 20. |
-| GET    | `/api/agents/:id/files/:name/revisions/:revisionId`         | The text of one version: `{id, savedAt, body}`.                                                                                                                    |
-| POST   | `/api/agents/:id/files/:name/revisions`                     | Keep a text among the versions and leave the file as it is. Body: `{body}`. Same cap and secret-scan (60/min).                                                     |
-| POST   | `/api/agents/:id/files/:name/revisions/:revisionId/restore` | Make a version the text of the file again. Returns `{newHash, replacedHash, body}`; the replaced text stays a version (60/min).                                    |
+| Method | Path                                                        | Description                                                                                                                                                                 |
+| ------ | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | `/api/agents/:id/files/:name`                               | Read one file. Returns `{name, body, hash, storage}`.                                                                                                                       |
+| PUT    | `/api/agents/:id/files/:name`                               | Replace one file body. Body: `{body, expectedHash?, keepReplaced?}`. `keepReplaced`: the replaced text stays a version of its own. 64 KB cap + secret-scan + ETag (60/min). |
+| GET    | `/api/agents/:id/files/:name/revisions?limit=&offset=`      | The versions of one file, newest first: `{data: [{id, savedAt, characters, authorKind, byYou, current}], meta: {total, limit, offset}}`. `limit` 1-50, default 20.          |
+| GET    | `/api/agents/:id/files/:name/revisions/:revisionId`         | The text of one version: `{id, savedAt, body}`.                                                                                                                             |
+| POST   | `/api/agents/:id/files/:name/revisions`                     | Keep a text among the versions and leave the file as it is. Body: `{body}`. Same cap and secret-scan (60/min).                                                              |
+| POST   | `/api/agents/:id/files/:name/revisions/:revisionId/restore` | Make a version the text of the file again. Returns `{newHash, replacedHash, body}`; the replaced text stays a version (60/min).                                             |
 
 Every save writes a version: the text, its time and who wrote it (a person,
 the Agent, or `system` for a text from before versions were kept or from an
