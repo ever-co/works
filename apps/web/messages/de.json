@@ -16487,6 +16487,40 @@
             "confirmRemove": "„{name}“ von der Zulassungsliste entfernen?",
             "changeFailed": "Die Zulassungsliste konnte nicht geändert werden. Bitte versuchen Sie es erneut."
         },
+        "notificationsPage": {
+            "title": "Benachrichtigungen",
+            "subtitle": "Alles, worüber Sie benachrichtigt wurden, das Neueste zuerst.",
+            "openAll": "Alle Benachrichtigungen",
+            "filter": {
+                "label": "Anzeigen",
+                "all": "Alle",
+                "unread": "Ungelesen"
+            },
+            "category": {
+                "label": "Kategorie",
+                "all": "Alle Kategorien",
+                "generation": "Generierung",
+                "agent": "Agenten",
+                "task": "Aufgaben",
+                "ai_credits": "KI-Credits",
+                "subscription": "Abonnement",
+                "security": "Sicherheit",
+                "digest": "Aktivitätsübersichten",
+                "system": "System"
+            },
+            "markRead": "Als gelesen markieren",
+            "showOlder": "Ältere anzeigen",
+            "loadFailed": "Ihre Benachrichtigungen konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+            "olderFailed": "Ältere Benachrichtigungen konnten nicht geladen werden. Versuchen Sie es erneut.",
+            "tryAgain": "Erneut versuchen",
+            "markReadFailed": "Die Benachrichtigung konnte nicht als gelesen markiert werden. Versuchen Sie es erneut.",
+            "markAllReadFailed": "Die Benachrichtigungen konnten nicht als gelesen markiert werden. Versuchen Sie es erneut.",
+            "empty": {
+                "all": "Noch keine Benachrichtigungen.",
+                "filtered": "Keine Benachrichtigung passt zu diesem Filter.",
+                "showAll": "Alle Benachrichtigungen anzeigen"
+            }
+        },
         "getSetUp": {
             "title": "Einrichten",
             "done": "Erledigt",

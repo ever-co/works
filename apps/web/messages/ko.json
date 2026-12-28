@@ -16488,6 +16488,40 @@
             "confirmRemove": "허용 목록에서 \"{name}\"을(를) 제거할까요?",
             "changeFailed": "허용 목록을 변경하지 못했습니다. 다시 시도하세요."
         },
+        "notificationsPage": {
+            "title": "알림",
+            "subtitle": "받은 모든 알림을 최신순으로 보여 줍니다.",
+            "openAll": "모든 알림",
+            "filter": {
+                "label": "표시",
+                "all": "전체",
+                "unread": "읽지 않음"
+            },
+            "category": {
+                "label": "카테고리",
+                "all": "모든 카테고리",
+                "generation": "생성",
+                "agent": "에이전트",
+                "task": "작업",
+                "ai_credits": "AI 크레딧",
+                "subscription": "구독",
+                "security": "보안",
+                "digest": "다이제스트",
+                "system": "시스템"
+            },
+            "markRead": "읽음으로 표시",
+            "showOlder": "이전 알림 보기",
+            "loadFailed": "알림을 불러오지 못했습니다. 연결을 확인한 후 다시 시도하세요.",
+            "olderFailed": "이전 알림을 불러오지 못했습니다. 다시 시도하세요.",
+            "tryAgain": "다시 시도",
+            "markReadFailed": "알림을 읽음으로 표시하지 못했습니다. 다시 시도하세요.",
+            "markAllReadFailed": "모든 알림을 읽음으로 표시하지 못했습니다. 다시 시도하세요.",
+            "empty": {
+                "all": "아직 알림이 없습니다.",
+                "filtered": "이 필터와 일치하는 알림이 없습니다.",
+                "showAll": "모든 알림 보기"
+            }
+        },
         "getSetUp": {
             "title": "시작하기",
             "done": "완료",

@@ -16488,6 +16488,40 @@
             "confirmRemove": "\"{name}\" izin verilen eklentiler listesinden kaldırılsın mı?",
             "changeFailed": "İzin verilen eklentiler listesi değiştirilemedi. Lütfen yeniden deneyin."
         },
+        "notificationsPage": {
+            "title": "Bildirimler",
+            "subtitle": "Size bildirilen her şey, en yenisi önce.",
+            "openAll": "Tüm bildirimler",
+            "filter": {
+                "label": "Göster",
+                "all": "Tümü",
+                "unread": "Okunmamış"
+            },
+            "category": {
+                "label": "Kategori",
+                "all": "Tüm kategoriler",
+                "generation": "Oluşturma",
+                "agent": "Ajanlar",
+                "task": "Görevler",
+                "ai_credits": "Yapay zeka kredileri",
+                "subscription": "Abonelik",
+                "security": "Güvenlik",
+                "digest": "Özetler",
+                "system": "Sistem"
+            },
+            "markRead": "Okundu olarak işaretle",
+            "showOlder": "Daha eskileri göster",
+            "loadFailed": "Bildirimleriniz yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+            "olderFailed": "Daha eski bildirimler yüklenemedi. Tekrar deneyin.",
+            "tryAgain": "Tekrar dene",
+            "markReadFailed": "Bildirim okundu olarak işaretlenemedi. Tekrar deneyin.",
+            "markAllReadFailed": "Bildirimler okundu olarak işaretlenemedi. Tekrar deneyin.",
+            "empty": {
+                "all": "Henüz bildirim yok.",
+                "filtered": "Bu filtreyle eşleşen bildirim yok.",
+                "showAll": "Tüm bildirimleri göster"
+            }
+        },
         "getSetUp": {
             "title": "İlk adımlar",
             "done": "Tamam",

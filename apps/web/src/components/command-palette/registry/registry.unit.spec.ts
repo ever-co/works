@@ -211,9 +211,9 @@ describe('screens registry', () => {
         }
     });
 
-    it('never lists the dead notifications route', () => {
+    it('lists the notifications themselves and their settings', () => {
         const hrefs = screensFor('/works/sample-id').map((screen) => screen.href);
-        expect(hrefs).not.toContain(ROUTES.DASHBOARD_NOTIFICATIONS);
+        expect(hrefs).toContain(ROUTES.DASHBOARD_NOTIFICATIONS);
         expect(hrefs).toContain(ROUTES.DASHBOARD_SETTINGS_NOTIFICATIONS);
     });
 

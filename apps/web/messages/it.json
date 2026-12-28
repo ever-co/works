@@ -16488,6 +16488,40 @@
             "confirmRemove": "Rimuovere \"{name}\" dall'elenco dei plugin consentiti?",
             "changeFailed": "Impossibile modificare l'elenco dei plugin consentiti. Riprova."
         },
+        "notificationsPage": {
+            "title": "Notifiche",
+            "subtitle": "Tutto ciò che ti è stato notificato, dal più recente.",
+            "openAll": "Tutte le notifiche",
+            "filter": {
+                "label": "Mostra",
+                "all": "Tutte",
+                "unread": "Da leggere"
+            },
+            "category": {
+                "label": "Categoria",
+                "all": "Tutte le categorie",
+                "generation": "Generazione",
+                "agent": "Agenti",
+                "task": "Task",
+                "ai_credits": "Crediti AI",
+                "subscription": "Abbonamento",
+                "security": "Sicurezza",
+                "digest": "Riepiloghi",
+                "system": "Sistema"
+            },
+            "markRead": "Segna come letta",
+            "showOlder": "Mostra precedenti",
+            "loadFailed": "Impossibile caricare le notifiche. Controlla la connessione e riprova.",
+            "olderFailed": "Impossibile caricare le notifiche precedenti. Riprova.",
+            "tryAgain": "Riprova",
+            "markReadFailed": "Impossibile segnare la notifica come letta. Riprova.",
+            "markAllReadFailed": "Impossibile segnare le notifiche come lette. Riprova.",
+            "empty": {
+                "all": "Ancora nessuna notifica.",
+                "filtered": "Nessuna notifica corrisponde a questo filtro.",
+                "showAll": "Mostra tutte le notifiche"
+            }
+        },
         "getSetUp": {
             "title": "Primi passi",
             "done": "Fatto",

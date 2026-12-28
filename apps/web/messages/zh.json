@@ -16488,6 +16488,40 @@
             "confirmRemove": "要从允许列表中移除“{name}”吗？",
             "changeFailed": "无法更改允许列表。请重试。"
         },
+        "notificationsPage": {
+            "title": "通知",
+            "subtitle": "您收到的所有通知，最新的在前。",
+            "openAll": "所有通知",
+            "filter": {
+                "label": "显示",
+                "all": "全部",
+                "unread": "未读"
+            },
+            "category": {
+                "label": "类别",
+                "all": "所有类别",
+                "generation": "生成",
+                "agent": "智能体",
+                "task": "任务",
+                "ai_credits": "AI 积分",
+                "subscription": "订阅",
+                "security": "安全",
+                "digest": "摘要",
+                "system": "系统"
+            },
+            "markRead": "标为已读",
+            "showOlder": "显示更早的通知",
+            "loadFailed": "无法加载您的通知。请检查网络连接，然后重试。",
+            "olderFailed": "无法加载更早的通知。请重试。",
+            "tryAgain": "重试",
+            "markReadFailed": "无法将该通知标为已读。请重试。",
+            "markAllReadFailed": "无法将全部通知标为已读。请重试。",
+            "empty": {
+                "all": "还没有通知。",
+                "filtered": "没有符合此筛选条件的通知。",
+                "showAll": "显示所有通知"
+            }
+        },
         "getSetUp": {
             "title": "开始设置",
             "done": "已完成",

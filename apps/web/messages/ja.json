@@ -16488,6 +16488,40 @@
             "confirmRemove": "「{name}」を許可リストから削除しますか？",
             "changeFailed": "許可リストを変更できませんでした。もう一度お試しください。"
         },
+        "notificationsPage": {
+            "title": "通知",
+            "subtitle": "受け取ったすべての通知を新しい順に表示します。",
+            "openAll": "すべての通知",
+            "filter": {
+                "label": "表示",
+                "all": "すべて",
+                "unread": "未読"
+            },
+            "category": {
+                "label": "カテゴリ",
+                "all": "すべてのカテゴリ",
+                "generation": "生成",
+                "agent": "エージェント",
+                "task": "タスク",
+                "ai_credits": "AI クレジット",
+                "subscription": "サブスクリプション",
+                "security": "セキュリティ",
+                "digest": "ダイジェスト",
+                "system": "システム"
+            },
+            "markRead": "既読にする",
+            "showOlder": "以前の通知を表示",
+            "loadFailed": "通知を読み込めませんでした。接続を確認して、もう一度お試しください。",
+            "olderFailed": "以前の通知を読み込めませんでした。もう一度お試しください。",
+            "tryAgain": "もう一度試す",
+            "markReadFailed": "通知を既読にできませんでした。もう一度お試しください。",
+            "markAllReadFailed": "すべての通知を既読にできませんでした。もう一度お試しください。",
+            "empty": {
+                "all": "通知はまだありません。",
+                "filtered": "このフィルターに一致する通知はありません。",
+                "showAll": "すべての通知を表示"
+            }
+        },
         "getSetUp": {
             "title": "はじめの設定",
             "done": "完了",

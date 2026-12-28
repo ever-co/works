@@ -1,12 +1,9 @@
 'use client';
 
-import { TextArrow } from '@/components/ui/text-arrow';
 import { useRouter } from '@/i18n/navigation';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslations } from 'next-intl';
-import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
-import { NOTIFICATION_TYPE_STYLES } from '@/lib/utils/notification-styles';
 import { Notification } from '@/lib/api/notifications';
 import {
     getNotifications,
@@ -16,8 +13,14 @@ import {
     dismissNotification,
 } from '@/app/actions/notifications';
 import { toast } from 'sonner';
-import { Bell, X } from 'lucide-react';
+import { Bell } from 'lucide-react';
 import { Tooltip } from '@/components/ui/tooltip';
+import { NotificationItem } from '@/components/notifications/NotificationItem';
+import { isSafeNavTarget } from '@/components/notifications/safe-nav-target';
+import {
+    announceNotificationsChange,
+    onNotificationsChange,
+} from '@/components/notifications/notifications-changed';
 import { HeaderCountBadge } from './HeaderCountBadge';
 import { ROUTES } from '@/lib/constants';
 
@@ -27,115 +30,9 @@ interface NotificationDropdownProps {
 
 const POLL_INTERVAL = 30000; // 30 seconds
 
-// Security: notification.actionUrl is server-sourced and only ever meant to be a
-// relative in-app path (e.g. "/works/123", "/settings"). Guard router.push against
-// open redirect: accept only same-origin absolute URLs or single-leading-slash
-// relative paths, rejecting protocol-relative ("//evil.com"), backslash-obfuscated
-// ("/\evil.com") and any other-origin/scheme target a compromised writer could inject.
-function isSafeNavTarget(raw: string): boolean {
-    const url = raw.trim();
-    if (!url) return false;
-    if (url.startsWith('/')) {
-        return !url.startsWith('//') && !url.startsWith('/\\');
-    }
-    try {
-        return new URL(url).origin === window.location.origin;
-    } catch {
-        return false;
-    }
-}
-
-function NotificationItem({
-    notification,
-    onMarkAsRead,
-    onDismiss,
-    onNavigate,
-    dismissLabel,
-}: {
-    notification: Notification;
-    onMarkAsRead: (id: string) => void;
-    onDismiss: (id: string) => void;
-    onNavigate: (url: string) => void;
-    dismissLabel: string;
-}) {
-    const styles = NOTIFICATION_TYPE_STYLES[notification.type];
-    const relativeTimeText = useRelativeTimeText();
-    const TypeIcon = styles.icon;
-
-    const handleClick = () => {
-        if (!notification.isRead) {
-            onMarkAsRead(notification.id);
-        }
-        if (notification.actionUrl) {
-            onNavigate(notification.actionUrl);
-        }
-    };
-
-    return (
-        <div
-            className={cn(
-                'p-3 cursor-pointer transition-colors border-s-2',
-                !notification.isRead
-                    ? [styles.dropdown.bg, styles.dropdown.border]
-                    : 'bg-transparent border-s-transparent',
-                'hover:bg-gray-50 dark:hover:bg-white/4',
-            )}
-            onClick={handleClick}
-        >
-            <div className="flex items-start gap-3">
-                <div className="flex-shrink-0 mt-0.5">
-                    <TypeIcon className={cn('w-4 h-4', styles.iconColor)} />
-                </div>
-                <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between gap-2">
-                        <p
-                            className={cn(
-                                'text-sm font-medium',
-                                !notification.isRead
-                                    ? 'text-text dark:text-text-dark'
-                                    : 'text-text-secondary dark:text-text-secondary-dark',
-                            )}
-                        >
-                            {notification.title}
-                        </p>
-                        {!notification.isPersistent && (
-                            <button
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    onDismiss(notification.id);
-                                }}
-                                className="flex-shrink-0 p-1 cursor-pointer rounded hover:bg-gray-200 dark:hover:bg-white/10"
-                                aria-label={dismissLabel}
-                                title={dismissLabel}
-                            >
-                                <X className="w-4 h-4 text-text-muted dark:text-text-muted-dark" />
-                            </button>
-                        )}
-                    </div>
-                    <p
-                        dir="auto"
-                        className="text-xs text-text-secondary dark:text-text-secondary-dark mt-1 line-clamp-2"
-                    >
-                        {notification.message}
-                    </p>
-                    <div className="flex items-center justify-between mt-2">
-                        <span className="text-xs text-text-muted dark:text-text-muted-dark">
-                            {relativeTimeText(notification.createdAt)}
-                        </span>
-                        {notification.actionUrl && notification.actionLabel && (
-                            <span className="text-xs font-medium text-primary dark:text-primary-dark">
-                                {notification.actionLabel} <TextArrow />
-                            </span>
-                        )}
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
-}
-
 export function NotificationDropdown({ className }: NotificationDropdownProps) {
     const t = useTranslations('dashboard.header');
+    const tPage = useTranslations('dashboard.notificationsPage');
     const tCommon = useTranslations('common.ui');
     const router = useRouter();
     const [isOpen, setIsOpen] = useState(false);
@@ -234,6 +131,12 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
         return () => clearInterval(interval);
     }, [fetchUnreadCount, surfaceNewAiCreditsToasts]);
 
+    // The page of all notifications reads and dismisses the same rows.
+    useEffect(
+        () => onNotificationsChange('page', () => void fetchUnreadCount()),
+        [fetchUnreadCount],
+    );
+
     // Fetch notifications when dropdown opens
     useEffect(() => {
         if (isOpen) {
@@ -274,6 +177,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                 prev.map((n) => (n.id === notificationId ? { ...n, isRead: true } : n)),
             );
             setUnreadCount((prev) => Math.max(0, prev - 1));
+            announceNotificationsChange('bell', { kind: 'read', id: notificationId });
         }
     };
 
@@ -282,6 +186,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
         if (result.success) {
             setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
             setUnreadCount(0);
+            announceNotificationsChange('bell', { kind: 'allRead' });
         }
     };
 
@@ -293,6 +198,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
             if (notification && !notification.isRead) {
                 setUnreadCount((prev) => Math.max(0, prev - 1));
             }
+            announceNotificationsChange('bell', { kind: 'dismissed', id: notificationId });
         } else {
             toast.error(result.error || t('notifications.dismissFailed'));
         }
@@ -387,7 +293,17 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                     </div>
 
                     {/* AW-13 — the way from the bell to choosing what reaches you. */}
-                    <div className="border-t border-border p-2 text-end dark:border-border-dark">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border p-2 dark:border-border-dark">
+                        <a
+                            href={ROUTES.DASHBOARD_NOTIFICATIONS}
+                            onClick={(e) => {
+                                e.preventDefault();
+                                handleNavigate(ROUTES.DASHBOARD_NOTIFICATIONS);
+                            }}
+                            className="text-xs text-primary dark:text-primary-dark hover:underline"
+                        >
+                            {tPage('openAll')}
+                        </a>
                         <a
                             href={ROUTES.DASHBOARD_SETTINGS_NOTIFICATIONS}
                             onClick={(e) => {

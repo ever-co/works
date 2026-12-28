@@ -16488,6 +16488,40 @@
             "confirmRemove": "Remover \"{name}\" da lista de plugins permitidos?",
             "changeFailed": "Não foi possível alterar a lista de plugins permitidos. Tente novamente."
         },
+        "notificationsPage": {
+            "title": "Notificações",
+            "subtitle": "Tudo o que foi notificado a você, do mais recente ao mais antigo.",
+            "openAll": "Todas as notificações",
+            "filter": {
+                "label": "Mostrar",
+                "all": "Todas",
+                "unread": "Não lidas"
+            },
+            "category": {
+                "label": "Categoria",
+                "all": "Todas as categorias",
+                "generation": "Geração",
+                "agent": "Agentes",
+                "task": "Tarefas",
+                "ai_credits": "Créditos de IA",
+                "subscription": "Assinatura",
+                "security": "Segurança",
+                "digest": "Resumos",
+                "system": "Sistema"
+            },
+            "markRead": "Marcar como lida",
+            "showOlder": "Mostrar mais antigas",
+            "loadFailed": "Não foi possível carregar suas notificações. Verifique sua conexão e tente novamente.",
+            "olderFailed": "Não foi possível carregar as notificações mais antigas. Tente novamente.",
+            "tryAgain": "Tentar novamente",
+            "markReadFailed": "Não foi possível marcar a notificação como lida. Tente novamente.",
+            "markAllReadFailed": "Não foi possível marcar as notificações como lidas. Tente novamente.",
+            "empty": {
+                "all": "Ainda não há notificações.",
+                "filtered": "Nenhuma notificação corresponde a este filtro.",
+                "showAll": "Mostrar todas as notificações"
+            }
+        },
         "getSetUp": {
             "title": "Primeiros passos",
             "done": "Feito",

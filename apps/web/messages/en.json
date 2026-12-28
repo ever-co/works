@@ -16536,6 +16536,40 @@
             "confirmRemove": "Remove \"{name}\" from the allowlist?",
             "changeFailed": "The allowlist couldn't be changed. Please try again."
         },
+        "notificationsPage": {
+            "title": "Notifications",
+            "subtitle": "Everything you were notified about, newest first.",
+            "openAll": "All notifications",
+            "filter": {
+                "label": "Show",
+                "all": "All",
+                "unread": "Unread"
+            },
+            "category": {
+                "label": "Category",
+                "all": "All categories",
+                "generation": "Generation",
+                "agent": "Agents",
+                "task": "Tasks",
+                "ai_credits": "AI credits",
+                "subscription": "Subscription",
+                "security": "Security",
+                "digest": "Digests",
+                "system": "System"
+            },
+            "markRead": "Mark as read",
+            "showOlder": "Show older",
+            "loadFailed": "Your notifications could not be loaded. Check your connection, then try again.",
+            "olderFailed": "Older notifications could not be loaded. Try again.",
+            "tryAgain": "Try again",
+            "markReadFailed": "The notification could not be marked as read. Try again.",
+            "markAllReadFailed": "The notifications could not be marked as read. Try again.",
+            "empty": {
+                "all": "No notifications yet.",
+                "filtered": "No notifications match this filter.",
+                "showAll": "Show all notifications"
+            }
+        },
         "getSetUp": {
             "title": "Get set up",
             "done": "Done",
