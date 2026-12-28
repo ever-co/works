@@ -1,7 +1,6 @@
 'use client';
 
 import { useMemo, useState, useTransition } from 'react';
-import { HelpLink } from '@/components/help/HelpLink';
 import { Bot, Network, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
@@ -13,13 +12,14 @@ import {
     buildAttachmentRefs,
     type ComposerAttachment,
 } from '@/components/common/PromptComposer';
-import { useAgentStatusPolling } from '@/lib/hooks/use-agent-status-polling';
 import { useStartFromPrompt } from '@/lib/hooks/use-start-from-prompt';
-import { AgentCard } from './AgentCard';
 import { AgentTemplateChips } from './AgentTemplateChips';
+import { AgentsCatalog } from './AgentsCatalog';
 import { PageHeader } from '@/components/common/PageHeader';
 import type { Agent } from '@/lib/api/agents';
 import type { AstTemplateEntry } from '@/lib/api/agent-templates';
+import { NO_AGENTS_LIST_FILTERS, type AgentsListFilters } from '@/lib/agents-list-filters';
+import type { RecordListView } from '@/lib/record-visibility';
 
 /**
  * Agents catalog page client. Brings the Agents page to parity with
@@ -28,7 +28,7 @@ import type { AstTemplateEntry } from '@/lib/api/agent-templates';
  * agent-template quick-pick chips below the input, and an `Or` block
  * with `+ Create Agent Manually` (the relabelled former `+ New Agent`,
  * moved out of the header per the operator request) for the manual
- * wizard. The existing AgentCard grid stays below, unchanged.
+ * wizard. The Agent cards with their filters are the `AgentsCatalog` below.
  *
  * Spec: docs/specs/features/agent-prompt-first-creation/spec.md
  */
@@ -68,9 +68,24 @@ export interface AgentsListProps {
     templates?: ReadonlyArray<AstTemplateEntry>;
     /** The user's own templates ("Your templates" section). */
     userTemplates?: ReadonlyArray<AstTemplateEntry>;
+    /** How many Agents match in all; `agents` is the first part of them. */
+    total?: number;
+    /** The tab the Agents were read for, so that "Load more" reads the same one. */
+    view?: RecordListView;
+    filters?: AgentsListFilters;
+    /** The Agents could not be read. */
+    failed?: boolean;
 }
 
-export function AgentsList({ agents, templates = [], userTemplates = [] }: AgentsListProps) {
+export function AgentsList({
+    agents,
+    templates = [],
+    userTemplates = [],
+    total = agents.length,
+    view = 'mine',
+    filters = NO_AGENTS_LIST_FILTERS,
+    failed = false,
+}: AgentsListProps) {
     const t = useTranslations('dashboard.agentsPage');
     // The composer restarts its typing animation whenever this list changes, so it is kept stable.
     const placeholderExamples = useMemo(
@@ -82,9 +97,6 @@ export function AgentsList({ agents, templates = [], userTemplates = [] }: Agent
     const [prompt, setPrompt] = useState('');
     const [attachments, setAttachments] = useState<ReadonlyArray<ComposerAttachment>>([]);
     const [submitting, startSubmit] = useTransition();
-    const agentIds = useMemo(() => agents.map((agent) => agent.id), [agents]);
-    const { statuses, isLoading: isLoadingStatuses } = useAgentStatusPolling(agentIds);
-    const statusWhileMissing = isLoadingStatuses ? null : undefined;
 
     const submit = () => {
         const description = prompt.trim();
@@ -201,29 +213,13 @@ export function AgentsList({ agents, templates = [], userTemplates = [] }: Agent
                 </Button>
             </div>
 
-            {agents.length === 0 ? (
-                <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-6">
-                    <p className="text-sm text-text dark:text-text-dark">{t('empty.title')}</p>
-                    <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1 max-w-2xl">
-                        {t('empty.subtitle')}
-                    </p>
-                    <HelpLink
-                        target="agents#creating-an-agent"
-                        variant="emptyState"
-                        className="mt-3"
-                    />
-                </div>
-            ) : (
-                <div className="grid grid-cols-1 @lg/main:grid-cols-2 @3xl/main:grid-cols-3 gap-4">
-                    {agents.map((a) => (
-                        <AgentCard
-                            key={a.id}
-                            agent={a}
-                            liveStatus={statuses.get(a.id) ?? statusWhileMissing}
-                        />
-                    ))}
-                </div>
-            )}
+            <AgentsCatalog
+                agents={agents}
+                total={total}
+                view={view}
+                filters={filters}
+                failed={failed}
+            />
         </div>
     );
 }
