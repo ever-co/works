@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { unstable_rethrow } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { inboxAPI } from '@/lib/api/inbox';
 import {
@@ -6,8 +7,10 @@ import {
     parseDecisionFilters,
     type InboxDecision,
     type InboxDecisionCounts,
-    type InboxDecisionFilters,
+    type InboxDecisionTab,
     type InboxItem,
+    type LinkedDecision,
+    type LinkedMessage,
 } from '@/lib/api/inbox.shared';
 import { loadErrorText } from '@/lib/api/load-error-text';
 import { InboxClient, InboxDecisionsClient, type InboxView } from '@/components/inbox';
@@ -47,22 +50,46 @@ function firstParam(value: string | string[] | undefined): string | undefined {
 }
 
 /**
- * The first page with the linked decision on top when it ranks further down, so that a link never
- * opens another decision in its place. One that is gone or answered leaves the page as it is.
+ * The linked decision when the first page does not hold it, whatever filters are on. An open one is
+ * always shown; one that was answered or archived only in its own tab.
  */
-async function withLinkedDecision(
-    firstPage: InboxDecision[],
-    filters: InboxDecisionFilters,
-    linkedId: string | undefined,
-): Promise<InboxDecision[]> {
-    const isListed = firstPage.some((row) => row.id === linkedId);
-    if (!linkedId || isListed) return firstPage;
+async function readLinkedDecision(id: string, tab: InboxDecisionTab): Promise<LinkedDecision> {
     try {
-        const linked = await inboxAPI.listDecisions({ ...filters, id: linkedId, limit: 1 });
-        return [...(linked?.data ?? []), ...firstPage];
-    } catch {
-        return firstPage;
+        const item = await inboxAPI.get(id);
+        if (!item) return { id, state: 'gone' };
+
+        const isShownHere = item.status === 'open' || item.status === tab;
+        if (isShownHere) {
+            // Only the list knows what the decision is about: the Agent, the Task, what waits on it.
+            const found = await inboxAPI.listDecisions({ tab: item.status, id, limit: 1 });
+            const decision = found?.data?.[0];
+            if (!decision) return { id, state: 'gone' };
+            return { id, state: 'shown', decision };
+        }
+        if (item.status === 'answered') {
+            return { id, state: 'answered', answeredAt: item.answeredAt ?? item.updatedAt };
+        }
+        return { id, state: 'archived' };
+    } catch (error) {
+        unstable_rethrow(error);
+        return { id, state: 'failed' };
     }
+}
+
+/** The linked message when the rows on the page do not hold it. */
+async function readLinkedMessage(id: string): Promise<LinkedMessage> {
+    try {
+        const item = await inboxAPI.get(id);
+        if (!item) return { id, state: 'gone' };
+        return { id, state: 'shown', item };
+    } catch (error) {
+        unstable_rethrow(error);
+        return { id, state: 'failed' };
+    }
+}
+
+function isListed(rows: ReadonlyArray<{ id: string }>, id: string): boolean {
+    return rows.some((row) => row.id === id);
 }
 
 /**
@@ -102,12 +129,9 @@ export default async function InboxPage({ searchParams }: { searchParams: InboxS
                 ...filters,
                 limit: INBOX_DECISION_PAGE_SIZE,
             });
-            const firstPage = result?.data ?? [];
-            total = result?.meta?.total ?? firstPage.length;
+            decisions = result?.data ?? [];
+            total = result?.meta?.total ?? decisions.length;
             nextCursor = result?.meta?.nextCursor;
-            decisions = nextCursor
-                ? await withLinkedDecision(firstPage, filters, selectedId)
-                : firstPage;
             if (result?.meta) {
                 counts = {
                     open: result.meta.openCount,
@@ -118,6 +142,10 @@ export default async function InboxPage({ searchParams }: { searchParams: InboxS
         } catch (err) {
             decisionsError = await loadErrorText(err);
         }
+        let linked: LinkedDecision | null = null;
+        if (selectedId && !decisionsError && !isListed(decisions, selectedId)) {
+            linked = await readLinkedDecision(selectedId, filters.tab);
+        }
         return (
             <InboxDecisionsClient
                 decisions={decisions}
@@ -126,6 +154,7 @@ export default async function InboxPage({ searchParams }: { searchParams: InboxS
                 nextCursor={nextCursor}
                 filters={filters}
                 selectedId={selectedId}
+                linked={linked}
                 loadError={decisionsError}
             />
         );
@@ -150,6 +179,10 @@ export default async function InboxPage({ searchParams }: { searchParams: InboxS
     } catch (err) {
         loadError = await loadErrorText(err);
     }
+    let linked: LinkedMessage | null = null;
+    if (selectedId && !loadError && !isListed(items, selectedId)) {
+        linked = await readLinkedMessage(selectedId);
+    }
 
     return (
         <InboxClient
@@ -158,6 +191,7 @@ export default async function InboxPage({ searchParams }: { searchParams: InboxS
             view={view}
             fleetOnly={fleetOnly}
             selectedId={selectedId}
+            linked={linked}
             loadError={loadError}
         />
     );
