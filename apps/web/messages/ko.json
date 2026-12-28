@@ -3363,7 +3363,16 @@
                 "errorOpenTable": "대신 테이블 보기 열기",
                 "columnErrorTitle": "이 열을 불러오지 못했습니다.",
                 "transitionFailed": "이 작업을 이동하지 못했습니다.",
-                "dropRefusedCancelled": "취소된 작업은 대기열 또는 할 일로만 다시 열 수 있습니다."
+                "dropRefusedCancelled": "취소된 작업은 대기열 또는 할 일로만 다시 열 수 있습니다.",
+                "waitingForYou": "{count, plural, =1 {내 답변 대기} other {내 답변 대기 (#)}}",
+                "waitingForYouTitle": "받은편지함에서 가장 오래 기다린 결정 열기",
+                "stalled": "{days, plural, other {#일}} 동안 변화 없음",
+                "stalledTitle": "진행 중이지만 실행 중인 작업이 없습니다. 마지막 변경: {date}.",
+                "waitingOnYou": "내 답변 대기 {count}개",
+                "waitingOnYouUnknown": "내 답변 대기: 개수를 확인하지 못함",
+                "waitingShowOnly": "내 결정을 기다리는 작업만 표시",
+                "waitingShowAll": "모든 작업 다시 표시",
+                "waitingNone": "내 결정을 기다리는 작업이 없습니다."
             },
             "runChip": {
                 "queued": "대기 중",
@@ -3371,7 +3380,9 @@
                 "completed": "완료",
                 "failed": "실패",
                 "cancelled": "취소됨",
-                "tokens": "토큰 {count}개"
+                "tokens": "토큰 {count}개",
+                "awaitingInput": "대기 중",
+                "awaitingInputTitle": "이 실행은 질문에서 멈췄습니다. 답변이 있으면 계속됩니다."
             },
             "branch": {
                 "section": "브랜치",

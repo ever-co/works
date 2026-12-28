@@ -3363,7 +3363,16 @@
                 "errorOpenTable": "Bunun yerine Tablo görünümünü aç",
                 "columnErrorTitle": "Bu sütun yüklenemedi.",
                 "transitionFailed": "Bu Görev taşınamadı.",
-                "dropRefusedCancelled": "İptal edilen bir Görev yalnızca “Bekleyenler” veya “Yapılacak” sütununda yeniden açılabilir."
+                "dropRefusedCancelled": "İptal edilen bir Görev yalnızca “Bekleyenler” veya “Yapılacak” sütununda yeniden açılabilir.",
+                "waitingForYou": "{count, plural, =1 {Sizi bekliyor} other {Sizi bekliyor (#)}}",
+                "waitingForYouTitle": "Gelen kutusunda en uzun süredir bekleyen kararı aç",
+                "stalled": "{days, plural, one {# gündür} other {# gündür}} hareket yok",
+                "stalledTitle": "Devam ediyor, ancak çalışan bir şey yok. Son değişiklik: {date}.",
+                "waitingOnYou": "{count} görev sizi bekliyor",
+                "waitingOnYouUnknown": "Sizi bekleyenler: sayılamadı",
+                "waitingShowOnly": "Yalnızca kararınızı bekleyen görevleri göster",
+                "waitingShowAll": "Tüm görevleri yeniden göster",
+                "waitingNone": "Kararınızı bekleyen görev yok."
             },
             "runChip": {
                 "queued": "Sırada",
@@ -3371,7 +3380,9 @@
                 "completed": "Tamamlandı",
                 "failed": "Başarısız",
                 "cancelled": "İptal edildi",
-                "tokens": "Token: {count}"
+                "tokens": "Token: {count}",
+                "awaitingInput": "Bekliyor",
+                "awaitingInputTitle": "Bu çalıştırma bir soruda durdu. Soru yanıtlanınca devam eder."
             },
             "branch": {
                 "section": "Dal",

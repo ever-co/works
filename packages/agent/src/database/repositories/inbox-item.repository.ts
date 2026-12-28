@@ -35,6 +35,11 @@ import {
     buildCaseInsensitiveLikeClause,
     prepareCaseInsensitiveContainsPattern,
 } from '../utils/db.utils';
+import {
+    OPEN_TASK_DECISION_ALIAS,
+    OPEN_TASK_DECISION_TASK_ID,
+    withOpenTaskDecisions,
+} from './open-task-decisions.query';
 
 export interface CreateInboxItemInput {
     userId: string;
@@ -163,6 +168,12 @@ export interface InboxDecisionCountsRow {
     open: number;
     blocking: number;
     lastRaisedAt: Date | null;
+}
+
+/** What waits for one user on one Task: how many open decisions, and the one that waits longest. */
+export interface OpenTaskDecisions {
+    count: number;
+    firstId: string;
 }
 
 /**
@@ -558,6 +569,38 @@ export class InboxItemRepository {
             blocking: asNumber(raw?.blocking) ?? 0,
             lastRaisedAt: latest?.createdAt ?? null,
         };
+    }
+
+    /**
+     * Task board: the open decisions of these Tasks, in ONE read however many cards the page
+     * holds. A Task with none has no entry. The oldest comes first, so `firstId` is the
+     * decision that has waited longest.
+     */
+    async findOpenDecisionsByTask(
+        userId: string,
+        taskIds: readonly string[],
+    ): Promise<Map<string, OpenTaskDecisions>> {
+        const byTask = new Map<string, OpenTaskDecisions>();
+        if (taskIds.length === 0) return byTask;
+        const query = this.repository.createQueryBuilder(OPEN_TASK_DECISION_ALIAS);
+        const rows = await withOpenTaskDecisions(query, userId)
+            .select('openDecision.id', 'decisionId')
+            .addSelect(OPEN_TASK_DECISION_TASK_ID, 'taskId')
+            .andWhere(`${OPEN_TASK_DECISION_TASK_ID} IN (:...boardTaskIds)`, {
+                boardTaskIds: [...taskIds],
+            })
+            .orderBy('openDecision.createdAt', 'ASC')
+            .addOrderBy('openDecision.id', 'ASC')
+            .getRawMany<{ decisionId: string; taskId: string }>();
+        for (const row of rows) {
+            const known = byTask.get(row.taskId);
+            if (known) {
+                known.count += 1;
+                continue;
+            }
+            byTask.set(row.taskId, { count: 1, firstId: row.decisionId });
+        }
+        return byTask;
     }
 
     /**

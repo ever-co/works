@@ -3363,7 +3363,16 @@
                 "errorOpenTable": "इसके बजाय तालिका व्यू खोलें",
                 "columnErrorTitle": "यह कॉलम लोड नहीं हो सका।",
                 "transitionFailed": "यह टास्क दूसरे कॉलम में नहीं ले जाया जा सका।",
-                "dropRefusedCancelled": "रद्द किए गए टास्क को केवल “बैकलॉग” या “करने के लिए” में ही फिर से खोला जा सकता है।"
+                "dropRefusedCancelled": "रद्द किए गए टास्क को केवल “बैकलॉग” या “करने के लिए” में ही फिर से खोला जा सकता है।",
+                "waitingForYou": "{count, plural, =1 {आपकी प्रतीक्षा में} other {आपकी प्रतीक्षा में (#)}}",
+                "waitingForYouTitle": "इनबॉक्स में सबसे लंबे समय से प्रतीक्षा कर रहा निर्णय खोलें",
+                "stalled": "{days, plural, one {# दिन} other {# दिनों}} से कोई हलचल नहीं",
+                "stalledTitle": "प्रगति में है, लेकिन कुछ भी चल नहीं रहा। अंतिम बदलाव: {date}.",
+                "waitingOnYou": "{count} आपकी प्रतीक्षा में",
+                "waitingOnYouUnknown": "आपकी प्रतीक्षा में: गिना नहीं जा सका",
+                "waitingShowOnly": "केवल वे टास्क दिखाएं जो आपके निर्णय की प्रतीक्षा में हैं",
+                "waitingShowAll": "सभी टास्क फिर से दिखाएं",
+                "waitingNone": "कोई टास्क आपके निर्णय की प्रतीक्षा में नहीं है।"
             },
             "runChip": {
                 "queued": "कतार में",
@@ -3371,7 +3380,9 @@
                 "completed": "पूर्ण",
                 "failed": "विफल",
                 "cancelled": "रद्द",
-                "tokens": "टोकन: {count}"
+                "tokens": "टोकन: {count}",
+                "awaitingInput": "प्रतीक्षा में",
+                "awaitingInputTitle": "यह रन एक प्रश्न पर रुका है। उत्तर मिलते ही यह आगे बढ़ेगा।"
             },
             "branch": {
                 "section": "ब्रांच",

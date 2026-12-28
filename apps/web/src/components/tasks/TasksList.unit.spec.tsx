@@ -321,6 +321,70 @@ describe('TasksList — board options on the /tasks board', () => {
     });
 });
 
+describe('TasksList — what waits for the person looking at the board', () => {
+    const counter = () => screen.getByTestId('task-board-waiting');
+    const board = (query: TaskBoardQuery, waitingOnYou: number | null, cards: Task[] = []) => (
+        <TasksList
+            tasks={[]}
+            view="board"
+            board={boardData(query, cards, { counters: { waitingOnYou } })}
+        />
+    );
+
+    beforeEach(() => {
+        replace.mockReset();
+        search = 'view=board&label=pricing';
+    });
+
+    it('counts the waiting Tasks and narrows the board to them, keeping the other filters', () => {
+        render(wrap(board({}, 3)));
+        expect(counter()).toHaveTextContent('3 waiting on you');
+        expect(counter()).toHaveAttribute('aria-pressed', 'false');
+
+        fireEvent.click(counter());
+
+        expect(counter()).toHaveAttribute('aria-pressed', 'true');
+        expect(lastReplaceUrl().searchParams.get('waiting')).toBe('1');
+        expect(lastReplaceUrl().searchParams.get('label')).toBe('pricing');
+    });
+
+    it('takes the filter off again, and leaves it behind when another view opens', () => {
+        search = 'view=board&waiting=1';
+        render(wrap(board({ waitingOnYou: true }, 1, [task()])));
+        expect(counter()).toHaveAttribute('aria-pressed', 'true');
+
+        fireEvent.click(counter());
+        expect(lastReplaceUrl().searchParams.has('waiting')).toBe(false);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Table' }));
+        expect(lastReplaceUrl().searchParams.has('waiting')).toBe(false);
+    });
+
+    it('says when nothing waits, and when it could not be counted', () => {
+        const { rerender } = render(wrap(board({ waitingOnYou: true }, 0)));
+        expect(screen.getByText('No Task is waiting for your decision.')).toBeInTheDocument();
+
+        rerender(wrap(board({}, 0)));
+        expect(counter()).toBeDisabled();
+
+        rerender(wrap(board({}, null)));
+        expect(counter()).toHaveTextContent('Waiting on you: not counted');
+    });
+
+    it('does not claim that nothing waits while a column could not be loaded', () => {
+        const data = boardData({ waitingOnYou: true }, [], { counters: { waitingOnYou: 1 } });
+        const [first, ...others] = data.result!.columns;
+        const partial = { ...data.result!, columns: [{ ...first, failed: true }, ...others] };
+        render(wrap(<TasksList tasks={[]} view="board" board={{ ...data, result: partial }} />));
+        expect(screen.queryByText('No Task is waiting for your decision.')).toBeNull();
+    });
+
+    it('shows no counter for an API that does not count yet', () => {
+        render(wrap(<TasksList tasks={[]} view="board" board={boardData({})} />));
+        expect(screen.queryByTestId('task-board-waiting')).toBeNull();
+    });
+});
+
 describe('TasksList — board order on a scoped Mission / Work / Idea list', () => {
     beforeEach(() => {
         replace.mockReset();

@@ -227,6 +227,7 @@ export async function listTasksWithRunsAction(
         ...query,
         limit: Math.min(200, query.limit ?? 200),
         includeRun: true,
+        includeDecisions: true,
     });
     return result.data;
 }

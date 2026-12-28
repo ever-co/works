@@ -3341,7 +3341,9 @@
                 "completed": "Completed",
                 "failed": "Failed",
                 "cancelled": "Cancelled",
-                "tokens": "{count} tokens"
+                "tokens": "{count} tokens",
+                "awaitingInput": "Waiting",
+                "awaitingInputTitle": "This run stopped on a question. It goes on once the question is answered."
             },
             "list": {
                 "newTask": "New Task",
@@ -3647,7 +3649,16 @@
                 "errorOpenTable": "Open the Table view instead",
                 "columnErrorTitle": "Couldn't load this column.",
                 "transitionFailed": "Couldn't move this Task.",
-                "dropRefusedCancelled": "A cancelled Task can only be reopened into Backlog or Todo."
+                "dropRefusedCancelled": "A cancelled Task can only be reopened into Backlog or Todo.",
+                "waitingForYou": "{count, plural, =1 {Waiting for you} other {Waiting for you (#)}}",
+                "waitingForYouTitle": "Open the decision that has waited longest in your Inbox",
+                "stalled": "No movement for {days, plural, one {# day} other {# days}}",
+                "stalledTitle": "In progress, but nothing is running. Last change: {date}.",
+                "waitingOnYou": "{count} waiting on you",
+                "waitingOnYouUnknown": "Waiting on you: not counted",
+                "waitingShowOnly": "Show only Tasks that wait for your decision",
+                "waitingShowAll": "Show all Tasks again",
+                "waitingNone": "No Task is waiting for your decision."
             },
             "gateChip": {
                 "green": "Gate passed",

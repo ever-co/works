@@ -3363,7 +3363,16 @@
                 "errorOpenTable": "เปิดมุมมองตารางแทน",
                 "columnErrorTitle": "โหลดคอลัมน์นี้ไม่สำเร็จ",
                 "transitionFailed": "ย้ายงานนี้ไม่สำเร็จ",
-                "dropRefusedCancelled": "งานที่ถูกยกเลิกเปิดใหม่ได้เฉพาะไปที่ “งานที่รอดำเนินการ” หรือ “ต้องทำ” เท่านั้น"
+                "dropRefusedCancelled": "งานที่ถูกยกเลิกเปิดใหม่ได้เฉพาะไปที่ “งานที่รอดำเนินการ” หรือ “ต้องทำ” เท่านั้น",
+                "waitingForYou": "{count, plural, =1 {รอคุณอยู่} other {รอคุณอยู่ (#)}}",
+                "waitingForYouTitle": "เปิดการตัดสินใจที่รอนานที่สุดในกล่องจดหมายเข้า",
+                "stalled": "ไม่มีความเคลื่อนไหวมา {days, plural, other {# วัน}}",
+                "stalledTitle": "กำลังดำเนินการ แต่ไม่มีอะไรทำงานอยู่ เปลี่ยนแปลงล่าสุด: {date}",
+                "waitingOnYou": "{count} รายการรอคุณอยู่",
+                "waitingOnYouUnknown": "รอคุณอยู่: นับไม่ได้",
+                "waitingShowOnly": "แสดงเฉพาะงานที่รอการตัดสินใจของคุณ",
+                "waitingShowAll": "แสดงงานทั้งหมดอีกครั้ง",
+                "waitingNone": "ไม่มีงานที่รอการตัดสินใจของคุณ"
             },
             "runChip": {
                 "queued": "อยู่ในคิว",
@@ -3371,7 +3380,9 @@
                 "completed": "เสร็จสิ้น",
                 "failed": "ล้มเหลว",
                 "cancelled": "ยกเลิกแล้ว",
-                "tokens": "{count} โทเค็น"
+                "tokens": "{count} โทเค็น",
+                "awaitingInput": "รอคำตอบ",
+                "awaitingInputTitle": "การรันนี้หยุดอยู่ที่คำถาม และจะทำงานต่อเมื่อมีคำตอบ"
             },
             "branch": {
                 "section": "แบรนช์",

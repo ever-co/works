@@ -3394,7 +3394,16 @@
                 "errorOpenTable": "Ouvrir plutôt la vue Tableau",
                 "columnErrorTitle": "Impossible de charger cette colonne.",
                 "transitionFailed": "Impossible de déplacer cette Tâche.",
-                "dropRefusedCancelled": "Une Tâche annulée ne peut être rouverte que dans « En attente » ou « À faire »."
+                "dropRefusedCancelled": "Une Tâche annulée ne peut être rouverte que dans « En attente » ou « À faire ».",
+                "waitingForYou": "{count, plural, =1 {Vous attend} other {Vous attend (#)}}",
+                "waitingForYouTitle": "Ouvrir dans la boîte de réception la décision qui attend depuis le plus longtemps",
+                "stalled": "Aucun mouvement depuis {days, plural, one {# jour} other {# jours}}",
+                "stalledTitle": "En cours, mais rien ne s'exécute. Dernier changement : {date}.",
+                "waitingOnYou": "{count, plural, one {# vous attend} other {# vous attendent}}",
+                "waitingOnYouUnknown": "Vous attendent : non compté",
+                "waitingShowOnly": "Afficher uniquement les tâches qui attendent votre décision",
+                "waitingShowAll": "Afficher à nouveau toutes les tâches",
+                "waitingNone": "Aucune tâche n'attend votre décision."
             },
             "runChip": {
                 "queued": "En file d’attente",
@@ -3402,7 +3411,9 @@
                 "completed": "Terminée",
                 "failed": "Échouée",
                 "cancelled": "Annulée",
-                "tokens": "Jetons : {count}"
+                "tokens": "Jetons : {count}",
+                "awaitingInput": "En attente",
+                "awaitingInputTitle": "Cette exécution s'est arrêtée sur une question. Elle reprend dès que la réponse est donnée."
             },
             "branch": {
                 "section": "Branche",

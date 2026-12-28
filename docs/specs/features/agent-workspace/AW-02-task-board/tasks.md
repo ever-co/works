@@ -366,6 +366,8 @@ Task's branch`, `n/m started`, `Transition failed`. - Every leaf name camelCase,
     - **Done when**: green.
 
 - [ ] **T26. Decision chip and the two header counters.** _(parallel with T24)_
+    - **Built**: the chip and `N waiting on you`. **Open**: `N done today` with its day
+      boundary below.
     - Chip with the open-decision count and an **Open decision** action, rendered in
       whatever column the Task's status puts it in.
     - Header: `N waiting on you` (clicking filters the board to exactly those) and
@@ -469,16 +471,15 @@ Task's branch`, `n/m started`, `Transition failed`. - Every leaf name camelCase,
 
 # PHASE 3 — Make it say when it is stuck
 
-- [ ] **T33. The stalled flag on the card.**
-    - Add `board.stalled` to the response (the predicate is already in the ordering
-      from T21) and the flag with its tooltip to `TaskBoardFlags`.
-    - The client recomputes with the **same** `isStalled()` from T2 so the flag and
-      the ordering cannot drift.
+- [x] **T33. The stalled flag on the card.**
+    - The flag with its tooltip is `TaskStallFlag` (`TaskAttentionChips.tsx`).
+    - The client computes it with the **same** `isTaskStalled()` the ordering uses, so the
+      flag and the ordering cannot drift and the response needs no field of its own.
     - **Test (e2e)**: 49 h with no live run is flagged; 47 h is not; 49 h with a
       running run is not; a `blocked` Task at any age is not.
     - **Done when**: green.
 
-- [ ] **T34. The stall sweep job.**
+- [x] **T34. The stall sweep job.**
     - Create `packages/tasks/src/tasks/trigger/task-stall-sweep.task.ts` following the
       shape of the existing `task-recurrence-dispatcher` and `task-pr-status-sync`
       tasks: `schedules.task({ id, cron: '17 */6 * * *', run })` spinning a transient
@@ -488,14 +489,15 @@ Task's branch`, `n/m started`, `Transition failed`. - Every leaf name camelCase,
     - **Done when**: the task is registered and a local invocation produces
       notifications for seeded stalled Tasks and none for fresh ones.
 
-- [ ] **T35. The `task_stalled` notification kind.**
+- [x] **T35. The `task_stalled` notification kind.**
     - Modify `packages/agent/src/tasks-domain/task-notification.service.ts`: add
       `task_stalled` to the existing kind→severity map (warning). **No migration** —
       `NotificationCategory.TASK` already exists and the column is a free `varchar`.
-    - `deduplicationKey = ${taskId}:stalled:${startedAt ?? updatedAt}` — this is what
+    - `deduplicationKey = task:${taskId}:task_stalled:since:${updatedAt}`: this is what
       makes "once per stalled streak" true with no new state, because the key changes
-      only when the Task moves.
-    - Add `notifications.taskStalled.title` / `.body` to `en.json` and run the locale-sync script.
+      only when the Task moves. `startedAt` stays the same when a Task moves and stops
+      again, so it cannot name a streak.
+    - Title and message are written on the server, like every other Task notice.
     - **Test**: two sweeps over the same stalled Task produce **one** notification; a
       Task that moves and stalls again produces a second.
     - **Done when**: green.

@@ -25,6 +25,8 @@ import {
     parseTasksBoardDoneWindow,
     resolveTasksBoardDoneWindow,
     resolveTasksBoardSort,
+    TASKS_BOARD_WAITING_ON,
+    TASKS_BOARD_WAITING_PARAM,
     TASKS_BOARD_DONE_PARAM,
     TASKS_BOARD_DONE_WINDOWS,
     TASKS_BOARD_SORT_PARAM,
@@ -38,6 +40,7 @@ import {
     TasksKanbanSkeleton,
     TasksKanbanView,
 } from './TasksKanbanView';
+import { TaskBoardWaitingCounter } from './TaskBoardWaitingCounter';
 import { TaskScopeRowMenu } from './TaskScopeRowMenu';
 import { TaskDeliveryChips } from './TaskDeliveryChips';
 import { LayoutGrid, Table2, Kanban, type LucideIcon } from 'lucide-react';
@@ -168,16 +171,19 @@ export function TasksList({
             ? (parseTasksBoardDoneWindow(board.query.terminalWindowDays) ??
               DEFAULT_TASKS_BOARD_DONE_WINDOW)
             : resolveTasksBoardDoneWindow(searchParams?.get(TASKS_BOARD_DONE_PARAM));
-    const optionsKey = `${urlSort}|${urlDone}`;
+    const urlWaiting = board?.query.waitingOnYou === true;
+    const optionsKey = `${urlSort}|${urlDone}|${urlWaiting}`;
     const [pendingOptions, setPendingOptions] = useState<{
         from: string;
         sort: TaskBoardSort;
         done: TasksBoardDoneWindow;
+        waiting: boolean;
     } | null>(null);
     const livePendingOptions =
         urlDriven && pendingOptions && pendingOptions.from === optionsKey ? pendingOptions : null;
     const sort: TaskBoardSort = urlDriven ? (livePendingOptions?.sort ?? urlSort) : localSort;
     const doneWindow: TasksBoardDoneWindow = livePendingOptions?.done ?? urlDone;
+    const waitingOnly = livePendingOptions?.waiting ?? urlWaiting;
 
     const pendingView = pending && pending.from === serverView ? pending.to : null;
     const view: ViewKey = urlDriven ? (pendingView ?? serverView) : localView;
@@ -189,18 +195,21 @@ export function TasksList({
             (view === 'board' && livePendingOptions !== null));
 
     const selectBoardOptions = useCallback(
-        (next: { sort?: TaskBoardSort; done?: TasksBoardDoneWindow }) => {
+        (next: { sort?: TaskBoardSort; done?: TasksBoardDoneWindow; waiting?: boolean }) => {
             if (!urlDriven) {
                 if (next.sort) setLocalSort(next.sort);
                 return;
             }
             const nextSort = next.sort ?? sort;
             const nextDone = next.done ?? doneWindow;
-            if (nextSort === sort && nextDone === doneWindow) return;
+            const nextWaiting = next.waiting ?? waitingOnly;
+            const sameOptions = nextSort === sort && nextDone === doneWindow;
+            if (sameOptions && nextWaiting === waitingOnly) return;
+            const backToUrlOptions = nextSort === urlSort && nextDone === urlDone;
             setPendingOptions(
-                nextSort === urlSort && nextDone === urlDone
+                backToUrlOptions && nextWaiting === urlWaiting
                     ? null
-                    : { from: optionsKey, sort: nextSort, done: nextDone },
+                    : { from: optionsKey, sort: nextSort, done: nextDone, waiting: nextWaiting },
             );
             const params = new URLSearchParams(searchParams?.toString() ?? '');
             // The options belong to the board, so the link names the board too.
@@ -212,11 +221,28 @@ export function TasksList({
             if (next.done !== undefined || nextDone !== urlDone) {
                 params.set(TASKS_BOARD_DONE_PARAM, String(nextDone));
             }
+            if (nextWaiting) {
+                params.set(TASKS_BOARD_WAITING_PARAM, TASKS_BOARD_WAITING_ON);
+            } else {
+                params.delete(TASKS_BOARD_WAITING_PARAM);
+            }
             startViewTransition(() => {
                 router.replace(`${pathname}?${params.toString()}`, { scroll: false });
             });
         },
-        [urlDriven, sort, doneWindow, urlSort, urlDone, optionsKey, searchParams, pathname, router],
+        [
+            urlDriven,
+            sort,
+            doneWindow,
+            waitingOnly,
+            urlSort,
+            urlDone,
+            urlWaiting,
+            optionsKey,
+            searchParams,
+            pathname,
+            router,
+        ],
     );
 
     const selectView = useCallback(
@@ -241,6 +267,8 @@ export function TasksList({
             params.set('view', next);
             // Offset paging belongs to the list views; the board pages per column.
             params.delete('offset');
+            // Cards and Table cannot apply it, so the link must not claim it.
+            if (next !== 'board') params.delete(TASKS_BOARD_WAITING_PARAM);
             startViewTransition(() => {
                 router.replace(`${pathname}?${params.toString()}`, { scroll: false });
             });
@@ -275,6 +303,9 @@ export function TasksList({
     const boardGrandTotal = boardResult
         ? boardResult.columns.reduce((sum, column) => sum + column.total, 0)
         : 0;
+    // A column that failed to load counts as 0: only a complete read can say that nothing waits.
+    const boardIsComplete = boardFailedStatuses.length === 0;
+    const nothingWaits = waitingOnly && boardIsComplete && boardGrandTotal === 0;
     const boardQuery = board?.query;
     const loadBoardColumn = useCallback(
         async (status: TaskStatus, offset: number) => {
@@ -404,6 +435,13 @@ export function TasksList({
                             }))}
                         />
                     )}
+                    {boardResult?.counters && (
+                        <TaskBoardWaitingCounter
+                            count={boardResult.counters.waitingOnYou}
+                            active={waitingOnly}
+                            onToggle={() => selectBoardOptions({ waiting: !waitingOnly })}
+                        />
+                    )}
                 </div>
             )}
 
@@ -422,6 +460,14 @@ export function TasksList({
                     <div className="space-y-4">
                         {boardGrandTotal === 0 && !board.filtersActive && (
                             <TasksKanbanEmptyNotice />
+                        )}
+                        {nothingWaits && (
+                            <p
+                                role="status"
+                                className="text-xs text-text-muted dark:text-text-muted-dark"
+                            >
+                                {t('board.waitingNone')}
+                            </p>
                         )}
                         <TasksKanbanView
                             tasks={boardTasks}

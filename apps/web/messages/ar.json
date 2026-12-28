@@ -3394,7 +3394,16 @@
                 "errorOpenTable": "فتح عرض الجدول بدلًا من ذلك",
                 "columnErrorTitle": "تعذّر تحميل هذا العمود.",
                 "transitionFailed": "تعذّر نقل هذه المهمة.",
-                "dropRefusedCancelled": "لا يمكن إعادة فتح مهمة ملغاة إلا في «قائمة الانتظار» أو «المطلوب إنجازه»."
+                "dropRefusedCancelled": "لا يمكن إعادة فتح مهمة ملغاة إلا في «قائمة الانتظار» أو «المطلوب إنجازه».",
+                "waitingForYou": "{count, plural, =1 {بانتظارك} other {بانتظارك (#)}}",
+                "waitingForYouTitle": "افتح القرار الأطول انتظارًا في صندوق الوارد",
+                "stalled": "بلا حركة منذ {days, plural, one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}",
+                "stalledTitle": "قيد التنفيذ، لكن لا شيء يعمل. آخر تغيير: {date}.",
+                "waitingOnYou": "{count} بانتظارك",
+                "waitingOnYouUnknown": "بانتظارك: تعذّر العد",
+                "waitingShowOnly": "عرض المهام التي تنتظر قرارك فقط",
+                "waitingShowAll": "عرض كل المهام من جديد",
+                "waitingNone": "لا توجد مهمة تنتظر قرارك."
             },
             "runChip": {
                 "queued": "في قائمة الانتظار",
@@ -3402,7 +3411,9 @@
                 "completed": "مكتمل",
                 "failed": "فشل",
                 "cancelled": "ملغى",
-                "tokens": "الرموز: {count}"
+                "tokens": "الرموز: {count}",
+                "awaitingInput": "بانتظار الرد",
+                "awaitingInputTitle": "توقف هذا التشغيل عند سؤال، ويستأنف بعد الإجابة عنه."
             },
             "branch": {
                 "section": "الفرع",

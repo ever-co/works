@@ -3363,7 +3363,16 @@
                 "errorOpenTable": "Buka tampilan Tabel saja",
                 "columnErrorTitle": "Tidak dapat memuat kolom ini.",
                 "transitionFailed": "Tidak dapat memindahkan Tugas ini.",
-                "dropRefusedCancelled": "Tugas yang dibatalkan hanya dapat dibuka kembali ke “Daftar tunggu” atau “Perlu dikerjakan”."
+                "dropRefusedCancelled": "Tugas yang dibatalkan hanya dapat dibuka kembali ke “Daftar tunggu” atau “Perlu dikerjakan”.",
+                "waitingForYou": "{count, plural, =1 {Menunggu Anda} other {Menunggu Anda (#)}}",
+                "waitingForYouTitle": "Buka keputusan yang paling lama menunggu di kotak masuk",
+                "stalled": "Tidak ada pergerakan selama {days, plural, other {# hari}}",
+                "stalledTitle": "Dalam proses, tetapi tidak ada yang berjalan. Perubahan terakhir: {date}.",
+                "waitingOnYou": "{count} menunggu Anda",
+                "waitingOnYouUnknown": "Menunggu Anda: tidak terhitung",
+                "waitingShowOnly": "Tampilkan hanya tugas yang menunggu keputusan Anda",
+                "waitingShowAll": "Tampilkan semua tugas lagi",
+                "waitingNone": "Tidak ada tugas yang menunggu keputusan Anda."
             },
             "runChip": {
                 "queued": "Dalam antrean",
@@ -3371,7 +3380,9 @@
                 "completed": "Selesai",
                 "failed": "Gagal",
                 "cancelled": "Dibatalkan",
-                "tokens": "Token: {count}"
+                "tokens": "Token: {count}",
+                "awaitingInput": "Menunggu",
+                "awaitingInputTitle": "Eksekusi ini berhenti pada sebuah pertanyaan. Eksekusi berlanjut setelah pertanyaan dijawab."
             },
             "branch": {
                 "section": "Cabang",

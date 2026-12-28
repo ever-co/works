@@ -3363,7 +3363,16 @@
                 "errorOpenTable": "代わりにテーブル表示を開く",
                 "columnErrorTitle": "この列を読み込めませんでした。",
                 "transitionFailed": "このタスクを移動できませんでした。",
-                "dropRefusedCancelled": "キャンセル済みのタスクを再開するときは、バックログか未着手にしか戻せません。"
+                "dropRefusedCancelled": "キャンセル済みのタスクを再開するときは、バックログか未着手にしか戻せません。",
+                "waitingForYou": "{count, plural, =1 {あなたの対応待ち} other {あなたの対応待ち (#)}}",
+                "waitingForYouTitle": "受信トレイで最も長く待っている判断を開く",
+                "stalled": "{days, plural, other {# 日間}}動きなし",
+                "stalledTitle": "進行中ですが、何も実行されていません。最終変更: {date}。",
+                "waitingOnYou": "あなたの対応待ち {count} 件",
+                "waitingOnYouUnknown": "あなたの対応待ち: 件数を取得できません",
+                "waitingShowOnly": "あなたの判断を待っているタスクだけを表示",
+                "waitingShowAll": "すべてのタスクを再び表示",
+                "waitingNone": "あなたの判断を待っているタスクはありません。"
             },
             "runChip": {
                 "queued": "待機中",
@@ -3371,7 +3380,9 @@
                 "completed": "完了",
                 "failed": "失敗",
                 "cancelled": "キャンセル済み",
-                "tokens": "{count} トークン"
+                "tokens": "{count} トークン",
+                "awaitingInput": "回答待ち",
+                "awaitingInputTitle": "この実行は質問で止まっています。回答があると再開します。"
             },
             "branch": {
                 "section": "ブランチ",

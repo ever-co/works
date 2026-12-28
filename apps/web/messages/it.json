@@ -3363,7 +3363,16 @@
                 "errorOpenTable": "Apri invece la vista Tabella",
                 "columnErrorTitle": "Impossibile caricare questa colonna.",
                 "transitionFailed": "Impossibile spostare questo Task.",
-                "dropRefusedCancelled": "Un Task annullato si può riaprire solo in «Backlog» o «Da fare»."
+                "dropRefusedCancelled": "Un Task annullato si può riaprire solo in «Backlog» o «Da fare».",
+                "waitingForYou": "{count, plural, =1 {Ti aspetta} other {Ti aspetta (#)}}",
+                "waitingForYouTitle": "Apri nella Inbox la decisione che aspetta da più tempo",
+                "stalled": "Nessun movimento da {days, plural, one {# giorno} other {# giorni}}",
+                "stalledTitle": "In corso, ma nulla è in esecuzione. Ultima modifica: {date}.",
+                "waitingOnYou": "{count, plural, one {# ti aspetta} other {# ti aspettano}}",
+                "waitingOnYouUnknown": "Ti aspettano: non conteggiati",
+                "waitingShowOnly": "Mostra solo i task che aspettano la tua decisione",
+                "waitingShowAll": "Mostra di nuovo tutti i task",
+                "waitingNone": "Nessun task aspetta la tua decisione."
             },
             "runChip": {
                 "queued": "In coda",
@@ -3371,7 +3380,9 @@
                 "completed": "Completata",
                 "failed": "Non riuscita",
                 "cancelled": "Annullata",
-                "tokens": "Token: {count}"
+                "tokens": "Token: {count}",
+                "awaitingInput": "In attesa",
+                "awaitingInputTitle": "Questa esecuzione si è fermata su una domanda. Riprende quando arriva la risposta."
             },
             "branch": {
                 "section": "Branch",

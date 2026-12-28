@@ -218,8 +218,14 @@ export class NotificationService {
     private isUniqueConstraintError(error: unknown): boolean {
         if (error && typeof error === 'object' && 'code' in error) {
             const code = (error as { code: string }).code;
-            // PostgreSQL: 23505, MySQL: ER_DUP_ENTRY (1062), SQLite: SQLITE_CONSTRAINT (19)
-            return code === '23505' || code === 'ER_DUP_ENTRY' || code === 'SQLITE_CONSTRAINT';
+            // PostgreSQL: 23505, MySQL: ER_DUP_ENTRY (1062), SQLite: SQLITE_CONSTRAINT (19), which
+            // better-sqlite3 reports by its extended name
+            return (
+                code === '23505' ||
+                code === 'ER_DUP_ENTRY' ||
+                code === 'SQLITE_CONSTRAINT' ||
+                code === 'SQLITE_CONSTRAINT_UNIQUE'
+            );
         }
         return false;
     }

@@ -3394,7 +3394,16 @@
                 "errorOpenTable": "Stattdessen die Tabellenansicht öffnen",
                 "columnErrorTitle": "Diese Spalte konnte nicht geladen werden.",
                 "transitionFailed": "Diese Aufgabe konnte nicht verschoben werden.",
-                "dropRefusedCancelled": "Eine abgebrochene Aufgabe kann nur in „Backlog“ oder „Zu tun“ wieder geöffnet werden."
+                "dropRefusedCancelled": "Eine abgebrochene Aufgabe kann nur in „Backlog“ oder „Zu tun“ wieder geöffnet werden.",
+                "waitingForYou": "{count, plural, =1 {Wartet auf Sie} other {Wartet auf Sie (#)}}",
+                "waitingForYouTitle": "Die am längsten wartende Entscheidung im Posteingang öffnen",
+                "stalled": "Seit {days, plural, one {# Tag} other {# Tagen}} keine Bewegung",
+                "stalledTitle": "In Bearbeitung, aber nichts läuft. Letzte Änderung: {date}.",
+                "waitingOnYou": "{count, plural, one {# wartet auf Sie} other {# warten auf Sie}}",
+                "waitingOnYouUnknown": "Warten auf Sie: nicht gezählt",
+                "waitingShowOnly": "Nur Aufgaben anzeigen, die auf Ihre Entscheidung warten",
+                "waitingShowAll": "Wieder alle Aufgaben anzeigen",
+                "waitingNone": "Keine Aufgabe wartet auf Ihre Entscheidung."
             },
             "runChip": {
                 "queued": "In Warteschlange",
@@ -3402,7 +3411,9 @@
                 "completed": "Abgeschlossen",
                 "failed": "Fehlgeschlagen",
                 "cancelled": "Abgebrochen",
-                "tokens": "Token: {count}"
+                "tokens": "Token: {count}",
+                "awaitingInput": "Wartet",
+                "awaitingInputTitle": "Dieser Lauf hat bei einer Frage angehalten. Er geht weiter, sobald sie beantwortet ist."
             },
             "branch": {
                 "section": "Branch",

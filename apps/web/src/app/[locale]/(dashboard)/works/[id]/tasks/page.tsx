@@ -54,6 +54,7 @@ export default async function WorkTasksTabPage({
             workId: id,
             limit: 100,
             includeRun: true,
+            includeDecisions: true,
             includeDelivery: true,
             ...(delivery ? { deliveryState: TASK_DELIVERY_FILTER_GROUPS[delivery] } : {}),
         }),

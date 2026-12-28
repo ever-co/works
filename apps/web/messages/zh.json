@@ -3363,7 +3363,16 @@
                 "errorOpenTable": "改为打开表格视图",
                 "columnErrorTitle": "无法加载此列。",
                 "transitionFailed": "无法移动此任务。",
-                "dropRefusedCancelled": "已取消的任务只能重新打开到“积压任务”或“待办”列。"
+                "dropRefusedCancelled": "已取消的任务只能重新打开到“积压任务”或“待办”列。",
+                "waitingForYou": "{count, plural, =1 {等待你处理} other {等待你处理 (#)}}",
+                "waitingForYouTitle": "在收件箱中打开等待时间最长的决定",
+                "stalled": "{days, plural, other {# 天}}没有进展",
+                "stalledTitle": "进行中，但没有任何运行。上次更改：{date}。",
+                "waitingOnYou": "{count} 项等待你处理",
+                "waitingOnYouUnknown": "等待你处理：无法统计",
+                "waitingShowOnly": "只显示等待你决定的任务",
+                "waitingShowAll": "重新显示所有任务",
+                "waitingNone": "没有任务在等待你的决定。"
             },
             "runChip": {
                 "queued": "排队中",
@@ -3371,7 +3380,9 @@
                 "completed": "已完成",
                 "failed": "失败",
                 "cancelled": "已取消",
-                "tokens": "{count} 个令牌"
+                "tokens": "{count} 个令牌",
+                "awaitingInput": "等待回答",
+                "awaitingInputTitle": "此运行停在一个问题上，回答后会继续。"
             },
             "branch": {
                 "section": "分支",

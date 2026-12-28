@@ -3363,7 +3363,16 @@
                 "errorOpenTable": "Otwórz zamiast tego widok tabeli",
                 "columnErrorTitle": "Nie udało się wczytać tej kolumny.",
                 "transitionFailed": "Nie udało się przenieść tego zadania.",
-                "dropRefusedCancelled": "Anulowane zadanie można otworzyć ponownie tylko w kolumnie „Backlog” lub „Do zrobienia”."
+                "dropRefusedCancelled": "Anulowane zadanie można otworzyć ponownie tylko w kolumnie „Backlog” lub „Do zrobienia”.",
+                "waitingForYou": "{count, plural, =1 {Czeka na Ciebie} other {Czeka na Ciebie (#)}}",
+                "waitingForYouTitle": "Otwórz w skrzynce odbiorczej decyzję, która czeka najdłużej",
+                "stalled": "Bez ruchu od {days, plural, one {# dnia} few {# dni} many {# dni} other {# dnia}}",
+                "stalledTitle": "W toku, ale nic nie jest uruchomione. Ostatnia zmiana: {date}.",
+                "waitingOnYou": "{count, plural, one {# czeka na Ciebie} few {# czekają na Ciebie} many {# czeka na Ciebie} other {# czeka na Ciebie}}",
+                "waitingOnYouUnknown": "Czeka na Ciebie: nie policzono",
+                "waitingShowOnly": "Pokaż tylko zadania, które czekają na Twoją decyzję",
+                "waitingShowAll": "Pokaż znowu wszystkie zadania",
+                "waitingNone": "Żadne zadanie nie czeka na Twoją decyzję."
             },
             "runChip": {
                 "queued": "W kolejce",
@@ -3371,7 +3380,9 @@
                 "completed": "Ukończone",
                 "failed": "Nieudane",
                 "cancelled": "Anulowane",
-                "tokens": "Tokeny: {count}"
+                "tokens": "Tokeny: {count}",
+                "awaitingInput": "Czeka",
+                "awaitingInputTitle": "To uruchomienie zatrzymało się na pytaniu. Ruszy dalej, gdy pojawi się odpowiedź."
             },
             "branch": {
                 "section": "Gałąź",

@@ -12,6 +12,7 @@ import {
 import type { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 import { AgentRun } from '../../entities/agent-run.entity';
 import { ExternalRecordLink } from '../../entities/external-record-link.entity';
+import { InboxItem } from '../../entities/inbox-item.entity';
 import { Task, TaskStatus } from '../../entities/task.entity';
 import {
     buildCaseInsensitiveLikeClause,
@@ -38,6 +39,11 @@ import {
 import { TASK_PR_READ_RETRY_CAP_MS } from '../../tasks-domain/task-pr-read-retry';
 import { visibleToPredicate } from '../../record-visibility/visible-to';
 import { withoutNulCharacters } from '../../utils/sanitize.util';
+import {
+    OPEN_TASK_DECISION_ALIAS,
+    OPEN_TASK_DECISION_TASK_ID,
+    withOpenTaskDecisions,
+} from './open-task-decisions.query';
 
 export interface ListTasksFilter {
     /**
@@ -92,6 +98,12 @@ export interface ListTasksFilter {
      * predicate.
      */
     terminalUpdatedSince?: Date;
+    /**
+     * Task board: only Tasks with at least one open decision of this user (My Decisions).
+     * Applied after the owner / visibility predicate like every other filter, so it only
+     * ever narrows. Omitted = no predicate.
+     */
+    waitingOnUserId?: string;
     /**
      * Row order. Omitted and `'updatedAt'` both emit today's
      * `updatedAt DESC`, so every existing caller is unchanged. Every order
@@ -534,6 +546,14 @@ export class TaskRepository {
                         });
                 }),
             );
+        }
+
+        if (filter.waitingOnUserId) {
+            const waiting = qb.subQuery().from(InboxItem, OPEN_TASK_DECISION_ALIAS);
+            const waitingTaskIds = withOpenTaskDecisions(waiting, filter.waitingOnUserId)
+                .select(OPEN_TASK_DECISION_TASK_ID)
+                .getQuery();
+            qb.andWhere(`task.id IN ${waitingTaskIds}`);
         }
 
         // Board visibility: trigger-spawned Tasks whose trigger opted out
@@ -1551,6 +1571,34 @@ export class TaskRepository {
             .andWhere('task.status NOT IN (:...closed)', { closed: ['done', 'cancelled'] })
             .andWhere('task.isRecurring = :recurring', { recurring: false })
             .orderBy('task.dueAt', 'ASC')
+            .take(limit)
+            .getMany();
+    }
+
+    /**
+     * Tasks that stopped moving: `in_progress`, nothing running, last changed inside
+     * `[since, cutoff)`. The same rule as `isTaskStalled` in contracts, which flags the
+     * card. The Task that stalled last comes first, so a capped read never misses a new
+     * standstill behind old ones already noticed. Left out: recurring templates, Tasks a
+     * trigger keeps off the board, and Tasks of a paused Work (its owner stopped them).
+     *
+     * @internal CRON-ONLY — reads across all tenants by design.
+     */
+    async findStalledTasks(limit: number, since: Date, cutoff: Date): Promise<Task[]> {
+        return this.repository
+            .createQueryBuilder('task')
+            .where('task.status = :stalledStatus', { stalledStatus: TaskStatus.IN_PROGRESS })
+            .andWhere(
+                '(task.latestRunStatus IS NULL OR task.latestRunStatus IN (:...finishedRuns))',
+                { finishedRuns: FINISHED_RUN_STATUSES },
+            )
+            .andWhere('task.updatedAt >= :since', { since })
+            .andWhere('task.updatedAt < :cutoff', { cutoff })
+            .andWhere('task.isRecurring = :recurring', { recurring: false })
+            .andWhere('task.hiddenFromBoard = :hidden', { hidden: false })
+            .andWhere(notInPausedWorkSql('task.workId'))
+            .orderBy('task.updatedAt', 'DESC')
+            .addOrderBy('task.id', 'ASC')
             .take(limit)
             .getMany();
     }

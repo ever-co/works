@@ -3394,7 +3394,16 @@
                 "errorOpenTable": "Отвори вместо това изгледа „Таблица“",
                 "columnErrorTitle": "Тази колона не можа да се зареди.",
                 "transitionFailed": "Тази задача не можа да се премести.",
-                "dropRefusedCancelled": "Отменена задача може да се отвори отново само в „Беклог“ или „За правене“."
+                "dropRefusedCancelled": "Отменена задача може да се отвори отново само в „Беклог“ или „За правене“.",
+                "waitingForYou": "{count, plural, =1 {Чака вас} other {Чака вас (#)}}",
+                "waitingForYouTitle": "Отворете решението, което чака най-дълго във входящата ви кутия",
+                "stalled": "Без движение от {days, plural, one {# ден} other {# дни}}",
+                "stalledTitle": "В процес, но нищо не се изпълнява. Последна промяна: {date}.",
+                "waitingOnYou": "{count, plural, one {# чака вас} other {# чакат вас}}",
+                "waitingOnYouUnknown": "Чакат вас: не е преброено",
+                "waitingShowOnly": "Покажи само задачите, които чакат вашето решение",
+                "waitingShowAll": "Покажи отново всички задачи",
+                "waitingNone": "Няма задача, която да чака вашето решение."
             },
             "runChip": {
                 "queued": "В опашката",
@@ -3402,7 +3411,9 @@
                 "completed": "Завършено",
                 "failed": "Неуспешно",
                 "cancelled": "Отменено",
-                "tokens": "Токени: {count}"
+                "tokens": "Токени: {count}",
+                "awaitingInput": "Чака",
+                "awaitingInputTitle": "Това изпълнение спря на въпрос. Продължава, след като въпросът получи отговор."
             },
             "branch": {
                 "section": "Клон",

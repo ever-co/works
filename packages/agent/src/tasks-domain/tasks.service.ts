@@ -371,6 +371,11 @@ export interface TaskRunEmbed {
     /** Quality gates (Wave 3 M6) — latest-run gate verdict for the board
      *  chip. `null` = the run never reached (or has no) gate step. */
     gateStatus: GateStatus | null;
+    /**
+     * The run stopped on a question to a person. Such a run is stored as `completed`,
+     * so its status alone reads as finished work.
+     */
+    awaitingInput: boolean;
 }
 
 export type TaskWithRun = Task & { run?: TaskRunEmbed | null };
@@ -726,6 +731,7 @@ export class TasksService {
                         changedFilesCount: run.changedFilesCount ?? null,
                         startedAt: run.startedAt ?? null,
                         gateStatus: run.gateStatus ?? null,
+                        awaitingInput: run.awaitingInput === true,
                     },
                 ]),
             );

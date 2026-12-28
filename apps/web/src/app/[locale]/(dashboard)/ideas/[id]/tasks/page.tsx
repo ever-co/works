@@ -61,7 +61,12 @@ export default async function IdeaTasksTabPage({ params }: { params: Promise<{ i
     // failure and must reach the dashboard error boundary (which offers a
     // retry) rather than render as an empty Tasks tab — "the API is down"
     // and "this Idea has no tasks" must never look the same.
-    const result = await tasksAPI.list({ ideaId: id, limit: 100, includeRun: true });
+    const result = await tasksAPI.list({
+        ideaId: id,
+        limit: 100,
+        includeRun: true,
+        includeDecisions: true,
+    });
 
     return (
         <div className="p-6 max-w-screen-2xl mx-auto">

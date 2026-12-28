@@ -3363,7 +3363,16 @@
                 "errorOpenTable": "Em vez disso, abrir a visualização em tabela",
                 "columnErrorTitle": "Não foi possível carregar esta coluna.",
                 "transitionFailed": "Não foi possível mover esta tarefa.",
-                "dropRefusedCancelled": "Uma tarefa cancelada só pode ser reaberta em “Backlog” ou “A fazer”."
+                "dropRefusedCancelled": "Uma tarefa cancelada só pode ser reaberta em “Backlog” ou “A fazer”.",
+                "waitingForYou": "{count, plural, =1 {Esperando por você} other {Esperando por você (#)}}",
+                "waitingForYouTitle": "Abrir na caixa de entrada a decisão que espera há mais tempo",
+                "stalled": "Sem movimento há {days, plural, one {# dia} other {# dias}}",
+                "stalledTitle": "Em andamento, mas nada está em execução. Última alteração: {date}.",
+                "waitingOnYou": "{count} esperando por você",
+                "waitingOnYouUnknown": "Esperando por você: não contado",
+                "waitingShowOnly": "Mostrar apenas as tarefas que esperam sua decisão",
+                "waitingShowAll": "Mostrar todas as tarefas novamente",
+                "waitingNone": "Nenhuma tarefa espera sua decisão."
             },
             "runChip": {
                 "queued": "Na fila",
@@ -3371,7 +3380,9 @@
                 "completed": "Concluída",
                 "failed": "Falhou",
                 "cancelled": "Cancelada",
-                "tokens": "Tokens: {count}"
+                "tokens": "Tokens: {count}",
+                "awaitingInput": "Aguardando",
+                "awaitingInputTitle": "Esta execução parou em uma pergunta. Ela continua assim que a pergunta for respondida."
             },
             "branch": {
                 "section": "Branch",

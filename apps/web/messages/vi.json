@@ -3363,7 +3363,16 @@
                 "errorOpenTable": "Mở dạng xem Bảng thay thế",
                 "columnErrorTitle": "Không thể tải cột này.",
                 "transitionFailed": "Không thể di chuyển Task này.",
-                "dropRefusedCancelled": "Task đã hủy chỉ có thể được mở lại vào Hàng đợi hoặc Cần làm."
+                "dropRefusedCancelled": "Task đã hủy chỉ có thể được mở lại vào Hàng đợi hoặc Cần làm.",
+                "waitingForYou": "{count, plural, =1 {Đang chờ bạn} other {Đang chờ bạn (#)}}",
+                "waitingForYouTitle": "Mở quyết định chờ lâu nhất trong hộp thư đến",
+                "stalled": "Không có chuyển động trong {days, plural, other {# ngày}}",
+                "stalledTitle": "Đang tiến hành nhưng không có gì đang chạy. Thay đổi gần nhất: {date}.",
+                "waitingOnYou": "{count} đang chờ bạn",
+                "waitingOnYouUnknown": "Đang chờ bạn: không đếm được",
+                "waitingShowOnly": "Chỉ hiển thị các Task đang chờ quyết định của bạn",
+                "waitingShowAll": "Hiển thị lại tất cả Task",
+                "waitingNone": "Không có Task nào đang chờ quyết định của bạn."
             },
             "runChip": {
                 "queued": "Trong hàng đợi",
@@ -3371,7 +3380,9 @@
                 "completed": "Hoàn thành",
                 "failed": "Thất bại",
                 "cancelled": "Đã hủy",
-                "tokens": "{count} token"
+                "tokens": "{count} token",
+                "awaitingInput": "Đang chờ",
+                "awaitingInputTitle": "Lượt chạy này dừng lại ở một câu hỏi. Nó sẽ tiếp tục khi câu hỏi được trả lời."
             },
             "branch": {
                 "section": "Nhánh",
