@@ -7,6 +7,8 @@ import {
 } from '../entities/notification.types';
 import { TaskWatcherRepository } from '../database/repositories/task-side.repositories';
 import { RecordAccessPolicy } from '../record-visibility/record-access-policy.service';
+import { UserRepository } from '../database/repositories/user.repository';
+import { chatAuthorNamesFrom } from './task-chat-author-names';
 
 export type TaskNotificationEvent =
     | 'task_assigned'
@@ -62,6 +64,8 @@ const EVENTS_FOR_ONE_PERSON: ReadonlySet<TaskNotificationEvent> = new Set([
     'task_approval_requested',
 ]);
 
+const UNKNOWN_ACTOR = 'Someone';
+
 /**
  * Tasks feature — Phase 18.4.
  *
@@ -88,6 +92,7 @@ export class TaskNotificationService {
         // Appended LAST + @Optional: without it nobody but the owner can read a Task, so
         // nobody else can have started to watch it.
         @Optional() private readonly accessPolicy?: RecordAccessPolicy,
+        @Optional() private readonly users?: UserRepository,
     ) {}
 
     async emit(
@@ -119,7 +124,8 @@ export class TaskNotificationService {
         const uniqueRecipients = new Set<string>([...recipientUserIds, ...watcherUserIds]);
         if (uniqueRecipients.size === 0) return { sent: 0, recipients: 0 };
 
-        const message = this.formatMessage(event, context);
+        const actor = await this.actorName(context);
+        const message = this.formatMessage(event, context, actor);
         const title = this.formatTitle(event, context);
         const type = TYPE_BY_EVENT[event];
         // Review-fix C7: the dedup key must be unique per FIRING of an
@@ -216,6 +222,18 @@ export class TaskNotificationService {
             .map((watcher) => watcher.userId);
     }
 
+    /**
+     * Who did it, as the recipient reads it. A person without a name to show, a deleted
+     * account and a failed read are all "Someone", never the account's id.
+     */
+    private async actorName(context: TaskNotificationContext): Promise<string> {
+        if (context.actorAgentSlug) return `Agent @${context.actorAgentSlug}`;
+        if (!context.actorUserId) return UNKNOWN_ACTOR;
+        const names = chatAuthorNamesFrom(this.users, undefined);
+        const name = await names.nameOf('user', context.actorUserId);
+        return name ?? UNKNOWN_ACTOR;
+    }
+
     private formatTitle(event: TaskNotificationEvent, ctx: TaskNotificationContext): string {
         switch (event) {
             case 'task_assigned':
@@ -237,12 +255,11 @@ export class TaskNotificationService {
         }
     }
 
-    private formatMessage(event: TaskNotificationEvent, ctx: TaskNotificationContext): string {
-        const actor = ctx.actorAgentSlug
-            ? `Agent @${ctx.actorAgentSlug}`
-            : ctx.actorUserId
-              ? `User ${ctx.actorUserId.slice(0, 8)}…`
-              : 'Someone';
+    private formatMessage(
+        event: TaskNotificationEvent,
+        ctx: TaskNotificationContext,
+        actor: string,
+    ): string {
         switch (event) {
             case 'task_assigned':
                 return `${actor} assigned you to "${ctx.taskTitle}".`;

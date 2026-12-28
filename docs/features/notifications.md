@@ -111,7 +111,7 @@ Every notification carries one **type** (which drives the icon and colour) and o
 | `system`       | Platform-level notices.                                                 |
 | `security`     | Authentication and access alerts.                                       |
 | `agent`        | Agent runs, escalations, questions and approvals waiting in your Inbox. |
-| `task`         | Task lifecycle.                                                         |
+| `task`         | Task lifecycle, such as "Marie assigned you to …": who did it, by name. |
 | `digest`       | Scheduled activity briefings — see [Digests](./digests.md).             |
 
 ### The in-app API

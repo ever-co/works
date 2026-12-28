@@ -40,6 +40,55 @@ describe('TaskNotificationService', () => {
         );
     });
 
+    describe('who did it', () => {
+        const assigned = { taskId: 't1', taskSlug: 'T-1', taskTitle: 'Price page' };
+        const marieId = '1a2b3c4d-0000-4000-8000-000000000001';
+
+        async function messageOf(
+            context: Record<string, unknown>,
+            findById: jest.Mock,
+        ): Promise<string> {
+            const naming = new TaskNotificationService(watchers, notifications, {
+                findById,
+            } as never);
+            await naming.emit('task_assigned', { ...assigned, ...context }, ['u-paul', 'u-lena']);
+            return notifications.create.mock.calls[0][0].message;
+        }
+
+        it('writes the name of the person, read once for every recipient', async () => {
+            const findById = jest.fn().mockResolvedValue({ username: 'marie', displayName: null });
+
+            expect(await messageOf({ actorUserId: marieId }, findById)).toBe(
+                'marie assigned you to "Price page".',
+            );
+            expect(findById).toHaveBeenCalledTimes(1);
+            expect(notifications.create).toHaveBeenCalledTimes(2);
+        });
+
+        it.each([
+            ['a deleted account', jest.fn().mockResolvedValue(null)],
+            ['a failed read', jest.fn().mockRejectedValue(new Error('down'))],
+            [
+                'an account whose only name is its e-mail',
+                jest.fn().mockResolvedValue({ username: 'marie@example.com' }),
+            ],
+        ])('writes "Someone" for %s and keeps the id in the extra data', async (_who, findById) => {
+            expect(await messageOf({ actorUserId: marieId }, findById)).toBe(
+                'Someone assigned you to "Price page".',
+            );
+            expect(notifications.create.mock.calls[0][0].metadata.actorUserId).toBe(marieId);
+        });
+
+        it('keeps the short name of an Agent, without reading an account', async () => {
+            const findById = jest.fn();
+
+            expect(
+                await messageOf({ actorUserId: marieId, actorAgentSlug: 'writer' }, findById),
+            ).toBe('Agent @writer assigned you to "Price page".');
+            expect(findById).not.toHaveBeenCalled();
+        });
+    });
+
     it('asks only the approvers for their approval, never the watchers', async () => {
         watchers.findByTaskId.mockResolvedValue([{ userId: 'u-watcher' }]);
 
