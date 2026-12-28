@@ -34,28 +34,49 @@ The same call can roll up at multiple scopes — a Mission-auto-build call count
 
 The **Month Spend** tile on the dashboard shows your current calendar-month total + the global cap (if set). Click through to the full usage breakdown under Settings.
 
-| Cap setting                  | What it does                                                                                                                                           |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `accountWideMonthlyCapCents` | Monthly cap in cents. Empty means no account-wide cap.                                                                                                 |
-| `accountWideAllowOverage`    | When true (the default), the cap is advisory: you are alerted and work continues. When false, every new AI call is refused once spend reaches the cap. |
+| Cap setting                  | What it does                                                                                                                                       |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `accountWideMonthlyCapCents` | Monthly cap in cents. Empty means no account-wide cap.                                                                                             |
+| `accountWideAllowOverage`    | When true (the default), the cap is advisory: you are alerted and work continues. When false, new AI calls are refused once spend reaches the cap. |
 
-Set under **Settings → Work Agent → Account-wide budgets** (**Set a monthly cap**, **Monthly spend cap (USD)**, **Allow overage past the cap (with warning)**). There is no separate alert-threshold setting for the account-wide cap.
+Set under **Settings → Work Agent → Account-wide budgets** (**Set a monthly cap**, **Monthly spend cap (USD)**, **Allow overage past the cap (with warning)**). You get one notification a month at 80% and one at 100%; there is no separate alert-threshold setting for the account-wide cap.
+
+With overage switched off, reaching the cap stops:
+
+- every AI call, with or without a Work: chat, Ideas, Missions, item tools. The chat names the cap and links to the setting;
+- searches, screenshots, page extractions and metrics from a provider that charges per call. Providers that charge nothing keep answering;
+- Agent runs in the cloud, also for Agents without a budget of their own. The run says why it stopped, and what a running Agent already wrote stays;
+- new generations of a Work. A scheduled update skips its slot, without counting as a failure.
+
+Everything starts again on the first day of the next month (UTC), or as soon as you raise the cap or allow overage; a scheduled Agent notices at its next try, at most about an hour later. Work on your own computers, and generations already handed to the background worker, go on. So do voice transcription and search indexing, which the spend does not count today. The total is the one on the **Month Spend** tile, which counts work on your own computers at list price.
 
 ## Per-Mission caps
 
-Each Mission can carry its own budget guardrails (separate from the account-wide cap). Set them at create time, on the detail page, or inherit them from a [Mission Template's manifest](./mission-templates.md#the-worksmissionyml-manifest).
+Each Mission can carry its own guardrails (separate from the account-wide cap). Set `requireApprovalBeforeCreate` and `maxBudgetCentsPerRun` in the [**Guardrails** box](./missions.md#guardrails) of the Mission's page; those are the two its runs follow today. The others are stored when a [Mission Template's manifest](./mission-templates.md#the-worksmissionyml-manifest) or the API sets them, and have no effect on a Mission's runs yet.
 
 | Guardrail                         | What it caps                                                                     |
 | --------------------------------- | -------------------------------------------------------------------------------- |
 | `maxWorksPerRun`                  | How many Works a single Mission tick can spawn / queue.                          |
 | `maxItemsPerWork`                 | How many items each spawned Work's generation can produce.                       |
-| `maxBudgetCentsPerRun`            | Hard spend cap for one Mission tick.                                             |
-| `requireApprovalBeforeCreate`     | Hold builds until you click **Approve**.                                         |
+| `maxBudgetCentsPerRun`            | Hard spend cap for each run of the Mission's Tasks, see below.                   |
+| `requireApprovalBeforeCreate`     | New Tasks wait in **Backlog** until you move them to **To do**.                  |
 | `requireApprovalBeforeDelete`     | Same, for destructive ops.                                                       |
 | `requireApprovalAboveBudgetCents` | Approval kicks in only when the spend forecast crosses this threshold.           |
 | `dryRunByDefault`                 | Run the Mission tick without making real AI calls — useful for testing the loop. |
 
 These are **additive** — the strictest among Mission / account-wide / per-Work guardrails wins.
+
+### The cap for one run
+
+Set it on the Mission page under **Guardrails → Edit guardrails → Max budget per run**; a Mission Template can bring one too. It applies to every run of the Mission's Tasks that starts afterwards, in the cloud and on your own computers. A run keeps the cap it started with, also when it is resumed.
+
+In the cloud, a run compares what it has spent with its cap before each AI call, and again before a new attempt at the acceptance checks. A call that is already running finishes, so the total can end slightly above the cap. When the cap is reached:
+
+- the run stops and says **Stopped at the cap of $5.00 for one run** on the Task and in your Inbox;
+- the changes made so far are saved on the Task's branch, without opening a pull request. They are not added to a pull request that is already open when the merge policy lets agents merge it;
+- resuming the run, on the Task or by answering in the Inbox, starts the next one with the same cap.
+
+A run without a cap never stops for this reason, and neither does a run whose spend cannot be read at that moment.
 
 ## Per-Idea + per-Work budgets
 
@@ -83,15 +104,15 @@ Pick at the Work-Schedule level. Mission auto-builds always run in USAGE mode (p
 
 Order of precedence on each call:
 
-1. **Mission `maxBudgetCentsPerRun`** — if set, refuses early in the tick.
-2. **Account-wide cap** — checked next. Refuses if `accountWideAllowOverage=false`; otherwise alerts.
+1. **The run's own cap** (Mission `maxBudgetCentsPerRun`) — if set, the run stops before its next AI call.
+2. **Account-wide cap** — checked next. Refuses if `accountWideAllowOverage=false`; at 80% and at 100% it alerts either way.
 3. **Per-Work budget** — checked at generation-step granularity.
 
 A refusal:
 
 - Marks the parent operation as `blocked` (Mission tick → `status: blocked`; Idea build → `status: failed`).
 - Writes no usage row: the refused call never reaches the plugin.
-- Triggers the budget-alert handler (in-app notification + email + analytics event).
+- Triggers the budget-alert handler: in-app notification, email and analytics event for a Work's budget, an in-app notification for the account-wide cap.
 
 An Agent's own cap refuses its run before any AI call. The Agent keeps its schedule and its failure count, and while the cap holds, its scheduled heartbeats are tried at most once an hour: an Agent that runs every five minutes makes one refused run an hour, not twelve, and an hourly or slower Agent keeps its own slots. It never waits past the first slot of the next budget period, and saving its cap on the Agent's **Budgets** tab puts it back on its next slot.
 
@@ -108,16 +129,17 @@ Model work an Agent does on **your own computers** (Claude Code and Codex on a F
 
 ## API
 
-| Verb               | Endpoint                                |
-| ------------------ | --------------------------------------- |
-| Account-wide usage | `GET /api/me/usage/account-wide`        |
-| Per-Mission budget | `GET /api/me/missions/:id/budget`       |
-| Per-Idea budget    | `GET /api/me/work-proposals/:id/budget` |
-| Per-Agent budget   | `GET` and `PUT /api/agents/:id/budget`  |
-| Per-Work budgets   | `GET /api/works/:workId/budgets`        |
-| Per-Work usage     | `GET /api/works/:workId/usage/summary`  |
+| Verb               | Endpoint                                 |
+| ------------------ | ---------------------------------------- |
+| Account-wide usage | `GET /api/me/usage/account-wide`         |
+| Per-Mission budget | `GET /api/me/missions/:id/budget`        |
+| Per-Mission months | `GET /api/me/missions/:id/spend-history` |
+| Per-Idea budget    | `GET /api/me/work-proposals/:id/budget`  |
+| Per-Agent budget   | `GET` and `PUT /api/agents/:id/budget`   |
+| Per-Work budgets   | `GET /api/works/:workId/budgets`         |
+| Per-Work usage     | `GET /api/works/:workId/usage/summary`   |
 
-Same routes are exposed as MCP tools (`get_account_usage`, `get_mission_budget`, `get_idea_budget`, and `get_agent_budget` for the Agent read; setting an Agent's cap has no tool) — see the [MCP Server](./mcp-server.md) docs.
+Same routes are exposed as MCP tools (`get_account_usage`, `get_mission_budget`, `get_idea_budget`, and `get_agent_budget` for the Agent read; a Mission's months and setting an Agent's cap have no tool) — see the [MCP Server](./mcp-server.md) docs.
 
 ## Where to go next
 

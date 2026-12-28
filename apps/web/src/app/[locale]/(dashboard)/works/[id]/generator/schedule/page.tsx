@@ -10,6 +10,7 @@ import { isAppWorkKind, isRepositoryWorkKind } from '@ever-works/contracts';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import type { GeneratorFormSchema, ProviderOption } from '@/lib/api/types-only';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import type { ProvidersDto } from '@ever-works/contracts/api';
 import {
     buildSelectedProviders,
@@ -69,8 +70,8 @@ export default async function WorkSchedulePage({ params }: Params) {
     try {
         const workResult = await workAPI.get(id);
         work = workResult.work;
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     try {

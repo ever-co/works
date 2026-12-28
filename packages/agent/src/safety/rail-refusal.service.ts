@@ -96,17 +96,24 @@ export class RailRefusalService {
         const to = filter.to ?? new Date();
 
         const window = from
-            ? await this.repository.findInWindow(filter.userId, from, to)
+            ? await this.repository.findInWindow(filter.userId, from, to, {
+                  railId: filter.railId,
+                  category: filter.category,
+                  agentId: filter.agentId,
+              })
             : (await this.repository.list({ ...filter, limit: 500 })).rows;
 
         const grouped = groupByCollapseKey(window);
-        const collapsedKeys = new Set(
-            grouped
-                .filter((group) => group.count > RAIL_REFUSAL_COLLAPSE_THRESHOLD)
-                .map((group) => group.collapseKey),
-        );
+        const collapsed = grouped.filter((group) => group.count > RAIL_REFUSAL_COLLAPSE_THRESHOLD);
+        const collapsedKeys = new Set(collapsed.map((group) => group.collapseKey));
 
-        const page = await this.repository.list({ ...filter, limit });
+        // The query leaves them out as well: a day of nine hundred stops would
+        // otherwise fill eighteen pages in a row with nothing to show.
+        const page = await this.repository.list({
+            ...filter,
+            limit,
+            withoutCollapseKeys: [...collapsedKeys],
+        });
         const items = page.rows
             .filter((row) => !collapsedKeys.has(row.collapseKey))
             .map(toRefusalDto);
@@ -114,7 +121,7 @@ export class RailRefusalService {
 
         return {
             items,
-            groups: grouped.filter((group) => collapsedKeys.has(group.collapseKey)),
+            groups: collapsed,
             nextCursor: page.hasMore && last ? new Date(last.createdAt).toISOString() : null,
             total: window.length,
         };

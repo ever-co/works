@@ -426,6 +426,15 @@ describe('items-generator/dto', () => {
             expect(constraintNames(errors)).toContain('arrayMinSize');
         });
 
+        it('accepts an item without source_url; the service knows which kinds need one', async () => {
+            const { source_url: _link, ...withoutLink } = valid;
+            const { errors } = await validateDto(SubmitItemDto, withoutLink);
+            expect(errors).toEqual([]);
+
+            const empty = await validateDto(SubmitItemDto, { ...valid, source_url: '' });
+            expect(constraintNames(empty.errors)).toContain('isUrl');
+        });
+
         it('accepts http:// and https:// source_url, rejects ftp', async () => {
             const ok = await validateDto(SubmitItemDto, { ...valid, source_url: 'http://a.test' });
             expect(ok.errors).toEqual([]);

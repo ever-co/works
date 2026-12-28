@@ -92,6 +92,12 @@ describe('the reason code of a refused billing request', () => {
                 ensure: async () => profile,
             },
             UserSubscriptionRepository: { findActiveByUser: async () => subscription },
+            DistributedTaskLockService: {
+                runExclusive: async (_key: string, change: () => Promise<unknown>) => ({
+                    acquired: true,
+                    result: await change(),
+                }),
+            },
         };
         const emptyRepository = (token: unknown) => {
             const known = rows[(token as { name?: string })?.name ?? ''] ?? {};

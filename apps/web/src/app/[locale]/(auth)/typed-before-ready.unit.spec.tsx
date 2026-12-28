@@ -220,6 +220,15 @@ describe('what is typed before the page is ready', () => {
         });
     });
 
+    it('shows the goal that was handed over, and says that its editor is loading', () => {
+        showServerPage(<ProvisionConfirmClient summary={COMPANY} templates={TEMPLATES} />);
+
+        const goal = container.querySelector('[data-testid="provision-mission-goal-pending"]');
+
+        expect(goal?.textContent).toContain('Sell bread online');
+        expect(goal?.textContent).toContain('loading');
+    });
+
     it('unlocks the button for a new password', async () => {
         address.search = 'token=t-1';
         const page = <ResetPasswordForm />;

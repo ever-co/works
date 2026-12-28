@@ -35,7 +35,7 @@ Add one entry to `manual.json`:
 | `order`      | Integer position inside the section.                                                                                                                                 |
 | `summary`    | One plain-language line, at most 200 characters.                                                                                                                     |
 | `keywords`   | At most 12, each at most 32 characters. Words people type, not words the page already leads with.                                                                    |
-| `documents`  | **Keys of `ROUTES`** in `src/lib/constants.ts` for the screens the article explains — never literal paths. At most 8. `DASHBOARD_NOTIFICATIONS` is dead and refused. |
+| `documents`  | **Keys of `ROUTES`** in `src/lib/constants.ts` for the screens the article explains — never literal paths. At most 8. `DASHBOARD_NOTIFICATIONS` lists notifications. |
 | `related`    | At most 5 other article ids from this manual.                                                                                                                        |
 | `reviewedAt` | `YYYY-MM-DD` — the day someone last checked the page against the product.                                                                                            |
 

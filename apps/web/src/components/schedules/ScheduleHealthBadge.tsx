@@ -5,7 +5,8 @@ import { cn } from '@/lib/utils/cn';
 import type { ScheduleHealth } from '@/lib/api/schedules';
 
 /**
- * OK / NEVER RUNS for one Schedule.
+ * OK / FAILING / NEVER RUNS for one Schedule. Health only tells that a Schedule can fire, so one whose
+ * fires keep failing is told apart here: a green OK above its last error would be a contradiction.
  *
  * Health is never conveyed by colour alone: the badge always carries the
  * word, and a NEVER RUNS badge puts the reason in its accessible name (and
@@ -13,13 +14,32 @@ import type { ScheduleHealth } from '@/lib/api/schedules';
  */
 export function ScheduleHealthBadge({
     health,
+    isFailing = false,
     className,
 }: {
     health?: ScheduleHealth | null;
+    isFailing?: boolean;
     className?: string;
 }) {
     const t = useTranslations('dashboard.schedules.health');
     if (!health) return null;
+
+    if (health.ok && isFailing) {
+        return (
+            <span
+                data-testid="schedule-health-badge"
+                data-health="failing"
+                aria-label={t('badgeLabel', { status: t('failing') })}
+                className={cn(
+                    'inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide',
+                    'bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300',
+                    className,
+                )}
+            >
+                {t('failing')}
+            </span>
+        );
+    }
 
     if (health.ok) {
         return (

@@ -735,7 +735,7 @@ export function WorkAgentSettings({
                         description={t('sections.accountBudgets.description')}
                     />
 
-                    <div className="ps-11 space-y-3">
+                    <div className="ps-11 grid gap-3">
                         <ToggleRow
                             label={t('fields.accountWideCapEnabled')}
                             checked={accountCapEnabled}

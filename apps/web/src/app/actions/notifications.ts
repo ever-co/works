@@ -26,6 +26,7 @@ export interface ActionResult {
 export async function getNotifications(options?: {
     unreadOnly?: boolean;
     limit?: number;
+    offset?: number;
     category?: NotificationCategory;
 }): Promise<NotificationsResult> {
     try {

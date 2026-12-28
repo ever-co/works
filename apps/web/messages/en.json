@@ -1562,7 +1562,7 @@
                     "openAgent": "Open Agent",
                     "pendingOne": "Answer this and {agent} picks this up where it stopped.",
                     "pendingOneUnnamed": "Answer this and the agent picks this up where it stopped.",
-                    "archivedNote": "This decision was archived. Move it back to Active from the Archived tab to answer it.",
+                    "archivedNote": "This decision was archived. Restore it to answer it.",
                     "keyboardHint": "Press j or k to move between decisions."
                 },
                 "resolution": {
@@ -1595,7 +1595,32 @@
                     "lastKnown": "Last known: {count} open."
                 },
                 "loadMore": "Load {count} more",
-                "loadMoreError": "Could not load more decisions."
+                "loadMoreError": "Could not load more decisions.",
+                "archive": {
+                    "archive": "Archive",
+                    "restore": "Restore",
+                    "hint": "Puts this decision aside without an answer. Nothing restarts and nothing is approved.",
+                    "archived": "Decision archived without an answer. You can restore it from Archived.",
+                    "restored": "Decision restored.",
+                    "archiveFailed": "The decision was not archived. Try again.",
+                    "restoreFailed": "The decision was not restored. Try again.",
+                    "sourceGone": "Archived automatically, the work it belonged to is gone.",
+                    "cancel": "Cancel",
+                    "all": "Archive all",
+                    "allTitle": "Archive all decisions?",
+                    "allTitleCount": "{count, plural, one {Archive # decision?} other {Archive # decisions?}}",
+                    "allTitleCapped": "Archive {count} of {total} decisions?",
+                    "allBody": "They close without an answer. Nothing restarts and nothing is approved. You can restore any of them from Archived.",
+                    "allCounting": "Counting the open decisions…",
+                    "allCountFailed": "The open decisions could not be counted, so nothing was archived.",
+                    "allNothing": "No open decisions are left to archive.",
+                    "allCapped": "This archives the {count} oldest ones. Run it again for the rest.",
+                    "allFiltered": "Only the decisions that match your filters are archived.",
+                    "allConfirm": "Archive {count}",
+                    "allArchived": "{count, plural, one {# decision archived.} other {# decisions archived.}}",
+                    "allSkipped": "{count, plural, one {# was no longer open and stayed as it is.} other {# were no longer open and stayed as they are.}}",
+                    "allFailed": "The decisions were not archived. Try again."
+                }
             },
             "sessionSource": {
                 "badge": "From a session",
@@ -1955,6 +1980,8 @@
                 "unavailableHint": "To use one, enable an agent-memory plugin on the {plugins} page."
             },
             "review": {
+                "loadFailed": "We could not load the documents awaiting review.",
+                "loadFailedHint": "Some may be waiting for your answer. Try again in a moment.",
                 "accept": "Accept",
                 "acceptFailed": "Couldn't accept — try again",
                 "reject": "Reject",
@@ -2166,6 +2193,44 @@
                 "noEditAccessFile": "You need edit access to this Work to change how it is filed.",
                 "noEditAccessArchive": "You need edit access to this Work to archive it.",
                 "noEditAccessRestore": "You need edit access to this Work to restore it."
+            },
+            "companyDocument": {
+                "heading": "Company document",
+                "back": "Back to Memory",
+                "new": "New company document",
+                "newIntro": "One text for the whole company. It starts as a draft, and no Work reads it until you publish it.",
+                "create": "Create draft",
+                "cancel": "Cancel",
+                "typeLabel": "Type",
+                "titleLabel": "Title",
+                "descriptionLabel": "Description (optional)",
+                "textLabel": "Text",
+                "textPlaceholder": "Write the text here",
+                "save": "Save",
+                "publish": "Publish",
+                "archive": "Archive",
+                "restore": "Restore",
+                "delete": "Delete",
+                "saved": "Saved",
+                "stateActive": "Every Work of the company inherits this document. A Work with its own version keeps that version.",
+                "stateDraft": "Draft. No Work reads it until it is published.",
+                "stateArchived": "Archived. No Work reads it until it is restored.",
+                "stateProposed": "This document waits for a review. No Work reads it until someone accepts it in Memory.",
+                "stateMemoryOnly": "Works do not inherit this document. It stays in Memory.",
+                "archiveTitle": "Archive this document?",
+                "archiveBody": "No Work reads {title} any more. You can restore it later.",
+                "deleteTitle": "Delete this document?",
+                "deleteBody": "{title} is deleted for good, in every Work that inherits it. A Work with its own version keeps that version.",
+                "conflict": "Someone changed the text while you were writing. Your text is not saved yet.",
+                "useTheirs": "Show their text",
+                "saveMine": "Save my text",
+                "kept": "This is your unsaved text from earlier.",
+                "discardKept": "Discard it",
+                "errorForbidden": "You cannot change this document. It is locked, or only an administrator of the company can change it.",
+                "errorMissing": "This document no longer exists. Copy your text and create a new document.",
+                "errorInvalid": "That was not saved. Check the title and the text, then try again.",
+                "errorFailed": "That did not work. Try again in a moment.",
+                "typeInherited": "Every Work of the company inherits documents of this type once they are published."
             }
         },
         "agentsPage": {
@@ -2253,7 +2318,8 @@
                 "mcpServers": "MCP Servers",
                 "capabilities": "Capabilities",
                 "computer": "Computer",
-                "inbox": "Inbox"
+                "inbox": "Inbox",
+                "safety": "Safety"
             },
             "email": {
                 "policy": {
@@ -2797,6 +2863,95 @@
                 "capabilities": "Capabilities",
                 "capabilitiesEmpty": "No capabilities set yet."
             },
+            "identity": {
+                "workingOn": "Working on",
+                "notes": "Notes",
+                "personality": "Personality",
+                "level": "Level",
+                "noPersonality": "No personality set",
+                "noLevel": "Level not set",
+                "nothing": "Nothing right now",
+                "nothingHeld": "{count, plural, one {Nothing. # run is waiting for it to resume.} other {Nothing. # runs are waiting for it to resume.}}",
+                "stillFinishing": "{count, plural, one {# run is still finishing.} other {# runs are still finishing.}}",
+                "stopItNow": "Stop now",
+                "stopRequested": "Stop requested. The run ends at its next step.",
+                "stopFailed": "The stop request did not get through. Try again.",
+                "resumed": "{count, plural, one {Resumed. # waiting run was started.} other {Resumed. # waiting runs were started.}}",
+                "changeFailed": "That did not work. Reload the page and try again."
+            },
+            "status": {
+                "working": "Working",
+                "idle": "Idle",
+                "waitingOnYou": "Waiting on you",
+                "pausedByYou": "Paused by you",
+                "blockedOnCredential": "Blocked on a credential",
+                "stoppedByFailures": "Hit an error",
+                "stoppedAtACap": "Stopped at a spending cap",
+                "stoppedByThePlatform": "Stopped by the platform",
+                "blockedOnSchedule": "Stopped by its schedule",
+                "notStarted": "Not started",
+                "archived": "Archived",
+                "workingSince": "Started {time}.",
+                "workingNow": "A run is in progress.",
+                "idleNext": "Next run {time}.",
+                "idleDue": "Its next run is due now.",
+                "idleNoSchedule": "It runs when you give it work.",
+                "waitingOnYouHint": "{count, plural, one {# decision is waiting for your answer.} other {# decisions are waiting for your answer.}}",
+                "pausedSince": "Paused {time}. It picks up nothing new until you resume it.",
+                "pausedHint": "It picks up nothing new until you resume it.",
+                "blockedOnCredentialBy": "{subject} refused this Agent's account.",
+                "blockedOnCredentialHint": "A service refused this Agent's account.",
+                "stoppedByFailuresHint": "{count, plural, one {# run failed.} other {# runs failed in a row.}}",
+                "stoppedAtACapHint": "It has used up its budget.",
+                "stoppedByThePlatformHint": "The operator of this platform stopped all Agents.",
+                "blockedOnScheduleHint": "Its schedule has no upcoming time.",
+                "notStartedHint": "This Agent has never run.",
+                "archivedHint": "Restore it to use it again.",
+                "repeated": "Stopped for this reason {count} times in a row.",
+                "lastChecked": "Status last checked {time}.",
+                "openTheRun": "Open the run",
+                "seeTheRun": "See the run",
+                "seeTheFailingRun": "See the failing run",
+                "openTheDecisions": "Open your decisions",
+                "fixTheConnection": "Fix the connection",
+                "openTheBudget": "Open the budget",
+                "changeTheSchedule": "Change the schedule",
+                "paused": "Paused"
+            },
+            "pause": {
+                "title": "Pause {name}",
+                "explainer": "It starts nothing new: no scheduled runs, Tasks, chat replies or delegated work. Tasks and replies that arrive meanwhile wait and start when you resume it.",
+                "noteLabel": "Why? (optional)",
+                "notePlaceholder": "For example: waiting for the new price list",
+                "inFlight": "{count, plural, one {# run is in progress. It will finish.} other {# runs are in progress. They will finish.}}",
+                "stopInFlight": "Also stop what is running",
+                "alreadyPaused": "It was already paused. That pause stays as it was.",
+                "noteLooksSecret": "That looks like a secret. Remove it from the note and try again.",
+                "failed": "The Agent could not be paused. Reload the page and try again.",
+                "confirm": "Pause Agent",
+                "cancel": "Cancel",
+                "noteCounter": "{used}/{max}"
+            },
+            "held": {
+                "title": "Waiting while {name} is stopped",
+                "count": "{count, plural, one {# item} other {# items}}",
+                "explainer": "When you resume, these start in this order. Nothing is lost.",
+                "limit": "One resume starts the {count} oldest. The rest wait for the next one.",
+                "leftTitle": "Still waiting after the last resume",
+                "leftExplainer": "A resume starts only as many as may run at once. Pause {name} and resume it to start the next ones.",
+                "kindTask": "Task",
+                "kindChat": "Chat reply",
+                "kindEmail": "Email",
+                "kindOther": "Run",
+                "untitled": "No title",
+                "heldSince": "arrived {time}",
+                "more": "and {count} more",
+                "empty": "Nothing is waiting.",
+                "loading": "Loading what is waiting…",
+                "loadFailed": "What is waiting could not be loaded.",
+                "retry": "Try again",
+                "resume": "Resume"
+            },
             "permissions": {
                 "canCreateAgents": "Create agents",
                 "canAssignTasks": "Assign tasks",
@@ -2943,6 +3098,70 @@
                 "title": "Agent templates",
                 "back": "Agents",
                 "description": "Pre-built Agent shapes you can spin up in a click. Click “Use template” to open the New flow with the body pre-filled."
+            },
+            "readyMade": {
+                "title": "Ready-made Agents",
+                "description": "One click creates your own copy. It starts as a draft, asks for your approval before it acts, and you can change everything about it.",
+                "moreTemplates": "More templates",
+                "create": "Create",
+                "createNamed": "Create {name}",
+                "created": "{name} is created as a draft. Activate it when you are ready.",
+                "nameTaken": "You already have an Agent called {name}. Rename it first to create another one. If it is not in your list, it is archived or in another workspace.",
+                "seeYourAgents": "See your Agents",
+                "createFailed": "{name} could not be created. Try again.",
+                "loadFailed": "The ready-made Agents could not be loaded.",
+                "retry": "Try again",
+                "empty": "There are no ready-made Agents here yet.",
+                "loading": "Loading the ready-made Agents…",
+                "agents": {
+                    "content-marketer": {
+                        "title": "Newsletters and content",
+                        "description": "Turns ideas, notes and campaign briefs into newsletter issues and long articles for your content Works. Always as drafts for your review."
+                    },
+                    "seo-auditor": {
+                        "title": "Search visibility of your sites",
+                        "description": "Checks your website and blog Works for structure, metadata, internal links and missing content, and proposes fixes in order of importance."
+                    },
+                    "lead-researcher": {
+                        "title": "Lead lists and enrichment",
+                        "description": "Builds and maintains lists of qualified leads from your input and public sources. It never invents contact details."
+                    },
+                    "outreach-drafter": {
+                        "title": "Personal outreach messages",
+                        "description": "Writes a personal message of 80 to 120 words for each lead and channel. Nothing is sent without your approval."
+                    },
+                    "social-scheduler": {
+                        "title": "Social media planning",
+                        "description": "Plans your social media calendar, writes posts that fit each channel and puts them up for review. They are published only after you approve them."
+                    },
+                    "competitive-analyst": {
+                        "title": "Market and competitor digests",
+                        "description": "Watches the companies and markets you choose in public sources and sums up trends and findings in a regular digest, with links."
+                    },
+                    "workspace-coordinator": {
+                        "title": "Hands work to the right place",
+                        "description": "Takes whatever you hand over, finds out which part of the team owns it and passes it on. It asks you first when that is not obvious."
+                    }
+                }
+            },
+            "safetyTab": {
+                "title": "What {agent} can do on its own",
+                "subtitle": "You can only narrow here. To let an agent do more, change the workspace ladder.",
+                "openLadder": "Open the workspace ladder",
+                "startingNote": "Where a starting setting is not enforced yet, {agent} keeps doing that kind of work as it does today. Choose a rung here to hold only {agent} to it.",
+                "heldNote": "A stopped action on one of your computers waits in My Decisions and runs once you approve it. Any other stopped action is written down in Settings → Safety and does not run later by itself.",
+                "guardrails": "What this agent proposes also follows its guardrails. Where the two disagree, the stricter one wins.",
+                "openGuardrails": "Open the guardrails",
+                "count": "Set for this agent: {count} of {total} kinds of work",
+                "narrowed": "Narrowed here. The workspace allows {rung}.",
+                "setHere": "Set for this agent only",
+                "hold": "Hold to {rung}",
+                "goBack": "Back to the workspace setting",
+                "narrowOnly": "You can only narrow here. To move this up, change the workspace ladder. That changes it for every agent that has no rung of its own.",
+                "goBackFirst": "{agent} has a rung of its own here. To move it up, go back to the workspace setting first.",
+                "revertTitle": "Take back the rung of “{category}” for {agent}?",
+                "revertBack": "The workspace setting {rung} applies to {agent} again, at once.",
+                "revertFree": "{agent} will do this kind of work without asking you."
             }
         },
         "runsPage": {
@@ -3106,11 +3325,17 @@
                 "help": "This list"
             }
         },
+        "shownRows": {
+            "tasks": "{shown, number} of {total, number} Tasks",
+            "agents": "{shown, number} of {total, number} archived agents",
+            "showMore": "Show more"
+        },
         "tasksPage": {
             "title": "Tasks",
             "subtitle": "Trackable work items assigned to people or Agents.",
             "empty": {
                 "title": "No Tasks yet.",
+                "noneLoaded": "{status}: none among the {count, number} Tasks loaded so far.",
                 "subtitle": "Tasks ship in a later phase of the Agents/Skills/Tasks rollout. The page is reserved so the sidebar nav route resolves."
             },
             "scopedSection": {
@@ -3162,7 +3387,9 @@
                 "completed": "Completed",
                 "failed": "Failed",
                 "cancelled": "Cancelled",
-                "tokens": "{count} tokens"
+                "tokens": "{count} tokens",
+                "awaitingInput": "Waiting",
+                "awaitingInputTitle": "This run stopped on a question. It goes on once the question is answered."
             },
             "list": {
                 "newTask": "New Task",
@@ -3253,7 +3480,7 @@
                 "conversation": "Conversation",
                 "noMessages": "No messages yet.",
                 "post": "Post",
-                "draftPlaceholder": "Write a message. Use @agent-slug to ping an Agent.",
+                "draftPlaceholder": "Write a message. Type @ to mention a person or an Agent.",
                 "attachments": "Attachments",
                 "fileCount": "{count, plural, one {1 file} other {# files}}",
                 "dropFiles": "Drag & drop a file here or",
@@ -3468,7 +3695,16 @@
                 "errorOpenTable": "Open the Table view instead",
                 "columnErrorTitle": "Couldn't load this column.",
                 "transitionFailed": "Couldn't move this Task.",
-                "dropRefusedCancelled": "A cancelled Task can only be reopened into Backlog or Todo."
+                "dropRefusedCancelled": "A cancelled Task can only be reopened into Backlog or Todo.",
+                "waitingForYou": "{count, plural, =1 {Waiting for you} other {Waiting for you (#)}}",
+                "waitingForYouTitle": "Open the decision that has waited longest in your Inbox",
+                "stalled": "No movement for {days, plural, one {# day} other {# days}}",
+                "stalledTitle": "In progress, but nothing is running. Last change: {date}.",
+                "waitingOnYou": "{count} waiting on you",
+                "waitingOnYouUnknown": "Waiting on you: not counted",
+                "waitingShowOnly": "Show only Tasks that wait for your decision",
+                "waitingShowAll": "Show all Tasks again",
+                "waitingNone": "No Task is waiting for your decision."
             },
             "gateChip": {
                 "green": "Gate passed",
@@ -3545,6 +3781,21 @@
                 "due": "Due {date}",
                 "overdue": "Overdue · {date}"
             },
+            "watch": {
+                "watch": "Watch",
+                "unwatch": "Unwatch",
+                "watchHint": "Get a notice when this Task moves, is blocked or is due soon.",
+                "unwatchHint": "Stop getting notices about this Task.",
+                "count": "{count, plural, =0 {Nobody watches this Task} one {# person watches this Task} other {# people watch this Task}}",
+                "saveFailed": "That did not work, and nothing changed. Try again.",
+                "unavailable": "Could not check whether you watch this Task. Try again",
+                "leave": {
+                    "title": "Stop watching and lose access?",
+                    "body": "You can open {slug} only because somebody added you as a watcher. Once you stop, it is closed to you until its owner adds you again.",
+                    "confirm": "Stop watching",
+                    "cancel": "Keep watching"
+                }
+            },
             "schedule": {
                 "section": "Schedule",
                 "modeOnce": "Run once",
@@ -3574,6 +3825,90 @@
                 "approvalPending": "Approval",
                 "approvalCleared": "Approved",
                 "approvalCount": "{approved} of {total} approvers signed off"
+            },
+            "links": {
+                "section": "Linked Tasks",
+                "loading": "Loading linked Tasks…",
+                "unavailable": "The linked Tasks did not load.",
+                "retry": "Try again",
+                "add": "Link a Task",
+                "empty": "No linked Tasks yet.",
+                "hiddenBlockers": "{count, plural, one {This Task also waits for # Task you cannot open.} other {This Task also waits for # Tasks you cannot open.}}",
+                "remove": "Remove the link to {slug}",
+                "kinds": {
+                    "blockedBy": "Blocked by",
+                    "blocks": "Blocks",
+                    "related": "Related",
+                    "duplicates": "Duplicate of",
+                    "duplicatedBy": "Duplicated by",
+                    "followUpOf": "Follow-up of",
+                    "followedUpBy": "Followed up by"
+                },
+                "refusal": {
+                    "circle": "These two Tasks would wait for each other, and neither could start. Remove the link that goes the other way first.",
+                    "exists": "These two Tasks are already linked. Remove that link first to change it.",
+                    "failed": "That did not work, and nothing changed. Try again."
+                },
+                "dialog": {
+                    "title": "Link {slug} to another Task",
+                    "kind": "Kind of link",
+                    "search": "Search your Tasks…",
+                    "loading": "Searching…",
+                    "loadFailed": "Your Tasks did not load. Close this window and try again.",
+                    "noMatch": "No Tasks match that search.",
+                    "none": "There is no other Task to link yet.",
+                    "more": "There are more. Search by title or code to find them.",
+                    "cancel": "Cancel"
+                }
+            },
+            "people": {
+                "section": "People",
+                "loading": "Loading people…",
+                "unavailable": "The people on this Task did not load.",
+                "retry": "Try again",
+                "nobody": "Nobody yet.",
+                "nameless": "Name unknown",
+                "you": "{name} (you)",
+                "remove": "Remove {name}",
+                "failed": "That did not work, and nothing changed. Try again.",
+                "addFailed": "That person or Agent could not be added. Try again, or choose another.",
+                "roles": {
+                    "assignees": "Assignees",
+                    "reviewers": "Reviewers",
+                    "approvers": "Approvers"
+                },
+                "add": {
+                    "assignees": "Add an assignee",
+                    "reviewers": "Add a reviewer",
+                    "approvers": "Add an approver"
+                },
+                "hints": {
+                    "assignees": "A person you add gets a notice and can open and move this Task, even when it is private.",
+                    "reviewers": "A person you add can open and move this Task, even when it is private.",
+                    "approvers": "This Task waits for their approval before it can move to Done. A person you add can open it, even when it is private.",
+                    "agentApprovers": "An Agent can approve only a Task that has a pull request, and never its own work."
+                },
+                "states": {
+                    "waiting": "Waiting",
+                    "approved": "Approved",
+                    "rejected": "Rejected",
+                    "changesRequested": "Changes requested"
+                },
+                "approval": {
+                    "waiting": "This Task waits for your approval.",
+                    "approved": "You approved this Task.",
+                    "rejected": "You rejected this Task.",
+                    "approve": "Approve",
+                    "reject": "Reject"
+                },
+                "dialog": {
+                    "search": "Search people and Agents…",
+                    "loading": "Loading…",
+                    "loadFailed": "The list of people did not load.",
+                    "none": "There is nobody else to add.",
+                    "noMatch": "Nobody matches that search.",
+                    "cancel": "Cancel"
+                }
             },
             "activity": {
                 "section": "Activity",
@@ -3606,6 +3941,10 @@
                     "assigneeRemoved": "Assignee removed",
                     "blockerAdded": "Blocked by another Task",
                     "blockerRemoved": "No longer blocked by another Task",
+                    "reviewerRemoved": "Reviewer removed",
+                    "approverRemoved": "Approver removed",
+                    "approved": "Task approved",
+                    "rejected": "Task rejected",
                     "instanceCreated": "Occurrence started now",
                     "commented": "Comment added",
                     "line": "<task>{name}</task>: {what}",
@@ -3811,6 +4150,9 @@
                 "answerSent": "Sent to @{slug} as the answer to its question.",
                 "answerSentUnnamed": "Sent to the agent as the answer to its question.",
                 "answerRecorded": "Recorded as your answer to the question, but it did not reach a run. Resume the run to continue.",
+                "runBudgetReachedSaved": "Stopped at the cap of {cap} for one run. The changes so far are saved on this Task's branch. Resume the run to go on with the same cap.",
+                "runBudgetReached": "Stopped at the cap of {cap} for one run. Resume the run to go on with the same cap.",
+                "runBudgetReachedNotSaved": "Stopped at the cap of {cap} for one run. The changes of this run could not be saved on this Task's branch. Resume the run to go on with the same cap.",
                 "answerRoutingFailed": "Saved, but it could not be sent to the run as the answer to the question. Check the question in the Inbox and answer there if it is still open.",
                 "answerTooLong": "Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox."
             },
@@ -3863,7 +4205,9 @@
             "refusal": {
                 "blockersOpen": "This Task still has open blockers. Finish or remove them, then move it again.",
                 "moveNotAllowed": "This Task has changed since the page loaded. Reload the page, then move it again.",
-                "notPermitted": "Only the owner, assignees, approvers and reviewers of this Task can move it. Ask one of them."
+                "notPermitted": "Only the owner, assignees, approvers and reviewers of this Task can move it. Ask one of them.",
+                "approvalNotAsked": "Only a person asked to approve this Task can approve or reject it. Ask the owner to add you as an approver.",
+                "notInReview": "This Task is not in review. Move it to In review, then approve or reject it."
             }
         },
         "skillsPage": {
@@ -4429,7 +4773,6 @@
             },
             "sections": {
                 "settings": "Mission settings",
-                "guardrails": "Guardrails override",
                 "liveRuns": "Live runs",
                 "ideas": "Ideas",
                 "relatedWorks": "Related Works",
@@ -4467,11 +4810,33 @@
                 "saved": "Mission updated"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "title": "Guardrails",
+                "approvalOn": "New Tasks wait in Backlog for your approval.",
+                "budgetLabel": "Max budget per run",
+                "amountNeeded": "{field}: enter a value from {min} to {max}",
+                "save": "Save",
+                "cancel": "Cancel",
+                "remove": "Remove",
+                "edit": "Edit guardrails",
+                "saved": "Guardrails saved",
+                "saveError": "The guardrails could not be saved. Try again.",
+                "none": "No guardrails are set: new Tasks start right away, and this Mission puts no limit on what a run spends.",
+                "othersKept": "This Mission also stores other guardrails. They are kept, but have no effect on its runs.",
+                "approvalLabel": "Require approval before new Tasks start",
+                "approvalNeedsTasks": "It counts only when this Mission files Tasks, which you choose under “{section}”.",
+                "budgetOn": "A run can spend at most {amount}.",
+                "budgetHint": "Every run of this Mission's Tasks that starts from now on stops at this amount. Leave the field empty for no limit."
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "No active runs.",
+                "loading": "Loading…",
+                "tryAgain": "Try again",
+                "idea": "Idea",
+                "needsAnswer": "Awaiting input",
+                "unavailable": "The runs of this Mission could not be loaded.",
+                "ownOnly": "Only your own runs are listed here.",
+                "more": "{count, plural, one {# more run} other {# more runs}}",
+                "moreIdeas": "More Ideas are queued or being built. All of them are under “{section}” on this page."
             },
             "ideas": {
                 "empty": "No Ideas spawned by this Mission yet."
@@ -4484,10 +4849,23 @@
                 "empty": "The source Mission has no Works to inherit."
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
-            },
-            "spend": {
-                "empty": "Spend chart will appear here once budgets are set up."
+                "empty": "Activity timeline will appear here once Mission ticks start running.",
+                "loading": "Loading…",
+                "tryAgain": "Try again",
+                "showMore": "Show more",
+                "created": "Mission created",
+                "unavailable": "The activity of this Mission could not be loaded.",
+                "ownerOnly": "Only the owner of this Mission can see its activity.",
+                "completedAs": "Mission completed: {outcome}",
+                "failed": "The run failed and the Mission stopped",
+                "ran": "Ran on its schedule",
+                "ranNoIdeas": "Ran on its schedule, no new Ideas",
+                "ranNoTasks": "Ran on its schedule, no new Tasks",
+                "ideasQueued": "{count, plural, one {# Idea sent to build} other {# Ideas sent to build}}",
+                "tasksFiled": "{count, plural, one {# Task filed} other {# Tasks filed}}",
+                "ideasAdded": "{count, plural, one {# new Idea} other {# new Ideas}}",
+                "capped": "No new Ideas: the limit of open Ideas is reached ({outstanding} of {cap})",
+                "nothingToFile": "No Tasks filed"
             },
             "clone": {
                 "title": "Clone this Mission",
@@ -4616,6 +4994,19 @@
                 "pageTitle": "Agents — Mission",
                 "subtitle": "Agents scoped to this Mission.",
                 "empty": "No Agents scoped to this Mission yet."
+            },
+            "spendHistory": {
+                "loading": "Loading…",
+                "tryAgain": "Try again",
+                "month": "Month",
+                "spend": "Spend",
+                "title": "Last six months",
+                "empty": "This Mission spent nothing in the last six months.",
+                "unavailable": "The spend of the last six months could not be loaded.",
+                "monthUnavailable": "The spend of this month could not be loaded. Reload the page to try again.",
+                "ownerOnly": "Only the owner of this Mission can see what it spent.",
+                "capToday": "Monthly cap today: {amount}",
+                "stillRunning": "The current month is not over yet."
             }
         },
         "ideasPage": {
@@ -4929,6 +5320,11 @@
                     "title": "System",
                     "operational": "All systems operational",
                     "environment": "Environment"
+                },
+                "setUp": {
+                    "action": "Set up Ever Works",
+                    "description": "Show the first steps on Home again, also after you hid them.",
+                    "failed": "Couldn't bring the first steps back. Try again."
                 }
             }
         },
@@ -5215,6 +5611,12 @@
             "lastNotTracked": "Not recorded for this source",
             "lastSkipped": "Skipped",
             "lastSkippedHint": "The last scheduled run was skipped: too many earlier runs of this schedule are still open.",
+            "failures": {
+                "pausedAfter": "{count, plural, one {Paused after # failure. Fix it, then resume it.} other {Paused after # failures in a row. Fix it, then resume it.}}",
+                "inARow": "{count, plural, one {Failed # time} other {Failed # times in a row}}",
+                "willPause": "{count, plural, one {It pauses itself after # failure.} other {It pauses itself after # failures in a row.}}",
+                "lastError": "Last error:"
+            },
             "loadMore": "Load more",
             "loading": "Loading schedules…",
             "showingRange": "Showing {shown} of {total}",
@@ -5228,6 +5630,7 @@
                 "edit": "Edit",
                 "duplicate": "Duplicate",
                 "reassign": "Reassign to another agent…",
+                "moveToComputer": "Move to another computer…",
                 "openTask": "Open the task",
                 "openAgent": "Open the agent",
                 "openMission": "Open the mission",
@@ -5249,7 +5652,8 @@
                 "noAuthoredForm": "This schedule has no authored form to copy or move",
                 "notAvailableYet": "Not available for this schedule yet",
                 "nodeOffline": "The computer is offline",
-                "consentMissing": "The computer was not started with --manage"
+                "consentMissing": "The computer was not started with --manage",
+                "runsOnComputer": "It runs as a session on a computer, so it stays with that computer's agent"
             },
             "nextReasons": {
                 "paused": "Paused — the cadence is kept",
@@ -5270,6 +5674,7 @@
             "health": {
                 "ok": "OK",
                 "neverRuns": "NEVER RUNS",
+                "failing": "FAILING",
                 "badgeLabel": "Health: {status}",
                 "bannerCount": "{count, plural, one {# schedule will never run.} other {# schedules will never run.}}",
                 "reviewAndFix": "Review",
@@ -5322,6 +5727,7 @@
             "resumeToast": "Resumed. It fires on its usual cadence.",
             "pauseFailed": "Could not pause this schedule. Nothing was changed.",
             "resumeFailed": "Could not resume this schedule. Nothing was changed.",
+            "noAnswer": "No answer came back. Reload the page to see whether it worked.",
             "missionPause": {
                 "confirmTitle": "Pause the whole \"{name}\" mission?",
                 "confirmBody": "This cadence belongs to the mission, so pausing it pauses the mission itself. The mission stops raising new ideas, and so stops producing new work.",
@@ -5329,6 +5735,23 @@
                 "openMissionInstead": "Open the mission",
                 "confirm": "Pause the mission",
                 "cancel": "Cancel"
+            },
+            "duplicateCopy": {
+                "done": "Copied as \"{name}\". The copy is paused until you resume it.",
+                "open": "Open the copy",
+                "failed": "Could not copy this schedule. Nothing was changed."
+            },
+            "reassignDialog": {
+                "title": "Reassign \"{name}\"",
+                "body": "The agent you pick runs this schedule from now on and replaces the agent it had. The instructions, the cadence and the next run stay the same.",
+                "current": "Current agent: {agent}",
+                "label": "New agent",
+                "choose": "Choose an agent",
+                "confirm": "Reassign",
+                "cancel": "Cancel",
+                "done": "Reassigned. The cadence and instructions are kept.",
+                "failed": "Could not reassign this schedule. Nothing was changed.",
+                "archived": "This agent is archived. Pick another one."
             },
             "degraded": {
                 "sourceFailed": "Some schedules could not be loaded: {sources}. Everything else is shown.",
@@ -5408,6 +5831,10 @@
                     "agentArchived": "Agent Archived",
                     "agentDeleted": "Agent Deleted",
                     "taskBlockerRemoved": "Task Blocker Removed",
+                    "taskReviewerRemoved": "Task Reviewer Removed",
+                    "taskApproverRemoved": "Task Approver Removed",
+                    "taskApproved": "Task Approved",
+                    "taskRejected": "Task Rejected",
                     "taskRecurrenceFired": "Next Occurrence Created",
                     "itemAdded": "Item Added",
                     "itemUpdated": "Item Updated",
@@ -5423,6 +5850,9 @@
                     "scheduleUpdated": "Schedule Updated",
                     "scheduleDeleted": "Schedule Deleted",
                     "schedulePaused": "Schedule Paused",
+                    "scheduleAutoPaused": "Schedule Paused After Failures",
+                    "scheduleDuplicated": "Schedule Duplicated",
+                    "scheduleReassigned": "Schedule Reassigned",
                     "scheduleResumed": "Schedule Resumed",
                     "export": "Export",
                     "settingsUpdated": "Settings Updated",
@@ -5809,6 +6239,8 @@
                 "taskAssigned": "<b>{actor}</b> assigned a task",
                 "taskBlockerAdded": "<b>{actor}</b> added a blocker to a task",
                 "taskBlockerRemoved": "<b>{actor}</b> removed a blocker from a task",
+                "taskApproved": "<b>{actor}</b> approved a task",
+                "taskRejected": "<b>{actor}</b> rejected a task",
                 "taskTransitioned": "<b>{actor}</b> moved a task to {to, select, backlog {Backlog} todo {To do} in_progress {In progress} in_review {In review} blocked {Blocked} done {Done} cancelled {Cancelled} other {a new status}}",
                 "taskCommented": "<b>{actor}</b> commented on a task",
                 "taskCompleted": "<b>{actor}</b> completed a task",
@@ -5905,6 +6337,7 @@
                 "profile": "Profile",
                 "preferences": "Preferences",
                 "organization": "Organization",
+                "sharing": "Sharing",
                 "security": "Security",
                 "apiKeys": "API Keys",
                 "data": "Data",
@@ -5927,7 +6360,9 @@
                 "connections": "Connections",
                 "repositories": "Repositories",
                 "agentPlugins": "Agent Plugins",
-                "everPlatform": "Ever Platform"
+                "everPlatform": "Ever Platform",
+                "models": "Models",
+                "safety": "Safety"
             },
             "appLauncher": {
                 "intro": "Choose what the App Launcher shows you. Only you see these choices.",
@@ -6019,7 +6454,7 @@
                     },
                     "accountBudgets": {
                         "title": "Account-wide budgets",
-                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. When enabled and reached, the platform pauses Idea generation + auto-build until the next cycle (or overage if allowed)."
+                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. You get a notice at 80% and at 100%. With overage off, AI calls, Idea generation, auto-build and Agent runs in the cloud stop at the cap until the next month or until you raise it."
                     }
                 },
                 "fields": {
@@ -6170,7 +6605,19 @@
                     "tasksImported": "Tasks imported",
                     "tasksSkipped": "Tasks skipped",
                     "warnings": "Warnings",
-                    "errors": "Errors"
+                    "errors": "Errors",
+                    "rename": {
+                        "label": "New slug",
+                        "empty": "Enter a slug for the new Work.",
+                        "checking": "Checking availability…",
+                        "available": "{slug} is available",
+                        "taken": "{slug} already exists in your Works",
+                        "useSuggestion": "Use {suggestion}",
+                        "repeated": "{slug} is already used by another Work of this import. Choose another.",
+                        "tooLong": "The slug can be at most {max} characters long. Shorten it.",
+                        "unknown": "The slug could not be checked. You can still import: if it is taken, this Work is left out.",
+                        "blocked": "Give every Work that gets a new slug one that is free, then apply the import."
+                    }
                 },
                 "sync": {
                     "loading": "Loading sync status...",
@@ -6197,6 +6644,137 @@
                     "disconnectError": "Failed to disconnect",
                     "includeSecrets": "Include API keys and secrets (masked)",
                     "secretsWarning": "Secret values will be stored as masked placeholders in your GitHub repository. Real credentials are never pushed to GitHub."
+                },
+                "backup": {
+                    "title": "Workspace backup",
+                    "subtitle": "A dated backup copy of this workspace.",
+                    "loading": "Loading your backups",
+                    "loadError": "Your backups could not be loaded.",
+                    "tryAgainButton": "Try again",
+                    "createButton": "Create backup",
+                    "creating": "Preparing…",
+                    "optionsToggle": "Options",
+                    "includeFullHistory": "Include full history",
+                    "includeFullHistoryHelp": "Keeps up to three years of runs, logs, activity and notifications instead of the usual recent window. Larger file, slower to build.",
+                    "emptyState": "You have not taken a backup yet.",
+                    "nearlyEmpty": "Your workspace is nearly empty, so this backup mostly records your settings.",
+                    "queuedHeadline": "Waiting to start…",
+                    "runningHeadline": "Preparing your backup…",
+                    "runningDetail": "{section} · section {done} of {total} · started {relativeTime}",
+                    "runningReassurance": "You can leave this page. We will let you know when it is ready.",
+                    "progressAnnouncement": "Backup {percent} complete, writing {section}",
+                    "readyAnnouncement": "Your workspace backup is ready.",
+                    "failedAnnouncement": "Your workspace backup did not finish.",
+                    "cancelButton": "Cancel",
+                    "cancelled": "The backup of {date} was cancelled. Nothing was saved.",
+                    "allSections": "All {total} sections",
+                    "someSections": "{done} of {total} sections",
+                    "partialHeadline": "Ready, but some things were left out",
+                    "sectionFailed": "{section} could not be written (error {code}).",
+                    "sectionPartial": "{section} is incomplete (error {code}).",
+                    "filesLeftOut": "Files left out because they are too large or could not be read: {count, number}",
+                    "partialRest": "Everything else is complete. The full list is under \"What's inside\".",
+                    "availableUntil": "Available until {date}",
+                    "encryptionNotice": "This file is not encrypted. It contains your workspace's content, though never your passwords, API keys or connection credentials.",
+                    "retentionNotice": "Backups cover all {total} sections of your workspace. We keep each file for {days, plural, one {# day} other {# days}}.",
+                    "downloadButton": "Download",
+                    "coverageLink": "What's inside",
+                    "deleteButton": "Delete now",
+                    "deleteConfirmTitle": "Delete this backup?",
+                    "deleteConfirmBody": "The file will be removed from our servers straight away and cannot be recovered. The record of this backup stays in your history.",
+                    "deleteConfirmAction": "Delete backup",
+                    "deleted": "The file was deleted. The record of this backup stays in your history.",
+                    "rateLimited": "Backups per day: {limit}. You can create the next one from {time}.",
+                    "rateLimitedSoon": "Backups per day: {limit}. You can create the next one from {time} ({relativeTime}).",
+                    "alreadyRunning": "A backup is already running, so we are showing that one.",
+                    "unavailable": "Backups are not available in this deployment because no file storage is configured. You can still use \"Export Data\" below.",
+                    "notOwner": "Only the workspace owner can create or download a backup.",
+                    "earlierBackupsHeading": "Earlier backups",
+                    "showAllHistory": "Show all ({count, number})",
+                    "onlyNewestShown": "Only the newest backups are shown here: {count, number}.",
+                    "expiredRow": "Expired {date}",
+                    "deletedRow": "Deleted {date}",
+                    "cancelledRow": "Cancelled",
+                    "failedRow": "Failed: {reason}",
+                    "failureShort": {
+                        "stalled": "stopped responding",
+                        "timeout": "took too long",
+                        "tooLarge": "too large",
+                        "storage": "could not be stored",
+                        "internal": "unexpected error"
+                    },
+                    "failure": {
+                        "stalled": "That backup stopped responding, so we ended it. Nothing was saved. Try again.",
+                        "timeout": "That backup took too long and was stopped. Try again, or turn off \"Include full history\".",
+                        "tooLarge": "This workspace is larger than a single backup file can hold. Contact support and we will produce it in parts.",
+                        "storage": "We could not store your backup. This is on our side; try again shortly.",
+                        "internal": "That backup did not finish because of an error on our side. Nothing was saved. Try again."
+                    },
+                    "errors": {
+                        "createFailed": "The backup could not be started. Try again in a minute.",
+                        "cancelFailed": "The backup could not be cancelled. Try again.",
+                        "deleteFailed": "The file could not be deleted. Try again.",
+                        "downloadFailed": "The download could not start. Try again.",
+                        "fileGone": "This file is no longer on our servers. Create a new backup."
+                    },
+                    "domain": {
+                        "account": "Account and profile",
+                        "organizations": "Organizations and teams",
+                        "agents": "Agents and skills",
+                        "missions": "Missions, goals and ideas",
+                        "tasks": "Tasks and workflows",
+                        "works": "Works and their content",
+                        "knowledge": "Knowledge and memory",
+                        "schedules": "Schedules and triggers",
+                        "runs": "Runs and receipts",
+                        "decisions": "Decisions",
+                        "communication": "Communication",
+                        "connections": "Connections and environments",
+                        "fleet": "Fleet",
+                        "billing": "Billing and usage",
+                        "activity": "Activity"
+                    },
+                    "coverage": {
+                        "title": "What's inside this backup",
+                        "file": "{name}, format {version}, {size}",
+                        "columnSection": "Section",
+                        "columnRecords": "Records",
+                        "columnStatus": "Status",
+                        "columnRestorable": "Restorable",
+                        "status": {
+                            "complete": "Complete",
+                            "trimmed": "Trimmed",
+                            "partial": "Incomplete",
+                            "failed": "Failed",
+                            "empty": "Empty"
+                        },
+                        "restorable": {
+                            "restorable": "Yes",
+                            "record-only": "Record only",
+                            "partly-restorable": "Partly"
+                        },
+                        "restoreLater": "You cannot restore a backup in the app yet. The last column says what a restore will be able to put back.",
+                        "trimNote": "Older than {date}, left out: {count, number}",
+                        "filesIncluded": "Files included: {count, number} ({size})",
+                        "filesOmitted": "Files left out because they are too large or could not be read: {count, number}",
+                        "neverIncluded": "Never in a backup",
+                        "formatReference": "About the backup format",
+                        "exclusion": {
+                            "auth_tokens": "Passwords and sign-in, reset and verification links",
+                            "sessions": "Sessions and sign-in tokens",
+                            "api_key_material": "API keys (only their name, prefix and date)",
+                            "stored_credentials": "Connection credentials and other stored secrets (only the names of the fields)",
+                            "node_enrolment_secrets": "Secrets that connect a computer to Fleet",
+                            "payment_identifiers": "Customer, subscription and payment method numbers of the payment provider",
+                            "platform_admin_flag": "The platform administrator flag",
+                            "vector_embeddings": "Search indexes, which are built again when needed",
+                            "internal_caches": "Internal caches and messages waiting to be sent",
+                            "protected_conversations": "Titles of protected conversations",
+                            "chat_messages": "Messages of AI chats (only title, owner, model and dates)",
+                            "working_records": "Memory facts, Fleet sessions, automatic reviews, reading and onboarding progress, and the backup history",
+                            "workspace_settings": "Model accounts, autonomy and cost limits, merge rules, shared views, your own templates, agent plugins, and Job Runtime and GitHub Sync settings"
+                        }
+                    }
                 }
             },
             "pluginCategories": {
@@ -6300,7 +6878,7 @@
                     "local": "My local time",
                     "utc": "UTC",
                     "current": "Times are shown in {zone}.",
-                    "unset": "No time zone chosen yet — times are shown in UTC.",
+                    "unset": "No time zone chosen yet: times are shown in this browser's time zone.",
                     "saveFailed": "Couldn't save your time zone."
                 }
             },
@@ -7403,7 +7981,8 @@
                 "tabs": {
                     "label": "Usage views",
                     "overview": "Overview",
-                    "costs": "Costs"
+                    "costs": "Costs",
+                    "breakdown": "Breakdown"
                 }
             },
             "digest": {
@@ -7490,6 +8069,114 @@
                     "insecureTransport": "Unencrypted",
                     "insecureTransportWarning": "Credentials are sent unencrypted over http://.",
                     "httpsRequiredHint": "These credentials are only sent to an https:// address (always for credential references, and for any credential when your organization requires https). Change the server URL to https://."
+                }
+            },
+            "models": {
+                "title": "Models",
+                "subtitle": "Your accounts with AI providers, and the order your agents use them in.",
+                "readOnly": "Only workspace admins can change these accounts.",
+                "orderHint": "For each provider, agents use the first account that works. If it is paused, has expired or its key is refused, the next calls use the one below it.",
+                "providersError": "The list of AI providers couldn't be read, so no account can be added or checked right now.",
+                "providerMissing": "This provider is no longer installed. Its accounts are kept, but no call uses them.",
+                "secretHelp": "Stored encrypted. Nobody can read it again, not even you.",
+                "actions": {
+                    "add": "Add account",
+                    "check": "Check now",
+                    "rename": "Rename",
+                    "replaceKey": "Replace key",
+                    "moveUp": "Move up",
+                    "moveDown": "Move down",
+                    "pause": "Pause",
+                    "resume": "Resume",
+                    "remove": "Remove",
+                    "cancel": "Cancel"
+                },
+                "empty": {
+                    "title": "No provider accounts yet",
+                    "body": "Add one and all your agents can use it. The provider bills you directly.",
+                    "action": "Add your first account",
+                    "noProviders": "No installed AI provider takes accounts."
+                },
+                "loadError": {
+                    "title": "Your provider accounts couldn't be loaded",
+                    "body": "Your agents are not affected: they keep using the accounts they have.",
+                    "retry": "Try again"
+                },
+                "limit": {
+                    "provider": "{provider} has the most accounts it can have here: {limit, number}. Remove one before you add another.",
+                    "workspace": "This workspace has the most provider accounts it can have: {limit, number}. Remove one before you add another."
+                },
+                "row": {
+                    "inUse": "Used first",
+                    "checked": "Checked {when}",
+                    "used": "Last used {when}",
+                    "neverUsed": "Never used",
+                    "menu": "Actions for {name}"
+                },
+                "health": {
+                    "working": "Working",
+                    "expiring": "Expires {date}",
+                    "expiringSoon": "Expires soon",
+                    "expired": "Expired",
+                    "invalid": "Key refused",
+                    "paused": "Paused",
+                    "unknown": "Couldn't be checked",
+                    "notChecked": "Not checked yet"
+                },
+                "fields": {
+                    "name": "Account name",
+                    "nameHelp": "So you can tell your accounts apart, for example “Company key”."
+                },
+                "add": {
+                    "title": "Add an account",
+                    "titleFor": "Add an account for {provider}",
+                    "provider": "AI provider",
+                    "position": "Position",
+                    "first": "First: used before the others",
+                    "last": "Last: used when none of the others works",
+                    "billing": "What agents use on this account is billed to you by {provider}.",
+                    "submit": "Check and add",
+                    "checking": "Checking with {provider}…"
+                },
+                "rename": {
+                    "title": "Rename account",
+                    "submit": "Save name"
+                },
+                "replace": {
+                    "title": "Replace the key of {name}",
+                    "help": "The account keeps its name, its place and its history. If {provider} refuses the new key, the old one stays.",
+                    "submit": "Check and replace"
+                },
+                "remove": {
+                    "title": "Remove {name}?",
+                    "next": "Calls to {provider} will use {next} instead.",
+                    "none": "No other account for {provider} works. Calls will use the key in the provider's own settings under Plugins, if there is one.",
+                    "unchanged": "Agents don't use this account right now, so their calls don't change.",
+                    "key": "The stored key is deleted and can't be brought back.",
+                    "submit": "Remove account"
+                },
+                "messages": {
+                    "added": "{name} is added. {provider} accepted the key.",
+                    "renamed": "Name saved.",
+                    "replaced": "Key replaced. {provider} accepted it.",
+                    "moved": "Order saved.",
+                    "paused": "{name} is paused. Agents skip it until you resume it.",
+                    "resumed": "{name} is in use again.",
+                    "removed": "{name} is removed.",
+                    "checkWorking": "{name} works.",
+                    "checkRefused": "{provider} refused the key of {name}. Replace the key to use this account again.",
+                    "checkExpired": "The key of {name} has expired. Replace the key to use this account again.",
+                    "checkUnknown": "{provider} couldn't be checked right now. Try again in a few minutes."
+                },
+                "errors": {
+                    "keyRefused": "{provider} didn't accept this key or couldn't be reached. Nothing was saved. Check the key and try again.",
+                    "duplicateName": "You already have an account called {name}. Choose another name.",
+                    "staleOrder": "Someone changed the order in the meantime. The list is up to date again, so repeat your change.",
+                    "accountGone": "This account was removed in the meantime.",
+                    "missingKey": "Enter the key.",
+                    "missingName": "Give the account a name.",
+                    "providerGone": "This provider is no longer installed.",
+                    "generic": "That didn't work. Try again."
                 }
             },
             "repositories": {
@@ -7622,6 +8309,72 @@
                 "byModel": {
                     "units": "{units} units",
                     "total": "{total} across all models in this window"
+                }
+            },
+            "breakdown": {
+                "title": "Breakdown",
+                "subtitle": "What the spend in this window was for: which tool, which Mission, and which account paid.",
+                "loading": "Loading…",
+                "empty": "Nothing recorded in this window.",
+                "total": "Total",
+                "everythingElse": "Everything else",
+                "otherCalls": "Other calls",
+                "noMission": "Not in a Mission",
+                "deletedMission": "Deleted Mission",
+                "missionRuns": "Open the runs of this Mission",
+                "seeAllTools": "See all tools",
+                "seeAllMissions": "See all Missions",
+                "shareOfCredits": "Shares are of the credits.",
+                "shareOfCost": "Shares are of the cost.",
+                "listPrice": "Credits here follow the price list. Your balance is charged from the provider's cost, so the two can differ.",
+                "beforeMeters": "{amount} was recorded before spend was split this way. It is in none of the lists above.",
+                "columns": {
+                    "tool": "Tool",
+                    "mission": "Mission",
+                    "meter": "Kind of cost",
+                    "credits": "Credits",
+                    "cost": "Cost",
+                    "share": "Share",
+                    "calls": "Calls"
+                },
+                "panels": {
+                    "tool": "By tool",
+                    "mission": "By Mission",
+                    "meter": "By kind of cost"
+                },
+                "error": {
+                    "tool": "Spend by tool couldn't be loaded.",
+                    "mission": "Spend by Mission couldn't be loaded.",
+                    "meter": "Spend by kind of cost couldn't be loaded.",
+                    "fullList": "The full list couldn't be loaded. The top rows are still here.",
+                    "retry": "Try again"
+                },
+                "tools": {
+                    "search": "Web search",
+                    "page": "Page reading",
+                    "screenshot": "Screenshots",
+                    "ai": "AI models",
+                    "metrics": "Metrics",
+                    "connected": "Connected tools",
+                    "email": "Emails",
+                    "notification": "Notifications"
+                },
+                "meters": {
+                    "model": {
+                        "name": "Your own provider accounts",
+                        "help": "Billed to you by the provider. Nothing is added."
+                    },
+                    "credits": {
+                        "name": "Credits",
+                        "help": "Calls on the platform's accounts, paid with your credits."
+                    },
+                    "addon": {
+                        "name": "Add-ons",
+                        "help": "Emails and notifications that were sent. They never use credits."
+                    },
+                    "notMeasured": "Not measured: no calls in this window.",
+                    "free": "From cache: {cached, number}. Failed: {failed, number}. Neither uses credits.",
+                    "unconfirmed": "Calls where it isn't clear who paid: {count, number}."
                 }
             },
             "agentPlugins": {
@@ -8166,6 +8919,172 @@
                 "product": "Ever Works",
                 "integrations": "Integrations",
                 "plugins": "Plugins"
+            },
+            "safety": {
+                "title": "Safety",
+                "subtitle": "What your agents can do on their own, and what always stops for you.",
+                "ownerOnly": "Only the workspace owner can change this.",
+                "retry": "Try again",
+                "safeMode": "Safe mode: we could not read your safety settings, so everything that changes anything stops for you until we can. Reading is unaffected.",
+                "guarantees": {
+                    "title": "What the platform enforces",
+                    "showMe": "Show me",
+                    "caps": "When a spending cap is reached, the platform refuses the spend.",
+                    "rungs": "Nothing an agent does goes above a rung you have set.",
+                    "decisions": "When an agent needs your decision, it stops and asks you.",
+                    "pause": "Pausing an agent stops its next run, whatever its instructions say.",
+                    "secrets": "The secret values of your connections are stored encrypted and never shown again."
+                },
+                "ladder": {
+                    "title": "The trust ladder",
+                    "subtitle": "Move one rung at a time. Nothing graduates itself.",
+                    "notEnforcedNote": "A starting setting is not enforced yet. Until you choose a rung yourself, your agents keep doing this kind of work as they do today.",
+                    "heldNote": "A stopped action on one of your computers waits in My Decisions and runs once you approve it. Any other stopped action is written down below and does not run later by itself.",
+                    "loadError": "We could not load the trust ladder.",
+                    "columnWork": "What the agent wants to do",
+                    "columnStatus": "Status",
+                    "states": {
+                        "current": "current rung",
+                        "starting": "starting setting, not enforced yet",
+                        "available": "available",
+                        "notOffered": "not offered for this kind of work",
+                        "aboveLimit": "above the limit for this kind of work",
+                        "narrowOnly": "not available here, an agent can only be narrowed"
+                    },
+                    "statusNever": "Never available",
+                    "statusStarting": "Not enforced yet",
+                    "statusWorkspace": "Set for this workspace",
+                    "statusDefault": "Starting setting",
+                    "enforce": "Enforce {rung}",
+                    "goBack": "Back to the starting setting",
+                    "ready": "Ready to move up",
+                    "cellLabel": "{category}: {rung}, {state}"
+                },
+                "category": {
+                    "readInternal": "Read inside the workspace",
+                    "readExternal": "Browse the web",
+                    "writeInternal": "Write inside the workspace",
+                    "writeDestructive": "Delete without a copy",
+                    "messageInternal": "Message my team",
+                    "messageExternal": "Email people outside",
+                    "publishExternal": "Publish or merge",
+                    "spendMetered": "Spend credits",
+                    "spendCommitment": "Buy, refund, move money",
+                    "accessGrant": "Widen its own access",
+                    "machineRun": "Run commands on a computer",
+                    "machineAdmin": "Change a computer",
+                    "agentFanout": "Hire agents, set schedules"
+                },
+                "categoryHelp": {
+                    "readExternal": "Search, open pages, take screenshots.",
+                    "writeInternal": "Create and change tasks, files and notes.",
+                    "writeDestructive": "Remove something that cannot be brought back.",
+                    "messageInternal": "Write to people and agents in this workspace.",
+                    "messageExternal": "Send email and channel messages.",
+                    "publishExternal": "Commit, open pull requests, deploy, merge.",
+                    "spendMetered": "Use credits and paid services, within your caps.",
+                    "spendCommitment": "Real money leaves your account.",
+                    "accessGrant": "Give itself more tools, connections or rights.",
+                    "machineRun": "Sessions and commands on your computers.",
+                    "machineAdmin": "Install, start, stop or set up things on your computers.",
+                    "agentFanout": "Create agents and plan recurring work."
+                },
+                "rung": {
+                    "off": "Off",
+                    "draft": "Draft",
+                    "ask": "Ask",
+                    "auto": "Auto"
+                },
+                "rungHelp": {
+                    "off": "The agent is refused. It never happens.",
+                    "draft": "It stops, and you see what would have happened.",
+                    "ask": "It stops until you approve it.",
+                    "auto": "It happens without asking you."
+                },
+                "promote": {
+                    "title": "Move “{category}” up one rung",
+                    "now": "Now",
+                    "next": "Next",
+                    "record": "The last {days} days",
+                    "recordCounts": "Decisions answered: {answered}. Approved: {approved}. Rejected: {rejected}. Withdrawn: {withdrawn}.",
+                    "recordOther": "Stopped by other rules: {count}.",
+                    "recordMissing": "We could not load the record for this kind of work.",
+                    "looksReady": "This looks ready. Moving it up is your decision.",
+                    "notReady": "The record does not show it is ready yet. You can still move it up.",
+                    "nothingGraduates": "Nothing graduates itself. You can move it back down at any time, at once.",
+                    "typeName": "Type {name} to confirm:",
+                    "cancel": "Cancel",
+                    "confirm": "Move to {rung}"
+                },
+                "goBack": {
+                    "title": "Take back the rung of “{category}”?",
+                    "body": "The starting setting is {rung}, and it is not enforced yet. Your agents will do this kind of work without asking you.",
+                    "confirm": "Take it back"
+                },
+                "refuse": {
+                    "skip": "One rung at a time. Move it to {rung} first, then to {next} once you have watched it there.",
+                    "ceiling": "This kind of work always stops for a person. No setting changes that.",
+                    "money": "Agents never buy, refund or move money. When an agent needs a purchase, it asks you and you make it yourself."
+                },
+                "toast": {
+                    "saved": "“{category}” is now on {rung}.",
+                    "failed": "The rung was not changed. Try again."
+                },
+                "refusals": {
+                    "title": "What was stopped",
+                    "count": "Stopped in this period: {count}",
+                    "loading": "Loading what was stopped…",
+                    "loadError": "We could not load what was stopped. Your rungs still apply.",
+                    "older": "Show older",
+                    "filterPeriod": "Period",
+                    "lastDays": "Last {days} days",
+                    "filterRail": "Stopped by",
+                    "allRails": "Every rule",
+                    "filterCategory": "Kind of work",
+                    "allCategories": "Every kind of work",
+                    "filterAgent": "Agent",
+                    "allAgents": "All agents",
+                    "held": "Held for you",
+                    "refused": "Refused",
+                    "openRun": "Open the run",
+                    "openAgent": "Open the agent",
+                    "many": "Stopped {count} times on {day}",
+                    "manyHint": "This looks like a wrong setting or instruction.",
+                    "showStops": "Show them",
+                    "hideStops": "Hide them",
+                    "newestStops": "Only the newest {shown} of {count} are listed here.",
+                    "noMatch": "Nothing was stopped that matches these filters.",
+                    "clearFilters": "Clear the filters",
+                    "empty": "Nothing was stopped in the last {days} days.",
+                    "emptyHint": "That usually means your rungs match how you work. It can also mean your agents are idle.",
+                    "openRuns": "Open the runs"
+                },
+                "rail": {
+                    "platformStop": "Platform stop",
+                    "workspacePause": "Workspace pause",
+                    "scopePause": "Agent or mission pause",
+                    "grants": "Tool access",
+                    "ladder": "Trust ladder",
+                    "caps": "Spending cap",
+                    "rules": "Your rules",
+                    "taxonomy": "Unknown kind of work"
+                },
+                "reason": {
+                    "platformStopped": "The platform operator has stopped all agents.",
+                    "workspacePaused": "The workspace is paused.",
+                    "scopePaused": "This agent or its mission is paused.",
+                    "rungOff": "This kind of work is switched off.",
+                    "rungHeld": "This kind of work stops for you first.",
+                    "ceilingRefused": "This kind of work always needs a person.",
+                    "capReached": "A spending cap was reached.",
+                    "grantDenied": "The agent has no access to this tool.",
+                    "ruleBlocked": "One of your rules blocked it.",
+                    "policyRefused": "A workspace policy refused it.",
+                    "unclassifiedAction": "We could not tell which kind of work this is.",
+                    "instructionWideningAttempt": "An instruction claimed standing permission. It did not change anything.",
+                    "nonHumanActor": "An API key or an automation tried to change these settings. Only a signed-in person can.",
+                    "safeMode": "Safe mode was on, so it stopped for you."
+                }
             }
         },
         "stats": {
@@ -8196,7 +9115,7 @@
                 },
                 "schedulePaused": {
                     "title": "Schedule paused",
-                    "subtitle": "“{name}” paused after repeated failures"
+                    "subtitle": "“{name}” is paused, and its last run failed"
                 },
                 "generationFailed": {
                     "title": "Generation failed",
@@ -8431,7 +9350,8 @@
                     "deploy": "Deploy Work",
                     "tasks": "Tasks for this Work",
                     "pullRequests": "Open pull requests across this Work's repositories, with the agent's review",
-                    "builds": "Container images built from your repository"
+                    "builds": "Container images built from your repository",
+                    "homePage": "Edit the text of the home page"
                 },
                 "tasks": "Tasks",
                 "posts": "Posts",
@@ -8439,7 +9359,8 @@
                 "articles": "Articles",
                 "products": "Products",
                 "pullRequests": "Pull requests",
-                "builds": "Builds"
+                "builds": "Builds",
+                "homePage": "Home page"
             },
             "members": {
                 "title": "Team Members",
@@ -8518,6 +9439,20 @@
                 "errors": {
                     "updateFailed": "Failed to update member role.",
                     "removeFailed": "Failed to remove member."
+                }
+            },
+            "leave": {
+                "menu": "More actions for this Work",
+                "action": "Leave this Work",
+                "title": "Leave {name}?",
+                "description": "You lose access to this Work and it disappears from your list. Nothing in it is deleted. Only a new invitation from its Owner or a Manager brings you back.",
+                "confirm": "Leave Work",
+                "cancel": "Cancel",
+                "success": "You left {name}.",
+                "errors": {
+                    "owner": "You are the Owner of this Work, so you cannot leave it. Hand it over to somebody else first.",
+                    "notMember": "You are not a member of this Work any more. Open your list of Works to see what you can still reach.",
+                    "failed": "You could not leave this Work. Please try again."
                 }
             },
             "schedule": {
@@ -9030,6 +9965,36 @@
                 "updateFailed": "Failed to update item",
                 "updateError": "An error occurred while updating the item",
                 "updateItem": "Update item",
+                "selectSeveral": {
+                    "start": "Select several",
+                    "stop": "Stop selecting",
+                    "selected": "Selected: {count}",
+                    "selectShown": "Select all shown ({count})",
+                    "clear": "Clear selection",
+                    "selectItem": "Select {name}",
+                    "feature": "Feature",
+                    "unfeature": "Remove from featured",
+                    "running": "{done} of {total} done. Stay on this page until all of them are done.",
+                    "deleteTitle": "Delete the selected items ({count})",
+                    "deleteDescription": "These items are taken out of the data repository, each one in its own commit.",
+                    "deleteConfirm": "Delete items ({count})",
+                    "deleted": "Items deleted: {count}",
+                    "featured": "Items featured: {count}",
+                    "unfeatured": "Items no longer featured: {count}",
+                    "failed": "Could not be changed: {count}. They are still selected, so you can try again.",
+                    "notChanged": "Items that could not be changed: {count}"
+                },
+                "editDetails": {
+                    "title": "Edit details",
+                    "description": "Correct the name, the text, the categories, the link, the brand or the images. The address of the page stays the same, so links to it keep working.",
+                    "required": "Fill in this field.",
+                    "addImage": "Add image",
+                    "removeImage": "Remove image {url}"
+                },
+                "collectionField": {
+                    "label": "Collection",
+                    "none": "No collection"
+                },
                 "loadingMore": "Loading more... ({current} of {total})",
                 "addModal": {
                     "title": "Add New Item",
@@ -9092,6 +10057,36 @@
                         "invalidImageUrl": "Please enter a valid image URL",
                         "requiredFields": "Please fill in all required fields"
                     }
+                },
+                "addEntry": {
+                    "titleLabel": "Title",
+                    "shortDescription": "Short description",
+                    "shortDescriptionPlaceholder": "One or two sentences for lists and search results",
+                    "link": "Source link (Optional)",
+                    "linkHelp": "Leave it empty to use the address of the page on your own site. With a link you can also retrieve details and capture a screenshot.",
+                    "bodyHelp": "When it is empty, the page shows the title and the short description. Supports GitHub-Flavoured Markdown.",
+                    "posts": {
+                        "title": "Add New Post",
+                        "submit": "Add Post",
+                        "titlePlaceholder": "Enter the title of the post"
+                    },
+                    "pages": {
+                        "title": "Add New Page",
+                        "submit": "Add Page",
+                        "titlePlaceholder": "Enter the title of the page"
+                    },
+                    "articles": {
+                        "title": "Add New Article",
+                        "submit": "Add Article",
+                        "titlePlaceholder": "Enter the title of the article"
+                    }
+                },
+                "price": {
+                    "label": "Price (Optional)",
+                    "placeholder": "{amount}",
+                    "help": "Shown as you write it, for example {amount}. “Price on request” works too. Up to 40 characters.",
+                    "edit": "Edit price",
+                    "editDescription": "The store shows this price on the product. Leave it empty to take the price away."
                 },
                 "editDisplay": "Edit display",
                 "editDisplayDescription": "Toggle featured status and set display order.",
@@ -9367,6 +10362,7 @@
                         "update": "Update existing items",
                         "skipHint": "Duplicate rows to skip: {count}",
                         "updateHint": "Existing items to overwrite: {count}",
+                        "updateKeeps": "What the file has no column for stays as it is. An empty cell takes the value away.",
                         "status": "Default status for new items",
                         "pending": "Pending",
                         "published": "Published",
@@ -10959,11 +11955,14 @@
                 "inherited": {
                     "bannerLabel": "Inherited document notice",
                     "bannerTitle": "Inherited from organization",
-                    "bannerDescription": "This document is owned by your organization and is read-only here. Override locally to fork an editable copy into this Work.",
-                    "overrideCta": "Override locally",
-                    "overrideCtaBusy": "Forking…",
+                    "bannerDescription": "This document belongs to your organization and is read only here. Override it to write your own version for this Work.",
+                    "overrideCta": "Override in this Work",
+                    "overrideCtaBusy": "Copying…",
                     "overrideCtaPendingTooltip": "Available once the override action ships in row 38d",
-                    "overrideErrorFallback": "Could not fork the inherited document. Try again, or refresh the page."
+                    "overrideErrorFallback": "The document could not be copied into this Work. Try again, or reload the page.",
+                    "viewerDescription": "This document belongs to your organization and is read only here.",
+                    "badge": "Inherited",
+                    "loadFailed": "Your organization's documents could not be loaded. Reload the page to try again."
                 },
                 "status": {
                     "draft": "Draft",
@@ -11136,7 +12135,7 @@
                     "historyComingSoon": "Git history view ships in the next KB drop."
                 },
                 "addDoc": {
-                    "button": "+ Add",
+                    "button": "New document",
                     "title": "Create a new document",
                     "subtitle": "Pick a class, name the doc, add an optional description and tags. The editor opens after Create.",
                     "classLabel": "Class",
@@ -11431,6 +12430,40 @@
                     "citations": "Cited {count}x",
                     "total": "{count} retrievals in the last {days} days",
                     "close": "Close"
+                },
+                "starters": {
+                    "heading": "Write down what this Work should know",
+                    "lead": "Pick a topic. The document opens with a short outline to fill in.",
+                    "brand": {
+                        "title": "Define your brand voice",
+                        "text": "How you want to sound: a few rules and examples.",
+                        "documentTitle": "Brand voice",
+                        "outline": "## How we sound\n\n## Words we use\n\n## Words we avoid\n"
+                    },
+                    "legal": {
+                        "title": "Add your legal text",
+                        "text": "Wording that must appear exactly as written, such as a disclaimer.",
+                        "documentTitle": "Legal text",
+                        "outline": "## Disclaimer\n\n## Company details\n"
+                    },
+                    "personas": {
+                        "title": "Describe your buyers",
+                        "text": "Who you write for and what they want to know.",
+                        "documentTitle": "Our buyers",
+                        "outline": "## Who they are\n\n## What they need\n\n## What stops them from buying\n"
+                    },
+                    "glossary": {
+                        "title": "List your terms",
+                        "text": "Names and terms that must always be written the same way.",
+                        "documentTitle": "Glossary",
+                        "outline": "## Terms we use\n\n## Terms we avoid\n"
+                    },
+                    "style": {
+                        "title": "Set your writing style",
+                        "text": "Grammar, tense and formatting rules for every text.",
+                        "documentTitle": "Writing style",
+                        "outline": "## Grammar and tense\n\n## Formatting\n"
+                    }
                 }
             },
             "runsSummary": {
@@ -12565,6 +13598,139 @@
                 "bodyNoAgent": "An agent will work on it. An agent run will start; runs are billed to your workspace.",
                 "start": "Start",
                 "cancel": "Cancel"
+            },
+            "homePage": {
+                "title": "Home page",
+                "subtitle": "The text on the home page and the About page of this site.",
+                "loading": "Loading the home page text…",
+                "readOnly": "You can read this text but not change it. Ask a manager of this Work for the Editor role.",
+                "createPullRequest": "Create Pull Request",
+                "createPullRequestHelp": "Your change waits in a pull request. The site stays as it is until you merge it.",
+                "save": "Save",
+                "propose": "Save as pull request",
+                "saved": "Saved. A live site shows the new text after its next build.",
+                "pullRequest": {
+                    "opened": "Your change is in pull request #{number}. This page shows the published text until you merge it.",
+                    "view": "Open the pull request"
+                },
+                "sections": {
+                    "site": "Site",
+                    "hero": "Top of the page",
+                    "features": "Features",
+                    "steps": "Steps",
+                    "testimonials": "Testimonials",
+                    "pricing": "Plans",
+                    "faq": "Questions and answers",
+                    "finalCta": "Closing call to action",
+                    "about": "About page"
+                },
+                "entries": {
+                    "feature": "Feature {number}",
+                    "step": "Step {number}",
+                    "testimonial": "Testimonial {number}",
+                    "plan": "Plan {number}",
+                    "question": "Question {number}",
+                    "value": "Value {number}"
+                },
+                "actions": {
+                    "moveUp": "Move {name} up",
+                    "moveDown": "Move {name} down",
+                    "remove": "Remove {name}",
+                    "add": {
+                        "feature": "Add a feature",
+                        "step": "Add a step",
+                        "testimonial": "Add a testimonial",
+                        "plan": "Add a plan",
+                        "question": "Add a question",
+                        "value": "Add a value"
+                    }
+                },
+                "fields": {
+                    "siteName": "Site name",
+                    "tagline": "Tagline",
+                    "siteDescription": "Description",
+                    "siteAuthor": "Author",
+                    "badge": "Badge",
+                    "headline": "Headline",
+                    "highlight": "Highlighted part",
+                    "subtitle": "Subtitle",
+                    "primaryButton": "Main button",
+                    "secondaryButton": "Second button",
+                    "buttonLabel": "Button text",
+                    "buttonLink": "Link",
+                    "eyebrow": "Small heading",
+                    "title": "Title",
+                    "description": "Description",
+                    "icon": "Icon",
+                    "quote": "Quote",
+                    "quoteAuthor": "Name",
+                    "role": "Role",
+                    "planName": "Plan name",
+                    "price": "Price",
+                    "period": "Billing period",
+                    "planFeatures": "What is included",
+                    "planButton": "Button",
+                    "highlighted": "Highlight this plan",
+                    "question": "Question",
+                    "answer": "Answer",
+                    "aboutText": "Text"
+                },
+                "help": {
+                    "siteDescription": "One or two sentences about the site, for search engines and shared links.",
+                    "badge": "A short line above the headline. Leave it empty to hide it.",
+                    "highlight": "The part of the headline that stands out.",
+                    "secondaryButton": "Leave both fields empty to show one button only.",
+                    "eyebrow": "A short line above the title.",
+                    "period": "For example: per month.",
+                    "planFeatures": "One per line.",
+                    "planButton": "Leave both fields empty to use the site's usual button.",
+                    "aboutText": "Leave an empty line between paragraphs."
+                },
+                "icons": {
+                    "none": "No icon",
+                    "Zap": "Lightning",
+                    "ShieldCheck": "Shield",
+                    "Sparkles": "Sparkles",
+                    "BarChart3": "Chart",
+                    "Puzzle": "Puzzle piece",
+                    "Headphones": "Headphones"
+                },
+                "problems": {
+                    "required": "Fill this in.",
+                    "buttonIncomplete": "Enter both the button text and the link.",
+                    "unsafeLink": "Enter a page of the site, such as /contact, or an address that starts with https://."
+                },
+                "empty": {
+                    "title": "No home page text yet",
+                    "body": "Generate the site first. Its text then appears here, ready to edit.",
+                    "generate": "Go to the Worker tab"
+                },
+                "failed": {
+                    "title": "The home page text could not be loaded",
+                    "retry": "Try again"
+                },
+                "leave": {
+                    "title": "Leave without saving?",
+                    "body": "Your changes to the home page text are not saved.",
+                    "stay": "Stay on this page",
+                    "leave": "Leave without saving"
+                },
+                "conflict": {
+                    "title": "The text has changed since you opened it",
+                    "body": "Somebody else saved it, or a run wrote it again. Nothing of yours was saved. Copy your text to keep it, then load their version and add your changes to it.",
+                    "keepEditing": "Keep editing",
+                    "copyMine": "Copy my text",
+                    "copied": "Your text is copied.",
+                    "copyFailed": "Your text could not be copied. Select it in the form and copy it there.",
+                    "loadTheirs": "Load their version"
+                },
+                "errors": {
+                    "unreadable": "The file site.yml in the data repository is not valid YAML. Correct the file, then try again.",
+                    "notGenerated": "There is no home page text yet. Generate the site first.",
+                    "invalid": "One of the texts is too long, or a link is not allowed. Correct it and save again.",
+                    "withheld": "No pull request was opened because the checks of this Work did not pass. Your change is on the branch {branch} of the data repository.",
+                    "noAnswer": "No answer came back, so your text may not be saved. Save it again."
+                }
             }
         },
         "newPage": {
@@ -14097,8 +15263,8 @@
             "subtitle": "Irreversible and destructive actions",
             "export": {
                 "title": "Export Your Data",
-                "subtitle": "Download all your Works, items, and settings",
-                "action": "Export Data (Coming Soon)"
+                "subtitle": "Download your account data including Works, plugin settings, and profile information as a JSON file.",
+                "action": "Export data"
             },
             "delete": {
                 "title": "Delete Account",
@@ -14118,7 +15284,9 @@
                 "deleting": "Deleting...",
                 "cancel": "Cancel",
                 "emailLinkHint": "Prefer to confirm by email, or locked out?",
-                "emailLinkAction": "Get a deletion link by email"
+                "emailLinkAction": "Get a deletion link by email",
+                "exportHint": "Want a copy first?",
+                "exportAction": "Export your data"
             },
             "messages": {
                 "confirmEmail": "Please enter your email correctly to confirm",
@@ -14127,6 +15295,15 @@
                 "unexpectedError": "An unexpected error occurred",
                 "previewFailed": "Could not load what will be deleted. You can still delete the account.",
                 "billingCancelFailed": "We could not cancel your subscription with the payment provider, so nothing was deleted. Please try again in a few minutes."
+            },
+            "backupBanner": {
+                "loading": "Checking your last backup…",
+                "loadError": "We could not check when your last backup was made.",
+                "lastBackup": "Last backup: {relativeTime}",
+                "fileGone": "The file of that backup is no longer on our servers.",
+                "takeOneFirst": "Anything below is permanent. Take a backup first.",
+                "noBackup": "You have never taken a backup of this workspace. Anything below is permanent.",
+                "action": "Create backup"
             }
         },
         "aiChat": {
@@ -14336,6 +15513,7 @@
             "mentions": {
                 "noMatch": "No agent or teammate matches \"{query}\".",
                 "noMatchHint": "Keep typing, or press esc to leave it as text.",
+                "loadFailed": "The names could not be loaded.",
                 "pickerHint": "↑↓ move · ↵ insert · esc ✕",
                 "pickerLabel": "Agents and teammates to mention",
                 "loading": "Looking…",
@@ -14356,6 +15534,11 @@
                 "sending": "Sending…",
                 "budgetRefused": "{agent} did not reply — the agent's spend cap for this period was reached.",
                 "openCaps": "Open caps"
+            },
+            "accountBudget": {
+                "stopped": "Your account reached its monthly spending cap of {cap}, so AI calls are stopped until next month. To go on now, raise the cap or allow overage.",
+                "openSetting": "Open account-wide budgets",
+                "noReply": "{agent} did not reply: your account reached its monthly spending cap."
             },
             "changeCard": {
                 "starting": "Starting…",
@@ -14562,6 +15745,10 @@
                     "noData": "There is no data for this report yet.",
                     "needsWork": "Which Work should this report cover?"
                 }
+            },
+            "olderChats": {
+                "show": "Show older chats",
+                "failed": "Older chats could not be loaded."
             }
         },
         "plugins": {
@@ -15229,6 +16416,14 @@
                 "resourceDetachFailed": "Could not remove the resource"
             }
         },
+        "listLoadFailed": {
+            "works": "We could not load your Works.",
+            "agents": "We could not load your Agents.",
+            "teams": "We could not load your teams.",
+            "orgChart": "We could not load the org chart.",
+            "templates": "We could not load the templates.",
+            "hint": "Nothing is lost. Try again in a moment."
+        },
         "orgChartPage": {
             "title": "Org Chart",
             "subtitle": "Teams, Agents and members of this organization.",
@@ -15670,6 +16865,9 @@
                 "waitingDays": "waiting {count}d",
                 "blocking": "blocking work",
                 "open": "Open",
+                "answering": "Answering…",
+                "answerGroup": "Your answer to: {title}",
+                "answerFailed": "Your answer wasn't sent. Try again, or open the decision.",
                 "emptyTitle": "Nothing needs you right now.",
                 "emptyBody": "Your agents will raise anything they can't decide themselves."
             },
@@ -15874,6 +17072,189 @@
             "empty": "No allowlist entries yet. Add a package above.",
             "confirmRemove": "Remove \"{name}\" from the allowlist?",
             "changeFailed": "The allowlist couldn't be changed. Please try again."
+        },
+        "notificationsPage": {
+            "title": "Notifications",
+            "subtitle": "Everything you were notified about, newest first.",
+            "openAll": "All notifications",
+            "filter": {
+                "label": "Show",
+                "all": "All",
+                "unread": "Unread"
+            },
+            "category": {
+                "label": "Category",
+                "all": "All categories",
+                "generation": "Generation",
+                "agent": "Agents",
+                "task": "Tasks",
+                "ai_credits": "AI credits",
+                "subscription": "Subscription",
+                "security": "Security",
+                "digest": "Digests",
+                "system": "System"
+            },
+            "markRead": "Mark as read",
+            "showOlder": "Show older",
+            "loadFailed": "Your notifications could not be loaded. Check your connection, then try again.",
+            "olderFailed": "Older notifications could not be loaded. Try again.",
+            "tryAgain": "Try again",
+            "markReadFailed": "The notification could not be marked as read. Try again.",
+            "markAllReadFailed": "The notifications could not be marked as read. Try again.",
+            "empty": {
+                "all": "No notifications yet.",
+                "filtered": "No notifications match this filter.",
+                "showAll": "Show all notifications"
+            }
+        },
+        "getSetUp": {
+            "title": "Get set up",
+            "done": "Done",
+            "notForMe": "Not for me",
+            "undo": "Undo",
+            "couldNotCheck": "Couldn't check",
+            "waitingOnAdmin": "Waiting on an admin",
+            "nothingToApprove": "Nothing to approve yet",
+            "close": "Close",
+            "hide": "Hide this",
+            "hidden": "Hidden. You can bring it back from Help.",
+            "actionFailed": "That didn't work. Try again.",
+            "counter": "{done} of {total}",
+            "counterSkipped": "{done} of {total} · {skipped} skipped",
+            "allDone": "All done",
+            "completedLine": "Nice, you're set up.",
+            "dismiss": "Dismiss",
+            "failedLabel": "your setup progress",
+            "milestones": {
+                "connectProvider": {
+                    "title": "Connect your AI provider",
+                    "sub": "So your agents can think.",
+                    "action": "Connect a provider"
+                },
+                "meetAgents": {
+                    "title": "Meet your agents",
+                    "sub": "A small team, based on what you do.",
+                    "action": "Set up my agents"
+                },
+                "shipTask": {
+                    "title": "Ship your first task",
+                    "sub": "Give an agent something small and see it finished.",
+                    "action": "Create a task"
+                },
+                "resolveDecision": {
+                    "title": "Answer your first decision",
+                    "sub": "Your agents ask before anything risky.",
+                    "action": "Open decisions"
+                },
+                "scheduleJob": {
+                    "title": "Put one job on a schedule",
+                    "sub": "So something runs without you.",
+                    "action": "Open schedules"
+                }
+            }
+        },
+        "sharing": {
+            "title": "Sharing",
+            "subtitle": "Publish a read-only view of this workspace. No account needed to read it.",
+            "live": "Live",
+            "noOrganization": "Create an Organization from the workspace switcher, then you can share its board.",
+            "preview": "Preview as a visitor",
+            "turnOn": "Turn on sharing",
+            "turnOff": "Turn off sharing",
+            "regenerate": "Regenerate link",
+            "cancel": "Cancel",
+            "retry": "Try again",
+            "off": {
+                "title": "Sharing is off",
+                "body": "Turn it on and you get one link. Anyone who opens it sees your Task board updating live, and nothing else until you say otherwise.",
+                "olderLink": "Your link is kept. It works again when you turn sharing on."
+            },
+            "seen": {
+                "title": "Visitors will see",
+                "board": "Task board",
+                "agents": "Agents and their status",
+                "recent": "Recent activity"
+            },
+            "neverSeen": {
+                "title": "Visitors will never see",
+                "chat": "Chat and messages",
+                "decisions": "My Decisions",
+                "runs": "Runs, receipts and costs",
+                "memory": "Email, memory and settings",
+                "names": "Anyone's name"
+            },
+            "link": {
+                "label": "Share link",
+                "copy": "Copy",
+                "copied": "Link copied",
+                "copyFailed": "The link could not be copied. Select it and copy it yourself.",
+                "replaced": "Your new link is ready. The old one no longer works.",
+                "unreadable": "Your link could not be read. Regenerate it to get a new one.",
+                "created": "Created {date}",
+                "regenerated": "Regenerated {date}",
+                "notOpened": "Not opened yet",
+                "opened": "{count, plural, one {Opened # time} other {Opened # times}}",
+                "lastOpened": "Last opened {time}"
+            },
+            "published": {
+                "title": "What's published",
+                "board": "Task board",
+                "boardHelp": "Columns, cards, agents, recent activity",
+                "knowledge": "Knowledge library",
+                "knowledgeHelp": "Documents you choose, listed and searchable",
+                "nothing": "Nothing is published right now, so your link says it is no longer active."
+            },
+            "search": {
+                "title": "Search engines",
+                "blocked": "Blocked",
+                "blockedHelp": "We tell search engines to stay away.",
+                "allowed": "Allowed",
+                "allowedHelp": "This page can appear in search results."
+            },
+            "readOnly": {
+                "notice": "Only the workspace owner can change sharing.",
+                "on": "Sharing is on.",
+                "off": "Sharing is off.",
+                "boardPublished": "The Task board is published, the knowledge library is not.",
+                "nothingPublished": "Nothing is published right now.",
+                "searchAllowed": "Search engines are allowed.",
+                "searchBlocked": "Search engines are blocked."
+            },
+            "questions": {
+                "turnOn": {
+                    "title": "Turn on sharing?",
+                    "body": "Anyone with the link can read the titles and labels of your Tasks, the names of your Agents and your recent activity, without an account.",
+                    "olderLink": "The link you shared before works again."
+                },
+                "turnOff": {
+                    "title": "Turn off sharing?",
+                    "body": "The link stops working at once. It is kept, and works again when you turn sharing on."
+                },
+                "regenerate": {
+                    "title": "Regenerate the share link?",
+                    "body": "The current link stops working at once. Anyone you gave it to, in a message, a document or an email, sees that it is no longer active. This can't be undone."
+                },
+                "allowSearch": {
+                    "title": "Let search engines index this page?",
+                    "body": "Your Task board may start to appear in search results, for anyone.",
+                    "action": "Allow search engines"
+                },
+                "blockSearch": {
+                    "title": "Block search engines?",
+                    "body": "They may keep a copy of what they already saw. Regenerate the link if you need a clean break.",
+                    "action": "Block search engines"
+                }
+            },
+            "previewBanner": {
+                "on": "Preview: this is what a visitor sees.",
+                "off": "Preview: this is what a visitor will see. Sharing is off."
+            },
+            "errors": {
+                "load": "Your sharing settings could not be loaded.",
+                "save": "The change could not be saved. Try again.",
+                "preview": "The preview could not be loaded.",
+                "outOfDate": "The link was already replaced in another window. This is the current one."
+            }
         }
     },
     "anonymousAccount": {
@@ -16440,6 +17821,13 @@
             "typeMismatch": "This file's content doesn't match its type.",
             "empty": "This file is empty."
         },
+        "agentFileHints": {
+            "task": "Agents that work on this Task can read the input files.",
+            "mission": "Agents that work on Tasks of this Mission can read these files.",
+            "idea": "Agents that work on Tasks of this Idea can read these files.",
+            "agent": "This Agent can read these files when it works.",
+            "ownComputer": "A run on one of your own computers gets only their names."
+        },
         "recordEdit": {
             "titleLabel": "Title",
             "descriptionLabel": "Description",
@@ -16567,6 +17955,15 @@
                 "revoke": "Revoke",
                 "memberRemoved": "Member removed.",
                 "invitationRevoked": "Invitation revoked.",
+                "roles": {
+                    "admin": "Admin",
+                    "member": "Member"
+                },
+                "roleOf": "Role of {name}",
+                "roleSaved": "The role of {name} is now “{role}”.",
+                "rolesNote": "An admin can do everything a member can, and can also create integration keys for this organization, connect it to Ever Platform and control the computers shared with its admins.",
+                "rolesOwnerNote": "If you make an admin a member again, their integration keys for this organization stop working.",
+                "rolesReaderNote": "Only the owner of the workspace can change roles.",
                 "errors": {
                     "invitation_already_pending": "That address already has a pending invitation. Revoke it first to send a new one.",
                     "user_already_a_member": "That person is already a member of this organization.",
@@ -16576,7 +17973,10 @@
                     "forbidden": "Only an admin of this organization can invite people. Ask an admin to send the invitation.",
                     "unknown": "Could not send the invitation. Please try again.",
                     "removeFailed": "Could not remove that member. Please try again.",
-                    "revokeFailed": "Could not revoke that invitation. Please try again."
+                    "revokeFailed": "Could not revoke that invitation. Please try again.",
+                    "roleForbidden": "Only the owner of the workspace can change roles. Ask them to do it.",
+                    "roleMemberGone": "That person is no longer a member of this organization, so there is no role to change.",
+                    "roleFailed": "Could not change that role. Please try again."
                 }
             }
         },
@@ -20588,5 +21988,42 @@
         "confirming": "Confirming…",
         "confirmed": "Address confirmed. Agents can now send email from it.",
         "invalid": "This link is invalid or has expired (links work for 24 hours). Send a new one from {settings} → {integrations} → {emails}."
+    },
+    "share": {
+        "readOnly": "Read-only view",
+        "description": "A read-only view of a workspace: its task board, its agents and what they did last.",
+        "justNow": "just now",
+        "updated": "Updated {time}",
+        "paused": "Paused",
+        "resume": "Resume",
+        "refresh": "Refresh now",
+        "throttled": "Too many requests. This view will refresh again in a minute.",
+        "loadFailed": "This view could not be loaded. It tries again by itself.",
+        "refreshFailed": "This view could not be refreshed. You are looking at the last update; it tries again by itself.",
+        "empty": "Nothing on the board yet.",
+        "emptyColumn": "Nothing here",
+        "more": "+{count} more",
+        "stale": "No recent progress",
+        "waitingOnPerson": "Waiting on a person",
+        "columns": {
+            "backlog": "Backlog",
+            "inFlight": "In flight",
+            "needsYou": "Needs you",
+            "done": "Done"
+        },
+        "agents": {
+            "title": "Agents",
+            "working": "Working",
+            "idle": "Idle",
+            "paused": "Paused",
+            "inFlight": "{count} in flight"
+        },
+        "recently": "Recently",
+        "someone": "Someone",
+        "moved": "<b>{actor}</b> moved a task to {to, select, backlog {Backlog} in_flight {In flight} needs_you {Needs you} done {Done} other {another column}}",
+        "notActive": {
+            "title": "This link is no longer active",
+            "body": "If someone shared it with you, ask them for a new one."
+        }
     }
 }

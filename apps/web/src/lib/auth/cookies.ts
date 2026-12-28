@@ -3,6 +3,7 @@ import { ResponseCookie } from 'next/dist/compiled/@edge-runtime/cookies';
 import { cookies, headers } from 'next/headers';
 import { encrypt, decrypt } from './crypto';
 import { isPublicUrlHttps, legacyAuthCookieFallback } from './cookie-policy';
+import { SAVED_TIMEZONE_COOKIE } from '../saved-time-zone-cookie';
 
 // Decided from the configured public URL only (`./cookie-policy.ts`); re-exported so every
 // caller of `@/lib/auth/cookies` keeps importing it from here.
@@ -217,6 +218,14 @@ export async function setAuthCookies(access_token: string) {
 
 export async function removeAuthAccessCookies() {
     await removeAuthAccessCookie();
+    await forgetSavedTimeZone();
+}
+
+/** The next person on this browser has a time zone of their own. */
+async function forgetSavedTimeZone() {
+    const cookieStore = await cookies();
+    if (!cookieStore.get(SAVED_TIMEZONE_COOKIE)) return;
+    await expireCookie(SAVED_TIMEZONE_COOKIE);
 }
 
 // =================

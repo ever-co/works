@@ -249,10 +249,10 @@ interface DangerZoneProps {
 
 **Sections**:
 
-| Section        | Status   | Description                                             |
-| -------------- | -------- | ------------------------------------------------------- |
-| Export Data    | Disabled | Button for exporting account data (not yet implemented) |
-| Delete Account | Active   | Two-step deletion with email confirmation               |
+| Section        | Status | Description                                                   |
+| -------------- | ------ | ------------------------------------------------------------- |
+| Export Data    | Active | Link to `/settings/data`, where the account data is exported  |
+| Delete Account | Active | Two-step deletion with email confirmation, with the same link |
 
 **Deletion Flow**:
 

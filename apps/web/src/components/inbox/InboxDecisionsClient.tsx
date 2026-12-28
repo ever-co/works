@@ -1,7 +1,16 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { AlertTriangle, CheckCircle2, Loader2, PauseCircle, Search, X } from 'lucide-react';
+import {
+    AlertTriangle,
+    Archive,
+    ArchiveRestore,
+    CheckCircle2,
+    Loader2,
+    PauseCircle,
+    Search,
+    X,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -19,6 +28,7 @@ import {
     decisionRestartKey,
     hasDecisionFilters,
     type InboxDecision,
+    type InboxDecisionArchiveResult,
     type InboxDecisionCounts,
     type InboxDecisionFilters,
     type InboxDecisionTab,
@@ -27,8 +37,10 @@ import {
 import {
     getInboxDecisionCountsAction,
     listInboxDecisionsAction,
+    setInboxItemArchivedAction,
     setInboxItemReadAction,
 } from '@/app/actions/dashboard/inbox';
+import { InboxArchiveAllDialog } from './InboxArchiveAllDialog';
 import { InboxDecisionDetail, type DecisionOutcomeKey } from './InboxDecisionDetail';
 import { InboxTabs } from './InboxTabs';
 
@@ -74,6 +86,13 @@ function writeLastKnownOpen(value: number): void {
     }
 }
 
+/** The decision after this one, or before it when it is the last. */
+function neighbourId(rows: readonly InboxDecision[], id: string): string | null {
+    const index = rows.findIndex((row) => row.id === id);
+    const neighbour = rows[index + 1] ?? rows[index - 1];
+    return neighbour?.id ?? null;
+}
+
 /** Keys that should not steal typing inside a form control. */
 function isTypingTarget(target: EventTarget | null): boolean {
     if (!(target instanceof HTMLElement)) return false;
@@ -109,6 +128,9 @@ function isTypingTarget(target: EventTarget | null): boolean {
  * Whichever decision is on screen counts as opened (the first one, a
  * deep-linked one, or one walked to), so its unread mark clears and its
  * first view is recorded without needing a click.
+ *
+ * Archiving puts a decision aside without an answer: it leaves the list only
+ * once the server took it, and the Archived tab restores it.
  */
 export function InboxDecisionsClient({
     decisions,
@@ -140,11 +162,23 @@ export function InboxDecisionsClient({
     const [isLoadingMore, setIsLoadingMore] = useState(false);
     const [search, setSearch] = useState(filters.q ?? '');
     const [lastKnownOpen, setLastKnownOpen] = useState<number | null>(null);
+    const [archivingId, setArchivingId] = useState<string | null>(null);
+    const [isAnswering, setIsAnswering] = useState(false);
+    const [isArchiveAllOpen, setIsArchiveAllOpen] = useState(false);
+    // What to show once the decision being archived has left the list, whether
+    // the answer or the page the server read again gets here first.
+    const nextActiveIdRef = useRef<string | null>(null);
+    // A card that leaves takes the keyboard focus with it: hand it to the next.
+    const refocusListRef = useRef(false);
     const sendingRef = useRef(false);
     const listRef = useRef<HTMLUListElement>(null);
+    // The rows on screen now, for an answer that arrives after they changed.
+    const rowsRef = useRef(rows);
     // Bumped whenever the server hands down a fresh first page, so a "Load
     // more" page requested against the previous list is recognised as stale.
     const listGenerationRef = useRef(0);
+    // The link last followed: a new one opens its decision, a re-read keeps the one on screen.
+    const followedLinkRef = useRef(selectedId);
     // The on-screen decision the read flip was last sent for.
     const markedReadRef = useRef<string | null>(null);
 
@@ -153,10 +187,19 @@ export function InboxDecisionsClient({
         setRows(decisions);
         setRowTotal(total);
         setCursor(nextCursor);
+        const isNewLink = selectedId !== followedLinkRef.current;
+        followedLinkRef.current = selectedId;
+        const isLinkedListed = decisions.some((row) => row.id === selectedId);
+        if (selectedId && isNewLink && isLinkedListed) {
+            setActiveId(selectedId);
+            return;
+        }
         setActiveId((current) => {
             if (current && (decisions.some((row) => row.id === current) || answered[current])) {
                 return current;
             }
+            const next = decisions.find((row) => row.id === nextActiveIdRef.current);
+            if (next) return next.id;
             if (selectedId && decisions.some((row) => row.id === selectedId)) return selectedId;
             return decisions[0]?.id ?? null;
         });
@@ -164,6 +207,10 @@ export function InboxDecisionsClient({
         // the answer that caused it.
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [decisions, total, nextCursor, selectedId]);
+
+    useEffect(() => {
+        rowsRef.current = rows;
+    }, [rows]);
 
     useEffect(() => {
         setHeaderCounts(counts);
@@ -264,6 +311,8 @@ export function InboxDecisionsClient({
     useEffect(() => {
         const onKey = (event: KeyboardEvent) => {
             if (event.metaKey || event.ctrlKey || event.altKey) return;
+            // The queue behind the confirmation must not move under it.
+            if (isArchiveAllOpen) return;
             if (event.key === 'Escape') {
                 listRef.current?.querySelector<HTMLButtonElement>('[aria-current="true"]')?.focus();
                 return;
@@ -279,10 +328,11 @@ export function InboxDecisionsClient({
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [moveBy]);
+    }, [isArchiveAllOpen, moveBy]);
 
     const handleSendingChange = useCallback((sending: boolean) => {
         sendingRef.current = sending;
+        setIsAnswering(sending);
     }, []);
 
     // After an answer: re-read the header counts in the background. An
@@ -320,6 +370,72 @@ export function InboxDecisionsClient({
             router.refresh();
         },
         [refreshHeaderCounts, router, rows, t],
+    );
+
+    const leaveList = useCallback((id: string) => {
+        const nextId = nextActiveIdRef.current;
+        // The list read again after the change can be here first: its total is right already.
+        const isStillListed = rowsRef.current.some((row) => row.id === id);
+        if (isStillListed) setRowTotal((prev) => prev - 1);
+        refocusListRef.current = true;
+        setRows((prev) => prev.filter((row) => row.id !== id));
+        setActiveId((current) => (current === id ? nextId : current));
+    }, []);
+
+    useEffect(() => {
+        if (!refocusListRef.current) return;
+        refocusListRef.current = false;
+        // Somebody who went on to write an answer keeps the cursor there.
+        if (isTypingTarget(document.activeElement)) return;
+        const current = listRef.current?.querySelector<HTMLButtonElement>('[aria-current="true"]');
+        current?.focus({ preventScroll: true });
+    }, [rows]);
+
+    const afterArchiving = useCallback(
+        (sentence: string) => {
+            setAnnouncement(sentence);
+            toast.success(sentence);
+            void refreshHeaderCounts();
+            router.refresh();
+        },
+        [refreshHeaderCounts, router],
+    );
+
+    const handleSetArchived = useCallback(
+        async (row: InboxDecision, archived: boolean) => {
+            if (archivingId || sendingRef.current) return;
+            setArchivingId(row.id);
+            nextActiveIdRef.current = neighbourId(rows, row.id);
+            try {
+                const item = await setInboxItemArchivedAction(row.id, archived);
+                leaveList(row.id);
+                let sentence = t('archive.restored');
+                if (archived) {
+                    // Answered elsewhere since this list was read: it keeps that answer.
+                    sentence = item.answeredAt
+                        ? t('archive.allArchived', { count: 1 })
+                        : t('archive.archived');
+                }
+                afterArchiving(sentence);
+            } catch {
+                toast.error(archived ? t('archive.archiveFailed') : t('archive.restoreFailed'));
+            } finally {
+                nextActiveIdRef.current = null;
+                setArchivingId(null);
+            }
+        },
+        [afterArchiving, archivingId, leaveList, rows, t],
+    );
+
+    const handleArchivedAll = useCallback(
+        (result: InboxDecisionArchiveResult) => {
+            const sentences = [t('archive.allArchived', { count: result.archived })];
+            if (result.skipped > 0) {
+                sentences.push(t('archive.allSkipped', { count: result.skipped }));
+            }
+            afterArchiving(sentences.join(' '));
+        },
+        [afterArchiving, t],
     );
 
     const handleLoadMore = useCallback(async () => {
@@ -367,6 +483,10 @@ export function InboxDecisionsClient({
     // With a cursor the server says whether more follows; the count only
     // labels the button (it can lag the live queue by a row or two).
     const canLoadMore = cursor === undefined ? remaining > 0 : cursor !== null;
+    const isOpenTab = filters.tab === 'open';
+    const canArchiveAll = isOpenTab && !loadError && rowTotal > 0;
+    // One change at a time: a click that would be dropped is not offered.
+    const isBusy = archivingId !== null || isAnswering;
 
     return (
         <div className="p-4 sm:p-6 lg:p-8" data-testid="inbox-page">
@@ -488,7 +608,28 @@ export function InboxDecisionsClient({
                         </Link>
                     )}
                 </form>
+
+                {canArchiveAll && (
+                    <Button
+                        variant="secondary"
+                        size="sm"
+                        className="ms-auto"
+                        onClick={() => setIsArchiveAllOpen(true)}
+                        data-testid="decisions-archive-all"
+                    >
+                        <Archive className="w-4 h-4" />
+                        {t('archive.all')}
+                    </Button>
+                )}
             </div>
+
+            {isArchiveAllOpen && (
+                <InboxArchiveAllDialog
+                    filters={filters}
+                    onClose={() => setIsArchiveAllOpen(false)}
+                    onArchived={handleArchivedAll}
+                />
+            )}
 
             <p aria-live="polite" className="sr-only" data-testid="decisions-live-region">
                 {announcement}
@@ -517,11 +658,17 @@ export function InboxDecisionsClient({
                                 </li>
                             )}
                             {rows.map((row) => (
-                                <li key={row.id}>
+                                <li key={row.id} className="relative">
                                     <DecisionCard
                                         decision={row}
                                         active={row.id === activeId}
                                         onSelect={select}
+                                    />
+                                    <DecisionCardAction
+                                        decision={row}
+                                        busy={row.id === archivingId}
+                                        blocked={isBusy}
+                                        onSetArchived={handleSetArchived}
                                     />
                                 </li>
                             ))}
@@ -577,6 +724,9 @@ export function InboxDecisionsClient({
                                 }
                                 onSendingChange={handleSendingChange}
                                 onReplied={handleReplied}
+                                archiving={active.id === archivingId}
+                                archiveBlocked={isBusy}
+                                onSetArchived={handleSetArchived}
                             />
                         )}
                     </section>
@@ -610,7 +760,7 @@ function DecisionCard({
             data-testid="decision-row"
             data-blocking={context.blocking ? 'true' : 'false'}
             className={cn(
-                'w-full text-start px-4 py-3 transition-colors',
+                'w-full text-start px-4 py-3 pe-11 transition-colors',
                 active
                     ? 'bg-surface-secondary dark:bg-card-secondary-dark'
                     : 'hover:bg-surface-secondary dark:hover:bg-card-primary-dark',
@@ -661,7 +811,50 @@ function DecisionCard({
                 {context.dormant && <span>{t('card.dormant')}</span>}
                 <ShowDateTime value={decision.createdAt} />
             </div>
+            {decision.archivedReason === 'source-gone' && (
+                <p
+                    className="mt-1.5 text-[11px] text-text-secondary dark:text-text-secondary-dark"
+                    data-testid="decision-row-archived-reason"
+                >
+                    {t('archive.sourceGone')}
+                </p>
+            )}
         </button>
+    );
+}
+
+/** Archive on an open card, Restore on an archived one; an answered card has neither. */
+function DecisionCardAction({
+    decision,
+    busy,
+    blocked,
+    onSetArchived,
+}: {
+    decision: InboxDecision;
+    busy: boolean;
+    blocked: boolean;
+    onSetArchived: (row: InboxDecision, archived: boolean) => void;
+}) {
+    const t = useTranslations('dashboard.inbox.decisions');
+    if (decision.status === 'answered') return null;
+
+    const isArchived = decision.status === 'archived';
+    const label = isArchived ? t('archive.restore') : t('archive.archive');
+    const Icon = isArchived ? ArchiveRestore : Archive;
+    return (
+        <Button
+            variant="ghost"
+            size="icon"
+            className="absolute top-2 end-1.5 text-text-secondary dark:text-text-secondary-dark"
+            onClick={() => onSetArchived(decision, !isArchived)}
+            loading={busy}
+            disabled={blocked}
+            title={label}
+            aria-label={`${label}: ${decision.title}`}
+            data-testid={isArchived ? 'decision-row-restore' : 'decision-row-archive'}
+        >
+            {!busy && <Icon className="w-4 h-4" />}
+        </Button>
     );
 }
 

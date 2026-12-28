@@ -10,6 +10,7 @@ import {
     Optional,
     ServiceUnavailableException,
 } from '@nestjs/common';
+import { isUUID } from 'class-validator';
 import type { IStoragePlugin } from '@ever-works/plugin';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
@@ -20,6 +21,7 @@ import { WorkKnowledgeUpload } from '../entities/work-knowledge-upload.entity';
 import { KbUploadExtractionStatus } from '../entities/kb-types';
 import {
     WorkKnowledgeDocumentRepository,
+    type KbPathOwner,
     type OrgMemoryFacetCount,
 } from '../database/repositories/work-knowledge-document.repository';
 import { WorkKnowledgeUploadRepository } from '../database/repositories/work-knowledge-upload.repository';
@@ -40,6 +42,8 @@ import {
     KB_MIRROR_RETIRED_PATHS_KEY,
     KB_MOVE_PATH_PATTERN,
     kbPathParents,
+    kbPathStem,
+    kbSidecarPath,
     nextRetiredPaths,
     retiredPathsOf,
     rewriteKbDocumentLinks,
@@ -713,10 +717,9 @@ export class KnowledgeBaseService {
      *
      * NOT called from the per-Work `createDocument` / `updateDocument`
      * / `deleteDocument` paths — those only touch `workId !== null`
-     * rows and use the existing `enqueueMirror` per-Work fanout. The
-     * single producer on develop today is `createOrgDocument`;
-     * `updateOrgDocument` / `deleteOrgDocument` are tracked as
-     * follow-up rows (37e) since those service methods don't yet exist.
+     * rows and use the existing `enqueueMirror` per-Work fanout. Its
+     * producers are the organization writes: create, edit, accept, archive,
+     * restore and delete.
      */
     private async enqueueOrgOverlayFanout(
         organizationId: string,
@@ -1529,18 +1532,7 @@ export class KnowledgeBaseService {
         // input boundary so a bad row never lands in the DB. The mirror
         // service repeats the check defense-in-depth.
         KnowledgeBaseGitMirrorService.validateRelativeKbPath(input.path);
-        // A `.` or empty segment (`brand/./x.md`, `brand//x.md`, a trailing
-        // `/`) is stored as written, but the git mirror writes it at the
-        // normalized path: the path checks below would look at one path and
-        // the file land at another. A move refuses them too (the move pattern).
-        if (input.path.split('/').some((segment) => segment === '' || segment === '.')) {
-            throw new BadRequestException({
-                statusCode: 400,
-                error: 'Bad Request',
-                code: 'KbPathInvalid',
-                message: `A document path cannot have an empty or "." segment: ${input.path}`,
-            });
-        }
+        this.assertNoEmptySegment(input.path);
 
         const slug = this.slugFromPath(input.path);
         let path = await this.resolvePathCollision(input.workId, input.path, {
@@ -2022,6 +2014,53 @@ export class KnowledgeBaseService {
         return row.kbDocumentClass === KbDocumentClass.DECISION ? { decision: null } : {};
     }
 
+    /**
+     * A `.` or empty segment (`brand/./x.md`, `brand//x.md`, a trailing `/`)
+     * is stored as written, but the git mirror writes it at the normalized
+     * path: the path checks of a create would look at one path and the file
+     * land at another. A move refuses them too (the move pattern).
+     */
+    private assertNoEmptySegment(path: string): void {
+        const segments = path.split('/');
+        if (!segments.some((segment) => segment === '' || segment === '.')) return;
+        throw new BadRequestException({
+            statusCode: 400,
+            error: 'Bad Request',
+            code: 'KbPathInvalid',
+            message: `A document path cannot have an empty or "." segment: ${path}`,
+        });
+    }
+
+    /**
+     * The document whose metadata file in the git mirror would be the one of
+     * `path` too (`brand/voice.md` and `brand/voice.txt` both keep theirs in
+     * `brand/voice.yml`), or `null`.
+     */
+    private async findSidecarClash(
+        owner: KbPathOwner,
+        path: string,
+        excludeId?: string,
+    ): Promise<string | null> {
+        const sidecar = kbSidecarPath(path);
+        const candidates = await this.documentRepository.findPathsWithStem(
+            owner,
+            kbPathStem(path),
+            excludeId,
+        );
+        return candidates.find((candidate) => kbSidecarPath(candidate) === sidecar) ?? null;
+    }
+
+    /** 409 `KbPathTaken`: the document at `clash` has the metadata file `path` would need. */
+    private sidecarTakenError(path: string, clash: string): ConflictException {
+        return new ConflictException({
+            statusCode: 409,
+            error: 'Conflict',
+            code: 'KbPathTaken',
+            message: `${clash} already uses the file name ${kbSidecarPath(path)} for its details; choose another name than ${path}.`,
+            path: clash,
+        });
+    }
+
     /** 409 `KbPathTaken`: another document of the Work is at `path`. */
     private pathTakenError(path: string): ConflictException {
         return new ConflictException({
@@ -2054,6 +2093,8 @@ export class KnowledgeBaseService {
             docId,
         );
         if (clash) throw this.pathNestingError(newPath, clash);
+        const sameSidecar = await this.findSidecarClash(workId, newPath, docId);
+        if (sameSidecar) throw this.sidecarTakenError(newPath, sameSidecar);
     }
 
     /**
@@ -3142,6 +3183,15 @@ export class KnowledgeBaseService {
             );
         }
 
+        // The mirror writes the document to one file per path in every Work, the
+        // same as a Work's own documents: a path another document of the
+        // Organization uses would replace that document's text there.
+        KnowledgeBaseGitMirrorService.validateRelativeKbPath(input.path, {
+            requireClassFolder: false,
+        });
+        this.assertNoEmptySegment(input.path);
+        const path = await this.resolvePathCollision({ organizationId }, input.path);
+
         const slug = this.slugFromPath(input.path);
         const body = input.body ?? '';
         const wordCount = this.countWords(body);
@@ -3150,7 +3200,7 @@ export class KnowledgeBaseService {
         const doc = await this.insertDocument(options.withinCreate, {
             workId: null,
             organizationId,
-            path: input.path,
+            path,
             slug,
             title: input.title,
             description: input.description ?? null,
@@ -3203,7 +3253,8 @@ export class KnowledgeBaseService {
         // into every Work repository: a `proposed` one (machine-written,
         // review-gated) is materialized when a person accepts it
         // (`acceptOrgDocument` runs the same fanout).
-        if (isInheritable && doc.reviewState !== KbReviewState.PROPOSED) {
+        const isPublished = doc.status === KbDocumentStatus.ACTIVE;
+        if (isInheritable && isPublished && doc.reviewState !== KbReviewState.PROPOSED) {
             await this.enqueueOrgOverlayFanout(
                 organizationId,
                 doc.id,
@@ -3218,9 +3269,118 @@ export class KnowledgeBaseService {
     }
 
     /**
+     * One document of the Organization, by id or by path, whatever its class
+     * and status. `null` when the Organization has none there. Authorization
+     * (Organization membership) is the caller's, as for {@link listOrgDocuments}.
+     */
+    async getOrgDocument(
+        organizationId: string,
+        idOrPath: string,
+    ): Promise<KbDocumentBodyDto | null> {
+        const doc = isUUID(idOrPath)
+            ? await this.documentRepository.findOrgById(organizationId, idOrPath)
+            : await this.documentRepository.findOrgByPath(organizationId, idOrPath);
+        return doc ? this.toBodyDto(doc) : null;
+    }
+
+    /**
+     * The app's edit of an organization document: {@link updateOrgDocument}
+     * for its content, while a `status` that archives or restores it goes
+     * through {@link archiveOrgDocument} / {@link unarchiveOrgDocument}, which
+     * keep who did it and when.
+     *
+     * The order gives every Work's repository one run at most: a document is
+     * archived before its content changes, and restored after.
+     */
+    async editOrgDocument(
+        organizationId: string,
+        docId: string,
+        userId: string,
+        input: UpdateDocumentInput,
+        options: { readonly baseContentHash?: string } = {},
+    ): Promise<KbDocumentBodyDto | null> {
+        const existing = await this.documentRepository.findOrgById(organizationId, docId);
+        if (!existing) return null;
+
+        const { status, ...content } = input;
+        const isArchived = existing.status === KbDocumentStatus.ARCHIVED;
+        const archives = status === KbDocumentStatus.ARCHIVED;
+        const restores = isArchived && status !== undefined && !archives;
+        const movesStatus = archives || restores;
+        const edit: UpdateDocumentInput = movesStatus ? content : input;
+        const hasEdit = Object.values(edit).some((value) => value !== undefined);
+
+        // Before anything is written: a refused edit must not leave the
+        // document archived.
+        if (hasEdit || movesStatus) this.assertNotLockedFull(existing);
+        if (hasEdit) {
+            this.assertBaseContent(existing, options.baseContentHash);
+            this.assertAdditionsOnlyKept(existing, edit.body);
+        }
+        if (archives) await this.archiveOrgDocument(organizationId, docId, userId);
+        if (hasEdit) {
+            await this.updateOrgDocument(organizationId, docId, userId, edit, options);
+        }
+        if (restores) {
+            await this.unarchiveOrgDocument(organizationId, docId, userId);
+        }
+        if (restores && status === KbDocumentStatus.DRAFT) {
+            await this.updateOrgDocument(organizationId, docId, userId, { status });
+        }
+        return this.getOrgDocument(organizationId, docId);
+    }
+
+    /**
+     * Delete an organization document for good. The Work twin is
+     * {@link deleteDocument}, with one step less: an organization document is
+     * never embedded, so the search index holds nothing of it. The copy in the
+     * repository of every Work goes away; a Work's own document at the same
+     * path (its override) is another row and stays.
+     *
+     * Authorization (organization admin) is the caller's, as for
+     * {@link createOrgDocument}. `false` when the document is not this
+     * organization's.
+     */
+    async deleteOrgDocument(
+        organizationId: string,
+        docId: string,
+        userId: string,
+    ): Promise<boolean> {
+        const existing = await this.documentRepository.findOrgById(organizationId, docId);
+        if (!existing) return false;
+        this.assertNotLockedFull(existing);
+        this.refuseUnderAdditionsLock(existing, 'deleting it would remove its existing text');
+
+        const tombstone = await this.kbDocumentTombstone(docId);
+        await this.documentRepository.delete(docId);
+        await this.recordKbDocumentDeleted(docId, tombstone);
+        await this.recordDocumentActivity(
+            userId,
+            ActivityActionType.KB_DOCUMENT_DELETED,
+            `Deleted knowledge document ${existing.title}`,
+            existing,
+            { path: existing.path, class: existing.kbDocumentClass },
+        );
+
+        const isInheritable = (
+            KB_ORG_INHERITABLE_CLASSES as ReadonlyArray<KbDocumentClass>
+        ).includes(existing.kbDocumentClass);
+        if (isInheritable) {
+            await this.enqueueOrgOverlayFanout(
+                organizationId,
+                existing.id,
+                'delete',
+                existing.path,
+                existing.kbDocumentClass,
+            );
+        }
+        return true;
+    }
+
+    /**
      * EW-P3-2 — edit an organization document (the integration `PATCH
-     * /kb/documents/:id` of an organization-scoped document; the app edits
-     * organization knowledge through review and consolidation). The Work
+     * /kb/documents/:id` of an organization-scoped document, and the app
+     * through {@link editOrgDocument}). The Work
      * twin is {@link updateDocument}: content, fingerprint and revision land in
      * one compare-and-set on the revision the patch is computed from, a
      * fully locked document refuses, and an inheritable class re-runs the
@@ -3235,6 +3395,8 @@ export class KnowledgeBaseService {
         docId: string,
         userId: string,
         input: UpdateDocumentInput,
+        /** The body the edit was made on, as in {@link updateDocument}: 409 when it changed since. */
+        options: { readonly baseContentHash?: string } = {},
     ): Promise<KbDocumentBodyDto | null> {
         const existing = await this.documentRepository.findOrgById(organizationId, docId);
         if (!existing) return null;
@@ -3251,6 +3413,7 @@ export class KnowledgeBaseService {
             docId,
             existing,
             (row) => {
+                this.assertBaseContent(row, options.baseContentHash);
                 this.assertAdditionsOnlyKept(row, input.body);
                 return this.contentPatch(row, userId, input);
             },
@@ -3267,11 +3430,9 @@ export class KnowledgeBaseService {
         // Works-security lane 3a — an edit that left the document `proposed`
         // (review-gated) is not copied into the Work repositories; the last
         // accepted copy stays until a person accepts the new one.
-        if (
-            isInheritable &&
-            updated.status !== KbDocumentStatus.ARCHIVED &&
-            updated.reviewState !== KbReviewState.PROPOSED
-        ) {
+        const isPublished = updated.status === KbDocumentStatus.ACTIVE;
+        const isWithdrawn = existing.status === KbDocumentStatus.ACTIVE && !isPublished;
+        if (isInheritable && isPublished && updated.reviewState !== KbReviewState.PROPOSED) {
             await this.enqueueOrgOverlayFanout(
                 organizationId,
                 updated.id,
@@ -3279,8 +3440,9 @@ export class KnowledgeBaseService {
                 updated.path,
                 updated.kbDocumentClass,
             );
-        } else if (wasInheritable && !isInheritable) {
-            // Re-classed out of the inheritable set: take the overlay back.
+        } else if (wasInheritable && (!isInheritable || isWithdrawn)) {
+            // Re-classed out of the inheritable set, or no longer active (a
+            // Work inherits active documents only): take the overlay back.
             await this.enqueueOrgOverlayFanout(
                 organizationId,
                 updated.id,
@@ -4950,14 +5112,16 @@ export class KnowledgeBaseService {
 
     /**
      * The path a new document gets: `path`, or the first free `-2`, `-3`…
-     * variant of it. A path is not free when a document is at it, nor when
+     * variant of it, among the documents of `owner` (a Work, or an
+     * Organization). A path is not free when a document is at it, when
      * documents are stored UNDER it (`brand/notes.md/a.md` makes
-     * `brand/notes.md` a folder in the git mirror): both take the next
+     * `brand/notes.md` a folder in the git mirror), nor when a document has
+     * its metadata file ({@link findSidecarClash}): all take the next
      * variant. A path UNDER a document (`brand/guide.md/voice.md` while
      * `brand/guide.md` exists) has no free variant, since every one is under
      * the same document: 409 `KbPathNesting`. The mirror writes every
-     * document as the file at its path, so either clash made every later
-     * mirror run of the Work fail.
+     * document as the file at its path, so a file and folder clash made every
+     * later mirror run of the Work fail.
      *
      * The suffix goes before the extension of the LAST segment only, so a
      * variant stays in the same folder (`brand/v1.0/notes` → `brand/v1.0/notes-2`)
@@ -4965,11 +5129,11 @@ export class KnowledgeBaseService {
      * a path that is not free is a 409 (`KbPathTaken` / `KbPathNesting`).
      */
     private async resolvePathCollision(
-        workId: string,
+        owner: KbPathOwner,
         path: string,
         options: { readonly exact?: boolean } = {},
     ): Promise<string> {
-        const parent = await this.documentRepository.findExistingPath(workId, kbPathParents(path));
+        const parent = await this.documentRepository.findExistingPath(owner, kbPathParents(path));
         if (parent) throw this.pathNestingError(path, parent);
 
         const slash = path.lastIndexOf('/');
@@ -4981,17 +5145,9 @@ export class KnowledgeBaseService {
 
         let candidate = path;
         for (let n = 2; ; n += 1) {
-            if (await this.documentRepository.pathExists(workId, candidate)) {
-                if (options.exact) throw this.pathTakenError(candidate);
-            } else {
-                const nested = await this.documentRepository.findPathNestingClash(
-                    workId,
-                    candidate,
-                    [],
-                );
-                if (!nested) return candidate;
-                if (options.exact) throw this.pathNestingError(candidate, nested);
-            }
+            const clash = await this.findPathClash(owner, candidate);
+            if (!clash) return candidate;
+            if (options.exact) throw clash;
             if (n > 100) {
                 throw new BadRequestException(
                     `Too many path collisions for '${path}'; refusing to suffix further`,
@@ -4999,6 +5155,20 @@ export class KnowledgeBaseService {
             }
             candidate = `${folder}${stem}-${n}${ext}`;
         }
+    }
+
+    /** Why no document can be created at `path`, or `null` when one can. */
+    private async findPathClash(
+        owner: KbPathOwner,
+        path: string,
+    ): Promise<ConflictException | null> {
+        if (await this.documentRepository.pathExists(owner, path)) {
+            return this.pathTakenError(path);
+        }
+        const nested = await this.documentRepository.findPathNestingClash(owner, path, []);
+        if (nested) return this.pathNestingError(path, nested);
+        const sameSidecar = await this.findSidecarClash(owner, path);
+        return sameSidecar ? this.sidecarTakenError(path, sameSidecar) : null;
     }
 
     private assertNotLockedFull(doc: WorkKnowledgeDocument): void {

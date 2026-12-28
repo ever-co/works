@@ -19,7 +19,10 @@ import type { ConversationMessage } from '../entities/conversation-message.entit
 import { JOB_RUNTIME_NOT_CONFIGURED_REASON } from '../tasks-domain/task-dispatcher';
 import { isUniqueConstraintError } from '../utils/db-error.utils';
 import { redactSecrets, scanForSecrets } from '../utils/secret-scan';
-import { ConversationAttachmentResolver } from './conversation-attachment.resolver';
+import {
+    ConversationAttachmentResolver,
+    type ConversationUpload,
+} from './conversation-attachment.resolver';
 import { ConversationDispatchService } from './conversation-dispatch.service';
 import { ConversationMentionService } from './conversation-mention.service';
 import { ConversationService } from './conversation.service';
@@ -104,6 +107,9 @@ export interface ConversationReplyContext {
 
 /** Recent messages an Agent's reply context carries. */
 const REPLY_CONTEXT_MESSAGES = 20;
+
+/** Messages whose files a reply may open; each carries at most ten. */
+const OPENABLE_FILE_MESSAGES = 50;
 
 /**
  * Sending, retrying and discarding messages in a named Conversation, and
@@ -495,6 +501,31 @@ export class ConversationMessageService {
             triggering: answered[0] ?? null,
             recent: earlier,
         };
+    }
+
+    /**
+     * The files people sent in the Conversation a reply belongs to, newest first. Found through the
+     * message the run answers, and only in a Conversation of the person the run belongs to.
+     */
+    async listConversationUploads(
+        userId: string,
+        answeredMessageId: string,
+    ): Promise<ConversationUpload[]> {
+        const answered = await this.conversations.findMessageByIdUnscoped(answeredMessageId);
+        if (!answered) throw new NotFoundException();
+        const conversation = await this.conversations.findByIdForUser(
+            answered.conversationId,
+            userId,
+        );
+        if (!conversation) throw new NotFoundException();
+        if (!this.attachments) return [];
+
+        const messages = await this.conversations.findMessagesWithAttachments(
+            conversation.id,
+            OPENABLE_FILE_MESSAGES,
+        );
+        if (hasDisplayOnlyContext([conversation, messages])) throw new NotFoundException();
+        return this.attachments.uploadsOf(messages, ownershipRelationScopeOf(conversation));
     }
 
     /** The resolve-then-strip body an Agent receives for a stored message. */

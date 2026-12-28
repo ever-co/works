@@ -59,13 +59,21 @@ export class ModelAccountsController {
 
     @Get()
     @ApiOperation({ summary: "The workspace's provider accounts, grouped by provider in order" })
-    @ApiResponse({ status: 200, description: 'Accounts. No credential of any kind is included.' })
+    @ApiResponse({
+        status: 200,
+        description:
+            'Accounts, and `canManage`: whether the caller may change them. No credential of any kind is included.',
+    })
     async list(
         @CurrentUser() auth: AuthenticatedUser,
         @Query('providerPluginId') providerPluginId?: string,
     ) {
         const scope = await this.access.resolve(auth.userId, 'read');
-        return { accounts: await this.accounts.list(scope, providerPluginId || undefined) };
+        const [accounts, canManage] = await Promise.all([
+            this.accounts.list(scope, providerPluginId || undefined),
+            this.access.canWrite(auth.userId),
+        ]);
+        return { accounts, canManage };
     }
 
     @Get('providers')

@@ -155,7 +155,7 @@ describe('AgentsController — pause is a real brake (AW-23)', () => {
         agentRuns = {
             countInFlightForAgent: jest.fn().mockResolvedValue(0),
             listQueuedForAgent: jest.fn().mockResolvedValue({ total: 0, items: [] }),
-            findNewestInFlightForAgent: jest.fn().mockResolvedValue(null),
+            listInFlightForAgent: jest.fn().mockResolvedValue([]),
             findInFlightForTaskAgent: jest.fn().mockResolvedValue(null),
             createQueued: jest.fn().mockResolvedValue({ id: 'run-1' }),
             markDispatchFailed: jest.fn().mockResolvedValue(undefined),
@@ -244,7 +244,7 @@ describe('AgentsController — pause is a real brake (AW-23)', () => {
 
         it('still stops the run in flight when a pause of a paused Agent asks for it', async () => {
             service.pause.mockResolvedValue({ ...AGENT_DTO, alreadyPaused: true });
-            agentRuns.findNewestInFlightForAgent.mockResolvedValue({ id: 'run-live' });
+            agentRuns.listInFlightForAgent.mockResolvedValue([{ id: 'run-live' }]);
 
             await makeController().pause(auth, agentId, { stopInFlight: true });
 
@@ -263,15 +263,25 @@ describe('AgentsController — pause is a real brake (AW-23)', () => {
         });
 
         it('leaves a run in flight ALONE unless the caller explicitly asks', async () => {
-            agentRuns.findNewestInFlightForAgent.mockResolvedValue({ id: 'run-live' });
+            agentRuns.listInFlightForAgent.mockResolvedValue([{ id: 'run-live' }]);
             await makeController().pause(auth, agentId);
             expect(steering.interrupt).not.toHaveBeenCalled();
         });
 
         it('requests the EXISTING cooperative stop when asked to', async () => {
-            agentRuns.findNewestInFlightForAgent.mockResolvedValue({ id: 'run-live' });
+            agentRuns.listInFlightForAgent.mockResolvedValue([{ id: 'run-live' }]);
             await makeController().pause(auth, agentId, { stopInFlight: true });
             expect(steering.interrupt).toHaveBeenCalledWith('run-live', 'u1');
+        });
+
+        it('asks EVERY run in flight to stop, also after one of them has just ended', async () => {
+            agentRuns.listInFlightForAgent.mockResolvedValue([{ id: 'run-2' }, { id: 'run-1' }]);
+            steering.interrupt.mockRejectedValueOnce(new Error('finished before the interrupt'));
+
+            await makeController().pause(auth, agentId, { stopInFlight: true });
+
+            expect(steering.interrupt).toHaveBeenCalledWith('run-2', 'u1');
+            expect(steering.interrupt).toHaveBeenCalledWith('run-1', 'u1');
         });
 
         it('still pauses when the halt record cannot be written', async () => {

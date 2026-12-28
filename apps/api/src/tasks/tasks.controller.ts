@@ -36,12 +36,14 @@ import { Throttle } from '@nestjs/throttler';
 import {
     TasksService,
     TaskChatService,
+    TaskMentionPeopleService,
     TaskReviewRejectionService,
     TaskStatus,
     TaskPriority,
     RUN_BATCH_MAX_TASKS,
     TaskPrStatusService,
     TaskBoardService,
+    type TaskWithOpenDecisions,
     TaskDeliveryService,
     type TaskAuthorType,
     type ListTasksFilter,
@@ -116,7 +118,9 @@ import {
     AddReviewerDto,
     CloseTaskDeliveryDto,
     CreateTaskDto,
+    DecideTaskApprovalDto,
     RejectTaskDto,
+    TaskMentionCandidatesQueryDto,
     RequestTaskDeliveryFollowUpDto,
     ResolveEscalationDto,
     PostTaskChatDto,
@@ -148,10 +152,20 @@ import {
  *   POST   /api/tasks/:id/reject               record reviewer rejection (M9)
  *   GET    /api/tasks/:id/escalations          escalation feed (G3)
  *   POST   /api/tasks/:id/escalations/:eid/resolve  close one (G3)
+ *   DELETE /api/tasks/:id/reviewers/:id        remove
  *   POST   /api/tasks/:id/approvers            add approver
+ *   DELETE /api/tasks/:id/approvers/:id        remove
+ *   POST   /api/tasks/:id/approval             the caller's own approve / reject
+ *   GET    /api/tasks/:id/people               assignees, reviewers, approvers with names
+ *   GET    /api/tasks/:id/mention-candidates   people and Agents to mention in the chat
  *   POST   /api/tasks/:id/blocks               add blocker
  *   DELETE /api/tasks/:id/blocks/:blockId      remove
  *   POST   /api/tasks/:id/relations            add related/duplicates/follow-up
+ *   DELETE /api/tasks/:id/relations/:id        remove
+ *   GET    /api/tasks/:id/links                blockers and relations, both directions
+ *   GET    /api/tasks/:id/watchers             does the caller watch it, and how many people do
+ *   POST   /api/tasks/:id/watch                the caller starts watching
+ *   DELETE /api/tasks/:id/watch                the caller stops watching
  *
  * Chat + attachments + spend endpoints land in Phase 13.
  *
@@ -341,6 +355,9 @@ export class TasksController {
         @Optional()
         @Inject(APP_WORK_TASK_CONTAINMENT_READER)
         private readonly containment?: TaskCostContainmentReads,
+        // Whom to mention in the chat. Appended LAST + @Optional() so every positional
+        // construction keeps compiling; absent, the picker finds nobody.
+        @Optional() private readonly mentionPeople?: TaskMentionPeopleService,
     ) {}
 
     /**
@@ -416,7 +433,8 @@ export class TasksController {
 
     /**
      * Review-fix I5: build the `ownedAgentSlugs` map used by
-     * `TaskChatService.parseMentions`. We pull a generous page of the
+     * `TaskChatService.parseMentions`; `mentionPeople` lets the message mention
+     * the people who may read the Task too. We pull a generous page of the
      * user's owned Agents (the platform's Agent count per user is
      * bounded to ~hundreds in v1; this is cheap). The map is rebuilt
      * per post — Agent slugs change rarely enough that caching is
@@ -437,7 +455,7 @@ export class TasksController {
             // Best-effort. A failure here just means @<slug> mentions
             // are stripped (same as v1 default) — never propagated.
         }
-        return { ownedAgentSlugs };
+        return { ownedAgentSlugs, mentionPeople: true };
     }
 
     @Get()
@@ -512,6 +530,12 @@ export class TasksController {
         description:
             "Row order: 'updatedAt' (default) = most recently updated first; 'createdAt' = newest first. Unknown = default.",
     })
+    @ApiQuery({
+        name: 'includeDecisions',
+        required: false,
+        description:
+            "'true' attaches each row's `openDecisions: { count, firstId }`, the caller's own open decisions on the Task (`firstId` = the Inbox item that waits longest), null when nothing waits. The field is absent when they could not be read.",
+    })
     @HttpCode(HttpStatus.OK)
     async list(
         @CurrentUser() auth: AuthenticatedUser,
@@ -544,6 +568,8 @@ export class TasksController {
         // APW-08 T36 (FR-55, review of #3061) — `createdAt` = newest first, for a list whose
         // rows agents keep updating. Appended LAST (positional specs); anything else = default.
         @Query('orderBy') orderBy?: string,
+        // Task board: the "Waiting for you" chip of lists that are drawn as a board.
+        @Query('includeDecisions') includeDecisions?: string,
     ) {
         const deliveryStates = this.parseDeliveryStateList(deliveryState);
         const filter: ListTasksFilter = {
@@ -573,8 +599,21 @@ export class TasksController {
             },
             this.scopeContext.getScope(),
         );
-        const data = includeDelivery === 'true' ? await this.withDeliveryEmbeds(rows) : rows;
+        const tracked = includeDelivery === 'true' ? await this.withDeliveryEmbeds(rows) : rows;
+        const data =
+            includeDecisions === 'true'
+                ? await this.withOpenDecisions(auth.userId, tracked)
+                : tracked;
         return { data, meta: { total, limit: filter.limit, offset: filter.offset } };
+    }
+
+    /** `?includeDecisions=true`: the caller's own open decisions, read for the rows `list` returned. */
+    private async withOpenDecisions<T extends { id: string }>(
+        userId: string,
+        rows: T[],
+    ): Promise<Array<TaskWithOpenDecisions<T>>> {
+        if (!this.boardReadModel) return rows;
+        return this.boardReadModel.attachOpenDecisions(userId, rows);
     }
 
     /**
@@ -740,7 +779,7 @@ export class TasksController {
     @Get('board')
     @ApiOperation({
         summary:
-            "Task board: each column with its TRUE total under the filters and its first page of cards. Order: sort=priority (default; stalled first, then p0 → p4, then oldest update) or sort=updated (most recently updated first). Done / Cancelled: terminalWindowDays (default 7, clamped 1..90) or 'all' for every completed Task.",
+            "Task board: each column with its TRUE total under the filters and its first page of cards. Order: sort=priority (default; stalled first, then p0 → p4, then oldest update) or sort=updated (most recently updated first). Done / Cancelled: terminalWindowDays (default 7, clamped 1..90) or 'all' for every completed Task. Each card carries `openDecisions` (the caller's own open decisions on it) and `counters.waitingOnYou` is the number of Tasks that have any, null when it could not be counted.",
     })
     @HttpCode(HttpStatus.OK)
     async board(@CurrentUser() auth: AuthenticatedUser, @Query() query: TaskBoardQueryDto) {
@@ -1382,6 +1421,22 @@ export class TasksController {
         );
     }
 
+    @Delete(':id/reviewers/:reviewerId')
+    @ApiOperation({ summary: 'Remove a reviewer.' })
+    @HttpCode(HttpStatus.OK)
+    async removeReviewer(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('reviewerId', ParseUUIDPipe) reviewerId: string,
+    ) {
+        return this.service.removeReviewer(
+            auth.userId,
+            id,
+            reviewerId,
+            this.scopeContext.getScope(),
+        );
+    }
+
     /**
      * Orchestration M9 — record a reviewer REJECTION with its feedback.
      *
@@ -1531,6 +1586,93 @@ export class TasksController {
         );
     }
 
+    @Get(':id/links')
+    @ApiOperation({
+        summary:
+            'The Tasks this one is blocked by, blocks, or is related to, in both directions. For everyone who may read the Task; a linked Task the caller may not open is left out.',
+    })
+    @HttpCode(HttpStatus.OK)
+    async listLinks(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+    ) {
+        return this.service.listLinks(auth.userId, id, this.scopeContext.getScope());
+    }
+
+    @Delete(':id/approvers/:approverId')
+    @ApiOperation({ summary: 'Remove an approver; the Task no longer waits for them.' })
+    @HttpCode(HttpStatus.OK)
+    async removeApprover(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('approverId', ParseUUIDPipe) approverId: string,
+        @Req() req?: MachinePrincipalRequest,
+    ) {
+        refuseMachinePrincipalAction(
+            auth,
+            req,
+            'remove an approver',
+            'a person takes approvers off a Task in the app.',
+        );
+        return this.service.removeApprover(
+            auth.userId,
+            id,
+            approverId,
+            this.scopeContext.getScope(),
+        );
+    }
+
+    /**
+     * A person answers their own approval request. An approval a model can give is not an
+     * approval, so the checks are the ones of a chat message that answers a parked question:
+     * the person's own session, and no call an AI relays with that session.
+     */
+    @Post(':id/approval')
+    @ApiOperation({
+        summary:
+            "Approve or reject a Task in review, as the signed-in person asked to approve it. Answers the caller's own approver entry only.",
+    })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 60, ttl: 60_000 } })
+    async decideApproval(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Body() body: DecideTaskApprovalDto,
+        @Req() req?: MachinePrincipalRequest,
+    ) {
+        requireHumanSession(auth, 'approve or reject a Task');
+        refuseMachinePrincipalAction(
+            auth,
+            req,
+            'approve or reject a Task',
+            'a person decides in the app.',
+        );
+        if (isAiRelayedRequest(req)) {
+            throw new ForbiddenException(
+                'An assistant cannot approve or reject a Task; the person asked to approve it decides in the app.',
+            );
+        }
+        return this.service.decideApproval(
+            auth.userId,
+            id,
+            body.decision,
+            this.scopeContext.getScope(),
+        );
+    }
+
+    @Get(':id/people')
+    @ApiOperation({
+        summary:
+            'Assignees, reviewers and approvers of a Task with their names, and what each reviewer and approver decided. For everyone who may read the Task.',
+    })
+    @HttpCode(HttpStatus.OK)
+    async listPeople(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+    ) {
+        return this.service.listPeople(auth.userId, id, this.scopeContext.getScope());
+    }
+
     @Post(':id/blocks')
     @ApiOperation({ summary: 'Add a blocker.' })
     @HttpCode(HttpStatus.CREATED)
@@ -1629,6 +1771,54 @@ export class TasksController {
         );
     }
 
+    @Delete(':id/relations/:relationId')
+    @ApiOperation({ summary: 'Remove a related/duplicates/follow-up edge.' })
+    @HttpCode(HttpStatus.OK)
+    async removeRelation(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('relationId', ParseUUIDPipe) relationId: string,
+    ) {
+        return this.service.removeRelation(
+            auth.userId,
+            id,
+            relationId,
+            this.scopeContext.getScope(),
+        );
+    }
+
+    @Get(':id/watchers')
+    @ApiOperation({
+        summary:
+            'Whether you watch this Task and how many people do. For anyone who may read the Task.',
+    })
+    @HttpCode(HttpStatus.OK)
+    async getWatchState(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+    ) {
+        return this.service.getWatchState(auth.userId, id, this.scopeContext.getScope());
+    }
+
+    @Post(':id/watch')
+    @ApiOperation({
+        summary:
+            'Watch this Task: you get its notices. For anyone who may read it; watching gives no right to read.',
+    })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 60, ttl: 60_000 } })
+    async watch(@CurrentUser() auth: AuthenticatedUser, @Param('id', ParseUUIDPipe) id: string) {
+        return this.service.watch(auth.userId, id, this.scopeContext.getScope());
+    }
+
+    @Delete(':id/watch')
+    @ApiOperation({ summary: 'Stop watching this Task. Changes nothing when you do not watch it.' })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 60, ttl: 60_000 } })
+    async unwatch(@CurrentUser() auth: AuthenticatedUser, @Param('id', ParseUUIDPipe) id: string) {
+        return this.service.unwatch(auth.userId, id, this.scopeContext.getScope());
+    }
+
     private requireBoard(): TaskBoardService {
         if (!this.boardReadModel) {
             throw new ServiceUnavailableException('The Task board is not available.');
@@ -1664,6 +1854,7 @@ export class TasksController {
             includeTemplates: query.includeTemplates === 'true',
             includeHidden: query.includeHidden === 'true',
             includeCancelled: query.includeCancelled === 'true',
+            waitingOnYou: query.waitingOnYou === 'true',
             view: normalizeRecordListView(query.view),
         };
     }
@@ -1859,6 +2050,37 @@ export class TasksController {
         return this.delivery.createFixTask(auth.userId, task);
     }
 
+    @Get(':id/mention-candidates')
+    @ApiOperation({
+        summary:
+            'Up to eight people and Agents to mention in the chat of a Task: people who may read it, and, for its owner, their Agents.',
+    })
+    @HttpCode(HttpStatus.OK)
+    async listMentionCandidates(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Query() query: TaskMentionCandidatesQueryDto,
+    ) {
+        const scope = this.scopeContext.getScope();
+        const task = await this.service.getReadable(auth.userId, id, scope);
+        if (!this.mentionPeople) return { candidates: [] };
+        // Only the owner's `@agent` starts a run, so nobody else is offered one.
+        const isOwner = task.userId === auth.userId;
+        const agents = isOwner ? await this.mentionableAgents(auth.userId, scope) : [];
+        const candidates = await this.mentionPeople.candidates(
+            task,
+            auth.userId,
+            query.q ?? '',
+            agents,
+        );
+        return { candidates };
+    }
+
+    private async mentionableAgents(userId: string, scope: OwnershipScope) {
+        const { rows } = await this.agents.findByUserIdScoped(userId, { limit: 500 }, scope);
+        return rows.filter((agent) => agent?.id && agent?.slug);
+    }
+
     @Post(':id/chat')
     @ApiOperation({
         summary:
@@ -1883,8 +2105,8 @@ export class TasksController {
         // user's owned Agent slugs so @<slug> mentions resolve →
         // chat-dispatch fan-out fires `agent-chat-reply` for each
         // mentioned Agent. Unknown tokens are still stripped (T6
-        // posture). Known-user-slugs + known-kb-slugs maps land in
-        // a follow-up once those domains expose lookup helpers.
+        // posture). The known-kb-slugs map lands in a follow-up once
+        // that domain exposes a lookup helper.
         const scope = this.scopeContext.getScope();
         // EW-P1-2 / D9 — an integration's comment never fans out to an agent:
         // with no agent lookups an `@agent` token is stripped like any unknown

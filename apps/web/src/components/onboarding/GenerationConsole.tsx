@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
@@ -57,16 +58,17 @@ const TONE_GLYPH: Record<ConsoleTone, string> = {
     muted: '·',
 };
 
-const timeFormatter = new Intl.DateTimeFormat(undefined, {
+const CLOCK: Intl.DateTimeFormatOptions = {
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
     hour12: false,
-});
+};
 
-function formatTime(iso: string): string {
+function formatTime(iso: string, timeZone: string | undefined): string {
     const date = new Date(iso);
-    return Number.isNaN(date.getTime()) ? '' : timeFormatter.format(date);
+    if (Number.isNaN(date.getTime())) return '';
+    return new Intl.DateTimeFormat(undefined, { ...CLOCK, timeZone }).format(date);
 }
 
 /**
@@ -241,10 +243,11 @@ function noStepText(phase: ConsolePhase, t: ConsoleTexts): string {
 }
 
 function ConsoleRow({ entry }: { entry: ConsoleLine }) {
+    const timeZone = usePageTimeZone();
     return (
         <div className="flex gap-2">
             <span className="w-16 shrink-0 tabular-nums text-text-muted dark:text-text-muted-dark">
-                {formatTime(entry.at)}
+                {formatTime(entry.at, timeZone)}
             </span>
             <span aria-hidden className={cn('w-3 shrink-0 text-center', TONE_TEXT[entry.tone])}>
                 {TONE_GLYPH[entry.tone]}

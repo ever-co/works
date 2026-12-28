@@ -69,6 +69,7 @@ The bell sits in the dashboard header on every page.
   the title, a two-line message, a relative timestamp, and an action link when the producer set one.
 - **Clicking a row** marks it read and follows its action link. Navigation is restricted to
   same-origin paths, so a notification can never bounce you to an external site.
+- **All notifications**, at the foot of the dropdown, opens the page with every one of them (below).
 - **Mark all as read** appears in the dropdown header while anything is unread.
 - **Dismiss** is the `×` on each row, which hides it from the list. **Persistent** notifications —
   the critical ones, such as an exhausted credit balance — deliberately have no dismiss button and
@@ -76,6 +77,19 @@ The bell sits in the dashboard header on every page.
 - **Empty state** reads _"No new notifications"_.
 - **Credit alerts also toast.** When a new `ai_credits` notification arrives between polls, it
   surfaces as a toast even if you never open the dropdown, so a depleted provider is hard to miss.
+
+### All notifications
+
+**All notifications** (`/notifications`), reached from the foot of the bell's dropdown or from the
+command palette, lists everything you were notified about, newest first and 50 at a time.
+**Show older** at the end loads the next 50, until the oldest one is on screen.
+
+- **All / Unread** and the **category** choice narrow the list. Both are part of the address
+  (`/notifications?show=unread&category=generation`), so a filtered list can be bookmarked.
+- Each row shows the whole message. The check mark marks it read and leaves you on the page; a click
+  on the row follows its action link, as in the bell. `×` dismisses it.
+- **Mark all as read** covers all your unread notifications, the ones not loaded yet included.
+- When the list cannot be loaded, the page says so and offers **Try again**.
 
 ### Types and categories
 
@@ -97,7 +111,7 @@ Every notification carries one **type** (which drives the icon and colour) and o
 | `system`       | Platform-level notices.                                                 |
 | `security`     | Authentication and access alerts.                                       |
 | `agent`        | Agent runs, escalations, questions and approvals waiting in your Inbox. |
-| `task`         | Task lifecycle.                                                         |
+| `task`         | Task lifecycle, such as "Marie assigned you to …": who did it, by name. |
 | `digest`       | Scheduled activity briefings — see [Digests](./digests.md).             |
 
 ### The in-app API
@@ -418,8 +432,9 @@ The registry is not frozen at those twelve. Two more sources top it up, which is
   (urgent), `inbox_approval_requested`, `inbox_escalation`, `inbox_notice`, and
   `fleet_runner_fallback`, plus `fleet_session_needs_you`, `fleet_session_finished`,
   `fleet_session_failed`, `budget_threshold_warning`, `budget_threshold_reached`,
-  `ever_platform_install_request` and `shared_view_first_view`. See [Inbox](./inbox.md) for the
-  surface those land on.
+  `ever_platform_install_request`, `shared_view_first_view` and `task_schedule_failing` (a
+  [recurring Task](./recurring-tasks.md#when-it-keeps-failing) failed twice in a row, or was paused
+  after five failures in a row). See [Inbox](./inbox.md) for the surface those land on.
 - **Plugins.** A plugin can declare its own notification events in its manifest; they are registered
   at plugin load under a namespaced `<pluginId>:<key>` so they can never collide with a core key.
 

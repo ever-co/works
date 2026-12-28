@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { workAPI } from '@/lib/api';
 import { WorkGenerationHistoryResponse } from '@/lib/api/work';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { WorkHistoryPageClient } from '@/components/works/detail/history/WorkHistoryPageClient';
-import { notFound } from 'next/navigation';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('metadata.pages');
@@ -18,7 +18,7 @@ export default async function WorkHistoryPage({ params }: Params) {
     let history: WorkGenerationHistoryResponse | null = null;
 
     try {
-        const response = await workAPI.getHistory(id).catch(() => null);
+        const response = await workAPI.getHistory(id);
         if (response?.history) {
             history = {
                 history: response.history,
@@ -29,7 +29,7 @@ export default async function WorkHistoryPage({ params }: Params) {
         }
     } catch (error) {
         console.error('Failed to fetch generation history:', error);
-        notFound();
+        notFoundOrThrow(error);
     }
 
     return <WorkHistoryPageClient workId={id} initialHistory={history} />;

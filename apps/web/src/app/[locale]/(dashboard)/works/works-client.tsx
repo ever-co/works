@@ -8,6 +8,7 @@ import { WorksKanbanView } from '@/components/works/WorksKanbanView';
 import { WorksCreateComposer } from '@/components/works/WorksCreateComposer';
 import { ViewModeSwitch, type ViewMode } from '@/components/works/ViewModeSwitch';
 import { EmptyState } from '@/components/common/EmptyState';
+import { ListLoadFailed, NOT_KNOWN } from '@/components/common/ListLoadFailed';
 import { ROUTES } from '@/lib/constants';
 import { useRouter } from '@/i18n/navigation';
 import { getWorks } from '@/app/actions/dashboard/works';
@@ -22,14 +23,19 @@ const MIN_SEARCH_CHARS = 3;
 const DEBOUNCE_MS = 300;
 const KANBAN_LIMIT = 500;
 
+interface WorkStats {
+    totalWorks: number;
+    totalItems: number;
+    generatingCount: number;
+}
+
 interface WorksClientProps {
     initialWorks: Work[];
     totalWorks: number;
-    initialStats: {
-        totalWorks: number;
-        totalItems: number;
-        generatingCount: number;
-    };
+    /** True when `initialWorks` is empty because it could not be read. */
+    initialLoadFailed?: boolean;
+    /** `null` when they could not be read. */
+    initialStats: WorkStats | null;
     /** Work kinds whose flag resolved to disabled (APW-01 T23 — hides the App chip). */
     disabledKinds?: string[];
 }
@@ -37,6 +43,7 @@ interface WorksClientProps {
 export default function WorksClient({
     initialWorks,
     totalWorks,
+    initialLoadFailed = false,
     initialStats,
     disabledKinds,
 }: WorksClientProps) {
@@ -46,6 +53,7 @@ export default function WorksClient({
     const locale = useLocale();
     const [works, setWorks] = useState<Work[]>(initialWorks);
     const [total, setTotal] = useState(totalWorks);
+    const [loadFailed, setLoadFailed] = useState(initialLoadFailed);
     const [loading, setLoading] = useState(false);
     const initialQuery = searchParams.get('q') ?? '';
     const [searchQuery, setSearchQuery] = useState(initialQuery);
@@ -54,6 +62,7 @@ export default function WorksClient({
     const [stats, setStats] = useState(initialStats);
     const [kanbanWorks, setKanbanWorks] = useState<Work[]>([]);
     const [kanbanLoading, setKanbanLoading] = useState(false);
+    const [kanbanFailed, setKanbanFailed] = useState(false);
     const kanbanRequestIdRef = useRef(0);
     const itemsPerPage = 20;
     const searchInputRef = useRef<HTMLInputElement>(null);
@@ -103,7 +112,10 @@ export default function WorksClient({
                 });
 
                 // Only update state if this is still the latest request
-                if (currentRequestId === requestIdRef.current && response.success) {
+                if (currentRequestId !== requestIdRef.current) return;
+
+                setLoadFailed(!response.success);
+                if (response.success) {
                     setWorks(response.works);
                     setTotal(response.total);
                 }
@@ -111,6 +123,7 @@ export default function WorksClient({
                 // Only show error if this is still the latest request
                 if (currentRequestId === requestIdRef.current) {
                     console.error('Failed to search works:', error);
+                    setLoadFailed(true);
                     toast.error(t('searchFailed'));
                 }
             } finally {
@@ -148,12 +161,16 @@ export default function WorksClient({
                     limit: KANBAN_LIMIT,
                     offset: 0,
                 });
-                if (currentRequestId === kanbanRequestIdRef.current && response.success) {
+                if (currentRequestId !== kanbanRequestIdRef.current) return;
+
+                setKanbanFailed(!response.success);
+                if (response.success) {
                     setKanbanWorks(response.works);
                 }
             } catch (error) {
                 if (currentRequestId === kanbanRequestIdRef.current) {
                     console.error('Failed to fetch kanban works:', error);
+                    setKanbanFailed(true);
                     toast.error(t('searchFailed'));
                 }
             } finally {
@@ -200,6 +217,16 @@ export default function WorksClient({
         performSearch(debouncedQuery, newPage);
     };
 
+    const isKanban = viewMode === 'kanban';
+
+    const loadAgain = () => {
+        void performSearch(debouncedQuery, page);
+        if (isKanban) void fetchKanbanWorks(debouncedQuery);
+        if (!stats) void refreshStats();
+    };
+
+    const generatingCount = stats?.generatingCount ?? 0;
+
     useEffect(() => {
         const interval = setInterval(
             () => {
@@ -207,30 +234,32 @@ export default function WorksClient({
                     void refreshStats();
                 }
             },
-            stats.generatingCount > 0 ? 3000 : 30000,
+            generatingCount > 0 ? 3000 : 30000,
         );
 
         return () => clearInterval(interval);
-    }, [refreshStats, stats.generatingCount]);
+    }, [refreshStats, generatingCount]);
 
     const totalPages = Math.ceil(total / itemsPerPage);
     const hasWorks = works.length > 0;
+    const showsLoadFailed = loadFailed || (isKanban && hasWorks && kanbanFailed);
+    const isBoardUnknown = kanbanFailed && kanbanWorks.length === 0;
     const summaryCards = [
         {
             label: t('summary.totalWorks'),
-            value: stats.totalWorks,
+            value: stats?.totalWorks,
             accent: 'text-blue-600 dark:text-blue-300',
             active: false,
         },
         {
             label: t('summary.generating'),
-            value: stats.generatingCount,
+            value: stats?.generatingCount,
             accent: 'text-primary',
-            active: stats.generatingCount > 0,
+            active: generatingCount > 0,
         },
         {
             label: t('summary.totalItems'),
-            value: stats.totalItems,
+            value: stats?.totalItems,
             accent: 'text-emerald-600 dark:text-emerald-300',
             active: false,
         },
@@ -265,7 +294,7 @@ export default function WorksClient({
                                         card.active && 'animate-pulse',
                                     )}
                                 >
-                                    {card.value.toLocaleString(locale)}
+                                    {card.value?.toLocaleString(locale) ?? NOT_KNOWN}
                                 </p>
                             </div>
                         ))}
@@ -332,6 +361,9 @@ export default function WorksClient({
             )}
 
             {/* Works List / Kanban */}
+            {showsLoadFailed && !loading && (
+                <ListLoadFailed list="works" onRetry={loadAgain} className="mb-6" />
+            )}
             {loading ? (
                 <div className="flex justify-center py-12">
                     <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
@@ -344,7 +376,7 @@ export default function WorksClient({
                                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
                             </div>
                         ) : (
-                            <WorksKanbanView works={kanbanWorks} />
+                            !isBoardUnknown && <WorksKanbanView works={kanbanWorks} />
                         )
                     ) : (
                         <WorkList
@@ -420,21 +452,23 @@ export default function WorksClient({
                     )}
                 </>
             ) : (
-                <EmptyState
-                    title={t('empty.notFound.title')}
-                    description={
-                        searchQuery
-                            ? t('empty.notFound.withSearch')
-                            : t('empty.notFound.withoutSearch')
-                    }
-                    action={{
-                        label: t('empty.action'),
-                        onClick: () => {
-                            router.push(ROUTES.DASHBOARD_NEW);
-                        },
-                    }}
-                    helpTarget={searchQuery ? undefined : 'creating-a-work'}
-                />
+                !loadFailed && (
+                    <EmptyState
+                        title={t('empty.notFound.title')}
+                        description={
+                            searchQuery
+                                ? t('empty.notFound.withSearch')
+                                : t('empty.notFound.withoutSearch')
+                        }
+                        action={{
+                            label: t('empty.action'),
+                            onClick: () => {
+                                router.push(ROUTES.DASHBOARD_NEW);
+                            },
+                        }}
+                        helpTarget={searchQuery ? undefined : 'creating-a-work'}
+                    />
+                )
             )}
         </div>
     );
