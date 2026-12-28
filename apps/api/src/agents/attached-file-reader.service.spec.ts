@@ -13,7 +13,10 @@ jest.mock('@ever-works/agent/services', () => ({
     KnowledgeBaseService: class KnowledgeBaseService {},
     KnowledgeBaseBufferExtractorService: class KnowledgeBaseBufferExtractorService {},
 }));
-jest.mock('@ever-works/agent/tasks-domain', () => ({ TasksService: class TasksService {} }));
+jest.mock('@ever-works/agent/tasks-domain', () => ({
+    TaskChatService: class TaskChatService {},
+    TasksService: class TasksService {},
+}));
 jest.mock('../uploads/uploads.service', () => ({ UploadsService: class UploadsService {} }));
 
 import { ForbiddenException, NotFoundException } from '@nestjs/common';
@@ -21,6 +24,7 @@ import { AttachedFileReaderService } from './attached-file-reader.service';
 
 describe('AttachedFileReaderService', () => {
     const listInputUploads = jest.fn();
+    const listChatUploads = jest.fn();
     const getUploadBytes = jest.fn();
     const listConversationUploads = jest.fn();
     const getObject = jest.fn();
@@ -33,6 +37,7 @@ describe('AttachedFileReaderService', () => {
         { listConversationUploads } as never,
         { getBackend: async () => ({ getObject }) } as never,
         { ofPlaces } as never,
+        { listChatUploads } as never,
     );
     const addedAt = new Date('2026-12-28T09:00:00Z');
     const run = { agentId: 'agent-1', userId: 'person-1', workId: 'work-1' };
@@ -65,6 +70,7 @@ describe('AttachedFileReaderService', () => {
         getObject.mockReset().mockResolvedValue({ buffer: Buffer.from('We agree') });
         getOne.mockReset().mockResolvedValue({ missionId: 'mission-1', ideaId: null });
         ofPlaces.mockReset().mockResolvedValue([]);
+        listChatUploads.mockReset().mockResolvedValue([]);
     });
 
     it('opens the files of the Task the run works on, as the person of the run', async () => {
@@ -76,6 +82,29 @@ describe('AttachedFileReaderService', () => {
         expect(getUploadBytes).not.toHaveBeenCalled();
         await expect(files[0].readText()).resolves.toBe('Basic 10');
         expect(getUploadBytes).toHaveBeenCalledWith('work-1', 'upload-1', 'person-1');
+    });
+
+    it('opens the files sent in the chat of the Task, as the person of the run', async () => {
+        listInputUploads.mockResolvedValue([]);
+        listChatUploads.mockResolvedValue([
+            {
+                attachmentId: 'message-7/1',
+                uploadId: 'upload-7',
+                workId: 'work-1',
+                filename: 'screenshot.png',
+                mimeType: 'image/png',
+                sizeBytes: 90,
+                addedAt,
+            },
+        ]);
+
+        const files = await reader.filesOf(taskRun);
+
+        expect(listChatUploads).toHaveBeenCalledWith('person-1', 'task-1');
+        expect(files.map((file) => file.id)).toEqual(['message-7/1']);
+        getUploadBytes.mockRejectedValue(new ForbiddenException());
+        await expect(files[0].readText()).rejects.toBeInstanceOf(ForbiddenException);
+        expect(getUploadBytes).toHaveBeenCalledWith('work-1', 'upload-7', 'person-1');
     });
 
     it('opens the files of the conversation the run answers', async () => {
