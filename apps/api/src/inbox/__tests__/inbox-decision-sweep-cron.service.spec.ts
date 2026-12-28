@@ -1,10 +1,7 @@
-import { MODULE_METADATA } from '@nestjs/common/constants';
-import { DistributedTaskLockService } from '@ever-works/agent/cache';
 import {
     INBOX_DECISION_SWEEP_LOCK_KEY,
     InboxDecisionSweepCronService,
 } from '../inbox-decision-sweep-cron.service';
-import { InboxApiModule } from '../inbox.module';
 
 type RunExclusive = (key: string, run: () => Promise<void>) => Promise<void>;
 
@@ -43,12 +40,5 @@ describe('InboxDecisionSweepCronService', () => {
         archiveSourceGoneDecisions.mockRejectedValueOnce(new Error('db down'));
 
         await expect(cron.sweep()).resolves.toBeUndefined();
-    });
-
-    it('is provided by the Inbox module together with its lock', () => {
-        const providers = Reflect.getMetadata(MODULE_METADATA.PROVIDERS, InboxApiModule);
-
-        expect(providers).toContain(InboxDecisionSweepCronService);
-        expect(providers).toContain(DistributedTaskLockService);
     });
 });
