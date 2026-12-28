@@ -360,7 +360,7 @@ The right rail's **Agent** picker on Task detail writes that Task-level Agent, s
 Other things that happen around a run:
 
 - **A run already in flight** for the same Task and Agent is a refusal, not a second run: _"A run is already in flight for this Agent."_ Steer or cancel the live run instead.
-- If too many runs are already in flight, the run is accepted but **parked**, and it starts when a slot frees. Clicking **Run** reports _"Queued — waiting for capacity"_ in the run menu; a run parked by the move-to-In-progress fan-out says nothing about capacity — the card shows only a **Queued** chip.
+- If too many runs are already in flight, the run is accepted but **parked**, and it starts when a slot frees. Clicking **Run** says why it waits in the run menu, for example _"Waits for a free place: other runs are still going."_ or _"Waits: this Work has reached its spending cap."_, with **Change the cap** beside it if you may change it; a run parked by the move-to-In-progress fan-out says nothing about capacity — the card shows only a **Queued** chip.
 
 ### When a reviewer rejects the work
 
