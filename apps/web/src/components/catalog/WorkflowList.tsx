@@ -102,7 +102,8 @@ export function WorkflowList({ workflows }: { workflows: readonly CatalogWorkflo
                         className="flex flex-wrap items-center gap-3 px-4 py-3"
                     >
                         <GitFork className="h-4 w-4 shrink-0 text-text-muted" aria-hidden="true" />
-                        <div className="min-w-0 flex-1">
+                        {/* On a phone, Stop leaves no room for the name: let the buttons wrap. */}
+                        <div className={cn('min-w-0 flex-1', activeRun && 'min-w-40')}>
                             <Link
                                 href={ROUTES.DASHBOARD_CATALOG_WORKFLOW(workflow.id)}
                                 data-catalog-card
