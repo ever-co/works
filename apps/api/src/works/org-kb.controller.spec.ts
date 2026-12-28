@@ -23,18 +23,24 @@ describe('OrgKbController', () => {
     let kb: {
         listOrgDocuments: jest.Mock;
         createOrgDocument: jest.Mock;
+        getOrgDocument: jest.Mock;
+        editOrgDocument: jest.Mock;
+        deleteOrgDocument: jest.Mock;
         resolveInheritableDocuments: jest.Mock;
         getInheritedDocument: jest.Mock;
     };
     let membership: { ensureMember: jest.Mock; ensureAdmin: jest.Mock };
     let ownership: { ensureCanView: jest.Mock };
     let controller: OrgKbController;
-    const auth = { userId: 'u-1' } as AuthenticatedUser;
+    const auth = { userId: 'u-1', authMethod: 'session' } as AuthenticatedUser;
 
     beforeEach(() => {
         kb = {
             listOrgDocuments: jest.fn().mockResolvedValue([{ id: 'd1' }]),
             createOrgDocument: jest.fn().mockResolvedValue({ id: 'd-new' }),
+            getOrgDocument: jest.fn().mockResolvedValue({ id: 'd1' }),
+            editOrgDocument: jest.fn().mockResolvedValue({ id: 'd1' }),
+            deleteOrgDocument: jest.fn().mockResolvedValue(true),
             resolveInheritableDocuments: jest.fn().mockResolvedValue([]),
             getInheritedDocument: jest.fn().mockResolvedValue({ body: 'x' }),
         };
@@ -53,6 +59,77 @@ describe('OrgKbController', () => {
     });
 
     afterEach(() => jest.restoreAllMocks());
+
+    describe('one document of the Organization', () => {
+        const notMine = new NotFoundException('Organization o-1 not found');
+
+        it('is read by a member, by its id or by its path', async () => {
+            await controller.getOrgDocument(auth, 'o-1', ['legal', 'terms.md']);
+            expect(membership.ensureMember).toHaveBeenCalledWith('o-1', 'u-1');
+            expect(kb.getOrgDocument).toHaveBeenCalledWith('o-1', 'legal/terms.md');
+        });
+
+        it('is edited by an admin only', async () => {
+            membership.ensureAdmin.mockRejectedValue(new ForbiddenException());
+            await expect(
+                controller.updateOrgDocument(auth, 'o-1', 'd1', { title: 'T' }),
+            ).rejects.toBeInstanceOf(ForbiddenException);
+            await expect(controller.deleteOrgDocument(auth, 'o-1', 'd1')).rejects.toBeInstanceOf(
+                ForbiddenException,
+            );
+            expect(kb.editOrgDocument).not.toHaveBeenCalled();
+            expect(kb.deleteOrgDocument).not.toHaveBeenCalled();
+        });
+
+        it('hands the edit over with the fingerprint it was made on', async () => {
+            const hash = 'a'.repeat(64);
+            await controller.updateOrgDocument(
+                auth,
+                'o-1',
+                'd1',
+                { body: 'New address', status: 'archived' as never },
+                undefined,
+                hash,
+            );
+            const [orgId, docId, userId, patch, options] = kb.editOrgDocument.mock.calls[0];
+            expect([orgId, docId, userId]).toEqual(['o-1', 'd1', 'u-1']);
+            expect(patch).toMatchObject({ body: 'New address', status: 'archived' });
+            expect(patch).not.toHaveProperty('reviewState');
+            expect(options).toEqual({ baseContentHash: hash });
+        });
+
+        it("puts an edit that is not a person's session back to review", async () => {
+            const key = { userId: 'u-1', authMethod: 'api-key' } as unknown as AuthenticatedUser;
+            await controller.updateOrgDocument(key, 'o-1', 'd1', { body: 'New address' });
+            expect(kb.editOrgDocument.mock.calls[0][3]).toMatchObject({ reviewState: 'proposed' });
+        });
+
+        it('answers 404 when another organization has it, or nobody', async () => {
+            kb.getOrgDocument.mockResolvedValue(null);
+            kb.editOrgDocument.mockResolvedValue(null);
+            kb.deleteOrgDocument.mockResolvedValue(false);
+            const answers = [
+                controller.getOrgDocument(auth, 'o-1', 'd1'),
+                controller.updateOrgDocument(auth, 'o-1', 'd1', { title: 'T' }),
+                controller.deleteOrgDocument(auth, 'o-1', 'd1'),
+            ];
+            for (const answer of answers) {
+                await expect(answer).rejects.toMatchObject({
+                    message: 'KB document not found: d1',
+                    status: 404,
+                });
+            }
+        });
+
+        it('is not touched for an organization of another account', async () => {
+            membership.ensureMember.mockRejectedValue(notMine);
+            membership.ensureAdmin.mockRejectedValue(notMine);
+            await expect(controller.getOrgDocument(auth, 'o-1', 'd1')).rejects.toBe(notMine);
+            await expect(controller.deleteOrgDocument(auth, 'o-1', 'd1')).rejects.toBe(notMine);
+            expect(kb.getOrgDocument).not.toHaveBeenCalled();
+            expect(kb.deleteOrgDocument).not.toHaveBeenCalled();
+        });
+    });
 
     describe('listOrgDocuments', () => {
         it('gates on ensureMember before listing', async () => {
