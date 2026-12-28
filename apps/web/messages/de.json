@@ -2817,6 +2817,52 @@
                 "title": "Agentenvorlagen",
                 "back": "Agenten",
                 "description": "Fertige Agenten, die Sie mit einem Klick einrichten. Klicken Sie auf „Vorlage verwenden“, um die Erstellung eines neuen Agenten mit bereits ausgefülltem Inhalt zu öffnen."
+            },
+            "work": {
+                "assignTask": "Aufgabe zuweisen",
+                "assignTitle": "{agent} eine Aufgabe zuweisen",
+                "assignExplainer": "Wählen Sie eine offene Aufgabe oder geben Sie einen Titel für eine neue ein. Der Agent beginnt sofort damit.",
+                "assignExplainerPaused": "Wählen Sie eine offene Aufgabe oder geben Sie einen Titel für eine neue ein. Der Agent ist pausiert, deshalb wartet die Aufgabe, bis Sie ihn fortsetzen.",
+                "search": "Aufgaben suchen oder neuen Titel eingeben",
+                "openTasks": "Offene Aufgaben",
+                "newTask": "Neue Aufgabe: {title}",
+                "loading": "Aufgaben werden geladen…",
+                "loadFailed": "Die Aufgaben konnten nicht geladen werden.",
+                "noOpenTasks": "Sie haben keine offenen Aufgaben. Geben Sie einen Titel ein, um eine zu erstellen.",
+                "noMatch": "Keine offene Aufgabe passt.",
+                "confirm": "Zuweisen und starten",
+                "confirmPaused": "Zuweisen",
+                "cancel": "Abbrechen",
+                "close": "Schließen",
+                "tryAgain": "Erneut versuchen",
+                "openTask": "Aufgabe öffnen",
+                "outcome": {
+                    "started": "{agent} hat diese Aufgabe und beginnt jetzt damit.",
+                    "waitsForResume": "{agent} hat diese Aufgabe und beginnt damit, sobald Sie den Agenten fortsetzen.",
+                    "waitsForPlace": "{agent} hat diese Aufgabe und beginnt damit, sobald eine andere Ausführung endet.",
+                    "notStarted": "{agent} hat diese Aufgabe, aber die Ausführung konnte nicht gestartet werden. Öffnen Sie die Aufgabe, um sie dort zu starten.",
+                    "waits": "{agent} hat diese Aufgabe, aber die Ausführung muss warten. Öffnen Sie die Aufgabe, um sie zu verfolgen."
+                },
+                "refusal": {
+                    "notFound": "Diese Aufgabe wurde nicht gefunden oder gehört Ihnen nicht. Wählen Sie eine andere.",
+                    "createFailed": "Die Aufgabe konnte nicht erstellt werden. Versuchen Sie es erneut.",
+                    "createdNotAssigned": "Die Aufgabe wurde erstellt, konnte diesem Agenten aber nicht zugewiesen werden. Versuchen Sie es erneut.",
+                    "failed": "Die Aufgabe konnte nicht zugewiesen werden. Versuchen Sie es erneut."
+                },
+                "recentTitle": "Letzte Aufgaben",
+                "recentEmpty": "Dieser Agent hat noch keine Aufgaben. Geben Sie ihm eine mit „Aufgabe zuweisen“.",
+                "recentFailed": "Die Aufgaben konnten nicht geladen werden.",
+                "runsTitle": "Ausführungen der letzten 30 Tage",
+                "allRuns": "Alle Ausführungen",
+                "runsOfDay": "Ausführungen: {runs}. Fehlgeschlagen: {failures}.",
+                "runsOther": "Nicht fehlgeschlagen",
+                "runsFailedWord": "Fehlgeschlagen",
+                "runsEmpty": "Keine Ausführungen in den letzten 30 Tagen.",
+                "runsFailed": "Die Ausführungen konnten nicht geladen werden.",
+                "runsIncomplete": "Es gab mehr Ausführungen, als hier gezählt werden können. Die neuesten Tage sind vielleicht unvollständig.",
+                "runsTable": "Als Tabelle anzeigen",
+                "runsDay": "Tag",
+                "runsCount": "Ausführungen"
             }
         },
         "runsPage": {

@@ -2786,6 +2786,52 @@
                 "title": "Ajan şablonları",
                 "back": "Ajanlar",
                 "description": "Tek tıkla oluşturabileceğiniz hazır ajanlar. Yeni ajan oluşturma akışını içeriği önceden doldurulmuş olarak açmak için “Şablonu kullan” düğmesine tıklayın."
+            },
+            "work": {
+                "assignTask": "Görev ata",
+                "assignTitle": "{agent} için Görev ata",
+                "assignExplainer": "Açık bir Görev seçin veya yeni bir Görev için başlık yazın. Ajan hemen başlar.",
+                "assignExplainerPaused": "Açık bir Görev seçin veya yeni bir Görev için başlık yazın. Ajan duraklatıldı, bu yüzden Görev siz onu sürdürene kadar bekler.",
+                "search": "Görev arayın veya yeni başlık yazın",
+                "openTasks": "Açık Görevler",
+                "newTask": "Yeni Görev: {title}",
+                "loading": "Görevler yükleniyor…",
+                "loadFailed": "Görevler yüklenemedi.",
+                "noOpenTasks": "Açık Göreviniz yok. Oluşturmak için bir başlık yazın.",
+                "noMatch": "Eşleşen açık Görev yok.",
+                "confirm": "Ata ve başlat",
+                "confirmPaused": "Ata",
+                "cancel": "İptal",
+                "close": "Kapat",
+                "tryAgain": "Yeniden dene",
+                "openTask": "Görevi aç",
+                "outcome": {
+                    "started": "{agent} bu Görevi aldı ve şimdi başlıyor.",
+                    "waitsForResume": "{agent} bu Görevi aldı ve siz Ajanı sürdürünce başlar.",
+                    "waitsForPlace": "{agent} bu Görevi aldı ve başka bir çalıştırma biter bitmez başlar.",
+                    "notStarted": "{agent} bu Görevi aldı ama çalıştırma başlatılamadı. Oradan çalıştırmak için Görevi açın.",
+                    "waits": "{agent} bu Görevi aldı ama çalıştırması beklemek zorunda. İzlemek için Görevi açın."
+                },
+                "refusal": {
+                    "notFound": "Bu Görev bulunamadı veya size ait değil. Başka birini seçin.",
+                    "createFailed": "Görev oluşturulamadı. Yeniden deneyin.",
+                    "createdNotAssigned": "Görev oluşturuldu ama bu Ajana verilemedi. Yeniden deneyin.",
+                    "failed": "Görev atanamadı. Yeniden deneyin."
+                },
+                "recentTitle": "Son Görevler",
+                "recentEmpty": "Bu Ajanın henüz Görevi yok. \"Görev ata\" ile bir tane verin.",
+                "recentFailed": "Görevler yüklenemedi.",
+                "runsTitle": "Son 30 gündeki çalıştırmalar",
+                "allRuns": "Tüm çalıştırmalar",
+                "runsOfDay": "Çalıştırma: {runs}. Başarısız: {failures}.",
+                "runsOther": "Başarısız olmayan",
+                "runsFailedWord": "Başarısız",
+                "runsEmpty": "Son 30 günde çalıştırma yok.",
+                "runsFailed": "Çalıştırmalar yüklenemedi.",
+                "runsIncomplete": "Burada sayılabilenden fazla çalıştırma vardı, bu yüzden en yeni günler eksik olabilir.",
+                "runsTable": "Tablo olarak göster",
+                "runsDay": "Gün",
+                "runsCount": "Çalıştırma"
             }
         },
         "runsPage": {

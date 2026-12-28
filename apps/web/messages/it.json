@@ -2786,6 +2786,52 @@
                 "title": "Modelli di agenti",
                 "back": "Agenti",
                 "description": "Agenti già pronti da creare con un clic. Fai clic su «Usa modello» per aprire la creazione di un nuovo agente con il contenuto già compilato."
+            },
+            "work": {
+                "assignTask": "Assegna Task",
+                "assignTitle": "Assegna un Task a {agent}",
+                "assignExplainer": "Scegli un Task aperto o scrivi il titolo di uno nuovo. L’Agente inizia subito.",
+                "assignExplainerPaused": "Scegli un Task aperto o scrivi il titolo di uno nuovo. L’Agente è in pausa, quindi il Task aspetta finché non lo riprendi.",
+                "search": "Cerca Task o scrivi un nuovo titolo",
+                "openTasks": "Task aperti",
+                "newTask": "Nuovo Task: {title}",
+                "loading": "Caricamento dei Task…",
+                "loadFailed": "Impossibile caricare i Task.",
+                "noOpenTasks": "Non hai Task aperti. Scrivi un titolo per crearne uno.",
+                "noMatch": "Nessun Task aperto corrisponde.",
+                "confirm": "Assegna e avvia",
+                "confirmPaused": "Assegna",
+                "cancel": "Annulla",
+                "close": "Chiudi",
+                "tryAgain": "Riprova",
+                "openTask": "Apri Task",
+                "outcome": {
+                    "started": "{agent} ha questo Task e inizia ora.",
+                    "waitsForResume": "{agent} ha questo Task e inizia quando riprendi l’Agente.",
+                    "waitsForPlace": "{agent} ha questo Task e inizia appena termina un’altra esecuzione.",
+                    "notStarted": "{agent} ha questo Task, ma l’esecuzione non è partita. Apri il Task per avviarla da lì.",
+                    "waits": "{agent} ha questo Task, ma l’esecuzione deve aspettare. Apri il Task per seguirla."
+                },
+                "refusal": {
+                    "notFound": "Questo Task non è stato trovato o non è tuo. Scegline un altro.",
+                    "createFailed": "Impossibile creare il Task. Riprova.",
+                    "createdNotAssigned": "Il Task è stato creato, ma non è stato possibile assegnarlo a questo Agente. Riprova.",
+                    "failed": "Impossibile assegnare il Task. Riprova."
+                },
+                "recentTitle": "Task recenti",
+                "recentEmpty": "Questo Agente non ha ancora Task. Dagliene uno con «Assegna Task».",
+                "recentFailed": "Impossibile caricare i Task.",
+                "runsTitle": "Esecuzioni degli ultimi 30 giorni",
+                "allRuns": "Tutte le esecuzioni",
+                "runsOfDay": "Esecuzioni: {runs}. Non riuscite: {failures}.",
+                "runsOther": "Senza errori",
+                "runsFailedWord": "Non riuscite",
+                "runsEmpty": "Nessuna esecuzione negli ultimi 30 giorni.",
+                "runsFailed": "Impossibile caricare le esecuzioni.",
+                "runsIncomplete": "Le esecuzioni sono più di quante se ne possano contare qui, quindi i giorni più recenti potrebbero essere incompleti.",
+                "runsTable": "Mostra come tabella",
+                "runsDay": "Giorno",
+                "runsCount": "Esecuzioni"
             }
         },
         "runsPage": {

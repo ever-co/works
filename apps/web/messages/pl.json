@@ -2786,6 +2786,52 @@
                 "title": "Szablony agentów",
                 "back": "Agenci",
                 "description": "Gotowe wzorce agentów, które utworzysz jednym kliknięciem. Kliknij „Użyj szablonu”, aby otworzyć tworzenie nowego agenta z już wypełnioną treścią."
+            },
+            "work": {
+                "assignTask": "Przydziel Zadanie",
+                "assignTitle": "Przydziel Zadanie: {agent}",
+                "assignExplainer": "Wybierz otwarte Zadanie albo wpisz tytuł nowego. Agent zaczyna od razu.",
+                "assignExplainerPaused": "Wybierz otwarte Zadanie albo wpisz tytuł nowego. Agent jest wstrzymany, więc Zadanie czeka, aż go wznowisz.",
+                "search": "Szukaj Zadań lub wpisz nowy tytuł",
+                "openTasks": "Otwarte Zadania",
+                "newTask": "Nowe Zadanie: {title}",
+                "loading": "Ładowanie Zadań…",
+                "loadFailed": "Nie udało się załadować Zadań.",
+                "noOpenTasks": "Nie masz otwartych Zadań. Wpisz tytuł, aby utworzyć nowe.",
+                "noMatch": "Żadne otwarte Zadanie nie pasuje.",
+                "confirm": "Przydziel i uruchom",
+                "confirmPaused": "Przydziel",
+                "cancel": "Anuluj",
+                "close": "Zamknij",
+                "tryAgain": "Spróbuj ponownie",
+                "openTask": "Otwórz Zadanie",
+                "outcome": {
+                    "started": "{agent} ma to Zadanie i zaczyna teraz.",
+                    "waitsForResume": "{agent} ma to Zadanie i zacznie, gdy wznowisz Agenta.",
+                    "waitsForPlace": "{agent} ma to Zadanie i zacznie, gdy skończy się inne uruchomienie.",
+                    "notStarted": "{agent} ma to Zadanie, ale nie udało się rozpocząć uruchomienia. Otwórz Zadanie, aby uruchomić je stamtąd.",
+                    "waits": "{agent} ma to Zadanie, ale uruchomienie musi poczekać. Otwórz Zadanie, aby je śledzić."
+                },
+                "refusal": {
+                    "notFound": "Nie znaleziono tego Zadania albo nie należy do Ciebie. Wybierz inne.",
+                    "createFailed": "Nie udało się utworzyć Zadania. Spróbuj ponownie.",
+                    "createdNotAssigned": "Zadanie zostało utworzone, ale nie udało się go przydzielić temu Agentowi. Spróbuj ponownie.",
+                    "failed": "Nie udało się przydzielić Zadania. Spróbuj ponownie."
+                },
+                "recentTitle": "Ostatnie Zadania",
+                "recentEmpty": "Ten Agent nie ma jeszcze Zadań. Daj mu jedno przez „Przydziel Zadanie”.",
+                "recentFailed": "Nie udało się załadować Zadań.",
+                "runsTitle": "Uruchomienia z ostatnich 30 dni",
+                "allRuns": "Wszystkie uruchomienia",
+                "runsOfDay": "Uruchomienia: {runs}. Nieudane: {failures}.",
+                "runsOther": "Bez błędu",
+                "runsFailedWord": "Nieudane",
+                "runsEmpty": "Brak uruchomień w ostatnich 30 dniach.",
+                "runsFailed": "Nie udało się załadować uruchomień.",
+                "runsIncomplete": "Uruchomień było więcej, niż można tu policzyć, więc najnowsze dni mogą być niepełne.",
+                "runsTable": "Pokaż jako tabelę",
+                "runsDay": "Dzień",
+                "runsCount": "Uruchomienia"
             }
         },
         "runsPage": {

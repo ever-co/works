@@ -2786,6 +2786,52 @@
                 "title": "Agentsjablonen",
                 "back": "Agenten",
                 "description": "Kant-en-klare agenten die je met één klik opzet. Klik op ‘Gebruik sjabloon’ om het aanmaken van een nieuwe agent te openen met de inhoud al ingevuld."
+            },
+            "work": {
+                "assignTask": "Taak toewijzen",
+                "assignTitle": "Een Taak toewijzen aan {agent}",
+                "assignExplainer": "Kies een open Taak of typ een titel voor een nieuwe. De Agent begint er meteen aan.",
+                "assignExplainerPaused": "Kies een open Taak of typ een titel voor een nieuwe. De Agent is gepauzeerd, dus de Taak wacht tot je hem hervat.",
+                "search": "Zoek Taken of typ een nieuwe titel",
+                "openTasks": "Open Taken",
+                "newTask": "Nieuwe Taak: {title}",
+                "loading": "Taken laden…",
+                "loadFailed": "De Taken konden niet worden geladen.",
+                "noOpenTasks": "Je hebt geen open Taken. Typ een titel om er een te maken.",
+                "noMatch": "Geen open Taak komt overeen.",
+                "confirm": "Toewijzen en starten",
+                "confirmPaused": "Toewijzen",
+                "cancel": "Annuleren",
+                "close": "Sluiten",
+                "tryAgain": "Opnieuw proberen",
+                "openTask": "Taak openen",
+                "outcome": {
+                    "started": "{agent} heeft deze Taak en begint er nu aan.",
+                    "waitsForResume": "{agent} heeft deze Taak en begint eraan zodra je de Agent hervat.",
+                    "waitsForPlace": "{agent} heeft deze Taak en begint eraan zodra een andere run klaar is.",
+                    "notStarted": "{agent} heeft deze Taak, maar de run kon niet worden gestart. Open de Taak om hem daar te starten.",
+                    "waits": "{agent} heeft deze Taak, maar de run moet wachten. Open de Taak om hem te volgen."
+                },
+                "refusal": {
+                    "notFound": "Deze Taak is niet gevonden of is niet van jou. Kies een andere.",
+                    "createFailed": "De Taak kon niet worden gemaakt. Probeer het opnieuw.",
+                    "createdNotAssigned": "De Taak is gemaakt, maar kon niet aan deze Agent worden gegeven. Probeer het opnieuw.",
+                    "failed": "De Taak kon niet worden toegewezen. Probeer het opnieuw."
+                },
+                "recentTitle": "Recente Taken",
+                "recentEmpty": "Deze Agent heeft nog geen Taken. Geef hem er een met 'Taak toewijzen'.",
+                "recentFailed": "De Taken konden niet worden geladen.",
+                "runsTitle": "Runs in de laatste 30 dagen",
+                "allRuns": "Alle runs",
+                "runsOfDay": "Runs: {runs}. Mislukt: {failures}.",
+                "runsOther": "Niet mislukt",
+                "runsFailedWord": "Mislukt",
+                "runsEmpty": "Geen runs in de laatste 30 dagen.",
+                "runsFailed": "De runs konden niet worden geladen.",
+                "runsIncomplete": "Er waren meer runs dan hier geteld kunnen worden, dus de nieuwste dagen zijn misschien onvolledig.",
+                "runsTable": "Als tabel tonen",
+                "runsDay": "Dag",
+                "runsCount": "Runs"
             }
         },
         "runsPage": {
