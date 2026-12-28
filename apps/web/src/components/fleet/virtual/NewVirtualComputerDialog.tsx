@@ -24,6 +24,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { useFleetAnswerOf } from '../use-fleet-answer-of';
 import {
     effectiveHost,
     formatGiB,
@@ -69,13 +70,17 @@ export function NewVirtualComputerDialog({
     const [loadError, setLoadError] = useState<FleetLinkError | null>(null);
     const [error, setError] = useState<FleetLinkError | null>(null);
     const [pending, startTransition] = useTransition();
+    const answerOf = useFleetAnswerOf();
 
     // Load (and re-judge) the hosts whenever the dialog opens or the system changes.
     useEffect(() => {
         if (!open) return;
         let live = true;
         setLoadError(null);
-        void fleetVirtualOptionsAction(hostNodeId ?? 'auto', form.systemId).then((result) => {
+        const load = answerOf(fleetVirtualOptionsAction(hostNodeId ?? 'auto', form.systemId), {
+            canRepeat: true,
+        });
+        void load.then((result) => {
             if (!live) return;
             if (result.ok) setOptions(result.data);
             else setLoadError(result.error);
@@ -83,7 +88,7 @@ export function NewVirtualComputerDialog({
         return () => {
             live = false;
         };
-    }, [open, hostNodeId, form.systemId]);
+    }, [open, hostNodeId, form.systemId, answerOf]);
 
     useEffect(() => {
         if (open) {
@@ -121,7 +126,7 @@ export function NewVirtualComputerDialog({
         if (!canCreate || !system) return;
         setError(null);
         startTransition(async () => {
-            const result = await createFleetVirtualAction(
+            const answer = createFleetVirtualAction(
                 form.hostNodeId === 'auto' ? 'auto' : form.hostNodeId,
                 {
                     name: form.name,
@@ -133,6 +138,7 @@ export function NewVirtualComputerDialog({
                     confirm: true,
                 },
             );
+            const result = await answerOf(answer);
             if (result.ok) {
                 toast.success(t('create.created', { name: form.name, host: host?.name ?? '' }));
                 onCreated?.(result.data);
