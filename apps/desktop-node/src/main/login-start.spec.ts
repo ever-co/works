@@ -103,6 +103,8 @@ describe('start with the computer', () => {
 
 	it('escapes the special characters of a path', () => {
 		expect(autostartEntry('/opt/100% "a" $b')).toContain('Exec="/opt/100%% \\\\"a\\\\" \\\\$b" --hidden');
+		// One backslash is four in the file: doubled for the quoted argument, then for the entry value.
+		expect(autostartEntry('/opt/a\\b')).toContain(String.raw`Exec="/opt/a\\\\b" --hidden`);
 	});
 
 	it('keeps what the system has when the change is refused, or when the app runs from source', async () => {
