@@ -16,7 +16,7 @@ export const workImportTask = task({
 
         try {
             await withWorkerContext('WorkImport:Failure', async (appContext) => {
-                const { orchestrator, work } = await createTaskContext(
+                const { orchestrator, work, user } = await createTaskContext(
                     appContext,
                     payload,
                     TriggerImportOrchestrator,
@@ -29,6 +29,7 @@ export const workImportTask = task({
                     historyId: payload.historyId,
                     historyStartedAt: payload.historyStartedAt,
                     errorMessage,
+                    user,
                 });
             });
         } catch {

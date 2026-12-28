@@ -421,6 +421,13 @@ These are the core event types seeded into the registry. `Urgent` events bypass 
 | `mission_completed`            | `system`       | Mission completed            | No     | `in-app`          |
 | `mission_blocked`              | `system`       | Mission blocked              | Yes    | `in-app`, `email` |
 
+`generation_error` covers every generation, import and scheduled source update that stops on an error,
+also when the background worker died and the run was closed later. It names the Work and links to it;
+the error itself is on the Work. Used-up AI credits, an AI provider error and an expired Git sign-in keep
+their own notifications. A run you cancelled says nothing. While the same Work keeps failing you are
+told once: again after you dismissed the notification, or after a run that worked in between. An account
+problem names its cause, and comes through even while a notification without a cause is still open.
+
 `git_auth_expired` is registered under `integrations`, while its in-app notification is filed under `security`. To mute it, mute `security`: that mute applies to the event under either name. `integrations` itself is not a category you can mute.
 
 The registry is not frozen at those twelve. Two more sources top it up, which is why

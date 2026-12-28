@@ -191,6 +191,8 @@ export class TriggerGenerationOrchestrator extends BaseOrchestrator {
                 }),
             ]);
 
+            await this.handleSuccessNotification(user, work);
+
             return GenerateStatusType.GENERATED;
         } catch (error) {
             const endTime = new Date();

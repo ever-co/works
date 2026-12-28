@@ -10,6 +10,7 @@ import { WebsiteGeneratorModule } from '@ever-works/agent/generators';
 import { FacadesModule } from '@ever-works/agent/facades';
 import { SubscriptionsModule } from '@ever-works/agent/subscriptions';
 import { ActivityLogModule } from '@ever-works/agent/activity-log';
+import { NotificationsModule } from '@ever-works/agent/notifications';
 import { ItemsGeneratorModule } from '@ever-works/agent/items-generator';
 import { ActivityFeedModule } from './activity-feed/activity-feed.module';
 import { OrganizationsModule } from '../organizations/organizations.module';
@@ -129,6 +130,7 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         FacadesModule,
         SubscriptionsModule,
         ActivityLogModule,
+        NotificationsModule,
         ItemsGeneratorModule,
         ActivityFeedModule,
         KnowledgeBaseModule,

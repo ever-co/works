@@ -211,6 +211,7 @@ describe('WorkGenerationService', () => {
         };
         ownershipService = {
             ensureCanEdit: jest.fn(),
+            hasAccess: jest.fn().mockResolvedValue(true),
         };
         workScheduleService = {
             validateRunEntitlement: jest.fn().mockResolvedValue(true),
@@ -257,6 +258,8 @@ describe('WorkGenerationService', () => {
             notifyAiProviderError: jest.fn().mockResolvedValue(undefined),
             notifyGitAuthExpired: jest.fn().mockResolvedValue(undefined),
             notifyGenerationAccountError: jest.fn().mockResolvedValue(undefined),
+            notifyGenerationFailed: jest.fn().mockResolvedValue(undefined),
+            settleGenerationFailure: jest.fn().mockResolvedValue(undefined),
         };
     });
 
@@ -3124,23 +3127,125 @@ describe('WorkGenerationService', () => {
             );
         });
 
-        it('does NOT notify on unknown classification', async () => {
-            // Pinned: an "unknown" error must not page the user — random
-            // pipeline crashes (e.g. Zod parse failure on AI output) are
-            // for ops to investigate, not the end-user. A future
-            // catch-all "tell the user something is wrong" refactor
-            // would create alert noise.
+        it('tells about an unknown error once, and never passes on its raw text', async () => {
+            // The settings promise "Generation failed" for every failed run. The
+            // raw text of a pipeline crash is for operators, so it stays out.
             const service = buildService() as any;
-            await service.handleErrorNotification(
-                new Error('TypeError: Cannot read property foo of undefined'),
-                buildUser(),
-                buildWork(),
-            );
+            const crash = new Error('TypeError: Cannot read property foo of undefined');
+            await service.handleErrorNotification(crash, buildUser(), buildWork());
+            await service.handleErrorNotification(crash, buildUser(), buildWork());
 
+            expect(notificationService.notifyGenerationFailed.mock.calls).toEqual([
+                [
+                    {
+                        userId: 'user-1',
+                        workId: 'work-1',
+                        workName: 'Best Tools',
+                        operation: 'generation',
+                    },
+                ],
+            ]);
             expect(notificationService.notifyAiCreditsDepleted).not.toHaveBeenCalled();
             expect(notificationService.notifyAiProviderError).not.toHaveBeenCalled();
             expect(notificationService.notifyGitAuthExpired).not.toHaveBeenCalled();
             expect(notificationService.notifyGenerationAccountError).not.toHaveBeenCalled();
+        });
+
+        it('stays silent about a run the person cancelled', async () => {
+            const service = buildService() as any;
+            await service.handleErrorNotification(
+                createGenerationCancelledError(),
+                buildUser(),
+                buildWork(),
+            );
+
+            expect(notificationService.notifyGenerationFailed).not.toHaveBeenCalled();
+        });
+
+        it('keeps the failed run as it is when the notification cannot be written', async () => {
+            notificationService.notifyGenerationFailed.mockRejectedValue(new Error('no database'));
+            const service = buildService() as any;
+            warnSpy = jest.spyOn(service.logger, 'warn').mockImplementation(() => undefined);
+
+            await expect(
+                service.handleErrorNotification(new Error('boom'), buildUser(), buildWork()),
+            ).resolves.toBeUndefined();
+        });
+    });
+
+    describe('scheduled runs tell their person', () => {
+        const dueSchedule = () =>
+            buildSchedule({
+                user: buildUser(),
+                work: buildWork({
+                    sourceRepository: { type: 'data_repo', url: 'https://example.com/a/b' } as any,
+                }),
+            });
+
+        beforeEach(() => {
+            workRepository.findById.mockResolvedValue(buildWork());
+            generationHistoryRepository.createEntry.mockResolvedValue({ id: 'history-1' });
+        });
+
+        it('about a source update that failed, once', async () => {
+            workImportService.syncWork.mockRejectedValue(new Error('disk full'));
+
+            await expect(buildService().runScheduledUpdate(dueSchedule())).rejects.toThrow(
+                'disk full',
+            );
+
+            expect(notificationService.notifyGenerationFailed).toHaveBeenCalledTimes(1);
+            expect(notificationService.notifyGenerationFailed).toHaveBeenCalledWith(
+                expect.objectContaining({ userId: 'user-1', operation: 'source-sync' }),
+            );
+        });
+
+        it('about a run that could not start, but not when the Work is closed to them', async () => {
+            const schedule = buildSchedule({ user: buildUser(), work: buildWork() });
+            ownershipService.ensureCanEdit.mockRejectedValueOnce(new BadRequestException('broken'));
+            await expect(buildService().runScheduledUpdate(schedule)).rejects.toThrow('broken');
+            expect(notificationService.notifyGenerationFailed).toHaveBeenCalledTimes(1);
+
+            ownershipService.ensureCanEdit.mockRejectedValueOnce(new NotFoundException());
+            ownershipService.hasAccess.mockResolvedValueOnce(false);
+            await expect(buildService().runScheduledUpdate(schedule)).rejects.toThrow();
+            expect(notificationService.notifyGenerationFailed).toHaveBeenCalledTimes(1);
+        });
+
+        it.each([
+            ['stopped', () => workImportService.syncWork.mockRejectedValue(new Error('disk full'))],
+            [
+                'reported an error',
+                () => workImportService.syncWork.mockResolvedValue({ success: false, error: 'no' }),
+            ],
+        ])(
+            'but not somebody who left the Work about its source update that %s',
+            async (_name, fail) => {
+                fail();
+                ownershipService.hasAccess.mockResolvedValue(false);
+
+                await buildService()
+                    .runScheduledUpdate(dueSchedule())
+                    .catch(() => undefined);
+
+                expect(workScheduleService.finalizeScheduleRun).toHaveBeenCalledWith(
+                    'schedule-1',
+                    expect.objectContaining({ status: 'failed' }),
+                );
+                expect(notificationService.notifyGenerationFailed).not.toHaveBeenCalled();
+            },
+        );
+
+        it('about the next failure again after a run that worked', async () => {
+            workImportService.syncWork.mockResolvedValue({ success: true });
+
+            await buildService().runScheduledUpdate(dueSchedule());
+
+            expect(notificationService.settleGenerationFailure.mock.calls).toEqual([
+                ['user-1', 'work-1'],
+                ['creator-1', 'work-1'],
+            ]);
+            expect(notificationService.notifyGenerationFailed).not.toHaveBeenCalled();
         });
     });
 
