@@ -161,4 +161,14 @@ describe('SaveAccountForm', () => {
         expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/login');
         expect(screen.queryByTestId('save-account-submit')).toBeNull();
     });
+
+    it('keeps what was typed when the connection is lost', async () => {
+        mocks.save.mockRejectedValue(new TypeError('Failed to fetch'));
+        renderForm();
+        await fillAndSubmit();
+
+        expect(await screen.findByText(messages.api.errors.noAnswer)).toBeInTheDocument();
+        expect(screen.getByTestId('save-account-submit')).toBeEnabled();
+        expect(screen.getByLabelText('Email address')).toHaveValue('jane@example.com');
+    });
 });
