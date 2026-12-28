@@ -182,7 +182,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                 </div>
                 <button
                     type="button"
-                    className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+                    className="shrink-0 whitespace-nowrap rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
                     onClick={() => setWizardOpen(true)}
                 >
                     {t('addChannel')}
