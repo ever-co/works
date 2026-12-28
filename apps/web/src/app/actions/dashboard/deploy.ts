@@ -8,6 +8,7 @@ import { ROUTES } from '@/lib/constants';
 import { getTranslations } from 'next-intl/server';
 import { checkGitProviderConnection } from './oauth';
 import { revalidatePath } from 'next/cache';
+import { deployStartRefusalKey } from '@/lib/works/deploy-start-refusal';
 
 export async function deploy(workId: string, teamScope?: string) {
     const user = await getAuthFromCookie();
@@ -44,6 +45,15 @@ export async function deploy(workId: string, teamScope?: string) {
         };
     } catch (error) {
         console.error('Deploy error:', error);
+        const refusalKey = deployStartRefusalKey(error);
+        if (refusalKey) {
+            return {
+                success: false,
+                data: null,
+                error: t(`startRefused.${refusalKey}`),
+                canTryAgain: true,
+            };
+        }
         return {
             success: false,
             data: null,

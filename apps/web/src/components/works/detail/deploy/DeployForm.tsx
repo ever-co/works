@@ -35,6 +35,9 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 
+/** Three sentences and a button take longer to read than an ordinary message. */
+const REFUSED_START_TOAST_MS = 20_000;
+
 interface DeployFormProps {
     work: Work;
     isDeploying?: boolean;
@@ -126,6 +129,14 @@ export function DeployForm({
                     } else if (result.data.status === 'success') {
                         toast.success(t('form.messages.deploySuccess'));
                     }
+                } else if (result.canTryAgain) {
+                    toast.error(result.error, {
+                        duration: REFUSED_START_TOAST_MS,
+                        action: {
+                            label: t('form.messages.deployTryAgain'),
+                            onClick: () => runDeploy(teamScope),
+                        },
+                    });
                 } else {
                     toast.error(result.error || t('form.messages.deployFailed'));
                 }
