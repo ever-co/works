@@ -28,6 +28,7 @@ import { NumberInput } from '@/components/ui/number-input';
 import { Select } from '@/components/ui/select';
 import { SkillMarkdownEditor } from '@/components/skills/SkillMarkdownEditor';
 import { SkillReadinessPanel } from '@/components/skills/SkillReadinessPanel';
+import { SkillUpdateNotice } from '@/components/skills/SkillUpdateNotice';
 import { useBindingTargetNames } from '@/components/skills/use-binding-target-names';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
@@ -144,9 +145,12 @@ export function SkillDetailClient({
 
             {/* Skills shelf — readiness, requirements and provenance, added
                 above every pre-existing section; nothing below moves. */}
+            <SkillUpdateNotice skill={skill} />
             <SkillReadinessPanel skill={skill} />
             <InvocationSlugSection skill={skill} />
-            <BodyEditor skill={skill} />
+            {/* The key starts the editor again with the new text after an update from the
+                catalog. Without it the next keystroke would save the old text over it. */}
+            <BodyEditor key={skill.sourceCatalogVersion} skill={skill} />
             <FilesSection skillId={skill.id} initialFiles={initialFiles} />
             <BindingsPanel skillId={skill.id} initialBindings={initialBindings} />
             <DangerZone skillId={skill.id} />

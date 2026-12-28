@@ -82,6 +82,11 @@ export interface Skill {
     provenance?: SkillProvenance;
     /** List rows only: how many bindings the Skill has. */
     boundTargetCount?: number;
+    // ── Newer version in the catalog the Skill came from ──
+    updateAvailable?: boolean;
+    latestCatalogVersion?: string | null;
+    /** One Skill only: whether an update replaces the person's changes. Null when not known. */
+    changedSinceInstall?: boolean | null;
 }
 
 /** Skills shelf — how many Skills sit in each card state. */
@@ -242,6 +247,15 @@ export const skillsAPI = {
         return serverMutation<Skill>({
             endpoint: '/skills',
             data: body,
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    async updateFromCatalog(id: string, seenContentHash: string) {
+        return serverMutation<Skill>({
+            endpoint: `/skills/${id}/update-from-catalog`,
+            data: { seenContentHash },
             method: 'POST',
             wrapInData: false,
         });
