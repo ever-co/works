@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, useTransition, type FormEvent } from 'react';
+import { useRef, useState, useTransition, type FormEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -46,6 +46,17 @@ function withoutProblem(
     return { kind: 'skills', problems };
 }
 
+/** Refused skills come first, whatever the search says: each of them holds up the download. */
+function shownSkills(
+    skills: PackableSkill[],
+    search: string,
+    problems: Map<string, SkillPackageProblem>,
+): PackableSkill[] {
+    const refused = skills.filter((skill) => problems.has(skill.id));
+    const others = skills.filter((skill) => !problems.has(skill.id) && matches(skill, search));
+    return [...refused, ...others];
+}
+
 function useSummaryText() {
     const t = useTranslations('dashboard.skillPackage');
     return (refusal: SkillPackageRefusal | null): string | null => {
@@ -71,9 +82,10 @@ export function SkillPackageForm({ skills, onClose }: SkillPackageFormProps) {
     const [packageNames, setPackageNames] = useState<Record<string, string>>({});
     const [refusal, setRefusal] = useState<SkillPackageRefusal | null>(null);
     const [pending, startTransition] = useTransition();
+    const listRef = useRef<HTMLUListElement>(null);
 
-    const shown = useMemo(() => skills.filter((skill) => matches(skill, search)), [skills, search]);
     const problems = problemsById(refusal);
+    const shown = shownSkills(skills, search, problems);
     const summary = summaryText(refusal);
     const nameRefusal = refusal?.kind === 'name' ? refusal : null;
     const allShownChosen = shown.length > 0 && shown.every((skill) => chosen.has(skill.id));
@@ -125,6 +137,7 @@ export function SkillPackageForm({ skills, onClose }: SkillPackageFormProps) {
             const result = await buildSkillPackage(name.trim(), choices());
             if (!result.ok) {
                 setRefusal(result.refusal);
+                if (listRef.current) listRef.current.scrollTop = 0;
                 return;
             }
             saveBlob(result.archive, result.filename);
@@ -204,7 +217,10 @@ export function SkillPackageForm({ skills, onClose }: SkillPackageFormProps) {
                     </p>
                 )}
                 {shown.length > 0 && (
-                    <ul className="max-h-64 overflow-y-auto rounded-lg border border-border/60 dark:border-border-dark/60 divide-y divide-border/60 dark:divide-border-dark/60">
+                    <ul
+                        ref={listRef}
+                        className="max-h-64 overflow-y-auto rounded-lg border border-border/60 dark:border-border-dark/60 divide-y divide-border/60 dark:divide-border-dark/60"
+                    >
                         {shown.map((skill) => (
                             <SkillPackageRow
                                 key={skill.id}

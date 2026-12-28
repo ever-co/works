@@ -83,6 +83,27 @@ describe('SkillPackageForm', () => {
         ]);
     });
 
+    it('shows a refused skill first, also when the search leaves it out', async () => {
+        const problem = { skillId: 'skill-2', title: 'Brand voice', reason: 'name_refused' };
+        mocks.build.mockResolvedValueOnce({
+            ok: false,
+            refusal: { kind: 'skills', problems: [{ ...problem, name: 'brand--voice' }] },
+        });
+        render(<SkillPackageForm skills={skills} onClose={vi.fn()} />);
+        fireEvent.click(screen.getByRole('button', { name: 'chooseAll' }));
+        fireEvent.change(screen.getByLabelText('search'), { target: { value: 'release' } });
+        const list = screen.getByRole('list');
+        list.scrollTop = 120;
+
+        submit();
+        await screen.findByText('nameRefused:brand--voice');
+
+        const rows = screen.getAllByRole('checkbox') as HTMLInputElement[];
+        expect(rows).toHaveLength(2);
+        expect(rows[0]).toBe(screen.getByLabelText(/Brand voice/));
+        expect(list.scrollTop).toBe(0);
+    });
+
     it('offers the suggested package name', async () => {
         const refusal = { kind: 'name', suggestion: 'maya-writing' };
         mocks.build.mockResolvedValueOnce({ ok: false, refusal });
