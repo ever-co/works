@@ -3696,6 +3696,20 @@
                     "hint": "Schrijf wat nog niet klopt. De eigenaar krijgt een melding en de volgende uitvoering van deze Taak krijgt je tekst.",
                     "send": "Versturen",
                     "advice": "Je antwoord is advies. Alleen goedkeurders kunnen de Taak tegenhouden."
+                },
+                "agentReview": {
+                    "running": "De review loopt.",
+                    "agentGone": "De review is niet uitgevoerd: deze Agent bestaat niet meer. Kies iemand anders.",
+                    "ownWork": "De review is niet uitgevoerd: deze Agent heeft zelf aan de Taak gewerkt. Kies iemand anders.",
+                    "noRuntime": "De review is niet uitgevoerd: er is hier niets ingesteld om Agents uit te voeren.",
+                    "ownComputer": "De review is niet uitgevoerd: deze Agent werkt op een eigen computer, en daar kunnen geen reviews draaien.",
+                    "notStarted": "De review is niet uitgevoerd: hij kon niet worden gestart.",
+                    "runFailed": "De review stopte met een fout voordat er een antwoord was.",
+                    "stopped": "Iemand heeft de review gestopt voordat er een antwoord was.",
+                    "noAnswer": "De review eindigde zonder antwoord.",
+                    "newCommit": "Tijdens de review kwam er een nieuwe commit, dus het antwoord telde niet.",
+                    "limitReached": "Deze Taak heeft al zijn automatische reviews gebruikt.",
+                    "askAgain": "Opnieuw vragen"
                 }
             },
             "activity": {
@@ -4007,7 +4021,10 @@
                 "notPermitted": "Alleen de eigenaar, de toegewezen personen, de goedkeurders en de reviewers van deze Taak kunnen hem verplaatsen. Vraag het een van hen.",
                 "approvalNotAsked": "Alleen iemand aan wie goedkeuring is gevraagd, kan deze Taak goedkeuren of afkeuren. Vraag de eigenaar je als goedkeurder toe te voegen.",
                 "reviewNotAsked": "Alleen iemand die gevraagd is deze Taak te reviewen, kan antwoorden. Vraag de eigenaar je als reviewer toe te voegen.",
-                "notInReview": "Deze Taak is niet in review. Verplaats hem naar In review en keur hem daarna goed of af."
+                "notInReview": "Deze Taak is niet in review. Verplaats hem naar In review en keur hem daarna goed of af.",
+                "reviewLimitReached": "Deze Taak heeft al zijn automatische reviews gebruikt. Vraag iemand om goedkeuring.",
+                "reviewNotPossible": "Een Agent kan deze Taak zo niet reviewen. Controleer of de pull request open is en niet te groot, of kies iemand anders.",
+                "reviewTryLater": "De review kon nu niet worden gestart. Probeer het over een paar minuten opnieuw."
             }
         },
         "skillsPage": {

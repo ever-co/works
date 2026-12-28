@@ -3727,6 +3727,20 @@
                     "hint": "Schreiben Sie, was noch nicht stimmt. Der Eigentümer wird benachrichtigt, und die nächste Ausführung dieser Aufgabe bekommt Ihren Text.",
                     "send": "Senden",
                     "advice": "Ihre Antwort ist ein Rat. Nur Freigebende können die Aufgabe aufhalten."
+                },
+                "agentReview": {
+                    "running": "Die Prüfung läuft.",
+                    "agentGone": "Die Prüfung lief nicht: Diesen Agenten gibt es nicht mehr. Wählen Sie jemand anderen.",
+                    "ownWork": "Die Prüfung lief nicht: Dieser Agent hat selbst an der Aufgabe gearbeitet. Wählen Sie jemand anderen.",
+                    "noRuntime": "Die Prüfung lief nicht: Hier ist nichts eingerichtet, um Agenten auszuführen.",
+                    "ownComputer": "Die Prüfung lief nicht: Dieser Agent arbeitet auf einem persönlichen Computer, und dort können keine Prüfungen laufen.",
+                    "notStarted": "Die Prüfung lief nicht: Sie konnte nicht gestartet werden.",
+                    "runFailed": "Die Prüfung brach mit einem Fehler ab, bevor es eine Antwort gab.",
+                    "stopped": "Jemand hat die Prüfung gestoppt, bevor es eine Antwort gab.",
+                    "noAnswer": "Die Prüfung endete ohne Antwort.",
+                    "newCommit": "Während der Prüfung kam ein neuer Commit, deshalb zählte die Antwort nicht.",
+                    "limitReached": "Diese Aufgabe hat alle automatischen Prüfungen aufgebraucht.",
+                    "askAgain": "Erneut fragen"
                 }
             },
             "activity": {
@@ -4038,7 +4052,10 @@
                 "notPermitted": "Nur Eigentümer, Zuständige, Freigebende und Prüfende dieser Aufgabe können sie verschieben. Bitten Sie eine dieser Personen darum.",
                 "approvalNotAsked": "Nur wer um eine Freigabe gebeten wurde, kann diese Aufgabe freigeben oder ablehnen. Bitten Sie den Eigentümer, Sie als freigebende Person hinzuzufügen.",
                 "reviewNotAsked": "Nur wer um eine Prüfung dieser Aufgabe gebeten wurde, kann antworten. Bitten Sie den Eigentümer, Sie als prüfende Person hinzuzufügen.",
-                "notInReview": "Diese Aufgabe ist nicht in Prüfung. Verschieben Sie sie nach „In Prüfung“ und geben Sie sie dann frei oder lehnen Sie sie ab."
+                "notInReview": "Diese Aufgabe ist nicht in Prüfung. Verschieben Sie sie nach „In Prüfung“ und geben Sie sie dann frei oder lehnen Sie sie ab.",
+                "reviewLimitReached": "Diese Aufgabe hat alle automatischen Prüfungen aufgebraucht. Bitten Sie eine Person um die Freigabe.",
+                "reviewNotPossible": "Ein Agent kann diese Aufgabe so nicht prüfen. Sehen Sie nach, ob der Pull Request offen und nicht zu groß ist, oder wählen Sie jemand anderen.",
+                "reviewTryLater": "Die Prüfung konnte gerade nicht gestartet werden. Versuchen Sie es in ein paar Minuten noch einmal."
             }
         },
         "skillsPage": {
