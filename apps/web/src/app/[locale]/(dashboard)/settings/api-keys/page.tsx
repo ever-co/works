@@ -15,6 +15,16 @@ function firstParam(value: string | string[] | undefined): string | null {
     return typeof raw === 'string' && raw.length > 0 ? raw : null;
 }
 
+/** No address means no card: an API that cannot tell is treated like one that has none. */
+async function readMcpServerUrl(): Promise<string | null> {
+    try {
+        const server = await apiKeysAPI.mcpServer();
+        return server?.url ?? null;
+    } catch {
+        return null;
+    }
+}
+
 export default async function ApiKeysSettingsPage({
     searchParams,
 }: {
@@ -35,7 +45,10 @@ export default async function ApiKeysSettingsPage({
     } catch {
         integrationKeys = [];
     }
-    const organizations = await teamsAPI.listOrganizations();
+    const [organizations, mcpServerUrl] = await Promise.all([
+        teamsAPI.listOrganizations(),
+        readMcpServerUrl(),
+    ]);
 
     // Deep link: `?new=integration&preset=ever-gauzy` opens the dialog preset.
     const params = await searchParams;
@@ -44,7 +57,7 @@ export default async function ApiKeysSettingsPage({
 
     return (
         <div className="space-y-12">
-            <ApiKeysSettings initialKeys={initialKeys} />
+            <ApiKeysSettings initialKeys={initialKeys} mcpServerUrl={mcpServerUrl} />
             <IntegrationKeysSection
                 initialKeys={integrationKeys}
                 organizations={organizations.map((org) => ({
