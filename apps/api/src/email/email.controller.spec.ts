@@ -60,6 +60,7 @@ describe('EmailController', () => {
             triggerVerification: jest.fn().mockResolvedValue({ messageRef: 'ref' }),
             confirmVerification: jest.fn().mockResolvedValue({ verified: true }),
             listMessagesForAgent: jest.fn().mockResolvedValue([]),
+            listMessagePageForAgent: jest.fn().mockResolvedValue({ messages: [], total: 7 }),
         } as unknown as jest.Mocked<EmailService>;
         facade = {
             parseInbound: jest.fn().mockResolvedValue({
@@ -134,6 +135,35 @@ describe('EmailController', () => {
                 expectedLimit,
                 expectedOffset,
             );
+        });
+
+        it('answers with the messages alone when nothing new is asked for', async () => {
+            await expect(controller.listMessages(auth, 'agent-1')).resolves.toEqual({
+                messages: [],
+            });
+            await expect(
+                controller.listMessages(auth, 'agent-1', '50', '0', 'sideways', 'yes'),
+            ).resolves.toEqual({ messages: [] });
+        });
+
+        it('lists one direction with its total', async () => {
+            await expect(
+                controller.listMessages(auth, 'agent-1', '50', '100', 'inbound'),
+            ).resolves.toEqual({ messages: [], total: 7 });
+            expect(service.listMessagePageForAgent).toHaveBeenLastCalledWith('user-1', 'agent-1', {
+                limit: 50,
+                offset: 100,
+                direction: 'inbound',
+            });
+        });
+
+        it('adds the total of both directions with includeTotal=true', async () => {
+            await controller.listMessages(auth, 'agent-1', '50', '0', undefined, 'true');
+            expect(service.listMessagePageForAgent).toHaveBeenLastCalledWith('user-1', 'agent-1', {
+                limit: 50,
+                offset: 0,
+                direction: undefined,
+            });
         });
     });
 

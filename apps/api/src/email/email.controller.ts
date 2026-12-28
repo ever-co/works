@@ -26,7 +26,7 @@ import {
     AGENT_INBOUND_EMAIL_DISPATCHER,
     type AgentInboundEmailDispatcher,
 } from '@ever-works/agent/notifications';
-import type { EmailAddressDirection } from '@ever-works/agent/entities';
+import type { EmailAddressDirection, EmailMessageDirection } from '@ever-works/agent/entities';
 import type { EmailInboundAckCounts } from '@ever-works/plugin';
 import { CurrentUser, AuthSessionGuard, Public } from '../auth';
 import { requireHumanSession } from '../auth/machine-principal';
@@ -41,6 +41,13 @@ import {
 } from './email.service';
 
 const MAX_MESSAGE_OFFSET = MAX_QUERY_OFFSET;
+
+/** Anything else than the two directions lists both, as the route did before it had a filter. */
+function readMessageDirection(value: string | undefined): EmailMessageDirection | undefined {
+    if (value === 'inbound') return 'inbound';
+    if (value === 'outbound') return 'outbound';
+    return undefined;
+}
 
 // Re-exported so existing importers keep working; the helper lives in `common`.
 export { clampQueryInt };
@@ -194,18 +201,33 @@ export class EmailController {
     @UseGuards(AuthSessionGuard)
     @ApiBearerAuth('JWT-auth')
     @Get('messages')
-    @ApiOperation({ summary: 'List email messages (filterable by agent)' })
+    @ApiOperation({ summary: 'List email messages (filterable by agent and direction)' })
     async listMessages(
         @CurrentUser() auth: AuthenticatedUser,
         @Query('agentId') agentId: string,
         @Query('limit') limit = '50',
         @Query('offset') offset = '0',
+        @Query('direction') direction?: string,
+        // `includeTotal=true` (exact string) adds `total`; without it the answer has none.
+        @Query('includeTotal') includeTotal?: string,
     ) {
+        const page = {
+            limit: clampQueryInt(limit, 50, 1, 100),
+            offset: clampQueryInt(offset, 0, 0, MAX_MESSAGE_OFFSET),
+        };
+        const onlyDirection = readMessageDirection(direction);
+        const wantsMore = onlyDirection !== undefined || includeTotal === 'true';
+        if (wantsMore) {
+            return this.emailService.listMessagePageForAgent(auth.userId, agentId, {
+                ...page,
+                direction: onlyDirection,
+            });
+        }
         const messages = await this.emailService.listMessagesForAgent(
             auth.userId,
             agentId,
-            clampQueryInt(limit, 50, 1, 100),
-            clampQueryInt(offset, 0, 0, MAX_MESSAGE_OFFSET),
+            page.limit,
+            page.offset,
         );
         return { messages };
     }

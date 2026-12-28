@@ -32,7 +32,11 @@ import {
     AgentRepository,
     AgentInboxRepository,
 } from '@ever-works/agent/database';
-import type { TenantEmailAddress, EmailAddressDirection } from '@ever-works/agent/entities';
+import type {
+    EmailAddressDirection,
+    EmailMessageDirection,
+    TenantEmailAddress,
+} from '@ever-works/agent/entities';
 import {
     EmailFacadeService,
     EmailSenderNotVerifiedException,
@@ -525,6 +529,15 @@ export class EmailService {
             limit: Math.min(limit, 100),
             offset,
         });
+    }
+
+    /** One page of an Agent's messages, of one direction or both, and how many there are in all. */
+    async listMessagePageForAgent(
+        userId: string,
+        agentId: string,
+        page: { limit: number; offset: number; direction?: EmailMessageDirection },
+    ): Promise<{ messages: unknown[]; total: number }> {
+        return this.messages.findPageByUser(userId, { agentId, ...page });
     }
 
     /**
