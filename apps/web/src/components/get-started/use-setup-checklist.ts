@@ -43,11 +43,14 @@ export function useSetupChecklist(initial: InitialChecklist) {
 
     // The page was rendered again, for example after Help brought the card back.
     const [lastInitial, setLastInitial] = useState(initial);
+    const isOnScreen = checklist !== null && !isPutAway(checklist);
     if (initial !== lastInitial) {
         setLastInitial(initial);
         if (initial) {
             setChecklist(initial);
             setLoadState('ready');
+        } else if (!isOnScreen) {
+            setLoadState('loading');
         }
     }
 
@@ -69,8 +72,7 @@ export function useSetupChecklist(initial: InitialChecklist) {
         if (loadState === 'loading') void load();
     }, [loadState, load]);
 
-    const isShown = checklist !== null && !isPutAway(checklist);
-    const isOpen = isShown && !isChecklistComplete(checklist);
+    const isOpen = isOnScreen && !isChecklistComplete(checklist);
     useFeedUpdates(() => void load(), { enabled: isOpen, transport: onceAMinute });
 
     /** Runs one change and shows its answer. True when it was saved. */
@@ -91,7 +93,7 @@ export function useSetupChecklist(initial: InitialChecklist) {
     };
 
     return {
-        checklist: isShown ? checklist : null,
+        checklist: isOnScreen ? checklist : null,
         loadState,
         isSaving,
         change,

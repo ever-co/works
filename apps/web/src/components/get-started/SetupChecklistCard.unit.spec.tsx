@@ -211,6 +211,14 @@ describe('SetupChecklistCard', () => {
         expect(screen.getAllByRole('listitem')).toHaveLength(5);
     });
 
+    it('asks itself when Help brought it back and the new page had no answer', async () => {
+        actions.getChecklist.mockResolvedValue(answers(checklist()));
+        const { rerender } = render(ui(checklist({}, {}, { hidden: true })));
+
+        rerender(ui(undefined));
+        await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(5));
+    });
+
     it('asks itself when the page went out without an answer, and offers a retry', async () => {
         actions.getChecklist.mockResolvedValueOnce({ success: false, error: 'no' });
         render(ui(undefined));
