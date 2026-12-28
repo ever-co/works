@@ -2685,9 +2685,10 @@ export class TasksService {
         if (!isOwner && opts.force === true) {
             throw new ForbiddenException('Only the owner of a Task can force a transition.');
         }
+        const named: TransitionOptions = { ...opts, actorUserId: userId };
         const effective: TransitionOptions = isOwner
-            ? opts
-            : { ...opts, force: false, suppressAgentDispatch: true };
+            ? named
+            : { ...named, force: false, suppressAgentDispatch: true };
         const from = task.status;
         const result = await this.transitions.transition(task, to, effective);
         await this.logActivity({
@@ -2719,7 +2720,7 @@ export class TasksService {
         const task = await this.getOne(userId, id, ownershipScope);
         // One row per hop AS IT LANDS: a walk refused mid-way (a gate that
         // closed under it) still leaves the history of the hops it took.
-        return this.transitions.transitionSync(task, to, opts, (hop) =>
+        return this.transitions.transitionSync(task, to, { ...opts, actorUserId: userId }, (hop) =>
             this.logActivity({
                 userId,
                 taskId: id,

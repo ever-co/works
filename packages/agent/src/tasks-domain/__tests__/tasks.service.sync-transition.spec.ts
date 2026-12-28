@@ -54,7 +54,7 @@ describe('TasksService.syncTransition', () => {
         expect(transitions.transitionSync).toHaveBeenCalledWith(
             task,
             TaskStatus.IN_PROGRESS,
-            {},
+            { actorUserId: 'u1' },
             expect.any(Function),
         );
         expect(result.path).toEqual([TaskStatus.TODO, TaskStatus.IN_PROGRESS]);

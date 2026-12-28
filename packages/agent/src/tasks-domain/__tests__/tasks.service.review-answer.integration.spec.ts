@@ -208,6 +208,20 @@ describe('the review of a person', () => {
         expect((await review()).reviewState).toBe('pending');
     });
 
+    it('says who moved the Task, and that the platform did when nobody did', async () => {
+        await tasks.transition(paula, task.id, TaskStatus.IN_PROGRESS, {}, scope);
+        await flush();
+        const byPaula = expect.objectContaining({ actorUserId: paula, toStatus: 'in_progress' });
+        expect(notifications.emit).toHaveBeenCalledWith('task_status_changed', byPaula);
+
+        await move(TaskStatus.IN_REVIEW);
+        const automatic = expect.objectContaining({ isAutomatic: true, toStatus: 'in_review' });
+        expect(notifications.emit).toHaveBeenCalledWith('task_status_changed', automatic);
+        expect(notifications.emit).toHaveBeenCalledWith('task_approval_requested', automatic, [
+            mateo,
+        ]);
+    });
+
     it('tells a person who reviews and approves once', async () => {
         await save(TaskApprover, { taskId: task.id, approverType: 'user', approverId: mateo });
         await move(TaskStatus.IN_PROGRESS);
