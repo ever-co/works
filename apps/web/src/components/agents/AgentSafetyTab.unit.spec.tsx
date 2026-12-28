@@ -95,7 +95,11 @@ describe('AgentSafetyTab', () => {
             workspaceRung: 'auto',
             grantId: 'agent-row',
         };
-        setRung.mockResolvedValue({ success: true, data: ladderOf(narrowed, publish), error: null });
+        setRung.mockResolvedValue({
+            success: true,
+            data: ladderOf(narrowed, publish),
+            error: null,
+        });
         show();
         await click(cell('machine.run-ask'));
 
