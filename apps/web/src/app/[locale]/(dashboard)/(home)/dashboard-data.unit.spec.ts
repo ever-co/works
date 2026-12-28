@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { HOME_BLOCK_BUDGET_MS } from '@ever-works/contracts';
 import type { Agent } from '@/lib/api/agents';
-import type { ScheduleEntry } from '@/lib/api/schedules';
+import type { ScheduleEntry, ScheduleStop } from '@/lib/api/schedules';
 
 /**
  * Contract test for the dashboard Soon block's use of `GET /api/schedules`.
@@ -29,7 +29,12 @@ import type { ScheduleEntry } from '@/lib/api/schedules';
 const { serverFetch } = vi.hoisted(() => ({ serverFetch: vi.fn() }));
 vi.mock('@/lib/api/server-api', () => ({ serverFetch }));
 
-import { composeAttentionItems, getAttentionSchedules, getSoonRuns } from './dashboard-data';
+import {
+    composeAttentionItems,
+    countStoppedSchedules,
+    getAttentionSchedules,
+    getSoonRuns,
+} from './dashboard-data';
 
 /** Mirrors `ScheduleQueryDto` — see the api-side spec that pins this set. */
 const API_WHITELISTED_QUERY_PARAMS = [
@@ -97,11 +102,10 @@ const pausedRecurringTask = (over: Partial<ScheduleEntry> = {}): ScheduleEntry =
         ...over,
     });
 
-const failures = (autoPausedAt: string | null): ScheduleEntry['failures'] => ({
-    streak: 5,
-    lastError: 'The provider did not answer',
-    autoPausedAt,
-    pausesAfter: 5,
+const stop = (reason: ScheduleStop['reason'], failures: number | null = null): ScheduleStop => ({
+    reason,
+    at: '2026-08-11T03:00:00.000Z',
+    failures,
 });
 
 let errorSpy: ReturnType<typeof vi.spyOn>;
@@ -281,38 +285,38 @@ describe('getSoonRuns — failure is absorbed but not silent', () => {
 });
 
 describe('getAttentionSchedules', () => {
-    /** `GET /schedules` never carries `failures`; `GET /schedules/page` does. */
-    function bothReads(flat: ScheduleEntry[], pausedTasks: ScheduleEntry[]) {
+    /** `GET /schedules` never says why a schedule is paused; `GET /schedules/page` does. */
+    function bothReads(flat: ScheduleEntry[], stopped: ScheduleEntry[]) {
         return vi.fn(async (endpoint: string) => {
             const url = new URL(endpoint, 'https://api.test');
             if (url.pathname === '/schedules') return flat;
             expect(url.pathname).toBe('/schedules/page');
-            expect(Object.fromEntries(url.searchParams)).toEqual({
-                sourceType: 'recurring_task',
-                status: 'paused',
-            });
-            return { items: pausedTasks };
+            expect(Object.fromEntries(url.searchParams)).toEqual({ stoppedOnly: 'true' });
+            return { items: stopped };
         });
     }
 
     const pausedTask = pausedRecurringTask();
-    const autoPausedTask = pausedRecurringTask({ failures: failures('2026-08-11T03:00:00.000Z') });
+    const stoppedTask = pausedRecurringTask({ stopped: stop('failures', 5) });
 
-    it('asks for paused schedules too', async () => {
-        const paused = entry({ status: 'paused', enabled: false });
+    it('asks for paused schedules too, and marks the ones a person paused', async () => {
+        const paused = entry({ status: 'paused', enabled: false, lastRunStatus: 'error' });
         serverFetch.mockImplementation(bothReads([paused], []));
 
-        await expect(getAttentionSchedules()).resolves.toEqual([paused]);
+        await expect(getAttentionSchedules()).resolves.toEqual([{ ...paused, stopped: null }]);
         expect(serverFetch.mock.calls[0][0]).toBe('/schedules');
     });
 
-    it('reads which recurring Tasks were paused after failures, each once', async () => {
-        serverFetch.mockImplementation(bothReads([entry(), pausedTask], [autoPausedTask]));
+    it('reads which schedules stopped without a person, each once', async () => {
+        serverFetch.mockImplementation(bothReads([entry(), pausedTask], [stoppedTask]));
 
-        await expect(getAttentionSchedules()).resolves.toEqual([entry(), autoPausedTask]);
+        await expect(getAttentionSchedules()).resolves.toEqual([
+            entry({ stopped: null }),
+            stoppedTask,
+        ]);
     });
 
-    it('keeps the other schedules when the paused Tasks cannot be read', async () => {
+    it('keeps the other schedules when the stopped ones cannot be read', async () => {
         const flat = bothReads([entry(), pausedTask], []);
         serverFetch.mockImplementation(async (endpoint: string) => {
             if (endpoint.startsWith('/schedules/page')) throw new Error('503');
@@ -383,17 +387,24 @@ describe('composeAttentionItems: schedules', () => {
         ]);
     });
 
-    it('shows a schedule that stopped after a failed run as paused', () => {
+    it('shows a schedule that stopped after a failed run when nobody can say why', () => {
         const [item] = compose([
             entry({ status: 'paused', enabled: false, lastRunStatus: 'error' }),
         ]);
 
-        expect(item).toMatchObject({ kind: 'schedule-paused', severity: 'warning' });
+        expect(item).toMatchObject({ kind: 'schedule-paused', stop: { reason: 'unknown' } });
     });
 
-    it('shows a recurring Task that five failures in a row paused', () => {
+    it('shows every schedule that stopped without a person, with the reason', () => {
+        const stoppedByPlan = entry({
+            status: 'paused',
+            enabled: false,
+            lastRunStatus: 'generated',
+            stopped: stop('plan'),
+        });
         const items = compose([
-            pausedRecurringTask({ failures: failures('2026-08-11T03:00:00.000Z') }),
+            pausedRecurringTask({ stopped: stop('failures', 5) }),
+            stoppedByPlan,
         ]);
 
         expect(items).toEqual([
@@ -401,17 +412,32 @@ describe('composeAttentionItems: schedules', () => {
                 id: 'schedule:recurring_task:t1',
                 kind: 'schedule-paused',
                 severity: 'warning',
+                stop: stop('failures', 5),
                 label: 'Weekly numbers',
                 href: '/tasks/t1',
                 occurredAt: '2026-08-11T03:00:00.000Z',
             },
+            expect.objectContaining({ id: 'schedule:work_schedule:w1', stop: stop('plan') }),
         ]);
+    });
+
+    it('counts the stopped schedules the block has no room for', () => {
+        const schedules = Array.from({ length: 9 }, (_, index) =>
+            entry({ id: `work_schedule:w${index}`, status: 'paused', stopped: stop('plan') }),
+        );
+
+        expect(compose(schedules)).toHaveLength(6);
+        expect(countStoppedSchedules([...schedules, entry()])).toBe(9);
     });
 
     it.each([
         ['a healthy one', entry({ lastRunStatus: 'generated' })],
         ['one paused by hand', entry({ status: 'paused', enabled: false })],
-        ['a recurring Task paused by hand', pausedRecurringTask({ failures: failures(null) })],
+        [
+            'one paused by hand after a failed run',
+            entry({ status: 'paused', enabled: false, lastRunStatus: 'error', stopped: null }),
+        ],
+        ['a recurring Task paused by hand', pausedRecurringTask({ stopped: null })],
         ['a skipped run', entry({ lastRunStatus: 'skipped' })],
         ['an ended one', entry({ status: 'ended', enabled: false, lastRunStatus: 'failed' })],
         [
