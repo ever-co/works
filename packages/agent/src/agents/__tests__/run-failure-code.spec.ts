@@ -1,3 +1,4 @@
+import { BudgetExceededException } from '../../budgets/budget-exceeded.exception';
 import {
     modelCallFailureCode,
     runFailureCodeOf,
@@ -12,10 +13,20 @@ function codeOf(
     return runFailureCodeOf({ errorMessage, ranForMs: 600_000, timeLimitSeconds: 3600, ...facts });
 }
 
+const accountCap = new BudgetExceededException({
+    workId: null,
+    scope: 'account',
+    currentSpendCents: 5120,
+    capCents: 5000,
+    currency: 'usd',
+});
+
 describe('runFailureCodeOf', () => {
     it.each([
         ['Budget exceeded', 'budget-stop'],
         ['Monthly budget cap reached for anthropic', 'budget-stop'],
+        [accountCap.message, 'budget-stop'],
+        ['The spend of your account could not be read and its monthly cap', 'budget-stop'],
         ['Insufficient credits: 0 left', 'credits-exhausted'],
         ['app_work_tool_policy: this Task may not deploy', 'guardrail-refusal'],
         ['stuck-timeout: no worker checkpoint for 360m', 'swept-stale'],
@@ -61,5 +72,6 @@ describe('modelCallFailureCode', () => {
     it('is the provider unless the text says otherwise', () => {
         expect(modelCallFailureCode('503 Service Unavailable')).toBe('provider-error');
         expect(modelCallFailureCode('Insufficient credits: 0 left')).toBe('credits-exhausted');
+        expect(modelCallFailureCode(accountCap.message)).toBe('budget-stop');
     });
 });
