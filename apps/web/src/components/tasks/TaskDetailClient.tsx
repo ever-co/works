@@ -66,7 +66,7 @@ import { readableErrorMessage } from '@/lib/readable-error-message';
 // Status tones + dots mirror /tasks (TasksList) so colours stay
 // consistent across the list filter and the detail workflow buttons.
 const STATUS_TONES: Record<TaskStatus, string> = {
-    backlog: 'bg-surface-secondary text-text-secondary',
+    backlog: 'bg-surface-secondary text-text-secondary dark:bg-white/6',
     todo: 'bg-info/10 text-info',
     in_progress: 'bg-warning/10 text-warning',
     in_review: 'bg-warning/10 text-warning',

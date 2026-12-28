@@ -49,7 +49,7 @@ export function PendingInvitationsSection({
     };
 
     return (
-        <div className="rounded-lg border border-border bg-card p-4 space-y-3">
+        <div className="rounded-lg border border-border bg-card p-4 space-y-3 dark:border-border-dark dark:bg-card-primary-dark">
             <div>
                 <h3 className="text-base font-semibold">{t('pendingInvitations.title')}</h3>
                 <p className="text-xs text-text-secondary mt-0.5">
@@ -63,7 +63,7 @@ export function PendingInvitationsSection({
                 </div>
             ) : null}
 
-            <ul className="divide-y divide-border">
+            <ul className="divide-y divide-border dark:divide-border-dark">
                 {invitations.map((invitation) => {
                     const isOwnerClaim = invitation.role === 'owner-claim';
                     const username =
