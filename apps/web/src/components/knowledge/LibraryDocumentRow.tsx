@@ -10,7 +10,11 @@ import {
     FileText,
     FolderClosed,
     FolderInput,
+    Mail,
+    MailOpen,
     MoreHorizontal,
+    Pin,
+    PinOff,
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { useKbValueLabel } from '@/components/kb/use-kb-value-label';
@@ -19,6 +23,7 @@ import { ROUTES } from '@/lib/constants';
 import { encodeAddressPath } from '@/lib/utils/address-part';
 import { cn } from '@/lib/utils/cn';
 import { formatFolderPath, type KbLibraryDocumentDto } from '@/lib/api/knowledge-library-types';
+import { ReadStateBadge } from './ReadStateBadge';
 
 export interface LibraryDocumentRowProps {
     document: KbLibraryDocumentDto;
@@ -27,6 +32,9 @@ export interface LibraryDocumentRowProps {
     onFile: (document: KbLibraryDocumentDto) => void;
     onArchive: (document: KbLibraryDocumentDto) => void;
     onExport: (document: KbLibraryDocumentDto) => void;
+    onTogglePin?: (document: KbLibraryDocumentDto) => void;
+    onMarkRead?: (document: KbLibraryDocumentDto) => void;
+    onMarkUnread?: (document: KbLibraryDocumentDto) => void;
     /** An action on this row is in flight. */
     busy?: boolean;
 }
@@ -40,14 +48,17 @@ export function libraryDocumentHref(document: KbLibraryDocumentDto): string | nu
 
 /**
  * One document on the shelf: selection box, title (linked to its workbench),
- * class, folder breadcrumb, Work, a one-line description and when it last
- * changed substantively. The File button and the overflow menu (Open, Export
- * as Markdown, Archive) sit at the end of the row.
+ * class, New or Updated badge, folder breadcrumb, Work, a one-line description
+ * and when it last changed substantively. The Pin and File buttons and the
+ * overflow menu (Open, Export as Markdown, Mark as read or unread, Pin,
+ * Archive) sit at the end of the row; on a phone Pin is in the menu only.
  *
  * A member without edit access sees File and Archive disabled with the reason
  * as their tooltip — never hidden, so the shelf reads the same to everyone.
+ * Pinning and read marks are personal, so they need no edit access.
  *
- * Keyboard, on the focused row: `f` files, `a` archives, Enter opens.
+ * Keyboard, on the focused row: `p` pins or unpins, `r` marks as read,
+ * Shift+R marks as unread, `f` files, `a` archives, Enter opens.
  */
 export function LibraryDocumentRow({
     document,
@@ -56,6 +67,9 @@ export function LibraryDocumentRow({
     onFile,
     onArchive,
     onExport,
+    onTogglePin,
+    onMarkRead,
+    onMarkUnread,
     busy = false,
 }: LibraryDocumentRowProps) {
     const t = useTranslations('dashboard.memoryPage.library');
@@ -69,6 +83,10 @@ export function LibraryDocumentRow({
     const changed = changedAt ? dateTimeText(changedAt, SHORT_DATE) : '';
     const fileBlocked = !document.canEdit;
     const archiveBlocked = !document.canEdit;
+    const isPinned = document.pinnedAt !== null;
+    const isRead = document.readState === 'read';
+    const pinLabel = isPinned ? t('unpin') : t('pin');
+    const onMark = isRead ? onMarkUnread : onMarkRead;
 
     useEffect(() => {
         if (!menuOpen) return;
@@ -87,8 +105,22 @@ export function LibraryDocumentRow({
         };
     }, [menuOpen]);
 
+    /** The keys that change only what this person sees. */
+    const personalActionFor = (event: KeyboardEvent<HTMLDivElement>) => {
+        const key = event.key.toLowerCase();
+        if (key === 'p') return onTogglePin;
+        if (key !== 'r') return undefined;
+        return event.shiftKey ? onMarkUnread : onMarkRead;
+    };
+
     const onRowKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
         if (event.target !== event.currentTarget || event.metaKey || event.ctrlKey) return;
+        const personalAction = personalActionFor(event);
+        if (personalAction) {
+            event.preventDefault();
+            personalAction(document);
+            return;
+        }
         if (event.key === 'f' && !fileBlocked && !busy) {
             event.preventDefault();
             onFile(document);
@@ -154,6 +186,10 @@ export function LibraryDocumentRow({
                     <span className="inline-flex items-center rounded border border-card-border px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-text-muted dark:border-white/9 dark:text-text-muted-dark">
                         {valueLabel('type', document.class)}
                     </span>
+                    <ReadStateBadge
+                        state={document.readState}
+                        testId={`library-doc-badge-${document.id}`}
+                    />
                 </div>
                 {document.description ? (
                     <p
@@ -183,6 +219,28 @@ export function LibraryDocumentRow({
                 </div>
             </div>
             <div className="flex shrink-0 items-center gap-1">
+                {onTogglePin ? (
+                    <button
+                        type="button"
+                        data-testid={`library-doc-pin-${document.id}`}
+                        aria-label={pinLabel}
+                        title={pinLabel}
+                        onClick={() => onTogglePin(document)}
+                        className={cn(
+                            'hidden h-8 w-8 items-center justify-center rounded-md sm:inline-flex',
+                            'hover:bg-surface-secondary hover:text-text dark:hover:bg-white/5 dark:hover:text-text-dark',
+                            isPinned
+                                ? 'text-text dark:text-text-dark'
+                                : 'text-text-muted dark:text-text-muted-dark',
+                        )}
+                    >
+                        <Pin
+                            className={cn('h-4 w-4', isPinned && 'fill-current')}
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                        />
+                    </button>
+                ) : null}
                 <button
                     type="button"
                     data-testid={`library-doc-file-${document.id}`}
@@ -239,6 +297,28 @@ export function LibraryDocumentRow({
                                     onExport(document);
                                 }}
                             />
+                            {onMark ? (
+                                <RowMenuItem
+                                    testId={`library-doc-mark-${document.id}`}
+                                    icon={<MarkIcon isRead={isRead} />}
+                                    label={isRead ? t('markUnread') : t('markRead')}
+                                    onClick={() => {
+                                        setMenuOpen(false);
+                                        onMark(document);
+                                    }}
+                                />
+                            ) : null}
+                            {onTogglePin ? (
+                                <RowMenuItem
+                                    testId={`library-doc-menu-pin-${document.id}`}
+                                    icon={<PinIcon isPinned={isPinned} />}
+                                    label={pinLabel}
+                                    onClick={() => {
+                                        setMenuOpen(false);
+                                        onTogglePin(document);
+                                    }}
+                                />
+                            ) : null}
                             <RowMenuItem
                                 testId={`library-doc-archive-${document.id}`}
                                 icon={<Archive className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -258,6 +338,18 @@ export function LibraryDocumentRow({
             </div>
         </div>
     );
+}
+
+/** What the read mark of a document turns into: unread when it is read. */
+export function MarkIcon({ isRead }: { isRead: boolean }) {
+    const Icon = isRead ? Mail : MailOpen;
+    return <Icon className="h-3.5 w-3.5" aria-hidden="true" />;
+}
+
+/** What the pin of a document turns into: off when it is pinned. */
+export function PinIcon({ isPinned }: { isPinned: boolean }) {
+    const Icon = isPinned ? PinOff : Pin;
+    return <Icon className="h-3.5 w-3.5" aria-hidden="true" />;
 }
 
 export function RowMenuItem({

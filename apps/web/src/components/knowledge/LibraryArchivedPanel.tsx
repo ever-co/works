@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Archive, Download, FolderClosed, Loader2, RotateCcw } from 'lucide-react';
+import { Archive, Download, FolderClosed, Loader2, PinOff, RotateCcw } from 'lucide-react';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { Link } from '@/i18n/navigation';
 import { formatFolderPath, type KbLibraryDocumentDto } from '@/lib/api/knowledge-library-types';
@@ -19,6 +19,8 @@ export interface LibraryArchivedPanelProps {
     onRetry: () => void;
     onRestore: (document: KbLibraryDocumentDto) => void;
     onExport: (document: KbLibraryDocumentDto) => void;
+    /** Take a pin off; an archived document keeps its pin until then. */
+    onUnpin?: (document: KbLibraryDocumentDto) => void;
     busyDocId?: string | null;
 }
 
@@ -27,6 +29,9 @@ export interface LibraryArchivedPanelProps {
  * exportable, with Restore and Export on every row. Restoring returns a
  * document to the folder it was archived from (the parent reports where it
  * landed). A member without edit access sees Restore disabled with the reason.
+ *
+ * An archived document keeps its pin for when it comes back, and it still
+ * counts towards the person's limit, so a pinned one can be unpinned here.
  */
 export function LibraryArchivedPanel({
     documents,
@@ -38,6 +43,7 @@ export function LibraryArchivedPanel({
     onRetry,
     onRestore,
     onExport,
+    onUnpin,
     busyDocId,
 }: LibraryArchivedPanelProps) {
     const t = useTranslations('dashboard.memoryPage.library');
@@ -141,6 +147,17 @@ export function LibraryArchivedPanel({
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-2">
+                                    {onUnpin && doc.pinnedAt ? (
+                                        <button
+                                            type="button"
+                                            data-testid={`library-archived-unpin-${doc.id}`}
+                                            onClick={() => onUnpin(doc)}
+                                            className="inline-flex items-center gap-1.5 rounded-md border border-card-border px-2.5 py-1 text-xs text-text dark:border-white/9 dark:text-text-dark"
+                                        >
+                                            <PinOff className="h-3.5 w-3.5" aria-hidden="true" />
+                                            {t('unpin')}
+                                        </button>
+                                    ) : null}
                                     <button
                                         type="button"
                                         data-testid={`library-archived-restore-${doc.id}`}
