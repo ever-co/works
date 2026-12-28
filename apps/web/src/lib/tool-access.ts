@@ -146,5 +146,9 @@ export function toolAccessState(
         return { kind: 'blocked-above', level };
     }
     if (tool.decision.allowed) return { kind: 'allowed' };
+    // Two lists of allowed tools: adding the tool to the one of this level
+    // changes nothing while the level above leaves it out.
+    const leftOutBy = levelThatLeavesOut(chain, tool.name, access.scopeType);
+    if (leftOutBy !== 'default') return { kind: 'blocked-above', level: leftOutBy };
     return { kind: 'blocked-here' };
 }

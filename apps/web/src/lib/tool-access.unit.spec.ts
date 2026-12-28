@@ -79,6 +79,15 @@ describe('a Work below an Organization that has a list of allowed tools', () => 
         });
     });
 
+    it('names the Organization also when the Work has a list of its own', () => {
+        // Adding the tool to the list of the Work would change nothing.
+        const listed = { ...access, grantRow: row({ allow: ['createTask'] }) };
+        expect(toolAccessState(access.tools[0], listed)).toEqual({
+            kind: 'blocked-above',
+            level: 'organization',
+        });
+    });
+
     it('lists by name only the rules that no switch stands for', () => {
         expect(rulesByName(access)).toEqual(['deploy_*']);
     });
