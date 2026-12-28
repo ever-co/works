@@ -13,9 +13,9 @@ import type {
 } from '@ever-works/contracts/api';
 
 /**
- * Audit item (b) — connector plugins the dedicated "Communication"
- * wizard step owns. The step now connects them IN PLACE (settings form
- * + enable) instead of linking out to Settings → Plugins, so they are
+ * Audit item (b) — the plugins the dedicated "Communication" wizard step
+ * owns: chat connectors and the Discord notification channel. The step now
+ * connects them IN PLACE instead of linking out to Settings → Plugins, so they are
  * reserved out of the generic "Plugins & Integrations" list below; a
  * user should never be offered the same connector twice in one wizard.
  *
