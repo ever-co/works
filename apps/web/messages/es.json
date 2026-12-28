@@ -2710,6 +2710,19 @@
                     "question": "¿Descartar lo que escribiste?",
                     "keep": "Conservarlo"
                 },
+                "list": {
+                    "filter": "Mostrar",
+                    "all": "Todos",
+                    "received": "Recibidos",
+                    "sent": "Enviados",
+                    "shown": "Se muestran {shown, number} de {total, number}",
+                    "older": "Cargar correos anteriores",
+                    "loading": "Cargando correos…",
+                    "failed": "No se pudieron cargar los correos. Comprueba tu conexión e inténtalo de nuevo.",
+                    "retry": "Reintentar",
+                    "noneReceived": "No hay correos recibidos.",
+                    "noneSent": "No hay correos enviados."
+                },
                 "errors": {
                     "recipientRequired": "Se requiere al menos un destinatario.",
                     "invalidTo": "Dirección de destinatario no válida: {address}",

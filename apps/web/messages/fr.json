@@ -2710,6 +2710,19 @@
                     "question": "Abandonner ce que vous avez écrit ?",
                     "keep": "Le garder"
                 },
+                "list": {
+                    "filter": "Afficher",
+                    "all": "Tous",
+                    "received": "Reçus",
+                    "sent": "Envoyés",
+                    "shown": "{shown, number} sur {total, number} affichés",
+                    "older": "Charger des e-mails plus anciens",
+                    "loading": "Chargement des e-mails…",
+                    "failed": "Les e-mails n'ont pas pu être chargés. Vérifiez votre connexion et réessayez.",
+                    "retry": "Réessayer",
+                    "noneReceived": "Aucun e-mail reçu.",
+                    "noneSent": "Aucun e-mail envoyé."
+                },
                 "errors": {
                     "recipientRequired": "Au moins un destinataire est requis.",
                     "invalidTo": "Adresse de destinataire non valide : {address}",

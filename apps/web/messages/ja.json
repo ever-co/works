@@ -2679,6 +2679,19 @@
                     "question": "書いた内容を破棄しますか？",
                     "keep": "残す"
                 },
+                "list": {
+                    "filter": "表示",
+                    "all": "すべて",
+                    "received": "受信",
+                    "sent": "送信",
+                    "shown": "{total, number} 件中 {shown, number} 件を表示",
+                    "older": "古いメールを読み込む",
+                    "loading": "メールを読み込んでいます…",
+                    "failed": "メールを読み込めませんでした。接続を確認して、もう一度お試しください。",
+                    "retry": "もう一度試す",
+                    "noneReceived": "受信したメールはありません。",
+                    "noneSent": "送信したメールはありません。"
+                },
                 "errors": {
                     "recipientRequired": "宛先を 1 件以上入力してください。",
                     "invalidTo": "宛先のアドレスが無効です: {address}",

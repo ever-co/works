@@ -2679,6 +2679,19 @@
                     "question": "Verwerpen wat je hebt geschreven?",
                     "keep": "Bewaren"
                 },
+                "list": {
+                    "filter": "Tonen",
+                    "all": "Alle",
+                    "received": "Ontvangen",
+                    "sent": "Verzonden",
+                    "shown": "{shown, number} van {total, number} getoond",
+                    "older": "Oudere e-mails laden",
+                    "loading": "E-mails laden…",
+                    "failed": "De e-mails konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
+                    "retry": "Opnieuw proberen",
+                    "noneReceived": "Geen ontvangen e-mails.",
+                    "noneSent": "Geen verzonden e-mails."
+                },
                 "errors": {
                     "recipientRequired": "Er is minstens één ontvanger nodig.",
                     "invalidTo": "Ongeldig adres van ontvanger: {address}",

@@ -2923,6 +2923,19 @@
                     "question": "Discard what you wrote?",
                     "keep": "Keep it"
                 },
+                "list": {
+                    "filter": "Show",
+                    "all": "All",
+                    "received": "Received",
+                    "sent": "Sent",
+                    "shown": "{shown, number} of {total, number} shown",
+                    "older": "Load older emails",
+                    "loading": "Loading emails…",
+                    "failed": "The emails could not be loaded. Check your connection and try again.",
+                    "retry": "Try again",
+                    "noneReceived": "No received emails.",
+                    "noneSent": "No sent emails."
+                },
                 "errors": {
                     "recipientRequired": "At least one recipient is required.",
                     "invalidTo": "Invalid recipient address: {address}",

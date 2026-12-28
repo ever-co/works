@@ -2679,6 +2679,19 @@
                     "question": "Yazdıklarınız silinsin mi?",
                     "keep": "Sakla"
                 },
+                "list": {
+                    "filter": "Göster",
+                    "all": "Tümü",
+                    "received": "Alınan",
+                    "sent": "Gönderilen",
+                    "shown": "{total, number} e-postadan {shown, number} tanesi gösteriliyor",
+                    "older": "Daha eski e-postaları yükle",
+                    "loading": "E-postalar yükleniyor…",
+                    "failed": "E-postalar yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+                    "retry": "Tekrar dene",
+                    "noneReceived": "Alınan e-posta yok.",
+                    "noneSent": "Gönderilen e-posta yok."
+                },
                 "errors": {
                     "recipientRequired": "En az bir alıcı gerekli.",
                     "invalidTo": "Geçersiz alıcı adresi: {address}",

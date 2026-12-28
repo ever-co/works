@@ -2679,6 +2679,19 @@
                     "question": "작성한 내용을 버릴까요?",
                     "keep": "그대로 두기"
                 },
+                "list": {
+                    "filter": "표시",
+                    "all": "전체",
+                    "received": "받은 메일",
+                    "sent": "보낸 메일",
+                    "shown": "{total, number}개 중 {shown, number}개 표시",
+                    "older": "이전 이메일 불러오기",
+                    "loading": "이메일을 불러오는 중…",
+                    "failed": "이메일을 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.",
+                    "retry": "다시 시도",
+                    "noneReceived": "받은 이메일이 없습니다.",
+                    "noneSent": "보낸 이메일이 없습니다."
+                },
                 "errors": {
                     "recipientRequired": "받는 사람을 한 명 이상 입력하세요.",
                     "invalidTo": "받는 사람 주소가 올바르지 않습니다: {address}",
