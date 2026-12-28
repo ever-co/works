@@ -937,6 +937,19 @@ export const workAPI = {
     },
 
     /**
+     * `POST /api/works/projects`: a Work without a repository. Answers the Work itself.
+     * Refused with `400 project_works_disabled` while the installation has Projects off.
+     */
+    createProject: async (data: { name: string; slug?: string; description?: string }) => {
+        return serverMutation<Work>({
+            endpoint: '/works/projects',
+            data,
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /**
      * APW-01 T21 — `POST /api/works/app-source/inspect`: the create form's
      * preview of a pasted repository. Writes nothing (FR-5). Provider-side
      * refusals answer `200` with reason codes on the modes; only our own
