@@ -33,6 +33,7 @@ import {
     type RunTask,
     type RunTaskReader,
 } from './run-task-works';
+import { memoryFactRunLogRow } from './memory-fact-run-log';
 import { RunScopeDescriptionService } from './run-scope-description.service';
 import {
     ATTACHED_FILE_READER,
@@ -2685,28 +2686,8 @@ export class AgentRunService {
         return [task.title, task.description].filter(Boolean).join('\n');
     }
 
-    /** Counts and ids only: the run log never repeats what a fact says. */
     private async recordMemoryFactRecall(runId: string, recall: MemoryFactRecall): Promise<void> {
-        const incomplete = recall.status === 'failed' || recall.matching === 'timeout';
-        await this.runLogs
-            .append({
-                runId,
-                level: incomplete ? 'WARN' : 'INFO',
-                step: 'memory-recall',
-                message: describeMemoryFactRecall(recall),
-                metadata: {
-                    source: 'facts',
-                    status: recall.status,
-                    matching: recall.matching,
-                    pinned: recall.pinnedCount,
-                    matched: recall.matchedCount,
-                    leftOut: recall.leftOutCount,
-                    approxTokens: recall.approxTokens,
-                    factIds: recall.factIds,
-                    ...(recall.reason ? { reason: recall.reason } : {}),
-                },
-            })
-            .catch(() => undefined);
+        await this.runLogs.append(memoryFactRunLogRow(runId, recall)).catch(() => undefined);
     }
 
     private async readRunTask(context: AgentRunContext): Promise<RunTask | null> {
@@ -3443,17 +3424,6 @@ function joinScopeContext(
 ): string | null {
     const parts = [sent, description].filter(Boolean);
     return parts.length > 0 ? parts.join('\n\n') : null;
-}
-
-function describeMemoryFactRecall(recall: MemoryFactRecall): string {
-    switch (recall.status) {
-        case 'failed':
-            return `Memory facts could not be read (run continues): ${recall.reason}.`;
-        case 'empty':
-            return 'Memory facts: none pinned and none matched, a note says so.';
-        default:
-            return `Memory facts added: ${recall.pinnedCount} pinned, ${recall.matchedCount} matched, ${recall.leftOutCount} left out (~${recall.approxTokens} tokens).`;
-    }
 }
 
 /**
