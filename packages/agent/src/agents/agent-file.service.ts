@@ -160,6 +160,11 @@ export class AgentFileService {
         runId?: string;
         /** The earlier version whose text this is. Set by {@link restoreVersion}. */
         restoredVersionId?: string;
+        /**
+         * The person saw both texts of a file that changed meanwhile and chose this one. The
+         * replaced text then stays a version, also when it is a minute old and from the same person.
+         */
+        keepReplaced?: boolean;
     }): Promise<{ newHash: string }> {
         const { userId, agentId, name, body, expectedHash } = args;
         this.assertValidName(name);
@@ -416,8 +421,11 @@ export class AgentFileService {
             body: string;
             actor?: 'user' | 'agent';
             restoredVersionId?: string;
+            keepReplaced?: boolean;
         },
     ): Promise<void> {
+        const isRestored = save.restoredVersionId !== undefined;
+        const keepsReplaced = save.keepReplaced === true;
         try {
             await this.history?.recordSave({
                 target: this.versionTarget(agent, save.name),
@@ -426,7 +434,7 @@ export class AgentFileService {
                 previousBody: this.readInline(agent, save.name) ?? '',
                 previousSavedAt: agent.updatedAt ?? null,
                 body: save.body,
-                ownVersion: save.restoredVersionId !== undefined,
+                ownVersion: isRestored || keepsReplaced,
             });
         } catch (err) {
             const reason = err instanceof Error ? err.message : String(err);

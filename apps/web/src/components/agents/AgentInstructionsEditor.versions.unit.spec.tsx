@@ -13,7 +13,7 @@ const { server } = vi.hoisted(() => ({
     server: {
         bodies: {} as Record<string, string>,
         revision: 1,
-        saves: [] as Array<{ name: string; body: string }>,
+        saves: [] as Array<{ name: string; body: string; keepReplaced?: boolean }>,
         keptAside: [] as string[],
         refuseWrites: false,
         savesBeforeList: 0,
@@ -31,11 +31,18 @@ function changeOnServer(name: AgentFileName, body: string) {
 
 vi.mock('@/app/actions/agents', () => ({
     writeAgentFileAction: vi.fn(
-        async (_agentId: string, name: AgentFileName, body: string, expectedHash?: string) => {
+        async (
+            _agentId: string,
+            name: AgentFileName,
+            body: string,
+            expectedHash?: string,
+            keepReplaced?: boolean,
+        ) => {
             if (server.refuseWrites) return { ok: false, message: 'refused', conflict: false };
             if (expectedHash !== hash()) return { ok: false, message: 'changed', conflict: true };
             changeOnServer(name, body);
-            server.saves.push({ name, body });
+            const choice = keepReplaced && { keepReplaced };
+            server.saves.push({ name, body, ...choice });
             return { ok: true, newHash: hash() };
         },
     ),
@@ -208,6 +215,15 @@ describe('AgentInstructionsEditor', () => {
         fireEvent.click(button('Keep mine'));
         await waitFor(() => expect(server.bodies['SOUL.md']).toBe('New soul.'));
         expect(screen.queryByTestId('agent-file-conflict')).toBeNull();
+
+        write('SOUL.md', 'New soul, longer.');
+        await openAnotherFile('AGENTS.md');
+        await waitFor(() =>
+            expect(server.saves).toEqual([
+                { name: 'SOUL.md', body: 'New soul.', keepReplaced: true },
+                { name: 'SOUL.md', body: 'New soul, longer.' },
+            ]),
+        );
     });
 
     it("keeps the person's text as a version before it loads the other one", async () => {

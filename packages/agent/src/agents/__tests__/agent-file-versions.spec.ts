@@ -115,6 +115,24 @@ describe('AgentFileService: earlier versions of a file', () => {
         expect(await list()).toHaveLength(4);
     });
 
+    it('keeps the text a person decided against, also a new one of their own', async () => {
+        await save(`${LONG_TEXT}From my other window.`);
+        wait(MINUTE);
+        await files.write({
+            userId: SARA,
+            agentId: AGENT,
+            name: 'SOUL.md',
+            body: `${LONG_TEXT}From this one.`,
+            keepReplaced: true,
+        });
+
+        expect(await texts()).toEqual([
+            `${LONG_TEXT}From this one.`,
+            `${LONG_TEXT}From my other window.`,
+            LONG_TEXT,
+        ]);
+    });
+
     it('restores an earlier text as a new version, so the way back stays open', async () => {
         await save('Short.');
         wait(MINUTE);

@@ -7,6 +7,8 @@ export interface AgentFileSaveInput {
     text: string;
     savedText: string;
     hash: string;
+    /** The person chose `text` over `savedText`, so that one has to stay a version. */
+    keepReplaced: boolean;
 }
 
 export type AgentFileSaveOutcome =
@@ -23,9 +25,9 @@ export type AgentFileSaveOutcome =
 export async function saveAgentFile(
     agentId: string,
     name: AgentFileName,
-    { text, savedText, hash }: AgentFileSaveInput,
+    { text, savedText, hash, keepReplaced }: AgentFileSaveInput,
 ): Promise<AgentFileSaveOutcome> {
-    const first = await writeAgentFileAction(agentId, name, text, hash);
+    const first = await writeAgentFileAction(agentId, name, text, hash, keepReplaced);
     if (first.ok) return { kind: 'saved', hash: first.newHash, replacedHash: hash };
     if (!first.conflict) return { kind: 'failed' };
 
@@ -37,7 +39,7 @@ export async function saveAgentFile(
         return { kind: 'changedElsewhere', otherText: file.body, hash: file.hash };
     }
 
-    const second = await writeAgentFileAction(agentId, name, text, file.hash);
+    const second = await writeAgentFileAction(agentId, name, text, file.hash, keepReplaced);
     if (second.ok) return { kind: 'saved', hash: second.newHash, replacedHash: file.hash };
     return { kind: 'failed' };
 }
