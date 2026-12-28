@@ -11548,7 +11548,7 @@
                     "historyComingSoon": "Die Ansicht des Git-Verlaufs kommt mit dem nächsten Update der Wissensdatenbank."
                 },
                 "addDoc": {
-                    "button": "+ Hinzufügen",
+                    "button": "Neues Dokument",
                     "title": "Neues Dokument erstellen",
                     "subtitle": "Klasse wählen, Dokument benennen, optional Beschreibung und Tags hinzufügen. Der Editor öffnet sich nach dem Erstellen.",
                     "classLabel": "Klasse",
@@ -11843,6 +11843,40 @@
                     "citations": "{count}× zitiert",
                     "total": "Abrufe in den letzten {days} Tagen: {count}",
                     "close": "Schließen"
+                },
+                "starters": {
+                    "heading": "Halten Sie fest, was dieses Work wissen soll",
+                    "lead": "Wählen Sie ein Thema. Das Dokument öffnet sich mit einer kurzen Gliederung zum Ausfüllen.",
+                    "brand": {
+                        "title": "Markenstimme festlegen",
+                        "text": "Wie Sie klingen möchten: ein paar Regeln und Beispiele.",
+                        "documentTitle": "Markenstimme",
+                        "outline": "## So klingen wir\n\n## Wörter, die wir verwenden\n\n## Wörter, die wir vermeiden\n"
+                    },
+                    "legal": {
+                        "title": "Rechtstext hinzufügen",
+                        "text": "Formulierungen, die genau so erscheinen müssen, zum Beispiel ein Haftungsausschluss.",
+                        "documentTitle": "Rechtstext",
+                        "outline": "## Haftungsausschluss\n\n## Angaben zum Unternehmen\n"
+                    },
+                    "personas": {
+                        "title": "Käufer beschreiben",
+                        "text": "Für wen Sie schreiben und was diese Menschen wissen möchten.",
+                        "documentTitle": "Unsere Käufer",
+                        "outline": "## Wer sie sind\n\n## Was sie brauchen\n\n## Was sie vom Kauf abhält\n"
+                    },
+                    "glossary": {
+                        "title": "Begriffe auflisten",
+                        "text": "Namen und Begriffe, die immer gleich geschrieben werden müssen.",
+                        "documentTitle": "Glossar",
+                        "outline": "## Begriffe, die wir verwenden\n\n## Begriffe, die wir vermeiden\n"
+                    },
+                    "style": {
+                        "title": "Schreibstil festlegen",
+                        "text": "Regeln zu Grammatik, Zeitform und Formatierung für jeden Text.",
+                        "documentTitle": "Schreibstil",
+                        "outline": "## Grammatik und Zeitform\n\n## Formatierung\n"
+                    }
                 }
             },
             "runsSummary": {

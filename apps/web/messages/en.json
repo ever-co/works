@@ -11876,7 +11876,7 @@
                     "historyComingSoon": "Git history view ships in the next KB drop."
                 },
                 "addDoc": {
-                    "button": "+ Add",
+                    "button": "New document",
                     "title": "Create a new document",
                     "subtitle": "Pick a class, name the doc, add an optional description and tags. The editor opens after Create.",
                     "classLabel": "Class",
@@ -12171,6 +12171,40 @@
                     "citations": "Cited {count}x",
                     "total": "{count} retrievals in the last {days} days",
                     "close": "Close"
+                },
+                "starters": {
+                    "heading": "Write down what this Work should know",
+                    "lead": "Pick a topic. The document opens with a short outline to fill in.",
+                    "brand": {
+                        "title": "Define your brand voice",
+                        "text": "How you want to sound: a few rules and examples.",
+                        "documentTitle": "Brand voice",
+                        "outline": "## How we sound\n\n## Words we use\n\n## Words we avoid\n"
+                    },
+                    "legal": {
+                        "title": "Add your legal text",
+                        "text": "Wording that must appear exactly as written, such as a disclaimer.",
+                        "documentTitle": "Legal text",
+                        "outline": "## Disclaimer\n\n## Company details\n"
+                    },
+                    "personas": {
+                        "title": "Describe your buyers",
+                        "text": "Who you write for and what they want to know.",
+                        "documentTitle": "Our buyers",
+                        "outline": "## Who they are\n\n## What they need\n\n## What stops them from buying\n"
+                    },
+                    "glossary": {
+                        "title": "List your terms",
+                        "text": "Names and terms that must always be written the same way.",
+                        "documentTitle": "Glossary",
+                        "outline": "## Terms we use\n\n## Terms we avoid\n"
+                    },
+                    "style": {
+                        "title": "Set your writing style",
+                        "text": "Grammar, tense and formatting rules for every text.",
+                        "documentTitle": "Writing style",
+                        "outline": "## Grammar and tense\n\n## Formatting\n"
+                    }
                 }
             },
             "runsSummary": {

@@ -30,6 +30,7 @@ import {
 import { KB_DOCUMENT_CLASSES, KB_DOCUMENT_SOURCES } from '@ever-works/contracts';
 import { KbOriginalsPanel } from './KbOriginalsPanel';
 import { AgentMemoryPanel } from '@/components/memory/AgentMemoryPanel';
+import { KbAddDocButton } from '@/components/works/detail/kb/KbAddDocButton';
 import type {
     KbDocumentClass,
     KbDocumentDto,
@@ -67,6 +68,8 @@ export interface KbTreePanelProps {
      * effect's dependency array picks up the change.
      */
     refreshKey?: number;
+    /** Shows "New document" above the tree. Only for people who may edit the Work. */
+    canCreateDocument?: boolean;
 }
 
 type Tab = 'kb' | 'originals' | 'agentMemory';
@@ -94,13 +97,19 @@ const CLASS_ICONS: Record<KbDocumentClass, LucideIcon> = {
     decision: Milestone,
 };
 
-export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelProps) {
+export function KbTreePanel({
+    workId,
+    currentDocPath,
+    refreshKey,
+    canCreateDocument = false,
+}: KbTreePanelProps) {
     const t = useTranslations('dashboard.workDetail.kb');
     const [tab, setTab] = useState<Tab>('kb');
     const [documents, setDocuments] = useState<KbDocumentDto[]>([]);
     const [loading, setLoading] = useState(true);
     const tUi = useTranslations('common.ui');
     const [loadFailed, setLoadFailed] = useState(false);
+    const [createdCount, setCreatedCount] = useState(0);
     // Memory facets — filter state. Every one of these is applied
     // SERVER-side (they become query params below), not by filtering the
     // already-fetched array: the tree is paginated upstream, so a
@@ -162,7 +171,7 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
         return () => {
             cancelled = true;
         };
-    }, [workId, refreshKey, filterQuery]);
+    }, [workId, refreshKey, createdCount, filterQuery]);
 
     const filtersActive =
         classFilter.length > 0 || sourceFilter.length > 0 || debouncedSearch.length > 0;
@@ -202,6 +211,8 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
         const hit = documents.find((doc) => doc.path === currentDocPath);
         return hit?.class ?? null;
     }, [documents, currentDocPath]);
+    const newDocumentClass = classForNewDocument(classFilter, activeClass);
+    const onDocumentCreated = useCallback(() => setCreatedCount((count) => count + 1), []);
 
     return (
         <div data-testid="kb-workbench-tree" className="flex h-full flex-col" data-work-id={workId}>
@@ -257,6 +268,17 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
                     ) : null}
                 </Link>
             </header>
+
+            {tab === 'kb' && canCreateDocument ? (
+                <div className="border-b border-border px-3 py-2 dark:border-border-dark">
+                    <KbAddDocButton
+                        workId={workId}
+                        initialClass={newDocumentClass}
+                        onCreated={onDocumentCreated}
+                        className="w-full justify-center"
+                    />
+                </div>
+            ) : null}
 
             {/* Memory facets — type + provenance chips and a search box
                 over titles AND content. All three drive the SERVER query
@@ -742,6 +764,15 @@ function FacetChipGroup({ testId, label, options }: FacetChipGroupProps) {
             ))}
         </div>
     );
+}
+
+/** The one class the tree is filtered to, else the class of the open document. */
+function classForNewDocument(
+    classFilter: KbDocumentClass[],
+    activeClass: KbDocumentClass | null,
+): KbDocumentClass | undefined {
+    if (classFilter.length === 1) return classFilter[0];
+    return activeClass ?? undefined;
 }
 
 function groupByClass(documents: KbDocumentDto[]): Map<KbDocumentClass, KbDocumentDto[]> {

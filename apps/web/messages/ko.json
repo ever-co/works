@@ -11282,7 +11282,7 @@
                     "historyComingSoon": "Git 기록 보기는 다음 지식 베이스 업데이트에서 제공됩니다."
                 },
                 "addDoc": {
-                    "button": "+ 추가",
+                    "button": "새 문서",
                     "title": "새 문서 만들기",
                     "subtitle": "클래스를 선택하고 문서 이름을 지정하며 선택적 설명과 태그를 추가하세요. 만들기 후 편집기가 열립니다.",
                     "classLabel": "클래스",
@@ -11577,6 +11577,40 @@
                     "citations": "{count}회 인용됨",
                     "total": "최근 {days}일 동안 {count}회 검색됨",
                     "close": "닫기"
+                },
+                "starters": {
+                    "heading": "이 Work가 알아야 할 내용을 적어 두세요",
+                    "lead": "주제를 선택하세요. 문서는 채워 넣을 수 있는 짧은 개요와 함께 열립니다.",
+                    "brand": {
+                        "title": "브랜드 보이스 정하기",
+                        "text": "어떤 말투를 원하는지 몇 가지 규칙과 예시로 적습니다.",
+                        "documentTitle": "브랜드 보이스",
+                        "outline": "## 우리의 말투\n\n## 사용하는 단어\n\n## 피하는 단어\n"
+                    },
+                    "legal": {
+                        "title": "법적 문구 추가하기",
+                        "text": "면책 조항처럼 적힌 그대로 표시되어야 하는 문구입니다.",
+                        "documentTitle": "법적 문구",
+                        "outline": "## 면책 조항\n\n## 회사 정보\n"
+                    },
+                    "personas": {
+                        "title": "구매자 설명하기",
+                        "text": "누구를 위해 쓰는지, 그들이 무엇을 알고 싶어 하는지 적습니다.",
+                        "documentTitle": "우리의 구매자",
+                        "outline": "## 어떤 사람들인가\n\n## 무엇이 필요한가\n\n## 구매를 망설이는 이유\n"
+                    },
+                    "glossary": {
+                        "title": "용어 정리하기",
+                        "text": "항상 같은 방식으로 표기해야 하는 이름과 용어입니다.",
+                        "documentTitle": "용어집",
+                        "outline": "## 사용하는 용어\n\n## 피하는 용어\n"
+                    },
+                    "style": {
+                        "title": "글쓰기 스타일 정하기",
+                        "text": "모든 글에 적용할 문법, 시제, 서식 규칙입니다.",
+                        "documentTitle": "글쓰기 스타일",
+                        "outline": "## 문법과 시제\n\n## 서식\n"
+                    }
                 }
             },
             "runsSummary": {

@@ -159,7 +159,7 @@ The classes that matter most for a blog, and how the runtime treats each:
 
 In a run that reads the knowledge base, `brand`, `legal`, `style` and `glossary` documents are **deterministically injected** under a size budget (the last document is cut when the block overflows); every other class, `personas` and `seo` included, is retrieved by similarity to the run's prompt, and every use is recorded as a citation you can audit afterwards.
 
-There is no "new document" button in the workbench today. Uploading and the chat rail are the two browser paths; from a script, MCP `kb.create` and `POST /api/works/:id/kb/documents` do the same job — see [How to: create a document without uploading a file](knowledge-base-and-memory.md#how-to-create-a-document-without-uploading-a-file).
+Press **New document** above the tree to write one in the browser; uploading a file and the chat rail create one too. From a script, MCP `kb.create` and `POST /api/works/:id/kb/documents` do the same job — see [How to: create a document without uploading a file](knowledge-base-and-memory.md#how-to-create-a-document-without-uploading-a-file).
 
 Everything you write here is committed to `.content/kb/` in the Work's data repository as a `<slug>.md` + `<slug>.yml` pair, so it is diffable and portable, and nothing is locked in. If you run an [Organization](../features/organizations.md), publish `legal`, `style` and `seo` once at the org level and every Work inherits them, with per-Work override.
 

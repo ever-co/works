@@ -11282,7 +11282,7 @@
                     "historyComingSoon": "Tampilan riwayat Git hadir di rilis Basis Pengetahuan berikutnya."
                 },
                 "addDoc": {
-                    "button": "+ Tambah",
+                    "button": "Dokumen baru",
                     "title": "Buat dokumen baru",
                     "subtitle": "Pilih kelas, beri nama dokumen, tambahkan deskripsi dan tag opsional. Editor akan terbuka setelah dibuat.",
                     "classLabel": "Kelas",
@@ -11577,6 +11577,40 @@
                     "citations": "Dikutip {count} kali",
                     "total": "{count} pengambilan dalam {days} hari terakhir",
                     "close": "Tutup"
+                },
+                "starters": {
+                    "heading": "Tuliskan apa yang harus diketahui Work ini",
+                    "lead": "Pilih topik. Dokumen terbuka dengan kerangka singkat untuk diisi.",
+                    "brand": {
+                        "title": "Tentukan suara merek Anda",
+                        "text": "Bagaimana Anda ingin terdengar: beberapa aturan dan contoh.",
+                        "documentTitle": "Suara merek",
+                        "outline": "## Gaya bicara kami\n\n## Kata yang kami gunakan\n\n## Kata yang kami hindari\n"
+                    },
+                    "legal": {
+                        "title": "Tambahkan teks hukum Anda",
+                        "text": "Kalimat yang harus tampil persis seperti yang ditulis, misalnya penafian.",
+                        "documentTitle": "Teks hukum",
+                        "outline": "## Penafian\n\n## Rincian perusahaan\n"
+                    },
+                    "personas": {
+                        "title": "Jelaskan pembeli Anda",
+                        "text": "Untuk siapa Anda menulis dan apa yang ingin mereka ketahui.",
+                        "documentTitle": "Pembeli kami",
+                        "outline": "## Siapa mereka\n\n## Apa yang mereka butuhkan\n\n## Apa yang menghalangi mereka membeli\n"
+                    },
+                    "glossary": {
+                        "title": "Daftarkan istilah Anda",
+                        "text": "Nama dan istilah yang harus selalu ditulis dengan cara yang sama.",
+                        "documentTitle": "Glosarium",
+                        "outline": "## Istilah yang kami gunakan\n\n## Istilah yang kami hindari\n"
+                    },
+                    "style": {
+                        "title": "Tetapkan gaya penulisan Anda",
+                        "text": "Aturan tata bahasa, kala, dan format untuk setiap teks.",
+                        "documentTitle": "Gaya penulisan",
+                        "outline": "## Tata bahasa dan kala\n\n## Format\n"
+                    }
                 }
             },
             "runsSummary": {

@@ -11282,7 +11282,7 @@
                     "historyComingSoon": "Chế độ xem lịch sử Git sẽ có trong bản cập nhật cơ sở tri thức tiếp theo."
                 },
                 "addDoc": {
-                    "button": "+ Thêm",
+                    "button": "Tài liệu mới",
                     "title": "Tạo tài liệu mới",
                     "subtitle": "Chọn lớp, đặt tên tài liệu, thêm mô tả và thẻ tùy chọn. Trình chỉnh sửa mở sau khi tạo.",
                     "classLabel": "Lớp",
@@ -11577,6 +11577,40 @@
                     "citations": "Được trích dẫn {count} lần",
                     "total": "{count} lượt truy xuất trong {days} ngày qua",
                     "close": "Đóng"
+                },
+                "starters": {
+                    "heading": "Ghi lại những gì Work này cần biết",
+                    "lead": "Chọn một chủ đề. Tài liệu sẽ mở ra với dàn ý ngắn để bạn điền vào.",
+                    "brand": {
+                        "title": "Xác định giọng điệu thương hiệu",
+                        "text": "Bạn muốn nói như thế nào: vài quy tắc và ví dụ.",
+                        "documentTitle": "Giọng điệu thương hiệu",
+                        "outline": "## Cách chúng tôi nói\n\n## Từ chúng tôi dùng\n\n## Từ chúng tôi tránh\n"
+                    },
+                    "legal": {
+                        "title": "Thêm văn bản pháp lý",
+                        "text": "Câu chữ phải xuất hiện đúng như đã viết, chẳng hạn tuyên bố miễn trừ trách nhiệm.",
+                        "documentTitle": "Văn bản pháp lý",
+                        "outline": "## Tuyên bố miễn trừ trách nhiệm\n\n## Thông tin công ty\n"
+                    },
+                    "personas": {
+                        "title": "Mô tả người mua của bạn",
+                        "text": "Bạn viết cho ai và họ muốn biết điều gì.",
+                        "documentTitle": "Người mua của chúng tôi",
+                        "outline": "## Họ là ai\n\n## Họ cần gì\n\n## Điều gì khiến họ chưa mua\n"
+                    },
+                    "glossary": {
+                        "title": "Liệt kê thuật ngữ của bạn",
+                        "text": "Tên và thuật ngữ phải luôn được viết theo cùng một cách.",
+                        "documentTitle": "Bảng thuật ngữ",
+                        "outline": "## Thuật ngữ chúng tôi dùng\n\n## Thuật ngữ chúng tôi tránh\n"
+                    },
+                    "style": {
+                        "title": "Đặt phong cách viết",
+                        "text": "Quy tắc ngữ pháp, thì và định dạng cho mọi văn bản.",
+                        "documentTitle": "Phong cách viết",
+                        "outline": "## Ngữ pháp và thì\n\n## Định dạng\n"
+                    }
                 }
             },
             "runsSummary": {

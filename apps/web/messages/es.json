@@ -11548,7 +11548,7 @@
                     "historyComingSoon": "La vista del historial de Git llegará en la próxima entrega de la base de conocimiento."
                 },
                 "addDoc": {
-                    "button": "+ Añadir",
+                    "button": "Nuevo documento",
                     "title": "Crear un nuevo documento",
                     "subtitle": "Elige una clase, dale nombre, añade descripción y etiquetas opcionales. El editor se abre al crear.",
                     "classLabel": "Clase",
@@ -11843,6 +11843,40 @@
                     "citations": "Citado {count}×",
                     "total": "Recuperaciones en los últimos {days} días: {count}",
                     "close": "Cerrar"
+                },
+                "starters": {
+                    "heading": "Escribe lo que este Work debe saber",
+                    "lead": "Elige un tema. El documento se abre con un breve esquema para rellenar.",
+                    "brand": {
+                        "title": "Define la voz de tu marca",
+                        "text": "Cómo quieres sonar: unas pocas reglas y ejemplos.",
+                        "documentTitle": "Voz de marca",
+                        "outline": "## Cómo hablamos\n\n## Palabras que usamos\n\n## Palabras que evitamos\n"
+                    },
+                    "legal": {
+                        "title": "Añade tu texto legal",
+                        "text": "Frases que deben aparecer tal como están escritas, por ejemplo un aviso legal.",
+                        "documentTitle": "Texto legal",
+                        "outline": "## Aviso legal\n\n## Datos de la empresa\n"
+                    },
+                    "personas": {
+                        "title": "Describe a tus compradores",
+                        "text": "Para quién escribes y qué quieren saber.",
+                        "documentTitle": "Nuestros compradores",
+                        "outline": "## Quiénes son\n\n## Qué necesitan\n\n## Qué les impide comprar\n"
+                    },
+                    "glossary": {
+                        "title": "Enumera tus términos",
+                        "text": "Nombres y términos que siempre deben escribirse igual.",
+                        "documentTitle": "Glosario",
+                        "outline": "## Términos que usamos\n\n## Términos que evitamos\n"
+                    },
+                    "style": {
+                        "title": "Fija tu estilo de escritura",
+                        "text": "Reglas de gramática, tiempos verbales y formato para cada texto.",
+                        "documentTitle": "Estilo de escritura",
+                        "outline": "## Gramática y tiempos verbales\n\n## Formato\n"
+                    }
                 }
             },
             "runsSummary": {

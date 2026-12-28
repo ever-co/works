@@ -11282,7 +11282,7 @@
                     "historyComingSoon": "Widok historii Git pojawi się w następnym wydaniu bazy wiedzy."
                 },
                 "addDoc": {
-                    "button": "+ Dodaj",
+                    "button": "Nowy dokument",
                     "title": "Utwórz nowy dokument",
                     "subtitle": "Wybierz klasę, nazwij dokument, dodaj opcjonalny opis i tagi. Edytor otworzy się po utworzeniu.",
                     "classLabel": "Klasa",
@@ -11577,6 +11577,40 @@
                     "citations": "Liczba cytowań: {count}",
                     "total": "Pobrania z ostatnich {days} dni: {count}",
                     "close": "Zamknij"
+                },
+                "starters": {
+                    "heading": "Zapisz, co ten Work powinien wiedzieć",
+                    "lead": "Wybierz temat. Dokument otworzy się z krótkim konspektem do uzupełnienia.",
+                    "brand": {
+                        "title": "Określ głos marki",
+                        "text": "Jak chcesz brzmieć: kilka zasad i przykładów.",
+                        "documentTitle": "Głos marki",
+                        "outline": "## Jak mówimy\n\n## Słowa, których używamy\n\n## Słowa, których unikamy\n"
+                    },
+                    "legal": {
+                        "title": "Dodaj tekst prawny",
+                        "text": "Sformułowania, które muszą pojawić się dokładnie tak, jak je zapisano, na przykład zastrzeżenie prawne.",
+                        "documentTitle": "Tekst prawny",
+                        "outline": "## Zastrzeżenie prawne\n\n## Dane firmy\n"
+                    },
+                    "personas": {
+                        "title": "Opisz swoich kupujących",
+                        "text": "Dla kogo piszesz i co te osoby chcą wiedzieć.",
+                        "documentTitle": "Nasi kupujący",
+                        "outline": "## Kim są\n\n## Czego potrzebują\n\n## Co powstrzymuje ich przed zakupem\n"
+                    },
+                    "glossary": {
+                        "title": "Spisz swoje terminy",
+                        "text": "Nazwy i terminy, które zawsze trzeba zapisywać tak samo.",
+                        "documentTitle": "Słownik",
+                        "outline": "## Terminy, których używamy\n\n## Terminy, których unikamy\n"
+                    },
+                    "style": {
+                        "title": "Ustal styl pisania",
+                        "text": "Zasady gramatyki, czasów i formatowania dla każdego tekstu.",
+                        "documentTitle": "Styl pisania",
+                        "outline": "## Gramatyka i czasy\n\n## Formatowanie\n"
+                    }
                 }
             },
             "runsSummary": {

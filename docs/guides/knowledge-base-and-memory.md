@@ -163,13 +163,14 @@ The right-hand panel saves each field on its own as you change it: class chips, 
 
 ### How to: create a document without uploading a file
 
-The workbench has no "+ New document" button today. Three paths do work, and all three land in the same place:
+Four paths work, and all four land in the same place:
 
-1. **From the chat rail**, on any page of that Work: _"create a KB document at `glossary/terms` in the glossary class titled Approved terminology"_ — the rail calls `create_kb_document`. Say the word "knowledge" or "document" in your message so the KB tools are gated into that turn.
-2. **From an external session over MCP**: `kb.create` with `workId`, `path`, `title`, `class` and a Markdown `body`.
-3. **Over REST**: `POST /api/works/:id/kb/documents` with the same four required fields.
+1. **In the workbench**: open **`/works/:id/kb`**, press **New document** above the tree, pick the class, name the document and press **Create document**. The editor opens on it. A Work without any document also shows starter cards (brand voice, legal text, your buyers, glossary, writing style) that fill in the class, a title and a short outline. You need to be able to edit the Work.
+2. **From the chat rail**, on any page of that Work: _"create a KB document at `glossary/terms` in the glossary class titled Approved terminology"_ — the rail calls `create_kb_document`. Say the word "knowledge" or "document" in your message so the KB tools are gated into that turn.
+3. **From an external session over MCP**: `kb.create` with `workId`, `path`, `title`, `class` and a Markdown `body`.
+4. **Over REST**: `POST /api/works/:id/kb/documents` with the same four required fields.
 
-The fourth way is the one you have already used: uploading a file, which creates the document as a side effect of extraction. A plain `.md` file is passed through verbatim, so "write it in your editor and drop it in" is a perfectly good authoring loop.
+The fifth way is the one you have already used: uploading a file, which creates the document as a side effect of extraction. A plain `.md` file is passed through verbatim, so "write it in your editor and drop it in" is a perfectly good authoring loop.
 
 Every one of them writes `.content/kb/<class>/<slug>.md` plus its `.yml` sidecar into the Work's Git data repository and indexes the body for retrieval, so a document created from a script is indistinguishable from one typed in the browser.
 
@@ -382,7 +383,6 @@ The CLI deliberately ships no `create` or `update` — Markdown bodies are miser
 
 Being straight about the edges:
 
-- **There is no "+ New document" button in the workbench.** Upload, chat, MCP and REST all create documents; the button does not exist yet.
 - **A rename leaves behind the links it could not reach.** Rename and Duplicate work from the tree's context menu, and a rename rewrites the links other documents carry to the old path. A document deleted, locked or busy while the move ran keeps its old link; the warning after the rename names it, so fix those by hand.
 - **The palette search goes semantic only once the Work has embeddings.** Cmd+K runs the same document search as the API: a text match blended with semantic similarity by RRF. With no embeddings yet (no embedding provider, or nothing indexed), it is a text search alone.
 - **There is no `/orgs/:id/kb` screen.** Organization-level documents come from a Memory upload or from the API.

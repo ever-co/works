@@ -218,7 +218,7 @@ A landing page is the surface where tone matters most, and the knowledge base is
 
 ### Load the Memory tab with copy guidance
 
-Open `/works/:id/kb` and drop your copy files into the upload zone — a plain `.md` file is passed through verbatim. To create a document without a file, use one of the three paths in [Knowledge Base and Memory → How to: create a document without uploading a file](./knowledge-base-and-memory.md#how-to-create-a-document-without-uploading-a-file). Classify each document — the class is what decides how Agents use it:
+Open `/works/:id/kb` and drop your copy files into the upload zone — a plain `.md` file is passed through verbatim. To create a document without a file, press **New document** above the tree, or use one of the other paths in [Knowledge Base and Memory → How to: create a document without uploading a file](./knowledge-base-and-memory.md#how-to-create-a-document-without-uploading-a-file). Classify each document — the class is what decides how Agents use it:
 
 | Class      | What to put there for a landing page                           | How Agents treat it                       |
 | ---------- | -------------------------------------------------------------- | ----------------------------------------- |

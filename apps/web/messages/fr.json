@@ -11548,7 +11548,7 @@
                     "historyComingSoon": "L'historique Git arrivera dans la prochaine version de la base de connaissances."
                 },
                 "addDoc": {
-                    "button": "+ Ajouter",
+                    "button": "Nouveau document",
                     "title": "Créer un nouveau document",
                     "subtitle": "Choisissez une classe, nommez le document, ajoutez une description et des étiquettes facultatives. L'éditeur s'ouvre après la création.",
                     "classLabel": "Classe",
@@ -11843,6 +11843,40 @@
                     "citations": "Cité {count} fois",
                     "total": "Récupérations sur les {days} derniers jours : {count}",
                     "close": "Fermer"
+                },
+                "starters": {
+                    "heading": "Notez ce que ce Work doit savoir",
+                    "lead": "Choisissez un sujet. Le document s'ouvre avec un court plan à compléter.",
+                    "brand": {
+                        "title": "Définissez la voix de votre marque",
+                        "text": "Le ton que vous voulez : quelques règles et exemples.",
+                        "documentTitle": "Voix de la marque",
+                        "outline": "## Notre ton\n\n## Les mots que nous utilisons\n\n## Les mots que nous évitons\n"
+                    },
+                    "legal": {
+                        "title": "Ajoutez votre texte juridique",
+                        "text": "Des formulations à reprendre mot pour mot, comme une clause de non-responsabilité.",
+                        "documentTitle": "Texte juridique",
+                        "outline": "## Clause de non-responsabilité\n\n## Informations sur l'entreprise\n"
+                    },
+                    "personas": {
+                        "title": "Décrivez vos acheteurs",
+                        "text": "Pour qui vous écrivez et ce que ces personnes veulent savoir.",
+                        "documentTitle": "Nos acheteurs",
+                        "outline": "## Qui ils sont\n\n## Ce dont ils ont besoin\n\n## Ce qui les empêche d'acheter\n"
+                    },
+                    "glossary": {
+                        "title": "Listez vos termes",
+                        "text": "Des noms et des termes à toujours écrire de la même façon.",
+                        "documentTitle": "Glossaire",
+                        "outline": "## Termes que nous utilisons\n\n## Termes que nous évitons\n"
+                    },
+                    "style": {
+                        "title": "Fixez votre style d'écriture",
+                        "text": "Règles de grammaire, de temps et de mise en forme pour chaque texte.",
+                        "documentTitle": "Style d'écriture",
+                        "outline": "## Grammaire et temps\n\n## Mise en forme\n"
+                    }
                 }
             },
             "runsSummary": {
