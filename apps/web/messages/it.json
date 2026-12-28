@@ -6224,6 +6224,54 @@
                     "mayHaveChanged": "La fatturazione non ha risposto in tempo. La modifica potrebbe essere andata comunque a buon fine, quindi controlla la tua pagina di fatturazione prima di riprovare."
                 }
             },
+            "creditPriceList": {
+                "title": "Listino prezzi",
+                "subtitle": "Che cosa compra un credito e quanto costa ogni tipo di chiamata. Qui non si può acquistare nulla.",
+                "link": "Vedi che cosa compra un credito",
+                "loadError": "Impossibile caricare il listino prezzi.",
+                "version": "Versione {version}, in vigore dal {date}",
+                "versionOnly": "Versione {version}",
+                "rateTitle": "Quanto vale un credito",
+                "daily": "Gratis ogni giorno: {credits}",
+                "dailyHint": "Ogni giorno il tuo saldo viene portato a questa quantità. Se è già più alto resta com’è.",
+                "packsTitle": "Pacchetti di crediti",
+                "pricesTitle": "Quanto costa ogni tipo di chiamata",
+                "reference": "I prezzi fissi qui sotto sono un riferimento, non l’addebito. Ogni esecuzione viene addebitata per quanto è costata davvero al fornitore, convertito in crediti.",
+                "charged": "I prezzi fissi qui sotto sono quelli che ti vengono addebitati. Un risultato in cache o una chiamata non riuscita non costa nulla.",
+                "conversion": "Quando un fornitore addebita {amount} per una chiamata, vengono scalati {credits}.",
+                "conversionWithMargin": "Quando un fornitore addebita {amount} per una chiamata, vengono scalati {credits}, incluso un margine di servizio del {margin}%.",
+                "providerCost": "Quanto addebita il fornitore",
+                "ownAccounts": "Le chiamate con le tue chiavi o sui tuoi computer non consumano mai crediti.",
+                "earlierVersions": "Le chiamate fatte con una versione precedente mantengono il prezzo di allora.",
+                "modelCosts": "Vedi quanto ti è costato ogni modello",
+                "searchLabel": "Cerca nel listino prezzi",
+                "noMatch": "Nel listino prezzi non c’è nulla che corrisponda a “{query}”.",
+                "clearSearch": "Cancella ricerca",
+                "retry": "Riprova",
+                "credits": "{count, plural, one {# credito} other {# crediti}}",
+                "groups": {
+                    "research": "Ricerca",
+                    "data": "Dati",
+                    "tools": "Strumenti",
+                    "models": "Modelli",
+                    "hosting": "Hosting",
+                    "other": "Altro"
+                },
+                "calls": {
+                    "webSearch": "Ricerca web",
+                    "pageContent": "Lettura di una pagina",
+                    "screenshot": "Schermata",
+                    "metrics": "Lettura dei dati di un servizio collegato",
+                    "toolCall": "Uso di uno strumento collegato",
+                    "managedModels": "Modelli forniti dalla piattaforma"
+                },
+                "per": {
+                    "query": "per ricerca",
+                    "page": "per pagina",
+                    "capture": "per schermata",
+                    "call": "per chiamata"
+                }
+            },
             "usage": {
                 "title": "Utilizzo e crediti",
                 "subtitle": "Dove sono finiti i tuoi crediti e la tua spesa: per giorno, modello, agente e Work.",

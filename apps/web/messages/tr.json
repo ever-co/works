@@ -6224,6 +6224,54 @@
                     "mayHaveChanged": "Faturalama zamanında yanıt vermedi. Değişiklik yine de yapılmış olabilir, bu yüzden tekrar denemeden önce faturalama sayfanızı kontrol edin."
                 }
             },
+            "creditPriceList": {
+                "title": "Fiyat listesi",
+                "subtitle": "Bir kredinin ne satın aldığı ve her çağrı türünün ne kadar tuttuğu. Burada hiçbir şey satın alınamaz.",
+                "link": "Bir kredinin ne satın aldığını görün",
+                "loadError": "Fiyat listesi yüklenemedi.",
+                "version": "Sürüm {version}, {date} tarihinden beri geçerli",
+                "versionOnly": "Sürüm {version}",
+                "rateTitle": "Bir kredinin değeri",
+                "daily": "Her gün ücretsiz: {credits}",
+                "dailyHint": "Bakiyeniz her gün bu miktara tamamlanır. Zaten daha yüksek olan bakiye olduğu gibi kalır.",
+                "packsTitle": "Kredi paketleri",
+                "pricesTitle": "Her çağrı türünün maliyeti",
+                "reference": "Aşağıdaki sabit fiyatlar bilgi içindir, tahsil edilmez. Her çalıştırma, sağlayıcının gerçek maliyeti krediye çevrilerek ücretlendirilir.",
+                "charged": "Sizden aşağıdaki sabit fiyatlar tahsil edilir. Önbellekten gelen sonuç veya başarısız çağrı ücretsizdir.",
+                "conversion": "Bir sağlayıcı bir çağrı için {amount} aldığında {credits} harcanır.",
+                "conversionWithMargin": "Bir sağlayıcı bir çağrı için {amount} aldığında, %{margin} hizmet payı dahil {credits} harcanır.",
+                "providerCost": "Sağlayıcının aldığı tutar",
+                "ownAccounts": "Kendi anahtarlarınızla veya kendi bilgisayarlarınızda yapılan çağrılar hiç kredi harcamaz.",
+                "earlierVersions": "Önceki bir sürümde yapılan çağrılar o zamanki fiyatını korur.",
+                "modelCosts": "Her modelin size ne kadara mal olduğunu görün",
+                "searchLabel": "Fiyat listesinde ara",
+                "noMatch": "Fiyat listesinde “{query}” ile eşleşen bir şey yok.",
+                "clearSearch": "Aramayı temizle",
+                "retry": "Tekrar dene",
+                "credits": "{count, plural, one {# kredi} other {# kredi}}",
+                "groups": {
+                    "research": "Araştırma",
+                    "data": "Veri",
+                    "tools": "Araçlar",
+                    "models": "Modeller",
+                    "hosting": "Barındırma",
+                    "other": "Diğer"
+                },
+                "calls": {
+                    "webSearch": "Web araması",
+                    "pageContent": "Sayfa okuma",
+                    "screenshot": "Ekran görüntüsü",
+                    "metrics": "Bağlı bir hizmetten rakam okuma",
+                    "toolCall": "Bağlı bir aracı kullanma",
+                    "managedModels": "Platformun sunduğu modeller"
+                },
+                "per": {
+                    "query": "arama başına",
+                    "page": "sayfa başına",
+                    "capture": "ekran görüntüsü başına",
+                    "call": "çağrı başına"
+                }
+            },
             "usage": {
                 "title": "Kullanım ve Krediler",
                 "subtitle": "Kredilerinizin ve harcamanızın nereye gittiği: güne, modele, ajana ve Work’e göre.",

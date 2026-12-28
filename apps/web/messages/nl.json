@@ -6224,6 +6224,54 @@
                     "mayHaveChanged": "Facturering reageerde niet op tijd. De wijziging kan toch zijn doorgevoerd, dus controleer je factureringspagina voordat je het opnieuw probeert."
                 }
             },
+            "creditPriceList": {
+                "title": "Prijslijst",
+                "subtitle": "Wat een credit waard is en wat elk soort aanroep kost. Hier kun je niets kopen.",
+                "link": "Bekijk wat een credit waard is",
+                "loadError": "De prijslijst kon niet worden geladen.",
+                "version": "Versie {version}, geldig sinds {date}",
+                "versionOnly": "Versie {version}",
+                "rateTitle": "Wat een credit waard is",
+                "daily": "Elke dag gratis: {credits}",
+                "dailyHint": "Elke dag wordt je saldo aangevuld tot dit aantal. Een saldo dat al hoger is, blijft zoals het is.",
+                "packsTitle": "Creditpakketten",
+                "pricesTitle": "Wat elk soort aanroep kost",
+                "reference": "De vaste prijzen hieronder zijn een richtlijn en worden niet in rekening gebracht. Voor elke run betaal je wat de aanbieder werkelijk rekende, omgezet in credits.",
+                "charged": "De vaste prijzen hieronder worden je in rekening gebracht. Een resultaat uit de cache of een mislukte aanroep kost niets.",
+                "conversion": "Rekent een aanbieder {amount} voor een aanroep, dan kost dat {credits}.",
+                "conversionWithMargin": "Rekent een aanbieder {amount} voor een aanroep, dan kost dat {credits}, inclusief een servicemarge van {margin}%.",
+                "providerCost": "Wat de aanbieder rekent",
+                "ownAccounts": "Aanroepen met je eigen sleutels of op je eigen computers kosten nooit credits.",
+                "earlierVersions": "Aanroepen onder een eerdere versie houden de prijs die ze toen hadden.",
+                "modelCosts": "Bekijk wat elk model je heeft gekost",
+                "searchLabel": "Zoeken in de prijslijst",
+                "noMatch": "Niets in de prijslijst komt overeen met “{query}”.",
+                "clearSearch": "Zoekopdracht wissen",
+                "retry": "Opnieuw proberen",
+                "credits": "{count, plural, one {# credit} other {# credits}}",
+                "groups": {
+                    "research": "Onderzoek",
+                    "data": "Gegevens",
+                    "tools": "Hulpmiddelen",
+                    "models": "Modellen",
+                    "hosting": "Hosting",
+                    "other": "Overig"
+                },
+                "calls": {
+                    "webSearch": "Zoeken op het web",
+                    "pageContent": "Een pagina lezen",
+                    "screenshot": "Schermafbeelding",
+                    "metrics": "Cijfers lezen uit een gekoppelde dienst",
+                    "toolCall": "Een gekoppeld hulpmiddel gebruiken",
+                    "managedModels": "Modellen die het platform levert"
+                },
+                "per": {
+                    "query": "per zoekopdracht",
+                    "page": "per pagina",
+                    "capture": "per schermafbeelding",
+                    "call": "per aanroep"
+                }
+            },
             "usage": {
                 "title": "Gebruik & credits",
                 "subtitle": "Waar je credits en uitgaven naartoe gingen: per dag, model, agent en Work.",

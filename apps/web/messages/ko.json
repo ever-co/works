@@ -6224,6 +6224,54 @@
                     "mayHaveChanged": "결제 서비스가 제때 응답하지 않았습니다. 변경이 이미 처리되었을 수 있으니 다시 시도하기 전에 결제 페이지를 확인하세요."
                 }
             },
+            "creditPriceList": {
+                "title": "가격표",
+                "subtitle": "크레딧 하나로 무엇을 할 수 있는지, 호출 종류마다 비용이 얼마인지 보여 줍니다. 여기서는 아무것도 구매할 수 없습니다.",
+                "link": "크레딧 하나의 가치 보기",
+                "loadError": "가격표를 불러오지 못했습니다.",
+                "version": "버전 {version}, {date}부터 적용",
+                "versionOnly": "버전 {version}",
+                "rateTitle": "크레딧 하나의 가치",
+                "daily": "매일 무료: {credits}",
+                "dailyHint": "매일 잔액이 이 수량까지 채워집니다. 이미 더 많은 잔액은 그대로 유지됩니다.",
+                "packsTitle": "크레딧 팩",
+                "pricesTitle": "호출 종류별 비용",
+                "reference": "아래 고정 가격은 참고용이며 실제로 청구되지 않습니다. 각 실행에는 제공업체의 실제 비용이 크레딧으로 환산되어 청구됩니다.",
+                "charged": "아래 고정 가격이 그대로 청구됩니다. 캐시된 결과나 실패한 호출에는 비용이 들지 않습니다.",
+                "conversion": "제공업체가 호출 한 번에 {amount}를 청구하면 {credits}이 사용됩니다.",
+                "conversionWithMargin": "제공업체가 호출 한 번에 {amount}를 청구하면 서비스 마진 {margin}%를 포함해 {credits}이 사용됩니다.",
+                "providerCost": "제공업체가 청구하는 금액",
+                "ownAccounts": "내 키를 쓰거나 내 컴퓨터에서 실행한 호출은 크레딧을 사용하지 않습니다.",
+                "earlierVersions": "이전 버전에서 이루어진 호출은 당시 가격을 그대로 유지합니다.",
+                "modelCosts": "모델별로 든 비용 보기",
+                "searchLabel": "가격표에서 검색",
+                "noMatch": "가격표에 “{query}”와 일치하는 항목이 없습니다.",
+                "clearSearch": "검색 지우기",
+                "retry": "다시 시도",
+                "credits": "{count, plural, other {#크레딧}}",
+                "groups": {
+                    "research": "리서치",
+                    "data": "데이터",
+                    "tools": "도구",
+                    "models": "모델",
+                    "hosting": "호스팅",
+                    "other": "기타"
+                },
+                "calls": {
+                    "webSearch": "웹 검색",
+                    "pageContent": "페이지 읽기",
+                    "screenshot": "스크린샷",
+                    "metrics": "연결된 서비스에서 수치 읽기",
+                    "toolCall": "연결된 도구 사용",
+                    "managedModels": "플랫폼이 제공하는 모델"
+                },
+                "per": {
+                    "query": "검색당",
+                    "page": "페이지당",
+                    "capture": "스크린샷당",
+                    "call": "호출당"
+                }
+            },
             "usage": {
                 "title": "사용량 및 크레딧",
                 "subtitle": "크레딧과 지출이 어디에 쓰였는지 일별, 모델별, 에이전트별, Work별로 보여 줍니다.",

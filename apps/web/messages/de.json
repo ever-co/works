@@ -6465,6 +6465,54 @@
                     "mayHaveChanged": "Die Abrechnung hat nicht rechtzeitig geantwortet. Die Änderung kann trotzdem übernommen worden sein. Prüfen Sie daher Ihre Abrechnungsseite, bevor Sie es noch einmal versuchen."
                 }
             },
+            "creditPriceList": {
+                "title": "Preisliste",
+                "subtitle": "Was ein Credit wert ist und was jede Art von Aufruf kostet. Hier kann nichts gekauft werden.",
+                "link": "Was ein Credit wert ist",
+                "loadError": "Die Preisliste konnte nicht geladen werden.",
+                "version": "Version {version}, gültig seit {date}",
+                "versionOnly": "Version {version}",
+                "rateTitle": "Was ein Credit wert ist",
+                "daily": "Jeden Tag kostenlos: {credits}",
+                "dailyHint": "Jeden Tag wird Ihr Guthaben auf diesen Betrag aufgefüllt. Ein höheres Guthaben bleibt unverändert.",
+                "packsTitle": "Credit-Pakete",
+                "pricesTitle": "Was jede Art von Aufruf kostet",
+                "reference": "Die festen Preise unten dienen nur als Orientierung und werden nicht berechnet. Jeder Lauf kostet das, was der Anbieter tatsächlich verlangt hat, umgerechnet in Credits.",
+                "charged": "Die festen Preise unten werden Ihnen berechnet. Ein Ergebnis aus dem Zwischenspeicher oder ein fehlgeschlagener Aufruf kostet nichts.",
+                "conversion": "Berechnet ein Anbieter {amount} für einen Aufruf, kostet das {credits}.",
+                "conversionWithMargin": "Berechnet ein Anbieter {amount} für einen Aufruf, kostet das {credits}, einschließlich einer Servicemarge von {margin} %.",
+                "providerCost": "Was der Anbieter berechnet",
+                "ownAccounts": "Aufrufe mit eigenen Schlüsseln oder auf eigenen Computern kosten keine Credits.",
+                "earlierVersions": "Aufrufe unter einer früheren Version behalten ihren damaligen Preis.",
+                "modelCosts": "Ansehen, was jedes Modell Sie gekostet hat",
+                "searchLabel": "Preisliste durchsuchen",
+                "noMatch": "Nichts in der Preisliste passt zu „{query}“.",
+                "clearSearch": "Suche löschen",
+                "retry": "Erneut versuchen",
+                "credits": "{count, plural, one {# Credit} other {# Credits}}",
+                "groups": {
+                    "research": "Recherche",
+                    "data": "Daten",
+                    "tools": "Werkzeuge",
+                    "models": "Modelle",
+                    "hosting": "Hosting",
+                    "other": "Sonstiges"
+                },
+                "calls": {
+                    "webSearch": "Websuche",
+                    "pageContent": "Eine Seite lesen",
+                    "screenshot": "Bildschirmfoto",
+                    "metrics": "Zahlen aus einem verbundenen Dienst lesen",
+                    "toolCall": "Ein verbundenes Werkzeug nutzen",
+                    "managedModels": "Von der Plattform bereitgestellte Modelle"
+                },
+                "per": {
+                    "query": "pro Suche",
+                    "page": "pro Seite",
+                    "capture": "pro Bildschirmfoto",
+                    "call": "pro Aufruf"
+                }
+            },
             "usage": {
                 "title": "Nutzung & Credits",
                 "subtitle": "Wofür Ihre Credits und Ausgaben verwendet wurden: nach Tag, Modell, Agent und Work.",

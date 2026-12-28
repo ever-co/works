@@ -6465,6 +6465,54 @@
                     "mayHaveChanged": "La facturation n'a pas répondu à temps. La modification a peut-être quand même été prise en compte. Consultez donc votre page de facturation avant de réessayer."
                 }
             },
+            "creditPriceList": {
+                "title": "Liste des prix",
+                "subtitle": "Ce que vaut un crédit et ce que coûte chaque type d’appel. Rien ne s’achète ici.",
+                "link": "Voir ce que vaut un crédit",
+                "loadError": "La liste des prix n’a pas pu être chargée.",
+                "version": "Version {version}, en vigueur depuis le {date}",
+                "versionOnly": "Version {version}",
+                "rateTitle": "Ce que vaut un crédit",
+                "daily": "Offerts chaque jour : {credits}",
+                "dailyHint": "Chaque jour, votre solde est complété jusqu’à ce montant. Un solde déjà plus élevé reste inchangé.",
+                "packsTitle": "Packs de crédits",
+                "pricesTitle": "Ce que coûte chaque type d’appel",
+                "reference": "Les prix fixes ci-dessous sont donnés à titre de référence et ne sont pas facturés. Chaque exécution est facturée selon le coût réel du fournisseur, converti en crédits.",
+                "charged": "Les prix fixes ci-dessous sont ceux qui vous sont facturés. Un résultat en cache ou un appel échoué ne coûte rien.",
+                "conversion": "Quand un fournisseur facture {amount} pour un appel, cela consomme {credits}.",
+                "conversionWithMargin": "Quand un fournisseur facture {amount} pour un appel, cela consomme {credits}, marge de service de {margin} % comprise.",
+                "providerCost": "Ce que facture le fournisseur",
+                "ownAccounts": "Les appels avec vos propres clés ou sur vos propres ordinateurs ne consomment jamais de crédits.",
+                "earlierVersions": "Les appels effectués sous une version antérieure gardent le prix qu’ils avaient alors.",
+                "modelCosts": "Voir ce que chaque modèle vous a coûté",
+                "searchLabel": "Rechercher dans la liste des prix",
+                "noMatch": "Rien dans la liste des prix ne correspond à « {query} ».",
+                "clearSearch": "Effacer la recherche",
+                "retry": "Réessayer",
+                "credits": "{count, plural, one {# crédit} other {# crédits}}",
+                "groups": {
+                    "research": "Recherche",
+                    "data": "Données",
+                    "tools": "Outils",
+                    "models": "Modèles",
+                    "hosting": "Hébergement",
+                    "other": "Autres"
+                },
+                "calls": {
+                    "webSearch": "Recherche web",
+                    "pageContent": "Lecture d’une page",
+                    "screenshot": "Capture d’écran",
+                    "metrics": "Lecture des chiffres d’un service connecté",
+                    "toolCall": "Utilisation d’un outil connecté",
+                    "managedModels": "Modèles fournis par la plateforme"
+                },
+                "per": {
+                    "query": "par recherche",
+                    "page": "par page",
+                    "capture": "par capture",
+                    "call": "par appel"
+                }
+            },
             "usage": {
                 "title": "Utilisation et crédits",
                 "subtitle": "Où sont passés vos crédits et vos dépenses : par jour, modèle, agent et Work.",

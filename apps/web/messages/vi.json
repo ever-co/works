@@ -6224,6 +6224,54 @@
                     "mayHaveChanged": "Hệ thống thanh toán không phản hồi kịp. Thay đổi có thể vẫn đã được thực hiện, vì vậy hãy kiểm tra trang thanh toán của bạn trước khi thử lại."
                 }
             },
+            "creditPriceList": {
+                "title": "Bảng giá",
+                "subtitle": "Một tín dụng mua được gì và mỗi loại lệnh gọi tốn bao nhiêu. Không thể mua gì ở đây.",
+                "link": "Xem một tín dụng mua được gì",
+                "loadError": "Không thể tải bảng giá.",
+                "version": "Phiên bản {version}, có hiệu lực từ {date}",
+                "versionOnly": "Phiên bản {version}",
+                "rateTitle": "Giá trị của một tín dụng",
+                "daily": "Miễn phí mỗi ngày: {credits}",
+                "dailyHint": "Mỗi ngày số dư của bạn được nạp đến mức này. Số dư đã cao hơn thì giữ nguyên.",
+                "packsTitle": "Gói tín dụng",
+                "pricesTitle": "Mỗi loại lệnh gọi tốn bao nhiêu",
+                "reference": "Các mức giá cố định bên dưới chỉ để tham khảo, không phải số tiền bị tính. Mỗi lần chạy được tính theo chi phí thực tế của nhà cung cấp, quy đổi thành tín dụng.",
+                "charged": "Bạn bị tính đúng các mức giá cố định bên dưới. Kết quả từ bộ nhớ đệm hoặc lệnh gọi thất bại không tốn gì.",
+                "conversion": "Khi nhà cung cấp tính {amount} cho một lệnh gọi, {credits} sẽ được dùng.",
+                "conversionWithMargin": "Khi nhà cung cấp tính {amount} cho một lệnh gọi, {credits} sẽ được dùng, đã gồm {margin}% phí dịch vụ.",
+                "providerCost": "Theo mức nhà cung cấp tính",
+                "ownAccounts": "Lệnh gọi bằng khóa của bạn hoặc trên máy tính của bạn không bao giờ tốn tín dụng.",
+                "earlierVersions": "Lệnh gọi thực hiện ở phiên bản trước giữ nguyên giá lúc đó.",
+                "modelCosts": "Xem mỗi mô hình đã tốn của bạn bao nhiêu",
+                "searchLabel": "Tìm trong bảng giá",
+                "noMatch": "Không có mục nào trong bảng giá khớp với “{query}”.",
+                "clearSearch": "Xóa tìm kiếm",
+                "retry": "Thử lại",
+                "credits": "{count, plural, other {# tín dụng}}",
+                "groups": {
+                    "research": "Nghiên cứu",
+                    "data": "Dữ liệu",
+                    "tools": "Công cụ",
+                    "models": "Mô hình",
+                    "hosting": "Lưu trữ web",
+                    "other": "Khác"
+                },
+                "calls": {
+                    "webSearch": "Tìm kiếm web",
+                    "pageContent": "Đọc một trang",
+                    "screenshot": "Ảnh chụp màn hình",
+                    "metrics": "Đọc số liệu từ dịch vụ đã kết nối",
+                    "toolCall": "Dùng công cụ đã kết nối",
+                    "managedModels": "Mô hình do nền tảng cung cấp"
+                },
+                "per": {
+                    "query": "mỗi lần tìm",
+                    "page": "mỗi trang",
+                    "capture": "mỗi ảnh chụp",
+                    "call": "mỗi lệnh gọi"
+                }
+            },
             "usage": {
                 "title": "Mức sử dụng và tín dụng",
                 "subtitle": "Tín dụng và chi tiêu của bạn đã dùng vào đâu: theo ngày, mô hình, Agent và Work.",

@@ -6224,6 +6224,54 @@
                     "mayHaveChanged": "Penagihan tidak merespons tepat waktu. Perubahannya mungkin tetap berhasil, jadi periksa halaman penagihan Anda sebelum mencoba lagi."
                 }
             },
+            "creditPriceList": {
+                "title": "Daftar harga",
+                "subtitle": "Apa yang didapat dari satu kredit dan berapa biaya setiap jenis panggilan. Tidak ada yang bisa dibeli di sini.",
+                "link": "Lihat apa yang didapat dari satu kredit",
+                "loadError": "Daftar harga tidak dapat dimuat.",
+                "version": "Versi {version}, berlaku sejak {date}",
+                "versionOnly": "Versi {version}",
+                "rateTitle": "Nilai satu kredit",
+                "daily": "Gratis setiap hari: {credits}",
+                "dailyHint": "Setiap hari saldo Anda diisi hingga jumlah ini. Saldo yang sudah lebih tinggi tidak berubah.",
+                "packsTitle": "Paket kredit",
+                "pricesTitle": "Biaya setiap jenis panggilan",
+                "reference": "Harga tetap di bawah ini hanya sebagai acuan dan tidak ditagihkan. Setiap proses ditagih sebesar biaya penyedia yang sebenarnya, dikonversi menjadi kredit.",
+                "charged": "Harga tetap di bawah ini adalah yang ditagihkan kepada Anda. Hasil dari cache atau panggilan yang gagal tidak dikenai biaya.",
+                "conversion": "Saat penyedia mengenakan {amount} untuk satu panggilan, {credits} terpakai.",
+                "conversionWithMargin": "Saat penyedia mengenakan {amount} untuk satu panggilan, {credits} terpakai, termasuk margin layanan {margin}%.",
+                "providerCost": "Sebesar yang dikenakan penyedia",
+                "ownAccounts": "Panggilan dengan kunci Anda sendiri atau di komputer Anda sendiri tidak pernah memakai kredit.",
+                "earlierVersions": "Panggilan yang dibuat pada versi sebelumnya tetap memakai harga saat itu.",
+                "modelCosts": "Lihat biaya setiap model bagi Anda",
+                "searchLabel": "Cari di daftar harga",
+                "noMatch": "Tidak ada di daftar harga yang cocok dengan “{query}”.",
+                "clearSearch": "Bersihkan pencarian",
+                "retry": "Coba lagi",
+                "credits": "{count, plural, other {# kredit}}",
+                "groups": {
+                    "research": "Riset",
+                    "data": "Data",
+                    "tools": "Alat",
+                    "models": "Model",
+                    "hosting": "Hosting",
+                    "other": "Lainnya"
+                },
+                "calls": {
+                    "webSearch": "Pencarian web",
+                    "pageContent": "Membaca halaman",
+                    "screenshot": "Tangkapan layar",
+                    "metrics": "Membaca angka dari layanan yang terhubung",
+                    "toolCall": "Memakai alat yang terhubung",
+                    "managedModels": "Model yang disediakan platform"
+                },
+                "per": {
+                    "query": "per pencarian",
+                    "page": "per halaman",
+                    "capture": "per tangkapan layar",
+                    "call": "per panggilan"
+                }
+            },
             "usage": {
                 "title": "Penggunaan & Kredit",
                 "subtitle": "Ke mana kredit dan pengeluaran Anda digunakan: per hari, model, agen, dan Work.",
