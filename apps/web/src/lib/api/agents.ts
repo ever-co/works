@@ -427,8 +427,10 @@ export interface AgentImportResult {
     conflictResolution: 'none' | 'skipped' | 'overwritten' | 'renamed';
     originalSlug: string;
     finalSlug: string;
-    /** Parts of the file that were left out. Today that is the schedule only. */
+    /** Parts of the file that were left out, one sentence each. */
     warnings?: string[];
+    /** The same parts by name. An older API sends no names, and warned about the schedule only. */
+    leftOut?: Array<'schedule' | 'memberships'>;
 }
 
 /**

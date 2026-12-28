@@ -3222,6 +3222,7 @@
                 "replaced": "{name} foi substituído pelo arquivo.",
                 "scheduleLeftOut": "O agendamento dele não pôde ser usado e ficou de fora. Defina um novo nas configurações.",
                 "scheduleKept": "O agendamento do arquivo não pôde ser usado, por isso o do Agente continua como estava.",
+                "teamsNotUpdated": "As equipes às quais ele pertence não foram atualizadas. Importe o arquivo de novo e escolha substituir o agente.",
                 "refusal": {
                     "nameTaken": "Já existe um Agente com este nome, por isso nada foi importado. Escolha o que acontece com um nome já usado.",
                     "placeMissing": "Esta Missão, Ideia ou Work não foi encontrada ou não é sua. Escolha outro lugar.",
