@@ -159,7 +159,9 @@ describe('Hosted Work SI', () => {
         ]);
         const digest = candidate(client.binding(work).scope, seed).digest;
         const publish = (id: string) =>
-            client.activate(work, 'manager', { ...grant, digest, profile: id }, async () => seed);
+            client.activate(work, 'manager', { ...grant, digest, profile: id }, () =>
+                Promise.resolve(seed),
+            );
         await expect(publish('draft')).rejects.toThrow();
         await expect(publish('pending')).rejects.toThrow();
         config.WORK_SI_TOKEN_PENDING = 'p'.repeat(40);

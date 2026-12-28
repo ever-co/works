@@ -12,7 +12,9 @@ const actions = vi.hoisted(() => ({
 vi.mock('@/app/actions/dashboard/work-si', () => actions);
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 vi.mock('@/components/ui/button', () => ({
-    Button: ({ loading: _, ...props }: Record<string, unknown>) => <button {...props} />,
+    Button: ({ loading, ...props }: Record<string, unknown>) => (
+        <button {...props} aria-busy={Boolean(loading)} />
+    ),
 }));
 vi.mock('./WorkSiReports', () => ({ WorkSiReports: () => null }));
 vi.mock('./WorkSiTrainingReview', () => ({ WorkSiTrainingReview: () => null }));
