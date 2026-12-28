@@ -243,6 +243,11 @@ describe('screens registry', () => {
         expect(byId.get('catalog.workflows')?.breadcrumb?.(t)).toEqual(['Catalog']);
     });
 
+    it("reaches the full What's new page", () => {
+        const hrefs = DASHBOARD_SCREENS.map((screen) => screen.href);
+        expect(hrefs).toContain('/whats-new');
+    });
+
     it('has unique ids', () => {
         const ids = screensFor('/works/w1').map((screen) => screen.id);
         expect(new Set(ids).size).toBe(ids.length);
