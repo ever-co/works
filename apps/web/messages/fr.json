@@ -6060,7 +6060,7 @@
                     "signOutOthers": "Déconnecter partout ailleurs",
                     "onlyHere": "Vous n’êtes connecté nulle part ailleurs.",
                     "notAllListed": "Les {shown} derniers utilisés sont affichés. {total} sont ouverts au total.",
-                    "confirmOneTitle": "Déconnecter cet appareil ?",
+                    "confirmOneTitle": "Déconnecter {place} ?",
                     "confirmOneBody": "{place} est déconnecté immédiatement. Le travail déjà enregistré est conservé. Si vous avez perdu l’appareil, changez aussi votre mot de passe.",
                     "confirmOthersTitle": "Déconnecter partout ailleurs ?",
                     "confirmOthersBody": "Tous les autres navigateurs et applications sont déconnectés immédiatement. Vous restez connecté ici.",

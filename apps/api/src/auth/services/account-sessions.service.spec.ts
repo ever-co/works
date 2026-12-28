@@ -131,6 +131,15 @@ describe('AccountSessionsService', () => {
         expect(await openSessionIds()).toEqual(['laptop', 'of-marie']);
     });
 
+    it('counts only sessions that were still open', async () => {
+        await addSession('laptop', 'tom');
+        await addSession('phone', 'tom');
+        await addSession('last-year', 'tom', { expiresAt: new Date(Date.now() - HOUR_MS) });
+
+        await expect(sessions.end('tom', 'last-year')).rejects.toThrow(NotFoundException);
+        await expect(sessions.endOthers('tom', signedInWith('token-of-laptop'))).resolves.toBe(1);
+    });
+
     it('signs out nothing when it does not know which session is this one', async () => {
         await addSession('laptop', 'tom');
 

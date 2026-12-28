@@ -98,6 +98,9 @@ describe('SignedInPlacesCard', () => {
 
         fireEvent.click(within(placeOf('Safari on iPhone')).getByRole('button'));
         expect(mocks.signOutOnePlace).not.toHaveBeenCalled();
+        // "This device" is what the list calls the one in the person's hands.
+        const question = screen.getByRole('dialog', { name: 'Sign out Safari on iPhone?' });
+        expect(question).not.toHaveTextContent(/this device/i);
         confirmWith('Sign out');
 
         await waitFor(() => expect(screen.queryByText('Safari on iPhone')).toBeNull());

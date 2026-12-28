@@ -5819,7 +5819,7 @@
                     "signOutOthers": "Overal elders uitloggen",
                     "onlyHere": "Je bent nergens anders ingelogd.",
                     "notAllListed": "De {shown} laatst gebruikte staan in de lijst. In totaal zijn er {total} open.",
-                    "confirmOneTitle": "Dit apparaat uitloggen?",
+                    "confirmOneTitle": "{place} uitloggen?",
                     "confirmOneBody": "{place} wordt meteen uitgelogd. Werk dat al is opgeslagen, blijft bewaard. Ben je het apparaat kwijt, wijzig dan ook je wachtwoord.",
                     "confirmOthersTitle": "Overal elders uitloggen?",
                     "confirmOthersBody": "Alle andere browsers en apps worden meteen uitgelogd. Hier blijf je ingelogd.",

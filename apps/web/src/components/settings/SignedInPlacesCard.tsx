@@ -290,18 +290,16 @@ function SignOutQuestion({
     if (target === null) return null;
 
     const isAboutOthers = target === OTHER_PLACES;
-    const title = isAboutOthers ? t('confirmOthersTitle') : t('confirmOneTitle');
-    const body =
-        target === OTHER_PLACES
-            ? t('confirmOthersBody')
-            : t('confirmOneBody', { place: placeName(target) });
+    const place = target === OTHER_PLACES ? '' : placeName(target);
 
     return (
         <>
             <DialogTitle className="text-lg font-semibold text-text dark:text-text-dark">
-                {title}
+                {isAboutOthers ? t('confirmOthersTitle') : t('confirmOneTitle', { place })}
             </DialogTitle>
-            <DialogDescription>{body}</DialogDescription>
+            <DialogDescription>
+                {isAboutOthers ? t('confirmOthersBody') : t('confirmOneBody', { place })}
+            </DialogDescription>
 
             {error ? (
                 <p

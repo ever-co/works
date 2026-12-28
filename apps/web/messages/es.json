@@ -6060,7 +6060,7 @@
                     "signOutOthers": "Cerrar sesión en todos los demás",
                     "onlyHere": "No has iniciado sesión en ningún otro lugar.",
                     "notAllListed": "Se muestran los {shown} usados más recientemente. En total hay {total} abiertos.",
-                    "confirmOneTitle": "¿Cerrar la sesión en este dispositivo?",
+                    "confirmOneTitle": "¿Cerrar la sesión en {place}?",
                     "confirmOneBody": "La sesión en {place} se cierra de inmediato. El trabajo ya guardado se conserva. Si has perdido el dispositivo, cambia también tu contraseña.",
                     "confirmOthersTitle": "¿Cerrar sesión en todos los demás?",
                     "confirmOthersBody": "La sesión se cierra de inmediato en todos los demás navegadores y aplicaciones. Aquí la sesión sigue iniciada.",

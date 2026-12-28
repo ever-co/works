@@ -5819,7 +5819,7 @@
                     "signOutOthers": "Desconectar em todos os outros lugares",
                     "onlyHere": "Você não está conectado em nenhum outro lugar.",
                     "notAllListed": "A lista mostra os {shown} usados por último. No total, {total} estão abertos.",
-                    "confirmOneTitle": "Desconectar este dispositivo?",
+                    "confirmOneTitle": "Desconectar {place}?",
                     "confirmOneBody": "{place} é desconectado na hora. O trabalho já salvo é mantido. Se você perdeu o dispositivo, altere também a sua senha.",
                     "confirmOthersTitle": "Desconectar em todos os outros lugares?",
                     "confirmOthersBody": "Todos os outros navegadores e aplicativos são desconectados na hora. Aqui você continua conectado.",

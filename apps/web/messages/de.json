@@ -6060,7 +6060,7 @@
                     "signOutOthers": "Überall sonst abmelden",
                     "onlyHere": "Sie sind sonst nirgends angemeldet.",
                     "notAllListed": "Aufgeführt sind die {shown} zuletzt benutzten. Insgesamt sind {total} offen.",
-                    "confirmOneTitle": "Dieses Gerät abmelden?",
+                    "confirmOneTitle": "{place} abmelden?",
                     "confirmOneBody": "{place} wird sofort abgemeldet. Bereits gespeicherte Arbeit bleibt erhalten. Wenn Sie das Gerät verloren haben, ändern Sie auch Ihr Passwort.",
                     "confirmOthersTitle": "Überall sonst abmelden?",
                     "confirmOthersBody": "Alle anderen Browser und Apps werden sofort abgemeldet. Hier bleiben Sie angemeldet.",

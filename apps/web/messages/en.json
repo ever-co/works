@@ -6390,7 +6390,7 @@
                     "signOutOthers": "Sign out everywhere else",
                     "onlyHere": "You are not signed in anywhere else.",
                     "notAllListed": "The {shown} used last are listed. {total} are open in all.",
-                    "confirmOneTitle": "Sign out this device?",
+                    "confirmOneTitle": "Sign out {place}?",
                     "confirmOneBody": "{place} is signed out right away. Work that is already saved stays. If you lost the device, change your password as well.",
                     "confirmOthersTitle": "Sign out everywhere else?",
                     "confirmOthersBody": "All other browsers and apps are signed out right away. You stay signed in here.",

@@ -5819,7 +5819,7 @@
                     "signOutOthers": "Diğer tüm yerlerde oturumu kapat",
                     "onlyHere": "Başka hiçbir yerde oturumunuz açık değil.",
                     "notAllListed": "Son kullanılan {shown} oturum listeleniyor. Toplam {total} oturum açık.",
-                    "confirmOneTitle": "Bu cihazın oturumu kapatılsın mı?",
+                    "confirmOneTitle": "{place} oturumu kapatılsın mı?",
                     "confirmOneBody": "{place} oturumu hemen kapatılır. Kaydedilmiş çalışmalar korunur. Cihazı kaybettiyseniz şifrenizi de değiştirin.",
                     "confirmOthersTitle": "Diğer tüm yerlerde oturum kapatılsın mı?",
                     "confirmOthersBody": "Diğer tüm tarayıcı ve uygulamalarda oturum hemen kapatılır. Burada oturumunuz açık kalır.",
