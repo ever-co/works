@@ -10,7 +10,8 @@ export type SkillRefusalCode =
     | 'skill_command_invalid'
     | 'skill_command_taken'
     | 'skill_changed_meanwhile'
-    | 'skill_up_to_date';
+    | 'skill_up_to_date'
+    | 'skill_already_attached';
 
 export function skillConflict(code: SkillRefusalCode, message: string): ConflictException {
     return new ConflictException({ statusCode: 409, error: 'Conflict', message, code });

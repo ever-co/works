@@ -93,6 +93,9 @@ hand the run to an outside automation service (`activepieces`,
 | PATCH  | `/api/skill-bindings/:id`  | Change one binding. Body: `{priority?, injectIntoAgent?, injectIntoGenerator?}`. (60/min)                     |
 | DELETE | `/api/skill-bindings/:id`  | Remove one binding by id. (60/min)                                                                            |
 
+Attaching a Skill to a target it is attached to already answers 409 with the
+code `skill_already_attached`; change the existing binding instead.
+
 The list of a target answers `{data, inherited}`: `data` holds the bindings
 on the target itself, `inherited` your tenant bindings, which reach it too.
 Each row carries a short view of its Skill
