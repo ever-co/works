@@ -3391,7 +3391,9 @@
                 "clear": "フィルターをクリア",
                 "activeCount": "{count} 件適用中",
                 "archivedSuffix": "{name}（アーカイブ済み）",
-                "searchTooShort": "2 文字以上入力してください"
+                "searchTooShort": "2 文字以上入力してください",
+                "toolAll": "すべてのツール",
+                "tool": "ツール"
             },
             "empty": {
                 "neverTitle": "まだ実行はありません",
@@ -3402,7 +3404,9 @@
                 "weekTitle": "この週に実行されたものはありません",
                 "monthTitle": "この月に実行されたものはありません",
                 "windowBody": "この期間中、エージェントは何も実行していません。前後の期間に移動すると、ほかの実行を確認できます。",
-                "filtersTitle": "この期間に、これらのフィルターに一致する実行はありません"
+                "filtersTitle": "この期間に、これらのフィルターに一致する実行はありません",
+                "lastDaysTitle": "過去 {days} 日間に実行されたものはありません",
+                "lastDaysBody": "この間、エージェントは何も実行していません。「月」を選んで前の期間に移動すると、古い実行を確認できます。"
             },
             "errors": {
                 "loadWindow": "この期間の実行を読み込めませんでした。",
@@ -3414,7 +3418,8 @@
             "loading": {
                 "day": "この日の実行を読み込み中…",
                 "week": "この週の実行を読み込み中…",
-                "month": "この月の実行を読み込み中…"
+                "month": "この月の実行を読み込み中…",
+                "lastDays": "過去 {days} 日間の実行を読み込み中…"
             },
             "table": {
                 "caption": "実行、{window}",
@@ -3514,7 +3519,9 @@
                 "close": "レシートを閉じる",
                 "search": "検索",
                 "help": "この一覧"
-            }
+            },
+            "lastDaysLabel": "現在までの直近の日数",
+            "lastDays": "過去 {days} 日間"
         },
         "shownRows": {
             "tasks": "タスク {total, number} 件中 {shown, number} 件",
@@ -8632,7 +8639,8 @@
                     "notMeasured": "未計測: この期間に呼び出しはありません。",
                     "free": "キャッシュから: {cached, number}。失敗: {failed, number}。どちらもクレジットを使いません。",
                     "unconfirmed": "支払元がはっきりしない呼び出し: {count, number}。"
-                }
+                },
+                "toolRuns": "これを使った実行を開く"
             },
             "agentPlugins": {
                 "title": "エージェントプラグイン",
@@ -9436,7 +9444,8 @@
             "topPluginsEmpty": "この期間の使用記録はまだありません。",
             "trendTitle": "日別の支出: {period}",
             "trendEmpty": "この期間の使用記録はまだありません。",
-            "trendDayLabel": "{day} 日"
+            "trendDayLabel": "{day} 日",
+            "spend": "支出"
         },
         "workCard": {
             "status": {

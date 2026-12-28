@@ -3391,7 +3391,9 @@
                 "clear": "Hapus filter",
                 "activeCount": "{count} aktif",
                 "archivedSuffix": "{name} (diarsipkan)",
-                "searchTooShort": "Ketik minimal 2 karakter"
+                "searchTooShort": "Ketik minimal 2 karakter",
+                "toolAll": "Semua alat",
+                "tool": "Alat"
             },
             "empty": {
                 "neverTitle": "Belum ada eksekusi",
@@ -3402,7 +3404,9 @@
                 "weekTitle": "Tidak ada yang berjalan minggu ini",
                 "monthTitle": "Tidak ada yang berjalan bulan ini",
                 "windowBody": "Agen Anda tidak bekerja sepanjang periode ini. Mundur atau maju untuk melihat eksekusi lain.",
-                "filtersTitle": "Tidak ada eksekusi yang cocok dengan filter ini dalam periode ini"
+                "filtersTitle": "Tidak ada eksekusi yang cocok dengan filter ini dalam periode ini",
+                "lastDaysTitle": "Tidak ada yang berjalan dalam {days} hari terakhir",
+                "lastDaysBody": "Agen Anda tidak bekerja sepanjang waktu ini. Pilih “Bulan” lalu mundur untuk melihat eksekusi yang lebih lama."
             },
             "errors": {
                 "loadWindow": "Kami tidak dapat memuat eksekusi untuk periode ini.",
@@ -3414,7 +3418,8 @@
             "loading": {
                 "day": "Memuat eksekusi untuk hari ini…",
                 "week": "Memuat eksekusi untuk minggu ini…",
-                "month": "Memuat eksekusi untuk bulan ini…"
+                "month": "Memuat eksekusi untuk bulan ini…",
+                "lastDays": "Memuat eksekusi {days} hari terakhir…"
             },
             "table": {
                 "caption": "Eksekusi, {window}",
@@ -3514,7 +3519,9 @@
                 "close": "Tutup tanda terima",
                 "search": "Cari",
                 "help": "Daftar ini"
-            }
+            },
+            "lastDaysLabel": "Hari terakhir hingga sekarang",
+            "lastDays": "{days} hari terakhir"
         },
         "shownRows": {
             "tasks": "{shown, number} dari {total, number} Tugas",
@@ -8632,7 +8639,8 @@
                     "notMeasured": "Tidak diukur: tidak ada panggilan dalam periode ini.",
                     "free": "Dari cache: {cached, number}. Gagal: {failed, number}. Keduanya tidak memakai kredit.",
                     "unconfirmed": "Panggilan yang tidak jelas siapa pembayarnya: {count, number}."
-                }
+                },
+                "toolRuns": "Buka eksekusi yang memakai ini"
             },
             "agentPlugins": {
                 "title": "Plugin agen",
@@ -9436,7 +9444,8 @@
             "topPluginsEmpty": "Belum ada penggunaan yang tercatat pada periode ini.",
             "trendTitle": "Pengeluaran harian: {period}",
             "trendEmpty": "Belum ada penggunaan yang tercatat pada periode ini.",
-            "trendDayLabel": "Hari ke-{day}"
+            "trendDayLabel": "Hari ke-{day}",
+            "spend": "Pengeluaran"
         },
         "workCard": {
             "status": {

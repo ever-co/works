@@ -3391,7 +3391,9 @@
                 "clear": "필터 지우기",
                 "activeCount": "{count}개 적용 중",
                 "archivedSuffix": "{name}(보관됨)",
-                "searchTooShort": "2자 이상 입력하세요"
+                "searchTooShort": "2자 이상 입력하세요",
+                "toolAll": "모든 도구",
+                "tool": "도구"
             },
             "empty": {
                 "neverTitle": "아직 실행이 없습니다",
@@ -3402,7 +3404,9 @@
                 "weekTitle": "이 주에 실행된 것이 없습니다",
                 "monthTitle": "이 달에 실행된 것이 없습니다",
                 "windowBody": "이 기간 내내 에이전트가 쉬고 있었습니다. 앞뒤 기간으로 이동하면 다른 실행을 볼 수 있습니다.",
-                "filtersTitle": "이 기간에 필터와 일치하는 실행이 없습니다"
+                "filtersTitle": "이 기간에 필터와 일치하는 실행이 없습니다",
+                "lastDaysTitle": "최근 {days}일 동안 실행된 것이 없습니다",
+                "lastDaysBody": "이 기간 내내 에이전트가 쉬고 있었습니다. “월”을 선택하고 이전 기간으로 이동하면 더 오래된 실행을 볼 수 있습니다."
             },
             "errors": {
                 "loadWindow": "이 기간의 실행을 불러오지 못했습니다.",
@@ -3414,7 +3418,8 @@
             "loading": {
                 "day": "이날의 실행을 불러오는 중…",
                 "week": "이 주의 실행을 불러오는 중…",
-                "month": "이 달의 실행을 불러오는 중…"
+                "month": "이 달의 실행을 불러오는 중…",
+                "lastDays": "최근 {days}일의 실행을 불러오는 중…"
             },
             "table": {
                 "caption": "실행, {window}",
@@ -3514,7 +3519,9 @@
                 "close": "영수증 닫기",
                 "search": "검색",
                 "help": "이 목록"
-            }
+            },
+            "lastDaysLabel": "지금까지의 최근 일수",
+            "lastDays": "최근 {days}일"
         },
         "shownRows": {
             "tasks": "작업 {total, number}개 중 {shown, number}개",
@@ -8632,7 +8639,8 @@
                     "notMeasured": "측정되지 않음: 이 기간에 호출이 없습니다.",
                     "free": "캐시에서: {cached, number}. 실패: {failed, number}. 둘 다 크레딧을 사용하지 않습니다.",
                     "unconfirmed": "누가 결제했는지 확실하지 않은 호출: {count, number}."
-                }
+                },
+                "toolRuns": "이것을 사용한 실행 열기"
             },
             "agentPlugins": {
                 "title": "에이전트 플러그인",
@@ -9436,7 +9444,8 @@
             "topPluginsEmpty": "이 기간에 아직 기록된 사용량이 없습니다.",
             "trendTitle": "일별 지출: {period}",
             "trendEmpty": "이 기간에 아직 기록된 사용량이 없습니다.",
-            "trendDayLabel": "{day}일"
+            "trendDayLabel": "{day}일",
+            "spend": "지출"
         },
         "workCard": {
             "status": {

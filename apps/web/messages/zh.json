@@ -3391,7 +3391,9 @@
                 "clear": "清除筛选",
                 "activeCount": "已应用 {count} 个",
                 "archivedSuffix": "{name}（已归档）",
-                "searchTooShort": "请至少输入 2 个字符"
+                "searchTooShort": "请至少输入 2 个字符",
+                "toolAll": "所有工具",
+                "tool": "工具"
             },
             "empty": {
                 "neverTitle": "暂无运行",
@@ -3402,7 +3404,9 @@
                 "weekTitle": "这一周没有任何运行",
                 "monthTitle": "这个月没有任何运行",
                 "windowBody": "您的智能体在整个时段内都处于空闲状态。前后切换时段可查看其他运行。",
-                "filtersTitle": "此时段内没有与这些筛选条件匹配的运行"
+                "filtersTitle": "此时段内没有与这些筛选条件匹配的运行",
+                "lastDaysTitle": "最近 {days} 天没有任何运行",
+                "lastDaysBody": "您的智能体在这段时间内一直处于空闲状态。请选择“月”并切换到更早的时段，以查看更早的运行。"
             },
             "errors": {
                 "loadWindow": "无法加载此时段的运行。",
@@ -3414,7 +3418,8 @@
             "loading": {
                 "day": "正在加载当日的运行…",
                 "week": "正在加载当周的运行…",
-                "month": "正在加载当月的运行…"
+                "month": "正在加载当月的运行…",
+                "lastDays": "正在加载最近 {days} 天的运行…"
             },
             "table": {
                 "caption": "运行，{window}",
@@ -3514,7 +3519,9 @@
                 "close": "关闭明细",
                 "search": "搜索",
                 "help": "此列表"
-            }
+            },
+            "lastDaysLabel": "截至现在的最近几天",
+            "lastDays": "最近 {days} 天"
         },
         "shownRows": {
             "tasks": "已显示 {shown, number} 个任务，共 {total, number} 个",
@@ -8632,7 +8639,8 @@
                     "notMeasured": "未测量：此时段内没有调用。",
                     "free": "来自缓存：{cached, number}。失败：{failed, number}。两者都不消耗积分。",
                     "unconfirmed": "无法确定由谁付款的调用：{count, number}。"
-                }
+                },
+                "toolRuns": "打开使用过此项的运行"
             },
             "agentPlugins": {
                 "title": "智能体插件",
@@ -9436,7 +9444,8 @@
             "topPluginsEmpty": "本周期内尚无用量记录。",
             "trendTitle": "每日支出：{period}",
             "trendEmpty": "本周期内尚无用量记录。",
-            "trendDayLabel": "{day} 日"
+            "trendDayLabel": "{day} 日",
+            "spend": "支出"
         },
         "workCard": {
             "status": {

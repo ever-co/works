@@ -3391,7 +3391,9 @@
                 "clear": "Filters wissen",
                 "activeCount": "{count} actief",
                 "archivedSuffix": "{name} (gearchiveerd)",
-                "searchTooShort": "Typ minstens 2 tekens"
+                "searchTooShort": "Typ minstens 2 tekens",
+                "toolAll": "Alle tools",
+                "tool": "Tool"
             },
             "empty": {
                 "neverTitle": "Nog geen runs",
@@ -3402,7 +3404,9 @@
                 "weekTitle": "Deze week is er niets uitgevoerd",
                 "monthTitle": "Deze maand is er niets uitgevoerd",
                 "windowBody": "Je agenten hadden deze hele periode niets te doen. Ga terug of vooruit om andere runs te zien.",
-                "filtersTitle": "Geen runs in deze periode voldoen aan deze filters"
+                "filtersTitle": "Geen runs in deze periode voldoen aan deze filters",
+                "lastDaysTitle": "In de laatste {days} dagen is er niets uitgevoerd",
+                "lastDaysBody": "Je agenten hadden al die tijd niets te doen. Kies “Maand” en ga terug om oudere runs te zien."
             },
             "errors": {
                 "loadWindow": "De runs voor deze periode konden niet worden geladen.",
@@ -3414,7 +3418,8 @@
             "loading": {
                 "day": "Runs van deze dag laden…",
                 "week": "Runs van deze week laden…",
-                "month": "Runs van deze maand laden…"
+                "month": "Runs van deze maand laden…",
+                "lastDays": "Runs van de laatste {days} dagen laden…"
             },
             "table": {
                 "caption": "Runs, {window}",
@@ -3514,7 +3519,9 @@
                 "close": "Bon sluiten",
                 "search": "Zoeken",
                 "help": "Deze lijst"
-            }
+            },
+            "lastDaysLabel": "Laatste dagen tot nu",
+            "lastDays": "Laatste {days} dagen"
         },
         "shownRows": {
             "tasks": "{shown, number} van {total, number} Taken",
@@ -8632,7 +8639,8 @@
                     "notMeasured": "Niet gemeten: geen aanroepen in deze periode.",
                     "free": "Uit de cache: {cached, number}. Mislukt: {failed, number}. Geen van beide gebruikt credits.",
                     "unconfirmed": "Aanroepen waarbij niet duidelijk is wie betaalde: {count, number}."
-                }
+                },
+                "toolRuns": "Runs openen die dit hebben gebruikt"
             },
             "agentPlugins": {
                 "title": "Agent-plug-ins",
@@ -9436,7 +9444,8 @@
             "topPluginsEmpty": "Nog geen gebruik geregistreerd in deze periode.",
             "trendTitle": "Dagelijkse uitgaven: {period}",
             "trendEmpty": "Nog geen gebruik geregistreerd in deze periode.",
-            "trendDayLabel": "Dag {day}"
+            "trendDayLabel": "Dag {day}",
+            "spend": "Uitgaven"
         },
         "workCard": {
             "status": {

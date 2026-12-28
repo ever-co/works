@@ -3422,7 +3422,9 @@
                 "clear": "Effacer les filtres",
                 "activeCount": "{count, plural, one {# actif} other {# actifs}}",
                 "archivedSuffix": "{name} (archivé)",
-                "searchTooShort": "Saisissez au moins 2 caractères"
+                "searchTooShort": "Saisissez au moins 2 caractères",
+                "toolAll": "Tous les outils",
+                "tool": "Outil"
             },
             "empty": {
                 "neverTitle": "Aucune exécution pour le moment",
@@ -3433,7 +3435,9 @@
                 "weekTitle": "Rien n’a été exécuté cette semaine",
                 "monthTitle": "Rien n’a été exécuté ce mois-ci",
                 "windowBody": "Vos agents sont restés inactifs pendant toute cette période. Reculez ou avancez pour voir d’autres exécutions.",
-                "filtersTitle": "Aucune exécution de cette période ne correspond à ces filtres"
+                "filtersTitle": "Aucune exécution de cette période ne correspond à ces filtres",
+                "lastDaysTitle": "Rien n’a été exécuté au cours des {days} derniers jours",
+                "lastDaysBody": "Vos agents sont restés inactifs tout ce temps. Choisissez « Mois » et reculez pour voir des exécutions plus anciennes."
             },
             "errors": {
                 "loadWindow": "Impossible de charger les exécutions de cette période.",
@@ -3445,7 +3449,8 @@
             "loading": {
                 "day": "Chargement des exécutions de ce jour…",
                 "week": "Chargement des exécutions de cette semaine…",
-                "month": "Chargement des exécutions de ce mois…"
+                "month": "Chargement des exécutions de ce mois…",
+                "lastDays": "Chargement des exécutions des {days} derniers jours…"
             },
             "table": {
                 "caption": "Exécutions, {window}",
@@ -3545,7 +3550,9 @@
                 "close": "Fermer le reçu",
                 "search": "Rechercher",
                 "help": "Cette liste"
-            }
+            },
+            "lastDaysLabel": "Derniers jours jusqu’à maintenant",
+            "lastDays": "{days} derniers jours"
         },
         "shownRows": {
             "tasks": "{shown, number} Tâches sur {total, number}",
@@ -9015,7 +9022,8 @@
                     "notMeasured": "Non mesuré : aucun appel sur cette période.",
                     "free": "Depuis le cache : {cached, number}. En échec : {failed, number}. Ni l’un ni l’autre n’utilise de crédits.",
                     "unconfirmed": "Appels dont on ne sait pas qui a payé : {count, number}."
-                }
+                },
+                "toolRuns": "Ouvrir les exécutions qui l’ont utilisé"
             },
             "agentPlugins": {
                 "title": "Plugins d’agent",
@@ -9819,7 +9827,8 @@
             "topPluginsEmpty": "Aucune utilisation enregistrée pour cette période.",
             "trendTitle": "Dépenses quotidiennes — {period}",
             "trendEmpty": "Aucune utilisation enregistrée pour cette période.",
-            "trendDayLabel": "Jour {day}"
+            "trendDayLabel": "Jour {day}",
+            "spend": "Dépenses"
         },
         "workCard": {
             "status": {

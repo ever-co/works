@@ -88,7 +88,12 @@ export function SpendTrendCard({ buckets, currency, periodLabel }: SpendTrendCar
                                     labelStyle={{ color: '#cbd5e1' }}
                                     itemStyle={{ color: '#f1f5f9' }}
                                 />
-                                <Bar dataKey="costCents" fill="#3b82f6" radius={[2, 2, 0, 0]} />
+                                <Bar
+                                    dataKey="costCents"
+                                    name={t('spend')}
+                                    fill="#3b82f6"
+                                    radius={[2, 2, 0, 0]}
+                                />
                             </BarChart>
                         </ResponsiveContainer>
                     </div>

@@ -3391,7 +3391,9 @@
                 "clear": "Wyczyść filtry",
                 "activeCount": "Aktywne: {count}",
                 "archivedSuffix": "{name} (zarchiwizowany)",
-                "searchTooShort": "Wpisz co najmniej 2 znaki"
+                "searchTooShort": "Wpisz co najmniej 2 znaki",
+                "toolAll": "Wszystkie narzędzia",
+                "tool": "Narzędzie"
             },
             "empty": {
                 "neverTitle": "Brak uruchomień",
@@ -3402,7 +3404,9 @@
                 "weekTitle": "W tym tygodniu nic nie uruchomiono",
                 "monthTitle": "W tym miesiącu nic nie uruchomiono",
                 "windowBody": "Twoi agenci byli bezczynni przez cały ten okres. Przejdź wstecz lub dalej, aby zobaczyć inne uruchomienia.",
-                "filtersTitle": "Brak uruchomień pasujących do tych filtrów w tym okresie"
+                "filtersTitle": "Brak uruchomień pasujących do tych filtrów w tym okresie",
+                "lastDaysTitle": "W ciągu ostatnich {days} dni nic nie uruchomiono",
+                "lastDaysBody": "Twoi agenci byli przez cały ten czas bezczynni. Wybierz „Miesiąc” i przejdź wstecz, aby zobaczyć starsze uruchomienia."
             },
             "errors": {
                 "loadWindow": "Nie udało się załadować uruchomień z tego okresu.",
@@ -3414,7 +3418,8 @@
             "loading": {
                 "day": "Ładowanie uruchomień z tego dnia…",
                 "week": "Ładowanie uruchomień z tego tygodnia…",
-                "month": "Ładowanie uruchomień z tego miesiąca…"
+                "month": "Ładowanie uruchomień z tego miesiąca…",
+                "lastDays": "Ładowanie uruchomień z ostatnich {days} dni…"
             },
             "table": {
                 "caption": "Uruchomienia, {window}",
@@ -3514,7 +3519,9 @@
                 "close": "Zamknij potwierdzenie",
                 "search": "Szukaj",
                 "help": "Ta lista"
-            }
+            },
+            "lastDaysLabel": "Ostatnie dni do teraz",
+            "lastDays": "Ostatnie {days} dni"
         },
         "shownRows": {
             "tasks": "Wyświetlono zadań: {shown, number} z {total, number}",
@@ -8632,7 +8639,8 @@
                     "notMeasured": "Nie zmierzono: brak wywołań w tym okresie.",
                     "free": "Z pamięci podręcznej: {cached, number}. Nieudane: {failed, number}. Ani jedne, ani drugie nie zużywają kredytów.",
                     "unconfirmed": "Wywołania, przy których nie wiadomo, kto zapłacił: {count, number}."
-                }
+                },
+                "toolRuns": "Otwórz uruchomienia, które tego użyły"
             },
             "agentPlugins": {
                 "title": "Wtyczki agenta",
@@ -9436,7 +9444,8 @@
             "topPluginsEmpty": "W tym okresie nie zarejestrowano jeszcze użycia.",
             "trendTitle": "Wydatki dzienne: {period}",
             "trendEmpty": "W tym okresie nie zarejestrowano jeszcze użycia.",
-            "trendDayLabel": "Dzień {day}"
+            "trendDayLabel": "Dzień {day}",
+            "spend": "Wydatki"
         },
         "workCard": {
             "status": {
