@@ -231,25 +231,42 @@ export async function importAgentAction(
 // getBudget / runNow / cancelRun) so the AgentActivityClient /
 // AgentSkillsClient / AgentBudgetsClient client components stay clean.
 
+/** One more than a picker shows at once, so it can tell "exactly 100" from "more than 100". */
+const MOST_AGENT_OPTIONS = 101;
+
 /**
  * Options for an Agent picker (the Task detail rail's "Agent" row).
  *
  * A projection, not the Agent DTO: only what a dropdown row renders
  * crosses the boundary. Archived Agents are dropped — they cannot pick up
  * work, so offering one would produce a Task that never runs. Read-only,
- * so no `revalidatePath`.
+ * so no `revalidatePath`. `search` narrows the list to the Agents that match it.
  */
-export async function listAgentOptionsAction(limit = 100): Promise<AgentPickerOption[]> {
+export async function listAgentOptionsAction(
+    limit = 100,
+    search?: string,
+): Promise<AgentPickerOption[]> {
     await ensureAuth();
-    const res = await agentsAPI.list({ limit: Math.min(100, limit) });
-    return (res.data ?? [])
-        .filter((agent) => agent.status !== 'archived')
-        .map((agent) => ({
-            id: agent.id,
-            name: agent.name,
-            slug: agent.slug,
-            status: agent.status,
-        }));
+    const res = await agentsAPI.list({
+        limit: Math.min(MOST_AGENT_OPTIONS, limit),
+        ...(search ? { search } : {}),
+    });
+    return (res.data ?? []).filter((agent) => agent.status !== 'archived').map(toPickerOption);
+}
+
+function toPickerOption(agent: Agent): AgentPickerOption {
+    return { id: agent.id, name: agent.name, slug: agent.slug, status: agent.status };
+}
+
+/**
+ * The picker option of one Agent, also an archived one: a Task keeps the Agent it was given.
+ * `null` when it is gone or could not be read.
+ */
+export async function findAgentOptionAction(id: string): Promise<AgentPickerOption | null> {
+    await ensureAuth();
+    const read = await agentsAPI.lookup(id);
+    if (read.status !== 'found') return null;
+    return toPickerOption(read.agent);
 }
 
 /** Bulk read matching the other Agent picker surfaces. */

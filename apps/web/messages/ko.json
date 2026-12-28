@@ -17504,6 +17504,13 @@
             "setValue": "설정",
             "whichNumber": "어느 숫자를 말씀하시나요?"
         },
+        "searchPicker": {
+            "searchByName": "이름으로 검색…",
+            "searching": "검색 중…",
+            "failed": "검색이 서버에 전달되지 않았습니다. 연결을 확인하고 다시 시도하세요.",
+            "tryAgain": "다시 시도",
+            "onlyFirst": "처음 {count, number}개만 표시됩니다. 나머지를 찾으려면 이름을 입력하세요."
+        },
         "theme": {
             "toggle": "테마 토글",
             "switchToLight": "라이트 모드로 전환",

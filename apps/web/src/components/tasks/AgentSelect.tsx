@@ -5,13 +5,20 @@ import { useTranslations } from 'next-intl';
 import { Activity, Archive, Bot, BotOff, Pause, PencilLine, TriangleAlert } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Select } from '@/components/ui/select';
-import { listAgentOptionsAction } from '@/app/actions/agents';
+import {
+    ServerSearchSelect,
+    type ServerSearchOption,
+    type ServerSearchPage,
+} from '@/components/ui/server-search-select';
+import { findAgentOptionAction, listAgentOptionsAction } from '@/app/actions/agents';
 import { cn } from '@/lib/utils/cn';
 import type { AgentPickerOption, AgentStatus } from '@/lib/api/agents.shared';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /** Matches the bulk Agent read the Teams and Skills surfaces already do. */
 const AGENT_PICKER_LIMIT = 100;
+/** The one more tells whether the server has others than the ones shown. */
+const AGENT_READ_LIMIT = AGENT_PICKER_LIMIT + 1;
 
 /**
  * How an Agent's status is PRESENTED in the picker — icon + badge tone,
@@ -51,6 +58,7 @@ const AGENT_STATUS_PRESENTATION: Record<AgentStatus, { icon: LucideIcon; tone: s
 };
 
 const NO_AGENT_ICON = 'none';
+const UNKNOWN_AGENT_STATUS: AgentStatus = 'draft';
 
 const AGENT_STATUS_ICONS: Record<string, React.ReactNode> = {
     [NO_AGENT_ICON]: <BotOff className="size-3.5 text-text-muted dark:text-text-muted-dark" />,
@@ -69,6 +77,25 @@ const AGENT_STATUS_ICONS: Record<string, React.ReactNode> = {
         }),
     ),
 };
+
+function toOption(agent: AgentPickerOption): ServerSearchOption {
+    return { value: agent.id, label: agent.name, iconKey: agent.status };
+}
+
+function toPage(agents: readonly AgentPickerOption[]): ServerSearchPage {
+    const shown = agents.slice(0, AGENT_PICKER_LIMIT);
+    return { options: shown.map(toOption), hasMore: agents.length > AGENT_PICKER_LIMIT };
+}
+
+async function searchAgents(text: string): Promise<ServerSearchPage> {
+    const agents = await listAgentOptionsAction(AGENT_READ_LIMIT, text);
+    return toPage(agents);
+}
+
+async function findAgent(id: string): Promise<ServerSearchOption | null> {
+    const agent = await findAgentOptionAction(id);
+    return agent && toOption(agent);
+}
 
 export interface AgentSelectProps {
     readonly value: string;
@@ -91,6 +118,8 @@ export interface AgentSelectProps {
  * Shaped after `WorkSelect`: same load-once-on-mount contract, same
  * "unknown id stays selectable" fallback so an Agent outside the first
  * page (or one just archived) never silently drops off the Task.
+ *
+ * With more Agents than one page holds, a search field asks the server.
  */
 export function AgentSelect({
     value,
@@ -112,7 +141,7 @@ export function AgentSelect({
         let cancelled = false;
         void (async () => {
             try {
-                const rows = await listAgentOptionsAction(AGENT_PICKER_LIMIT);
+                const rows = await listAgentOptionsAction(AGENT_READ_LIMIT);
                 if (!cancelled) setAgents(rows);
             } catch (err) {
                 if (!cancelled) {
@@ -127,6 +156,9 @@ export function AgentSelect({
         };
     }, []);
 
+    const firstPage = useMemo(() => toPage(agents), [agents]);
+    const isLong = firstPage.hasMore;
+
     const options = useMemo(() => {
         if (!value || agents.some((a) => a.id === value)) return agents;
         return [
@@ -134,7 +166,7 @@ export function AgentSelect({
                 id: value,
                 name: `${value.slice(0, 8)}…`,
                 slug: value,
-                status: 'draft' as AgentStatus,
+                status: UNKNOWN_AGENT_STATUS,
             },
             ...agents,
         ];
@@ -142,25 +174,42 @@ export function AgentSelect({
 
     return (
         <div className="space-y-1">
-            <Select
-                id={id}
-                value={value}
-                onValueChange={onValueChange}
-                disabled={disabled || loading}
-                size={size}
-                placeholder={placeholder}
-                data-testid={testId}
-                iconMap={AGENT_STATUS_ICONS}
-            >
-                <option value="" data-icon={NO_AGENT_ICON}>
-                    {noneLabel}
-                </option>
-                {options.map((a) => (
-                    <option key={a.id} value={a.id} data-icon={a.status}>
-                        {a.name}
+            {isLong ? (
+                <ServerSearchSelect
+                    id={id}
+                    value={value}
+                    onValueChange={onValueChange}
+                    disabled={disabled}
+                    size={size}
+                    testId={testId}
+                    iconMap={AGENT_STATUS_ICONS}
+                    noneOption={{ value: '', label: noneLabel, iconKey: NO_AGENT_ICON }}
+                    unknownIconKey={UNKNOWN_AGENT_STATUS}
+                    firstPage={firstPage}
+                    search={searchAgents}
+                    findChosen={findAgent}
+                />
+            ) : (
+                <Select
+                    id={id}
+                    value={value}
+                    onValueChange={onValueChange}
+                    disabled={disabled || loading}
+                    size={size}
+                    placeholder={placeholder}
+                    data-testid={testId}
+                    iconMap={AGENT_STATUS_ICONS}
+                >
+                    <option value="" data-icon={NO_AGENT_ICON}>
+                        {noneLabel}
                     </option>
-                ))}
-            </Select>
+                    {options.map((a) => (
+                        <option key={a.id} value={a.id} data-icon={a.status}>
+                            {a.name}
+                        </option>
+                    ))}
+                </Select>
+            )}
             {loadError !== null && (
                 <p className="text-[11px] text-danger" role="alert">
                     {loadError || tUi('listLoadFailed')}

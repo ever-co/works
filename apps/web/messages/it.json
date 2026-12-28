@@ -17504,6 +17504,13 @@
             "setValue": "Applica",
             "whichNumber": "Quale numero intendi?"
         },
+        "searchPicker": {
+            "searchByName": "Cerca per nome…",
+            "searching": "Ricerca in corso…",
+            "failed": "La ricerca non è arrivata al server. Controlla la connessione e riprova.",
+            "tryAgain": "Riprova",
+            "onlyFirst": "Sono mostrati solo i primi {count, number}. Scrivi un nome per trovare gli altri."
+        },
         "theme": {
             "toggle": "Attiva/disattiva tema",
             "switchToLight": "Passa alla modalità chiara",

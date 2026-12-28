@@ -17503,6 +17503,13 @@
             "setValue": "Aplicar",
             "whichNumber": "¿Qué número quieres decir?"
         },
+        "searchPicker": {
+            "searchByName": "Buscar por nombre…",
+            "searching": "Buscando…",
+            "failed": "La búsqueda no llegó al servidor. Comprueba tu conexión e inténtalo de nuevo.",
+            "tryAgain": "Intentar de nuevo",
+            "onlyFirst": "Solo se muestran los primeros {count, number}. Escribe un nombre para encontrar los demás."
+        },
         "theme": {
             "toggle": "Cambiar tema",
             "switchToLight": "Cambiar a modo claro",
