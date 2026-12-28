@@ -89,6 +89,9 @@ const MISSION_BLOCKED_CAUSES: Readonly<Record<string, string>> = {
 
 const MISSION_BLOCKED_OTHER_CAUSE = 'its last run failed';
 
+/** A sender writes this field: anything but a bare address is not repeated. */
+const EMAIL_ADDRESS = /^[^\s@<>]{1,64}@[^\s@<>/]{1,255}$/;
+
 /** One key per run, so a run that moves its Task twice is told once. */
 function agentTaskCompletedKey(runId: string): string {
     return `agent_task_completed_${runId}`;
@@ -1122,7 +1125,10 @@ export class NotificationService {
         from: string;
     }): Promise<void> {
         const agentName = this.sanitizeLabel(args.agentName) || 'one of your Agents';
-        const sender = this.sanitizeLabel(args.from) || 'an unknown sender';
+        let sender = 'an unknown sender';
+        if (EMAIL_ADDRESS.test(args.from)) {
+            sender = this.sanitizeLabel(args.from);
+        }
         await this.tell(
             {
                 eventKey: 'agent_inbound_email_received',

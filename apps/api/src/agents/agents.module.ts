@@ -702,12 +702,15 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
                 agents: AgentRepository,
                 inbox?: InboxProducer | null,
             ): InboundEmailTaskSpawner => {
-                /** Best-effort Inbox notice for an email that did not wake the Agent. */
+                /**
+                 * Best-effort Inbox notice for an email that did not wake the Agent.
+                 * Its answer goes into the spawner's result.
+                 */
                 const noticeUntrusted = async (
                     userId: string,
                     input: { agentId: string; from: string; taskId: string; joined: boolean },
-                ): Promise<void> => {
-                    if (!inbox) return;
+                ): Promise<{ ownerTold?: boolean }> => {
+                    if (!inbox) return {};
                     try {
                         await inbox.notice(userId, {
                             title: input.joined
@@ -724,8 +727,10 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
                             agentId: input.agentId,
                             taskId: input.taskId,
                         });
+                        return { ownerTold: true };
                     } catch {
                         // The Task / chat post already exists; the notice is extra.
+                        return {};
                     }
                 };
                 return {
@@ -802,15 +807,14 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
                         // untrusted sender the `awaiting-owner` label keeps
                         // agents and the fan-out off it until a person starts it.
                         await tasks.addAssignee(userId, task.id, 'agent', agentId);
-                        if (!trusted) {
-                            await noticeUntrusted(userId, {
-                                agentId,
-                                from,
-                                taskId: task.id,
-                                joined: false,
-                            });
-                        }
-                        return { taskId: task.id };
+                        if (trusted) return { taskId: task.id };
+                        const told = await noticeUntrusted(userId, {
+                            agentId,
+                            from,
+                            taskId: task.id,
+                            joined: false,
+                        });
+                        return { taskId: task.id, ...told };
                     },
                     async appendInboundEmailToTask({
                         taskId,
@@ -856,10 +860,14 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
                                 ? { ownedAgentSlugs: new Map([[agent.slug, agent.id]]) }
                                 : {},
                         );
-                        if (!liveMention) {
-                            await noticeUntrusted(userId, { agentId, from, taskId, joined: true });
-                        }
-                        return { taskId };
+                        if (liveMention) return { taskId };
+                        const told = await noticeUntrusted(userId, {
+                            agentId,
+                            from,
+                            taskId,
+                            joined: true,
+                        });
+                        return { taskId, ...told };
                     },
                 };
             },

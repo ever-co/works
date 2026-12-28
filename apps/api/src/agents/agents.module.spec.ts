@@ -1227,7 +1227,9 @@ describe('api-side AgentsModule — INBOUND_EMAIL_TASK_SPAWNER', () => {
             inbox,
         ) as Spawner;
 
-        await spawner.spawnTaskForInboundEmail({ ...input, senderTrusted: false });
+        await expect(
+            spawner.spawnTaskForInboundEmail({ ...input, senderTrusted: false }),
+        ).resolves.toEqual({ taskId: 'task-new', ownerTold: true });
 
         const created = tasks.create.mock.calls[0][1];
         expect(created.labels).toEqual(['inbound-email', 'awaiting-owner']);
