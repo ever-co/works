@@ -31,6 +31,7 @@ import { TaskReviewRejectionRepository } from '../database/repositories/task-rev
 import { OnboardingChecklistRepository } from '../database/repositories/onboarding-checklist.repository';
 import { AgentsService } from './agents.service';
 import { AgentBrakeService } from './agent-brake.service';
+import { AgentLiveBlockService } from './agent-live-block.service';
 import { AgentHaltService } from './agent-halt.service';
 import { RUN_AGENT_BRAKE } from './run-agent-brake';
 import { RUN_WORK_PAUSE } from './run-work-pause';
@@ -176,6 +177,7 @@ import {
         // the per-agent brake behind it.
         AgentHaltService,
         AgentBrakeService,
+        AgentLiveBlockService,
         // Binding the brake to its token HERE is what turns Pause from a
         // heartbeat-only suggestion into a platform-enforced stop: the
         // run dispatch gate consumes RUN_AGENT_BRAKE with @Optional(), so
@@ -272,6 +274,7 @@ import {
         AgentsService,
         AgentHaltService,
         AgentBrakeService,
+        AgentLiveBlockService,
         RUN_AGENT_BRAKE,
         WorkPauseBrakeService,
         RUN_WORK_PAUSE,
