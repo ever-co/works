@@ -19,6 +19,7 @@ jest.mock('@ever-works/agent/database', () => ({
 }));
 jest.mock('@ever-works/agent/services', () => ({ DecisionConflictService: class {} }));
 
+import { ForbiddenException } from '@nestjs/common';
 import { TasksController } from './tasks.controller';
 
 /**
@@ -28,9 +29,9 @@ import { TasksController } from './tasks.controller';
  * own throttling / owner scoping / provider behaviour is pinned in
  * `packages/agent/.../task-pr-status.service.spec.ts`):
  *
- *  1. both endpoints pass the AUTHENTICATED user id through — the owner
- *     scope is enforced inside the service off THIS id, never off a
- *     client-supplied one;
+ *  1. who may read is decided off the AUTHENTICATED user id, never off a
+ *     client-supplied one, and a reader who does not own the Task never
+ *     starts a read of the git provider for its pull request status;
  *  2. `?refresh=true` is an explicit opt-in and nothing else enables it;
  *  3. the diff caps are CLAMPED — a caller can ask for less, never more,
  *     and junk input falls back to the platform default rather than
@@ -45,12 +46,15 @@ describe('TasksController — PR insights endpoints', () => {
         organizationId: '22222222-2222-4222-8222-222222222222',
     };
 
-    function make() {
-        const getOne = jest.fn().mockResolvedValue({ id: 'task-1', ...scope });
+    function make(ownerId = 'user-1') {
+        const task = { id: 'task-1', userId: ownerId, ...scope };
+        const getReadable = jest.fn().mockResolvedValue(task);
+        const getReadableWithWork = jest.fn().mockResolvedValue(task);
+        const getCachedForTask = jest.fn().mockReturnValue({ taskId: 'task-1', cached: true });
         const getForTask = jest.fn().mockResolvedValue({ taskId: 'task-1', cached: true });
         const getDiffForTask = jest.fn().mockResolvedValue({ taskId: 'task-1', diff: {} });
         const controller = new TasksController(
-            { getOne } as never,
+            { getReadable, getReadableWithWork } as never,
             {} as never,
             {} as never,
             {} as never,
@@ -58,17 +62,25 @@ describe('TasksController — PR insights endpoints', () => {
             {} as never,
             {} as never,
             {} as never,
-            { getForTask, getDiffForTask } as never,
+            { getForTask, getCachedForTask, getDiffForTask } as never,
             { getScope: () => scope } as never,
         );
-        return { controller, getOne, getForTask, getDiffForTask };
+        return {
+            controller,
+            task,
+            getReadable,
+            getReadableWithWork,
+            getForTask,
+            getCachedForTask,
+            getDiffForTask,
+        };
     }
 
     describe('GET /tasks/:id/pr-status', () => {
         it('scopes the read to the authenticated user', async () => {
-            const { controller, getOne, getForTask } = make();
+            const { controller, getReadable, getForTask } = make();
             await controller.prStatus(auth, 'task-1');
-            expect(getOne).toHaveBeenCalledWith('user-1', 'task-1', scope);
+            expect(getReadable).toHaveBeenCalledWith('user-1', 'task-1', scope);
             expect(getForTask).toHaveBeenCalledWith('user-1', 'task-1', { refresh: false });
         });
 
@@ -83,6 +95,13 @@ describe('TasksController — PR insights endpoints', () => {
             await controller.prStatus(auth, 'task-1', '1');
             expect(getForTask).toHaveBeenCalledWith('user-1', 'task-1', { refresh: false });
         });
+
+        it('answers a colleague from the cache, also when they ask for a refresh', async () => {
+            const { controller, task, getForTask, getCachedForTask } = make('ben');
+            await controller.prStatus(auth, 'task-1', 'true');
+            expect(getCachedForTask).toHaveBeenCalledWith(task);
+            expect(getForTask).not.toHaveBeenCalled();
+        });
     });
 
     describe('GET /tasks/:id/diff', () => {
@@ -93,6 +112,22 @@ describe('TasksController — PR insights endpoints', () => {
                 maxFiles: 100,
                 maxBytes: 262144,
             });
+        });
+
+        it('checks the reader and their Work, then reads with the connection of the owner', async () => {
+            const { controller, getReadableWithWork, getDiffForTask } = make('ben');
+            await controller.diff(auth, 'task-1');
+            expect(getReadableWithWork).toHaveBeenCalledWith('user-1', 'task-1', scope);
+            expect(getDiffForTask).toHaveBeenCalledWith('ben', 'task-1', expect.anything());
+        });
+
+        it('reads no code for somebody who is refused', async () => {
+            const { controller, getReadableWithWork, getDiffForTask } = make('ben');
+            getReadableWithWork.mockRejectedValue(new ForbiddenException());
+            await expect(controller.diff(auth, 'task-1')).rejects.toBeInstanceOf(
+                ForbiddenException,
+            );
+            expect(getDiffForTask).not.toHaveBeenCalled();
         });
 
         it('honours a SMALLER caller cap', async () => {

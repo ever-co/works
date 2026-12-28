@@ -33,6 +33,7 @@ import {
     type TaskOrigin,
 } from '../entities/task.entity';
 import type { TaskApprover } from '../entities/task-approver.entity';
+import type { TaskAttachment } from '../entities/task-attachment.entity';
 import type { TaskAssignee } from '../entities/task-assignee.entity';
 import { Mission } from '../entities/mission.entity';
 import { Team } from '../entities/team.entity';
@@ -396,6 +397,8 @@ export const SUBTASKS_PAGE_SIZE = 200;
 export type TaskSubtaskRow = Task & {
     /** Agent assignees on this sub-task — the row's agent chips. */
     agentAssigneeIds: string[];
+    /** Their names by id, for a reader who does not own the Task and so cannot look them up. */
+    agentAssigneeNames?: Record<string, string>;
     userAssigneeIds: string[];
     approverCount: number;
     approvedCount: number;
@@ -404,6 +407,9 @@ export type TaskSubtaskRow = Task & {
     /** Gate verdict under the row's own `requireAllApprovers` policy. */
     approvalCleared: boolean;
 };
+
+/** One file of a Task; `canOpen` is set for a reader who does not own the Task. */
+export type ListedTaskAttachment = TaskAttachment & { canOpen?: boolean };
 
 export interface TaskSubtasksProjection {
     rows: TaskSubtaskRow[];
@@ -825,6 +831,35 @@ export class TasksService {
         }
     }
 
+    /**
+     * The READ of a part of a Task that shows its Work: what it cost, its code changes, its
+     * delivery. The owner reads it exactly as before. Anyone else needs {@link getReadable} and a
+     * place in the Task's Work, as for the spending and the pull requests of that Work itself.
+     * A reader who is not in the Work has the Task open, so the refusal says that instead of
+     * "not found".
+     */
+    async getReadableWithWork(userId: string, id: string, scope?: OwnershipScope): Promise<Task> {
+        const task = await this.getReadable(userId, id, scope);
+        if (task.userId === userId) return task;
+        if (await this.isInWork(userId, task.workId, scope)) return task;
+        throw taskRefusal(
+            ForbiddenException,
+            'TASK_PART_NEEDS_WORK',
+            'Only the owner of a Task and the members of its Work can see this part of it.',
+        );
+    }
+
+    /** Whether a person owns a Work or is one of its members. False when it cannot be told. */
+    private async isInWork(
+        userId: string,
+        workId: string | null | undefined,
+        scope?: OwnershipScope,
+    ): Promise<boolean> {
+        if (!workId || !this.accessPolicy) return false;
+        const context = await this.accessPolicy.contextFor({ kind: 'user', userId }, scope);
+        return context.workIds.includes(workId);
+    }
+
     /** A Task the caller does NOT own but may read in the active Organization. */
     private async findVisibleNotOwned(
         userId: string,
@@ -902,22 +937,22 @@ export class TasksService {
      * (nine steps = 27 queries), so both side tables are batched into ONE
      * `IN` query each and grouped in memory.
      *
-     * Owner-scoped: the parent id is resolved through {@link getOne}
-     * first, so a foreign parent 404s before any side row is read, and
-     * the child rows come from the user-scoped list query.
+     * The parent id is resolved through {@link getReadable} first, so a
+     * parent the caller may not read 404s before any side row is read. The
+     * owner's child rows come from the user-scoped list query; anyone else
+     * gets the children they may read, and nothing about the other ones.
      */
     async listSubtasks(
         userId: string,
         parentTaskId: string,
         ownershipScope?: OwnershipScope,
     ): Promise<TaskSubtasksProjection> {
-        await this.getOne(userId, parentTaskId, ownershipScope);
-        const { rows, total } = await this.tasks.findByUserIdFiltered(
+        const parent = await this.getReadable(userId, parentTaskId, ownershipScope);
+        const isOwner = parent.userId === userId;
+        const { rows, total } = await this.findReadableChildren(
             userId,
-            {
-                parentTaskId,
-                limit: SUBTASKS_PAGE_SIZE,
-            },
+            parentTaskId,
+            isOwner,
             ownershipScope,
         );
 
@@ -976,11 +1011,40 @@ export class TasksService {
             };
         });
 
+        if (!isOwner) await this.nameAgentsOn(subtasks);
+
         return {
             rows: subtasks,
             total,
             doneCount: subtasks.filter((row) => row.status === TaskStatus.DONE).length,
         };
+    }
+
+    /** The sub-tasks one person may read: all of their own Task's, or the visible ones. */
+    private async findReadableChildren(
+        userId: string,
+        parentTaskId: string,
+        isOwner: boolean,
+        scope?: OwnershipScope,
+    ): Promise<{ rows: Task[]; total: number }> {
+        const filter = { parentTaskId, limit: SUBTASKS_PAGE_SIZE };
+        if (isOwner || !this.accessPolicy) {
+            return this.tasks.findByUserIdFiltered(userId, filter, scope);
+        }
+        const context = await this.accessPolicy.contextFor({ kind: 'user', userId }, scope);
+        return this.tasks.findVisibleFiltered(context, 'organization', filter, scope);
+    }
+
+    private async nameAgentsOn(rows: TaskSubtaskRow[]): Promise<void> {
+        const names = chatAuthorNamesFrom(this.users, this.agents);
+        for (const row of rows) {
+            const named: Record<string, string> = {};
+            for (const agentId of row.agentAssigneeIds) {
+                const name = await names.nameOf('agent', agentId);
+                if (name) named[agentId] = name;
+            }
+            row.agentAssigneeNames = named;
+        }
     }
 
     /**
@@ -3158,6 +3222,12 @@ export class TasksService {
         return describeTaskLinks(task, rows, readable, waitingFor.length, userId);
     }
 
+    /** Which of these Tasks a person may read, for a view that names Tasks of other people. */
+    async readableIds(userId: string, ids: string[], scope?: OwnershipScope): Promise<Set<string>> {
+        const readable = await this.findReadableTasks(userId, ids, scope);
+        return new Set(readable.map((task) => task.id));
+    }
+
     /** Those of the Tasks the caller may read. Without the access policy bound, their own. */
     private async findReadableTasks(
         userId: string,
@@ -3542,10 +3612,21 @@ export class TasksService {
 
     // ── Phase 13.5 — attachments ──────────────────────────────────
 
-    async listAttachments(userId: string, taskId: string, ownershipScope?: OwnershipScope) {
-        await this.getOne(userId, taskId, ownershipScope);
+    /**
+     * The files of a Task, for everyone who may read it. A file lies in the Task's Work, which
+     * decides who opens it: `canOpen` tells a reader who does not own the Task whether they can.
+     */
+    async listAttachments(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<ListedTaskAttachment[]> {
+        const task = await this.getReadable(userId, taskId, ownershipScope);
         if (!this.attachments) return [];
-        return this.attachments.findByTaskId(taskId);
+        const rows = await this.attachments.findByTaskId(taskId);
+        if (task.userId === userId) return rows;
+        const canOpen = await this.isInWork(userId, task.workId, ownershipScope);
+        return rows.map((row) => ({ ...row, canOpen }));
     }
 
     /** What the run of a Task is told about the files a person gave it to work with. */

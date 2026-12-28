@@ -311,7 +311,17 @@ export class TaskPrStatusService {
     }
 
     /**
-     * Owner-scoped capped diff for one Task.
+     * The stored PR status of a Task the caller was already allowed to read, without asking the
+     * provider: for a reader who does not own the Task, whose read must not use the owner's
+     * connection. The sync sweep keeps it fresh.
+     */
+    getCachedForTask(task: Task): TaskPrStatusView {
+        return this.toView(task, true);
+    }
+
+    /**
+     * Capped diff for one Task, read with its owner's connection. The caller checks first who
+     * may see it.
      *
      * Prefers the PR (it is the reviewable unit); falls back to
      * `base...branch` compare for a pushed branch that has not opened one.

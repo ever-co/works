@@ -17,7 +17,9 @@ export const TASK_REFUSAL_CODES = [
 	/** An approval or a rejection of a Task that is not in review. */
 	'TASK_NOT_IN_REVIEW',
 	/** The parent asked for is the Task itself or one of its sub-tasks. */
-	'TASK_PARENT_CYCLE'
+	'TASK_PARENT_CYCLE',
+	/** The caller reads the Task but is neither its owner nor in the Work this part of it shows. */
+	'TASK_PART_NEEDS_WORK'
 ] as const;
 
 export type TaskRefusalCode = (typeof TASK_REFUSAL_CODES)[number];
