@@ -3402,7 +3402,12 @@ export class DeployService {
         refusal: WorkflowStartRefusal,
         tryDispatch: () => Promise<WorkflowStartRefusal | null>,
     ): Promise<WorkflowStart> {
-        const isWorthAnotherTry = await this.prepareAnotherStart(work, user, workflows, refusal);
+        const isWorthAnotherTry = await this.prepareAnotherStartSafe(
+            work,
+            user,
+            workflows,
+            refusal,
+        );
         const pauses = isWorthAnotherTry ? START_RETRY_PAUSES_MS : [];
         let latest = refusal;
         for (const pause of pauses) {
@@ -3420,6 +3425,25 @@ export class DeployService {
         return { started: false, refusal: latest };
     }
 
+    /** A preparation that fails leaves GitHub's refusal as the answer. */
+    private async prepareAnotherStartSafe(
+        work: Work,
+        user: User,
+        workflows: DeployWorkflows,
+        refusal: WorkflowStartRefusal,
+    ): Promise<boolean> {
+        try {
+            return await this.prepareAnotherStart(work, user, workflows, refusal);
+        } catch (error: unknown) {
+            const { owner, repo, branch } = workflows;
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.error(
+                `Could not prepare another start of the deploy of ${owner}/${repo}@${branch}: ${reason}`,
+            );
+            return false;
+        }
+    }
+
     /** Does what helps against `refusal`; `false` when another try would only repeat it. */
     private async prepareAnotherStart(
         work: Work,
@@ -3434,34 +3458,17 @@ export class DeployService {
             case 'unavailable':
                 return true;
             case 'workflow-not-found':
-                await this.createTriggerCommit(work, user);
                 await this.websiteUpdateService.ensureTemplateDefaultBranch(
                     work,
                     (work.user as User).id,
                 );
+                await this.createTriggerCommit(work, user);
                 return true;
             case 'workflow-rejected':
-                return this.updateDeployWorkflowsSafe(work, user, workflows);
-        }
-    }
-
-    /** Whether the deploy workflow changed; a failed update leaves GitHub's refusal as the answer. */
-    private async updateDeployWorkflowsSafe(
-        work: Work,
-        user: User,
-        { owner, repo, branch, workflowFiles }: DeployWorkflows,
-    ): Promise<boolean> {
-        try {
-            return await this.websiteUpdateService.updateDeployWorkflows(work, user, {
-                branch,
-                workflowFiles,
-            });
-        } catch (error: unknown) {
-            const reason = error instanceof Error ? error.message : String(error);
-            this.logger.error(
-                `Could not update the deploy workflow of ${owner}/${repo}@${branch}: ${reason}`,
-            );
-            return false;
+                return this.websiteUpdateService.updateDeployWorkflows(work, user, {
+                    branch: workflows.branch,
+                    workflowFiles: workflows.workflowFiles,
+                });
         }
     }
 

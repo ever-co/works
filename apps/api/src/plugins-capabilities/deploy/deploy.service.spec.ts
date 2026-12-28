@@ -708,6 +708,21 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
             expect(built.websiteUpdateService.updateRepository).not.toHaveBeenCalled();
         });
 
+        it('answers with the refusal when the workflow cannot be brought up to date', async () => {
+            const built = buildRefused(always(refusal(422, 'Unexpected inputs provided')));
+            built.websiteUpdateService.updateDeployWorkflows.mockRejectedValue(
+                new Error('push rejected'),
+            );
+
+            const result = await built.service.deploy('work-1', 'user-1', {});
+
+            expect(result).toMatchObject({
+                dispatched: false,
+                refusal: { reason: 'workflow-rejected' },
+            });
+            expect(built.websiteUpdateService.updateRepository).not.toHaveBeenCalled();
+        });
+
         it('helps GitHub find a workflow that is there, without the template', async () => {
             const built = buildRefused([refusal(404, 'Not Found')]);
 
