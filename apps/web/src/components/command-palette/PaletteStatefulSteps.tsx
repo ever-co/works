@@ -118,6 +118,10 @@ export function PaletteStatefulSteps({
             toast.success(outcome.notice ?? command.doneNotice(t, chosen), { action });
             return;
         }
+        if (outcome.kind === 'unknown') {
+            toast.error(outcome.message, { action });
+            return;
+        }
         toast.error(t(`${TEXTS}.refused`, { name: chosen.name }), {
             description: outcome.reason ?? undefined,
             action,
@@ -126,7 +130,7 @@ export function PaletteStatefulSteps({
 
     const perform = async (chosen: PaletteTarget): Promise<PaletteCommandOutcome> => {
         const answer = await answerOf(PERFORM_COMMAND[command.id](t, chosen.id));
-        if (isLostAnswer(answer)) return { kind: 'refused', reason: answer.error };
+        if (isLostAnswer(answer)) return { kind: 'unknown', message: answer.error };
         return answer;
     };
 
