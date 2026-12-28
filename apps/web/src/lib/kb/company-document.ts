@@ -42,24 +42,35 @@ export function companyDocumentFields(document: KbDocumentBodyDto): CompanyDocum
     };
 }
 
-/** Only what differs from the saved document, so a title edit never touches the text. */
-export function companyDocumentChanges(
+/** The fields that differ from the saved document, as the person typed them. */
+export function changedFields(
     fields: CompanyDocumentFields,
     saved: KbDocumentBodyDto,
-): UpdateKbDocumentInput {
+): Partial<CompanyDocumentFields> {
     const before = companyDocumentFields(saved);
-    const changes: UpdateKbDocumentInput = {};
-    const title = fields.title.trim();
-    const description = fields.description.trim();
-    if (title !== before.title) changes.title = title;
-    if (fields.class !== before.class) changes.class = fields.class;
-    if (description !== before.description.trim()) changes.description = description || null;
-    if (fields.body !== before.body) changes.body = fields.body;
+    const changed: Partial<CompanyDocumentFields> = {};
+    if (fields.title.trim() !== before.title) changed.title = fields.title;
+    if (fields.class !== before.class) changed.class = fields.class;
+    if (fields.description.trim() !== before.description.trim()) {
+        changed.description = fields.description;
+    }
+    if (fields.body !== before.body) changed.body = fields.body;
+    return changed;
+}
+
+/** What a save sends: only the changed fields, so a title edit never touches the text. */
+export function companyDocumentChanges(
+    changed: Partial<CompanyDocumentFields>,
+): UpdateKbDocumentInput {
+    const { title, description, ...rest } = changed;
+    const changes: UpdateKbDocumentInput = { ...rest };
+    if (title !== undefined) changes.title = title.trim();
+    if (description !== undefined) changes.description = description.trim() || null;
     return changes;
 }
 
-export function hasChanges(changes: UpdateKbDocumentInput): boolean {
-    return Object.keys(changes).length > 0;
+export function hasChanges(changed: Partial<CompanyDocumentFields>): boolean {
+    return Object.keys(changed).length > 0;
 }
 
 /** `CreateKbDocumentDto` limits (`packages/agent/src/dto/kb.dto.ts`). */

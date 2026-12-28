@@ -18,6 +18,7 @@ import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import {
     COMPANY_DOCUMENT_LIMITS,
+    changedFields,
     companyDocumentChanges,
     companyDocumentFields,
     companyDocumentState,
@@ -58,15 +59,18 @@ export function CompanyDocumentEditor({ organizationId, document }: CompanyDocum
     const [isJustSaved, setIsJustSaved] = useState(false);
     const [isDeleted, setIsDeleted] = useState(false);
 
-    const changes = useMemo(() => companyDocumentChanges(fields, saved), [fields, saved]);
-    const isDirty = hasChanges(changes) && !isDeleted;
-    const unsaved = useMemo<KeptText<CompanyDocumentFields> | null>(
-        () => (isDirty ? { fields, baseContentHash } : null),
-        [isDirty, fields, baseContentHash],
+    const changed = useMemo(() => changedFields(fields, saved), [fields, saved]);
+    const changes = companyDocumentChanges(changed);
+    const isDirty = hasChanges(changed) && !isDeleted;
+    const unsaved = useMemo<KeptText<Partial<CompanyDocumentFields>> | null>(
+        () => (isDirty ? { fields: changed, baseContentHash } : null),
+        [isDirty, changed, baseContentHash],
     );
-    const restoreKept = useCallback((kept: KeptText<CompanyDocumentFields>) => {
-        setFields(kept.fields);
-        setBaseContentHash(kept.baseContentHash);
+    // Only the fields the person changed come back: what a colleague saved in
+    // the others since then stays.
+    const restoreKept = useCallback((kept: KeptText<Partial<CompanyDocumentFields>>) => {
+        setFields((current) => ({ ...current, ...kept.fields }));
+        if (kept.fields.body !== undefined) setBaseContentHash(kept.baseContentHash);
         setIsFromEarlier(true);
     }, []);
     useKeptText(`company-document:${document.id}`, unsaved, restoreKept);
@@ -141,7 +145,7 @@ export function CompanyDocumentEditor({ organizationId, document }: CompanyDocum
 
     const showTheirText = () => {
         if (!theirs) return;
-        edit({ body: theirs.body });
+        edit({ ...companyDocumentFields(theirs), ...changed, body: theirs.body });
         setSaved(theirs);
         setBaseContentHash(theirs.contentHash);
         setTheirs(null);

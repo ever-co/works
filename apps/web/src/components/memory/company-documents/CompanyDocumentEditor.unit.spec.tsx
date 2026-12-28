@@ -50,6 +50,7 @@ const type = (text: string) =>
     fireEvent.change(screen.getByTestId('text'), { target: { value: text } });
 const click = (testId: string) => fireEvent.click(screen.getByTestId(testId));
 const text = () => (screen.getByTestId('text') as HTMLTextAreaElement).value;
+const title = () => (screen.getByTestId('company-document-title') as HTMLInputElement).value;
 
 describe('CompanyDocumentEditor', () => {
     beforeEach(() => {
@@ -124,7 +125,12 @@ describe('CompanyDocumentEditor', () => {
     });
 
     it('shows the text of somebody else when the person asks for it', async () => {
-        const current = { ...DOCUMENT, body: 'From Paul.', contentHash: 'hash-paul' };
+        const current = {
+            ...DOCUMENT,
+            title: "Paul's title",
+            body: 'From Paul.',
+            contentHash: 'hash-paul',
+        };
         save.mockResolvedValueOnce({ ok: false, problem: 'conflict', current });
         open();
         type('From Marie.');
@@ -132,7 +138,9 @@ describe('CompanyDocumentEditor', () => {
         await screen.findByTestId('company-document-conflict');
         fireEvent.click(screen.getByText('useTheirs'));
         expect(text()).toBe('From Paul.');
+        expect(title()).toBe("Paul's title");
         expect(screen.queryByTestId('company-document-conflict')).toBeNull();
+        expect(screen.getByTestId('company-document-save')).toHaveProperty('disabled', true);
     });
 
     it('brings an unsaved text back after a visit to another page', async () => {
@@ -140,9 +148,10 @@ describe('CompanyDocumentEditor', () => {
         type('Not saved yet');
         first.unmount();
 
-        open();
+        open({ title: 'A newer title' });
         await screen.findByTestId('company-document-kept');
         expect(text()).toBe('Not saved yet');
+        expect(title()).toBe('A newer title');
         fireEvent.click(screen.getByText('discardKept'));
         expect(text()).toBe('Our old address.');
     });
