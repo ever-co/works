@@ -64,6 +64,7 @@ import { PolicyModule } from '../policy/policy.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { FacadesModule } from '../facades/facades.module';
 import { BudgetsModule } from '../budgets/budgets.module';
+import { PersonFilesModule } from './person-files.module';
 import {
     AppWorkBudgetAdmissionInstaller,
     AppWorkBudgetService,
@@ -152,6 +153,8 @@ import {
         // second guard would hold its own alert wiring). A leaf: it imports only DatabaseModule,
         // and FacadesModule above already imports it.
         BudgetsModule,
+        // The files of a Mission, an Idea and an Agent. A leaf: it imports only DatabaseModule.
+        PersonFilesModule,
     ],
     providers: [
         AgentRepository,
@@ -250,6 +253,7 @@ import {
         SubAgentDelegationService,
     ],
     exports: [
+        PersonFilesModule,
         AgentRepository,
         AgentRunRepository,
         AgentRunLogRepository,
