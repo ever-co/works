@@ -45,6 +45,7 @@ import { ContextFileHistoryService } from './context-file-history.service';
 import { AgentScheduleDispatcherService } from './agent-schedule-dispatcher.service';
 import { AgentRunSweeperService } from './agent-run-sweeper.service';
 import { AgentExportService } from './agent-export.service';
+import { ContextBudgetService } from './context-budget.service';
 import { PromptAssemblerService } from './prompt-assembler.service';
 import { AgentRunService } from './agent-run.service';
 import { RunScopeDescriptionService } from './run-scope-description.service';
@@ -208,6 +209,7 @@ import {
         AgentRunSweeperService,
         AgentExportService,
         PromptAssemblerService,
+        ContextBudgetService,
         // PR-6 — company-vision prompt context for AgentRunService's
         // appended COMPANY VISION segment (@Optional() injection).
         VisionContextService,
@@ -290,6 +292,7 @@ import {
         AgentRunSweeperService,
         AgentExportService,
         PromptAssemblerService,
+        ContextBudgetService,
         AgentRunService,
         RunDispatchGateService,
         AppWorkBudgetService,

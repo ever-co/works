@@ -20,6 +20,7 @@ import {
     Put,
     Query,
     Req,
+    ServiceUnavailableException,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
@@ -39,6 +40,8 @@ import {
     AgentStatus,
     AGENT_RUN_CANCELLER,
     type AgentRunCanceller,
+    ContextBudgetService,
+    type ContextLoadReport,
     QUEUED_REASON_AGENT_PAUSED,
     RunDispatchGateService,
     RunSteeringService,
@@ -369,6 +372,8 @@ export class AgentsController {
         private readonly halt?: AgentHaltService,
         @Optional()
         private readonly identity?: AgentIdentityService,
+        @Optional()
+        private readonly contextBudget?: ContextBudgetService,
     ) {}
 
     @Get()
@@ -1423,6 +1428,25 @@ export class AgentsController {
             name: name as AgentFileName,
             versionId: revisionId,
         });
+    }
+
+    @Get(':id/context-load')
+    @ApiOperation({
+        summary:
+            'How much of each section an Agent reads in a scheduled run, measured from the saved texts. Starts no run.',
+    })
+    @HttpCode(HttpStatus.OK)
+    async readContextLoad(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+    ): Promise<ContextLoadReport> {
+        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
+        if (!this.contextBudget) {
+            throw new ServiceUnavailableException(
+                'The Agent could not be measured right now. Try again in a moment.',
+            );
+        }
+        return this.contextBudget.report(auth.userId, id);
     }
 
     private assertValidFileName(name: string): void {

@@ -53,6 +53,7 @@ vi.mock('@/app/actions/agent-file-versions', () => ({
         ok: true,
         data: { name, body: server.bodies[name], hash: hash(), storage: 'db' },
     })),
+    readAgentContextLoadAction: vi.fn(() => new Promise(() => undefined)),
     keepAgentFileVersionAction: vi.fn(async (_agentId: string, _name: string, body: string) => {
         server.keptAside.push(body);
         return { ok: true, data: {} };

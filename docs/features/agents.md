@@ -68,7 +68,11 @@ An Agent's brain is five files. Today every Agent keeps them in the database, wh
 | `TOOLS.md`     | Which tools the Agent leans on.                    |
 | `agent.yml`    | Metadata (provider, idle behavior, avatar, …).     |
 
-Every Agent keeps these in the database and serves them through `GET` / `PUT /api/agents/:id/files/:name`. You edit them in the Agent's **Instructions** tab (a five-tab markdown editor with autosave). **Earlier versions** in that tab lists what a file said before, who wrote it and when, shows what changed, and brings a version back; the last 20 versions and everything from the last 30 days are kept. If a file changed while you were writing in it, the editor keeps both texts and lets you compare them before you choose one. The platform never auto-rewrites them — an Agent can only propose edits to its own files, only when `canEditAgentFiles` is on, and nothing changes until you approve the edit in your Inbox.
+Every Agent keeps these in the database and serves them through `GET` / `PUT /api/agents/:id/files/:name`. You edit them in the Agent's **Instructions** tab (a five-tab markdown editor with autosave). **Earlier versions** in that tab lists what a file said before, who wrote it and when, shows what changed, and brings a version back; the last 20 versions and everything from the last 30 days are kept. If a file changed while you were writing in it, the editor keeps both texts and lets you compare them before you choose one.
+
+Below the text a meter says how long the file is, which limit applies, and when a part of it is skipped. `TOOLS.md` may take 1,500 tokens together with the list of what the Agent may do; the other files share one limit of 12,000 tokens with everything else the Agent reads. A text that is too long loses its beginning, so put what matters most at the end or shorten it. **Show the skipped part** marks what the Agent never sees. **Everything the Agent reads in a run** lists each section with its own limit. The numbers come from the saved text, so no run is needed, and they are for a scheduled run: a Task or a chat adds its own text. `agent.yml` holds settings and is not read as text.
+
+The platform never auto-rewrites them — an Agent can only propose edits to its own files, only when `canEditAgentFiles` is on, and nothing changes until you approve the edit in your Inbox.
 
 ## Heartbeats — what an Agent does on an idle tick
 

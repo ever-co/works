@@ -48,6 +48,14 @@ a read always answers `storage: "db"`.
 | GET    | `/api/agents/:id/files/:name/revisions/:revisionId`         | The text of one version: `{id, savedAt, body}`.                                                                                                                             |
 | POST   | `/api/agents/:id/files/:name/revisions`                     | Keep a text among the versions and leave the file as it is. Body: `{body}`. Same cap and secret-scan (60/min).                                                              |
 | POST   | `/api/agents/:id/files/:name/revisions/:revisionId/restore` | Make a version the text of the file again. Returns `{newHash, replacedHash, body}`; the replaced text stays a version (60/min).                                             |
+| GET    | `/api/agents/:id/context-load`                              | How much of each section the Agent reads in a scheduled run, measured from the saved texts. Starts no run.                                                                  |
+
+`context-load` answers `{total, sections, files, skills}`. `total` and each of
+`sections` hold `usedTokens`, `budgetTokens` (`null` without a limit of its
+own), `skippedTokens` and `state` (`under` 90 % of the limit, `near`, `over`).
+Each of `files` holds `skippedCharacters`: a text that is too long loses its
+beginning, so that many characters at the start of the file are not read.
+`skills` names the skills left out because they do not fit.
 
 Every save writes a version: the text, its time and who wrote it (a person,
 the Agent, or `system` for a text from before versions were kept or from an
