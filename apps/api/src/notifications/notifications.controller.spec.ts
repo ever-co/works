@@ -104,6 +104,21 @@ describe('NotificationsController', () => {
             );
         });
 
+        it('returns only the silent notifications when asked, and says nothing about it otherwise', async () => {
+            service.getNotifications.mockResolvedValue([] as any);
+
+            await controller.getNotifications(auth, false, 25, 0, undefined, true, true);
+            expect(service.getNotifications).toHaveBeenLastCalledWith(
+                'user-1',
+                expect.objectContaining({ silentOnly: true }),
+            );
+
+            await controller.getNotifications(auth, false, 25, 0, undefined, true);
+            expect(service.getNotifications.mock.calls.at(-1)?.[1]).not.toHaveProperty(
+                'silentOnly',
+            );
+        });
+
         it('clamps a negative or zero limit up to 1 instead of passing it to the database', async () => {
             service.getNotifications.mockResolvedValue([] as any);
 
