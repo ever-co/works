@@ -335,6 +335,7 @@ describe('TaskWorkspaceService', () => {
             // itself agent-driven so a red gate can never enter review here.
             expect(transitions.transition).toHaveBeenCalledWith(expect.anything(), 'in_review', {
                 actorType: 'agent',
+                actorAgentId: 'agent-1',
                 ownRunTask: true,
             });
         });
@@ -411,6 +412,7 @@ describe('TaskWorkspaceService', () => {
                     'in_review',
                     {
                         actorType: 'agent',
+                        actorAgentId: 'agent-1',
                         ownRunTask: true,
                     },
                 );
@@ -488,6 +490,7 @@ describe('TaskWorkspaceService', () => {
                 );
                 expect(transitions.transition).toHaveBeenCalledWith(expect.anything(), 'blocked', {
                     actorType: 'agent',
+                    actorAgentId: 'agent-1',
                     ownRunTask: true,
                 });
                 // Nothing reached the remote, so no branch-guard marker is written.
@@ -556,6 +559,7 @@ describe('TaskWorkspaceService', () => {
             );
             expect(transitions.transition).toHaveBeenCalledWith(expect.anything(), 'blocked', {
                 actorType: 'agent',
+                actorAgentId: 'agent-1',
                 ownRunTask: true,
             });
         });
@@ -594,6 +598,7 @@ describe('TaskWorkspaceService', () => {
             await svc.finalizeRun({ ...finalizeInput(), agentCanOpenPullRequests: false });
             expect(transitions.transition).toHaveBeenCalledWith(expect.anything(), 'in_review', {
                 actorType: 'agent',
+                actorAgentId: 'agent-1',
                 ownRunTask: true,
             });
         });
@@ -606,6 +611,7 @@ describe('TaskWorkspaceService', () => {
             expect(transitions.transition).toHaveBeenCalledTimes(1);
             expect(transitions.transition.mock.calls[0][2]).toEqual({
                 actorType: 'agent',
+                actorAgentId: 'agent-1',
                 ownRunTask: true,
             });
         });
@@ -631,6 +637,7 @@ describe('TaskWorkspaceService', () => {
             expect(transitions.transition).toHaveBeenCalledTimes(1);
             expect(transitions.transition).toHaveBeenCalledWith(expect.anything(), 'blocked', {
                 actorType: 'agent',
+                actorAgentId: 'agent-1',
                 ownRunTask: true,
             });
         });
