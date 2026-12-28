@@ -18,6 +18,11 @@ vi.mock('./OrganizationMembersSection', () => ({
     OrganizationMembersSection: () => null,
 }));
 
+vi.mock('@/components/policy/ToolAccessCard', () => ({
+    ToolAccessCard: ({ scopeType, scopeId }: { scopeType: string; scopeId: string }) =>
+        React.createElement('div', { 'data-testid': 'tool-access' }, `${scopeType}:${scopeId}`),
+}));
+
 vi.mock('@/lib/auth/cookies', () => ({
     getAuthAccessCookie: vi.fn(async () => 'fake-jwt'),
 }));
@@ -147,6 +152,13 @@ describe('OrganizationSettings scoped BFF writes', () => {
         expect(JSON.parse(String(upstreamCalls[0].init.body))).toEqual({
             vision: 'Build humane autonomous companies.',
         });
+    });
+
+    it('offers the tool access of the selected Organization', async () => {
+        installRealOrganizationPatchBoundary();
+        await renderLoadedSettings();
+
+        expect(screen.getByTestId('tool-access')).toHaveTextContent('organization:org-ever');
     });
 
     it('takes no other text, press or Organization while the Vision is being saved', async () => {
