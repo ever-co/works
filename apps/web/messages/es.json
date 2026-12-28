@@ -4999,6 +4999,7 @@
             "resumeToast": "Reanudada. Se activa con su cadencia habitual.",
             "pauseFailed": "No se pudo pausar esta programación. No se cambió nada.",
             "resumeFailed": "No se pudo reanudar esta programación. No se cambió nada.",
+            "noAnswer": "No llegó ninguna respuesta. Recarga la página para ver si funcionó.",
             "missionPause": {
                 "confirmTitle": "¿Pausar toda la misión «{name}»?",
                 "confirmBody": "Esta cadencia pertenece a la misión, así que al pausarla se pausa la propia misión. La misión deja de proponer ideas nuevas y, por tanto, de producir trabajo nuevo.",

@@ -4999,6 +4999,7 @@
             "resumeToast": "Planification reprise. Elle se déclenche à sa cadence habituelle.",
             "pauseFailed": "Impossible de mettre cette planification en pause. Rien n’a été modifié.",
             "resumeFailed": "Impossible de reprendre cette planification. Rien n’a été modifié.",
+            "noAnswer": "Aucune réponse reçue. Rechargez la page pour voir si cela a fonctionné.",
             "missionPause": {
                 "confirmTitle": "Mettre toute la mission « {name} » en pause ?",
                 "confirmBody": "Cette cadence appartient à la mission : la mettre en pause met donc la mission elle-même en pause. La mission cesse de proposer de nouvelles idées et ne produit donc plus de nouveau travail.",

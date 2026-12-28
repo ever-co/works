@@ -4999,6 +4999,7 @@
             "resumeToast": "Fortgesetzt. Der Zeitplan löst wieder im üblichen Intervall aus.",
             "pauseFailed": "Dieser Zeitplan konnte nicht pausiert werden. Es wurde nichts geändert.",
             "resumeFailed": "Dieser Zeitplan konnte nicht fortgesetzt werden. Es wurde nichts geändert.",
+            "noAnswer": "Es kam keine Antwort. Laden Sie die Seite neu, um zu sehen, ob es geklappt hat.",
             "missionPause": {
                 "confirmTitle": "Die gesamte Mission „{name}“ pausieren?",
                 "confirmBody": "Dieses Intervall gehört zur Mission. Wenn Sie es pausieren, wird auch die Mission selbst pausiert. Sie bringt dann keine neuen Ideen mehr hervor und erzeugt damit auch keine neue Arbeit.",
