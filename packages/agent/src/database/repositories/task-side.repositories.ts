@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { type EntityManager, In, IsNull, LessThan, Repository } from 'typeorm';
+import { type EntityManager, In, IsNull, LessThan, Not, Repository } from 'typeorm';
 import {
     approverDecisionCountsTowardDone,
     isCommitBoundApproverDecision,
@@ -459,6 +459,14 @@ export class TaskChatMessageRepository {
             take: limit,
         });
         return newestFirst.reverse();
+    }
+    /** The last `limit` messages of a Task that carry a file, newest first. */
+    async findNewestWithAttachments(taskId: string, limit: number): Promise<TaskChatMessage[]> {
+        return this.repo.find({
+            where: { taskId, attachments: Not(IsNull()) },
+            order: { createdAt: 'DESC' },
+            take: limit,
+        });
     }
     async countByTaskId(taskId: string): Promise<number> {
         return this.repo.count({ where: { taskId } });

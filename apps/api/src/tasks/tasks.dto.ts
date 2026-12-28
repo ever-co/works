@@ -712,15 +712,19 @@ export class AddRelationDto {
 }
 
 export class TaskChatAttachmentDto {
-    @ApiProperty({ format: 'uuid' })
+    @ApiProperty({ format: 'uuid', description: "An upload of the Task's Work." })
     @IsUUID()
     uploadId: string;
+
+    @SentFileName()
+    filename?: string | null;
 }
 
 export class PostTaskChatDto {
     @ApiProperty({
         maxLength: 16 * 1024,
-        description: 'Message text; @mentions and [[kb]] tokens are parsed server-side.',
+        description:
+            'Message text; @mentions and [[kb]] tokens are parsed server-side. May be empty when files are sent.',
     })
     @IsString()
     @MaxLength(16 * 1024)
