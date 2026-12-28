@@ -13,6 +13,8 @@ import {
     isAppOwnerRequired,
     type AppTargetView,
 } from '@/lib/api/app-runtime.types';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 
 /** i18n leaf per target (`dashboard.workDetail.appDeploy.target.<leaf>`). */
 export const APP_TARGET_LEAF: Record<
@@ -84,6 +86,7 @@ export function AppTargetCard({
 }: AppTargetCardProps) {
     const t = useTranslations('dashboard.workDetail.appDeploy.target');
     const tApp = useTranslations('dashboard.workDetail.appDeploy');
+    const answerOf = useAnswerOf();
     const groupName = useId();
     const ownerOnlyId = `${groupName}-owner-only`;
     // Only a definite "not the owner" locks the choice — never an unknown role.
@@ -126,7 +129,13 @@ export function AppTargetCard({
         setSaving(true);
         setError(null);
         try {
-            const result = await saveAppTargetAction(workId, { target: selected });
+            const result = await answerOf(saveAppTargetAction(workId, { target: selected }), {
+                canRepeat: true,
+            });
+            if (isLostAnswer(result)) {
+                setError(result.error);
+                return;
+            }
             if (!result.success || !result.data) {
                 setError(
                     result.code === APP_RUNTIME_ROUTE_UNAVAILABLE
