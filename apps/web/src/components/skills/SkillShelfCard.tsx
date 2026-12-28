@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
-import { RefreshCw } from 'lucide-react';
+import { ArrowUpCircle, RefreshCw } from 'lucide-react';
 import {
     deriveSkillCardState,
     type SkillCardState,
@@ -218,6 +218,18 @@ export function SkillShelfCard({ skill }: { skill: Skill }) {
                     </span>
                 ) : null}
             </div>
+
+            {skill.updateAvailable && (
+                <Link
+                    href={ROUTES.DASHBOARD_SKILL(skill.id)}
+                    title={tc('update.badgeHint', { version: skill.latestCatalogVersion ?? '' })}
+                    data-testid="skill-card-update"
+                    className="mt-2 inline-flex items-center gap-1 self-start rounded-md bg-primary/10 px-1.5 py-0.5 text-[11px] font-medium text-primary hover:underline"
+                >
+                    <ArrowUpCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    {tc('update.badge')}
+                </Link>
+            )}
 
             <SkillReadinessBadge
                 className="mt-3"
