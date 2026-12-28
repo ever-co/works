@@ -16,6 +16,7 @@ import { toast } from 'sonner';
 import { Bell, BellOff } from 'lucide-react';
 import { Tooltip } from '@/components/ui/tooltip';
 import { NotificationItem } from '@/components/notifications/NotificationItem';
+import { useNotificationWords } from '@/components/notifications/notification-words';
 import { countsAsUnread } from '@/components/notifications/counts-as-unread';
 import { isSafeNavTarget } from '@/components/notifications/safe-nav-target';
 import {
@@ -39,6 +40,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
     const tPage = useTranslations('dashboard.notificationsPage');
     const tMuted = useTranslations('dashboard.mutedNotifications');
     const tCommon = useTranslations('common.ui');
+    const wordsOf = useNotificationWords();
     const router = useRouter();
     const [isOpen, setIsOpen] = useState(false);
     const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -121,12 +123,13 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
             for (const n of newOnes.reverse()) {
                 if (n.category !== 'ai_credits' || n.isRead) continue;
                 const fire = n.type === 'error' ? toast.error : toast.warning;
-                fire(n.title, { description: n.message });
+                const words = wordsOf(n);
+                fire(words.title, { description: words.message });
             }
         } catch (error) {
             console.error('Failed to fetch notifications for toast surfacing:', error);
         }
-    }, []);
+    }, [wordsOf]);
 
     // Initial load and polling
     useEffect(() => {
