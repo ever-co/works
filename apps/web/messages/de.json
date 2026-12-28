@@ -2835,6 +2835,52 @@
                 "readFailed": "Ihre Agenten konnten nicht geladen werden.",
                 "readFailedHint": "Sie sind weiterhin vorhanden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
                 "tryAgain": "Erneut versuchen"
+            },
+            "transfer": {
+                "export": "Exportieren",
+                "exported": "Der Agent wurde als Datei gespeichert.",
+                "exportFailed": "Der Agent konnte nicht exportiert werden. Versuchen Sie es erneut.",
+                "exportLooksSecret": "Ein Text dieses Agenten scheint ein Passwort oder einen Schlüssel zu enthalten. Entfernen Sie ihn und exportieren Sie erneut.",
+                "import": "Agent importieren",
+                "title": "Einen Agenten importieren",
+                "explainer": "Wählen Sie die Datei, die „Exportieren“ in den Einstellungen eines Agenten gespeichert hat. Ein neuer Agent beginnt als Entwurf und tut nichts, bis Sie ihn aktivieren.",
+                "chooseFile": "Datei auswählen",
+                "chooseOtherFile": "Andere Datei auswählen",
+                "problem": {
+                    "notAnAgent": "Diese Datei ist kein exportierter Agent. Wählen Sie die Datei, die „Exportieren“ in den Einstellungen eines Agenten gespeichert hat.",
+                    "newerVersion": "Diese Datei stammt aus einer neueren Version und kann hier nicht gelesen werden.",
+                    "tooLarge": "Diese Datei ist zu groß für einen exportierten Agenten. Wählen Sie eine andere Datei."
+                },
+                "previewName": "Name",
+                "previewTitle": "Titel",
+                "previewFiles": "Anweisungsdateien",
+                "previewPermissions": "Bisherige Berechtigungen",
+                "previewNoPermissions": "Keine",
+                "notCarried": "Seine Berechtigungen sind zu Beginn ausgeschaltet. Ausgabenlimit, Fähigkeiten und Zuweisungen werden nicht übernommen: Legen Sie sie danach am Agenten fest.",
+                "placeLabel": "Wohin er kommt",
+                "placesLoading": "Liste wird geladen…",
+                "placesFailed": "Die Liste konnte nicht geladen werden.",
+                "placesEmpty": "Sie haben noch keine. Wählen Sie einen anderen Ort.",
+                "choosePlace": "Bitte wählen",
+                "tryAgain": "Erneut versuchen",
+                "conflictLabel": "Wenn es dort schon einen Agenten mit diesem Namen gibt",
+                "conflictRename": "Unter neuem Namen importieren",
+                "conflictSkip": "Nichts importieren",
+                "conflictOverwrite": "Diesen Agenten ersetzen",
+                "overwriteWarning": "Name, Titel, Anweisungen und Einstellungen dieses Agenten werden ersetzt und seine Berechtigungen ausgeschaltet. Das lässt sich nicht rückgängig machen.",
+                "confirm": "Agent importieren",
+                "confirmOverwrite": "Importieren und ersetzen",
+                "cancel": "Abbrechen",
+                "imported": "{name} wurde als Entwurf importiert. Prüfen Sie ihn und aktivieren Sie ihn dann.",
+                "replaced": "{name} wurde durch die Datei ersetzt.",
+                "scheduleLeftOut": "Sein Zeitplan war nicht verwendbar und wurde weggelassen. Legen Sie in den Einstellungen einen neuen fest.",
+                "refusal": {
+                    "nameTaken": "Es gibt dort schon einen Agenten mit diesem Namen, deshalb wurde nichts importiert. Wählen Sie, was bei einem vergebenen Namen geschieht.",
+                    "placeMissing": "Diese Mission, Idee oder dieses Work wurde nicht gefunden oder gehört Ihnen nicht. Wählen Sie einen anderen Ort.",
+                    "looksSecret": "Ein Text in dieser Datei scheint ein Passwort oder einen Schlüssel zu enthalten. Entfernen Sie ihn und importieren Sie erneut.",
+                    "refused": "Diese Datei wurde nicht angenommen. Eine der Anweisungen ist vielleicht länger als 64 KB oder enthält nicht erlaubten Text.",
+                    "failed": "Der Agent konnte nicht importiert werden. Versuchen Sie es erneut."
+                }
             }
         },
         "runsPage": {

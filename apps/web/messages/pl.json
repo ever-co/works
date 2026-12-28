@@ -2804,6 +2804,52 @@
                 "readFailed": "Nie udało się załadować Twoich Agentów.",
                 "readFailedHint": "Nadal tam są. Sprawdź połączenie i spróbuj ponownie.",
                 "tryAgain": "Spróbuj ponownie"
+            },
+            "transfer": {
+                "export": "Eksportuj",
+                "exported": "Agent został zapisany jako plik.",
+                "exportFailed": "Nie udało się wyeksportować Agenta. Spróbuj ponownie.",
+                "exportLooksSecret": "Tekst tego Agenta wygląda, jakby zawierał hasło lub klucz. Usuń go i wyeksportuj ponownie.",
+                "import": "Importuj Agenta",
+                "title": "Import Agenta",
+                "explainer": "Wybierz plik zapisany przez „Eksportuj” w ustawieniach Agenta. Nowy Agent zaczyna jako szkic i nic nie robi, dopóki go nie aktywujesz.",
+                "chooseFile": "Wybierz plik",
+                "chooseOtherFile": "Wybierz inny plik",
+                "problem": {
+                    "notAnAgent": "Ten plik nie jest wyeksportowanym Agentem. Wybierz plik zapisany przez „Eksportuj” w ustawieniach Agenta.",
+                    "newerVersion": "Ten plik pochodzi z nowszej wersji i nie można go tu odczytać.",
+                    "tooLarge": "Ten plik jest za duży jak na wyeksportowanego Agenta. Wybierz inny plik."
+                },
+                "previewName": "Nazwa",
+                "previewTitle": "Stanowisko",
+                "previewFiles": "Pliki instrukcji",
+                "previewPermissions": "Dotychczasowe uprawnienia",
+                "previewNoPermissions": "Brak",
+                "notCarried": "Uprawnienia są na początku wyłączone. Limit wydatków, umiejętności i przypisania nie są przenoszone: ustaw je potem w Agencie.",
+                "placeLabel": "Gdzie trafi",
+                "placesLoading": "Ładowanie listy…",
+                "placesFailed": "Nie udało się załadować listy.",
+                "placesEmpty": "Nie masz jeszcze żadnych. Wybierz inne miejsce.",
+                "choosePlace": "Wybierz",
+                "tryAgain": "Spróbuj ponownie",
+                "conflictLabel": "Jeśli Agent o tej nazwie już tam jest",
+                "conflictRename": "Importuj pod nową nazwą",
+                "conflictSkip": "Nie importuj niczego",
+                "conflictOverwrite": "Zastąp tego Agenta",
+                "overwriteWarning": "Nazwa, stanowisko, instrukcje i ustawienia tego Agenta zostaną zastąpione, a jego uprawnienia wyłączone. Tego nie można cofnąć.",
+                "confirm": "Importuj Agenta",
+                "confirmOverwrite": "Importuj i zastąp",
+                "cancel": "Anuluj",
+                "imported": "Zaimportowano {name} jako szkic. Sprawdź i aktywuj.",
+                "replaced": "Zastąpiono {name} zawartością pliku.",
+                "scheduleLeftOut": "Harmonogramu nie dało się użyć, więc został pominięty. Ustaw nowy w ustawieniach Agenta.",
+                "refusal": {
+                    "nameTaken": "Agent o tej nazwie już tam jest, więc nic nie zaimportowano. Wybierz, co zrobić z zajętą nazwą.",
+                    "placeMissing": "Nie znaleziono tej Misji, Pomysłu lub Work albo nie należy do Ciebie. Wybierz inne miejsce.",
+                    "looksSecret": "Tekst w tym pliku wygląda, jakby zawierał hasło lub klucz. Usuń go i zaimportuj ponownie.",
+                    "refused": "Ten plik nie został przyjęty. Jedna z instrukcji może przekraczać 64 KB lub zawierać niedozwolony tekst.",
+                    "failed": "Nie udało się zaimportować Agenta. Spróbuj ponownie."
+                }
             }
         },
         "runsPage": {

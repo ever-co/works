@@ -2804,6 +2804,52 @@
                 "readFailed": "Ajanlarınız yüklenemedi.",
                 "readFailedHint": "Hâlâ yerindeler. Bağlantınızı kontrol edip yeniden deneyin.",
                 "tryAgain": "Yeniden dene"
+            },
+            "transfer": {
+                "export": "Dışa aktar",
+                "exported": "Ajan dosya olarak kaydedildi.",
+                "exportFailed": "Ajan dışa aktarılamadı. Yeniden deneyin.",
+                "exportLooksSecret": "Bu Ajanın bir metni parola veya anahtar içeriyor gibi görünüyor. Onu kaldırıp yeniden dışa aktarın.",
+                "import": "Ajan içe aktar",
+                "title": "Ajan içe aktar",
+                "explainer": "Bir Ajanın ayarlarındaki \"Dışa aktar\" ile kaydedilen dosyayı seçin. Yeni Ajan taslak olarak başlar ve siz etkinleştirene kadar hiçbir şey yapmaz.",
+                "chooseFile": "Dosya seç",
+                "chooseOtherFile": "Başka dosya seç",
+                "problem": {
+                    "notAnAgent": "Bu dosya dışa aktarılmış bir Ajan değil. Bir Ajanın ayarlarındaki \"Dışa aktar\" ile kaydedilen dosyayı seçin.",
+                    "newerVersion": "Bu dosya daha yeni bir sürümle oluşturulmuş ve burada okunamıyor.",
+                    "tooLarge": "Bu dosya dışa aktarılmış bir Ajan için çok büyük. Başka bir dosya seçin."
+                },
+                "previewName": "Ad",
+                "previewTitle": "Unvan",
+                "previewFiles": "Talimat dosyaları",
+                "previewPermissions": "Sahip olduğu izinler",
+                "previewNoPermissions": "Yok",
+                "notCarried": "İzinleri başlangıçta kapalıdır. Harcama sınırı, beceriler ve atamalar birlikte gelmez: bunları sonra Ajanda ayarlayın.",
+                "placeLabel": "Nereye konacak",
+                "placesLoading": "Liste yükleniyor…",
+                "placesFailed": "Liste yüklenemedi.",
+                "placesEmpty": "Henüz hiç yok. Başka bir yer seçin.",
+                "choosePlace": "Birini seçin",
+                "tryAgain": "Yeniden dene",
+                "conflictLabel": "Bu adda bir Ajan zaten varsa",
+                "conflictRename": "Yeni adla içe aktar",
+                "conflictSkip": "Hiçbir şeyi içe aktarma",
+                "conflictOverwrite": "O Ajanı değiştir",
+                "overwriteWarning": "O Ajanın adı, unvanı, talimatları ve ayarları değiştirilir, izinleri kapatılır. Bu işlem geri alınamaz.",
+                "confirm": "Ajanı içe aktar",
+                "confirmOverwrite": "İçe aktar ve değiştir",
+                "cancel": "İptal",
+                "imported": "{name} taslak olarak içe aktarıldı. Kontrol edip etkinleştirin.",
+                "replaced": "{name} dosyadaki içerikle değiştirildi.",
+                "scheduleLeftOut": "Zamanlaması kullanılamadı ve atlandı. Ayarlarından yeni bir tane belirleyin.",
+                "refusal": {
+                    "nameTaken": "Bu adda bir Ajan zaten var, bu yüzden hiçbir şey içe aktarılmadı. Ad kullanılıyorsa ne olacağını seçin.",
+                    "placeMissing": "Bu Misyon, Fikir veya Work bulunamadı ya da size ait değil. Başka bir yer seçin.",
+                    "looksSecret": "Bu dosyadaki bir metin parola veya anahtar içeriyor gibi görünüyor. Onu kaldırıp yeniden içe aktarın.",
+                    "refused": "Bu dosya kabul edilmedi. Talimatlardan biri 64 KB'tan uzun olabilir veya izin verilmeyen metin içerebilir.",
+                    "failed": "Ajan içe aktarılamadı. Yeniden deneyin."
+                }
             }
         },
         "runsPage": {

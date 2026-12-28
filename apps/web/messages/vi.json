@@ -2804,6 +2804,52 @@
                 "readFailed": "Không thể tải các Agent của bạn.",
                 "readFailedHint": "Chúng vẫn còn đó. Hãy kiểm tra kết nối rồi thử lại.",
                 "tryAgain": "Thử lại"
+            },
+            "transfer": {
+                "export": "Xuất",
+                "exported": "Agent đã được lưu thành tệp.",
+                "exportFailed": "Không thể xuất Agent. Hãy thử lại.",
+                "exportLooksSecret": "Một đoạn văn bản của Agent này có vẻ chứa mật khẩu hoặc khóa. Hãy xóa rồi xuất lại.",
+                "import": "Nhập Agent",
+                "title": "Nhập một Agent",
+                "explainer": "Chọn tệp mà nút “Xuất” trong cài đặt của một Agent đã lưu. Agent mới bắt đầu ở dạng bản nháp và không làm gì cho đến khi bạn kích hoạt.",
+                "chooseFile": "Chọn tệp",
+                "chooseOtherFile": "Chọn tệp khác",
+                "problem": {
+                    "notAnAgent": "Tệp này không phải là Agent đã xuất. Hãy chọn tệp mà nút “Xuất” trong cài đặt của một Agent đã lưu.",
+                    "newerVersion": "Tệp này được tạo bởi phiên bản mới hơn và không đọc được ở đây.",
+                    "tooLarge": "Tệp này quá lớn so với một Agent đã xuất. Hãy chọn tệp khác."
+                },
+                "previewName": "Tên",
+                "previewTitle": "Chức danh",
+                "previewFiles": "Tệp hướng dẫn",
+                "previewPermissions": "Quyền trước đây",
+                "previewNoPermissions": "Không có",
+                "notCarried": "Các quyền của Agent ban đầu đều tắt. Hạn mức chi tiêu, kỹ năng và phân công không đi kèm: hãy đặt lại trên Agent sau đó.",
+                "placeLabel": "Đặt ở đâu",
+                "placesLoading": "Đang tải danh sách…",
+                "placesFailed": "Không thể tải danh sách.",
+                "placesEmpty": "Bạn chưa có mục nào. Hãy chọn nơi khác.",
+                "choosePlace": "Chọn một mục",
+                "tryAgain": "Thử lại",
+                "conflictLabel": "Nếu đã có Agent trùng tên",
+                "conflictRename": "Nhập với tên mới",
+                "conflictSkip": "Không nhập gì",
+                "conflictOverwrite": "Thay thế Agent đó",
+                "overwriteWarning": "Tên, chức danh, hướng dẫn và cài đặt của Agent đó bị thay thế, và các quyền của nó bị tắt. Không thể hoàn tác.",
+                "confirm": "Nhập Agent",
+                "confirmOverwrite": "Nhập và thay thế",
+                "cancel": "Hủy",
+                "imported": "{name} đã được nhập dưới dạng bản nháp. Hãy kiểm tra rồi kích hoạt.",
+                "replaced": "{name} đã được thay bằng nội dung tệp.",
+                "scheduleLeftOut": "Lịch của Agent không dùng được nên đã bị bỏ qua. Hãy đặt lịch mới trong cài đặt.",
+                "refusal": {
+                    "nameTaken": "Đã có Agent trùng tên nên không có gì được nhập. Hãy chọn cách xử lý khi tên đã được dùng.",
+                    "placeMissing": "Không tìm thấy Sứ mệnh, Ý tưởng hoặc Work này, hoặc nó không phải của bạn. Hãy chọn nơi khác.",
+                    "looksSecret": "Một đoạn văn bản trong tệp này có vẻ chứa mật khẩu hoặc khóa. Hãy xóa rồi nhập lại.",
+                    "refused": "Tệp này không được chấp nhận. Một hướng dẫn có thể dài hơn 64 KB hoặc chứa văn bản không được phép.",
+                    "failed": "Không thể nhập Agent. Hãy thử lại."
+                }
             }
         },
         "runsPage": {

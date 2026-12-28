@@ -2804,6 +2804,52 @@
                 "readFailed": "无法加载您的智能体。",
                 "readFailedHint": "它们仍然存在。请检查网络连接后重试。",
                 "tryAgain": "重试"
+            },
+            "transfer": {
+                "export": "导出",
+                "exported": "智能体已保存为文件。",
+                "exportFailed": "无法导出智能体。请重试。",
+                "exportLooksSecret": "此智能体的某段文本似乎包含密码或密钥。请将其删除后重新导出。",
+                "import": "导入智能体",
+                "title": "导入智能体",
+                "explainer": "请选择在智能体设置中通过“导出”保存的文件。新智能体以草稿开始，在您激活之前不会执行任何操作。",
+                "chooseFile": "选择文件",
+                "chooseOtherFile": "选择其他文件",
+                "problem": {
+                    "notAnAgent": "此文件不是导出的智能体。请选择在智能体设置中通过“导出”保存的文件。",
+                    "newerVersion": "此文件由更新的版本创建，无法在此读取。",
+                    "tooLarge": "此文件过大，不可能是导出的智能体。请选择其他文件。"
+                },
+                "previewName": "名称",
+                "previewTitle": "头衔",
+                "previewFiles": "指令文件",
+                "previewPermissions": "原有权限",
+                "previewNoPermissions": "无",
+                "notCarried": "其权限起初全部关闭。支出上限、技能和分配不会随文件带入：请之后在智能体上设置。",
+                "placeLabel": "放在哪里",
+                "placesLoading": "正在加载列表…",
+                "placesFailed": "无法加载列表。",
+                "placesEmpty": "您还没有此类内容。请选择其他位置。",
+                "choosePlace": "请选择",
+                "tryAgain": "重试",
+                "conflictLabel": "如果已有同名智能体",
+                "conflictRename": "以新名称导入",
+                "conflictSkip": "不导入任何内容",
+                "conflictOverwrite": "替换该智能体",
+                "overwriteWarning": "该智能体的名称、头衔、指令和设置将被替换，其权限将被关闭。此操作无法撤销。",
+                "confirm": "导入智能体",
+                "confirmOverwrite": "导入并替换",
+                "cancel": "取消",
+                "imported": "{name} 已作为草稿导入。请检查后激活。",
+                "replaced": "{name} 已被文件内容替换。",
+                "scheduleLeftOut": "其计划无法使用，已被略过。请在设置中重新设定。",
+                "refusal": {
+                    "nameTaken": "已有同名智能体，因此未导入任何内容。请选择名称被占用时的处理方式。",
+                    "placeMissing": "未找到此使命、想法或 Work，或它不属于您。请选择其他位置。",
+                    "looksSecret": "此文件中的某段文本似乎包含密码或密钥。请将其删除后重新导入。",
+                    "refused": "此文件未被接受。其中一条指令可能超过 64 KB，或包含不允许的文本。",
+                    "failed": "无法导入智能体。请重试。"
+                }
             }
         },
         "runsPage": {

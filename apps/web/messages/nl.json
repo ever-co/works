@@ -2804,6 +2804,52 @@
                 "readFailed": "Je Agenten konden niet worden geladen.",
                 "readFailedHint": "Ze zijn er nog. Controleer je verbinding en probeer het opnieuw.",
                 "tryAgain": "Opnieuw proberen"
+            },
+            "transfer": {
+                "export": "Exporteren",
+                "exported": "De Agent is als bestand opgeslagen.",
+                "exportFailed": "De Agent kon niet worden geëxporteerd. Probeer het opnieuw.",
+                "exportLooksSecret": "Een tekst van deze Agent lijkt een wachtwoord of sleutel te bevatten. Verwijder die en exporteer opnieuw.",
+                "import": "Agent importeren",
+                "title": "Een Agent importeren",
+                "explainer": "Kies het bestand dat 'Exporteren' in de instellingen van een Agent heeft opgeslagen. Een nieuwe Agent begint als concept en doet niets totdat je hem activeert.",
+                "chooseFile": "Bestand kiezen",
+                "chooseOtherFile": "Ander bestand kiezen",
+                "problem": {
+                    "notAnAgent": "Dit bestand is geen geëxporteerde Agent. Kies het bestand dat 'Exporteren' in de instellingen van een Agent heeft opgeslagen.",
+                    "newerVersion": "Dit bestand is met een nieuwere versie gemaakt en kan hier niet worden gelezen.",
+                    "tooLarge": "Dit bestand is te groot voor een geëxporteerde Agent. Kies een ander bestand."
+                },
+                "previewName": "Naam",
+                "previewTitle": "Titel",
+                "previewFiles": "Instructiebestanden",
+                "previewPermissions": "Machtigingen die hij had",
+                "previewNoPermissions": "Geen",
+                "notCarried": "Zijn machtigingen staan in het begin uit. Een uitgavenlimiet, vaardigheden en toewijzingen gaan niet mee: stel ze daarna in op de Agent.",
+                "placeLabel": "Waar hij komt",
+                "placesLoading": "De lijst wordt geladen…",
+                "placesFailed": "De lijst kon niet worden geladen.",
+                "placesEmpty": "Je hebt er nog geen. Kies een andere plek.",
+                "choosePlace": "Kies er een",
+                "tryAgain": "Opnieuw proberen",
+                "conflictLabel": "Als er al een Agent met deze naam is",
+                "conflictRename": "Importeren onder een nieuwe naam",
+                "conflictSkip": "Niets importeren",
+                "conflictOverwrite": "Die Agent vervangen",
+                "overwriteWarning": "De naam, titel, instructies en instellingen van die Agent worden vervangen en zijn machtigingen worden uitgezet. Dit kan niet ongedaan worden gemaakt.",
+                "confirm": "Agent importeren",
+                "confirmOverwrite": "Importeren en vervangen",
+                "cancel": "Annuleren",
+                "imported": "{name} is als concept geïmporteerd. Controleer hem en activeer hem daarna.",
+                "replaced": "{name} is vervangen door het bestand.",
+                "scheduleLeftOut": "Zijn schema was niet bruikbaar en is weggelaten. Stel een nieuw schema in bij de instellingen.",
+                "refusal": {
+                    "nameTaken": "Er is al een Agent met deze naam, dus er is niets geïmporteerd. Kies wat er gebeurt als de naam bezet is.",
+                    "placeMissing": "Deze Missie, dit Idee of dit Work is niet gevonden of is niet van jou. Kies een andere plek.",
+                    "looksSecret": "Een tekst in dit bestand lijkt een wachtwoord of sleutel te bevatten. Verwijder die en importeer opnieuw.",
+                    "refused": "Dit bestand is niet geaccepteerd. Een van de instructies is misschien langer dan 64 KB of bevat tekst die niet is toegestaan.",
+                    "failed": "De Agent kon niet worden geïmporteerd. Probeer het opnieuw."
+                }
             }
         },
         "runsPage": {

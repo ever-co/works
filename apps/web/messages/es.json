@@ -2835,6 +2835,52 @@
                 "readFailed": "No se pudieron cargar tus Agentes.",
                 "readFailedHint": "Siguen ahí. Comprueba tu conexión e inténtalo de nuevo.",
                 "tryAgain": "Intentar de nuevo"
+            },
+            "transfer": {
+                "export": "Exportar",
+                "exported": "El Agente se guardó como archivo.",
+                "exportFailed": "No se pudo exportar el Agente. Inténtalo de nuevo.",
+                "exportLooksSecret": "Un texto de este Agente parece contener una contraseña o una clave. Quítala y vuelve a exportar.",
+                "import": "Importar Agente",
+                "title": "Importar un Agente",
+                "explainer": "Elige el archivo que guardó «Exportar» en los ajustes de un Agente. Un Agente nuevo empieza como borrador y no hace nada hasta que lo activas.",
+                "chooseFile": "Elegir un archivo",
+                "chooseOtherFile": "Elegir otro archivo",
+                "problem": {
+                    "notAnAgent": "Este archivo no es un Agente exportado. Elige el archivo que guardó «Exportar» en los ajustes de un Agente.",
+                    "newerVersion": "Este archivo se creó con una versión más reciente y no se puede leer aquí.",
+                    "tooLarge": "Este archivo es demasiado grande para ser un Agente exportado. Elige otro archivo."
+                },
+                "previewName": "Nombre",
+                "previewTitle": "Título",
+                "previewFiles": "Archivos de instrucciones",
+                "previewPermissions": "Permisos que tenía",
+                "previewNoPermissions": "Ninguno",
+                "notCarried": "Sus permisos empiezan desactivados. El límite de gasto, las habilidades y las asignaciones no se incluyen: configúralos después en el Agente.",
+                "placeLabel": "Dónde se coloca",
+                "placesLoading": "Cargando la lista…",
+                "placesFailed": "No se pudo cargar la lista.",
+                "placesEmpty": "Aún no tienes ninguno. Elige otro lugar.",
+                "choosePlace": "Elige uno",
+                "tryAgain": "Intentar de nuevo",
+                "conflictLabel": "Si ya hay un Agente con este nombre",
+                "conflictRename": "Importar con otro nombre",
+                "conflictSkip": "No importar nada",
+                "conflictOverwrite": "Reemplazar ese Agente",
+                "overwriteWarning": "Se reemplazan el nombre, el título, las instrucciones y los ajustes de ese Agente, y se desactivan sus permisos. No se puede deshacer.",
+                "confirm": "Importar Agente",
+                "confirmOverwrite": "Importar y reemplazar",
+                "cancel": "Cancelar",
+                "imported": "{name} se importó como borrador. Revísalo y luego actívalo.",
+                "replaced": "{name} se reemplazó con el archivo.",
+                "scheduleLeftOut": "Su horario no se pudo usar y se omitió. Configura uno nuevo en sus ajustes.",
+                "refusal": {
+                    "nameTaken": "Ya hay un Agente con este nombre, así que no se importó nada. Elige qué hacer con un nombre ocupado.",
+                    "placeMissing": "No se encontró esta Misión, Idea o Work, o no es tuya. Elige otro lugar.",
+                    "looksSecret": "Un texto de este archivo parece contener una contraseña o una clave. Quítala y vuelve a importar.",
+                    "refused": "Este archivo no se aceptó. Puede que una de sus instrucciones supere los 64 KB o contenga texto no permitido.",
+                    "failed": "No se pudo importar el Agente. Inténtalo de nuevo."
+                }
             }
         },
         "runsPage": {
