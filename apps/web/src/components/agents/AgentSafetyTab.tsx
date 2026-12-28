@@ -174,7 +174,8 @@ function AgentRungStatus({
             {!locked && notEnforcedYet && (
                 <Button
                     size="sm"
-                    variant="secondary"
+                    variant="ghost"
+                    className="border border-border dark:border-border-dark"
                     disabled={disabled}
                     onClick={onHold}
                     data-testid={`hold-${entry.category}`}

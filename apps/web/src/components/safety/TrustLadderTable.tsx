@@ -180,7 +180,8 @@ function WorkspaceRungStatus({
             {!locked && notEnforcedYet && (
                 <Button
                     size="sm"
-                    variant="secondary"
+                    variant="ghost"
+                    className="border border-border dark:border-border-dark"
                     disabled={disabled}
                     onClick={() => onChoose(entry.rung)}
                     data-testid={`enforce-${entry.category}`}
