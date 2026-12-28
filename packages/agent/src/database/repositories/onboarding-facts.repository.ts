@@ -4,12 +4,13 @@ import { In, Repository } from 'typeorm';
 import { AgentActionProposal } from '../../entities/agent-action-proposal.entity';
 import { AgentEscalation } from '../../entities/agent-escalation.entity';
 import { AgentRun } from '../../entities/agent-run.entity';
+import { InboxItem } from '../../entities/inbox-item.entity';
 import { Task, TaskStatus } from '../../entities/task.entity';
 import { ownershipSqlPredicate, ownershipWhereWith, type OwnershipScope } from '../ownership-scope';
 
 /** The object that satisfied a first-hour milestone, and which kind it is. */
 export interface OnboardingFact {
-    readonly kind: 'task' | 'run' | 'approval' | 'escalation';
+    readonly kind: 'task' | 'run' | 'approval' | 'escalation' | 'question';
     readonly id: string;
 }
 
@@ -26,6 +27,8 @@ export class OnboardingFactsRepository {
         private readonly proposals: Repository<AgentActionProposal>,
         @InjectRepository(AgentEscalation)
         private readonly escalations: Repository<AgentEscalation>,
+        @InjectRepository(InboxItem)
+        private readonly inboxItems: Repository<InboxItem>,
     ) {}
 
     /** A Task of this person that is done, or that has a completed run. */
@@ -76,13 +79,25 @@ export class OnboardingFactsRepository {
                 resolvedByUserId: userId,
             }),
         });
-        if (!escalation) return null;
-        return { kind: 'escalation', id: escalation.id };
+        if (escalation) return { kind: 'escalation', id: escalation.id };
+
+        const question = await this.inboxItems.findOne({
+            select: { id: true },
+            where: ownershipWhereWith<InboxItem>(userId, scope, {
+                kind: 'question',
+                status: 'answered',
+            }),
+        });
+        if (!question) return null;
+        return { kind: 'question', id: question.id };
     }
 
-    /** Approvals and escalations that wait on this person now. */
+    /**
+     * What waits on this person now: approvals, escalations and the questions
+     * of an Agent. Home lists the same three as decisions.
+     */
     async countOpenDecisions(userId: string, scope: OwnershipScope): Promise<number> {
-        const [pendingApprovals, openEscalations] = await Promise.all([
+        const [pendingApprovals, openEscalations, openQuestions] = await Promise.all([
             this.proposals.count({
                 where: ownershipWhereWith<AgentActionProposal>(userId, scope, {
                     status: 'pending',
@@ -91,7 +106,13 @@ export class OnboardingFactsRepository {
             this.escalations.count({
                 where: ownershipWhereWith<AgentEscalation>(userId, scope, { status: 'open' }),
             }),
+            this.inboxItems.count({
+                where: ownershipWhereWith<InboxItem>(userId, scope, {
+                    kind: 'question',
+                    status: 'open',
+                }),
+            }),
         ]);
-        return pendingApprovals + openEscalations;
+        return pendingApprovals + openEscalations + openQuestions;
     }
 }

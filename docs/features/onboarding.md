@@ -343,13 +343,13 @@ The **Get set up** card on the [Dashboard](./dashboard.md#get-set-up) shows this
 `GET /api/onboarding/checklist` answers how far a new person got after the wizard. It holds five
 milestones per person and per workspace, each `pending`, `done` or `skipped`:
 
-| Milestone         | Done when                                                                        |
-| ----------------- | -------------------------------------------------------------------------------- |
-| `connectProvider` | The AI provider your Agents would use answered a live check in the last 24 hours |
-| `meetAgents`      | **Create my agents** set up your team, and you read its introduction             |
-| `shipTask`        | One of your Tasks is done, or an Agent completed a run on it                     |
-| `resolveDecision` | You approved or rejected a request, or resolved an escalation, yourself          |
-| `scheduleJob`     | At least one schedule of yours is on                                             |
+| Milestone         | Done when                                                                                             |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| `connectProvider` | The AI provider your Agents would use answered a live check in the last 24 hours                      |
+| `meetAgents`      | **Create my agents** set up your team, and you read its introduction                                  |
+| `shipTask`        | One of your Tasks is done, or an Agent completed a run on it                                          |
+| `resolveDecision` | You approved or rejected a request, resolved an escalation, or answered an Agent's question, yourself |
+| `scheduleJob`     | At least one schedule of yours is on                                                                  |
 
 - **You cannot mark a milestone done**, and neither can a client of the API: only the facts above
   can. A done one stays done.

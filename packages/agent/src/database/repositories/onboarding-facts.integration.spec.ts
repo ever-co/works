@@ -4,6 +4,7 @@ import { ENTITIES } from '../_entities-inventory';
 import { AgentActionProposal } from '../../entities/agent-action-proposal.entity';
 import { AgentEscalation } from '../../entities/agent-escalation.entity';
 import { AgentRun } from '../../entities/agent-run.entity';
+import { InboxItem } from '../../entities/inbox-item.entity';
 import { Task, TaskPriority, TaskStatus } from '../../entities/task.entity';
 import type { OwnershipScope } from '../ownership-scope';
 import { OnboardingFactsRepository } from './onboarding-facts.repository';
@@ -22,6 +23,7 @@ describe('OnboardingFactsRepository', () => {
     let runs: Repository<AgentRun>;
     let proposals: Repository<AgentActionProposal>;
     let escalations: Repository<AgentEscalation>;
+    let inboxItems: Repository<InboxItem>;
     let facts: OnboardingFactsRepository;
 
     beforeAll(async () => {
@@ -37,7 +39,8 @@ describe('OnboardingFactsRepository', () => {
         runs = dataSource.getRepository(AgentRun);
         proposals = dataSource.getRepository(AgentActionProposal);
         escalations = dataSource.getRepository(AgentEscalation);
-        facts = new OnboardingFactsRepository(tasks, proposals, escalations);
+        inboxItems = dataSource.getRepository(InboxItem);
+        facts = new OnboardingFactsRepository(tasks, proposals, escalations, inboxItems);
     });
 
     afterAll(async () => {
@@ -49,6 +52,7 @@ describe('OnboardingFactsRepository', () => {
         await tasks.clear();
         await proposals.clear();
         await escalations.clear();
+        await inboxItems.clear();
     });
 
     function saveTask(over: Partial<Task> = {}): Promise<Task> {
@@ -101,6 +105,22 @@ describe('OnboardingFactsRepository', () => {
                 status: 'open',
                 summary: 'The check failed three times.',
                 decisionNeeded: 'Try again or stop?',
+                tenantId: TENANT,
+                organizationId: null,
+                ...over,
+            }),
+        );
+    }
+
+    function saveQuestion(over: Partial<InboxItem> = {}): Promise<InboxItem> {
+        return inboxItems.save(
+            inboxItems.create({
+                userId: SOFIA,
+                kind: 'question',
+                title: 'Which headline?',
+                body: 'Which headline?',
+                sourceType: 'agent-run',
+                status: 'open',
                 tenantId: TENANT,
                 organizationId: null,
                 ...over,
@@ -165,9 +185,20 @@ describe('OnboardingFactsRepository', () => {
             });
         });
 
+        it("finds an Agent's question this person answered", async () => {
+            await saveQuestion();
+            const row = await saveQuestion({ status: 'answered' });
+
+            expect(await facts.findAnsweredDecision(SOFIA, PERSONAL)).toEqual({
+                kind: 'question',
+                id: row.id,
+            });
+        });
+
         it('does not count what a guardrail approved or the platform closed', async () => {
             await saveProposal({ status: 'approved', decidedVia: 'guardrail' });
             await saveEscalation({ status: 'resolved', resolvedByUserId: null });
+            await saveQuestion({ status: 'archived' });
 
             expect(await facts.findAnsweredDecision(SOFIA, PERSONAL)).toBeNull();
         });
@@ -179,8 +210,11 @@ describe('OnboardingFactsRepository', () => {
         await saveProposal({ organizationId: ORG });
         await saveEscalation();
         await saveEscalation({ userId: TOMAS });
+        await saveQuestion();
+        await saveQuestion({ status: 'answered' });
+        await saveQuestion({ kind: 'notice' });
 
-        expect(await facts.countOpenDecisions(SOFIA, PERSONAL)).toBe(2);
+        expect(await facts.countOpenDecisions(SOFIA, PERSONAL)).toBe(3);
         expect(await facts.countOpenDecisions(SOFIA, COMPANY)).toBe(1);
     });
 });
