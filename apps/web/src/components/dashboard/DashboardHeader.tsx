@@ -169,7 +169,7 @@ export function DashboardHeader({
                             </div>
                         </Tooltip>
 
-                        <Tooltip content={tHelpCenter('openTooltip')} position="bottom">
+                        <Tooltip content={tHelpCenter('openTooltip')} position="bottom" align="end">
                             <button
                                 onClick={onHelpClick}
                                 aria-label={tHelpCenter('openTooltip')}

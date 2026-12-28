@@ -7,9 +7,17 @@ interface TooltipProps {
     content: string;
     children: ReactNode;
     position?: 'top' | 'bottom' | 'right' | 'left';
+    /**
+     * Where a tooltip above or below its button stands. `end` is for the last button of a row: a
+     * centred tooltip there is cut off, and makes its row wider than the page even while hidden.
+     */
+    align?: 'center' | 'end';
 }
 
-export function Tooltip({ content, children, position = 'top' }: TooltipProps) {
+const CENTERED = 'left-1/2 -translate-x-1/2';
+
+export function Tooltip({ content, children, position = 'top', align = 'center' }: TooltipProps) {
+    const across = align === 'end' ? 'end-0' : CENTERED;
     const [visible, setVisible] = useState(false);
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -37,8 +45,8 @@ export function Tooltip({ content, children, position = 'top' }: TooltipProps) {
                     'bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900',
                     'transition-opacity duration-150',
                     visible ? 'opacity-100' : 'opacity-0',
-                    position === 'top' && 'bottom-full left-1/2 -translate-x-1/2 mb-2',
-                    position === 'bottom' && 'top-full left-1/2 -translate-x-1/2 mt-2',
+                    position === 'top' && ['bottom-full mb-2', across],
+                    position === 'bottom' && ['top-full mt-2', across],
                     position === 'right' && 'start-full top-1/2 -translate-y-1/2 ms-2',
                     position === 'left' && 'end-full top-1/2 -translate-y-1/2 me-2',
                 )}
