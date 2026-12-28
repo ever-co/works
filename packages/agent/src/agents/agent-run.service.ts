@@ -1,5 +1,7 @@
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { AgentIdleBehavior, type Agent } from '../entities/agent.entity';
+import type { AgentRun } from '../entities/agent-run.entity';
+import { ownershipScopeOf, type OwnershipScope } from '../database/ownership-scope';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { AgentRunRepository } from '../database/repositories/agent-run.repository';
 import { AgentRunLogRepository } from '../database/repositories/agent-run-log.repository';
@@ -479,6 +481,7 @@ export class AgentRunService {
                     },
                 })
                 .catch(() => undefined);
+            await this.logRunEnded(context, agent, message);
             return {
                 runId: context.runId,
                 status: 'dispatch-failed',
@@ -862,6 +865,7 @@ export class AgentRunService {
             };
         }
 
+        await this.logRunStarted(context, agent);
         const dispatchResult = await this.runToolLoop(context, agent, prompt, observeOnly);
         if (dispatchResult.interrupted) {
             // Run steering (Wave 4 M5) — a human asked the agent to stop. The
@@ -2089,23 +2093,7 @@ export class AgentRunService {
                 .markFailed(context.runId, outcome.errorMessage ?? 'Agent run errored')
                 .catch(() => undefined);
             await this.tryCloseMemorySession(memorySessionId, context, agent ?? null);
-            // Schedules P2 — heartbeat runs previously left only an AgentRun
-            // row; nothing surfaced in the Activity feed. Emit the terminal
-            // heartbeat activity so an automated (cron-dispatched) run is
-            // visible. Gated on the heartbeat kind so task / chat runs are
-            // unaffected. Best-effort (logActivity swallows its own errors).
-            if (context.kind === 'heartbeat') {
-                void this.logActivity({
-                    userId: context.userId,
-                    agentId: context.agentId,
-                    actionType: ActivityActionType.AGENT_HEARTBEAT_FAILED,
-                    status: ActivityStatus.FAILED,
-                    details: {
-                        runId: context.runId,
-                        errorMessage: outcome.errorMessage ?? null,
-                    },
-                });
-            }
+            await this.logRunEnded(context, agent, outcome.errorMessage ?? 'Agent run errored');
             return { runId: context.runId, status: 'failed' };
         }
 
@@ -2149,6 +2137,11 @@ export class AgentRunService {
                     .markFailed(context.runId, 'The reply could not be stored in the Conversation')
                     .catch(() => undefined);
                 await this.tryCloseMemorySession(memorySessionId, context, agent ?? null);
+                await this.logRunEnded(
+                    context,
+                    agent,
+                    'The reply could not be stored in the Conversation',
+                );
                 return { runId: context.runId, status: 'failed' };
             }
         }
@@ -2165,19 +2158,7 @@ export class AgentRunService {
         }
         await this.tryCloseMemorySession(memorySessionId, context, agent ?? null);
 
-        // Schedules P2 — completed-heartbeat activity coverage (see the
-        // failed branch above for rationale). Heartbeat kind only.
-        if (context.kind === 'heartbeat') {
-            void this.logActivity({
-                userId: context.userId,
-                agentId: context.agentId,
-                actionType: ActivityActionType.AGENT_HEARTBEAT_COMPLETED,
-                details: {
-                    runId: context.runId,
-                    summary: summary ?? null,
-                },
-            });
-        }
+        await this.logRunEnded(context, agent, null, summary);
 
         let finishedTaskStatus: string | undefined;
 
@@ -2623,17 +2604,10 @@ export class AgentRunService {
                 },
             })
             .catch(() => undefined);
-        await this.logActivity({
-            userId: agent.userId,
-            agentId: agent.id,
-            actionType: ActivityActionType.AGENT_RUN_FAILED,
-            status: ActivityStatus.FAILED,
-            details: {
-                runId: context.runId,
-                ...(context.taskId ? { taskId: context.taskId } : {}),
-                code: APP_WORK_TOOL_POLICY_REFUSAL_CODE,
-                groups,
-            },
+        const run = await this.readRunForActivity(context.runId);
+        await this.logRunEntry(context, agent, run, 'failed', {
+            code: APP_WORK_TOOL_POLICY_REFUSAL_CODE,
+            groups,
         });
     }
 
@@ -3098,6 +3072,104 @@ export class AgentRunService {
         }
     }
 
+    /** AW-04 FR-53. A scheduled run writes only how it ended, as it always did. */
+    private async logRunStarted(context: AgentRunContext, agent: Agent): Promise<void> {
+        const run = await this.readRunForActivity(context.runId);
+        if (isScheduledRun(context, run)) return;
+        await this.logRunEntry(context, agent, run, 'started');
+    }
+
+    /** AW-04 FR-53 and FR-54: `errorMessage` is `null` for a run that did its work. */
+    private async logRunEnded(
+        context: AgentRunContext,
+        agent: Agent | null | undefined,
+        errorMessage: string | null,
+        summary: string | null = null,
+    ): Promise<void> {
+        const failed = errorMessage !== null;
+        const run = await this.readRunForActivity(context.runId);
+        if (isScheduledRun(context, run)) {
+            await this.logActivity({
+                userId: context.userId,
+                agentId: context.agentId,
+                actionType: failed
+                    ? ActivityActionType.AGENT_HEARTBEAT_FAILED
+                    : ActivityActionType.AGENT_HEARTBEAT_COMPLETED,
+                status: failed ? ActivityStatus.FAILED : ActivityStatus.COMPLETED,
+                ownership: agent ? ownershipScopeOf(agent) : undefined,
+                details: {
+                    runId: context.runId,
+                    ...(failed ? { errorMessage } : { summary }),
+                },
+            });
+            return;
+        }
+        if (!agent) return;
+        // Cancelled while the last answer was on its way: the person stopped it, it did not finish.
+        if (run?.status === 'cancelled') return;
+        if (failed) {
+            await this.logRunEntry(context, agent, run, 'failed', { errorMessage });
+            return;
+        }
+        await this.logRunEntry(context, agent, run, 'completed');
+    }
+
+    /**
+     * One entry when a run starts and one when it ends. A job that is retried,
+     * and a run that executes again after a red quality gate, reach this twice
+     * for the same run: the key keeps the first entry (AW-04 FR-56). The person
+     * and the Organization come from the Agent, since a run has no request
+     * (FR-55).
+     */
+    private async logRunEntry(
+        context: AgentRunContext,
+        agent: Agent,
+        run: AgentRun | null,
+        phase: RunActivityPhase,
+        details: Record<string, unknown> = {},
+    ): Promise<void> {
+        if (!this.activityLog) return;
+        const { actionType, words } = RUN_ACTIVITY[phase];
+        const moment = phase === 'started' ? 'started' : 'ended';
+        try {
+            await this.activityLog.logOnce(
+                {
+                    userId: agent.userId,
+                    tenantId: agent.tenantId ?? null,
+                    organizationId: agent.organizationId ?? null,
+                    actorKind: 'agent',
+                    actorAgentId: agent.id,
+                    actorLabel: agent.name,
+                    action: actionType,
+                    actionType,
+                    status: phase === 'failed' ? ActivityStatus.FAILED : ActivityStatus.COMPLETED,
+                    summary: `${agent.name} ${words}`,
+                    details: {
+                        ...details,
+                        runId: context.runId,
+                        triggerKind: run?.triggerKind ?? context.kind,
+                        ...(context.taskId ? { taskId: context.taskId } : {}),
+                        resourceType: 'agent',
+                        resourceId: agent.id,
+                    },
+                    ingestEventId: `run:${context.runId}:${moment}`,
+                },
+                earliestEntryOf(run),
+            );
+        } catch (err) {
+            this.logger.warn(`Run ${context.runId}: "${words}" was not logged: ${err}`);
+        }
+    }
+
+    private async readRunForActivity(runId: string): Promise<AgentRun | null> {
+        if (!this.activityLog) return null;
+        try {
+            return await this.runs.findById(runId);
+        } catch {
+            return null;
+        }
+    }
+
     private async logActivity(args: {
         userId: string;
         agentId: string;
@@ -3109,6 +3181,8 @@ export class AgentRunService {
         // Activity status summary cards. Defaults to COMPLETED so every
         // existing caller is unchanged.
         status?: ActivityStatus;
+        /** AW-04 FR-55: a worker has no request that says whose Organization this is. */
+        ownership?: OwnershipScope;
     }): Promise<void> {
         if (!this.activityLog) return;
         try {
@@ -3119,6 +3193,7 @@ export class AgentRunService {
             const resourceId = args.skillId ?? args.agentId;
             await this.activityLog.log({
                 userId: args.userId,
+                ...(args.ownership ?? {}),
                 action: args.actionType,
                 actionType: args.actionType,
                 status: args.status ?? ActivityStatus.COMPLETED,
@@ -3132,6 +3207,30 @@ export class AgentRunService {
 }
 
 // ── Helpers ────────────────────────────────────────────────────────
+
+type RunActivityPhase = 'started' | 'completed' | 'failed';
+
+const RUN_ACTIVITY: Record<RunActivityPhase, { actionType: ActivityActionType; words: string }> = {
+    started: { actionType: ActivityActionType.AGENT_RUN_STARTED, words: 'started a run' },
+    completed: { actionType: ActivityActionType.AGENT_RUN_COMPLETED, words: 'finished a run' },
+    failed: { actionType: ActivityActionType.AGENT_RUN_FAILED, words: 'had a run fail' },
+};
+
+/** Room for a database that rounds the times it stores. */
+const RUN_ENTRY_SLACK_MS = 60_000;
+
+/** Run now sends the same message as the schedule: only the run itself says who asked for it. */
+function isScheduledRun(context: AgentRunContext, run: AgentRun | null): boolean {
+    if (context.kind !== 'heartbeat') return false;
+    return !run?.triggerKind || run.triggerKind === 'heartbeat';
+}
+
+/** No entry of a run is older than the run. */
+function earliestEntryOf(run: AgentRun | null): Date | undefined {
+    if (!run?.createdAt) return undefined;
+    const created = new Date(run.createdAt).getTime();
+    return new Date(created - RUN_ENTRY_SLACK_MS);
+}
 
 /** The line a caller sends comes first and stays as it is: the tools use its ids. */
 function joinScopeContext(

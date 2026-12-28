@@ -1,6 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Brackets, Repository, type SelectQueryBuilder } from 'typeorm';
+import {
+    Brackets,
+    MoreThanOrEqual,
+    Repository,
+    type FindOptionsWhere,
+    type SelectQueryBuilder,
+} from 'typeorm';
 import { ActivityLog } from '../../entities/activity-log.entity';
 import { buildCaseInsensitiveLikeClause, prepareCaseInsensitiveContainsPattern } from '../utils';
 import { ownershipSqlPredicate, type OwnershipScope } from '../ownership-scope';
@@ -144,6 +150,17 @@ export class ActivityLogRepository {
         return this.repository.findOne({
             where: { workId, ingestEventId },
         });
+    }
+
+    /** `since` keeps the lookup on the recent rows of a person with a long history. */
+    async findByUserAndIngestEventId(
+        userId: string,
+        ingestEventId: string,
+        since?: Date,
+    ): Promise<ActivityLog | null> {
+        const where: FindOptionsWhere<ActivityLog> = { userId, ingestEventId };
+        if (since) where.createdAt = MoreThanOrEqual(since);
+        return this.repository.findOne({ where });
     }
 
     /**
