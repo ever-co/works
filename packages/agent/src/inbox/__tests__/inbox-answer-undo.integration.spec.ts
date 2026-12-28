@@ -338,6 +338,7 @@ describe('InboxAnswerUndoService (better-sqlite3)', () => {
             const escalation = await escalationRows.save(
                 escalationRows.create({
                     userId: OWNER,
+                    taskId: TASK,
                     reasonCode: 'manual',
                     summary: 'The checks stayed red',
                     decisionNeeded: 'Try once more?',
@@ -364,6 +365,31 @@ describe('InboxAnswerUndoService (better-sqlite3)', () => {
                 resolutionNote: null,
                 resolvedByUserId: null,
             });
+        });
+
+        it.each([
+            ['only closed it', undefined, { allowed: true, reason: null }],
+            ['opened a follow-up Task', { workStarted: true }, { allowed: false, reason: 'acted' }],
+        ])('knows whether the Task page %s', async (_what, options, undo) => {
+            const { escalation, item } = await openEscalation();
+            const escalations = new AgentEscalationService(
+                new AgentEscalationRepository(escalationRows),
+                undefined,
+                inbox,
+            );
+            const scope = { tenantId: null, organizationId: null };
+
+            await escalations.resolveForTask(
+                escalation.id,
+                OWNER,
+                TASK,
+                scope,
+                'Try once more',
+                options,
+            );
+
+            const shown = (await inbox.getForUser(item.id, OWNER)) as InboxItemDto;
+            expect(shown.undo).toMatchObject(undo);
         });
 
         it('puts the answer back when its record cannot be opened again', async () => {

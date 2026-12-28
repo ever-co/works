@@ -1049,7 +1049,11 @@ export class InboxService implements InboxProducer {
             agentAuthored || systemClosed
                 ? { restart: 'none' }
                 : await this.tryResumeLinkedRun(row, row.userId, note);
-        await this.recordAnswerEffect(row, { ...handOff, closedBy: closerOf(input.resolvedBy) });
+        await this.recordAnswerEffect(row, {
+            ...handOff,
+            final: input.workStarted,
+            closedBy: closerOf(input.resolvedBy),
+        });
         await this.recordAnswered(row.id, row.unread);
         const fresh = await this.items.findOwned(row.id, row.userId);
         if (fresh) {

@@ -168,10 +168,10 @@ An answer can be taken back for **10 minutes**, as long as no work has started o
 
 When **Undo** is no longer possible, the reason stands in its place:
 
-| Line                                                               | Meaning                                                                                                                                                                          |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| _Researcher already acted on this. Undo cannot unsend or unspend._ | The run your answer started has begun, a live run already read the answer, or an approval set something off at once (a merge, an email). A link opens the run when there is one. |
-| _The 10-minute undo window has passed._                            | Archive the message, or steer the run instead.                                                                                                                                   |
+| Line                                                               | Meaning                                                                                                                                                                                                                              |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| _Researcher already acted on this. Undo cannot unsend or unspend._ | The run your answer started has begun, a live run already read the answer, _Try once more_ on the Task page opened a new Task, or an approval set something off at once (a merge, an email). A link opens the run when there is one. |
+| _The 10-minute undo window has passed._                            | Archive the message, or steer the run instead.                                                                                                                                                                                       |
 
 A decision an Agent or the platform closed has no answer of yours, so it shows no **Undo**. Only you can take back your answer, signed in: an API key or an Agent cannot.
 
