@@ -28,10 +28,17 @@ export function ComposioEventSettings({
 }: ComposioEventSettingsProps) {
     const t = useTranslations('dashboard.plugins.composio.triggers.dialog');
     const [isOpened, setIsOpened] = useState(false);
+    const [seenProblems, setSeenProblems] = useState(problems);
     const required = event.fields.filter((field) => field.required);
     const optional = event.fields.filter((field) => !field.required);
     const hidesProblem = optional.some((field) => problems[field.name] !== undefined);
-    const showsOptional = isOpened || hidesProblem;
+
+    // A problem opens the section once. Tied to the problem, it would close under the person who
+    // starts to correct it.
+    if (problems !== seenProblems) {
+        setSeenProblems(problems);
+        if (hidesProblem) setIsOpened(true);
+    }
 
     return (
         <div className="space-y-4">
@@ -49,15 +56,15 @@ export function ComposioEventSettings({
             {optional.length > 0 && (
                 <button
                     type="button"
-                    aria-expanded={showsOptional}
-                    onClick={() => setIsOpened(!showsOptional)}
+                    aria-expanded={isOpened}
+                    onClick={() => setIsOpened(!isOpened)}
                     className="inline-flex items-center gap-1 rounded-sm text-sm font-medium text-text-secondary dark:text-text-secondary-dark hover:text-text dark:hover:text-text-dark focus:outline-none focus:ring-2 focus:ring-primary/50"
                 >
-                    <OpenArrow isOpen={showsOptional} />
+                    <OpenArrow isOpen={isOpened} />
                     {t('optionalSettings')}
                 </button>
             )}
-            {showsOptional && (
+            {isOpened && (
                 <ComposioTriggerFields
                     fields={optional}
                     draft={draft}
