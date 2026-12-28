@@ -151,7 +151,7 @@ export class ScheduleBreakerService {
         await this.finishEntry(entry, details);
 
         return {
-            ...toBulkPause(entry.id, details),
+            ...toBulkPause(entry.id, details, now),
             includedHeartbeat: targets.some(isHeartbeat),
             inFlightRunCount: await this.countRunsInFlight(ctx, scope, now),
             skipped: read.rows.filter(isLeftOut).length + targets.length - pausedIds.length,
@@ -174,7 +174,7 @@ export class ScheduleBreakerService {
             const details = batchDetailsOf(entry);
             if (!details || !isOfWorkspace(entry, ctx)) continue;
             if (details.pausedCount === 0 || isTooLate(details, now)) continue;
-            return toBulkPause(entry.id, details);
+            return toBulkPause(entry.id, details, now);
         }
         return null;
     }
@@ -495,7 +495,8 @@ function isTooLate(details: BatchDetails, now: Date): boolean {
     return now.getTime() > undoUntil(details).getTime();
 }
 
-function toBulkPause(bulkActionId: string, details: BatchDetails): ScheduleBulkPause {
+function toBulkPause(bulkActionId: string, details: BatchDetails, now: Date): ScheduleBulkPause {
+    const until = undoUntil(details);
     return {
         bulkActionId,
         scope: details.scope,
@@ -503,6 +504,7 @@ function toBulkPause(bulkActionId: string, details: BatchDetails): ScheduleBulkP
         agentName: details.forAgentName,
         pausedCount: details.pausedCount,
         pausedAt: details.pausedAt,
-        undoUntil: undoUntil(details).toISOString(),
+        undoUntil: until.toISOString(),
+        undoSecondsLeft: Math.round((until.getTime() - now.getTime()) / 1000),
     };
 }

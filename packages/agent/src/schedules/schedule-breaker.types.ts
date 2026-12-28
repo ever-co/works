@@ -46,6 +46,8 @@ export interface ScheduleBulkPause {
     pausedCount: number;
     pausedAt: string;
     undoUntil: string;
+    /** From this answer on, so a page with a wrong clock closes Undo at the right moment. */
+    undoSecondsLeft: number;
 }
 
 export interface ScheduleBulkPauseResult extends ScheduleBulkPause {

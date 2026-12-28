@@ -301,6 +301,7 @@ describe('ScheduleBreakerService', () => {
         await expect(breaker.latest(CTX, later(14))).resolves.toMatchObject({
             bulkActionId,
             pausedCount: 4,
+            undoSecondsLeft: 60,
         });
         await expect(
             breaker.latest({ ...CTX, organizationId: null }, later(1)),
