@@ -171,7 +171,13 @@ describe('TrustLadderTable', () => {
 
     it('warns before the starting setting comes back, because nothing enforces it', async () => {
         const onAsk = { ...publish, rung: 'ask' as const };
-        revertRung.mockResolvedValue({ success: true, data: ladderOf(onAsk), error: null });
+        const starting: ResolvedLadderEntry = {
+            ...onAsk,
+            decidedBy: 'default',
+            grantId: null,
+            enforced: false,
+        };
+        revertRung.mockResolvedValue({ success: true, data: ladderOf(starting), error: null });
         show({ ladder: ladderOf(onAsk) });
 
         await click(screen.getByTestId('go-back-publish.external'));
@@ -183,6 +189,9 @@ describe('TrustLadderTable', () => {
         });
         await click(screen.getByTestId('rung-dialog-confirm'));
         expect(revertRung).toHaveBeenCalledWith('grant-publish');
+        expect(toast.success).toHaveBeenCalledWith(
+            'Publish or merge: Ask, starting setting, not enforced yet',
+        );
     });
 
     it('shows everything and changes nothing for a member who is not the owner', async () => {
