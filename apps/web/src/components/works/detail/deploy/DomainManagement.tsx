@@ -51,7 +51,8 @@ function DomainManagementContent({ work }: DomainManagementProps) {
     useEffect(() => {
         let cancelled = false;
 
-        getDomains(work.id).then((result) => {
+        const load = answerOf(getDomains(work.id), { canRepeat: true });
+        void load.then((result) => {
             if (cancelled) return;
 
             if (result.success) {
@@ -66,7 +67,7 @@ function DomainManagementContent({ work }: DomainManagementProps) {
         return () => {
             cancelled = true;
         };
-    }, [work.id, t]);
+    }, [work.id, t, answerOf]);
 
     const isLoading = domains === null;
     const visibleDomains = domains ?? [];
