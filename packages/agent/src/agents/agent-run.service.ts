@@ -1221,6 +1221,8 @@ export class AgentRunService {
 
         const standingFiles = await this.describeStandingFiles(toolDescriptors, {
             agentId: agent.id,
+            agentMissionId: agent.missionId,
+            agentIdeaId: agent.ideaId,
             userId: agent.userId,
             workId: agent.workId,
             taskId: context.taskId,
