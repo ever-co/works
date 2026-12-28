@@ -309,6 +309,8 @@ export interface OrgMemoryAggregateQuery {
     workIds?: string[];
     /** Missions and Teams this person may narrow the feed to, with their Works. */
     groups?: OrgMemoryGroups;
+    /** Whose access decides `canOpen` on the documents of a Work. */
+    readerId?: string;
     /** Narrows to the Works of these Missions. An id that is not in `groups` matches nothing. */
     missionIds?: string[];
     /** Narrows to the Works of these Teams. An id that is not in `groups` matches nothing. */
@@ -333,6 +335,12 @@ export interface OrgMemoryDocumentItem {
     workId: string | null;
     /** Display name of the source Work; null for org-scoped documents. */
     workName: string | null;
+    /**
+     * Whether the reader may open the source Work. The feed lists the
+     * documents of every Work of the org, also of those they are no member of.
+     * Absent for org-scoped documents and when no reader was given.
+     */
+    canOpen?: boolean;
     class: KbDocumentClass;
     status: KbDocumentStatus;
     source: KbDocumentSource;
@@ -3850,10 +3858,15 @@ export class KnowledgeBaseService {
               })
             : Promise.resolve({ items: [], total: 0 });
 
-        const [{ items, total }, facets, indexedTotal] = await Promise.all([
+        const openableWorksPromise = query.readerId
+            ? this.ownershipService.viewableWorkIds(scopedWorkIds, query.readerId)
+            : null;
+
+        const [{ items, total }, facets, indexedTotal, openableWorks] = await Promise.all([
             listPromise,
             facetsPromise,
             indexedTotalPromise,
+            openableWorksPromise,
         ]);
 
         const documents: OrgMemoryDocumentItem[] = items.map((d) => ({
@@ -3863,6 +3876,7 @@ export class KnowledgeBaseService {
             path: d.path,
             workId: d.workId ?? null,
             workName: d.workId ? (workNameById.get(d.workId) ?? null) : null,
+            canOpen: d.workId ? openableWorks?.has(d.workId) : undefined,
             class: d.kbDocumentClass,
             status: d.status,
             source: d.source,

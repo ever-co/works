@@ -1389,6 +1389,16 @@ export class WorkRepository {
         return rows.map((w) => w.id);
     }
 
+    /** Those of `ids` this user created. */
+    async findIdsCreatedBy(userId: string, ids: string[]): Promise<string[]> {
+        if (ids.length === 0) return [];
+        const rows = await this.repository.find({
+            where: { id: In(ids), userId },
+            select: { id: true },
+        });
+        return rows.map((work) => work.id);
+    }
+
     /**
      * Org-wide Memory (Cortex P1) — sibling to
      * {@link findIdsByOrganization} that also returns each Work's display

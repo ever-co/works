@@ -112,6 +112,10 @@ describe('OrgMemoryController — memory health', () => {
 
     it('says which organization the Memory page shows, and whether the caller may write to it', async () => {
         const reader = await controller.getMemory(auth, {});
+        expect(kb.aggregateOrgMemory).toHaveBeenCalledWith(
+            'o-1',
+            expect.objectContaining({ readerId: 'u-1' }),
+        );
         expect(reader).toEqual({ documents: [], organization: { id: 'o-1', canEdit: false } });
 
         membership.mayAdminister.mockResolvedValue(true);
