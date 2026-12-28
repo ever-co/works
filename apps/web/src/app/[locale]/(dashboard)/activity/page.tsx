@@ -138,6 +138,7 @@ export default async function ActivityPage({
                   agentIds: feedFilters.agentIds,
                   kinds: feedFilters.kinds,
                   failedOnly: feedFilters.failedOnly,
+                  window: feedFilters.window,
               }).catch(() => null)
             : Promise.resolve(null),
         feedFilters ? getFeedActors().catch(() => null) : Promise.resolve(null),

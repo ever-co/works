@@ -48,3 +48,31 @@ export function describeFeedTime(iso: string, now: Date, locale: string): FeedRe
         date: new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(at),
     };
 }
+
+type AwayUnit = 'day' | 'hour' | 'minute';
+
+/** How long somebody was away, in its two largest units: `2 days, 15 hours`. */
+export function formatAwayDuration(ms: number, locale: string): string {
+    const minutes = Math.max(1, Math.floor(ms / MINUTE));
+    const hours = Math.floor(minutes / 60);
+    const days = Math.floor(hours / 24);
+    const largest: Array<[number, AwayUnit]> =
+        days > 0
+            ? [
+                  [days, 'day'],
+                  [hours % 24, 'hour'],
+              ]
+            : [
+                  [hours, 'hour'],
+                  [minutes % 60, 'minute'],
+              ];
+    const parts = largest
+        .filter(([value]) => value > 0)
+        .map(([value, unit]) => formatUnit(value, unit, locale));
+    return new Intl.ListFormat(locale, { type: 'unit', style: 'long' }).format(parts);
+}
+
+function formatUnit(value: number, unit: AwayUnit, locale: string): string {
+    const format = new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'long' });
+    return format.format(value);
+}
