@@ -31,12 +31,13 @@ const HOUR_MS = 60 * 60 * 1000;
  * Model accounts (AW-16) — whether an account's credential works.
  *
  * One path answers it, before a credential is saved and on the periodic
- * check: the provider plugin's own `checkCredential` when it declares one,
- * otherwise its `isAvailable` (the same connection test the plugin settings
- * page runs). `isAvailable` answers "could I reach the provider with this?",
- * not "did the provider refuse this credential?" — it reads false for an
- * outage, a rate limit or a timeout just as for a bad key — so a false from
- * it fails the check without counting as a rejection. Only a thrown
+ * check: the provider plugin's `checkCredential` (its own, or the one of the
+ * base class), and for a plugin without one its `isAvailable` (the same
+ * connection test the plugin settings page runs). `isAvailable` answers
+ * "could I reach the provider with this?", not "did the provider refuse this
+ * credential?" — it reads false for an outage, a rate limit or a timeout just
+ * as for a bad key — so a false from it fails the check without counting as a
+ * rejection. Only a thrown
  * 401/403, or `checkCredential` saying so, is a rejection.
  *
  * The distinction that matters: a check that could not run leaves an account
