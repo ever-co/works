@@ -7,6 +7,7 @@ const ANONYMOUS_READ: RequestInit = { cache: 'no-store', credentials: 'omit' };
 export type PublishedBoardReader = () => Promise<SharedViewAnswer<PublishedBoardDto>>;
 
 function readBoard(viewSession: string): Promise<SharedViewAnswer<PublishedBoardDto>> {
+    // eslint-disable-next-line no-restricted-syntax -- a visitor reads by the link alone, in no workspace
     const request = fetch('/api/share/board', {
         ...ANONYMOUS_READ,
         headers: { Authorization: `Bearer ${viewSession}` },
@@ -15,6 +16,7 @@ function readBoard(viewSession: string): Promise<SharedViewAnswer<PublishedBoard
 }
 
 function openSession(token: string): Promise<SharedViewAnswer<SharedViewSessionDto>> {
+    // eslint-disable-next-line no-restricted-syntax -- a visitor reads by the link alone, in no workspace
     const request = fetch('/api/share/session', {
         ...ANONYMOUS_READ,
         method: 'POST',
