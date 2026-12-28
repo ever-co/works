@@ -150,6 +150,17 @@ describe('ItemSubmissionService, the details of an item', () => {
         expect((await itemNow())?.markdown).toBeUndefined();
     });
 
+    it('writes the new name of a post without a link, and prints no link', async () => {
+        const post = CORNER_CAFE.replace('https://example.com/corner', '/blog/cornre-cafe');
+        await storedItem(post, '# Cornre Cafe\n\nCoffee and cake');
+
+        const sent = { item_slug: 'cornre-cafe', name: 'Corner Cafe' };
+        const blog = { ...work, kind: 'blog' };
+        await service.updateItem(blog as never, { id: 'user-1' } as never, sent);
+
+        expect(await articleNow()).toBe('# Corner Cafe\n\nCoffee and cake');
+    });
+
     describe('the collection of an item', () => {
         const COLLECTIONS =
             '- { id: old-town, name: Old Town }\n- { id: By-The-Sea, name: By the Sea }';

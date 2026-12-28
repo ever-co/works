@@ -481,8 +481,10 @@ export class ItemSubmissionService {
         before: ItemData,
         after: ItemData,
         slug: string,
+        kind: string | null | undefined,
     ): Promise<void> {
-        const hasOwnText = Boolean(before.markdown?.trim());
+        const text = before.markdown?.trim() ?? '';
+        const hasOwnText = text !== '' && !isDefaultArticle(text, before);
         if (hasOwnText || !hasOtherArticleLines(before, after)) {
             return;
         }
@@ -490,7 +492,7 @@ export class ItemSubmissionService {
         if (!article?.trim()) {
             return;
         }
-        await data.writeItemMarkdown({ ...after, slug }, defaultArticle(after));
+        await data.writeItemMarkdown({ ...after, slug }, defaultArticle(after, kind));
     }
 
     /**
@@ -1291,7 +1293,7 @@ export class ItemSubmissionService {
                     // non-null assertion is provably safe here (null is excluded).
                     await data.writeItemMarkdown(written, updateItemDto.markdown!);
                 } else {
-                    await this.renewDefaultArticle(data, current, written, itemSlug);
+                    await this.renewDefaultArticle(data, current, written, itemSlug, work.kind);
                 }
 
                 await this.gitFacade.addAll(provider, dest, { paths: touched });
