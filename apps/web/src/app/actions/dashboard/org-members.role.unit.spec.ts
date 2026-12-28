@@ -18,7 +18,10 @@ vi.mock('@/lib/api/server-api', () => ({
 vi.mock('@/lib/api/org-members', () => ({ orgMembersAPI: { updateRole } }));
 
 describe('changeOrgMemberRoleAction', () => {
-    beforeEach(() => updateRole.mockReset());
+    // In braces: a hook that returns a function has it called after each test.
+    beforeEach(() => {
+        updateRole.mockReset();
+    });
 
     it('answers with the saved role', async () => {
         updateRole.mockResolvedValue({ role: 'admin' });
