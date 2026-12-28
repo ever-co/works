@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { ConnectionStatusView, DesktopNodeBridge, LogEntry, NodeIdentityView } from '../shared/ipc-contract';
 import { describeStatus, formatSince, isLive, statusTone } from '../shared/status-label';
 import { ExecutionPolicyPanel } from './ExecutionPolicyPanel';
+import { LoginStartToggle } from './LoginStartToggle';
 
 interface StatusScreenProps {
 	bridge: DesktopNodeBridge;
@@ -128,6 +129,8 @@ export function StatusScreen({ bridge, identity, onUnenrolled }: StatusScreenPro
 				finish and report. Un-enrolling only forgets the local credential; the node stays in the Fleet page
 				until it is revoked there.
 			</p>
+
+			<LoginStartToggle bridge={bridge} />
 
 			<ExecutionPolicyPanel bridge={bridge} />
 

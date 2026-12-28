@@ -34,6 +34,8 @@ import type {
 	AuthenticateRequest,
 	ConnectionStatusView,
 	DesktopConsentsView,
+	DesktopLoginStartOutcome,
+	DesktopLoginStartView,
 	EnrollRequest,
 	EnrollOutcome,
 	NodeIdentityView,
@@ -51,6 +53,14 @@ import {
 	toStatusView,
 	toWorkerStatusView
 } from './identity';
+import {
+	AUTOSTART_FILE,
+	HIDDEN_START_FLAG,
+	createLoginStart,
+	loginStartExecutable,
+	registerLoginStartIpc,
+	type LoginStartFiles
+} from './login-start';
 import { startRuntimeInOrder } from './start-order';
 import { createTray } from './tray';
 import {
@@ -101,18 +111,47 @@ let quitting = false;
 if (!app.requestSingleInstanceLock()) {
 	app.quit();
 } else {
-	app.on('second-instance', () => {
-		if (mainWindow) {
-			if (mainWindow.isMinimized()) {
-				mainWindow.restore();
-			}
-			mainWindow.show();
-			mainWindow.focus();
+	app.on('second-instance', (_event, argv) => {
+		// The start at sign-in, while the app already runs: nobody asked for the window.
+		if (argv.includes(HIDDEN_START_FLAG)) {
+			return;
 		}
+		showMainWindow();
 	});
+	// macOS: a click on the Dock icon, the way back to a window that never opened at sign-in.
+	app.on('activate', () => showMainWindow());
 
 	void app.whenReady().then(() => bootstrap());
 }
+
+function showMainWindow(): void {
+	if (!mainWindow) {
+		return;
+	}
+	if (mainWindow.isMinimized()) {
+		mainWindow.restore();
+	}
+	mainWindow.show();
+	mainWindow.focus();
+}
+
+const loginStartFiles: LoginStartFiles = {
+	read: async (filePath) => {
+		try {
+			return await fsp.readFile(filePath, 'utf8');
+		} catch (error) {
+			if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+				return null;
+			}
+			throw error;
+		}
+	},
+	write: async (filePath, content) => {
+		await fsp.mkdir(path.dirname(filePath), { recursive: true });
+		await fsp.writeFile(filePath, content, 'utf8');
+	},
+	remove: (filePath) => fsp.rm(filePath, { force: true })
+};
 
 function bootstrap(): void {
 	const userData = app.getPath('userData');
@@ -399,6 +438,27 @@ function bootstrap(): void {
 		}
 	});
 
+	const loginStart = createLoginStart({
+		platform: process.platform,
+		app,
+		executable: loginStartExecutable(process.execPath, process.env),
+		autostartFile: path.join(appDataDir, 'autostart', AUTOSTART_FILE),
+		files: loginStartFiles,
+		logger
+	});
+	const startedAtLogin = loginStart.startedAtLogin(process.argv);
+
+	const publishLoginStart = (next: DesktopLoginStartView): void => {
+		tray?.updateLoginStart?.(next);
+		mainWindow?.webContents.send(IpcChannels.loginStartEvent, next);
+	};
+
+	const setLoginStart = async (enabled: unknown): Promise<DesktopLoginStartOutcome> => {
+		const outcome = await loginStart.set(enabled);
+		publishLoginStart(outcome.loginStart);
+		return outcome;
+	};
+
 	const enroll = async (request: EnrollRequest): Promise<EnrollOutcome> => {
 		// The renderer is not a trust boundary: re-validate here.
 		const hosts = currentApiHosts();
@@ -520,6 +580,7 @@ function bootstrap(): void {
 		get: () => toExecutionPolicyView(config),
 		set: (request) => setExecutionPolicy(request)
 	});
+	registerLoginStartIpc(ipcMain, { get: () => loginStart.view(), set: setLoginStart });
 
 	// -----------------------------------------------------------------------
 	// Window & tray
@@ -562,7 +623,11 @@ function bootstrap(): void {
 	} else {
 		void window.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'));
 	}
-	window.once('ready-to-show', () => window.show());
+	window.once('ready-to-show', () => {
+		if (!startedAtLogin) {
+			window.show();
+		}
+	});
 	window.on('close', (event) => {
 		// Minimize-to-tray: closing the window keeps the node heartbeating.
 		if (!quitting) {
@@ -581,6 +646,10 @@ function bootstrap(): void {
 		onPause: () => pause(),
 		onResume: () => resume(),
 		onToggleConsent: (key, enabled) => void setConsents({ ...consents, [key]: enabled }),
+		onToggleLoginStart: (enabled) =>
+			void setLoginStart(enabled).catch((error: unknown) =>
+				logger.warn(`Could not change the start at sign-in: ${(error as Error).message}`)
+			),
 		onQuit: () => {
 			quitting = true;
 			app.quit();
@@ -594,6 +663,14 @@ function bootstrap(): void {
 			void disconnect().then(() => app.quit());
 		}
 	});
+
+	void loginStart
+		.refresh()
+		.then(() => loginStart.view())
+		.then((view) => tray.updateLoginStart?.(view))
+		.catch((error: unknown) => {
+			logger.warn(`Could not read the start at sign-in: ${(error as Error).message}`);
+		});
 
 	// -----------------------------------------------------------------------
 	// Auto-start: an already-enrolled machine starts heartbeating on launch,
@@ -620,7 +697,7 @@ function bootstrap(): void {
 		});
 
 	// -----------------------------------------------------------------------
-	// Ever Works Desktop may start after this app (both start at login) and
+	// Ever Works Desktop may start after this app (both can start at login) and
 	// move its API off a busy port: a connected node on the local desktop
 	// install reconnects to the new URL instead of heartbeating a dead port
 	// until the next launch. Stat polling, so a file that does not exist yet
