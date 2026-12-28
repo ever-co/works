@@ -15164,6 +15164,31 @@
                 "lockedWhileRunning": "Wstrzymaj pętlę, aby zmienić jej Work.",
                 "saved": "Work zapisany",
                 "saveError": "Nie udało się zmienić Work"
+            },
+            "workMetrics": {
+                "source": "Liczby tego Work",
+                "countedBy": "Zliczane przez",
+                "openPlugins": "Otwórz wtyczki tego Work",
+                "analyticsNotConnected": {
+                    "title": "Podłącz analitykę, aby mierzyć konwersje",
+                    "body": "Ten cel zlicza konwersje swojego Work. Włącz w tym Work wtyczkę metryk, która zlicza konwersje, i uzupełnij jej ustawienia. Do tego czasu cel nie ma żadnej liczby i nic nie jest zapisywane."
+                },
+                "windowNotSupported": {
+                    "title": "Tego okresu nie da się zmierzyć",
+                    "body": "{provider} zlicza konwersje dla: {windows}. Ten cel używa okresu „{window}”. Utwórz nowy cel z jednym z obsługiwanych okresów."
+                },
+                "workMissing": {
+                    "title": "Wybierz Work do zmierzenia",
+                    "body": "Ten cel mierzy Work, ale żaden nie jest wybrany. Otwórz kartę Dziennik postępów i wybierz Work."
+                },
+                "workUnavailable": {
+                    "title": "Nie można otworzyć Work tego celu",
+                    "body": "Został usunięty lub nie masz już do niego dostępu. Cel zachowuje historię i nie otrzymuje nowych liczb."
+                },
+                "metricUnknown": {
+                    "title": "Work nie ma takiej liczby",
+                    "body": "Nie ma liczby o nazwie „{metric}”. Cel może mierzyć agentów, otwarte zadania, dni aktywne i konwersje w Work. Utwórz nowy cel z jedną z nich."
+                }
             }
         },
         "sidebar": {

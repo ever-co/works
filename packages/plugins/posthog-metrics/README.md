@@ -24,6 +24,7 @@ errors). The rationale is also documented in the module doc block of
 | -------------- | ----------------------------------------------------- | ---------------------- | ------- | ------------------- |
 | `event_count`  | `count()` of one event via HogQL over the window      | `day`, `week`, `month` | `count` | `{ event: string }` |
 | `active_users` | `count(DISTINCT person_id)` via HogQL over the window | `day`, `week`, `month` | `count` | —                   |
+| `conversions`  | `count()` of the event in `conversionEvent`           | `day`, `week`, `month` | `count` | —                   |
 
 Notes:
 
@@ -32,6 +33,8 @@ Notes:
   through the following Monday). `windowAnchor` (ISO-8601) selects "the
   day/week/month containing this instant"; omitted = now.
 - Ranges are half-open: `timestamp >= from AND timestamp < to`.
+- `conversions` is listed only once `conversionEvent` is filled in. It is the
+  id a campaign Goal asks for.
 - The event name travels as a HogQL **placeholder value** (`{event}` +
   `values`), never string-interpolated into the query — no HogQL
   injection is possible and the query shape is fixed.
@@ -49,11 +52,12 @@ Use a **personal API key scoped to `Query: Read`** only:
 
 ## Settings
 
-| Setting          | Required | Default                  | Notes                                                         |
-| ---------------- | -------- | ------------------------ | ------------------------------------------------------------- |
-| `apiHost`        | no       | `https://us.posthog.com` | EU Cloud: `https://eu.posthog.com`; self-hosted URLs work too |
-| `projectId`      | yes      | —                        | Numeric project id; env fallback `POSTHOG_PROJECT_ID`         |
-| `personalApiKey` | yes      | —                        | Secret (`x-secret`); env fallback `POSTHOG_PERSONAL_API_KEY`  |
+| Setting           | Required | Default                  | Notes                                                         |
+| ----------------- | -------- | ------------------------ | ------------------------------------------------------------- |
+| `apiHost`         | no       | `https://us.posthog.com` | EU Cloud: `https://eu.posthog.com`; self-hosted URLs work too |
+| `projectId`       | yes      | —                        | Numeric project id; env fallback `POSTHOG_PROJECT_ID`         |
+| `personalApiKey`  | yes      | —                        | Secret (`x-secret`); env fallback `POSTHOG_PERSONAL_API_KEY`  |
+| `conversionEvent` | no       | —                        | Event that counts as a conversion, e.g. `demo_booked`         |
 
 ## Typed errors
 

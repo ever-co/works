@@ -15497,6 +15497,31 @@
                 "lockedWhileRunning": "Mettez la boucle en pause pour changer son Work.",
                 "saved": "Work enregistré",
                 "saveError": "Impossible de changer le Work"
+            },
+            "workMetrics": {
+                "source": "Les chiffres du Work",
+                "countedBy": "Compté par",
+                "openPlugins": "Ouvrir les plugins du Work",
+                "analyticsNotConnected": {
+                    "title": "Connectez les analyses pour mesurer les conversions",
+                    "body": "Cet objectif compte les conversions de son Work. Activez sur le Work un plugin de mesure qui compte les conversions et renseignez ses paramètres. D’ici là, l’objectif n’a aucun chiffre et rien n’est enregistré."
+                },
+                "windowNotSupported": {
+                    "title": "Cette période ne peut pas être mesurée",
+                    "body": "{provider} compte les conversions pour : {windows}. Cet objectif utilise « {window} ». Créez un nouvel objectif avec l’une des périodes prises en charge."
+                },
+                "workMissing": {
+                    "title": "Choisissez le Work à mesurer",
+                    "body": "Cet objectif mesure un Work, mais aucun n’est choisi. Ouvrez l’onglet Journal de progression et choisissez le Work."
+                },
+                "workUnavailable": {
+                    "title": "Impossible d’ouvrir le Work de cet objectif",
+                    "body": "Il a été supprimé ou vous n’y avez plus accès. L’objectif garde son historique et ne reçoit plus de nouveaux chiffres."
+                },
+                "metricUnknown": {
+                    "title": "Un Work n’a pas ce chiffre",
+                    "body": "Aucun chiffre ne s’appelle « {metric} ». Un objectif peut mesurer les agents, les tâches ouvertes, les jours actifs et les conversions d’un Work. Créez un nouvel objectif avec l’un d’eux."
+                }
             }
         },
         "sidebar": {

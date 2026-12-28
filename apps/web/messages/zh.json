@@ -15164,6 +15164,31 @@
                 "lockedWhileRunning": "暂停循环后才能更改其 Work。",
                 "saved": "已保存 Work",
                 "saveError": "无法更改 Work"
+            },
+            "workMetrics": {
+                "source": "Work 自身的数据",
+                "countedBy": "统计来源",
+                "openPlugins": "打开 Work 的插件",
+                "analyticsNotConnected": {
+                    "title": "连接分析服务以衡量转化",
+                    "body": "此目标统计其 Work 的转化。请在该 Work 上启用能统计转化的指标插件并填写其设置。在此之前，目标没有数值，也不会记录任何内容。"
+                },
+                "windowNotSupported": {
+                    "title": "无法衡量此统计周期",
+                    "body": "{provider} 可统计转化的周期：{windows}。此目标使用“{window}”。请使用其中一个可统计的周期创建新目标。"
+                },
+                "workMissing": {
+                    "title": "选择要衡量的 Work",
+                    "body": "此目标衡量一个 Work，但尚未选择。请打开“进度日志”标签页并选择 Work。"
+                },
+                "workUnavailable": {
+                    "title": "无法打开此目标的 Work",
+                    "body": "它已被删除，或你不再有访问权限。目标会保留历史记录，但不会获得新的数值。"
+                },
+                "metricUnknown": {
+                    "title": "Work 没有这项数据",
+                    "body": "没有名为“{metric}”的数据。目标可以衡量 Work 的智能体、未完成任务、活跃天数和转化。请使用其中一项创建新目标。"
+                }
             }
         },
         "sidebar": {

@@ -15164,6 +15164,31 @@
                 "lockedWhileRunning": "Tạm dừng vòng lặp để đổi Work.",
                 "saved": "Đã lưu Work",
                 "saveError": "Không thể đổi Work"
+            },
+            "workMetrics": {
+                "source": "Số liệu của Work",
+                "countedBy": "Được đếm bởi",
+                "openPlugins": "Mở plugin của Work",
+                "analyticsNotConnected": {
+                    "title": "Kết nối phân tích để đo chuyển đổi",
+                    "body": "Mục tiêu này đếm số chuyển đổi của Work. Hãy bật trên Work một plugin số liệu có đếm chuyển đổi và điền phần cài đặt của plugin đó. Cho đến lúc đó Mục tiêu chưa có số liệu và không có gì được ghi lại."
+                },
+                "windowNotSupported": {
+                    "title": "Không thể đo khoảng thời gian này",
+                    "body": "{provider} đếm chuyển đổi theo: {windows}. Mục tiêu này dùng “{window}”. Hãy tạo Mục tiêu mới với một trong các khoảng thời gian đếm được."
+                },
+                "workMissing": {
+                    "title": "Chọn Work cần đo",
+                    "body": "Mục tiêu này đo một Work nhưng chưa chọn Work nào. Hãy mở thẻ Nhật ký tiến độ và chọn Work."
+                },
+                "workUnavailable": {
+                    "title": "Không thể mở Work của Mục tiêu này",
+                    "body": "Work đã bị xóa hoặc bạn không còn quyền truy cập. Mục tiêu giữ nguyên lịch sử và không nhận số liệu mới."
+                },
+                "metricUnknown": {
+                    "title": "Work không có số liệu này",
+                    "body": "Không có số liệu nào tên là “{metric}”. Mục tiêu có thể đo Agent, Task đang mở, ngày hoạt động và chuyển đổi của một Work. Hãy tạo Mục tiêu mới với một trong số đó."
+                }
             }
         },
         "sidebar": {

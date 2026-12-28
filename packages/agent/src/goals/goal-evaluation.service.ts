@@ -11,6 +11,7 @@ import {
     type GoalResolvedScore,
 } from '../entities/goal.entity';
 import { GoalMetricSample } from '../entities/goal-metric-sample.entity';
+import type { WorkMetricsSourceStatus } from '@ever-works/contracts';
 import { MetricsFacadeService } from '../facades/metrics.facade';
 import { AgentEscalationService } from '../agents/agent-escalation.service';
 import {
@@ -31,6 +32,7 @@ import {
     recordAfterWrite,
 } from '../domain-events/domain-event-publisher.service';
 import { saveGoalColumns } from './goal-column-save';
+import { goalMetricQuery, readsWorkMetrics } from './goal-metric-query';
 import {
     isExternalMetricSource,
     latestExternalCriterionValues,
@@ -213,11 +215,7 @@ export class GoalEvaluationService {
                 : null
             : await this.metricsFacade.getMetricValue(
                   source.pluginId,
-                  {
-                      metricId: source.metricId,
-                      window: goal.window,
-                      ...(source.params ? { params: source.params } : {}),
-                  },
+                  goalMetricQuery(goal, source, goal.window),
                   // Q3 (spec §8): evaluation reads as the Goal's creator so
                   // settings resolution + usage attribution follow the user.
                   { userId: goal.userId },
@@ -301,6 +299,21 @@ export class GoalEvaluationService {
             ...(sample ? { value: sample.value } : {}),
             ...(resolved ? { score: resolved.score } : {}),
         };
+    }
+
+    /**
+     * Whether the Goal's own number can be read now, asked without reading it: no sample, no
+     * usage row. Only a Goal on the built-in Work source is checked; a Goal that reads a plugin
+     * directly answers `notChecked`.
+     */
+    async metricSourceStatus(goal: Goal): Promise<WorkMetricsSourceStatus> {
+        const source = goal.metricSource;
+        if (!readsWorkMetrics(source)) {
+            return { state: 'notChecked', workId: null, providerName: null, supportedWindows: [] };
+        }
+        return this.metricsFacade.getWorkMetricStatus(goalMetricQuery(goal, source, goal.window), {
+            userId: goal.userId,
+        });
     }
 
     /**
@@ -500,11 +513,7 @@ export class GoalEvaluationService {
             try {
                 const sample = await this.metricsFacade.getMetricValue(
                     source.pluginId,
-                    {
-                        metricId: source.metricId,
-                        window,
-                        ...(source.params ? { params: source.params } : {}),
-                    },
+                    goalMetricQuery(goal, source, window),
                     { userId: goal.userId },
                 );
                 observations.push({ criterion, value: sample.value });
@@ -538,11 +547,7 @@ export class GoalEvaluationService {
             try {
                 const sample = await this.metricsFacade.getMetricValue(
                     source.pluginId,
-                    {
-                        metricId: source.metricId,
-                        window,
-                        ...(source.params ? { params: source.params } : {}),
-                    },
+                    goalMetricQuery(goal, source, window),
                     { userId: goal.userId },
                 );
                 if (constraintViolated(constraint, sample.value)) {

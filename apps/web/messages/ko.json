@@ -15164,6 +15164,31 @@
                 "lockedWhileRunning": "Work를 변경하려면 루프를 일시 중지하세요.",
                 "saved": "Work가 저장되었습니다",
                 "saveError": "Work를 변경하지 못했습니다"
+            },
+            "workMetrics": {
+                "source": "Work 자체 수치",
+                "countedBy": "집계 주체",
+                "openPlugins": "Work의 플러그인 열기",
+                "analyticsNotConnected": {
+                    "title": "전환을 측정하려면 분석을 연결하세요",
+                    "body": "이 목표는 해당 Work의 전환을 집계합니다. 전환을 집계하는 지표 플러그인을 Work에서 켜고 설정을 입력하세요. 그전까지는 목표에 수치가 없으며 아무것도 기록되지 않습니다."
+                },
+                "windowNotSupported": {
+                    "title": "이 집계 기간은 측정할 수 없습니다",
+                    "body": "{provider}에서 전환을 집계할 수 있는 기간: {windows}. 이 목표는 “{window}”을(를) 사용합니다. 집계할 수 있는 기간으로 새 목표를 만드세요."
+                },
+                "workMissing": {
+                    "title": "측정할 Work를 선택하세요",
+                    "body": "이 목표는 Work를 측정하지만 선택된 Work가 없습니다. 진행 로그 탭을 열고 Work를 선택하세요."
+                },
+                "workUnavailable": {
+                    "title": "이 목표의 Work를 열 수 없습니다",
+                    "body": "Work가 삭제되었거나 더 이상 접근할 수 없습니다. 목표의 기록은 유지되며 새 수치는 추가되지 않습니다."
+                },
+                "metricUnknown": {
+                    "title": "Work에 없는 수치입니다",
+                    "body": "“{metric}”(이)라는 수치는 없습니다. 목표는 Work의 에이전트, 열린 작업, 활성 일수, 전환을 측정할 수 있습니다. 이 중 하나로 새 목표를 만드세요."
+                }
             }
         },
         "sidebar": {

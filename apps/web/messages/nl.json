@@ -15164,6 +15164,31 @@
                 "lockedWhileRunning": "Pauzeer de lus om het Work te wijzigen.",
                 "saved": "Work opgeslagen",
                 "saveError": "Het Work kon niet worden gewijzigd"
+            },
+            "workMetrics": {
+                "source": "De cijfers van het Work",
+                "countedBy": "Geteld door",
+                "openPlugins": "Plug-ins van het Work openen",
+                "analyticsNotConnected": {
+                    "title": "Koppel analytics om conversies te meten",
+                    "body": "Dit doel telt de conversies van zijn Work. Schakel op het Work een plug-in voor metingen in die conversies telt en vul de instellingen in. Tot die tijd heeft het doel geen cijfer en wordt er niets vastgelegd."
+                },
+                "windowNotSupported": {
+                    "title": "Deze periode kan niet worden gemeten",
+                    "body": "{provider} telt conversies voor: {windows}. Dit doel gebruikt ‘{window}’. Maak een nieuw doel met een van de periodes die kunnen worden geteld."
+                },
+                "workMissing": {
+                    "title": "Kies het Work dat je wilt meten",
+                    "body": "Dit doel meet een Work, maar er is er geen gekozen. Open het tabblad Voortgangslogboek en kies het Work."
+                },
+                "workUnavailable": {
+                    "title": "Het Work van dit doel kan niet worden geopend",
+                    "body": "Het is verwijderd of je hebt er geen toegang meer toe. Het doel behoudt zijn geschiedenis en krijgt geen nieuwe cijfers."
+                },
+                "metricUnknown": {
+                    "title": "Een Work heeft dit cijfer niet",
+                    "body": "Er is geen cijfer met de naam ‘{metric}’. Een doel kan de agenten, de openstaande taken, de actieve dagen en de conversies van een Work meten. Maak een nieuw doel met een daarvan."
+                }
             }
         },
         "sidebar": {

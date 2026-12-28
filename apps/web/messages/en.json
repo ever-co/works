@@ -15922,6 +15922,31 @@
                 "lockedWhileRunning": "Pause the loop to change its Work.",
                 "saved": "Work saved",
                 "saveError": "Couldn't change the Work"
+            },
+            "workMetrics": {
+                "source": "The Work's own numbers",
+                "countedBy": "Counted by",
+                "openPlugins": "Open the Work's plugins",
+                "analyticsNotConnected": {
+                    "title": "Connect analytics to measure conversions",
+                    "body": "This Goal counts the conversions of its Work. Enable a metrics plugin that counts conversions on the Work and fill in its settings. Until then the Goal has no number and nothing is recorded."
+                },
+                "windowNotSupported": {
+                    "title": "This window can't be measured",
+                    "body": "{provider} counts conversions for: {windows}. This Goal uses “{window}”. Create a new Goal with one of the windows it can count."
+                },
+                "workMissing": {
+                    "title": "Choose the Work to measure",
+                    "body": "This Goal measures a Work, but none is chosen. Open the Progress log tab and choose the Work."
+                },
+                "workUnavailable": {
+                    "title": "The Work of this Goal can't be opened",
+                    "body": "It was deleted, or you no longer have access to it. The Goal keeps its history and gets no new numbers."
+                },
+                "metricUnknown": {
+                    "title": "A Work doesn't have this number",
+                    "body": "There is no number called “{metric}”. A Goal can measure the agents, the open Tasks, the days active and the conversions of a Work. Create a new Goal with one of them."
+                }
             }
         },
         "meetingsPage": {
