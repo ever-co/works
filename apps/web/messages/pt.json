@@ -15590,6 +15590,14 @@
                 "resourceDetachFailed": "Não foi possível remover o recurso"
             }
         },
+        "listLoadFailed": {
+            "works": "Não foi possível carregar seus Works.",
+            "agents": "Não foi possível carregar seus Agentes.",
+            "teams": "Não foi possível carregar suas equipes.",
+            "orgChart": "Não foi possível carregar o organograma.",
+            "templates": "Não foi possível carregar os modelos.",
+            "hint": "Nada foi perdido. Tente novamente em instantes."
+        },
         "orgChartPage": {
             "title": "Organograma",
             "subtitle": "Equipes, Agentes e membros desta organização.",

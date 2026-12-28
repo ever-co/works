@@ -15590,6 +15590,14 @@
                 "resourceDetachFailed": "De bron kon niet worden verwijderd"
             }
         },
+        "listLoadFailed": {
+            "works": "Je Works konden niet worden geladen.",
+            "agents": "Je Agenten konden niet worden geladen.",
+            "teams": "Je teams konden niet worden geladen.",
+            "orgChart": "Het organogram kon niet worden geladen.",
+            "templates": "De sjablonen konden niet worden geladen.",
+            "hint": "Er is niets verloren gegaan. Probeer het over een ogenblik opnieuw."
+        },
         "orgChartPage": {
             "title": "Organogram",
             "subtitle": "Teams, Agenten en leden van deze organisatie.",

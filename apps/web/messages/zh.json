@@ -15590,6 +15590,14 @@
                 "resourceDetachFailed": "无法移除该资源"
             }
         },
+        "listLoadFailed": {
+            "works": "无法加载您的 Works。",
+            "agents": "无法加载您的智能体。",
+            "teams": "无法加载您的团队。",
+            "orgChart": "无法加载组织架构图。",
+            "templates": "无法加载模板。",
+            "hint": "没有任何内容丢失。请稍后重试。"
+        },
         "orgChartPage": {
             "title": "组织架构图",
             "subtitle": "此组织的团队、智能体和成员。",

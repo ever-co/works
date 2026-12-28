@@ -31,12 +31,7 @@ export default async function TemplatesPage({ searchParams }: { searchParams: Se
 
     const [templatesData, gitUserResult, organizationsResult, providersResult, aiProvidersResult] =
         await Promise.all([
-            templatesAPI.list(kind).catch(() => ({
-                status: 'success' as const,
-                kind,
-                defaultTemplateId: null,
-                templates: [],
-            })),
+            templatesAPI.list(kind).catch(() => null),
             gitProvidersAPI.getUser('github').catch(() => ({
                 success: false,
                 user: null,
@@ -54,6 +49,10 @@ export default async function TemplatesPage({ searchParams }: { searchParams: Se
                 providers: [],
             })),
         ]);
+
+    const loadFailed = !templatesData;
+    // A catalog that loads on the second try is mounted again, so it starts from that list.
+    const catalogKey = loadFailed ? `${kind}-not-loaded` : kind;
 
     const forkTargets = [
         ...(gitUserResult.success && gitUserResult.user
@@ -81,10 +80,11 @@ export default async function TemplatesPage({ searchParams }: { searchParams: Se
                 Without it, the client-side useState keeps showing
                 the previous kind's templates after navigation. */}
             <TemplatesCatalog
-                key={kind}
+                key={catalogKey}
                 kind={kind}
-                templates={templatesData.templates}
-                defaultTemplateId={templatesData.defaultTemplateId}
+                templates={templatesData?.templates ?? []}
+                loadFailed={loadFailed}
+                defaultTemplateId={templatesData?.defaultTemplateId ?? null}
                 forkTargets={forkTargets}
                 customizationProviders={providersResult.providers ?? []}
                 customizationAiProviders={aiProvidersResult.providers ?? []}

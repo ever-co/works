@@ -15590,6 +15590,14 @@
                 "resourceDetachFailed": "Impossibile rimuovere la risorsa"
             }
         },
+        "listLoadFailed": {
+            "works": "Impossibile caricare i tuoi Works.",
+            "agents": "Impossibile caricare i tuoi Agenti.",
+            "teams": "Impossibile caricare i tuoi team.",
+            "orgChart": "Impossibile caricare l'organigramma.",
+            "templates": "Impossibile caricare i modelli.",
+            "hint": "Non è andato perso nulla. Riprova tra un momento."
+        },
         "orgChartPage": {
             "title": "Organigramma",
             "subtitle": "Team, Agenti e membri di questa organizzazione.",

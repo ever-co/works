@@ -18,6 +18,7 @@ import { useStartFromPrompt } from '@/lib/hooks/use-start-from-prompt';
 import { AgentCard } from './AgentCard';
 import { AgentTemplateChips } from './AgentTemplateChips';
 import { PageHeader } from '@/components/common/PageHeader';
+import { PageListLoadFailed } from '@/components/common/ListLoadFailed';
 import type { Agent } from '@/lib/api/agents';
 import type { AstTemplateEntry } from '@/lib/api/agent-templates';
 
@@ -64,13 +65,20 @@ const AGENT_EXAMPLE_KEYS = [
 
 export interface AgentsListProps {
     agents: Agent[];
+    /** True when `agents` is empty because it could not be read. */
+    loadFailed?: boolean;
     /** Catalog templates for the chips + `View All` panel. */
     templates?: ReadonlyArray<AstTemplateEntry>;
     /** The user's own templates ("Your templates" section). */
     userTemplates?: ReadonlyArray<AstTemplateEntry>;
 }
 
-export function AgentsList({ agents, templates = [], userTemplates = [] }: AgentsListProps) {
+export function AgentsList({
+    agents,
+    loadFailed = false,
+    templates = [],
+    userTemplates = [],
+}: AgentsListProps) {
     const t = useTranslations('dashboard.agentsPage');
     // The composer restarts its typing animation whenever this list changes, so it is kept stable.
     const placeholderExamples = useMemo(
@@ -85,6 +93,7 @@ export function AgentsList({ agents, templates = [], userTemplates = [] }: Agent
     const agentIds = useMemo(() => agents.map((agent) => agent.id), [agents]);
     const { statuses, isLoading: isLoadingStatuses } = useAgentStatusPolling(agentIds);
     const statusWhileMissing = isLoadingStatuses ? null : undefined;
+    const hasNoAgents = agents.length === 0 && !loadFailed;
 
     const submit = () => {
         const description = prompt.trim();
@@ -201,7 +210,8 @@ export function AgentsList({ agents, templates = [], userTemplates = [] }: Agent
                 </Button>
             </div>
 
-            {agents.length === 0 ? (
+            {loadFailed && <PageListLoadFailed list="agents" />}
+            {hasNoAgents && (
                 <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-6">
                     <p className="text-sm text-text dark:text-text-dark">{t('empty.title')}</p>
                     <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1 max-w-2xl">
@@ -213,7 +223,8 @@ export function AgentsList({ agents, templates = [], userTemplates = [] }: Agent
                         className="mt-3"
                     />
                 </div>
-            ) : (
+            )}
+            {agents.length > 0 && (
                 <div className="grid grid-cols-1 @lg/main:grid-cols-2 @3xl/main:grid-cols-3 gap-4">
                     {agents.map((a) => (
                         <AgentCard

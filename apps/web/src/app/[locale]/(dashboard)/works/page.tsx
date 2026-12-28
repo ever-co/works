@@ -28,6 +28,14 @@ export default async function WorksPage() {
         })),
     ]);
 
+    const initialStats = statsResponse.success
+        ? {
+              totalWorks: statsResponse.totalWorks,
+              totalItems: statsResponse.totalItems,
+              generatingCount: statsResponse.generatingCount,
+          }
+        : null;
+
     // APW-01 T23 — the quick-add composer's kind chips follow the same flag
     // set as `/works/new`, so the fail-closed App chip is absent here too while
     // `works-app` / `EVER_WORKS_APP_WORKS_ENABLED` is off. Never throws.
@@ -41,11 +49,8 @@ export default async function WorksPage() {
             disabledKinds={disabledKinds}
             initialWorks={response.works}
             totalWorks={response.total}
-            initialStats={{
-                totalWorks: statsResponse.totalWorks,
-                totalItems: statsResponse.totalItems,
-                generatingCount: statsResponse.generatingCount,
-            }}
+            initialLoadFailed={!response.success}
+            initialStats={initialStats}
         />
     );
 }
