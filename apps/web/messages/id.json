@@ -11455,6 +11455,26 @@
                     "saved": "Pengaturan impor dan ekspor disimpan",
                     "saveFailed": "Pengaturan tidak dapat disimpan",
                     "loadFailed": "Pengaturan impor dan ekspor tidak dapat dimuat"
+                },
+                "repositoryNameCheck": {
+                    "action": "Periksa nama baru",
+                    "moved": "Repositori sekarang bernama {current}, dan Work ini mengikutinya. Sebelumnya bernama {previous}.",
+                    "reconnected": "{current} tetap memakai namanya. Work ini sekarang memakai instalasi GitHub App yang mencakupnya.",
+                    "unchanged": "GitHub masih memakai nama {current}. Tidak ada yang perlu diubah.",
+                    "notAllowed": "Hanya pemilik, manajer, atau editor Work ini yang dapat memeriksa namanya.",
+                    "failed": "Pemeriksaan tidak selesai. Silakan coba lagi dalam beberapa menit.",
+                    "runHint": "Apakah repositori diganti namanya atau dipindahkan di GitHub? Work ini dapat mengikutinya.",
+                    "runAgain": "Jalankan Tugas lagi.",
+                    "refusals": {
+                        "workNotFound": "Work ini sudah tidak ada. Muat ulang halaman.",
+                        "notGithub": "Hanya repositori GitHub yang dapat diikuti ke nama baru.",
+                        "noLinkedRepository": "Work ini tidak memiliki repositori GitHub yang tertaut.",
+                        "repositoryNotFound": "GitHub tidak menampilkan {previous} kepada pemilik Work ini. Repositori itu dihapus, atau akun GitHub pemilik tidak memiliki akses. Periksa akses di GitHub, lalu coba lagi.",
+                        "repositoryIdMismatch": "Nama {previous} sekarang milik repositori lain, jadi tidak ada yang diubah. Untuk melanjutkan dengan milik Anda, buat Work dari alamat barunya.",
+                        "invalidRepositoryName": "GitHub menjawab dengan nama yang tidak dapat dipakai, jadi tidak ada yang diubah. Silakan coba lagi nanti.",
+                        "installationNoLongerCovers": "GitHub App Ever Works tidak lagi mencakup {previous}. Pasang untuk akun yang sekarang memiliki repositori itu, lalu periksa lagi.",
+                        "lookupFailed": "GitHub tidak dapat ditanya saat ini, jadi tidak ada yang diubah. Silakan coba lagi dalam beberapa menit."
+                    }
                 }
             },
             "deploy": {

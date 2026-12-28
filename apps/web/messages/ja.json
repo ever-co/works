@@ -11455,6 +11455,26 @@
                     "saved": "インポートとエクスポートの設定を保存しました",
                     "saveFailed": "設定を保存できませんでした",
                     "loadFailed": "インポートとエクスポートの設定を読み込めませんでした"
+                },
+                "repositoryNameCheck": {
+                    "action": "新しい名前を確認",
+                    "moved": "リポジトリは {current} になり、この Work はそれに追従しています。以前は {previous} でした。",
+                    "reconnected": "{current} の名前は変わっていません。この Work は、これを対象とする GitHub App のインストールを使うようになりました。",
+                    "unchanged": "GitHub では引き続き {current} という名前が使われています。変更はありません。",
+                    "notAllowed": "名前を確認できるのは、この Work のオーナー、マネージャー、編集者だけです。",
+                    "failed": "確認が完了しませんでした。数分後にもう一度お試しください。",
+                    "runHint": "GitHub でリポジトリの名前が変わったか、移動されましたか？この Work は追従できます。",
+                    "runAgain": "タスクをもう一度実行してください。",
+                    "refusals": {
+                        "workNotFound": "この Work はもう存在しません。ページを再読み込みしてください。",
+                        "notGithub": "新しい名前に追従できるのは GitHub リポジトリだけです。",
+                        "noLinkedRepository": "この Work にはリンクされた GitHub リポジトリがありません。",
+                        "repositoryNotFound": "GitHub は、この Work のオーナーに {previous} を表示していません。削除されたか、オーナーの GitHub アカウントにアクセス権がありません。GitHub でアクセス権を確認してから、もう一度お試しください。",
+                        "repositoryIdMismatch": "{previous} という名前は現在、別のリポジトリのものです。そのため何も変更していません。ご自身のリポジトリで続けるには、新しいアドレスから Work を作成してください。",
+                        "invalidRepositoryName": "GitHub から使用できない名前が返されたため、何も変更していません。後でもう一度お試しください。",
+                        "installationNoLongerCovers": "Ever Works の GitHub App は {previous} を対象としなくなりました。現在リポジトリを所有しているアカウントにインストールしてから、もう一度確認してください。",
+                        "lookupFailed": "現在 GitHub に問い合わせできないため、何も変更していません。数分後にもう一度お試しください。"
+                    }
                 }
             },
             "deploy": {

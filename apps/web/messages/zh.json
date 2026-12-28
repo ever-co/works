@@ -11455,6 +11455,26 @@
                     "saved": "导入和导出设置已保存",
                     "saveFailed": "无法保存设置",
                     "loadFailed": "无法加载导入和导出设置"
+                },
+                "repositoryNameCheck": {
+                    "action": "检查是否有新名称",
+                    "moved": "该仓库现在是 {current}，此 Work 已随之更新。之前是 {previous}。",
+                    "reconnected": "{current} 的名称未变。此 Work 现在使用涵盖该仓库的 GitHub App 安装。",
+                    "unchanged": "GitHub 仍在使用名称 {current}。无需更改。",
+                    "notAllowed": "只有此 Work 的所有者、管理员或编辑者可以检查名称。",
+                    "failed": "检查未完成。请过几分钟再试。",
+                    "runHint": "该仓库在 GitHub 上是否已重命名或转移？此 Work 可以随之更新。",
+                    "runAgain": "请重新运行该任务。",
+                    "refusals": {
+                        "workNotFound": "此 Work 已不存在。请重新加载页面。",
+                        "notGithub": "只有 GitHub 仓库才能随新名称更新。",
+                        "noLinkedRepository": "此 Work 没有关联的 GitHub 仓库。",
+                        "repositoryNotFound": "GitHub 没有向此 Work 的所有者显示 {previous}。该仓库可能已被删除，或者所有者的 GitHub 账户没有访问权限。请在 GitHub 上检查访问权限，然后重试。",
+                        "repositoryIdMismatch": "名称 {previous} 现在属于另一个仓库，因此未做任何更改。要继续使用您的仓库，请用它的新地址创建一个 Work。",
+                        "invalidRepositoryName": "GitHub 返回了无法使用的名称，因此未做任何更改。请稍后重试。",
+                        "installationNoLongerCovers": "Ever Works GitHub App 不再涵盖 {previous}。请为现在拥有该仓库的账户安装它，然后再次检查。",
+                        "lookupFailed": "目前无法向 GitHub 查询，因此未做任何更改。请过几分钟再试。"
+                    }
                 }
             },
             "deploy": {

@@ -12068,6 +12068,26 @@
                     "saved": "Item import/export settings saved",
                     "saveFailed": "Failed to save settings",
                     "loadFailed": "Failed to load item import/export settings"
+                },
+                "repositoryNameCheck": {
+                    "action": "Check for a new name",
+                    "moved": "The repository is now {current}, and this Work follows it. It was {previous} before.",
+                    "reconnected": "{current} kept its name. This Work now uses the GitHub App installation that covers it.",
+                    "unchanged": "GitHub still uses the name {current}. There is nothing to change.",
+                    "notAllowed": "Only an owner, manager or editor of this Work can check the name.",
+                    "failed": "The check did not finish. Please try again in a few minutes.",
+                    "runHint": "Was the repository renamed or moved on GitHub? This Work can follow it.",
+                    "runAgain": "Run the Task again.",
+                    "refusals": {
+                        "workNotFound": "This Work no longer exists. Reload the page.",
+                        "notGithub": "Only GitHub repositories can be followed to a new name.",
+                        "noLinkedRepository": "This Work has no linked GitHub repository.",
+                        "repositoryNotFound": "GitHub does not show {previous} to the owner of this Work. It was deleted, or the owner’s GitHub account has no access. Check the access on GitHub, then try again.",
+                        "repositoryIdMismatch": "The name {previous} now belongs to a different repository, so nothing was changed. To go on with yours, create a Work from its new address.",
+                        "invalidRepositoryName": "GitHub answered with a name that cannot be used, so nothing was changed. Please try again later.",
+                        "installationNoLongerCovers": "The Ever Works GitHub App no longer covers {previous}. Install it for the account that owns the repository now, then check again.",
+                        "lookupFailed": "GitHub could not be asked just now, so nothing was changed. Please try again in a few minutes."
+                    }
                 }
             },
             "deploy": {
