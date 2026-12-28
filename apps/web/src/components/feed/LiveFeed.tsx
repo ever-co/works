@@ -200,6 +200,10 @@ export function LiveFeed({
         updateFilters(EMPTY_FEED_FILTERS);
     }, [updateFilters]);
 
+    const restoreUsualFilters = useCallback(() => {
+        updateFilters(readStoredFeedFilters(safeLocalStorage()) ?? EMPTY_FEED_FILTERS);
+    }, [updateFilters]);
+
     const { entries } = paging;
     const filtered = isFeedFiltered(filters);
     const newestId = filtered ? null : (entries[0]?.id ?? null);
@@ -399,6 +403,7 @@ export function LiveFeed({
                 filters={filters}
                 retrying={seen.summarizing}
                 onFilter={updateFilters}
+                onLeaveFilter={restoreUsualFilters}
                 onRetry={seen.retryAway}
                 onDismiss={seen.dismissAway}
             />

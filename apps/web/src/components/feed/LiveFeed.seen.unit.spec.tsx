@@ -288,6 +288,12 @@ describe('LiveFeed: where the person stopped and what happened since', () => {
         renderFeed();
         await pass(0);
 
+        // Selected again, it gives the usual filters back instead of deleting them.
+        fireEvent.click(card.getByRole('button', { name: '3 problems' }));
+        await pass(0);
+        expect(onFiltersChange).toHaveBeenLastCalledWith('kinds=system');
+        expect(window.localStorage.getItem('activity-feed-filters')).toContain('system');
+
         const card = screen.getByTestId('feed-away-card');
         expect(card).toHaveTextContent("We couldn't count what happened while you were away.");
         expect(screen.getAllByTestId('feed-entry')).toHaveLength(4);

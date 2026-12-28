@@ -18,6 +18,8 @@ interface FeedAwayCardProps {
     filters: FeedFilterState;
     retrying: boolean;
     onFilter: (filters: FeedFilterState) => void;
+    /** Back to the filters the person had before selecting a number. */
+    onLeaveFilter: () => void;
     onRetry: () => void;
     onDismiss: () => void;
 }
@@ -35,6 +37,7 @@ export function FeedAwayCard({
     filters,
     retrying,
     onFilter,
+    onLeaveFilter,
     onRetry,
     onDismiss,
 }: FeedAwayCardProps) {
@@ -67,7 +70,12 @@ export function FeedAwayCard({
                 </button>
             </div>
             {away.state === 'ready' ? (
-                <AwayCounts summary={away.summary} filters={filters} onFilter={onFilter} />
+                <AwayCounts
+                    summary={away.summary}
+                    filters={filters}
+                    onFilter={onFilter}
+                    onLeaveFilter={onLeaveFilter}
+                />
             ) : (
                 <div role="alert" className="flex flex-wrap items-center gap-3">
                     <p className="text-sm text-text-muted dark:text-text-muted-dark">
@@ -91,10 +99,12 @@ function AwayCounts({
     summary,
     filters,
     onFilter,
+    onLeaveFilter,
 }: {
     summary: FeedAwaySummaryDto;
     filters: FeedFilterState;
     onFilter: (filters: FeedFilterState) => void;
+    onLeaveFilter: () => void;
 }) {
     const t = useTranslations('dashboard.feed.away');
     const tActors = useTranslations('dashboard.feed.actors');
@@ -110,7 +120,7 @@ function AwayCounts({
                 type="button"
                 data-testid="feed-away-filter"
                 aria-pressed={isOn}
-                onClick={() => onFilter(isOn ? EMPTY_FEED_FILTERS : target)}
+                onClick={isOn ? onLeaveFilter : () => onFilter(target)}
                 className={cn(buttonBase, isOn ? buttonOn : buttonOff)}
             >
                 {label}
