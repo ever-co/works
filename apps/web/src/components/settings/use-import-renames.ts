@@ -23,6 +23,15 @@ async function askAbout(slug: string): Promise<SlugAnswer> {
     }
 }
 
+type SlugAnswers = ReadonlyMap<string, SlugAnswer>;
+
+/** The same map when every slug was answered, so nothing is drawn again for it. */
+function withoutUnknown(answers: SlugAnswers): SlugAnswers {
+    const known = [...answers].filter(([, answer]) => answer.kind !== 'unknown');
+    if (known.length === answers.size) return answers;
+    return new Map(known);
+}
+
 function slugsToCheck(statuses: ReadonlyMap<string, RenameStatus>): string {
     const slugs: string[] = [];
     for (const status of statuses.values()) {
@@ -43,7 +52,7 @@ export function useImportRenames(
     createdAsIs: ReadonlySet<string>,
 ) {
     const [typed, setTyped] = useState<ReadonlyMap<string, string>>(new Map());
-    const [answers, setAnswers] = useState<ReadonlyMap<string, SlugAnswer>>(new Map());
+    const [answers, setAnswers] = useState<SlugAnswers>(new Map());
     const asked = useRef(new Set<string>());
 
     const names = useMemo(() => {
@@ -63,6 +72,7 @@ export function useImportRenames(
             if (asked.current.has(slug)) return;
             asked.current.add(slug);
             const answer = await askAbout(slug);
+            if (answer.kind === 'unknown') asked.current.delete(slug);
             setAnswers((before) => new Map(before).set(slug, answer));
         };
         const timer = setTimeout(() => {
@@ -73,6 +83,8 @@ export function useImportRenames(
 
     const setName = useCallback((slug: string, name: string) => {
         setTyped((before) => new Map(before).set(slug, name));
+        // A slug that could not be checked is asked about again once the person types.
+        setAnswers(withoutUnknown);
     }, []);
 
     const renameOf = (slug: string): ImportRename | null => {

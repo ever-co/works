@@ -100,6 +100,20 @@ describe('importing a Work whose slug is in use under a new slug', () => {
         expect(applyButton().disabled).toBe(false);
     });
 
+    it('checks a slug again that could not be checked before', async () => {
+        checkWorkSlug.mockResolvedValueOnce({ error: 'offline' });
+        importUnderNewSlug();
+        await screen.findByText(/^The slug could not be checked/);
+
+        fireEvent.change(nameField(), { target: { value: '' } });
+        fireEvent.change(nameField(), { target: { value: 'recipes-imported' } });
+
+        expect(
+            await screen.findByText('recipes-imported already exists in your Works'),
+        ).toBeTruthy();
+        expect(applyButton().disabled).toBe(true);
+    });
+
     it('asks for no slug while the Work is skipped', () => {
         importUnderNewSlug();
         fireEvent.change(screen.getByRole('combobox'), { target: { value: 'skip' } });
