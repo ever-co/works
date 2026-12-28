@@ -766,6 +766,7 @@ export const HELP_ARTICLES = [
             { id: 'summary-cards', text: 'Summary cards', level: 2 },
             { id: 'filters', text: 'Filters', level: 2 },
             { id: 'exporting-to-csv', text: 'Exporting to CSV', level: 2 },
+            { id: 'runs-of-the-last-days', text: 'Runs of the last days', level: 2 },
             { id: 'taking-the-runs-with-you', text: 'Taking the runs with you', level: 2 },
             { id: 'the-schedules-view', text: 'The Schedules view', level: 2 },
             { id: 'the-calendar', text: 'The calendar', level: 3 },
