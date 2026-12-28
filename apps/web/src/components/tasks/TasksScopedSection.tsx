@@ -2,13 +2,12 @@ import { ListChecks, Plus } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import type { TasksWithStatus } from '@/lib/api/scoped-tasks';
 import type { Task } from '@/lib/api/tasks';
 import type { TaskScopeKey } from '@/lib/api/tasks.shared';
 import type { WorkRunsSummary } from '@/lib/api/types-only';
-import { SCOPED_TASKS_STEP } from '@/lib/shown-rows';
 import { countTasks, type TaskCounts } from '@/lib/task-counts';
 import { percentText } from '@/lib/utils/number-text';
-import { ShowMoreRows } from '@/components/common/ShowMoreRows';
 import { WorkRunsSummaryBadges } from '@/components/works/detail/WorkRunsSummaryBadges';
 import { AddExistingTaskButton } from './AddExistingTaskButton';
 import { TasksList } from './TasksList';
@@ -38,6 +37,7 @@ export function TasksScopedSection({
     tasks,
     total = tasks.length,
     counts = countTasks(tasks),
+    withStatus = null,
     scopeLabel,
     scopeId,
     runsSummary = null,
@@ -48,6 +48,8 @@ export function TasksScopedSection({
     total?: number;
     /** Of every Task of the scope; null when they could not be read. */
     counts?: TaskCounts | null;
+    /** The answer to the status filter of the list, when `tasks` cannot answer it alone. */
+    withStatus?: TasksWithStatus | null;
     scopeLabel: 'Work' | 'Mission' | 'Idea';
     scopeId: string;
     /** Wave 4 M4 — per-Work AgentRun summary counts (Work scope only). */
@@ -151,15 +153,12 @@ export function TasksScopedSection({
             {/* ── Tasks list ───────────────────────────────────────────────── */}
             {/* `scope` turns on the per-row detach — the inverse of the
                 "Add existing" button above, and only meaningful here. */}
-            <TasksList tasks={tasks} total={total} scope={{ key: scopeParam, id: scopeId }} />
-            {tasks.length < total && (
-                <ShowMoreRows
-                    of="tasks"
-                    loaded={tasks.length}
-                    total={total}
-                    step={SCOPED_TASKS_STEP}
-                />
-            )}
+            <TasksList
+                tasks={tasks}
+                total={total}
+                withStatus={withStatus}
+                scope={{ key: scopeParam, id: scopeId }}
+            />
         </div>
     );
 }

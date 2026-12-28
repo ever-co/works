@@ -3344,7 +3344,8 @@
             "empty": {
                 "title": "Noch keine Aufgaben.",
                 "noneLoaded": "{status}: keine unter den {count, number} bisher geladenen Aufgaben.",
-                "subtitle": "Aufgaben erscheinen in einer späteren Phase der Agenten/Fähigkeiten/Aufgaben-Einführung. Die Seite ist reserviert, damit der Navigationsweg der Seitenleiste aufgelöst wird."
+                "subtitle": "Aufgaben erscheinen in einer späteren Phase der Agenten/Fähigkeiten/Aufgaben-Einführung. Die Seite ist reserviert, damit der Navigationsweg der Seitenleiste aufgelöst wird.",
+                "noneWithStatus": "Keine Aufgaben mit dem Status {status}."
             },
             "scopedSection": {
                 "addExisting": "Vorhandene hinzufügen",
@@ -16400,7 +16401,8 @@
             "teams": "Ihre Teams konnten nicht geladen werden.",
             "orgChart": "Das Organigramm konnte nicht geladen werden.",
             "templates": "Die Vorlagen konnten nicht geladen werden.",
-            "hint": "Es ist nichts verloren gegangen. Versuchen Sie es gleich noch einmal."
+            "hint": "Es ist nichts verloren gegangen. Versuchen Sie es gleich noch einmal.",
+            "tasks": "Ihre Aufgaben konnten nicht geladen werden."
         },
         "orgChartPage": {
             "title": "Organigramm",

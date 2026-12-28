@@ -3313,7 +3313,8 @@
             "empty": {
                 "title": "Henüz hiç Görev yok.",
                 "noneLoaded": "{status}: şu ana kadar yüklenen {count, number} Görev arasında yok.",
-                "subtitle": "Görevler, Ajanlar/Yetenekler/Görevler dağıtımının daha sonraki bir aşamasında gelecek. Sayfa, kenar çubuğu gezinme rotasının çözülmesi için ayrılmıştır."
+                "subtitle": "Görevler, Ajanlar/Yetenekler/Görevler dağıtımının daha sonraki bir aşamasında gelecek. Sayfa, kenar çubuğu gezinme rotasının çözülmesi için ayrılmıştır.",
+                "noneWithStatus": "{status} durumunda Görev yok."
             },
             "scopedSection": {
                 "addExisting": "Mevcut olanı ekle",
@@ -16120,7 +16121,8 @@
             "teams": "Ekipleriniz yüklenemedi.",
             "orgChart": "Organizasyon şeması yüklenemedi.",
             "templates": "Şablonlar yüklenemedi.",
-            "hint": "Hiçbir şey kaybolmadı. Biraz sonra tekrar deneyin."
+            "hint": "Hiçbir şey kaybolmadı. Biraz sonra tekrar deneyin.",
+            "tasks": "Görevleriniz yüklenemedi."
         },
         "orgChartPage": {
             "title": "Organizasyon Şeması",

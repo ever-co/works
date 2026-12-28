@@ -3344,7 +3344,8 @@
             "empty": {
                 "title": "Aún no hay Tareas.",
                 "noneLoaded": "{status}: ninguna entre las {count, number} Tareas cargadas hasta ahora.",
-                "subtitle": "Las Tareas se lanzarán en una fase posterior de la implementación de Agentes/Habilidades/Tareas. La página está reservada para que la ruta de navegación lateral se resuelva."
+                "subtitle": "Las Tareas se lanzarán en una fase posterior de la implementación de Agentes/Habilidades/Tareas. La página está reservada para que la ruta de navegación lateral se resuelva.",
+                "noneWithStatus": "No hay Tareas con el estado {status}."
             },
             "scopedSection": {
                 "addExisting": "Añadir existente",
@@ -16400,7 +16401,8 @@
             "teams": "No se pudieron cargar tus equipos.",
             "orgChart": "No se pudo cargar el organigrama.",
             "templates": "No se pudieron cargar las plantillas.",
-            "hint": "No se ha perdido nada. Inténtalo de nuevo en un momento."
+            "hint": "No se ha perdido nada. Inténtalo de nuevo en un momento.",
+            "tasks": "No se pudieron cargar tus Tareas."
         },
         "orgChartPage": {
             "title": "Organigrama",

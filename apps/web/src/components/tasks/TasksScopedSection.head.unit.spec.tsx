@@ -74,8 +74,6 @@ describe('TasksScopedSection: the head in the page language', () => {
         );
         expect(container.textContent).toContain('60 / 240 erledigt');
         expect(container.textContent).toContain('170 offene Aufgaben · in diesem Work');
-        expect(container.textContent).toContain('2 von 240 Aufgaben');
-        expect(screen.getByRole('button', { name: 'Mehr anzeigen' })).toBeTruthy();
     });
 
     it('shows no progress when the counts of a long list could not be read', () => {
@@ -91,11 +89,5 @@ describe('TasksScopedSection: the head in the page language', () => {
             </NextIntlClientProvider>,
         );
         expect(container.textContent).not.toContain('erledigt');
-        expect(container.textContent).toContain('2 von 240 Aufgaben');
-    });
-
-    it('offers nothing more once every Task is loaded', () => {
-        renderInGerman(tasksWithStatus('todo'), 'Work');
-        expect(screen.queryByRole('button', { name: 'Mehr anzeigen' })).toBeNull();
     });
 });

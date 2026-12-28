@@ -472,6 +472,66 @@ describe('TasksList — filtered count', () => {
     });
 });
 
+describe('TasksList: the status filter of a long tab', () => {
+    const WORK = { key: 'workId', id: 'work-1' } as const;
+    const loaded = [task({ title: 'Loaded one' }), task({ title: 'Loaded two' })];
+    const blocked = ['A', 'B', 'C', 'D'].map((title) => task({ title, status: 'blocked' }));
+    const page = (props: Partial<React.ComponentProps<typeof TasksList>> = {}) =>
+        wrap(<TasksList tasks={loaded} total={180} scope={WORK} {...props} />);
+    const pick = (status: string) => fireEvent.click(screen.getByRole('button', { name: status }));
+    const titles = () => screen.queryAllByRole('heading').map((title) => title.textContent);
+
+    beforeEach(() => {
+        replace.mockReset();
+        search = '';
+        window.history.replaceState(null, '', '/works/work-1/tasks');
+    });
+
+    it('asks the server and shows the Tasks that were not loaded', () => {
+        const { rerender } = render(page());
+        pick('Blocked');
+        expect(lastReplaceUrl().searchParams.get('status')).toBe('blocked');
+
+        const withStatus = { status: 'blocked', tasks: blocked, total: 4 } as const;
+        rerender(page({ withStatus }));
+        expect(titles()).toEqual(['A', 'B', 'C', 'D']);
+        expect(screen.queryByTestId('show-more-rows')).toBeNull();
+
+        pick('All');
+        expect(titles()).toEqual(['Loaded one', 'Loaded two']);
+        expect(screen.getByTestId('show-more-rows')).toHaveTextContent('2 of 180 Tasks');
+    });
+
+    it('never shows the answer to an earlier click', () => {
+        const { rerender } = render(page());
+        pick('Blocked');
+        pick('Done');
+        rerender(page({ withStatus: { status: 'blocked', tasks: blocked, total: 4 } }));
+        expect(titles()).toEqual([]);
+    });
+
+    it('opens with the status of the address, and tells none from not loaded', () => {
+        search = 'status=blocked';
+        const { rerender } = render(
+            page({ withStatus: { status: 'blocked', tasks: [], total: 0 } }),
+        );
+        expect(screen.getByText('No Tasks with the status Blocked.')).toBeInTheDocument();
+
+        rerender(page({ withStatus: { status: 'blocked', tasks: null, total: 0 } }));
+        expect(screen.getByText('We could not load your Tasks.')).toBeInTheDocument();
+        expect(screen.queryByText(/No Tasks/)).toBeNull();
+    });
+
+    it('answers without the server once every Task is loaded, and still writes the address', () => {
+        render(page({ tasks: [...loaded, blocked[0]], total: 3 }));
+        expect(screen.queryByTestId('show-more-rows')).toBeNull();
+        pick('Blocked');
+        expect(titles()).toEqual(['A']);
+        expect(replace).not.toHaveBeenCalled();
+        expect(window.location.search).toBe('?status=blocked');
+    });
+});
+
 describe('TasksList in German', () => {
     const inGerman = (node: React.ReactNode) => (
         <NextIntlClientProvider locale="de" messages={localeMessages('de')} timeZone="UTC">

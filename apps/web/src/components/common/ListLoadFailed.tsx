@@ -9,7 +9,7 @@ import { LoadFailedNotice } from './LoadFailedNotice';
 export const NOT_KNOWN = '–';
 
 /** The lists that have a sentence of their own, under `dashboard.listLoadFailed`. */
-export type NamedList = 'works' | 'agents' | 'teams' | 'orgChart' | 'templates';
+export type NamedList = 'works' | 'agents' | 'teams' | 'orgChart' | 'templates' | 'tasks';
 
 interface ListLoadFailedProps {
     list: NamedList;

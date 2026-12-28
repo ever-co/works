@@ -3313,7 +3313,8 @@
             "empty": {
                 "title": "还没有任务。",
                 "noneLoaded": "{status}：已加载的 {count, number} 个任务中没有。",
-                "subtitle": "任务将在智能体/技能/任务推出的后期阶段提供。该页面已保留，以便侧边栏导航路由能够解析。"
+                "subtitle": "任务将在智能体/技能/任务推出的后期阶段提供。该页面已保留，以便侧边栏导航路由能够解析。",
+                "noneWithStatus": "没有状态为“{status}”的任务。"
             },
             "scopedSection": {
                 "addExisting": "添加已有",
@@ -16120,7 +16121,8 @@
             "teams": "无法加载您的团队。",
             "orgChart": "无法加载组织架构图。",
             "templates": "无法加载模板。",
-            "hint": "没有任何内容丢失。请稍后重试。"
+            "hint": "没有任何内容丢失。请稍后重试。",
+            "tasks": "无法加载您的任务。"
         },
         "orgChartPage": {
             "title": "组织架构图",

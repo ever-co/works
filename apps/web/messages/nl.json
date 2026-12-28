@@ -3313,7 +3313,8 @@
             "empty": {
                 "title": "Nog geen Taken.",
                 "noneLoaded": "{status}: geen van de {count, number} Taken die tot nu toe zijn geladen.",
-                "subtitle": "Taken komen in een latere fase van de Agents/Skills/Tasks uitrol. De pagina is gereserveerd zodat de zijbalk navigatie route werkt."
+                "subtitle": "Taken komen in een latere fase van de Agents/Skills/Tasks uitrol. De pagina is gereserveerd zodat de zijbalk navigatie route werkt.",
+                "noneWithStatus": "Geen Taken met de status {status}."
             },
             "scopedSection": {
                 "addExisting": "Bestaande Taak toevoegen",
@@ -16120,7 +16121,8 @@
             "teams": "Je teams konden niet worden geladen.",
             "orgChart": "Het organogram kon niet worden geladen.",
             "templates": "De sjablonen konden niet worden geladen.",
-            "hint": "Er is niets verloren gegaan. Probeer het over een ogenblik opnieuw."
+            "hint": "Er is niets verloren gegaan. Probeer het over een ogenblik opnieuw.",
+            "tasks": "Je Taken konden niet worden geladen."
         },
         "orgChartPage": {
             "title": "Organogram",

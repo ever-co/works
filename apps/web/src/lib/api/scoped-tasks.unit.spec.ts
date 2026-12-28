@@ -41,7 +41,7 @@ beforeEach(() => {
 
 describe('readScopedTasks', () => {
     it('counts every Task of the scope, not only the first 100', async () => {
-        const result = await readScopedTasks({ workId: 'w1' }, { includeRun: true }, undefined);
+        const result = await readScopedTasks({ workId: 'w1' }, { includeRun: true }, {});
         expect(result.tasks).toHaveLength(100);
         expect(result.total).toBe(ALL);
         expect(result.counts).toEqual({ done: DONE, open: OPEN });
@@ -49,7 +49,7 @@ describe('readScopedTasks', () => {
 
     it('counts with the same filter as the list, and without the rows', async () => {
         const filter: ListTasksQuery = { workId: 'w1', deliveryState: ['building'] };
-        await readScopedTasks(filter, { includeRun: true }, undefined);
+        await readScopedTasks(filter, { includeRun: true }, {});
         const [listRead, ...countReads] = list.mock.calls.map(([query]) => query);
         expect(listRead).toEqual({ ...filter, includeRun: true, limit: 100 });
         expect(countReads).toHaveLength(2);
@@ -60,16 +60,37 @@ describe('readScopedTasks', () => {
     });
 
     it('loads the next 100 for the address that "Show more" writes', async () => {
-        const result = await readScopedTasks({ missionId: 'm1' }, {}, '200');
+        const result = await readScopedTasks({ missionId: 'm1' }, {}, { shown: '200' });
         expect(result.tasks).toHaveLength(200);
         expect(result.tasks[199].id).toBe('t199');
     });
 
     it('counts the rows themselves once they are all there', async () => {
-        const result = await readScopedTasks({ ideaId: 'i1' }, {}, '300');
+        const result = await readScopedTasks({ ideaId: 'i1' }, {}, { shown: '300' });
         expect(result.tasks).toHaveLength(ALL);
         expect(result.counts).toEqual({ done: DONE, open: OPEN });
         expect(list.mock.calls.every(([query]) => query.status === undefined)).toBe(true);
+    });
+
+    it('reads the Tasks with the status of the address beside the whole list', async () => {
+        const address = { status: 'done' };
+        const result = await readScopedTasks({ workId: 'w1' }, { includeRun: true }, address);
+        expect(result.tasks).toHaveLength(100);
+        expect(result.withStatus).toMatchObject({ status: 'done', total: DONE });
+        expect(result.withStatus?.tasks).toHaveLength(DONE);
+        expect(list).toHaveBeenCalledWith({
+            workId: 'w1',
+            includeRun: true,
+            status: 'done',
+            limit: 100,
+        });
+    });
+
+    it('asks for no status when the address names none, or when every Task is there', async () => {
+        const unknown = await readScopedTasks({ workId: 'w1' }, {}, { status: 'finished' });
+        expect(unknown.withStatus).toBeNull();
+        const whole = await readScopedTasks({ workId: 'w1' }, {}, { status: 'done', shown: '300' });
+        expect(whole.withStatus).toBeNull();
     });
 
     it('keeps the list when only the counts cannot be read', async () => {
@@ -77,13 +98,14 @@ describe('readScopedTasks', () => {
             if (query.status !== undefined) throw new Error('down');
             return answer(query);
         });
-        const result = await readScopedTasks({ workId: 'w1' }, {}, undefined);
+        const result = await readScopedTasks({ workId: 'w1' }, {}, { status: 'done' });
         expect(result.tasks).toHaveLength(100);
         expect(result.counts).toBeNull();
+        expect(result.withStatus).toEqual({ status: 'done', tasks: null, total: 0 });
     });
 
     it('never answers with an empty list when the Tasks cannot be read', async () => {
         list.mockRejectedValue(new Error('down'));
-        await expect(readScopedTasks({ workId: 'w1' }, {}, undefined)).rejects.toThrow('down');
+        await expect(readScopedTasks({ workId: 'w1' }, {}, {})).rejects.toThrow('down');
     });
 });

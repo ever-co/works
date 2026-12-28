@@ -3313,7 +3313,8 @@
             "empty": {
                 "title": "Nessun Task ancora.",
                 "noneLoaded": "{status}: nessuno tra i {count, number} Task caricati finora.",
-                "subtitle": "I Task saranno disponibili in una fase successiva del rollout Agenti/Competenze/Task. La pagina è riservata in modo che il percorso di navigazione laterale si risolva."
+                "subtitle": "I Task saranno disponibili in una fase successiva del rollout Agenti/Competenze/Task. La pagina è riservata in modo che il percorso di navigazione laterale si risolva.",
+                "noneWithStatus": "Nessun Task con lo stato {status}."
             },
             "scopedSection": {
                 "addExisting": "Aggiungi esistente",
@@ -16120,7 +16121,8 @@
             "teams": "Impossibile caricare i tuoi team.",
             "orgChart": "Impossibile caricare l'organigramma.",
             "templates": "Impossibile caricare i modelli.",
-            "hint": "Non è andato perso nulla. Riprova tra un momento."
+            "hint": "Non è andato perso nulla. Riprova tra un momento.",
+            "tasks": "Impossibile caricare i tuoi Task."
         },
         "orgChartPage": {
             "title": "Organigramma",

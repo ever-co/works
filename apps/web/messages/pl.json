@@ -3313,7 +3313,8 @@
             "empty": {
                 "title": "Brak Zadań.",
                 "noneLoaded": "{status}: brak wśród wczytanych dotąd Zadań ({count, number}).",
-                "subtitle": "Zadania będą dostępne w późniejszej fazie wdrożenia Agentów/Umiejętności/Zadań. Strona jest zarezerwowana, aby trasa nawigacji paska bocznego była dostępna."
+                "subtitle": "Zadania będą dostępne w późniejszej fazie wdrożenia Agentów/Umiejętności/Zadań. Strona jest zarezerwowana, aby trasa nawigacji paska bocznego była dostępna.",
+                "noneWithStatus": "Brak Zadań ze statusem {status}."
             },
             "scopedSection": {
                 "addExisting": "Dodaj istniejące",
@@ -16120,7 +16121,8 @@
             "teams": "Nie udało się wczytać Twoich zespołów.",
             "orgChart": "Nie udało się wczytać schematu organizacyjnego.",
             "templates": "Nie udało się wczytać szablonów.",
-            "hint": "Nic nie zostało utracone. Spróbuj ponownie za chwilę."
+            "hint": "Nic nie zostało utracone. Spróbuj ponownie za chwilę.",
+            "tasks": "Nie udało się wczytać Twoich Zadań."
         },
         "orgChartPage": {
             "title": "Schemat organizacyjny",

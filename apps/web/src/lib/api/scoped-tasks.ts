@@ -1,6 +1,12 @@
 import 'server-only';
 import { tasksAPI, type ListTasksQuery, type Task, type TaskStatus } from './tasks';
-import { countTasks, OPEN_TASK_STATUSES, type TaskCounts } from '@/lib/task-counts';
+import { unstable_rethrow } from 'next/navigation';
+import {
+    countTasks,
+    OPEN_TASK_STATUSES,
+    parseTaskStatus,
+    type TaskCounts,
+} from '@/lib/task-counts';
 import {
     parseShownRows,
     readShownRows,
@@ -13,6 +19,20 @@ export interface ScopedTasks {
     total: number;
     /** Null when they could not be read: a number of the loaded rows alone would be wrong. */
     counts: TaskCounts | null;
+    /** The Tasks with the status in the address. Null without one, or when `tasks` has every Task. */
+    withStatus: TasksWithStatus | null;
+}
+
+export interface TasksWithStatus {
+    status: TaskStatus;
+    /** Null when they could not be read. */
+    tasks: Task[] | null;
+    total: number;
+}
+
+export interface ScopedTasksAddress {
+    shown?: ShownRowsParam;
+    status?: string | string[] | null;
 }
 
 async function readTotal(filter: ListTasksQuery, status: TaskStatus[]): Promise<number> {
@@ -32,6 +52,24 @@ async function readCounts(filter: ListTasksQuery): Promise<TaskCounts | null> {
     }
 }
 
+/** A failed read costs only the narrowed list, not the board and the numbers beside it. */
+async function readWithStatus(
+    query: ListTasksQuery,
+    status: TaskStatus,
+    shown: number,
+): Promise<TasksWithStatus> {
+    try {
+        const { rows: tasks, total } = await readShownRows(shown, (page) =>
+            tasksAPI.list({ ...query, status, ...page }),
+        );
+        return { status, tasks, total };
+    } catch (error) {
+        unstable_rethrow(error);
+        console.error(`[scoped-tasks] The Tasks with the status ${status} failed to load`, error);
+        return { status, tasks: null, total: 0 };
+    }
+}
+
 /**
  * The Tasks tab of a Work, Mission or Idea. `filter` decides which Tasks
  * count, `embeds` what each row carries. A failed read of the Tasks themselves
@@ -40,13 +78,18 @@ async function readCounts(filter: ListTasksQuery): Promise<TaskCounts | null> {
 export async function readScopedTasks(
     filter: ListTasksQuery,
     embeds: ListTasksQuery,
-    shownParam: ShownRowsParam,
+    address: ScopedTasksAddress,
 ): Promise<ScopedTasks> {
-    const shown = parseShownRows(shownParam, SCOPED_TASKS_STEP);
+    const shown = parseShownRows(address.shown, SCOPED_TASKS_STEP);
+    const status = parseTaskStatus(address.status);
     const { rows: tasks, total } = await readShownRows(shown, (page) =>
         tasksAPI.list({ ...filter, ...embeds, ...page }),
     );
     const hasEveryTask = tasks.length >= total;
-    const counts = hasEveryTask ? countTasks(tasks) : await readCounts(filter);
-    return { tasks, total, counts };
+    if (hasEveryTask) return { tasks, total, counts: countTasks(tasks), withStatus: null };
+    const [counts, withStatus] = await Promise.all([
+        readCounts(filter),
+        status ? readWithStatus({ ...filter, ...embeds }, status, shown) : null,
+    ]);
+    return { tasks, total, counts, withStatus };
 }
