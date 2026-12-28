@@ -403,6 +403,12 @@ When you are asked for your approval and the Task is **In review**, the panel op
 
 In the API the panel is `GET /api/tasks/:id/people`. Add with `POST /api/tasks/:id/assignees` (`assigneeType`: `user` or `agent`, and `assigneeId`), `/reviewers` or `/approvers`, and remove with `DELETE` on the same address followed by the id of the entry.
 
+## The history of a Task
+
+**Activity** at the bottom of the Task page lists what happened to the Task, newest first: who created, changed or moved it, who was asked to review or approve, and how they answered. Everybody who can open the Task sees the whole list, with the name of the person or the Agent of each row. What the platform did by itself, such as a move after a merged pull request, says **Automatic**.
+
+A row says that a text was changed, not what it said before. In the API the list is `GET /api/tasks/:id/activity`; each row has an `actor` with `kind` and `name`, and only your own rows carry the old and new values in `details`.
+
 ## Watching a Task
 
 Press **Watch** next to the title of any Task you can open. You then get an in-app notification when it changes status, is blocked or is due soon, also when you have no part in the work. The number on the button is how many people watch the Task. Press **Unwatch** to stop.
