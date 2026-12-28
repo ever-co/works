@@ -5809,7 +5809,7 @@
                     "signOutOthers": "Wyloguj wszędzie indziej",
                     "onlyHere": "Nie jesteś zalogowany nigdzie indziej.",
                     "notAllListed": "Na liście są ostatnio używane ({shown}). Łącznie otwartych: {total}.",
-                    "confirmOneTitle": "Wylogować to urządzenie?",
+                    "confirmOneTitle": "{place}: wylogować?",
                     "confirmOneBody": "{place}: wylogowanie nastąpi od razu. Zapisana już praca pozostanie. Jeśli urządzenie zginęło, zmień też hasło.",
                     "confirmOthersTitle": "Wylogować wszędzie indziej?",
                     "confirmOthersBody": "Wszystkie inne przeglądarki i aplikacje zostaną od razu wylogowane. Tutaj pozostaniesz zalogowany.",

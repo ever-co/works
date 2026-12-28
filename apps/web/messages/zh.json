@@ -5809,7 +5809,7 @@
                     "signOutOthers": "退出其他所有位置",
                     "onlyHere": "您没有在其他位置登录。",
                     "notAllListed": "列出了最近使用的 {shown} 个。共有 {total} 个登录。",
-                    "confirmOneTitle": "要让此设备退出登录吗？",
+                    "confirmOneTitle": "要让 {place} 退出登录吗？",
                     "confirmOneBody": "{place} 将立即退出登录。已保存的工作会保留。如果设备已丢失，请同时更改密码。",
                     "confirmOthersTitle": "要退出其他所有位置吗？",
                     "confirmOthersBody": "其他所有浏览器和应用将立即退出登录。您在此处保持登录状态。",

@@ -5809,7 +5809,7 @@
                     "signOutOthers": "다른 모든 곳에서 로그아웃",
                     "onlyHere": "다른 곳에는 로그인되어 있지 않습니다.",
                     "notAllListed": "최근에 사용한 {shown}개가 표시됩니다. 모두 {total}개가 로그인되어 있습니다.",
-                    "confirmOneTitle": "이 기기에서 로그아웃할까요?",
+                    "confirmOneTitle": "{place}에서 로그아웃할까요?",
                     "confirmOneBody": "{place}: 바로 로그아웃됩니다. 이미 저장된 작업은 그대로 남습니다. 기기를 잃어버렸다면 비밀번호도 변경하세요.",
                     "confirmOthersTitle": "다른 모든 곳에서 로그아웃할까요?",
                     "confirmOthersBody": "다른 모든 브라우저와 앱이 바로 로그아웃됩니다. 여기서는 로그인 상태가 유지됩니다.",

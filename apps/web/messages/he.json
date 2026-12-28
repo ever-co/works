@@ -6050,7 +6050,7 @@
                     "signOutOthers": "נתק בכל מקום אחר",
                     "onlyHere": "אינך מחובר בשום מקום אחר.",
                     "notAllListed": "מוצגים {shown} האחרונים שהיו בשימוש. בסך הכול מחוברים {total}.",
-                    "confirmOneTitle": "לנתק את המכשיר הזה?",
+                    "confirmOneTitle": "לנתק את {place}?",
                     "confirmOneBody": "{place} ינותק מיד. עבודה שכבר נשמרה תישאר. אם איבדת את המכשיר, שנה גם את הסיסמה.",
                     "confirmOthersTitle": "לנתק בכל מקום אחר?",
                     "confirmOthersBody": "כל שאר הדפדפנים והאפליקציות ינותקו מיד. כאן תישאר מחובר.",

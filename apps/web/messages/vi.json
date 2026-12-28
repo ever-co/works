@@ -5809,7 +5809,7 @@
                     "signOutOthers": "Đăng xuất khỏi mọi nơi khác",
                     "onlyHere": "Bạn không đăng nhập ở nơi nào khác.",
                     "notAllListed": "Danh sách gồm {shown} nơi dùng gần đây nhất. Tổng cộng có {total} nơi đang đăng nhập.",
-                    "confirmOneTitle": "Đăng xuất khỏi thiết bị này?",
+                    "confirmOneTitle": "Đăng xuất khỏi {place}?",
                     "confirmOneBody": "{place} sẽ bị đăng xuất ngay. Công việc đã lưu vẫn còn. Nếu bạn làm mất thiết bị, hãy đổi cả mật khẩu.",
                     "confirmOthersTitle": "Đăng xuất khỏi mọi nơi khác?",
                     "confirmOthersBody": "Mọi trình duyệt và ứng dụng khác sẽ bị đăng xuất ngay. Tại đây bạn vẫn đăng nhập.",

@@ -5809,7 +5809,7 @@
                     "signOutOthers": "ほかのすべての場所でサインアウト",
                     "onlyHere": "ほかの場所ではサインインしていません。",
                     "notAllListed": "最近使われた {shown} 件を表示しています。サインイン中は全部で {total} 件です。",
-                    "confirmOneTitle": "このデバイスをサインアウトしますか？",
+                    "confirmOneTitle": "{place} をサインアウトしますか？",
                     "confirmOneBody": "{place} はすぐにサインアウトされます。保存済みの作業は残ります。デバイスを紛失した場合は、パスワードも変更してください。",
                     "confirmOthersTitle": "ほかのすべての場所でサインアウトしますか？",
                     "confirmOthersBody": "ほかのブラウザーとアプリはすべて、すぐにサインアウトされます。ここではサインインしたままです。",

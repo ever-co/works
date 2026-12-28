@@ -5809,7 +5809,7 @@
                     "signOutOthers": "Disconnetti ovunque tranne qui",
                     "onlyHere": "Non hai effettuato l'accesso da nessun'altra parte.",
                     "notAllListed": "Sono elencati i {shown} usati più di recente. In totale ne sono aperti {total}.",
-                    "confirmOneTitle": "Disconnettere questo dispositivo?",
+                    "confirmOneTitle": "Disconnettere {place}?",
                     "confirmOneBody": "{place} viene disconnesso subito. Il lavoro già salvato rimane. Se hai perso il dispositivo, cambia anche la password.",
                     "confirmOthersTitle": "Disconnettere ovunque tranne qui?",
                     "confirmOthersBody": "Tutti gli altri browser e le altre app vengono disconnessi subito. Qui resti connesso.",
