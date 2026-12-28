@@ -111,6 +111,7 @@ Everything else is enqueued by something you — or an Agent — did. The API re
 | `notification-channel-delivery` | A [notification](./notifications.md) has to reach a channel.                        | 5 minutes            |
 | `roster-provision`              | The **Your agents** [onboarding](./onboarding.md) step creates a starting team.     | 3 minutes            |
 | `memory-fact-embed`             | A memory fact is created, edited, restored or accepted.                             | 2 minutes            |
+| `skill-capture-from-run`        | A finished run is saved as a [Skill](./skills-catalog.md).                          | 5 minutes            |
 
 Two of those limits are configurable rather than fixed: `agent-heartbeat` uses `AGENT_MAX_RUN_DURATION_SECONDS` (default `1800`), and the platform-wide ceiling for any single job is five hours.
 
