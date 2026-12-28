@@ -68,7 +68,7 @@ An Agent's brain is five files. Today every Agent keeps them in the database, wh
 | `TOOLS.md`     | Which tools the Agent leans on.                    |
 | `agent.yml`    | Metadata (provider, idle behavior, avatar, …).     |
 
-Every Agent keeps these in the database and serves them through `GET` / `PUT /api/agents/:id/files/:name`. You edit them in the Agent's **Instructions** tab (a five-tab markdown editor with autosave). The platform never auto-rewrites them — an Agent can only propose edits to its own files, only when `canEditAgentFiles` is on, and nothing changes until you approve the edit in your Inbox.
+Every Agent keeps these in the database and serves them through `GET` / `PUT /api/agents/:id/files/:name`. You edit them in the Agent's **Instructions** tab (a five-tab markdown editor with autosave). **Earlier versions** in that tab lists what a file said before, who wrote it and when, shows what changed, and brings a version back; the last 20 versions and everything from the last 30 days are kept. If a file changed while you were writing in it, the editor keeps both texts and lets you compare them before you choose one. The platform never auto-rewrites them — an Agent can only propose edits to its own files, only when `canEditAgentFiles` is on, and nothing changes until you approve the edit in your Inbox.
 
 ## Heartbeats — what an Agent does on an idle tick
 

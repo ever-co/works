@@ -265,6 +265,35 @@ export interface AgentFileBody {
     storage: 'git' | 'db';
 }
 
+/** One text an Agent file had, as the list of its versions shows it. */
+export interface AgentFileVersion {
+    id: string;
+    savedAt: string;
+    /** `system`: the text was there before versions were kept, or it came with an import. */
+    authorKind: 'user' | 'agent' | 'system';
+    byYou: boolean;
+    characters: number;
+    current: boolean;
+}
+
+export interface AgentFileVersionPage {
+    data: AgentFileVersion[];
+    meta: { total: number; limit: number; offset: number };
+}
+
+export interface AgentFileVersionText {
+    id: string;
+    savedAt: string;
+    body: string;
+}
+
+export interface RestoredAgentFile {
+    newHash: string;
+    /** The hash of the Agent's files right before the version came back. */
+    replacedHash: string;
+    body: string;
+}
+
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 6a. Per-Agent export
  * envelope (mirrors `AgentExportEnvelope` on the API side). Carried
@@ -587,11 +616,58 @@ export const agentsAPI = {
         name: AgentFileName,
         body: string,
         expectedHash?: string,
+        /** The replaced text stays a version of its own. */
+        keepReplaced?: boolean,
     ): Promise<{ newHash: string }> {
         return serverMutation<{ newHash: string }>({
             endpoint: `/agents/${id}/files/${name}`,
-            data: { body, expectedHash },
+            data: { body, expectedHash, keepReplaced },
             method: 'PUT',
+            wrapInData: false,
+        });
+    },
+
+    async listFileVersions(
+        id: string,
+        name: AgentFileName,
+        offset: number,
+    ): Promise<AgentFileVersionPage> {
+        return serverFetch<AgentFileVersionPage>(
+            `/agents/${id}/files/${name}/revisions?offset=${offset}`,
+            { method: 'GET' },
+        );
+    },
+
+    async readFileVersion(
+        id: string,
+        name: AgentFileName,
+        versionId: string,
+    ): Promise<AgentFileVersionText> {
+        return serverFetch<AgentFileVersionText>(
+            `/agents/${id}/files/${name}/revisions/${versionId}`,
+            { method: 'GET' },
+        );
+    },
+
+    /** Keep a text among the versions without making it the text of the file. */
+    async keepFileVersion(id: string, name: AgentFileName, body: string): Promise<{ kept: true }> {
+        return serverMutation<{ kept: true }>({
+            endpoint: `/agents/${id}/files/${name}/revisions`,
+            data: { body },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    async restoreFileVersion(
+        id: string,
+        name: AgentFileName,
+        versionId: string,
+    ): Promise<RestoredAgentFile> {
+        return serverMutation<RestoredAgentFile>({
+            endpoint: `/agents/${id}/files/${name}/revisions/${versionId}/restore`,
+            data: {},
+            method: 'POST',
             wrapInData: false,
         });
     },

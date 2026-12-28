@@ -649,6 +649,24 @@ export class ListAgentRunsQueryDto {
     offset?: number;
 }
 
+/** A page of the versions of one Agent file (`GET /api/agents/:id/files/:name/revisions`). */
+export class ListAgentFileVersionsQueryDto {
+    @ApiProperty({ required: false, minimum: 1, maximum: 50 })
+    @IsOptional()
+    @Type(() => Number)
+    @IsInt()
+    @Min(1)
+    @Max(50)
+    limit?: number;
+
+    @ApiProperty({ required: false, minimum: 0 })
+    @IsOptional()
+    @Type(() => Number)
+    @IsInt()
+    @Min(0)
+    offset?: number;
+}
+
 /**
  * Run orchestration (Wave 4 M3) — filters for the org-wide Sessions
  * list (`GET /api/agents/runs`). Every filter optional; unset = all of
