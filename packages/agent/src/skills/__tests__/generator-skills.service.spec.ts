@@ -1,4 +1,5 @@
 import { Logger } from '@nestjs/common';
+import { fitsContentRun } from '@ever-works/contracts';
 import type {
     SkillBindingRepository,
     ResolvedSkill,
@@ -77,6 +78,19 @@ describe('GeneratorSkillsService.resolveForGeneration', () => {
         expect(block).toContain('slug="main"');
         expect(block).toContain('slug="short"');
         expect(block).not.toContain('slug="too-long"');
+    });
+
+    it.each([
+        ['a text that just fits', 0, true],
+        ['a text one character longer', 1, false],
+    ])('agrees with the page about %s', async (_name, extra, fits) => {
+        const body = 'a'.repeat(GENERATOR_SKILLS_TOKEN_CAP * 4 + extra);
+        const { service } = serviceWith([resolved('house-style', 1, body)]);
+
+        const block = await service.resolveForGeneration('user-marie', 'work-1');
+
+        expect(block !== undefined).toBe(fits);
+        expect(fitsContentRun(body)).toBe(fits);
     });
 
     it('defuses a skill body that tries to close its own fence', async () => {
