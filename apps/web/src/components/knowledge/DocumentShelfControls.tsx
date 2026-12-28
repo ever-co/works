@@ -13,7 +13,7 @@ import { DocumentFilePicker } from './DocumentFilePicker';
 import { MarkIcon, PinIcon } from './LibraryDocumentRow';
 import { ReadStateBadge } from './ReadStateBadge';
 import { knowledgeLibraryClient, pinErrorKey } from './library-client';
-import { noteReaderStateChange } from './reader-state-signal';
+import { noteLibraryChange, noteReaderStateChange } from './reader-state-signal';
 import { shelfBlockReason, type ShelfBlockKey } from './shelf-block-reason';
 import { useLibraryDocument } from './use-library-document';
 import { useReadDwell, type ReadDwellVersion } from './use-read-dwell';
@@ -97,6 +97,7 @@ export function DocumentShelfControls({ workId, document }: DocumentShelfControl
                 setStatus(result.data.status);
                 toast.success(t('archivedToast', { title: document.title }));
             }
+            noteLibraryChange();
             await refresh();
             router.refresh();
         } catch {

@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import { deleteKbDocumentAction } from '@/app/actions/works/kb-document';
+import { noteLibraryChange } from '@/components/knowledge/reader-state-signal';
 import { KbDeleteConfirmDialog } from './KbDeleteConfirmDialog';
 
 interface KbTreeDocRowProps {
@@ -48,6 +49,7 @@ export function KbTreeDocRow({ workId, doc, href, isActive }: KbTreeDocRowProps)
                 path: doc.path,
             });
             if (result.success) {
+                noteLibraryChange();
                 setConfirmOpen(false);
                 // Refresh the server-rendered tree so the row disappears.
                 // `useRouter` from `@/i18n/navigation` keeps the locale
