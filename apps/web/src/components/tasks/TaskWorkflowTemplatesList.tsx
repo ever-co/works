@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
-import { GitBranch, ShieldCheck, Trash2, Workflow } from 'lucide-react';
+import { GitBranch, Pencil, Plus, ShieldCheck, Trash2, Workflow } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
@@ -27,6 +27,7 @@ export function TaskWorkflowTemplatesList({
     error?: string | null;
 }) {
     const t = useTranslations('dashboard.tasksPage.templates');
+    const tEditor = useTranslations('dashboard.workflowEditor');
     const router = useRouter();
     const [pendingId, setPendingId] = useState<string | null>(null);
     const [pending, startTransition] = useTransition();
@@ -52,17 +53,23 @@ export function TaskWorkflowTemplatesList({
 
     return (
         <section className="space-y-3" data-testid="task-workflow-templates">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-medium text-text dark:text-text-dark flex items-center gap-2">
                     <Workflow className="w-4 h-4 text-text-muted" />
                     {t('workflowsSection')}
                 </h2>
-                <Link
-                    href={ROUTES.DASHBOARD_TASK_NEW}
-                    className="text-xs text-primary hover:underline"
-                >
-                    {t('useInNewTask')}
-                </Link>
+                <div className="flex flex-wrap items-center gap-3">
+                    <Link
+                        href={ROUTES.DASHBOARD_TASK_NEW}
+                        className="text-xs text-primary hover:underline"
+                    >
+                        {t('useInNewTask')}
+                    </Link>
+                    <Button size="sm" href={ROUTES.DASHBOARD_TASK_TEMPLATE_NEW} className="gap-1.5">
+                        <Plus className="w-3.5 h-3.5" aria-hidden />
+                        {tEditor('newWorkflow')}
+                    </Button>
+                </div>
             </div>
 
             {(error || actionError) && (
@@ -93,17 +100,27 @@ export function TaskWorkflowTemplatesList({
                                         {t('stepCount', { count: template.steps.length })}
                                     </p>
                                 </div>
-                                <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="ghost"
-                                    className="text-danger shrink-0"
-                                    disabled={pending && pendingId === template.id}
-                                    onClick={() => handleDelete(template)}
-                                    aria-label={t('delete')}
-                                >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                </Button>
+                                <div className="flex shrink-0 items-center">
+                                    <Button
+                                        size="sm"
+                                        variant="ghost"
+                                        href={ROUTES.DASHBOARD_TASK_TEMPLATE(template.id)}
+                                    >
+                                        <Pencil className="w-3.5 h-3.5" aria-hidden />
+                                        {tEditor('edit')}
+                                    </Button>
+                                    <Button
+                                        type="button"
+                                        size="sm"
+                                        variant="ghost"
+                                        className="text-danger"
+                                        disabled={pending && pendingId === template.id}
+                                        onClick={() => handleDelete(template)}
+                                        aria-label={t('delete')}
+                                    >
+                                        <Trash2 className="w-3.5 h-3.5" />
+                                    </Button>
+                                </div>
                             </div>
                             {template.description && (
                                 <p
