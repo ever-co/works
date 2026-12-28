@@ -12480,13 +12480,13 @@
                     },
                     "goBack": {
                         "action": "Revenir à cette version",
-                        "title": "Revenir à une version précédente ?",
+                        "title": "Revenir à une version précédente ?",
                         "what": "Le site web du {date} est remis en ligne. Les éléments et les textes restent tels qu’ils sont maintenant.",
                         "next": "Le prochain déploiement remettra en ligne la version la plus récente.",
                         "version": "Version {version}",
                         "confirm": "Revenir",
                         "cancel": "Annuler",
-                        "noAnswer": "Aucune réponse. Le retour est peut-être déjà en cours : regardez l’historique avant de réessayer."
+                        "noAnswer": "Aucune réponse. Le retour est peut-être déjà en cours : regardez l’historique avant de réessayer."
                     }
                 },
                 "noProviderAlert": {
@@ -18915,7 +18915,7 @@
             "goBack": {
                 "versionUnknown": "Ce déploiement n’indique pas de quelle version il s’agissait, il ne peut donc pas être utilisé.",
                 "inProgress": "Un déploiement de ce site web est encore en cours. Attendez qu’il se termine, puis réessayez.",
-                "startFileTooOld": "Le fichier de démarrage de ce site web est trop ancien pour cela : il ne peut déployer que la version la plus récente. Votre site web n’a pas été modifié.",
+                "startFileTooOld": "Le fichier de démarrage de ce site web est trop ancien pour cela : il ne peut déployer que la version la plus récente. Votre site web n’a pas été modifié.",
                 "notStarted": "Le site web n’est pas revenu à cette version. L’historique des déploiements indique pourquoi. La version qui était en ligne le reste.",
                 "failed": "Le site web n’est pas revenu à cette version. Réessayez dans quelques minutes."
             }
