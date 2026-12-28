@@ -3275,6 +3275,30 @@
                     "workspace-coordinator": {
                         "title": "Porta il lavoro al posto giusto",
                         "description": "Prende ciò che gli affidi, capisce quale parte del team se ne occupa e lo passa. Se non è chiaro, chiede prima a te."
+                    },
+                    "starter-spec-writer": {
+                        "title": "Specifiche da cui si può costruire",
+                        "description": "Trasforma un'idea in una specifica con obiettivi, limiti, storie utente, dati e condizioni che dicono quando è finita. Chiede dove l'idea lascia qualcosa in sospeso."
+                    },
+                    "starter-planner": {
+                        "title": "Piani in passaggi verificabili",
+                        "description": "Trasforma una specifica approvata in un piano: quali file cambiano, in quale ordine, con quali test e rischi. Ci inserisce le osservazioni di una revisione."
+                    },
+                    "starter-review-coordinator": {
+                        "title": "Revisioni di piani e modifiche",
+                        "description": "Controlla un piano o una modifica per errori, lacune, sicurezza e test mancanti, ed elenca cosa deve cambiare, a partire dal più grave. Non modifica nulla da sé."
+                    },
+                    "starter-plan-executor": {
+                        "title": "Costruisce ciò che dice un piano approvato",
+                        "description": "Segue un piano approvato dal primo all'ultimo passaggio sul branch del Task, con test e piccoli commit. Si ferma e chiede dove il piano non corrisponde al codice."
+                    },
+                    "starter-senior-dev": {
+                        "title": "Correzioni dei problemi confermati",
+                        "description": "Verifica le osservazioni di una revisione, corregge quelle fondate con un test per ciascuna e spiega perché le altre non vengono modificate."
+                    },
+                    "starter-librarian": {
+                        "title": "Tiene aggiornate le conoscenze",
+                        "description": "Annota ciò che è stato costruito, quali decisioni sono state prese e cosa resta da fare, così la persona dopo lo trova. Corregge le pagine non più attuali."
                     }
                 }
             },
@@ -4468,6 +4492,12 @@
                 "notPermitted": "Solo il proprietario, gli assegnatari, gli approvatori e i revisori di questo Task possono spostarlo. Chiedi a uno di loro.",
                 "approvalNotAsked": "Solo una persona a cui è stata chiesta l'approvazione può approvare o respingere questo Task. Chiedi al proprietario di aggiungerti come approvatore.",
                 "notInReview": "Questo Task non è in revisione. Spostalo in In revisione, poi approvalo o respingilo."
+            },
+            "stepAgents": {
+                "title": "Chi fa cosa",
+                "nobody": "Ancora nessuno",
+                "add": "Aggiungi {name}",
+                "loadFailed": "Non è stato possibile caricare chi fa quale passaggio. All'avvio ogni passaggio riceve comunque il suo Agente."
             }
         },
         "workflowEditor": {

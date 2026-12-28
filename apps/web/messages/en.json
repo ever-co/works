@@ -3519,6 +3519,30 @@
                     "workspace-coordinator": {
                         "title": "Hands work to the right place",
                         "description": "Takes whatever you hand over, finds out which part of the team owns it and passes it on. It asks you first when that is not obvious."
+                    },
+                    "starter-spec-writer": {
+                        "title": "Specifications people can build from",
+                        "description": "Turns an idea into a specification with goals, limits, user stories, data and conditions that tell when it is done. Asks where the idea leaves something open."
+                    },
+                    "starter-planner": {
+                        "title": "Plans in steps that can be checked",
+                        "description": "Turns an approved specification into a plan: which files change, in which order, with which tests and risks. Works the remarks of a review into it."
+                    },
+                    "starter-review-coordinator": {
+                        "title": "Reviews of plans and changes",
+                        "description": "Checks a plan or a change for mistakes, gaps, security and missing tests, and lists what has to change, the most serious first. It changes nothing itself."
+                    },
+                    "starter-plan-executor": {
+                        "title": "Builds what an approved plan says",
+                        "description": "Follows an approved plan from the first step to the last on the branch of the Task, with tests and small commits. It stops and asks where the plan does not fit the code."
+                    },
+                    "starter-senior-dev": {
+                        "title": "Fixes for confirmed findings",
+                        "description": "Checks the findings of a review, fixes the ones that are real with a test for each, and says why the others are not changed."
+                    },
+                    "starter-librarian": {
+                        "title": "Keeps the knowledge up to date",
+                        "description": "Writes down what was built, which decisions were made and what is left to do, so the next person finds it. Corrects pages that no longer fit."
                     }
                 }
             },
@@ -4713,6 +4737,12 @@
                 "notPermitted": "Only the owner, assignees, approvers and reviewers of this Task can move it. Ask one of them.",
                 "approvalNotAsked": "Only a person asked to approve this Task can approve or reject it. Ask the owner to add you as an approver.",
                 "notInReview": "This Task is not in review. Move it to In review, then approve or reject it."
+            },
+            "stepAgents": {
+                "title": "Who does what",
+                "nobody": "Nobody yet",
+                "add": "Add {name}",
+                "loadFailed": "We could not load who does which step. Each step still gets its Agent when you start."
             }
         },
         "workflowEditor": {
