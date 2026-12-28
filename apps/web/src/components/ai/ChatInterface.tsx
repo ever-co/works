@@ -55,6 +55,8 @@ function AssistantChatInterface({
         selectedProvider,
         setSelectedProvider,
         conversations,
+        conversationsKnown,
+        conversationsFailed,
         conversationId,
         loadConversation,
         deleteConv,
@@ -84,6 +86,8 @@ function AssistantChatInterface({
                     onClose={onClose}
                     history={{
                         conversations,
+                        isListKnown: conversationsKnown,
+                        hasListFailed: conversationsFailed,
                         currentConversationId: conversationId,
                         hasMessages: messages.length > 0,
                         onDeleteConversation: (id) => void deleteConv(id),
