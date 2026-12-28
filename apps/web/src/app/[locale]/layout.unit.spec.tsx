@@ -2,8 +2,7 @@ import type { ReactNode } from 'react';
 import { act } from '@testing-library/react';
 import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
-import { JSDOM } from 'jsdom';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('./globals.css', () => ({}));
 vi.mock('next/navigation', () => ({ notFound: vi.fn() }));
@@ -31,17 +30,17 @@ function layoutOfPage() {
     });
 }
 
-function openInBrowser(html: string, { storedTheme, darkDevice }: Visitor) {
-    return new JSDOM(`<!DOCTYPE html>${html}`, {
-        url: 'https://app.example.com/',
-        runScripts: 'dangerously',
-        beforeParse(page) {
-            if (storedTheme) page.localStorage.setItem('theme', storedTheme);
-            page.matchMedia = ((query: string) => ({
-                matches: darkDevice && query === '(prefers-color-scheme: dark)',
-            })) as typeof page.matchMedia;
-        },
-    }).window;
+/** The page when a browser starts to draw its body: the scripts in the head ran, no bundle did. */
+function openPage(html: string, { storedTheme, darkDevice }: Visitor): Document {
+    if (storedTheme) window.localStorage.setItem('theme', storedTheme);
+    vi.stubGlobal('matchMedia', (query: string) => ({
+        matches: darkDevice && query === '(prefers-color-scheme: dark)',
+    }));
+    const page = new DOMParser().parseFromString(`<!DOCTYPE html>${html}`, 'text/html');
+    for (const script of page.head.querySelectorAll('script:not([src])')) {
+        new Function('document', script.textContent ?? '')(page);
+    }
+    return page;
 }
 
 function themeOf(page: Document): string {
@@ -49,15 +48,18 @@ function themeOf(page: Document): string {
     return isDark ? 'dark' : 'light';
 }
 
-/** The theme when the browser starts the body, with nothing of the app's bundles loaded. */
 async function themeAtFirstPaint(visitor: Visitor): Promise<string> {
     const html = renderToString(await layoutOfPage());
-    const [head] = html.split('<body');
-    const { document: page } = openInBrowser(`${head}<body></body></html>`, visitor);
-    return themeOf(page);
+    return themeOf(openPage(html, visitor));
 }
 
 describe('RootLayout: the theme before the bundles are there', () => {
+    afterEach(() => {
+        window.localStorage.clear();
+        vi.unstubAllGlobals();
+        vi.restoreAllMocks();
+    });
+
     it('is dark for somebody who picked dark', async () => {
         const theme = await themeAtFirstPaint({ storedTheme: 'dark', darkDevice: false });
         expect(theme).toBe('dark');
@@ -80,10 +82,7 @@ describe('RootLayout: the theme before the bundles are there', () => {
         const reportedError = vi.spyOn(console, 'error').mockImplementation(() => {});
         const onRecoverableError = vi.fn();
         const layout = await layoutOfPage();
-        const { document: page } = openInBrowser(renderToString(layout), {
-            storedTheme: 'dark',
-            darkDevice: false,
-        });
+        const page = openPage(renderToString(layout), { storedTheme: 'dark', darkDevice: false });
 
         await act(async () => {
             hydrateRoot(page, layout, { onRecoverableError });
@@ -92,6 +91,5 @@ describe('RootLayout: the theme before the bundles are there', () => {
         expect(themeOf(page)).toBe('dark');
         expect(onRecoverableError).not.toHaveBeenCalled();
         expect(reportedError).not.toHaveBeenCalled();
-        reportedError.mockRestore();
     });
 });
