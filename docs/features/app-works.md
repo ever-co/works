@@ -246,7 +246,8 @@ Delete it from the Work's **Settings**, or with `POST /api/works/:id/delete`. Th
 - The **original project** is never deleted.
 - A **linked** repository, and a fork you already had before the App Work adopted it, are never deleted — asking for it is refused, not ignored.
 - A fork or private copy that **this App Work created** is deleted only when you explicitly ask. Leaving the option out always means _keep it_, for every client.
-- Deleting the app's stored data needs the Work's slug typed exactly.
+- Deleting the app's stored data needs the Work's slug typed exactly. The choice is made once: while a removal is running, the dialog shows what was chosen when it started, and deleting again doesn't change it.
+- The dialog names where the app runs. When that can't be read it says so, and stored data is kept.
 - Deleting stored data — with the Work, when removing the running App (`deleteData`), or one dependency's **Delete data** — is the Work **owner's** decision, made signed in to Ever Works; see [Decisions only the Work's owner can make](./app-runtime.md#decisions-only-the-works-owner-can-make).
 
 ## Builds, deployments and addresses
