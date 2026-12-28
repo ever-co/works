@@ -14,11 +14,10 @@ function makeSkill(over: Partial<Skill> = {}): Skill {
 
 function makeService(catalogVersion: string, providerId = 'everworks-skills') {
     const facade = {
-        checkForUpdates: jest.fn(async (installed: Record<string, string>) => {
-            const isListed = installed.git !== undefined && installed.git !== catalogVersion;
-            const update = { slug: 'git', oldVersion: installed.git, newVersion: catalogVersion };
-            return { updated: isListed ? [update] : [] };
-        }),
+        listVersions: jest.fn(
+            async (_scope: { userId: string }) =>
+                new Map([['git', { version: catalogVersion, providerId }]]),
+        ),
         getEntry: jest.fn(async () => ({
             entry: { slug: 'git', version: catalogVersion },
             providerId,
@@ -44,7 +43,26 @@ describe('SkillCatalogUpdatesService.findNewerVersions', () => {
 
         await service.findNewerVersions('u1', [makeSkill({ sourceCatalogSlug: null })]);
 
-        expect(facade.checkForUpdates).not.toHaveBeenCalled();
+        expect(facade.listVersions).not.toHaveBeenCalled();
+    });
+
+    it('reads the catalog once for all Skills of a person, and again after some minutes', async () => {
+        jest.useFakeTimers();
+        const { service, facade } = makeService('1.1.0');
+        const skills = [makeSkill(), makeSkill({ id: 'sk2' }), makeSkill({ id: 'sk3' })];
+
+        expect((await service.findNewerVersions('u1', skills)).size).toBe(3);
+        expect((await service.findNewerVersions('u1', skills)).size).toBe(3);
+        expect(facade.listVersions).toHaveBeenCalledTimes(1);
+        expect(facade.getEntry).not.toHaveBeenCalled();
+
+        await service.findNewerVersions('u2', skills);
+        expect(facade.listVersions).toHaveBeenLastCalledWith({ userId: 'u2' });
+
+        jest.setSystemTime(Date.now() + 5 * 60_000);
+        await service.findNewerVersions('u1', skills);
+        expect(facade.listVersions).toHaveBeenCalledTimes(3);
+        jest.useRealTimers();
     });
 
     it('offers neither an older version nor the Skill of another catalog', async () => {
@@ -60,13 +78,23 @@ describe('SkillCatalogUpdatesService.findNewerVersions', () => {
         const { service, facade } = makeService('1.1.0');
         jest.spyOn((service as any).logger, 'warn').mockImplementation(() => undefined);
 
-        facade.checkForUpdates.mockRejectedValueOnce(new Error('offline'));
+        facade.listVersions.mockRejectedValueOnce(new Error('offline'));
         expect(await service.findNewerVersions('u1', [makeSkill()])).toEqual(new Map());
 
-        facade.checkForUpdates.mockReturnValueOnce(new Promise(() => undefined));
+        const slowCatalog = new Map([
+            ['git', { version: '1.1.0', providerId: 'everworks-skills' }],
+        ]);
+        facade.listVersions.mockReturnValueOnce(
+            new Promise((resolve) => setTimeout(() => resolve(slowCatalog), 4000)),
+        );
         const answer = service.findNewerVersions('u1', [makeSkill()]);
         await jest.advanceTimersByTimeAsync(1500);
         expect(await answer).toEqual(new Map());
+
+        await jest.advanceTimersByTimeAsync(2500);
+        const nextLoad = await service.findNewerVersions('u1', [makeSkill()]);
+        expect([...nextLoad]).toEqual([['sk1', '1.1.0']]);
+        expect(facade.listVersions).toHaveBeenCalledTimes(2);
         jest.useRealTimers();
     });
 });

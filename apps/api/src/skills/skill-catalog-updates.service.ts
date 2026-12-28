@@ -1,53 +1,55 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { SkillsFacadeService } from '@ever-works/agent/facades';
+import { SkillsFacadeService, type SkillCatalogVersion } from '@ever-works/agent/facades';
 import { isNewerCatalogVersion, type Skill } from '@ever-works/agent/skills';
 import type { SkillCatalogEntry } from '@ever-works/plugin';
 
 /**
- * A catalog is read over the network about once an hour. A page of Skills doesn't wait longer than
- * this for it: the read goes on, and the next load of the page has the answer.
+ * A catalog can be read over the network. A page of Skills doesn't wait longer than this for it:
+ * the read goes on, and the next load of the page has the answer.
  */
 const CATALOG_WAIT_MS = 1500;
+
+/** Not every provider keeps what it read, so a person who opens several Skills reads it once. */
+const CATALOG_MEMORY_MS = 5 * 60_000;
+const MAX_REMEMBERED_CATALOGS = 200;
 
 /** Skill id → the newer version its catalog has now. A Skill that is up to date is not in it. */
 export type NewerVersions = ReadonlyMap<string, string>;
 
+type CatalogVersions = ReadonlyMap<string, SkillCatalogVersion>;
+
 const NONE: NewerVersions = new Map();
 
-function installedVersionOf(skill: Skill): string {
-    return skill.sourceCatalogVersion ?? skill.version;
-}
-
-/** The oldest installed version per catalog entry: one entry can be installed at several owners. */
-function oldestVersions(skills: readonly Skill[]): Record<string, string> {
-    const oldest: Record<string, string> = {};
-    for (const skill of skills) {
-        const slug = skill.sourceCatalogSlug;
-        if (!slug) continue;
-        const version = installedVersionOf(skill);
-        const known = oldest[slug];
-        if (known === undefined || isNewerCatalogVersion(known, version)) oldest[slug] = version;
-    }
-    return oldest;
+function isNewerForSkill(skill: Skill, offered: SkillCatalogVersion): boolean {
+    // Another catalog can use the same slug for a different Skill.
+    const isOtherCatalog = Boolean(skill.sourcePath) && skill.sourcePath !== offered.providerId;
+    if (isOtherCatalog) return false;
+    const installed = skill.sourceCatalogVersion ?? skill.version;
+    return isNewerCatalogVersion(offered.version, installed);
 }
 
 /** Which installed Skills have a newer version in the catalog they came from. */
 @Injectable()
 export class SkillCatalogUpdatesService {
     private readonly logger = new Logger(SkillCatalogUpdatesService.name);
+    /** Per person, because the enabled providers and their settings are. The oldest comes first. */
+    private readonly catalogs = new Map<
+        string,
+        { readAt: number; versions: Promise<CatalogVersions> }
+    >();
 
     constructor(private readonly facade: SkillsFacadeService) {}
 
     /** Never fails and never waits long: a page shows its Skills without this answer too. */
     async findNewerVersions(userId: string, skills: readonly Skill[]): Promise<NewerVersions> {
-        const installed = oldestVersions(skills);
-        if (Object.keys(installed).length === 0) return NONE;
+        const hasCatalogSkill = skills.some((skill) => Boolean(skill.sourceCatalogSlug));
+        if (!hasCatalogSkill) return NONE;
 
         let timer: ReturnType<typeof setTimeout> | undefined;
         const limit = new Promise<NewerVersions>((resolve) => {
             timer = setTimeout(() => resolve(NONE), CATALOG_WAIT_MS);
         });
-        const answer = this.compareWithCatalog(userId, skills, installed).catch((err: unknown) => {
+        const answer = this.compareWithCatalog(userId, skills).catch((err: unknown) => {
             this.logger.warn(
                 `Skill update check failed: ${err instanceof Error ? err.message : err}`,
             );
@@ -65,26 +67,46 @@ export class SkillCatalogUpdatesService {
         if (!skill.sourceCatalogSlug) return null;
         const found = await this.facade.getEntry(skill.sourceCatalogSlug, { userId });
         if (!found) return null;
-        // Another catalog can use the same slug for a different Skill.
-        const isOtherCatalog = Boolean(skill.sourcePath) && skill.sourcePath !== found.providerId;
-        if (isOtherCatalog) return null;
-        if (!isNewerCatalogVersion(found.entry.version, installedVersionOf(skill))) return null;
-        return found.entry;
+        const { entry, providerId } = found;
+        if (!isNewerForSkill(skill, { version: entry.version, providerId })) return null;
+        return entry;
     }
 
     private async compareWithCatalog(
         userId: string,
         skills: readonly Skill[],
-        installed: Record<string, string>,
     ): Promise<NewerVersions> {
-        const { updated } = await this.facade.checkForUpdates(installed, { userId });
-        const updatedSlugs = new Set(updated.map((update) => update.slug));
+        const versions = await this.catalogOf(userId);
         const newer = new Map<string, string>();
         for (const skill of skills) {
-            if (!skill.sourceCatalogSlug || !updatedSlugs.has(skill.sourceCatalogSlug)) continue;
-            const entry = await this.findNewerEntry(userId, skill);
-            if (entry) newer.set(skill.id, entry.version);
+            if (!skill.sourceCatalogSlug) continue;
+            const offered = versions.get(skill.sourceCatalogSlug);
+            if (!offered) continue;
+            if (isNewerForSkill(skill, offered)) newer.set(skill.id, offered.version);
         }
         return newer;
+    }
+
+    private catalogOf(userId: string): Promise<CatalogVersions> {
+        const known = this.catalogs.get(userId);
+        const isFresh = known !== undefined && Date.now() - known.readAt < CATALOG_MEMORY_MS;
+        if (isFresh) return known.versions;
+
+        const versions = this.facade.listVersions({ userId });
+        this.remember(userId, versions);
+        return versions;
+    }
+
+    private remember(userId: string, versions: Promise<CatalogVersions>): void {
+        this.catalogs.delete(userId);
+        const [oldest] = this.catalogs.keys();
+        if (oldest !== undefined && this.catalogs.size >= MAX_REMEMBERED_CATALOGS) {
+            this.catalogs.delete(oldest);
+        }
+        this.catalogs.set(userId, { readAt: Date.now(), versions });
+        versions.catch(() => {
+            const isStillThisRead = this.catalogs.get(userId)?.versions === versions;
+            if (isStillThisRead) this.catalogs.delete(userId);
+        });
     }
 }
