@@ -4298,7 +4298,8 @@ type ActivityActor = Pick<CreateActivityLogDto, 'actorKind' | 'actorAgentId'>;
 
 /** Who made a move, when it was not the person it is filed under. */
 function moveActor(opts: TransitionOptions): ActivityActor | undefined {
-    if (opts.byPlatform === true) return { actorKind: 'system' };
+    const isByNobody = opts.byPlatform === true || opts.actorUserId === null;
+    if (isByNobody) return { actorKind: 'system' };
     if (opts.actorType !== 'agent' || !opts.actorAgentId) return undefined;
     return { actorKind: 'agent', actorAgentId: opts.actorAgentId };
 }
