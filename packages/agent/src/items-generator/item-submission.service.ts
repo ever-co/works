@@ -26,6 +26,8 @@ import {
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
 import { collectionToStore } from './item-collection';
 import { type ItemDetails, detailsAfterEdit } from './item-details';
+import { isHttpSourceUrl } from '../generators/data-generator/item-relations-fill';
+import { isPublishedOnOwnSite, sitePathOf } from '../generators/site-content/site-path';
 import { tagsAfterEdit } from './item-tags';
 
 const MAX_SLUG_VARIANTS = 100;
@@ -43,6 +45,11 @@ const OPTIONAL_FIELDS = [
 
 type OptionalField = (typeof OPTIONAL_FIELDS)[number];
 
+/** An item as it was sent: a post, page or article can come without a link. */
+type SentItem = Omit<MutableItemData, 'source_url'> & { source_url?: string };
+/** An item as it is read, stored or sent. */
+type ReadItem = Omit<ItemData, 'source_url'> & { source_url?: string };
+
 /** A new item and what writing, committing and pushing it from the data repository's checkout takes. */
 type ItemPublication = {
     provider: string;
@@ -50,7 +57,9 @@ type ItemPublication = {
     repo: string;
     dir: string;
     data: DataRepository;
-    item: MutableItemData;
+    /** The kind of the Work, which decides what an item without a link means. */
+    kind: string | null | undefined;
+    item: SentItem;
     leftOut: ReadonlyArray<OptionalField>;
     replaceExisting: boolean;
     /**
@@ -190,20 +199,36 @@ function comparableUrl(value: string | undefined): string {
     return trimEdgeChars(new URL(url).href, '', '/');
 }
 
-function contentOf(item: ItemData & { updated_at?: string }): Record<string, unknown> {
+function contentOf(item: ReadItem & { updated_at?: string }): Record<string, unknown> {
     const { slug: _slug, updated_at: _updatedAt, ...content } = item;
     return JSON.parse(JSON.stringify(content));
 }
 
-/** The article of an item that was sent without one. */
-function defaultArticle(item: Pick<ItemData, 'name' | 'description' | 'source_url'>): string {
-    return `# ${item.name}\n\n${item.description}\n\n[${item.source_url}](${item.source_url})`;
+function defaultLines(item: Pick<ItemData, 'name' | 'description'>): string {
+    return `# ${item.name}\n\n${item.description}`;
+}
+
+/** The article of an item that was sent without one. A page of the Work's own site has no link to print. */
+function defaultArticle(
+    item: Pick<ItemData, 'name' | 'description' | 'source_url'>,
+    kind: string | null | undefined,
+): string {
+    const lines = defaultLines(item);
+    const hasNoLink = isPublishedOnOwnSite(kind) && !isHttpSourceUrl(item.source_url);
+    if (hasNoLink) {
+        return lines;
+    }
+    return `${lines}\n\n[${item.source_url}](${item.source_url})`;
 }
 
 /** Whether the article is only the lines made from the item's name, description and source. */
-function isDefaultArticle(article: string, item: ItemData): boolean {
+function isDefaultArticle(article: string, item: Pick<ItemData, 'name' | 'description'>): boolean {
     const text = article.trim();
-    const defaultStart = `# ${item.name}\n\n${item.description}\n\n[`;
+    const lines = defaultLines(item);
+    if (text === lines.trim()) {
+        return true;
+    }
+    const defaultStart = `${lines}\n\n[`;
     if (!text.startsWith(defaultStart)) {
         return false;
     }
@@ -219,7 +244,7 @@ function hasOtherArticleLines(before: ItemData, after: ItemData): boolean {
     return !(isSameName && isSameDescription && isSameSource);
 }
 
-function withoutDefaultArticle(item: ItemData): ItemData {
+function withoutDefaultArticle<T extends ReadItem>(item: T): T | Omit<T, 'markdown'> {
     if (!item.markdown || !isDefaultArticle(item.markdown, item)) {
         return item;
     }
@@ -227,8 +252,18 @@ function withoutDefaultArticle(item: ItemData): ItemData {
     return rest;
 }
 
+/** The item as sent, without the path the platform gave it when nobody sent a link. */
+function withoutSitePath(item: ItemData, kind: string | null | undefined): SentItem {
+    const { source_url, ...rest } = item as MutableItemData;
+    const isGivenPath = source_url === sitePathOf(kind, item);
+    if (isGivenPath) {
+        return rest;
+    }
+    return { source_url, ...rest };
+}
+
 /** One name from one source is one item. Without a source only the whole content can tell. */
-function isSameItem(existing: ItemData, sent: ItemData): boolean {
+function isSameItem(existing: SentItem, sent: SentItem): boolean {
     const existingName = String(existing.name ?? '').trim();
     if (existingName !== sent.name.trim()) {
         return false;
@@ -253,9 +288,9 @@ function isSameItem(existing: ItemData, sent: ItemData): boolean {
  */
 function withFieldsOf(
     existing: ItemData,
-    sent: MutableItemData,
+    sent: SentItem,
     leftOut: ReadonlyArray<string>,
-): MutableItemData {
+): SentItem {
     const kept: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(contentOf(withoutDefaultArticle(existing)))) {
         if (!(key in sent)) {
@@ -267,14 +302,45 @@ function withFieldsOf(
             kept[key] = value;
         }
     }
-    const merged: MutableItemData = { ...sent, ...kept };
-    if (existing.source_url !== sent.source_url && existing.health) {
+    const merged: SentItem = { ...sent, ...kept };
+    const isNewSource = existing.source_url !== merged.source_url;
+    if (isNewSource && existing.health) {
         merged.health = { status: 'unchecked' };
     }
-    if (existing.source_url !== sent.source_url) {
+    if (isNewSource) {
         delete merged.source_validation;
     }
     return merged;
+}
+
+/** The item under the slug it got. One without a link points at its own page of the Work's site. */
+function placedAt(slug: string, item: SentItem, kind: string | null | undefined): MutableItemData {
+    const link = item.source_url ?? sitePathOf(kind, { slug, name: item.name });
+    return { ...item, slug, source_url: link };
+}
+
+/** The link that was sent, or no such field at all, so that an item that is replaced keeps its own. */
+function linkOf(submitItemDto: SubmitItemDto): Pick<SentItem, 'source_url'> {
+    if (isLinkLeftOut(submitItemDto)) {
+        return {};
+    }
+    return { source_url: submitItemDto.source_url };
+}
+
+function isLinkLeftOut(submitItemDto: SubmitItemDto): boolean {
+    return submitItemDto.source_url === undefined || submitItemDto.source_url === null;
+}
+
+const LINK_REQUIRED =
+    'source_url is required for an item of this Work. Only a post of a blog, a page of a website and an article of a knowledge base can leave it out.';
+
+/** The line of a pull request that says where the item leads. */
+function linkLine(item: ItemData): string {
+    const isOwnPage = item.source_url?.startsWith('/');
+    if (isOwnPage) {
+        return `**Page:** ${item.source_url}\n`;
+    }
+    return `**Source URL:** ${item.source_url}\n`;
 }
 
 /**
@@ -342,8 +408,9 @@ export class ItemSubmissionService {
      */
     private async writeToOwnSlug(
         data: DataRepository,
-        item: MutableItemData,
+        item: SentItem,
         replaceExisting: boolean,
+        kind: string | null | undefined,
     ): Promise<{ slug: string; replaced: ItemData | null }> {
         const askedFor = slugifyText(item.slug ?? '');
         const isUsable = replaceExisting ? askedFor !== '' : /[a-z0-9]/.test(askedFor);
@@ -351,14 +418,16 @@ export class ItemSubmissionService {
 
         let candidate = slug;
         for (let variant = 2; variant <= MAX_SLUG_VARIANTS; variant += 1) {
-            if (await data.writeNewItem({ ...item, slug: candidate })) {
+            const placed = placedAt(candidate, item, kind);
+            if (await data.writeNewItem(placed)) {
                 return { slug: candidate, replaced: null };
             }
             const existing = await data.getItem(candidate).catch(() => null);
             if (replaceExisting) {
-                return { slug: candidate, replaced: existing ?? { ...item, slug: candidate } };
+                return { slug: candidate, replaced: existing ?? placed };
             }
-            if (existing && isSameItem(existing, item)) {
+            const isAgain = existing !== null && isSameItem(withoutSitePath(existing, kind), item);
+            if (isAgain) {
                 return { slug: candidate, replaced: existing };
             }
             candidate = `${slug}-${variant}`;
@@ -446,9 +515,10 @@ export class ItemSubmissionService {
             data,
             sent,
             publication.replaceExisting,
+            publication.kind,
         );
-        const item = replaced ? withFieldsOf(replaced, sent, publication.leftOut) : { ...sent };
-        item.slug = slug;
+        const content = replaced ? withFieldsOf(replaced, sent, publication.leftOut) : sent;
+        const item = placedAt(slug, content, publication.kind);
         touched.push(data.getItemFolder(slug));
 
         await data.createItemDir(item);
@@ -459,7 +529,7 @@ export class ItemSubmissionService {
             publication.leftOut.includes('markdown') &&
             (await this.hasOwnArticle(data, replaced, slug));
         if (!keepsArticle) {
-            const markdown = item.markdown || defaultArticle(item);
+            const markdown = item.markdown || defaultArticle(item, publication.kind);
             await data.writeItemMarkdown(item, markdown);
         }
         return { item, replaced };
@@ -543,6 +613,16 @@ export class ItemSubmissionService {
     ): Promise<SubmitItemResponseDto> {
         this.logger.debug(`Submitting item for work: ${work.slug}, item: ${submitItemDto.name}`);
 
+        const isLinkMissing = isLinkLeftOut(submitItemDto) && !isPublishedOnOwnSite(work.kind);
+        if (isLinkMissing) {
+            return {
+                status: 'error',
+                slug: work.slug,
+                item_name: submitItemDto.name,
+                message: LINK_REQUIRED,
+            };
+        }
+
         try {
             const itemData = await this.prepareItem(work, submitItemDto);
             return await inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
@@ -568,7 +648,7 @@ export class ItemSubmissionService {
         work: Work,
         user: User,
         submitItemDto: SubmitItemDto,
-        itemData: MutableItemData,
+        itemData: SentItem,
     ): Promise<SubmitItemResponseDto> {
         const dest = await this.pullSharedDataCheckout(work, user);
         const collection = await this.checkedCollection(dest, submitItemDto.collection);
@@ -611,7 +691,7 @@ export class ItemSubmissionService {
         work: Work,
         user: User,
         submitItemDto: SubmitItemDto,
-        itemData: MutableItemData,
+        itemData: SentItem,
         dest: string,
         settings: DataSettings,
     ): Promise<SubmitItemResponseDto> {
@@ -662,6 +742,7 @@ export class ItemSubmissionService {
             repo,
             dir: dest,
             data,
+            kind: work.kind,
             item: itemData,
             leftOut: OPTIONAL_FIELDS.filter((field) => submitItemDto[field] === undefined),
             replaceExisting: submitItemDto.replace_existing === true,
@@ -718,7 +799,7 @@ export class ItemSubmissionService {
         const prBody =
             `Add new item: ${itemWithMarkdown.name}\n\n` +
             `**Description:** ${itemWithMarkdown.description}\n` +
-            `**Source URL:** ${itemWithMarkdown.source_url}\n` +
+            linkLine(itemWithMarkdown) +
             `**Category:** ${itemWithMarkdown.category}\n` +
             (itemWithMarkdown.brand ? `**Brand:** ${itemWithMarkdown.brand}\n` : '') +
             (itemWithMarkdown.brand_logo_url
@@ -774,7 +855,7 @@ export class ItemSubmissionService {
     }
 
     /** The item a submission sends, with a screenshot of its source when none came with it. */
-    private async prepareItem(work: Work, submitItemDto: SubmitItemDto): Promise<MutableItemData> {
+    private async prepareItem(work: Work, submitItemDto: SubmitItemDto): Promise<SentItem> {
         const workOwner = work.user as User;
 
         // Prepare item data
@@ -784,10 +865,10 @@ export class ItemSubmissionService {
                 ? submitItemDto.categories
                 : submitItemDto.category;
 
-        const itemData: MutableItemData = {
+        const itemData: SentItem = {
             name: submitItemDto.name,
             description: submitItemDto.description,
-            source_url: submitItemDto.source_url,
+            ...linkOf(submitItemDto),
             category,
             tags: submitItemDto.tags || [],
             featured: submitItemDto.featured || false,

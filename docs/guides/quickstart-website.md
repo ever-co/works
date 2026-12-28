@@ -44,7 +44,7 @@ Three Git repositories are created for this kind. In the persisted vocabulary th
 
 - An **AI provider** connected — `/settings/plugins/ai-provider`. Generation and every Agent call route through it.
 - A **git provider** connected, so the Work's three repositories can be created.
-- The **editor** role or higher on the Work. Viewers see the Pages list without the **Add Item** button or the row-menu write actions.
+- The **editor** role or higher on the Work. Viewers see the Pages list without the **Add Page** button or the row-menu write actions.
 - For step 8, a **deploy provider** (`ever-works`, `vercel`, `k8s` or `cloudflare`). You can add it later — the Deploy tab opens on a provider selector when none is set.
 
 ## 1. Create the Work with the Website chip
@@ -126,12 +126,13 @@ Everything you write lands in the Work's data repository under `.content/kb/<cla
 On a Website Work the Items surface keeps the machinery and changes the noun: the tab reads **Pages** and lives at `/works/:id/items`.
 
 1. Open the **Pages** tab and stay on **Browse Items**.
-2. Click **Add Item**. The **Add New Item** modal opens.
-3. Paste a **Source URL** (required) and click **Retrieve** to have the platform fetch the page and pre-fill name, description, tags and images — or skip **Retrieve** and type everything yourself.
-4. Fill **Name** and **Description**, then write the page body in **Content (Markdown, optional)**.
-5. Pick at least one **Category** — search an existing one, or type a name and click **Create**. The field is required on every kind today (see the caveat below); submitting without one, or without a name, description or source URL, is refused with _"Please fill in all required fields"_. A single `pages` or `site` category is enough for a marketing site.
-6. Toggle **Create Pull Request** if you want the change proposed for review instead of committed straight to the default branch.
-7. Click **Add Item**. The row appears immediately and the page is committed to the data repository.
+2. Click **Add Page**. The **Add New Page** modal opens.
+3. Fill the **Title** and the **Short description**. Submitting without one of them is refused with _"Please fill in all required fields"_.
+4. Pick at least one **Category** — search an existing one, or type a name and click **Create**. The field is required on every kind today (see the caveat below). A single `pages` or `site` category is enough for a marketing site.
+5. Write the page body in **Content (Markdown, optional)**.
+6. Leave **Source link (Optional)** empty for a page you write yourself: it links to its own address on your site, for example `/pages/about-us`. With a link to another page you can click **Retrieve** to have the platform fetch it and pre-fill the title, description, tags and images.
+7. Toggle **Create Pull Request** if you want the change proposed for review instead of committed straight to the default branch.
+8. Click **Add Page**. The row appears immediately and the page is committed to the data repository.
 
 Every action on this tab is one commit — or one pull request — in your own Git account. There is no hidden database copy. [Items (Posts, Pages)](../features/items.md) documents the full field list, the markdown editor, the row menu and the machine-access surfaces.
 
@@ -241,7 +242,7 @@ Domain records live in the Ever Works database as the source of truth, so they s
 Four honest caveats, all of which affect this guide:
 
 - **The Items page is only half kind-aware.** The capability registry decides whether the **Pages** tab appears and which Overview tiles you get. It does not yet gate the sub-view strip _inside_ the page: a Website Work still renders Categories, Tags, Collections and Source Health, and the underlying API routes are not kind-gated either. Read the capability table above as the statement of intent — see [Work Kinds & Capabilities](../features/work-kinds.md).
-- **Pages are stored as items, a few per run.** On a Website Work a generation run writes the home-page copy to `site.yml` in the data repository on the first run (or whenever that file is missing), and writes pages as the Work's items: 4 on the first run besides home, pricing and contact, then 2 on each later run, unless `pages_per_run` in `.works/works.yml` sets another count (12 at most). On `web` the platform renders the copy into `apps/web/lib/site.config.ts` and the pages into `apps/web/content/pages` each time it updates the website repository from its template; `web-minimal` reads the data repository when it builds. Pages you add yourself go through the Add Item form (which still asks for a source URL and a category), or an Agent writes them. Plan for the Agent-plus-review loop in steps 5–7 rather than expecting a one-shot "generate my whole marketing site" run.
+- **Pages are stored as items, a few per run.** On a Website Work a generation run writes the home-page copy to `site.yml` in the data repository on the first run (or whenever that file is missing), and writes pages as the Work's items: 4 on the first run besides home, pricing and contact, then 2 on each later run, unless `pages_per_run` in `.works/works.yml` sets another count (12 at most). On `web` the platform renders the copy into `apps/web/lib/site.config.ts` and the pages into `apps/web/content/pages` each time it updates the website repository from its template; `web-minimal` reads the data repository when it builds. Pages you add yourself go through the **Add Page** form (which still asks for a category), or an Agent writes them. Plan for the Agent-plus-review loop in steps 5–7 rather than expecting a one-shot "generate my whole marketing site" run.
 - **The `marketing-site` blueprint is filed under a different chip facet.** It is a `production` row in the manifest, but its `chipType` is `marketing`, while the picker's Website chip filters on `website`. If you do not see it, create with the default `web` template and switch afterwards with `POST /api/works/:id/switch-website-template`.
 - **There is no CI pill on the Pull requests tab.** The git-provider plugin contract exposes no check-run or commit-status surface, so there is no honest source for one; the review pill you do see is the platform's own record of its own reviews, not your provider's CI. Adding a check-run capability is the documented follow-up.
 

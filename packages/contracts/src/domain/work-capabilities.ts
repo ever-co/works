@@ -20,10 +20,13 @@ export interface WorkCapabilities {
 	 * `labelKey` lets a kind keep the machinery but rename it — a blog's
 	 * items are "posts", a website's are "pages", a knowledge base's are
 	 * "articles", a store's are "products".
+	 * `sitePath` is set when each item is a page of the Work's own site: the
+	 * path it is published under. Such an item needs no outside link.
 	 */
 	readonly items: {
 		readonly enabled: boolean;
 		readonly labelKey: 'items' | 'posts' | 'pages' | 'articles' | 'products';
+		readonly sitePath?: '/blog' | '/pages';
 	};
 	/** Categories / tags / collections CRUD and their tiles. */
 	readonly taxonomy: boolean;
@@ -122,7 +125,7 @@ export const WORK_KIND_CAPABILITIES: Record<WorkKind, WorkCapabilities> = {
 	},
 
 	blog: {
-		items: { enabled: true, labelKey: 'posts' },
+		items: { enabled: true, labelKey: 'posts', sitePath: '/blog' },
 		taxonomy: true,
 		comparisons: false,
 		communityPr: false,
@@ -138,7 +141,7 @@ export const WORK_KIND_CAPABILITIES: Record<WorkKind, WorkCapabilities> = {
 	},
 
 	website: {
-		items: { enabled: true, labelKey: 'pages' },
+		items: { enabled: true, labelKey: 'pages', sitePath: '/pages' },
 		taxonomy: false,
 		comparisons: false,
 		communityPr: false,
@@ -159,7 +162,7 @@ export const WORK_KIND_CAPABILITIES: Record<WorkKind, WorkCapabilities> = {
 	// else item-shaped applies (no outbound source to validate, no community
 	// intake, no CSV import of articles).
 	'knowledge-base': {
-		items: { enabled: true, labelKey: 'articles' },
+		items: { enabled: true, labelKey: 'articles', sitePath: '/pages' },
 		taxonomy: true,
 		comparisons: false,
 		communityPr: false,

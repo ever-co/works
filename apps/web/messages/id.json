@@ -9541,6 +9541,29 @@
                         "requiredFields": "Isi semua kolom yang diperlukan"
                     }
                 },
+                "addEntry": {
+                    "titleLabel": "Judul",
+                    "shortDescription": "Deskripsi singkat",
+                    "shortDescriptionPlaceholder": "Satu atau dua kalimat untuk daftar dan hasil pencarian",
+                    "link": "Tautan sumber (Opsional)",
+                    "linkHelp": "Kosongkan untuk memakai alamat halaman di situs Anda sendiri. Dengan tautan, Anda juga dapat mengambil detail dan menangkap layar.",
+                    "bodyHelp": "Jika kosong, halaman menampilkan judul dan deskripsi singkat. Mendukung GitHub-Flavoured Markdown.",
+                    "posts": {
+                        "title": "Tambah Postingan Baru",
+                        "submit": "Tambah Postingan",
+                        "titlePlaceholder": "Masukkan judul postingan"
+                    },
+                    "pages": {
+                        "title": "Tambah Halaman Baru",
+                        "submit": "Tambah Halaman",
+                        "titlePlaceholder": "Masukkan judul halaman"
+                    },
+                    "articles": {
+                        "title": "Tambah Artikel Baru",
+                        "submit": "Tambah Artikel",
+                        "titlePlaceholder": "Masukkan judul artikel"
+                    }
+                },
                 "editDisplay": "Edit Tampilan",
                 "editDisplayDescription": "Toggle status unggulan dan atur urutan tampilan.",
                 "editTags": "Edit tag",

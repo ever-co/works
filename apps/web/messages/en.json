@@ -10063,6 +10063,29 @@
                         "requiredFields": "Please fill in all required fields"
                     }
                 },
+                "addEntry": {
+                    "titleLabel": "Title",
+                    "shortDescription": "Short description",
+                    "shortDescriptionPlaceholder": "One or two sentences for lists and search results",
+                    "link": "Source link (Optional)",
+                    "linkHelp": "Leave it empty to use the address of the page on your own site. With a link you can also retrieve details and capture a screenshot.",
+                    "bodyHelp": "When it is empty, the page shows the title and the short description. Supports GitHub-Flavoured Markdown.",
+                    "posts": {
+                        "title": "Add New Post",
+                        "submit": "Add Post",
+                        "titlePlaceholder": "Enter the title of the post"
+                    },
+                    "pages": {
+                        "title": "Add New Page",
+                        "submit": "Add Page",
+                        "titlePlaceholder": "Enter the title of the page"
+                    },
+                    "articles": {
+                        "title": "Add New Article",
+                        "submit": "Add Article",
+                        "titlePlaceholder": "Enter the title of the article"
+                    }
+                },
                 "editDisplay": "Edit display",
                 "editDisplayDescription": "Toggle featured status and set display order.",
                 "editTags": "Edit tags",

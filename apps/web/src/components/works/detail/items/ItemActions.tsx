@@ -78,6 +78,9 @@ export const ItemActions = memo(function ItemActions({
         item.source_validation.suggested_source_url !== item.source_url
             ? item.source_validation.suggested_source_url
             : null;
+    // A post, page or article without a link of its own holds the path of its page on the
+    // Work's site: there is no outside page to check or to photograph.
+    const hasOutsideSource = Boolean(item.source_url) && !item.source_url.startsWith('/');
 
     useEffect(() => {
         if (!isScreenshotDialogOpen) {
@@ -259,7 +262,7 @@ export const ItemActions = memo(function ItemActions({
                         <FileText className="w-4 h-4" />
                         {t('editContent', { defaultValue: 'Edit content' })}
                     </DropdownMenuItem>
-                    {item.source_url && (
+                    {hasOutsideSource && (
                         <DropdownMenuItem
                             onClick={handleCheckHealth}
                             disabled={isCheckingHealth}
@@ -287,7 +290,7 @@ export const ItemActions = memo(function ItemActions({
                             {t('sourceValidation.useSuggestedSource')}
                         </DropdownMenuItem>
                     )}
-                    {item.source_url && screenshotProviders.length > 0 && (
+                    {hasOutsideSource && screenshotProviders.length > 0 && (
                         <DropdownMenuItem
                             onClick={handleOpenScreenshotDialog}
                             disabled={isCapturingScreenshot}

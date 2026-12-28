@@ -29,6 +29,7 @@ import { ItemsEmptyState } from './ItemsEmptyState';
 import { ItemsLoadFailed } from './ItemsLoadFailed';
 import { checkScreenshotAvailability, loadItemsForList } from '@/app/actions/dashboard/items';
 import { ItemsProvider } from './ItemsContext';
+import { siteEntryOf } from './site-entry';
 import type { ProviderOption } from '@/lib/api/types-only';
 
 type TabType = 'items' | 'categories' | 'tags' | 'collections' | 'sourceHealth';
@@ -42,6 +43,8 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
     const t = useTranslations('dashboard.workDetail.items');
     const permissions = useWorkPermissions();
     const { work } = useWorkDetail();
+    const entry = siteEntryOf(work.kind);
+    const addLabel = entry === null ? t('addItem') : t(`addEntry.${entry}.submit`);
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [activeTab, setActiveTab] = useState<TabType>('items');
     const [screenshotAvailable, setScreenshotAvailable] = useState(false);
@@ -248,7 +251,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
                                     )}
                                 >
                                     <Plus className="w-4 h-4" />
-                                    {t('addItem')}
+                                    {addLabel}
                                 </Button>
                             )}
                         </div>
@@ -378,6 +381,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
             {permissions.canEdit && (
                 <AddItemModal
                     workId={workId}
+                    entry={entry}
                     categories={finalCategories}
                     isOpen={isAddModalOpen}
                     onClose={() => setIsAddModalOpen(false)}

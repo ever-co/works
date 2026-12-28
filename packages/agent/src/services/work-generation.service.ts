@@ -95,6 +95,7 @@ import { WorkHistoryActivityType, type WorkHistoryChangeEntry } from '@ever-work
 import { buildWorkChangelog } from '../utils/work-changelog.utils';
 import { GenerationLogCollector } from '@src/generators/data-generator/generation-log-collector';
 import { shouldRunWebsiteStep } from '@src/generators/data-generator/generation-steps';
+import { sitePathOf } from '@src/generators/site-content/site-path';
 import { GENERATION_CANCELLED } from '@src/constants/messages';
 import {
     createGenerationCancelledError,
@@ -877,8 +878,11 @@ Only include image URLs that are absolute URLs (starting with http).`;
                 );
             }
 
-            // Filter items that have source_url
-            itemsToProcess = itemsToProcess.filter((item) => item.source_url);
+            // Filter items that have source_url, other than their own page on the Work's site
+            itemsToProcess = itemsToProcess.filter((item) => {
+                const isOwnPage = item.source_url === sitePathOf(work.kind, item);
+                return Boolean(item.source_url) && !isOwnPage;
+            });
 
             if (itemsToProcess.length === 0) {
                 return {

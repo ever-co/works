@@ -9807,6 +9807,29 @@
                         "requiredFields": "يرجى ملء جميع الحقول المطلوبة"
                     }
                 },
+                "addEntry": {
+                    "titleLabel": "العنوان",
+                    "shortDescription": "وصف قصير",
+                    "shortDescriptionPlaceholder": "جملة أو جملتان للقوائم ونتائج البحث",
+                    "link": "رابط المصدر (اختياري)",
+                    "linkHelp": "اتركه فارغًا لاستخدام عنوان الصفحة على موقعك. ومع وجود رابط يمكنك أيضًا جلب التفاصيل والتقاط لقطة شاشة.",
+                    "bodyHelp": "عندما يكون فارغًا تعرض الصفحة العنوان والوصف القصير. يدعم GitHub-Flavoured Markdown.",
+                    "posts": {
+                        "title": "إضافة مقالة جديدة",
+                        "submit": "إضافة مقالة",
+                        "titlePlaceholder": "أدخل عنوان المقالة"
+                    },
+                    "pages": {
+                        "title": "إضافة صفحة جديدة",
+                        "submit": "إضافة صفحة",
+                        "titlePlaceholder": "أدخل عنوان الصفحة"
+                    },
+                    "articles": {
+                        "title": "إضافة مقالة جديدة",
+                        "submit": "إضافة مقالة",
+                        "titlePlaceholder": "أدخل عنوان المقالة"
+                    }
+                },
                 "editDisplay": "تعديل العرض",
                 "editDisplayDescription": "تبديل حالة المميز وتعيين ترتيب العرض.",
                 "editTags": "تعديل الوسوم",

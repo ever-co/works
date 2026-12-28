@@ -9541,6 +9541,29 @@
                         "requiredFields": "すべての必須フィールドを入力してください"
                     }
                 },
+                "addEntry": {
+                    "titleLabel": "タイトル",
+                    "shortDescription": "短い説明",
+                    "shortDescriptionPlaceholder": "一覧と検索結果に表示する1〜2文",
+                    "link": "ソースリンク（任意）",
+                    "linkHelp": "空のままにすると、自分のサイト上のページのアドレスが使われます。リンクを入力すると、詳細の取得とスクリーンショットの撮影もできます。",
+                    "bodyHelp": "空の場合、ページにはタイトルと短い説明が表示されます。GitHub-Flavoured Markdown に対応しています。",
+                    "posts": {
+                        "title": "新しい投稿を追加",
+                        "submit": "投稿を追加",
+                        "titlePlaceholder": "投稿のタイトルを入力"
+                    },
+                    "pages": {
+                        "title": "新しいページを追加",
+                        "submit": "ページを追加",
+                        "titlePlaceholder": "ページのタイトルを入力"
+                    },
+                    "articles": {
+                        "title": "新しい記事を追加",
+                        "submit": "記事を追加",
+                        "titlePlaceholder": "記事のタイトルを入力"
+                    }
+                },
                 "editDisplay": "表示を編集",
                 "editDisplayDescription": "注目ステータスを切り替え、表示順序を設定。",
                 "editTags": "タグを編集",

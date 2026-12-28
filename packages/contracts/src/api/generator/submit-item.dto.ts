@@ -9,8 +9,11 @@ export interface SubmitItemDto {
 	name: string;
 	/** Item description */
 	description: string;
-	/** Source URL for the item */
-	source_url: string;
+	/**
+	 * Source URL for the item. Required, except in a Work whose items are pages of its own
+	 * site (a blog, a website, a knowledge base): left out there, the item gets its site path.
+	 */
+	source_url?: string;
 	/** Primary category (required if categories is not provided) */
 	category?: string;
 	/** Additional categories (required if category is not provided) */
@@ -39,6 +42,6 @@ export interface SubmitItemDto {
 	create_pull_request?: boolean;
 	/** Long-form markdown body. Written to `data/<slug>/<slug>.md` and mirrored
 	 *  on the YAML `markdown` field. When omitted, the generator falls back
-	 *  to a stub built from name + description + source_url. */
+	 *  to a stub built from name + description + source_url (when one was sent). */
 	markdown?: string;
 }

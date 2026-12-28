@@ -9541,6 +9541,29 @@
                         "requiredFields": "Compila tutti i campi obbligatori"
                     }
                 },
+                "addEntry": {
+                    "titleLabel": "Titolo",
+                    "shortDescription": "Descrizione breve",
+                    "shortDescriptionPlaceholder": "Una o due frasi per gli elenchi e i risultati di ricerca",
+                    "link": "Link alla fonte (facoltativo)",
+                    "linkHelp": "Lascia vuoto per usare l’indirizzo della pagina sul tuo sito. Con un link puoi anche recuperare i dettagli e acquisire uno screenshot.",
+                    "bodyHelp": "Se è vuoto, la pagina mostra il titolo e la descrizione breve. Supporta GitHub-Flavoured Markdown.",
+                    "posts": {
+                        "title": "Aggiungi nuovo articolo",
+                        "submit": "Aggiungi articolo",
+                        "titlePlaceholder": "Inserisci il titolo dell’articolo"
+                    },
+                    "pages": {
+                        "title": "Aggiungi nuova pagina",
+                        "submit": "Aggiungi pagina",
+                        "titlePlaceholder": "Inserisci il titolo della pagina"
+                    },
+                    "articles": {
+                        "title": "Aggiungi nuovo articolo",
+                        "submit": "Aggiungi articolo",
+                        "titlePlaceholder": "Inserisci il titolo dell’articolo"
+                    }
+                },
                 "editDisplay": "Modifica visualizzazione",
                 "editDisplayDescription": "Attiva/disattiva stato in evidenza e imposta ordine di visualizzazione.",
                 "editTags": "Modifica tag",

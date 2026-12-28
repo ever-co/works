@@ -9541,6 +9541,29 @@
                         "requiredFields": "Vul alle vereiste velden in"
                     }
                 },
+                "addEntry": {
+                    "titleLabel": "Titel",
+                    "shortDescription": "Korte beschrijving",
+                    "shortDescriptionPlaceholder": "Een of twee zinnen voor lijsten en zoekresultaten",
+                    "link": "Bronlink (optioneel)",
+                    "linkHelp": "Laat dit leeg om het adres van de pagina op je eigen site te gebruiken. Met een link kun je ook gegevens ophalen en een schermafbeelding maken.",
+                    "bodyHelp": "Als dit leeg is, toont de pagina de titel en de korte beschrijving. Ondersteunt GitHub-Flavoured Markdown.",
+                    "posts": {
+                        "title": "Nieuw bericht toevoegen",
+                        "submit": "Bericht toevoegen",
+                        "titlePlaceholder": "Voer de titel van het bericht in"
+                    },
+                    "pages": {
+                        "title": "Nieuwe pagina toevoegen",
+                        "submit": "Pagina toevoegen",
+                        "titlePlaceholder": "Voer de titel van de pagina in"
+                    },
+                    "articles": {
+                        "title": "Nieuw artikel toevoegen",
+                        "submit": "Artikel toevoegen",
+                        "titlePlaceholder": "Voer de titel van het artikel in"
+                    }
+                },
                 "editDisplay": "Weergave bewerken",
                 "editDisplayDescription": "Schakel uitgelichte status in/uit en stel weergavevolgorde in.",
                 "editTags": "Tags bewerken",

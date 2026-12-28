@@ -9541,6 +9541,29 @@
                         "requiredFields": "Wypełnij wszystkie wymagane pola"
                     }
                 },
+                "addEntry": {
+                    "titleLabel": "Tytuł",
+                    "shortDescription": "Krótki opis",
+                    "shortDescriptionPlaceholder": "Jedno lub dwa zdania do list i wyników wyszukiwania",
+                    "link": "Link do źródła (opcjonalnie)",
+                    "linkHelp": "Zostaw puste, aby użyć adresu strony w Twojej własnej witrynie. Z linkiem możesz też pobrać szczegóły i zrobić zrzut ekranu.",
+                    "bodyHelp": "Gdy jest pusty, strona pokazuje tytuł i krótki opis. Obsługuje GitHub-Flavoured Markdown.",
+                    "posts": {
+                        "title": "Dodaj nowy wpis",
+                        "submit": "Dodaj wpis",
+                        "titlePlaceholder": "Wpisz tytuł wpisu"
+                    },
+                    "pages": {
+                        "title": "Dodaj nową stronę",
+                        "submit": "Dodaj stronę",
+                        "titlePlaceholder": "Wpisz tytuł strony"
+                    },
+                    "articles": {
+                        "title": "Dodaj nowy artykuł",
+                        "submit": "Dodaj artykuł",
+                        "titlePlaceholder": "Wpisz tytuł artykułu"
+                    }
+                },
                 "editDisplay": "Edytuj wyświetlanie",
                 "editDisplayDescription": "Przełącz status polecanego i ustaw kolejność wyświetlania.",
                 "editTags": "Edytuj tagi",

@@ -325,6 +325,82 @@ describe('ItemSubmissionService, in a real repository', () => {
         });
     });
 
+    describe('written by hand, without a link', () => {
+        const LATER = { slug: 'weekly-notes', replace_existing: true };
+
+        async function write(kind: string, more: Record<string, unknown> = {}) {
+            const entry = {
+                name: 'Weekly notes',
+                description: 'What happened this week',
+                category: 'notes',
+                pay_and_publish_now: true,
+                ...more,
+            };
+            return service.submitItem(
+                { ...work, kind } as never,
+                { id: 'user-1' } as never,
+                entry as never,
+            );
+        }
+
+        const stored = async (slug: string) => (await DataRepository.create(dir)).getItem(slug);
+        const articleOf = async (slug: string) =>
+            (await DataRepository.create(dir)).getMarkdown(slug);
+
+        it.each([
+            ['blog', '/blog/weekly-notes'],
+            ['website', '/pages/weekly-notes'],
+            ['knowledge-base', '/pages/weekly-notes'],
+        ])('gives an entry of a %s its own page as link', async (kind, page) => {
+            const result = await write(kind);
+
+            expect(result).toMatchObject({ status: 'success', item_slug: 'weekly-notes' });
+            expect(result.item?.source_url).toBe(page);
+            expect((await stored('weekly-notes'))?.source_url).toBe(page);
+            expect(await articleOf('weekly-notes')).toBe(
+                '# Weekly notes\n\nWhat happened this week',
+            );
+        });
+
+        it.each(['directory', 'store', 'awesome-repo', undefined])(
+            'still asks for the link in a %s Work, and writes nothing',
+            async (kind) => {
+                const result = await write(kind as string);
+
+                expect(result.status).toBe('error');
+                expect(result.message).toContain('source_url is required');
+                expect(await stored('weekly-notes').catch(() => null)).toBeNull();
+            },
+        );
+
+        it('keeps the first post when another one gets the same title', async () => {
+            await write('blog', { markdown: 'March.' });
+            const second = await write('blog', { markdown: 'April.' });
+
+            expect(second.item_slug).toBe('weekly-notes-2');
+            expect((await stored('weekly-notes-2'))?.source_url).toBe('/blog/weekly-notes-2');
+            expect(await articleOf('weekly-notes')).toBe('March.');
+        });
+
+        it('takes the same post for the same one when it is only sent twice', async () => {
+            await write('blog', { markdown: 'March.' });
+            const again = await write('blog', { markdown: 'March.' });
+
+            expect(again).toMatchObject({ item_slug: 'weekly-notes', replaced: true });
+        });
+
+        it('keeps the link of a post that is replaced without one', async () => {
+            await write('blog', { source_url: 'https://example.com/one' });
+            await write('blog', { ...LATER, name: 'Weekly note' });
+
+            const post = await stored('weekly-notes');
+            expect(post).toMatchObject({
+                name: 'Weekly note',
+                source_url: 'https://example.com/one',
+            });
+        });
+    });
+
     it('leaves an item alone whose file has the older .yaml ending', async () => {
         const folder = path.join(dir, 'data', 'atlas');
         await fs.promises.mkdir(folder, { recursive: true });

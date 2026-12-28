@@ -9541,6 +9541,29 @@
                         "requiredFields": "모든 필수 필드를 입력하세요"
                     }
                 },
+                "addEntry": {
+                    "titleLabel": "제목",
+                    "shortDescription": "짧은 설명",
+                    "shortDescriptionPlaceholder": "목록과 검색 결과에 표시할 한두 문장",
+                    "link": "출처 링크 (선택 사항)",
+                    "linkHelp": "비워 두면 내 사이트에 있는 페이지 주소를 사용합니다. 링크를 입력하면 세부 정보를 가져오고 스크린샷도 캡처할 수 있습니다.",
+                    "bodyHelp": "비어 있으면 페이지에 제목과 짧은 설명이 표시됩니다. GitHub-Flavoured Markdown을 지원합니다.",
+                    "posts": {
+                        "title": "새 게시물 추가",
+                        "submit": "게시물 추가",
+                        "titlePlaceholder": "게시물 제목을 입력하세요"
+                    },
+                    "pages": {
+                        "title": "새 페이지 추가",
+                        "submit": "페이지 추가",
+                        "titlePlaceholder": "페이지 제목을 입력하세요"
+                    },
+                    "articles": {
+                        "title": "새 문서 추가",
+                        "submit": "문서 추가",
+                        "titlePlaceholder": "문서 제목을 입력하세요"
+                    }
+                },
                 "editDisplay": "표시 편집",
                 "editDisplayDescription": "추천 상태를 토글하고 표시 순서를 설정하세요.",
                 "editTags": "태그 편집",

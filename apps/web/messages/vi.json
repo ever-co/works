@@ -9541,6 +9541,29 @@
                         "requiredFields": "Vui lòng điền đầy đủ các trường bắt buộc"
                     }
                 },
+                "addEntry": {
+                    "titleLabel": "Tiêu đề",
+                    "shortDescription": "Mô tả ngắn",
+                    "shortDescriptionPlaceholder": "Một hoặc hai câu cho danh sách và kết quả tìm kiếm",
+                    "link": "Liên kết nguồn (Không bắt buộc)",
+                    "linkHelp": "Để trống để dùng địa chỉ của trang trên chính website của bạn. Khi có liên kết, bạn cũng có thể lấy thông tin chi tiết và chụp màn hình.",
+                    "bodyHelp": "Khi để trống, trang hiển thị tiêu đề và mô tả ngắn. Hỗ trợ GitHub-Flavoured Markdown.",
+                    "posts": {
+                        "title": "Thêm bài viết mới",
+                        "submit": "Thêm bài viết",
+                        "titlePlaceholder": "Nhập tiêu đề bài viết"
+                    },
+                    "pages": {
+                        "title": "Thêm trang mới",
+                        "submit": "Thêm trang",
+                        "titlePlaceholder": "Nhập tiêu đề trang"
+                    },
+                    "articles": {
+                        "title": "Thêm bài viết mới",
+                        "submit": "Thêm bài viết",
+                        "titlePlaceholder": "Nhập tiêu đề bài viết"
+                    }
+                },
                 "editDisplay": "Chỉnh Sửa Hiển Thị",
                 "editDisplayDescription": "Chuyển đổi trạng thái nổi bật và đặt thứ tự hiển thị.",
                 "editTags": "Chỉnh sửa thẻ",

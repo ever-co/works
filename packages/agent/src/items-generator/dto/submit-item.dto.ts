@@ -37,13 +37,19 @@ export class SubmitItemDto implements ISubmitItemDto {
     @MaxLength(5000)
     description: string;
 
-    @ApiProperty({ description: 'Source URL of the item', example: 'https://example.com' })
+    @ApiPropertyOptional({
+        description:
+            'Source URL of the item. Required, except for a post of a blog, a page of a website and an article of a knowledge base: left out there, the item gets the address of its own page on the site.',
+        example: 'https://example.com',
+    })
+    // Which kinds of Work can leave it out is checked by `ItemSubmissionService`.
+    @IsOptional()
     @IsString()
     @IsUrl({ protocols: ['http', 'https'], require_tld: true })
     // Security (SSRF): block private/loopback/link-local IP literals and
     // cloud-metadata hostnames that pass @IsUrl but must never be fetched.
     @Validate(IsNotSsrfUrlConstraint)
-    source_url: string;
+    source_url?: string;
 
     // Backward compatibility: accept single category string
     // Required if categories array is not provided or empty

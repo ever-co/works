@@ -9541,6 +9541,29 @@
                         "requiredFields": "请填写所有必填字段"
                     }
                 },
+                "addEntry": {
+                    "titleLabel": "标题",
+                    "shortDescription": "简短描述",
+                    "shortDescriptionPlaceholder": "用于列表和搜索结果的一两句话",
+                    "link": "来源链接（可选）",
+                    "linkHelp": "留空则使用该页面在您自己网站上的地址。填写链接后，还可以获取详细信息并截取屏幕截图。",
+                    "bodyHelp": "留空时，页面显示标题和简短描述。支持 GitHub-Flavoured Markdown。",
+                    "posts": {
+                        "title": "添加新文章",
+                        "submit": "添加文章",
+                        "titlePlaceholder": "输入文章标题"
+                    },
+                    "pages": {
+                        "title": "添加新页面",
+                        "submit": "添加页面",
+                        "titlePlaceholder": "输入页面标题"
+                    },
+                    "articles": {
+                        "title": "添加新文章",
+                        "submit": "添加文章",
+                        "titlePlaceholder": "输入文章标题"
+                    }
+                },
                 "editDisplay": "编辑显示",
                 "editDisplayDescription": "切换精选状态并设置显示顺序。",
                 "editTags": "编辑标签",

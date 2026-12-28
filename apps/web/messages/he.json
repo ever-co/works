@@ -9807,6 +9807,29 @@
                         "requiredFields": "מלא את כל השדות הנדרשים"
                     }
                 },
+                "addEntry": {
+                    "titleLabel": "כותרת",
+                    "shortDescription": "תיאור קצר",
+                    "shortDescriptionPlaceholder": "משפט אחד או שניים לרשימות ולתוצאות חיפוש",
+                    "link": "קישור למקור (אופציונלי)",
+                    "linkHelp": "השאירו ריק כדי להשתמש בכתובת של העמוד באתר שלכם. עם קישור אפשר גם לאחזר פרטים ולצלם מסך.",
+                    "bodyHelp": "כשהוא ריק, העמוד מציג את הכותרת ואת התיאור הקצר. תומך ב-GitHub-Flavoured Markdown.",
+                    "posts": {
+                        "title": "הוסף פוסט חדש",
+                        "submit": "הוסף פוסט",
+                        "titlePlaceholder": "הזינו את כותרת הפוסט"
+                    },
+                    "pages": {
+                        "title": "הוסף עמוד חדש",
+                        "submit": "הוסף עמוד",
+                        "titlePlaceholder": "הזינו את כותרת העמוד"
+                    },
+                    "articles": {
+                        "title": "הוסף מאמר חדש",
+                        "submit": "הוסף מאמר",
+                        "titlePlaceholder": "הזינו את כותרת המאמר"
+                    }
+                },
                 "editDisplay": "ערוך תצוגה",
                 "editDisplayDescription": "שנה סטטוס מומלץ וקבע סדר תצוגה.",
                 "editTags": "עריכת תגיות",

@@ -9541,6 +9541,29 @@
                         "requiredFields": "Lütfen tüm zorunlu alanları doldurun"
                     }
                 },
+                "addEntry": {
+                    "titleLabel": "Başlık",
+                    "shortDescription": "Kısa açıklama",
+                    "shortDescriptionPlaceholder": "Listeler ve arama sonuçları için bir iki cümle",
+                    "link": "Kaynak bağlantısı (İsteğe bağlı)",
+                    "linkHelp": "Sayfanın kendi sitenizdeki adresini kullanmak için boş bırakın. Bağlantıyla ayrıntıları da alabilir ve ekran görüntüsü yakalayabilirsiniz.",
+                    "bodyHelp": "Boş olduğunda sayfa başlığı ve kısa açıklamayı gösterir. GitHub-Flavoured Markdown desteklenir.",
+                    "posts": {
+                        "title": "Yeni Gönderi Ekle",
+                        "submit": "Gönderi Ekle",
+                        "titlePlaceholder": "Gönderinin başlığını girin"
+                    },
+                    "pages": {
+                        "title": "Yeni Sayfa Ekle",
+                        "submit": "Sayfa Ekle",
+                        "titlePlaceholder": "Sayfanın başlığını girin"
+                    },
+                    "articles": {
+                        "title": "Yeni Makale Ekle",
+                        "submit": "Makale Ekle",
+                        "titlePlaceholder": "Makalenin başlığını girin"
+                    }
+                },
                 "editDisplay": "Görüntülemeyi Düzenle",
                 "editDisplayDescription": "Öne çıkan durumunu değiştirin ve görüntüleme sırasını ayarlayın.",
                 "editTags": "Etiketleri düzenle",

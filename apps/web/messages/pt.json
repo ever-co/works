@@ -9541,6 +9541,29 @@
                         "requiredFields": "Preencha todos os campos obrigatórios"
                     }
                 },
+                "addEntry": {
+                    "titleLabel": "Título",
+                    "shortDescription": "Descrição curta",
+                    "shortDescriptionPlaceholder": "Uma ou duas frases para listas e resultados de pesquisa",
+                    "link": "Link da fonte (opcional)",
+                    "linkHelp": "Deixe em branco para usar o endereço da página no seu próprio site. Com um link, você também pode obter os detalhes e capturar uma imagem da tela.",
+                    "bodyHelp": "Se estiver vazio, a página mostra o título e a descrição curta. Compatível com GitHub-Flavoured Markdown.",
+                    "posts": {
+                        "title": "Adicionar nova publicação",
+                        "submit": "Adicionar publicação",
+                        "titlePlaceholder": "Digite o título da publicação"
+                    },
+                    "pages": {
+                        "title": "Adicionar nova página",
+                        "submit": "Adicionar página",
+                        "titlePlaceholder": "Digite o título da página"
+                    },
+                    "articles": {
+                        "title": "Adicionar novo artigo",
+                        "submit": "Adicionar artigo",
+                        "titlePlaceholder": "Digite o título do artigo"
+                    }
+                },
                 "editDisplay": "Editar exibição",
                 "editDisplayDescription": "Altere o status em destaque e defina a ordem de exibição.",
                 "editTags": "Editar etiquetas",

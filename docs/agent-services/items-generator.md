@@ -163,7 +163,7 @@ Supports updating `featured` status, `order` position and `tags`: the list that 
 | --------------------- | ---------- | ----------- | --------------------------------------------------- |
 | `name`                | `string`   | Yes         | Item display name                                   |
 | `description`         | `string`   | Yes         | Item description                                    |
-| `source_url`          | `string`   | Yes         | Canonical URL (must be HTTP/HTTPS)                  |
+| `source_url`          | `string`   | Conditional | HTTP/HTTPS URL (optional for posts and pages)       |
 | `category`            | `string`   | Conditional | Single category (required if `categories` is empty) |
 | `categories`          | `string[]` | Conditional | Category array (required if `category` is empty)    |
 | `tags`                | `string[]` | No          | Keywords and labels                                 |

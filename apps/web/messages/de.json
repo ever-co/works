@@ -9807,6 +9807,29 @@
                         "requiredFields": "Bitte füllen Sie alle erforderlichen Felder aus"
                     }
                 },
+                "addEntry": {
+                    "titleLabel": "Titel",
+                    "shortDescription": "Kurzbeschreibung",
+                    "shortDescriptionPlaceholder": "Ein oder zwei Sätze für Listen und Suchergebnisse",
+                    "link": "Quell-Link (optional)",
+                    "linkHelp": "Leer lassen, um die Adresse der Seite auf Ihrer eigenen Website zu verwenden. Mit einem Link können Sie auch Details abrufen und einen Screenshot aufnehmen.",
+                    "bodyHelp": "Bleibt er leer, zeigt die Seite den Titel und die Kurzbeschreibung. Unterstützt GitHub-Flavoured Markdown.",
+                    "posts": {
+                        "title": "Neuen Beitrag hinzufügen",
+                        "submit": "Beitrag hinzufügen",
+                        "titlePlaceholder": "Titel des Beitrags eingeben"
+                    },
+                    "pages": {
+                        "title": "Neue Seite hinzufügen",
+                        "submit": "Seite hinzufügen",
+                        "titlePlaceholder": "Titel der Seite eingeben"
+                    },
+                    "articles": {
+                        "title": "Neuen Artikel hinzufügen",
+                        "submit": "Artikel hinzufügen",
+                        "titlePlaceholder": "Titel des Artikels eingeben"
+                    }
+                },
                 "editDisplay": "Anzeige bearbeiten",
                 "editDisplayDescription": "Empfohlener Status umschalten und Anzeigereihenfolge festlegen.",
                 "editTags": "Tags bearbeiten",

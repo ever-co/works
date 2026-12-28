@@ -84,11 +84,15 @@ You need the **editor** role or higher on the Work — viewers see the list with
 10. Toggle **Create Pull Request** if you want the change proposed as a PR instead of committed straight to the default branch.
 11. Click **Add Item**. The new row appears in the list immediately, and the item is committed to the data repository.
 
+### Posts, pages and articles
+
+In a Blog, Website or Knowledge base Work the button reads **Add Post**, **Add Page** or **Add Article**, and the form starts with the title, the short description, the category and the text. The **Source link** is optional there. Leave it empty for something you wrote yourself: the item then links to its own page on the site, `/blog/<slug>` for a post and `/pages/<slug>` for a page or an article. **Retrieve** and **Capture Screenshot** show up once you enter a link. The API works the same way: `source_url` can be left out in these three kinds, and every other kind answers with an error without it.
+
 ### Fields the Add Item form accepts
 
 | Field                            | Payload key               | Required | Limits and notes                                                                                                                 |
 | -------------------------------- | ------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| **Source URL**                   | `source_url`              | Yes      | `http`/`https` with a real TLD. Private, loopback, link-local and cloud-metadata hosts are rejected.                             |
+| **Source URL**                   | `source_url`              | By kind  | `http`/`https`, no private or internal host. Optional for [posts and pages](#posts-pages-and-articles).                          |
 | **Name**                         | `name`                    | Yes      | Max 200 characters.                                                                                                              |
 | **Description**                  | `description`             | Yes      | Max 5,000 characters.                                                                                                            |
 | **Categories**                   | `categories` / `category` | Yes      | At least one; each name max 200 characters.                                                                                      |
@@ -104,7 +108,7 @@ You need the **editor** role or higher on the Work — viewers see the list with
 
 ## The markdown body editor
 
-Every item has a long-form markdown body that becomes its detail page on the generated site. When you leave it empty, the platform writes a stub built from the name, description and source URL — so the site always has a page — and you can replace it at any time.
+Every item has a long-form markdown body that becomes its detail page on the generated site. When you leave it empty, the platform writes a stub built from the name, the description and the source URL when there is one — so the site always has a page — and you can replace it at any time.
 
 The editor is the same control in both places it appears:
 
@@ -126,16 +130,16 @@ Saving an unchanged body closes the dialog without creating a commit, so you nev
 
 ## The row menu: every per-item action
 
-| Action                 | When it appears                                                | What it does                                                                                                                                                 |
-| ---------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Edit details**       | Always                                                         | Corrects the name, description, categories, source URL, collection, brand, brand logo and images. See [below](#how-to-correct-an-item).                      |
-| **Edit display**       | Always                                                         | Toggles **Featured Item** and sets **Display order** — lower numbers show earlier within the featured and non-featured groups.                               |
-| **Edit tags**          | Always                                                         | Shows the tags of the item. Add one, or take away any or all of them.                                                                                        |
-| **Edit content**       | Always                                                         | Opens the markdown body dialog described above.                                                                                                              |
-| **Re-check source**    | The item has a source URL                                      | Runs a single source-health check now and writes the verdict onto the item.                                                                                  |
-| **Apply suggestion**   | The last check proposed a better source URL                    | Replaces `source_url` with the suggested one and resets the item's health to _unchecked_.                                                                    |
-| **Capture screenshot** | The item has a source URL and at least one screenshot provider | Opens the provider dialog, captures the page and appends the image to the item.                                                                              |
-| **Delete**             | Always (editors)                                               | Confirms with _"This will remove {name} from the repository."_, and takes an optional **Reason** (max 500 characters) plus a **Create Pull Request** toggle. |
+| Action                 | When it appears                                            | What it does                                                                                                                                                 |
+| ---------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Edit details**       | Always                                                     | Corrects the name, description, categories, source URL, collection, brand, brand logo and images. See [below](#how-to-correct-an-item).                      |
+| **Edit display**       | Always                                                     | Toggles **Featured Item** and sets **Display order** — lower numbers show earlier within the featured and non-featured groups.                               |
+| **Edit tags**          | Always                                                     | Shows the tags of the item. Add one, or take away any or all of them.                                                                                        |
+| **Edit content**       | Always                                                     | Opens the markdown body dialog described above.                                                                                                              |
+| **Re-check source**    | The item has a source URL outside its own site             | Runs a single source-health check now and writes the verdict onto the item.                                                                                  |
+| **Apply suggestion**   | The last check proposed a better source URL                | Replaces `source_url` with the suggested one and resets the item's health to _unchecked_.                                                                    |
+| **Capture screenshot** | An outside source URL and at least one screenshot provider | Opens the provider dialog, captures the page and appends the image to the item.                                                                              |
+| **Delete**             | Always (editors)                                           | Confirms with _"This will remove {name} from the repository."_, and takes an optional **Reason** (max 500 characters) plus a **Create Pull Request** toggle. |
 
 **Edit details**, **Edit display**, **Edit tags**, **Edit content** and **Delete** all offer the same **Create Pull Request** toggle: _"If enabled, changes are proposed via PR instead of direct commit."_
 
@@ -210,7 +214,7 @@ All of them require the editor role.
 
 The three `items/bulk-*` calls take up to 100 items and ten calls a minute. They answer `requested`, `succeeded`, `failed` and `errors`, a list of `{ item_slug, message }`.
 
-Image capture skips items without a source URL and returns a per-item result list with `successCount` / `errorCount` and the source of each image (`screenshot`, `scraped` or `vision_selected`). If no screenshot provider is available it returns an error result rather than failing silently.
+Image capture skips items without an outside source URL and returns a per-item result list with `successCount` / `errorCount` and the source of each image (`screenshot`, `scraped` or `vision_selected`). If no screenshot provider is available it returns an error result rather than failing silently.
 
 To change many fields of many items, use [CSV / Excel import](./item-import-export.md), or run an AI update over the Work from the Generator tab.
 
