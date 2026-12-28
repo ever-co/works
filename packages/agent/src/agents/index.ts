@@ -124,6 +124,8 @@ export * from './budget-period';
 export * from './guardrails';
 export * from './heartbeat-cron';
 export * from './scorecard';
+export * from './scorecard-counts';
+export * from './agent-scorecard.service';
 export * from './types';
 // Re-export the entity types so api callers don't need a deep import.
 export {
@@ -138,6 +140,7 @@ export {
     type AgentPermissions,
     type AgentScorecardMetric,
     type AgentScorecardPeriod,
+    type AgentScorecardSource,
     type AgentTarget,
 } from '../entities/agent.entity';
 export { AgentBudget, type AgentBudgetIntervalUnit } from '../entities/agent-budget.entity';

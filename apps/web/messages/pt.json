@@ -3084,6 +3084,17 @@
                 "removeMetric": "Remover a métrica {label}",
                 "removeUnnamedMetric": "Remover métrica"
             },
+            "scorecardCount": {
+                "source": "Contado a partir de",
+                "byHand": "À mão",
+                "runsCompleted": "Execuções concluídas",
+                "tasksDone": "Tarefas concluídas",
+                "prsMerged": "Pull Requests mesclados",
+                "counted": "Contado automaticamente",
+                "hint": "O número é contado para a semana, o mês ou o trimestre atual.",
+                "unavailable": "Indisponível",
+                "unavailableHint": "Não foi possível contar o número. Recarregue a página para tentar de novo."
+            },
             "templatesPage": {
                 "title": "Modelos de agentes",
                 "back": "Agentes",

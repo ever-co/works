@@ -3084,6 +3084,17 @@
                 "removeMetric": "Usuń wskaźnik {label}",
                 "removeUnnamedMetric": "Usuń wskaźnik"
             },
+            "scorecardCount": {
+                "source": "Liczone z",
+                "byHand": "Ręcznie",
+                "runsCompleted": "Ukończone uruchomienia",
+                "tasksDone": "Ukończone zadania",
+                "prsMerged": "Scalone Pull Requesty",
+                "counted": "Liczone automatycznie",
+                "hint": "Liczba dotyczy bieżącego tygodnia, miesiąca lub kwartału.",
+                "unavailable": "Niedostępne",
+                "unavailableHint": "Nie udało się policzyć tej wartości. Odśwież stronę, aby spróbować ponownie."
+            },
             "templatesPage": {
                 "title": "Szablony agentów",
                 "back": "Agenci",

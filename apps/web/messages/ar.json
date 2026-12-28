@@ -3115,6 +3115,17 @@
                 "removeMetric": "إزالة {label}",
                 "removeUnnamedMetric": "إزالة المقياس"
             },
+            "scorecardCount": {
+                "source": "مصدر العدّ",
+                "byHand": "يدويًا",
+                "runsCompleted": "التشغيلات المكتملة",
+                "tasksDone": "المهام المكتملة",
+                "prsMerged": "طلبات السحب المدمجة",
+                "counted": "يُحسب تلقائيًا",
+                "hint": "يُحسب الرقم للأسبوع أو الشهر أو ربع السنة الحالي.",
+                "unavailable": "غير متاح",
+                "unavailableHint": "تعذّر حساب الرقم. أعد تحميل الصفحة للمحاولة مرة أخرى."
+            },
             "templatesPage": {
                 "title": "قوالب الوكلاء",
                 "back": "الوكلاء",

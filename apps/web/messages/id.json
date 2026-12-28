@@ -3084,6 +3084,17 @@
                 "removeMetric": "Hapus {label}",
                 "removeUnnamedMetric": "Hapus metrik"
             },
+            "scorecardCount": {
+                "source": "Dihitung dari",
+                "byHand": "Manual",
+                "runsCompleted": "Eksekusi selesai",
+                "tasksDone": "Tugas selesai",
+                "prsMerged": "Pull Request yang digabungkan",
+                "counted": "Dihitung otomatis",
+                "hint": "Angka dihitung untuk minggu, bulan, atau kuartal yang sedang berjalan.",
+                "unavailable": "Tidak tersedia",
+                "unavailableHint": "Angka tidak dapat dihitung. Muat ulang halaman untuk mencoba lagi."
+            },
             "templatesPage": {
                 "title": "Template agen",
                 "back": "Agen",

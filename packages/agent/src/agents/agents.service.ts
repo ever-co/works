@@ -52,7 +52,7 @@ import { hasLetterOrDigit, slugifyOrHash } from '../utils/text.utils';
 import { isUniqueConstraintError } from '../utils/db-error.utils';
 import { toAgentDto, type AgentDto } from './types';
 import { computeNextHeartbeat } from './heartbeat-cron';
-import { validateScorecard } from './scorecard';
+import { toStoredScorecard, validateScorecard } from './scorecard';
 import { validateGuardrails, type AgentGuardrails } from './guardrails';
 // Merge-policy matrix (Wave 3, D4). The sanitizer is a pure contracts
 // helper (no Nest graph, no DB), so the agents module gains no runtime
@@ -849,8 +849,9 @@ export class AgentsService {
                 const problem = validateScorecard(input.scorecard);
                 if (problem) throw new BadRequestException(problem);
             }
-            patch.scorecard =
-                input.scorecard && input.scorecard.length > 0 ? input.scorecard : null;
+            const scorecard = input.scorecard;
+            const hasMetrics = scorecard !== null && scorecard.length > 0;
+            patch.scorecard = hasMetrics ? toStoredScorecard(scorecard) : null;
         }
 
         // Merge-policy matrix (Wave 3, D4) — whole-object replace at THIS

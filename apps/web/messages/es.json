@@ -3115,6 +3115,17 @@
                 "removeMetric": "Quitar {label}",
                 "removeUnnamedMetric": "Quitar métrica"
             },
+            "scorecardCount": {
+                "source": "Se cuenta a partir de",
+                "byHand": "A mano",
+                "runsCompleted": "Ejecuciones completadas",
+                "tasksDone": "Tareas hechas",
+                "prsMerged": "Solicitudes de cambio fusionadas",
+                "counted": "Contado automáticamente",
+                "hint": "El número se cuenta para la semana, el mes o el trimestre en curso.",
+                "unavailable": "No disponible",
+                "unavailableHint": "No se pudo contar el número. Recarga la página para volver a intentarlo."
+            },
             "templatesPage": {
                 "title": "Plantillas de agentes",
                 "back": "Agentes",

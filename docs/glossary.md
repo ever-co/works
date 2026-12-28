@@ -213,7 +213,7 @@ What the platform files when a run **gave up** — the quality gate stayed red, 
 
 ### Scorecard
 
-The quantified goals attached to one Agent — "5 pull requests merged a week", "12 posts published a month", "keep the backlog under 20". Each metric carries a target, a current value, and optional floor and stretch bounds, and the platform colors it _Exceeded_, _On track_, _Behind_ or _Critical_ from those numbers alone. In this increment `current` never updates itself: you (or a script calling the API) set it, and there is no organization-wide roll-up yet. See [Agent Scorecards](./features/agent-scorecards.md).
+The quantified goals attached to one Agent — "5 pull requests merged a week", "12 posts published a month", "keep the backlog under 20". Each metric carries a target, a current value, and optional floor and stretch bounds, and the platform colors it _Exceeded_, _On track_, _Behind_ or _Critical_ from those numbers alone. You (or a script calling the API) type the current value, or let the platform count it from the Agent's completed runs, done Tasks or merged pull requests. There is no organization-wide roll-up yet. See [Agent Scorecards](./features/agent-scorecards.md).
 
 ### Fleet / Node
 

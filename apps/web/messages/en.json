@@ -3328,6 +3328,17 @@
                 "removeMetric": "Remove {label}",
                 "removeUnnamedMetric": "Remove metric"
             },
+            "scorecardCount": {
+                "source": "Counted from",
+                "byHand": "By hand",
+                "runsCompleted": "Runs completed",
+                "tasksDone": "Tasks done",
+                "prsMerged": "Pull requests merged",
+                "counted": "Counted automatically",
+                "hint": "The number is counted for the current week, month or quarter.",
+                "unavailable": "Not available",
+                "unavailableHint": "The number could not be counted. Reload the page to try again."
+            },
             "templatesPage": {
                 "title": "Agent templates",
                 "back": "Agents",

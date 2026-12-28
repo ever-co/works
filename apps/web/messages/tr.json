@@ -3084,6 +3084,17 @@
                 "removeMetric": "Kaldır: {label}",
                 "removeUnnamedMetric": "Metriği kaldır"
             },
+            "scorecardCount": {
+                "source": "Sayım kaynağı",
+                "byHand": "Elle",
+                "runsCompleted": "Tamamlanan çalıştırmalar",
+                "tasksDone": "Tamamlanan görevler",
+                "prsMerged": "Birleştirilen Pull Request'ler",
+                "counted": "Otomatik sayılıyor",
+                "hint": "Sayı, içinde bulunulan hafta, ay veya çeyrek için hesaplanır.",
+                "unavailable": "Mevcut değil",
+                "unavailableHint": "Sayı hesaplanamadı. Yeniden denemek için sayfayı yenileyin."
+            },
             "templatesPage": {
                 "title": "Ajan şablonları",
                 "back": "Ajanlar",

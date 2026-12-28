@@ -3084,6 +3084,17 @@
                 "removeMetric": "{label} verwijderen",
                 "removeUnnamedMetric": "Indicator verwijderen"
             },
+            "scorecardCount": {
+                "source": "Geteld uit",
+                "byHand": "Met de hand",
+                "runsCompleted": "Voltooide runs",
+                "tasksDone": "Voltooide taken",
+                "prsMerged": "Samengevoegde pull requests",
+                "counted": "Automatisch geteld",
+                "hint": "Het getal wordt geteld voor de huidige week, maand of het huidige kwartaal.",
+                "unavailable": "Niet beschikbaar",
+                "unavailableHint": "Het getal kon niet worden geteld. Laad de pagina opnieuw om het nog eens te proberen."
+            },
             "templatesPage": {
                 "title": "Agentsjablonen",
                 "back": "Agenten",

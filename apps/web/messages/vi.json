@@ -3084,6 +3084,17 @@
                 "removeMetric": "Xóa {label}",
                 "removeUnnamedMetric": "Xóa chỉ số"
             },
+            "scorecardCount": {
+                "source": "Đếm từ",
+                "byHand": "Nhập tay",
+                "runsCompleted": "Lượt chạy đã hoàn thành",
+                "tasksDone": "Task đã hoàn thành",
+                "prsMerged": "Pull request đã hợp nhất",
+                "counted": "Tự động đếm",
+                "hint": "Số này được đếm cho tuần, tháng hoặc quý hiện tại.",
+                "unavailable": "Không có thông tin",
+                "unavailableHint": "Không đếm được số này. Hãy tải lại trang để thử lại."
+            },
             "templatesPage": {
                 "title": "Mẫu Agent",
                 "back": "Agent",

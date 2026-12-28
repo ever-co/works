@@ -3084,6 +3084,17 @@
                 "removeMetric": "ลบ {label}",
                 "removeUnnamedMetric": "ลบตัวชี้วัด"
             },
+            "scorecardCount": {
+                "source": "นับจาก",
+                "byHand": "กรอกเอง",
+                "runsCompleted": "การรันที่เสร็จสิ้น",
+                "tasksDone": "งานที่เสร็จสิ้น",
+                "prsMerged": "พูลรีเควสต์ที่ผสานแล้ว",
+                "counted": "นับให้อัตโนมัติ",
+                "hint": "ตัวเลขนับสำหรับสัปดาห์ เดือน หรือไตรมาสปัจจุบัน",
+                "unavailable": "ไม่มีข้อมูล",
+                "unavailableHint": "นับตัวเลขไม่สำเร็จ โหลดหน้าใหม่เพื่อลองอีกครั้ง"
+            },
             "templatesPage": {
                 "title": "เทมเพลตเอเจนต์",
                 "back": "เอเจนต์",
