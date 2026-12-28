@@ -3246,6 +3246,7 @@
             "recurringStrip": {
                 "title": "Tugas berulang",
                 "count": "{count, plural, other {# tugas berulang}}",
+                "failed": "Tidak dapat memuat tugas berulang.",
                 "next": "pelaksanaan berikutnya <when></when>",
                 "show": "Tampilkan",
                 "hide": "Sembunyikan",

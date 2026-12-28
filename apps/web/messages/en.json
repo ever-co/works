@@ -3491,6 +3491,7 @@
             "recurringStrip": {
                 "title": "Recurring Tasks",
                 "count": "{count, plural, one {# recurring Task} other {# recurring Tasks}}",
+                "failed": "Couldn't load the recurring Tasks.",
                 "next": "next run <when></when>",
                 "show": "Show",
                 "hide": "Hide",

@@ -3277,6 +3277,7 @@
             "recurringStrip": {
                 "title": "Wiederkehrende Aufgaben",
                 "count": "{count, plural, one {# wiederkehrende Aufgabe} other {# wiederkehrende Aufgaben}}",
+                "failed": "Die wiederkehrenden Aufgaben konnten nicht geladen werden.",
                 "next": "nächste Ausführung <when></when>",
                 "show": "Anzeigen",
                 "hide": "Ausblenden",

@@ -3246,6 +3246,7 @@
             "recurringStrip": {
                 "title": "Yinelenen görevler",
                 "count": "{count, plural, one {# yinelenen görev} other {# yinelenen görev}}",
+                "failed": "Yinelenen görevler yüklenemedi.",
                 "next": "sonraki çalıştırma <when></when>",
                 "show": "Göster",
                 "hide": "Gizle",

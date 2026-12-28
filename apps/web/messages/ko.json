@@ -3246,6 +3246,7 @@
             "recurringStrip": {
                 "title": "반복 작업",
                 "count": "{count, plural, other {반복 작업 #개}}",
+                "failed": "반복 작업을 불러오지 못했습니다.",
                 "next": "다음 실행 <when></when>",
                 "show": "표시",
                 "hide": "숨기기",

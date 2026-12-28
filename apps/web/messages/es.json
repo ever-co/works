@@ -3277,6 +3277,7 @@
             "recurringStrip": {
                 "title": "Tareas recurrentes",
                 "count": "{count, plural, one {# tarea recurrente} other {# tareas recurrentes}}",
+                "failed": "No se pudieron cargar las tareas recurrentes.",
                 "next": "siguiente ejecución <when></when>",
                 "show": "Mostrar",
                 "hide": "Ocultar",

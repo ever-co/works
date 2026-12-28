@@ -3246,6 +3246,7 @@
             "recurringStrip": {
                 "title": "Terugkerende taken",
                 "count": "{count, plural, one {# terugkerende taak} other {# terugkerende taken}}",
+                "failed": "Kon de terugkerende taken niet laden.",
                 "next": "volgende uitvoering <when></when>",
                 "show": "Tonen",
                 "hide": "Verbergen",

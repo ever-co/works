@@ -3246,6 +3246,7 @@
             "recurringStrip": {
                 "title": "Zadania cykliczne",
                 "count": "{count, plural, one {# zadanie cykliczne} few {# zadania cykliczne} many {# zadań cyklicznych} other {# zadania cyklicznego}}",
+                "failed": "Nie udało się wczytać zadań cyklicznych.",
                 "next": "następne uruchomienie <when></when>",
                 "show": "Pokaż",
                 "hide": "Ukryj",

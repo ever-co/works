@@ -3,7 +3,7 @@
 import { useId, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
-import { ChevronDown, Repeat } from 'lucide-react';
+import { AlertTriangle, ChevronDown, Repeat } from 'lucide-react';
 import { ScheduleCountdown } from '@/components/schedules/ScheduleCountdown';
 import { useCadenceText } from '@/components/schedules/use-cadence-text';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
@@ -27,6 +27,11 @@ const NEXT_RUN: Intl.DateTimeFormatOptions = {
 };
 
 const RECURRING_SCHEDULES = `${ROUTES.DASHBOARD_ACTIVITY_SCHEDULES}&source=recurring_task`;
+
+const STRIP_FRAME =
+    'rounded-lg border border-border bg-card dark:border-border-dark dark:bg-card-primary-dark';
+
+const STRIP_LINE = 'flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-1.5 text-xs';
 
 const STRIP_BUTTON =
     'inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-text-secondary hover:bg-surface-secondary dark:text-text-secondary-dark dark:hover:bg-surface-secondary-dark';
@@ -66,12 +71,8 @@ export function RecurringStrip({
     const unnamed = recurring.total - recurring.tasks.length;
 
     return (
-        <section
-            aria-label={t('title')}
-            data-testid="task-recurring-strip"
-            className="rounded-lg border border-border bg-card dark:border-border-dark dark:bg-card-primary-dark"
-        >
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-1.5 text-xs">
+        <section aria-label={t('title')} data-testid="task-recurring-strip" className={STRIP_FRAME}>
+            <div className={STRIP_LINE}>
                 <Repeat className="h-3.5 w-3.5 shrink-0 text-text-muted" aria-hidden="true" />
                 <span className="font-medium text-text dark:text-text-dark">
                     {t('count', { count: recurring.total })}
@@ -124,6 +125,24 @@ export function RecurringStrip({
                 </div>
             </div>
         </section>
+    );
+}
+
+/** The recurring Tasks could not be read. They have no cards, so the board has to say it. */
+export function RecurringStripError() {
+    const t = useTranslations('dashboard.tasksPage.recurringStrip');
+    return (
+        <div
+            role="alert"
+            data-testid="task-recurring-strip-error"
+            className={cn(STRIP_FRAME, STRIP_LINE)}
+        >
+            <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-warning" aria-hidden="true" />
+            <span className="text-text-secondary dark:text-text-secondary-dark">{t('failed')}</span>
+            <Link href={RECURRING_SCHEDULES} className={cn(STRIP_BUTTON, 'ms-auto')}>
+                {t('schedules')}
+            </Link>
+        </div>
     );
 }
 

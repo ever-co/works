@@ -3246,6 +3246,7 @@
             "recurringStrip": {
                 "title": "定期タスク",
                 "count": "{count, plural, other {定期タスク # 件}}",
+                "failed": "定期タスクを読み込めませんでした。",
                 "next": "次回の実行は<when></when>",
                 "show": "表示",
                 "hide": "隠す",

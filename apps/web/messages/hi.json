@@ -3246,6 +3246,7 @@
             "recurringStrip": {
                 "title": "आवर्ती टास्क",
                 "count": "{count, plural, one {# आवर्ती टास्क} other {# आवर्ती टास्क}}",
+                "failed": "आवर्ती टास्क लोड नहीं हो सके।",
                 "next": "अगला रन <when></when>",
                 "show": "दिखाएं",
                 "hide": "छिपाएं",

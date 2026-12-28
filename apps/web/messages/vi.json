@@ -3246,6 +3246,7 @@
             "recurringStrip": {
                 "title": "Task định kỳ",
                 "count": "{count, plural, other {# Task định kỳ}}",
+                "failed": "Không thể tải các Task định kỳ.",
                 "next": "lần chạy tiếp theo <when></when>",
                 "show": "Hiện",
                 "hide": "Ẩn",

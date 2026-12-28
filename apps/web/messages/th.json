@@ -3246,6 +3246,7 @@
             "recurringStrip": {
                 "title": "งานที่ทำซ้ำ",
                 "count": "{count, plural, other {งานที่ทำซ้ำ # งาน}}",
+                "failed": "โหลดงานที่ทำซ้ำไม่สำเร็จ",
                 "next": "รันครั้งถัดไป <when></when>",
                 "show": "แสดง",
                 "hide": "ซ่อน",

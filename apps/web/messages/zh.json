@@ -3246,6 +3246,7 @@
             "recurringStrip": {
                 "title": "定期任务",
                 "count": "{count, plural, other {# 个定期任务}}",
+                "failed": "无法加载定期任务。",
                 "next": "下次运行在<when></when>",
                 "show": "显示",
                 "hide": "隐藏",

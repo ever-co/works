@@ -42,7 +42,7 @@ import {
     TasksKanbanSkeleton,
     TasksKanbanView,
 } from './TasksKanbanView';
-import { RecurringStrip } from './RecurringStrip';
+import { RecurringStrip, RecurringStripError } from './RecurringStrip';
 import { TaskBoardWaitingCounter } from './TaskBoardWaitingCounter';
 import { TaskScopeRowMenu } from './TaskScopeRowMenu';
 import { TaskDeliveryChips } from './TaskDeliveryChips';
@@ -468,6 +468,7 @@ export function TasksList({
                     onAsCardsChange={(templates) => selectBoardOptions({ templates })}
                 />
             )}
+            {view === 'board' && recurring === null && <RecurringStripError />}
 
             {/* ── Content ─────────────────────────────────────────────────── */}
             {awaitingData ? (

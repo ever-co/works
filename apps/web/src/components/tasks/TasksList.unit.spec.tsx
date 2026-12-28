@@ -451,13 +451,22 @@ describe('TasksList — sub-tasks and recurring Tasks on the /tasks board', () =
         const { rerender } = render(show({ recurring }));
         expect(screen.queryByTestId('task-board-empty')).toBeNull();
 
+        expect(screen.queryByTestId('task-recurring-strip-error')).toBeNull();
+
         rerender(show({ recurring: null }));
         expect(screen.queryByTestId('task-board-empty')).toBeNull();
         expect(screen.queryByTestId('task-recurring-strip')).toBeNull();
+        const failure = screen.getByTestId('task-recurring-strip-error');
+        expect(failure).toHaveTextContent("Couldn't load the recurring Tasks.");
+        expect(within(failure).getByRole('link', { name: 'Open Schedules' })).toHaveAttribute(
+            'href',
+            '/activity?view=schedules&source=recurring_task',
+        );
 
         rerender(show({ recurring: { total: 0, tasks: [] } }));
         expect(screen.getByTestId('task-board-empty')).toBeTruthy();
         expect(screen.queryByTestId('task-recurring-strip')).toBeNull();
+        expect(screen.queryByTestId('task-recurring-strip-error')).toBeNull();
     });
 });
 
