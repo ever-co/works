@@ -107,19 +107,27 @@ export function NotificationsClient({
                 <div
                     role="group"
                     aria-label={t('filter.label')}
-                    className="flex items-center gap-2"
+                    className="flex items-center gap-0.5 rounded-lg border border-border bg-surface p-0.5 dark:border-border-dark dark:bg-surface-dark"
                 >
-                    {[false, true].map((unreadOnly) => (
-                        <Button
-                            key={String(unreadOnly)}
-                            size="sm"
-                            variant={view.unreadOnly === unreadOnly ? 'primary' : 'secondary'}
-                            aria-pressed={view.unreadOnly === unreadOnly}
-                            onClick={() => openView({ ...view, unreadOnly })}
-                        >
-                            {unreadOnly ? t('filter.unread') : t('filter.all')}
-                        </Button>
-                    ))}
+                    {[false, true].map((unreadOnly) => {
+                        const isChosen = view.unreadOnly === unreadOnly;
+                        return (
+                            <button
+                                key={String(unreadOnly)}
+                                type="button"
+                                aria-pressed={isChosen}
+                                onClick={() => openView({ ...view, unreadOnly })}
+                                className={cn(
+                                    'cursor-pointer rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors',
+                                    isChosen
+                                        ? 'bg-card text-text shadow-sm dark:bg-card-primary-dark dark:text-text-dark'
+                                        : 'text-text-muted hover:text-text-secondary dark:text-text-muted-dark dark:hover:text-text-secondary-dark',
+                                )}
+                            >
+                                {unreadOnly ? t('filter.unread') : t('filter.all')}
+                            </button>
+                        );
+                    })}
                 </div>
                 <Select
                     size="sm"
