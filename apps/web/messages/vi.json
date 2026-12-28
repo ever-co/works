@@ -3404,7 +3404,8 @@
                 "hints": {
                     "assignees": "Người bạn thêm sẽ nhận thông báo và có thể mở, di chuyển Task này, kể cả khi Task ở chế độ riêng tư.",
                     "reviewers": "Người bạn thêm có thể mở và di chuyển Task này, kể cả khi Task ở chế độ riêng tư.",
-                    "approvers": "Task này chờ họ phê duyệt rồi mới chuyển sang Hoàn thành được. Người bạn thêm có thể mở Task, kể cả khi Task ở chế độ riêng tư."
+                    "approvers": "Task này chờ họ phê duyệt rồi mới chuyển sang Hoàn thành được. Người bạn thêm có thể mở Task, kể cả khi Task ở chế độ riêng tư.",
+                    "agentApprovers": "Agent chỉ có thể phê duyệt Task có pull request, và không bao giờ phê duyệt công việc của chính mình."
                 },
                 "states": {
                     "waiting": "Đang chờ",

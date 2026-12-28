@@ -3404,7 +3404,8 @@
                 "hints": {
                     "assignees": "La persona che aggiungi riceve un avviso e può aprire e spostare questo Task, anche se è privato.",
                     "reviewers": "La persona che aggiungi può aprire e spostare questo Task, anche se è privato.",
-                    "approvers": "Questo Task aspetta la loro approvazione prima di poter passare a Completato. La persona che aggiungi può aprirlo, anche se è privato."
+                    "approvers": "Questo Task aspetta la loro approvazione prima di poter passare a Completato. La persona che aggiungi può aprirlo, anche se è privato.",
+                    "agentApprovers": "Un Agente può approvare solo un Task che ha una pull request, e mai il proprio lavoro."
                 },
                 "states": {
                     "waiting": "In attesa",

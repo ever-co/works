@@ -3404,7 +3404,8 @@
                 "hints": {
                     "assignees": "Eklediğiniz kişi bildirim alır ve özel olsa bile bu Görevi açıp taşıyabilir.",
                     "reviewers": "Eklediğiniz kişi, özel olsa bile bu Görevi açıp taşıyabilir.",
-                    "approvers": "Bu Görev, Tamamlandı durumuna geçmeden önce onların onayını bekler. Eklediğiniz kişi, özel olsa bile Görevi açabilir."
+                    "approvers": "Bu Görev, Tamamlandı durumuna geçmeden önce onların onayını bekler. Eklediğiniz kişi, özel olsa bile Görevi açabilir.",
+                    "agentApprovers": "Bir Ajan yalnızca pull request'i olan bir Görevi onaylayabilir, kendi işini asla onaylayamaz."
                 },
                 "states": {
                     "waiting": "Bekliyor",

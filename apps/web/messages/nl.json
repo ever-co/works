@@ -3404,7 +3404,8 @@
                 "hints": {
                     "assignees": "Wie je toevoegt, krijgt een melding en kan deze Taak openen en verplaatsen, ook als deze privé is.",
                     "reviewers": "Wie je toevoegt, kan deze Taak openen en verplaatsen, ook als deze privé is.",
-                    "approvers": "Deze Taak wacht op hun goedkeuring voordat deze naar Klaar kan. Wie je toevoegt, kan de Taak openen, ook als deze privé is."
+                    "approvers": "Deze Taak wacht op hun goedkeuring voordat deze naar Klaar kan. Wie je toevoegt, kan de Taak openen, ook als deze privé is.",
+                    "agentApprovers": "Een Agent kan alleen een Taak met een pull request goedkeuren, en nooit het eigen werk."
                 },
                 "states": {
                     "waiting": "Wacht",

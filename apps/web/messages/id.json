@@ -3404,7 +3404,8 @@
                 "hints": {
                     "assignees": "Orang yang Anda tambahkan mendapat pemberitahuan serta dapat membuka dan memindahkan Tugas ini, meskipun bersifat pribadi.",
                     "reviewers": "Orang yang Anda tambahkan dapat membuka dan memindahkan Tugas ini, meskipun bersifat pribadi.",
-                    "approvers": "Tugas ini menunggu persetujuan mereka sebelum dapat dipindahkan ke Selesai. Orang yang Anda tambahkan dapat membukanya, meskipun bersifat pribadi."
+                    "approvers": "Tugas ini menunggu persetujuan mereka sebelum dapat dipindahkan ke Selesai. Orang yang Anda tambahkan dapat membukanya, meskipun bersifat pribadi.",
+                    "agentApprovers": "Agen hanya dapat menyetujui Tugas yang memiliki pull request, dan tidak pernah pekerjaannya sendiri."
                 },
                 "states": {
                     "waiting": "Menunggu",

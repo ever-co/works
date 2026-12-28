@@ -3404,7 +3404,8 @@
                 "hints": {
                     "assignees": "A pessoa que você adiciona recebe um aviso e pode abrir e mover esta tarefa, mesmo que seja privada.",
                     "reviewers": "A pessoa que você adiciona pode abrir e mover esta tarefa, mesmo que seja privada.",
-                    "approvers": "Esta tarefa espera pela aprovação deles antes de poder ir para Concluído. A pessoa que você adiciona pode abri-la, mesmo que seja privada."
+                    "approvers": "Esta tarefa espera pela aprovação deles antes de poder ir para Concluído. A pessoa que você adiciona pode abri-la, mesmo que seja privada.",
+                    "agentApprovers": "Um Agente só pode aprovar uma tarefa que tenha um pull request, e nunca o próprio trabalho."
                 },
                 "states": {
                     "waiting": "Aguardando",

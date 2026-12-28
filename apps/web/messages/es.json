@@ -3435,7 +3435,8 @@
                 "hints": {
                     "assignees": "La persona que añadas recibe un aviso y puede abrir y mover esta Tarea, aunque sea privada.",
                     "reviewers": "La persona que añadas puede abrir y mover esta Tarea, aunque sea privada.",
-                    "approvers": "Esta Tarea espera su aprobación antes de poder pasar a Hecho. La persona que añadas puede abrirla, aunque sea privada."
+                    "approvers": "Esta Tarea espera su aprobación antes de poder pasar a Hecho. La persona que añadas puede abrirla, aunque sea privada.",
+                    "agentApprovers": "Un Agente solo puede aprobar una Tarea que tenga una pull request, y nunca su propio trabajo."
                 },
                 "states": {
                     "waiting": "En espera",

@@ -3435,7 +3435,8 @@
                 "hints": {
                     "assignees": "La personne que vous ajoutez reçoit une notification et peut ouvrir et déplacer cette Tâche, même si elle est privée.",
                     "reviewers": "La personne que vous ajoutez peut ouvrir et déplacer cette Tâche, même si elle est privée.",
-                    "approvers": "Cette Tâche attend leur approbation avant de pouvoir passer à Terminé. La personne que vous ajoutez peut l'ouvrir, même si elle est privée."
+                    "approvers": "Cette Tâche attend leur approbation avant de pouvoir passer à Terminé. La personne que vous ajoutez peut l'ouvrir, même si elle est privée.",
+                    "agentApprovers": "Un Agent ne peut approuver qu'une Tâche qui a une pull request, et jamais son propre travail."
                 },
                 "states": {
                     "waiting": "En attente",

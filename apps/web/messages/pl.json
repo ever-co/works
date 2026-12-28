@@ -3404,7 +3404,8 @@
                 "hints": {
                     "assignees": "Dodana osoba dostaje powiadomienie i może otwierać oraz przenosić to zadanie, nawet gdy jest prywatne.",
                     "reviewers": "Dodana osoba może otwierać i przenosić to zadanie, nawet gdy jest prywatne.",
-                    "approvers": "To zadanie czeka na ich zatwierdzenie, zanim będzie mogło przejść do kolumny Zrobione. Dodana osoba może je otwierać, nawet gdy jest prywatne."
+                    "approvers": "To zadanie czeka na ich zatwierdzenie, zanim będzie mogło przejść do kolumny Zrobione. Dodana osoba może je otwierać, nawet gdy jest prywatne.",
+                    "agentApprovers": "Agent może zatwierdzić tylko zadanie, które ma pull request, i nigdy własnej pracy."
                 },
                 "states": {
                     "waiting": "Oczekuje",
