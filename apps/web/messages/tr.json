@@ -15796,6 +15796,79 @@
                 "filterGroup": "Grubu filtrele",
                 "removeFilter": "Filtreyi kaldır",
                 "close": "Kapat"
+            },
+            "stateful": {
+                "commands": {
+                    "pauseAgent": "Ajanı duraklat",
+                    "resumeAgent": "Ajanı sürdür",
+                    "runAgent": "Ajanı şimdi çalıştır",
+                    "pauseMission": "Misyonu duraklat",
+                    "resumeMission": "Misyonu sürdür",
+                    "runWorkSchedule": "Work programını şimdi çalıştır",
+                    "runTask": "Görevi çalıştır"
+                },
+                "aliases": {
+                    "pauseAgent": "ajanı durdur, ajanı beklet, ajanı askıya al",
+                    "resumeAgent": "ajana devam et, ajanı yeniden başlat, duraklatmayı kaldır",
+                    "runAgent": "ajanı başlat, ajanı tetikle, ajanı harekete geçir",
+                    "pauseMission": "misyonu durdur, misyonu beklet, misyonu askıya al",
+                    "resumeMission": "misyona devam et, misyonu yeniden başlat, duraklatmayı kaldır",
+                    "runWorkSchedule": "work güncelle, güncellemeyi başlat, otomasyon",
+                    "runTask": "görevi başlat, görevi yürüt, göreve başla"
+                },
+                "questions": {
+                    "agent": "Hangi ajan?",
+                    "mission": "Hangi misyon?",
+                    "work": "Hangi Work?",
+                    "task": "Hangi görev?"
+                },
+                "reasons": {
+                    "ownerOnly": "Sahip erişimi gerekir",
+                    "editorOnly": "Editör erişimi gerekir",
+                    "alreadyPaused": "Zaten duraklatıldı",
+                    "notPaused": "Duraklatılmadı",
+                    "notActivated": "Henüz etkinleştirilmedi",
+                    "alreadyRunning": "Zaten çalışıyor",
+                    "resumeFirst": "Önce sürdürün",
+                    "notActive": "Etkin değil",
+                    "completed": "Zaten tamamlandı",
+                    "noSchedule": "Program yok",
+                    "schedulePaused": "Program duraklatıldı",
+                    "workPaused": "Work duraklatıldı",
+                    "offline": "Çevrimdışısınız"
+                },
+                "titles": {
+                    "pause": "{name} duraklatılsın mı?",
+                    "resume": "{name} sürdürülsün mü?",
+                    "run": "{name} şimdi çalıştırılsın mı?",
+                    "runSchedule": "{name} programı şimdi çalıştırılsın mı?"
+                },
+                "effects": {
+                    "pauseAgent": "Süren çalıştırma önce tamamlanır. Ardından siz sürdürene kadar ajan yeni bir şey başlatmaz.",
+                    "resumeAgent": "Ajan yeniden iş alır. Duraklatma sırasında bekleyenler, en eskisinden başlayarak şimdi başlar.",
+                    "runAgent": "Ajan, programı ne olursa olsun hemen bir çalıştırma başlatır. Bir çalıştırma ücretli olabilir.",
+                    "pauseMission": "Siz sürdürene kadar misyon yeni bir şey başlatmaz. Fikirleri ve Work’leri olduğu gibi kalır.",
+                    "resumeMission": "Misyon yeniden etkin olur ve kaldığı yerden devam eder.",
+                    "runWorkSchedule": "Bu Work’ün planlanmış güncellemesi hemen başlar. Ücretli olabilir.",
+                    "runTask": "Bu görevin ajanı hemen üzerinde çalışmaya başlar. Bir çalıştırma ücretli olabilir."
+                },
+                "actions": {
+                    "pause": "Duraklat",
+                    "resume": "Sürdür",
+                    "run": "Şimdi çalıştır",
+                    "cancel": "İptal"
+                },
+                "done": {
+                    "pause": "{name} duraklatıldı.",
+                    "resume": "{name} yeniden etkin.",
+                    "run": "{name} çalıştırması başladı.",
+                    "runSchedule": "{name} güncellemesi başladı."
+                },
+                "refused": "{name} için hiçbir şey değişmedi",
+                "back": "Geri",
+                "choose": "Seç",
+                "tryAgain": "Yeniden dene",
+                "typeToFindMore": "Tümü gösterilmiyor. Diğerlerini bulmak için bir ad yazın."
             }
         },
         "licenceNotice": {

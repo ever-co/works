@@ -15796,6 +15796,79 @@
                 "filterGroup": "Groep filteren",
                 "removeFilter": "Filter verwijderen",
                 "close": "Sluiten"
+            },
+            "stateful": {
+                "commands": {
+                    "pauseAgent": "Agent pauzeren",
+                    "resumeAgent": "Agent hervatten",
+                    "runAgent": "Agent nu uitvoeren",
+                    "pauseMission": "Missie pauzeren",
+                    "resumeMission": "Missie hervatten",
+                    "runWorkSchedule": "Planning van een Work nu uitvoeren",
+                    "runTask": "Taak uitvoeren"
+                },
+                "aliases": {
+                    "pauseAgent": "agent stoppen, agent stilzetten, agent onderbreken",
+                    "resumeAgent": "agent weer starten, agent laten doorgaan, pauze opheffen",
+                    "runAgent": "agent starten, agent aanzetten, agent activeren voor een run",
+                    "pauseMission": "missie stoppen, missie stilzetten, missie onderbreken",
+                    "resumeMission": "missie weer starten, missie laten doorgaan, pauze opheffen",
+                    "runWorkSchedule": "work bijwerken, update starten, automatisering starten",
+                    "runTask": "taak starten, taak laten lopen, taak in gang zetten"
+                },
+                "questions": {
+                    "agent": "Welke agent?",
+                    "mission": "Welke missie?",
+                    "work": "Welk Work?",
+                    "task": "Welke taak?"
+                },
+                "reasons": {
+                    "ownerOnly": "Alleen voor de eigenaar",
+                    "editorOnly": "Alleen voor redacteuren",
+                    "alreadyPaused": "Al gepauzeerd",
+                    "notPaused": "Niet gepauzeerd",
+                    "notActivated": "Nog niet geactiveerd",
+                    "alreadyRunning": "Loopt al",
+                    "resumeFirst": "Eerst hervatten",
+                    "notActive": "Niet actief",
+                    "completed": "Al voltooid",
+                    "noSchedule": "Geen planning",
+                    "schedulePaused": "Planning is gepauzeerd",
+                    "workPaused": "Work is gepauzeerd",
+                    "offline": "Je bent offline"
+                },
+                "titles": {
+                    "pause": "{name} pauzeren?",
+                    "resume": "{name} hervatten?",
+                    "run": "{name} nu uitvoeren?",
+                    "runSchedule": "De planning van {name} nu uitvoeren?"
+                },
+                "effects": {
+                    "pauseAgent": "Een lopende run wordt eerst afgemaakt. Daarna begint de agent niets nieuws tot je hem hervat.",
+                    "resumeAgent": "De agent neemt weer werk aan. Wat tijdens de pauze wachtte, begint nu, het oudste eerst.",
+                    "runAgent": "De agent start meteen één run, los van zijn planning. Een run kan geld kosten.",
+                    "pauseMission": "De missie begint niets nieuws tot je haar hervat. De ideeën en Works ervan blijven zoals ze zijn.",
+                    "resumeMission": "De missie is weer actief en gaat verder waar ze was gestopt.",
+                    "runWorkSchedule": "De geplande update van dit Work begint meteen. Dat kan geld kosten.",
+                    "runTask": "De agent van deze taak gaat er meteen mee aan de slag. Een run kan geld kosten."
+                },
+                "actions": {
+                    "pause": "Pauzeren",
+                    "resume": "Hervatten",
+                    "run": "Nu uitvoeren",
+                    "cancel": "Annuleren"
+                },
+                "done": {
+                    "pause": "{name} is gepauzeerd.",
+                    "resume": "{name} is weer actief.",
+                    "run": "De run van {name} is begonnen.",
+                    "runSchedule": "De update van {name} is begonnen."
+                },
+                "refused": "Er is niets veranderd aan {name}",
+                "back": "Terug",
+                "choose": "Kiezen",
+                "tryAgain": "Opnieuw proberen",
+                "typeToFindMore": "Niet alles wordt getoond. Typ een naam om de rest te vinden."
             }
         },
         "licenceNotice": {

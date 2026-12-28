@@ -15796,6 +15796,79 @@
                 "filterGroup": "按组筛选",
                 "removeFilter": "移除筛选",
                 "close": "关闭"
+            },
+            "stateful": {
+                "commands": {
+                    "pauseAgent": "暂停智能体",
+                    "resumeAgent": "恢复智能体",
+                    "runAgent": "立即运行智能体",
+                    "pauseMission": "暂停使命",
+                    "resumeMission": "恢复使命",
+                    "runWorkSchedule": "立即运行 Work 的计划",
+                    "runTask": "运行任务"
+                },
+                "aliases": {
+                    "pauseAgent": "停止智能体, 停用智能体, 让智能体停下",
+                    "resumeAgent": "继续智能体, 重新启动智能体, 取消暂停智能体",
+                    "runAgent": "启动智能体, 触发智能体, 执行智能体",
+                    "pauseMission": "停止使命, 停用使命, 让使命停下",
+                    "resumeMission": "继续使命, 重新启动使命, 取消暂停使命",
+                    "runWorkSchedule": "立即更新 work, 开始更新, 自动化",
+                    "runTask": "启动任务, 执行任务, 开始任务"
+                },
+                "questions": {
+                    "agent": "哪个智能体？",
+                    "mission": "哪个使命？",
+                    "work": "哪个 Work？",
+                    "task": "哪个任务？"
+                },
+                "reasons": {
+                    "ownerOnly": "需要所有者权限",
+                    "editorOnly": "需要编辑者权限",
+                    "alreadyPaused": "已暂停",
+                    "notPaused": "未暂停",
+                    "notActivated": "尚未激活",
+                    "alreadyRunning": "已在运行",
+                    "resumeFirst": "请先恢复",
+                    "notActive": "未处于活动状态",
+                    "completed": "已完成",
+                    "noSchedule": "没有计划",
+                    "schedulePaused": "计划已暂停",
+                    "workPaused": "Work 已暂停",
+                    "offline": "您处于离线状态"
+                },
+                "titles": {
+                    "pause": "暂停“{name}”？",
+                    "resume": "恢复“{name}”？",
+                    "run": "立即运行“{name}”？",
+                    "runSchedule": "立即运行“{name}”的计划？"
+                },
+                "effects": {
+                    "pauseAgent": "正在进行的运行会先完成。之后，在您恢复之前，智能体不会开始任何新的工作。",
+                    "resumeAgent": "智能体会重新接受工作。暂停期间等待的工作现在开始，从最早的开始。",
+                    "runAgent": "无论计划如何，智能体都会立即开始一次运行。运行可能产生费用。",
+                    "pauseMission": "在您恢复之前，使命不会开始任何新的工作。它的想法和 Work 保持不变。",
+                    "resumeMission": "使命会重新激活，并从停下的地方继续。",
+                    "runWorkSchedule": "此 Work 的计划更新会立即开始。可能产生费用。",
+                    "runTask": "此任务的智能体会立即开始处理。运行可能产生费用。"
+                },
+                "actions": {
+                    "pause": "暂停",
+                    "resume": "恢复",
+                    "run": "立即运行",
+                    "cancel": "取消"
+                },
+                "done": {
+                    "pause": "“{name}”已暂停。",
+                    "resume": "“{name}”已重新激活。",
+                    "run": "“{name}”已开始运行。",
+                    "runSchedule": "“{name}”已开始更新。"
+                },
+                "refused": "“{name}”没有任何变化",
+                "back": "返回",
+                "choose": "选择",
+                "tryAgain": "重试",
+                "typeToFindMore": "未全部显示。输入名称可查找其他内容。"
             }
         },
         "licenceNotice": {

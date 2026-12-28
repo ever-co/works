@@ -5131,6 +5131,79 @@
                 "switchWork": "change work, go to work, open work",
                 "signOut": "log out, logout, sign off",
                 "openAppLauncher": "launcher, apps, switch app, app launcher"
+            },
+            "stateful": {
+                "commands": {
+                    "pauseAgent": "Pause Agent",
+                    "resumeAgent": "Resume Agent",
+                    "runAgent": "Run Agent now",
+                    "pauseMission": "Pause Mission",
+                    "resumeMission": "Resume Mission",
+                    "runWorkSchedule": "Run Work schedule now",
+                    "runTask": "Run Task"
+                },
+                "aliases": {
+                    "pauseAgent": "stop agent, halt agent, hold agent, suspend agent",
+                    "resumeAgent": "unpause agent, continue agent, restart agent, wake agent",
+                    "runAgent": "start agent, trigger agent, launch agent, heartbeat",
+                    "pauseMission": "stop mission, halt mission, hold mission, suspend mission",
+                    "resumeMission": "unpause mission, continue mission, restart mission",
+                    "runWorkSchedule": "update work now, start work update, refresh work, run automation",
+                    "runTask": "start task, launch task, execute task, dispatch task"
+                },
+                "questions": {
+                    "agent": "Which Agent?",
+                    "mission": "Which Mission?",
+                    "work": "Which Work?",
+                    "task": "Which Task?"
+                },
+                "reasons": {
+                    "ownerOnly": "Needs owner access",
+                    "editorOnly": "Needs editor access",
+                    "alreadyPaused": "Already paused",
+                    "notPaused": "Not paused",
+                    "notActivated": "Not activated yet",
+                    "alreadyRunning": "Already running",
+                    "resumeFirst": "Resume it first",
+                    "notActive": "Not active",
+                    "completed": "Already completed",
+                    "noSchedule": "No schedule",
+                    "schedulePaused": "Schedule is paused",
+                    "workPaused": "Work is paused",
+                    "offline": "You're offline"
+                },
+                "titles": {
+                    "pause": "Pause {name}?",
+                    "resume": "Resume {name}?",
+                    "run": "Run {name} now?",
+                    "runSchedule": "Run the schedule of {name} now?"
+                },
+                "effects": {
+                    "pauseAgent": "A run in progress finishes first. After that, the Agent starts nothing new until you resume it.",
+                    "resumeAgent": "The Agent takes on work again. What waited during the pause starts now, oldest first.",
+                    "runAgent": "The Agent starts one run right away, whatever its schedule. A run can cost money.",
+                    "pauseMission": "The Mission starts nothing new until you resume it. Its Ideas and Works stay as they are.",
+                    "resumeMission": "The Mission is active again and goes on from where it stopped.",
+                    "runWorkSchedule": "The scheduled update of this Work starts right away. It can cost money.",
+                    "runTask": "The Agent of this Task starts working on it right away. A run can cost money."
+                },
+                "actions": {
+                    "pause": "Pause",
+                    "resume": "Resume",
+                    "run": "Run now",
+                    "cancel": "Cancel"
+                },
+                "done": {
+                    "pause": "{name} is paused.",
+                    "resume": "{name} is active again.",
+                    "run": "The run of {name} has started.",
+                    "runSchedule": "The update of {name} has started."
+                },
+                "refused": "Nothing changed for {name}",
+                "back": "Back",
+                "choose": "Choose",
+                "tryAgain": "Try again",
+                "typeToFindMore": "Not all are shown. Type a name to find the others."
             }
         },
         "schedules": {

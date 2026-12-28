@@ -15796,6 +15796,79 @@
                 "filterGroup": "Filtra gruppo",
                 "removeFilter": "Rimuovi filtro",
                 "close": "Chiudi"
+            },
+            "stateful": {
+                "commands": {
+                    "pauseAgent": "Metti in pausa un agente",
+                    "resumeAgent": "Riprendi un agente",
+                    "runAgent": "Esegui un agente ora",
+                    "pauseMission": "Metti in pausa una missione",
+                    "resumeMission": "Riprendi una missione",
+                    "runWorkSchedule": "Esegui ora la programmazione di un Work",
+                    "runTask": "Esegui un task"
+                },
+                "aliases": {
+                    "pauseAgent": "ferma agente, sospendi agente, pausa agente, blocca agente",
+                    "resumeAgent": "riattiva agente, continua agente, togli la pausa agente",
+                    "runAgent": "avvia agente, lancia agente, fai partire agente",
+                    "pauseMission": "ferma missione, sospendi missione, pausa missione",
+                    "resumeMission": "riattiva missione, continua missione, togli la pausa missione",
+                    "runWorkSchedule": "aggiorna work ora, avvia aggiornamento, automazione",
+                    "runTask": "avvia task, lancia task, fai partire task"
+                },
+                "questions": {
+                    "agent": "Quale agente?",
+                    "mission": "Quale missione?",
+                    "work": "Quale Work?",
+                    "task": "Quale task?"
+                },
+                "reasons": {
+                    "ownerOnly": "Serve l’accesso da proprietario",
+                    "editorOnly": "Serve l’accesso da editor",
+                    "alreadyPaused": "Già in pausa",
+                    "notPaused": "Non in pausa",
+                    "notActivated": "Non ancora attivato",
+                    "alreadyRunning": "Già in esecuzione",
+                    "resumeFirst": "Prima va ripreso",
+                    "notActive": "Non in attività",
+                    "completed": "Già completata",
+                    "noSchedule": "Nessuna programmazione",
+                    "schedulePaused": "Programmazione in pausa",
+                    "workPaused": "Work in pausa",
+                    "offline": "Sei offline"
+                },
+                "titles": {
+                    "pause": "Mettere in pausa {name}?",
+                    "resume": "Riprendere {name}?",
+                    "run": "Eseguire {name} ora?",
+                    "runSchedule": "Eseguire ora la programmazione di {name}?"
+                },
+                "effects": {
+                    "pauseAgent": "L’esecuzione in corso finisce prima. Poi l’agente non inizia nulla di nuovo finché non lo riprendi.",
+                    "resumeAgent": "L’agente accetta di nuovo lavoro. Ciò che attendeva durante la pausa inizia ora, dal più vecchio.",
+                    "runAgent": "L’agente avvia subito un’esecuzione, qualunque sia la sua programmazione. Un’esecuzione può costare denaro.",
+                    "pauseMission": "La missione non inizia nulla di nuovo finché non la riprendi. Le sue idee e i suoi Works restano come sono.",
+                    "resumeMission": "La missione è di nuovo attiva e continua da dove si era fermata.",
+                    "runWorkSchedule": "L’aggiornamento programmato di questo Work inizia subito. Può costare denaro.",
+                    "runTask": "L’agente di questo task inizia subito a lavorarci. Un’esecuzione può costare denaro."
+                },
+                "actions": {
+                    "pause": "Metti in pausa",
+                    "resume": "Riprendi",
+                    "run": "Esegui ora",
+                    "cancel": "Annulla"
+                },
+                "done": {
+                    "pause": "{name} è in pausa.",
+                    "resume": "{name} è di nuovo in attività.",
+                    "run": "L’esecuzione di {name} è iniziata.",
+                    "runSchedule": "L’aggiornamento di {name} è iniziato."
+                },
+                "refused": "Nulla è cambiato per {name}",
+                "back": "Indietro",
+                "choose": "Scegli",
+                "tryAgain": "Riprova",
+                "typeToFindMore": "Non sono mostrati tutti. Scrivi un nome per trovare gli altri."
             }
         },
         "licenceNotice": {

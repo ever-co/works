@@ -15795,6 +15795,79 @@
                 "filterGroup": "Filtrar grupo",
                 "removeFilter": "Quitar filtro",
                 "close": "Cerrar"
+            },
+            "stateful": {
+                "commands": {
+                    "pauseAgent": "Pausar agente",
+                    "resumeAgent": "Reanudar agente",
+                    "runAgent": "Ejecutar agente ahora",
+                    "pauseMission": "Pausar misión",
+                    "resumeMission": "Reanudar misión",
+                    "runWorkSchedule": "Ejecutar la programación de un Work ahora",
+                    "runTask": "Ejecutar tarea"
+                },
+                "aliases": {
+                    "pauseAgent": "detener agente, parar agente, suspender agente",
+                    "resumeAgent": "continuar agente, reactivar agente, quitar la pausa del agente",
+                    "runAgent": "iniciar agente, lanzar agente, arrancar agente",
+                    "pauseMission": "detener misión, parar misión, suspender misión",
+                    "resumeMission": "continuar misión, reactivar misión, quitar la pausa de la misión",
+                    "runWorkSchedule": "actualizar work ahora, iniciar actualización, automatización",
+                    "runTask": "iniciar tarea, lanzar tarea, empezar tarea"
+                },
+                "questions": {
+                    "agent": "¿Qué agente?",
+                    "mission": "¿Qué misión?",
+                    "work": "¿Qué Work?",
+                    "task": "¿Qué tarea?"
+                },
+                "reasons": {
+                    "ownerOnly": "Requiere acceso de propietario",
+                    "editorOnly": "Requiere acceso de editor",
+                    "alreadyPaused": "Ya está en pausa",
+                    "notPaused": "No está en pausa",
+                    "notActivated": "Aún sin activar",
+                    "alreadyRunning": "Ya está en ejecución",
+                    "resumeFirst": "Reanúdalo primero",
+                    "notActive": "No está en marcha",
+                    "completed": "Ya está completada",
+                    "noSchedule": "Sin programación",
+                    "schedulePaused": "La programación está en pausa",
+                    "workPaused": "El Work está en pausa",
+                    "offline": "No tienes conexión"
+                },
+                "titles": {
+                    "pause": "¿Pausar {name}?",
+                    "resume": "¿Reanudar {name}?",
+                    "run": "¿Ejecutar {name} ahora?",
+                    "runSchedule": "¿Ejecutar ahora la programación de {name}?"
+                },
+                "effects": {
+                    "pauseAgent": "La ejecución en curso termina primero. Después, el agente no empieza nada nuevo hasta que lo reanudes.",
+                    "resumeAgent": "El agente vuelve a aceptar trabajo. Lo que esperaba durante la pausa empieza ahora, lo más antiguo primero.",
+                    "runAgent": "El agente inicia una ejecución de inmediato, sea cual sea su programación. Una ejecución puede costar dinero.",
+                    "pauseMission": "La misión no empieza nada nuevo hasta que la reanudes. Sus ideas y Works se quedan como están.",
+                    "resumeMission": "La misión vuelve a estar activa y sigue desde donde se detuvo.",
+                    "runWorkSchedule": "La actualización programada de este Work empieza de inmediato. Puede costar dinero.",
+                    "runTask": "El agente de esta tarea empieza a trabajar en ella de inmediato. Una ejecución puede costar dinero."
+                },
+                "actions": {
+                    "pause": "Pausar",
+                    "resume": "Reanudar",
+                    "run": "Ejecutar ahora",
+                    "cancel": "Cancelar"
+                },
+                "done": {
+                    "pause": "{name} está en pausa.",
+                    "resume": "{name} vuelve a estar en marcha.",
+                    "run": "La ejecución de {name} ha empezado.",
+                    "runSchedule": "La actualización de {name} ha empezado."
+                },
+                "refused": "Nada ha cambiado en {name}",
+                "back": "Atrás",
+                "choose": "Elegir",
+                "tryAgain": "Reintentar",
+                "typeToFindMore": "No se muestran todos. Escribe un nombre para encontrar los demás."
             }
         },
         "licenceNotice": {
