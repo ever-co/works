@@ -48,19 +48,19 @@ export function validMessage(value: ChatMessage) {
 
 export const denied = () => new Error('Protected answer unavailable');
 
-function epoch(value: number | undefined): value is number {
+function epoch(value: unknown): value is number {
     return typeof value === 'number' && Number.isSafeInteger(value) && value > 0;
 }
 
 /** Missing, hidden or computed values are not an authoritative snapshot. */
-function field<T extends object, K extends keyof T>(input: T, key: K): T[K] {
+function field(input: object, key: string): unknown {
     const property = Object.getOwnPropertyDescriptor(input, key);
     if (!property?.enumerable || !Object.hasOwn(property, 'value')) throw denied();
-    return property.value as T[K];
+    return property.value;
 }
 
-function grantEpochs(input: ChatAuthority['grants']) {
-    if (!input || typeof input !== 'object') throw denied();
+function grantEpochs(input: unknown) {
+    if (input === null || typeof input !== 'object' || Array.isArray(input)) throw denied();
     const prototype = Object.getPrototypeOf(input);
     // A structured clone can have another realm's Object.prototype.
     if (
@@ -79,8 +79,8 @@ function grantEpochs(input: ChatAuthority['grants']) {
     return grants;
 }
 
-export function authority(member: ChatMember, value: ChatAuthority): ChatAuthority {
-    if (!value || typeof value !== 'object') throw denied();
+export function authority(member: ChatMember, value: unknown): ChatAuthority {
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) throw denied();
     const tieEpoch = field(value, 'tieEpoch');
     const membershipEpoch = field(value, 'membershipEpoch');
     const sendChoicesVersion = field(value, 'sendChoicesVersion');
