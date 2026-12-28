@@ -73,4 +73,15 @@ describe('KbDocumentHeader', () => {
         expect(titleInput().value).toBe('Our voice');
         expect(screen.getByTestId('kb-workbench-header-error').textContent).not.toBe('');
     });
+
+    it('takes the notice away when an emptied title goes back to the saved one', async () => {
+        updateActionMock.mockResolvedValueOnce({ success: false, problem: 'locked' });
+        render(<KbDocumentHeader workId="work-1" document={DOCUMENT} />);
+        await rename('Our voice');
+
+        await rename('');
+
+        expect(titleInput().value).toBe('Brand voice');
+        expect(screen.queryByTestId('kb-workbench-header-error')).toBeNull();
+    });
 });

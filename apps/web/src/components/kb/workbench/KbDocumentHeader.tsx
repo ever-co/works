@@ -54,6 +54,7 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
     }, [document.id, document.title, document.path]);
 
     const saveTitle = () => {
+        setError(null);
         const trimmed = title.trim();
         if (trimmed.length === 0) {
             // Don't persist an empty title — revert to the last saved
@@ -62,7 +63,6 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
             setTitle(savedTitle);
             return;
         }
-        setError(null);
         if (trimmed === savedTitle) return;
         startTransition(async () => {
             const result = await saveDocument({ title: trimmed });
