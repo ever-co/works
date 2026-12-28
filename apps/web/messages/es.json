@@ -6962,7 +6962,7 @@
                     },
                     "accountBudgets": {
                         "title": "Presupuestos de toda la cuenta",
-                        "description": "Límite opcional del gasto total de todos los Works, Ideas y Misiones de tu cuenta en cada mes natural. Recibes un aviso al 80 % y al 100 %. Si no permites superar el límite, al alcanzarlo se detienen las llamadas de IA, la generación de Ideas, la construcción automática y las ejecuciones de agentes en la nube hasta el mes siguiente o hasta que lo aumentes."
+                        "description": "Límite opcional del gasto total de todos los Works, Ideas y Misiones de tu cuenta en cada mes natural. Recibes un aviso al 80 % y al 100 %. Si no permites superar el límite, al alcanzarlo se detienen las llamadas de IA, la generación de Ideas, la construcción automática y las ejecuciones de agentes en la nube hasta el mes siguiente o hasta que lo aumentes."
                     }
                 },
                 "fields": {
@@ -7950,7 +7950,7 @@
                 "reference": "Los precios fijos de abajo son una referencia, no el cobro. Cada ejecución se cobra por lo que costó realmente al proveedor, convertido en créditos.",
                 "charged": "Los precios fijos de abajo son los que se te cobran. Un resultado en caché o una llamada fallida no cuestan nada.",
                 "conversion": "Cuando un proveedor cobra {amount} por una llamada, se descuentan {credits}.",
-                "conversionWithMargin": "Cuando un proveedor cobra {amount} por una llamada, se descuentan {credits}, incluido un margen de servicio del {margin} %.",
+                "conversionWithMargin": "Cuando un proveedor cobra {amount} por una llamada, se descuentan {credits}, incluido un margen de servicio del {margin} %.",
                 "providerCost": "Lo que cobra el proveedor",
                 "ownAccounts": "Las llamadas con tus propias claves o en tus propios equipos nunca gastan créditos.",
                 "earlierVersions": "Las llamadas hechas con una versión anterior conservan el precio que tenían entonces.",

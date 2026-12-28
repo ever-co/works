@@ -6962,7 +6962,7 @@
                     },
                     "accountBudgets": {
                         "title": "Budgets à l’échelle du compte",
-                        "description": "Plafond facultatif des dépenses totales de tous les Works, Idées et Missions de votre compte, par mois civil. Vous recevez une notification à 80 % et à 100 %. Si le dépassement n’est pas autorisé, les appels à l’IA, la génération d’Idées, la construction automatique et les exécutions d’agents dans le cloud s’arrêtent au plafond, jusqu’au mois suivant ou jusqu’à ce que vous le releviez."
+                        "description": "Plafond facultatif des dépenses totales de tous les Works, Idées et Missions de votre compte, par mois civil. Vous recevez une notification à 80 % et à 100 %. Si le dépassement n’est pas autorisé, les appels à l’IA, la génération d’Idées, la construction automatique et les exécutions d’agents dans le cloud s’arrêtent au plafond, jusqu’au mois suivant ou jusqu’à ce que vous le releviez."
                     }
                 },
                 "fields": {
@@ -7950,7 +7950,7 @@
                 "reference": "Les prix fixes ci-dessous sont donnés à titre de référence et ne sont pas facturés. Chaque exécution est facturée selon le coût réel du fournisseur, converti en crédits.",
                 "charged": "Les prix fixes ci-dessous sont ceux qui vous sont facturés. Un résultat en cache ou un appel échoué ne coûte rien.",
                 "conversion": "Quand un fournisseur facture {amount} pour un appel, cela consomme {credits}.",
-                "conversionWithMargin": "Quand un fournisseur facture {amount} pour un appel, cela consomme {credits}, marge de service de {margin} % comprise.",
+                "conversionWithMargin": "Quand un fournisseur facture {amount} pour un appel, cela consomme {credits}, marge de service de {margin} % comprise.",
                 "providerCost": "Ce que facture le fournisseur",
                 "ownAccounts": "Les appels avec vos propres clés ou sur vos propres ordinateurs ne consomment jamais de crédits.",
                 "earlierVersions": "Les appels effectués sous une version antérieure gardent le prix qu’ils avaient alors.",
