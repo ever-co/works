@@ -747,10 +747,24 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "Die Ever Works-App für Discord ist unterwegs.",
-                "comingSoon": "Bald verfügbar"
+                "description": "Veröffentlichen Sie Benachrichtigungen von Ever Works in einem Discord-Kanal. Es werden nur Nachrichten gesendet: Der Kanal wird nicht gelesen und dort wird nicht geantwortet.",
+                "action": "Discord verbinden",
+                "close": "Schließen",
+                "loading": "Verbundener Discord-Kanal wird gesucht…",
+                "webhookHelp": "Öffnen Sie in Discord die Einstellungen des Kanals, wählen Sie Integrationen, dann Webhooks, und kopieren Sie die Webhook-URL.",
+                "connect": "Verbinden und Testnachricht senden",
+                "invalidUrl": "Das ist keine Webhook-URL von Discord. Sie sollte mit https://discord.com/api/webhooks/ beginnen",
+                "saveFailed": "Der Discord-Kanal konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+                "testFailed": "Discord hat die Testnachricht nicht angenommen. Prüfen Sie, ob die Webhook-URL vollständig ist und noch existiert, und versuchen Sie es erneut.",
+                "connected": "Discord ist verbunden. In Ihrem Kanal steht jetzt eine Testnachricht.",
+                "alreadyConnected": "Bereits verbunden: {names}",
+                "nextStep": "Sonst wird nichts gesendet, bis Sie auswählen, welche Benachrichtigungen dorthin gehen.",
+                "chooseNotifications": "Benachrichtigungen auswählen",
+                "notInstalled": "Discord ist nicht Teil dieser Installation. Ein Administrator kann es hinzufügen.",
+                "allPlugins": "Alle Plugins ansehen",
+                "allChannels": "Alle Benachrichtigungskanäle"
             },
-            "skipHint": "Sie können diese jederzeit unter Einstellungen → Plugins verbinden."
+            "skipHint": "Sie können diese jederzeit unter Einstellungen verbinden."
         },
         "profileStep": {
             "title": "Was machen Sie beruflich?",

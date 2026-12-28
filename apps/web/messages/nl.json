@@ -747,10 +747,24 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "De Ever Works-app voor Discord is onderweg.",
-                "comingSoon": "Binnenkort beschikbaar"
+                "description": "Plaats meldingen van Ever Works in een Discord-kanaal. Er worden alleen berichten verstuurd: het kanaal wordt niet gelezen en er wordt daar niet geantwoord.",
+                "action": "Discord verbinden",
+                "close": "Sluiten",
+                "loading": "Zoeken naar een verbonden Discord-kanaal…",
+                "webhookHelp": "Open in Discord de instellingen van het kanaal, kies Integraties, dan Webhooks, en kopieer de webhook-URL.",
+                "connect": "Verbinden en testbericht sturen",
+                "invalidUrl": "Dit is geen webhook-URL van Discord. Die hoort te beginnen met https://discord.com/api/webhooks/",
+                "saveFailed": "Het Discord-kanaal kon niet worden opgeslagen. Probeer het opnieuw.",
+                "testFailed": "Discord heeft het testbericht niet geaccepteerd. Controleer of de webhook-URL volledig is en nog bestaat, en probeer het opnieuw.",
+                "connected": "Discord is verbonden. Er staat nu een testbericht in je kanaal.",
+                "alreadyConnected": "Al verbonden: {names}",
+                "nextStep": "Er wordt verder niets geplaatst totdat je kiest welke meldingen daarheen gaan.",
+                "chooseNotifications": "Meldingen kiezen",
+                "notInstalled": "Discord maakt geen deel uit van deze installatie. Een beheerder kan het toevoegen.",
+                "allPlugins": "Alle plug-ins bekijken",
+                "allChannels": "Alle meldingskanalen"
             },
-            "skipHint": "Je kunt deze op elk moment verbinden via Instellingen → Plug-ins."
+            "skipHint": "Je kunt deze op elk moment verbinden via Instellingen."
         },
         "profileStep": {
             "title": "Wat voor werk doe je?",

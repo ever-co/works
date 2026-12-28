@@ -77,7 +77,7 @@ export function computeStepList(state: OnboardingWizardStateV2): WizardStep[] {
     // shown, always skippable: skipping creates nothing.
     steps.push({ kind: 'roster', id: 'roster' });
     // Communication — connect the chat workspaces the org lives in
-    // (Slack now, Discord next). Always shown, always skippable.
+    // (Slack, Discord). Always shown, always skippable.
     steps.push({ kind: 'communication', id: 'communication' });
     steps.push({ kind: 'plugins-catalog', id: 'plugins-catalog' });
     steps.push({ kind: 'create-work', id: 'create-work' });

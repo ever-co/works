@@ -747,10 +747,24 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "Aplikacja Ever Works dla Discorda jest w drodze.",
-                "comingSoon": "Wkrótce"
+                "description": "Publikuj powiadomienia z Ever Works na kanale Discorda. Wysyła tylko wiadomości: nie czyta kanału i nie odpowiada na nim.",
+                "action": "Połącz Discorda",
+                "close": "Zamknij",
+                "loading": "Szukanie połączonego kanału Discorda…",
+                "webhookHelp": "W Discordzie otwórz ustawienia kanału, wybierz Integracje, potem Webhooki, i skopiuj adres webhooka.",
+                "connect": "Połącz i wyślij wiadomość testową",
+                "invalidUrl": "To nie jest adres webhooka Discorda. Powinien zaczynać się od https://discord.com/api/webhooks/",
+                "saveFailed": "Nie udało się zapisać kanału Discorda. Spróbuj ponownie.",
+                "testFailed": "Discord nie przyjął wiadomości testowej. Sprawdź, czy adres webhooka jest pełny i nadal istnieje, a potem spróbuj ponownie.",
+                "connected": "Discord jest połączony. Na Twoim kanale jest teraz wiadomość testowa.",
+                "alreadyConnected": "Już połączono: {names}",
+                "nextStep": "Nic więcej nie zostanie opublikowane, dopóki nie wybierzesz, które powiadomienia tam trafiają.",
+                "chooseNotifications": "Wybierz powiadomienia",
+                "notInstalled": "Discord nie jest częścią tej instalacji. Administrator może go dodać.",
+                "allPlugins": "Zobacz wszystkie wtyczki",
+                "allChannels": "Wszystkie kanały powiadomień"
             },
-            "skipHint": "Możesz je połączyć w dowolnej chwili w sekcji Ustawienia → Wtyczki."
+            "skipHint": "Możesz je połączyć w dowolnej chwili w Ustawieniach."
         },
         "profileStep": {
             "title": "Czym się zajmujesz?",

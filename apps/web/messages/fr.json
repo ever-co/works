@@ -747,10 +747,24 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "L'application Ever Works pour Discord arrive bientôt.",
-                "comingSoon": "Bientôt disponible"
+                "description": "Publiez les notifications d’Ever Works dans un salon Discord. Il envoie seulement des messages : il ne lit pas le salon et n’y répond pas.",
+                "action": "Connecter Discord",
+                "close": "Fermer",
+                "loading": "Recherche d’un salon Discord connecté…",
+                "webhookHelp": "Dans Discord, ouvrez les paramètres du salon, choisissez Intégrations, puis Webhooks, et copiez l’URL du webhook.",
+                "connect": "Connecter et envoyer un message de test",
+                "invalidUrl": "Ce n’est pas une URL de webhook Discord. Elle doit commencer par https://discord.com/api/webhooks/",
+                "saveFailed": "Impossible d’enregistrer le salon Discord. Veuillez réessayer.",
+                "testFailed": "Discord n’a pas accepté le message de test. Vérifiez que l’URL du webhook est complète et existe toujours, puis réessayez.",
+                "connected": "Discord est connecté. Un message de test se trouve maintenant dans votre salon.",
+                "alreadyConnected": "Déjà connecté : {names}",
+                "nextStep": "Rien d’autre n’est publié tant que vous n’avez pas choisi les notifications à y envoyer.",
+                "chooseNotifications": "Choisir les notifications",
+                "notInstalled": "Discord ne fait pas partie de cette installation. Un administrateur peut l’ajouter.",
+                "allPlugins": "Voir tous les plugins",
+                "allChannels": "Tous les canaux de notification"
             },
-            "skipHint": "Vous pouvez les connecter à tout moment depuis Paramètres → Plugins."
+            "skipHint": "Vous pouvez les connecter à tout moment depuis Paramètres."
         },
         "profileStep": {
             "title": "Que faites-vous dans la vie ?",

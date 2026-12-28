@@ -747,10 +747,24 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "La app de Ever Works para Discord está en camino.",
-                "comingSoon": "Próximamente"
+                "description": "Publica las notificaciones de Ever Works en un canal de Discord. Solo envía mensajes: no lee el canal ni responde en él.",
+                "action": "Conectar Discord",
+                "close": "Cerrar",
+                "loading": "Buscando un canal de Discord conectado…",
+                "webhookHelp": "En Discord, abre los ajustes del canal, elige Integraciones, luego Webhooks, y copia la URL del webhook.",
+                "connect": "Conectar y enviar un mensaje de prueba",
+                "invalidUrl": "Esto no es una URL de webhook de Discord. Debería empezar por https://discord.com/api/webhooks/",
+                "saveFailed": "No se pudo guardar el canal de Discord. Inténtalo de nuevo.",
+                "testFailed": "Discord no aceptó el mensaje de prueba. Comprueba que la URL del webhook esté completa y siga existiendo, y vuelve a intentarlo.",
+                "connected": "Discord está conectado. Ya hay un mensaje de prueba en tu canal.",
+                "alreadyConnected": "Ya conectado: {names}",
+                "nextStep": "No se publica nada más hasta que elijas qué notificaciones van allí.",
+                "chooseNotifications": "Elegir notificaciones",
+                "notInstalled": "Discord no forma parte de esta instalación. Un administrador puede añadirlo.",
+                "allPlugins": "Ver todos los complementos",
+                "allChannels": "Todos los canales de notificación"
             },
-            "skipHint": "Puedes conectarlos en cualquier momento desde Configuración → Complementos."
+            "skipHint": "Puedes conectarlos en cualquier momento desde Configuración."
         },
         "profileStep": {
             "title": "¿A qué te dedicas?",

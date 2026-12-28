@@ -747,10 +747,24 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "אפליקציית Ever Works ל-Discord בדרך.",
-                "comingSoon": "בקרוב"
+                "description": "פרסום התראות מ-Ever Works בערוץ Discord. נשלחות הודעות בלבד: הערוץ לא נקרא ואין בו תשובות.",
+                "action": "חיבור Discord",
+                "close": "סגור",
+                "loading": "מחפש ערוץ Discord מחובר…",
+                "webhookHelp": "ב-Discord, פתחו את הגדרות הערוץ, בחרו באינטגרציות, אחר כך ב-Webhooks, והעתיקו את כתובת ה-Webhook.",
+                "connect": "חיבור ושליחת הודעת בדיקה",
+                "invalidUrl": "זו אינה כתובת Webhook של Discord. היא צריכה להתחיל ב-https://discord.com/api/webhooks/",
+                "saveFailed": "לא ניתן היה לשמור את ערוץ Discord. נסו שוב.",
+                "testFailed": "Discord לא קיבל את הודעת הבדיקה. ודאו שכתובת ה-Webhook מלאה ועדיין קיימת, ונסו שוב.",
+                "connected": "Discord מחובר. הודעת בדיקה נמצאת כעת בערוץ שלכם.",
+                "alreadyConnected": "כבר מחובר: {names}",
+                "nextStep": "שום דבר נוסף לא יפורסם עד שתבחרו אילו התראות יישלחו לשם.",
+                "chooseNotifications": "בחירת התראות",
+                "notInstalled": "Discord אינו חלק מההתקנה הזו. מנהל מערכת יכול להוסיף אותו.",
+                "allPlugins": "הצגת כל התוספים",
+                "allChannels": "כל ערוצי ההתראות"
             },
-            "skipHint": "אפשר לחבר אותן בכל עת דרך הגדרות ← תוספים."
+            "skipHint": "אפשר לחבר אותן בכל עת דרך הגדרות."
         },
         "profileStep": {
             "title": "מה תחום העיסוק שלך?",

@@ -747,10 +747,24 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "适用于 Discord 的 Ever Works 应用正在准备中。",
-                "comingSoon": "即将推出"
+                "description": "将 Ever Works 的通知发布到 Discord 频道。它只发送消息：不会读取频道，也不会在其中回复。",
+                "action": "连接 Discord",
+                "close": "关闭",
+                "loading": "正在查找已连接的 Discord 频道…",
+                "webhookHelp": "在 Discord 中打开该频道的设置，依次选择“整合”和“Webhook”，然后复制 Webhook URL。",
+                "connect": "连接并发送测试消息",
+                "invalidUrl": "这不是 Discord 的 Webhook URL。它应以 https://discord.com/api/webhooks/ 开头",
+                "saveFailed": "无法保存 Discord 频道。请重试。",
+                "testFailed": "Discord 未接受测试消息。请检查 Webhook URL 是否完整且仍然存在，然后重试。",
+                "connected": "Discord 已连接。您的频道中现在有一条测试消息。",
+                "alreadyConnected": "已连接：{names}",
+                "nextStep": "在您选择要发送哪些通知之前，不会发布其他内容。",
+                "chooseNotifications": "选择通知",
+                "notInstalled": "此安装不包含 Discord。管理员可以添加它。",
+                "allPlugins": "查看所有插件",
+                "allChannels": "所有通知频道"
             },
-            "skipHint": "您可以随时在 设置 → 插件 中连接这些应用。"
+            "skipHint": "您可以随时在设置中连接这些应用。"
         },
         "profileStep": {
             "title": "您从事什么工作？",
