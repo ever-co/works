@@ -1,7 +1,7 @@
 'use client';
 
 import { RecordVisibilityPanel } from '@/components/record-visibility';
-import { useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import {
     Archive,
@@ -147,6 +147,8 @@ export function AgentSettingsClient({
         [environments],
     );
     const [agent, setAgent] = useState(initialAgent);
+    // The search box can pause or resume this Agent and then refresh the page.
+    useEffect(() => setAgent(initialAgent), [initialAgent]);
     const [isSaving, startSaving] = useTransition();
     const [isChangingStatus, startChangingStatus] = useTransition();
     const [name, setName] = useState(agent.name);
