@@ -7,11 +7,16 @@ import {
     Param,
     ParseUUIDPipe,
     Post,
+    Req,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { SkillRepairService, type SkillRepairOutcome } from '@ever-works/agent/skills';
 import { CurrentUser } from '../auth/decorators/user.decorator';
+import {
+    refuseMachinePrincipalAction,
+    type MachinePrincipalRequest,
+} from '../auth/machine-principal';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 import { ScopeContextService } from '../scope/scope-context.service';
 import { RepairSkillDto, type SkillRepairDto } from './dto/skill-repair.dto';
@@ -42,7 +47,17 @@ export class SkillRepairController {
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
         @Body() body: RepairSkillDto,
+        @Req() req?: MachinePrincipalRequest,
     ): Promise<SkillRepairDto> {
+        if (body.action === 'delegate') {
+            // The rule of `POST /api/tasks/:id/run`, which this action reaches by another way.
+            refuseMachinePrincipalAction(
+                auth,
+                req,
+                'ask an Agent to repair a Skill',
+                'only a person starts such a run, in the app.',
+            );
+        }
         const outcome = await this.repairs.repair(
             auth.userId,
             id,
