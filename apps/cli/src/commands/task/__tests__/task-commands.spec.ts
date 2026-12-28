@@ -9,6 +9,7 @@ vi.mock('../../auth', () => ({
     getCredentials: vi.fn(async () => ({ token: 'token', organization: 'acme' })),
 }));
 
+import { diffCommand } from '../diff';
 import { listCommand } from '../list';
 import { moveCommand } from '../move';
 import { openCommand } from '../open';
@@ -106,6 +107,24 @@ describe('works task', () => {
         expect(code).toBe(1);
         expect(json.error).toMatchObject({ hint: message, details: { code: 'APPROVALS_MISSING' } });
         expect(text).not.toContain('force');
+    });
+
+    it('keeps a file without lines out of the patch and names it', async () => {
+        const files = [
+            { path: 'logo.png', status: 'modified', additions: 0, deletions: 0 },
+            { path: 'a.txt', status: 'modified', additions: 1, deletions: 1, patch: '@@ -1 +1 @@' },
+            { path: 'new.txt', previousPath: 'old.txt', status: 'renamed' },
+        ];
+        http.get.mockResolvedValue({ data: { diff: { files, totalFiles: 3 }, prUrl: null } });
+
+        await run(diffCommand, TASK_ID);
+
+        const patch = vi.mocked(console.log).mock.calls.join('\n');
+        const notes = vi.mocked(console.error).mock.calls.join('\n');
+        expect(patch).not.toContain('logo.png');
+        expect(patch).toContain('+++ b/a.txt');
+        expect(patch).toContain('rename to new.txt');
+        expect(notes).toContain('logo.png');
     });
 
     it('follows a run until it ends and prints every line once', async () => {
