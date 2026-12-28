@@ -370,7 +370,10 @@ describe('TaskPullRequestReferenceService', () => {
             // moves a Task is `syncTransition`, which starts no agent work. It passes no
             // `force` (the approver gate stands) and no actor that would change a gate.
             await linkOne(merged());
-            expect(tasksService.syncTransition.mock.calls[0][3]).toEqual({ force: false });
+            expect(tasksService.syncTransition.mock.calls[0][3]).toEqual({
+                force: false,
+                byPlatform: true,
+            });
         });
 
         it('moves a Task linked earlier by an opened event', async () => {
