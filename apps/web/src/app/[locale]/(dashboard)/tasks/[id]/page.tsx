@@ -132,6 +132,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ id:
         <TaskDetailClient
             task={task}
             canEdit={me?.id === task.userId}
+            meId={me?.id ?? null}
             // Tasks on computers (FL-15 P1): flag- and node-gated server pieces.
             fleetAction={<FixOnComputerSlot taskId={task.id} taskSlug={task.slug} />}
             fleetSection={<TaskFleetSection task={task} />}
