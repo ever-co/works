@@ -4,13 +4,13 @@ import ora from 'ora';
 import { getApiService } from '../../services/api.service';
 import {
     addJsonOption,
-    CommandRefusal,
     failCommand,
     printer,
     printJson,
     type Print,
     type ScriptOptions,
 } from '../../utils/script-command';
+import { readLimit } from './command-line-values';
 import { requireSignIn } from './open-work';
 import { Work, WorkMemberRole } from './work-prompt.service';
 import { describeWork, loadAllWorks } from './works';
@@ -25,18 +25,6 @@ interface WorkPage {
     works: Work[];
     /** How many Works there are, also when fewer are shown. */
     total: number;
-}
-
-// Security: validate --limit before use to prevent NaN from reaching API query params
-function readLimit(value: string): number {
-    const limit = parseInt(value, 10);
-    const isUsable = Number.isFinite(limit) && limit > 0;
-    if (!isUsable) {
-        throw new CommandRefusal('invalid', '--limit must be a positive integer', {
-            option: '--limit',
-        });
-    }
-    return limit;
 }
 
 async function loadPage(options: ListOptions): Promise<WorkPage> {
