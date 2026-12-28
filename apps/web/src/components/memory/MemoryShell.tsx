@@ -20,6 +20,7 @@ import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { NewCompanyDocumentButton } from './company-documents/NewCompanyDocumentButton';
 import { MemoryUploadsPanel } from './MemoryUploadsPanel';
 import { MemoryFilesPanel } from './MemoryFilesPanel';
 import { AgentMemoryPanel } from './AgentMemoryPanel';
@@ -311,6 +312,7 @@ export function MemoryShell({
     const hasActiveFilters = activeCount > 0 || query.length > 0;
 
     const { documents, counts, facets } = data;
+    const organization = data.organization ?? initial.organization;
 
     return (
         <div
@@ -332,13 +334,6 @@ export function MemoryShell({
                         </p>
                     </div>
                 </div>
-                {/*
-                 * TODO(Cortex P1): restore a "New document" action once a
-                 * dedicated org-memory doc-create flow exists. It previously
-                 * linked to ROUTES.DASHBOARD_WORKS (the Works list), which is
-                 * unrelated to creating a KB document — hidden for now rather
-                 * than mis-navigating the user.
-                 */}
                 <div className="flex items-center gap-2 flex-wrap">
                     <div
                         data-testid="memory-view-toggle"
@@ -391,6 +386,9 @@ export function MemoryShell({
                             {t('consolidation.action')}
                         </button>
                     )}
+                    {organization?.canEdit ? (
+                        <NewCompanyDocumentButton organizationId={organization.id} />
+                    ) : null}
                 </div>
             </div>
 
@@ -841,12 +839,22 @@ function MemoryRow({
             </span>
             <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                    <span
-                        dir="auto"
-                        className="text-sm font-medium text-text dark:text-text-dark truncate"
-                    >
-                        {doc.title}
-                    </span>
+                    {doc.workId ? (
+                        <span
+                            dir="auto"
+                            className="text-sm font-medium text-text dark:text-text-dark truncate"
+                        >
+                            {doc.title}
+                        </span>
+                    ) : (
+                        <Link
+                            dir="auto"
+                            href={ROUTES.DASHBOARD_MEMORY_DOCUMENT(doc.id)}
+                            className="text-sm font-medium text-text dark:text-text-dark truncate hover:underline"
+                        >
+                            {doc.title}
+                        </Link>
+                    )}
                     <span className="inline-flex items-center rounded border border-card-border dark:border-white/9 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
                         {valueLabel('type', doc.class)}
                     </span>

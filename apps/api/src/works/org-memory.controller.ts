@@ -378,20 +378,24 @@ export class OrgMemoryController {
         //
         // Throws NotFound (not Forbidden) on a mismatch, matching the
         // existence-leak contract.
-        await this.membership.ensureMember(organizationId, auth.userId);
+        const organization = await this.membership.ensureMember(organizationId, auth.userId);
 
-        return this.kb.aggregateOrgMemory(organizationId, {
-            classes: query.type,
-            statuses: query.status,
-            sources: query.source,
-            workIds: query.work,
-            q: query.q,
-            // Default the page size server-side so an omitted `limit` can't
-            // fall through to an unbounded scan of the whole org's KB (the
-            // repository skips its LIMIT clause when `limit` is undefined).
-            limit: query.limit ?? MEMORY_MAX_LIMIT,
-            offset: query.offset,
-        });
+        const [memory, canEdit] = await Promise.all([
+            this.kb.aggregateOrgMemory(organizationId, {
+                classes: query.type,
+                statuses: query.status,
+                sources: query.source,
+                workIds: query.work,
+                q: query.q,
+                // Default the page size server-side so an omitted `limit` can't
+                // fall through to an unbounded scan of the whole org's KB (the
+                // repository skips its LIMIT clause when `limit` is undefined).
+                limit: query.limit ?? MEMORY_MAX_LIMIT,
+                offset: query.offset,
+            }),
+            this.membership.mayAdminister(organization, auth.userId),
+        ]);
+        return { ...memory, organization: { id: organizationId, canEdit } };
     }
 
     @Post('memory/consolidate')

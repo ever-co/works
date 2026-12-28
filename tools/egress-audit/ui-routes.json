@@ -363,6 +363,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/memory/documents/:docId",
+			"file": "apps/web/src/app/[locale]/(dashboard)/memory/documents/[docId]/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/missions",
 			"file": "apps/web/src/app/[locale]/(dashboard)/missions/page.tsx",
 			"source": "router"

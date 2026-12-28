@@ -15,6 +15,9 @@ import type { MemoryDocument, MemoryFacet, MemoryResponse } from '@/lib/api/memo
 
 const { browserApiFetch } = vi.hoisted(() => ({ browserApiFetch: vi.fn() }));
 
+vi.mock('./company-documents/NewCompanyDocumentButton', () => ({
+    NewCompanyDocumentButton: () => <button type="button">new company document</button>,
+}));
 vi.mock('@/lib/api/browser-api', () => ({ browserApiFetch }));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href }: { children: ReactNode; href: string }) => (
