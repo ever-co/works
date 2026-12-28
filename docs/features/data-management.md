@@ -39,7 +39,8 @@ The data management system has three parts:
 | **Import**      | Upload a previously exported JSON file to restore or migrate data            |
 | **GitHub Sync** | Push/pull configuration to a private GitHub repository for continuous backup |
 
-All three are accessible from **Settings > Data** in the web dashboard.
+All three are accessible from **Settings > Data** in the web dashboard. **Settings > Danger Zone** links there too,
+so you can keep a copy of your data before you delete your account.
 
 ## Export
 

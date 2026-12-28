@@ -13760,8 +13760,8 @@
             "subtitle": "Onomkeerbare en destructieve acties",
             "export": {
                 "title": "Je gegevens exporteren",
-                "subtitle": "Download al je Works, items en instellingen",
-                "action": "Gegevens exporteren (Binnenkort beschikbaar)"
+                "subtitle": "Download je accountgegevens inclusief Works, plug-in-instellingen en profielinformatie als een JSON-bestand.",
+                "action": "Gegevens exporteren"
             },
             "delete": {
                 "title": "Account verwijderen",
@@ -13781,7 +13781,9 @@
                 "deleting": "Verwijderen...",
                 "cancel": "Annuleren",
                 "emailLinkHint": "Liever bevestigen via e-mail, of kun je niet meer inloggen?",
-                "emailLinkAction": "Ontvang een verwijderlink via e-mail"
+                "emailLinkAction": "Ontvang een verwijderlink via e-mail",
+                "exportHint": "Wil je eerst een kopie?",
+                "exportAction": "Exporteer je gegevens"
             },
             "messages": {
                 "confirmEmail": "Voer je e-mail correct in om te bevestigen",

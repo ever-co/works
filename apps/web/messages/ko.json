@@ -13760,8 +13760,8 @@
             "subtitle": "되돌릴 수 없고 파괴적인 작업",
             "export": {
                 "title": "데이터 내보내기",
-                "subtitle": "모든 Works, 항목 및 설정 다운로드",
-                "action": "데이터 내보내기 (곧 출시)"
+                "subtitle": "Works, 플러그인 설정 및 프로필 정보를 포함한 계정 데이터를 JSON 파일로 다운로드하세요.",
+                "action": "데이터 내보내기"
             },
             "delete": {
                 "title": "계정 삭제",
@@ -13781,7 +13781,9 @@
                 "deleting": "삭제 중...",
                 "cancel": "취소",
                 "emailLinkHint": "이메일로 확인하고 싶거나 로그인할 수 없나요?",
-                "emailLinkAction": "이메일로 삭제 링크 받기"
+                "emailLinkAction": "이메일로 삭제 링크 받기",
+                "exportHint": "먼저 사본이 필요하신가요?",
+                "exportAction": "데이터를 내보내세요"
             },
             "messages": {
                 "confirmEmail": "확인을 위해 이메일을 정확히 입력하세요",

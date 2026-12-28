@@ -14558,8 +14558,8 @@
             "subtitle": "Irreversible and destructive actions",
             "export": {
                 "title": "Export Your Data",
-                "subtitle": "Download all your Works, items, and settings",
-                "action": "Export Data (Coming Soon)"
+                "subtitle": "Download your account data including Works, plugin settings, and profile information as a JSON file.",
+                "action": "Export data"
             },
             "delete": {
                 "title": "Delete Account",
@@ -14579,7 +14579,9 @@
                 "deleting": "Deleting...",
                 "cancel": "Cancel",
                 "emailLinkHint": "Prefer to confirm by email, or locked out?",
-                "emailLinkAction": "Get a deletion link by email"
+                "emailLinkAction": "Get a deletion link by email",
+                "exportHint": "Want a copy first?",
+                "exportAction": "Export your data"
             },
             "messages": {
                 "confirmEmail": "Please enter your email correctly to confirm",

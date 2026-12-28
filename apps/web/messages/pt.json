@@ -13760,8 +13760,8 @@
             "subtitle": "Ações irreversíveis e destrutivas",
             "export": {
                 "title": "Exportar Seus Dados",
-                "subtitle": "Baixe todos os seus Works, itens e configurações",
-                "action": "Exportar Dados (Em Breve)"
+                "subtitle": "Baixe os dados da sua conta, incluindo Works, configurações de plugins e informações de perfil, em um arquivo JSON.",
+                "action": "Exportar Dados"
             },
             "delete": {
                 "title": "Excluir Conta",
@@ -13781,7 +13781,9 @@
                 "deleting": "Excluindo...",
                 "cancel": "Cancelar",
                 "emailLinkHint": "Prefere confirmar por e-mail ou perdeu o acesso à conta?",
-                "emailLinkAction": "Receber um link de exclusão por e-mail"
+                "emailLinkAction": "Receber um link de exclusão por e-mail",
+                "exportHint": "Quer uma cópia antes?",
+                "exportAction": "Exporte seus dados"
             },
             "messages": {
                 "confirmEmail": "Por favor, digite seu email corretamente para confirmar",

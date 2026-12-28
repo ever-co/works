@@ -13760,8 +13760,8 @@
             "subtitle": "Geri alınamaz ve yıkıcı eylemler",
             "export": {
                 "title": "Verilerinizi Dışa Aktarın",
-                "subtitle": "Tüm Works'ünüzü, ögelerinizi ve ayarlarınızı indirin",
-                "action": "Verileri Dışa Aktar (Yakında)"
+                "subtitle": "Works, eklenti ayarları ve profil bilgilerini içeren hesap verilerinizi JSON dosyası olarak indirin.",
+                "action": "Veriyi Dışa Aktar"
             },
             "delete": {
                 "title": "Hesabı Sil",
@@ -13781,7 +13781,9 @@
                 "deleting": "Siliniyor...",
                 "cancel": "İptal",
                 "emailLinkHint": "E-postayla onaylamayı mı tercih edersiniz, yoksa hesabınıza giremiyor musunuz?",
-                "emailLinkAction": "E-postayla silme bağlantısı alın"
+                "emailLinkAction": "E-postayla silme bağlantısı alın",
+                "exportHint": "Önce bir kopya ister misiniz?",
+                "exportAction": "Verilerinizi dışa aktarın"
             },
             "messages": {
                 "confirmEmail": "Lütfen onaylamak için e-postanızı doğru girin",

@@ -13760,8 +13760,8 @@
             "subtitle": "Tindakan tidak dapat dibalik dan destruktif",
             "export": {
                 "title": "Ekspor Data Anda",
-                "subtitle": "Unduh semua Works, item, dan pengaturan Anda",
-                "action": "Ekspor Data (Segera Hadir)"
+                "subtitle": "Unduh data akun Anda termasuk Works, pengaturan plugin, dan informasi profil sebagai file JSON.",
+                "action": "Ekspor Data"
             },
             "delete": {
                 "title": "Hapus Akun",
@@ -13781,7 +13781,9 @@
                 "deleting": "Menghapus...",
                 "cancel": "Batal",
                 "emailLinkHint": "Lebih suka mengonfirmasi lewat email, atau tidak bisa masuk ke akun?",
-                "emailLinkAction": "Dapatkan tautan penghapusan lewat email"
+                "emailLinkAction": "Dapatkan tautan penghapusan lewat email",
+                "exportHint": "Ingin salinannya dulu?",
+                "exportAction": "Ekspor data Anda"
             },
             "messages": {
                 "confirmEmail": "Harap masukkan email Anda dengan benar untuk konfirmasi",

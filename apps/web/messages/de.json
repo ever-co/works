@@ -14025,8 +14025,8 @@
             "subtitle": "Unwiderrufliche und destruktive Aktionen",
             "export": {
                 "title": "Ihre Daten exportieren",
-                "subtitle": "Laden Sie all Ihre Works, Einträge und Einstellungen herunter",
-                "action": "Daten exportieren (Bald verfügbar)"
+                "subtitle": "Laden Sie Ihre Kontodaten inklusive Works, Plugin-Einstellungen und Profilinformationen als JSON-Datei herunter.",
+                "action": "Daten exportieren"
             },
             "delete": {
                 "title": "Konto löschen",
@@ -14046,7 +14046,9 @@
                 "deleting": "Lösche...",
                 "cancel": "Abbrechen",
                 "emailLinkHint": "Möchten Sie lieber per E-Mail bestätigen, oder können Sie sich nicht mehr anmelden?",
-                "emailLinkAction": "Löschlink per E-Mail erhalten"
+                "emailLinkAction": "Löschlink per E-Mail erhalten",
+                "exportHint": "Möchten Sie vorher eine Kopie?",
+                "exportAction": "Exportieren Sie Ihre Daten"
             },
             "messages": {
                 "confirmEmail": "Bitte geben Sie Ihre E-Mail korrekt ein, um zu bestätigen",

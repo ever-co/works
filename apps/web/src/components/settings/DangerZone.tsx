@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { ROUTES } from '@/lib/constants';
 import { useTranslations } from 'next-intl';
 import type { AccountDeletionPreview } from '@/lib/api/account-deletion';
+import { Link } from '@/i18n/navigation';
 import { AccountDeletionSummary } from './AccountDeletionSummary';
 
 interface DangerZoneProps {
@@ -82,17 +83,18 @@ export function DangerZone({ user, notice }: DangerZoneProps) {
                                 {t('export.subtitle')}
                             </p>
                         </div>
-                        <button
-                            disabled
+                        <Link
+                            href={ROUTES.DASHBOARD_SETTINGS_DATA}
+                            data-testid="danger-zone-export"
                             className={cn(
-                                'shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium',
+                                'shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors',
                                 'bg-surface-secondary dark:bg-surface-secondary-dark',
-                                'text-text-muted dark:text-text-muted-dark',
-                                'cursor-not-allowed opacity-50',
+                                'text-text dark:text-text-dark',
+                                'hover:bg-surface-tertiary dark:hover:bg-white/10',
                             )}
                         >
                             {t('export.action')}
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </div>
@@ -150,6 +152,16 @@ export function DangerZone({ user, notice }: DangerZoneProps) {
                                         )}
                                     </div>
                                 )}
+
+                                <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                                    {t('delete.exportHint')}{' '}
+                                    <Link
+                                        href={ROUTES.DASHBOARD_SETTINGS_DATA}
+                                        className="text-primary hover:text-primary-hover font-medium"
+                                    >
+                                        {t('delete.exportAction')}
+                                    </Link>
+                                </p>
 
                                 <div>
                                     <label className="block text-xs font-medium text-text dark:text-text-dark mb-1.5">
