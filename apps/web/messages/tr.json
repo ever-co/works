@@ -17980,11 +17980,11 @@
             "columns": {
                 "name": "Ad",
                 "provider": "Sağlayıcı",
-                "lastMessage": "Son mesaj"
+                "verified": "Doğrulandı"
             },
             "paused": "Duraklatıldı",
+            "lastMessage": "Son mesaj: {when}",
             "lastFailed": "Son mesaj iletilemedi",
-            "noMessageYet": "Henüz yok",
             "actions": {
                 "test": "Test et",
                 "testing": "Test ediliyor…",

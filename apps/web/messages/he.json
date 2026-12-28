@@ -17979,11 +17979,11 @@
             "columns": {
                 "name": "שם",
                 "provider": "ספק",
-                "lastMessage": "ההודעה האחרונה"
+                "verified": "מאומת"
             },
             "paused": "מושהה",
+            "lastMessage": "ההודעה האחרונה: {when}",
             "lastFailed": "ההודעה האחרונה נכשלה",
-            "noMessageYet": "עדיין אין",
             "actions": {
                 "test": "בדיקה",
                 "testing": "בודק…",

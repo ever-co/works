@@ -17980,11 +17980,11 @@
             "columns": {
                 "name": "Название",
                 "provider": "Провайдер",
-                "lastMessage": "Последнее сообщение"
+                "verified": "Проверен"
             },
             "paused": "Приостановлен",
+            "lastMessage": "Последнее сообщение: {when}",
             "lastFailed": "Последнее сообщение не доставлено",
-            "noMessageYet": "Пока нет",
             "actions": {
                 "test": "Проверить",
                 "testing": "Проверяем…",

@@ -17980,11 +17980,11 @@
             "columns": {
                 "name": "ชื่อ",
                 "provider": "ผู้ให้บริการ",
-                "lastMessage": "ข้อความล่าสุด"
+                "verified": "ยืนยันแล้ว"
             },
             "paused": "หยุดชั่วคราวอยู่",
+            "lastMessage": "ข้อความล่าสุด: {when}",
             "lastFailed": "ส่งข้อความล่าสุดไม่สำเร็จ",
-            "noMessageYet": "ยังไม่มี",
             "actions": {
                 "test": "ทดสอบ",
                 "testing": "กำลังทดสอบ…",

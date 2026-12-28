@@ -17980,11 +17980,11 @@
             "columns": {
                 "name": "名称",
                 "provider": "提供商",
-                "lastMessage": "上一条消息"
+                "verified": "已验证"
             },
             "paused": "已暂停",
+            "lastMessage": "上一条消息：{when}",
             "lastFailed": "上一条消息投递失败",
-            "noMessageYet": "暂无",
             "actions": {
                 "test": "测试",
                 "testing": "正在测试…",

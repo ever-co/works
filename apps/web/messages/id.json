@@ -17980,11 +17980,11 @@
             "columns": {
                 "name": "Nama",
                 "provider": "Penyedia",
-                "lastMessage": "Pesan terakhir"
+                "verified": "Terverifikasi"
             },
             "paused": "Dijeda",
+            "lastMessage": "Pesan terakhir: {when}",
             "lastFailed": "Pesan terakhir gagal",
-            "noMessageYet": "Belum ada",
             "actions": {
                 "test": "Uji",
                 "testing": "Menguji…",

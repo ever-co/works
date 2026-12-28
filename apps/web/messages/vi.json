@@ -17980,11 +17980,11 @@
             "columns": {
                 "name": "Tên",
                 "provider": "Nhà cung cấp",
-                "lastMessage": "Tin nhắn gần nhất"
+                "verified": "Đã xác minh"
             },
             "paused": "Đã tạm dừng",
+            "lastMessage": "Tin nhắn gần nhất: {when}",
             "lastFailed": "Tin nhắn gần nhất gửi thất bại",
-            "noMessageYet": "Chưa có",
             "actions": {
                 "test": "Gửi thử",
                 "testing": "Đang gửi thử…",

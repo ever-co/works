@@ -17979,11 +17979,11 @@
             "columns": {
                 "name": "الاسم",
                 "provider": "المزود",
-                "lastMessage": "آخر رسالة"
+                "verified": "تم التحقق"
             },
             "paused": "متوقفة مؤقتًا",
+            "lastMessage": "آخر رسالة: {when}",
             "lastFailed": "فشلت آخر رسالة",
-            "noMessageYet": "لا توجد بعد",
             "actions": {
                 "test": "اختبار",
                 "testing": "جارٍ الاختبار…",
