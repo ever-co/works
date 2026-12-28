@@ -1,5 +1,6 @@
 import type { FleetScheduleView } from '@ever-works/contracts';
 import type { ScheduleFailures } from './recurring-task-failures';
+import type { ScheduleStop } from './schedule-stop';
 
 /**
  * Schedules ("Cadence") — unified read-model types.
@@ -124,6 +125,8 @@ export interface ScheduleView {
     nextRunReasonKey?: ScheduleNextRunReasonKey | null;
     /** A recurring Task that failed lately, or was paused for it; null when it did not. */
     failures?: ScheduleFailures | null;
+    /** Set when it stopped without a person: failures, the plan or a missing source. */
+    stopped?: ScheduleStop | null;
 
     // ── Schedules on computers (FL-13) — optional, workspace reads only.
 
@@ -232,6 +235,8 @@ export interface SchedulePageFilters extends ScheduleQueryFilters {
     agentId?: string;
     status?: ScheduleStatus;
     health?: 'ok' | 'never-runs';
+    /** Only Schedules that stopped without a person. */
+    stoppedOnly?: boolean;
     /** Case-insensitive match against the Schedule name, cadence and Agent. */
     q?: string;
 }

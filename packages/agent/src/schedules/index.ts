@@ -21,6 +21,7 @@ export {
 } from './schedule-health.service';
 export { buildScheduleControls } from './schedule-controls';
 export * from './recurring-task-failures';
+export type { ScheduleStop, ScheduleStopReason } from './schedule-stop';
 // Schedules on computers (FL-13) — the port the `node_schedule` source reads and controls through.
 export * from './node-schedule.port';
 export * from './schedule-control.codes';
