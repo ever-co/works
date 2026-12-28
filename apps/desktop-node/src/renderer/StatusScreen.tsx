@@ -3,15 +3,18 @@ import type { ConnectionStatusView, DesktopNodeBridge, LogEntry, NodeIdentityVie
 import { describeStatus, formatSince, isLive, statusTone } from '../shared/status-label';
 import { ExecutionPolicyPanel } from './ExecutionPolicyPanel';
 import { LoginStartToggle } from './LoginStartToggle';
+import { MachineOfferPanel } from './MachineOfferPanel';
 
 interface StatusScreenProps {
 	bridge: DesktopNodeBridge;
 	identity: NodeIdentityView;
 	onUnenrolled(): void;
+	/** The limits or the capabilities changed, so the identity shown here has to be read again. */
+	onOfferSaved(): void;
 }
 
 /** Node status, capabilities and a live log pane, shown once enrolled. */
-export function StatusScreen({ bridge, identity, onUnenrolled }: StatusScreenProps) {
+export function StatusScreen({ bridge, identity, onUnenrolled, onOfferSaved }: StatusScreenProps) {
 	const [status, setStatus] = useState<ConnectionStatusView | undefined>();
 	const [logs, setLogs] = useState<LogEntry[]>([]);
 	const [now, setNow] = useState(() => Date.now());
@@ -131,6 +134,8 @@ export function StatusScreen({ bridge, identity, onUnenrolled }: StatusScreenPro
 			</p>
 
 			<LoginStartToggle bridge={bridge} />
+
+			<MachineOfferPanel bridge={bridge} onSaved={onOfferSaved} />
 
 			<ExecutionPolicyPanel bridge={bridge} />
 
