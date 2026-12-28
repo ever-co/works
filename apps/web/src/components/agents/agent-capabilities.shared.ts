@@ -3,6 +3,7 @@ import {
     type AgentCapabilityToolRow,
     type AgentStoredToolGrant,
     type ToolGrantChainEntry,
+    type ToolGrantScope,
     type ToolGrantSource,
 } from '@ever-works/contracts';
 
@@ -33,7 +34,15 @@ import {
  * that merely omits a tool would therefore render an unusable switch for
  * a restriction this very page owns. Decide from the per-layer `chain`,
  * never from the collapsed `source`.
+ *
+ * The Tool access card of a Work and an Organization asks the same three
+ * questions one or two levels higher, so the level that owns the switch is a
+ * parameter (`ownScope`, the Agent when left out).
  */
+
+/** What the switch needs to know of a tool. A Work or an Organization has no permission flags. */
+export type ToolToggleSubject = Pick<AgentCapabilityToolRow, 'name' | 'decision'> &
+    Partial<Pick<AgentCapabilityToolRow, 'gatedByPermission' | 'permissionEnabled'>>;
 
 /** What the UI should render for one tool's switch. */
 export type ToolToggleState =
@@ -53,23 +62,25 @@ export type ToolToggleState =
 const sameName = (pattern: string, toolName: string): boolean =>
     pattern.trim().toLowerCase() === toolName.trim().toLowerCase();
 
-/** Most specific non-agent layer that denies this tool, if any. */
+/** Most specific layer above the edited one that denies this tool, if any. */
 function upstreamDenyScope(
     chain: readonly ToolGrantChainEntry[],
     toolName: string,
+    ownScope: ToolGrantScope,
 ): ToolGrantSource | null {
     for (let i = chain.length - 1; i >= 0; i -= 1) {
         const entry = chain[i];
-        if (entry.scope === 'agent') continue;
+        if (entry.scope === ownScope) continue;
         if (matchesAnyToolPattern(entry.deny, toolName)) return entry.scope;
     }
     return null;
 }
 
 export function toolToggleState(
-    tool: AgentCapabilityToolRow,
+    tool: ToolToggleSubject,
     agentGrantRow: AgentStoredToolGrant | null,
     chain: readonly ToolGrantChainEntry[],
+    ownScope: ToolGrantScope = 'agent',
 ): ToolToggleState {
     if (tool.gatedByPermission && !tool.permissionEnabled) {
         return { kind: 'permission-off', permission: tool.gatedByPermission };
@@ -78,7 +89,7 @@ export function toolToggleState(
     // An upstream deny outranks anything the agent row says — checked
     // first so a redundant agent-level deny cannot render a switch that
     // appears to fix an outcome it has no power over.
-    const upstream = upstreamDenyScope(chain, tool.name);
+    const upstream = upstreamDenyScope(chain, tool.name, ownScope);
     if (upstream) return { kind: 'upstream-denied', scope: upstream };
 
     if (tool.decision.allowed) return { kind: 'editable', checked: true };
@@ -115,7 +126,7 @@ export function toolToggleState(
  * must never be a destructive edit of a field it does not own.
  */
 export function composeGrantForToggle(
-    tool: AgentCapabilityToolRow,
+    tool: Pick<AgentCapabilityToolRow, 'name'>,
     agentGrantRow: AgentStoredToolGrant | null,
     next: boolean,
 ): { allow?: string[]; deny: string[]; note?: string } {
