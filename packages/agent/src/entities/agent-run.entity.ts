@@ -4,6 +4,7 @@ import type {
     AgentRunModelRouting,
     FleetAgentExecutionProvider,
     GateStatus,
+    RunFailureCode,
     SubAgentScope,
     TaskAcceptanceCheck,
     TaskCheckResult,
@@ -581,6 +582,24 @@ export class AgentRun {
      */
     @Column({ type: 'int', nullable: true })
     budgetCapCents?: number | null;
+
+    /**
+     * Why a failed run failed (AW-09 FR-37), sorted when the failure is
+     * written; see `run-failure-code.ts`. NULL on every run that did not fail
+     * and on every run from before the column. Migration
+     * `1799290000000-AddAgentRunFailureAndTimeLimit`.
+     */
+    @Column({ type: 'varchar', length: 24, nullable: true })
+    failureCode?: RunFailureCode | null;
+
+    /**
+     * How long this run was allowed to take, in seconds, kept when it starts:
+     * the Agent's own limit or the deployment's. NULL for a run no Agent limit
+     * applies to: a chat reply, or a run on a person's own computer, which has
+     * the limit of that computer.
+     */
+    @Column({ type: 'int', nullable: true })
+    effectiveTimeoutSeconds?: number | null;
 
     @CreateDateColumn()
     createdAt: Date;
