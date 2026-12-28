@@ -37,7 +37,11 @@ const maxPages = 2;
 
 /** Private scheduler checkpoint. Never accept this from a request or event payload. */
 export type SweepCursor = Organization & { mode: SweepMode; after: string };
-export type CatchUpCursor = { mode: 'all-due'; cutoff: number; after: string };
+export interface CatchUpCursor {
+    mode: 'all-due';
+    cutoff: number;
+    after: string;
+}
 export interface SweepResult<Cursor = SweepCursor> {
     checked: number;
     removed: number;
@@ -138,6 +142,15 @@ function resume(scope: Organization, mode: SweepMode, next?: SweepCursor) {
     )
         throw denied();
     return next.after;
+}
+
+function resumeAll(value: unknown, now: number) {
+    if (value === undefined) return { cutoff: now, after: undefined };
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) throw denied();
+    const { mode, cutoff, after } = value as Partial<CatchUpCursor>;
+    if (mode !== 'all-due' || !identifier(after) || typeof cutoff !== 'number' || cutoff > now)
+        throw denied();
+    return { cutoff, after };
 }
 
 function sameScope(row: Coordinates, scope: Organization) {
@@ -417,15 +430,9 @@ export class ProtectedResults {
 
     /** Server scheduler only. Scan retained messages even when their organization no longer exists. */
     async catchUpAll(next?: CatchUpCursor): Promise<SweepResult<CatchUpCursor>> {
-        const now = this.clock();
-        if (
-            next !== undefined &&
-            (!next || next.mode !== 'all-due' || !identifier(next.after) || next.cutoff > now)
-        )
-            throw denied();
         // Keep one cutoff across restarts. Rows becoming due during a pass belong to the next pass.
-        const cutoff = next === undefined ? now : next.cutoff;
-        const { counts, after } = await this.scan(null, stamp(cutoff), next?.after);
+        const { cutoff, after: start } = resumeAll(next, this.clock());
+        const { counts, after } = await this.scan(null, stamp(cutoff), start);
         return after ? { ...counts, next: { mode: 'all-due', cutoff, after } } : counts;
     }
 

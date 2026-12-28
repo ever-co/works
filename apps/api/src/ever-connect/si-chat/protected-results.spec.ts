@@ -474,17 +474,19 @@ it('resumes across tenants past a failed authority and keeps the original due cu
         await results.begin(otherOrg)
     )(answer());
     now += 30 * 60000 - 1;
-    const unavailable = new RemovalSweepJob(
-        fresh(async () => {
-            throw new Error('Offline');
-        }),
-    );
+    const unavailable = new RemovalSweepJob(fresh(() => Promise.reject(new Error('Offline'))));
     const first = await unavailable.catchUpAll();
     expect(first).toMatchObject({ checked: 100, pending: 100, removed: 0 });
     expect(first.next).toEqual({ mode: 'all-due', cutoff: now, after: 'entry-099' });
     const cursor = JSON.parse(JSON.stringify(first.next));
     const restarted = new RemovalSweepJob(fresh());
     await expect(restarted.catchUp(one, cursor)).rejects.toThrow();
+    for (const raw of ['null', '[]', '"invalid"']) {
+        await expect(restarted.catchUpAll(JSON.parse(raw))).rejects.toThrow(
+            'Protected answer unavailable',
+        );
+    }
+    await expect(restarted.catchUpAll({ ...cursor, cutoff: null })).rejects.toThrow();
     await expect(restarted.catchUpAll({ ...cursor, mode: 'changed' })).rejects.toThrow();
     await expect(restarted.catchUpAll({ ...cursor, after: '' })).rejects.toThrow();
     await expect(restarted.catchUpAll({ ...cursor, cutoff: now + 1 })).rejects.toThrow();

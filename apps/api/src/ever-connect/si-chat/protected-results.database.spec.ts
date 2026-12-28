@@ -238,9 +238,15 @@ async function exercise(driver: 'postgres' | 'better-sqlite3') {
 
         // The global catch-up needs only the retained row, even after losing its original event.
         const later = () => Date.now() + 60 * 60000;
-        const unattended = new RemovalSweepJob(
-            ProtectedResults.create(db, new PluginSecretEncService(), active, opts, later)!,
+        const scheduled = ProtectedResults.create(
+            db,
+            new PluginSecretEncService(),
+            active,
+            opts,
+            later,
         );
+        if (!scheduled) throw new Error('Expected enabled protected results');
+        const unattended = new RemovalSweepJob(scheduled);
         expect(await unattended.catchUpAll()).toEqual({ checked: 1, removed: 0, pending: 0 });
         expect(await unattended.catchUpAll()).toEqual({ checked: 0, removed: 0, pending: 0 });
 
