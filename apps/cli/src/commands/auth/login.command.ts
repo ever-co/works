@@ -133,7 +133,8 @@ async function oauthLogin(apiUrl: string): Promise<void> {
         printOrganization(credentials.organization);
     } catch (error) {
         // If profile fetch fails, still save the token but without email
-        const credentials = CredentialsService.createWithExpiry(sessionToken, apiUrl);
+        const unverifiedCredentials = CredentialsService.createWithExpiry(sessionToken, apiUrl);
+        const credentials = keepOrganization(previousCredentials, unverifiedCredentials);
 
         await CredentialsService.save(credentials);
 
@@ -141,6 +142,16 @@ async function oauthLogin(apiUrl: string): Promise<void> {
         console.log(
             chalk.yellow('⚠ Could not fetch user profile, but authentication was successful.'),
         );
+        printOrganization(credentials.organization);
+        // A token without an e-mail does not say who signed in, so the choice could not be kept.
+        const lostOrganization = credentials.email ? undefined : previousCredentials?.organization;
+        if (lostOrganization) {
+            console.log(
+                chalk.yellow(
+                    `  You work in your personal workspace now. "works org use ${lostOrganization}" takes you back to "${lostOrganization}".`,
+                ),
+            );
+        }
     }
 }
 
