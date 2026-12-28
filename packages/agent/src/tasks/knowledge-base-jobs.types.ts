@@ -1,3 +1,5 @@
+import type { KbRecordingProblem } from '@ever-works/contracts';
+import type { KbRecordingOutcome } from '../services/knowledge-base-recording.service';
 import type { KbReembedResult } from '../services/knowledge-base-reembed.service';
 import type { KbEmbedDocumentOutcome } from './kb-embed-document.types';
 import type { KbReembedWorkPayload } from './kb-reembed-work.types';
@@ -34,4 +36,14 @@ export interface KnowledgeBaseJobs {
         models: KbReembedModels,
         callId: string,
     ): Promise<BackgroundCallState<KbReembedResult>>;
+
+    /** Turns the recording of an upload into a document. The API reads which file to send from the upload. */
+    transcribeRecording(
+        workId: string,
+        uploadId: string,
+        callId: string,
+    ): Promise<BackgroundCallState<KbRecordingOutcome>>;
+
+    /** No further try is made: the upload's row says why there is no text. */
+    failRecording(workId: string, uploadId: string, problem: KbRecordingProblem): Promise<void>;
 }
