@@ -7,6 +7,7 @@ import {
     type EverIdErrorCode,
     type EverIdWireErrorCode,
 } from '@ever-works/contracts';
+import { keepOrganization } from '../../services/organization-scope';
 import { wait } from '../../utils/wait';
 import { CredentialsService } from './credentials.service';
 
@@ -169,14 +170,14 @@ export async function signInWithEverIdDevice(
 
     const session = await obtainSession(seams, apiBase, endpoints.token, clientId, grant);
 
-    // The same file, shape and permissions as the browser sign-in (FR-42).
-    await CredentialsService.save(
-        CredentialsService.createWithExpiry(
-            session.token,
-            options.apiUrl,
-            session.email ?? undefined,
-        ),
+    const previousCredentials = await CredentialsService.get();
+    const credentials = CredentialsService.createWithExpiry(
+        session.token,
+        options.apiUrl,
+        session.email ?? undefined,
     );
+    // The same file, shape and permissions as the browser sign-in (FR-42).
+    await CredentialsService.save(keepOrganization(previousCredentials, credentials));
 
     return { displayName: session.email ?? session.username };
 }
