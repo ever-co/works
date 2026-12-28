@@ -65,7 +65,7 @@ export function GoalMetricSourceNotice({
             )}
         >
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
-            <div className="min-w-0 flex-1 text-xs">
+            <div className="min-w-0 flex-1 break-words text-xs">
                 <p className="text-sm font-medium text-text dark:text-text-dark">
                     {t(`workMetrics.${state}.title`)}
                 </p>
