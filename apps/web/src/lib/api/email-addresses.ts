@@ -83,6 +83,8 @@ export interface EmailDraftDecision {
 export interface EmailMessageDetail extends EmailMessageListItem {
     ccAddresses: string[] | null;
     bccAddresses: string[] | null;
+    /** Where the sender wants answers to go. Nothing when the email does not say. */
+    replyToAddresses?: string[] | null;
     bodyText: string;
     bodyHtml: string | null;
     agentId: string | null;
@@ -97,6 +99,13 @@ export interface AgentMailSender {
     address: string;
     /** False while the address waits for its confirmation: a send would be refused. */
     canSend: boolean;
+}
+
+export interface AgentMailSenders {
+    /** `null` when the Agent has no address to send from. */
+    sender: AgentMailSender | null;
+    /** Every address a person can pick, the one above included. */
+    choices: AgentMailSender[];
 }
 
 export const emailAddressesAPI = {
@@ -185,12 +194,13 @@ export const emailAddressesAPI = {
         );
         return data.message;
     },
-    /** `null` when the Agent has no address to send from. */
-    getAgentSender: async (agentId: string) => {
-        const data = await serverFetch<{ sender: AgentMailSender | null }>(
-            `/email/agents/${encodeURIComponent(agentId)}/sender`,
-        );
-        return data.sender;
+    /** `answeredId` names the email that is answered: its answer leaves from the address it came to. */
+    getAgentSenders: async (agentId: string, answeredId?: string): Promise<AgentMailSenders> => {
+        const answered = answeredId ? `?inReplyToMessageId=${encodeURIComponent(answeredId)}` : '';
+        const { sender, choices } = await serverFetch<
+            Pick<AgentMailSenders, 'sender'> & Partial<AgentMailSenders>
+        >(`/email/agents/${encodeURIComponent(agentId)}/sender${answered}`);
+        return { sender, choices: choices ?? [] };
     },
     sendMessage: async (input: {
         agentId: string;

@@ -3221,7 +3221,9 @@
                     "back": "Back to the email",
                     "introduction": "On {date}, {sender} wrote:",
                     "missing": "The email you want to answer could not be opened. Open it from the inbox and press Reply again.",
-                    "writeNew": "Write a new email"
+                    "writeNew": "Write a new email",
+                    "answersGoTo": "Answers go to {address}.",
+                    "answersCheck": "The email itself came from {sender}, which is a different domain. Check that this address is right before you answer."
                 },
                 "sender": {
                     "none": "This Agent has no address to send from yet.",

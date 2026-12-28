@@ -25,10 +25,24 @@ export default async function AgentInboxComposePage({
     const { replyTo } = await searchParams;
     const answeredId = Array.isArray(replyTo) ? replyTo[0] : replyTo;
     // Without an answer about the sender the composer says nothing about it.
-    const senderRequest = emailAddressesAPI.getAgentSender(id).catch(() => undefined);
-    if (!answeredId) return <Composer agentId={id} sender={await senderRequest} />;
+    const sendersRequest = emailAddressesAPI.getAgentSenders(id, answeredId).catch(() => undefined);
+    if (!answeredId) {
+        const senders = await sendersRequest;
+        return <Composer agentId={id} sender={senders?.sender} senderChoices={senders?.choices} />;
+    }
 
-    const [sender, answered] = await Promise.all([senderRequest, loadAnsweredMail(id, answeredId)]);
+    const [senders, answered] = await Promise.all([
+        sendersRequest,
+        loadAnsweredMail(id, answeredId),
+    ]);
     if (answered === null) return <AnsweredMailMissing agentId={id} />;
-    return <Composer key={answered.id} agentId={id} sender={sender} answered={answered} />;
+    return (
+        <Composer
+            key={answered.id}
+            agentId={id}
+            sender={senders?.sender}
+            senderChoices={senders?.choices}
+            answered={answered}
+        />
+    );
 }

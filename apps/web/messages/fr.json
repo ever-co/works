@@ -3008,7 +3008,9 @@
                     "back": "Retour à l'e-mail",
                     "introduction": "Le {date}, {sender} a écrit :",
                     "missing": "L'e-mail auquel vous voulez répondre n'a pas pu être ouvert. Ouvrez-le depuis la boîte de réception et cliquez de nouveau sur Répondre.",
-                    "writeNew": "Rédiger un nouvel e-mail"
+                    "writeNew": "Rédiger un nouvel e-mail",
+                    "answersGoTo": "Les réponses vont à {address}.",
+                    "answersCheck": "L’e-mail lui-même vient de {sender}, qui est un autre domaine. Vérifiez que cette adresse est la bonne avant de répondre."
                 },
                 "sender": {
                     "none": "Cet agent n'a pas encore d'adresse d'envoi.",
