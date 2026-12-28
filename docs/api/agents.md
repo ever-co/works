@@ -59,6 +59,14 @@ The import answers `201` with `{ created, conflictResolution, originalSlug, fina
 a schedule with no upcoming time, or one longer than 64 characters: a new Agent
 is created without a schedule, and an overwritten Agent keeps the one it had.
 
+## Preview the prompt
+
+| Method | Path                      | Description                                                                                |
+| ------ | ------------------------- | ------------------------------------------------------------------------------------------ |
+| POST   | `/api/agents/:id/dry-run` | What `run-now` would send. No body. Calls no model, stores no run, uses no budget (30/min) |
+
+The answer holds `systemMessage` and `userMessage` with secrets taken out, the size of each of the `parts`, the `skills` with those left out, the names of the `tools`, `provider` and `modelId`. `inputCostUsd` is the estimated input cost of the first call, or `null` when no price is known. See [Preview prompt](../features/agents.md#preview-prompt).
+
 ## Notes
 
 - Status transitions are guarded by the state-machine in

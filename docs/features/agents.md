@@ -143,7 +143,7 @@ Agents live under **Sidebar → Teams**, which is the hub for your people _and_ 
 
 - **Sidebar → Teams → Agents tab** lists your Agents as cards, under a **Show** strip: **Mine**, **Shared with me**, **Organization**. Above the cards, type in **Describe the Agent you want**, or pick a template chip.
 - Each **Agent detail page** has these tabs: **Dashboard**, **Activity**, **Terminal**, **Computer** (while the fleet is on, which is the default), **Instructions**, **Skills**, **Capabilities**, **MCP Servers**, **Collaborators**, **Budgets**, **Inbox**, **Settings**. They are listed in full below.
-- Lifecycle actions sit on the **Settings** tab: **Run now**, **Pause** / **Resume** (**Activate** for a draft), **Archive** (**Restore** once archived) and **Delete**. **Run now** starts one run whatever the heartbeat cadence, so it is how a manual Agent runs; it is unavailable while the Agent is paused, a draft, archived or already running, and says which. **Pause** also works while a run is going: the run finishes and the Agent stays paused. Resumed before that run ends, the Agent shows as running again, and no second run starts beside it. A heartbeat run can also start from **Run now** on the Agent's row on the **Schedules** page.
+- Lifecycle actions sit on the **Settings** tab: **Run now**, [**Preview prompt**](#preview-prompt), **Pause** / **Resume** (**Activate** for a draft), **Archive** (**Restore** once archived) and **Delete**. **Run now** starts one run whatever the heartbeat cadence, so it is how a manual Agent runs; it is unavailable while the Agent is paused, a draft, archived or already running, and says which. **Pause** also works while a run is going: the run finishes and the Agent stays paused. Resumed before that run ends, the Agent shows as running again, and no second run starts beside it. A heartbeat run can also start from **Run now** on the Agent's row on the **Schedules** page.
 - A Mission's detail page has an **Agents** tab, a Work's header has an **Agents** menu, and an Idea's detail page lists its Agents, so each one shows the Agents that can act on it.
 
 ### The tabs {#the-ten-tabs}
@@ -165,13 +165,25 @@ Agents live under **Sidebar → Teams**, which is the hub for your people _and_ 
 
 The **Inbox** tab is the Agent's own email, at `/agents/:id/inbox`, with `/agents/:id/inbox/compose` to write a message and `/agents/:id/inbox/:messageId` to read one. It is documented in [Agent Email & Inboxes](./agent-email.md).
 
-A **dry-run** mode, which would build the prompt and estimate cost without calling the provider, is not in the API yet.
+### Preview prompt {#preview-prompt}
 
-:::caution Dry-run is not available in the current API
-There is **no `dry-run` route** on the shipped API. `/api/agents` exposes CRUD, `status`, `heartbeat/pause` and `heartbeat/resume`, `identity`, `held`, `templates` and `from-template/:slug`, `targets`, `guardrails`, `pause`, `resume`, `unarchive`, `files/:name`, `export` / `import`, `run-now`, `runs` (including `runs/:runId` and `runs/:runId/detail`, plus `cancel`, `steer`, `interrupt`, `resume` on a run), `events`, `skills`, `budget`, `assign-task` and `attachments` — dry-run is planned, not shipped.
+**Preview prompt** on the **Settings** tab, next to **Run now**, shows what a run would send to the model at that moment, without starting one. Nothing is sent, no run is stored and no budget is used. The panel shows:
 
-To rehearse an Agent safely today: leave its [guardrails](./approvals-and-escalations.md) on `require_approval` so every side-effectful action queues for you, then press **Run now** on its **Settings** tab and read what happened in the **Activity** tab.
+- the instructions and the message for the model, built by the same code as a real run, with secrets taken out;
+- the size of each part in tokens (an estimate), and what was shortened to fit;
+- the Skills that go with the run, and those left out, because the Agent's limit for Skills is full or because it may not use the tools they need;
+- the tools the Agent is offered, the provider and the model;
+- the estimated cost of the input of the first call. It says **unknown** when no price for the model is known.
+
+Two things join only when a run starts: the memory facts that match it (the pinned ones are in the preview) and the tools of connected MCP servers. Changes you have not saved yet are not included, and a run for a Task or a chat gets further text.
+
+`POST /api/agents/:id/dry-run` answers the same as JSON. It takes no body, is limited to 30 calls a minute, and answers `404` for an Agent that is not yours.
+
+:::note The Agent routes
+`/api/agents` exposes CRUD, `status`, `heartbeat/pause` and `heartbeat/resume`, `identity`, `held`, `templates` and `from-template/:slug`, `targets`, `guardrails`, `pause`, `resume`, `unarchive`, `files/:name`, `export` / `import`, `run-now`, `dry-run`, `runs` (including `runs/:runId` and `runs/:runId/detail`, plus `cancel`, `steer`, `interrupt`, `resume` on a run), `events`, `skills`, `budget`, `assign-task` and `attachments`.
 :::
+
+To rehearse what an Agent does, and not only what it reads: leave its [guardrails](./approvals-and-escalations.md) on `require_approval` so every side-effectful action queues for you, then press **Run now** on its **Settings** tab and read what happened in the **Activity** tab.
 
 You can also **export and import** an Agent as a JSON envelope to back it up, share it, or move it between scopes.
 
@@ -194,7 +206,7 @@ You can also drive everything from the **platform chat** — _"Create a CEO agen
 - **Attachments** — `list_agent_attachments`, `add_agent_attachment`, `remove_agent_attachment`.
 
 :::info What the chat cannot do for an Agent
-A few Agent routes have **no chat tool** and are reachable only from the dashboard tabs above or the REST API: `targets` (assign an Agent to a Mission/Idea/Work), `guardrails`, `unarchive`, `events`, the single-run detail reads, and the mid-run `steer` / `interrupt` / `resume` controls. Call [`/api/agents`](../api/agents.md) directly for those.
+A few Agent routes have **no chat tool** and are reachable only from the dashboard tabs above or the REST API: `targets` (assign an Agent to a Mission/Idea/Work), `guardrails`, `unarchive`, `events`, `dry-run`, the single-run detail reads, and the mid-run `steer` / `interrupt` / `resume` controls. Call [`/api/agents`](../api/agents.md) directly for those.
 :::
 
 :::note What the MCP server can do with Agents
