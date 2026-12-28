@@ -186,6 +186,14 @@ describe('AgentRunService: activity of a run', () => {
         expect(types()).toEqual([ActivityActionType.AGENT_HEARTBEAT_COMPLETED]);
     });
 
+    it('puts the entry of a scheduled run in the Organization of the Agent', async () => {
+        runs.findById.mockResolvedValue({ triggerKind: 'heartbeat' });
+
+        await makeService().execute({ ...run, kind: 'heartbeat' });
+
+        expect(rows[0]).toMatchObject({ tenantId: 'tenant-1', organizationId: 'org-1' });
+    });
+
     it('never lets the activity list stop a run', async () => {
         runs.findById.mockRejectedValue(new Error('database gone'));
 
