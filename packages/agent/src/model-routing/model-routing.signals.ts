@@ -27,6 +27,9 @@ const BALANCE_CODES = new Set(['insufficient_quota', 'billing_error', 'insuffici
 /** Statuses some providers also use for an account without money. */
 const BALANCE_STATUSES = new Set([400, 403, 429]);
 const BALANCE_WORDS = /credit balance is too low|insufficient[ _](quota|credits?|balance|funds)/i;
+/** A few providers answer 400, a wrong request, for a key they don't know. */
+const KEY_WORDS =
+    /\b(invalid|incorrect|expired) api[ _]?key|api[ _]?key (not valid|is invalid|expired)/i;
 const CONTENT_WORDS = /\b(flagged|moderation|content[ _-]?(policy|filter|management))/i;
 
 interface ProviderErrorShape {
@@ -45,6 +48,7 @@ interface ProviderErrorShape {
 export function isCredentialRejection(error: unknown): boolean {
     const status = statusOf(error);
     if (status === 401) return true;
+    if (status === 400) return KEY_WORDS.test(textOf(error));
     return status === 403 && !isContentRefusal(error);
 }
 

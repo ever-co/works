@@ -9,6 +9,7 @@ describe('accountRefusalOf', () => {
 
     it('reads a refused key, a used-up balance and too many requests', () => {
         expect(reasonOf({ status: 401 })).toBe('credential');
+        expect(reasonOf({ status: 400, message: '400 API key not valid.' })).toBe('credential');
         expect(reasonOf({ status: 402 })).toBe('balance');
         expect(reasonOf({ status: 429 })).toBe('rate_limited');
         expect(reasonOf({ status: 429, code: 'insufficient_quota' })).toBe('balance');
