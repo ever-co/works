@@ -128,6 +128,16 @@ export class SubmitItemDto implements ISubmitItemDto {
     images?: string[];
 
     @ApiPropertyOptional({
+        description:
+            'Id of the collection the item is put in, for example `editors-picks`. The Work must have it.',
+        maxLength: 200,
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(200)
+    collection?: string;
+
+    @ApiPropertyOptional({
         description: 'Whether to create a pull request for this change',
         default: false,
     })

@@ -33,6 +33,8 @@ export interface SubmitItemDto {
 	brand_logo_url?: string;
 	/** Item images */
 	images?: string[];
+	/** Id of the collection the item is put in. The Work must have it. */
+	collection?: string;
 	/** Whether to create a pull request */
 	create_pull_request?: boolean;
 	/** Long-form markdown body. Written to `data/<slug>/<slug>.md` and mirrored

@@ -104,6 +104,16 @@ export class UpdateItemDto implements IUpdateItemDto {
     @Validate(IsNotSsrfUrlConstraint, { each: true })
     images?: string[];
 
+    @ApiPropertyOptional({
+        description:
+            'Id of the collection the item is put in, for example `editors-picks`. The Work must have it. An empty text takes the item out of its collection; left out, it stays where it is.',
+        maxLength: 200,
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(200)
+    collection?: string;
+
     @ApiPropertyOptional({ description: 'Whether the item is featured' })
     @IsOptional()
     @IsBoolean()

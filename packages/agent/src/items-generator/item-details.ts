@@ -4,7 +4,7 @@ import type { UpdateItemDto } from './dto/update-item.dto';
 /** What somebody can correct in an item after it was added. The slug stays, so links keep working. */
 export type ItemDetails = Pick<
     ItemData,
-    'name' | 'description' | 'category' | 'brand' | 'brand_logo_url' | 'images'
+    'name' | 'description' | 'category' | 'brand' | 'brand_logo_url' | 'images' | 'collection'
 >;
 
 export const ITEM_DETAIL_FIELDS = [
@@ -14,6 +14,7 @@ export const ITEM_DETAIL_FIELDS = [
     'brand',
     'brand_logo_url',
     'images',
+    'collection',
 ] as const satisfies ReadonlyArray<keyof UpdateItemDto>;
 
 type StoredBrand = ItemData['brand'];
@@ -66,7 +67,8 @@ function brandWithoutLogo(brand: StoredBrand): StoredBrand {
 
 /**
  * The details of `existing` that `sent` changes. A field that was left out, or sent as null, is not
- * in the answer and stays as it is. An empty brand, logo or list of images takes the value away.
+ * in the answer and stays as it is. An empty brand, logo, collection or list of images takes the
+ * value away.
  */
 export function detailsAfterEdit(existing: ItemData, sent: UpdateItemDto): Partial<ItemDetails> {
     const details: { -readonly [Field in keyof ItemDetails]?: ItemDetails[Field] } = {};
@@ -100,6 +102,10 @@ export function detailsAfterEdit(existing: ItemData, sent: UpdateItemDto): Parti
 
     if (Array.isArray(sent.images)) {
         details.images = withoutRepeats(sent.images);
+    }
+
+    if (typeof sent.collection === 'string') {
+        details.collection = sent.collection.trim() || undefined;
     }
 
     return details;

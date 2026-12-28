@@ -41,6 +41,7 @@ describe('ItemSubmissionService, the details of an item', () => {
         getMainBranch: async () => 'main',
         switchBranch: async (_provider: string, _dir: string, branch: string) => branch,
         getCurrentBranch: async () => 'main',
+        add: async () => undefined,
         addAll: async () => undefined,
         commit: async (_provider: string, _dir: string, message: string) => {
             commits.push(message);
@@ -54,7 +55,8 @@ describe('ItemSubmissionService, the details of an item', () => {
     beforeEach(async () => {
         dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'item-details-'));
         commits = [];
-        service = new ItemSubmissionService(gitFacade as never, {} as never);
+        const noScreenshots = { isAvailable: () => false };
+        service = new ItemSubmissionService(gitFacade as never, noScreenshots as never);
     });
 
     afterEach(async () => {
@@ -146,6 +148,67 @@ describe('ItemSubmissionService, the details of an item', () => {
 
         expect(await articleNow()).toBe(`# Corner Cafe\n\nCoffee, cake and tea\n\n${link}`);
         expect((await itemNow())?.markdown).toBeUndefined();
+    });
+
+    describe('the collection of an item', () => {
+        const COLLECTIONS =
+            '- { id: old-town, name: Old Town }\n- { id: By-The-Sea, name: By the Sea }';
+
+        beforeEach(async () => {
+            await fs.promises.writeFile(path.join(dir, 'collections.yml'), COLLECTIONS);
+            await storedItem(CORNER_CAFE);
+        });
+
+        const collectionNow = async () => (await itemNow())?.collection;
+
+        it('is changed, and taken away with an empty text', async () => {
+            await change({ collection: 'by-the-sea' });
+            expect(await collectionNow()).toBe('By-The-Sea');
+            expect(commits).toEqual(['Update Cornre Cafe details']);
+
+            await change({ collection: '' });
+            expect(await itemNow()).not.toHaveProperty('collection');
+        });
+
+        it('stays when an update does not name one', async () => {
+            await change({ featured: true });
+            expect(await collectionNow()).toBe('old-town');
+        });
+
+        it('is refused when the Work does not have it, before anything is written', async () => {
+            const result = await change({ name: 'Corner Cafe', collection: 'rooftops' });
+
+            expect(result).toMatchObject({
+                status: 'error',
+                message: expect.stringContaining('no collection "rooftops"'),
+            });
+            expect(await itemNow()).toMatchObject({ name: 'Cornre Cafe', collection: 'old-town' });
+            expect(commits).toEqual([]);
+        });
+
+        it('can be given with a new item, which is refused when the Work does not have it', async () => {
+            const lighthouse = {
+                name: 'Lighthouse',
+                description: 'Tea with a view',
+                source_url: 'https://example.com/lighthouse',
+                category: 'cafes',
+                pay_and_publish_now: true,
+            };
+            const submit = (collection: string) =>
+                service.submitItem(work as never, { id: 'user-1' } as never, {
+                    ...lighthouse,
+                    collection,
+                });
+
+            expect(await submit('rooftops')).toMatchObject({ status: 'error' });
+            expect(commits).toEqual([]);
+
+            const added = await submit('by-the-sea');
+            expect(added).toMatchObject({
+                status: 'success',
+                item: { slug: 'lighthouse', collection: 'By-The-Sea' },
+            });
+        });
     });
 
     it('never touches a page text somebody wrote', async () => {

@@ -24,6 +24,7 @@ import {
     commitAndPushOnce,
 } from '../utils/git-push.utils';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
+import { collectionToStore } from './item-collection';
 import { type ItemDetails, detailsAfterEdit } from './item-details';
 import { tagsAfterEdit } from './item-tags';
 
@@ -569,8 +570,27 @@ export class ItemSubmissionService {
         itemData: MutableItemData,
     ): Promise<SubmitItemResponseDto> {
         const dest = await this.pullSharedDataCheckout(work, user);
+        const collection = await this.checkedCollection(dest, submitItemDto.collection);
+        if (collection) {
+            itemData.collection = collection;
+        }
         const settings = await this.readDataConfig(dest);
         return this.submitInCheckout(work, user, submitItemDto, itemData, dest, settings);
+    }
+
+    /**
+     * The collection somebody asked for, as the items in `dest` store it. Nothing was asked for
+     * when it was left out or sent as null.
+     */
+    private async checkedCollection(
+        dest: string,
+        asked: string | null | undefined,
+    ): Promise<string | undefined> {
+        if (typeof asked !== 'string') {
+            return undefined;
+        }
+        const data = await DataRepository.create(dest);
+        return collectionToStore(asked, await data.getCollections());
     }
 
     /** The settings of the data repository checked out in `dest`, none when they cannot be read. */
@@ -1055,7 +1075,9 @@ export class ItemSubmissionService {
 
         try {
             const dest = await this.pullSharedDataCheckout(work, user);
-            return await this.updateInCheckout(work, user, updateItemDto, itemSlug, dest);
+            const collection = await this.checkedCollection(dest, updateItemDto.collection);
+            const update: UpdateItemDto = { ...updateItemDto, collection };
+            return await this.updateInCheckout(work, user, update, itemSlug, dest);
         } catch (error) {
             this.logger.error('Failed to update item metadata', error);
             return {
