@@ -318,7 +318,7 @@ The org-wide surfaces — the aggregation, the review queue, consolidation and F
 
 - **External memory and RAG plugins.** The plugin manifest carries `memory` and `rag` categories with capability contracts (`IMemoryPlugin`, `IRagPlugin`) for pluggable organization memory frameworks and composed retrieval pipelines. **No plugin ships under either category yet** — they are contracts only, sitting beside the existing `vector-store` and `content-extractor` seams rather than replacing them. Built-in retrieval is unchanged and remains the default.
 - **Mission and Team facets, and the graph view** of the Memory feed, are deferred behind cross-feature prerequisites.
-- **Unread badges, pins and `#` references** for the [Knowledge Library](./knowledge-library.md) follow its shelf.
+- **`#` references** for the [Knowledge Library](./knowledge-library.md) follow its shelf.
 
 Everything else on this page is shipped and reachable today.
 
@@ -353,6 +353,9 @@ Everything else on this page is shipped and reachable today.
 | `POST`  | `/api/knowledge/documents/:docId/unarchive`    | Restore an archived document to its folder                                       |
 | `GET`   | `/api/knowledge/documents/:docId`              | One document as a shelf row — its folder, Work and whether you can edit it       |
 | `GET`   | `/api/knowledge/documents/:docId/export`       | Download one document as Markdown with YAML front matter                         |
+| `POST`  | `/api/knowledge/documents/:docId/read`         | Mark a document as read for yourself (`/unread` takes it back)                   |
+| `POST`  | `/api/knowledge/documents/:docId/pin`          | Pin a document to the top of your own shelf (`DELETE` unpins it)                 |
+| `POST`  | `/api/knowledge/read-all`                      | Mark a folder or the whole library as read (`/read-all/undo` takes it back)      |
 | `POST`  | `/api/works/:id/kb/documents/:docId/unarchive` | Restore an archived Work document (the inverse of `/archive`)                    |
 | `GET`   | `/api/organizations/:orgId/kb/documents`       | List organization-level documents                                                |
 | `POST`  | `/api/organizations/:orgId/kb/documents`       | Create an organization-level document                                            |
