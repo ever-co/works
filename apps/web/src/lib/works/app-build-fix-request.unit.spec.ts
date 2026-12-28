@@ -26,7 +26,10 @@ describe('composeAppBuildFixRequest (APW-05 spec 6.3)', () => {
     });
 
     it('drops the oldest log lines first when the text is too long', () => {
-        const excerpt = Array.from({ length: 20 }, (_, index) => `line ${index}: ${'x'.repeat(285)}`);
+        const excerpt = Array.from(
+            { length: 20 },
+            (_, index) => `line ${index}: ${'x'.repeat(285)}`,
+        );
         const text = composeAppBuildFixRequest({
             facts,
             logNote: 'Data:',
