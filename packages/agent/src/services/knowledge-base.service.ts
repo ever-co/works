@@ -3936,6 +3936,26 @@ export class KnowledgeBaseService {
         return [...byPath.values()].map((d) => this.toDto(d));
     }
 
+    /**
+     * The inheritable documents of a Work that contain the words. What applies to
+     * the Work is settled first: a document the Work replaced with its own version
+     * is not found by the text of the Organization's one.
+     */
+    async searchInheritableDocuments(
+        workId: string,
+        organizationId: string | null,
+        search: { q: string; searchBody?: boolean },
+    ): Promise<KbDocumentDto[]> {
+        const documents = await this.resolveInheritableDocuments(workId, organizationId);
+        const ids = documents.map((doc) => doc.id);
+        const found = await this.documentRepository.findIdsContaining(
+            ids,
+            search.q,
+            search.searchBody,
+        );
+        return documents.filter((doc) => found.has(doc.id));
+    }
+
     // ─── TAGS ────────────────────────────────────────────────────────────────
 
     async listTags(workId: string, userId: string): Promise<KbTagDto[]> {

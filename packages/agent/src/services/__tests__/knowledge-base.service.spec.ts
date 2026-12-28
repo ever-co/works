@@ -96,6 +96,7 @@ describe('KnowledgeBaseService', () => {
             findByWorkOrPath: jest.fn(),
             list: jest.fn(),
             listInheritableForOrg: jest.fn(),
+            findIdsContaining: jest.fn(),
             listWorkOverridesForClasses: jest.fn(),
             pathExists: jest.fn().mockResolvedValue(false),
             findPathNestingClash: jest.fn().mockResolvedValue(null),
@@ -1585,6 +1586,35 @@ describe('KnowledgeBaseService', () => {
             expect(byPath.get('legal/privacy.md')?.title).toBe('Work privacy override');
             expect(byPath.get('legal/terms.md')?.title).toBe('Org terms');
             expect(result).toHaveLength(2);
+        });
+
+        it('searches what applies to the Work, not a document the Work replaced', async () => {
+            const orgPrivacy = buildDocument({
+                id: 'org-privacy',
+                workId: null,
+                path: 'legal/privacy.md',
+            });
+            const orgTerms = buildDocument({
+                id: 'org-terms',
+                workId: null,
+                path: 'legal/terms.md',
+            });
+            const workPrivacy = buildDocument({ id: 'work-privacy', path: 'legal/privacy.md' });
+            docRepo.listInheritableForOrg.mockResolvedValue([orgPrivacy, orgTerms]);
+            docRepo.listWorkOverridesForClasses.mockResolvedValue([workPrivacy]);
+            docRepo.findIdsContaining.mockResolvedValue(new Set(['org-terms']));
+
+            const result = await service.searchInheritableDocuments(WORK_ID, ORG_ID, {
+                q: 'refund',
+                searchBody: true,
+            });
+
+            expect(docRepo.findIdsContaining).toHaveBeenCalledWith(
+                ['work-privacy', 'org-terms'],
+                'refund',
+                true,
+            );
+            expect(result.map((doc) => doc.id)).toEqual(['org-terms']);
         });
 
         it('returns empty when no inheritable classes match', async () => {
