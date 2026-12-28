@@ -54,6 +54,7 @@ import {
 	toStatusView,
 	toWorkerStatusView
 } from './identity';
+import { createBeatNow } from './beat-now';
 import {
 	AUTOSTART_FILE,
 	HIDDEN_START_FLAG,
@@ -368,17 +369,7 @@ function bootstrap(): void {
 		publishStatus({ ...IDLE_STATUS, state: 'stopped', worker: workerStatus });
 	};
 
-	/** One heartbeat now, so the window and Fleet show the status the platform just stored. */
-	const beatNow = async (): Promise<void> => {
-		const current = runtime;
-		if (!current) {
-			return;
-		}
-		await current.loop.settled();
-		if (runtime === current) {
-			await current.loop.tick();
-		}
-	};
+	const beatNow = createBeatNow(() => runtime);
 
 	const pauseRecord = createPauseRecord({
 		save: async (paused) => keepConfig(await configFile.change((current) => ({ ...current, paused }))),
