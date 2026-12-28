@@ -12,6 +12,7 @@ import { KB_REEMBED_WORK_DISPATCHER } from '../kb-reembed-work-dispatcher';
 import { KB_TRANSCRIBE_DISPATCHER } from '../kb-transcribe-dispatcher';
 import { MEMORY_FACT_EMBED_DISPATCHER } from '../memory-fact-embed-dispatcher';
 import { ROSTER_PROVISION_DISPATCHER } from '../roster-provision-dispatcher';
+import { SKILL_CAPTURE_DISPATCHER } from '../skill-capture-dispatcher';
 import { TEMPLATE_CUSTOMIZATION_DISPATCHER } from '../template-customization-dispatcher';
 import { WEBHOOK_DELIVERY_DISPATCHER } from '../webhook-delivery-dispatcher';
 import { WORK_GENERATION_DISPATCHER } from '../work-generation-dispatcher';
@@ -182,6 +183,7 @@ describe('job-runtime.providers (EW-685 P0 T4 binding factory)', () => {
                 KB_TRANSCRIBE_DISPATCHER,
                 MEMORY_FACT_EMBED_DISPATCHER,
                 ROSTER_PROVISION_DISPATCHER,
+                SKILL_CAPTURE_DISPATCHER,
                 TEMPLATE_CUSTOMIZATION_DISPATCHER,
                 WEBHOOK_DELIVERY_DISPATCHER,
                 WORK_GENERATION_DISPATCHER,
