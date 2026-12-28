@@ -55,6 +55,7 @@ Pages are located under `app/[locale]/` and are organized into two route groups:
 | `/works`                                   | List of user works                                       |
 | `/works/new`                               | Create a new work (AI, manual or import)                 |
 | `/works/new/campaign`                      | Start a campaign (campaign Work, goal, agents and tasks) |
+| `/works/new/project`                       | Create a Project (where Projects are switched on)        |
 | `/works/[id]`                              | Work overview                                            |
 | `/works/[id]/activity`                     | Work activity feed                                       |
 | `/works/[id]/items`                        | Browse and manage items                                  |

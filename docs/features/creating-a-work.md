@@ -20,10 +20,11 @@ flowchart LR
     I["Idea card → Build dialog"] --> P["/works/new?proposal=…&kind=…"]
     Q --> F["Create-Work form"]
     P --> F
-    F -->|Back to options| E["Entry view: prompt + kind chips<br/>Manual · Import · Campaign"]
+    F -->|Back to options| E["Entry view: prompt + kind chips<br/>Manual · Import · Campaign · Project"]
     E -->|Create Work Manually| F
     E -->|Import Existing Work| F
     E -->|Start a campaign| C["/works/new/campaign"]
+    E -->|Create a project| R["/works/new/project"]
 ```
 
 ### How you get to the form
@@ -47,7 +48,7 @@ Click **← Back to options** at the top of the form and the page swaps to its e
 - A **prompt box** whose placeholder cycles through example briefs for the selected kind. **Enter** submits, **Shift+Enter** inserts a newline, **Cmd/Ctrl+Enter** submits from anywhere in the text. A description shorter than 10 characters is rejected with _"Add a description (at least 10 characters) to start."_
 - The **`+` attach menu** — upload files or a folder, or **Import GitHub repo** by public URL. You can also drag files onto the card or paste a screenshot. `/works/new` is the surface where pointing at an existing repository makes sense, so this menu is enabled here.
 - The **work-kind chips**, and a one-line description of the selected kind underneath them.
-- An **or** row with three buttons: **Create Work Manually**, **Import Existing Work**, and **Start a campaign**.
+- An **or** row with three buttons: **Create Work Manually**, **Import Existing Work**, and **Start a campaign**. Where Projects are switched on, a fourth one follows: [**Create a project**](#create-a-project).
 
 Submitting the prompt does not create anything on its own. The text is handed to the AI chat panel prefixed with the kind you picked ("website", "landing page", "blog", "directory", "awesome list repo", "knowledge base", "store") plus links to any attachments, the panel opens, and the canvas switches to the AI creation form. That form deliberately starts **empty**: the chat carries your brief, so you are never asked to confirm the same sentence twice. To create from the form itself, fill in **Describe Your Work**, which it requires. With **Repository** or **App** selected there is no chat turn: the text opens their form as the repository URL.
 
@@ -274,6 +275,19 @@ Pressing **Start campaign** provisions the whole go-to-market setup in one call 
 :::info Early access
 The go-to-market pipeline plugin does **not** auto-enable — turn it on before starting a campaign, or runs fall back to auto-detecting a pipeline. A campaign Work also has no website repository, no deploy provider and no Deploy tab. See [Campaigns](./campaigns.md) for the full stage list and the review gate.
 :::
+
+## Create a project
+
+A **Project** is a Work for tasks and people only, such as an office move: it has Tasks, Goals and a team, and no repository, no website and no generator. **Create a project** is on `/new`, on the entry row of `/works/new` and under the composer on `/works`. It opens `/works/new/project`, which asks for two things:
+
+| Field                      | Required | Example              |
+| -------------------------- | -------- | -------------------- |
+| **Project name**           | Yes      | `Office move`        |
+| **Description (optional)** | No       | `Done by 31 January` |
+
+Pressing **Create project** opens the new Project. Its pages leave out what needs a repository: the Items, Pull requests, Knowledge base, Generator and Deploy tabs, and the matching settings. To see your Projects together, choose **Project** in the type filter on `/works`.
+
+The button and the page are there only when the API runs with `EVER_WORKS_PROJECT_WORKS_ENABLED=true`. Without it, `/works/new/project` answers "not found".
 
 ## Repository Works
 
