@@ -123,6 +123,24 @@ export function AppHealthCard({ workId, status, canDeploy }: AppHealthCardProps)
     );
 }
 
+/** Holds the place of the card while `GET app-status` is read. */
+export function AppHealthCardLoading() {
+    const t = useTranslations('dashboard.workDetail.appHealth');
+    return (
+        <section
+            aria-busy="true"
+            data-testid="app-health-loading"
+            className={cn('space-y-3 rounded-lg border p-4', NEUTRAL_CARD)}
+        >
+            <h3 className="text-sm font-semibold text-text dark:text-text-dark">{t('title')}</h3>
+            <div
+                aria-hidden="true"
+                className="h-5 w-1/2 animate-pulse rounded bg-surface-secondary dark:bg-surface-secondary-dark"
+            />
+        </section>
+    );
+}
+
 function AppHealthDetails({
     status,
     presentation,

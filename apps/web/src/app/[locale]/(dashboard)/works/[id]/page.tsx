@@ -7,7 +7,7 @@ import { WorkInfo } from '@/components/works/detail/overview/WorkInfo';
 import { WorkStats } from '@/components/works/detail/overview/WorkStats';
 import { WorkConfig } from '@/components/works/detail/overview/WorkConfig';
 import { WorkMissions } from '@/components/works/detail/overview/WorkMissions';
-import { AppHealthCard } from '@/components/works/detail/overview/AppHealthCard';
+import { AppHealthSection } from '@/components/works/detail/overview/AppHealthSection';
 import { AppLauncherExposureCard } from '@/components/works/detail/overview/AppLauncherExposureCard';
 import { AppUpstreamCard } from '@/components/works/app/AppUpstreamCard';
 import { AppSourceStatusCard } from '@/components/works/app/AppSourceStatusCard';
@@ -15,7 +15,6 @@ import { AppWorkOverviewCard } from '@/components/works/app/AppWorkOverviewCard'
 import { AppBuildsOverviewCard } from '@/components/works/app/builds/AppBuildsOverviewCard';
 import { AppProvisioningCard } from '@/components/works/app/AppProvisioningCard';
 import { appProvisioningAPI } from '@/lib/api/app-provisioning';
-import { appRuntimeAPI } from '@/lib/api/app-runtime';
 import { workAppSpecAPI } from '@/lib/api/work-app-spec';
 import { listLatestAppBuilds } from '@/lib/api/app-builds';
 import { canDeploy, canEdit } from '@/lib/permissions';
@@ -101,16 +100,14 @@ export default async function WorkOverviewPage({ params }: Params) {
     // APW-04 T25 — the provisioning card's first read, same fail-soft posture.
     // APW-08 T49 — the operator's switches, for the read-only banner. Fail soft: an unreadable
     // answer shows no banner (a request is still refused by the API while changes are off).
-    // APW-06 T40: what the App status card shows; a failed read says so in the card.
-    const [appSpec, appBuilds, appProvisioning, appSwitches, appStatus] = isApp
+    const [appSpec, appBuilds, appProvisioning, appSwitches] = isApp
         ? await Promise.all([
               workAppSpecAPI.get(id).catch(() => null),
               listLatestAppBuilds(id).catch(() => null),
               appProvisioningAPI.get(id).catch(() => null),
               workAPI.getAppWorkSwitches().catch(() => null),
-              appRuntimeAPI.getAppStatus(id).catch(() => null),
           ])
-        : [null, null, null, null, null];
+        : [null, null, null, null];
 
     // An App Work has nothing to generate, so the generation status card —
     // which would read "not generated yet" forever — is replaced by the App
@@ -143,13 +140,7 @@ export default async function WorkOverviewPage({ params }: Params) {
             )}
 
             {/* APW-06 T40 (spec §6.6): is the App live, healthy, and where. */}
-            {isApp && (
-                <AppHealthCard
-                    workId={id}
-                    status={appStatus}
-                    canDeploy={canDeploy(work.userRole)}
-                />
-            )}
+            {isApp && <AppHealthSection workId={id} canDeploy={canDeploy(work.userRole)} />}
 
             {isApp && (
                 <div className="grid @3xl/main:grid-cols-2 gap-6">
