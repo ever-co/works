@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useState, useTransition, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import type { ModelSelection } from '@ever-works/contracts';
 import { PluginModelSelect } from '@/components/plugins/form/PluginModelSelect';
@@ -160,6 +160,8 @@ function WorkspaceModel({ model, providers }: WorkspaceModelProps) {
 function WorkspaceModelRetry() {
     const t = useTranslations('dashboard.agentsPage.settings.modelPanel');
     const router = useRouter();
+    const [pending, startTransition] = useTransition();
+    const readAgain = () => startTransition(() => router.refresh());
 
     return (
         <div role="alert" className="flex flex-wrap items-center gap-2 text-xs text-danger">
@@ -167,7 +169,8 @@ function WorkspaceModelRetry() {
             <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => router.refresh()}
+                onClick={readAgain}
+                loading={pending}
                 data-testid="agent-model-retry"
             >
                 {t('retry')}
