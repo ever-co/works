@@ -14618,6 +14618,7 @@
             "health": {
                 "ok": "ठीक",
                 "neverRuns": "कभी नहीं चलेगा",
+                "failing": "विफल हो रहा है",
                 "badgeLabel": "स्वास्थ्य: {status}",
                 "bannerCount": "{count, plural, one {# शेड्यूल कभी नहीं चलेगा।} other {# शेड्यूल कभी नहीं चलेंगे।}}",
                 "reviewAndFix": "समीक्षा करें",

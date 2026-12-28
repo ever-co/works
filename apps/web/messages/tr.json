@@ -14618,6 +14618,7 @@
             "health": {
                 "ok": "Sorunsuz",
                 "neverRuns": "HİÇ ÇALIŞMAYACAK",
+                "failing": "BAŞARISIZ OLUYOR",
                 "badgeLabel": "Sağlık: {status}",
                 "bannerCount": "{count, plural, one {# zamanlama hiçbir zaman çalışmayacak.} other {# zamanlama hiçbir zaman çalışmayacak.}}",
                 "reviewAndFix": "İncele",

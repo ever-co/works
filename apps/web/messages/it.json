@@ -14618,6 +14618,7 @@
             "health": {
                 "ok": "OK",
                 "neverRuns": "NON PARTE MAI",
+                "failing": "IN ERRORE",
                 "badgeLabel": "Salute: {status}",
                 "bannerCount": "{count, plural, one {# pianificazione non partirà mai.} other {# pianificazioni non partiranno mai.}}",
                 "reviewAndFix": "Controlla",
