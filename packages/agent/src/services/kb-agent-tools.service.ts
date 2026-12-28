@@ -14,6 +14,7 @@ import type {
     KbDocumentStatus as KbDocumentStatusEnum,
     KbLockMode as KbLockModeEnum,
 } from '../entities/kb-types';
+import { describeLeftOut, describeWithheld } from './kb-withheld-documents';
 
 /**
  * EW-641 Phase 2/d row 36 — `KbAgentToolsService`: tool-shaped wrapper
@@ -53,7 +54,7 @@ export interface KbSearchToolInput {
     readonly q?: string;
     /** Optional class filter (`brand` / `legal` / …). */
     readonly class?: KbDocumentClass;
-    /** Optional status filter; defaults to `active` upstream. */
+    /** Optional status filter. Only active documents are given, others are counted. */
     readonly status?: KbDocumentStatus;
     /** Page size; default 20, clamped to ≤50. */
     readonly limit?: number;
@@ -79,11 +80,20 @@ export interface KbWriteToolInput {
 }
 
 /** Discriminated tool result so the pipeline doesn't have to catch. */
-export type KbToolResult<T> = { ok: true; data: T } | { ok: false; error: string };
+export type KbToolResult<T> =
+    | { ok: true; data: T }
+    | {
+          ok: false;
+          error: string;
+          /** Path of a document that exists and is kept from models. */
+          withheldPath?: string;
+      };
 
 export interface KbSearchToolResult {
     readonly items: ReadonlyArray<KbDocumentDto>;
     readonly total: number;
+    /** Only when documents that fit were left out: how many, and why. */
+    readonly note?: string;
 }
 
 export interface KbWriteToolResult {
@@ -105,7 +115,7 @@ export class KbAgentToolsService {
     /**
      * `kb_search` — query the KB for docs matching `q` (RRF-blended
      * lexical + semantic per row 30c), optionally filtered by class /
-     * status. Returns metadata-only DTOs (no body) so the LLM doesn't
+     * status. Only documents a model may read. Returns metadata-only DTOs (no body) so the LLM doesn't
      * pay token cost for full doc bodies before deciding which to read.
      */
     async kbSearch(
@@ -115,13 +125,15 @@ export class KbAgentToolsService {
     ): Promise<KbToolResult<KbSearchToolResult>> {
         try {
             const limit = this.clampLimit(input.limit, SEARCH_LIMIT_CAP);
-            const result = await this.knowledgeBaseService.listDocuments(workId, userId, {
+            const found = await this.knowledgeBaseService.listDocumentsForModel(workId, userId, {
                 q: input.q,
                 class: input.class as KbDocumentClassEnum | undefined,
                 status: input.status as KbDocumentStatusEnum | undefined,
                 limit,
             });
-            return { ok: true, data: { items: result.items, total: result.total } };
+            const note = describeLeftOut(found.leftOut);
+            if (note) return { ok: true, data: { items: found.items, total: found.total, note } };
+            return { ok: true, data: { items: found.items, total: found.total } };
         } catch (err) {
             return this.toErrorResult(err, 'kb_search');
         }
@@ -137,8 +149,19 @@ export class KbAgentToolsService {
         idOrPath: string,
     ): Promise<KbToolResult<KbDocumentBodyDto>> {
         try {
-            const doc = await this.knowledgeBaseService.getDocument(workId, idOrPath, userId);
-            return { ok: true, data: doc };
+            const found = await this.knowledgeBaseService.getDocumentForModel(
+                workId,
+                idOrPath,
+                userId,
+            );
+            if ('withheld' in found) {
+                return {
+                    ok: false,
+                    error: describeWithheld(found.path, found.withheld),
+                    withheldPath: found.path,
+                };
+            }
+            return { ok: true, data: found.document };
         } catch (err) {
             return this.toErrorResult(err, 'kb_read');
         }

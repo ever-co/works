@@ -207,6 +207,13 @@ const KB_CREATE_PATH_ATTEMPTS = 3;
 export type KbDocumentForModel =
     { withheld: KbWithheldReason; path: string } | { document: KbDocumentBodyDto };
 
+export interface KbDocumentsForModel {
+    items: KbDocumentDto[];
+    total: number;
+    /** How many more fit the search but are kept from a model. */
+    leftOut: number;
+}
+
 interface UpdateDocumentInput {
     title?: string;
     description?: string | null;
@@ -814,6 +821,60 @@ export class KnowledgeBaseService {
     async listDocuments(workId: string, userId: string, opts: ListOptions = {}) {
         await this.ownershipService.ensureCanView(workId, userId);
 
+        const { documents, total } = await this.findDocuments(workId, opts);
+        return { items: documents.map((d) => this.toDto(d)), total };
+    }
+
+    /**
+     * What a search answers a model: the documents it may read, and how many fit the search but are
+     * kept from it. A person gets all of them from `listDocuments`.
+     */
+    async listDocumentsForModel(
+        workId: string,
+        userId: string,
+        search: Pick<ListOptions, 'q' | 'class' | 'status' | 'limit'> = {},
+    ): Promise<KbDocumentsForModel> {
+        await this.ownershipService.ensureCanView(workId, userId);
+
+        const { documents, total, filteredOut } = await this.findDocuments(workId, {
+            ...search,
+            statuses: [KbDocumentStatus.ACTIVE],
+            reviewState: KbReviewState.ACCEPTED,
+            excludeSuperseded: true,
+        });
+        // Found by meaning only, so the count by text below may not see them.
+        const withheldIds = filteredOut
+            .filter((document) => {
+                if (search.class && document.kbDocumentClass !== search.class) return false;
+                if (search.status && document.status !== search.status) return false;
+                return whyWithheldFromModels(document) !== null;
+            })
+            .map((document) => document.id);
+        const { total: withheldByText } = await this.documentRepository.list({
+            workId,
+            classes: search.class ? [search.class] : undefined,
+            statuses: search.status ? [search.status] : undefined,
+            q: search.q?.trim() || undefined,
+            withheldFromModels: true,
+            excludeIds: withheldIds,
+            limit: 1,
+        });
+        return {
+            items: documents.map((d) => this.toDto(d)),
+            total,
+            leftOut: withheldByText + withheldIds.length,
+        };
+    }
+
+    private async findDocuments(
+        workId: string,
+        opts: ListOptions,
+    ): Promise<{
+        documents: WorkKnowledgeDocument[];
+        total: number;
+        /** Near in meaning to the search, but not what the other filters ask for. */
+        filteredOut: WorkKnowledgeDocument[];
+    }> {
         const trimmedQ = opts.q?.trim() ?? '';
 
         // `status` + `statuses`, or `class` + `classes`, given with nothing in
@@ -822,7 +883,7 @@ export class KnowledgeBaseService {
         const statusFilter = mergeStatusFilters(opts);
         const classFilter = mergeClassFilters(opts);
         if (statusFilter?.length === 0 || classFilter?.length === 0) {
-            return { items: [], total: 0 };
+            return { documents: [], total: 0, filteredOut: [] };
         }
         const tagFilter = mergeTagFilters(opts);
 
@@ -845,7 +906,7 @@ export class KnowledgeBaseService {
                 limit: opts.limit,
                 offset: opts.offset,
             });
-            return { items: items.map((d) => this.toDto(d)), total };
+            return { documents: items, total, filteredOut: [] };
         }
 
         // EW-641 Phase 2/a row 30c — RRF blend of lexical (LIKE filter
@@ -885,7 +946,7 @@ export class KnowledgeBaseService {
                 requestedOffset,
                 requestedOffset + requestedLimit,
             );
-            return { items: sliced.map((d) => this.toDto(d)), total: lexicalRes.total };
+            return { documents: sliced, total: lexicalRes.total, filteredOut: [] };
         }
 
         // Build the per-list rankings for `rrfBlend`. Semantic returns
@@ -957,7 +1018,9 @@ export class KnowledgeBaseService {
         });
 
         const sliced = filtered.slice(requestedOffset, requestedOffset + requestedLimit);
-        return { items: sliced.map((d) => this.toDto(d)), total: filtered.length };
+        const kept = new Set(filtered);
+        const filteredOut = materialized.filter((d) => !kept.has(d));
+        return { documents: sliced, total: filtered.length, filteredOut };
     }
 
     /**

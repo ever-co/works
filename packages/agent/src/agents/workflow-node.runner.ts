@@ -12,6 +12,7 @@ import { AiFacadeService } from '../facades/ai.facade';
 // the same way). The forbidden direction is `agents/ -> tasks-domain`,
 // which is what AGENT_DOMAIN_TOOL_SOURCES exists to prevent.
 import { KnowledgeBaseService } from '../services/knowledge-base.service';
+import { describeLeftOut } from '../services/kb-withheld-documents';
 
 /**
  * The real workflow node runner (judgment layer G5).
@@ -169,10 +170,12 @@ export class WorkflowNodeRunnerService implements WorkflowNodeRunner {
                 error: 'kb.search requires a query plus workId and userId in the run context',
             };
         }
-        // `listDocuments` enforces `ensureCanView(workId, userId)` itself,
+        // `listDocumentsForModel` enforces `ensureCanView(workId, userId)` itself,
         // so the node cannot read a Work the run's user cannot see.
-        const results = await this.kb.listDocuments(workId, userId, { q: query, limit: 10 });
-        return { ok: true, output: results };
+        const found = await this.kb.listDocumentsForModel(workId, userId, { q: query, limit: 10 });
+        const note = describeLeftOut(found.leftOut);
+        if (note) return { ok: true, output: { items: found.items, total: found.total, note } };
+        return { ok: true, output: { items: found.items, total: found.total } };
     }
 
     private async runDelegate(

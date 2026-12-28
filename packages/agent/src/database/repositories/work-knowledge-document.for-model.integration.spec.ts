@@ -124,6 +124,63 @@ describe('the documents of a Work for a model (integration)', () => {
         });
     });
 
+    describe('a search', () => {
+        const search = async (asked: Parameters<typeof knowledgeBase.listDocumentsForModel>[2]) => {
+            const found = await knowledgeBase.listDocumentsForModel(workId, personId, asked);
+            const paths = found.items.map((item) => item.path).sort();
+            return { paths, total: found.total, leftOut: found.leftOut };
+        };
+        const near = (...paths: string[]) =>
+            jest.spyOn(knowledgeBase, 'semanticSearch').mockImplementation(async () => {
+                const { items } = await knowledgeBase.listDocuments(workId, personId);
+                const chunks = paths.map((path) => ({
+                    documentId: items.find((item) => item.path === path)?.id,
+                }));
+                return chunks as Awaited<ReturnType<typeof knowledgeBase.semanticSearch>>;
+            });
+
+        afterEach(() => jest.restoreAllMocks());
+
+        it.each([
+            ['everything', {}, ['accepted.md', 'kept.md', 'old.md'], 4],
+            ['a word in a readable title', { q: 'accepted' }, ['accepted.md'], 0],
+            ['a word in a withheld title', { q: 'Waits' }, [], 1],
+            ['drafts', { status: KbDocumentStatus.DRAFT }, [], 1],
+            ['a class nothing is in', { class: KbDocumentClass.LEGAL }, [], 0],
+        ])(
+            'for %s gives what a model may read and counts the rest',
+            async (_name, asked, paths, leftOut) => {
+                expect(await search(asked)).toEqual({ paths, total: paths.length, leftOut });
+            },
+        );
+
+        it('counts the rest when the answer is cut to a limit', async () => {
+            expect(await search({ limit: 1 })).toMatchObject({ total: 3, leftOut: 4 });
+        });
+
+        it('counts a document that is only near in meaning', async () => {
+            near('accepted.md', 'waits.md', 'draft.md');
+
+            expect(await search({ q: 'accepted' })).toEqual({
+                paths: ['accepted.md'],
+                total: 1,
+                leftOut: 2,
+            });
+        });
+
+        it('counts a document once that has the word and is near in meaning', async () => {
+            near('waits.md');
+
+            expect(await search({ q: 'waits' })).toEqual({ paths: [], total: 0, leftOut: 1 });
+        });
+
+        it('is refused to a person who may not view the Work', async () => {
+            await expect(
+                knowledgeBase.listDocumentsForModel(workId, 'somebody-else', {}),
+            ).rejects.toThrow(ForbiddenException);
+        });
+    });
+
     it('still gives a person every document', async () => {
         const { total } = await knowledgeBase.listDocuments(workId, personId);
 
