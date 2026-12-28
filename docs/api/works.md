@@ -133,6 +133,19 @@ curl -X POST http://localhost:3100/api/works/:id/fill-relations \
 
 All fields are optional: `item_slugs` (only these items), `mode` (`missing`, the default, reads items without relations; `all` also reads items that have some) and `limit` (the most items to read). It answers `202` with `{ "status": "started", "message": "..." }` and runs in the background; the work's activity log shows the result. Returns `409` while the work is generating or another fill of it runs.
 
+### Capture Item Images
+
+`POST /api/works/:id/bulk-capture-images` takes a screenshot of each item's source page and saves it on the item, in one commit per 20 items.
+
+```bash
+curl -X POST http://localhost:3100/api/works/:id/bulk-capture-images \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{ "mode": "missing", "background": true }'
+```
+
+`mode` is `missing` (items without an image) or `all` (every item; the new image goes in front of the ones it has), and `itemSlugs` narrows it to some items. Without `background` the request waits and answers a result per item, with `savedCount` for the images that are on their items now. With `background: true` it answers `202` with `{ "status": "started", "message": "..." }` and the work's activity log shows the result. That form returns `400` when no screenshot plugin is on, and `409` while the work is generating or another capture of it runs.
+
 ## Repository Operations
 
 | Method | Endpoint                                 | Description                        |

@@ -79,7 +79,12 @@ import {
     type ImportResult,
     type ExecuteImportResult,
 } from '@ever-works/agent/items-generator';
-import { BulkCaptureImagesDto, BulkCaptureImagesResponseDto } from '@ever-works/agent/services';
+import {
+    BulkCaptureImagesDto,
+    BulkCaptureImagesResponseDto,
+    describeCapturedPictures,
+    type ItemPicturesCaptureStarted,
+} from '@ever-works/agent/services';
 import {
     WorkDetailService,
     WorkGenerationService,
@@ -97,6 +102,7 @@ import {
     ItemHealthService,
     ItemSourceValidationSchedulerService,
     ItemRelationsFillService,
+    ItemPicturesCaptureService,
     type SourceValidationSettingsDto,
     PlatformSyncSecretService,
     WorkSourceRepositoryRefreshService,
@@ -286,6 +292,9 @@ type DownloadResponse = {
     send(body: string | Buffer): void;
 };
 
+/** The one call a route makes when its answer decides the status. */
+type StatusResponse = { status(code: number): unknown };
+
 /** On the routes that change or delete a category, tag or collection by its id. */
 const CURRENT_NAME_QUERY = {
     name: 'currentName',
@@ -351,6 +360,9 @@ export class WorksController {
         @Optional() private readonly startFiles?: StartFilesService,
         // Appended LAST and optional for the same reason: absent, a start does not wait for another.
         @Optional() private readonly startLocks?: DistributedTaskLockService,
+        // Appended LAST and optional for the same reason: absent, only the capture the caller
+        // waits for is there, and one asked for in the background answers 503.
+        @Optional() private readonly picturesCapture?: ItemPicturesCaptureService,
     ) {}
 
     private async invalidateWorkCaches(workId: string): Promise<void> {
@@ -2074,14 +2086,46 @@ export class WorksController {
 
     @Post('works/:id/bulk-capture-images')
     @HttpCode(HttpStatus.OK)
+    @ApiOperation({
+        summary: 'Capture item images',
+        description:
+            "Takes a screenshot of the source page of each selected item and saves it on the item. `mode` is `missing` (only items without an image) or `all` (the new image goes in front of the ones an item has); `itemSlugs` narrows it. With `background: true` the answer comes at once with 202 and the Work's activity log records the result. Owner / editor only.",
+    })
+    @ApiParam({ name: 'id', description: 'Work ID' })
+    @ApiResponse({ status: 200, description: 'The result per item, with `savedCount`' })
+    @ApiResponse({
+        status: 202,
+        description: 'With `background: true`: `{ status: "started", message }`',
+    })
+    @ApiResponse({
+        status: 400,
+        description:
+            'A Repository or App Work, or, with `background: true`, no screenshot plugin is on',
+    })
+    @ApiResponse({
+        status: 409,
+        description:
+            'With `background: true`: the Work is generating, or its images are already being captured',
+    })
     async bulkCaptureImages(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
         @Body() dto: BulkCaptureImagesDto,
-    ): Promise<BulkCaptureImagesResponseDto> {
+        @Res({ passthrough: true }) res?: StatusResponse,
+    ): Promise<BulkCaptureImagesResponseDto | ItemPicturesCaptureStarted> {
         const user = await this.authService.getUser(auth.userId);
+        if (dto?.background === true) {
+            const started = await this.startPicturesCapture(id, dto, user);
+            res?.status(HttpStatus.ACCEPTED);
+            return started;
+        }
 
         const result = await this.workGenerationService.bulkCaptureImages(id, dto, user);
+        // Nothing to clear and nothing to tell when no image was saved.
+        if (!result.savedCount) {
+            return result;
+        }
+        await this.invalidateWorkCaches(id);
 
         this.activityLogService
             .log({
@@ -2090,11 +2134,24 @@ export class WorksController {
                 actionType: ActivityActionType.ITEM_UPDATED,
                 action: 'items.images_captured',
                 status: ActivityStatus.COMPLETED,
-                summary: `Captured item images`,
+                summary: describeCapturedPictures(result),
             })
             .catch(() => {});
 
         return result;
+    }
+
+    private startPicturesCapture(
+        workId: string,
+        dto: BulkCaptureImagesDto,
+        user: User,
+    ): Promise<ItemPicturesCaptureStarted> {
+        if (!this.picturesCapture) {
+            throw new ServiceUnavailableException(
+                'Capturing item images in the background is not available.',
+            );
+        }
+        return this.picturesCapture.start(workId, user, dto);
     }
 
     @Put('works/:id/domain-type')
