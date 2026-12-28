@@ -15229,6 +15229,14 @@
                 "resourceDetachFailed": "Could not remove the resource"
             }
         },
+        "listLoadFailed": {
+            "works": "We could not load your Works.",
+            "agents": "We could not load your Agents.",
+            "teams": "We could not load your teams.",
+            "orgChart": "We could not load the org chart.",
+            "templates": "We could not load the templates.",
+            "hint": "Nothing is lost. Try again in a moment."
+        },
         "orgChartPage": {
             "title": "Org Chart",
             "subtitle": "Teams, Agents and members of this organization.",

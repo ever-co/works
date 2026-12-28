@@ -14460,6 +14460,14 @@
                 "resourceDetachFailed": "Kaynak kaldırılamadı"
             }
         },
+        "listLoadFailed": {
+            "works": "Works yüklenemedi.",
+            "agents": "Ajanlarınız yüklenemedi.",
+            "teams": "Ekipleriniz yüklenemedi.",
+            "orgChart": "Organizasyon şeması yüklenemedi.",
+            "templates": "Şablonlar yüklenemedi.",
+            "hint": "Hiçbir şey kaybolmadı. Biraz sonra tekrar deneyin."
+        },
         "orgChartPage": {
             "title": "Organizasyon Şeması",
             "subtitle": "Bu organizasyonun ekipleri, Ajanları ve üyeleri.",

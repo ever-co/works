@@ -14460,6 +14460,14 @@
                 "resourceDetachFailed": "Tidak dapat menghapus sumber daya"
             }
         },
+        "listLoadFailed": {
+            "works": "Works Anda tidak dapat dimuat.",
+            "agents": "Agen Anda tidak dapat dimuat.",
+            "teams": "Tim Anda tidak dapat dimuat.",
+            "orgChart": "Bagan organisasi tidak dapat dimuat.",
+            "templates": "Template tidak dapat dimuat.",
+            "hint": "Tidak ada yang hilang. Coba lagi sebentar lagi."
+        },
         "orgChartPage": {
             "title": "Bagan Organisasi",
             "subtitle": "Tim, Agen, dan anggota organisasi ini.",

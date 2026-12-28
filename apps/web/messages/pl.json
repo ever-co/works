@@ -14460,6 +14460,14 @@
                 "resourceDetachFailed": "Nie udało się usunąć zasobu"
             }
         },
+        "listLoadFailed": {
+            "works": "Nie udało się wczytać Twoich Works.",
+            "agents": "Nie udało się wczytać Twoich Agentów.",
+            "teams": "Nie udało się wczytać Twoich zespołów.",
+            "orgChart": "Nie udało się wczytać schematu organizacyjnego.",
+            "templates": "Nie udało się wczytać szablonów.",
+            "hint": "Nic nie zostało utracone. Spróbuj ponownie za chwilę."
+        },
         "orgChartPage": {
             "title": "Schemat organizacyjny",
             "subtitle": "Zespoły, Agenci i członkowie tej organizacji.",

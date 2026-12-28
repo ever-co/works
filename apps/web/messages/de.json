@@ -14696,6 +14696,14 @@
                 "resourceDetachFailed": "Die Ressource konnte nicht entfernt werden"
             }
         },
+        "listLoadFailed": {
+            "works": "Ihre Works konnten nicht geladen werden.",
+            "agents": "Ihre Agenten konnten nicht geladen werden.",
+            "teams": "Ihre Teams konnten nicht geladen werden.",
+            "orgChart": "Das Organigramm konnte nicht geladen werden.",
+            "templates": "Die Vorlagen konnten nicht geladen werden.",
+            "hint": "Es ist nichts verloren gegangen. Versuchen Sie es gleich noch einmal."
+        },
         "orgChartPage": {
             "title": "Organigramm",
             "subtitle": "Teams, Agenten und Mitglieder dieser Organisation.",

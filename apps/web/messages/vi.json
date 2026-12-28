@@ -14460,6 +14460,14 @@
                 "resourceDetachFailed": "Không thể gỡ tài nguyên"
             }
         },
+        "listLoadFailed": {
+            "works": "Không thể tải các Works của bạn.",
+            "agents": "Không thể tải các Agent của bạn.",
+            "teams": "Không thể tải các nhóm của bạn.",
+            "orgChart": "Không thể tải sơ đồ tổ chức.",
+            "templates": "Không thể tải các mẫu.",
+            "hint": "Không có gì bị mất. Hãy thử lại sau giây lát."
+        },
         "orgChartPage": {
             "title": "Sơ đồ tổ chức",
             "subtitle": "Nhóm, Agent và thành viên của tổ chức này.",

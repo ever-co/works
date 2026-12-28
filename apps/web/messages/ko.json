@@ -14460,6 +14460,14 @@
                 "resourceDetachFailed": "리소스를 제거할 수 없습니다"
             }
         },
+        "listLoadFailed": {
+            "works": "Works를 불러오지 못했습니다.",
+            "agents": "에이전트를 불러오지 못했습니다.",
+            "teams": "팀을 불러오지 못했습니다.",
+            "orgChart": "조직도를 불러오지 못했습니다.",
+            "templates": "템플릿을 불러오지 못했습니다.",
+            "hint": "사라진 데이터는 없습니다. 잠시 후 다시 시도하세요."
+        },
         "orgChartPage": {
             "title": "조직도",
             "subtitle": "이 조직의 팀, 에이전트, 구성원입니다.",
