@@ -158,15 +158,23 @@ async function reply(
     return sendAnswer(message, answer);
 }
 
-function describeWork({ restart, item, runId }: ReplyOutcome): string | null {
-    const follow = `Follow it with: works agent follow ${item.agentId} ${runId}`;
-    switch (restart) {
+/** An escalation may name no Agent, and then there is no command to follow the run. */
+function describeFollow({ item, runId }: ReplyOutcome): string {
+    if (!item.agentId || !runId) {
+        return '';
+    }
+    return ` Follow it with: works agent follow ${item.agentId} ${runId}`;
+}
+
+function describeWork(outcome: ReplyOutcome): string | null {
+    const follow = describeFollow(outcome);
+    switch (outcome.restart) {
         case 'injected':
             return 'The Agent reads it before its next step.';
         case 'resumed':
-            return `The Agent works on with it. ${follow}`;
+            return `The Agent works on with it.${follow}`;
         case 'queued':
-            return `The Agent works on with it as soon as a place is free. ${follow}`;
+            return `The Agent works on with it as soon as a place is free.${follow}`;
         default:
             return null;
     }
@@ -175,6 +183,10 @@ function describeWork({ restart, item, runId }: ReplyOutcome): string | null {
 function printOutcome(outcome: ReplyOutcome | null): void {
     if (!outcome) {
         console.log(chalk.yellow('Nothing was sent.'));
+        return;
+    }
+    if (outcome.routed === 'none') {
+        console.log(chalk.green('✓ Your answer is saved.'), 'No run was waiting for it.');
         return;
     }
     console.log(chalk.green('✓ Your answer is sent.'));

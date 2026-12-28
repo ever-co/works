@@ -89,6 +89,16 @@ describe('works inbox', () => {
         expect(text).toContain('works agent follow a1 r1');
     });
 
+    it('does not promise that an Agent works on when no run took the answer', async () => {
+        http.post.mockResolvedValue({ data: { item: QUESTION, routed: 'none', restart: 'none' } });
+
+        const { code, text } = await run(replyCommand, ID, 'The staging one');
+
+        expect(code).toBe(0);
+        expect(text).toContain('No run was waiting for it.');
+        expect(text).not.toContain('is sent');
+    });
+
     it('does not drop the text a session would not get next to a choice', async () => {
         message = { ...QUESTION, sourceType: 'fleet-session' };
 
