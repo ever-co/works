@@ -77,6 +77,13 @@ describe('the runs over all the items of a Work', () => {
             { status: 'failed', details: { savedCount: 0, errorCount: 20, stoppedEarly: true } },
             { name: 'ended', saved: 0, failed: 20, stoppedEarly: true },
         ],
+        [
+            {
+                status: 'failed',
+                details: { savedCount: 0, errorCount: 20, stoppedEarly: true, mainError: 'No key' },
+            },
+            { name: 'ended', saved: 0, failed: 20, stoppedEarly: true, mainError: 'No key' },
+        ],
         [{ status: 'failed', details: { message: 'gone' } }, { name: 'broken' }],
     ])('reads how the run goes from its entry: %j', async (activity, state) => {
         mocks.getById.mockResolvedValue({ activity });

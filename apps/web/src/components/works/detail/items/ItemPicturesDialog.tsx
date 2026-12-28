@@ -119,6 +119,14 @@ function PicturesProgressNote({
                 {progress.saved === 0 && <p>{t('noneSaved')}</p>}
                 {progress.failed > 0 && <p>{t('failed', { count: progress.failed })}</p>}
                 {progress.stoppedEarly && <p>{t('stoppedEarly')}</p>}
+                {progress.mainError && (
+                    <p
+                        dir="auto"
+                        className="break-words text-text-secondary dark:text-text-secondary-dark"
+                    >
+                        {progress.mainError}
+                    </p>
+                )}
             </div>
         );
     }

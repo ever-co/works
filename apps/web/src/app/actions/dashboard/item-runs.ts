@@ -17,7 +17,14 @@ export type ItemRunStart =
 /** How a run that takes pictures goes, as its Activity entry says. */
 export type ItemPicturesState =
     | { name: 'running' }
-    | { name: 'ended'; saved: number; failed: number; stoppedEarly: boolean }
+    | {
+          name: 'ended';
+          saved: number;
+          failed: number;
+          stoppedEarly: boolean;
+          /** What most pages failed with, in the server's words. */
+          mainError?: string;
+      }
     | { name: 'broken' };
 
 const NO_SCREENSHOT_PLUGIN = 'NO_SCREENSHOT_PLUGIN';
@@ -85,15 +92,19 @@ function picturesStateOf(activity: ActivityLogEntry): ItemPicturesState {
     if (activity.status === 'in_progress') {
         return { name: 'running' };
     }
-    const { savedCount, errorCount, stoppedEarly } = activity.details ?? {};
+    const { savedCount, errorCount, stoppedEarly, mainError } = activity.details ?? {};
     // A run that broke off has no counts.
     if (typeof savedCount !== 'number') {
         return { name: 'broken' };
     }
-    return {
-        name: 'ended',
+    const ended = {
+        name: 'ended' as const,
         saved: savedCount,
         failed: Number(errorCount ?? 0),
         stoppedEarly: stoppedEarly === true,
     };
+    if (typeof mainError !== 'string') {
+        return ended;
+    }
+    return { ...ended, mainError };
 }

@@ -123,6 +123,63 @@ describe('what an editor can have done for all the items', () => {
         });
     });
 
+    it('tells over the page how many items got no picture, not only the good news', async () => {
+        mocks.startItemPictures.mockResolvedValue({ started: true, activityId: 'a-1' });
+        const ended = { name: 'ended', saved: 2, failed: 7, stoppedEarly: true };
+        mocks.readItemPictures.mockResolvedValue(ended);
+        renderPage();
+
+        await startPictures();
+        await screen.findByText(pictures.running);
+        click(runs.close);
+        await lookAgain();
+
+        await waitFor(() => {
+            expect(mocks.success).toHaveBeenCalledWith(
+                counted(pictures.saved, 2),
+                expect.objectContaining({ description: counted(pictures.failed, 7) }),
+            );
+        });
+    });
+
+    it('shows what most pages failed with', async () => {
+        mocks.startItemPictures.mockResolvedValue({ started: true, activityId: 'a-1' });
+        const mainError = 'Monthly budget cap reached for this Work.';
+        const ended = { name: 'ended', saved: 0, failed: 20, stoppedEarly: true, mainError };
+        mocks.readItemPictures.mockResolvedValue(ended);
+        renderPage();
+
+        await startPictures();
+        await screen.findByText(pictures.running);
+        await lookAgain();
+
+        expect(await screen.findByText(mainError)).toBeInTheDocument();
+    });
+
+    it('says over the page that nothing started when the window was closed before the answer', async () => {
+        let answer: (start: unknown) => void = () => undefined;
+        const answered = new Promise((resolve) => {
+            answer = resolve;
+        });
+        const refusal = { reason: 'other', message: 'The server is busy.' };
+        mocks.startItemPictures.mockReturnValue(answered);
+        mocks.startItemLinks.mockReturnValue(answered);
+        renderPage();
+
+        await startPictures();
+        click(runs.close);
+        await choose(links.title);
+        fireEvent.click(await screen.findByRole('button', { name: counted(links.start, 2) }));
+        click(runs.close);
+        expect(mocks.error).not.toHaveBeenCalled();
+        await act(async () => answer({ started: false, refusal }));
+
+        expect(mocks.error).toHaveBeenCalledTimes(2);
+        expect(mocks.error).toHaveBeenCalledWith(runs.notStarted, {
+            description: refusal.message,
+        });
+    });
+
     it('leaves the result to Activity when its entry cannot be read', async () => {
         mocks.startItemPictures.mockResolvedValue({ started: true, activityId: 'a-1' });
         mocks.readItemPictures.mockResolvedValue(null);

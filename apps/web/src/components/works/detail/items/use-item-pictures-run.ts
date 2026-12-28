@@ -9,6 +9,7 @@ import {
     type ItemPicturesState,
     type ItemRunRefusal,
 } from '@/app/actions/dashboard/item-runs';
+import { useTellRunRefusal } from './use-tell-run-refusal';
 
 export type ItemPicturesProgress =
     | { name: 'idle' }
@@ -59,6 +60,7 @@ function watchedIdOf(progress: ItemPicturesProgress): string | null {
  */
 export function useItemPicturesRun(workId: string, onShow: () => void): ItemPicturesRun {
     const t = useTranslations('dashboard.workDetail.items.pictures');
+    const tellRefusal = useTellRunRefusal();
     const [run, setRun] = useState<FollowedRun>({ workId, progress: IDLE });
     const [isOpen, setIsOpen] = useState(false);
     const progress = progressOf(run, workId);
@@ -69,27 +71,39 @@ export function useItemPicturesRun(workId: string, onShow: () => void): ItemPict
         onShow();
     };
 
-    /** The open dialog shows the ending itself. */
-    const tellEnding = (ending: ItemPicturesProgress) => {
+    /** The open dialog shows it itself. */
+    const tellWhenClosed = (next: ItemPicturesProgress) => {
         if (isOpen) {
             return;
         }
-        if (ending.name !== 'ended') {
+        if (next.name === 'refused') {
+            tellRefusal(next.refusal);
+            return;
+        }
+        if (next.name === 'broken') {
             toast.error(t('broken'));
             return;
         }
-        if (ending.saved === 0) {
-            toast.error(t('noneSaved'));
+        if (next.name !== 'ended') {
             return;
         }
-        toast.success(t('saved', { count: ending.saved }), {
+        let description: string | undefined;
+        if (next.failed > 0) {
+            description = t('failed', { count: next.failed });
+        }
+        if (next.saved === 0) {
+            toast.error(t('noneSaved'), { description });
+            return;
+        }
+        toast.success(t('saved', { count: next.saved }), {
+            description,
             action: { label: t('show'), onClick: show },
         });
     };
-    const tellEndingNow = useRef(tellEnding);
+    const tellNow = useRef(tellWhenClosed);
 
     useEffect(() => {
-        tellEndingNow.current = tellEnding;
+        tellNow.current = tellWhenClosed;
     });
 
     useEffect(() => {
@@ -109,7 +123,7 @@ export function useItemPicturesRun(workId: string, onShow: () => void): ItemPict
             const hasEnded = found !== null && found.name !== 'running';
             if (hasEnded) {
                 setRun({ workId, progress: found });
-                tellEndingNow.current(found);
+                tellNow.current(found);
                 return;
             }
             looks += 1;
@@ -136,6 +150,7 @@ export function useItemPicturesRun(workId: string, onShow: () => void): ItemPict
         setRun({ workId, progress: { name: 'starting' } });
         const next = await startedProgress(workId);
         setRun({ workId, progress: next });
+        tellNow.current(next);
     };
 
     /** Opening it again after a run asks from the beginning. */

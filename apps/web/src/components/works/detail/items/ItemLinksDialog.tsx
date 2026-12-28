@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import {
     startItemLinks,
@@ -19,6 +19,7 @@ import {
 import { ROUTES } from '@/lib/constants';
 import type { ItemsToLink } from './item-run-counts';
 import { ItemRunRefusalNote } from './ItemRunRefusalNote';
+import { useTellRunRefusal } from './use-tell-run-refusal';
 
 type LinksMode = 'missing' | 'all';
 
@@ -49,6 +50,15 @@ export function ItemLinksDialog({ workId, counts, onClose }: ItemLinksDialogProp
     const tRuns = useTranslations('dashboard.workDetail.items.runs');
     const [mode, setMode] = useState<LinksMode>('missing');
     const [progress, setProgress] = useState<LinksProgress>({ name: 'asking' });
+    const tellRefusal = useTellRunRefusal();
+    const isClosed = useRef(false);
+
+    useEffect(() => {
+        isClosed.current = false;
+        return () => {
+            isClosed.current = true;
+        };
+    }, []);
 
     const countOfMode = { missing: counts.withoutLinks, all: counts.all };
     const chosenCount = countOfMode[mode];
@@ -60,6 +70,10 @@ export function ItemLinksDialog({ workId, counts, onClose }: ItemLinksDialogProp
         const answer = await askToStart(workId, mode);
         if (answer.started) {
             setProgress({ name: 'started' });
+            return;
+        }
+        if (isClosed.current) {
+            tellRefusal(answer.refusal);
             return;
         }
         setProgress({ name: 'refused', refusal: answer.refusal });
