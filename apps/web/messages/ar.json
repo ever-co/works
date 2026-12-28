@@ -740,10 +740,16 @@
                 "action": "ربط Slack",
                 "close": "إغلاق",
                 "enable": "تفعيل Slack",
-                "enabled": "Slack متصل",
-                "enabledToast": "تم ربط Slack",
+                "enabled": "تم تشغيل Slack.",
+                "enabledToast": "تم تشغيل Slack",
                 "enableFailed": "تعذّر تفعيل Slack. يرجى المحاولة مرة أخرى.",
-                "advancedSettings": "إعدادات متقدمة"
+                "advancedSettings": "إعدادات متقدمة",
+                "checking": "جارٍ التحقق من الاتصال…",
+                "tokenMissing": "أضف رمزًا مميزًا أعلاه واحفظه للاتصال.",
+                "tokenRefused": "لم يقبل Slack الرمز المميز. أدخل رمزًا جديدًا أعلاه واحفظه.",
+                "notChecked": "تعذّر التحقق من الاتصال الآن. يمكنك المتابعة والمحاولة لاحقًا.",
+                "connectedTo": "متصل بـ {workspace}.",
+                "opensInNewTab": "(يُفتح في علامة تبويب جديدة)"
             },
             "discord": {
                 "name": "Discord",

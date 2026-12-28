@@ -740,10 +740,16 @@
                 "action": "Slack'i bağla",
                 "close": "Kapat",
                 "enable": "Slack'i etkinleştir",
-                "enabled": "Slack bağlı",
-                "enabledToast": "Slack bağlandı",
+                "enabled": "Slack açık.",
+                "enabledToast": "Slack açık",
                 "enableFailed": "Slack etkinleştirilemedi. Lütfen tekrar deneyin.",
-                "advancedSettings": "Gelişmiş ayarlar"
+                "advancedSettings": "Gelişmiş ayarlar",
+                "checking": "Bağlantı kontrol ediliyor…",
+                "tokenMissing": "Bağlanmak için yukarıya bir belirteç ekleyip kaydedin.",
+                "tokenRefused": "Slack belirteci kabul etmedi. Yukarıya yeni bir tane girip kaydedin.",
+                "notChecked": "Bağlantı şu anda kontrol edilemedi. Devam edip daha sonra deneyebilirsiniz.",
+                "connectedTo": "{workspace} alanına bağlı.",
+                "opensInNewTab": "(yeni sekmede açılır)"
             },
             "discord": {
                 "name": "Discord",
