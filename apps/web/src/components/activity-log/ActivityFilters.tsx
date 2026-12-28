@@ -26,6 +26,7 @@ const ACTION_TYPES = [
     { value: 'identity_unlinked', label: 'identityUnlinked' },
     { value: 'delegated_access', label: 'delegatedAccess' },
     { value: 'identity_provider_config_changed', label: 'identityProviderConfigChanged' },
+    { value: 'safety_rung_changed', label: 'safetyRungChanged' },
 ];
 
 const STATUS_OPTIONS = [

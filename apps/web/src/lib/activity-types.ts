@@ -244,4 +244,5 @@ export const ACTIVITY_TYPE_KEYS: Record<string, string> = {
     integration_key_created: 'integrationKeyCreated',
     integration_key_rotated: 'integrationKeyRotated',
     integration_key_revoked: 'integrationKeyRevoked',
+    safety_rung_changed: 'safetyRungChanged',
 };
