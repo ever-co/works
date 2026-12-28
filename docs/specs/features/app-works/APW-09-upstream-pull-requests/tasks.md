@@ -389,6 +389,10 @@ WorkUpstreamPrSetting, UpstreamPrSuggestion])` and provides `UpstreamPullRequest
       `packages/tasks/src/__tests__/upstream-pr-status.task.spec.ts` (new) — cron string and batch size. Run:
       `pnpm --filter @ever-works/agent test upstream-status` and `pnpm --filter @ever-works/trigger-tasks test upstream-pr-status`.
       **Done when**: both specs are green.
+      **Status (2026-12-28): first half done.** Merged / closed → final + Activity, the checks summary, the cadence,
+      the pause after 90 days, and `upstream-pr-status` (Trigger.dev) with `UpstreamPrStatusCronService` (the API, on
+      an installation without Trigger.dev). A read that fails, or a paused credential, only moves the next look. Open:
+      reviews and their notices, `signatureState`, expired approvals, deleting fork branches, stuck approved rows.
 
 - [ ] **T19. Write endpoints.**
       **Modify** `apps/api/src/works/upstream-pull-requests.controller.ts` — `POST` (propose), `GET :prId` (with diff,
