@@ -43,6 +43,8 @@ interface InboxDecisionDetailProps {
     onReplied: (outcome: InboxReplyOutcome) => void;
     /** This decision is being archived or restored right now. */
     archiving: boolean;
+    /** A decision is being archived or answered: one change at a time. */
+    archiveBlocked: boolean;
     onSetArchived: (decision: InboxDecision, archived: boolean) => void;
 }
 
@@ -80,6 +82,7 @@ export function InboxDecisionDetail({
     onSendingChange,
     onReplied,
     archiving,
+    archiveBlocked,
     onSetArchived,
 }: InboxDecisionDetailProps) {
     const t = useTranslations('dashboard.inbox');
@@ -325,6 +328,7 @@ export function InboxDecisionDetail({
                             size="sm"
                             onClick={() => onSetArchived(decision, true)}
                             loading={archiving}
+                            disabled={archiveBlocked}
                             aria-describedby="decision-archive-hint"
                             data-testid="decision-archive"
                         >
@@ -359,6 +363,7 @@ export function InboxDecisionDetail({
                         size="sm"
                         onClick={() => onSetArchived(decision, false)}
                         loading={archiving}
+                        disabled={archiveBlocked}
                         data-testid="decision-restore"
                     >
                         {!archiving && <ArchiveRestore className="w-4 h-4" />}

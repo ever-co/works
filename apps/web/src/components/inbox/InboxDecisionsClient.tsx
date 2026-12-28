@@ -163,6 +163,7 @@ export function InboxDecisionsClient({
     const [search, setSearch] = useState(filters.q ?? '');
     const [lastKnownOpen, setLastKnownOpen] = useState<number | null>(null);
     const [archivingId, setArchivingId] = useState<string | null>(null);
+    const [isAnswering, setIsAnswering] = useState(false);
     const [isArchiveAllOpen, setIsArchiveAllOpen] = useState(false);
     // What to show once the decision being archived has left the list, whether
     // the answer or the page the server read again gets here first.
@@ -316,6 +317,7 @@ export function InboxDecisionsClient({
 
     const handleSendingChange = useCallback((sending: boolean) => {
         sendingRef.current = sending;
+        setIsAnswering(sending);
     }, []);
 
     // After an answer: re-read the header counts in the background. An
@@ -456,6 +458,8 @@ export function InboxDecisionsClient({
     const canLoadMore = cursor === undefined ? remaining > 0 : cursor !== null;
     const isOpenTab = filters.tab === 'open';
     const canArchiveAll = isOpenTab && !loadError && rowTotal > 0;
+    // One change at a time: a click that would be dropped is not offered.
+    const isBusy = archivingId !== null || isAnswering;
 
     return (
         <div className="p-4 sm:p-6 lg:p-8" data-testid="inbox-page">
@@ -636,6 +640,7 @@ export function InboxDecisionsClient({
                                     <DecisionCardAction
                                         decision={row}
                                         busy={row.id === archivingId}
+                                        blocked={isBusy}
                                         onSetArchived={handleSetArchived}
                                     />
                                 </li>
@@ -693,6 +698,7 @@ export function InboxDecisionsClient({
                                 onSendingChange={handleSendingChange}
                                 onReplied={handleReplied}
                                 archiving={active.id === archivingId}
+                                archiveBlocked={isBusy}
                                 onSetArchived={handleSetArchived}
                             />
                         )}
@@ -794,10 +800,12 @@ function DecisionCard({
 function DecisionCardAction({
     decision,
     busy,
+    blocked,
     onSetArchived,
 }: {
     decision: InboxDecision;
     busy: boolean;
+    blocked: boolean;
     onSetArchived: (row: InboxDecision, archived: boolean) => void;
 }) {
     const t = useTranslations('dashboard.inbox.decisions');
@@ -813,6 +821,7 @@ function DecisionCardAction({
             className="absolute top-2 end-1.5 text-text-secondary dark:text-text-secondary-dark"
             onClick={() => onSetArchived(decision, !isArchived)}
             loading={busy}
+            disabled={blocked}
             title={label}
             aria-label={`${label}: ${decision.title}`}
             data-testid={isArchived ? 'decision-row-restore' : 'decision-row-archive'}

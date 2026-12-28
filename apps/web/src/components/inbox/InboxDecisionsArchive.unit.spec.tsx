@@ -173,6 +173,33 @@ describe('InboxDecisionsClient — one decision', () => {
         expect(titlesOnScreen()).toEqual(['Decision b']);
         expect(toasts.success).toHaveBeenCalledWith(`${T}.archive.restored`);
     });
+
+    /** Archives the last of three decisions; the returned function lets the server answer. */
+    async function archiveLastSlowly() {
+        let finish: (item: unknown) => void = () => undefined;
+        actions.setArchived.mockReturnValue(
+            new Promise((resolve) => {
+                finish = resolve;
+            }),
+        );
+        renderQueue([decision('a'), decision('b'), decision('c')]);
+        await click(screen.getAllByTestId('decision-row-archive')[2]);
+        return () => act(async () => finish({}));
+    }
+
+    it('offers no second archive while one is on its way', async () => {
+        const answerFromServer = await archiveLastSlowly();
+        const buttons = [
+            screen.getAllByTestId('decision-row-archive')[0],
+            screen.getByTestId('decision-archive'),
+        ] as HTMLButtonElement[];
+
+        expect(buttons.map((button) => button.disabled)).toEqual([true, true]);
+
+        await answerFromServer();
+
+        expect(buttons.map((button) => button.disabled)).toEqual([false, false]);
+    });
 });
 
 describe('InboxDecisionsClient — Archive all', () => {
