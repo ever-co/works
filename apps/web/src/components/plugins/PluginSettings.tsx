@@ -79,6 +79,9 @@ export function PluginSettings({
     const { categoryName, capabilityName } = usePluginNames();
     const byokTrigger = plugin.uiHints?.byok?.triggerField;
     const displaySettings = plugin.resolvedSettings || plugin.settings || {};
+    // `resolvedSettings` leaves out the secrets a person saved, `settings` those of the installation.
+    const isSet = (key: string) =>
+        Boolean(plugin.settings?.[key] || plugin.resolvedSettings?.[key]);
     const [byokRevealed, setByokRevealed] = useState(
         !plugin.uiHints?.byok || Boolean(byokTrigger && displaySettings[byokTrigger]),
     );
@@ -344,19 +347,17 @@ export function PluginSettings({
                 />
             )}
 
-            {plugin.pluginId === 'composio' &&
-                optimisticEnabled &&
-                Boolean(displaySettings.apiKey) && (
-                    <>
-                        <div id={COMPOSIO_CONNECTIONS_ID} className="scroll-mt-20">
-                            <ComposioConnectionsPanel />
-                        </div>
-                        <ComposioTriggersPanel
-                            apiBaseUrl={apiBaseUrl}
-                            hasWebhookSecret={Boolean(displaySettings.webhookSecret)}
-                        />
-                    </>
-                )}
+            {plugin.pluginId === 'composio' && optimisticEnabled && isSet('apiKey') && (
+                <>
+                    <div id={COMPOSIO_CONNECTIONS_ID} className="scroll-mt-20">
+                        <ComposioConnectionsPanel />
+                    </div>
+                    <ComposioTriggersPanel
+                        apiBaseUrl={apiBaseUrl}
+                        hasWebhookSecret={isSet('webhookSecret')}
+                    />
+                </>
+            )}
 
             {/* Settings Form */}
             {hasSettings ? (
