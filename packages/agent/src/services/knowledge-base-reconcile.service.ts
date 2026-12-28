@@ -3,6 +3,8 @@ import type { IStoragePlugin } from '@ever-works/plugin';
 import { config } from '../config';
 import { WorkKnowledgeUploadRepository } from '../database/repositories/work-knowledge-upload.repository';
 import { KbUploadExtractionStatus } from '../entities/kb-types';
+import type { WorkKnowledgeUpload } from '../entities/work-knowledge-upload.entity';
+import { recordingKindOf } from './kb-recording';
 import { KB_STORAGE_PLUGIN } from './knowledge-base.service';
 
 /**
@@ -140,6 +142,7 @@ export class KnowledgeBaseReconcileService {
                     extractionStatus: KbUploadExtractionStatus.FAILED,
                     extractionError: 'reconcile: stale extraction',
                     extractionFinishedAt: new Date(),
+                    ...recordingProblemOf(row),
                 });
                 marked += 1;
                 this.logger.warn(
@@ -243,4 +246,12 @@ export class KnowledgeBaseReconcileService {
             this.logger.warn(`kb-reconcile: telemetry emit failed: ${error}`);
         }
     }
+}
+
+/** The row of a recording says in the person's language that it failed, and that a Retry helps. */
+function recordingProblemOf(
+    row: WorkKnowledgeUpload,
+): Pick<WorkKnowledgeUpload, 'metadata'> | null {
+    if (!recordingKindOf(row.mimeType)) return null;
+    return { metadata: { ...(row.metadata ?? {}), recordingProblem: 'failed' } };
 }
