@@ -4,6 +4,7 @@ import { useTransition } from 'react';
 import { Bell, CheckCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
+import { PageHeader } from '@/components/common/PageHeader';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -98,28 +99,31 @@ export function NotificationsClient({
     };
 
     return (
-        <div className="p-4 sm:p-6 lg:p-8" data-testid="notifications-page">
-            <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
-                <div className="min-w-0">
-                    <h1 className="text-xl font-semibold text-text dark:text-text-dark">
-                        {t('title')}
-                        {unreadCount > 0 && (
-                            <span className="ms-2 text-sm font-normal text-text-muted dark:text-text-muted-dark">
-                                {tBell('unreadCount', { count: unreadCount })}
-                            </span>
-                        )}
-                    </h1>
-                    <p className="mt-1 text-sm text-text-secondary dark:text-text-secondary-dark">
-                        {t('subtitle')}
-                    </p>
-                </div>
-                {hasUnread && (
-                    <Button variant="secondary" size="sm" onClick={() => void markAllRead()}>
-                        <CheckCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                        {tBell('markAllRead')}
-                    </Button>
-                )}
-            </header>
+        <div className="w-full" data-testid="notifications-page">
+            <PageHeader
+                icon={Bell}
+                title={t('title')}
+                subtitle={t('subtitle')}
+                actions={
+                    hasUnread && (
+                        <>
+                            {unreadCount > 0 && (
+                                <span className="text-sm text-text-muted dark:text-text-muted-dark">
+                                    {tBell('unreadCount', { count: unreadCount })}
+                                </span>
+                            )}
+                            <Button
+                                variant="secondary"
+                                size="sm"
+                                onClick={() => void markAllRead()}
+                            >
+                                <CheckCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                                {tBell('markAllRead')}
+                            </Button>
+                        </>
+                    )
+                }
+            />
 
             <div className="mb-4 flex flex-wrap items-center gap-2">
                 <div
