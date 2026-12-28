@@ -4,8 +4,11 @@ import { config } from '@ever-works/agent/config';
 
 /** What no further try changes: the upload's row names it. */
 export class RecordingProblemError extends Error {
-    constructor(readonly problem: KbRecordingProblem) {
-        super(`No text from this recording: ${problem}`);
+    constructor(
+        readonly problem: KbRecordingProblem,
+        detail = '',
+    ) {
+        super(`No text from this recording: ${problem}. ${detail}`.trim());
         this.name = 'RecordingProblemError';
     }
 }
@@ -19,6 +22,9 @@ const SPEECH_QUALITY = ['-ac', '1', '-ar', '16000', '-b:a', '32k'];
 /** Kept from what ffmpeg says, for the log. */
 const LOG_TAIL_CHARS = 400;
 
+/** What ffmpeg says about the worker and not about the recording. */
+const WORKER_PROBLEM = /no space left on device|cannot allocate memory|unknown encoder/i;
+
 /** Writes the sound of the recording at `input` to `output`, without its picture. */
 export async function extractSound(input: string, output: string): Promise<void> {
     const args = ['-hide_banner', '-nostdin', '-loglevel', 'error', '-y'];
@@ -27,9 +33,10 @@ export async function extractSound(input: string, output: string): Promise<void>
 
     const { exitCode, said } = await runFfmpeg(args);
     if (exitCode === 0) return;
-    // Stopped from outside, so another try may end differently.
-    if (exitCode === null) throw new Error(`ffmpeg was stopped: ${said}`);
-    throw new RecordingProblemError('no-sound');
+    // Stopped from outside, or short of disk or memory: another try may end differently.
+    const isWorkerProblem = exitCode === null || WORKER_PROBLEM.test(said);
+    if (isWorkerProblem) throw new Error(`ffmpeg was stopped: ${said}`);
+    throw new RecordingProblemError('no-sound', said);
 }
 
 function runFfmpeg(args: string[]): Promise<{ exitCode: number | null; said: string }> {

@@ -119,6 +119,20 @@ describe('KnowledgeBaseReconcileService', () => {
         );
     });
 
+    it('gives a stuck recording the reason its row can explain, and other files none', async () => {
+        const metadata = { recordingProblem: 'no-provider', normalizedBytes: 5 };
+        uploadRepo.findStaleRunning.mockResolvedValue([
+            buildRunningUpload({ metadata }),
+            buildRunningUpload({ id: 'pdf', mimeType: 'application/pdf' }),
+        ]);
+
+        await service.reconcile();
+
+        const [[, recording], [, pdf]] = uploadRepo.update.mock.calls;
+        expect(recording.metadata).toEqual({ recordingProblem: 'failed', normalizedBytes: 5 });
+        expect(pdf).not.toHaveProperty('metadata');
+    });
+
     it('logs orphan storage objects without deleting them', async () => {
         storage.listObjects.mockResolvedValue([
             { key: 'kb-originals/freeform/known.mp4' },
