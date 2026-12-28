@@ -78,4 +78,17 @@ describe('DeployForm when the connection drops', () => {
         await waitFor(() => expect(screen.queryByText(teamsNotLoaded)).toBeNull());
         expect(actions.getDeploymentTeams).toHaveBeenCalledTimes(2);
     });
+
+    it('gives the reason when the provider refuses to name its teams', async () => {
+        const reason = 'Failed to get teams.';
+        actions.getDeploymentTeams.mockResolvedValueOnce({
+            success: false,
+            teams: [],
+            error: reason,
+        });
+        renderForm();
+
+        expect(await screen.findByText(teamsNotLoaded)).toBeInTheDocument();
+        expect(screen.getByText(reason)).toBeInTheDocument();
+    });
 });
