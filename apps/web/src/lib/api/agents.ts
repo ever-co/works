@@ -364,7 +364,7 @@ export interface PauseAgentInput {
     stopInFlight?: boolean;
 }
 
-/** `alreadyPaused` = somebody else paused it first, and their note stays. */
+/** `alreadyPaused` = it was paused before this request, and that pause keeps its note. */
 export type PausedAgent = Agent & { alreadyPaused?: boolean };
 
 /** `releasedCount` = how many held runs this resume let through. */
