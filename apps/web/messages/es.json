@@ -3131,6 +3131,20 @@
                 "add": "Añadir",
                 "saveFailed": "No ha funcionado y no ha cambiado nada. Inténtalo de nuevo."
             },
+            "sendBack": {
+                "action": "Devolver",
+                "title": "Devolver esta Tarea",
+                "hint": "Escribe qué no está bien todavía. La próxima ejecución de esta Tarea recibe tus comentarios y mejora el trabajo.",
+                "feedback": "¿Qué debe cambiar?",
+                "tooLong": "El Agente solo lee el principio de un texto tan largo. Envía el resto como un segundo comentario.",
+                "runNow": "Ejecutar de nuevo ahora",
+                "sentRunning": "Devuelta. El Agente vuelve a trabajar en ella.",
+                "sentQueued": "Devuelta. La ejecución espera en la cola y se iniciará sola.",
+                "sentSaved": "Devuelta. La próxima ejecución de esta Tarea recibe tus comentarios.",
+                "sentNotStarted": "Devuelta, pero el Agente no ha empezado. {reason} La próxima ejecución de esta Tarea recibe tus comentarios.",
+                "failed": "No se pudo devolver la Tarea. Tu texto sigue aquí. Inténtalo de nuevo.",
+                "cancel": "Cancelar"
+            },
             "recurring": {
                 "section": "Programación recurrente",
                 "promoteToRecurring": "Promover a recurrente",

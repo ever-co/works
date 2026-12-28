@@ -3100,6 +3100,20 @@
                 "add": "Toevoegen",
                 "saveFailed": "Dat is niet gelukt en er is niets veranderd. Probeer het opnieuw."
             },
+            "sendBack": {
+                "action": "Terugsturen",
+                "title": "Deze Taak terugsturen",
+                "hint": "Schrijf wat nog niet klopt. De volgende uitvoering van deze Taak krijgt je feedback en verbetert het werk.",
+                "feedback": "Wat moet er anders?",
+                "tooLong": "Van een tekst die zo lang is leest de Agent alleen het begin. Stuur de rest als tweede feedback.",
+                "runNow": "Nu opnieuw uitvoeren",
+                "sentRunning": "Teruggestuurd. De Agent werkt er weer aan.",
+                "sentQueued": "Teruggestuurd. De uitvoering wacht in de wachtrij en start vanzelf.",
+                "sentSaved": "Teruggestuurd. De volgende uitvoering van deze Taak krijgt je feedback.",
+                "sentNotStarted": "Teruggestuurd, maar de Agent is niet gestart. {reason} De volgende uitvoering van deze Taak krijgt je feedback.",
+                "failed": "De Taak kon niet worden teruggestuurd. Je tekst staat er nog. Probeer het opnieuw.",
+                "cancel": "Annuleren"
+            },
             "recurring": {
                 "section": "Terugkerend schema",
                 "promoteToRecurring": "Bevorder naar terugkerend",

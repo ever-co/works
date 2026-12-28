@@ -3100,6 +3100,20 @@
                 "add": "Dodaj",
                 "saveFailed": "Nie udało się i nic się nie zmieniło. Spróbuj ponownie."
             },
+            "sendBack": {
+                "action": "Zwróć do poprawy",
+                "title": "Zwróć to zadanie do poprawy",
+                "hint": "Napisz, co jeszcze jest nie tak. Następne uruchomienie tego zadania dostanie Twoje uwagi i poprawi pracę.",
+                "feedback": "Co trzeba zmienić?",
+                "tooLong": "Z tak długiego tekstu agent czyta tylko początek. Wyślij resztę jako drugą uwagę.",
+                "runNow": "Uruchom ponownie teraz",
+                "sentRunning": "Zwrócono. Agent znów nad tym pracuje.",
+                "sentQueued": "Zwrócono. Uruchomienie czeka w kolejce i zacznie się samo.",
+                "sentSaved": "Zwrócono. Następne uruchomienie tego zadania dostanie Twoje uwagi.",
+                "sentNotStarted": "Zwrócono, ale agent nie zaczął. {reason} Następne uruchomienie tego zadania dostanie Twoje uwagi.",
+                "failed": "Nie udało się zwrócić zadania. Twój tekst nadal tu jest. Spróbuj ponownie.",
+                "cancel": "Anuluj"
+            },
             "recurring": {
                 "section": "Cykliczne harmonogramy",
                 "promoteToRecurring": "Promuj do cyklicznego",

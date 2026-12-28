@@ -3100,6 +3100,20 @@
                 "add": "Aggiungi",
                 "saveFailed": "Non ha funzionato e non è cambiato nulla. Riprova."
             },
+            "sendBack": {
+                "action": "Rimanda indietro",
+                "title": "Rimanda indietro questo Task",
+                "hint": "Scrivi che cosa non va ancora bene. La prossima esecuzione di questo Task riceve il tuo feedback e migliora il lavoro.",
+                "feedback": "Che cosa deve cambiare?",
+                "tooLong": "Di un testo così lungo l’Agente legge solo l’inizio. Invia il resto come secondo feedback.",
+                "runNow": "Esegui di nuovo ora",
+                "sentRunning": "Rimandato indietro. L’Agente ci sta lavorando di nuovo.",
+                "sentQueued": "Rimandato indietro. L’esecuzione aspetta in coda e parte da sola.",
+                "sentSaved": "Rimandato indietro. La prossima esecuzione di questo Task riceve il tuo feedback.",
+                "sentNotStarted": "Rimandato indietro, ma l’Agente non è partito. {reason} La prossima esecuzione di questo Task riceve il tuo feedback.",
+                "failed": "Non è stato possibile rimandare indietro il Task. Il tuo testo è ancora qui. Riprova.",
+                "cancel": "Annulla"
+            },
             "recurring": {
                 "section": "Programma ricorrente",
                 "promoteToRecurring": "Promuovi a ricorrente",
