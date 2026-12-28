@@ -298,11 +298,11 @@ pnpm test && pnpm build`.
       Columns per plan §3.2; unique `(userId, organizationId, slug)`. No seed
       migration — rows are created lazily on first read.
 
-- [ ] **T26. `ContextFileRevision` entity + migration.**
+- [x] **T26. `ContextFileRevision` entity + migration.**
       Create `packages/agent/src/entities/context-file-revision.entity.ts` and
-      `apps/api/src/migrations/1791070200000-CreateContextFileRevisions.ts`.
+      `apps/api/src/migrations/1798760000000-CreateContextFileRevisions.ts`.
       Columns per plan §3.3; index
-      `(targetType, targetId, fileKey, createdAt DESC)`.
+      `(targetType, targetId, fileKey, savedAt)`.
 
 - [ ] **T27. `agents.notes_md` + migration.**
       Modify `packages/agent/src/entities/agent.entity.ts` to add `notesMd`
@@ -316,6 +316,9 @@ pnpm test && pnpm build`.
       and `.../context-file-revision.repository.ts` with owner-scoped queries and
       the retention prune (`keep newest 20 OR younger than 30 days`).
       **Test**: a spec each under the repositories' `__tests__/` folder.
+      _Built: the revision repository, with its rules in
+      `packages/agent/src/agents/context-file-history.service.ts`. Open: the
+      workspace-file repository and the nightly sweep._
 
 ### P2.b — The assembler and the meter
 
@@ -425,6 +428,7 @@ pnpm test && pnpm build`.
       (`agents.controller.environment.spec.ts`, `.runtime.spec.ts`,
       `.session-detail.spec.ts`); there is no single `agents.controller.spec.ts`
       to extend.
+      _Built: the revision routes. Open: `NOTES.md` and the load reports._
 
 - [ ] **T39. Agent tools for context files.**
       Modify `packages/agent/src/agents/agent-tool.service.ts` beside the pushes
@@ -466,6 +470,8 @@ truncatedTokens, skippedChars }`) and the `memory-recall` /
       block — hatched fill plus strike-through plus label, never colour alone
       (WCAG 2.2 AA 1.4.1). `n` / `N` jump between skipped blocks.
       **Done when**: the marked block states its character count and line range.
+      _Built for the five agent files in `AgentInstructionsEditor`: the conflict
+      banner that keeps both texts (`AgentFileConflict`) and the history link._
 
 - [ ] **T43. `AgentContextReport`.**
       Create `apps/web/src/components/memory/AgentContextReport.tsx` (+ spec)
@@ -570,6 +576,8 @@ truncatedTokens, skippedChars }`) and the `memory-recall` /
 - [ ] **T56. Revision history dialog.**
       Create `apps/web/src/components/memory/ContextFileHistoryDialog.tsx` (+
       spec); mount from `ContextFilePanel` and `AgentInstructionsEditor`.
+      _Built for `AgentInstructionsEditor` as `AgentFileVersionsDialog`. Open:
+      the workspace files, which do not exist yet._
       Lists revisions with author and time; restore writes a new revision.
 
 - [ ] **T57. Proposed-fact review surface.**
