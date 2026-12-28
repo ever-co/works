@@ -17,6 +17,7 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 vi.mock('@/app/actions/tasks', () => ({}));
+vi.mock('@/app/actions/work-source-repository', () => ({}));
 
 const NOON = '2026-08-01T12:00:00.000Z';
 const GERMAN_DATE_AND_TIME = /\d{2}\.0[78]\.2026, \d{2}:\d{2}/;
