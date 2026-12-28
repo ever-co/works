@@ -42,6 +42,9 @@ import { MoveTaskMenu } from './MoveTaskMenu';
 import { RunWithAgentMenu } from './RunWithAgentMenu';
 import { isRunRefused } from './run-refusal';
 import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { useLostStartToast } from '@/lib/hooks/use-lost-start-toast';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { FixOnComputerButton } from './FixOnComputerButton';
 import { useFleetTaskHandoffEnabled } from '@/components/fleet/tasks/handoff-context';
 import {
@@ -498,6 +501,9 @@ function TaskKanbanColumn({
     onDrop: (e: React.DragEvent, status: TaskStatus) => void;
 }) {
     const t = useTranslations('dashboard.tasksPage');
+    const answerOf = useAnswerOf();
+    const tellLostStart = useLostStartToast();
+    const router = useRouter();
     const [visibleCount, setVisibleCount] = useState(MAX_VISIBLE);
     const [batchBusy, setBatchBusy] = useState(false);
     const [batchSummary, setBatchSummary] = useState<string | null>(null);
@@ -531,9 +537,14 @@ function TaskKanbanColumn({
         setBatchBusy(true);
         setBatchSummary(null);
         try {
-            const { results } = await runTasksBatchAction(
-                runAllTargets.map((task) => ({ taskId: task.id })),
+            const result = await answerOf(
+                runTasksBatchAction(runAllTargets.map((task) => ({ taskId: task.id }))),
             );
+            if (isLostAnswer(result)) {
+                tellLostStart(result.error, () => router.refresh());
+                return;
+            }
+            const { results } = result;
             // APW-08 T12 — a refused run (2xx, nothing started) is not "started".
             const started = results.filter((row) => row.ok && !isRunRefused(row.run)).length;
             setBatchSummary(t('board.runAllSummary', { started, total: results.length }));
