@@ -121,7 +121,7 @@ import {
     type TaskApprovingPerson,
     type TaskPeople,
 } from './task-people';
-import { describeTaskLinks, taskLinkRows, type TaskLinks } from './task-links';
+import { describeTaskLinks, hiddenBlockerIds, taskLinkRows, type TaskLinks } from './task-links';
 
 /**
  * Options of {@link TasksService.create} (T17a). `withinCreate` runs right
@@ -2964,7 +2964,8 @@ export class TasksService {
         const rows = taskLinkRows(taskId, blocks, relations);
         const otherIds = [...new Set(rows.map((row) => row.otherTaskId))];
         const readable = await this.findReadableTasks(userId, otherIds, ownershipScope);
-        return describeTaskLinks(task, rows, readable, userId);
+        const waitingFor = await this.tasks.findUnfinishedIds(hiddenBlockerIds(rows, readable));
+        return describeTaskLinks(task, rows, readable, waitingFor.length, userId);
     }
 
     /** Those of the Tasks the caller may read. Without the access policy bound, their own. */

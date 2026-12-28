@@ -100,7 +100,7 @@ key, an integration, a fleet run or an assistant is refused. The answer can be c
 `GET /api/tasks/:id/links` answers `{links, hiddenBlockers, canAdd}`. A link is `{id, kind, heldByTaskId, task, canRemove}`:
 `kind` is `blocked-by`, `blocks`, `related`, `duplicates`, `duplicated-by`, `follow-up-of` or `followed-up-by`, seen from
 the Task asked for, and `heldByTaskId` is the Task whose `DELETE` route removes it. A linked Task the caller may not open
-is left out; `hiddenBlockers` counts the ones that block this Task.
+is left out; `hiddenBlockers` counts the unfinished ones this Task waits for.
 
 ## Watching
 
