@@ -353,6 +353,7 @@ export function TaskTriggersClient({
                 canRepeat: true,
             });
             if (paused.success) created = paused.data;
+            else toast.error(t('toast.toggleFailed'), { description: paused.error });
         }
         setIsSubmitting(false);
         setTriggers((prev) => [created, ...prev]);
