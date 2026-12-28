@@ -236,6 +236,7 @@ async function loadLedgerWindow(
     const query = {
         granularity: view.granularity,
         date: view.date ?? undefined,
+        windowDays: view.windowDays,
         timezone: await timeZone,
         filters: view.filters,
     };
