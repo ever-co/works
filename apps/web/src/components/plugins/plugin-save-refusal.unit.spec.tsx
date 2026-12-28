@@ -26,6 +26,7 @@ import { WorkPluginSettingsModal } from '@/components/works/detail/plugins/WorkP
 import { PluginSettings } from './PluginSettings';
 
 const texts = localeMessages('de').dashboard.plugins;
+const { noAnswer } = localeMessages('de').api.errors;
 
 const PLUGIN = {
     id: 'research-plugin',
@@ -99,6 +100,17 @@ describe('plugin settings the server did not save', () => {
         // The first setup shows its message above the button and next to it.
         const [message] = await screen.findAllByText(texts.notSavedCouldNotLoad);
         expect(message).toBeInTheDocument();
+        expect(screen.queryByText(texts.saveError)).not.toBeInTheDocument();
+    });
+
+    it.each(FORMS)('keeps in $place what was typed when no answer came', async ({ form }) => {
+        refusal.mockRejectedValue(new TypeError('Failed to fetch'));
+
+        await save(form);
+
+        const [message] = await screen.findAllByText(noAnswer);
+        expect(message).toBeInTheDocument();
+        expect(screen.getByRole('textbox')).toHaveValue('eu');
         expect(screen.queryByText(texts.saveError)).not.toBeInTheDocument();
     });
 
