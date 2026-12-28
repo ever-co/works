@@ -284,6 +284,7 @@ The drawer's footer shows the running version (_Ever Works v…_).
 
 - **Page not found** means that there is nothing at this address for you: the record does not exist, was deleted, or belongs to somebody else. The page never says which of these it is.
 - **Something went wrong**, with **Try again**, means that the server failed or did not answer. Your work is still there: the same page opens as soon as the server answers again. When only one tab of a Work fails, its header and its other tabs stay.
+- **The server did not answer**, in a message or under a form, means that the connection dropped. The page and what you typed stay. When the message asks you to check first, look whether your change is there before you press the button again.
 - **It may have started all the same**, with **Check now**, means that you started a deployment, a run or a build and the connection dropped before the answer came. Press **Check now** to see whether it runs before you start it again: every start counts.
 
 ## Keyboard shortcuts
