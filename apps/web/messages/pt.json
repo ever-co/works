@@ -3745,6 +3745,9 @@
                 "answerSent": "Enviado a @{slug} como resposta à pergunta dele.",
                 "answerSentUnnamed": "Enviado ao agente como resposta à pergunta dele.",
                 "answerRecorded": "Registrado como sua resposta à pergunta, mas não chegou a nenhuma execução. Retome a execução para continuar.",
+                "runBudgetReachedSaved": "Parada no limite de {cap} para uma execução. As alterações feitas até agora estão salvas no branch desta Tarefa. Retome a execução para continuar com o mesmo limite.",
+                "runBudgetReached": "Parada no limite de {cap} para uma execução. Retome a execução para continuar com o mesmo limite.",
+                "runBudgetReachedNotSaved": "Parada no limite de {cap} para uma execução. Não foi possível salvar as alterações desta execução no branch desta Tarefa. Retome a execução para continuar com o mesmo limite.",
                 "answerRoutingFailed": "Salvo, mas não foi possível enviá-lo à execução como resposta à pergunta. Confira a pergunta na Caixa de entrada e responda lá se ela ainda estiver aberta.",
                 "answerTooLong": "Salvo, mas não enviado como resposta à pergunta: tem mais de {limit} caracteres. Encurte o texto e envie de novo, ou responda na Caixa de entrada."
             },
@@ -4403,6 +4406,14 @@
             "guardrails": {
                 "activeOverride": "Há substituições personalizadas de salvaguardas ativas nesta Missão.",
                 "inheriting": "Nenhuma substituição definida: são usadas as suas salvaguardas globais do Agente Work."
+            },
+            "runBudget": {
+                "label": "Limite de gasto por execução (USD)",
+                "hint": "Cada execução das Tarefas desta Missão iniciada a partir de agora para neste valor. Vazio ou 0 significa sem limite.",
+                "save": "Salvar limite",
+                "saved": "Limite salvo",
+                "saveError": "Não foi possível salvar o limite",
+                "amountNeeded": "Digite um valor de {min} a {max} ou deixe o campo vazio para não ter limite."
             },
             "liveRuns": {
                 "empty": "Nenhuma execução em andamento."

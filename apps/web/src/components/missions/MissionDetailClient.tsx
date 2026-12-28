@@ -63,6 +63,7 @@ import { BudgetSummaryCard } from '@/components/budgets';
 import { EntityAttachmentsSection } from '@/components/common/EntityAttachmentsSection';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
 import { MISSION_TITLE_MAX_LENGTH, MissionEditDialog } from './MissionEditDialog';
+import { MissionRunBudgetField } from './MissionRunBudgetField';
 import { MissionTeamPanel } from './MissionTeamPanel';
 import {
     Dialog,
@@ -96,7 +97,7 @@ export interface MissionDetailClientProps {
     attachableGoals?: ReadonlyArray<AttachableGoalOption>;
     /**
      * Whether the viewer may change this Mission (the owner — the API's
-     * record-visibility answer). Gates the Edit action; defaults to `true`
+     * record-visibility answer). Gates Edit and the cap per run; defaults to `true`
      * so the API stays the one that refuses when the answer is unknown.
      */
     canEdit?: boolean;
@@ -798,6 +799,9 @@ export function MissionDetailClient({
                                 ? t('guardrails.activeOverride')
                                 : t('guardrails.inheriting')}
                         </p>
+                        {canEdit && (
+                            <MissionRunBudgetField mission={mission} onMissionChange={setMission} />
+                        )}
                     </section>
 
                     {/* ── Settings ─────────────────────────────────────── */}

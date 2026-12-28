@@ -58,13 +58,25 @@ Each Mission can carry its own budget guardrails (separate from the account-wide
 | --------------------------------- | -------------------------------------------------------------------------------- |
 | `maxWorksPerRun`                  | How many Works a single Mission tick can spawn / queue.                          |
 | `maxItemsPerWork`                 | How many items each spawned Work's generation can produce.                       |
-| `maxBudgetCentsPerRun`            | Hard spend cap for one Mission tick.                                             |
+| `maxBudgetCentsPerRun`            | Hard spend cap for each run of the Mission's Tasks, see below.                   |
 | `requireApprovalBeforeCreate`     | Hold builds until you click **Approve**.                                         |
 | `requireApprovalBeforeDelete`     | Same, for destructive ops.                                                       |
 | `requireApprovalAboveBudgetCents` | Approval kicks in only when the spend forecast crosses this threshold.           |
 | `dryRunByDefault`                 | Run the Mission tick without making real AI calls — useful for testing the loop. |
 
 These are **additive** — the strictest among Mission / account-wide / per-Work guardrails wins.
+
+### The cap for one run
+
+Set it on the Mission page under **Guardrails override → Spend cap per run (USD)**; a Mission Template can bring one too. It applies to every run of the Mission's Tasks that starts afterwards, in the cloud and on your own computers. A run keeps the cap it started with, also when it is resumed.
+
+In the cloud, a run compares what it has spent with its cap before each AI call, and again before a new attempt at the acceptance checks. A call that is already running finishes, so the total can end slightly above the cap. When the cap is reached:
+
+- the run stops and says **Stopped at the cap of $5.00 for one run** on the Task and in your Inbox;
+- the changes made so far are saved on the Task's branch, without opening a pull request. They are not added to a pull request that is already open when the merge policy lets agents merge it;
+- resuming the run, on the Task or by answering in the Inbox, starts the next one with the same cap.
+
+A run without a cap never stops for this reason, and neither does a run whose spend cannot be read at that moment.
 
 ## Per-Idea + per-Work budgets
 
@@ -92,7 +104,7 @@ Pick at the Work-Schedule level. Mission auto-builds always run in USAGE mode (p
 
 Order of precedence on each call:
 
-1. **Mission `maxBudgetCentsPerRun`** — if set, refuses early in the tick.
+1. **The run's own cap** (Mission `maxBudgetCentsPerRun`) — if set, the run stops before its next AI call.
 2. **Account-wide cap** — checked next. Refuses if `accountWideAllowOverage=false`; at 80% and at 100% it alerts either way.
 3. **Per-Work budget** — checked at generation-step granularity.
 

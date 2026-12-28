@@ -3776,6 +3776,9 @@
                 "answerSent": "Enviado a @{slug} como respuesta a su pregunta.",
                 "answerSentUnnamed": "Enviado al agente como respuesta a su pregunta.",
                 "answerRecorded": "Registrado como tu respuesta a la pregunta, pero no llegó a ninguna ejecución. Reanuda la ejecución para continuar.",
+                "runBudgetReachedSaved": "Detenida en el límite de {cap} para una ejecución. Los cambios hechos hasta ahora están guardados en la rama de esta Tarea. Reanuda la ejecución para seguir con el mismo límite.",
+                "runBudgetReached": "Detenida en el límite de {cap} para una ejecución. Reanuda la ejecución para seguir con el mismo límite.",
+                "runBudgetReachedNotSaved": "Detenida en el límite de {cap} para una ejecución. No se pudieron guardar los cambios de esta ejecución en la rama de esta Tarea. Reanuda la ejecución para seguir con el mismo límite.",
                 "answerRoutingFailed": "Guardado, pero no se pudo enviar a la ejecución como respuesta a la pregunta. Revisa la pregunta en la Bandeja de entrada y responde allí si sigue abierta.",
                 "answerTooLong": "Guardado, pero no enviado como respuesta a la pregunta: el texto supera los {limit} caracteres. Acórtalo y envíalo de nuevo, o responde en la Bandeja de entrada."
             },
@@ -4434,6 +4437,14 @@
             "guardrails": {
                 "activeOverride": "Esta Misión tiene anulaciones personalizadas de salvaguardas activas.",
                 "inheriting": "No hay anulaciones: se usan tus salvaguardas globales del Agente Work."
+            },
+            "runBudget": {
+                "label": "Límite de gasto por ejecución (USD)",
+                "hint": "Cada ejecución de las Tareas de esta Misión que empiece a partir de ahora se detiene en este importe. Vacío o 0 significa sin límite.",
+                "save": "Guardar límite",
+                "saved": "Límite guardado",
+                "saveError": "No se pudo guardar el límite",
+                "amountNeeded": "Introduce un importe entre {min} y {max}, o deja el campo vacío para no poner límite."
             },
             "liveRuns": {
                 "empty": "No hay ejecuciones en curso."

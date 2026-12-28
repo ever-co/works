@@ -3745,6 +3745,9 @@
                 "answerSent": "Sorusunun yanıtı olarak @{slug} ajanına gönderildi.",
                 "answerSentUnnamed": "Sorusunun yanıtı olarak ajana gönderildi.",
                 "answerRecorded": "Soruya yanıtınız olarak kaydedildi, ancak bir çalıştırmaya ulaşmadı. Devam etmek için çalıştırmayı sürdürün.",
+                "runBudgetReachedSaved": "Tek çalıştırma için {cap} limitinde durduruldu. Şimdiye kadarki değişiklikler bu Görevin dalına kaydedildi. Aynı limitle devam etmek için çalıştırmayı sürdürün.",
+                "runBudgetReached": "Tek çalıştırma için {cap} limitinde durduruldu. Aynı limitle devam etmek için çalıştırmayı sürdürün.",
+                "runBudgetReachedNotSaved": "Tek çalıştırma için {cap} limitinde durduruldu. Bu çalıştırmanın değişiklikleri bu Görevin dalına kaydedilemedi. Aynı limitle devam etmek için çalıştırmayı sürdürün.",
                 "answerRoutingFailed": "Kaydedildi, ancak sorunun yanıtı olarak çalıştırmaya gönderilemedi. Soruyu gelen kutusunda kontrol edin ve hâlâ açıksa orada yanıtlayın.",
                 "answerTooLong": "Kaydedildi, ancak sorunun yanıtı olarak gönderilmedi: {limit} karakterden uzun. Kısaltıp yeniden gönderin veya gelen kutusunda yanıtlayın."
             },
@@ -4403,6 +4406,14 @@
             "guardrails": {
                 "activeOverride": "Bu Misyonda özel korkuluk geçersiz kılmaları etkin.",
                 "inheriting": "Geçersiz kılma ayarlanmadı: genel Work ajanı korkuluklarınız kullanılıyor."
+            },
+            "runBudget": {
+                "label": "Çalıştırma başına harcama limiti (USD)",
+                "hint": "Bu Misyonun Görevlerinin bundan sonra başlayan her çalıştırması bu tutarda durur. Boş veya 0, limit yok demektir.",
+                "save": "Limiti kaydet",
+                "saved": "Limit kaydedildi",
+                "saveError": "Limit kaydedilemedi",
+                "amountNeeded": "{min} ile {max} arasında bir tutar girin veya limit istemiyorsanız alanı boş bırakın."
             },
             "liveRuns": {
                 "empty": "Aktif çalıştırma yok."

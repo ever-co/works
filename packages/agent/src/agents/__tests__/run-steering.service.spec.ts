@@ -333,6 +333,37 @@ describe('RunSteeringService', () => {
             });
         });
 
+        it('hands over what a person wrote before the run stopped without reading it', async () => {
+            runs.findByIdAndUser.mockResolvedValue(
+                makeRun({
+                    status: 'completed',
+                    awaitingInput: true,
+                    pendingInput: ['use the blue logo'],
+                }),
+            );
+            await makeSvc().resume(runId, userId, 'go on');
+            expect(runs.seedResumeContext).toHaveBeenCalledWith(
+                'run-2',
+                expect.objectContaining({ pendingInput: ['use the blue logo', 'go on'] }),
+            );
+        });
+
+        it("does not repeat what a run on a person's own computer was started with", async () => {
+            runs.findByIdAndUser.mockResolvedValue(
+                makeRun({
+                    status: 'completed',
+                    awaitingInput: true,
+                    runnerKind: 'fleet-node:claude-code',
+                    pendingInput: ['an answer it already had'],
+                }),
+            );
+            await makeSvc().resume(runId, userId, 'go on');
+            expect(runs.seedResumeContext).toHaveBeenCalledWith(
+                'run-2',
+                expect.objectContaining({ pendingInput: ['go on'] }),
+            );
+        });
+
         it('dispatches the new run with a run-scoped dedup key', async () => {
             runs.findByIdAndUser.mockResolvedValue(parked());
             await makeSvc().resume(runId, userId);

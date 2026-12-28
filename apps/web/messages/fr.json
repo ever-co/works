@@ -3776,6 +3776,9 @@
                 "answerSent": "Envoyé à @{slug} comme réponse à sa question.",
                 "answerSentUnnamed": "Envoyé à l’agent comme réponse à sa question.",
                 "answerRecorded": "Enregistré comme votre réponse à la question, mais aucune exécution ne l’a reçue. Reprenez l’exécution pour continuer.",
+                "runBudgetReachedSaved": "Arrêtée au plafond de {cap} pour une exécution. Les modifications déjà faites sont enregistrées sur la branche de cette Tâche. Reprenez l’exécution pour continuer avec le même plafond.",
+                "runBudgetReached": "Arrêtée au plafond de {cap} pour une exécution. Reprenez l’exécution pour continuer avec le même plafond.",
+                "runBudgetReachedNotSaved": "Arrêtée au plafond de {cap} pour une exécution. Les modifications de cette exécution n’ont pas pu être enregistrées sur la branche de cette Tâche. Reprenez l’exécution pour continuer avec le même plafond.",
                 "answerRoutingFailed": "Enregistré, mais impossible de l’envoyer à l’exécution comme réponse à la question. Consultez la question dans la Boîte de réception et répondez-y si elle est encore ouverte.",
                 "answerTooLong": "Enregistré, mais pas envoyé comme réponse à la question : le texte dépasse {limit} caractères. Raccourcissez-le et renvoyez-le, ou répondez dans la Boîte de réception."
             },
@@ -4434,6 +4437,14 @@
             "guardrails": {
                 "activeOverride": "Des remplacements personnalisés des garde-fous sont actifs sur cette Mission.",
                 "inheriting": "Aucun remplacement défini : vos garde-fous globaux de l’Agent Work s’appliquent."
+            },
+            "runBudget": {
+                "label": "Plafond de dépenses par exécution (USD)",
+                "hint": "Chaque exécution des Tâches de cette Mission qui démarre à partir de maintenant s’arrête à ce montant. Vide ou 0 signifie sans plafond.",
+                "save": "Enregistrer le plafond",
+                "saved": "Plafond enregistré",
+                "saveError": "Impossible d’enregistrer le plafond",
+                "amountNeeded": "Saisissez un montant entre {min} et {max}, ou laissez le champ vide pour ne pas fixer de plafond."
             },
             "liveRuns": {
                 "empty": "Aucune exécution en cours."
