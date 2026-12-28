@@ -30,6 +30,7 @@ describe('KnowledgeBaseService: a recording becomes text', () => {
         create: jest.fn(),
         pathExists: jest.fn(),
         findPathNestingClash: jest.fn(),
+        findPathsWithStem: jest.fn(),
         findExistingPath: jest.fn(),
     };
     const storage = { providerName: 'local-fs', putObject: jest.fn(), getObject: jest.fn() };
@@ -64,6 +65,7 @@ describe('KnowledgeBaseService: a recording becomes text', () => {
         documents.findById.mockResolvedValue(player);
         documents.pathExists.mockResolvedValue(false);
         documents.findPathNestingClash.mockResolvedValue(null);
+        documents.findPathsWithStem.mockResolvedValue([]);
         documents.findExistingPath.mockResolvedValue(null);
         storage.putObject.mockResolvedValue({ key: 'kb-originals/freeform/abc' });
         normalize.dispatchKbNormalizeMedia.mockResolvedValue('run-1');
