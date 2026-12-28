@@ -172,6 +172,8 @@ export function InboxDecisionsClient({
     const refocusListRef = useRef(false);
     const sendingRef = useRef(false);
     const listRef = useRef<HTMLUListElement>(null);
+    // The rows on screen now, for an answer that arrives after they changed.
+    const rowsRef = useRef(rows);
     // Bumped whenever the server hands down a fresh first page, so a "Load
     // more" page requested against the previous list is recognised as stale.
     const listGenerationRef = useRef(0);
@@ -196,6 +198,10 @@ export function InboxDecisionsClient({
         // the answer that caused it.
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [decisions, total, nextCursor, selectedId]);
+
+    useEffect(() => {
+        rowsRef.current = rows;
+    }, [rows]);
 
     useEffect(() => {
         setHeaderCounts(counts);
@@ -359,6 +365,9 @@ export function InboxDecisionsClient({
 
     const leaveList = useCallback((id: string) => {
         const nextId = nextActiveIdRef.current;
+        // The list read again after the change can be here first: its total is right already.
+        const isStillListed = rowsRef.current.some((row) => row.id === id);
+        if (isStillListed) setRowTotal((prev) => prev - 1);
         refocusListRef.current = true;
         setRows((prev) => prev.filter((row) => row.id !== id));
         setActiveId((current) => (current === id ? nextId : current));

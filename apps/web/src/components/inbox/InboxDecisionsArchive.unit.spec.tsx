@@ -93,21 +93,25 @@ function decision(id: string, overrides: Partial<InboxDecision> = {}): InboxDeci
     };
 }
 
-function renderQueue(
+function queue(
     decisions: InboxDecision[],
     filters: InboxDecisionFilters = { tab: 'open' },
     total = decisions.length,
 ) {
-    render(
+    return (
         <InboxDecisionsClient
             decisions={decisions}
             total={total}
             counts={null}
             nextCursor={null}
             filters={filters}
-        />,
+        />
     );
 }
+
+const renderQueue = (...parts: Parameters<typeof queue>) => render(queue(...parts));
+
+const positionOnScreen = () => screen.getByTestId('decision-position').textContent;
 
 const titlesOnScreen = () =>
     screen.queryAllByTestId('decision-row').map((row) => row.textContent?.slice(0, 10));
@@ -174,21 +178,39 @@ describe('InboxDecisionsClient — one decision', () => {
         expect(toasts.success).toHaveBeenCalledWith(`${T}.archive.restored`);
     });
 
-    /** Archives the last of three decisions; the returned function lets the server answer. */
-    async function archiveLastSlowly() {
+    it('counts the decisions that are left at once', async () => {
+        renderQueue([decision('a'), decision('b')], { tab: 'open' }, 40);
+
+        await click(screen.getAllByTestId('decision-row-archive')[0]);
+
+        expect(positionOnScreen()).toContain('{"index":1,"total":39}');
+    });
+
+    it('does not count a decision twice when the list was read again first', async () => {
+        const [a, b, c] = [decision('a'), decision('b'), decision('c')];
+        const { rerender, answerFromServer } = await archiveLastSlowly([a, b, c]);
+        rerender(queue([a, b]));
+
+        await answerFromServer();
+
+        expect(positionOnScreen()).toContain('"total":2}');
+    });
+
+    /** Archives the last of the decisions; `answerFromServer` lets the server answer. */
+    async function archiveLastSlowly(decisions = [decision('a'), decision('b'), decision('c')]) {
         let finish: (item: unknown) => void = () => undefined;
         actions.setArchived.mockReturnValue(
             new Promise((resolve) => {
                 finish = resolve;
             }),
         );
-        renderQueue([decision('a'), decision('b'), decision('c')]);
-        await click(screen.getAllByTestId('decision-row-archive')[2]);
-        return () => act(async () => finish({}));
+        const { rerender } = renderQueue(decisions);
+        await click(screen.getAllByTestId('decision-row-archive')[decisions.length - 1]);
+        return { rerender, answerFromServer: () => act(async () => finish({})) };
     }
 
     it('offers no second archive while one is on its way', async () => {
-        const answerFromServer = await archiveLastSlowly();
+        const { answerFromServer } = await archiveLastSlowly();
         const buttons = [
             screen.getAllByTestId('decision-row-archive')[0],
             screen.getByTestId('decision-archive'),
@@ -202,7 +224,7 @@ describe('InboxDecisionsClient — one decision', () => {
     });
 
     it('leaves the cursor in the answer somebody went on to write', async () => {
-        const answerFromServer = await archiveLastSlowly();
+        const { answerFromServer } = await archiveLastSlowly();
         const answer = screen.getByTestId('inbox-reply-textarea') as HTMLTextAreaElement;
         answer.focus();
         fireEvent.change(answer, { target: { value: 'Keep both' } });
