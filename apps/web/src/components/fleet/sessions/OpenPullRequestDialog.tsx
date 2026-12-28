@@ -20,6 +20,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { useCheckoutAnswerOf } from '../use-fleet-answer-of';
 import { sessionGitErrorTitleKey } from './session-git.shared';
 
 /**
@@ -51,12 +52,14 @@ export function OpenPullRequestDialog({
     const [isDraft, setIsDraft] = useState(false);
     const [pending, setPending] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const answerOf = useCheckoutAnswerOf();
 
     useEffect(() => {
         if (!open) return;
         setError(null);
         let cancelled = false;
-        void getPullRequestDraftAction(checkoutId).then((result) => {
+        const load = answerOf(getPullRequestDraftAction(checkoutId), { canRepeat: true });
+        void load.then((result) => {
             if (cancelled) return;
             if (!result.success) {
                 setError(
@@ -71,7 +74,7 @@ export function OpenPullRequestDialog({
         return () => {
             cancelled = true;
         };
-    }, [open, checkoutId, tErrors]);
+    }, [open, checkoutId, tErrors, answerOf]);
 
     const existing =
         draft?.existing && (draft.existing.state === 'open' || draft.existing.state === 'draft')
@@ -81,12 +84,13 @@ export function OpenPullRequestDialog({
         if (pending || !title.trim()) return;
         setPending(true);
         setError(null);
-        const result = await openCheckoutPullRequestAction(checkoutId, {
+        const answer = openCheckoutPullRequestAction(checkoutId, {
             title: title.trim(),
             ...(body.trim() ? { body } : {}),
             ...(isDraft ? { draft: true } : {}),
             sessionId,
         });
+        const result = await answerOf(answer);
         setPending(false);
         if (!result.success) {
             setError(

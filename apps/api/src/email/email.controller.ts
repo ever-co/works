@@ -19,7 +19,7 @@ import {
     Logger,
     NotFoundException,
 } from '@nestjs/common';
-import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
+import { ApiTags, ApiBearerAuth, ApiOperation, ApiQuery } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { EmailFacadeService } from '@ever-works/agent/facades';
 import { EmailDraftService } from '@ever-works/agent/email';
@@ -27,7 +27,7 @@ import {
     AGENT_INBOUND_EMAIL_DISPATCHER,
     type AgentInboundEmailDispatcher,
 } from '@ever-works/agent/notifications';
-import type { EmailAddressDirection } from '@ever-works/agent/entities';
+import type { EmailAddressDirection, EmailMessageDirection } from '@ever-works/agent/entities';
 import type { EmailInboundAckCounts } from '@ever-works/plugin';
 import { CurrentUser, AuthSessionGuard, Public } from '../auth';
 import { requireHumanSession } from '../auth/machine-principal';
@@ -47,6 +47,13 @@ import {
 } from './inbound-email-multipart';
 
 const MAX_MESSAGE_OFFSET = MAX_QUERY_OFFSET;
+
+/** Anything else than the two directions lists both, as the route did before it had a filter. */
+function readMessageDirection(value: string | undefined): EmailMessageDirection | undefined {
+    if (value === 'inbound') return 'inbound';
+    if (value === 'outbound') return 'outbound';
+    return undefined;
+}
 
 // Re-exported so existing importers keep working; the helper lives in `common`.
 export { clampQueryInt };
@@ -185,21 +192,50 @@ export class EmailController {
         return this.emailService.triggerVerification(auth.userId, id);
     }
 
+    /** The address an Agent sends from when nobody names one; the composer shows it. */
+    @UseGuards(AuthSessionGuard)
+    @ApiBearerAuth('JWT-auth')
+    @Get('agents/:agentId/sender')
+    @ApiOperation({ summary: 'The address an Agent sends from by default' })
+    async getAgentSender(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('agentId') agentId: string,
+    ) {
+        return { sender: await this.emailService.getSender(auth.userId, agentId) };
+    }
+
     @UseGuards(AuthSessionGuard)
     @ApiBearerAuth('JWT-auth')
     @Get('messages')
-    @ApiOperation({ summary: 'List email messages (filterable by agent)' })
+    @ApiOperation({ summary: 'List email messages (filterable by agent and direction)' })
+    @ApiQuery({ name: 'direction', required: false, enum: ['inbound', 'outbound'] })
+    @ApiQuery({ name: 'includeTotal', required: false, description: '`true` adds `total`' })
     async listMessages(
         @CurrentUser() auth: AuthenticatedUser,
         @Query('agentId') agentId: string,
         @Query('limit') limit = '50',
         @Query('offset') offset = '0',
+        @Query('direction') direction?: string,
+        // `includeTotal=true` (exact string) adds `total`; without it the answer has none.
+        @Query('includeTotal') includeTotal?: string,
     ) {
+        const page = {
+            limit: clampQueryInt(limit, 50, 1, 100),
+            offset: clampQueryInt(offset, 0, 0, MAX_MESSAGE_OFFSET),
+        };
+        const onlyDirection = readMessageDirection(direction);
+        const wantsMore = onlyDirection !== undefined || includeTotal === 'true';
+        if (wantsMore) {
+            return this.emailService.listMessagePageForAgent(auth.userId, agentId, {
+                ...page,
+                direction: onlyDirection,
+            });
+        }
         const messages = await this.emailService.listMessagesForAgent(
             auth.userId,
             agentId,
-            clampQueryInt(limit, 50, 1, 100),
-            clampQueryInt(offset, 0, 0, MAX_MESSAGE_OFFSET),
+            page.limit,
+            page.offset,
         );
         return { messages };
     }

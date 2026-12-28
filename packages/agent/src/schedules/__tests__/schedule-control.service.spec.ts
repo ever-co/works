@@ -80,6 +80,12 @@ function build(rows: ScheduleView[]) {
         resume: jest.fn().mockResolvedValue({}),
     };
     const activityLog = { log: jest.fn().mockResolvedValue({}) };
+    const workSchedules = {
+        runUpdate: jest.fn().mockResolvedValue(undefined),
+        pauseUpdates: jest.fn().mockResolvedValue(undefined),
+        resumeUpdates: jest.fn().mockResolvedValue(undefined),
+        syncData: jest.fn().mockResolvedValue({ outcome: 'skipped', reason: 'retry-backoff' }),
+    };
     const service = new ScheduleControlService(
         schedules as never,
         tasks as never,
@@ -89,9 +95,12 @@ function build(rows: ScheduleView[]) {
         missions as never,
         inboundTriggers as never,
         activityLog as never,
+        undefined,
+        workSchedules as never,
     );
     return {
         service,
+        workSchedules,
         schedules,
         tasks,
         agents,
@@ -361,6 +370,83 @@ describe('ScheduleControlService', () => {
             });
             const workError = await service.pause(CTX, work.id).catch((err) => err);
             expect(workError.getResponse()).toMatchObject({ reasonKey: 'managedOnWork' });
+        });
+    });
+
+    describe('the schedules of a Work', () => {
+        const update = (over: Partial<ScheduleView> = {}) =>
+            view({
+                id: 'work_schedule:w-1',
+                sourceType: 'work_schedule',
+                ownerType: 'work',
+                ownerId: 'w-1',
+                ownerLink: '/works/w-1/generator/schedule',
+                ...over,
+            });
+        const ACTOR = { userId: 'user-1' };
+
+        it('runs, pauses and resumes a content update through the Work and records it there', async () => {
+            const active = update();
+            const paused = update({ status: 'paused', enabled: false });
+            const { service, schedules, workSchedules, activityLog } = build([active]);
+
+            const result = await service.runNow(CTX, active.id);
+            expect(workSchedules.runUpdate).toHaveBeenCalledWith('w-1', ACTOR);
+            expect(result).toEqual({
+                kind: 'work-update',
+                scheduleId: active.id,
+                workId: 'w-1',
+                ownerLink: '/works/w-1/generator/schedule',
+                nextRunAt: active.nextRunAt,
+            });
+            expect(activityLog.log).toHaveBeenLastCalledWith(
+                expect.objectContaining({
+                    actionType: ActivityActionType.SCHEDULE_EXECUTED,
+                    workId: 'w-1',
+                }),
+            );
+
+            schedules.findOne.mockResolvedValueOnce(active).mockResolvedValueOnce(paused);
+            expect((await service.pause(CTX, active.id)).status).toBe('paused');
+            expect(workSchedules.pauseUpdates).toHaveBeenCalledWith('w-1', ACTOR);
+
+            schedules.findOne.mockResolvedValueOnce(paused).mockResolvedValueOnce(active);
+            expect((await service.resume(CTX, active.id)).status).toBe('active');
+            expect(workSchedules.resumeUpdates).toHaveBeenCalledWith('w-1', ACTOR);
+        });
+
+        it('syncs the data of a Work now and hands on what the sync answered', async () => {
+            const sync = view({
+                id: 'data_sync:w-1',
+                sourceType: 'data_sync',
+                ownerType: 'work',
+                ownerId: 'w-1',
+                ownerLink: '/works/w-1',
+            });
+            const { service, workSchedules, activityLog } = build([sync]);
+            await expect(service.runNow(CTX, sync.id)).resolves.toEqual({
+                kind: 'data-sync',
+                scheduleId: sync.id,
+                workId: 'w-1',
+                ownerLink: '/works/w-1',
+                outcome: 'skipped',
+                reason: 'retry-backoff',
+            });
+            expect(workSchedules.syncData).toHaveBeenCalledWith('w-1', ACTOR);
+            // The sync writes its own entry.
+            expect(activityLog.log).not.toHaveBeenCalled();
+        });
+
+        it('does nothing for a person who may only look at the Work', async () => {
+            const row = update();
+            row.controls = buildScheduleControls({ ...row, workReadOnly: true });
+            const { service, workSchedules } = build([row]);
+            for (const attempt of [service.runNow(CTX, row.id), service.pause(CTX, row.id)]) {
+                const error = await attempt.catch((err) => err);
+                expect(error.getResponse()).toMatchObject({ reasonKey: 'workReadOnly' });
+            }
+            expect(workSchedules.runUpdate).not.toHaveBeenCalled();
+            expect(workSchedules.pauseUpdates).not.toHaveBeenCalled();
         });
     });
 

@@ -45,6 +45,9 @@ export interface SkillReadinessSweepSummary {
     durationMs: number;
 }
 
+/** How old a Skill asked for from a run may get without a text. */
+const FORGOTTEN_DRAFT_AGE_MS = 24 * 3_600_000;
+
 /**
  * Skills shelf — "will this Skill actually be picked up on the next run?"
  *
@@ -223,6 +226,8 @@ export class SkillReadinessService {
             }
         }
 
+        await this.dropForgottenDrafts(now);
+
         return {
             scanned: batch.length,
             changed,
@@ -230,6 +235,17 @@ export class SkillReadinessService {
             byState,
             durationMs: Date.now() - started,
         };
+    }
+
+    /** A Skill asked for from a run whose text nobody wrote within a day never gets one. */
+    private async dropForgottenDrafts(now: Date): Promise<void> {
+        try {
+            await this.skills.deleteForgottenDrafts(
+                new Date(now.getTime() - FORGOTTEN_DRAFT_AGE_MS),
+            );
+        } catch (err) {
+            this.logger.warn(`Readiness sweep: forgotten drafts were not deleted: ${err}`);
+        }
     }
 
     /**

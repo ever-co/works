@@ -6,6 +6,9 @@ jest.mock('./notification-matrix.service', () => ({ NotificationMatrixService: c
 jest.mock('./notification-preferences.service', () => ({
     NotificationPreferencesService: class {},
 }));
+jest.mock('./notification-email-sender.service', () => ({
+    NotificationEmailSenderService: class {},
+}));
 
 import 'reflect-metadata';
 import { plainToInstance } from 'class-transformer';
@@ -22,6 +25,7 @@ describe('NotificationMatrixController', () => {
     const auth = { userId: 'user-1' } as AuthenticatedUser;
     let matrix: { getMatrix: jest.Mock; reset: jest.Mock };
     let preferences: { setEventSubscription: jest.Mock };
+    let emailSender: { sendTest: jest.Mock };
     let controller: NotificationMatrixController;
 
     beforeEach(() => {
@@ -36,7 +40,18 @@ describe('NotificationMatrixController', () => {
                 origin: 'matrix',
             }),
         };
-        controller = new NotificationMatrixController(matrix as never, preferences as never);
+        emailSender = {
+            sendTest: jest.fn().mockResolvedValue({
+                status: 'sent',
+                address: 'lea@example.com',
+                error: null,
+            }),
+        };
+        controller = new NotificationMatrixController(
+            matrix as never,
+            preferences as never,
+            emailSender as never,
+        );
     });
 
     it('saves a matrix row for the calling user with the matrix marker, an empty list included', async () => {
@@ -69,6 +84,16 @@ describe('NotificationMatrixController', () => {
             expect(await errorsFor({ channelIds: [42] })).not.toHaveLength(0);
             expect(await errorsFor({ channelIds: ['x'.repeat(121)] })).not.toHaveLength(0);
         });
+    });
+
+    it('sends the test email to the calling user and to nobody a caller could name', async () => {
+        await expect(controller.sendTestEmail(auth)).resolves.toEqual({
+            status: 'sent',
+            address: 'lea@example.com',
+            error: null,
+        });
+        expect(emailSender.sendTest).toHaveBeenCalledWith('user-1');
+        expect(controller.sendTestEmail).toHaveLength(1);
     });
 
     it('is session-guarded as a whole', () => {

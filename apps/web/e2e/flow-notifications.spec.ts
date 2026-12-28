@@ -244,7 +244,7 @@ test.describe('Notifications end-to-end', () => {
         expect(keys).toContain('ai_credits_depleted');
         expect(keys).toContain('generation_error');
         const agentEvent = eventTypes.find((e: { key: string }) => e.key === 'agent_run_finished');
-        expect(agentEvent.defaultChannels).toContain('in-app');
+        expect(agentEvent.defaultChannels).toEqual([]);
         expect(agentEvent.category).toBe('agents');
 
         // --- Step 2: a fresh user has no overrides; preference view is empty ---

@@ -18,12 +18,14 @@ import {
     INBOX_MAX_TITLE_CHARS,
     normalizeInboxOptions,
     normalizeInboxSourceMeta,
+    type InboxAnswerEffect,
     type InboxArchivedReason,
     type InboxItemKind,
     type InboxItemOption,
     type InboxItemSourceMeta,
     type InboxItemSourceType,
     type InboxItemStatus,
+    type InboxWithdrawnAnswer,
 } from '@ever-works/contracts';
 import { InboxItem } from '../../entities/inbox-item.entity';
 import { AgentRun } from '../../entities/agent-run.entity';
@@ -903,6 +905,70 @@ export class InboxItemRepository {
             .where('id = :id', { id })
             .andWhere('userId = :userId', { userId })
             .andWhere('status = :answered', { answered: 'answered' })
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
+     * Record what the answer did, once it was handed over. Only on an item
+     * that still holds an answer: one reopened in the meantime has none.
+     */
+    async recordAnswerEffect(id: string, userId: string, effect: InboxAnswerEffect): Promise<void> {
+        await this.repository
+            .createQueryBuilder()
+            .update(InboxItem)
+            .set({ answerEffect: effect })
+            .where('id = :id', { id })
+            .andWhere('userId = :userId', { userId })
+            .andWhere('answeredAt IS NOT NULL')
+            .execute();
+    }
+
+    /**
+     * Take back the answer read in `row`: the item opens again and the answer
+     * moves into `withdrawnAnswers`, in one statement. Compare-and-set on the
+     * answer that was read (`answerEffect` holds the moment it was handed
+     * over), so a second click withdraws nothing, and never a newer answer.
+     */
+    async withdrawAnswer(row: InboxItem, withdrawn: InboxWithdrawnAnswer): Promise<boolean> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(InboxItem)
+            .set({
+                status: 'open' as InboxItemStatus,
+                answeredAt: null,
+                answerText: null,
+                answerOptionId: null,
+                answerEffect: null,
+                withdrawnAnswers: [...(row.withdrawnAnswers ?? []), withdrawn],
+            })
+            .where('id = :id', { id: row.id })
+            .andWhere('userId = :userId', { userId: row.userId })
+            .andWhere('status = :answered', { answered: 'answered' })
+            .andWhere('answerEffect = :effect', { effect: JSON.stringify(row.answerEffect) })
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
+     * Put back the answer {@link withdrawAnswer} took, when the record behind
+     * the item could not be opened again. Only while the item is still open.
+     */
+    async restoreAnswer(row: InboxItem): Promise<boolean> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(InboxItem)
+            .set({
+                status: 'answered' as InboxItemStatus,
+                answeredAt: row.answeredAt ?? null,
+                answerText: row.answerText ?? null,
+                answerOptionId: row.answerOptionId ?? null,
+                answerEffect: row.answerEffect ?? null,
+                withdrawnAnswers: row.withdrawnAnswers ?? null,
+            })
+            .where('id = :id', { id: row.id })
+            .andWhere('userId = :userId', { userId: row.userId })
+            .andWhere('status = :open', { open: 'open' })
             .execute();
         return (result.affected ?? 0) > 0;
     }

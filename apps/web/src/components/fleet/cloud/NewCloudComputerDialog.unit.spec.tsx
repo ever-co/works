@@ -74,7 +74,7 @@ async function openWith(view: FleetCloudOptionsView) {
  * accepts a key. A deployment that installs the client but has no join
  * command answers `acceptsAuthKey: false` and refuses a key on create.
  */
-describe('NewCloudComputerDialog — the overlay-VPN key field', () => {
+describe('NewCloudComputerDialog', () => {
     beforeEach(() => {
         listProviders.mockReset();
         loadOptions.mockReset();
@@ -116,5 +116,31 @@ describe('NewCloudComputerDialog — the overlay-VPN key field', () => {
         await openWith(options({ id: 'overlay-vpn', default: false }));
         fireEvent.click(await screen.findByTestId('fleet-cloud-software-overlay-vpn'));
         expect(screen.getByTestId('fleet-cloud-vpn-key')).toBeTruthy();
+    });
+
+    it('keeps the form and creates nothing twice when the connection is lost', async () => {
+        const onClose = vi.fn();
+        createCloud.mockRejectedValue(new TypeError('Failed to fetch'));
+        loadOptions.mockResolvedValue({ ok: true, data: options(null) });
+        render(<NewCloudComputerDialog open onClose={onClose} />);
+        const name = await screen.findByTestId('fleet-cloud-name');
+        fireEvent.change(name, { target: { value: 'fra-nina' } });
+        const create = screen.getByTestId('fleet-cloud-create');
+        await waitFor(() => expect(create).toBeEnabled());
+        fireEvent.click(create);
+
+        expect(await screen.findByTestId('fleet-cloud-error')).toHaveTextContent(
+            'noAnswerToChange',
+        );
+        expect(name).toHaveValue('fra-nina');
+        expect(createCloud).toHaveBeenCalledTimes(1);
+        expect(onClose).not.toHaveBeenCalled();
+    });
+
+    it('says why there are no prices when the connection is lost', async () => {
+        loadOptions.mockRejectedValue(new TypeError('Failed to fetch'));
+        render(<NewCloudComputerDialog open onClose={() => undefined} />);
+
+        expect(await screen.findByText('noAnswer')).toBeInTheDocument();
     });
 });

@@ -238,6 +238,33 @@ describe('ComputerActionsMenu — the owner', () => {
         );
         await waitFor(() => expect(router.push).toHaveBeenCalledWith('/fleet/computers'));
     });
+
+    it('says that no answer came to a pause, and can be paused again', async () => {
+        actions.updateFleetNodeAction.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+        render(<ComputerActionsMenu node={node()} />);
+        await openMenu();
+        await userEvent.click(screen.getByTestId('fleet-computer-menu-pause'));
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith('noAnswer'));
+
+        actions.updateFleetNodeAction.mockResolvedValue(ok(node({ status: 'paused' })));
+        await openMenu();
+        await userEvent.click(screen.getByTestId('fleet-computer-menu-pause'));
+        await waitFor(() => expect(toast.success).toHaveBeenCalledWith('paused:build-01'));
+    });
+
+    it('keeps the remove dialog and the typed name when no answer came', async () => {
+        actions.deleteFleetNodeAction.mockRejectedValue(new TypeError('Failed to fetch'));
+        render(<ComputerActionsMenu node={node()} />);
+        await openMenu();
+        await userEvent.click(screen.getByTestId('fleet-computer-menu-remove'));
+        await userEvent.type(screen.getByTestId('fleet-computer-remove-name'), 'build-01');
+        await userEvent.click(screen.getByTestId('fleet-computer-remove-confirm'));
+
+        expect(await screen.findByRole('alert')).toHaveTextContent('noAnswerToChange');
+        expect(screen.getByTestId('fleet-computer-remove-name')).toHaveValue('build-01');
+        expect(actions.deleteFleetNodeAction).toHaveBeenCalledTimes(1);
+        expect(router.push).not.toHaveBeenCalled();
+    });
 });
 
 describe('ComputerActionsMenu — organisation roles (mirrors the server)', () => {

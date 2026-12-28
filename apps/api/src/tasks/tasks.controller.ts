@@ -536,6 +536,12 @@ export class TasksController {
         description:
             "'true' attaches each row's `openDecisions: { count, firstId }`, the caller's own open decisions on the Task (`firstId` = the Inbox item that waits longest), null when nothing waits. The field is absent when they could not be read.",
     })
+    @ApiQuery({
+        name: 'involvedAgentId',
+        required: false,
+        description:
+            'Only Tasks this Agent (UUID) takes part in: as assignee, reviewer, approver or as the own Agent of the Task',
+    })
     @HttpCode(HttpStatus.OK)
     async list(
         @CurrentUser() auth: AuthenticatedUser,
@@ -570,6 +576,8 @@ export class TasksController {
         @Query('orderBy') orderBy?: string,
         // Task board: the "Waiting for you" chip of lists that are drawn as a board.
         @Query('includeDecisions') includeDecisions?: string,
+        // The Agent page's "Recent Tasks". Appended LAST (positional specs).
+        @Query('involvedAgentId', new ParseUUIDPipe({ optional: true })) involvedAgentId?: string,
     ) {
         const deliveryStates = this.parseDeliveryStateList(deliveryState);
         const filter: ListTasksFilter = {
@@ -588,6 +596,7 @@ export class TasksController {
             includeHidden: includeHidden === 'true',
             ...(deliveryStates ? { deliveryState: deliveryStates } : {}),
             ...(orderBy === 'createdAt' ? { orderBy: 'createdAt' as const } : {}),
+            ...(involvedAgentId ? { involvedAgentId } : {}),
             limit: limit ? Math.min(200, Math.max(1, parseInt(limit, 10) || 50)) : 50,
             offset: offset ? Math.max(0, parseInt(offset, 10) || 0) : 0,
         };

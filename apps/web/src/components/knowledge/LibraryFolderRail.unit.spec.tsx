@@ -99,6 +99,43 @@ describe('LibraryFolderRail', () => {
         expect(screen.queryByTestId('library-folder-select-support')).toBeNull();
     });
 
+    it('downloads a folder from its menu, without folder rights', () => {
+        const onDownloadFolder = vi.fn();
+        renderRail({ tree: tree({ canManageFolders: false }), onDownloadFolder });
+
+        fireEvent.click(screen.getByTestId('library-folder-menu-playbooks'));
+        fireEvent.click(screen.getByTestId('library-folder-download-playbooks'));
+        expect(onDownloadFolder).toHaveBeenCalledWith('playbooks');
+        expect(screen.queryByTestId('library-folder-download-playbooks')).toBeNull();
+    });
+
+    it.each([
+        ['an empty folder', { subtreeDocumentCount: 0 }, {}, 'downloadFolderEmpty'],
+        [
+            'a folder over the limit',
+            { subtreeDocumentCount: 60 },
+            {},
+            'downloadFolderLimit:{"max":25,"count":60}',
+        ],
+        ['a second download', {}, { isDownloading: true }, 'downloadRunning'],
+    ])('says why %s cannot be downloaded', (_case, node, props, reason) => {
+        const onDownloadFolder = vi.fn();
+        const folders = [folder('playbooks', '/Playbooks', node)];
+        renderRail({ tree: tree({ folders }), onDownloadFolder, ...props });
+
+        fireEvent.click(screen.getByTestId('library-folder-menu-playbooks'));
+        const download = screen.getByTestId('library-folder-download-playbooks');
+        expect(download.getAttribute('title')).toBe(reason);
+        fireEvent.click(download);
+        expect(onDownloadFolder).not.toHaveBeenCalled();
+    });
+
+    it('shows on the folder that its download is being prepared', () => {
+        renderRail({ isDownloading: true, downloadingFolderId: 'support' });
+        expect(screen.getByTestId('library-folder-downloading-support')).toBeTruthy();
+        expect(screen.queryByTestId('library-folder-downloading-playbooks')).toBeNull();
+    });
+
     it('shows skeleton rows while the tree loads, and a retry when it fails', () => {
         renderRail({ tree: null, state: 'loading' });
         expect(screen.getByTestId('library-folder-rail-loading')).toBeTruthy();

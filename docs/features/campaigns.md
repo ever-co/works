@@ -208,18 +208,35 @@ Nothing in the dashboard reads or writes `approved_draft_refs` today. Approvals 
 
 Activation creates one [Goal](./goals.md) from your objective, and it is an ordinary Goal in every respect — it appears at `/goals`, it can be edited, paused and deleted there, and it is created in **draft**.
 
-| Goal field   | Value from a campaign brief                                                           |
-| ------------ | ------------------------------------------------------------------------------------- |
-| Title        | `"<campaign name> — <objective>"`, truncated to 200 characters                        |
-| Description  | `Campaign objective: <objective>`, plus a `Channels:` line when you listed any        |
-| Provider     | `work-metrics`, with `params: { workId }`. No metrics provider with that id ships yet |
-| Metric       | `conversions` by default; the API also accepts `agents`, `open-tasks`, `days-active`  |
-| Direction    | _At least_ (`gte`)                                                                    |
-| Target value | Your target, or `10`                                                                  |
-| Unit         | Your unit, or `conversions`                                                           |
-| Window       | Monthly, unless the API caller sends another window                                   |
+| Goal field   | Value from a campaign brief                                                          |
+| ------------ | ------------------------------------------------------------------------------------ |
+| Title        | `"<campaign name> — <objective>"`, truncated to 200 characters                       |
+| Description  | `Campaign objective: <objective>`, plus a `Channels:` line when you listed any       |
+| Provider     | `work-metrics`, the platform's own numbers of one Work, with `params: { workId }`    |
+| Metric       | `conversions` by default; the API also accepts `agents`, `open-tasks`, `days-active` |
+| Direction    | _At least_ (`gte`)                                                                   |
+| Target value | Your target, or `10`                                                                 |
+| Unit         | Your unit, or `conversions`                                                          |
+| Window       | Monthly, unless the API caller sends another window                                  |
 
-**Nothing is evaluated until you activate it.** Open the Goal from `/goals` and press **Activate**; an active Goal then offers **Evaluate now** and **Pause**. Note that no metrics provider named `work-metrics` ships yet, so evaluating this Goal fails today instead of reading the campaign's numbers. The Goal starts in draft, so nothing is evaluated until you activate it.
+**Nothing is evaluated until you activate it.** Open the Goal from `/goals` and press **Activate**; an active Goal then offers **Evaluate now** and **Pause**. Campaign Goals created before `work-metrics` could be read work the same way: activate the one you have, there is nothing to create again.
+
+The Goal reads only the Work your campaign was created with, and only while you can open that Work.
+
+| Metric        | What is counted                                                                                       | Window                         |
+| ------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `agents`      | Agents made for the Work or lent to it, without archived ones                                         | Any: always the current number |
+| `open-tasks`  | Tasks on the Work's board that are neither done nor cancelled                                         | Any: always the current number |
+| `days-active` | Whole days since the Work was created                                                                 | Any: always the current number |
+| `conversions` | The number the analytics plugin of the Work gives for `conversions`. The platform doesn't count these | The windows of that plugin     |
+
+To measure conversions, open the Work's **Plugins** page, enable one of these and fill in its settings:
+
+- `google-analytics-metrics`: key events of your property, daily, weekly or monthly.
+- `posthog-metrics`: the event you name in the **Conversion event** setting, daily, weekly or monthly. On EU Cloud or a self-hosted PostHog, fill in **PostHog API host** in your own plugin settings, next to the key. A host set on the Work is used only when the Work has its own key.
+- `custom-http-metrics`: an endpoint of your own whose metric id is `conversions`. It answers with a point-in-time number, so it fits a Goal that uses the _Point in time_ window.
+
+Until one of them is enabled on the Work, the Goal's page says **Connect analytics to measure conversions**, **Evaluate now** says the same, and no sample is recorded. The page also says when the plugin can't count the Goal's window, and when the Work was deleted or is closed to you.
 
 An unsupported metric id is rejected at activation with a `400` naming the allowed set, and a target value that is not a positive number is rejected the same way.
 

@@ -54,6 +54,19 @@ describe('matchHelpScreen (spec S-1 "On this screen")', () => {
         ]);
     });
 
+    it('explains the screens only an App Work has, and leaves the other Work screens alone', () => {
+        const builds = matchHelpScreen('/works/abc/builds', articles).articleIds;
+        expect(builds).toEqual(
+            expect.arrayContaining(['app-builds', 'app-runtime', 'app-works-trouble']),
+        );
+
+        const upstream = matchHelpScreen('/works/abc/upstream', articles).articleIds;
+        expect(upstream).toEqual(expect.arrayContaining(['app-works', 'app-works-trouble']));
+
+        const deploy = matchHelpScreen('/works/abc/deploy', articles).articleIds;
+        expect(deploy).not.toContain('app-runtime');
+    });
+
     it('maps a settings sub-screen', () => {
         expect(matchHelpScreen('/settings/job-runtime', articles).articleIds).toEqual([
             'job-runtimes',

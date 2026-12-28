@@ -21,6 +21,7 @@ import {
 import { canAsk } from '../../utils/terminal';
 import { loadDeployProviders } from './deploy-providers';
 import { addWorkArgument, ensureDone, runOnWork, runStep, type WorkContext } from './open-work';
+import { idsOf, requireProvider } from './providers';
 import { watchWork } from './watch-work';
 import { GenerateStatusType, WorkPromptService, type Work } from './work-prompt.service';
 
@@ -60,33 +61,13 @@ function getProviderName(providerId: string | undefined, providers: DeployProvid
     return provider?.name || providerId;
 }
 
-function idsOf(providers: DeployProviderInfo[]): string {
-    return providers
-        .filter((provider) => provider.enabled)
-        .map((provider) => provider.id)
-        .join(', ');
-}
-
 /** The provider named with `--provider`, once it is known and configured. */
 function readProvider(options: DeployOptions, providers: DeployProviderInfo[]): string | undefined {
     if (options.provider === undefined) {
         return undefined;
     }
-    const provider = providers.find((candidate) => candidate.id === options.provider);
-    if (!provider) {
-        throw new CommandRefusal(
-            'invalid',
-            `--provider: there is no deploy provider "${options.provider}". Use one of: ${idsOf(providers)}.`,
-            { option: '--provider' },
-        );
-    }
-    if (!provider.enabled) {
-        throw new CommandRefusal(
-            'operation_failed',
-            `${provider.name} is not configured. Configure it in Settings > Plugins.`,
-        );
-    }
-    return provider.id;
+    const named = { option: '--provider', kind: 'deploy provider', id: options.provider };
+    return requireProvider(named, providers).id;
 }
 
 async function askForProvider(

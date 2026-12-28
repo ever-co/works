@@ -80,6 +80,11 @@ export interface InboxEscalationResolvedInput {
      * at the item.
      */
     resolvedBy?: 'human' | 'agent' | 'system';
+    /**
+     * Resolving it already set work going that reopening cannot call back (a
+     * follow-up Task was opened). The answer is then not offered for undo.
+     */
+    workStarted?: boolean;
 }
 
 /**

@@ -171,7 +171,7 @@ A number you want to move, checked on a schedule. A Goal names a metrics provide
 
 ### Metric / Metrics Provider
 
-The source a Goal reads its number from — a plugin in the `metrics` category, addressed as the pair (provider plugin id, metric id) plus optional JSON parameters. Four ship: `stripe-metrics`, `google-analytics-metrics`, `posthog-metrics` and `custom-http-metrics`. The provider must be installed and enabled for your account before a Goal can read anything, and the check frequency is clamped server-side to a 15-minute minimum. See [Goals](./features/goals.md).
+The source a Goal reads its number from — a plugin in the `metrics` category, addressed as the pair (provider plugin id, metric id) plus optional JSON parameters. Four ship: `stripe-metrics`, `google-analytics-metrics`, `posthog-metrics` and `custom-http-metrics`. The provider must be installed and enabled for your account before a Goal can read anything. The built-in source `work-metrics` is the exception: it reads the agents, open Tasks and days active of one Work with no plugin, and its `conversions` through a plugin enabled on that Work. The check frequency is clamped server-side to a 15-minute minimum. See [Goals](./features/goals.md).
 
 ### Campaign
 
@@ -213,7 +213,7 @@ What the platform files when a run **gave up** — the quality gate stayed red, 
 
 ### Scorecard
 
-The quantified goals attached to one Agent — "5 pull requests merged a week", "12 posts published a month", "keep the backlog under 20". Each metric carries a target, a current value, and optional floor and stretch bounds, and the platform colors it _Exceeded_, _On track_, _Behind_ or _Critical_ from those numbers alone. In this increment `current` never updates itself: you (or a script calling the API) set it, and there is no organization-wide roll-up yet. See [Agent Scorecards](./features/agent-scorecards.md).
+The quantified goals attached to one Agent — "5 pull requests merged a week", "12 posts published a month", "keep the backlog under 20". Each metric carries a target, a current value, and optional floor and stretch bounds, and the platform colors it _Exceeded_, _On track_, _Behind_ or _Critical_ from those numbers alone. You (or a script calling the API) type the current value, or let the platform count it from the Agent's completed runs, done Tasks or merged pull requests. There is no organization-wide roll-up yet. See [Agent Scorecards](./features/agent-scorecards.md).
 
 ### Fleet / Node
 

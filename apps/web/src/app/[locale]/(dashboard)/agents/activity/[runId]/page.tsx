@@ -7,6 +7,7 @@ import { ROUTES } from '@/lib/constants';
 import { agentsAPI } from '@/lib/api/agents';
 import { tasksAPI } from '@/lib/api/tasks';
 import { runsAPI } from '@/lib/api/runs';
+import { skillsAPI } from '@/lib/api/skills';
 import { SessionDetailClient } from '@/components/agents/SessionDetailClient';
 import { RunReceiptView } from '@/components/runs/RunReceiptView';
 
@@ -43,10 +44,11 @@ export default async function AgentSessionDetailPage({
     // the Costs dashboard reads, related work, cited knowledge) rides along
     // below the session. Defensive like the other two reads: a receipt that
     // cannot load simply is not shown, the session renders unchanged.
-    const [agent, task, receipt] = await Promise.all([
+    const [agent, task, receipt, skillCapture] = await Promise.all([
         agentsAPI.get(detail.run.agentId).catch(() => null),
         detail.run.taskId ? tasksAPI.get(detail.run.taskId).catch(() => null) : null,
         runsAPI.receipt(runId).catch(() => null),
+        skillsAPI.captureStatus(runId),
     ]);
     const agentName = agent?.name ?? `${detail.run.agentId.slice(0, 8)}…`;
 
@@ -71,6 +73,7 @@ export default async function AgentSessionDetailPage({
                 initialDetail={detail}
                 agentName={agentName}
                 taskTitle={task?.title ?? null}
+                skillCapture={skillCapture}
             />
             {receipt && (
                 <section

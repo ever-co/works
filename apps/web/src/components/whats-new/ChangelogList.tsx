@@ -1,11 +1,12 @@
 'use client';
 
 import type { KeyboardEvent } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Sparkles } from 'lucide-react';
 import type { ChangelogCategory, ChangelogEntryDto } from '@ever-works/contracts/api';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ChangelogEntryCard } from './ChangelogEntryCard';
+import { groupByMonth } from './changelog-months';
 
 export type ChangelogListStatus = 'loading' | 'error' | 'ready';
 
@@ -22,6 +23,11 @@ interface ChangelogListProps {
     onFollowCta?: (entry: ChangelogEntryDto) => void;
     /** Registers an UNREAD card with the read tracker (or unregisters it with `null`). */
     trackEntry?: (slug: string, element: Element | null) => void;
+    /** Puts the entries under a heading per month; the pinned one keeps its place on top. */
+    showMonths?: boolean;
+    onCopyLink?: (entry: ChangelogEntryDto) => void;
+    /** The entry a link was opened for, while it is ringed. */
+    highlightedSlug?: string | null;
 }
 
 function SkeletonCard() {
@@ -61,8 +67,12 @@ export function ChangelogList({
     onClearFilter,
     onFollowCta,
     trackEntry,
+    showMonths = false,
+    onCopyLink,
+    highlightedSlug = null,
 }: ChangelogListProps) {
     const t = useTranslations('dashboard.whatsNew');
+    const locale = useLocale();
 
     if (status === 'loading') {
         return (
@@ -139,21 +149,37 @@ export function ChangelogList({
         list?.querySelectorAll<HTMLElement>('[data-testid="whats-new-entry"]')[next]?.focus();
     };
 
+    const renderCard = (entry: ChangelogEntryDto) => (
+        <ChangelogEntryCard
+            key={entry.slug}
+            entry={entry}
+            isRead={entry.isRead || readSlugs.has(entry.slug)}
+            onFollowCta={onFollowCta}
+            onCardKeyDown={(event) => moveFocus(event, entries.indexOf(entry))}
+            trackEntry={trackEntry}
+            onCopyLink={onCopyLink}
+            highlighted={entry.slug === highlightedSlug}
+        />
+    );
+
+    if (showMonths) {
+        return (
+            <div className="space-y-8" data-testid="whats-new-list">
+                {groupByMonth(entries, locale).map((group) => (
+                    <section key={group.key} className="space-y-3">
+                        <h2 className="border-t border-border pt-4 text-xs font-semibold uppercase text-text-secondary dark:border-border-dark dark:text-text-secondary-dark">
+                            {group.month ?? t('pinned')}
+                        </h2>
+                        {group.entries.map(renderCard)}
+                    </section>
+                ))}
+            </div>
+        );
+    }
+
     return (
         <div className="space-y-3" data-testid="whats-new-list">
-            {entries.map((entry, index) => {
-                const isRead = entry.isRead || readSlugs.has(entry.slug);
-                return (
-                    <ChangelogEntryCard
-                        key={entry.slug}
-                        entry={entry}
-                        isRead={isRead}
-                        onFollowCta={onFollowCta}
-                        onCardKeyDown={(event) => moveFocus(event, index)}
-                        trackEntry={trackEntry}
-                    />
-                );
-            })}
+            {entries.map(renderCard)}
         </div>
     );
 }

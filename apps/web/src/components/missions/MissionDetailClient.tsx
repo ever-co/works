@@ -1,7 +1,7 @@
 'use client';
 
 import { RecordVisibilityPanel } from '@/components/record-visibility';
-import { useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useState, useTransition } from 'react';
 import {
     ArrowRight,
     BarChart3,
@@ -211,6 +211,8 @@ export function MissionDetailClient({
     const router = useRouter();
 
     const [mission, setMission] = useState<Mission>(initial);
+    // The search box can pause or resume this Mission and then refresh the page.
+    useEffect(() => setMission(initial), [initial]);
     const [pendingLifecycle, startLifecycle] = useTransition();
     const [pendingSettings, startSettings] = useTransition();
     const [pendingRunNow, startRunNow] = useTransition();

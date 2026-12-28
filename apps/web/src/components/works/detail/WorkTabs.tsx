@@ -14,6 +14,7 @@ import {
     getWorkCapabilities,
     isAppWorkKind,
     isRepositoryWorkKind,
+    workKindHasRepository,
     type AppRepositoryMode,
 } from '@ever-works/contracts';
 
@@ -54,7 +55,9 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
     const openPart = getWorkPart(pathname);
     const { config } = useWorkDetail();
     const permissions = useWorkPermissions();
-    const itemsCapability = getWorkCapabilities(work.kind).items;
+    const { items: itemsCapability, kb: hasKnowledgeBase } = getWorkCapabilities(work.kind);
+    // A Project has none: nothing to generate, and no pull request to show.
+    const hasRepository = workKindHasRepository(work.kind);
 
     const tabs = [
         {
@@ -178,6 +181,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
             name: t('pullRequests'),
             tooltip: tTooltip('pullRequests'),
             href: ROUTES.DASHBOARD_WORK_PULL_REQUESTS(work.id),
+            visible: hasRepository,
             icon: (
                 <svg
                     className="w-4 h-4 shrink-0"
@@ -199,6 +203,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
             name: t('kb'),
             tooltip: tTooltip('kb'),
             href: ROUTES.DASHBOARD_WORK_KB(work.id),
+            visible: hasKnowledgeBase,
             icon: (
                 <svg
                     className="w-4 h-4 shrink-0"
@@ -229,6 +234,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
             // its code is somebody else's repository, built and deployed as is.
             visible:
                 permissions.canGenerate &&
+                hasRepository &&
                 !isRepositoryWorkKind(work.kind) &&
                 !isAppWorkKind(work.kind),
             icon: (
@@ -300,6 +306,29 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                 </svg>
             ),
             isActive: openPart === 'builds',
+        },
+        {
+            name: t('skills'),
+            tooltip: undefined as string | undefined,
+            href: ROUTES.DASHBOARD_WORK_SKILLS(work.id),
+            // The API lets only the owner of a Work attach Skills to it.
+            visible: permissions.isOwner,
+            icon: (
+                <svg
+                    className="w-4 h-4 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M12 3l1.9 5.1a3 3 0 001.8 1.8L21 12l-5.3 2.1a3 3 0 00-1.8 1.8L12 21l-1.9-5.1a3 3 0 00-1.8-1.8L3 12l5.3-2.1a3 3 0 001.8-1.8L12 3z"
+                    />
+                </svg>
+            ),
+            isActive: openPart === 'skills',
         },
         {
             name: t('plugins'),

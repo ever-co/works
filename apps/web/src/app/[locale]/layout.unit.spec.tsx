@@ -1,15 +1,23 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { act } from '@testing-library/react';
-import { hydrateRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('./globals.css', () => ({}));
 vi.mock('next/navigation', () => ({ notFound: vi.fn() }));
-vi.mock('next-intl', async (importOriginal) => ({
-    ...(await importOriginal<typeof import('next-intl')>()),
-    NextIntlClientProvider: ({ children }: { children: ReactNode }) => children,
-}));
+vi.mock('next-intl', async (importOriginal) => {
+    const original = await importOriginal<typeof import('next-intl')>();
+    const Provider = original.NextIntlClientProvider;
+    type ProviderProps = ComponentProps<typeof Provider>;
+    return {
+        ...original,
+        // On a page the server hands the language and the time zone to the provider
+        NextIntlClientProvider: (props: ProviderProps) => (
+            <Provider locale="en" timeZone="UTC" {...props} />
+        ),
+    };
+});
 vi.mock('sonner', () => ({ Toaster: () => null }));
 vi.mock('@/components/ui/top-loader', () => ({ TopLoader: () => null }));
 vi.mock('@/components/posthog/PostHogProvider', () => ({
@@ -55,6 +63,7 @@ async function themeAtFirstPaint(visitor: Visitor): Promise<string> {
 
 describe('RootLayout: the theme before the bundles are there', () => {
     afterEach(() => {
+        document.documentElement.classList.remove('dark');
         window.localStorage.clear();
         vi.unstubAllGlobals();
         vi.restoreAllMocks();
@@ -91,5 +100,18 @@ describe('RootLayout: the theme before the bundles are there', () => {
         expect(themeOf(page)).toBe('dark');
         expect(onRecoverableError).not.toHaveBeenCalled();
         expect(reportedError).not.toHaveBeenCalled();
+    });
+
+    it('is dark when React draws the page itself, as for "Page not found"', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => {});
+        window.localStorage.setItem('theme', 'dark');
+        const root = createRoot(document);
+
+        await act(async () => {
+            root.render(await layoutOfPage());
+        });
+
+        expect(themeOf(document)).toBe('dark');
+        await act(async () => root.unmount());
     });
 });

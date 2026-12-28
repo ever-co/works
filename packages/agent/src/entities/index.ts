@@ -27,6 +27,7 @@ export * from './notification.entity';
 export * from './notification.types';
 export * from './activity-log.entity';
 export * from './activity-log.types';
+export * from './feed-read-state.entity';
 export * from './cache.entity';
 export * from './conversation.entity';
 export * from './conversation-message.entity';
@@ -113,6 +114,7 @@ export * from './notification-channel-delivery-log.entity';
 export * from './notification-event-type.entity';
 export * from './user-notification-subscription.entity';
 export * from './user-notification-preference.entity';
+export * from './user-home-preference.entity';
 export * from './user-notification-category-mute.entity';
 export * from './organization-notification-default.entity';
 

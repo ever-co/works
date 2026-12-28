@@ -18,6 +18,7 @@ Works are the core domain object in Ever Works. The web dashboard provides a com
   new/
     page.tsx                        # New work creation page
     campaign/page.tsx               # Start a campaign
+    project/page.tsx                # Create a Project (where Projects are switched on)
   [id]/
     layout.tsx                      # Work detail layout (shared across sub-pages)
     page.tsx                        # Work overview/detail page
@@ -61,6 +62,7 @@ The list page displays all works owned by or shared with the current user.
 **Client Component** (`works-client.tsx`):
 
 - Search input with debounced filtering
+- Type filter (`/works?kind=project`): shows one Work kind at a time, together with search and paging, and stays in the address so a filtered list can be bookmarked or shared
 - Card/kanban view toggle (pagination in card view only)
 - Work cards showing name, description, item count, status
 - A create composer at the top of the page; the empty state's button opens `/new`

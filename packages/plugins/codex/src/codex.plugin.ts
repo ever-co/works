@@ -979,7 +979,7 @@ export class CodexPlugin
 		workspacePath: string,
 		promptFacade?: { getPrompt(key: string, defaultPrompt: string, options: FacadeOptions): Promise<string> },
 		facadeOptions?: FacadeOptions,
-		background?: Pick<StepExecutionContext, 'kbPrompt' | 'memoryRecall'>
+		background?: Pick<StepExecutionContext, 'skillsPrompt' | 'kbPrompt' | 'memoryRecall'>
 	): Promise<string> {
 		const promptOptions = {
 			work,

@@ -19,12 +19,14 @@ import { IntegrationKeyService } from '../services/integration-key.service';
 import { CreateApiKeyDto, CreateIntegrationKeyDto, RotateApiKeyDto } from '../dto/api-key.dto';
 import { IntegrationForbiddenGuard } from '../integration/integration-forbidden.guard';
 import { SessionCredentialOnly } from '../integration/integration.decorators';
+import { publicMcpEndpoint } from '../utils/mcp-endpoint';
 
 /**
  * API keys — personal (`ew_live_`) and, since EW-P1-2, integration (`ew_int_`).
  *
  *   POST   /api/auth/api-keys                 create a personal key   (session only)
  *   GET    /api/auth/api-keys                 list my personal keys
+ *   GET    /api/auth/api-keys/mcp-server      where an assistant can use a personal key
  *   POST   /api/auth/api-keys/integration     create an integration key (session only, Tenant owner)
  *   GET    /api/auth/api-keys/integration     list the Tenant's integration keys (Tenant owner)
  *   POST   /api/auth/api-keys/:id/rotate      rotate in place with a grace period (session only)
@@ -61,6 +63,17 @@ export class ApiKeysController {
     @ApiResponse({ status: 200, description: 'List of API keys' })
     async list(@Request() req: any) {
         return this.apiKeyService.listKeys(req.user.userId);
+    }
+
+    @Get('mcp-server')
+    @ApiOperation({
+        summary: 'The address of the MCP server that accepts a personal API key',
+        description:
+            '`url` is the endpoint an MCP client connects to with the key in `x-ever-works-jwt`, from PUBLIC_MCP_URL. `null` when this installation has not set one.',
+    })
+    @ApiResponse({ status: 200, description: '`{ url: string | null }`' })
+    mcpServer(): { url: string | null } {
+        return { url: publicMcpEndpoint() };
     }
 
     @Post('integration')

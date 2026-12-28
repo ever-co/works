@@ -21,9 +21,10 @@ import {
     BadRequestException,
     ConflictException,
     HttpException,
+    Logger,
     NotFoundException,
 } from '@nestjs/common';
-import { WorkGenerationService } from '../work-generation.service';
+import { IMAGE_CAPTURE_BATCH_SIZE, WorkGenerationService } from '../work-generation.service';
 import { GenerateStatusType } from '@src/entities/types';
 import { WorkScheduleBillingMode } from '@src/entities/types';
 import { WorkHistoryActivityType } from '@ever-works/contracts/api';
@@ -173,6 +174,9 @@ describe('WorkGenerationService', () => {
         dataGenerator = {
             getConfig: jest.fn(),
             getItems: jest.fn(),
+            saveItemPictures: jest.fn(async (_work, _user, pictures: { slug: string }[]) =>
+                pictures.map((picture) => picture.slug),
+            ),
             updateMarkdownTemplate: jest.fn(),
         };
         markdownGenerator = {
@@ -228,6 +232,7 @@ describe('WorkGenerationService', () => {
         screenshotFacade = {
             isAvailable: jest.fn().mockReturnValue(true),
             capture: jest.fn(),
+            getScreenshotUrl: jest.fn(),
         };
         aiFacade = {
             askJson: jest.fn(),
@@ -260,6 +265,7 @@ describe('WorkGenerationService', () => {
             notifyGenerationAccountError: jest.fn().mockResolvedValue(undefined),
             notifyGenerationFailed: jest.fn().mockResolvedValue(undefined),
             settleGenerationFailure: jest.fn().mockResolvedValue(undefined),
+            notifyWorkGenerationFinished: jest.fn().mockResolvedValue(undefined),
         };
     });
 
@@ -1160,6 +1166,123 @@ describe('WorkGenerationService', () => {
             const result = await service.bulkCaptureImages('work-1', { mode: 'all' }, buildUser());
 
             expect(result.status).toBe('success');
+        });
+
+        it('saves the pictures on their items and says which are there', async () => {
+            const work = buildWork();
+            ownershipService.ensureCanEdit.mockResolvedValue({ work } as any);
+            dataGenerator.getItems.mockResolvedValue([
+                { slug: 'a', name: 'A', source_url: 'https://a.com' },
+                { slug: 'b', name: 'B', source_url: 'https://b.com' },
+                { slug: 'c', name: 'C', source_url: 'https://c.com' },
+            ]);
+            screenshotFacade.capture
+                .mockResolvedValueOnce({ success: true, cacheUrl: 'https://cdn/a.png' })
+                .mockResolvedValueOnce({ success: false, error: 'The page did not open' })
+                .mockResolvedValueOnce({ success: true, cacheUrl: 'https://cdn/c.png' });
+            // Somebody gave `c` a picture while the pages were captured.
+            dataGenerator.saveItemPictures.mockResolvedValue(['a']);
+
+            const service = buildService();
+            const user = buildUser();
+            const result = await service.bulkCaptureImages('work-1', { mode: 'missing' }, user);
+
+            expect(dataGenerator.saveItemPictures).toHaveBeenCalledTimes(1);
+            expect(dataGenerator.saveItemPictures).toHaveBeenCalledWith(
+                work,
+                user,
+                [
+                    { slug: 'a', sourceUrl: 'https://a.com', image: 'https://cdn/a.png' },
+                    { slug: 'c', sourceUrl: 'https://c.com', image: 'https://cdn/c.png' },
+                ],
+                'without-picture',
+            );
+            expect(result).toMatchObject({
+                status: 'partial',
+                successCount: 2,
+                errorCount: 1,
+                savedCount: 1,
+            });
+            expect(result.results).toEqual([
+                expect.objectContaining({ itemSlug: 'a', saved: true }),
+                expect.objectContaining({ itemSlug: 'b', error: 'The page did not open' }),
+                expect.objectContaining({ itemSlug: 'c', saved: false }),
+            ]);
+        });
+
+        it('gives a picture of a provider that answers bytes only an address of this API', async () => {
+            ownershipService.ensureCanEdit.mockResolvedValue({ work: buildWork() } as any);
+            dataGenerator.getItems.mockResolvedValue([
+                { slug: 'a', name: 'A', source_url: 'https://a.com' },
+            ]);
+            screenshotFacade.capture.mockResolvedValue({ success: true, imageBuffer: 'bytes' });
+            screenshotFacade.getScreenshotUrl.mockResolvedValue('https://api.example/a.png');
+
+            const result = await buildService().bulkCaptureImages(
+                'work-1',
+                { mode: 'all' },
+                buildUser(),
+            );
+
+            expect(result.results[0]).toMatchObject({
+                primaryImage: 'https://api.example/a.png',
+                saved: true,
+            });
+            expect(dataGenerator.saveItemPictures.mock.calls[0][3]).toBe('every-item');
+        });
+
+        it('keeps the address of a picture that could not be saved and says why', async () => {
+            jest.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
+            ownershipService.ensureCanEdit.mockResolvedValue({ work: buildWork() } as any);
+            dataGenerator.getItems.mockResolvedValue([
+                { slug: 'a', name: 'A', source_url: 'https://a.com' },
+            ]);
+            screenshotFacade.capture.mockResolvedValue({ success: true, cacheUrl: 'cdn' });
+            dataGenerator.saveItemPictures.mockRejectedValue(new Error('push refused'));
+
+            const result = await buildService().bulkCaptureImages(
+                'work-1',
+                { mode: 'missing' },
+                buildUser(),
+            );
+
+            expect(result).toMatchObject({ status: 'error', errorCount: 1, savedCount: 0 });
+            expect(result.results[0]).toMatchObject({
+                primaryImage: 'cdn',
+                saved: false,
+                error: 'The picture could not be saved: push refused',
+            });
+        });
+
+        it('gives up in the background after a batch without a picture, and goes on for a caller who waits', async () => {
+            ownershipService.ensureCanEdit.mockResolvedValue({ work: buildWork() } as any);
+            const items = Array.from({ length: IMAGE_CAPTURE_BATCH_SIZE + 1 }, (_, index) => ({
+                slug: `item-${index}`,
+                name: `Item ${index}`,
+                source_url: `https://item-${index}.example`,
+            }));
+            dataGenerator.getItems.mockResolvedValue(items);
+            screenshotFacade.capture.mockRejectedValue(new Error('provider down'));
+            const onSaved = jest.fn();
+            const service = buildService();
+
+            const inBackground = await service.bulkCaptureImages(
+                'work-1',
+                { mode: 'missing' },
+                buildUser(),
+                { onSaved },
+            );
+            const waitedFor = await service.bulkCaptureImages(
+                'work-1',
+                { mode: 'missing' },
+                buildUser(),
+            );
+
+            expect(inBackground.totalProcessed).toBe(IMAGE_CAPTURE_BATCH_SIZE);
+            expect(inBackground.stoppedEarly).toBe(true);
+            expect(onSaved).not.toHaveBeenCalled();
+            expect(waitedFor.totalProcessed).toBe(IMAGE_CAPTURE_BATCH_SIZE + 1);
+            expect(waitedFor.stoppedEarly).toBeUndefined();
         });
 
         it('rethrows HttpException verbatim from ensureCanEdit', async () => {
@@ -3246,6 +3369,29 @@ describe('WorkGenerationService', () => {
                 ['creator-1', 'work-1'],
             ]);
             expect(notificationService.notifyGenerationFailed).not.toHaveBeenCalled();
+            expect(notificationService.notifyWorkGenerationFinished.mock.calls).toEqual([
+                [
+                    {
+                        userId: 'user-1',
+                        workId: 'work-1',
+                        workName: 'Best Tools',
+                        operation: 'source-sync',
+                    },
+                ],
+            ]);
+        });
+
+        it('but not somebody who left the Work about its source update that worked', async () => {
+            workImportService.syncWork.mockResolvedValue({ success: true });
+            ownershipService.hasAccess.mockResolvedValue(false);
+
+            await buildService().runScheduledUpdate(dueSchedule());
+
+            expect(notificationService.settleGenerationFailure).toHaveBeenCalledWith(
+                'creator-1',
+                'work-1',
+            );
+            expect(notificationService.notifyWorkGenerationFinished).not.toHaveBeenCalled();
         });
     });
 

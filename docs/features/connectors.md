@@ -210,12 +210,21 @@ Connectors are first-party and speak the event spine directly. When the system y
 
 The Composio integration is the one aggregator with its own trigger API. Subscriptions are created against Composio's own trigger catalog and stored keyed by the returned `tg_*` id.
 
-| Endpoint                                    | Auth    | What it does                                                                                                                                                                                                                             |
-| ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GET /api/plugins/composio/triggers`        | Session | Your trigger subscriptions, with delivery counters and `lastFiredAt`.                                                                                                                                                                    |
-| `POST /api/plugins/composio/triggers`       | Session | Enables the trigger upstream on Composio, then persists the subscription keyed by the real `tg_*` id.                                                                                                                                    |
-| `DELETE /api/plugins/composio/triggers/:id` | Session | Removes the local row, then tears the trigger down upstream (best-effort).                                                                                                                                                               |
-| `POST /api/plugins/composio/webhook`        | Public  | The receiver. Resolves the subscription by the `tg_*` id in the payload, then verifies the delivery through the Composio SDK using your project webhook secret and the `webhook-id` / `webhook-signature` / `webhook-timestamp` headers. |
+**Add a trigger** on **Settings → Plugins → Composio**, once the API key is saved:
+
+1. Connect an account under **Composio connections**.
+2. Click **Add trigger**, choose the account and then the event, such as a new e-mail. The fields the event needs are in view, the others are under **Optional settings**. A field you leave alone keeps Composio's own value.
+3. While the webhook secret is missing, the panel shows the address your Composio project has to send its webhooks to. Enter it there, copy the secret and save it in the settings of the plugin.
+
+You can have one trigger per event. To change its settings, delete it and add it again. Some events also need a webhook address registered with the service itself, and the dialog says so when you choose one.
+
+| Endpoint                                                | Auth    | What it does                                                                                                                                                                                                                             |
+| ------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/plugins/composio/triggers`                    | Session | Your trigger subscriptions, with delivery counters and `lastFiredAt`.                                                                                                                                                                    |
+| `GET /api/plugins/composio/trigger-types?toolkit=gmail` | Session | The events of one toolkit, with the fields each of them takes in `config`.                                                                                                                                                               |
+| `POST /api/plugins/composio/triggers`                   | Session | Enables the trigger upstream on Composio, then persists the subscription keyed by the real `tg_*` id. `409` when you already have a trigger for the event.                                                                               |
+| `DELETE /api/plugins/composio/triggers/:id`             | Session | Removes the local row, then tears the trigger down upstream (best-effort).                                                                                                                                                               |
+| `POST /api/plugins/composio/webhook`                    | Public  | The receiver. Resolves the subscription by the `tg_*` id in the payload, then verifies the delivery through the Composio SDK using your project webhook secret and the `webhook-id` / `webhook-signature` / `webhook-timestamp` headers. |
 
 The webhook secret is configured under **Settings → Plugins → Composio**. Verification **fails closed** when no secret is set: `401` for a bad signature, `404` for an unknown trigger id (returned without a body, so the endpoint does not disclose which triggers exist), `200` on accept so Composio does not retry.
 

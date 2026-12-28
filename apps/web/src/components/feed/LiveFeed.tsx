@@ -11,13 +11,16 @@ import {
 } from 'react';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
+import { toast } from 'sonner';
 import { FEED_KINDS, type FeedActorSummaryDto, type FeedPageDto } from '@ever-works/contracts';
 import { getFeedActors, getFeedPage } from '@/app/actions/feed';
 import { useRouter } from '@/i18n/navigation';
 import { ActivityViewHeader } from '@/components/activity-log/ActivityViewHeader';
 import { useFeedPaging } from '@/lib/hooks/use-feed-paging';
+import { useFeedSeen } from '@/lib/hooks/use-feed-seen';
 import { useFeedUpdates, type FeedUpdateTransport } from '@/lib/hooks/use-feed-updates';
 import { FeedAgentPicker } from './FeedAgentPicker';
+import { FeedAwayCard } from './FeedAwayCard';
 import { FeedFilters } from './FeedFilters';
 import { FeedList } from './FeedList';
 import { FeedEmptyState, FeedErrorState, FeedFilteredEmptyState, FeedSkeleton } from './FeedStates';
@@ -34,6 +37,7 @@ import {
     type FeedFilterState,
 } from './feed-filters';
 import { feedTargetHref } from './feed-href';
+import { describeFeedNews } from './feed-news';
 
 interface LiveFeedProps {
     /** Server-rendered first page for the filters in the URL, when the view was requested directly. */
@@ -43,6 +47,8 @@ interface LiveFeedProps {
     onFiltersChange?: (query: string) => void;
     /** Switches the host page to the Activity log. */
     onOpenActivityLog: () => void;
+    /** Reports how many entries are new, so the host page can show it on its Live Feed tab. */
+    onUnseenCountChange?: (count: number) => void;
     /** Replaceable source of "something new" signals; defaults to a 10-second refresh. */
     transport?: FeedUpdateTransport;
 }
@@ -53,6 +59,16 @@ function isTypingTarget(target: EventTarget | null): boolean {
     if (!(target instanceof HTMLElement)) return false;
     const tag = target.tagName.toLowerCase();
     return tag === 'input' || tag === 'textarea' || tag === 'select' || target.isContentEditable;
+}
+
+function feedRows(): HTMLElement[] {
+    return Array.from(document.querySelectorAll<HTMLElement>('[data-testid="feed-entry"]'));
+}
+
+function isNewestRowOnScreen(): boolean {
+    const box = feedRows()[0]?.getBoundingClientRect();
+    if (!box || box.height === 0) return false;
+    return box.bottom > 0 && box.top < window.innerHeight;
 }
 
 function safeLocalStorage(): Storage | undefined {
@@ -74,6 +90,7 @@ export function LiveFeed({
     initialActors = null,
     onFiltersChange,
     onOpenActivityLog,
+    onUnseenCountChange,
     transport,
 }: LiveFeedProps) {
     const t = useTranslations('dashboard.feed');
@@ -129,13 +146,21 @@ export function LiveFeed({
     }, [initialActors]);
 
     const fetchPage = useCallback(
-        (cursor: string | null) =>
-            getFeedPage({
+        async (cursor: string | null) => {
+            const result = await getFeedPage({
                 agentIds: filters.agentIds,
                 kinds: filters.kinds,
                 failedOnly: filters.failedOnly,
+                window: filters.window,
                 cursor,
-            }),
+            });
+            const isRefused = !result.success && result.error === 'invalid-cursor';
+            if (isRefused && !cursor && filters.window) {
+                // A link with a damaged window: show the feed without it.
+                setFilters((current) => ({ ...current, window: undefined }));
+            }
+            return result;
+        },
         // `filterKey` is the identity of `filters`.
         // eslint-disable-next-line react-hooks/exhaustive-deps
         [filterKey],
@@ -175,13 +200,38 @@ export function LiveFeed({
         updateFilters(EMPTY_FEED_FILTERS);
     }, [updateFilters]);
 
+    const restoreUsualFilters = useCallback(() => {
+        updateFilters(readStoredFeedFilters(safeLocalStorage()) ?? EMPTY_FEED_FILTERS);
+    }, [updateFilters]);
+
     const { entries } = paging;
+    const filtered = isFeedFiltered(filters);
+    const newestId = filtered ? null : (entries[0]?.id ?? null);
+    const seen = useFeedSeen({
+        head: paging.head,
+        newestId,
+        isNewestOnScreen: isNewestRowOnScreen,
+    });
+    const news = describeFeedNews(entries, seen.start, filtered);
+
+    const onUnseenCountChangeRef = useRef(onUnseenCountChange);
+    useEffect(() => {
+        onUnseenCountChangeRef.current = onUnseenCountChange;
+    });
+    useEffect(() => {
+        if (seen.unseenCount !== null) onUnseenCountChangeRef.current?.(seen.unseenCount);
+    }, [seen.unseenCount]);
+
+    const { markAllSeen } = seen;
+    const handleMarkAllSeen = useCallback(async () => {
+        const isMarked = await markAllSeen();
+        if (!isMarked) toast.error(t('seen.markAllFailed'));
+    }, [markAllSeen, t]);
+
     const selectedIndex = selectedId ? entries.findIndex((entry) => entry.id === selectedId) : -1;
 
     const focusEntry = useCallback((id: string) => {
-        const row = Array.from(
-            document.querySelectorAll<HTMLElement>('[data-testid="feed-entry"]'),
-        ).find((element) => element.dataset.entryId === id);
+        const row = feedRows().find((element) => element.dataset.entryId === id);
         if (!row) return;
         const link = row.querySelector<HTMLElement>('[data-testid="feed-entry-link"]');
         (link ?? row).focus({ preventScroll: true });
@@ -208,6 +258,8 @@ export function LiveFeed({
         paging,
         pickerOpen,
         selectedIndex,
+        news,
+        handleMarkAllSeen,
     });
     // A layout effect, so the keyboard handler reads this render's entries as
     // soon as they are on screen: a passive effect can run after the list is
@@ -220,6 +272,8 @@ export function LiveFeed({
             paging,
             pickerOpen,
             selectedIndex,
+            news,
+            handleMarkAllSeen,
         };
     });
 
@@ -265,6 +319,11 @@ export function LiveFeed({
                 });
                 return;
             }
+            if (key === 'm' && current.news) {
+                event.preventDefault();
+                void current.handleMarkAllSeen();
+                return;
+            }
             if (key === 'L' && event.shiftKey) {
                 event.preventDefault();
                 current.paging.loadOlder();
@@ -285,7 +344,6 @@ export function LiveFeed({
         return () => window.removeEventListener('keydown', onKeyDown);
     }, [router]);
 
-    const filtered = isFeedFiltered(filters);
     const failedInView = useMemo(
         () => (filters.failedOnly && paging.status === 'ready' ? entries.length : null),
         [entries.length, filters.failedOnly, paging.status],
@@ -309,6 +367,9 @@ export function LiveFeed({
         body = (
             <FeedList
                 entries={entries}
+                news={news}
+                marking={seen.marking}
+                onMarkAllSeen={() => void handleMarkAllSeen()}
                 selectedId={selectedId}
                 now={now}
                 hasMore={paging.hasMore}
@@ -337,6 +398,16 @@ export function LiveFeed({
                 }
             />
 
+            <FeedAwayCard
+                away={seen.away}
+                filters={filters}
+                retrying={seen.summarizing}
+                onFilter={updateFilters}
+                onLeaveFilter={restoreUsualFilters}
+                onRetry={seen.retryAway}
+                onDismiss={seen.dismissAway}
+            />
+
             <FeedFilters
                 filters={filters}
                 actors={actors}
@@ -351,6 +422,7 @@ export function LiveFeed({
                     updateFilters({ ...filters, failedOnly: !filters.failedOnly })
                 }
                 onClearFilters={clearFilters}
+                onClearWindow={() => updateFilters({ ...filters, window: undefined })}
                 failedInView={failedInView}
                 limitReached={limitReached && !pickerOpen}
                 filtered={filtered}

@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 import { unstable_rethrow } from 'next/navigation';
 import { lostAnswerTextKey, type LostAnswer } from '@/lib/lost-answer';
 
-interface AnswerOptions {
+export interface AnswerOptions {
     /** A second try does no harm, so the text only asks to try again. */
     canRepeat?: boolean;
 }

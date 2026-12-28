@@ -510,6 +510,38 @@ describe('EmailService.sendMessage pinned sending address (AW-05)', () => {
         );
     });
 
+    describe('getSender, what the composer shows', () => {
+        it('names the pinned address, the one a mail without fromAddressId leaves from', async () => {
+            await expect(build().getSender('user-1', 'agent-1')).resolves.toEqual({
+                id: 'addr-pinned',
+                address: 'pinned@x.com',
+                canSend: true,
+            });
+        });
+
+        it('says that an address without its confirmation cannot send yet', async () => {
+            owned['addr-pinned'] = { ...PINNED, verified: false };
+            await expect(build().getSender('user-1', 'agent-1')).resolves.toMatchObject({
+                address: 'pinned@x.com',
+                canSend: false,
+            });
+        });
+
+        it('answers null when the Agent has no address to send from', async () => {
+            owned = {};
+            await expect(build().getSender('user-1', 'agent-1')).resolves.toBeNull();
+        });
+
+        it('answers 404 for an Agent of somebody else', async () => {
+            const service = build();
+            const agents = Reflect.get(service, 'agents') as { findByIdAndUser: jest.Mock };
+            agents.findByIdAndUser.mockResolvedValue(null);
+            await expect(service.getSender('user-2', 'agent-1')).rejects.toBeInstanceOf(
+                NotFoundException,
+            );
+        });
+    });
+
     it('resolves exactly as before when the inbox settings are not wired', async () => {
         await build(false).sendMessage('user-1', input);
         expect(emailFacade.send).toHaveBeenCalledWith(

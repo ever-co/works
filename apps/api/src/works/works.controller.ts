@@ -10,6 +10,7 @@ import {
     Inject,
     NotFoundException,
     Param,
+    ParseUUIDPipe,
     Patch,
     Post,
     Put,
@@ -78,7 +79,12 @@ import {
     type ImportResult,
     type ExecuteImportResult,
 } from '@ever-works/agent/items-generator';
-import { BulkCaptureImagesDto, BulkCaptureImagesResponseDto } from '@ever-works/agent/services';
+import {
+    BulkCaptureImagesDto,
+    BulkCaptureImagesResponseDto,
+    describeCapturedPictures,
+    type ItemPicturesCaptureStarted,
+} from '@ever-works/agent/services';
 import {
     WorkDetailService,
     WorkGenerationService,
@@ -96,6 +102,7 @@ import {
     ItemHealthService,
     ItemSourceValidationSchedulerService,
     ItemRelationsFillService,
+    ItemPicturesCaptureService,
     type SourceValidationSettingsDto,
     PlatformSyncSecretService,
     WorkSourceRepositoryRefreshService,
@@ -285,6 +292,9 @@ type DownloadResponse = {
     send(body: string | Buffer): void;
 };
 
+/** The one call a route makes when its answer decides the status. */
+type StatusResponse = { status(code: number): unknown };
+
 /** On the routes that change or delete a category, tag or collection by its id. */
 const CURRENT_NAME_QUERY = {
     name: 'currentName',
@@ -350,6 +360,9 @@ export class WorksController {
         @Optional() private readonly startFiles?: StartFilesService,
         // Appended LAST and optional for the same reason: absent, a start does not wait for another.
         @Optional() private readonly startLocks?: DistributedTaskLockService,
+        // Appended LAST and optional for the same reason: absent, only the capture the caller
+        // waits for is there, and one asked for in the background answers 503.
+        @Optional() private readonly picturesCapture?: ItemPicturesCaptureService,
     ) {}
 
     private async invalidateWorkCaches(workId: string): Promise<void> {
@@ -418,6 +431,12 @@ export class WorksController {
         description:
             'Only Works of this kind (exact persisted kind, e.g. `project`). An unknown kind answers 400.',
     })
+    @ApiQuery({
+        name: 'organizationId',
+        required: false,
+        description:
+            'Only the Works of this Organization, among the ones you may open. Anything but an id answers 400.',
+    })
     @ApiResponse({
         status: 200,
         description:
@@ -432,6 +451,7 @@ export class WorksController {
         @Query('kind') kind?: string,
         // Appended LAST so positional callers (specs) keep their meaning.
         @Req() req?: MachinePrincipalRequest,
+        @Query('organizationId', new ParseUUIDPipe({ optional: true })) organizationId?: string,
     ) {
         const kindFilter = kind?.trim().toLowerCase() || undefined;
         if (kindFilter && !(WORK_KINDS as readonly string[]).includes(kindFilter)) {
@@ -455,6 +475,8 @@ export class WorksController {
                 offset: parsedOffset && !isNaN(parsedOffset) ? parsedOffset : undefined,
                 search: search || undefined,
                 kind: kindFilter,
+                ...(organizationId && { organizationId }),
+                // The pin of a run token wins over what its request asks for.
                 ...(pin ? { organizationId: pin.organizationId } : {}),
             },
             user,
@@ -2064,14 +2086,46 @@ export class WorksController {
 
     @Post('works/:id/bulk-capture-images')
     @HttpCode(HttpStatus.OK)
+    @ApiOperation({
+        summary: 'Capture item images',
+        description:
+            "Takes a screenshot of the source page of each selected item and saves it on the item. `mode` is `missing` (only items without an image) or `all` (the new image goes in front of the ones an item has); `itemSlugs` narrows it. With `background: true` the answer comes at once with 202 and the Work's activity log records the result. Owner / editor only.",
+    })
+    @ApiParam({ name: 'id', description: 'Work ID' })
+    @ApiResponse({ status: 200, description: 'The result per item, with `savedCount`' })
+    @ApiResponse({
+        status: 202,
+        description: 'With `background: true`: `{ status: "started", message }`',
+    })
+    @ApiResponse({
+        status: 400,
+        description:
+            'A Repository or App Work, or, with `background: true`, no screenshot plugin is on',
+    })
+    @ApiResponse({
+        status: 409,
+        description:
+            'With `background: true`: the Work is generating, or its images are already being captured',
+    })
     async bulkCaptureImages(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
         @Body() dto: BulkCaptureImagesDto,
-    ): Promise<BulkCaptureImagesResponseDto> {
+        @Res({ passthrough: true }) res?: StatusResponse,
+    ): Promise<BulkCaptureImagesResponseDto | ItemPicturesCaptureStarted> {
         const user = await this.authService.getUser(auth.userId);
+        if (dto?.background === true) {
+            const started = await this.startPicturesCapture(id, dto, user);
+            res?.status(HttpStatus.ACCEPTED);
+            return started;
+        }
 
         const result = await this.workGenerationService.bulkCaptureImages(id, dto, user);
+        // Nothing to clear and nothing to tell when no image was saved.
+        if (!result.savedCount) {
+            return result;
+        }
+        await this.invalidateWorkCaches(id);
 
         this.activityLogService
             .log({
@@ -2080,11 +2134,24 @@ export class WorksController {
                 actionType: ActivityActionType.ITEM_UPDATED,
                 action: 'items.images_captured',
                 status: ActivityStatus.COMPLETED,
-                summary: `Captured item images`,
+                summary: describeCapturedPictures(result),
             })
             .catch(() => {});
 
         return result;
+    }
+
+    private startPicturesCapture(
+        workId: string,
+        dto: BulkCaptureImagesDto,
+        user: User,
+    ): Promise<ItemPicturesCaptureStarted> {
+        if (!this.picturesCapture) {
+            throw new ServiceUnavailableException(
+                'Capturing item images in the background is not available.',
+            );
+        }
+        return this.picturesCapture.start(workId, user, dto);
     }
 
     @Put('works/:id/domain-type')
@@ -2724,6 +2791,25 @@ export class WorksController {
             .catch(() => {});
 
         return result;
+    }
+
+    @Get('works/:id/community-prs/status')
+    @ApiOperation({
+        summary: 'Read the state of community PR processing',
+        description:
+            'When the open pull requests of a work were last looked at, how many items were added so far, what stopped the last check, and whether this installation adds items automatically.',
+    })
+    @ApiParam({ name: 'id', description: 'Work ID' })
+    @ApiResponse({ status: 200, description: 'State of community PR processing' })
+    async getCommunityPrStatus(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
+        const user = await this.authService.getUser(auth.userId);
+        await this.workQueryService.getWork(id, user);
+
+        const work = await this.workRepository.findById(id);
+        if (!work) {
+            throw new NotFoundException('Work not found');
+        }
+        return this.communityPrProcessorService.statusOf(work);
     }
 
     @Post('works/:id/process-community-prs')

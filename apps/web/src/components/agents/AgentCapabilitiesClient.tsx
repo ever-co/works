@@ -543,7 +543,9 @@ export function AgentCapabilitiesClient({
                                                 {state.kind === 'upstream-denied' && (
                                                     <span className="inline-flex items-center rounded-full bg-danger/10 text-danger px-2 py-0.5 text-[11px]">
                                                         {t('tools.inheritedDeny', {
-                                                            scope: state.scope,
+                                                            scope: t(
+                                                                `accessLevels.scopes.${state.scope}`,
+                                                            ),
                                                         })}
                                                     </span>
                                                 )}

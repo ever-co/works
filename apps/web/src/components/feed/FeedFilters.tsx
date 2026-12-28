@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { X } from 'lucide-react';
 import { FEED_KINDS, type FeedActorSummaryDto, type FeedKind } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
 import type { FeedFilterState } from './feed-filters';
@@ -17,6 +18,7 @@ interface FeedFiltersProps {
     onToggleKind: (kind: FeedKind) => void;
     onToggleFailedOnly: () => void;
     onClearFilters: () => void;
+    onClearWindow: () => void;
     /** Loaded entries while "Only failed" is on. */
     failedInView: number | null;
     limitReached: boolean;
@@ -43,6 +45,7 @@ export function FeedFilters({
     onToggleKind,
     onToggleFailedOnly,
     onClearFilters,
+    onClearWindow,
     failedInView,
     limitReached,
     filtered,
@@ -154,6 +157,19 @@ export function FeedFilters({
                     >
                         {t('failedInView', { count: failedInView })}
                     </span>
+                ) : null}
+                {filters.window ? (
+                    <button
+                        type="button"
+                        data-testid="feed-window-chip"
+                        onClick={onClearWindow}
+                        aria-label={t('clearAway')}
+                        title={t('clearAway')}
+                        className={cn(chipBase, chipOn)}
+                    >
+                        {t('away')}
+                        <X aria-hidden="true" className="h-3 w-3" />
+                    </button>
                 ) : null}
                 {filtered ? (
                     <button

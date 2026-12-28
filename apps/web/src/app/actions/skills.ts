@@ -1,14 +1,18 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import type { SkillCaptureStatus } from '@ever-works/contracts';
 import {
     skillsAPI,
+    type CaptureSkillInput,
     type Skill,
     type SkillBinding,
+    type SkillBindingUse,
     type SkillFrontmatter,
     type SkillOwnerType,
     type SkillBindingTargetType,
 } from '@/lib/api/skills';
+import { loadWorkSkills, type WorkSkills } from '@/lib/api/work-skills';
 import { ApiResponseError } from '@/lib/api/server-api';
 import { getAuthFromCookie } from '@/lib/auth';
 
@@ -153,6 +157,37 @@ export async function saveSkillCommandAction(
     }
 }
 
+export type SkillUpdateRefusal = 'changedMeanwhile' | 'upToDate';
+
+export type UpdateSkillFromCatalogResult =
+    | { success: true; title: string; version: string }
+    | { success: false; reason: SkillUpdateRefusal };
+
+function updateRefusalOf(error: unknown): SkillUpdateRefusal | null {
+    if (!(error instanceof ApiResponseError)) return null;
+    if (error.code === 'skill_changed_meanwhile') return 'changedMeanwhile';
+    if (error.code === 'skill_up_to_date') return 'upToDate';
+    return null;
+}
+
+/** Installs the newer catalog version. A refusal comes back as a value, like in `saveSkillCommandAction`. */
+export async function updateSkillFromCatalogAction(
+    id: string,
+    seenContentHash: string,
+): Promise<UpdateSkillFromCatalogResult> {
+    try {
+        const { title, version } = await skillsAPI.updateFromCatalog(id, seenContentHash);
+        revalidatePath('/skills');
+        revalidatePath('/agents');
+        revalidatePath(`/skills/${id}`);
+        return { success: true, title, version };
+    } catch (error) {
+        const reason = updateRefusalOf(error);
+        if (!reason) throw error;
+        return { success: false, reason };
+    }
+}
+
 export async function deleteSkillAction(id: string): Promise<{ deleted: true }> {
     const res = await skillsAPI.remove(id);
     revalidatePath('/skills');
@@ -175,11 +210,74 @@ export async function createBindingAction(
     return res;
 }
 
+export async function loadWorkSkillsAction(workId: string): Promise<WorkSkills> {
+    return loadWorkSkills(workId);
+}
+
+export async function updateBindingAction(
+    bindingId: string,
+    use: Partial<SkillBindingUse>,
+): Promise<SkillBinding> {
+    const res = await skillsAPI.updateBinding(bindingId, use);
+    revalidatePath(`/skills/${res.skillId}`);
+    return res;
+}
+
 export async function deleteBindingAction(bindingId: string): Promise<{ deleted: true }> {
     const res = await skillsAPI.deleteBinding(bindingId);
     revalidatePath('/skills');
     revalidatePath('/agents');
     return res;
+}
+
+// ── A Skill drafted from a finished run ──────────────────────────
+
+export type SkillCaptureRefusal = 'runNotCompleted' | 'tooMany';
+
+export type CaptureSkillResult =
+    { success: true; status: SkillCaptureStatus } | { success: false; reason: SkillCaptureRefusal };
+
+function captureRefusalOf(error: unknown): SkillCaptureRefusal | null {
+    if (!(error instanceof ApiResponseError)) return null;
+    if (error.statusCode === 429) return 'tooMany';
+    if (error.code === 'runNotCompleted') return 'runNotCompleted';
+    return null;
+}
+
+/** Asks for the draft. A refusal comes back as a value, like in `createCustomSkillAction`. */
+export async function captureSkillFromRunAction(
+    input: CaptureSkillInput,
+): Promise<CaptureSkillResult> {
+    try {
+        const status = await skillsAPI.captureFromRun(input);
+        revalidatePath('/agents');
+        return { success: true, status };
+    } catch (error) {
+        const reason = captureRefusalOf(error);
+        if (!reason) throw error;
+        return { success: false, reason };
+    }
+}
+
+export async function skillCaptureStatusAction(runId: string): Promise<SkillCaptureStatus | null> {
+    return skillsAPI.captureStatus(runId);
+}
+
+export type AcceptSkillResult = { success: true } | { success: false; reason: 'stillDrafting' };
+
+export async function acceptSkillDraftAction(id: string): Promise<AcceptSkillResult> {
+    try {
+        await skillsAPI.accept(id);
+    } catch (error) {
+        const code = error instanceof ApiResponseError ? error.code : undefined;
+        if (code === 'stillDrafting') return { success: false, reason: 'stillDrafting' };
+        // Somebody accepted it a moment ago, in another tab: the page only has to be read again.
+        if (code !== 'notProposed') throw error;
+    }
+    revalidatePath('/skills');
+    revalidatePath('/agents');
+    revalidatePath(`/skills/${id}`);
+    return { success: true };
 }
 
 // ── Skill files (companion files) ────────────────────────────────

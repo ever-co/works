@@ -30,7 +30,7 @@ import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
 import { TaskScheduleSection } from './TaskScheduleSection';
 import { TaskTitleEditor } from './TaskTitleEditor';
 import { TaskLabelsField, TaskPriorityField } from './TaskPriorityLabelsEditor';
-import { TaskChatMessageText } from './TaskChatMessageText';
+import { TaskChatMessageBody } from './TaskChatMessageBody';
 import type { TaskChatAuthorWords } from './task-chat-author';
 import { TaskChatAuthorName } from './TaskChatAuthorName';
 import { TaskPlanningSection } from './TaskPlanningSection';
@@ -121,6 +121,7 @@ const NEXT_STATUS: Record<TaskStatus, TaskStatus[]> = {
 export function TaskDetailClient({
     task,
     canEdit = false,
+    meId = null,
     initialChat,
     initialAttachments = [],
     initialChatError = null,
@@ -145,6 +146,8 @@ export function TaskDetailClient({
     task: Task;
     /** The Task's owner: only they may edit its title, priority and labels, or send it back. */
     canEdit?: boolean;
+    /** The person looking at the page: they may change their own new messages. */
+    meId?: string | null;
     /**
      * Tasks on computers (FL-15 P1) — **Fix with an agent on this computer**
      * beside Run with agent, and the **Computer** block after the run
@@ -281,6 +284,15 @@ export function TaskDetailClient({
                 }
             })();
         });
+    };
+
+    const handleMessageEdited = (edited: TaskChatMessage) => {
+        setMessages((prev) =>
+            prev.map((message) => {
+                if (message.id === edited.id) return edited;
+                return message;
+            }),
+        );
     };
 
     const handleTransition = (to: TaskStatus) => {
@@ -693,10 +705,11 @@ export function TaskDetailClient({
                                                     {m.editedAt && ` · ${t('edited')}`}
                                                 </span>
                                             </div>
-                                            <p className="text-sm text-text dark:text-text-dark mt-1 whitespace-pre-wrap">
-                                                {/* APW-08 T54 — a keyed post in the reader's locale; else the body. */}
-                                                <TaskChatMessageText message={m} />
-                                            </p>
+                                            <TaskChatMessageBody
+                                                message={m}
+                                                meId={meId}
+                                                onEdited={handleMessageEdited}
+                                            />
                                             {(m.mentions ?? []).length > 0 && (
                                                 <div className="mt-2 flex flex-wrap gap-1">
                                                     {(m.mentions ?? []).map((mention, i) => (

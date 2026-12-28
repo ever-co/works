@@ -23,6 +23,7 @@ import { DomainEventPublisher } from '../domain-events/domain-event-publisher.se
 import { RecordVisibilityService } from '../record-visibility/record-visibility.service';
 import { IdeaWorkRepository } from '../database/repositories/idea-work.repository';
 import type { IdeaWorkKind } from '../entities/idea-work.entity';
+import type { InferredUserProfile } from '../entities/user.entity';
 import { WorkProposalAttachmentRepository } from '../database/repositories/attachment.repositories';
 import { WorkProposalAttachment } from '../entities/work-proposal-attachment.entity';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -361,15 +362,23 @@ export class WorkProposalService {
             return { status: 'error', proposals: [], tokensUsed: 0, error: 'user-not-found' };
         }
 
-        const profile = user.inferredInterests;
-        if (!profile) {
-            return { status: 'skipped-no-profile', proposals: [], tokensUsed: 0 };
-        }
+        // Turning research off stops the suggestions made from it, never a Mission: its own
+        // text is enough to write Ideas from. What was found earlier stays unused meanwhile.
+        const isMission = opts.missionContext !== undefined;
+        const goesWithoutProfile = isMission && user.userResearchOptOut === true;
 
-        const suppress = opts.suppressLowConfidence ?? true;
-        if (suppress && profile.confidence === 'low') {
-            this.logger.log(`Skipping proposal generation for ${userId}: confidence=low`);
-            return { status: 'skipped-low-confidence', proposals: [], tokensUsed: 0 };
+        let profile: InferredUserProfile | null = null;
+        if (!goesWithoutProfile) {
+            profile = user.inferredInterests ?? null;
+            if (!profile) {
+                return { status: 'skipped-no-profile', proposals: [], tokensUsed: 0 };
+            }
+
+            const suppress = opts.suppressLowConfidence ?? true;
+            if (suppress && profile.confidence === 'low') {
+                this.logger.log(`Skipping proposal generation for ${userId}: confidence=low`);
+                return { status: 'skipped-low-confidence', proposals: [], tokensUsed: 0 };
+            }
         }
 
         const maxPendingProposals = resolveMaxPendingProposals(opts.maxPendingProposals);

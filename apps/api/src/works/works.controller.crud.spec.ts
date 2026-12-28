@@ -307,6 +307,27 @@ describe('WorksController — core CRUD endpoints', () => {
             );
         });
 
+        it('narrows the list to the Organization a person asks for, never past a run token', async () => {
+            const listFor = async (req: unknown) => {
+                await controller.getWorks(
+                    auth,
+                    undefined,
+                    undefined,
+                    undefined,
+                    undefined,
+                    req as never,
+                    'org-b',
+                );
+                return s.workQueryService.getWorks.mock.calls.at(-1)?.[0];
+            };
+            const runToken = { jobId: 'job-1', nodeId: 'node-1', runId: null };
+
+            expect(await listFor({})).toHaveProperty('organizationId', 'org-b');
+            expect(
+                await listFor({ fleetRunCredential: { ...runToken, organizationId: 'org-a' } }),
+            ).toHaveProperty('organizationId', 'org-a');
+        });
+
         // Works-security (run-token scope) — a fleet-run token lists only the
         // Works of the Organization it was minted for.
         describe('fleet-run token Organization pin', () => {

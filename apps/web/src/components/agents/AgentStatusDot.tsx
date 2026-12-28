@@ -64,13 +64,15 @@ function AgentStatusExplanation({ status }: { status: AgentStatusDto }) {
         <div className="mt-1 space-y-1 text-xs text-text-secondary dark:text-text-secondary-dark">
             <p>{sentence}</p>
             {status.note ? (
-                <p
-                    dir="auto"
-                    className="border-s-2 border-border dark:border-border-dark ps-2 whitespace-pre-wrap break-words text-text dark:text-text-dark"
-                    data-testid="agent-pause-note"
-                >
-                    {status.note}
-                </p>
+                <div className="border-s-2 border-border dark:border-border-dark ps-2">
+                    <p
+                        dir="auto"
+                        className="whitespace-pre-wrap break-words text-text dark:text-text-dark"
+                        data-testid="agent-pause-note"
+                    >
+                        {status.note}
+                    </p>
+                </div>
             ) : null}
             {isLoop ? <p>{t('repeated', { count: repeatCount })}</p> : null}
             {links.length > 0 ? (

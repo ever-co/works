@@ -24,7 +24,7 @@ Connect the MCP server to Claude Desktop, Claude Code, or any MCP-compatible cli
 The MCP server is a standalone NestJS application in `apps/mcp/` that:
 
 1. **Fetches** the Ever Works API's OpenAPI spec at startup
-2. **Filters** endpoints through a curated whitelist of 244 operations
+2. **Filters** endpoints through a curated whitelist of 260 operations
 3. **Converts** OpenAPI schemas to MCP tool definitions automatically
 4. **Proxies** tool calls to the API using your API key
 
@@ -101,7 +101,7 @@ EVER_WORKS_API_KEY=ew_live_... pnpm --filter=ever-works-mcp start:stdio
 EVER_WORKS_API_KEY=ew_live_... pnpm --filter=ever-works-mcp start:http
 ```
 
-In HTTP mode, every request to the `/mcp` endpoint needs a credential: an `Authorization: Bearer <API_KEY>` header, a per-user JWT in `x-ever-works-jwt`, or both, as `EVER_WORKS_MCP_AUTH_MODE` requires.
+In HTTP mode, every request to the `/mcp` endpoint needs a credential: an `Authorization: Bearer <API_KEY>` header, a personal API key or user JWT in `x-ever-works-jwt`, or both, as `EVER_WORKS_MCP_AUTH_MODE` requires.
 
 ## Claude Desktop Integration
 
@@ -152,9 +152,9 @@ Add the MCP server to your project's `.mcp.json`:
 > the Agent tools and `ever-works fleet …`: the same confirmation fields, the same typed refusals. See
 > [Fleet tools for Agents, the MCP server and the CLI](./fleet-agent-tools.md).
 
-The MCP server exposes 244 tools from the OpenAPI whitelist (all of them with `MCP_PRIVILEGED_TOOLS=true`; the privileged ones stay unregistered while it is off, the default), organized by domain below. The tables cover the main domains; the fleet machine tools (computers, sessions, checkouts, logs, commands, schedules, ports, files, virtual and cloud computers, Actions runners, usage) follow the fleet tool catalogue in `packages/contracts/src/fleet/fleet-tools.types.ts`. Each one's parameters and descriptions are auto-generated from the API's OpenAPI specification. The authoritative list is `apps/mcp/src/openapi-tools/whitelist.ts`; `apps/mcp/test/whitelist-tasks-inbox-goals-fleet.spec.ts` checks the counts on this page against it.
+The MCP server exposes 260 tools from the OpenAPI whitelist (all of them with `MCP_PRIVILEGED_TOOLS=true`; the privileged ones stay unregistered while it is off, the default), organized by domain below. The tables cover the main domains; the fleet machine tools (computers, sessions, checkouts, logs, commands, schedules, ports, files, virtual and cloud computers, Actions runners, usage) follow the fleet tool catalogue in `packages/contracts/src/fleet/fleet-tools.types.ts`. Each one's parameters and descriptions are auto-generated from the API's OpenAPI specification. The authoritative list is `apps/mcp/src/openapi-tools/whitelist.ts`; `apps/mcp/test/whitelist-tasks-inbox-goals-fleet.spec.ts` checks the counts on this page against it.
 
-Seven more tools are hand-written rather than derived from the spec and so are not in the whitelist or the tables below: the five `kb.*` Knowledge Base tools (`kb.list`, `kb.get`, `kb.create`, `kb.update`, `kb.lock`), `register_work` and `ping`. A connected client therefore sees at most **251 tools** in all: that count is with `MCP_PRIVILEGED_TOOLS=true`. With the switch off (the default) the privileged tools — deploy, plugin settings, run starters, destructive tools and the state-changing App Works tools — are not registered, so a client sees 208 tools (244 minus the 43 privileged ones, plus the seven hand-written tools). There is deliberately no `kb.unlock`: a lock is how the owner keeps agents off a document, so unlocking is a person's decision; a person unlocks in the app, the API or the CLI. Every `kb.*` result is fenced as untrusted data.
+Seven more tools are hand-written rather than derived from the spec and so are not in the whitelist or the tables below: the five `kb.*` Knowledge Base tools (`kb.list`, `kb.get`, `kb.create`, `kb.update`, `kb.lock`), `register_work` and `ping`. A connected client therefore sees at most **267 tools** in all: that count is with `MCP_PRIVILEGED_TOOLS=true`. With the switch off (the default) the privileged tools — deploy, plugin settings, run starters, destructive tools and the state-changing App Works tools — are not registered, so a client sees 221 tools (260 minus the 46 privileged ones, plus the seven hand-written tools). There is deliberately no `kb.unlock`: a lock is how the owner keeps agents off a document, so unlocking is a person's decision; a person unlocks in the app, the API or the CLI. Every `kb.*` result is fenced as untrusted data.
 
 ### Human-in-the-loop gates are not tools
 
@@ -171,7 +171,7 @@ The API cannot tell an MCP caller holding the owner's key from the owner. A tool
 | `delete_work`           | Delete a work and its repositories      |
 | `get_work_config`       | Get work configuration and metadata     |
 | `get_work_items`        | Get all items in a work                 |
-| `get_categories_tags`   | Get categories and tags for a work      |
+| `get_categories_tags`   | Get categories, tags and collections    |
 | `get_work_history`      | Get generation history                  |
 | `regenerate_markdown`   | Regenerate markdown files for all items |
 | `update_website`        | Trigger a website rebuild               |
@@ -194,6 +194,22 @@ The API cannot tell an MCP caller holding the owner's key from the owner. A tool
 | `remove_item`          | Remove an item from a work                                          |
 | `update_item`          | Change the fields you send of an item, the others stay              |
 | `extract_item_details` | Extract item details from a URL using AI                            |
+
+### Categories, tags and collections (9 tools)
+
+| Tool                | Description                                                     |
+| ------------------- | --------------------------------------------------------------- |
+| `create_category`   | Add a category to a work                                        |
+| `update_category`   | Rename a category or change its description, icon or priority   |
+| `delete_category`   | Remove a category (privileged); its items stay                  |
+| `create_tag`        | Add a tag to a work                                             |
+| `update_tag`        | Rename a tag                                                    |
+| `delete_tag`        | Remove a tag (privileged); its items stay                       |
+| `create_collection` | Add a collection to a work                                      |
+| `update_collection` | Rename a collection or change its description, icon or priority |
+| `delete_collection` | Remove a collection (privileged); its items stay                |
+
+The items of a work name their category, tags and collection by id, and a new name leaves the id as it is, so renaming moves nothing. A deleted entry leaves its items where they are, with an id that no list names any more; the dashboard refuses such a delete while items use the entry, these tools do not.
 
 ### Deployment (4 tools)
 
@@ -374,6 +390,20 @@ Agents are the workers; runs are their executions.
 | Tool                 | Description                                                                                                       |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `list_organizations` | The Organizations you belong to, with the slug for the `x-ever-works-scope` header ([scope](#organization-scope)) |
+
+### Workspace activity (7 tools)
+
+What happened in the workspace, for questions such as "what did my agents do last night, and did a schedule fail?". All seven only read. Running, pausing or resuming a schedule is not a tool: a person does it in the app.
+
+| Tool                   | Description                                                                               |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| `search_workspace`     | Find Missions, Tasks, Agents, Works, Ideas, Skills, Teams and Knowledge documents by text |
+| `list_feed`            | The live feed, newest first; filter by Agent or kind, or show only what failed            |
+| `list_runs`            | The runs of all Agents for one day, week or month                                         |
+| `get_run_stats`        | Totals of that window: runs, success rate, errors, time, spend, tokens                    |
+| `get_run_receipt`      | One run's cost, usage, credits, files touched and Knowledge documents cited               |
+| `list_schedules`       | Every schedule in one list: next run, and the last result where the schedule keeps one    |
+| `get_schedules_health` | The schedules that can never run, each with the repair that would fix it                  |
 
 ### Agent Plugins (4 tools)
 

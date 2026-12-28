@@ -4,6 +4,7 @@ import {
     type AgentCapabilitiesPayload,
     type AgentHeldWorkDto,
     type AgentIdentityDto,
+    type AgentPromptPreview,
     type AgentStatusDto,
     type MergePolicyOverride,
     type RecordListView,
@@ -87,21 +88,24 @@ export interface AgentTarget {
     id: string;
 }
 
-// Agent Scorecards increment 1 — mirrors `AgentScorecardMetric` /
-// `AgentScorecardPeriod` on the agent entity. Quantified per-Agent
-// goals; `current` is manually edited in this increment (auto-update
-// from run output + the org-dashboard at-risk roll-up are follow-ups).
+// Agent Scorecards — mirrors `AgentScorecardMetric` / `AgentScorecardPeriod`
+// / `AgentScorecardSource` on the agent entity. Quantified per-Agent goals.
 export type AgentScorecardPeriod = 'weekly' | 'monthly' | 'quarterly';
+
+export type AgentScorecardSource = 'runs-completed' | 'tasks-done' | 'prs-merged';
 
 export interface AgentScorecardMetric {
     key: string;
     label: string;
     target: number;
-    current: number;
+    /** Null only for a counted metric: its count could not be read. */
+    current: number | null;
     floor?: number | null;
     stretch?: number | null;
     unit?: string | null;
     period: AgentScorecardPeriod;
+    /** What the platform counts for this metric; absent = a person types `current`. */
+    countedFrom?: AgentScorecardSource | null;
 }
 
 export interface Agent {
@@ -283,6 +287,53 @@ export interface AgentFileVersionPage {
     meta: { total: number; limit: number; offset: number };
 }
 
+export type AgentContextLoadState = 'under' | 'near' | 'over';
+
+export type AgentContextSectionName =
+    | 'identity'
+    | 'role'
+    | 'capabilities'
+    | 'operating-loop'
+    | 'tools'
+    | 'skills'
+    | 'scope-advanced-prompts'
+    | 'scope-context'
+    | 'recent-activity'
+    | 'recent-runs'
+    | 'output-contract';
+
+export interface AgentContextUse {
+    usedTokens: number;
+    /** `null` when only the limit of everything together applies. */
+    budgetTokens: number | null;
+    /** What no run reads. */
+    skippedTokens: number;
+    state: AgentContextLoadState;
+}
+
+export interface AgentContextSection extends AgentContextUse {
+    name: AgentContextSectionName;
+}
+
+export interface AgentContextFile {
+    name: AgentFileName;
+    /** `null` for a file whose text no run reads. */
+    section: AgentContextSectionName | null;
+    tokens: number;
+    characters: number;
+    /** How many characters at the start of the file no run reads. */
+    skippedCharacters: number;
+    skippedTokens: number;
+}
+
+/** How much of each section an Agent reads in a scheduled run, measured from the saved texts. */
+export interface AgentContextLoad {
+    total: AgentContextUse & { budgetTokens: number };
+    sections: AgentContextSection[];
+    files: AgentContextFile[];
+    skills: { bound: number; skipped: string[] };
+}
+
 export interface AgentFileVersionText {
     id: string;
     savedAt: string;
@@ -306,8 +357,8 @@ export interface AgentExportEnvelope {
     version: 1;
     meta: {
         exportedAt: string;
-        sourceAgentId: string;
-        sourceUserId: string;
+        sourceAgentId?: string;
+        sourceUserId?: string;
         appVersion?: string;
     };
     identity: {
@@ -324,7 +375,7 @@ export interface AgentExportEnvelope {
     };
     runtime: {
         permissions: AgentPermissions;
-        targets: AgentTarget[] | null;
+        targets?: AgentTarget[] | null;
         heartbeatCadence: string | null;
         idleBehavior: AgentIdleBehavior;
         pauseAfterFailures: number;
@@ -369,6 +420,8 @@ export interface AgentImportResult {
     conflictResolution: 'none' | 'skipped' | 'overwritten' | 'renamed';
     originalSlug: string;
     finalSlug: string;
+    /** Parts of the file that were left out. Today that is the schedule only. */
+    warnings?: string[];
 }
 
 /**
@@ -421,14 +474,23 @@ function buildQuery(q: ListAgentsQuery = {}): string {
     return s ? `?${s}` : '';
 }
 
+/** The zone the counted scorecard metrics fall back to when the account has none. */
+function browserTimezoneQuery(browserTimezone?: string | null): string {
+    if (!browserTimezone) return '';
+    return `?${new URLSearchParams({ browserTz: browserTimezone })}`;
+}
+
 export const agentsAPI = {
     async list(query: ListAgentsQuery = {}): Promise<ListAgentsResponse> {
         return serverFetch<ListAgentsResponse>(`/agents${buildQuery(query)}`, { method: 'GET' });
     },
 
-    async get(id: string): Promise<Agent | null> {
+    async get(id: string, browserTimezone?: string | null): Promise<Agent | null> {
         try {
-            return await serverFetch<Agent>(`/agents/${id}`, { method: 'GET' });
+            return await serverFetch<Agent>(
+                `/agents/${id}${browserTimezoneQuery(browserTimezone)}`,
+                { method: 'GET' },
+            );
         } catch {
             return null;
         }
@@ -483,9 +545,13 @@ export const agentsAPI = {
         });
     },
 
-    async update(id: string, input: UpdateAgentInput): Promise<Agent> {
+    async update(
+        id: string,
+        input: UpdateAgentInput,
+        browserTimezone?: string | null,
+    ): Promise<Agent> {
         return serverMutation<Agent>({
-            endpoint: `/agents/${id}`,
+            endpoint: `/agents/${id}${browserTimezoneQuery(browserTimezone)}`,
             data: input,
             method: 'PATCH',
             wrapInData: false,
@@ -630,6 +696,10 @@ export const agentsAPI = {
         });
     },
 
+    async readContextLoad(id: string): Promise<AgentContextLoad> {
+        return serverFetch<AgentContextLoad>(`/agents/${id}/context-load`);
+    },
+
     async listFileVersions(
         id: string,
         name: AgentFileName,
@@ -675,8 +745,12 @@ export const agentsAPI = {
         });
     },
 
+    /** The Agent as a file that may leave the workspace: without any id of it. */
     async exportOne(id: string): Promise<AgentExportEnvelope> {
-        return serverFetch<AgentExportEnvelope>(`/agents/${id}/export`, { method: 'GET' });
+        return serverFetch<AgentExportEnvelope>(
+            `/agents/${encodeURIComponent(id)}/export?portable=true`,
+            { method: 'GET' },
+        );
     },
 
     async importOne(
@@ -894,9 +968,35 @@ export const agentsAPI = {
         });
     },
 
+    /**
+     * Starts a run of this Agent on a Task. `queued` when the run waits: the
+     * Agent is paused, or too many runs are going on.
+     */
+    async assignTask(
+        id: string,
+        taskId: string,
+    ): Promise<{ runId: string; queued?: boolean; queuedReason?: string }> {
+        return serverMutation({
+            endpoint: `/agents/${id}/assign-task`,
+            data: { taskId },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
     async runNow(id: string): Promise<{ outcome: string; runId?: string; reason?: string }> {
         return serverMutation({
             endpoint: `/agents/${id}/run-now`,
+            data: {},
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /** What run-now would send. Calls no model and starts no run. */
+    async previewPrompt(id: string): Promise<AgentPromptPreview> {
+        return serverMutation({
+            endpoint: `/agents/${id}/dry-run`,
             data: {},
             method: 'POST',
             wrapInData: false,

@@ -17,6 +17,7 @@ import { MemoryFolder, MemoryFolderScope } from '../../entities/memory-folder.en
 import { KbDocumentClass, KbDocumentSource, KbDocumentStatus } from '../../entities/kb-types';
 import { ActivityActionType } from '../../entities/activity-log.types';
 import { WorkMemberRole } from '../../entities/types';
+import JSZip from 'jszip';
 
 const ORG = 'org-1';
 const USER = 'user-1';
@@ -92,6 +93,7 @@ describe('KnowledgeLibraryService', () => {
             listForLibrary: jest.fn(async () => ({ items: [], total: 0 })),
             countsForLibrary: jest.fn(async () => ({ byFolder: new Map(), archived: 0 })),
             findInLibraryScope: jest.fn(async () => []),
+            findInLibraryFolders: jest.fn(async () => ({ total: 0, documents: [] })),
             setFolder: jest.fn(async (ids: string[]) => ids.length),
             clearFolders: jest.fn(async () => 0),
         };
@@ -597,6 +599,174 @@ describe('KnowledgeLibraryService', () => {
             expect((denied as NotFoundException).getResponse()).toEqual(
                 (missing as NotFoundException).getResponse(),
             );
+        });
+    });
+
+    describe('exportArchive', () => {
+        const playbooks = sharedFolder();
+        const support = sharedFolder({
+            id: 'folder-support',
+            name: 'Support',
+            parentId: playbooks.id,
+            path: '/Playbooks/Support',
+        });
+        const refunds = doc({
+            id: 'doc-2',
+            slug: 'refunds',
+            title: 'Refund policy',
+            workId: WORK_B,
+            folderId: support.id,
+        });
+
+        async function textsOf(content: Buffer): Promise<Record<string, string>> {
+            const zip = await JSZip.loadAsync(content);
+            const texts: Record<string, string> = {};
+            for (const entry of Object.values(zip.files)) {
+                if (!entry.dir) texts[entry.name] = await entry.async('string');
+            }
+            return texts;
+        }
+
+        async function codeOf(work: Promise<unknown>): Promise<unknown> {
+            const error = await work.catch((reason: unknown) => reason);
+            const response = (error as UnprocessableEntityException).getResponse();
+            return (response as { code?: string }).code;
+        }
+
+        beforeEach(() => {
+            folders.listOrganizationFolders.mockResolvedValue([playbooks, support]);
+        });
+
+        it('puts the picked documents into their folders, each as the single export gives it', async () => {
+            const voice = doc();
+            documents.findInLibraryScope.mockResolvedValue([refunds, voice]);
+            const archive = await service.exportArchive(actor(), {
+                documentIds: ['doc-1', 'doc-2', 'doc-1'],
+            });
+            documents.findInLibraryScope.mockResolvedValue([voice]);
+            const single = await service.exportMarkdown(actor(), 'doc-1');
+            const texts = await textsOf(archive.content);
+
+            expect(documents.findInLibraryScope.mock.calls[0][1]).toEqual(['doc-1', 'doc-2']);
+            expect(Object.keys(texts).sort()).toEqual(['Playbooks/Support/refunds.md', 'voice.md']);
+            expect(texts['voice.md']).toBe(single.content);
+            expect(archive.filename).toBe('knowledge-documents.zip');
+            expect(archive).toMatchObject({ documentCount: 2, missingCount: 0 });
+        });
+
+        it('takes a folder with its subfolders and starts the archive at that folder', async () => {
+            documents.findInLibraryFolders.mockResolvedValue({ total: 1, documents: [refunds] });
+            const archive = await service.exportArchive(actor(), { folderId: support.id });
+
+            expect(documents.findInLibraryFolders).toHaveBeenCalledWith(
+                expect.objectContaining({ organizationId: ORG }),
+                [support.id],
+                25,
+            );
+            expect(Object.keys(await textsOf(archive.content))).toEqual(['Support/refunds.md']);
+            expect(archive.filename).toBe('Support.zip');
+
+            await service.exportArchive(actor(), { folderId: playbooks.id });
+            expect(documents.findInLibraryFolders.mock.calls[1][1]).toEqual([
+                playbooks.id,
+                support.id,
+            ]);
+        });
+
+        it('leaves out a document whose Work is closed to the person, and names it', async () => {
+            documents.findInLibraryScope.mockResolvedValue([doc(), refunds]);
+            ownership.ensureCanView.mockImplementation(async (workId: string) => {
+                if (workId === WORK_B) throw new ForbiddenException('no access to Support');
+            });
+            const archive = await service.exportArchive(actor(), {
+                documentIds: ['doc-1', 'doc-2'],
+            });
+            const texts = await textsOf(archive.content);
+
+            expect(Object.keys(texts).sort()).toEqual(['MISSING.txt', 'voice.md']);
+            expect(texts['MISSING.txt']).toContain(
+                '- Refund policy: you do not have access to its Work',
+            );
+            expect(archive.missingCount).toBe(1);
+        });
+
+        it('completes when a document is gone or its text cannot be read', async () => {
+            const unreadable = doc({ id: 'doc-3', title: 'Price list', metadata: null });
+            documents.findInLibraryScope.mockResolvedValue([doc(), unreadable]);
+            const archive = await service.exportArchive(actor(), {
+                documentIds: ['doc-1', 'doc-3', 'doc-gone'],
+            });
+            const missing = (await textsOf(archive.content))['MISSING.txt'];
+
+            expect(missing).toContain('- Price list: its text could not be read');
+            expect(missing).toContain('- doc-gone: it no longer exists');
+            expect(archive).toMatchObject({ documentCount: 1, missingCount: 2 });
+        });
+
+        it('refuses when nothing at all can be included, and writes no activity', async () => {
+            documents.findInLibraryScope.mockResolvedValue([doc()]);
+            ownership.ensureCanView.mockRejectedValue(new ForbiddenException('no access'));
+            const work = service.exportArchive(actor(), { documentIds: ['doc-1'] });
+            expect(await codeOf(work)).toBe('ExportNothingReadable');
+            expect(activityLog.log).not.toHaveBeenCalled();
+        });
+
+        it('refuses more than 25 documents before it reads any of them', async () => {
+            const documentIds = Array.from({ length: 26 }, (_value, index) => `doc-${index}`);
+            const picked = service.exportArchive(actor(), { documentIds });
+            expect(await codeOf(picked)).toBe('ExportTooManyDocuments');
+            expect(documents.findInLibraryScope).not.toHaveBeenCalled();
+
+            documents.findInLibraryFolders.mockResolvedValue({ total: 60, documents: [] });
+            const folder = service.exportArchive(actor(), { folderId: playbooks.id });
+            expect(await codeOf(folder)).toBe('ExportTooManyDocuments');
+        });
+
+        it('refuses documents over the size limit', async () => {
+            const huge = 'a'.repeat(10 * 1024 * 1024);
+            const large = Array.from({ length: 21 }, (_value, index) =>
+                doc({ id: `doc-${index}`, metadata: { body: huge } }),
+            );
+            documents.findInLibraryScope.mockResolvedValue(large);
+            const work = service.exportArchive(actor(), {
+                documentIds: large.map((row) => row.id),
+            });
+            expect(await codeOf(work)).toBe('ExportTooLarge');
+        });
+
+        it('refuses an empty folder, an unknown folder, and a request for both or neither', async () => {
+            const empty = service.exportArchive(actor(), { folderId: playbooks.id });
+            expect(await codeOf(empty)).toBe('ExportEmptyFolder');
+            await expect(
+                service.exportArchive(actor(), { folderId: 'someone-elses' }),
+            ).rejects.toBeInstanceOf(NotFoundException);
+            await expect(service.exportArchive(actor(), {})).rejects.toBeInstanceOf(
+                BadRequestException,
+            );
+            await expect(
+                service.exportArchive(actor(), {
+                    documentIds: ['doc-1'],
+                    folderId: playbooks.id,
+                }),
+            ).rejects.toBeInstanceOf(BadRequestException);
+        });
+
+        it('leaves one activity entry that names the folder, or the picked documents', async () => {
+            documents.findInLibraryFolders.mockResolvedValue({ total: 1, documents: [refunds] });
+            await service.exportArchive(actor(), { folderId: support.id });
+            documents.findInLibraryScope.mockResolvedValue([doc(), refunds]);
+            await service.exportArchive(actor(), { documentIds: ['doc-1', 'doc-2'] });
+
+            expect(activityLog.log).toHaveBeenCalledTimes(2);
+            expect(activityLog.log.mock.calls[0][0]).toMatchObject({
+                actionType: ActivityActionType.KB_DOCUMENT_EXPORTED,
+                workId: WORK_B,
+                details: { title: 'Support', documentIds: ['doc-2'], documentCount: 1 },
+            });
+            expect(activityLog.log.mock.calls[1][0]).toMatchObject({
+                workId: undefined,
+                details: { title: 'Voice guide +1', documentCount: 2, missingCount: 0 },
+            });
         });
     });
 });

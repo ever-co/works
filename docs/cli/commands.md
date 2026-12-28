@@ -111,10 +111,10 @@ Commands on one Work take its short name or its id as their first argument (`wor
 
 ### Create
 
-Create a new Work project. This command is interactive.
+Create a new Work project. It asks for what you leave out; a script gives at least the name and the description.
 
 ```bash
-works work create
+works work create [--name <name>] [--slug <slug>] [--description <text>] [--git-provider <id>] [--deploy-provider <id>] [--owner <login>] [--yes] [--json]
 ```
 
 **What it does:**
@@ -123,6 +123,22 @@ works work create
 2. Asks for the git provider, then the deploy provider when the API lists one.
 3. Asks for the name, URL slug and description, then the owner: your personal account or an organization of the git provider.
 4. Creates the Work (`POST /api/works`). When the slug is taken, it offers an incremented slug, a slug you type, or cancel.
+
+### Import
+
+Make a Work from a repository you already have.
+
+```bash
+works work import <repository> [--name <name>] [--link] [--owner <login>] [--git-provider <id>] [--yes] [--json]
+```
+
+**What it does:**
+
+1. Reads the repository (`POST /api/works/import/analyze`) and shows its kind, the number of items and categories, and names that are already taken.
+2. Asks for the name, with one made from the repository as the usual answer, then for a confirmation. Nothing is created before that.
+3. Starts the import (`POST /api/works/import`) and prints the id and the address of the new Work.
+
+With `--link` the data repository is used as it is instead of being copied. See [`works work import`](./work-commands.md#works-work-import).
 
 ### List
 
@@ -139,7 +155,7 @@ works work list [--limit <limit>] [--search <text>] [--all] [--json]
 Start the AI content generation pipeline for a Work. This is the core command to populate your Work with data.
 
 ```bash
-works work generate
+works work generate [work] [--prompt <text> | --prompt-file <path>] [--method create-update|recreate] [--provider <capability=plugin>] [--field <name=value>] [--pull-request] [--wait] [--yes] [--json]
 ```
 
 **Interactive Flow:**
@@ -150,7 +166,7 @@ works work generate
 4. For a Work generated before, choose the generation method and whether to update with a pull request.
 5. Confirm the summary; the generation pipeline starts on the server.
 
-Use `work status` to track progress. See [CLI Generation Commands](./generation-commands.md#generate-content).
+Each option answers one of these questions; `--provider` and `--field` can be repeated. With `--wait` the command follows the generation and ends with exit code `1` when it failed; otherwise use `work status` to track progress. See [CLI Generation Commands](./generation-commands.md#generate-content).
 
 ### Status
 
@@ -190,11 +206,14 @@ A deployment that fails ends the command with exit code `1`.
 
 ### Submit Item
 
-Manually submit a single item to a Work.
+Submit an item to a Work, or every item of a JSON file with `--file`.
 
 ```bash
-works work submit-item
+works work submit-item [work] [--name <name>] [--url <url>] [--description <text>] [--category <name>] [--tags <list>] [--brand <name>] [--brand-logo-url <url>] [--images <list>] [--featured] [--replace-existing] [--yes] [--json]
+works work submit-item [work] --file items.json [--replace-existing] [--yes] [--json]
 ```
+
+The fields of the file are in [CLI Work Commands](./work-commands.md#works-work-submit-item).
 
 ### Remove Item
 
@@ -299,6 +318,22 @@ The webhook secret is the key you check each webhook's signature with (see [Webh
 A failure at the transport layer (DNS, TLS, a refused connection) never reaches step 5: the command prints `Network error` plus the underlying message and exits `1`. See [Exit Codes](#exit-codes).
 
 Unlike every other `work` command, `work register` authenticates with a **GitHub token** rather than your CLI session, and defaults to the hosted API instead of the URL compiled into the build, so it works on a fresh machine that has never run `works auth login`.
+
+## Tasks (`task`)
+
+`works task` lists, opens, writes, comments on, starts and moves your Tasks: `list`, `show`, `create`, `comment`, `run`, `move`, `diff` and `open`. See [Task Commands](./task-commands.md).
+
+## Agents (`agent`)
+
+`works agent` shows what your Agents do and why one does not work, starts one, follows its run, and stops, pauses and resumes it: `list`, `show`, `runs`, `run`, `follow`, `stop`, `steer`, `pause`, `resume` and `budget`. See [Agent Commands](./agent-commands.md).
+
+## Inbox (`inbox`)
+
+`works inbox` shows what your Agents ask you and sends your answer: `list`, `show`, `reply`, `read` and `archive`. An approval or an escalation needs a person at the terminal. See [Inbox Commands](./inbox-commands.md).
+
+## Missions and Ideas (`mission`, `idea`)
+
+`works idea` writes down an Idea and builds it into a Work: `list`, `add`, `show`, `build` and `dismiss`. `works mission` works with the Missions that find Ideas for you: `list`, `show`, `create`, `run`, `pause`, `resume` and `complete`. See [Mission and Idea Commands](./mission-and-idea-commands.md).
 
 ## Plugin Management (`plugins`)
 
@@ -654,12 +689,12 @@ Locking freezes a document so agent runs stop rewriting it. `kb lock` and `kb un
 
 ## Exit Codes
 
-| Code  | When                                                                                                                                                                                                                                                                                                                                                   |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `0`   | The command completed, or you answered no to a prompt. `work status` also exits `0` when you stop its polling with `Ctrl+C`: it traps `SIGINT` deliberately. With `--wait` that is `130`                                                                                                                                                               |
-| `1`   | The command failed: the CLI prints `An error occurred:` followed by the API's message, or `Network error` when `work register` cannot reach the API. Also a usage error caught by the argument parser, and a group run without a subcommand                                                                                                            |
-| `2`   | `work register`: no GitHub token, an `--api-url` that would leak the token over cleartext HTTP, or a `--webhook-url` that is not HTTPS. `fleet`, `completion` and the `work` commands: a bad value the command checks itself, or a missing `--yes` or `--confirm-name`. Any command: an `--org` or `EVER_WORKS_SCOPE_SLUG` that cannot be a short name |
-| `124` | `fleet`: a command timed out. `work deploy` and `work status --wait`: the wait was longer than 30 minutes                                                                                                                                                                                                                                              |
+| Code  | When                                                                                                                                                                                                                                                                                                                                                                                                |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0`   | The command completed, or you answered no to a prompt. `work status` also exits `0` when you stop its polling with `Ctrl+C`: it traps `SIGINT` deliberately. With `--wait`, and for `work generate --wait`, that is `130`                                                                                                                                                                           |
+| `1`   | The command failed: the CLI prints `An error occurred:` followed by the API's message, or `Network error` when `work register` cannot reach the API. Also a usage error caught by the argument parser, and a group run without a subcommand                                                                                                                                                         |
+| `2`   | `work register`: no GitHub token, an `--api-url` that would leak the token over cleartext HTTP, or a `--webhook-url` that is not HTTPS. `fleet`, `task`, `agent`, `inbox`, `mission`, `idea`, `completion` and the `work` commands: a bad value the command checks itself, or a missing `--yes` or `--confirm-name`. Any command: an `--org` or `EVER_WORKS_SCOPE_SLUG` that cannot be a short name |
+| `124` | `fleet`: a command timed out. `work deploy`, `work generate --wait` and `work status --wait`: the wait was longer than 30 minutes. `task run`, `agent run`, `agent follow` and `idea build` with `--timeout`: it went on longer                                                                                                                                                                     |
 
 Running `works` with no arguments prints the help on stdout and exits `0`, like `works --help`. A group such as `works auth`, `works kb` or `works fleet` run without a subcommand prints its help on stderr and exits `1`. `works work` alone prints its own list of subcommands and exits `0`. An unknown command or option, a missing required option and conflicting options (`auth login --manual --ever-id`) also exit `1`.
 

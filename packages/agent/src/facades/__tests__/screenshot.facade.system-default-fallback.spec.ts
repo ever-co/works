@@ -148,4 +148,15 @@ describe('ScreenshotFacadeService — an unconfigured system default gives way',
         expect(result.imageUrl).toBe('https://img.example/screenshotone.png');
         expect(screenshotone.isAvailable).not.toHaveBeenCalled();
     });
+
+    it('knows before a capture whether a provider is there for the user', async () => {
+        setUp(false, false);
+        await expect(makeService().hasProviderFor(facadeOptions)).resolves.toBe(false);
+
+        setUp(false);
+        await expect(makeService().hasProviderFor(facadeOptions)).resolves.toBe(true);
+
+        entries = {};
+        await expect(makeService().hasProviderFor(facadeOptions)).resolves.toBe(false);
+    });
 });

@@ -301,3 +301,14 @@ describe('WorksCreateComposer never submits a kind that is switched off', () => 
         expect(href).not.toContain('kind=website');
     });
 });
+
+describe('WorksCreateComposer and Projects', () => {
+    it('leads to the Project form only where the installation creates Projects', () => {
+        const { queryByText, rerender } = render(<WorksCreateComposer />);
+        expect(queryByText('dashboard.workCreation.project.open')).toBeNull();
+
+        rerender(<WorksCreateComposer projectWorksEnabled />);
+        const link = queryByText('dashboard.workCreation.project.open');
+        expect(link?.closest('a')).toHaveAttribute('href', '/works/new/project');
+    });
+});

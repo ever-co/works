@@ -34,16 +34,27 @@ export interface AgentsCatalogProps {
     filters: AgentsListFilters;
     /** The read failed, so nobody knows whether there are Agents. */
     failed: boolean;
+    /** `agents` is all this list can show, so there is no "Load more". */
+    hasOnlyFirstPart?: boolean;
+    /** Said when the list of one Work is empty: the person may well have other Agents. */
+    emptyFilterText?: string;
 }
 
 /** The Agent cards with their filters. The choices live in the address of the page. */
 export function AgentsCatalog(props: AgentsCatalogProps) {
     const hasSomething = props.agents.length > 0 || hasAgentsListFilters(props.filters);
     if (hasSomething || props.failed) return <SearchableAgents {...props} />;
-    return <NoAgentsYet />;
+    return <NoAgentsYet title={props.emptyFilterText} />;
 }
 
-function SearchableAgents({ agents, total, view, filters, failed }: AgentsCatalogProps) {
+function SearchableAgents({
+    agents,
+    total,
+    view,
+    filters,
+    failed,
+    hasOnlyFirstPart = false,
+}: AgentsCatalogProps) {
     const router = useRouter();
     const pathname = usePathname();
     const currentQuery = useSearchParams().toString();
@@ -79,6 +90,7 @@ function SearchableAgents({ agents, total, view, filters, failed }: AgentsCatalo
                         total={total}
                         view={view}
                         filters={filters}
+                        hasOnlyFirstPart={hasOnlyFirstPart}
                     />
                 )}
             </div>
@@ -86,11 +98,11 @@ function SearchableAgents({ agents, total, view, filters, failed }: AgentsCatalo
     );
 }
 
-function NoAgentsYet() {
+function NoAgentsYet({ title }: { title?: string }) {
     const t = useTranslations('dashboard.agentsPage.empty');
     return (
         <div className={PANEL_CLASSES}>
-            <p className="text-sm text-text dark:text-text-dark">{t('title')}</p>
+            <p className="text-sm text-text dark:text-text-dark">{title ?? t('title')}</p>
             <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1 max-w-2xl">
                 {t('subtitle')}
             </p>
@@ -151,7 +163,13 @@ function withoutRepeats(first: Agent[], later: Agent[]): Agent[] {
     });
 }
 
-function AgentCards({ agents, total, view, filters }: Omit<AgentsCatalogProps, 'failed'>) {
+function AgentCards({
+    agents,
+    total,
+    view,
+    filters,
+    hasOnlyFirstPart,
+}: Omit<AgentsCatalogProps, 'failed' | 'emptyFilterText'>) {
     const t = useTranslations('dashboard.agentsPage.find');
     const [later, setLater] = useState<Agent[]>([]);
     const [reachedEnd, setReachedEnd] = useState(false);
@@ -162,7 +180,8 @@ function AgentCards({ agents, total, view, filters }: Omit<AgentsCatalogProps, '
     const agentIds = useMemo(() => shown.map((agent) => agent.id), [shown]);
     const { statuses, isLoading: isLoadingStatuses } = useAgentStatusPolling(agentIds);
     const statusWhileMissing = isLoadingStatuses ? null : undefined;
-    const hasMore = !reachedEnd && shown.length < total;
+    const canGrow = !hasOnlyFirstPart && !reachedEnd;
+    const hasMore = canGrow && shown.length < total;
 
     const loadMore = () => {
         startLoadingMore(async () => {

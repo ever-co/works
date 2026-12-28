@@ -32,7 +32,11 @@ import {
     AgentRepository,
     AgentInboxRepository,
 } from '@ever-works/agent/database';
-import type { TenantEmailAddress, EmailAddressDirection } from '@ever-works/agent/entities';
+import type {
+    EmailAddressDirection,
+    EmailMessageDirection,
+    TenantEmailAddress,
+} from '@ever-works/agent/entities';
 import {
     EmailFacadeService,
     EmailSenderNotVerifiedException,
@@ -214,6 +218,14 @@ export interface SendMessageResult {
     messageId?: string;
     /** AW-05 — the held draft's mirrored approval, when the approvals queue was reachable. */
     approvalId?: string | null;
+}
+
+/** The address an Agent sends from, as a composer shows it. */
+export interface AgentEmailSenderView {
+    id: string;
+    address: string;
+    /** False while the address is not confirmed and a send would be refused. */
+    canSend: boolean;
 }
 
 /**
@@ -519,6 +531,15 @@ export class EmailService {
         });
     }
 
+    /** One page of an Agent's messages, of one direction or both, and how many there are in all. */
+    async listMessagePageForAgent(
+        userId: string,
+        agentId: string,
+        page: { limit: number; offset: number; direction?: EmailMessageDirection },
+    ): Promise<{ messages: unknown[]; total: number }> {
+        return this.messages.findPageByUser(userId, { agentId, ...page });
+    }
+
     /**
      * EW-680 / T32 — send an outbound message from one of the agent's
      * outbound addresses. Resolves the from-address (explicit
@@ -544,19 +565,7 @@ export class EmailService {
             address = await this.addresses.findByIdForUser(input.fromAddressId, userId);
             if (!address) throw new NotFoundException('From address not found');
         } else {
-            // AW-05 — the address pinned on the Agent's inbox settings is the
-            // one a person chose for this Agent to send from, so it comes
-            // before the primary assignment.
-            address = await this.resolvePinnedAddress(userId, input.agentId);
-        }
-        if (!address && !input.fromAddressId) {
-            const assignment = await this.assignments.findPrimaryOutboundForAgent(input.agentId);
-            if (assignment) {
-                // Codex P1 (PR #1085): scope the resolved address to the caller. Otherwise
-                // an authenticated user who knows another user's agentId could send from
-                // that user's outbound address.
-                address = await this.addresses.findByIdForUser(assignment.emailAddressId, userId);
-            }
+            address = await this.resolveDefaultSender(userId, input.agentId);
         }
         if (!address) {
             throw new NotFoundException('Agent has no outbound email address assigned');
@@ -666,6 +675,39 @@ export class EmailService {
             throw new NotFoundException('Message not found');
         }
         return row;
+    }
+
+    /**
+     * The address `sendMessage` uses for an Agent when the caller names none,
+     * so a composer can show it before anything is sent. `null` when the Agent
+     * has no address to send from. `canSend` is false while the address still
+     * waits for its confirmation and this deployment asks for one.
+     */
+    async getSender(userId: string, agentId: string): Promise<AgentEmailSenderView | null> {
+        const agent = await this.agents.findByIdAndUser(agentId, userId);
+        if (!agent) throw new NotFoundException('Agent not found');
+        const address = await this.resolveDefaultSender(userId, agentId);
+        if (!address) return null;
+        const needsConfirmation = !address.verified && emailSenderVerificationRequired();
+        return { id: address.id, address: address.address, canSend: !needsConfirmation };
+    }
+
+    /** The address an Agent sends from when the caller names none. */
+    private async resolveDefaultSender(
+        userId: string,
+        agentId: string,
+    ): Promise<TenantEmailAddress | null> {
+        // AW-05 — the address pinned on the Agent's inbox settings is the
+        // one a person chose for this Agent to send from, so it comes
+        // before the primary assignment.
+        const pinned = await this.resolvePinnedAddress(userId, agentId);
+        if (pinned) return pinned;
+        const assignment = await this.assignments.findPrimaryOutboundForAgent(agentId);
+        if (!assignment) return null;
+        // Codex P1 (PR #1085): scope the resolved address to the caller. Otherwise
+        // an authenticated user who knows another user's agentId could send from
+        // that user's outbound address.
+        return this.addresses.findByIdForUser(assignment.emailAddressId, userId);
     }
 
     /**

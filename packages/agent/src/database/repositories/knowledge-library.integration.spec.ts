@@ -561,6 +561,37 @@ describe('Knowledge library repositories (integration)', () => {
             expect(counts.archived).toBe(1);
         });
 
+        it('finds the live documents of several folders, and only counts them over the maximum', async () => {
+            const folderIn = async (path: string) =>
+                folders.create({
+                    userId,
+                    name: path.slice(1),
+                    path,
+                    scope: MemoryFolderScope.ORGANIZATION,
+                    organizationId: ORG,
+                });
+            const playbooks = await folderIn('/Playbooks');
+            const reports = await folderIn('/Reports');
+            const other = await folderIn('/Other');
+            await seed({ slug: 'p1', folderId: playbooks.id });
+            await seed({ slug: 'r1', folderId: reports.id });
+            await seed({ slug: 'o1', folderId: other.id });
+            await seed({ slug: 'loose' });
+            await seed({ slug: 'old', status: KbDocumentStatus.ARCHIVED, folderId: reports.id });
+
+            const wanted = [playbooks.id, reports.id];
+            const found = await documents.findInLibraryFolders(scope(), wanted, 2);
+            expect(found.total).toBe(2);
+            expect(found.documents.map((row) => row.slug).sort()).toEqual(['p1', 'r1']);
+
+            const tooMany = await documents.findInLibraryFolders(scope(), wanted, 1);
+            expect(tooMany).toEqual({ total: 2, documents: [] });
+            expect(await documents.findInLibraryFolders(scope(), [], 2)).toEqual({
+                total: 0,
+                documents: [],
+            });
+        });
+
         it('filing moves only the folder column and leaves the revision alone', async () => {
             const folder = await folders.create({
                 userId,

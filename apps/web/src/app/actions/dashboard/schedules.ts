@@ -2,12 +2,19 @@
 
 import {
     schedulesAPI,
+    type GetScheduleCalendarParams,
     type GetSchedulePageParams,
     type GetSchedulesParams,
+    type ScheduleBreakerScope,
+    type ScheduleBulkPause,
+    type ScheduleBulkPauseResult,
+    type ScheduleBulkUndoResult,
+    type ScheduleCalendar,
     type ScheduleCopy,
     type ScheduleEntry,
     type ScheduleHealthSummary,
     type SchedulePage,
+    type SchedulePausePreview,
     type ScheduleRunNowResult,
 } from '@/lib/api/schedules';
 import { ApiResponseError } from '@/lib/api/server-api';
@@ -103,6 +110,19 @@ export async function getSchedulePage(
     }
 }
 
+/** The times of the schedules inside a window. Read-only; never throws. */
+export async function getScheduleCalendar(
+    params: GetScheduleCalendarParams,
+): Promise<{ ok: true; calendar: ScheduleCalendar } | { ok: false }> {
+    await requireSession();
+    try {
+        return { ok: true, calendar: await schedulesAPI.getCalendar(params) };
+    } catch (error) {
+        console.error('Failed to get the schedule calendar:', error);
+        return { ok: false };
+    }
+}
+
 /** The NEVER RUNS summary (a dry run). Read-only; never throws. */
 export async function getScheduleHealth(): Promise<
     { ok: true; summary: ScheduleHealthSummary } | { ok: false }
@@ -189,5 +209,62 @@ export async function reassignSchedule(
         return { ok: true, schedule };
     } catch (error) {
         return toFailure(error, 'REASSIGN_FAILED');
+    }
+}
+
+/** What a pause of many schedules would do. Read-only; never throws. */
+export async function previewPauseAllSchedules(
+    scope: ScheduleBreakerScope,
+): Promise<{ ok: true; preview: SchedulePausePreview } | { ok: false }> {
+    await requireSession();
+    try {
+        const preview = await schedulesAPI.previewPauseAll(scope);
+        return { ok: true, preview };
+    } catch (error) {
+        console.error('Failed to count the schedules to pause:', error);
+        return { ok: false };
+    }
+}
+
+export async function pauseAllSchedules(
+    scope: ScheduleBreakerScope,
+    confirm?: string,
+): Promise<{ ok: true; paused: ScheduleBulkPauseResult } | ScheduleActionFailure> {
+    await requireSession();
+    try {
+        const paused = await schedulesAPI.pauseAll({ ...scope, confirm });
+        revalidatePath(ROUTES.DASHBOARD_ACTIVITY);
+        revalidatePath(ROUTES.DASHBOARD_SCHEDULES);
+        return { ok: true, paused };
+    } catch (error) {
+        return toFailure(error, 'PAUSE_ALL_FAILED');
+    }
+}
+
+/** The pause of many schedules this person can still undo. Read-only; never throws. */
+export async function getUndoableSchedulePause(): Promise<
+    { ok: true; batch: ScheduleBulkPause | null } | { ok: false }
+> {
+    await requireSession();
+    try {
+        const { batch } = await schedulesAPI.getLatestBulkPause();
+        return { ok: true, batch };
+    } catch (error) {
+        console.error('Failed to read the last pause of many schedules:', error);
+        return { ok: false };
+    }
+}
+
+export async function undoSchedulePause(
+    bulkActionId: string,
+): Promise<{ ok: true; undone: ScheduleBulkUndoResult } | ScheduleActionFailure> {
+    await requireSession();
+    try {
+        const undone = await schedulesAPI.undoBulkPause(bulkActionId);
+        revalidatePath(ROUTES.DASHBOARD_ACTIVITY);
+        revalidatePath(ROUTES.DASHBOARD_SCHEDULES);
+        return { ok: true, undone };
+    } catch (error) {
+        return toFailure(error, 'UNDO_FAILED');
     }
 }

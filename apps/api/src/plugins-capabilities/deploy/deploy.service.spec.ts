@@ -3213,7 +3213,7 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
 
     describe('batch deploy of a shared Work', () => {
         it("deploys with the owner's credentials when a team member asks, as the single route does", async () => {
-            const { service, work, deployFacade } = buildService({
+            const { service, work, deployFacade, deploymentRepository } = buildService({
                 plugin: {
                     id: 'vercel',
                     getWorkflowFilenames: () => ['deploy_vercel.yaml'],
@@ -3228,6 +3228,28 @@ describe('DeployService — plugin-driven dispatch + secrets', () => {
                 userId: 'user-1',
                 workId: 'work-1',
             });
+            expect(deploymentRepository.create).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    triggeredByUserId: 'user-1',
+                    requestedByUserId: 'member-2',
+                }),
+            );
+        });
+
+        it('names nobody on a deploy the platform starts by itself', async () => {
+            const { service, deploymentRepository } = buildService({
+                plugin: {
+                    id: 'vercel',
+                    getWorkflowFilenames: () => ['deploy_vercel.yaml'],
+                    getDeploymentSecrets: jest.fn().mockResolvedValue({}),
+                },
+            });
+
+            await service.deploy('work-1', 'user-1', {});
+
+            expect(deploymentRepository.create).toHaveBeenCalledWith(
+                expect.objectContaining({ requestedByUserId: null }),
+            );
         });
     });
 

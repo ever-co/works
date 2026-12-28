@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { SlidersHorizontal } from 'lucide-react';
 import type { FleetNodeLimitCeiling } from '@ever-works/contracts';
 import { useRouter } from '@/i18n/navigation';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import type {
     CreateFleetEnrollmentTokenResponse,
     FleetNodeDetailView,
@@ -59,6 +60,7 @@ export function ComputerMachineSettings({
     const tFleet = useTranslations('dashboard.settings.fleet');
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
+    const answerOf = useAnswerOf();
     const [drawerNode, setDrawerNode] = useState<FleetNodeView | null>(null);
     const [detail, setDetail] = useState<FleetNodeDetailView | null>(null);
     const [loading, setLoading] = useState(false);
@@ -77,7 +79,9 @@ export function ComputerMachineSettings({
         setError(null);
         setLoading(true);
         startTransition(async () => {
-            const result = await getFleetNodeDetailAction(node.id);
+            const result = await answerOf(getFleetNodeDetailAction(node.id), {
+                canRepeat: true,
+            });
             setLoading(false);
             if (result.success) {
                 setDetail(result.data);
@@ -96,10 +100,10 @@ export function ComputerMachineSettings({
 
     const onSaveCapabilities = (capabilities: string[], pinned: boolean) => {
         startTransition(async () => {
-            const result = await updateFleetNodeAction(node.id, {
-                capabilities,
-                capabilitiesPinned: pinned,
-            });
+            const result = await answerOf(
+                updateFleetNodeAction(node.id, { capabilities, capabilitiesPinned: pinned }),
+                { canRepeat: true },
+            );
             if (!result.success) return void toast.error(result.error);
             settle(result.data);
             toast.success(tFleet('capabilities.saved'));
@@ -108,7 +112,10 @@ export function ComputerMachineSettings({
 
     const onSaveCostCeiling = (dailyCostCeilingCents: number | null) => {
         startTransition(async () => {
-            const result = await updateFleetNodeAction(node.id, { dailyCostCeilingCents });
+            const result = await answerOf(
+                updateFleetNodeAction(node.id, { dailyCostCeilingCents }),
+                { canRepeat: true },
+            );
             if (!result.success) return void toast.error(result.error);
             settle(result.data);
             toast.success(
@@ -121,7 +128,9 @@ export function ComputerMachineSettings({
 
     const onSaveLimitCeiling = (ceiling: FleetNodeLimitCeiling) => {
         startTransition(async () => {
-            const result = await setFleetNodeLimitCeilingAction(node.id, ceiling);
+            const result = await answerOf(setFleetNodeLimitCeilingAction(node.id, ceiling), {
+                canRepeat: true,
+            });
             if (!result.success) return void toast.error(result.error);
             settle(result.data);
             toast.success(
@@ -132,7 +141,9 @@ export function ComputerMachineSettings({
 
     const onClearModelThrottle = (provider: string | null) => {
         startTransition(async () => {
-            const result = await clearFleetNodeModelThrottleAction(node.id, provider);
+            const result = await answerOf(clearFleetNodeModelThrottleAction(node.id, provider), {
+                canRepeat: true,
+            });
             if (!result.success) return void toast.error(result.error);
             settle(result.data);
             toast.success(tFleet('modelThrottles.cleared'));
@@ -141,7 +152,7 @@ export function ComputerMachineSettings({
 
     const onDrain = (drain: boolean) => {
         startTransition(async () => {
-            const result = await drainFleetNodeAction(node.id, drain);
+            const result = await answerOf(drainFleetNodeAction(node.id, drain));
             if (!result.success) return void toast.error(result.error);
             settle(result.data.node);
             toast.success(
@@ -154,7 +165,7 @@ export function ComputerMachineSettings({
 
     const onRotate = () => {
         startTransition(async () => {
-            const result = await rotateFleetNodeCredentialAction(node.id);
+            const result = await answerOf(rotateFleetNodeCredentialAction(node.id));
             if (!result.success) return void toast.error(result.error);
             // The replacement token is returned exactly once: close the panel
             // and put it in front of the person straight away.

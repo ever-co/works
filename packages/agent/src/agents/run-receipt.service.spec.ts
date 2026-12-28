@@ -113,6 +113,27 @@ describe('RunReceiptService', () => {
         expect(runLogs.countByRunSteps).toHaveBeenCalledWith(RUN_ID, ['capture-truncated']);
     });
 
+    it('says why a run failed and which time limit it had', async () => {
+        const failed = {
+            ...run,
+            status: 'failed',
+            taskId: 'task-1',
+            failureCode: 'timeout',
+            effectiveTimeoutSeconds: 7200,
+        };
+        runs.findByIdAndUser.mockResolvedValue(failed);
+        agents.getOne.mockResolvedValue({ id: 'a1', maxRunDurationSeconds: 7200 });
+
+        const receipt = await service.getReceipt(USER, RUN_ID, SCOPE, NOW);
+
+        expect(receipt?.failure).toEqual({
+            code: 'timeout',
+            effectiveTimeoutSeconds: 7200,
+            timeoutSource: 'agent',
+            defaultTimeoutSeconds: 3600,
+        });
+    });
+
     it('keeps the "no Mission" keys present with null values', async () => {
         const receipt = await service.getReceipt(USER, RUN_ID, SCOPE, NOW);
 

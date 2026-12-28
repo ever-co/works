@@ -54,8 +54,9 @@ const EXPORTS = [
  * cascade is introduced.
  *
  * Skills: `SkillsModule` is imported for the `@Optional()
- * GeneratorSkillsService` on `StepPipelineExecutorService` (the skills
- * bound for the generator). It imports only `DatabaseModule`,
+ * GeneratorSkillsService` on `StepPipelineExecutorService` and
+ * `FullPipelineExecutorService` (the skills bound for the generator). It
+ * imports only `DatabaseModule`,
  * `ActivityLogModule` and the `PolicyModule` leaf, none of which reach
  * back here.
  *

@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+import { IdeaResearchSwitch } from '@/components/settings/IdeaResearchSwitch';
 import { WorkAgentSettings } from '@/components/settings/WorkAgentSettings';
 import { workAgentAPI, type WorkAgentRun, type WorkBuildRequest } from '@/lib/api/work-agent';
+import { workProposalsAPI } from '@/lib/api/work-proposals';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('dashboard.settings');
@@ -12,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * `/settings/work-agent` — the Work Agent preferences form plus its
  * build-request history and live-run panel.
  *
- * These three calls used to sit in a bare `Promise.all`, so ANY one
+ * The first three calls used to sit in a bare `Promise.all`, so ANY one
  * rejection took the whole route down with an HTTP 500 — even though the
  * fourth call on the next line was already written `.catch(() => [])`.
  * They are split by role instead, because "degrade everything" would be
@@ -29,16 +31,21 @@ export async function generateMetadata(): Promise<Metadata> {
  *     `console.error`, never silently. This is the posture
  *     `/missions/[id]` already takes with its nine side-panels.
  *
- * None of the three takes a caller-supplied id (all are derived from the
+ *   • `researchPreference()` is one switch of the form. When it cannot be
+ *     read, the switch says so in its place and the rest works.
+ *
+ * None of these takes a caller-supplied id (all are derived from the
  * session), so no URL can force a 4xx here — unlike the `[id]/tasks`
  * tabs. The exposure this closes is transient backend failure only.
  */
 export default async function WorkAgentSettingsPage() {
-    const [preferencesResult, buildRequestsResult, activeRunResult] = await Promise.allSettled([
-        workAgentAPI.preferences(),
-        workAgentAPI.listBuildRequests(),
-        workAgentAPI.activeRun(),
-    ]);
+    const [preferencesResult, buildRequestsResult, activeRunResult, ideaResearchResult] =
+        await Promise.allSettled([
+            workAgentAPI.preferences(),
+            workAgentAPI.listBuildRequests(),
+            workAgentAPI.activeRun(),
+            workProposalsAPI.researchPreference(),
+        ]);
 
     if (preferencesResult.status === 'rejected') {
         // Loud on purpose — see the note above.
@@ -66,6 +73,16 @@ export default async function WorkAgentSettingsPage() {
         );
     }
 
+    let isIdeaResearchOn: boolean | null = null;
+    if (ideaResearchResult.status === 'fulfilled') {
+        isIdeaResearchOn = !ideaResearchResult.value.optOut;
+    } else {
+        console.error(
+            '[settings/work-agent] research setting unavailable; rendering the form without it',
+            ideaResearchResult.reason,
+        );
+    }
+
     const logs = activeRun ? await workAgentAPI.runLogs(activeRun.id).catch(() => []) : [];
 
     return (
@@ -74,6 +91,7 @@ export default async function WorkAgentSettingsPage() {
             buildRequests={buildRequests}
             activeRun={activeRun}
             logs={logs}
+            ideaResearch={<IdeaResearchSwitch isOn={isIdeaResearchOn} />}
         />
     );
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getWorkCapabilities, WORK_KINDS } from '@ever-works/contracts';
+import { getWorkCapabilities, SERVER_WORK_METRIC_IDS, WORK_KINDS } from '@ever-works/contracts';
 import {
     resolveWorkMetric,
     resolveWorkMetrics,
@@ -15,6 +15,7 @@ const INPUTS: WorkMetricInputs = {
     hasDeployment: true,
     generationStatusLabel: 'Generated',
     deployStatusLabel: 'Live',
+    serverMetrics: SERVER_WORK_METRIC_IDS.map((id) => ({ id, state: 'ok', value: 6 })),
 };
 
 describe('resolveWorkMetric', () => {
@@ -76,12 +77,26 @@ describe('resolveWorkMetric', () => {
         },
     );
 
-    it.each(['registered-users', 'team-members', 'agents', 'open-tasks', 'works-owned'] as const)(
-        'reports the server-resolved metric %s as not_configured until the endpoint lands',
-        (id) => {
-            expect(resolveWorkMetric(id, INPUTS).state).toBe('not_configured');
-        },
-    );
+    it('shows what the server counted, reason included', () => {
+        const serverMetrics = [
+            { id: 'agents', state: 'ok', value: 0 },
+            { id: 'works-owned', state: 'not_configured', reason: 'organizationMissing' },
+        ] as const;
+        const inputs = { ...INPUTS, serverMetrics };
+        expect(resolveWorkMetric('agents', inputs)).toEqual(serverMetrics[0]);
+        expect(resolveWorkMetric('works-owned', inputs)).toEqual(serverMetrics[1]);
+    });
+
+    it.each([
+        ['the read failed', null],
+        ['the answer leaves the metric out', []],
+    ])('never shows 0 when %s', (_, serverMetrics) => {
+        expect(resolveWorkMetric('open-tasks', { ...INPUTS, serverMetrics })).toEqual({
+            id: 'open-tasks',
+            state: 'error',
+            reason: 'readFailed',
+        });
+    });
 });
 
 describe('resolveWorkMetrics', () => {

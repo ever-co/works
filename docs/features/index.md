@@ -25,7 +25,7 @@ A few features share a sidebar entry rather than owning one. **Teams** is the hu
 | [Onboarding & Setup Wizard](./onboarding.md)    | The guided walkthrough that picks your AI, storage, database, deployment and plugins                                      |
 | [The Dashboard](./dashboard.md)                 | The home cockpit at `/`, the sidebar, the header, the Help drawer and the keyboard shortcuts                              |
 | [Command Palette](./command-palette.md)         | One search box for records, screens and commands, opened with `Ctrl` + `K` or `/`                                         |
-| [What's new](./whats-new.md)                    | The top-bar panel of product updates, with an unread count and filters by area                                            |
+| [What's new](./whats-new.md)                    | The top-bar panel and page of product updates, with an unread count, filters by area and links                            |
 | [In-App Manual](./in-app-manual.md)             | The Manual tab of the Help drawer: the documentation of your version, searchable, by screen                               |
 | [The + New page](./new-page.md)                 | One prompt box plus chips for Missions, Ideas, Agents, Tasks, every Work kind, and Companies                              |
 | [Platform Chat & Canvas](./platform-chat.md)    | The chat rail on every page — one tool per platform operation, confirmed before anything destructive, answers on a Canvas |
@@ -73,8 +73,12 @@ A Work's **kind** is chosen once, at creation, and decides what that Work has. T
 | [Work Kinds & Capabilities](./work-kinds.md)              | What each kind has — the tabs, tiles, repositories and default website template a Work inherits from its kind                                                          |
 | [App Works](./app-works.md)                               | _(Preview, off by default)_ Run an existing GitHub repository as a Work — link, fork or private copy — and let agents evolve it under a change guard                   |
 | [App Builds & Deployments](./app-runtime.md)              | _(Preview)_ How an App Work is built in your own GitHub Actions and where it runs: None, your cluster, or the managed tier                                             |
+| [Builds](./app-builds.md)                                 | _(Preview)_ Read a Build of your app: what started it, its status, whether it can be deployed, and the build settings                                                  |
+| [Values & Dependencies](./app-env-and-dependencies.md)    | _(Preview)_ Set the values your app needs, import a `.env` file, rotate a secret, and connect its database, storage and mail                                           |
 | [App Blueprints](./app-blueprints.md)                     | _(Preview)_ Ready-made App specs for known open-source apps, listed in `ever-works/templates`                                                                          |
+| [Automatic Set-Up](./app-provisioner.md)                  | _(Preview)_ An agent reads the repository and proposes how to build and run it, as a pull request you review                                                           |
 | [App Launcher](./app-launcher.md)                         | The top-bar tiles for the Ever apps and your live Works — pins, hides and order, off by default per installation                                                       |
+| [App Troubleshooting](./app-works-trouble.md)             | _(Preview)_ Every message an App Work shows when something is wrong, and what to do next                                                                               |
 | [Website Templates](./website-templates.md)               | Catalogue of base templates a Work's website is generated from (Next.js / Astro, directory / general)                                                                  |
 | [Work Templates](./work-templates.md)                     | Pre-baked starters that point at a real GitHub boilerplate repository you fork into a new Work                                                                         |
 | [Work Blueprints](./work-blueprints.md)                   | Ready-made Work definitions from the public `ever-works/works` catalog, offered in the Template picker                                                                 |

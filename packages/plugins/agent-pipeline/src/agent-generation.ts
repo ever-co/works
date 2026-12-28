@@ -132,7 +132,10 @@ async function resolvePrompts(
 			: DEFAULT_PARENT_SYSTEM_PROMPT
 	) as typeof DEFAULT_PARENT_SYSTEM_PROMPT;
 	const basePrompt = substituteVariables(sysTemplate, buildParentSystemPromptVariables(promptOptions));
-	const systemPrompt = withBackground(basePrompt, { kbPrompt: execContext.kbPrompt });
+	const systemPrompt = withBackground(basePrompt, {
+		skillsPrompt: execContext.skillsPrompt,
+		kbPrompt: execContext.kbPrompt
+	});
 
 	// Security: the system prompt embeds tenant-supplied work.name/work.description/
 	// request.prompt and may carry business-sensitive or personal data. Log at debug
@@ -233,6 +236,7 @@ export function createAgentGeneration(getContext: () => PluginContext | null) {
 			tokenAccumulator,
 			signal,
 			promptFacade: execContext.promptFacade,
+			skillsPrompt: execContext.skillsPrompt,
 			onLogEntry,
 			referenceTtlDays,
 			onReferenceProcessed: (reference) => {

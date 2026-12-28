@@ -747,10 +747,26 @@
             },
             "discord": {
                 "name": "Discord",
-                "description": "适用于 Discord 的 Ever Works 应用正在准备中。",
-                "comingSoon": "即将推出"
+                "description": "将 Ever Works 的通知发布到 Discord 频道。它只发送消息：不会读取频道，也不会在其中回复。",
+                "action": "连接 Discord",
+                "close": "关闭",
+                "loading": "正在查找已连接的 Discord 频道…",
+                "webhookHelp": "在 Discord 中打开该频道的设置，依次选择“整合”和“Webhook”，然后复制 Webhook URL。",
+                "connect": "连接并发送测试消息",
+                "invalidUrl": "这不是 Discord 的 Webhook URL。它应以 https://discord.com/api/webhooks/ 开头",
+                "saveFailed": "无法保存 Discord 频道。请重试。",
+                "testFailed": "Discord 未接受测试消息。请检查 Webhook URL 是否完整且仍然存在，然后重试。",
+                "notRemoved": "测试消息未送达，且无法移除已保存的频道。请在下方的“{link}”中将其移除，然后重试。",
+                "connected": "Discord 已连接。您的频道中现在有一条测试消息。",
+                "alreadyConnected": "已连接：{names}",
+                "nextStep": "在您选择要发送哪些通知之前，不会发布其他内容。",
+                "chooseNotifications": "选择通知",
+                "notInstalled": "此安装不包含 Discord。管理员可以添加它。",
+                "notChecked": "无法确认此处是否可以使用 Discord。请刷新页面后重试。",
+                "allPlugins": "查看所有插件",
+                "allChannels": "所有通知频道"
             },
-            "skipHint": "您可以随时在 设置 → 插件 中连接这些应用。"
+            "skipHint": "您可以随时在设置中连接这些应用。"
         },
         "profileStep": {
             "title": "您从事什么工作？",
@@ -1406,6 +1422,18 @@
                     "allArchived": "{count, plural, other {已归档 # 个决策。}}",
                     "allSkipped": "{count, plural, other {# 个已不再待处理，保持原样。}}",
                     "allFailed": "决策未归档。请重试。"
+                },
+                "undo": {
+                    "undo": "撤销",
+                    "hint": "只要相关工作尚未开始，你可以在 10 分钟内撤回这个回答。已经完成的事情不会改变。",
+                    "acted": "{agent} 已根据这个回答采取行动。撤销无法收回已发送的内容或已花费的费用。",
+                    "actedUnnamed": "已根据这个回答采取行动。撤销无法收回已发送的内容或已花费的费用。",
+                    "window": "10 分钟的撤销时限已过。",
+                    "notUndoable": "这个回答已无法撤回。请重新加载页面查看当前状态。",
+                    "failed": "你的回答未撤回。请重试。",
+                    "openRun": "打开运行",
+                    "done": "回答已撤回。决策重新开放。",
+                    "withdrawn": "你撤回了这个回答"
                 }
             },
             "sessionSource": {
@@ -1484,6 +1512,10 @@
                 "transient-plugin": "插件超时",
                 "permanent-invalid-input": "输入无效",
                 "permanent-unknown": "构建失败"
+            },
+            "researchOff": {
+                "note": "由于您关闭了对您信息的搜索，系统不再推荐新的想法。",
+                "link": "更改此设置"
             }
         },
         "missionsPreview": {
@@ -1687,6 +1719,8 @@
             "filters": {
                 "type": "类型",
                 "work": "Work",
+                "mission": "使命",
+                "team": "团队",
                 "source": "来源",
                 "status": "状态",
                 "clearAll": "清除全部"
@@ -1899,6 +1933,18 @@
                 "export": "导出",
                 "exportMarkdown": "导出为 Markdown",
                 "exportFailed": "无法导出文档，请重试。",
+                "download": "下载",
+                "downloadFolder": "下载文件夹",
+                "downloadLimit": "一次最多可下载 {max} 个文档。已选择 {count} 个。",
+                "downloadFolderLimit": "此文件夹有 {count} 个文档。一次最多可下载 {max} 个：请打开文件夹并选择您需要的文档。",
+                "downloadFolderEmpty": "此文件夹中没有可下载的文档。",
+                "downloadRunning": "正在准备另一个下载。",
+                "downloadMissing": "{count, plural, other {下载文件中缺少 # 个文档，原因见其中的 MISSING.txt。}}",
+                "downloadTooMany": "一次最多可下载 {max} 个文档。请减少选择后重试。",
+                "downloadTooLarge": "这些文档合计超过 {megabytes} MB。请减少选择后重试。",
+                "downloadNothing": "这些文档都无法下载。它们已被删除，或者您没有访问权限。",
+                "downloadTooOften": "短时间内下载次数过多。请一分钟后重试。",
+                "downloadFailed": "无法下载文档，请重试。",
                 "archive": "归档",
                 "restore": "恢复",
                 "undo": "撤销",
@@ -2248,6 +2294,18 @@
                     "save": "保存设置",
                     "mergePolicy": "合并策略",
                     "mergePolicyHint": "此智能体是否可以合并自己创建的拉取请求，以及需要满足哪些条件。"
+                },
+                "modelPanel": {
+                    "title": "AI 模型",
+                    "follow": "使用工作区默认模型",
+                    "followModel": "{provider} 的 {model}",
+                    "followNone": "尚未设置默认模型。每个 AI 提供商使用其自身设置中的模型。",
+                    "inWork": "如果 Work 有自己的 AI 提供商，则由该提供商回答。",
+                    "own": "为此智能体单独选择",
+                    "ownHint": "工作区默认模型更改时，它仍保留此选择。",
+                    "nothingChosen": "在未选择任何内容时，此智能体使用工作区默认模型。",
+                    "readError": "无法读取工作区默认模型。此智能体的设置保持不变。",
+                    "retry": "重试"
                 },
                 "cadence": {
                     "manual": "手动",
@@ -2641,6 +2699,53 @@
                 "capabilities": "能力",
                 "capabilitiesEmpty": "尚未设置任何能力。"
             },
+            "work": {
+                "assignTask": "分配任务",
+                "assignTitle": "给 {agent} 分配任务",
+                "assignExplainer": "选择一个未完成的任务，或输入新任务的标题。智能体会立即开始。",
+                "assignExplainerPaused": "选择一个未完成的任务，或输入新任务的标题。智能体已暂停，任务会等到您恢复它。",
+                "search": "搜索任务或输入新标题",
+                "openTasks": "未完成的任务",
+                "newTask": "新任务：{title}",
+                "loading": "正在加载任务…",
+                "loadFailed": "无法加载任务。",
+                "noOpenTasks": "您没有未完成的任务。输入标题即可创建。",
+                "noMatch": "没有匹配的未完成任务。",
+                "moreTasks": "未完成的任务比此处列出的更多。输入部分标题即可查找其他任务。",
+                "confirm": "分配并开始",
+                "confirmPaused": "分配",
+                "cancel": "取消",
+                "close": "关闭",
+                "tryAgain": "重试",
+                "openTask": "打开任务",
+                "outcome": {
+                    "started": "{agent} 已接到此任务，现在开始处理。",
+                    "waitsForResume": "{agent} 已接到此任务，您恢复智能体后开始处理。",
+                    "waitsForPlace": "{agent} 已接到此任务，其他运行结束后立即开始。",
+                    "notStarted": "{agent} 已接到此任务，但无法启动运行。请打开任务并从那里运行。",
+                    "waits": "{agent} 已接到此任务，但其运行需要等待。请打开任务查看进展。"
+                },
+                "refusal": {
+                    "notFound": "未找到此任务，或它不属于您。请选择其他任务。",
+                    "createFailed": "无法创建任务。请重试。",
+                    "createdNotAssigned": "任务已创建，但无法分配给此智能体。请重试。",
+                    "failed": "无法分配任务。请重试。"
+                },
+                "recentTitle": "最近的任务",
+                "recentEmpty": "此智能体还没有任务。请通过“分配任务”给它一个。",
+                "recentFailed": "无法加载任务。",
+                "runsTitle": "最近 30 天的运行",
+                "allRuns": "全部运行",
+                "runsOfDay": "运行：{runs}。失败：{failures}。",
+                "runsOther": "未失败",
+                "runsFailedWord": "失败",
+                "runsEmpty": "最近 30 天没有运行。",
+                "runsFailed": "无法加载运行。",
+                "runsIncomplete": "运行次数超出此处可统计的数量，因此最近几天的数据可能不完整。",
+                "runsTable": "以表格显示",
+                "runsDay": "日期",
+                "runsCount": "运行"
+            },
             "identity": {
                 "workingOn": "正在处理",
                 "notes": "备注",
@@ -2777,6 +2882,7 @@
                     "resumed": "已恢复",
                     "archived": "已归档",
                     "unarchived": "已取消归档",
+                    "updated": "设置已更改",
                     "exported": "已导出",
                     "imported": "已导入",
                     "budgetExceeded": "超出预算",
@@ -2796,6 +2902,7 @@
                     "resumed": "<time></time>恢复了智能体",
                     "archived": "<time></time>归档了智能体",
                     "unarchived": "<time></time>取消了智能体的归档",
+                    "updated": "<time></time>更改了智能体设置",
                     "exported": "<time></time>导出了智能体",
                     "imported": "<time></time>导入了智能体",
                     "budgetExceeded": "<time></time>智能体超出了预算",
@@ -2836,6 +2943,39 @@
                 "send": "发送",
                 "sending": "正在发送…",
                 "recipientsExample": "recipient@example.com, another@example.com",
+                "reply": {
+                    "button": "回复",
+                    "title": "回复",
+                    "back": "返回邮件",
+                    "introduction": "{date}，{sender} 写道：",
+                    "missing": "无法打开您要回复的邮件。请从收件箱打开该邮件，然后再次点击“回复”。",
+                    "writeNew": "写新邮件"
+                },
+                "sender": {
+                    "none": "此智能体还没有可用于发信的地址。",
+                    "assign": "分配地址",
+                    "unconfirmed": "{address} 尚未确认，因此无法从该地址发送邮件。",
+                    "confirm": "确认地址"
+                },
+                "unsent": {
+                    "kept": "发送之前会一直保存在此浏览器中。",
+                    "discard": "舍弃这段文字",
+                    "question": "要舍弃您写的内容吗？",
+                    "keep": "保留"
+                },
+                "list": {
+                    "filter": "显示",
+                    "all": "全部",
+                    "received": "已接收",
+                    "sent": "已发送",
+                    "shown": "已显示 {shown, number} 封，共 {total, number} 封",
+                    "older": "加载更早的邮件",
+                    "loading": "正在加载邮件…",
+                    "failed": "无法加载邮件。请检查网络连接后重试。",
+                    "retry": "重试",
+                    "noneReceived": "没有已接收的邮件。",
+                    "noneSent": "没有已发送的邮件。"
+                },
                 "errors": {
                     "recipientRequired": "请至少填写一位收件人。",
                     "invalidTo": "收件人地址无效：{address}",
@@ -2894,6 +3034,45 @@
                 "noDifference": "两份文本相同。",
                 "unchangedLines": "{count, plural, other {# 行未更改}}"
             },
+            "instructionLoad": {
+                "fileLabel": "{file} 的长度",
+                "use": "{used, number} / {limit, number} 个令牌（{percent, number}%）",
+                "tokens": "{count, plural, other {# 个令牌}}",
+                "near": "接近上限",
+                "over": "超出上限，已跳过：{amount}",
+                "noOwnLimit": "此文件没有单独的上限，它与智能体读取的所有内容共用一个上限。",
+                "toolsAdded": "此上限还包括文件之后的智能体权限列表（{amount}）。",
+                "scheduledOnly": "智能体在计划的运行中读取此文件。在任务或聊天中，它会改为收到固定的指示。",
+                "settingsOnly": "此文件保存设置。运行时不会读取其文本。",
+                "skippedStart": "智能体永远看不到此文件的开头，直到第 {line, number} 行（{amount}）。",
+                "rule": "过长的文本会从开头截断。请缩短文本，或把最重要的内容放在末尾。",
+                "showSkipped": "显示被跳过的部分",
+                "hideSkipped": "隐藏被跳过的部分",
+                "markedLabel": "标出被跳过部分的文件",
+                "skippedLabel": "已跳过：智能体永远看不到这部分",
+                "readingStarts": "智能体从这里开始读取",
+                "everything": "智能体在一次运行中读取的全部内容",
+                "measured": "根据已保存的文本，按计划的运行测量。任务或聊天会加入自己的文本。公司愿景和召回的记忆会另外加入。",
+                "nothing": "还没有写任何内容。此智能体使用默认设置运行。",
+                "empty": "计划的运行中为空：{names}",
+                "skillsLeftOut": "因放不下而未包含：{names}",
+                "loading": "正在测量智能体读取的内容…",
+                "loadFailed": "无法测量智能体读取的内容。文件本身不受影响。",
+                "retry": "重试",
+                "sections": {
+                    "identity": "身份（SOUL.md）",
+                    "role": "角色（AGENTS.md）",
+                    "capabilities": "能力",
+                    "operating-loop": "工作循环（HEARTBEAT.md）",
+                    "tools": "工具（TOOLS.md 和权限）",
+                    "skills": "技能",
+                    "scope-advanced-prompts": "Work 的指示",
+                    "scope-context": "使命、想法或 Work",
+                    "recent-activity": "最近的活动",
+                    "recent-runs": "最近的运行",
+                    "output-contract": "回答格式"
+                }
+            },
             "createAgent": {
                 "titlePlaceholder": "职位（可选）",
                 "comingSoon": "{description}（即将推出）",
@@ -2907,10 +3086,84 @@
                 "removeMetric": "移除 {label}",
                 "removeUnnamedMetric": "移除指标"
             },
+            "scorecardCount": {
+                "source": "计数来源",
+                "byHand": "手动填写",
+                "runsCompleted": "已完成的运行",
+                "tasksDone": "已完成任务",
+                "prsMerged": "已合并的拉取请求",
+                "counted": "自动计数",
+                "hint": "数字按当前的周、月或季度统计。",
+                "unavailable": "暂无信息",
+                "unavailableHint": "无法统计该数字。请重新加载页面再试一次。"
+            },
             "templatesPage": {
                 "title": "智能体模板",
                 "back": "智能体",
                 "description": "预先配置好的智能体，点击一下即可创建。点击“使用模板”会打开新建流程，内容已预先填好。"
+            },
+            "promptPreview": {
+                "open": "预览提示词",
+                "title": "提示词预览",
+                "close": "关闭",
+                "loading": "正在生成提示词…",
+                "failed": "无法生成预览。请稍等片刻后重试。",
+                "retry": "重试",
+                "nothingSent": "未发送任何内容",
+                "intro": "这是此刻“立即运行”会发送给模型的内容。没有启动运行，也没有使用预算。",
+                "unsaved": "尚未保存的更改不包含在内。",
+                "size": "{count, number} 个令牌",
+                "model": {
+                    "title": "模型",
+                    "provider": "提供商",
+                    "model": "模型",
+                    "providerDefault": "提供商的默认模型",
+                    "cost": "首次调用，仅输入",
+                    "costAbout": "约 {cost}",
+                    "costUnknown": "未知",
+                    "none": "尚未设置 AI 提供商，因此运行会失败。",
+                    "connect": "设置 AI 提供商"
+                },
+                "parts": {
+                    "title": "大小：约 {count, number} 个令牌",
+                    "cutFromStart": "所有部分加在一起过长（{before, number} 个令牌）。文本的开头已被截去，现在有 {after, number} 个令牌。",
+                    "shortened": "已缩短：此部分有 {count, number} 个令牌，开头已省略。",
+                    "factsLater": "与运行匹配的已保存事实会在运行开始时加入。",
+                    "message": "消息",
+                    "toolDescriptions": "工具说明",
+                    "names": {
+                        "identity": "身份 (SOUL.md)",
+                        "role": "角色 (AGENTS.md)",
+                        "capabilities": "能力",
+                        "operating-loop": "工作循环 (HEARTBEAT.md)",
+                        "tools": "工具备注和权限 (TOOLS.md)",
+                        "skills": "技能",
+                        "scope-advanced-prompts": "Work 的提示词",
+                        "scope-context": "智能体的使命、想法或 Work",
+                        "recent-activity": "最近活动",
+                        "recent-runs": "最近运行",
+                        "output-contract": "回答的形式",
+                        "company-vision": "公司愿景",
+                        "memory-facts": "已保存的事实",
+                        "files": "文件"
+                    }
+                },
+                "skills": {
+                    "title": "技能",
+                    "none": "此智能体没有技能。",
+                    "included": "已包含",
+                    "noRoom": "已略去：智能体的技能上限内没有剩余空间。",
+                    "noTools": "已略去：智能体不能使用此技能所需的工具。"
+                },
+                "tools": {
+                    "title": "工具 ({count, number})",
+                    "none": "此智能体不能使用任何工具。",
+                    "later": "已连接服务器的工具会在运行开始时加入。"
+                },
+                "text": {
+                    "system": "给模型的指令",
+                    "user": "给模型的消息"
+                }
             },
             "find": {
                 "label": "查找智能体",
@@ -2929,6 +3182,53 @@
                 "readFailed": "无法加载您的智能体。",
                 "readFailedHint": "它们仍然存在。请检查网络连接后重试。",
                 "tryAgain": "重试"
+            },
+            "transfer": {
+                "export": "导出",
+                "exported": "智能体已保存为文件。",
+                "exportFailed": "无法导出智能体。请重试。",
+                "exportLooksSecret": "此智能体的某段文本似乎包含密码或密钥。请将其删除后重新导出。",
+                "import": "导入智能体",
+                "title": "导入智能体",
+                "explainer": "请选择在智能体设置中通过“导出”保存的文件。新智能体以草稿开始，在您激活之前不会执行任何操作。",
+                "chooseFile": "选择文件",
+                "chooseOtherFile": "选择其他文件",
+                "problem": {
+                    "notAnAgent": "此文件不是导出的智能体。请选择在智能体设置中通过“导出”保存的文件。",
+                    "newerVersion": "此文件由更新的版本创建，无法在此读取。",
+                    "tooLarge": "此文件过大，不可能是导出的智能体。请选择其他文件。"
+                },
+                "previewName": "名称",
+                "previewTitle": "头衔",
+                "previewFiles": "指令文件",
+                "previewPermissions": "原有权限",
+                "previewNoPermissions": "无",
+                "notCarried": "其权限起初全部关闭。支出上限、技能和分配不会随文件带入：请之后在智能体上设置。",
+                "placeLabel": "放在哪里",
+                "placesLoading": "正在加载列表…",
+                "placesFailed": "无法加载列表。",
+                "placesEmpty": "您还没有此类内容。请选择其他位置。",
+                "choosePlace": "请选择",
+                "tryAgain": "重试",
+                "conflictLabel": "如果已有同名智能体",
+                "conflictRename": "以新名称导入",
+                "conflictSkip": "不导入任何内容",
+                "conflictOverwrite": "替换该智能体",
+                "overwriteWarning": "该智能体的名称、头衔、指令和设置将被替换，其权限将被关闭。此操作无法撤销。",
+                "confirm": "导入智能体",
+                "confirmOverwrite": "导入并替换",
+                "cancel": "取消",
+                "imported": "{name} 已作为草稿导入。请检查后激活。",
+                "replaced": "{name} 已被文件内容替换。",
+                "scheduleLeftOut": "其计划无法使用，已被略过。请在设置中重新设定。",
+                "scheduleKept": "文件中的计划无法使用，因此智能体原有的计划保持不变。",
+                "refusal": {
+                    "nameTaken": "已有同名智能体，因此未导入任何内容。请选择名称被占用时的处理方式。",
+                    "placeMissing": "未找到此使命、想法或 Work，或它不属于您。请选择其他位置。",
+                    "looksSecret": "此文件中的某段文本似乎包含密码或密钥。请将其删除后重新导入。",
+                    "refused": "此文件未被接受。其中一条指令可能超过 64 KB，或包含不允许的文本。",
+                    "failed": "无法导入智能体。请重试。"
+                }
             },
             "readyMade": {
                 "title": "现成的智能体",
@@ -2993,6 +3293,11 @@
                 "revertTitle": "撤销 {agent} 的“{category}”级别？",
                 "revertBack": "工作区设置“{rung}”会立即重新适用于 {agent}。",
                 "revertFree": "{agent} 将直接处理这类工作，不会询问您。"
+            },
+            "ofWork": {
+                "notice": "{work} 的智能体",
+                "empty": "此处没有 {work} 的智能体。请查看其他标签页。",
+                "showAll": "显示所有智能体"
             }
         },
         "runsPage": {
@@ -3049,6 +3354,17 @@
                 "notMeasured": "此时段内的运行均未计量",
                 "unsettled": "{count, plural, other {# 次运行}}的费用尚无法归属",
                 "filterHint": "仅显示这些运行"
+            },
+            "export": {
+                "button": "下载 CSV",
+                "busy": "正在准备 CSV…",
+                "hint": "将 {window} 的所有运行下载为 CSV 文件",
+                "hintFiltered": "将 {window} 内符合筛选条件的运行下载为 CSV 文件",
+                "nothing": "没有可下载的运行",
+                "done": "下载的文件包含 {window} 的所有运行",
+                "doneFiltered": "下载的文件包含 {window} 内符合筛选条件的运行",
+                "tooManyRuns": "运行超过 {limit, number} 条。请缩短时段或收窄筛选条件，然后重试。",
+                "failed": "无法生成 CSV 文件。您的运行和筛选条件保持不变。请稍后重试。"
             },
             "filters": {
                 "label": "筛选条件",
@@ -3165,6 +3481,7 @@
             "subtitle": "分配给人员或智能体的可追踪工作项。",
             "empty": {
                 "title": "还没有任务。",
+                "noneLoaded": "{status}：已加载的 {count, number} 个任务中没有。",
                 "subtitle": "任务将在智能体/技能/任务推出的后期阶段提供。该页面已保留，以便侧边栏导航路由能够解析。"
             },
             "scopedSection": {
@@ -3411,6 +3728,15 @@
                 "sentSaved": "已退回。此任务的下一次运行会收到您的反馈。",
                 "sentNotStarted": "已退回，但智能体没有开始。{reason} 此任务的下一次运行会收到您的反馈。",
                 "failed": "无法退回任务。您输入的文字仍在这里。请重试。",
+                "cancel": "取消"
+            },
+            "chatEdit": {
+                "field": "您的消息",
+                "hint": "发送后 5 分钟内可以修改消息。",
+                "timeOver": "修改此消息的 5 分钟时限已过。请复制您的文字，作为新消息发送。",
+                "saveFailed": "无法保存修改。您输入的文字仍在这里。请重试。",
+                "action": "编辑",
+                "save": "保存",
                 "cancel": "取消"
             },
             "recurring": {
@@ -4007,7 +4333,8 @@
                 "runBudgetReached": "已达到单次运行的上限 {cap}，运行已停止。恢复运行即可按相同上限继续。",
                 "runBudgetReachedNotSaved": "已达到单次运行的上限 {cap}，运行已停止。本次运行的更改未能保存到此任务的分支上。恢复运行即可按相同上限继续。",
                 "answerRoutingFailed": "已保存，但无法作为问题的回答发送给运行。请在收件箱中查看该问题，如果仍未解决，请在那里回答。",
-                "answerTooLong": "已保存，但未作为问题的回答发送：内容超过 {limit} 个字符。请缩短后重新发送，或在收件箱中回答。"
+                "answerTooLong": "已保存，但未作为问题的回答发送：内容超过 {limit} 个字符。请缩短后重新发送，或在收件箱中回答。",
+                "answerWithdrawn": "对“{question}”的先前回答已撤回，正在等待新的回答。"
             },
             "changesSheet": {
                 "title": "变更",
@@ -4061,6 +4388,59 @@
                 "notPermitted": "只有此任务的所有者、受理人、审批人和审阅人可以移动它。请联系其中一人。",
                 "approvalNotAsked": "只有被请求审批的人才能批准或拒绝此任务。请让所有者将你添加为审批人。",
                 "notInReview": "此任务不在审核中。请先将其移至“审核中”，再批准或拒绝。"
+            }
+        },
+        "workflowEditor": {
+            "newWorkflow": "新建工作流",
+            "edit": "编辑",
+            "newTitle": "新建工作流",
+            "editTitle": "编辑工作流",
+            "subtitle": "工作流是一组步骤。在新任务中使用它时，每个步骤都会成为一个子任务。",
+            "name": "名称",
+            "namePlaceholder": "产品发布",
+            "description": "描述",
+            "descriptionPlaceholder": "这个工作流的用途",
+            "labels": "标签",
+            "labelsHint": "用逗号分隔标签。由此工作流创建的每个任务都会带上这些标签。",
+            "steps": "步骤",
+            "step": "步骤 {number}",
+            "stepTitle": "标题",
+            "stepTitlePlaceholder": "撰写发布说明",
+            "instructions": "指令",
+            "instructionsPlaceholder": "这个步骤要做什么",
+            "agent": "智能体",
+            "noAgent": "不指定智能体",
+            "agentsLoadError": "无法加载智能体。请重新加载此页面后再选择。",
+            "suggestedAgent": "建议的智能体模板：{name}",
+            "needsApproval": "需要我审批",
+            "startsAfter": "在以下步骤之后开始",
+            "startsRightAway": "立即开始",
+            "moveUp": "上移步骤 {number}",
+            "moveDown": "下移步骤 {number}",
+            "duplicate": "复制步骤 {number}",
+            "remove": "移除步骤 {number}",
+            "addStep": "添加步骤",
+            "stepsFull": "一个工作流最多可以有 {max} 个步骤。",
+            "ownWork": "此步骤在自己的 Work 中创建子任务。",
+            "useTaskWork": "使用任务的 Work",
+            "moreRepositories": "此步骤中的其他仓库：{count}",
+            "removeRepositories": "移除这些仓库",
+            "create": "创建工作流",
+            "save": "保存更改",
+            "cancel": "取消",
+            "created": "已创建工作流“{name}”",
+            "saved": "已保存工作流“{name}”",
+            "saveError": "工作流未保存。您输入的内容仍在这里。请重试。",
+            "stepRefused": "工作流未保存。请检查步骤 {number}。",
+            "errors": {
+                "nameMissing": "请输入名称。",
+                "stepTitleMissing": "请输入此步骤的标题。",
+                "tooLong": "共 {count} 个字符，最多 {max} 个。请缩短文本。",
+                "labelTooLong": "一个标签最多可以有 {max} 个字符。",
+                "agentGone": "此智能体已无法使用。请选择其他智能体或“不指定智能体”。",
+                "workGone": "此步骤的 Work 已无法使用。请让此步骤使用任务的 Work。",
+                "repositoryRefused": "此步骤的一个仓库已无法使用。请移除这些仓库，或在设置中重新连接。",
+                "checkFields": "有些字段需要检查。"
             }
         },
         "skillsPage": {
@@ -4282,7 +4662,7 @@
                 "emptyBrowse": "浏览目录",
                 "emptyNew": "新技能",
                 "emptyFromRun": "从运行中保存",
-                "emptyFromRunTooltip": "运行完成后可用。",
+                "emptyFromRunTooltip": "显示已完成的运行。打开其中一个并保存为技能。",
                 "noResultsTagged": "“{tags}”中没有与“{query}”匹配的技能。",
                 "noResultsTagsOnly": "没有同时带有“{tags}”中所有标签的技能。",
                 "noResultsPlain": "没有与“{query}”匹配的技能。",
@@ -4358,6 +4738,98 @@
             "templatesPage": {
                 "title": "技能模板",
                 "description": "可重复使用的技能内容（约定、参考资料、风格指南），你的智能体可以通过绑定来引入。"
+            },
+            "capture": {
+                "action": "保存为技能",
+                "view": "查看此次运行的技能",
+                "unavailableOpen": "此次运行结束后可用。",
+                "unavailableFailed": "只有顺利完成的运行才能成为技能。",
+                "dialogBody": "系统会根据 {agentName} 在此次运行中所做的事写出草稿，包括步骤以及途中出现的问题。在您接受之前，任何运行都不会使用它。",
+                "attachLabel": "附加到",
+                "attachThisAgent": "{agentName}（此智能体）",
+                "titleLabel": "标题（可选）",
+                "titlePlaceholder": "留空则草稿会自带标题",
+                "emphasisLabel": "有什么需要强调的吗？（可选）",
+                "emphasisPlaceholder": "例如：始终先核对日期",
+                "submit": "起草技能",
+                "startFailed": "无法开始起草。请重试。",
+                "tooMany": "一小时内已起草 10 次。请稍后再试。",
+                "drafting": "正在起草，大约需要一分钟。",
+                "draftingSlow": "起草所用时间比平时长。",
+                "lookAgain": "再次检查",
+                "outcomeNothingUsable": "此次运行的内容不足以形成技能。请选择智能体从头到尾完成工作的运行。",
+                "outcomeRejected": "草稿中包含技能不允许的内容，因此未保存。您可以重试。",
+                "outcomeFailed": "无法写出草稿。请重试。",
+                "reviewBody": "请在下方阅读并修改。在您接受之前，任何运行都不会使用它。",
+                "reviewLink": "去审核",
+                "writingTitle": "仍在编写中",
+                "writingBody": "文本准备好后会立即显示在这里。",
+                "accept": "接受",
+                "acceptUnattached": "目前还没有任何对象使用此技能，因此不会有运行采用它。您可以现在附加，也可以稍后再做。",
+                "attachAndAccept": "附加并接受",
+                "acceptWithout": "不附加直接接受",
+                "accepted": "技能已接受。",
+                "acceptFailed": "无法接受该技能。请重试。",
+                "stillDrafting": "仍在编写中。请一分钟后再试。",
+                "discard": "放弃",
+                "discardQuestion": "要放弃此草稿吗？它将被永久删除。来源运行会保留。",
+                "discardConfirm": "放弃草稿",
+                "keep": "保留",
+                "discardFailed": "无法放弃草稿。请重试。",
+                "cancel": "取消"
+            },
+            "update": {
+                "badge": "有可用更新",
+                "badgeHint": "目录中有版本 {version}",
+                "notice": "目录中有此技能的版本 {version}。您当前的版本是 {installed}。",
+                "open": "更新到 {version}",
+                "title": "要将 {skill} 更新到版本 {version} 吗？",
+                "description": "新版本会替换标题、描述、头部字段和指令。技能的绑定、命令和文件保持不变。",
+                "changed": "您在安装后更改过此技能。更新会替换您的更改。如需保留，请先取消并复制您的文本。",
+                "maybeChanged": "如果您在安装后更改过此技能，更新会替换您的更改。如需保留，请先取消并复制您的文本。",
+                "cancel": "取消",
+                "confirm": "更新",
+                "updated": "{skill} 现已更新到版本 {version}。",
+                "failed": "技能未能更新。请重试。",
+                "changedMeanwhile": "此技能在此期间已被更改。请重新加载页面，然后再更新。",
+                "upToDate": "目录中目前没有更新的版本。请重新加载页面以查看当前状态。"
+            }
+        },
+        "skillPackage": {
+            "button": "下载为软件包",
+            "title": "将技能下载为软件包",
+            "description": "一个 zip 文件，包含您选择的技能及其说明和文件。支持 Agent Plugins 标准的工具可以安装它。",
+            "nameLabel": "软件包名称",
+            "nameHint": "小写字母、数字、连字符和句点。",
+            "nameRefused": "软件包不能使用此名称。请使用小写字母、数字、连字符和句点。",
+            "useName": "使用 {name}",
+            "skillsLabel": "技能",
+            "search": "搜索技能",
+            "chosen": "已选技能：{count}",
+            "chooseAll": "全选",
+            "clearAll": "清除选择",
+            "noMatch": "没有与此搜索匹配的技能。",
+            "tooMany": "一个软件包最多可包含 {max} 项技能。请少选一些。",
+            "packedAs": "在软件包中的名称：{name}",
+            "openSkill": "打开技能",
+            "loading": "正在加载您的技能…",
+            "loadFailed": "无法加载您的技能。",
+            "tryAgain": "重试",
+            "empty": "此工作区还没有技能。请先创建一项。",
+            "newSkill": "新技能",
+            "skillsRefused": "部分技能还不能放入软件包。请修正它们，或不选它们。",
+            "tooLarge": "这些技能的文件合计超过 {max} MB。请少选一些技能。",
+            "failed": "无法创建软件包。请重试。",
+            "done": "已下载 {name}。",
+            "cancel": "取消",
+            "download": "下载软件包",
+            "problem": {
+                "nameRefused": "名称 {name} 不能在软件包中使用。",
+                "nameRepeated": "另一项已选技能已使用名称 {name}。",
+                "descriptionMissing": "此技能没有描述，而软件包需要描述。请打开该技能并添加描述。",
+                "descriptionTooLong": "描述超过 {max} 个字符。请打开该技能并缩短描述。",
+                "toolsUnusable": "这些允许的工具包含空格，软件包无法保存：{tools}",
+                "fileUnreadable": "这些文件已无法读取：{files}。请打开该技能并重新上传，或将其移除。"
             }
         },
         "templatesPage": {
@@ -5238,6 +5710,17 @@
             "error": {
                 "title": "无法加载更新。",
                 "retry": "重试"
+            },
+            "page": {
+                "subtitle": "我们发布的所有内容，最新的在前。",
+                "seeAll": "查看所有更新",
+                "copyLink": "复制此更新的链接",
+                "linkCopied": "链接已复制",
+                "copyFailed": "无法复制链接",
+                "loadMore": "加载更多",
+                "capReached": "以上是最近的 {count} 条更新。",
+                "releaseNotes": "阅读发行说明",
+                "unavailable": "此版本中没有该更新。"
             }
         },
         "helpCenter": {
@@ -5446,6 +5929,7 @@
                     "agentPaused": "智能体已暂停",
                     "agentResumed": "智能体已恢复",
                     "agentUnarchived": "智能体已取消归档",
+                    "agentUpdated": "智能体设置已更改",
                     "agentHeartbeatStarted": "心跳运行已开始",
                     "agentHeartbeatCompleted": "心跳运行已完成",
                     "agentHeartbeatFailed": "心跳运行失败",
@@ -5597,6 +6081,8 @@
                     "accountCreatedWith": "已使用 {provider} 创建账户",
                     "passwordChanged": "已更改密码",
                     "signedOutEverywhere": "已从所有设备退出登录",
+                    "signedOutOtherDevices": "已从其他所有设备退出登录",
+                    "signedOutOneDevice": "已让一台设备退出登录",
                     "connected": "已关联 {provider}",
                     "disconnected": "已取消关联 {provider}",
                     "signedOutElsewhere": "已在其他位置退出 {provider}",
@@ -5619,6 +6105,11 @@
                     "unfiled": "{title}：已从文件夹中移出",
                     "exported": "{title}：已导出",
                     "linksUpdated": "{title}：已更新 {count, plural, other {# 个文档}}中的链接"
+                },
+                "schedules": {
+                    "pausedTogether": "{count, plural, other {已暂停工作区的 # 个计划任务}}",
+                    "pausedTogetherOfAgent": "{count, plural, other {已暂停 {agent} 的 # 个计划任务}}",
+                    "resumedTogether": "已恢复一起暂停的 {total} 个计划任务中的 {restored} 个"
                 }
             },
             "pagination": {
@@ -5669,7 +6160,9 @@
                 "clearFilters": "清除筛选",
                 "agentLimit": "最多可同时关注 20 个智能体。取消选择一个即可添加另一个。",
                 "agentsGroup": "按智能体筛选",
-                "kindsGroup": "按类型筛选"
+                "kindsGroup": "按类型筛选",
+                "away": "您离开期间",
+                "clearAway": "移除“您离开期间”筛选"
             },
             "agentPicker": {
                 "title": "关注智能体",
@@ -5787,6 +6280,34 @@
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {已排队等待生成} in_progress {开始生成} failed {未能生成} cancelled {停止了生成} other {已完成生成}}{hasWork, select, yes {“{work}”} other {一个 Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> 同步了{hasSubject, select, yes { Memory 文件夹“{subject}”} other {一个 Memory 文件夹}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> 按读取到的内容接受了{hasVersion, select, yes {版本 {version} 的应用规范文件} other {较新的应用规范文件}}{hasWork, select, yes {（“{work}”）} other {}}"
+            },
+            "seen": {
+                "new": "新内容",
+                "newCount": "新内容 · {count}",
+                "markAll": "全部标为已看",
+                "markAllFailed": "无法将动态标为已看。请重试。",
+                "stoppedHere": "您上次看到这里",
+                "tabLabel": "{view}，{count} 条新内容"
+            },
+            "away": {
+                "title": "您离开期间",
+                "close": "关闭此摘要",
+                "failed": "无法统计您离开期间发生的事情。下方的动态是完整的。",
+                "retry": "重试",
+                "duration": "您离开了 {duration}。",
+                "countsGroup": "显示发生的事情",
+                "agentsGroup": "按智能体显示",
+                "total": "{count, plural, other {# 条记录}}",
+                "kinds": {
+                    "work": "{count, plural, other {# 条工作进展}}",
+                    "decision": "{count, plural, other {# 项决策}}",
+                    "delivery": "{count, plural, other {# 项交付}}",
+                    "problem": "{count, plural, other {# 个问题}}",
+                    "system": "{count, plural, other {# 项系统变更}}"
+                },
+                "otherAgents": "{count, plural, other {另有 # 个智能体}}",
+                "onlyLastDays": "仅统计最近 {count, plural, other {# 天}}。",
+                "onlyNewest": "仅统计最新的 {count, plural, other {# 条记录}}。"
             }
         },
         "works": {
@@ -5844,7 +6365,18 @@
                     "cancelled": "已取消"
                 }
             },
-            "add": "添加"
+            "add": "添加",
+            "kindFilter": {
+                "all": "所有类型",
+                "empty": "这里没有类型为“{kind}”的 Work。",
+                "emptySearch": "没有类型为“{kind}”且符合搜索条件的 Work。",
+                "showAll": "显示所有类型"
+            },
+            "ofOrganization": {
+                "notice": "{organization} 的 Works",
+                "noticeUnnamed": "某个组织的 Works",
+                "showAll": "显示所有 Works"
+            }
         },
         "settings": {
             "title": "设置",
@@ -6042,6 +6574,17 @@
                     "canceled": "已取消",
                     "rejected": "已拒绝",
                     "failed": "失败"
+                },
+                "ideaResearch": {
+                    "label": "根据关于我的公开信息推荐想法",
+                    "description": "我们会在网上搜索您的姓名、电子邮件地址和您用来登录的账号，并推荐与搜索结果相符的想法。关闭后，我们就不再搜索。您自己写的想法和来自使命的想法不受影响。",
+                    "off": "关闭期间不会推荐新的想法，因此上面的两个数字不起作用。",
+                    "loadFailed": "无法加载此设置。请重新加载页面以查看和更改。",
+                    "toasts": {
+                        "turnedOn": "我们重新开始根据关于您的公开信息推荐想法。",
+                        "turnedOff": "我们不再搜索关于您的信息。",
+                        "error": "设置未保存。请重试。"
+                    }
                 }
             },
             "data": {
@@ -6425,15 +6968,20 @@
                         "unexpectedError": "发生意外错误"
                     }
                 },
+                "firstPassword": {
+                    "title": "设置密码",
+                    "missing": "此帐户没有密码：您通过其他方式登录。我们可以向 {email} 发送链接，供您设置密码。",
+                    "send": "给我发送链接",
+                    "sent": "链接正在发往 {email}，一小时内有效。如果没有看到，请检查垃圾邮件文件夹。设置密码后，您会在所有位置退出登录，需要重新登录。",
+                    "sendAgain": "再次发送",
+                    "temporary": "这是没有密码的临时帐户。请先保存帐户，并在那里设置密码。",
+                    "demo": "这是演示帐户，没有密码。",
+                    "unknownCurrent": "不知道当前密码，或从未设置过密码？"
+                },
                 "twoFactor": {
                     "title": "双因素身份验证",
                     "subtitle": "为您的帐户添加额外的安全层",
                     "action": "即将推出"
-                },
-                "sessions": {
-                    "title": "活动会话",
-                    "subtitle": "管理跨设备的活动会话",
-                    "action": "查看会话（即将推出）"
                 },
                 "connectedIdentities": {
                     "title": "已关联的身份",
@@ -6464,6 +7012,29 @@
                     "signInAgain": "重新登录",
                     "connectedToast": "已关联 Ever ID。",
                     "disconnectedToast": "已解除关联 Ever ID。"
+                },
+                "signedInPlaces": {
+                    "title": "您的登录位置",
+                    "subtitle": "以下浏览器和应用已登录您的帐户。请退出您不再使用的登录。",
+                    "browserOnSystem": "{system} 上的 {browser}",
+                    "unknownPlace": "未知浏览器或应用",
+                    "thisDevice": "此设备",
+                    "signedInOn": "登录于 {date}",
+                    "lastUsed": "上次使用：{ago}",
+                    "signOut": "退出登录",
+                    "signOutOthers": "退出其他所有位置",
+                    "onlyHere": "您没有在其他位置登录。",
+                    "notAllListed": "列出了最近使用的 {shown} 个。共有 {total} 个登录。",
+                    "confirmOneTitle": "要让 {place} 退出登录吗？",
+                    "confirmOneBody": "{place} 将立即退出登录。已保存的工作会保留。如果设备已丢失，请同时更改密码。",
+                    "confirmOthersTitle": "要退出其他所有位置吗？",
+                    "confirmOthersBody": "其他所有浏览器和应用将立即退出登录。您在此处保持登录状态。",
+                    "cancel": "取消",
+                    "signedOutOne": "已退出登录",
+                    "signedOutOthers": "已退出其他所有位置",
+                    "failed": "退出登录失败。请重试。",
+                    "loadFailed": "无法加载列表。",
+                    "tryAgain": "重试"
                 }
             },
             "oauth": {
@@ -6612,6 +7183,21 @@
                         "revokeError": "撤销集成密钥失败",
                         "copyError": "复制到剪贴板失败"
                     }
+                },
+                "assistant": {
+                    "title": "连接你的 AI 助手",
+                    "description": "你正在使用的助手可以读取你的工作区，并为你创建任务和 Works。把这个服务器地址和你的一个 API 密钥提供给它。",
+                    "permissions": "它以你的权限工作。审批仍由你在应用中完成。",
+                    "addressLabel": "服务器地址",
+                    "configLabel": "助手的配置",
+                    "keyPlaceholder": "将 {placeholder} 替换为你的一个 API 密钥。密钥只在创建时显示一次。",
+                    "keyFilledIn": "你的新密钥已填好。请在关闭窗口前复制。",
+                    "organization": "助手在组织 {slug} 中工作。如需使用个人工作区，请将 {header} 的值改为 {personal}。",
+                    "personal": "助手在你的个人工作区中工作。要连接到某个组织，请在该组织中打开此页面。",
+                    "copy": "复制配置",
+                    "copied": "已复制",
+                    "copyFailed": "无法复制。请选中文本并手动复制。",
+                    "guide": "设置指南"
                 }
             },
             "everGauzy": {
@@ -6887,6 +7473,54 @@
                 "noAnswer": {
                     "nothingChanged": "账单服务目前无法访问。未做任何更改。请几分钟后重试。",
                     "mayHaveChanged": "账单服务未及时响应。更改可能已经生效，因此请先查看您的账单页面，然后再重试。"
+                }
+            },
+            "creditPriceList": {
+                "title": "价目表",
+                "subtitle": "一个积分能买到什么，以及每种调用的费用。此页面不能购买任何内容。",
+                "link": "查看一个积分能买到什么",
+                "loadError": "无法加载价目表。",
+                "version": "版本 {version}，自 {date} 起生效",
+                "versionOnly": "版本 {version}",
+                "rateTitle": "一个积分的价值",
+                "daily": "每天免费：{credits}",
+                "dailyHint": "这些积分每天都会加到您的余额中，且不会过期。",
+                "packsTitle": "积分包",
+                "pricesTitle": "每种调用的费用",
+                "reference": "下面的固定价格仅供参考，并非实际扣费。每次运行按提供商的实际费用折算成积分扣除。",
+                "charged": "下面的固定价格就是实际扣费。缓存结果或失败的调用不收费。",
+                "conversion": "当提供商对一次调用收取 {amount} 时，会扣除 {credits}。",
+                "conversionWithMargin": "当提供商对一次调用收取 {amount} 时，会扣除 {credits}，其中包含 {margin}% 的服务加成。",
+                "providerCost": "按提供商的收费",
+                "ownAccounts": "使用您自己的密钥或在您自己的电脑上进行的调用从不消耗积分。",
+                "earlierVersions": "在早期版本下进行的调用保留当时的价格。",
+                "modelCosts": "查看每个模型花了您多少",
+                "searchLabel": "搜索价目表",
+                "noMatch": "价目表中没有与“{query}”匹配的内容。",
+                "clearSearch": "清除搜索",
+                "retry": "重试",
+                "credits": "{count, plural, other {# 积分}}",
+                "groups": {
+                    "research": "研究",
+                    "data": "数据",
+                    "tools": "工具",
+                    "models": "模型",
+                    "hosting": "托管",
+                    "other": "其他"
+                },
+                "calls": {
+                    "webSearch": "网页搜索",
+                    "pageContent": "读取页面",
+                    "screenshot": "屏幕截图",
+                    "metrics": "从已连接的服务读取数据",
+                    "toolCall": "使用已连接的工具",
+                    "managedModels": "平台提供的模型"
+                },
+                "per": {
+                    "query": "每次搜索",
+                    "page": "每页",
+                    "capture": "每张截图",
+                    "call": "每次调用"
                 }
             },
             "usage": {
@@ -7693,6 +8327,36 @@
                     "missingName": "请为账户命名。",
                     "providerGone": "此提供商已不再安装。",
                     "generic": "操作未成功，请重试。"
+                }
+            },
+            "modelDefaults": {
+                "title": "默认模型",
+                "help": "没有自选模型的智能体会使用它。如果 Work 有自己的 AI 提供商，则由该提供商回答。",
+                "none": "尚未设置默认模型。每个 AI 提供商使用其自身设置中的模型。",
+                "readOnly": "只有工作区管理员可以更改默认模型。",
+                "provider": "AI 提供商",
+                "providerPlaceholder": "选择 AI 提供商",
+                "model": "模型",
+                "modelNeedsProvider": "请先选择 AI 提供商。",
+                "modelNeeded": "请选择提供商和模型后再保存。",
+                "unverified": "在 {provider} 的列表中找不到 {model}。请检查拼写：智能体无法使用不存在的模型。",
+                "providerGone": "此 AI 提供商已不再安装。请选择其他提供商。",
+                "noProviders": "尚未安装任何 AI 提供商，因此还没有可选的模型。",
+                "providersError": "无法读取 AI 提供商列表，因此现在无法更改默认模型。",
+                "save": "保存默认模型",
+                "discard": "放弃更改",
+                "clear": "使用提供商自身的设置",
+                "saved": "默认模型已保存。智能体从下一次运行开始使用它。",
+                "cleared": "已移除默认模型。每个 AI 提供商重新使用其自身设置中的模型。",
+                "loadError": {
+                    "title": "无法加载默认模型",
+                    "body": "您的智能体不受影响，会继续使用现有的模型。"
+                },
+                "retry": "重试",
+                "errors": {
+                    "notAllowed": "未保存任何内容：只有工作区管理员可以更改默认模型。",
+                    "providerGone": "未保存任何内容：此 AI 提供商已不再安装。请选择其他提供商。",
+                    "generic": "无法保存更改。您的选择仍在这里，请重试。"
                 }
             },
             "repositories": {
@@ -8928,6 +9592,7 @@
                 "schedule": "计划",
                 "history": "历史记录",
                 "comparisons": "比较",
+                "skills": "技能",
                 "plugins": "插件",
                 "deploy": "部署",
                 "members": "成员",
@@ -9227,6 +9892,9 @@
                     "notConfigured": "连接分析服务后可查看",
                     "notDeployed": "部署后可查看",
                     "notGenerated": "生成后可查看",
+                    "readFailed": "无法读取。请重新加载页面",
+                    "organizationMissing": "该公司还没有组织",
+                    "keptBySite": "您的网站自行保存其用户。查看网站活动",
                     "unavailable": "不可用"
                 }
             },
@@ -9574,6 +10242,39 @@
                     "failed": "未能更改：{count}。它们仍处于选中状态，您可以重试。",
                     "notChanged": "未能更改的项目：{count}"
                 },
+                "runs": {
+                    "more": "更多",
+                    "close": "关闭",
+                    "busy": "未开始：此 Work 已在运行该操作，或 Work 正在生成。请在其结束后重试。",
+                    "openActivity": "打开活动",
+                    "noScreenshotPlugin": "此 Work 没有启用截图插件，因此无法获取图片。请在“插件”中启用一个，然后重试。",
+                    "openPlugins": "打开插件",
+                    "notStarted": "未能开始。",
+                    "started": "已开始。结束后可在“活动”中查看结果。"
+                },
+                "pictures": {
+                    "title": "获取缺少的图片",
+                    "description": "为每个没有图片的项目截取其网页，并保存到该项目。已有的图片保持不变。",
+                    "noneMissing": "所有带来源 URL 的项目都已有图片。",
+                    "start": "获取缺少的图片（{count}）",
+                    "running": "正在获取图片。项目较多时需要一些时间。您可以关闭此窗口并继续工作。",
+                    "menuRunning": "正在获取图片...",
+                    "saved": "新增图片的项目：{count}",
+                    "noneSaved": "没有添加任何图片。",
+                    "failed": "未能获取图片的项目：{count}",
+                    "stoppedEarly": "由于连续多个项目失败，操作提前停止。请在“插件”中检查截图插件，或稍后重试。",
+                    "broken": "图片获取中断。此前已保存的图片仍在各自的项目中。",
+                    "show": "显示图片"
+                },
+                "links": {
+                    "title": "查找项目之间的关联",
+                    "description": "读取每个项目的网页，并添加其中提到的其他产品的关联，例如替代品和集成。已有的关联保持不变。",
+                    "which": "哪些项目",
+                    "onlyMissing": "仅没有关联的项目（{count}）",
+                    "all": "所有项目（{count}）",
+                    "credits": "AI 会读取每个网页，这会消耗 AI 额度。",
+                    "start": "查找关联（{count}）"
+                },
                 "editDetails": {
                     "title": "编辑详情",
                     "description": "更正名称、描述、分类、链接、品牌或图片。页面地址保持不变，因此指向它的链接仍然有效。",
@@ -9673,8 +10374,8 @@
                 },
                 "price": {
                     "label": "价格（可选）",
-                    "placeholder": "$24.00",
-                    "help": "按您填写的内容显示，例如 $24.00。也可以填写“Price on request”。最多 40 个字符。",
+                    "placeholder": "{amount}",
+                    "help": "按您填写的内容显示，例如 {amount}。也可以填写“Price on request”。最多 40 个字符。",
                     "edit": "编辑价格",
                     "editDescription": "商店会在产品上显示此价格。留空则移除价格。"
                 },
@@ -10222,7 +10923,14 @@
                         "failed": "失败",
                         "expired": "已过期",
                         "withdrawn": "已撤回"
-                    }
+                    },
+                    "checks": {
+                        "passing": "检查已通过",
+                        "failing": "检查未通过",
+                        "pending": "检查正在运行",
+                        "waiting_for_maintainers": "等待维护者启动检查"
+                    },
+                    "trackingStopped": "已停止跟踪：这里 90 天没有任何动静。"
                 }
             },
             "appUpstream": {
@@ -10450,59 +11158,59 @@
                     },
                     "blueprint": {
                         "title": "Blueprint",
-                        "follows": "Follows the {id} Blueprint, version {version}.",
-                        "none": "This App Work follows no Blueprint.",
-                        "applyLabel": "Blueprint id",
-                        "apply": "Apply a Blueprint",
-                        "applyFailed": "The Blueprint could not be applied ({code}).",
-                        "upgradeAvailable": "Version {version} of this Blueprint is available.",
-                        "breaking": "Breaking",
-                        "reviewUpgrade": "Review upgrade",
-                        "dismiss": "Dismiss",
-                        "runPending": "Preparing the pull request…",
-                        "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
-                        "proposalApply": "Pull request #{number} applies version {version}",
-                        "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
+                        "follows": "遵循 Blueprint {id}，版本 {version}。",
+                        "none": "此 App Work 未遵循任何 Blueprint。",
+                        "applyLabel": "Blueprint ID",
+                        "apply": "应用 Blueprint",
+                        "applyFailed": "无法应用该 Blueprint（{code}）。",
+                        "upgradeAvailable": "此 Blueprint 有新版本 {version} 可用。",
+                        "breaking": "不兼容",
+                        "reviewUpgrade": "查看升级",
+                        "dismiss": "关闭",
+                        "runPending": "正在准备拉取请求…",
+                        "proposalUpgrade": "拉取请求 #{number} 升级到版本 {version}",
+                        "proposalApply": "拉取请求 #{number} 应用版本 {version}",
+                        "baseUnknown": "无法读取您之前应用的版本，因此每处差异都按冲突处理，并保留了您的值。",
                         "conflicts": "{count, plural, other {# 个冲突：已保留您的值。}}",
-                        "noConflicts": "No conflicts: nothing you changed is touched.",
-                        "proposed": "the Blueprint proposes {value}",
-                        "unchanged": "Your App spec already matches the latest Blueprint version.",
-                        "runFailed": "The last Blueprint run could not open a pull request ({code}).",
+                        "noConflicts": "没有冲突：您更改过的内容都不会被改动。",
+                        "proposed": "Blueprint 建议 {value}",
+                        "unchanged": "您的 App spec 已与最新的 Blueprint 版本一致。",
+                        "runFailed": "上次 Blueprint 运行未能打开拉取请求（{code}）。",
                         "match": {
-                            "manifest": "Listed",
-                            "alias": "Listed",
-                            "fork": "Fork of a listed app",
-                            "probe": "Unlisted",
-                            "explicit": "Chosen for this repository",
-                            "file": "From the file"
+                            "manifest": "已收录",
+                            "alias": "已收录",
+                            "fork": "已收录应用的分支",
+                            "probe": "未收录",
+                            "explicit": "为此存储库选定",
+                            "file": "来自文件"
                         },
                         "refusal": {
-                            "blueprintNotFound": "No Blueprint has that id.",
-                            "blueprintVersionNotFound": "That Blueprint version could not be found.",
-                            "blueprintAlreadyApplied": "This App Work already follows a Blueprint. Upgrade it instead.",
-                            "applyInProgress": "A Blueprint run is already in progress for this App Work.",
-                            "noBlueprint": "This App Work follows no Blueprint.",
-                            "noUpgrade": "That version is not newer than the one applied.",
-                            "notAnAppWork": "This Work is not an App Work.",
-                            "catalogUnavailable": "The Blueprint repositories cannot be read right now. Please try again later.",
-                            "dependenciesUnavailable": "Blueprint upgrades are not available on this instance.",
-                            "notFound": "This App Work could not be found.",
-                            "throttled": "Blueprint runs are limited to 5 an hour per App Work. Please try again later.",
-                            "forbidden": "You do not have permission to change this App Work.",
-                            "unknown": "Something went wrong. Please try again."
+                            "blueprintNotFound": "没有使用该 ID 的 Blueprint。",
+                            "blueprintVersionNotFound": "找不到该 Blueprint 版本。",
+                            "blueprintAlreadyApplied": "此 App Work 已遵循一个 Blueprint。请改为升级它。",
+                            "applyInProgress": "此 App Work 已有 Blueprint 正在运行。",
+                            "noBlueprint": "此 App Work 未遵循任何 Blueprint。",
+                            "noUpgrade": "该版本并不比已应用的版本新。",
+                            "notAnAppWork": "此 Work 不是 App Work。",
+                            "catalogUnavailable": "目前无法读取 Blueprint 存储库。请稍后重试。",
+                            "dependenciesUnavailable": "此实例不支持 Blueprint 升级。",
+                            "notFound": "找不到此 App Work。",
+                            "throttled": "每个 App Work 每小时最多运行 5 次 Blueprint。请稍后重试。",
+                            "forbidden": "您没有权限更改此 App Work。",
+                            "unknown": "出现问题，请重试。"
                         },
                         "dialog": {
-                            "applyTitle": "Apply the {id} Blueprint",
-                            "applyBody": "Ever Works composes the Blueprint into this App Work’s App spec.",
-                            "upgradeTitle": "Upgrade the {id} Blueprint to {version}",
-                            "upgradeBody": "From version {from} to version {version}.",
-                            "pointPullRequest": "A pull request is opened on the App’s repository. Only .works/works.yml changes.",
-                            "pointKept": "Values you changed are kept, never overwritten. Every conflict is listed in the pull request.",
-                            "pointMerge": "Nothing takes effect until you merge the pull request.",
-                            "breaking": "This is a major version bump. Read the pull request before you merge it.",
-                            "cancel": "Cancel",
-                            "confirmApply": "Open the pull request",
-                            "confirmUpgrade": "Open the pull request"
+                            "applyTitle": "应用 Blueprint {id}",
+                            "applyBody": "Ever Works 会将 Blueprint 合入此 App Work 的 App spec。",
+                            "upgradeTitle": "将 Blueprint {id} 升级到 {version}",
+                            "upgradeBody": "从版本 {from} 到版本 {version}。",
+                            "pointPullRequest": "将在应用的存储库中打开一个拉取请求。只有 .works/works.yml 会更改。",
+                            "pointKept": "您更改过的值会保留，绝不会被覆盖。每个冲突都会列在拉取请求中。",
+                            "pointMerge": "在您合并拉取请求之前，任何更改都不会生效。",
+                            "breaking": "这是一次主版本升级。合并前请先阅读拉取请求。",
+                            "cancel": "取消",
+                            "confirmApply": "打开拉取请求",
+                            "confirmUpgrade": "打开拉取请求"
                         }
                     }
                 },
@@ -10640,6 +11348,8 @@
                 "deleteAppWorkloadsNote": "应用将被停止并从 {target} 移除。除非您另行选择，否则已存储的数据会保留。",
                 "deleteAppStoredData": "同时删除已存储的数据",
                 "deleteAppStoredDataHelper": "删除应用的卷和数据库。此操作无法撤销。",
+                "deleteAppStoredDataRecordedDelete": "已存储的数据也会被删除。这是在此次移除开始时选择的，现在无法更改。",
+                "deleteAppStoredDataRecordedKeep": "已存储的数据会保留。这是在此次移除开始时选择的，现在无法更改。",
                 "deleteAppStoredDataTypeToConfirm": "输入 {slug} 以确认",
                 "deleteAppWorkloadsNotRemoved": "App Work 已删除，但无法从 {target} 移除其应用：{reason}",
                 "deleteAppFork": "同时删除我在 GitHub 上的复刻 {fullName}",
@@ -10649,6 +11359,7 @@
                 "deleteAppLinkNote": "已关联的仓库 {fullName} 绝不会被删除。",
                 "deleteAppRepositoryNotOurs": "{fullName} 不是由此 Work 创建的，因此无法从这里删除。",
                 "deleteAppTargetNone": "无",
+                "deleteAppTargetUnreadable": "无法读取此应用的运行位置，因此无法在此选择删除其已存储的数据，数据会保留。请关闭此对话框并重新打开以再试一次。",
                 "deleteAppTargetYourCluster": "您的集群",
                 "deleteAppTargetEverWorksApps": "Ever Works Apps",
                 "deleteAppPreviewTitle": "正在运行的应用会怎样",
@@ -10766,6 +11477,30 @@
                 "communityPrDisabled": "社区 PR 处理已禁用",
                 "communityPrSettingsUpdated": "社区 PR 设置已更新",
                 "communityPrUpdateFailed": "更新社区 PR 设置失败",
+                "communityPrStatus": {
+                    "loading": "正在读取上次检查…",
+                    "loadFailed": "无法加载上次检查。",
+                    "retry": "重试",
+                    "lastCheck": "上次检查",
+                    "neverChecked": "尚未检查。系统每小时检查一次打开的拉取请求。",
+                    "paused": "此 Work 已暂停，每小时的检查会等到你恢复它之后再进行。",
+                    "added": "目前已添加的项目",
+                    "repository": "代码仓库",
+                    "applyingOff": "此安装已关闭从拉取请求添加项目的功能。拉取请求会保持打开供你审阅，不会添加任何内容。运维此安装的人可以将其开启。",
+                    "checkNow": "立即检查",
+                    "checking": "正在检查…",
+                    "itemsAdded": "{count, plural, other {已添加 # 个项目}}",
+                    "nothingNew": "检查完成，没有新的内容可添加。",
+                    "noAnswer": "检查尚未返回结果，可能仍在运行，请几分钟后再来这里查看。",
+                    "problem": {
+                        "title": "上次检查遇到问题",
+                        "gitConnection": "此 Work 所有者的 Git 连接不存在或已过期。所有者在账户设置中重新连接后，你就可以再次检查。",
+                        "repositoryAccess": "找不到该代码仓库，或已连接的 Git 账户没有写入权限。请核对仓库名称和账户权限，然后再次检查。",
+                        "aiCredits": "AI 提供商的额度已用完，或暂时不再接受请求。请充值额度或选择其他提供商，然后再次检查。",
+                        "aiProvider": "AI 提供商未接受其密钥。请在插件设置中核对密钥，然后再次检查。",
+                        "unknown": "检查过程中出现错误，请几分钟后再次检查。错误内容："
+                    }
+                },
                 "websiteConfig": {
                     "title": "网站配置",
                     "subtitle": "自定义 Work 网站的外观和行为",
@@ -11120,19 +11855,19 @@
                     "defaultsDescription": "此 Work 下的每个任务都会继承。ID 相同的任务检查会覆盖对应的默认检查。",
                     "defaultsSave": "保存默认检查",
                     "appChecks": {
-                        "title": "App checks on your machines",
-                        "subtitle": "The checks this app's App spec declares. A Fleet node runs a check only once you admit its exact command for your machines; until then it is reported Not admitted and the gate is never green because of it.",
-                        "loading": "Loading the App spec checks…",
-                        "loadFailed": "The App spec checks could not be loaded. Try again later.",
-                        "empty": "This App spec declares no checks.",
-                        "required": "required",
-                        "advisory": "advisory",
-                        "admitted": "Admitted",
-                        "notAdmitted": "Not admitted",
-                        "admit": "Admit for my machines",
-                        "admitSaved": "Command admitted for your machines",
-                        "admitFailed": "The command could not be admitted",
-                        "allowListFull": "This Work already admits {max} commands, the most allowed."
+                        "title": "在您的机器上运行的应用检查",
+                        "subtitle": "此应用的 App spec 声明的检查。只有在您允许其确切命令在您的机器上运行后，Fleet 节点才会执行检查。在此之前，它会显示为“未获准”，门禁也不会因它而变绿。",
+                        "loading": "正在加载 App spec 检查…",
+                        "loadFailed": "无法加载 App spec 检查。请稍后重试。",
+                        "empty": "此 App spec 未声明任何检查。",
+                        "required": "必填",
+                        "advisory": "仅供参考",
+                        "admitted": "已获准",
+                        "notAdmitted": "未获准",
+                        "admit": "允许在我的机器上运行",
+                        "admitSaved": "已允许该命令在您的机器上运行",
+                        "admitFailed": "无法允许该命令",
+                        "allowListFull": "此 Work 已允许 {max} 条命令，达到上限。"
                     }
                 },
                 "externalRefs": {
@@ -11183,6 +11918,26 @@
                     "saved": "导入和导出设置已保存",
                     "saveFailed": "无法保存设置",
                     "loadFailed": "无法加载导入和导出设置"
+                },
+                "repositoryNameCheck": {
+                    "action": "检查是否有新名称",
+                    "moved": "该仓库现在是 {current}，此 Work 已随之更新。之前是 {previous}。",
+                    "reconnected": "{current} 的名称未变。此 Work 现在使用涵盖该仓库的 GitHub App 安装。",
+                    "unchanged": "GitHub 仍在使用名称 {current}。无需更改。",
+                    "notAllowed": "只有此 Work 的所有者、管理员或编辑者可以检查名称。",
+                    "failed": "检查未完成。请过几分钟再试。",
+                    "runHint": "该仓库在 GitHub 上是否已重命名或转移？此 Work 可以随之更新。",
+                    "runAgain": "请重新运行该任务。",
+                    "refusals": {
+                        "workNotFound": "此 Work 已不存在。请重新加载页面。",
+                        "notGithub": "只有 GitHub 仓库才能随新名称更新。",
+                        "noLinkedRepository": "此 Work 没有关联的 GitHub 仓库。",
+                        "repositoryNotFound": "GitHub 没有向此 Work 的所有者显示 {previous}。该仓库可能已被删除，或者所有者的 GitHub 账户没有访问权限。请在 GitHub 上检查访问权限，然后重试。",
+                        "repositoryIdMismatch": "名称 {previous} 现在属于另一个仓库，因此未做任何更改。要继续使用您的仓库，请用它的新地址创建一个 Work。",
+                        "invalidRepositoryName": "GitHub 返回了无法使用的名称，因此未做任何更改。请稍后重试。",
+                        "installationNoLongerCovers": "Ever Works GitHub App 不再涵盖 {previous}。请为现在拥有该仓库的账户安装它，然后再次检查。",
+                        "lookupFailed": "目前无法向 GitHub 查询，因此未做任何更改。请过几分钟再试。"
+                    }
                 }
             },
             "deploy": {
@@ -11222,6 +11977,45 @@
                             "title": "状态未知",
                             "message": "近期还没有部署。"
                         }
+                    }
+                },
+                "history": {
+                    "title": "部署历史",
+                    "description": "此网站最近的部署，最新的在前。",
+                    "loading": "正在加载部署…",
+                    "empty": "此网站还没有部署记录。",
+                    "loadFailed": "无法加载部署记录。您的网站不受影响。",
+                    "tryAgain": "重试",
+                    "showMore": "显示更多",
+                    "results": {
+                        "online": "已上线",
+                        "failed": "失败",
+                        "timedOut": "超时",
+                        "canceled": "已取消",
+                        "inProgress": "进行中",
+                        "unknown": "结果未知"
+                    },
+                    "places": {
+                        "ownCluster": "{provider}，自有集群",
+                        "sharedCluster": "{provider}，Ever Works 共享集群",
+                        "internalCluster": "{provider}，Ever Works 内部集群",
+                        "ownAccount": "{provider}，自有账户",
+                        "platformAccount": "{provider}，Ever Works 账户"
+                    },
+                    "starts": {
+                        "person": "由 {name} 启动",
+                        "byHand": "手动启动",
+                        "schedule": "按计划启动",
+                        "contentChange": "内容更改后启动",
+                        "templateUpdate": "模板更新后启动"
+                    },
+                    "notes": {
+                        "buildNotStarted": "GitHub 没有开始构建网站。请检查您的 GitHub 连接，然后重新部署。",
+                        "reported": "部署因错误而结束。报告的内容：",
+                        "noReason": "部署因错误而结束，没有报告原因。构建日志位于 GitHub 上网站仓库的 Actions 中。",
+                        "timedOut": "网站响应之前，平台停止了等待。网站可能在之后上线：请打开网站查看，或重新部署。",
+                        "canceled": "已停止，或被更新的部署取代。",
+                        "unknown": "没有记录此次部署的结果。请打开网站查看，或重新部署。"
                     }
                 },
                 "noProviderAlert": {
@@ -11983,6 +12777,30 @@
                         "documentTitle": "写作风格",
                         "outline": "## 语法和时态\n\n## 格式\n"
                     }
+                },
+                "companyDocuments": {
+                    "title": "公司文档",
+                    "lead": "您的组织为其所有 Work 发布这些文档。请选择此 Work 如何使用它们。",
+                    "count": "{count, plural, =0 {没有公司文档} other {# 个公司文档}}",
+                    "modes": {
+                        "inherit": "使用公司文档",
+                        "override": "仅使用此 Work 的文档",
+                        "disabled": "都不使用"
+                    },
+                    "explain": {
+                        "inherit": "AI 会在此 Work 自己的文档之后阅读公司的文档。此 Work 在同一地址的文档会取代公司的文档。",
+                        "override": "AI 只阅读此 Work 中属于此类型的文档。",
+                        "disabled": "此类型的文档不会自动提供给 AI，此 Work 自己的文档也不例外。"
+                    },
+                    "explainSeo": {
+                        "inherit": "公司的文档会列在此 Work 中，但不会自动提供给 AI。",
+                        "override": "这里只列出此 Work 自己的文档。"
+                    },
+                    "readOnly": "只有可以编辑此 Work 的人才能更改此项。",
+                    "saved": "已保存",
+                    "loadFailed": "无法加载这些设置。请重新加载页面后重试。",
+                    "errorForbidden": "您已无法编辑此 Work，因此未做任何更改。请向其所有者申请访问权限。",
+                    "errorFailed": "未能保存，也没有任何更改。请稍后重试。"
                 }
             },
             "runsSummary": {
@@ -12377,6 +13195,8 @@
                     "savedNoExpiry": "拉取令牌已保存。它不会过期。",
                     "tokenSet": "已保存拉取令牌。粘贴新令牌即可替换。",
                     "expiringSoon": "拉取令牌将于 {date} 过期。请在此之前添加新令牌。",
+                    "expired": "拉取令牌已于 {date} 过期。您的集群无法再用它下载此应用的镜像。请添加新令牌。",
+                    "addNew": "添加新令牌",
                     "viewerDisabled": "您需要编辑权限才能执行此操作。",
                     "failed": "无法保存拉取令牌。请重试。"
                 },
@@ -12727,55 +13547,55 @@
                         "failed": "无法保存该值。请重试。"
                     },
                     "import": {
-                        "open": "Import .env",
-                        "title": "Import a .env file",
-                        "description": "Paste the contents of a .env file, or pick one. Only names the App spec declares are imported, and generated values are never overwritten. Values are sent once and never shown again.",
-                        "pasteLabel": "Contents",
-                        "fileLabel": "Or pick a file:",
-                        "preview": "Preview changes",
+                        "open": "导入 .env",
+                        "title": "导入 .env 文件",
+                        "description": "粘贴 .env 文件的内容，或选择一个文件。只会导入 App spec 声明的名称，自动生成的值绝不会被覆盖。值只发送一次，之后不再显示。",
+                        "pasteLabel": "内容",
+                        "fileLabel": "或选择文件：",
+                        "preview": "预览更改",
                         "import": "{count, plural, =0 {没有可导入的内容} other {导入 # 项更改}}",
-                        "cancel": "Cancel",
+                        "cancel": "取消",
                         "imported": "{count, plural, =0 {没有更改} other {已导入 # 个值}}",
-                        "failed": "Couldn't import: {reason}",
-                        "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
-                        "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
-                        "line": "line {line}",
+                        "failed": "无法导入：{reason}",
+                        "summary": "新增 {add} · 替换 {replace} · 移除 {remove} · 拒绝 {refused}",
+                        "undeclared": "App spec 未声明 {names}。移除这些行即可导入其余内容。",
+                        "line": "第 {line} 行",
                         "actions": {
-                            "add": "will be added",
-                            "replace": "will replace the stored value",
-                            "remove": "will remove the stored value",
-                            "skipped": "skipped",
-                            "refused": "refused"
+                            "add": "将被添加",
+                            "replace": "将替换已存储的值",
+                            "remove": "将移除已存储的值",
+                            "skipped": "已跳过",
+                            "refused": "已拒绝"
                         },
                         "refusals": {
-                            "undeclaredName": "Some lines name values the App spec doesn't declare. Remove them and try again.",
-                            "specUnavailable": "This app has no usable App spec yet.",
-                            "secureStorageUnavailable": "Secure storage isn't configured on this installation, so values can't be saved.",
-                            "storeUnavailable": "The environment store isn't available right now. Nothing was changed.",
-                            "tooLarge": "This file is larger than 1 MiB.",
-                            "tooMany": "This file has more lines than allowed.",
-                            "forbidden": "You need edit access to this App to import values.",
-                            "invalid": "This isn't a .env file Ever Works can read."
+                            "undeclaredName": "有些行中的值未在 App spec 中声明。请移除后重试。",
+                            "specUnavailable": "此应用还没有可用的 App spec。",
+                            "secureStorageUnavailable": "此安装未配置安全存储，因此无法保存值。",
+                            "storeUnavailable": "环境存储目前不可用。未做任何更改。",
+                            "tooLarge": "此文件大于 1 MiB。",
+                            "tooMany": "此文件的行数超出允许范围。",
+                            "forbidden": "您需要此应用的编辑权限才能导入值。",
+                            "invalid": "这不是 Ever Works 能读取的 .env 文件。"
                         }
                     },
                     "rotate": {
-                        "open": "Rotate",
-                        "aria": "Rotate {name}",
-                        "title": "Rotate {name}?",
-                        "description": "Ever Works generates a fresh value. The app uses it from its next Deployment.",
-                        "warning": "Data the app encrypted or signed with the current value may become unreadable, and sessions or tokens made with it stop working. This can't be undone.",
-                        "typeToConfirm": "Type {name} to confirm",
-                        "confirm": "Rotate",
-                        "cancel": "Cancel",
-                        "rotated": "{name} rotated.",
-                        "failed": "Couldn't rotate: {reason}",
+                        "open": "轮换",
+                        "aria": "轮换 {name}",
+                        "title": "轮换 {name}？",
+                        "description": "Ever Works 会生成一个新值。应用将从下一次部署开始使用它。",
+                        "warning": "应用用当前值加密或签名的数据可能无法再读取，用它创建的会话或令牌也会失效。此操作无法撤销。",
+                        "typeToConfirm": "输入 {name} 以确认",
+                        "confirm": "轮换",
+                        "cancel": "取消",
+                        "rotated": "{name} 已轮换。",
+                        "failed": "无法轮换：{reason}",
                         "refusals": {
-                            "mismatch": "The name you typed doesn't match.",
-                            "notGenerated": "This value isn't generated, so it can't be rotated.",
-                            "generatorUnavailable": "This value's generator isn't available on this installation.",
-                            "secureStorageUnavailable": "Secure storage isn't configured on this installation.",
-                            "rateLimited": "Too many rotations. Try again later.",
-                            "forbidden": "You need edit access to this App to rotate values."
+                            "mismatch": "您输入的名称不匹配。",
+                            "notGenerated": "此值不是自动生成的，因此无法轮换。",
+                            "generatorUnavailable": "此安装上没有该值的生成器。",
+                            "secureStorageUnavailable": "此安装未配置安全存储。",
+                            "rateLimited": "轮换次数过多。请稍后再试。",
+                            "forbidden": "您需要此应用的编辑权限才能轮换值。"
                         }
                     }
                 },
@@ -12812,214 +13632,214 @@
                     },
                     "deleteDataOwnerOnly": "只有 Work 所有者可以删除这些数据。",
                     "configure": {
-                        "open": "Configure",
-                        "aria": "Configure {kind}",
-                        "title": "Configure {kind}",
-                        "description": "Choose where it runs and give its settings. Secret settings are sent once and never shown again.",
-                        "provider": "Provider",
-                        "size": "Volume size (GiB)",
-                        "sizeHint": "Leave empty to use the default size.",
-                        "sizeGrowOnly": "Currently {size} GiB. A volume can only grow.",
-                        "sizeTooSmall": "The size must be a whole number of at least {size} GiB.",
-                        "required": "required",
-                        "stored": "A value is set.",
-                        "secretStored": "A value is stored. Type a new one to replace it, or leave this empty to keep it.",
-                        "save": "Save and provision",
-                        "cancel": "Cancel",
-                        "saved": "{kind}: settings saved. A new provisioning attempt is scheduled.",
-                        "failed": "Couldn't save: {reason}",
+                        "open": "配置",
+                        "aria": "配置 {kind}",
+                        "title": "配置 {kind}",
+                        "description": "选择它的运行位置并填写设置。机密设置只发送一次，之后不再显示。",
+                        "provider": "提供商",
+                        "size": "卷大小（GiB）",
+                        "sizeHint": "留空则使用默认大小。",
+                        "sizeGrowOnly": "当前为 {size} GiB。卷只能扩大。",
+                        "sizeTooSmall": "大小必须是不小于 {size} GiB 的整数。",
+                        "required": "必填",
+                        "stored": "已设置一个值。",
+                        "secretStored": "已存储一个值。输入新值即可替换，留空则保留。",
+                        "save": "保存并预配",
+                        "cancel": "取消",
+                        "saved": "{kind}：设置已保存。已安排新的预配尝试。",
+                        "failed": "无法保存：{reason}",
                         "refusals": {
-                            "providerNotSupported": "That provider can't serve this dependency here.",
-                            "sizeShrink": "A volume can't be made smaller.",
-                            "secureStorageUnavailable": "Secure storage isn't configured on this installation, so settings can't be saved.",
-                            "notDeclared": "The App spec doesn't declare this dependency.",
-                            "forbidden": "You need edit access to this App to configure dependencies.",
-                            "invalid": "Check the settings and try again.",
-                            "leaseHeld": "This dependency is being provisioned right now. Try again in a moment."
+                            "providerNotSupported": "该提供方无法在此处提供此依赖项。",
+                            "sizeShrink": "卷无法缩小。",
+                            "secureStorageUnavailable": "此安装未配置安全存储，因此无法保存设置。",
+                            "notDeclared": "App spec 未声明此依赖项。",
+                            "forbidden": "您需要此应用的编辑权限才能配置依赖项。",
+                            "invalid": "请检查设置后重试。",
+                            "leaseHeld": "此依赖项正在预配中。请稍后重试。"
                         }
                     }
                 },
                 "ownerRequired": "只有 Work 所有者可以执行此操作。",
                 "ownerConfirmCluster": "此集群连接由其他成员保存，因此 Work 所有者需要部署一次以进行确认。",
                 "live": {
-                    "title": "Running now",
-                    "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
-                    "observed": "Observed",
-                    "observedRecently": "Checked in the last few minutes",
-                    "refresh": "Refresh",
-                    "refreshIn": "Refresh in {seconds}s",
-                    "runSmoke": "Run smoke checks",
-                    "notDispatched": "No isolated worker is available to run this right now.",
-                    "refreshQueued": "Refreshing the status…",
-                    "smokeQueued": "Smoke checks started.",
-                    "refreshWait": "Refresh is allowed once every 15 seconds. Try again in {seconds}s.",
-                    "actionFailed": "Couldn't do that: {reason}",
+                    "title": "正在运行",
+                    "notObserved": "尚未读取集群状态。请刷新以读取。",
+                    "observed": "读取时间",
+                    "observedRecently": "最近几分钟内已检查",
+                    "refresh": "刷新",
+                    "refreshIn": "{seconds} 秒后可刷新",
+                    "runSmoke": "运行冒烟检查",
+                    "notDispatched": "目前没有可用的隔离 worker 来运行此操作。",
+                    "refreshQueued": "正在刷新状态…",
+                    "smokeQueued": "冒烟检查已开始。",
+                    "refreshWait": "每 15 秒只能刷新一次。请在 {seconds} 秒后重试。",
+                    "actionFailed": "无法完成此操作：{reason}",
                     "refusals": {
-                        "notDeployed": "Nothing of this app is deployed right now.",
-                        "paused": "The app is paused. Resume it to run the smoke checks.",
-                        "deployInProgress": "A Deployment is running. Wait for it to finish.",
-                        "deleting": "This App Work is being deleted.",
-                        "forbidden": "You need permission to deploy this app to do that."
+                        "notDeployed": "此应用目前没有任何部署。",
+                        "paused": "应用已暂停。请恢复后再运行冒烟检查。",
+                        "deployInProgress": "部署正在运行。请等待其完成。",
+                        "deleting": "此 App Work 正在被删除。",
+                        "forbidden": "您需要此应用的部署权限才能执行此操作。"
                     },
                     "requests": {
-                        "refresh": "Status refresh",
-                        "job": "Run of {name}",
-                        "smoke": "Smoke checks",
-                        "inFlight": "{what} — in progress",
-                        "failed": "{what} failed ({code})"
+                        "refresh": "状态刷新",
+                        "job": "运行 {name}",
+                        "smoke": "冒烟检查",
+                        "inFlight": "{what}：进行中",
+                        "failed": "{what} 失败（{code}）"
                     },
-                    "components": "Components",
-                    "smoke": "Smoke checks",
-                    "jobs": "Jobs",
-                    "cron": "Scheduled calls",
-                    "noSnapshot": "The cluster hasn't been observed yet."
+                    "components": "组件",
+                    "smoke": "冒烟检查",
+                    "jobs": "作业",
+                    "cron": "计划调用",
+                    "noSnapshot": "尚未读取集群状态。"
                 },
                 "components": {
-                    "empty": "No components are running.",
-                    "caption": "Components and their replicas",
-                    "name": "Component",
-                    "ready": "Ready",
-                    "restarts": "Restarts",
-                    "lastStop": "Last stop",
-                    "logs": "Logs",
-                    "logsAria": "Logs of {name}",
+                    "empty": "没有正在运行的组件。",
+                    "caption": "组件及其副本",
+                    "name": "组件",
+                    "ready": "就绪",
+                    "restarts": "重启次数",
+                    "lastStop": "上次停止",
+                    "logs": "日志",
+                    "logsAria": "{name} 的日志",
                     "roles": {
-                        "web": "web",
+                        "web": "Web",
                         "worker": "worker"
                     },
                     "readyOf": "{ready}/{desired}",
-                    "oomRecent": "out of memory in the last 24 hours"
+                    "oomRecent": "过去 24 小时内内存不足"
                 },
                 "smoke": {
-                    "none": "No smoke checks have run on this Deployment yet.",
-                    "inCluster": "Inside",
-                    "public": "Public",
-                    "hairpin": "Own address",
+                    "none": "此部署尚未运行冒烟检查。",
+                    "inCluster": "内部",
+                    "public": "公开",
+                    "hairpin": "自身地址",
                     "count": "{label} {passed}/{total}",
                     "isolation": {
-                        "enforced": "Network isolation: enforced",
-                        "notEnforced": "Network isolation: not enforced",
-                        "unknown": "Network isolation: unknown"
+                        "enforced": "网络隔离：已强制执行",
+                        "notEnforced": "网络隔离：未强制执行",
+                        "unknown": "网络隔离：未知"
                     },
                     "classifications": {
-                        "dnsNotPointing": "DNS doesn't point at the cluster yet",
-                        "tlsNotReady": "the certificate isn't ready yet",
-                        "unreachable": "unreachable",
-                        "checkFailed": "the check failed"
+                        "dnsNotPointing": "DNS 尚未指向该集群",
+                        "tlsNotReady": "证书尚未就绪",
+                        "unreachable": "无法访问",
+                        "checkFailed": "检查失败"
                     },
-                    "httpStatus": "answered HTTP {status}",
-                    "failed": "failed"
+                    "httpStatus": "返回 HTTP {status}",
+                    "failed": "失败"
                 },
                 "jobs": {
-                    "empty": "The App spec declares no jobs.",
+                    "empty": "App spec 未声明任何作业。",
                     "when": {
-                        "preDeploy": "before each Deployment",
-                        "firstDeploy": "first Deployment only",
-                        "postDeploy": "after each Deployment"
+                        "preDeploy": "每次部署之前",
+                        "firstDeploy": "仅首次部署",
+                        "postDeploy": "每次部署之后"
                     },
                     "status": {
-                        "succeeded": "Succeeded",
-                        "failed": "Failed",
-                        "timeout": "Timed out",
-                        "running": "Running…",
-                        "queued": "Queued…"
+                        "succeeded": "成功",
+                        "failed": "失败",
+                        "timeout": "已超时",
+                        "running": "正在运行…",
+                        "queued": "排队中…"
                     },
                     "lastRunWithDuration": "{status} · {seconds}s",
-                    "neverRun": "Hasn't run yet",
-                    "exitCode": "exit code {code}",
-                    "logs": "Logs",
-                    "logsAria": "Logs of the {name} job",
-                    "run": "Run now",
-                    "runAria": "Run the {name} job now",
-                    "deployInProgress": "Wait for the current Deployment to finish.",
-                    "active": "A run of this job is still going.",
-                    "notDispatched": "{name}: no isolated worker is available to run it right now.",
-                    "queued": "{name} started.",
-                    "failed": "Couldn't start the job: {reason}",
+                    "neverRun": "尚未运行",
+                    "exitCode": "退出代码 {code}",
+                    "logs": "日志",
+                    "logsAria": "作业 {name} 的日志",
+                    "run": "立即运行",
+                    "runAria": "立即运行作业 {name}",
+                    "deployInProgress": "请等待当前部署完成。",
+                    "active": "此作业仍在运行。",
+                    "notDispatched": "{name}：目前没有可用的隔离 worker 来运行它。",
+                    "queued": "{name} 已启动。",
+                    "failed": "无法启动作业：{reason}",
                     "refusals": {
-                        "jobActive": "A run of this job is still going. Wait for it to finish.",
-                        "deployInProgress": "Wait for the current Deployment to finish, or cancel it.",
-                        "confirmRequired": "Confirm the run first.",
-                        "notDeployed": "Nothing is deployed, so there is no live version to run the job with.",
-                        "deleting": "This App Work is being deleted.",
-                        "invalidName": "That job name isn't valid.",
-                        "forbidden": "You need permission to deploy this app to run its jobs."
+                        "jobActive": "此作业仍在运行。请等待其完成。",
+                        "deployInProgress": "请等待当前部署完成，或将其取消。",
+                        "confirmRequired": "请先确认运行。",
+                        "notDeployed": "尚未部署任何内容，因此没有可用于运行作业的线上版本。",
+                        "deleting": "此 App Work 正在被删除。",
+                        "invalidName": "该作业名称无效。",
+                        "forbidden": "您需要此应用的部署权限才能运行其作业。"
                     },
-                    "runTitle": "Run {name} now?",
-                    "runDescription": "The job runs once, with the image and env of the live version. It can change the app's data — a migration or a seed acts on the real database.",
-                    "firstDeployWarning": "This job is meant to run only on the first Deployment. Running it again can overwrite or duplicate data.",
-                    "confirmCheckbox": "I understand this runs against the live app and its data.",
-                    "cancel": "Cancel",
-                    "runConfirm": "Run"
+                    "runTitle": "立即运行 {name}？",
+                    "runDescription": "作业会使用线上版本的镜像和环境运行一次。它可能更改应用的数据：迁移或初始数据填充会作用于真实数据库。",
+                    "firstDeployWarning": "此作业仅用于首次部署。再次运行可能会覆盖或重复数据。",
+                    "confirmCheckbox": "我了解这会作用于线上应用及其数据。",
+                    "cancel": "取消",
+                    "runConfirm": "运行"
                 },
                 "cron": {
-                    "lastRun": "last run {when}",
-                    "lastSuccess": "last success {when}",
-                    "neverRun": "hasn't run yet"
+                    "lastRun": "上次运行 {when}",
+                    "lastSuccess": "上次成功 {when}",
+                    "neverRun": "尚未运行"
                 },
                 "logs": {
-                    "title": "Logs",
-                    "description": "The last lines of one component or job. Secret values are replaced by their names, and nothing is kept after you close this.",
-                    "noTargets": "Nothing has been observed on the cluster yet, so there are no logs to show.",
-                    "target": "Show logs of",
-                    "components": "Components",
-                    "jobs": "Jobs",
-                    "lines": "Lines",
-                    "previous": "Previous container (after a restart)",
-                    "follow": "Follow",
-                    "refresh": "Refresh",
-                    "loading": "Fetching logs…",
-                    "empty": "No containers were found.",
-                    "noOutput": "No output.",
-                    "truncated": "truncated",
-                    "redacted": "Hidden: {names}",
+                    "title": "日志",
+                    "description": "单个组件或作业的最后几行。机密值会替换为其名称，关闭后不会保留任何内容。",
+                    "noTargets": "尚未从集群读取任何内容，因此没有可显示的日志。",
+                    "target": "显示日志的对象",
+                    "components": "组件",
+                    "jobs": "作业",
+                    "lines": "行数",
+                    "previous": "上一个容器（重启后）",
+                    "follow": "跟随",
+                    "refresh": "刷新",
+                    "loading": "正在获取日志…",
+                    "empty": "未找到容器。",
+                    "noOutput": "没有输出。",
+                    "truncated": "已截断",
+                    "redacted": "已隐藏：{names}",
                     "errors": {
-                        "expired": "These logs expired. Refresh to fetch them again.",
-                        "tooMany": "Too many log requests. Wait a minute and try again.",
-                        "failed": "Couldn't fetch the logs ({code}).",
-                        "timedOut": "The cluster didn't answer in time. Try again.",
-                        "clusterUnreachable": "Ever Works couldn't reach the cluster.",
-                        "workerUnavailable": "No isolated worker is available to fetch logs right now.",
-                        "redactionUnavailable": "The logs can't be shown: the app's secret values couldn't be read to hide them.",
-                        "unsupported": "This target can't show logs.",
-                        "targetNone": "This app runs nowhere yet.",
-                        "unavailable": "Logs can't be fetched on this instance.",
-                        "deleting": "This App Work is being deleted.",
-                        "forbidden": "You need permission to deploy this app to read its logs."
+                        "expired": "这些日志已过期。请刷新以重新获取。",
+                        "tooMany": "日志请求过多。请等待一分钟后重试。",
+                        "failed": "无法获取日志（{code}）。",
+                        "timedOut": "集群未及时响应。请重试。",
+                        "clusterUnreachable": "Ever Works 无法连接到集群。",
+                        "workerUnavailable": "目前没有可用的隔离 worker 来获取日志。",
+                        "redactionUnavailable": "无法显示日志：无法读取应用的机密值以将其隐藏。",
+                        "unsupported": "此目标无法显示日志。",
+                        "targetNone": "此应用尚未在任何地方运行。",
+                        "unavailable": "此实例无法获取日志。",
+                        "deleting": "此 App Work 正在被删除。",
+                        "forbidden": "您需要此应用的部署权限才能查看其日志。"
                     }
                 },
                 "history": {
-                    "title": "History",
-                    "loading": "Reading the history…",
-                    "error": "Couldn't read the history.",
-                    "empty": "No Deployments yet.",
-                    "caption": "Deployments of this app, newest first",
-                    "state": "State",
-                    "trigger": "Started by",
-                    "version": "Version",
-                    "when": "When",
-                    "smoke": "Smoke",
+                    "title": "历史记录",
+                    "loading": "正在读取历史记录…",
+                    "error": "无法读取历史记录。",
+                    "empty": "尚无部署。",
+                    "caption": "此应用的部署，最新的在前",
+                    "state": "状态",
+                    "trigger": "启动方式",
+                    "version": "版本",
+                    "when": "时间",
+                    "smoke": "冒烟",
                     "states": {
-                        "live": "Live",
-                        "failed": "Failed",
-                        "timedOut": "Timed out",
-                        "rolledBack": "Rolled back",
-                        "cancelled": "Cancelled",
-                        "skipped": "Skipped",
-                        "queued": "Queued",
-                        "inProgress": "In progress"
+                        "live": "已上线",
+                        "failed": "失败",
+                        "timedOut": "已超时",
+                        "rolledBack": "已回滚",
+                        "cancelled": "已取消",
+                        "skipped": "已跳过",
+                        "queued": "排队中",
+                        "inProgress": "进行中"
                     },
-                    "current": "current",
+                    "current": "当前",
                     "triggers": {
                         "manual": "部署",
-                        "build": "Build",
-                        "rollback": "Rollback",
-                        "specApplied": "App spec change",
-                        "envChange": "Env change",
-                        "domainChange": "Domain change"
+                        "build": "构建",
+                        "rollback": "回滚",
+                        "specApplied": "App spec 更改",
+                        "envChange": "环境更改",
+                        "domainChange": "域名更改"
                     },
-                    "build": "Build",
-                    "smokeCount": "{passed}/{total} passed"
+                    "build": "构建",
+                    "smokeCount": "{passed}/{total} 通过"
                 }
             },
             "appHealth": {
@@ -14011,6 +14831,21 @@
                     "notSelectable": "暂不可用",
                     "fallbackNote": "正在显示在 GitHub 上找到的 App Blueprint——精选目录当前不可用。"
                 }
+            },
+            "project": {
+                "open": "创建项目",
+                "hint": "只有任务和成员？项目不需要代码仓库，也不需要网站。",
+                "title": "创建项目",
+                "subtitle": "项目包含任务、目标和团队，没有代码仓库，也没有网站。",
+                "nameLabel": "项目名称",
+                "namePlaceholder": "办公室搬迁",
+                "descriptionLabel": "描述（可选）",
+                "descriptionPlaceholder": "要做什么，什么时候完成",
+                "submit": "创建项目",
+                "submitting": "正在创建项目…",
+                "success": "项目“{name}”已创建",
+                "failed": "无法创建项目。你输入的内容还在这里，请重试。",
+                "unavailable": "此安装已关闭项目功能。请联系管理员开启。"
             }
         },
         "gitProvider": {
@@ -14551,6 +15386,31 @@
                 "lockedWhileRunning": "暂停循环后才能更改其 Work。",
                 "saved": "已保存 Work",
                 "saveError": "无法更改 Work"
+            },
+            "workMetrics": {
+                "source": "Work 自身的数据",
+                "countedBy": "统计来源",
+                "openPlugins": "打开 Work 的插件",
+                "analyticsNotConnected": {
+                    "title": "连接分析服务以衡量转化",
+                    "body": "此目标统计其 Work 的转化。请在该 Work 上启用能统计转化的指标插件并填写其设置。在此之前，目标没有数值，也不会记录任何内容。"
+                },
+                "windowNotSupported": {
+                    "title": "无法衡量此统计周期",
+                    "body": "{provider} 可统计转化的周期：{windows}。此目标使用“{window}”。请使用其中一个可统计的周期创建新目标。"
+                },
+                "workMissing": {
+                    "title": "选择要衡量的 Work",
+                    "body": "此目标衡量一个 Work，但尚未选择。请打开“进度日志”标签页并选择 Work。"
+                },
+                "workUnavailable": {
+                    "title": "无法打开此目标的 Work",
+                    "body": "它已被删除，或你不再有访问权限。目标会保留历史记录，但不会获得新的数值。"
+                },
+                "metricUnknown": {
+                    "title": "Work 没有这项数据",
+                    "body": "没有名为“{metric}”的数据。目标可以衡量 Work 的智能体、未完成任务、活跃天数和转化。请使用其中一项创建新目标。"
+                }
             }
         },
         "sidebar": {
@@ -15337,10 +16197,42 @@
                     "loading": "正在加载 Composio 触发器…",
                     "loadFailed": "无法加载触发器",
                     "deleteFailed": "无法删除触发器",
-                    "empty": "还没有触发器。请通过 <code>POST /api/plugins/composio/triggers</code> 创建，相应界面将在后续提供。",
+                    "empty": "还没有触发器。添加一个后，已连接账户中发生的事情（例如收到新邮件）会出现在活动中。",
                     "deliveries": "投递：已接收 {received}，已拒绝 {rejected}",
                     "lastFired": "上次触发：{date}",
-                    "delete": "删除触发器 {name}"
+                    "delete": "删除触发器 {name}",
+                    "add": "添加触发器",
+                    "added": "触发器已添加。它的事件会出现在活动中。",
+                    "webhookSecretMissing": "在下方设置中保存 Webhook 密钥之前，事件会被拒绝。请在您的 Composio 项目中将 Webhook 发送到此地址，并从那里复制密钥：",
+                    "dialog": {
+                        "title": "添加触发器",
+                        "description": "已连接账户中发生的事情会作为事件出现在活动中。规则可以据此创建任务。",
+                        "loadingAccounts": "正在加载已连接的账户…",
+                        "accountsFailed": "无法加载已连接的账户。",
+                        "retry": "重试",
+                        "noAccounts": "还没有已连接的账户。请先连接一个账户，再添加触发器。",
+                        "connectAccount": "连接账户",
+                        "account": "已连接的账户",
+                        "accountPlaceholder": "选择账户",
+                        "loadingEvents": "正在加载事件…",
+                        "eventsFailed": "无法加载此账户的事件。",
+                        "noEvents": "{toolkit} 没有可选择的事件。请选择其他账户。",
+                        "event": "事件",
+                        "eventPlaceholder": "选择事件",
+                        "alreadyAdded": "此事件已有触发器。如需使用其他设置重新添加，请先将其删除。",
+                        "needsWebhookSetup": "只有在该服务中登记了 Webhook 地址后，此事件才会送达。请在您的 Composio 项目中进行设置。",
+                        "optionalSettings": "可选设置",
+                        "listHint": "每行一个值。",
+                        "jsonHint": "请以 JSON 格式填写此值。",
+                        "noChoice": "未设置",
+                        "defaultChoice": "默认值：{value}",
+                        "missing": "请填写此字段。",
+                        "notANumber": "请输入数字。",
+                        "notJson": "这不是有效的 JSON。",
+                        "refused": "触发器未添加。请检查各字段和已连接的账户，然后重试。",
+                        "cancel": "取消",
+                        "save": "添加触发器"
+                    }
                 }
             },
             "clusterSource": {
@@ -15608,6 +16500,34 @@
                 "pinnedDescription": "即使您以后更改默认模板，此 Work 仍将继续使用此模板。"
             },
             "noBlueprintsForKind": "此类 Work 暂无蓝图。"
+        },
+        "workSkills": {
+            "title": "技能",
+            "subtitle": "选择此 Work 遵循的技能。它们适用于您启动或安排的运行，以及此 Work 的智能体。",
+            "subtitleAgentsOnly": "选择此 Work 的智能体遵循的技能。",
+            "attachLabel": "附加技能",
+            "attachPlaceholder": "从您的技能库中选择",
+            "attach": "附加",
+            "attaching": "正在附加…",
+            "attachFailed": "技能未能附加。请重试。",
+            "libraryEmpty": "您的技能库中还没有技能。请先安装或编写一个，然后在此处附加。",
+            "allAttached": "您技能库中的所有技能都已附加到此 Work。",
+            "openLibrary": "打开您的技能",
+            "empty": "此 Work 尚未附加任何技能。",
+            "generation": "生成",
+            "agents": "此 Work 的智能体",
+            "allAgents": "所有智能体",
+            "switchName": "{use}：{skill}",
+            "detach": "分离",
+            "detachSkill": "分离 {skill}",
+            "detachFailed": "技能未能分离。请重试。",
+            "changeFailed": "更改未能保存。请重试。",
+            "switchedOff": "已关闭，因此没有运行会使用它。请打开该技能将其启用。",
+            "waitingForReview": "正在等待您审核，因此尚无运行使用它。请打开该技能进行审核。",
+            "accountTitle": "附加到您的整个账户",
+            "accountHint": "这些技能也适用于此 Work。打开某个技能即可将其分离。",
+            "loadFailed": "此 Work 的技能未能加载。请重试。",
+            "tryAgain": "重试"
         },
         "workPlugins": {
             "title": "Work 插件",
@@ -15904,7 +16824,10 @@
                 "notAvailableYet": "此计划任务暂不支持该操作",
                 "nodeOffline": "计算机处于离线状态",
                 "consentMissing": "该计算机启动时未使用 --manage",
-                "runsOnComputer": "它在一台电脑上以会话方式运行，因此仍由该电脑的智能体负责"
+                "runsOnComputer": "它在一台电脑上以会话方式运行，因此仍由该电脑的智能体负责",
+                "resumeFirst": "已暂停。请先恢复",
+                "workPaused": "Work 已暂停。请先恢复该 Work",
+                "workReadOnly": "你可以查看此 Work，但不能更改"
             },
             "nextReasons": {
                 "paused": "已暂停：节奏保持不变",
@@ -16020,6 +16943,118 @@
             "create": {
                 "button": "创建",
                 "inboundTriggerHint": "用于创建任务的已签名 Webhook"
+            },
+            "workControls": {
+                "updateStarted": "“{name}”正在更新。进度显示在该 Work 中。",
+                "synced": "“{name}”已与其数据仓库同步。",
+                "syncStarted": "“{name}”仍在同步。结果将显示在“活动”中。",
+                "syncRetryLater": "“{name}”上一次同步刚刚失败。请几分钟后重试。",
+                "syncBusy": "“{name}”正在更新。请在完成后重试。",
+                "syncNothing": "“{name}”还没有可同步的数据。",
+                "syncSkipped": "“{name}”未同步。原因显示在“活动”中。",
+                "syncFailed": "“{name}”同步失败。原因显示在“活动”中。",
+                "openActivity": "打开“活动”",
+                "resumeRefused": "无法恢复“{name}”。其计划页面会显示缺少什么。",
+                "planLimit": "你的套餐不允许更多已计划的 Work。请暂停另一个，或更改套餐。",
+                "openSchedule": "打开其计划"
+            },
+            "calendar": {
+                "layout": {
+                    "label": "计划任务的显示方式",
+                    "list": "列表",
+                    "calendar": "日历"
+                },
+                "loading": "正在加载日历…",
+                "failedTitle": "无法加载日历",
+                "failedBody": "没有任何更改，列表仍可使用。请稍后重试。",
+                "emptyWeek": "本周没有任务运行",
+                "emptyMonth": "本月没有任务运行",
+                "nextAt": "下一个计划时间是 {when}。",
+                "nothingNext": "没有任何计划任务有后续时间。",
+                "jump": "跳转到该日期",
+                "times": "{count, plural, other {# 次}}",
+                "more": "还有 {count} 项",
+                "fewer": "收起",
+                "wholeDay": "全天",
+                "hour": "小时",
+                "week": "周",
+                "weekOf": "{day} 所在周",
+                "chipName": "{schedule}，{when}，{outcome}",
+                "outcomes": {
+                    "upcoming": "已计划",
+                    "paused": "已暂停",
+                    "running": "运行中",
+                    "ran": "已运行",
+                    "failed": "失败",
+                    "didNotRun": "未运行",
+                    "unknown": "未知"
+                },
+                "reasons": {
+                    "pausedAtTheTime": "该计划任务已暂停。",
+                    "noAgent": "任务已创建，但没有智能体来运行它。",
+                    "tooManyOpen": "已跳过：该计划任务仍有太多未完成的任务。",
+                    "cancelled": "运行已取消。",
+                    "computerOffline": "计算机当时处于离线状态。",
+                    "stillRunning": "上一次运行尚未结束。",
+                    "syncSkipped": "同步已跳过。可在活动中查看原因。"
+                },
+                "unknownBody": "没有记录说明它是否运行过。",
+                "plannedFor": "计划时间：{when}",
+                "openSchedule": "打开计划任务",
+                "openRun": "打开运行记录",
+                "openRecord": "查看结果",
+                "cut": "以下计划任务的次数超出显示范围，因此只显示最前面的：{names}",
+                "eventDriven": "由事件触发、在此没有时间的计划任务：{count}",
+                "degraded": "它们的时间在此缺失，或标记为未知。"
+            },
+            "pauseAll": {
+                "button": "全部暂停",
+                "buttonOfAgent": "暂停 {agent} 的所有计划任务",
+                "title": "暂停此工作区的所有计划任务？",
+                "titleOfAgent": "暂停 {agent} 的所有计划任务？",
+                "titleOfUnnamedAgent": "暂停此智能体的所有计划任务？",
+                "nothingDeleted": "不会删除任何内容。时间、指令和选项保持不变。",
+                "counting": "正在统计计划任务…",
+                "countFailed": "无法统计计划任务。未做任何更改。",
+                "willPause": "{count, plural, other {将暂停 # 个计划任务。}}",
+                "withHeartbeat": "其中包括该智能体的心跳。",
+                "withHeartbeats": "其中包括智能体的心跳。",
+                "withMissions": "{count, plural, other {# 个使命会整体暂停，不再提出新想法。}}",
+                "leftOut": "{count, plural, other {# 个计划任务保持开启。它们在别处管理，或者你无权暂停。}}",
+                "undoHint": "15 分钟内可以撤销。",
+                "runsGoOn": "{count, plural, other {有 # 次运行正在进行或等待中，不会被停止。}}",
+                "showRuns": "显示这些运行",
+                "unreadStayOn": "它们保持开启。请稍后重试，以便将它们一并暂停。",
+                "nothingOn": "这里没有你可以暂停的已开启计划任务。",
+                "tooMany": "一次最多可暂停 {limit} 个计划任务。你有 {count} 个。请按智能体逐个暂停。",
+                "tooManyOfAgent": "一次最多可暂停 {limit} 个计划任务。此智能体有 {count} 个。请在列表中逐个暂停。",
+                "chooseAgent": "选择智能体",
+                "typeWord": "输入 {word} 以确认",
+                "cancel": "取消",
+                "confirm": "{count, plural, other {暂停 # 个计划任务}}",
+                "confirmWaiting": "暂停",
+                "failed": "无法暂停计划任务。请查看列表后重试。",
+                "rateLimited": "操作过于频繁。请等待一分钟后重试。",
+                "done": "{count, plural, other {已暂停 # 个计划任务。}}",
+                "doneLeftOut": "{count, plural, other {# 个保持开启。列表中可以看到是哪些。}}",
+                "paused": "{count, plural, other {已于 {time} 暂停 # 个计划任务。}}",
+                "pausedOfAgent": "{count, plural, other {已于 {time} 暂停 {agent} 的 # 个计划任务。}}",
+                "undoUntil": "{time} 之前可以撤销。",
+                "undoOver": "撤销时间已过。请逐个恢复计划任务。",
+                "undo": "撤销",
+                "undoing": "正在撤销…",
+                "showPaused": "显示已暂停的计划任务",
+                "close": "关闭",
+                "undone": "{count, plural, other {# 个计划任务已重新开启。}}",
+                "undonePartly": "已恢复 {total} 个中的 {restored} 个。",
+                "undoLeftAlone": {
+                    "changed": "{count, plural, other {# 个在暂停后被更改过，保持原样。}}",
+                    "removed": "{count, plural, other {# 个已不存在。}}",
+                    "failed": "{count, plural, other {# 个无法恢复。}}"
+                },
+                "undoFailed": "无法恢复计划任务。请重试。",
+                "undoLater": "部分计划任务目前无法读取。请稍后再次撤销。",
+                "alreadyUndone": "此次暂停已撤销。"
             }
         },
         "triggers": {
@@ -16292,6 +17327,54 @@
                 "saveFailed": "无法保存合并策略。"
             }
         },
+        "toolAccessCard": {
+            "title": "工具使用权限",
+            "workSubtitle": "您的智能体在此 Work 中可以使用哪些工具。在这里禁用的工具，对您在其中的所有智能体都禁用，包括以后新建的。其他成员的智能体仍按他们自己的规则运行。",
+            "organizationSubtitle": "您的智能体在此组织中可以使用哪些工具。在这里禁用的工具，对您在其中的所有智能体都禁用，包括以后新建的，任何 Work 或智能体都无法重新开启。其他成员的智能体仍按他们自己的规则运行。",
+            "summary": {
+                "loading": "正在加载工具…",
+                "none": "没有被禁用的工具。",
+                "blocked": "已禁用的工具：{blocked, number} / {total, number}"
+            },
+            "search": "搜索工具",
+            "blockedOnly": "仅看已禁用",
+            "noMatch": "没有匹配的工具。请更改搜索内容或筛选条件。",
+            "groupBlocked": "已禁用：{blocked, number} / {total, number}",
+            "allowTool": "允许 {tool}",
+            "blockedHere": "在此处禁用",
+            "blockedByRule": "被下方的规则禁用",
+            "blockedAbove": {
+                "default": "在更高级别被禁用",
+                "tenant": "被工作区禁用",
+                "organization": "被组织禁用"
+            },
+            "rules": {
+                "title": "按名称设置规则",
+                "hint": "用于禁用不在列表中的工具，例如已连接的 MCP 服务器提供的工具。以 * 结尾的名称会禁用所有以该名称开头的工具。",
+                "inputLabel": "要禁用的工具名称",
+                "block": "禁用",
+                "remove": "删除规则 {rule}",
+                "invalid": "只能使用英文字母、数字和 _ . : -。如果要包含所有以此开头的工具，请在末尾加一个 *。",
+                "allowsNothing": "此级别不允许任何工具。开启某个工具即可允许它。",
+                "allowsOnly": "此级别只允许：{rules}"
+            },
+            "levels": {
+                "hint": "您的智能体可以通过每个提供访问级别的提供商做什么。",
+                "blockedByRule": "被现有规则阻止：{rules}。访问级别绝不会移除您在此处添加的规则。要使用此级别，请重新开启该工具。"
+            },
+            "appliesNext": "更改从每个智能体的下一次运行开始生效。",
+            "clear": {
+                "button": "删除在此设置的所有规则",
+                "question": "这会删除在此设置的所有规则和访问级别。之后，您的智能体可以使用其他级别没有禁用的所有工具。",
+                "confirm": "删除规则",
+                "cancel": "取消"
+            },
+            "errors": {
+                "loadFailed": "无法加载工具。",
+                "tryAgain": "重试",
+                "saveFailed": "更改未保存。请重试。"
+            }
+        },
         "meetingsPage": {
             "title": "会议",
             "subtitle": "平台记录的所有会议，最新的在前。附加转录内容后，系统会生成摘要、写入记忆并发布到你的动态信息流。",
@@ -16545,6 +17628,15 @@
             "title": "未配置后台作业运行时。",
             "message": "在设置好作业运行时（例如 Trigger.dev 凭据）之前，此安装环境无法执行智能体运行。",
             "docsLink": "设置指南",
+            "dismiss": "关闭"
+        },
+        "modelAccountBanner": {
+            "expires": "{name} 将在{days, plural, =0 {一天内} other { # 天后}}过期。",
+            "several": "有 {count, plural, other {# 个}}提供商账户需要处理。",
+            "stopped": "{name} 已停止工作。",
+            "other": "对 {provider} 的调用将改用 {next}。",
+            "noOther": "{provider} 没有其他可用的账户。如果“插件”下该提供商的设置中有密钥，调用将使用该密钥。",
+            "review": "在设置中查看",
             "dismiss": "关闭"
         },
         "runner": {
@@ -16899,6 +17991,16 @@
                     "recentActivity": "最近活动"
                 }
             },
+            "hideBlocks": {
+                "options": "“{block}”的选项",
+                "hide": "隐藏",
+                "hidden": "已隐藏“{block}”。您可以在页面底部将其恢复。",
+                "showHidden": "显示已隐藏的板块（{count}）",
+                "show": "显示",
+                "showOne": "显示“{block}”",
+                "showAll": "全部显示",
+                "failed": "未能保存。请重试。"
+            },
             "summaryError": {
                 "title": "无法加载您的晨间报告。",
                 "body": "一切仍在运行，只是此页面目前无法显示。",
@@ -17139,6 +18241,79 @@
                 "filterGroup": "按组筛选",
                 "removeFilter": "移除筛选",
                 "close": "关闭"
+            },
+            "stateful": {
+                "commands": {
+                    "pauseAgent": "暂停智能体",
+                    "resumeAgent": "恢复智能体",
+                    "runAgent": "立即运行智能体",
+                    "pauseMission": "暂停使命",
+                    "resumeMission": "恢复使命",
+                    "runWorkSchedule": "立即运行 Work 的计划",
+                    "runTask": "运行任务"
+                },
+                "aliases": {
+                    "pauseAgent": "停止智能体, 停用智能体, 让智能体停下",
+                    "resumeAgent": "继续智能体, 重新启动智能体, 取消暂停智能体",
+                    "runAgent": "启动智能体, 触发智能体, 执行智能体",
+                    "pauseMission": "停止使命, 停用使命, 让使命停下",
+                    "resumeMission": "继续使命, 重新启动使命, 取消暂停使命",
+                    "runWorkSchedule": "立即更新 work, 开始更新, 自动化",
+                    "runTask": "启动任务, 执行任务, 开始任务"
+                },
+                "questions": {
+                    "agent": "哪个智能体？",
+                    "mission": "哪个使命？",
+                    "work": "哪个 Work？",
+                    "task": "哪个任务？"
+                },
+                "reasons": {
+                    "ownerOnly": "需要所有者权限",
+                    "editorOnly": "需要编辑者权限",
+                    "alreadyPaused": "已暂停",
+                    "notPaused": "未暂停",
+                    "notActivated": "尚未激活",
+                    "alreadyRunning": "已在运行",
+                    "resumeFirst": "请先恢复",
+                    "notActive": "未处于活动状态",
+                    "completed": "已完成",
+                    "noSchedule": "没有计划",
+                    "schedulePaused": "计划已暂停",
+                    "workPaused": "Work 已暂停",
+                    "offline": "您处于离线状态"
+                },
+                "titles": {
+                    "pause": "暂停“{name}”？",
+                    "resume": "恢复“{name}”？",
+                    "run": "立即运行“{name}”？",
+                    "runSchedule": "立即运行“{name}”的计划？"
+                },
+                "effects": {
+                    "pauseAgent": "正在进行的运行会先完成。之后，在您恢复之前，智能体不会开始任何新的工作。",
+                    "resumeAgent": "智能体会重新接受工作。暂停期间等待的工作现在开始，从最早的开始。",
+                    "runAgent": "无论计划如何，智能体都会立即开始一次运行。运行可能产生费用。",
+                    "pauseMission": "在您恢复之前，使命不会开始任何新的工作。它的想法和 Work 保持不变。",
+                    "resumeMission": "使命会重新激活，并从停下的地方继续。",
+                    "runWorkSchedule": "此 Work 的计划更新会立即开始。可能产生费用。",
+                    "runTask": "此任务的智能体会立即开始处理。运行可能产生费用。"
+                },
+                "actions": {
+                    "pause": "暂停",
+                    "resume": "恢复",
+                    "run": "立即运行",
+                    "cancel": "取消"
+                },
+                "done": {
+                    "pause": "“{name}”已暂停。",
+                    "resume": "“{name}”已重新激活。",
+                    "run": "“{name}”已开始运行。",
+                    "runSchedule": "“{name}”已开始更新。"
+                },
+                "refused": "“{name}”没有任何变化",
+                "back": "返回",
+                "choose": "选择",
+                "tryAgain": "重试",
+                "typeToFindMore": "未全部显示。输入名称可查找其他内容。"
             }
         },
         "licenceNotice": {
@@ -17203,6 +18378,12 @@
                 "filtered": "没有符合此筛选条件的通知。",
                 "showAll": "显示所有通知"
             }
+        },
+        "mutedNotifications": {
+            "filter": "已静音",
+            "badge": "已静音",
+            "explain": "这些通知到达时，其事件的“应用内”处于关闭状态。",
+            "empty": "没有已静音的通知。当某个事件的“应用内”关闭时，其通知会出现在这里。"
         },
         "getSetUp": {
             "title": "开始设置",
@@ -17433,6 +18614,7 @@
             "members": "成员",
             "history": "历史记录",
             "comparisons": "比较",
+            "skills": "技能",
             "plugins": "插件",
             "templates": "模板",
             "catalog": "目录",
@@ -17450,7 +18632,8 @@
             "help": "帮助",
             "deleteAccount": "删除您的账户",
             "about": "关于",
-            "onboarding": "开始使用"
+            "onboarding": "开始使用",
+            "whatsNew": "最新更新"
         }
     },
     "api": {
@@ -17655,6 +18838,13 @@
             "customValue": "输入自定义值…",
             "setValue": "设置",
             "whichNumber": "您指的是哪个数字？"
+        },
+        "searchPicker": {
+            "searchByName": "按名称搜索…",
+            "searching": "搜索中…",
+            "failed": "搜索未能到达服务器。请检查网络连接后重试。",
+            "tryAgain": "重试",
+            "onlyFirst": "仅显示前 {count, number} 项。输入名称可查找其他项。"
         },
         "theme": {
             "toggle": "切换主题",
@@ -17910,6 +19100,40 @@
             "mergePolicy": {
                 "title": "合并策略",
                 "subtitle": "决定智能体能否在此组织中合并自己创建的拉取请求。其下的 Work 和智能体仍可单独覆盖任意字段。"
+            },
+            "agentEmail": {
+                "title": "智能体邮件",
+                "subtitle": "此组织的智能体如何发送电子邮件。有自己设置的智能体会保留其设置。",
+                "readOnly": "只有此组织的管理员可以更改这些规则。",
+                "loadFailed": "无法加载邮件规则。",
+                "retry": "重试",
+                "modePlatform": "按平台设置：{mode}",
+                "mode": {
+                    "draft-review": "先存为草稿供审核",
+                    "auto-send": "自动发送"
+                },
+                "modeDraftReview": "先存为草稿供审核：在有人批准之前不会发送任何内容",
+                "modeAutoSend": "自动发送：智能体在以下限额内自行发送",
+                "autoSendConfirm": "关闭审批关卡？所有没有自己设置的智能体都将发送事先无人阅读的电子邮件，包括发给从未联系过的人。发送限额仍然适用。",
+                "limitsHint": "留空则沿用平台的设置。0 表示无限额。为单个智能体设置的限额优先于此处的限额。",
+                "perAgent": "每个智能体",
+                "perAccount": "同一个人的所有智能体合计",
+                "perAccountHint": "统计从一个人的账户在所有组织中发送的每封电子邮件。",
+                "monthlySends": "每 30 天的发送数",
+                "platformLimit": "平台：{limit, number}",
+                "platformNoLimit": "平台：无限额",
+                "noLimit": "无限额",
+                "saveFailed": "无法保存规则。您输入的内容仍在这里，请重试。",
+                "forbidden": "只有此组织的管理员可以更改这些规则。未保存任何内容。",
+                "agents": {
+                    "title": "您在此组织中的智能体",
+                    "hint": "其他成员的智能体也遵循这些规则，但不在此处列出。",
+                    "loadFailed": "无法加载您的智能体。",
+                    "empty": "您在此组织中没有智能体。",
+                    "followsRules": "遵循这些规则",
+                    "ownMode": "自己的审批设置：{mode}",
+                    "ownModeAndLimits": "自己的审批设置：{mode}。有自己的限额。"
+                }
             },
             "members": {
                 "title": "成员",
@@ -18300,6 +19524,19 @@
             "announce": {
                 "saved": "已保存",
                 "failed": "无法保存 {event}"
+            },
+            "testEmail": {
+                "button": "给自己发送一封测试邮件 →",
+                "sending": "正在发送…",
+                "sent": "已发送。请查看 {address}。",
+                "throttled": "每 {minutes} 分钟最多可发送 {max} 封测试邮件。请在 {wait, plural, other {# 分钟}}后重试。",
+                "failed": {
+                    "notConfigured": "发送失败：此工作区未配置电子邮件。请联系管理员进行配置。",
+                    "noAddress": "发送失败：您的账户还没有电子邮件地址。",
+                    "addressUnverified": "发送失败：您的电子邮件地址尚未验证。请先验证，然后重试。",
+                    "refused": "发送失败：邮件服务未接受此邮件。请几分钟后重试。",
+                    "serverProblem": "发送失败：服务器出现问题。请重试。"
+                }
             }
         },
         "inbox": {

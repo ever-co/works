@@ -259,6 +259,20 @@ describe('TaskRunDenormService.recordTerminal — settles carried review feedbac
         expect(reviewFeedback.settleFeedbackForRun).toHaveBeenCalledWith(RUN_ID, 'failed');
     });
 
+    it.each([
+        ['completed', 1],
+        ['failed', 0],
+        ['cancelled', 0],
+    ] as const)('after a %s run, says %i times that it is over', async (status, times) => {
+        const { service } = build();
+        const tellRunOver = jest.fn().mockResolvedValue(undefined);
+        Object.assign(service, { agentTaskNotices: { tellRunOver } });
+
+        await service.recordTerminal(TASK_ID, RUN_ID, status);
+
+        expect(tellRunOver).toHaveBeenCalledTimes(times);
+    });
+
     it('a settle that throws never escapes the terminal write', async () => {
         const { service, reviewFeedback } = build();
         reviewFeedback.settleFeedbackForRun.mockRejectedValueOnce(new Error('db down'));

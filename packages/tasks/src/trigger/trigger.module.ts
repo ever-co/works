@@ -14,6 +14,7 @@ import {
     KB_TRANSCRIBE_DISPATCHER,
     KB_REEMBED_WORK_DISPATCHER,
     MEMORY_FACT_EMBED_DISPATCHER,
+    SKILL_CAPTURE_DISPATCHER,
     // APW-07 T17 — the `app-dependency-provision` dispatcher. Bound by the
     // `buildJobRuntimeProviders()` spread below like every other symbol and
     // EXPORTED here so `AppDependenciesService` (declared in the agent-side
@@ -177,6 +178,8 @@ import {
         // this @Global() module so `MemoryFactService`, declared in the
         // agent-side `MemoryFactsModule`, can see it.
         MEMORY_FACT_EMBED_DISPATCHER,
+        // AW-08: injected by `SkillCaptureService` (agent-side `SkillCaptureModule`).
+        SKILL_CAPTURE_DISPATCHER,
         // A token bound in `providers` and absent from `exports` is not
         // shared by a @Global() module: it resolves to `undefined` at every
         // `@Optional() @Inject()` site in another module, silently, and the

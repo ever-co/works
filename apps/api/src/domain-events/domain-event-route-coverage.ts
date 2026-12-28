@@ -180,6 +180,9 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/agents/:id/run-now': {
         exempt: 'Starts a run (agent_runs); run state is runtime, not the agent DTO.',
     },
+    'POST /api/agents/:id/dry-run': {
+        exempt: 'Read-only: shows what run-now would send, starts and stores nothing.',
+    },
     'POST /api/agents/:id/runs/:runId/cancel': {
         exempt: 'Writes agent_runs (runtime), not the agent aggregate.',
     },
@@ -245,6 +248,9 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'DELETE /api/works/:id/kb/tags/:tagId': {
         exempt: 'The tag catalog of a Work; a document records its own tags when it is edited.',
     },
+    'PATCH /api/works/:id/kb/inheritance': {
+        exempt: 'Which documents of the organization the Work uses; the documents themselves stay as they are.',
+    },
     // The document an upload's extraction files (KnowledgeBaseService.createDocument).
     'POST /api/works/:id/kb/uploads': { events: ['kb.document.created'] },
     'POST /api/works/:id/kb/uploads/:uploadId/retry-extraction': {
@@ -257,6 +263,9 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     },
     'DELETE /api/organizations/:orgId/kb/documents/:docId': { events: ['kb.document.deleted'] },
     'PATCH /api/knowledge/documents/file': { events: ['kb.document.moved'] },
+    'POST /api/knowledge/documents/export': {
+        exempt: 'Reads documents into one download; no document changes.',
+    },
     'POST /api/knowledge/documents/:docId/archive': { events: ['kb.document.archived'] },
     'POST /api/knowledge/documents/:docId/unarchive': { events: ['kb.document.unarchived'] },
     'POST /api/knowledge/documents/:docId/read': {
@@ -465,6 +474,7 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/inbox/:id/reply': {
         events: ['inbox.item.answered', 'inbox.item.updated', 'inbox.item.state_changed'],
     },
+    'POST /api/inbox/:id/undo': { events: ['inbox.item.state_changed'] },
     'PATCH /api/inbox/:id/read': { events: ['inbox.item.state_changed'] },
     'POST /api/inbox/:id/archive': { events: ['inbox.item.state_changed'] },
     'POST /api/inbox/:id/unarchive': { events: ['inbox.item.state_changed'] },
