@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 import type { EmailMessageDetail } from '@/lib/api/email-addresses';
+import { canReplyTo } from '@/lib/agent-mail-reply';
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { TextArrow } from '@/components/ui/text-arrow';
 
@@ -11,16 +12,26 @@ interface Props {
 /**
  * EW-680 / T31 — Per-message detail view. Server component (read-only).
  * Renders the HTML body in a sandboxed iframe when present, else the
- * plain-text body.
+ * plain-text body. Reply opens the composer as the answer to this message.
  */
 export function MessageDetail({ agentId, message }: Props) {
     const t = useTranslations('dashboard.agentsPage.agentInbox');
     const when = message.receivedAt ?? message.sentAt ?? message.createdAt;
     return (
         <div className="space-y-4">
-            <a href={`/agents/${agentId}/inbox`} className="text-sm text-muted-foreground">
-                <TextArrow to="back" /> {t('back')}
-            </a>
+            <div className="flex items-center justify-between gap-4">
+                <a href={`/agents/${agentId}/inbox`} className="text-sm text-muted-foreground">
+                    <TextArrow to="back" /> {t('back')}
+                </a>
+                {canReplyTo(message, agentId) && (
+                    <a
+                        href={`/agents/${agentId}/inbox/compose?replyTo=${message.id}`}
+                        className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+                    >
+                        {t('reply.button')}
+                    </a>
+                )}
+            </div>
 
             <header className="space-y-1 border-b pb-4">
                 <h1 className="text-xl font-semibold">{message.subject}</h1>
