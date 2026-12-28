@@ -95,7 +95,7 @@ Running `works` with no arguments prints the same help on stdout and exits `0`, 
 | `fleet`      | `works fleet …`                      | Your computers: status, nodes, sessions, commands, checkouts, logs, services, Docker, ports, schedules, virtual and cloud computers, usage, Actions runners | [Command Reference](./commands.md#fleet-fleet)                 |
 | `completion` | `works completion <bash\|zsh\|fish>` | Shell completion for every command above                                                                                                                    | [Command Reference](./commands.md#shell-completion-completion) |
 
-Most `work` and `plugins` commands are **interactive**: they prompt with a searchable list instead of taking flags, so they will hang on a non-TTY. The non-interactive subset (`org`, `work list`, `work register`, all of `kb`, `fleet` except `session attach`, `completion`, `auth status`, `auth logout`) is the part you can safely put in a script; see [Scripting the CLI](../guides/cli-quickstart.md#scripting-the-cli). A `fleet` command that takes `--yes` asks for its confirmation only on a terminal; in a script, pass the confirmation flag (`--yes`, `--confirm-name`, or `--confirm` for checkouts), or the command exits without doing anything.
+Most `work` and `plugins` commands are **interactive** at a terminal: they ask for what you leave out. The commands you can safely put in a script are `org`, `work list`, `work register`, the `work` commands that take `[work]` in the table below (name the Work and add `--yes`), all of `kb`, `fleet` except `session attach`, `completion`, `auth status` and `auth logout`; see [Scripting the CLI](../guides/cli-quickstart.md#scripting-the-cli). A `fleet` command that takes `--yes` asks for its confirmation only on a terminal; in a script, pass the confirmation flag (`--yes`, `--confirm-name`, or `--confirm` for checkouts), or the command exits without doing anything.
 
 ### `auth`
 
@@ -118,20 +118,22 @@ Most `work` and `plugins` commands are **interactive**: they prompt with a searc
 | Command                          | Arguments and options                                                                                                                          | What it does                                                       |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | `works work create`              | interactive                                                                                                                                    | Creates a Work and its repository                                  |
-| `works work list`                | `--limit <limit>` (default `20`)                                                                                                               | Lists the Works you own or share                                   |
+| `works work list`                | `--limit <limit>` (default `20`), `--search`, `--all`, `--json`                                                                                | Lists the Works you own or share                                   |
 | `works work generate`            | interactive                                                                                                                                    | Starts the content-generation pipeline for a Work                  |
-| `works work status`              | interactive                                                                                                                                    | Shows the current pipeline state for a Work                        |
-| `works work update`              | interactive                                                                                                                                    | Updates a Work and syncs its repository                            |
-| `works work update-website`      | interactive                                                                                                                                    | Updates only the website repository                                |
-| `works work deploy`              | interactive                                                                                                                                    | Triggers a deployment of the Work's website                        |
+| `works work status`              | `[work]`, `--wait`, `--json`                                                                                                                   | Shows the current pipeline state for a Work                        |
+| `works work update`              | `[work]`, `--yes`, `--json`, `--method`, `--pull-request`                                                                                      | Updates a Work and syncs its repository                            |
+| `works work update-website`      | `[work]`, `--yes`, `--json`                                                                                                                    | Updates only the website repository                                |
+| `works work deploy`              | `[work]`, `--yes`, `--json`, `--provider`, `--team`                                                                                            | Triggers a deployment of the Work's website                        |
 | `works work submit-item`         | interactive                                                                                                                                    | Submits a single item to a Work                                    |
-| `works work remove-item`         | interactive                                                                                                                                    | Removes an item from a Work                                        |
-| `works work regenerate-markdown` | interactive                                                                                                                                    | Regenerates the Work's readme markdown                             |
-| `works work plugins`             | interactive                                                                                                                                    | Enables, disables and configures plugins for one Work              |
-| `works work delete`              | interactive                                                                                                                                    | Deletes a Work                                                     |
+| `works work remove-item`         | `[work]`, `--yes`, `--json`, `--item`, `--reason`                                                                                              | Removes an item from a Work                                        |
+| `works work regenerate-markdown` | `[work]`, `--yes`, `--json`                                                                                                                    | Regenerates the Work's readme markdown                             |
+| `works work plugins`             | `[work]`, `--yes`, `--json`, `--enable`, `--capability`, `--disable`                                                                           | Enables, disables and configures plugins for one Work              |
+| `works work delete`              | `[work]`, `--yes`, `--json`, repository options, `--force`, `--reason`                                                                         | Deletes a Work                                                     |
 | `works work register`            | `--repo <url>` (required), `--github-token <token>`, `--email`, `--agent-id`, `--webhook-url`, `--subdomain`, `--idempotency-key`, `--api-url` | Zero-friction registration from a repo carrying `.works/works.yml` |
 
-`work register` is the only fully non-interactive `work` command. It falls back to `$GITHUB_TOKEN` when `--github-token` is omitted, and refuses to send that token over plain `http:` to anything but a loopback host.
+`[work]` is the short name or the id of a Work. Without it you pick the Work from a list you can search. [Use the commands from a script](./work-commands.md#use-the-commands-from-a-script) explains `--yes`, `--json` and the exit codes.
+
+`work register` never asks anything. It falls back to `$GITHUB_TOKEN` when `--github-token` is omitted, and refuses to send that token over plain `http:` to anything but a loopback host.
 
 ### `plugins`
 
@@ -151,13 +153,13 @@ The distribution subcommands only find plugins to install when the platform runs
 
 ### `kb`
 
-| Command                               | Arguments and options                                                                                       | What it does                                           |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `works kb list <workId>`              | `--class <class>`, `--tag <tag>`, `--q <query>`, `--limit <n>` (default `20`), `--offset <n>` (default `0`) | Lists Knowledge Base documents, with blended search    |
-| `works kb get <workId> <idOrPath>`    | `--json`                                                                                                    | Prints a document as rendered markdown, or the raw DTO |
-| `works kb upload <workId> <filePath>` | `--title <title>`, `--class <class>`                                                                        | Uploads a local file into the Work's Knowledge Base    |
-| `works kb lock <workId> <idOrPath>`   | `--mode <full\|additions-only>` (required)                                                                  | Locks a document, fully or for additions only          |
-| `works kb unlock <workId> <idOrPath>` | none                                                                                                        | Removes the lock                                       |
+| Command                             | Arguments and options                                                                                       | What it does                                           |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `works kb list <work>`              | `--class <class>`, `--tag <tag>`, `--q <query>`, `--limit <n>` (default `20`), `--offset <n>` (default `0`) | Lists Knowledge Base documents, with blended search    |
+| `works kb get <work> <idOrPath>`    | `--json`                                                                                                    | Prints a document as rendered markdown, or the raw DTO |
+| `works kb upload <work> <filePath>` | `--title <title>`, `--class <class>`                                                                        | Uploads a local file into the Work's Knowledge Base    |
+| `works kb lock <work> <idOrPath>`   | `--mode <full\|additions-only>` (required)                                                                  | Locks a document, fully or for additions only          |
+| `works kb unlock <work> <idOrPath>` | none                                                                                                        | Removes the lock                                       |
 
 `<idOrPath>` accepts either the document UUID or its path, for example `runbooks/deploy.md`.
 
@@ -221,7 +223,7 @@ The `WEB_URL` compiled into the build decides which web app the OAuth page opens
 6. Create a Work: `works work create`, answering the prompts for name, slug and repository.
 7. Generate its content: `works work generate`, then poll with `works work status` or watch the run at `/works/:id` in the dashboard.
 8. Publish it: `works work deploy`.
-9. Optionally seed its Knowledge Base: `works kb upload <workId> ./brand/voice.md --class brand`.
+9. Optionally seed its Knowledge Base: `works kb upload <work> ./brand/voice.md --class brand`.
 
 ## What the CLI does not cover yet
 

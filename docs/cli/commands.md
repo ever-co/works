@@ -107,6 +107,8 @@ What the choice changes: a new Work is created in that organization, and what th
 
 Create, manage, and generate content for your Works. Running `works work` without a subcommand prints the list of subcommands.
 
+Commands on one Work take its short name or its id as their first argument (`works work deploy recipes`). Without it you pick the Work from a list you can search. `--yes` skips the confirmation and `--json` prints one object for a script; see [Use the commands from a script](./work-commands.md#use-the-commands-from-a-script).
+
 ### Create
 
 Create a new Work project. This command is interactive.
@@ -127,10 +129,10 @@ works work create
 List the Works you own or that are shared with you.
 
 ```bash
-works work list [--limit <limit>]
+works work list [--limit <limit>] [--search <text>] [--all] [--json]
 ```
 
-`--limit` defaults to `20` and must be a positive integer.
+`--limit` defaults to `20` and must be a positive integer. `--search` finds Works by name, short name or description, and `--all` shows every Work. Each Work is printed with its short name and its id.
 
 ### Generate
 
@@ -155,15 +157,17 @@ Use `work status` to track progress. See [CLI Generation Commands](./generation-
 Check the status of a Work, including the current state of any running generation pipeline. It polls every 5 seconds for up to 30 minutes.
 
 ```bash
-works work status
+works work status [work] [--wait] [--json]
 ```
+
+`--json` prints the state as it is now. With `--wait` the command ends with exit code `1` when the generation failed.
 
 ### Update
 
 Update a Work with its saved settings and synchronize changes with its repository. It asks for the generation method and whether to use a pull request.
 
 ```bash
-works work update
+works work update [work] [--method create-update|recreate] [--pull-request] [--yes] [--json]
 ```
 
 ### Update Website
@@ -171,7 +175,7 @@ works work update
 Sync the data repository's content into the Work's website repository, without deploying it.
 
 ```bash
-works work update-website
+works work update-website [work] [--yes] [--json]
 ```
 
 ### Deploy
@@ -179,8 +183,10 @@ works work update-website
 Trigger a deployment of the Work's website to its deploy provider, choosing one first when the Work has none.
 
 ```bash
-works work deploy
+works work deploy [work] [--provider <id>] [--team <slug>] [--yes] [--json]
 ```
+
+A deployment that fails ends the command with exit code `1`.
 
 ### Submit Item
 
@@ -195,7 +201,7 @@ works work submit-item
 Remove an item from a Work, by its slug.
 
 ```bash
-works work remove-item
+works work remove-item [work] [--item <slug>] [--reason <text>] [--yes] [--json]
 ```
 
 ### Regenerate Markdown
@@ -203,7 +209,7 @@ works work remove-item
 Regenerate the `README.md` file for a Work based on the latest data.
 
 ```bash
-works work regenerate-markdown
+works work regenerate-markdown [work] [--yes] [--json]
 ```
 
 ### Delete
@@ -211,20 +217,22 @@ works work regenerate-markdown
 Delete a Work. Only the Work owner can do it. The command asks which of the data, markdown and website repositories to delete as well (none by default) and asks you to type the Work's slug.
 
 ```bash
-works work delete
+works work delete [work] [--delete-data-repository] [--delete-markdown-repository] [--delete-website-repository] [--force] [--reason <text>] [--yes] [--json]
 ```
+
+`--yes` replaces every question, but only when the Work is named: `works work delete recipes --yes`. Without the repository options, every repository stays.
 
 ### Plugins (per Work)
 
 Manage which plugins a single Work runs, and with which settings.
 
 ```bash
-works work plugins
+works work plugins [work] [--enable <plugin>] [--capability <name>] [--disable <plugin>] [--yes] [--json]
 ```
 
-This is the terminal counterpart of the **Plugins** tab at `/works/:id/plugins`. The flow is fully interactive:
+This is the terminal counterpart of the **Plugins** tab at `/works/:id/plugins`. `--enable` and `--disable` make one change without the menu, and `--json` lists the plugins of the Work with their ids. Otherwise the flow is interactive:
 
-1. Select a Work from the prompt (Works shared with you are included, with their role badge).
+1. Name the Work or select it from the prompt (Works shared with you are included, with their role badge).
 2. If your role on the Work is below **editor**, the command stops with `You do not have permission to perform this action.` followed by `Your role: <role>. Required: editor or higher.`
 3. The CLI prints **Active Providers**, the capability to plugin map currently resolved for that Work (for example `search → brave-search`).
 4. Each plugin is listed with a filled dot when it is enabled for the Work, a hollow dot when it is not, and its active capabilities in brackets.
@@ -552,20 +560,20 @@ Prints a completion script for `bash`, `zsh` or `fish`, built from the commands,
 
 ## Knowledge Base (`kb`)
 
-Drive a Work's [Knowledge Base](../features/knowledge-base.md), the curated, versioned corpus your agents read before they write, from the terminal. The group is mounted at the **top level** (`works kb ...`, not under `work`), and every subcommand takes the Work's UUID as its first argument. Copy that UUID from the address bar on `/works/:id`; the browser equivalent of this group is the KB workbench at `/works/:id/kb`.
+Drive a Work's [Knowledge Base](../features/knowledge-base.md), the curated, versioned corpus your agents read before they write, from the terminal. The group is mounted at the **top level** (`works kb ...`, not under `work`), and every subcommand takes the Work as its first argument: its short name or its id, both shown by `works work list`. The id is also in the address bar on `/works/:id`; the browser equivalent of this group is the KB workbench at `/works/:id/kb`.
 
-| Command                         | Arguments                        | Options                                                       | Endpoint                                         |
-| ------------------------------- | -------------------------------- | ------------------------------------------------------------- | ------------------------------------------------ |
-| `kb list <workId>`              | Work UUID                        | `--class`, `--tag`, `--q`, `--limit` (`20`), `--offset` (`0`) | `GET /api/works/:id/kb/documents`                |
-| `kb get <workId> <idOrPath>`    | Work UUID, document UUID or path | `--json`                                                      | `GET /api/works/:id/kb/documents/:docIdOrPath`   |
-| `kb upload <workId> <filePath>` | Work UUID, local file            | `--title`, `--class`                                          | `POST /api/works/:id/kb/uploads` (multipart)     |
-| `kb lock <workId> <idOrPath>`   | Work UUID, document UUID or path | `--mode <mode>` (required)                                    | `POST /api/works/:id/kb/documents/:docId/lock`   |
-| `kb unlock <workId> <idOrPath>` | Work UUID, document UUID or path | none                                                          | `POST /api/works/:id/kb/documents/:docId/unlock` |
+| Command                       | Arguments                   | Options                                                       | Endpoint                                         |
+| ----------------------------- | --------------------------- | ------------------------------------------------------------- | ------------------------------------------------ |
+| `kb list <work>`              | Work                        | `--class`, `--tag`, `--q`, `--limit` (`20`), `--offset` (`0`) | `GET /api/works/:id/kb/documents`                |
+| `kb get <work> <idOrPath>`    | Work, document UUID or path | `--json`                                                      | `GET /api/works/:id/kb/documents/:docIdOrPath`   |
+| `kb upload <work> <filePath>` | Work, local file            | `--title`, `--class`                                          | `POST /api/works/:id/kb/uploads` (multipart)     |
+| `kb lock <work> <idOrPath>`   | Work, document UUID or path | `--mode <mode>` (required)                                    | `POST /api/works/:id/kb/documents/:docId/lock`   |
+| `kb unlock <work> <idOrPath>` | Work, document UUID or path | none                                                          | `POST /api/works/:id/kb/documents/:docId/unlock` |
 
 **Example:**
 
 ```bash
-WORK=5b2f8b1e-7c3a-4f0d-9a11-0f2c3d4e5f6a
+WORK=recipes   # or the id: 5b2f8b1e-7c3a-4f0d-9a11-0f2c3d4e5f6a
 
 works kb list $WORK --class brand --limit 50
 works kb list $WORK --q "tone of voice"
@@ -646,12 +654,12 @@ Locking freezes a document so agent runs stop rewriting it. `kb lock` and `kb un
 
 ## Exit Codes
 
-| Code  | When                                                                                                                                                                                                                                                                                                                              |
-| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `0`   | The command completed, or you answered no to a prompt. `work status` also exits `0` when you stop its polling with `Ctrl+C`: it traps `SIGINT` deliberately                                                                                                                                                                       |
-| `1`   | The command failed: the CLI prints `An error occurred:` followed by the API's message, or `Network error` when `work register` cannot reach the API. Also a usage error caught by the argument parser, and a group run without a subcommand                                                                                       |
-| `2`   | `work register`: no GitHub token, an `--api-url` that would leak the token over cleartext HTTP, or a `--webhook-url` that is not HTTPS. `fleet` and `completion`: a bad value the command checks itself, or a missing `--yes` or `--confirm-name`. Any command: an `--org` or `EVER_WORKS_SCOPE_SLUG` that cannot be a short name |
-| `124` | `fleet`: a command timed out                                                                                                                                                                                                                                                                                                      |
+| Code  | When                                                                                                                                                                                                                                                                                                                                                   |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `0`   | The command completed, or you answered no to a prompt. `work status` also exits `0` when you stop its polling with `Ctrl+C`: it traps `SIGINT` deliberately. With `--wait` that is `130`                                                                                                                                                               |
+| `1`   | The command failed: the CLI prints `An error occurred:` followed by the API's message, or `Network error` when `work register` cannot reach the API. Also a usage error caught by the argument parser, and a group run without a subcommand                                                                                                            |
+| `2`   | `work register`: no GitHub token, an `--api-url` that would leak the token over cleartext HTTP, or a `--webhook-url` that is not HTTPS. `fleet`, `completion` and the `work` commands: a bad value the command checks itself, or a missing `--yes` or `--confirm-name`. Any command: an `--org` or `EVER_WORKS_SCOPE_SLUG` that cannot be a short name |
+| `124` | `fleet`: a command timed out. `work deploy` and `work status --wait`: the wait was longer than 30 minutes                                                                                                                                                                                                                                              |
 
 Running `works` with no arguments prints the help on stdout and exits `0`, like `works --help`. A group such as `works auth`, `works kb` or `works fleet` run without a subcommand prints its help on stderr and exits `1`. `works work` alone prints its own list of subcommands and exits `0`. An unknown command or option, a missing required option and conflicting options (`auth login --manual --ever-id`) also exit `1`.
 

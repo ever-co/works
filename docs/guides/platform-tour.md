@@ -397,7 +397,7 @@ All three authenticate with an API key you mint on **Settings → API Keys** (`/
 4. `ever-works work generate` — the **Start Work** button on `/works/:id/generator`.
 5. `ever-works work status` — the progress panel on that same tab.
 6. `ever-works work deploy` — the **Deploy** tab at `/works/:id/deploy`.
-7. `ever-works kb list <workId>` and `ever-works kb upload <workId> ./brand-guide.pdf --class brand` — the **Memory** tab at `/works/:id/kb`.
+7. `ever-works kb list <work>` and `ever-works kb upload <work> ./brand-guide.pdf --class brand` — the **Memory** tab at `/works/:id/kb`.
 
 **The endpoints behind the busiest screens:**
 

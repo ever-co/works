@@ -187,21 +187,23 @@ In state D it looks up any existing deployment, offers the deployment team when 
 
 ## The `work` group at a glance
 
-| Command                    | Flags                | What it does                                                                                       |
-| -------------------------- | -------------------- | -------------------------------------------------------------------------------------------------- |
-| `work create`              | —                    | Interactive Work creation with git/deploy provider and slug-conflict handling                      |
-| `work list`                | `--limit <n>` (`20`) | Lists Works you can see with role badges, slug, owner, description, website; non-interactive       |
-| `work generate`            | —                    | Full generation flow: pipeline, providers, prompt, options, confirmation                           |
-| `work status`              | —                    | Polls generation status every 5s (30-minute cap) and prints a summary                              |
-| `work update`              | —                    | Re-runs an update against an existing Work: generation method, optional pull request, confirmation |
-| `work update-website`      | —                    | Updates only the website repository (for example to pick up template changes)                      |
-| `work deploy`              | —                    | The four-state deploy flow above, with live deployment polling                                     |
-| `work submit-item`         | —                    | Adds one item: URL, name, description, category, tags, brand, brand logo, images, featured flag    |
-| `work remove-item`         | —                    | Removes an item by slug, with an optional reason and a confirmation                                |
-| `work regenerate-markdown` | —                    | Regenerates the Work's readme markdown from current data                                           |
-| `work plugins`             | —                    | Per-Work plugin management: enable/disable, choose the active capability, override settings        |
-| `work delete`              | —                    | Owner-only. Choose which repositories to delete, optional force + reason, type the slug to confirm |
-| `work register`            | see below            | Non-interactive repo registration against `POST /api/register-work`                                |
+| Command                    | Flags                                                    | What it does                                                                                       |
+| -------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `work create`              | —                                                        | Interactive Work creation with git/deploy provider and slug-conflict handling                      |
+| `work list`                | `--limit <n>` (`20`), `--search`, `--all`, `--json`      | Lists Works you can see with role badges, slug, id, owner, description, website; non-interactive   |
+| `work generate`            | —                                                        | Full generation flow: pipeline, providers, prompt, options, confirmation                           |
+| `work status`              | `[work]`, `--wait`, `--json`                             | Polls generation status every 5s (30-minute cap) and prints a summary                              |
+| `work update`              | `[work]`, `--method`, `--pull-request`                   | Re-runs an update against an existing Work: generation method, optional pull request, confirmation |
+| `work update-website`      | `[work]`                                                 | Updates only the website repository (for example to pick up template changes)                      |
+| `work deploy`              | `[work]`, `--provider`, `--team`                         | The four-state deploy flow above, with live deployment polling                                     |
+| `work submit-item`         | —                                                        | Adds one item: URL, name, description, category, tags, brand, brand logo, images, featured flag    |
+| `work remove-item`         | `[work]`, `--item`, `--reason`                           | Removes an item by slug, with an optional reason and a confirmation                                |
+| `work regenerate-markdown` | `[work]`                                                 | Regenerates the Work's readme markdown from current data                                           |
+| `work plugins`             | `[work]`, `--enable`, `--disable`                        | Per-Work plugin management: enable/disable, choose the active capability, override settings        |
+| `work delete`              | `[work]`, `--delete-…-repository`, `--force`, `--reason` | Owner-only. Choose which repositories to delete, optional force + reason, type the slug to confirm |
+| `work register`            | see below                                                | Non-interactive repo registration against `POST /api/register-work`                                |
+
+`[work]` is the short name or the id of the Work; without it you pick one from a list you can search. The commands that take it also take `--yes` and `--json`.
 
 Every one of these requires a login; `generate`, `update`, `update-website`, `deploy`, `submit-item`, `remove-item`, `regenerate-markdown` and `plugins` additionally require the **editor** role or higher and say so (`Your role: <role>. Required: editor or higher.`) when you do not have it.
 
@@ -282,15 +284,15 @@ When the deployment has the feature off, each command says so and names the sett
 
 ## 8. Drive the Knowledge Base
 
-The `kb` group is mounted at the top level (`works kb …`, not under `work`) and mirrors the per-Work KB REST surface. Every subcommand takes the **Work UUID** as its first argument — copy it from the address bar on `/works/:id`.
+The `kb` group is mounted at the top level (`works kb …`, not under `work`) and mirrors the per-Work KB REST surface. Every subcommand takes the Work as its first argument: its short name or its id. `works work list` prints both.
 
-| Command                                | Arguments                | Flags                                                     |
-| -------------------------------------- | ------------------------ | --------------------------------------------------------- |
-| `kb list <workId>`                     | Work UUID                | `--class`, `--tag`, `--q`, `--limit` (20), `--offset` (0) |
-| `kb get <workId> <idOrPath>`           | Work UUID, doc UUID/path | `--json`                                                  |
-| `kb upload <workId> <filePath>`        | Work UUID, local file    | `--title`, `--class`                                      |
-| `kb lock <workId> <idOrPath> --mode …` | Work UUID, doc UUID/path | `--mode` (required)                                       |
-| `kb unlock <workId> <idOrPath>`        | Work UUID, doc UUID/path | —                                                         |
+| Command                              | Arguments           | Flags                                                     |
+| ------------------------------------ | ------------------- | --------------------------------------------------------- |
+| `kb list <work>`                     | Work                | `--class`, `--tag`, `--q`, `--limit` (20), `--offset` (0) |
+| `kb get <work> <idOrPath>`           | Work, doc UUID/path | `--json`                                                  |
+| `kb upload <work> <filePath>`        | Work, local file    | `--title`, `--class`                                      |
+| `kb lock <work> <idOrPath> --mode …` | Work, doc UUID/path | `--mode` (required)                                       |
+| `kb unlock <work> <idOrPath>`        | Work, doc UUID/path | —                                                         |
 
 ```bash
 WORK=5b2f8b1e-7c3a-4f0d-9a11-0f2c3d4e5f6a
@@ -358,16 +360,24 @@ The CLI can do step 2 as well: `works plugins --category pipeline` opens the bro
 
 ## Scripting the CLI
 
-Only some commands are safe in a script. The rest open prompts and will hang on a non-TTY.
+These commands are safe in a script. The rest open prompts and need a terminal.
 
-| Scriptable today                                                                                               | Interactive (prompts, no flags)                                                                                                                     |
-| -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `auth status`, `auth logout`                                                                                   | `auth login` (browser or manual)                                                                                                                    |
-| `org list`, `org use`                                                                                          | —                                                                                                                                                   |
-| `work list`, `work register`                                                                                   | `work create`, `generate`, `update`, `update-website`, `deploy`, `status`, `submit-item`, `remove-item`, `regenerate-markdown`, `plugins`, `delete` |
-| `plugins catalog`, `plugins install`, `plugins uninstall`, `plugins install-status`, `plugins agent-plugins …` | `plugins` (the browser view)                                                                                                                        |
-| `kb list`, `kb get`, `kb upload`, `kb lock`, `kb unlock`                                                       | —                                                                                                                                                   |
-| `fleet …` (pass `--yes`, `--confirm-name` or `--confirm` where a command asks)                                 | `fleet session attach`                                                                                                                              |
+| Scriptable today                                                                                                                                                                                   | Interactive (prompts, no flags)          |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `auth status`, `auth logout`                                                                                                                                                                       | `auth login` (browser or manual)         |
+| `org list`, `org use`                                                                                                                                                                              | —                                        |
+| `work list`, `work register`, and with a named Work: `status`, `deploy`, `delete`, `update`, `update-website`, `regenerate-markdown`, `remove-item`, `plugins` (pass `--yes` where a command asks) | `work create`, `generate`, `submit-item` |
+| `plugins catalog`, `plugins install`, `plugins uninstall`, `plugins install-status`, `plugins agent-plugins …`                                                                                     | `plugins` (the browser view)             |
+| `kb list`, `kb get`, `kb upload`, `kb lock`, `kb unlock`                                                                                                                                           | —                                        |
+| `fleet …` (pass `--yes`, `--confirm-name` or `--confirm` where a command asks)                                                                                                                     | `fleet session attach`                   |
+
+Deploy a site every night. `recipes` is the short name `work list` shows, and the job fails when the deployment does:
+
+```bash
+works work deploy recipes --yes --json > deployment.json
+```
+
+[Use the commands from a script](../cli/work-commands.md#use-the-commands-from-a-script) lists the options of each `work` command.
 
 Register a repo and wait for it, entirely unattended:
 
@@ -387,7 +397,7 @@ echo "deployed"
 Seed a Work's Knowledge Base from a folder, then lock the legal pages:
 
 ```bash
-WORK=5b2f8b1e-7c3a-4f0d-9a11-0f2c3d4e5f6a
+WORK=recipes
 
 for f in ./kb-seed/*.md; do
   works kb upload "$WORK" "$f" --class brand
@@ -405,12 +415,12 @@ works kb get "$WORK" brand/voice --json | jq -r '.tags[]'
 
 ### Exit codes and errors
 
-| Code  | Meaning                                                                                                                                                                                                                  |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `0`   | Success                                                                                                                                                                                                                  |
-| `1`   | Validation error, file not found, server 4xx/5xx, an expired session, or a request that never reached the API                                                                                                            |
-| `2`   | `work register`: missing GitHub token, unsafe `--api-url`, or a non-HTTPS `--webhook-url`. `fleet`: a usage error or a missing confirmation. Any command: `--org` or `EVER_WORKS_SCOPE_SLUG` that cannot be a short name |
-| `124` | `fleet` only: a command timed out                                                                                                                                                                                        |
+| Code  | Meaning                                                                                                                                                                                                                                                                           |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0`   | Success                                                                                                                                                                                                                                                                           |
+| `1`   | Validation error, file not found, server 4xx/5xx, an expired session, or a request that never reached the API                                                                                                                                                                     |
+| `2`   | `work register`: missing GitHub token, unsafe `--api-url`, or a non-HTTPS `--webhook-url`. `fleet` and the `work` commands: something is missing or wrong on the command line, or `--yes` is missing. Any command: `--org` or `EVER_WORKS_SCOPE_SLUG` that cannot be a short name |
+| `124` | `fleet`: a command timed out. `work deploy` and `work status --wait`: the wait was longer than 30 minutes                                                                                                                                                                         |
 
 API failures are printed by a shared handler that shows the server's message, and a `404` on a Work adds _"Work not found"_. A `401` on any request prints `Authentication failed. Please login again with "works auth login".` and exits `1` at once — re-run `works auth login`.
 

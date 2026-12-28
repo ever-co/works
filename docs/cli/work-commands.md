@@ -27,6 +27,9 @@ apps/cli/src/commands/work/
   status.ts                   # Poll generation status
   plugins.ts                  # Manage work plugins
   register.ts                 # Register a repository that carries .works/works.yml
+  works.ts                    # Load every Work, find one by short name or id
+  open-work.ts                # Run a command on one Work, from a prompt or a script
+  generation.ts               # Wait for the end of a generation
   work-prompt.service.ts      # Shared Work selection and role checks
   generate-prompt.service.ts  # Generation-specific prompts
 ```
@@ -35,7 +38,50 @@ Every subcommand except `register` requires a stored session (via `requireAuth()
 
 Running `works work` without a subcommand prints the list of subcommands and exits with code `0`.
 
-Most subcommands start with the same Work picker (`Select a Work:`), which lists the first 50 Works you own or share with your role on each, plus a `Cancel` entry. Write commands then check your role: `owner`, `manager` or `editor` may continue; any other role prints `Your role: <role>. Required: editor or higher.` and stops. `delete` is owner-only.
+Most subcommands start with the same Work picker (`Select a Work (type to search):`), which lists every Work you own or share with your role on each, plus a `Cancel` entry. Type a part of the name or the short name to narrow the list. Write commands then check your role: `owner`, `manager` or `editor` may continue; any other role prints `Your role: <role>. Required: editor or higher.` and stops. `delete` is owner-only.
+
+## Use the commands from a script
+
+`status`, `deploy`, `delete`, `update`, `update-website`, `regenerate-markdown`, `remove-item` and `plugins` take the Work as their first argument: its short name (the slug) or its id. `works work list` prints both. With the argument nobody has to pick a Work from the list.
+
+```bash
+works work deploy recipes --yes            # no question
+works work status recipes --json           # one JSON object on standard output
+works work remove-item recipes --item old-bakery --yes
+```
+
+A short name is unique per account, and a Work shared with you comes from another account. When two of your Works have the same short name, the command stops, names both ids, and you use the id.
+
+| Option        | Commands                             | What it does                                                               |
+| ------------- | ------------------------------------ | -------------------------------------------------------------------------- |
+| `-y`, `--yes` | every command above except `status`  | Skips the confirmation. A choice without a usual answer is still asked for |
+| `--json`      | every command above, and `work list` | Prints one JSON object on standard output and asks nothing                 |
+
+With `--json` a success is `{ "ok": true, "data": ... }` and a refusal is `{ "ok": false, "error": { "code", "hint", "details" } }`, the same shape as the `fleet` commands. Progress goes to standard error.
+
+Without a terminal, as in a nightly job, or with `--json`, a command never waits for an answer. When something is missing it stops with exit code `2` and names the option:
+
+```text
+⚠ Choose the team to deploy to with --team: design, marketing.
+```
+
+| Exit code | Meaning                                                                                                               |
+| --------- | --------------------------------------------------------------------------------------------------------------------- |
+| `0`       | Done, or you left at a question                                                                                       |
+| `1`       | The action failed, the API refused it, the Work was not found, or your role does not allow it                         |
+| `2`       | Something is missing or wrong on the command line: the Work, an option, or `--yes`                                    |
+| `124`     | The wait was too long: `deploy` without a terminal and `status --wait` stop after 30 minutes, the work itself goes on |
+| `130`     | You stopped `status --wait` with `Ctrl+C` before the end                                                              |
+
+A nightly deployment:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+website=$(works work deploy recipes --yes --json | jq -r '.data.website')
+echo "Online at $website"
+```
 
 ## Commands
 
@@ -55,13 +101,16 @@ On success it prints the Work's name, slug, owner and description. The Work is c
 
 List the Works you own or that are shared with you (`GET /api/works?limit=<n>`).
 
-| Option            | Default | Description                         |
-| ----------------- | ------- | ----------------------------------- |
-| `--limit <limit>` | `20`    | Maximum results; a positive integer |
+| Option            | Default | Description                                                      |
+| ----------------- | ------- | ---------------------------------------------------------------- |
+| `--limit <limit>` | `20`    | Maximum results; a positive integer                              |
+| `--search <text>` | none    | Only the Works with this text in name, short name or description |
+| `--all`           | off     | Every Work, whatever the limit                                   |
+| `--json`          | off     | `{ "total", "works": [...] }` in the envelope described above    |
 
-A value that is not a positive integer prints `Error: --limit must be a positive integer` and exits with code `1`, before any request.
+A limit that is not a positive integer prints `--limit must be a positive integer` and exits with code `2`, before any request.
 
-Each Work is printed with its name, your role, its slug, its description and its website when it has one, followed by the total and how many are owned and how many are shared with you. With no Works, the command suggests `works work create`.
+Each Work is printed with its name, your role, its slug, its id, its description and its website when it has one, followed by how many Works there are, how many of the shown ones are owned and how many are shared with you. With no Works, the command suggests `works work create`.
 
 ### `works work generate`
 
@@ -87,6 +136,13 @@ For new Works, the generation method is `CREATE_UPDATE` without a pull request, 
 
 Update an existing Work and its repository with the saved settings, without choosing providers again (`POST /api/works/:id/update`). It asks for the generation method (`Create/Update (incremental)` by default, or `Recreate (full rebuild)`, which asks for one more confirmation) and `Update with pull request?` (default No), shows a summary, and asks `Proceed with update?`.
 
+| Option              | What it does                                                                               |
+| ------------------- | ------------------------------------------------------------------------------------------ |
+| `--method <method>` | `create-update` or `recreate`. `recreate` deletes the existing items, `--yes` accepts that |
+| `--pull-request`    | Update with a pull request                                                                 |
+
+With `--yes`, or without a terminal, what you leave out takes the default of the question.
+
 ### `works work deploy`
 
 Deploy the website for a Work. Implements a state machine with four states:
@@ -104,8 +160,13 @@ Deploy the website for a Work. Implements a state machine with four states:
 2. Fetch and select deployment team (if available)
 3. Show deployment summary and confirm
 4. Deploy via API (`POST /api/deploy/works/:id`)
-5. Poll the Work every 5 seconds until a terminal state (`READY`, `ERROR`, `CANCELED`, `TIMEOUT`); the CLI sets no time limit of its own
-6. Display the final website URL
+5. Poll the Work every 5 seconds until a terminal state (`READY`, `ERROR`, `CANCELED`, `TIMEOUT`). At a terminal the CLI sets no time limit of its own; without one it stops watching after 30 minutes
+6. Display the final website URL. A deployment that did not reach `READY` ends the command with exit code `1`
+
+| Option            | What it does                                                                                          |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| `--provider <id>` | Deploy provider to use, instead of the question in states A and C. The Work keeps it                  |
+| `--team <slug>`   | Team of the deploy provider. Without a terminal it is only needed when the provider has several teams |
 
 The Work must have content generated before deploying. See [Deploy Website](./generation-commands.md#deploy-website).
 
@@ -116,8 +177,11 @@ Monitor Work generation status in real time.
 - Polls the API every 5 seconds and stops after 30 minutes with `Status check timed out after 30 minutes`
 - Shows dynamic step progress, items processed count, and elapsed time
 - Terminal states: `GENERATED` (success), `ERROR`, `CANCELLED`; when no generation is running it prints `No active generation detected.`
-- `Ctrl+C` stops it with `Status check cancelled by user.` and exit code `0`
+- `Ctrl+C` stops it with `Status check cancelled by user.` and exit code `0`, or `130` with `--wait`, because the end is then unknown
+- One or two status requests in a row that fail do not end it: the generation goes on in the meantime
 - Prints a Work summary on completion (name, generation status, deploy provider, deployment state, website URL)
+- `--json` prints the state as it is now, without waiting
+- `--wait` ends with exit code `1` when the generation failed or was cancelled, and makes `--json` wait for the end
 
 ### `works work submit-item`
 
@@ -125,7 +189,7 @@ Submit a new item to an existing Work (`POST /api/works/:id/submit-item`). It as
 
 ### `works work remove-item`
 
-Remove an item from a Work (`POST /api/works/:id/remove-item`). It asks for the item slug and an optional reason, then `Are you sure you want to remove this item?`.
+Remove an item from a Work (`POST /api/works/:id/remove-item`). It asks for the item slug and an optional reason, then `Are you sure you want to remove this item?`. In a script, name the item with `--item <slug>` and give the reason with `--reason <text>`.
 
 ### `works work regenerate-markdown`
 
@@ -143,23 +207,33 @@ The command asks whether to delete the data, markdown and website repositories (
 
 When the data and the README are in one repository, as on Ever Works Git storage, the command asks about it once and names it. "No" keeps it.
 
+In a script, `--yes` replaces every question, but only when the Work is named on the command line: `works work delete recipes --yes`. Every repository stays unless you add `--delete-data-repository`, `--delete-markdown-repository` or `--delete-website-repository`. `--force` skips the safety checks of the API and `--reason <text>` gives the reason. When one repository holds both the data and the README, use `--delete-data-repository`.
+
 At the end the command lists the repositories the API deleted, the ones it kept with the reason, and the ones you did not choose, which you may want to delete by hand.
 
 ### `works work plugins`
 
 Manage plugins configured for a specific Work. See [Work Plugin Management](./plugin-commands.md#work-plugin-management).
 
+| Option                | What it does                                                                             |
+| --------------------- | ---------------------------------------------------------------------------------------- |
+| `--enable <plugin>`   | Enable the plugin with this id for the Work                                              |
+| `--capability <name>` | With `--enable`: what the plugin does for the Work. Needed when it can do several things |
+| `--disable <plugin>`  | Disable the plugin for the Work, after a confirmation or with `--yes`                    |
+
+With `--json`, or without a terminal, the command lists the plugins with their ids. It never prints their settings, which can hold keys: those are set in the menu or in the dashboard.
+
 ### `works work register`
 
-Register a GitHub repository that carries a `.works/works.yml` manifest and queue a Work from it, creating an account if needed. It is the one non-interactive `work` subcommand, and the only one that needs no `auth login`. Options, exit codes and the request it sends are in the [CLI Command Reference](./commands.md#register).
+Register a GitHub repository that carries a `.works/works.yml` manifest and queue a Work from it, creating an account if needed. It asks no question, and it is the only `work` subcommand that needs no `auth login`. Options, exit codes and the request it sends are in the [CLI Command Reference](./commands.md#register).
 
 ## Shared Services
 
 ### WorkPromptService
 
-`apps/cli/src/commands/work/work-prompt.service.ts` extends the shared `WorkPromptService` of `@ever-works/cli-shared`, and only replaces `promptWorkSelection()` so that it reads the Works from the API. Prompts it provides:
+`apps/cli/src/commands/work/work-prompt.service.ts` extends the shared `WorkPromptService` of `@ever-works/cli-shared`, and only replaces `promptWorkSelection()` so that it reads every Work from the API and can be searched. Prompts it provides:
 
-- `promptWorkSelection()`: lists the first 50 Works with role indicators and returns the selected Work with role and ownership info
+- `promptWorkSelection()`: a searchable list of every Work with role indicators; returns the selected Work with role and ownership info
 - `promptGitProviderSelection()`: choose from available git providers
 - `promptDeployProviderSelection()`: choose from available deploy providers
 - `promptWorkCreation()`: collect name, slug, description, and owner or organization

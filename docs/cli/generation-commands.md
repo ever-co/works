@@ -7,7 +7,7 @@ sidebar_position: 7
 
 # CLI Generation Commands
 
-The CLI provides four commands that cover the full content lifecycle: generating Work content, regenerating markdown, syncing the website repository, and deploying to production. Each command is a subcommand of `work`, takes no options, and asks its questions interactively.
+The CLI provides four commands that cover the full content lifecycle: generating Work content, regenerating markdown, syncing the website repository, and deploying to production. Each command is a subcommand of `work` and asks its questions interactively. Regenerating markdown, syncing the website and deploying also run from a script: they take the Work as an argument, `--yes` and `--json` (see [Use the commands from a script](./work-commands.md#use-the-commands-from-a-script)).
 
 **Source:** `apps/cli/src/commands/work/`
 
@@ -72,7 +72,7 @@ sequenceDiagram
 
 ### Step 1: Work Selection
 
-Prompts the user to select from their Works (the first 50 the API returns). Then it checks the role (see [Permission Check](#permission-check)) and that generation is not already running:
+Prompts the user to select from their Works (every Work they can open, with a search). Then it checks the role (see [Permission Check](#permission-check)) and that generation is not already running:
 
 ```typescript
 if (work.generateStatus?.status === GenerateStatusType.GENERATING) {
@@ -334,7 +334,7 @@ const selection = await workPrompt.promptWorkSelection();
 if (selection.cancelled || !selection.work) return;
 ```
 
-Interactive Work picker (`Select a Work:`) over the first 50 Works, showing each Work's slug and your role, with a `Cancel` entry. With no Works, it suggests `work create`; when the list cannot be fetched, it prints `Could not fetch works from API.` and the command stops.
+Interactive Work picker (`Select a Work (type to search):`) over every Work you can open, showing each Work's slug and your role, with a `Cancel` entry. With no Works, it suggests `work create`; when the list cannot be fetched, it prints `Could not fetch works from API.` and the command stops.
 
 ### Permission Check
 
