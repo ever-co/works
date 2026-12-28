@@ -17,7 +17,13 @@ describe('AgentRunFinishedListener', () => {
 
     function build(triggerKind = 'task') {
         const notifyAgentRunFinished = jest.fn().mockResolvedValue(undefined);
-        const run = { id: 'run-1', agentId: 'agent-1', userId: 'user-1', triggerKind };
+        const run = {
+            id: 'run-1',
+            agentId: 'agent-1',
+            userId: 'user-1',
+            taskId: triggerKind === 'task' ? 'task-1' : null,
+            triggerKind,
+        };
         const runs = { findById: jest.fn().mockResolvedValue(run) };
         const agents = { findById: jest.fn().mockResolvedValue({ id: 'agent-1', name: 'Nova' }) };
         const listener = new AgentRunFinishedListener(
@@ -51,7 +57,7 @@ describe('AgentRunFinishedListener', () => {
         expect(notifyAgentRunFinished).not.toHaveBeenCalled();
     });
 
-    it.each(['chat', 'conversation', 'session'])(
+    it.each(['chat', 'conversation', 'session', 'task'])(
         'leaves a %s run to the place where the person sees it',
         async (triggerKind) => {
             const { listener, notifyAgentRunFinished } = build(triggerKind);

@@ -9,19 +9,25 @@ import {
     ATTENTION_REASON_STALE_PARKED,
 } from '../database/repositories/agent-run.repository';
 import { AgentRepository } from '../database/repositories/agent.repository';
-import type { AgentRunTriggerKind } from '../entities/agent-run.entity';
+import type { AgentRun, AgentRunTriggerKind } from '../entities/agent-run.entity';
 import { NotificationService } from '../notifications/notification.service';
 
 /**
  * The runs whose end nobody is told about here: an answer in a chat or a
- * Conversation is read where it was asked, and a session on a computer has
- * its own notification (`fleet_session_finished`).
+ * Conversation is read where it was asked, a session on a computer has its
+ * own notification (`fleet_session_finished`), and a run on a Task is told by
+ * `AgentTaskNoticeService` once it is known whether it moved the Task.
  */
 const TOLD_ELSEWHERE: ReadonlySet<AgentRunTriggerKind> = new Set<AgentRunTriggerKind>([
     'chat',
     'conversation',
     'session',
 ]);
+
+function isToldElsewhere(run: AgentRun): boolean {
+    const isTaskRun = run.triggerKind === 'task' && Boolean(run.taskId);
+    return isTaskRun || TOLD_ELSEWHERE.has(run.triggerKind);
+}
 
 /**
  * Tells a person that one of their Agents finished a run, when they switched
@@ -55,7 +61,7 @@ export class AgentRunFinishedListener {
         }
         try {
             const run = await this.runs.findById(event.runId);
-            if (!run || TOLD_ELSEWHERE.has(run.triggerKind)) {
+            if (!run || isToldElsewhere(run)) {
                 return;
             }
             const agent = await this.agents.findById(run.agentId);

@@ -40,6 +40,27 @@ describe('TaskNotificationService', () => {
         );
     });
 
+    it('leaves out the person who was just told about the same move', async () => {
+        watchers.findByTaskId.mockResolvedValueOnce([
+            { userId: 'u-owner' },
+            { userId: 'u-watcher' },
+        ]);
+
+        const sent = await svc.emit('task_status_changed', {
+            taskId: 't1',
+            taskSlug: 'T-1',
+            taskTitle: 'Hi',
+            fromStatus: 'in_progress',
+            toStatus: 'in_review',
+            alreadyToldUserId: 'u-owner',
+        });
+
+        expect(sent).toBe(1);
+        expect(notifications.create).toHaveBeenCalledWith(
+            expect.objectContaining({ userId: 'u-watcher' }),
+        );
+    });
+
     it('unions watchers + explicit recipients and dedupes', async () => {
         watchers.findByTaskId.mockResolvedValueOnce([
             { userId: 'u-watcher' },

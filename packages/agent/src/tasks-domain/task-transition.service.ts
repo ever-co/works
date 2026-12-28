@@ -39,6 +39,7 @@ import {
     type AgentTaskExecuteDispatcher,
     type TerminalSessionStarter,
 } from './task-dispatcher';
+import { AgentTaskNoticeService, isAgentHandover } from './agent-task-notice.service';
 import { TaskNotificationService } from './task-notification.service';
 import { DomainEventPublisher } from '../domain-events/domain-event-publisher.service';
 import { describeTaskPatch } from '../domain-events/domain-event-task-fields';
@@ -423,6 +424,9 @@ export class TaskTransitionService {
         // from `PolicyModule`, which TasksDomainModule imports. Appended LAST + @Optional
         // (positional-spec arity rule); absent, only the Work's own `mergePolicy` is read.
         @Optional() private readonly mergePolicy?: MergePolicyService,
+        // Tells the owner that an Agent handed its work over. Appended LAST + @Optional
+        // (positional-spec arity rule); absent, the owner is told what they were told before.
+        @Optional() private readonly agentTaskNotices?: AgentTaskNoticeService,
     ) {}
 
     /**
@@ -776,6 +780,7 @@ export class TaskTransitionService {
         // Without this the discriminator falls back to toStatus
         // ("blocked") and every repeat firing collapses to the same
         // dedup key, silently swallowed by NotificationService.
+        const toldUserId = await this.tellOwnerOfHandover(refreshed, from, opts);
         if (this.notifications) {
             void this.notifications
                 .emit('task_status_changed', {
@@ -784,6 +789,7 @@ export class TaskTransitionService {
                     taskTitle: refreshed.title,
                     fromStatus: from,
                     toStatus: to,
+                    alreadyToldUserId: toldUserId,
                 })
                 .catch(() => undefined);
             if (to === TaskStatus.BLOCKED) {
@@ -809,6 +815,23 @@ export class TaskTransitionService {
         }
 
         return refreshed;
+    }
+
+    /**
+     * The owner of a Task an Agent handed over, once told. Awaited by the move:
+     * the end of the run asks right after it whether the owner knows already.
+     */
+    private async tellOwnerOfHandover(
+        task: Task,
+        from: TaskStatus,
+        opts: TransitionOptions,
+    ): Promise<string | undefined> {
+        const isAgentMove = opts.actorType === 'agent' && opts.automaticRestore !== true;
+        if (!this.agentTaskNotices || !isAgentMove || !isAgentHandover(from, task.status)) {
+            return undefined;
+        }
+        const isTold = await this.agentTaskNotices.tellHandover(task);
+        return isTold ? task.userId : undefined;
     }
 
     /**
