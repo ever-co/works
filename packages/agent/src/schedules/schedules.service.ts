@@ -17,13 +17,14 @@ import { Agent, AgentStatus } from '../entities/agent.entity';
 import { Mission, MissionType, MissionStatus } from '../entities/mission.entity';
 import { WorkSchedule } from '../entities/work-schedule.entity';
 import { Work, isWorkPaused } from '../entities/work.entity';
+import { WorkMember } from '../entities/work-member.entity';
 import { WorkUpstreamState } from '../entities/work-upstream-state.entity';
 import { InboundTrigger } from '../entities/inbound-trigger.entity';
 import { TaskAssignee } from '../entities/task-assignee.entity';
 import { FleetAgentNodeAffinity } from '../entities/fleet-agent-node-affinity.entity';
 import { FleetNode } from '../entities/fleet-node.entity';
 import { isFleetSessionScheduleTask } from '../tasks-domain/task-session-schedule.port';
-import { WorkScheduleStatus } from '../entities/types';
+import { WorkMemberRole, WorkScheduleStatus } from '../entities/types';
 import {
     describeCron,
     describeEventDriven,
@@ -120,7 +121,18 @@ interface ProjectedRow {
     facts: Omit<ScheduleHealthInput, 'now'>;
     /** The owner's own status when the row's status is not it (a paused heartbeat). */
     ownerStatus?: ScheduleStatus;
+    /** The row reads paused because its whole Work is. */
+    workPaused?: boolean;
+    /** The caller may look at the row's Work, but not change it. */
+    workReadOnly?: boolean;
 }
+
+/** The roles of a Work member who may change its schedule (`WorkMember.canEdit`). */
+const EDITING_ROLES: readonly WorkMemberRole[] = [
+    WorkMemberRole.EDITOR,
+    WorkMemberRole.MANAGER,
+    WorkMemberRole.OWNER,
+];
 
 /**
  * Work pause — a Work-keyed row reads paused while its Work is paused: nothing
@@ -143,6 +155,8 @@ function withWorkPause(
         },
         facts: { ...row.facts, paused: true },
         ownerStatus: row.ownerStatus ?? row.view.status,
+        workPaused: true,
+        workReadOnly: row.workReadOnly,
     };
 }
 
@@ -261,6 +275,12 @@ export class SchedulesService {
         @Optional()
         @InjectRepository(WorkUpstreamState)
         private readonly upstreamStateRepo?: Repository<WorkUpstreamState>,
+        // Who may change the Work of an update schedule. Appended LAST +
+        // @Optional(): unbound, no row is marked read-only and the control
+        // itself still refuses.
+        @Optional()
+        @InjectRepository(WorkMember)
+        private readonly workMemberRepo?: Repository<WorkMember>,
     ) {}
 
     async getSchedules(
@@ -509,6 +529,8 @@ export class SchedulesService {
                 ownerStatus: row.ownerStatus,
                 nodeLinkUp: row.view.nodeSchedule?.linkUp,
                 agentSession: row.view.agentSession,
+                workPaused: row.workPaused,
+                workReadOnly: row.workReadOnly,
             });
         }
         return { rows, degraded };
@@ -849,9 +871,12 @@ export class SchedulesService {
                 }
                 return qb.getMany();
             });
+            const readOnlyWorks = await this.worksReadOnlyFor(scope, rows);
             return rows.map((ws) => {
                 const work = ws.work as { id?: string; name?: string; status?: string } | undefined;
                 const status = this.mapWorkScheduleStatus(ws.status);
+                // A pause keeps the time of the next run in the row; nothing runs at it.
+                const nextRunAt = status === 'paused' ? null : toIso(ws.nextRunAt);
                 const view: ScheduleView = {
                     id: `work_schedule:${ws.workId}`,
                     sourceType: 'work_schedule',
@@ -861,7 +886,7 @@ export class SchedulesService {
                     ownerLink: `/works/${ws.workId}/generator/schedule`,
                     cadenceRaw: ws.cadence ?? null,
                     cadenceHuman: describeWorkCadence(ws.cadence),
-                    nextRunAt: toIso(ws.nextRunAt),
+                    nextRunAt,
                     lastRunAt: toIso(ws.lastRunAt),
                     lastRunStatus: ws.lastRunStatus ?? null,
                     status,
@@ -869,11 +894,12 @@ export class SchedulesService {
                     agentId: null,
                     agentName: null,
                     pausedAt: null,
-                    nextRunReasonKey: ws.nextRunAt ? null : status === 'paused' ? 'paused' : null,
+                    nextRunReasonKey: status === 'paused' ? 'paused' : null,
                 };
                 return withWorkPause(
                     {
                         view,
+                        workReadOnly: readOnlyWorks.has(ws.workId),
                         facts: {
                             sourceType: 'work_schedule',
                             cadenceKind: 'work-cadence',
@@ -889,6 +915,42 @@ export class SchedulesService {
             this.warn('work_schedule', error, degraded);
             return [];
         }
+    }
+
+    /**
+     * The Works among `rows` the caller may look at, but not change. A
+     * schedule belongs to whoever set it last, and that person's role in the
+     * Work can have been lowered since. The creator of a Work may always
+     * change it, so usually nothing has to be asked. Best-effort: when the
+     * roles cannot be read nothing is marked, and the control itself refuses.
+     */
+    private async worksReadOnlyFor(
+        scope: ScheduleScope,
+        rows: WorkSchedule[],
+    ): Promise<Set<string>> {
+        const readOnly = new Set<string>();
+        if (!this.workMemberRepo) return readOnly;
+        const sharedWorkIds = rows
+            .filter((row) => row.work?.userId && row.work.userId !== scope.userId)
+            .map((row) => row.workId);
+        try {
+            for (const ids of chunked(sharedWorkIds, MAX_PER_SOURCE)) {
+                const members = await this.workMemberRepo.find({
+                    where: { userId: scope.userId, workId: In(ids) },
+                });
+                const mayEdit = new Set(
+                    members
+                        .filter((member) => EDITING_ROLES.includes(member.role))
+                        .map((member) => member.workId),
+                );
+                for (const id of ids) {
+                    if (!mayEdit.has(id)) readOnly.add(id);
+                }
+            }
+        } catch (error) {
+            this.logger.warn(`Schedules could not read the Work roles: ${String(error)}`);
+        }
+        return readOnly;
     }
 
     private async missionTicks(

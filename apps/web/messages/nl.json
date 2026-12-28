@@ -15962,7 +15962,10 @@
                 "notAvailableYet": "Nog niet beschikbaar voor deze planning",
                 "nodeOffline": "De computer is offline",
                 "consentMissing": "De computer is niet gestart met --manage",
-                "runsOnComputer": "Hij draait als sessie op een computer en blijft daarom bij de agent van die computer"
+                "runsOnComputer": "Hij draait als sessie op een computer en blijft daarom bij de agent van die computer",
+                "resumeFirst": "Gepauzeerd. Hervat het eerst",
+                "workPaused": "Het Work is gepauzeerd. Hervat eerst het Work",
+                "workReadOnly": "Je kunt dit Work bekijken, maar niet wijzigen"
             },
             "nextReasons": {
                 "paused": "Gepauzeerd: de frequentie blijft bewaard",
@@ -16078,6 +16081,20 @@
             "create": {
                 "button": "Aanmaken",
                 "inboundTriggerHint": "Een ondertekende webhook die een taak aanmaakt"
+            },
+            "workControls": {
+                "updateStarted": "De update van “{name}” loopt. Het Work toont de voortgang.",
+                "synced": "“{name}” is gesynchroniseerd met zijn gegevensrepository.",
+                "syncStarted": "De synchronisatie van “{name}” loopt nog. Het resultaat komt in Activiteit.",
+                "syncRetryLater": "De laatste synchronisatie van “{name}” is zojuist mislukt. Probeer het over een paar minuten opnieuw.",
+                "syncBusy": "“{name}” wordt nu bijgewerkt. Probeer het opnieuw als dat klaar is.",
+                "syncNothing": "“{name}” heeft nog geen gegevens om te synchroniseren.",
+                "syncSkipped": "“{name}” is niet gesynchroniseerd. De reden staat in Activiteit.",
+                "syncFailed": "De synchronisatie van “{name}” is mislukt. De reden staat in Activiteit.",
+                "openActivity": "Activiteit openen",
+                "resumeRefused": "“{name}” kon niet worden hervat. De pagina met de planning laat zien wat er ontbreekt.",
+                "planLimit": "Je abonnement staat niet meer geplande Works toe. Pauzeer een ander Work of wijzig je abonnement.",
+                "openSchedule": "Planning openen"
             }
         },
         "triggers": {

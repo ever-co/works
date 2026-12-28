@@ -5460,7 +5460,10 @@
                 "notAvailableYet": "Aún no disponible para esta programación",
                 "nodeOffline": "La computadora está sin conexión",
                 "consentMissing": "La computadora no se inició con --manage",
-                "runsOnComputer": "Se ejecuta como una sesión en una computadora, así que se queda con el agente de esa computadora"
+                "runsOnComputer": "Se ejecuta como una sesión en una computadora, así que se queda con el agente de esa computadora",
+                "resumeFirst": "En pausa. Reanúdala primero",
+                "workPaused": "El Work está en pausa. Reanuda primero el Work",
+                "workReadOnly": "Puedes ver este Work, pero no cambiarlo"
             },
             "nextReasons": {
                 "paused": "En pausa: se conserva la cadencia",
@@ -5576,6 +5579,20 @@
             "create": {
                 "button": "Crear",
                 "inboundTriggerHint": "Un webhook firmado que crea una tarea"
+            },
+            "workControls": {
+                "updateStarted": "La actualización de «{name}» está en marcha. El Work muestra su progreso.",
+                "synced": "«{name}» está sincronizado con su repositorio de datos.",
+                "syncStarted": "La sincronización de «{name}» sigue en marcha. El resultado aparecerá en Actividad.",
+                "syncRetryLater": "La última sincronización de «{name}» falló hace un momento. Inténtalo de nuevo en unos minutos.",
+                "syncBusy": "«{name}» se está actualizando ahora mismo. Inténtalo de nuevo cuando termine.",
+                "syncNothing": "«{name}» aún no tiene datos que sincronizar.",
+                "syncSkipped": "«{name}» no se sincronizó. Actividad muestra el motivo.",
+                "syncFailed": "La sincronización de «{name}» falló. Actividad muestra el motivo.",
+                "openActivity": "Abrir Actividad",
+                "resumeRefused": "No se pudo reanudar «{name}». La página de su programación muestra qué falta.",
+                "planLimit": "Tu plan no permite más Works programados. Pausa otro o cambia de plan.",
+                "openSchedule": "Abrir su programación"
             }
         },
         "activity": {

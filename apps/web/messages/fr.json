@@ -5460,7 +5460,10 @@
                 "notAvailableYet": "Pas encore disponible pour cette planification",
                 "nodeOffline": "L’ordinateur est hors ligne",
                 "consentMissing": "L’ordinateur n’a pas été démarré avec --manage",
-                "runsOnComputer": "Elle s’exécute comme une session sur un ordinateur, elle reste donc avec l’agent de cet ordinateur"
+                "runsOnComputer": "Elle s’exécute comme une session sur un ordinateur, elle reste donc avec l’agent de cet ordinateur",
+                "resumeFirst": "En pause. Reprenez-la d’abord",
+                "workPaused": "Le Work est en pause. Reprenez d’abord le Work",
+                "workReadOnly": "Vous pouvez consulter ce Work, mais pas le modifier"
             },
             "nextReasons": {
                 "paused": "En pause : la cadence est conservée",
@@ -5576,6 +5579,20 @@
             "create": {
                 "button": "Créer",
                 "inboundTriggerHint": "Un webhook signé qui crée une tâche"
+            },
+            "workControls": {
+                "updateStarted": "La mise à jour de « {name} » est en cours. Le Work affiche sa progression.",
+                "synced": "« {name} » est synchronisé avec son dépôt de données.",
+                "syncStarted": "La synchronisation de « {name} » est toujours en cours. Le résultat apparaîtra dans Activité.",
+                "syncRetryLater": "La dernière synchronisation de « {name} » vient d’échouer. Réessayez dans quelques minutes.",
+                "syncBusy": "« {name} » est en cours de mise à jour. Réessayez une fois celle-ci terminée.",
+                "syncNothing": "« {name} » n’a pas encore de données à synchroniser.",
+                "syncSkipped": "« {name} » n’a pas été synchronisé. La raison figure dans Activité.",
+                "syncFailed": "La synchronisation de « {name} » a échoué. La raison figure dans Activité.",
+                "openActivity": "Ouvrir Activité",
+                "resumeRefused": "Impossible de reprendre « {name} ». La page de sa planification indique ce qui manque.",
+                "planLimit": "Votre forfait ne permet pas d’autres Works planifiés. Mettez-en un autre en pause ou changez de forfait.",
+                "openSchedule": "Ouvrir sa planification"
             }
         },
         "activity": {

@@ -5460,7 +5460,10 @@
                 "notAvailableYet": "Für diesen Zeitplan noch nicht verfügbar",
                 "nodeOffline": "Der Computer ist offline",
                 "consentMissing": "Der Computer wurde nicht mit --manage gestartet",
-                "runsOnComputer": "Er läuft als Sitzung auf einem Computer und bleibt deshalb beim Agenten dieses Computers"
+                "runsOnComputer": "Er läuft als Sitzung auf einem Computer und bleibt deshalb beim Agenten dieses Computers",
+                "resumeFirst": "Pausiert. Setzen Sie ihn zuerst fort",
+                "workPaused": "Das Work ist pausiert. Setzen Sie zuerst das Work fort",
+                "workReadOnly": "Sie können dieses Work ansehen, aber nicht ändern"
             },
             "nextReasons": {
                 "paused": "Pausiert: Das Intervall bleibt erhalten",
@@ -5576,6 +5579,20 @@
             "create": {
                 "button": "Erstellen",
                 "inboundTriggerHint": "Ein signierter Webhook, der eine Aufgabe anlegt"
+            },
+            "workControls": {
+                "updateStarted": "Die Aktualisierung von „{name}“ läuft. Das Work zeigt den Fortschritt.",
+                "synced": "„{name}“ ist mit seinem Daten-Repository synchron.",
+                "syncStarted": "Die Synchronisierung von „{name}“ läuft noch. Das Ergebnis steht in der Aktivität.",
+                "syncRetryLater": "Die letzte Synchronisierung von „{name}“ ist gerade erst fehlgeschlagen. Versuchen Sie es in ein paar Minuten erneut.",
+                "syncBusy": "„{name}“ wird gerade aktualisiert. Versuchen Sie es erneut, wenn das fertig ist.",
+                "syncNothing": "„{name}“ hat noch keine Daten zum Synchronisieren.",
+                "syncSkipped": "„{name}“ wurde nicht synchronisiert. Der Grund steht in der Aktivität.",
+                "syncFailed": "Die Synchronisierung von „{name}“ ist fehlgeschlagen. Der Grund steht in der Aktivität.",
+                "openActivity": "Aktivität öffnen",
+                "resumeRefused": "„{name}“ konnte nicht fortgesetzt werden. Die Seite mit seinem Zeitplan zeigt, was fehlt.",
+                "planLimit": "Ihr Tarif erlaubt keine weiteren geplanten Works. Pausieren Sie ein anderes oder ändern Sie Ihren Tarif.",
+                "openSchedule": "Zeitplan öffnen"
             }
         },
         "activity": {

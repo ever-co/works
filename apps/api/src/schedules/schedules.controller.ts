@@ -153,7 +153,7 @@ export class SchedulesController {
     @ApiOperation({
         summary: 'Run a schedule now, out of band',
         description:
-            'Dispatches one fire immediately without moving the next scheduled fire. A recurring task or heartbeat returns the run ids; a mission tick raises ideas and returns the mission link instead. 409 codes: SCHEDULE_ALREADY_RUNNING, SCHEDULE_NO_AGENT, SCHEDULE_OWNER_ARCHIVED, SCHEDULE_CONTROL_UNAVAILABLE, SCHEDULE_TOO_MANY_OPEN (a recurring task at its open-instance limit; `force: true` runs it anyway). 404 for a schedule that is not yours.',
+            'Dispatches one fire immediately without moving the next scheduled fire. A recurring task or heartbeat returns the run ids; a mission tick raises ideas and returns the mission link instead. The content update of a Work goes on in the Work (`kind: work-update`), and a data sync answers how it went (`kind: data-sync`). 409 codes: SCHEDULE_ALREADY_RUNNING, SCHEDULE_NO_AGENT, SCHEDULE_OWNER_ARCHIVED, SCHEDULE_CONTROL_UNAVAILABLE, SCHEDULE_TOO_MANY_OPEN (a recurring task at its open-instance limit; `force: true` runs it anyway). 404 for a schedule that is not yours.',
     })
     async runNow(
         @CurrentUser() auth: AuthenticatedUser,
@@ -173,7 +173,7 @@ export class SchedulesController {
     @ApiOperation({
         summary: 'Pause a schedule, keeping its cadence',
         description:
-            'Pauses without deleting anything. A mission tick requires acknowledgeMissionPause=true (409 MISSION_PAUSE_NOT_ACKNOWLEDGED otherwise), because it pauses the whole mission. Returns the refreshed row.',
+            'Pauses without deleting anything. A mission tick requires acknowledgeMissionPause=true (409 MISSION_PAUSE_NOT_ACKNOWLEDGED otherwise), because it pauses the whole mission. The content update of a Work pauses for whoever may change that Work. Returns the refreshed row.',
     })
     async pause(
         @CurrentUser() auth: AuthenticatedUser,

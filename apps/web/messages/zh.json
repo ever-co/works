@@ -15962,7 +15962,10 @@
                 "notAvailableYet": "此计划任务暂不支持该操作",
                 "nodeOffline": "计算机处于离线状态",
                 "consentMissing": "该计算机启动时未使用 --manage",
-                "runsOnComputer": "它在一台电脑上以会话方式运行，因此仍由该电脑的智能体负责"
+                "runsOnComputer": "它在一台电脑上以会话方式运行，因此仍由该电脑的智能体负责",
+                "resumeFirst": "已暂停。请先恢复",
+                "workPaused": "Work 已暂停。请先恢复该 Work",
+                "workReadOnly": "你可以查看此 Work，但不能更改"
             },
             "nextReasons": {
                 "paused": "已暂停：节奏保持不变",
@@ -16078,6 +16081,20 @@
             "create": {
                 "button": "创建",
                 "inboundTriggerHint": "用于创建任务的已签名 Webhook"
+            },
+            "workControls": {
+                "updateStarted": "“{name}”正在更新。进度显示在该 Work 中。",
+                "synced": "“{name}”已与其数据仓库同步。",
+                "syncStarted": "“{name}”仍在同步。结果将显示在“活动”中。",
+                "syncRetryLater": "“{name}”上一次同步刚刚失败。请几分钟后重试。",
+                "syncBusy": "“{name}”正在更新。请在完成后重试。",
+                "syncNothing": "“{name}”还没有可同步的数据。",
+                "syncSkipped": "“{name}”未同步。原因显示在“活动”中。",
+                "syncFailed": "“{name}”同步失败。原因显示在“活动”中。",
+                "openActivity": "打开“活动”",
+                "resumeRefused": "无法恢复“{name}”。其计划页面会显示缺少什么。",
+                "planLimit": "你的套餐不允许更多已计划的 Work。请暂停另一个，或更改套餐。",
+                "openSchedule": "打开其计划"
             }
         },
         "triggers": {

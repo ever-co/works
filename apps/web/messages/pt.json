@@ -15962,7 +15962,10 @@
                 "notAvailableYet": "Ainda não disponível para este agendamento",
                 "nodeOffline": "O computador está desconectado",
                 "consentMissing": "O computador não foi iniciado com --manage",
-                "runsOnComputer": "Ele roda como uma sessão em um computador, por isso fica com o agente desse computador"
+                "runsOnComputer": "Ele roda como uma sessão em um computador, por isso fica com o agente desse computador",
+                "resumeFirst": "Em pausa. Retome-o primeiro",
+                "workPaused": "O Work está em pausa. Retome o Work primeiro",
+                "workReadOnly": "Você pode ver este Work, mas não alterá-lo"
             },
             "nextReasons": {
                 "paused": "Pausado: o ritmo foi mantido",
@@ -16078,6 +16081,20 @@
             "create": {
                 "button": "Criar",
                 "inboundTriggerHint": "Um webhook assinado que cria uma tarefa"
+            },
+            "workControls": {
+                "updateStarted": "A atualização de “{name}” está em andamento. O Work mostra o progresso.",
+                "synced": "“{name}” está sincronizado com seu repositório de dados.",
+                "syncStarted": "A sincronização de “{name}” ainda está em andamento. O resultado aparecerá em Atividade.",
+                "syncRetryLater": "A última sincronização de “{name}” falhou há pouco. Tente novamente em alguns minutos.",
+                "syncBusy": "“{name}” está sendo atualizado agora. Tente novamente quando terminar.",
+                "syncNothing": "“{name}” ainda não tem dados para sincronizar.",
+                "syncSkipped": "“{name}” não foi sincronizado. O motivo está em Atividade.",
+                "syncFailed": "A sincronização de “{name}” falhou. O motivo está em Atividade.",
+                "openActivity": "Abrir Atividade",
+                "resumeRefused": "Não foi possível retomar “{name}”. A página do agendamento mostra o que falta.",
+                "planLimit": "Seu plano não permite mais Works agendados. Pause outro ou mude de plano.",
+                "openSchedule": "Abrir o agendamento"
             }
         },
         "triggers": {
