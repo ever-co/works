@@ -78,6 +78,34 @@ const GENERATION_FAILURE_TEXTS: Record<
     },
 };
 
+const GENERATION_FINISHED_TEXTS: Record<
+    GenerationOperation,
+    { readonly title: string; readonly message: (workName: string) => string }
+> = {
+    generation: {
+        title: 'Generation Finished',
+        message: (workName) => `The generation for "${workName}" finished.`,
+    },
+    import: {
+        title: 'Import Finished',
+        message: (workName) => `The import into "${workName}" finished.`,
+    },
+    'source-sync': {
+        title: 'Update Finished',
+        message: (workName) =>
+            `The scheduled update of "${workName}" from its source repository finished.`,
+    },
+};
+
+/** The causes a person can act on. Any other one is told without its raw text. */
+const MISSION_BLOCKED_CAUSES: Readonly<Record<string, string>> = {
+    ai_credits: 'the AI provider has no credits left',
+    ai_provider: 'the AI provider returned an error',
+    git_auth: 'the Git sign-in is no longer valid',
+};
+
+const MISSION_BLOCKED_OTHER_CAUSE = 'its last run failed';
+
 const GENERATION_FAILURE_NEXT_STEP = 'Open the Work to see what happened and to try again.';
 
 /** The key of the notification that names the cause (an account problem). */
@@ -239,6 +267,42 @@ export class NotificationService {
                 }
             }
             throw error;
+        }
+    }
+
+    /** One notification, in the app and on the channels the person chose for its event. */
+    private async tell(
+        dto: CreateNotificationDto & { eventKey: string },
+        urgent: boolean,
+    ): Promise<void> {
+        const inApp = await this.writeInApp(dto);
+        if (!inApp.created) return;
+        await this.dispatchFanout({
+            userId: dto.userId,
+            eventKey: dto.eventKey,
+            title: dto.title,
+            message: dto.message,
+            actionUrl: dto.actionUrl,
+            actionLabel: dto.actionLabel,
+            urgent,
+        });
+    }
+
+    /**
+     * For the events that are off until the person switches them on. Without
+     * an answer the event stays off: nobody is told what they did not ask for.
+     */
+    private async isSwitchedOn(userId: string, eventKey: string): Promise<boolean> {
+        if (!this.subscriptionResolver) {
+            return false;
+        }
+        try {
+            return await this.subscriptionResolver.isSwitchedOn(userId, eventKey);
+        } catch (err) {
+            this.logger.warn(
+                `Notification choice lookup failed for user=${userId} event=${eventKey}; not told: ${String(err)}`,
+            );
+            return false;
         }
     }
 
@@ -705,6 +769,32 @@ export class NotificationService {
         await this.repository.releaseDeduplicationKey(userId, generationFailureKey(workId));
     }
 
+    /** A generation, an import or a scheduled source update succeeded. Off until switched on. */
+    async notifyWorkGenerationFinished(args: {
+        userId: string;
+        workId: string;
+        workName: string;
+        operation?: GenerationOperation;
+    }): Promise<void> {
+        const isOn = await this.isSwitchedOn(args.userId, 'work_generation_finished');
+        if (!isOn) return;
+        const texts = GENERATION_FINISHED_TEXTS[args.operation ?? 'generation'];
+        await this.tell(
+            {
+                eventKey: 'work_generation_finished',
+                userId: args.userId,
+                type: NotificationType.SUCCESS,
+                category: NotificationCategory.GENERATION,
+                title: texts.title,
+                message: texts.message(this.sanitizeLabel(args.workName)),
+                actionUrl: `/works/${args.workId}`,
+                actionLabel: 'View Work',
+                metadata: { workId: args.workId, workName: args.workName },
+            },
+            false,
+        );
+    }
+
     async notifySchedulePaused(
         userId: string,
         workId: string,
@@ -983,6 +1073,67 @@ export class NotificationService {
             actionLabel: notice.actionLabel,
             urgent: false,
         });
+    }
+
+    /**
+     * An Agent finished a run it worked on by itself. Off until switched on.
+     * The Agent's own summary stays out: it is model text, and this message
+     * can leave the platform through a channel.
+     */
+    async notifyAgentRunFinished(args: {
+        userId: string;
+        runId: string;
+        agentName: string;
+    }): Promise<void> {
+        const isOn = await this.isSwitchedOn(args.userId, 'agent_run_finished');
+        if (!isOn) return;
+        const agentName = this.sanitizeLabel(args.agentName) || 'An Agent';
+        await this.tell(
+            {
+                eventKey: 'agent_run_finished',
+                userId: args.userId,
+                type: NotificationType.SUCCESS,
+                category: NotificationCategory.AGENT,
+                title: 'Agent Run Finished',
+                message: `${agentName} finished a run. Open it to see what was done.`,
+                actionUrl: `/agents/activity/${args.runId}`,
+                actionLabel: 'View run',
+                metadata: { runId: args.runId },
+                deduplicationKey: `agent_run_finished_${args.runId}`,
+            },
+            false,
+        );
+    }
+
+    /**
+     * A failed run set the Mission to Failed, so its schedule does nothing any
+     * more. The caller tells only the run that changed the status, which makes
+     * it one notification per failure: the next one needs a resume first.
+     *
+     * `cause`: an error classification. The raw error text stays out.
+     */
+    async notifyMissionBlocked(args: {
+        userId: string;
+        missionId: string;
+        missionTitle: string;
+        cause?: string;
+    }): Promise<void> {
+        const cause = MISSION_BLOCKED_CAUSES[args.cause ?? ''] ?? MISSION_BLOCKED_OTHER_CAUSE;
+        const title = this.sanitizeLabel(args.missionTitle);
+        await this.tell(
+            {
+                eventKey: 'mission_blocked',
+                userId: args.userId,
+                type: NotificationType.ERROR,
+                category: NotificationCategory.SYSTEM,
+                title: 'Mission Blocked',
+                message: `The Mission "${title}" stopped because ${cause}. Nothing more happens until you resume it.`,
+                actionUrl: `/missions/${args.missionId}`,
+                actionLabel: 'View Mission',
+                metadata: { missionId: args.missionId, missionTitle: args.missionTitle },
+            },
+            true,
+        );
     }
 
     /**

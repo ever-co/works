@@ -228,12 +228,12 @@ test.describe('Notification digest / batching — quiet-hours deferral, per-cate
         // Both buckets are non-empty — the gate is meaningfully selective.
         expect(urgentKeys.length).toBeGreaterThan(0);
         expect(normalKeys.length).toBeGreaterThan(0);
-        // Every core default channel set is in-app only by default, so a fresh
-        // account has NOTHING deferral-eligible until an external channel is
-        // subscribed — the batching window is a no-op without an external target.
+        // Every core event reaches the bell by default, except the two that are off
+        // until the person switches them on.
+        const offByDefault = ['agent_run_finished', 'work_generation_finished'];
         for (const e of events) {
             expect(Array.isArray(e.defaultChannels)).toBe(true);
-            expect(e.defaultChannels).toContain('in-app');
+            expect(e.defaultChannels.includes('in-app')).toBe(!offByDefault.includes(e.key));
         }
 
         // --- arm the deferral gate: quiet hours + an external channel subscribed

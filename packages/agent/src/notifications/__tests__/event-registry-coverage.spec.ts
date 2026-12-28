@@ -5,6 +5,7 @@ import {
     NOTIFICATION_CATEGORY_MUTE_ALIASES,
     deriveNotificationMatrixGroup,
     findCoreNotificationEvent,
+    isOffByDefault,
     resolveMuteCategory,
     urgentEventBypassesQuietHours,
 } from '../core-event-catalogue';
@@ -25,6 +26,12 @@ describe('core notification event catalogue', () => {
         'utf8',
     );
     const keys = CORE_NOTIFICATION_EVENTS.map((e) => e.key);
+    const INBOX_KEYS = [
+        'inbox_question',
+        'inbox_approval_requested',
+        'inbox_escalation',
+        'inbox_notice',
+    ];
 
     function literalEventKeys(): string[] {
         return [...producerSource.matchAll(/eventKey:\s*'([a-z0-9_:]+)'/g)].map((m) => m[1]);
@@ -51,12 +58,7 @@ describe('core notification event catalogue', () => {
         const block = producerSource.slice(producerSource.indexOf('const eventKeyByKind'));
         const mapBody = block.slice(0, block.indexOf('};'));
         const mapped = [...mapBody.matchAll(/:\s*'([a-z0-9_]+)'/g)].map((m) => m[1]);
-        expect(mapped).toEqual([
-            'inbox_question',
-            'inbox_approval_requested',
-            'inbox_escalation',
-            'inbox_notice',
-        ]);
+        expect(mapped).toEqual(INBOX_KEYS);
         expect(keys).toEqual(expect.arrayContaining(mapped));
     });
 
@@ -67,6 +69,19 @@ describe('core notification event catalogue', () => {
         expect(keys).toEqual(
             expect.arrayContaining(['budget_threshold_reached', 'budget_threshold_warning']),
         );
+    });
+
+    it('has a producer for every row, so no switch in the settings does nothing', () => {
+        const emitted = new Set([
+            ...literalEventKeys(),
+            ...INBOX_KEYS,
+            // The producers that compute their key, pinned by the tests above.
+            'payg_cap_80',
+            'payg_cap_100',
+            'budget_threshold_reached',
+            'budget_threshold_warning',
+        ]);
+        expect(keys.filter((key) => !emitted.has(key))).toEqual([]);
     });
 
     it('has no duplicate keys', () => {
@@ -91,14 +106,19 @@ describe('core notification event catalogue', () => {
         expect(resolveMuteCategory('made-up')).toBeNull();
     });
 
-    it('ships in-app on for every row, so a default never removes a notification that reaches people', () => {
+    it('ships in-app on for every row but the two that wait for the person’s choice', () => {
+        const off = CORE_NOTIFICATION_EVENTS.filter((e) => !e.defaultChannels.includes('in-app'));
+        expect(off.map((e) => e.key)).toEqual(['work_generation_finished', 'agent_run_finished']);
         for (const event of CORE_NOTIFICATION_EVENTS) {
-            expect(event.defaultChannels).toContain('in-app');
+            expect(isOffByDefault(event.key)).toBe(off.includes(event));
         }
     });
 
     it('adds email by default to urgent rows only, and never where a profile setting already emails', () => {
-        for (const event of CORE_NOTIFICATION_EVENTS) {
+        // `mission_blocked` is urgent too, but its email waits until the person switches it on.
+        expect(findCoreNotificationEvent('mission_blocked')?.defaultChannels).toEqual(['in-app']);
+        const others = CORE_NOTIFICATION_EVENTS.filter((e) => e.key !== 'mission_blocked');
+        for (const event of others) {
             const emailsByDefault = event.defaultChannels.includes('email');
             if (event.emailGovernedByProfile) {
                 expect({ key: event.key, emailsByDefault }).toEqual({

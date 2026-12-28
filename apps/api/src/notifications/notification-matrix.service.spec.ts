@@ -120,6 +120,7 @@ describe('NotificationMatrixService', () => {
             alternativeSurface: 'liveFeedRunsHome',
             category: 'agents',
             muteCategory: 'agent',
+            selectedTargets: [],
         });
         const budget = matrix.events.find((e) => e.key === 'budget_threshold_warning')!;
         expect(budget).toMatchObject({ emailGovernedByProfile: true, group: 'signals' });
@@ -181,6 +182,17 @@ describe('NotificationMatrixService', () => {
             explicit: false,
             selectedTargets: ['in-app', 'ch-org'],
         });
+    });
+
+    it('shows an event that is off by default as on once somebody chose a target for it', async () => {
+        subscriptions.findByUser.mockResolvedValue([
+            { eventTypeKey: 'agent_run_finished', channelIds: ['ch-1'], origin: 'matrix' },
+        ]);
+        resolver.loadOrgDefaultMap.mockResolvedValue({ work_generation_finished: ['ch-org'] });
+        const matrix = await build().getMatrix('u1');
+        const shown = (key: string) => matrix.events.find((e) => e.key === key)?.selectedTargets;
+        expect(shown('agent_run_finished')).toEqual(['ch-1']);
+        expect(shown('work_generation_finished')).toEqual(['in-app', 'ch-org']);
     });
 
     it('applies an organisation default between the user and the event default', async () => {

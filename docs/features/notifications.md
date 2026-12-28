@@ -310,7 +310,7 @@ goes to your account's address through the same sender as a real notification, a
 shown when the installation sends no mail or your account has no address, such as a temporary one.
 
 With no choice of your own, these events email you as well as landing in the bell:
-`ai_credits_depleted`, `git_auth_expired`, `mission_blocked`, `agent_run_escalated`,
+`ai_credits_depleted`, `git_auth_expired`, `agent_run_escalated`,
 `inbox_question`, `inbox_approval_requested`, `inbox_escalation`, `fleet_session_needs_you`,
 `credits_balance_exhausted`, `payg_cap_100`, `payg_past_due` and `digest_ready`.
 
@@ -340,6 +340,7 @@ For a given `(user, event type)` the resolver takes the **first** of these that 
 2. Your organization's **default channel map** — applied only when your tenant owns exactly one
    organization, since a background fanout has no "active organization" signal.
 3. The event type's own **`defaultChannels`** (`["in-app"]` or `["in-app", "email"]`, depending on the event: see the table below).
+   An empty list means the event is off until you, or your organization, switch it on.
 4. **`["in-app"]`** as the final fallback.
 
 Then two filters run:
@@ -425,13 +426,13 @@ These are the core event types seeded into the registry. `Urgent` events bypass 
 | `generation_error`             | `generation`   | Generation failed            | No     | `in-app`          |
 | `schedule_paused`              | `generation`   | Schedule paused              | No     | `in-app`          |
 | `git_auth_expired`             | `integrations` | Git authentication expired   | Yes    | `in-app`, `email` |
-| `work_generation_finished`     | `generation`   | Work generation finished     | No     | `in-app`          |
+| `work_generation_finished`     | `generation`   | Work generation finished     | No     | off               |
 | `work_published`               | `generation`   | Work published               | No     | `in-app`          |
 | `agent_task_completed`         | `system`       | Agent task completed         | No     | `in-app`          |
 | `agent_task_failed`            | `system`       | Agent task failed            | No     | `in-app`          |
 | `agent_inbound_email_received` | `system`       | Agent received inbound email | No     | `in-app`          |
 | `mission_completed`            | `system`       | Mission completed            | No     | `in-app`          |
-| `mission_blocked`              | `system`       | Mission blocked              | Yes    | `in-app`, `email` |
+| `mission_blocked`              | `system`       | Mission blocked              | Yes    | `in-app`          |
 
 `generation_error` covers every generation, import and scheduled source update that stops on an error,
 also when the background worker died and the run was closed later. It names the Work and links to it;
@@ -439,6 +440,14 @@ the error itself is on the Work. Used-up AI credits, an AI provider error and an
 their own notifications. A run you cancelled says nothing. While the same Work keeps failing you are
 told once: again after you dismissed the notification, or after a run that worked in between. An account
 problem names its cause, and comes through even while a notification without a cause is still open.
+
+`work_generation_finished` and `agent_run_finished` are **off** until you switch on In-app, Email or one
+of your channels for them in **Settings → Notifications**. Until then they write nothing, not even in
+the bell: the same runs are already in the Live Feed and on the Work or Agent. The Agent event covers
+runs an Agent works on by itself; its answers in a chat stay in that chat.
+
+`mission_blocked` comes when a failed run sets a Mission to Failed. Its schedule does nothing more until
+you resume it, so it is an urgent event. Email is off for it until you switch it on.
 
 `git_auth_expired` is registered under `integrations`, while its in-app notification is filed under `security`. To mute it, mute `security`: that mute applies to the event under either name. `integrations` itself is not a category you can mute.
 
