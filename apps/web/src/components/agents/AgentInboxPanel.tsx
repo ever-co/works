@@ -84,8 +84,8 @@ export function AgentInboxPanel({ agentId, initialMessages, initialTotal }: Prop
     const isEmpty = messages.length === 0;
     const isUnknownYet = isEmpty && initialTotal === undefined;
     const isFirstLoad = inbox.isLoading && (isFiltered || isUnknownYet);
-    // The list of both directions came with the page, so a failed refresh of it is no news.
-    const hasFailed = Boolean(inbox.error) && (isFiltered || isEmpty);
+    // Of one direction, the page itself brought only what is among the newest messages.
+    const hasFailed = failedAtFirst && (isFiltered || isEmpty);
     const showsEmptyText = isEmpty && !isFirstLoad && !hasFailed;
 
     return (

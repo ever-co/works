@@ -248,4 +248,14 @@ describe('AgentInboxPanel (AW-05)', () => {
         fireEvent.click(screen.getByRole('button', { name: 'list.retry' }));
         expect(inboxState.mutate).toHaveBeenCalled();
     });
+
+    it('stays quiet when a refresh fails after the messages of a direction were loaded', () => {
+        inboxState.isLoading = false;
+        inboxState.filter = 'inbound';
+        inboxState.messages = [message({ direction: 'inbound', subject: 'Loaded before' })];
+        inboxState.error = new Error('offline');
+        render(<AgentInboxPanel agentId="agent-1" initialMessages={[]} />);
+        expect(screen.getByText('Loaded before')).toBeInTheDocument();
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    });
 });
