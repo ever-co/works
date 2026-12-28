@@ -14,7 +14,7 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 vi.mock('@/app/actions/skills', () => ({
     acceptSkillDraftAction: vi.fn(),
-    createBindingAction: vi.fn(),
+    attachSkillAction: vi.fn(),
     deleteSkillAction: vi.fn(),
     loadBindingTargetOptionsAction: vi.fn(async () => []),
     skillCaptureStatusAction: vi.fn(),
@@ -22,7 +22,7 @@ vi.mock('@/app/actions/skills', () => ({
 
 import {
     acceptSkillDraftAction,
-    createBindingAction,
+    attachSkillAction,
     deleteSkillAction,
     skillCaptureStatusAction,
 } from '@/app/actions/skills';
@@ -75,8 +75,8 @@ it('offers to attach a Skill nothing uses yet, and attaches it only once', async
     fireEvent.click(screen.getByTestId('skill-attach-accept'));
 
     await waitFor(() => expect(router.refresh).toHaveBeenCalled());
-    expect(createBindingAction).toHaveBeenCalledTimes(1);
-    expect(createBindingAction).toHaveBeenCalledWith('s1', {
+    expect(attachSkillAction).toHaveBeenCalledTimes(1);
+    expect(attachSkillAction).toHaveBeenCalledWith('s1', {
         targetType: 'agent',
         targetId: AGENT,
     });
