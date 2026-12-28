@@ -101,7 +101,7 @@ EVER_WORKS_API_KEY=ew_live_... pnpm --filter=ever-works-mcp start:stdio
 EVER_WORKS_API_KEY=ew_live_... pnpm --filter=ever-works-mcp start:http
 ```
 
-In HTTP mode, every request to the `/mcp` endpoint needs a credential: an `Authorization: Bearer <API_KEY>` header, a per-user JWT in `x-ever-works-jwt`, or both, as `EVER_WORKS_MCP_AUTH_MODE` requires.
+In HTTP mode, every request to the `/mcp` endpoint needs a credential: an `Authorization: Bearer <API_KEY>` header, a personal API key or user JWT in `x-ever-works-jwt`, or both, as `EVER_WORKS_MCP_AUTH_MODE` requires.
 
 ## Claude Desktop Integration
 
