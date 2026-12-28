@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useState } from 'react';
+import { renderToString } from 'react-dom/server';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { Editor } from '@tiptap/react';
 
@@ -45,6 +46,35 @@ const DOC = '## Plan\n\n* **one**\n* two\n\nSee [docs](https://x.com).';
 
 beforeEach(() => window.localStorage.clear());
 afterEach(() => window.localStorage.clear());
+
+describe('MarkdownField before its editor is there', () => {
+    it('shows its text in the page the server sends', () => {
+        const page = document.createElement('div');
+        page.innerHTML = renderToString(<Harness initial="Sell bread online" />);
+
+        const pending = page.querySelector('[data-testid="field-pending"]');
+
+        expect(pending?.textContent).toBe('Sell bread onlineloading');
+        expect(pending?.getAttribute('aria-busy')).toBe('true');
+    });
+
+    it('keeps its text on the screen until the rich editor takes over', async () => {
+        render(<Harness initial="Sell bread online" />);
+        expect(screen.getByText('Sell bread online')).toBeTruthy();
+
+        const { element } = await richEditor();
+
+        expect(element.textContent).toBe('Sell bread online');
+        expect(screen.queryByTestId('field-pending')).toBeNull();
+    });
+
+    it('says that the editor is loading when there is no text', () => {
+        const page = document.createElement('div');
+        page.innerHTML = renderToString(<Harness />);
+
+        expect(page.querySelector('[data-testid="field-pending"]')?.textContent).toBe('loading');
+    });
+});
 
 describe('MarkdownField — rich text (the default)', () => {
     it('opens the value in the rich editor, labelled, without writing anything back', async () => {

@@ -448,11 +448,14 @@ export class PromptAssemblerService {
 
 // ── Helpers ────────────────────────────────────────────────────────
 
+const EARLIER_FILES_LEAD =
+    'Files sent with this message (names only, the getAttachedFile tool opens them):';
+
 /** The files of an earlier message, for the end of its `<message>` block. */
 function turnFileLines(files: readonly AttachedFile[] | undefined): string[] {
     const lines = attachedFileLines(files).map(neutralizeTurnField);
     if (lines.length === 0) return [];
-    return ['Files sent with this message (names only, not their content):', ...lines];
+    return [EARLIER_FILES_LEAD, ...lines];
 }
 
 /**

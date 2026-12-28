@@ -6,7 +6,9 @@ import { useTranslations } from 'next-intl';
 import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import type { AgentStatusDto } from '@ever-works/contracts';
 import type { Agent } from '@/lib/api/agents';
+import { AgentStatusDot } from './AgentStatusDot';
 import { agentDriveOf, agentLastRunStatusKey } from './agent-card.shared';
 import { AGENT_STATUS_KEYS } from './agent-status-keys';
 
@@ -21,8 +23,19 @@ import { AGENT_STATUS_KEYS } from './agent-status-keys';
  * optional `actions` slot (the archived view's ⋯ menu) OUTSIDE the
  * link, since a button nested in an anchor is invalid markup and
  * swallows keyboard activation.
+ *
+ * `liveStatus` is the Agent's status with its reason. `null` keeps its line
+ * free while it loads, so the cards do not jump; without it there is no line.
  */
-export function AgentCard({ agent, actions }: { agent: Agent; actions?: ReactNode }) {
+export function AgentCard({
+    agent,
+    actions,
+    liveStatus,
+}: {
+    agent: Agent;
+    actions?: ReactNode;
+    liveStatus?: AgentStatusDto | null;
+}) {
     const t = useTranslations('dashboard.agentsPage.card');
     const relativeTimeText = useRelativeTimeText();
 
@@ -127,6 +140,11 @@ export function AgentCard({ agent, actions }: { agent: Agent; actions?: ReactNod
                     >
                         {agent.title ?? t('noTitle')}
                     </p>
+                    {liveStatus === undefined ? null : (
+                        <div className="mt-2 h-4" data-testid="agent-card-live-status">
+                            {liveStatus ? <AgentStatusDot status={liveStatus} compact /> : null}
+                        </div>
+                    )}
                     <div className="flex items-center gap-2 mt-3 text-[11px] text-text-secondary dark:text-text-secondary-dark">
                         <span className="px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark">
                             {scopeLabel[agent.scope]}

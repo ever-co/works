@@ -51,6 +51,9 @@ A dedicated page at **`/works/:id/kb`** gives you:
 - A center editor — a WYSIWYG markdown editor for `.md` documents, and inline viewers for PDFs, spreadsheets, video, and other originals.
 - An **AI side panel** scoped to the KB — `@mention` any document (`@kb:brand/voice`) to pin it into context; answers come back with citations.
 - A top bar with search and filters by class, tag, status, and lock state.
+- A **New document** button above the tree, for everyone who may edit the Work. It asks for a class, a title and, if you like, a description and tags, then opens the new document in the editor. When the tree is filtered to one class, or a document is open, the dialog starts on that class.
+
+A Work without any document shows starter cards in the middle instead: brand voice, legal text, your buyers, glossary and writing style. **Create document** on a card opens the same dialog with the class and a title filled in, and the document starts with a short outline to complete. Somebody who may only view the Work sees neither the button nor the cards.
 
 A sibling page at **`/works/:id/kb/review`** holds the review queue for agent-written material — see [Memory & Decisions](./memory-decisions.md).
 
@@ -168,9 +171,12 @@ In-platform Agents reach the KB through their own tool names — `kb_search`, `k
 
 - **Per-document locks** (`full` or `additions-only`) protect a document from being changed by scheduled regeneration or Agent runs.
 - **Org-level inheritance** — `legal`, `style`, and `seo` documents can be published once at the organization level and inherited by every Work, with per-Work override. (See [Tenants & Organizations](../advanced/multi-tenancy.md).)
+- **One file per document** — a document created at a path that is taken gets the next free name (`terms-2.md`), in a Work and in an organization, so no document replaces another one in a repository. Two names that differ only in their extension (`voice.md` and `voice.txt`) count as taken too: both would keep their details in `voice.yml`.
 - **Full audit** — every KB mutation flows through the activity log and Git history.
 
-Organization-level documents are created by uploading into org-wide Memory, or by calling `POST /api/organizations/:orgId/kb/documents` directly; writes go through an organization-admin gate and only the three inheritable classes are accepted. `GET /api/works/:id/kb/inheritable` reports which organization documents a given Work actually inherits — the Work's own organization decides that, never an `orgId` supplied by the caller.
+Organization-level documents are created by uploading into org-wide Memory, or by calling `POST /api/organizations/:orgId/kb/documents` directly; writes go through an organization-admin gate, and only the three inheritable classes reach the Works. The same address with the document's id reads (`GET`), changes (`PATCH`) or deletes (`DELETE`) one of them; `GET` takes its path too. Every Work that inherits the document reads the change. `PATCH` with `status: archived` takes it away from all of them until another status brings it back, and a Work's own version is never touched. `GET /api/works/:id/kb/inheritable` reports which organization documents a given Work actually inherits — the Work's own organization decides that, never an `orgId` supplied by the caller.
+
+In the workbench of a Work, these documents stand in the tree under **Inherited from organization**, each with an **Inherited** badge. Opening one shows it read only, with a line that says it belongs to the organization. **Override in this Work** copies it to the same path of the Work, where the copy can be edited: from then on the Work uses its own version, and deleting that version brings the organization's document back. Somebody who may only view the Work can read the document and gets no override.
 
 ### Beyond one Work: org-wide Memory
 

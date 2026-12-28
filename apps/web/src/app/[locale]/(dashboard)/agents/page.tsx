@@ -19,9 +19,9 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 5. `/agents` catalog page.
  * Server-fetches the user's Agent list + the agent-template catalog
- * once. Both fetches are defensive (`.catch`) so a flaky API / cold
- * catalog renders the empty-state surface (and fallback chips)
- * instead of a 500.
+ * once. Both fetches are defensive (`.catch`): a cold catalog renders the
+ * fallback chips, and an Agent list that could not be read is announced as
+ * such, never as an account without Agents.
  *
  * agent-prompt-first-creation — the catalog feeds the quick-pick chips
  * + `View All` panel below the prompt composer; the user's existing
@@ -43,17 +43,16 @@ export default async function AgentsPage({
 }) {
     const tab = parseRecordTab((await searchParams).tab);
     const [result, templates] = await Promise.all([
-        agentsAPI.list({ limit: 50, view: tab }).catch(() => ({
-            data: [] as Agent[],
-            meta: { total: 0, limit: 50, offset: 0 },
-        })),
+        agentsAPI.list({ limit: 50, view: tab }).catch(() => null),
         fetchAgentTemplateCatalog('agent').catch(() => [] as AstTemplateEntry[]),
     ]);
+
+    const agents: Agent[] = result?.data ?? [];
 
     // "Your templates" — the user's existing Agents as reusable
     // starting points. Until an explicit save-as-template flow ships,
     // this derives directly from the Agent list (spec Q2 default).
-    const userTemplates: AstTemplateEntry[] = result.data.map((a) => ({
+    const userTemplates: AstTemplateEntry[] = agents.map((a) => ({
         slug: a.slug,
         title: a.name,
         description: a.title ?? a.capabilities ?? '',
@@ -72,7 +71,8 @@ export default async function AgentsPage({
             </Suspense>
             <AgentsList
                 key={tab}
-                agents={result.data}
+                agents={agents}
+                loadFailed={!result}
                 templates={templates}
                 userTemplates={userTemplates}
             />

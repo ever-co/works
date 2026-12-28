@@ -9,6 +9,7 @@ import {
 } from '@/lib/api/work-proposals';
 import { agentsAPI, type Agent } from '@/lib/api/agents';
 import { missionsAPI } from '@/lib/api/missions';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { workAPI, type Work } from '@/lib/api/work';
 import { IdeaDetailClient } from '@/components/ideas';
 import { findMatchingWork } from '@/components/ideas/idea-work-match';
@@ -32,11 +33,10 @@ type Params = Promise<{ id: string; locale: string }>;
 /**
  * Shared, request-deduped Idea fetch. `generateMetadata` and the page
  * component both need the Idea; wrapping in React's `cache` collapses
- * their two calls into a single HTTP request per render pass. The
- * `.catch(() => null)` degrades a transient failure (`get` now rethrows
- * non-404/403 errors) to the not-found path instead of erroring the route.
+ * their two calls into a single HTTP request per render pass. `get`
+ * answers null for a 404 and a 403 and throws everything else.
  */
-const getIdea = cache((id: string) => workProposalsAPI.get(id).catch(() => null));
+const getIdea = cache((id: string) => workProposalsAPI.get(id));
 
 /**
  * PR-1 (Idea↔Work provenance) — the Idea's `idea_works` links, which
@@ -104,7 +104,7 @@ const getAttachments = cache((id: string): Promise<WorkProposalAttachmentRow[]> 
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
     const { id } = await params;
-    const idea = await getIdea(id);
+    const idea = await getIdea(id).catch(() => null);
     if (!idea) {
         const tPage = await getTranslations('dashboard.ideasPage');
         return { title: tPage('title') };
@@ -114,7 +114,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function IdeaDetailPage({ params }: { params: Params }) {
     const { id } = await params;
-    const idea = await getIdea(id);
+    const idea = await getIdea(id).catch(notFoundOrThrow);
     if (!idea) {
         notFound();
     }

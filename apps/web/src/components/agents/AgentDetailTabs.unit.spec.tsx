@@ -28,6 +28,7 @@ describe('AgentDetailTabs', () => {
             '/agents/agent-1/mcp-servers',
             '/agents/agent-1/collaborators',
             '/agents/agent-1/budgets',
+            '/agents/agent-1/safety',
             '/agents/agent-1/inbox',
             '/agents/agent-1/settings',
         ]);
@@ -57,6 +58,7 @@ describe('AgentDetailTabs — the Computer tab', () => {
             'mcpServers',
             'collaborators',
             'budgets',
+            'safety',
             'inbox',
             'settings',
         ]);

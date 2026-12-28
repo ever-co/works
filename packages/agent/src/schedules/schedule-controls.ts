@@ -13,7 +13,9 @@ import type {
  * (never a hidden entry). The descriptor only claims what the Schedules
  * control service can actually do for that source today:
  *
- *  - recurring Task — run now, and a pause that keeps the cadence;
+ *  - recurring Task — run now, a pause that keeps the cadence, a paused copy,
+ *    and another Agent (not for a session on a computer: only the Agent
+ *    pinned to that computer can run it);
  *  - Agent heartbeat — run now through the Agent's run-now path, and a pause
  *    that leaves the Agent itself active;
  *  - Mission tick — run one tick, and pause / resume the Mission (the tick
@@ -26,8 +28,8 @@ import type {
  *    reassign (move to another computer) through the computer's own dialog.
  *
  * `edit` opens the owning entity's existing editor, which every source has.
- * Duplicate and reassign need the authored Schedule form and are declared
- * unavailable until it exists.
+ * Duplicate and reassign need an authored form, which the derived sources do
+ * not have.
  */
 
 type RowState = Pick<ScheduleView, 'sourceType' | 'status' | 'pausedAt' | 'health'> & {
@@ -39,6 +41,8 @@ type RowState = Pick<ScheduleView, 'sourceType' | 'status' | 'pausedAt' | 'healt
     ownerStatus?: ScheduleView['status'];
     /** FL-13: the platform holds the computer's link right now (a Command schedule's Run now needs it). */
     nodeLinkUp?: boolean;
+    /** FL-13: a recurring Task that runs as an Agent session on a computer. */
+    agentSession?: boolean;
 };
 
 export function buildScheduleControls(row: RowState): ScheduleControls {
@@ -69,8 +73,8 @@ export function buildScheduleControls(row: RowState): ScheduleControls {
             } else {
                 resume = 'notPaused';
             }
-            duplicate = 'notAvailableYet';
-            reassign = 'notAvailableYet';
+            duplicate = null;
+            reassign = row.agentSession ? 'runsOnComputer' : null;
             break;
         }
         case 'agent_heartbeat': {

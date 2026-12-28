@@ -3,8 +3,10 @@ import chalk from 'chalk';
 import inquirer from 'inquirer';
 import { API_URL } from '../../utils/constants';
 import { getApiService, type UserProfile } from '../../services/api.service';
+import { keepOrganization } from '../../services/organization-scope';
 import { CredentialsService } from './credentials.service';
 import { performOAuthFlow } from './oauth.service';
+import { printOrganizationAfterSignIn } from './organization-notice';
 
 async function checkExistingLogin(): Promise<boolean> {
     const existingCredentials = await CredentialsService.get();
@@ -80,16 +82,18 @@ async function manualLogin(apiUrl: string): Promise<void> {
     }
 
     // Update saved credentials with verified user info
-    const credentials = CredentialsService.createWithExpiry(
+    const verifiedCredentials = CredentialsService.createWithExpiry(
         answers.token,
         answers.apiUrl,
         profile.email || profile.username || 'User',
     );
+    const credentials = keepOrganization(previousCredentials, verifiedCredentials);
 
     await CredentialsService.save(credentials);
 
     const displayName = credentials.email || credentials.username || 'User';
     console.log(chalk.green(`\n✓ Successfully logged in as ${chalk.bold(displayName)}!`));
+    printOrganizationAfterSignIn(previousCredentials, credentials);
 }
 
 async function oauthLogin(apiUrl: string): Promise<void> {
@@ -100,6 +104,7 @@ async function oauthLogin(apiUrl: string): Promise<void> {
     console.log(chalk.gray('Verifying credentials...'));
 
     // Save credentials temporarily to test
+    const previousCredentials = await CredentialsService.get();
     const tempCredentials = CredentialsService.createWithExpiry(sessionToken, apiUrl);
     await CredentialsService.save(tempCredentials);
 
@@ -109,19 +114,22 @@ async function oauthLogin(apiUrl: string): Promise<void> {
         const profile = await apiService.getProfile();
 
         // Update credentials with user info
-        const credentials = CredentialsService.createWithExpiry(
+        const verifiedCredentials = CredentialsService.createWithExpiry(
             sessionToken,
             apiUrl,
             profile.email || profile.username || 'User',
         );
+        const credentials = keepOrganization(previousCredentials, verifiedCredentials);
 
         await CredentialsService.save(credentials);
 
         const displayName = credentials.email || credentials.username || 'User';
         console.log(chalk.green(`\n✓ Successfully logged in as ${chalk.bold(displayName)}!`));
+        printOrganizationAfterSignIn(previousCredentials, credentials);
     } catch (error) {
         // If profile fetch fails, still save the token but without email
-        const credentials = CredentialsService.createWithExpiry(sessionToken, apiUrl);
+        const unverifiedCredentials = CredentialsService.createWithExpiry(sessionToken, apiUrl);
+        const credentials = keepOrganization(previousCredentials, unverifiedCredentials);
 
         await CredentialsService.save(credentials);
 
@@ -129,6 +137,7 @@ async function oauthLogin(apiUrl: string): Promise<void> {
         console.log(
             chalk.yellow('⚠ Could not fetch user profile, but authentication was successful.'),
         );
+        printOrganizationAfterSignIn(previousCredentials, credentials);
     }
 }
 

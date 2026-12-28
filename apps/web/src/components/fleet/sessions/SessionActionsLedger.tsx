@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { toast } from 'sonner';
 import type { FleetSessionActionLedgerResponse } from '@ever-works/contracts';
 import {
@@ -35,6 +36,7 @@ export function SessionActionsLedger({
     const tLabels = useTranslations('fleet.sessionGit.actions.labels');
     const tErrors = useTranslations('fleet.sessionGit.errorTitles');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const [data, setData] = useState<FleetSessionActionLedgerResponse | null>(null);
     const [resending, setResending] = useState<string | null>(null);
 
@@ -48,7 +50,11 @@ export function SessionActionsLedger({
     }, [load, refreshKey]);
 
     if (!data || data.entries.length === 0) return null;
-    const clock = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' });
+    const clock = new Intl.DateTimeFormat(locale, {
+        timeZone,
+        hour: '2-digit',
+        minute: '2-digit',
+    });
     const resend = async (ledgerId: string) => {
         setResending(ledgerId);
         const result = await resendSessionActionAction(sessionId, ledgerId);

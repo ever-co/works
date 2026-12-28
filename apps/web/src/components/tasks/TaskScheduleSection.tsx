@@ -3,6 +3,7 @@
 import { useRouter } from '@/i18n/navigation';
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { CalendarClock, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useDateTimeText } from '@/components/ui/show-datetime';
@@ -12,6 +13,7 @@ import { scheduleTaskAction, unscheduleTaskAction } from '@/app/actions/tasks';
 import { TaskRecurringSection } from './TaskRecurringSection';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 import { readableErrorMessage } from '@/lib/readable-error-message';
+import { dateTimeInputOf, instantOfInput } from '@/lib/zoned-input';
 
 /**
  * Tasks upgrades — the Task-detail Schedule section.
@@ -34,17 +36,6 @@ import { readableErrorMessage } from '@/lib/readable-error-message';
  */
 
 type ScheduleMode = 'once' | 'scheduled' | 'recurring';
-
-/** `<input type="datetime-local">` wants `YYYY-MM-DDTHH:mm` in LOCAL time. */
-function toLocalInputValue(iso: string | null | undefined): string {
-    if (!iso) return '';
-    const date = new Date(iso);
-    if (Number.isNaN(date.getTime())) return '';
-    const pad = (n: number) => String(n).padStart(2, '0');
-    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(
-        date.getHours(),
-    )}:${pad(date.getMinutes())}`;
-}
 
 export function TaskScheduleSection({ task }: { task: Task }) {
     const t = useTranslations('dashboard.tasksPage.schedule');
@@ -168,7 +159,10 @@ function ScheduledPanel({ task }: { task: Task }) {
     const t = useTranslations('dashboard.tasksPage.schedule');
     const dateTimeText = useDateTimeText();
     const router = useRouter();
-    const [runAt, setRunAt] = useState(toLocalInputValue(task.scheduledAt));
+    const timeZone = usePageTimeZone();
+    // What was typed; until then the field follows the Task and the zone of the page.
+    const [typedRunAt, setRunAt] = useState<string | null>(null);
+    const runAt = typedRunAt ?? dateTimeInputOf(task.scheduledAt, timeZone);
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
 
@@ -181,8 +175,8 @@ function ScheduledPanel({ task }: { task: Task }) {
     }
 
     const handleSave = () => {
-        const parsed = runAt ? new Date(runAt) : null;
-        if (!parsed || Number.isNaN(parsed.getTime())) {
+        const parsed = instantOfInput(runAt, timeZone);
+        if (!parsed) {
             setError(t('errorInvalidDate'));
             return;
         }

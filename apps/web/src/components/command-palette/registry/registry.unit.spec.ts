@@ -211,10 +211,18 @@ describe('screens registry', () => {
         }
     });
 
-    it('never lists the dead notifications route', () => {
+    it('lists the notifications themselves and their settings', () => {
         const hrefs = screensFor('/works/sample-id').map((screen) => screen.href);
-        expect(hrefs).not.toContain(ROUTES.DASHBOARD_NOTIFICATIONS);
+        expect(hrefs).toContain(ROUTES.DASHBOARD_NOTIFICATIONS);
         expect(hrefs).toContain(ROUTES.DASHBOARD_SETTINGS_NOTIFICATIONS);
+    });
+
+    it('finds Settings, Sharing', () => {
+        const t = createEnTranslator();
+        const sharing = screensFor('/tasks').find((screen) => screen.id === 'settings.sharing');
+        expect(sharing?.href).toBe(ROUTES.DASHBOARD_SETTINGS_SHARING);
+        expect(sharing?.title(t)).toBe('Sharing');
+        expect(sharing?.breadcrumb?.(t)).toEqual(['Settings']);
     });
 
     it('resolves every title and breadcrumb to an existing message', () => {
@@ -263,6 +271,8 @@ describe('record kinds', () => {
         expect(statusBadge(t, 'mission', 'active')).toBe('Active');
         expect(statusBadge(t, 'work', 'in_progress')).toBe('In progress');
         expect(statusBadge(t, 'agent', null)).toBeNull();
+        expect(statusBadge(t, 'goal', 'paused')).toBe('Paused');
+        expect(statusBadge(t, 'decision', 'escalation')).toBe('Escalation');
     });
 });
 

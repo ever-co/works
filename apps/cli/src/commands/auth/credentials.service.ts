@@ -15,6 +15,8 @@ export interface Credentials {
     isActive?: boolean;
     avatar?: string | null;
     expiresAt?: string;
+    /** Short name of the organization chosen with `works org use`; absent = personal workspace. */
+    organization?: string;
 }
 
 const CREDENTIALS_DIR = path.join(os.homedir(), '.ever-works');
