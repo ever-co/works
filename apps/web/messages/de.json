@@ -16325,6 +16325,12 @@
             "teams": "Ihre Teams konnten nicht geladen werden.",
             "orgChart": "Das Organigramm konnte nicht geladen werden.",
             "templates": "Die Vorlagen konnten nicht geladen werden.",
+            "channels": "Ihre Benachrichtigungskanäle konnten nicht geladen werden.",
+            "emailAddresses": "Ihre E-Mail-Adressen konnten nicht geladen werden.",
+            "connections": "Ihre Verbindungen konnten nicht geladen werden.",
+            "apiKeys": "Ihre API-Schlüssel konnten nicht geladen werden.",
+            "integrationKeys": "Die Integrationsschlüssel konnten nicht geladen werden.",
+            "organizations": "Ihre Organisationen konnten nicht geladen werden.",
             "hint": "Es ist nichts verloren gegangen. Versuchen Sie es gleich noch einmal."
         },
         "orgChartPage": {

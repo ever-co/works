@@ -16325,6 +16325,12 @@
             "teams": "No se pudieron cargar tus equipos.",
             "orgChart": "No se pudo cargar el organigrama.",
             "templates": "No se pudieron cargar las plantillas.",
+            "channels": "No se pudieron cargar tus canales de notificación.",
+            "emailAddresses": "No se pudieron cargar tus direcciones de correo electrónico.",
+            "connections": "No se pudieron cargar tus conexiones.",
+            "apiKeys": "No se pudieron cargar tus claves de API.",
+            "integrationKeys": "No se pudieron cargar las claves de integración.",
+            "organizations": "No se pudieron cargar tus organizaciones.",
             "hint": "No se ha perdido nada. Inténtalo de nuevo en un momento."
         },
         "orgChartPage": {

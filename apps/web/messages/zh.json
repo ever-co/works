@@ -16045,6 +16045,12 @@
             "teams": "无法加载您的团队。",
             "orgChart": "无法加载组织架构图。",
             "templates": "无法加载模板。",
+            "channels": "无法加载您的通知频道。",
+            "emailAddresses": "无法加载您的电子邮件地址。",
+            "connections": "无法加载您的连接。",
+            "apiKeys": "无法加载您的 API 密钥。",
+            "integrationKeys": "无法加载集成密钥。",
+            "organizations": "无法加载您的组织。",
             "hint": "没有任何内容丢失。请稍后重试。"
         },
         "orgChartPage": {

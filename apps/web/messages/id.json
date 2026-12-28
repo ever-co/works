@@ -16045,6 +16045,12 @@
             "teams": "Tim Anda tidak dapat dimuat.",
             "orgChart": "Bagan organisasi tidak dapat dimuat.",
             "templates": "Template tidak dapat dimuat.",
+            "channels": "Saluran notifikasi Anda tidak dapat dimuat.",
+            "emailAddresses": "Alamat email Anda tidak dapat dimuat.",
+            "connections": "Koneksi Anda tidak dapat dimuat.",
+            "apiKeys": "Kunci API Anda tidak dapat dimuat.",
+            "integrationKeys": "Kunci integrasi tidak dapat dimuat.",
+            "organizations": "Organisasi Anda tidak dapat dimuat.",
             "hint": "Tidak ada yang hilang. Coba lagi sebentar lagi."
         },
         "orgChartPage": {
