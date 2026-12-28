@@ -15,7 +15,10 @@ vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
 }));
 vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams() }));
-vi.mock('@/i18n/navigation', () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }));
+vi.mock('@/i18n/navigation', () => ({
+    Link: 'a',
+    useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
+}));
 vi.mock('sonner', () => ({ toast: { error: vi.fn() } }));
 vi.mock('@/app/actions/dashboard/works', () => ({ getWorks, getWorkStats }));
 vi.mock('@/components/works/WorksCreateComposer', () => ({ WorksCreateComposer: () => null }));
