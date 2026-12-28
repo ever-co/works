@@ -16,6 +16,7 @@ import type {
     DirectoryChatConfig,
     Identifiable,
     ItemData,
+    MutableItemData,
     Category,
     Collection,
     Tag,
@@ -1140,7 +1141,7 @@ export class DataGeneratorService {
                     ? [...(item.tags as readonly string[])]
                     : [...(item.tags as readonly Tag[])];
 
-                const mutableItem: ItemData = {
+                const mutableItem: MutableItemData = {
                     name: item.name,
                     description: item.description,
                     source_url: item.source_url,
