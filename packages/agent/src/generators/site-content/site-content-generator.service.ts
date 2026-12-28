@@ -252,6 +252,7 @@ export class SiteContentGeneratorService {
         try {
             report.start(0, name, 'Writing the landing page');
             const call = await this.writerCall(work, request);
+            throwIfGenerationCancelled(options.signal);
             const copy = await this.ask(
                 buildLandingSiteCopyPrompt(context, SITE_FEATURE_ICONS),
                 siteCopySchema,

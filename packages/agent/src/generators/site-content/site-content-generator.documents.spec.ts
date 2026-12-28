@@ -80,8 +80,9 @@ function aiDouble() {
 async function promptsOf(
     profile: 'blog' | 'landing-page',
     resolveContext?: jest.MockedFunction<ResolveContext>,
+    signal?: AbortSignal,
+    ai = aiDouble(),
 ) {
-    const ai = aiDouble();
     const knowledgeBase = resolveContext
         ? [{ provide: KnowledgeBaseService, useValue: { resolveContext } }]
         : [];
@@ -93,7 +94,7 @@ async function promptsOf(
         ],
     }).compile();
     const service = moduleRef.get(SiteContentGeneratorService);
-    const result = await service.generate(profile, work, request, empty);
+    const result = await service.generate(profile, work, request, empty, { signal });
     const prompts = ai.askJson.mock.calls.map((call) => call[0]);
     return { result, prompts };
 }
@@ -137,6 +138,25 @@ describe('SiteContentGeneratorService: the documents of the Work', () => {
         expect(prompts).toHaveLength(1);
         expect(prompts[0]).toContain('Flour from Mill Example.');
     });
+
+    it.each(['landing-page', 'blog'] as const)(
+        'asks no model for a %s that was cancelled while the documents were read',
+        async (profile) => {
+            const cancel = new AbortController();
+            const ai = aiDouble();
+            const resolveContext = jest.fn<ReturnType<ResolveContext>, Parameters<ResolveContext>>(
+                async () => {
+                    cancel.abort();
+                    return buildKbContextBundle([], [priceList]);
+                },
+            );
+
+            await expect(promptsOf(profile, resolveContext, cancel.signal, ai)).rejects.toThrow();
+
+            expect(resolveContext).toHaveBeenCalledTimes(1);
+            expect(ai.askJson).not.toHaveBeenCalled();
+        },
+    );
 
     it('sends the same prompts as before for a Work without documents', async () => {
         const withoutService = await promptsOf('blog');
