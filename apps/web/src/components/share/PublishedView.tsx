@@ -126,7 +126,7 @@ export function PublishedView({ token, viewSession, board, problem }: PublishedV
             workspaceName={state.board?.workspaceName ?? ''}
             status={<Freshness state={state} feed={feed} />}
         >
-            <ProblemNotice state={state} onRefresh={() => void feed.refresh()} />
+            <ProblemNotice state={state} onRefresh={() => void feed.resume()} />
             {state.board ? (
                 <PublishedBoard board={state.board} now={state.now} />
             ) : (
