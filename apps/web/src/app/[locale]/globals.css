@@ -169,6 +169,17 @@ body {
     overflow-x: hidden;
 }
 
+/* The empty page, the scroll bars and the fields a browser draws itself follow the theme. */
+.dark {
+    color-scheme: dark;
+}
+
+/* A page inside a frame keeps its own colours: with another scheme than the page around it, a
+   frame gets a white background. */
+.dark iframe {
+    color-scheme: normal;
+}
+
 /* Custom select dropdown animation */
 @keyframes sel-in {
     from {
