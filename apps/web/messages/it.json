@@ -16886,6 +16886,15 @@
             "docsLink": "Guida alla configurazione",
             "dismiss": "Chiudi"
         },
+        "modelAccountBanner": {
+            "expires": "{name} scade tra {days, plural, =0 {meno di un giorno} one {# giorno} many {# di giorni} other {# giorni}}.",
+            "several": "{count, plural, one {# account presso un provider richiede} many {# di account presso i provider richiedono} other {# account presso i provider richiedono}} la tua attenzione.",
+            "stopped": "{name} non funziona più.",
+            "other": "Le chiamate a {provider} useranno invece {next}.",
+            "noOther": "Nessun altro account per {provider} funziona. Le chiamate useranno la chiave nelle impostazioni del provider, sotto Plugin, se ce n’è una.",
+            "review": "Controlla nelle impostazioni",
+            "dismiss": "Chiudi"
+        },
         "runner": {
             "label": "Runner",
             "ariaLabel": "Runner locali: {online} di {total} online",

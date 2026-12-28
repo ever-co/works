@@ -16885,6 +16885,15 @@
             "docsLink": "Guide de configuration",
             "dismiss": "Fermer"
         },
+        "modelAccountBanner": {
+            "expires": "{name} expire dans {days, plural, =0 {moins d’un jour} one {# jour} many {# de jours} other {# jours}}.",
+            "several": "{count, plural, one {# compte fournisseur demande} many {# de comptes fournisseur demandent} other {# comptes fournisseur demandent}} votre attention.",
+            "stopped": "{name} ne fonctionne plus.",
+            "other": "Les appels à {provider} utiliseront {next} à la place.",
+            "noOther": "Aucun autre compte pour {provider} ne fonctionne. Les appels utiliseront la clé des paramètres du fournisseur, sous Plugins, s’il y en a une.",
+            "review": "Vérifier dans les paramètres",
+            "dismiss": "Fermer"
+        },
         "runner": {
             "label": "Runner",
             "ariaLabel": "Runners locaux : {online} sur {total} en ligne",

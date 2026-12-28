@@ -16886,6 +16886,15 @@
             "docsLink": "设置指南",
             "dismiss": "关闭"
         },
+        "modelAccountBanner": {
+            "expires": "{name} 将在{days, plural, =0 {一天内} other { # 天后}}过期。",
+            "several": "有 {count, plural, other {# 个}}提供商账户需要处理。",
+            "stopped": "{name} 已停止工作。",
+            "other": "对 {provider} 的调用将改用 {next}。",
+            "noOther": "{provider} 没有其他可用的账户。如果“插件”下该提供商的设置中有密钥，调用将使用该密钥。",
+            "review": "在设置中查看",
+            "dismiss": "关闭"
+        },
         "runner": {
             "label": "运行器",
             "ariaLabel": "本地运行器：{total} 个中有 {online} 个在线",

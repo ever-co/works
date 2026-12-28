@@ -16886,6 +16886,15 @@
             "docsLink": "설정 가이드",
             "dismiss": "닫기"
         },
+        "modelAccountBanner": {
+            "expires": "{name} 계정이 {days, plural, =0 {하루 안에} other {#일 후}} 만료됩니다.",
+            "several": "제공자 계정 {count, plural, other {#개}}에 확인이 필요합니다.",
+            "stopped": "{name} 계정이 더 이상 작동하지 않습니다.",
+            "other": "{provider} 호출은 대신 {next} 계정을 사용합니다.",
+            "noOther": "작동하는 다른 {provider} 계정이 없습니다. ‘플러그인’의 제공자 설정에 키가 있으면 호출에 그 키를 사용합니다.",
+            "review": "설정에서 확인",
+            "dismiss": "닫기"
+        },
         "runner": {
             "label": "러너",
             "ariaLabel": "로컬 러너: {total}대 중 {online}대 온라인",

@@ -16885,6 +16885,15 @@
             "docsLink": "Einrichtungsanleitung",
             "dismiss": "Schließen"
         },
+        "modelAccountBanner": {
+            "expires": "{name} läuft in {days, plural, =0 {weniger als einem Tag} one {# Tag} other {# Tagen}} ab.",
+            "several": "{count, plural, one {# Konto bei einem Anbieter braucht} other {# Konten bei Anbietern brauchen}} Ihre Aufmerksamkeit.",
+            "stopped": "{name} funktioniert nicht mehr.",
+            "other": "Aufrufe an {provider} nutzen dann {next}.",
+            "noOther": "Kein anderes Konto für {provider} funktioniert. Aufrufe nutzen dann den Schlüssel in den Einstellungen des Anbieters unter Plugins, falls dort einer steht.",
+            "review": "In den Einstellungen prüfen",
+            "dismiss": "Schließen"
+        },
         "runner": {
             "label": "Runner",
             "ariaLabel": "Lokale Runner: {online} von {total} online",

@@ -16886,6 +16886,15 @@
             "docsLink": "Instrukcja konfiguracji",
             "dismiss": "Zamknij"
         },
+        "modelAccountBanner": {
+            "expires": "{name} wygaśnie za {days, plural, =0 {mniej niż dzień} one {# dzień} few {# dni} many {# dni} other {# dnia}}.",
+            "several": "{count, plural, one {# konto u dostawcy wymaga} few {# konta u dostawców wymagają} many {# kont u dostawców wymaga} other {# konta u dostawców wymaga}} uwagi.",
+            "stopped": "{name} przestało działać.",
+            "other": "Wywołania do {provider} będą używać konta {next}.",
+            "noOther": "Żadne inne konto dla {provider} nie działa. Wywołania użyją klucza z ustawień dostawcy w sekcji Wtyczki, jeśli tam jest.",
+            "review": "Sprawdź w ustawieniach",
+            "dismiss": "Zamknij"
+        },
         "runner": {
             "label": "Runner",
             "ariaLabel": "Lokalne runnery: połączone {online} z {total}",
