@@ -318,6 +318,38 @@ describe('AgentRunService', () => {
         );
     });
 
+    it("stops an Agent without a budget of its own once its owner's account-wide cap is spent", async () => {
+        agents.findById.mockResolvedValueOnce(makeAgent());
+        (svc as any).accountBudgetGuard = {
+            summarize: jest.fn().mockResolvedValue({
+                userId: 'u1',
+                periodStart: '2026-12-01T00:00:00.000Z',
+                periodEnd: '2027-01-01T00:00:00.000Z',
+                currentSpendCents: 5_012,
+                capCents: 5_000,
+                currency: 'usd',
+                percentUsed: 100.24,
+                allowOverage: false,
+                blocked: true,
+            }),
+        };
+
+        const result = await svc.execute({
+            runId: 'r1',
+            agentId: 'a1',
+            userId: 'u1',
+            kind: 'heartbeat',
+        });
+
+        expect(result.status).toBe('budget-blocked');
+        expect(result.budgetCheck).toMatchObject({ reason: 'over-cap', scope: 'account' });
+        expect(runs.markFailed).toHaveBeenCalledWith(
+            'r1',
+            expect.stringContaining('monthly spending cap of $50.00 (spent $50.12)'),
+        );
+        expect(activity.log).not.toHaveBeenCalled();
+    });
+
     it('records WARN run-log rows when PromptAssembler truncates a segment', async () => {
         const longTools = 'tool '.repeat(5_000);
         agents.findById.mockResolvedValueOnce(makeAgent({ toolsMd: longTools }));

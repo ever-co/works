@@ -10,6 +10,8 @@ import { serverFetch, serverMutation } from './server-api';
  *   GET    /api/inbox/unread-count    the sidebar badge
  *   GET    /api/inbox/decisions       My Decisions — the decision view (ranked, filtered)
  *   GET    /api/inbox/decisions/counts open + blocking decision counts
+ *   GET    /api/inbox/decisions/archive-all what "Archive all" would archive
+ *   POST   /api/inbox/decisions/archive-all archive the confirmed decisions
  *   GET    /api/inbox/:id             one message
  *   POST   /api/inbox/:id/reply       answer it (routed per kind)
  *   PATCH  /api/inbox/:id/read        read / unread
@@ -44,6 +46,8 @@ export {
 } from './inbox.shared';
 import type {
     InboxDecision,
+    InboxDecisionArchivePreview,
+    InboxDecisionArchiveResult,
     InboxDecisionCounts,
     InboxDecisionFilters,
     InboxItem,
@@ -100,6 +104,8 @@ export interface InboxDecisionListResult {
 }
 
 export interface ListInboxDecisionsInput extends Partial<InboxDecisionFilters> {
+    /** Only this decision, wherever it ranks in the queue. */
+    id?: string;
     /** The API refuses above 100 and defaults to 25. */
     limit?: number;
     offset?: number;
@@ -111,19 +117,34 @@ export interface ListInboxDecisionsInput extends Partial<InboxDecisionFilters> {
     cursor?: string;
 }
 
-function buildDecisionsEndpoint(input?: ListInboxDecisionsInput): string {
-    const params = new URLSearchParams();
-    if (input?.tab) params.set('status', input.tab);
+/** What narrows the decision view, whichever tab it is on. */
+export type InboxDecisionNarrowing = Omit<Partial<InboxDecisionFilters>, 'tab'>;
+
+function setNarrowingParams(params: URLSearchParams, input?: InboxDecisionNarrowing): void {
     if (input?.kind) params.set('kind', input.kind);
     if (input?.agentId) params.set('agentId', input.agentId);
     if (input?.taskId) params.set('taskId', input.taskId);
     if (input?.missionId) params.set('missionId', input.missionId);
     if (input?.q) params.set('q', input.q);
+}
+
+function buildDecisionsEndpoint(input?: ListInboxDecisionsInput): string {
+    const params = new URLSearchParams();
+    if (input?.id) params.set('id', input.id);
+    if (input?.tab) params.set('status', input.tab);
+    setNarrowingParams(params, input);
     if (input?.limit) params.set('limit', String(input.limit));
     if (input?.offset && input.offset > 0) params.set('offset', String(input.offset));
     if (input?.cursor) params.set('cursor', input.cursor);
     const qs = params.toString();
     return qs ? `/inbox/decisions?${qs}` : '/inbox/decisions';
+}
+
+function buildArchiveAllEndpoint(input: InboxDecisionNarrowing): string {
+    const params = new URLSearchParams();
+    setNarrowingParams(params, input);
+    const qs = params.toString();
+    return qs ? `/inbox/decisions/archive-all?${qs}` : '/inbox/decisions/archive-all';
 }
 
 function buildListEndpoint(input?: ListInboxInput): string {
@@ -161,6 +182,22 @@ export const inboxAPI = {
 
     async decisionCounts(): Promise<InboxDecisionCounts> {
         return serverFetch<InboxDecisionCounts>('/inbox/decisions/counts', { method: 'GET' });
+    },
+
+    /** Reads only: how many open decisions match, and the ids of the oldest 200. */
+    async previewArchiveAll(filters: InboxDecisionNarrowing): Promise<InboxDecisionArchivePreview> {
+        return serverFetch<InboxDecisionArchivePreview>(buildArchiveAllEndpoint(filters), {
+            method: 'GET',
+        });
+    },
+
+    async archiveDecisions(ids: string[]): Promise<InboxDecisionArchiveResult> {
+        return serverMutation<InboxDecisionArchiveResult>({
+            endpoint: '/inbox/decisions/archive-all',
+            data: { ids },
+            method: 'POST',
+            wrapInData: false,
+        });
     },
 
     /**

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { toast } from 'sonner';
 import { AlertTriangle, Loader2, PauseCircle, RotateCw, Timer } from 'lucide-react';
 import {
@@ -78,6 +79,7 @@ export function SessionDetailClient({
     const t = useTranslations('fleet.sessions');
     const tGit = useTranslations('fleet.sessionGit');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const router = useRouter();
     const nowMs = useNow(1_000);
     const now = useMemo(() => new Date(nowMs), [nowMs]);
@@ -228,7 +230,7 @@ export function SessionDetailClient({
     );
 
     const ended = endedLine(session);
-    const endedAt = absoluteClock(session.endedAt, locale);
+    const endedAt = absoluteClock(session.endedAt, locale, timeZone);
     const agentCli = isFleetSessionAgentProvider(session.provider);
     const providerName = t(`providers.${providerKey(session.provider)}`);
     const roleWords = attach.role === 'driver' ? t('detail.driving') : t('detail.watching');
@@ -526,11 +528,19 @@ export function SessionDetailClient({
 }
 
 /** `14:02` in the reader's locale, or null. */
-function absoluteClock(iso: string | null, locale: string): string | null {
+function absoluteClock(
+    iso: string | null,
+    locale: string,
+    timeZone: string | undefined,
+): string | null {
     if (!iso) return null;
     const at = new Date(iso);
     if (!Number.isFinite(at.getTime())) return null;
-    return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(at);
+    return new Intl.DateTimeFormat(locale, {
+        timeZone,
+        hour: '2-digit',
+        minute: '2-digit',
+    }).format(at);
 }
 
 function Strip({

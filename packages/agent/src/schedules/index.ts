@@ -6,6 +6,7 @@ export {
     parseScheduleId,
     type ParsedScheduleId,
     type ScheduleControlContext,
+    type ScheduleDuplicateResult,
     type ScheduleRunNowResult,
 } from './schedule-control.service';
 export {
@@ -19,6 +20,7 @@ export {
     type ScheduleRepairInput,
 } from './schedule-health.service';
 export { buildScheduleControls } from './schedule-controls';
+export * from './recurring-task-failures';
 // Schedules on computers (FL-13) — the port the `node_schedule` source reads and controls through.
 export * from './node-schedule.port';
 export * from './schedule-control.codes';

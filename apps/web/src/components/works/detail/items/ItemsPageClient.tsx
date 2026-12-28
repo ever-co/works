@@ -8,26 +8,29 @@ import {
     Tag,
     SourceValidationSettingsDto,
 } from '@/lib/api/types-only';
-import { ItemsList } from './ItemsList';
+import { ItemsList, type ItemsChange } from './ItemsList';
 import { ItemsListSkeleton } from './ItemsListSkeleton';
 import { AddItemModal } from './AddItemModal';
+import { withAddedItem } from './added-item';
 import { ItemsExportButton } from './ItemsExportButton';
 import { ItemsImportButton } from './ItemsImportButton';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from 'next-intl';
+import { getWorkCapabilities } from '@ever-works/contracts';
 import { Plus, Package, FolderTree, Tags as TagsIcon, Bookmark, ShieldCheck } from 'lucide-react';
-import { getCategoryName } from '@/lib/utils/items';
+import { getCategoryChoices, getCategoryName } from '@/lib/utils/items';
 import { useWorkDetail, useWorkPermissions } from '../WorkDetailContext';
 import { revealInStrip } from '../shared/reveal-in-strip';
 import { CategoriesTab } from './CategoriesTab';
 import { TagsTab } from './TagsTab';
-import { CollectionsTab } from './CollectionsTab';
+import { CollectionsTab, type CollectionsChange } from './CollectionsTab';
 import { SourceValidationSettingsCard } from './SourceValidationSettingsCard';
 import { ItemsEmptyState } from './ItemsEmptyState';
 import { ItemsLoadFailed } from './ItemsLoadFailed';
 import { checkScreenshotAvailability, loadItemsForList } from '@/app/actions/dashboard/items';
 import { ItemsProvider } from './ItemsContext';
+import { siteEntryOf } from './site-entry';
 import type { ProviderOption } from '@/lib/api/types-only';
 
 type TabType = 'items' | 'categories' | 'tags' | 'collections' | 'sourceHealth';
@@ -41,6 +44,9 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
     const t = useTranslations('dashboard.workDetail.items');
     const permissions = useWorkPermissions();
     const { work } = useWorkDetail();
+    const entry = siteEntryOf(work.kind);
+    const hasPrice = getWorkCapabilities(work.kind).items.hasPrice === true;
+    const addLabel = entry === null ? t('addItem') : t(`addEntry.${entry}.submit`);
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [activeTab, setActiveTab] = useState<TabType>('items');
     const [screenshotAvailable, setScreenshotAvailable] = useState(false);
@@ -137,6 +143,15 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
         }
     }, [workId, permissions.canEdit]);
 
+    const handleItemsChange = useCallback((change: ItemsChange) => {
+        setLoaded((previous) => {
+            if (!previous) {
+                return previous;
+            }
+            return { ...previous, items: change(previous.items) };
+        });
+    }, []);
+
     // Ref to imperatively add items to the list
     const addItemRef = useRef<((item: ItemData) => void) | null>(null);
 
@@ -152,29 +167,57 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
     // If no categories exist, provide some defaults
     const finalCategories = categoryNames.length > 0 ? categoryNames : [];
 
-    // Callback to add item to the list immediately
-    const handleItemAdded = useCallback((newItem: ItemData) => {
-        if (addItemRef.current) {
-            addItemRef.current(newItem);
-        }
+    // Callback to add item to the list immediately. Another tab, or a Work without items, has no list.
+    const handleItemAdded = useCallback(
+        (newItem: ItemData) => {
+            if (addItemRef.current) {
+                addItemRef.current(newItem);
+                return;
+            }
+            handleItemsChange((previous) => withAddedItem(previous, newItem));
+        },
+        [handleItemsChange],
+    );
+
+    const handleCollectionsChange = useCallback((change: CollectionsChange) => {
+        setLoaded((previous) => {
+            if (!previous) {
+                return previous;
+            }
+            return { ...previous, collections: change(previous.collections) };
+        });
     }, []);
+
+    const loadedItems = loaded?.items;
+    const loadedCategories = loaded?.categories;
+    const loadedCollections = loaded?.collections;
+    const categoryChoices = useMemo(
+        () => getCategoryChoices(loadedItems ?? [], loadedCategories ?? []),
+        [loadedItems, loadedCategories],
+    );
 
     const itemsContext = useMemo(
         () => ({
             workId,
             canEdit: permissions.canEdit,
             workWebsite: work.website,
+            categoryChoices,
+            collections: loadedCollections,
             screenshotAvailable,
             screenshotProviders,
             activeScreenshotProvider,
+            hasPrice,
         }),
         [
             activeScreenshotProvider,
             workId,
             permissions.canEdit,
             work.website,
+            categoryChoices,
+            loadedCollections,
             screenshotAvailable,
             screenshotProviders,
+            hasPrice,
         ],
     );
 
@@ -212,7 +255,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
                                     )}
                                 >
                                     <Plus className="w-4 h-4" />
-                                    {t('addItem')}
+                                    {addLabel}
                                 </Button>
                             )}
                         </div>
@@ -274,7 +317,11 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
                 (items!.length === 0 ? (
                     <ItemsEmptyState workId={workId} />
                 ) : (
-                    <ItemsList items={items!} addItemRef={addItemRef} />
+                    <ItemsList
+                        items={items!}
+                        onItemsChange={handleItemsChange}
+                        addItemRef={addItemRef}
+                    />
                 ))}
 
             {activeTab === 'items' && itemsFailed && <ItemsLoadFailed onRetry={loadAgain} />}
@@ -314,6 +361,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
                     key={loaded?.workId ?? 'pending'}
                     workId={workId}
                     initialCollections={initialCollections}
+                    onCollectionsChange={handleCollectionsChange}
                     items={items ?? []}
                     canEdit={permissions.canEdit}
                 />
@@ -337,6 +385,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
             {permissions.canEdit && (
                 <AddItemModal
                     workId={workId}
+                    entry={entry}
                     categories={finalCategories}
                     isOpen={isAddModalOpen}
                     onClose={() => setIsAddModalOpen(false)}

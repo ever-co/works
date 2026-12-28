@@ -6,6 +6,7 @@ import {
     parseDecisionFilters,
     type InboxDecision,
     type InboxDecisionCounts,
+    type InboxDecisionFilters,
     type InboxItem,
 } from '@/lib/api/inbox.shared';
 import { loadErrorText } from '@/lib/api/load-error-text';
@@ -46,6 +47,25 @@ function firstParam(value: string | string[] | undefined): string | undefined {
 }
 
 /**
+ * The first page with the linked decision on top when it ranks further down, so that a link never
+ * opens another decision in its place. One that is gone or answered leaves the page as it is.
+ */
+async function withLinkedDecision(
+    firstPage: InboxDecision[],
+    filters: InboxDecisionFilters,
+    linkedId: string | undefined,
+): Promise<InboxDecision[]> {
+    const isListed = firstPage.some((row) => row.id === linkedId);
+    if (!linkedId || isListed) return firstPage;
+    try {
+        const linked = await inboxAPI.listDecisions({ ...filters, id: linkedId, limit: 1 });
+        return [...(linked?.data ?? []), ...firstPage];
+    } catch {
+        return firstPage;
+    }
+}
+
+/**
  * Inbox (operator message center) — `/inbox`.
  *
  * Server-fetches the active or archived view and hands load failures to
@@ -82,9 +102,12 @@ export default async function InboxPage({ searchParams }: { searchParams: InboxS
                 ...filters,
                 limit: INBOX_DECISION_PAGE_SIZE,
             });
-            decisions = result?.data ?? [];
-            total = result?.meta?.total ?? decisions.length;
+            const firstPage = result?.data ?? [];
+            total = result?.meta?.total ?? firstPage.length;
             nextCursor = result?.meta?.nextCursor;
+            decisions = nextCursor
+                ? await withLinkedDecision(firstPage, filters, selectedId)
+                : firstPage;
             if (result?.meta) {
                 counts = {
                     open: result.meta.openCount,

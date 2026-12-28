@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { DISPLAY_ONLY_CONTEXT, hasDisplayOnlyContext } from '@ever-works/contracts';
 import { InjectRepository } from '@nestjs/typeorm';
-import { In, Raw, Repository, type FindOptionsWhere } from 'typeorm';
+import { In, IsNull, Not, Raw, Repository, type FindOptionsWhere } from 'typeorm';
 import type { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 import type {
     ConversationAttachmentRef,
@@ -609,6 +609,18 @@ export class ConversationRepository {
             .take(limit)
             .getMany();
         return rows.reverse();
+    }
+
+    /** The last `limit` messages that carry a file, newest first. */
+    async findMessagesWithAttachments(
+        conversationId: string,
+        limit: number,
+    ): Promise<ConversationMessage[]> {
+        return this.messageRepo.find({
+            where: { conversationId, attachments: Not(IsNull()) },
+            order: { createdAt: 'DESC', id: 'DESC' },
+            take: limit,
+        });
     }
 
     async findMessageById(

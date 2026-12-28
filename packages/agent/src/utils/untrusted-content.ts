@@ -332,7 +332,7 @@ export interface FencedContent {
 const TRUNCATION_NOTE = '\n[… truncated …]';
 
 /** The first `length` units of a text, never ending on half of an emoji. */
-function cutWhole(value: string, length: number): string {
+export function cutWhole(value: string, length: number): string {
     const cut = value.slice(0, length);
     const last = cut.charCodeAt(cut.length - 1);
     const endsOnHalf = last >= 0xd800 && last <= 0xdbff;

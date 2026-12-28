@@ -29,6 +29,24 @@ describe('ScheduleHealthBadge', () => {
         expect(badge.getAttribute('aria-label')).toContain(`${T}.badgeLabel`);
     });
 
+    it('says FAILING, never OK, for a schedule that can fire but keeps failing', () => {
+        render(
+            <ScheduleHealthBadge
+                isFailing
+                health={{
+                    ok: true,
+                    reason: null,
+                    reasonKey: null,
+                    repair: 'none',
+                    checkedAt: null,
+                }}
+            />,
+        );
+        const badge = screen.getByTestId('schedule-health-badge');
+        expect(badge.textContent).toBe(`${T}.failing`);
+        expect(badge.getAttribute('data-health')).toBe('failing');
+    });
+
     it('renders NEVER RUNS with the reason in its accessible name and tooltip', () => {
         render(
             <ScheduleHealthBadge

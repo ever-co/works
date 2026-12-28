@@ -10,6 +10,7 @@ import {
     type KeyboardEvent,
 } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { ArrowDown, ArrowUpToLine, Copy, Download, Pause, Play, RotateCw } from 'lucide-react';
 import type { FleetLogSource } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
@@ -66,6 +67,7 @@ export function LogViewer({
 }) {
     const t = useTranslations('fleet.logs');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const { state, pause, resume, reopen, startFollowing, loadEarlier } = useLogFollow({
         nodeId,
         sources,
@@ -220,6 +222,7 @@ export function LogViewer({
             nodeName,
             merged ? (title ?? 'merged') : (sources[0] ?? 'log'),
             new Date(),
+            timeZone,
         );
         document.body.appendChild(anchor);
         anchor.click();
@@ -608,6 +611,7 @@ function LogRow({
     highlight: boolean;
 }) {
     const t = useTranslations('fleet.logs');
+    const timeZone = usePageTimeZone();
     const { line } = held;
     const tone =
         line.level === 'error'
@@ -625,7 +629,7 @@ function LogRow({
             data-highlight={highlight ? 'true' : undefined}
         >
             <span className="shrink-0 text-text-muted dark:text-text-muted-dark select-none w-16">
-                {formatLogTime(line.ts)}
+                {formatLogTime(line.ts, timeZone)}
             </span>
             {chip !== null && (
                 <span

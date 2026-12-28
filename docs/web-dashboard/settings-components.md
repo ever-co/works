@@ -43,7 +43,7 @@ Settings layout (SettingsLayoutClient, app/[locale]/(dashboard)/settings/setting
 │   └── Dynamic settings form (usePluginSettings)
 │
 └── DangerZone (/settings/danger)
-    ├── Export data (disabled)
+    ├── Export data (link to /settings/data)
     └── Delete account with confirmation
 ```
 
@@ -246,8 +246,8 @@ The settings sidebar does not use this component: `SettingsLayoutClient` renders
 
 Renders two sections:
 
-1. **Export Data** - A button (currently disabled) for future data export functionality.
-2. **Delete Account** - A danger-styled button that opens an inline confirmation panel. The user must type their email address to confirm deletion. The typed email is compared case-insensitively to `user.email`. On confirmation, calls the `deleteMyAccount` server action, then a full page load opens the login page with `?accountDeleted=1`.
+1. **Export Data** - A link to `/settings/data`, where the account data is exported.
+2. **Delete Account** - A danger-styled button that opens an inline confirmation panel, which links to `/settings/data` once more for a copy. The user must type their email address to confirm deletion. The typed email is compared case-insensitively to `user.email`. On confirmation, calls the `deleteMyAccount` server action, then a full page load opens the login page with `?accountDeleted=1`.
 
 ```tsx
 <DangerZone user={{ id: 'user-1', email: 'jane@example.com' }} />

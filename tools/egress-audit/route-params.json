@@ -4,6 +4,7 @@
 	"runId": "00000000-0000-4000-8000-000000000001",
 	"messageId": "00000000-0000-4000-8000-000000000002",
 	"tenantId": "00000000-0000-4000-8000-000000000003",
+	"docId": "00000000-0000-4000-8000-000000000004",
 	"pluginId": "egress-audit-unknown-plugin",
 	"slug": "egress-audit-unknown",
 	"token": "egress-audit-unknown-token",

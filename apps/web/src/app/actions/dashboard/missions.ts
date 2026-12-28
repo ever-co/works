@@ -6,13 +6,18 @@ import {
     missionsAPI,
     type CreateMissionInput,
     type Mission,
+    type MissionActivityPage,
     type MissionOutcome,
+    type MissionSpendHistory,
     type MissionTeamView,
     type UpdateMissionInput,
 } from '@/lib/api/missions';
+import { runsAPI } from '@/lib/api/runs';
 import { tasksAPI, type Task } from '@/lib/api/tasks';
+import { workProposalsAPI } from '@/lib/api/work-proposals';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
+import type { MissionLiveRuns } from '@/components/missions/mission-live-runs';
 
 // Security: defense-in-depth auth guard at the web layer. All Mission server
 // actions forward straight to the JWT-protected API; this rejects unauthenticated
@@ -136,6 +141,58 @@ export async function getMissionTeamAction(missionId: string): Promise<MissionTe
     const user = await getAuthFromCookie();
     if (!user) redirect(ROUTES.AUTH_LOGIN);
     return missionsAPI.getTeam(missionId);
+}
+
+/** What this Mission spent in each of the last six calendar months. Rejects when the API does. */
+export async function getMissionSpendHistoryAction(
+    missionId: string,
+): Promise<MissionSpendHistory> {
+    // Security: verify session server-side before reading data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+    return missionsAPI.getSpendHistory(missionId);
+}
+
+/** Events per page of the Mission page's Activity box, which sits in the narrow rail. */
+const MISSION_ACTIVITY_ROWS = 10;
+
+/** One page of what happened on this Mission, newest first. Rejects when the API does. */
+export async function getMissionActivityAction(
+    missionId: string,
+    offset = 0,
+): Promise<MissionActivityPage> {
+    // Security: verify session server-side before reading data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+    return missionsAPI.getActivity(missionId, {
+        limit: MISSION_ACTIVITY_ROWS,
+        offset: Math.max(0, Math.trunc(offset)),
+    });
+}
+
+/** Rows of each kind in the Mission page's Live runs box, which sits in the narrow rail. */
+const MISSION_LIVE_ROWS = 10;
+
+/**
+ * What is going on now for this Mission: its Tasks' runs and the Ideas being built. One call,
+ * because the box asks for both again every few seconds. Rejects when the API does.
+ */
+export async function getMissionLiveRunsAction(missionId: string): Promise<MissionLiveRuns> {
+    // Security: verify session server-side before reading data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+    const [runs, ideas] = await Promise.all([
+        runsAPI.open({ filters: { missionId }, limit: MISSION_LIVE_ROWS }),
+        // This list answers without a total: one Idea more than the rows tells whether there are others.
+        workProposalsAPI.list(['building', 'queued'], { missionId, limit: MISSION_LIVE_ROWS + 1 }),
+    ]);
+    const shownIdeas = ideas.slice(0, MISSION_LIVE_ROWS);
+    return {
+        runs: runs.rows,
+        runTotal: runs.total,
+        ideas: shownIdeas.map(({ id, title, status }) => ({ id, title, status })),
+        hasMoreIdeas: ideas.length > shownIdeas.length,
+    };
 }
 
 /**

@@ -152,6 +152,13 @@ class FakeDocuments {
             )?.path ?? null,
     );
 
+    findPathsWithStem = jest.fn(async (workId: string, stem: string, excludeId?: string) =>
+        [...this.rows.values()]
+            .filter((doc) => doc.workId === workId && doc.id !== excludeId)
+            .map((doc) => doc.path)
+            .filter((path) => path === stem || path.startsWith(`${stem}.`)),
+    );
+
     update = jest.fn(
         async (
             id: string,

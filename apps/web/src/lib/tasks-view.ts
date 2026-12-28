@@ -130,3 +130,14 @@ export function resolveTasksBoardDoneWindow(
         DEFAULT_TASKS_BOARD_DONE_WINDOW
     );
 }
+
+/** `?waiting=1`: the board shows only Tasks with an open decision for the person looking at it. */
+export const TASKS_BOARD_WAITING_PARAM = 'waiting';
+
+export const TASKS_BOARD_WAITING_ON = '1';
+
+/** Only the exact value turns the filter on. Reads the first value of a repeated parameter. */
+export function resolveTasksBoardWaiting(url: string | string[] | null | undefined): boolean {
+    const value = Array.isArray(url) ? url[0] : url;
+    return value === TASKS_BOARD_WAITING_ON;
+}

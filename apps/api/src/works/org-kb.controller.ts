@@ -1,27 +1,47 @@
 import {
     Body,
     Controller,
+    Delete,
     ForbiddenException,
     Get,
+    Headers,
     HttpCode,
     HttpStatus,
     NotFoundException,
     Param,
+    ParseUUIDPipe,
+    Patch,
     Post,
     Query,
+    Req,
     UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { KnowledgeBaseService, WorkOwnershipService } from '@ever-works/agent/services';
-import { CreateKbDocumentDto, KbDocumentQueryDto } from '@ever-works/agent/dto';
+import {
+    CreateKbDocumentDto,
+    KbDocumentQueryDto,
+    UpdateKbDocumentDto,
+} from '@ever-works/agent/dto';
+import { KB_BASE_CONTENT_HASH_HEADER } from '@ever-works/contracts';
 import { OrganizationMembershipService } from '../organizations/organization-membership.service';
 import {
     OrganizationOwnershipGuard,
     OrgAdmin,
 } from '../organizations/guards/organization-ownership.guard';
-import type { KbDocumentClass, KbDocumentStatus } from '@ever-works/agent/entities';
+import type { KbDocumentClass, KbDocumentStatus, KbReviewState } from '@ever-works/agent/entities';
 import { AuthSessionGuard, CurrentUser } from '../auth';
+import {
+    isHumanSession,
+    refuseMachinePrincipalAction,
+    type MachinePrincipalRequest,
+} from '../auth/machine-principal';
 import { AuthenticatedUser } from '@src/auth/types/auth.types';
+import {
+    changesKbContent,
+    kbNonSessionWritesProposed,
+    parseKbBaseContentHash,
+} from './kb-write-review';
 
 /**
  * Organization-level KB administration.
@@ -136,6 +156,112 @@ export class OrgKbController {
             language: body.language,
             status: body.status as KbDocumentStatus | undefined,
         });
+    }
+
+    @Get('organizations/:orgId/kb/documents/*idOrPath')
+    @UseGuards(OrganizationOwnershipGuard)
+    @HttpCode(HttpStatus.OK)
+    @ApiOperation({
+        summary: 'Read one organization-level KB document',
+        description: 'By its id or by its path (e.g. `legal/privacy.md`), whatever its status.',
+    })
+    @ApiResponse({ status: 200, description: 'Org KB document with its text' })
+    @ApiResponse({ status: 404, description: 'No such document in this organization' })
+    async getOrgDocument(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('orgId') orgId: string,
+        // Express 5 hands a catch-all segment over as an array.
+        @Param('idOrPath') idOrPath: string | string[],
+    ) {
+        await this.membership.ensureMember(orgId, auth.userId);
+        const joinedIdOrPath = Array.isArray(idOrPath) ? idOrPath.join('/') : idOrPath;
+        const document = await this.kb.getOrgDocument(orgId, joinedIdOrPath);
+        if (!document) throw this.documentNotFound(joinedIdOrPath);
+        return document;
+    }
+
+    @Patch('organizations/:orgId/kb/documents/:docId')
+    @UseGuards(OrganizationOwnershipGuard)
+    @OrgAdmin()
+    @HttpCode(HttpStatus.OK)
+    @ApiOperation({
+        summary: 'Update an organization-level KB document',
+        description:
+            'Every Work that inherits the document reads the new version. `status: archived` takes it away from all of them, another status brings an archived document back. A Work that has its own version keeps it.',
+    })
+    @ApiResponse({ status: 200, description: 'Org KB document updated' })
+    @ApiResponse({ status: 403, description: 'The document is locked' })
+    @ApiResponse({ status: 404, description: 'No such document in this organization' })
+    @ApiResponse({ status: 409, description: 'The text changed since the edit began' })
+    async updateOrgDocument(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('orgId') orgId: string,
+        @Param('docId', new ParseUUIDPipe()) docId: string,
+        @Body() body: UpdateKbDocumentDto,
+        @Req() req?: MachinePrincipalRequest,
+        /** The body fingerprint the edit was made on, as on `PATCH works/:id/kb/documents/:docId`. */
+        @Headers(KB_BASE_CONTENT_HASH_HEADER) baseContentHashHeader?: string,
+    ) {
+        await this.membership.ensureAdmin(orgId, auth.userId);
+        refuseMachinePrincipalAction(
+            auth,
+            req,
+            'edit an organization document',
+            'every Work of the organization reads it; a person edits it in the app.',
+        );
+        const baseContentHash = parseKbBaseContentHash(baseContentHashHeader);
+        const { reviewState: requestedReviewState, ...patch } = body;
+        const isUnattendedEdit =
+            changesKbContent(patch) && !isHumanSession(auth) && kbNonSessionWritesProposed();
+        const reenterReview = requestedReviewState === 'proposed' || isUnattendedEdit;
+        const document = await this.kb.editOrgDocument(
+            orgId,
+            docId,
+            auth.userId,
+            {
+                ...patch,
+                status: patch.status as KbDocumentStatus | undefined,
+                class: patch.class as KbDocumentClass | undefined,
+                ...(reenterReview ? { reviewState: 'proposed' as KbReviewState } : {}),
+            },
+            { baseContentHash },
+        );
+        if (!document) throw this.documentNotFound(docId);
+        return document;
+    }
+
+    @Delete('organizations/:orgId/kb/documents/:docId')
+    @UseGuards(OrganizationOwnershipGuard)
+    @OrgAdmin()
+    @HttpCode(HttpStatus.NO_CONTENT)
+    @ApiOperation({
+        summary: 'Delete an organization-level KB document',
+        description:
+            'For good. No Work inherits it any more; a Work that has its own version keeps it. To take a document away and be able to bring it back, archive it (`PATCH` with `status: archived`).',
+    })
+    @ApiResponse({ status: 204, description: 'Org KB document deleted' })
+    @ApiResponse({ status: 403, description: 'The document is locked' })
+    @ApiResponse({ status: 404, description: 'No such document in this organization' })
+    async deleteOrgDocument(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('orgId') orgId: string,
+        @Param('docId', new ParseUUIDPipe()) docId: string,
+        @Req() req?: MachinePrincipalRequest,
+    ): Promise<void> {
+        await this.membership.ensureAdmin(orgId, auth.userId);
+        refuseMachinePrincipalAction(
+            auth,
+            req,
+            'delete an organization document',
+            'every Work of the organization reads it; a person deletes it in the app.',
+        );
+        const deleted = await this.kb.deleteOrgDocument(orgId, docId, auth.userId);
+        if (!deleted) throw this.documentNotFound(docId);
+    }
+
+    /** The same answer for a missing document and for one of another organization. */
+    private documentNotFound(idOrPath: string): NotFoundException {
+        return new NotFoundException(`KB document not found: ${idOrPath}`);
     }
 
     @Get('works/:id/kb/inheritable')

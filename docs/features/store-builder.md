@@ -24,6 +24,10 @@ flowchart LR
 
 You can start a Store directly when you know exactly what you want, or let a [Mission](./missions.md) propose it as one of several Works needed for a bigger commerce goal.
 
+## Prices
+
+Each product carries its price as the text the store shows, for example `$24.00` or `Price on request`. You can enter it in the **Price** field when you add a product by hand, read it on the product's card in the **Items** tab, and change it or take it away with **Edit price** in the row menu. To change many prices at once, use the `price` column of the [spreadsheet export and import](./item-import-export.md#the-price-column-of-a-store). The platform does not calculate with prices or convert currencies.
+
 ## Storefront templates and backends
 
 A Store is a **Work of type "Store"** — you choose how it's built:

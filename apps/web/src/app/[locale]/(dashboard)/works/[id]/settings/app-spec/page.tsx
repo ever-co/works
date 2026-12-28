@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { workAPI } from '@/lib/api';
 import { workAppSpecAPI } from '@/lib/api/work-app-spec';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { AppSpecPageClient } from '@/components/works/detail/settings/app-spec/AppSpecPageClient';
 
 /**
@@ -25,7 +26,7 @@ import { AppSpecPageClient } from '@/components/works/detail/settings/app-spec/A
  *    `work.kind !== 'app'` (plan §5.1:604) — the address is withheld, exactly as
  *    the tab is, so a bookmark cannot render an App spec tab about a Work that
  *    cannot have one.
- * 2. **The read itself failed.** `GET /api/works/:id/app-spec` answers `404` for
+ * 2. **The read was refused.** `GET /api/works/:id/app-spec` answers `404` for
  *    a Work that is missing, not visible to the caller, or another account's —
  *    one answer for all three, so the route can never be used to discover whose
  *    Work is whose (ACC-03-41). Rendering an empty tab instead would turn "you
@@ -56,8 +57,8 @@ export default async function WorkAppSpecSettingsPage({ params }: Params) {
     try {
         const res = await workAPI.get(id);
         kind = res.work.kind;
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     if (kind !== 'app') {
@@ -68,8 +69,8 @@ export default async function WorkAppSpecSettingsPage({ params }: Params) {
 
     try {
         state = await workAppSpecAPI.get(id);
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     return <AppSpecPageClient workId={id} initialState={state} />;

@@ -73,6 +73,10 @@ describe('TasksController — board-run active scope', () => {
             removeAssignee: jest.fn().mockResolvedValue({ deleted: true }),
             addReviewer: jest.fn().mockResolvedValue({}),
             addApprover: jest.fn().mockResolvedValue({}),
+            removeReviewer: jest.fn().mockResolvedValue({}),
+            removeApprover: jest.fn().mockResolvedValue({}),
+            decideApproval: jest.fn().mockResolvedValue({}),
+            listPeople: jest.fn().mockResolvedValue({}),
             addBlocker: jest.fn().mockResolvedValue({}),
             removeBlocker: jest.fn().mockResolvedValue({ deleted: true }),
             listAttachments: jest.fn().mockResolvedValue([]),
@@ -207,6 +211,10 @@ describe('TasksController — board-run active scope', () => {
             approverType: 'agent',
             approverId: assigneeId,
         } as never);
+        await controller.removeReviewer(auth, taskId, assigneeId);
+        await controller.removeApprover(auth, taskId, assigneeId);
+        await controller.decideApproval(auth, taskId, { decision: 'approved' });
+        await controller.listPeople(auth, taskId);
         await controller.addBlocker(auth, taskId, { blockedByTaskId: relatedTaskId });
         await controller.removeBlocker(auth, taskId, relatedTaskId);
         await controller.listAttachments(auth, taskId);
@@ -241,6 +249,10 @@ describe('TasksController — board-run active scope', () => {
             'removeAssignee',
             'addReviewer',
             'addApprover',
+            'removeReviewer',
+            'removeApprover',
+            'decideApproval',
+            'listPeople',
             'addBlocker',
             'removeBlocker',
             'listAttachments',

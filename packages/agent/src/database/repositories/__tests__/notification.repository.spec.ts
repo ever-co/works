@@ -185,6 +185,7 @@ describe('NotificationRepository', () => {
                 { now: 1_700_000_000_000 },
             );
             expect(fns.orderBy).toHaveBeenCalledWith('notification.createdAt', 'DESC');
+            expect(fns.addOrderBy).toHaveBeenCalledWith('notification.id', 'DESC');
             expect(fns.skip).toHaveBeenCalledWith(0);
             expect(fns.take).toHaveBeenCalledWith(50);
         });

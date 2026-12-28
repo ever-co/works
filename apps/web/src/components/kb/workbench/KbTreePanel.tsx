@@ -30,6 +30,7 @@ import {
 import { KB_DOCUMENT_CLASSES, KB_DOCUMENT_SOURCES } from '@ever-works/contracts';
 import { KbOriginalsPanel } from './KbOriginalsPanel';
 import { AgentMemoryPanel } from '@/components/memory/AgentMemoryPanel';
+import { KbAddDocButton } from '@/components/works/detail/kb/KbAddDocButton';
 import type {
     KbDocumentClass,
     KbDocumentDto,
@@ -37,6 +38,7 @@ import type {
     KbDocumentStatus,
 } from '@ever-works/contracts';
 import { KbDocumentContextMenu } from './KbDocumentContextMenu';
+import { filterInherited, KbInheritedGroup, useInheritedDocuments } from './KbInheritedGroup';
 import { KbSourceBadge } from './KbSourceBadge';
 
 /**
@@ -67,6 +69,8 @@ export interface KbTreePanelProps {
      * effect's dependency array picks up the change.
      */
     refreshKey?: number;
+    /** Shows "New document" above the tree. Only for people who may edit the Work. */
+    canCreateDocument?: boolean;
 }
 
 type Tab = 'kb' | 'originals' | 'agentMemory';
@@ -94,13 +98,19 @@ const CLASS_ICONS: Record<KbDocumentClass, LucideIcon> = {
     decision: Milestone,
 };
 
-export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelProps) {
+export function KbTreePanel({
+    workId,
+    currentDocPath,
+    refreshKey,
+    canCreateDocument = false,
+}: KbTreePanelProps) {
     const t = useTranslations('dashboard.workDetail.kb');
     const [tab, setTab] = useState<Tab>('kb');
     const [documents, setDocuments] = useState<KbDocumentDto[]>([]);
     const [loading, setLoading] = useState(true);
     const tUi = useTranslations('common.ui');
     const [loadFailed, setLoadFailed] = useState(false);
+    const [createdCount, setCreatedCount] = useState(0);
     const [settledCount, setSettledCount] = useState(0);
     const onOriginalSettled = useCallback(() => setSettledCount((count) => count + 1), []);
     // Memory facets — filter state. Every one of these is applied
@@ -164,7 +174,7 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
         return () => {
             cancelled = true;
         };
-    }, [workId, refreshKey, settledCount, filterQuery]);
+    }, [workId, refreshKey, createdCount, settledCount, filterQuery]);
 
     const filtersActive =
         classFilter.length > 0 || sourceFilter.length > 0 || debouncedSearch.length > 0;
@@ -189,6 +199,19 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
     );
 
     const grouped = useMemo(() => groupByClass(documents), [documents]);
+    const inherited = useInheritedDocuments(workId, `${refreshKey ?? 0}-${createdCount}`);
+    const inheritedRows = useMemo(
+        () =>
+            filterInherited(inherited.documents, {
+                classes: classFilter,
+                sources: sourceFilter,
+                search: debouncedSearch,
+                ownPaths: new Set(documents.map((doc) => doc.path)),
+            }),
+        [inherited.documents, classFilter, sourceFilter, debouncedSearch, documents],
+    );
+    // "No documents match" beside a matching document of the Organization would be wrong.
+    const onlyInheritedMatches = filtersActive && inheritedRows.length > 0;
     // Memory upgrades M8 — how many documents are waiting for review.
     // Derived from the list this panel already fetched (the KB list is
     // unfiltered, so `proposed` docs are in it) — zero extra requests.
@@ -204,6 +227,8 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
         const hit = documents.find((doc) => doc.path === currentDocPath);
         return hit?.class ?? null;
     }, [documents, currentDocPath]);
+    const newDocumentClass = classForNewDocument(classFilter, activeClass);
+    const onDocumentCreated = useCallback(() => setCreatedCount((count) => count + 1), []);
 
     return (
         <div data-testid="kb-workbench-tree" className="flex h-full flex-col" data-work-id={workId}>
@@ -260,6 +285,17 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
                 </Link>
             </header>
 
+            {tab === 'kb' && canCreateDocument ? (
+                <div className="border-b border-border px-3 py-2 dark:border-border-dark">
+                    <KbAddDocButton
+                        workId={workId}
+                        initialClass={newDocumentClass}
+                        onCreated={onDocumentCreated}
+                        className="w-full justify-center"
+                    />
+                </div>
+            ) : null}
+
             {/* Memory facets — type + provenance chips and a search box
                 over titles AND content. All three drive the SERVER query
                 (see `filterQuery`), so the result set is the whole Work's
@@ -305,24 +341,35 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
 
             <div className="flex-1 overflow-y-auto p-2">
                 {tab === 'kb' ? (
-                    <KbTab
-                        workId={workId}
-                        loading={loading}
-                        failed={loadFailed}
-                        grouped={grouped}
-                        emptyLabel={filtersActive ? t('facets.noMatches') : t('panes.tree.empty')}
-                        currentDocPath={currentDocPath ?? null}
-                        activeClass={activeClass}
-                        onDocumentRenamed={onDocumentRenamed}
-                        labels={{
-                            list: t('title'),
-                            failed: tUi('listLoadFailed'),
-                            empty: t('panes.tree.empty'),
-                            classLabel: (cls: KbDocumentClass) => t(`classes.${cls}`),
-                            statusLabel: (status: KbDocumentStatus) => t(`status.${status}`),
-                            lockedLabel: t('lock.full'),
-                        }}
-                    />
+                    <>
+                        <KbTab
+                            workId={workId}
+                            loading={loading}
+                            failed={loadFailed}
+                            grouped={grouped}
+                            emptyLabel={
+                                filtersActive ? t('facets.noMatches') : t('panes.tree.empty')
+                            }
+                            hideEmpty={onlyInheritedMatches}
+                            currentDocPath={currentDocPath ?? null}
+                            activeClass={activeClass}
+                            onDocumentRenamed={onDocumentRenamed}
+                            labels={{
+                                list: t('title'),
+                                failed: tUi('listLoadFailed'),
+                                empty: t('panes.tree.empty'),
+                                classLabel: (cls: KbDocumentClass) => t(`classes.${cls}`),
+                                statusLabel: (status: KbDocumentStatus) => t(`status.${status}`),
+                                lockedLabel: t('lock.full'),
+                            }}
+                        />
+                        <KbInheritedGroup
+                            workId={workId}
+                            documents={inheritedRows}
+                            failed={inherited.failed}
+                            currentDocPath={currentDocPath ?? null}
+                        />
+                    </>
                 ) : tab === 'originals' ? (
                     <KbOriginalsPanel
                         workId={workId}
@@ -348,6 +395,8 @@ interface KbTabProps {
      * invites them to widen the filter.
      */
     emptyLabel: string;
+    /** The tree shows something else below, so an empty list says nothing. */
+    hideEmpty: boolean;
     currentDocPath: string | null;
     activeClass: KbDocumentClass | null;
     /** A document of the tree was renamed (moved to `next.path`). */
@@ -368,6 +417,7 @@ function KbTab({
     failed,
     grouped,
     emptyLabel,
+    hideEmpty,
     currentDocPath,
     activeClass,
     onDocumentRenamed,
@@ -394,6 +444,7 @@ function KbTab({
         );
     }
     if (grouped.size === 0) {
+        if (hideEmpty) return null;
         return (
             <p
                 data-testid="kb-workbench-tree-empty"
@@ -748,6 +799,15 @@ function FacetChipGroup({ testId, label, options }: FacetChipGroupProps) {
             ))}
         </div>
     );
+}
+
+/** The one class the tree is filtered to, else the class of the open document. */
+function classForNewDocument(
+    classFilter: KbDocumentClass[],
+    activeClass: KbDocumentClass | null,
+): KbDocumentClass | undefined {
+    if (classFilter.length === 1) return classFilter[0];
+    return activeClass ?? undefined;
 }
 
 function groupByClass(documents: KbDocumentDto[]): Map<KbDocumentClass, KbDocumentDto[]> {

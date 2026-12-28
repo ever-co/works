@@ -4,6 +4,8 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useState } from 'react';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
 import { NextIntlClientProvider } from 'next-intl';
 import { uploadFile, UploadError } from '@/lib/api/uploads';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
@@ -531,5 +533,25 @@ describe('PromptComposer slash commands', () => {
         } finally {
             vi.unstubAllGlobals();
         }
+    });
+});
+
+describe('PromptComposer before the page is ready', () => {
+    it('keeps a text typed that early, and lets it be sent', async () => {
+        const container = document.body.appendChild(document.createElement('div'));
+        container.innerHTML = renderToString(<Harness />);
+        const box = within(container).getByTestId<HTMLTextAreaElement>(TEST_ID);
+        box.value = 'A bakery that sells bread online';
+
+        const root = await act(async () => hydrateRoot(container, <Harness />));
+        fireEvent.focus(box);
+
+        expect(box.value).toBe('A bakery that sells bread online');
+        expect(within(container).getByTestId(`${TEST_ID}-submit`)).toHaveProperty(
+            'disabled',
+            false,
+        );
+        await act(async () => root.unmount());
+        container.remove();
     });
 });

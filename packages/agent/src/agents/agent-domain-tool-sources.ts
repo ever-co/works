@@ -49,6 +49,7 @@ import type { InboxToolService } from '../inbox/agent-inbox-tools';
 import type { AppChangeToolService } from '../app-works/agent-app-change-tools';
 import type { Work } from '../entities/work.entity';
 import type { AgentMemoryToolFacade } from '../services/agent-memory-tools';
+import type { MemoryFactToolService } from '../services/agent-memory-fact-tools';
 
 /**
  * Domain chat-tool sources — the ONE injection seam that lets
@@ -122,6 +123,11 @@ export interface AgentDigestToolSource {
  */
 export interface AgentMemoryToolSource {
     facade: AgentMemoryToolFacade;
+}
+
+/** AW-07 FR-15: `remember_fact`, a fact proposed for the Memory page. Unbound: not offered. */
+export interface AgentMemoryFactToolSource {
+    service: MemoryFactToolService;
 }
 
 export interface AgentMeetingToolSource {
@@ -426,6 +432,7 @@ export interface AgentDomainToolSources {
     digest?: AgentDigestToolSource;
     meetings?: AgentMeetingToolSource;
     memory?: AgentMemoryToolSource;
+    memoryFacts?: AgentMemoryFactToolSource;
     fleet?: AgentFleetToolSource;
     fleetSessions?: AgentFleetSessionToolSource;
     /** FL-12 P2 — bound only while FLEET_COMMANDS_ENABLED is on. */

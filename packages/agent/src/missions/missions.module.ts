@@ -23,6 +23,7 @@ import { MissionTickService } from './mission-tick.service';
 import { Task } from '../entities/task.entity';
 import { Agent } from '../entities/agent.entity';
 import { FacadesModule } from '../facades/facades.module';
+import { PersonFilesModule } from '../agents/person-files.module';
 import { MissionTaskPlannerService } from './mission-task-planner.service';
 import { MissionTeamService } from './mission-team.service';
 import { Team } from '../entities/team.entity';
@@ -83,6 +84,8 @@ import { TeamResource } from '../entities/team-resource.entity';
         WorkAgentModule,
         // APW-08 T35 — the planner's AiFacadeService.
         FacadesModule,
+        // The names of a Mission's files, for the Ideas it generates.
+        PersonFilesModule,
     ],
     providers: [
         // MissionTickService hands the org's existing Works to idea

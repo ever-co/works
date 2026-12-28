@@ -1,5 +1,9 @@
 import { Injectable, Logger, BadRequestException, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
+import {
+    ACCOUNT_BUDGET_SETTINGS_PATH,
+    formatBudgetAmount,
+} from '@src/budgets/budget-exceeded.exception';
 import { NotificationRepository } from '@src/database/repositories/notification.repository';
 import { Notification } from '@src/entities/notification.entity';
 import {
@@ -38,6 +42,19 @@ export interface NotificationFanoutEvent {
 }
 
 export const NOTIFICATION_FANOUT_EVENT = 'notifications-v2.fanout-requested';
+
+/** What the two notices about a failing recurring Task say. */
+export interface TaskScheduleFailureNotice {
+    readonly userId: string;
+    /** The recurring Task itself. */
+    readonly templateId: string;
+    readonly scheduleName: string;
+    /** The Task of the latest failed fire. */
+    readonly failedTaskId: string;
+    readonly failures: number;
+    readonly pausesAfter: number;
+    readonly error: string | null;
+}
 
 @Injectable()
 export class NotificationService {
@@ -201,8 +218,14 @@ export class NotificationService {
     private isUniqueConstraintError(error: unknown): boolean {
         if (error && typeof error === 'object' && 'code' in error) {
             const code = (error as { code: string }).code;
-            // PostgreSQL: 23505, MySQL: ER_DUP_ENTRY (1062), SQLite: SQLITE_CONSTRAINT (19)
-            return code === '23505' || code === 'ER_DUP_ENTRY' || code === 'SQLITE_CONSTRAINT';
+            // PostgreSQL: 23505, MySQL: ER_DUP_ENTRY (1062), SQLite: SQLITE_CONSTRAINT (19), which
+            // better-sqlite3 reports by its extended name
+            return (
+                code === '23505' ||
+                code === 'ER_DUP_ENTRY' ||
+                code === 'SQLITE_CONSTRAINT' ||
+                code === 'SQLITE_CONSTRAINT_UNIQUE'
+            );
         }
         return false;
     }
@@ -666,6 +689,57 @@ export class NotificationService {
     }
 
     /**
+     * An account's own monthly cap (Settings, Work Agent, Account-wide budgets)
+     * reached 80% or 100%. One notice per threshold per calendar month, however
+     * many API replicas report it.
+     */
+    async notifyAccountBudgetThreshold(args: {
+        userId: string;
+        threshold: 80 | 100;
+        currentSpendCents: number;
+        capCents: number;
+        currency: string;
+        allowOverage: boolean;
+        periodStart: Date;
+    }): Promise<void> {
+        const reached = args.threshold === 100;
+        const eventKey = reached ? 'budget_threshold_reached' : 'budget_threshold_warning';
+        const title = reached ? 'Monthly spending cap reached' : 'Monthly spending cap at 80%';
+        const message = describeAccountBudget(args);
+        const actionLabel = 'Open account-wide budgets';
+        const month = args.periodStart.toISOString().slice(0, 7);
+        const inApp = await this.writeInApp({
+            eventKey,
+            userId: args.userId,
+            type: NotificationType.WARNING,
+            category: NotificationCategory.AI_CREDITS,
+            title,
+            message,
+            actionUrl: ACCOUNT_BUDGET_SETTINGS_PATH,
+            actionLabel,
+            isPersistent: false,
+            metadata: {
+                scope: 'account',
+                threshold: args.threshold,
+                currentSpendCents: args.currentSpendCents,
+                capCents: args.capCents,
+                currency: args.currency,
+            },
+            deduplicationKey: `account_budget_${args.threshold}_${month}`,
+        });
+        await this.dispatchFanout({
+            userId: args.userId,
+            eventKey,
+            title,
+            message,
+            actionUrl: ACCOUNT_BUDGET_SETTINGS_PATH,
+            actionLabel,
+            urgent: reached,
+            deduplicated: !inApp.created,
+        });
+    }
+
+    /**
      * State-aware sweeper (Wave 4 M6) — a run has been queued past the
      * configured bound and nobody knows.
      *
@@ -720,6 +794,82 @@ export class NotificationService {
             message,
             actionUrl,
             actionLabel: 'View sessions',
+            urgent: false,
+        });
+    }
+
+    /**
+     * Failing schedules (AW-10 FR-69) — a recurring Task failed several fires in a row. Sent once
+     * per series of failures, and it opens the Task of the latest failed fire.
+     */
+    async notifyTaskScheduleFailing(args: TaskScheduleFailureNotice): Promise<void> {
+        const name = this.sanitizeLabel(args.scheduleName);
+        const lastError = this.lastErrorSentence(args.error);
+        await this.sendTaskScheduleNotice(args, {
+            title: 'A schedule keeps failing',
+            message:
+                `"${name}" failed ${args.failures} times in a row.${lastError} ` +
+                `It pauses itself after ${args.pausesAfter} failures in a row.`,
+            actionUrl: `/tasks/${args.failedTaskId}`,
+            actionLabel: 'See the failed run',
+            deduplicationKey: `task_schedule_failing_${args.templateId}_${args.failedTaskId}`,
+        });
+    }
+
+    /** Failing schedules (AW-10 FR-71) — the platform paused a recurring Task that kept failing. */
+    async notifyTaskSchedulePaused(args: TaskScheduleFailureNotice): Promise<void> {
+        const name = this.sanitizeLabel(args.scheduleName);
+        const lastError = this.lastErrorSentence(args.error);
+        await this.sendTaskScheduleNotice(args, {
+            title: 'A schedule was paused',
+            message:
+                `"${name}" failed ${args.failures} times in a row and is paused.${lastError} ` +
+                'Fix the cause, then resume it in Schedules.',
+            actionUrl: '/activity?view=schedules',
+            actionLabel: 'Open Schedules',
+            deduplicationKey: `task_schedule_paused_${args.templateId}_${args.failedTaskId}`,
+        });
+    }
+
+    private lastErrorSentence(error: string | null): string {
+        if (!error) return '';
+        return ` Last error: ${this.sanitizeErrorMessage(error)}`;
+    }
+
+    private async sendTaskScheduleNotice(
+        args: TaskScheduleFailureNotice,
+        notice: {
+            title: string;
+            message: string;
+            actionUrl: string;
+            actionLabel: string;
+            deduplicationKey: string;
+        },
+    ): Promise<void> {
+        const inApp = await this.writeInApp({
+            eventKey: 'task_schedule_failing',
+            userId: args.userId,
+            type: NotificationType.WARNING,
+            category: NotificationCategory.AGENT,
+            title: notice.title,
+            message: notice.message,
+            actionUrl: notice.actionUrl,
+            actionLabel: notice.actionLabel,
+            metadata: {
+                taskId: args.templateId,
+                failedTaskId: args.failedTaskId,
+                failures: args.failures,
+            },
+            deduplicationKey: notice.deduplicationKey,
+        });
+        await this.dispatchFanout({
+            userId: args.userId,
+            eventKey: 'task_schedule_failing',
+            deduplicated: !inApp.created,
+            title: notice.title,
+            message: notice.message,
+            actionUrl: notice.actionUrl,
+            actionLabel: notice.actionLabel,
             urgent: false,
         });
     }
@@ -1283,4 +1433,23 @@ export class NotificationService {
 
         return { expired, dismissed, old };
     }
+}
+
+function describeAccountBudget(args: {
+    threshold: 80 | 100;
+    currentSpendCents: number;
+    capCents: number;
+    currency: string;
+    allowOverage: boolean;
+}): string {
+    const spent = formatBudgetAmount(args.currentSpendCents, args.currency);
+    const cap = formatBudgetAmount(args.capCents, args.currency);
+    const spentOfCap = `Your account spent ${spent} of its monthly cap of ${cap}.`;
+    if (args.allowOverage) {
+        return `${spentOfCap} Overage is allowed, so nothing stops.`;
+    }
+    if (args.threshold === 80) {
+        return `${spentOfCap} At the cap, new AI calls and Agent runs in the cloud stop until next month or until you raise it.`;
+    }
+    return `${spentOfCap} New AI calls and Agent runs in the cloud are stopped until next month. Raise the cap or allow overage to go on now.`;
 }

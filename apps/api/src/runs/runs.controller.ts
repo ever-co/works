@@ -12,7 +12,7 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
-import { RunLedgerService, RunReceiptService } from '@ever-works/agent/agents';
+import { RunLedgerService, RunReceiptService, type OpenRunsPage } from '@ever-works/agent/agents';
 import type {
     RunCalendarMonth,
     RunLedgerPage,
@@ -24,6 +24,7 @@ import type { AuthenticatedUser } from '@src/auth/types/auth.types';
 import { ScopeContextService } from '../scope';
 import {
     ListRunsQueryDto,
+    OpenRunsQueryDto,
     RunCalendarQueryDto,
     RunStatsQueryDto,
     toRunLedgerFilters,
@@ -41,6 +42,7 @@ const RUN_NOT_FOUND_MESSAGE = 'Run not found.';
  *   GET /api/runs                    one cursor page of runs for a window
  *   GET /api/runs/stats              the window's headline numbers
  *   GET /api/runs/calendar           days with runs (and failures) in a month
+ *   GET /api/runs/open               runs going on now, whatever day they began
  *   GET /api/runs/:runId/receipt     the itemised account of one run
  *
  * A calendar-shaped reader over the same `agent_runs` rows the Sessions
@@ -50,7 +52,7 @@ const RUN_NOT_FOUND_MESSAGE = 'Run not found.';
  * scope (`X-Scope-Slug`, resolved by `ScopeContextService`) inside the
  * repository. NOTHING here accepts a user, Organization or tenant id.
  *
- * Route order: the literal `stats` and `calendar` segments are declared
+ * Route order: the literal `stats`, `calendar` and `open` segments are declared
  * before `:runId/receipt`, so a literal never reaches `ParseUUIDPipe`.
  */
 @ApiTags('Runs')
@@ -110,6 +112,29 @@ export class RunsController {
         return this.ledger.getCalendar(
             auth.userId,
             { month: query.month, timezone: query.timezone, filters: toRunLedgerFilters(query) },
+            this.scopeContext?.getScope(),
+        );
+    }
+
+    @Get('open')
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 120, ttl: 60_000 } })
+    @ApiOperation({
+        summary: 'The runs going on now, newest first.',
+        description:
+            'Queued and running runs, and runs waiting for an answer from a person ' +
+            '(`awaitingInput`), whatever day they began. `limit` defaults to 50, max 200; ' +
+            '`total` counts the ones beyond it too.',
+    })
+    @ApiResponse({ status: 200, description: 'Runs going on now' })
+    @ApiResponse({ status: 400, description: 'Invalid filter or limit' })
+    async open(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Query() query: OpenRunsQueryDto,
+    ): Promise<OpenRunsPage> {
+        return this.ledger.listOpenRuns(
+            auth.userId,
+            { filters: toRunLedgerFilters(query), limit: query.limit },
             this.scopeContext?.getScope(),
         );
     }
