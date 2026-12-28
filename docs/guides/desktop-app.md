@@ -182,6 +182,12 @@ Its wizard is **welcome → Choose your API host → Connect your account → Ch
 6. **Set resource limits** — **Max jobs at once** (default 1) and optional CPU and memory ceilings this machine enforces on itself.
 7. **Enroll.** The node then heartbeats; **Running** and the status window show the node id, API host, last heartbeat, heartbeat interval, enrollment time, capability tags, resource limits and a live log pane, with **Resume work** / pause and un-enroll controls. Closing the window minimises to the tray and keeps the machine heartbeating, and an already-enrolled machine starts heartbeating on launch without the window ever opening.
 
+Three things you change later from the status window, without enrolling again. This machine keeps its credential and its entry on `/settings/fleet`:
+
+- **Start with the computer.** Tick **Start when I sign in to this computer**, there or in the tray menu. It is off by default. The app then starts in the tray without opening its window; open it from the tray icon, or by starting the app again on a desktop without a tray. On macOS you may have to allow it once under **System Settings → General → Login Items**. It works in the installed app, not in one started from source.
+- **Pause work.** **Pause work** stops new jobs at once, and running jobs finish and report. The pause stays after a restart of the app or the computer until you press **Resume work**. The platform is told as well, exactly as by `ever-works-node pause`: Fleet shows the machine as paused, and nobody can start a new session or command on it until you resume.
+- **What this computer offers.** Change the jobs at once, the CPU and memory limits and the capabilities, for example to offer a tool you installed after the enrollment. **Save changes** reconnects the machine; jobs that run at that moment finish first, and it takes no new ones until then. A lower limit set in Fleet still counts.
+
 Two things to know about it:
 
 - **The heartbeat secret never crosses the IPC bridge.** It is minted during enrollment and written by the main process to `node-config.json` in the app's user-data directory (mode `0600` on POSIX); the UI only ever learns _that_ a credential exists.
