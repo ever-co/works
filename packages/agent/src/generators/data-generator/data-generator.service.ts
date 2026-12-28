@@ -84,6 +84,7 @@ import type { SiteContentEdit, StoredSiteCopy } from '../site-content/site-conte
 import { STORE_DATA_CONFIG, withStoreCatalogBrief, withStorePrices } from './store-catalog';
 import { assignItemSlugs, slugOfItem } from './item-slugs';
 import { keepSavedEntries, keepSavedSettings, savedItemSlugs } from './saved-meanwhile';
+import { keepStoredFields } from './stored-item-fields';
 import { indexRelationTargets, mergeItemRelations, withItemRelations } from './item-relations';
 
 const PARALLEL_WRITE_CONCURRENCY = 10;
@@ -1141,7 +1142,7 @@ export class DataGeneratorService {
                     ? [...(item.tags as readonly string[])]
                     : [...(item.tags as readonly Tag[])];
 
-                const mutableItem: MutableItemData = {
+                const found: MutableItemData = {
                     name: item.name,
                     description: item.description,
                     source_url: item.source_url,
@@ -1159,6 +1160,7 @@ export class DataGeneratorService {
                     health: existingItem?.health,
                     source_validation: existingItem?.source_validation,
                 };
+                const mutableItem = keepStoredFields(existingItem, found);
                 const price = priceAfterRun(item.price, existingItem?.price);
                 if (writesPrice && price) {
                     mutableItem.price = price;
