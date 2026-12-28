@@ -11,6 +11,8 @@ import {
     ConnectedIdentitiesCard,
     type ConnectedIdentitiesCardProps,
 } from '@/components/settings/ConnectedIdentitiesCard';
+import { SignedInPlacesCard } from '@/components/settings/SignedInPlacesCard';
+import type { AccountSessionList } from '@/lib/api/account-sessions';
 
 interface SecuritySettingsProps {
     user: {
@@ -23,9 +25,11 @@ interface SecuritySettingsProps {
      * page on the server. Absent, the page renders exactly as it did before.
      */
     everId?: ConnectedIdentitiesCardProps;
+    /** Where the person is signed in, `null` when it could not be read. */
+    sessions: AccountSessionList | null;
 }
 
-export function SecuritySettings({ user, everId }: SecuritySettingsProps) {
+export function SecuritySettings({ user, everId, sessions }: SecuritySettingsProps) {
     const [isPending, startTransition] = useTransition();
     const [currentPassword, setCurrentPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
@@ -160,6 +164,8 @@ export function SecuritySettings({ user, everId }: SecuritySettingsProps) {
 
             {/* APW-12 — Connected identities (renders nothing when there is nothing to show) */}
             {everId ? <ConnectedIdentitiesCard {...everId} /> : null}
+
+            <SignedInPlacesCard sessions={sessions} />
         </div>
     );
 }
