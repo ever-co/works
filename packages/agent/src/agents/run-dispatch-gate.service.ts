@@ -127,6 +127,9 @@ const PARK_REASONS_ENDED_WITH_AGE: ReadonlySet<string> = new Set<string>([
     QUEUED_REASON_INSUFFICIENT_CREDITS,
 ]);
 
+/** Which other held runs of an Agent a refused run speaks for. */
+type RefusalReach = 'this-run' | 'its-work' | 'its-user' | 'every-run';
+
 /** Runs one release may look at without starting them; the sweep looks at the rest. */
 export const AGENT_RELEASE_MAX_REFUSALS = 25;
 
@@ -474,9 +477,11 @@ export class RunDispatchGateService {
      *
      * One run that can't start does not hold the others: a run refused for
      * its Work (spent budget, paused, full) gets that reason and the next
-     * one is tried. Only a refusal that every run of the Agent would get
-     * ends the release: the Agent is paused again, everything is stopped,
-     * credits ran out, the account is full.
+     * one is tried. A run refused for the person it belongs to (no credits,
+     * no free place) holds that person's runs only: a shared Agent also has
+     * runs of other people. Only a refusal that every run of the Agent would
+     * get ends the release: the Agent is paused again or everything is
+     * stopped.
      *
      * Best-effort by contract and never throws: a resume must succeed
      * even if the drain hiccups. Runs left behind stay parked and the next
@@ -491,7 +496,11 @@ export class RunDispatchGateService {
         if (!agentId || max === 0) return result;
         if (typeof this.runs.findOldestQueuedForAgent !== 'function') return result;
         try {
-            const passedOver: { runIds: string[]; workIds: string[] } = { runIds: [], workIds: [] };
+            const passedOver: Required<{ [K in keyof PassedOverRuns]: string[] }> = {
+                runIds: [],
+                workIds: [],
+                userIds: [],
+            };
             while (passedOver.runIds.length < AGENT_RELEASE_MAX_REFUSALS) {
                 if (result.promoted >= max) {
                     result.budgetExhausted = true;
@@ -512,10 +521,13 @@ export class RunDispatchGateService {
                     result.promoted += 1;
                     continue;
                 }
-                if (await this.holdsEveryRun(outcome, candidate)) break;
+                const reach = await this.whatARefusalHolds(outcome, candidate);
+                if (reach === 'every-run') break;
                 passedOver.runIds.push(candidate.id);
-                const keptItsReason = Boolean(outcome.refusedAs) && !outcome.relabelled;
-                if (keptItsReason && candidate.workId) passedOver.workIds.push(candidate.workId);
+                if (reach === 'its-user') passedOver.userIds.push(candidate.userId);
+                const keptItsReason = !outcome.relabelled;
+                const isWorkHeld = reach === 'its-work' && keptItsReason;
+                if (isWorkHeld && candidate.workId) passedOver.workIds.push(candidate.workId);
             }
             this.logger.log(
                 `Dispatch gate: released ${result.promoted} run(s) held for agent ${agentId}.`,
@@ -542,18 +554,23 @@ export class RunDispatchGateService {
     }
 
     /**
-     * True when a run that did not start says the same about every other run
-     * of its Agent, so there is no point in asking for the next one.
+     * Which of the Agent's other runs would be refused as well, now that this
+     * one did not start, so the release does not ask for those.
      */
-    private async holdsEveryRun(outcome: PromotionOutcome, candidate: AgentRun): Promise<boolean> {
+    private async whatARefusalHolds(
+        outcome: PromotionOutcome,
+        candidate: AgentRun,
+    ): Promise<RefusalReach> {
         // The job runtime refused the run and the run is now failed: trying
         // the next one would fail them all.
-        if (outcome.reason === 'dispatch-failed') return true;
-        if (!outcome.refusedAs) return false;
-        if (WORK_SCOPED_PARK_REASONS.has(outcome.refusedAs)) return false;
-        if (outcome.refusedAs !== QUEUED_REASON_CONCURRENCY) return true;
+        if (outcome.reason === 'dispatch-failed') return 'every-run';
+        if (!outcome.refusedAs) return 'this-run';
+        if (WORK_SCOPED_PARK_REASONS.has(outcome.refusedAs)) return 'its-work';
+        if (outcome.refusedAs === QUEUED_REASON_INSUFFICIENT_CREDITS) return 'its-user';
+        if (outcome.refusedAs !== QUEUED_REASON_CONCURRENCY) return 'every-run';
         const isWorkFull = await this.isWorkFull(candidate.workId);
-        return !isWorkFull;
+        if (isWorkFull) return 'its-work';
+        return 'its-user';
     }
 
     /** Whether the Work itself, and not the account, has no free place. */
