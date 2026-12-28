@@ -15,6 +15,7 @@ import {
 	KB_LIBRARY_PINS_MAX_PER_USER,
 	KB_LIBRARY_QUERY_MAX,
 	KB_LIBRARY_READ_DWELL_MS,
+	KB_LIBRARY_READ_UNDO_BATCH_MAX,
 	KB_LIBRARY_ROLLUP_CACHE_MS,
 	KB_LIBRARY_SORTS,
 	KB_LIBRARY_UNFILED,
@@ -54,6 +55,10 @@ describe('knowledge library limits', () => {
 	it('counts a document as read after 2 seconds and caches rollups for 30 seconds', () => {
 		expect(KB_LIBRARY_READ_DWELL_MS).toBe(2000);
 		expect(KB_LIBRARY_ROLLUP_CACHE_MS).toBe(30_000);
+	});
+
+	it('takes a folder mark back 200 documents per request', () => {
+		expect(KB_LIBRARY_READ_UNDO_BATCH_MAX).toBe(200);
 	});
 
 	it('limits the reference picker to 8 results after a 150 ms debounce', () => {
