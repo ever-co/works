@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { AlertTriangle, Boxes, Pencil, Plus, Trash2, UploadCloud, Save } from 'lucide-react';
@@ -51,6 +51,14 @@ export function EnvironmentsSettings({
     const [editor, setEditor] = useState<EditorState | null>(null);
     const [deleteTarget, setDeleteTarget] = useState<Environment | null>(null);
     const [isPending, startTransition] = useTransition();
+    // Counts how often the dialog was opened: an answer that comes after somebody closed it must
+    // not touch the Environment they opened next.
+    const editorOpening = useRef(0);
+
+    const openEditor = (state: EditorState) => {
+        editorOpening.current += 1;
+        setEditor(state);
+    };
 
     const upsertRow = (row: Environment) => {
         setEnvironments((current) => {
@@ -67,6 +75,7 @@ export function EnvironmentsSettings({
             toast.error(t('messages.nameRequired'));
             return;
         }
+        const opening = editorOpening.current;
         startTransition(async () => {
             const payload = buildPayload(state);
             const request = state.id
@@ -84,15 +93,17 @@ export function EnvironmentsSettings({
                 });
                 if (!published.success) {
                     upsertRow(row);
-                    // The next press updates the saved Environment instead of making a second one.
-                    setEditor((current) => current && { ...current, id: row.id });
+                    if (opening === editorOpening.current) {
+                        // The next press updates the saved Environment instead of making a second one.
+                        setEditor((current) => current && { ...current, id: row.id });
+                    }
                     toast.error(published.error || t('messages.error'));
                     return;
                 }
                 row = published.data;
             }
             upsertRow(row);
-            setEditor(null);
+            if (opening === editorOpening.current) setEditor(null);
             toast.success(
                 publishAfterSave ? t('messages.publishSuccess') : t('messages.saveSuccess'),
             );
@@ -144,7 +155,7 @@ export function EnvironmentsSettings({
                     </p>
                 </div>
                 <Button
-                    onClick={() => setEditor({ ...EMPTY_EDITOR })}
+                    onClick={() => openEditor({ ...EMPTY_EDITOR })}
                     data-testid="environments-new"
                 >
                     <Plus className="w-4 h-4" />
@@ -254,7 +265,7 @@ export function EnvironmentsSettings({
                                                 className="gap-1.5 px-2.5 py-1 text-xs"
                                                 disabled={isPending}
                                                 onClick={() =>
-                                                    setEditor(toEditorState(environment))
+                                                    openEditor(toEditorState(environment))
                                                 }
                                                 data-testid={`environment-edit-${environment.slug}`}
                                             >

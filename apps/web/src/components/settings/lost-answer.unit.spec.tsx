@@ -65,6 +65,13 @@ const ORG = { id: 'org-1', slug: 'acme', displayName: 'Acme' };
 const SAVED_AT = '2026-12-21T10:00:00.000Z';
 const lostConnection = () => new TypeError('Failed to fetch');
 
+function savedWebhook(): WebhookSubscription {
+    const sub = { id: 'wh-1', url: 'https://hooks.example.com', status: 'active', version: 2 };
+    const chosen = { events: [], organizationIds: [], excludeOriginTags: [] };
+    const saved = { ...sub, ...chosen, createdAt: SAVED_AT, updatedAt: SAVED_AT };
+    return saved as unknown as WebhookSubscription;
+}
+
 function open(ui: ReactElement) {
     render(
         <NextIntlClientProvider locale="en" messages={MESSAGES} timeZone="UTC">
@@ -99,16 +106,8 @@ describe('settings: a connection lost while a form is saved', () => {
     });
 
     it('says next to the webhook that its test got no answer', async () => {
-        const sub = { id: 'wh-1', url: 'https://hooks.example.com', status: 'active', version: 2 };
-        const chosen = { events: [], organizationIds: [], excludeOriginTags: [] };
-        const subscription = { ...sub, ...chosen, createdAt: SAVED_AT, updatedAt: SAVED_AT };
         webhooks.testWebhook.mockRejectedValue(lostConnection());
-        open(
-            <WebhooksSettings
-                initialSubscriptions={[subscription as unknown as WebhookSubscription]}
-                organizations={[]}
-            />,
-        );
+        open(<WebhooksSettings initialSubscriptions={[savedWebhook()]} organizations={[]} />);
         press('Test');
 
         expect(await screen.findByText(noAnswer)).toBeInTheDocument();
@@ -148,6 +147,38 @@ describe('settings: a connection lost while a form is saved', () => {
             ),
         );
         expect(environments.createEnvironmentAction).toHaveBeenCalledTimes(1);
+    });
+
+    it('leaves the next Environment alone when an earlier one was not published', async () => {
+        const row = { id: 'env-1', slug: 'python-tools', name: 'Python tools', status: 'draft' };
+        const data = { ...row, updatedAt: SAVED_AT } as unknown as Environment;
+        let loseConnection = () => {};
+        const publishing = new Promise((_resolve, reject) => {
+            loseConnection = () => reject(lostConnection());
+        });
+        environments.createEnvironmentAction.mockResolvedValue({ success: true, data });
+        environments.publishEnvironmentAction.mockReturnValue(publishing);
+        open(<EnvironmentsSettings initialEnvironments={[]} loadError={null} />);
+        fireEvent.click(screen.getByTestId('environments-new'));
+        type(screen.getByTestId('environment-name'), 'Python tools');
+        fireEvent.click(screen.getByTestId('environment-save-publish'));
+        await waitFor(() => expect(environments.publishEnvironmentAction).toHaveBeenCalled());
+
+        press('Cancel');
+        fireEvent.click(screen.getByTestId('environments-new'));
+        type(screen.getByTestId('environment-name'), 'Node tools');
+        loseConnection();
+        await saidInToast(noAnswer);
+        const save = screen.getByTestId('environment-save');
+        await waitFor(() => expect(save).toBeEnabled());
+        fireEvent.click(save);
+
+        await waitFor(() =>
+            expect(environments.createEnvironmentAction).toHaveBeenLastCalledWith(
+                expect.objectContaining({ name: 'Node tools' }),
+            ),
+        );
+        expect(environments.updateEnvironmentAction).not.toHaveBeenCalled();
     });
 
     it('keeps the e-mail address that was typed in the wizard', async () => {
