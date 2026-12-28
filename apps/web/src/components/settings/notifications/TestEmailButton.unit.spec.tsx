@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../../messages/en.json';
 
@@ -33,7 +33,7 @@ describe('TestEmailButton', () => {
 
         expect(await screen.findByText('Sent. Check lea@example.com.')).toBeTruthy();
         expect(sendTestNotificationEmail).toHaveBeenCalledTimes(1);
-        expect(button().disabled).toBe(false);
+        await waitFor(() => expect(button().disabled).toBe(false));
     });
 
     it('says the limit and when to try again', async () => {
@@ -66,6 +66,6 @@ describe('TestEmailButton', () => {
         fireEvent.click(button());
 
         expect(await screen.findByText(/the server had a problem/)).toBeTruthy();
-        expect(button().disabled).toBe(false);
+        await waitFor(() => expect(button().disabled).toBe(false));
     });
 });

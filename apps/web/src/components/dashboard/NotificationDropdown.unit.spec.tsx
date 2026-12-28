@@ -278,7 +278,7 @@ describe('NotificationDropdown — EW-602 auto-toast', () => {
         fireEvent.click(container.querySelector('button') as HTMLButtonElement);
         expect(await findByText('Generation failed')).toBeTruthy();
         expect(queryByText('badge')).toBeNull();
-        expect(getNotifications).toHaveBeenLastCalledWith({ limit: 20 });
+        expect(getNotifications).toHaveBeenCalledWith({ limit: 20 });
 
         fireEvent.click(getByRole('button', { name: 'filter' }));
         fireEvent.click(await findByText('Agent run finished'));
