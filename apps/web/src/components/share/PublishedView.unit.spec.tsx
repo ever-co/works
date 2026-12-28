@@ -160,4 +160,22 @@ describe('the page behind a share link', () => {
         expect(fetchMock).toHaveBeenCalledTimes(readsSoFar + 1);
         expect(screen.queryByRole('button', { name: 'Resume' })).toBeNull();
     });
+
+    it('keeps trying again after a refresh of a page that stopped without a board', async () => {
+        fetchMock.mockImplementation(async () => Response.json({}, { status: 503 }));
+        openPage(null, 'throttled');
+        await act(async () => {
+            await vi.advanceTimersByTimeAsync(31 * 60_000);
+        });
+
+        await act(async () => {
+            fireEvent.click(screen.getByRole('button', { name: 'Refresh now' }));
+        });
+        const readsSoFar = fetchMock.mock.calls.length;
+        await act(async () => {
+            await vi.advanceTimersByTimeAsync(20_000);
+        });
+
+        expect(fetchMock).toHaveBeenCalledTimes(readsSoFar + 1);
+    });
 });
