@@ -15000,7 +15000,7 @@
             "blockedByRule": "Durch eine Regel unten blockiert",
             "blockedAbove": {
                 "default": "Auf einer höheren Ebene blockiert",
-                "tenant": "Durch den Workspace blockiert",
+                "tenant": "Durch den Arbeitsbereich blockiert",
                 "organization": "Durch die Organisation blockiert"
             },
             "rules": {
