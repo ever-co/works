@@ -87,8 +87,12 @@ const sidebars: SidebarsConfig = {
 					items: [
 						'features/app-works-evolve',
 						'features/app-runtime',
+						'features/app-builds',
+						'features/app-env-and-dependencies',
 						'features/app-blueprints',
-						'features/app-launcher'
+						'features/app-provisioner',
+						'features/app-launcher',
+						'features/app-works-trouble'
 					]
 				},
 				'features/onboarding',
