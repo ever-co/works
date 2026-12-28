@@ -51,6 +51,7 @@ describe('KnowledgeBaseService: files read by their ending', () => {
             findById: async () => document,
             pathExists: async () => false,
             findPathNestingClash: async () => null,
+            findPathsWithStem: async (): Promise<string[]> => [],
             findExistingPath: async () => null,
         };
         const access = { ensureCanEdit: async () => ({ role: 'owner' }), ensureCanView: jest.fn() };
