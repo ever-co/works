@@ -15,7 +15,7 @@ vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, values?: Record<string, string>) =>
         [key, ...Object.values(values ?? {})].join(' '),
 }));
-vi.mock('@/i18n/navigation', () => ({ useRouter: () => ({ refresh }) }));
+vi.mock('@/i18n/navigation', () => ({ Link: () => null, useRouter: () => ({ refresh }) }));
 vi.mock('@/app/actions/work-source-repository', () => ({ checkRepositoryName }));
 
 import {

@@ -11,7 +11,7 @@ vi.mock('next-intl', () => ({
         return key;
     },
 }));
-vi.mock('@/i18n/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
+vi.mock('@/i18n/navigation', () => ({ Link: () => null, useRouter: () => ({ refresh: vi.fn() }) }));
 vi.mock('@/app/actions/dashboard/works', () => ({ updateWorkSchedule: vi.fn() }));
 vi.mock('@/app/actions/work-source-repository', () => ({ checkRepositoryName: vi.fn() }));
 vi.mock('./SettingsContext', () => ({ useSettings: () => ({ context: settings }) }));
