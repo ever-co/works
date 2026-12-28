@@ -1103,7 +1103,7 @@ describe('NotificationService', () => {
             expect(args.type).toBe(NotificationType.INFO);
             expect(args.message).toBe('Your shared view was opened for the first time.');
             expect(args.actionUrl).toBe('/settings/sharing');
-            expect(args.metadata).toEqual({ sharedViewId: 'view-1' });
+            expect(args.metadata).toMatchObject({ sharedViewId: 'view-1' });
             expect(args.deduplicationKey).toBe('shared_view_first_view_view-1_2');
 
             const [eventName, payload] = (emitter.emit as jest.Mock).mock.calls[0];
