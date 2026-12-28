@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { HOME_BLOCK_BUDGET_MS } from '@ever-works/contracts';
+import type { Agent } from '@/lib/api/agents';
 import type { ScheduleEntry } from '@/lib/api/schedules';
 
 /**
@@ -27,7 +29,7 @@ import type { ScheduleEntry } from '@/lib/api/schedules';
 const { serverFetch } = vi.hoisted(() => ({ serverFetch: vi.fn() }));
 vi.mock('@/lib/api/server-api', () => ({ serverFetch }));
 
-import { getSoonRuns } from './dashboard-data';
+import { composeAttentionItems, getAttentionSchedules, getSoonRuns } from './dashboard-data';
 
 /** Mirrors `ScheduleQueryDto` — see the api-side spec that pins this set. */
 const API_WHITELISTED_QUERY_PARAMS = [
@@ -255,5 +257,104 @@ describe('getSoonRuns — failure is absorbed but not silent', () => {
 
         await expect(getSoonRuns()).resolves.toEqual({ items: [], total: 0 });
         expect(errorSpy).toHaveBeenCalled();
+    });
+});
+
+describe('getAttentionSchedules', () => {
+    it('asks for paused schedules too', async () => {
+        const paused = entry({ status: 'paused', enabled: false });
+        serverFetch.mockImplementation(apiSimulator([paused]));
+
+        await expect(getAttentionSchedules()).resolves.toEqual([paused]);
+        expect(serverFetch.mock.calls[0][0]).toBe('/schedules');
+    });
+
+    it('answers with no schedules when the read fails or takes too long', async () => {
+        serverFetch.mockRejectedValueOnce(new Error('503'));
+        await expect(getAttentionSchedules()).resolves.toEqual([]);
+
+        vi.useFakeTimers();
+        serverFetch.mockReturnValueOnce(new Promise(() => undefined));
+        const slow = getAttentionSchedules();
+        await vi.advanceTimersByTimeAsync(HOME_BLOCK_BUDGET_MS);
+        await expect(slow).resolves.toEqual([]);
+        vi.useRealTimers();
+    });
+});
+
+describe('composeAttentionItems: schedules', () => {
+    const agent = (over: Partial<Agent> = {}) =>
+        ({
+            id: 'a1',
+            name: 'Ops',
+            status: 'error',
+            errorCount: 3,
+            updatedAt: '2026-08-11T09:00:00.000Z',
+            ...over,
+        }) as Agent;
+
+    const compose = (schedules: ScheduleEntry[], erroredAgents: Agent[] = []) =>
+        composeAttentionItems({
+            erroredAgents,
+            blockedTasks: [],
+            allIdeas: [],
+            accountWide: null,
+            schedules,
+        });
+
+    const heartbeat = (over: Partial<ScheduleEntry> = {}) =>
+        entry({
+            id: 'agent_heartbeat:a1',
+            sourceType: 'agent_heartbeat',
+            ownerType: 'agent',
+            ownerId: 'a1',
+            ownerName: 'Ops',
+            ownerLink: '/agents/a1',
+            ...over,
+        });
+
+    it('shows a schedule that is on and whose last run failed', () => {
+        const items = compose([
+            entry({ lastRunStatus: 'error', lastRunAt: '2026-08-11T02:00:00.000Z' }),
+        ]);
+
+        expect(items).toEqual([
+            {
+                id: 'schedule:work_schedule:w1',
+                kind: 'schedule-failed',
+                severity: 'danger',
+                label: 'Directory refresh',
+                href: '/works/w1',
+                occurredAt: '2026-08-11T02:00:00.000Z',
+            },
+        ]);
+    });
+
+    it('shows a schedule that stopped after a failed run as paused', () => {
+        const [item] = compose([
+            entry({ status: 'paused', enabled: false, lastRunStatus: 'error' }),
+        ]);
+
+        expect(item).toMatchObject({ kind: 'schedule-paused', severity: 'warning' });
+    });
+
+    it.each([
+        ['a healthy one', entry({ lastRunStatus: 'generated' })],
+        ['one paused by hand', entry({ status: 'paused', enabled: false })],
+        ['a skipped run', entry({ lastRunStatus: 'skipped' })],
+        ['an ended one', entry({ status: 'ended', enabled: false, lastRunStatus: 'failed' })],
+        [
+            'an Agent somebody paused',
+            heartbeat({ status: 'paused', enabled: false, lastRunStatus: 'failed' }),
+        ],
+    ])('says nothing about %s', (_case, schedule) => {
+        expect(compose([schedule])).toEqual([]);
+    });
+
+    it('does not repeat an Agent that already has its own card', () => {
+        const errored = heartbeat({ status: 'error', enabled: false, lastRunStatus: 'failed' });
+
+        expect(compose([errored], [agent()]).map((item) => item.kind)).toEqual(['agent-error']);
+        expect(compose([errored]).map((item) => item.kind)).toEqual(['schedule-failed']);
     });
 });

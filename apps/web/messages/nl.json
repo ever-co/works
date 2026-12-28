@@ -7625,7 +7625,7 @@
                 },
                 "schedulePaused": {
                     "title": "Planning gepauzeerd",
-                    "subtitle": "“{name}” gepauzeerd na herhaalde fouten"
+                    "subtitle": "“{name}” is gepauzeerd en de laatste uitvoering is mislukt"
                 },
                 "generationFailed": {
                     "title": "Generatie mislukt",

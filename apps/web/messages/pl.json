@@ -7625,7 +7625,7 @@
                 },
                 "schedulePaused": {
                     "title": "Harmonogram wstrzymany",
-                    "subtitle": "“{name}” wstrzymany po powtarzających się błędach"
+                    "subtitle": "“{name}” jest wstrzymany, a ostatnie uruchomienie nie powiodło się"
                 },
                 "generationFailed": {
                     "title": "Generowanie nie powiodło się",

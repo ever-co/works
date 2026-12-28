@@ -7625,7 +7625,7 @@
                 },
                 "schedulePaused": {
                     "title": "计划已暂停",
-                    "subtitle": "多次失败后 “{name}” 已暂停"
+                    "subtitle": "“{name}” 已暂停，上次运行失败"
                 },
                 "generationFailed": {
                     "title": "生成失败",

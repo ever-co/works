@@ -7625,7 +7625,7 @@
                 },
                 "schedulePaused": {
                     "title": "Zamanlama duraklatıldı",
-                    "subtitle": "Tekrarlanan hatalardan sonra “{name}” duraklatıldı"
+                    "subtitle": "“{name}” duraklatıldı ve son çalıştırması başarısız oldu"
                 },
                 "generationFailed": {
                     "title": "Üretim başarısız",

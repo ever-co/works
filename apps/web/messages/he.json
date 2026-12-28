@@ -7866,7 +7866,7 @@
                 },
                 "schedulePaused": {
                     "title": "התזמון הושהה",
-                    "subtitle": "“{name}” הושהה לאחר כשלים חוזרים"
+                    "subtitle": "“{name}” מושהה, וההרצה האחרונה שלו נכשלה"
                 },
                 "generationFailed": {
                     "title": "היצירה נכשלה",

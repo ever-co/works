@@ -7625,7 +7625,7 @@
                 },
                 "schedulePaused": {
                     "title": "शेड्यूल रोका गया",
-                    "subtitle": "बार-बार विफलताओं के बाद “{name}” रोका गया"
+                    "subtitle": "“{name}” रुका हुआ है, और इसका पिछला रन विफल रहा"
                 },
                 "generationFailed": {
                     "title": "जनरेशन विफल",

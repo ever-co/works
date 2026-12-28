@@ -7625,7 +7625,7 @@
                 },
                 "schedulePaused": {
                     "title": "スケジュールを一時停止しました",
-                    "subtitle": "繰り返し失敗したため “{name}” を一時停止しました"
+                    "subtitle": "“{name}” は一時停止中で、前回の実行は失敗しました"
                 },
                 "generationFailed": {
                     "title": "生成に失敗しました",

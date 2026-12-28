@@ -7625,7 +7625,7 @@
                 },
                 "schedulePaused": {
                     "title": "Pianificazione in pausa",
-                    "subtitle": "“{name}” in pausa dopo ripetuti errori"
+                    "subtitle": "“{name}” è in pausa e la sua ultima esecuzione non è riuscita"
                 },
                 "generationFailed": {
                     "title": "Generazione non riuscita",

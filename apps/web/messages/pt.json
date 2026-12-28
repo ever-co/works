@@ -7625,7 +7625,7 @@
                 },
                 "schedulePaused": {
                     "title": "Agendamento pausado",
-                    "subtitle": "“{name}” pausado após falhas repetidas"
+                    "subtitle": "“{name}” está em pausa e a última execução falhou"
                 },
                 "generationFailed": {
                     "title": "Falha na geração",

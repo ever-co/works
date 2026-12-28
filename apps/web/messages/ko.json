@@ -7625,7 +7625,7 @@
                 },
                 "schedulePaused": {
                     "title": "예약이 일시중지됨",
-                    "subtitle": "반복된 실패 후 “{name}”이(가) 일시중지됨"
+                    "subtitle": "“{name}”이(가) 일시중지되어 있으며 마지막 실행이 실패했습니다"
                 },
                 "generationFailed": {
                     "title": "생성 실패",

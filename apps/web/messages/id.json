@@ -7625,7 +7625,7 @@
                 },
                 "schedulePaused": {
                     "title": "Jadwal dijeda",
-                    "subtitle": "“{name}” dijeda setelah kegagalan berulang"
+                    "subtitle": "“{name}” dijeda, dan proses terakhirnya gagal"
                 },
                 "generationFailed": {
                     "title": "Pembuatan gagal",
