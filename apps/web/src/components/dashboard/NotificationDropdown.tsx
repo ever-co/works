@@ -22,6 +22,7 @@ import {
     announceNotificationsChange,
     onNotificationsChange,
 } from '@/components/notifications/notifications-changed';
+import { notificationsHref } from '@/components/notifications/notifications-view';
 import { HeaderCountBadge } from './HeaderCountBadge';
 import { ROUTES } from '@/lib/constants';
 
@@ -46,6 +47,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
     const [showsMuted, setShowsMuted] = useState(false);
     // The filter on screen, for an answer that arrives after it was changed.
     const showsMutedRef = useRef(false);
+    const [hasReadFailed, setHasReadFailed] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
 
     // EW-602: track unread count and last-seen notification id across polls so
@@ -62,13 +64,15 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                 showsMuted ? LATEST_MUTED_NOTIFICATIONS : LATEST_NOTIFICATIONS,
             );
             if (showsMutedRef.current !== showsMuted) return;
+            const wasRead = result.success && result.notifications !== undefined;
+            setHasReadFailed(!wasRead);
             if (result.success && result.notifications) {
                 setNotifications(result.notifications);
-            } else if (showsMuted) {
-                toast.error(t('notifications.fetchFailed'));
             }
         } catch (error) {
             console.error('Failed to fetch notifications:', error);
+            if (showsMutedRef.current !== showsMuted) return;
+            setHasReadFailed(true);
             toast.error(t('notifications.fetchFailed'));
         }
     }, [t, showsMuted]);
@@ -231,7 +235,14 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
         }
     };
 
+    const allNotificationsHref = notificationsHref({
+        unreadOnly: false,
+        category: null,
+        mutedOnly: showsMuted,
+    });
+
     const emptyText = (): string => {
+        if (hasReadFailed) return t('notifications.fetchFailed');
         if (showsMuted) return tMuted('empty');
         return t('notifications.empty');
     };
@@ -344,10 +355,10 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                     {/* AW-13 — the way from the bell to choosing what reaches you. */}
                     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border p-2 dark:border-border-dark">
                         <a
-                            href={ROUTES.DASHBOARD_NOTIFICATIONS}
+                            href={allNotificationsHref}
                             onClick={(e) => {
                                 e.preventDefault();
-                                handleNavigate(ROUTES.DASHBOARD_NOTIFICATIONS);
+                                handleNavigate(allNotificationsHref);
                             }}
                             className="text-xs text-primary dark:text-primary-dark hover:underline"
                         >

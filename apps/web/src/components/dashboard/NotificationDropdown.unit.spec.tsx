@@ -12,7 +12,6 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 
 vi.mock('@/lib/api/notifications', () => ({}));
-vi.mock('@/components/ui/show-datetime', () => ({ useRelativeTimeText: () => () => 'earlier' }));
 
 const toastWarning = vi.fn();
 const toastError = vi.fn();
@@ -292,6 +291,25 @@ describe('NotificationDropdown — EW-602 auto-toast', () => {
         expect(await findByText('badge')).toBeTruthy();
         expect(queryByText('Generation failed')).toBeNull();
         expect(container.querySelector('button')?.textContent).toContain('2');
+        expect(await findByText('openAll')).toHaveAttribute('href', '/notifications?show=muted');
+        unmount();
+    });
+
+    it('never says that there are no notifications when they could not be read', async () => {
+        getNotifications.mockResolvedValue({ success: false, error: 'Bad gateway' });
+        const { container, getByRole, findByText, queryByText, unmount } = render(
+            <NotificationDropdown />,
+        );
+        fireEvent.click(container.querySelector('button') as HTMLButtonElement);
+        expect(await findByText('notifications.fetchFailed')).toBeTruthy();
+
+        fireEvent.click(getByRole('button', { name: 'filter' }));
+        expect(await findByText('notifications.fetchFailed')).toBeTruthy();
+        expect(queryByText('empty')).toBeNull();
+
+        getNotifications.mockResolvedValue({ success: true, notifications: [] });
+        fireEvent.click(getByRole('button', { name: 'filter' }));
+        expect(await findByText('notifications.empty')).toBeTruthy();
         unmount();
     });
 
