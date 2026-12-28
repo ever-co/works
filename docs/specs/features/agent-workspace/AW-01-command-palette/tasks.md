@@ -411,6 +411,8 @@ registry/capability facade — **no hardcoded plugin identifier** (Constitution 
 enforces it).
 **Done:** all 15 kinds return rows for a seeded fixture; the no-hardcoded-plugin-ids spec still
 passes.
+**Progress:** `decision`, `memory` (active saved facts), `goal` and `meeting` ship as live fan-out
+sources, without the index. Left: `run` (open question in the spec), `node` and `connection`.
 
 **T-45 — Recents endpoints.**
 Create `packages/agent/src/workspace-search/workspace-search-recents.service.ts` with
@@ -450,6 +452,7 @@ target turns out to be gone (spec FR-29, S-14).
 Modify `apps/web/messages/en.json` and the 20 sibling locales: add
 `dashboard.commandPalette.groups.{runs,decisions,memory,goals,meetings,computers,connections}`.
 **Done:** all 21 files parse; key shapes identical.
+**Progress:** all seven headings are in the 21 files.
 
 **T-48 — Freshness e2e.**
 Create `apps/web/e2e/command-palette-index-freshness.spec.ts`: create a record → it is findable;

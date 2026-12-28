@@ -16,6 +16,7 @@ import { createApiKey, revokeApiKey } from '@/app/actions/api-keys';
 import { toast } from 'sonner';
 import { useLocale, useTranslations } from 'next-intl';
 import { Key, Copy, Trash2, AlertTriangle } from 'lucide-react';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import type { ApiKeyListItem } from '@/lib/api/api-keys';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
@@ -35,6 +36,7 @@ const LIFETIMES = [
 ] as const;
 
 export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
     const [keys, setKeys] = useState<ApiKeyListItem[]>(initialKeys);
     const [showCreateDialog, setShowCreateDialog] = useState(false);
@@ -61,7 +63,7 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
                   ).toISOString()
                 : undefined;
 
-            const result = await createApiKey({ name: newKeyName.trim(), expiresAt });
+            const result = await answerOf(createApiKey({ name: newKeyName.trim(), expiresAt }));
 
             if (result.success && result.data) {
                 setCreatedKey(result.data.key);
@@ -89,7 +91,7 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
         const targetId = revokeTarget.id;
 
         startTransition(async () => {
-            const result = await revokeApiKey(targetId);
+            const result = await answerOf(revokeApiKey(targetId));
 
             if (result.success) {
                 setKeys((prev) => prev.filter((k) => k.id !== targetId));

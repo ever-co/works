@@ -1,7 +1,10 @@
 import { DataSource, Repository } from 'typeorm';
 import { ENTITIES } from '../../database/_entities-inventory';
 import { User } from '../../entities/user.entity';
+import { AgentRun } from '../../entities/agent-run.entity';
+import { InboxItem } from '../../entities/inbox-item.entity';
 import { Task, TaskPriority, TaskStatus } from '../../entities/task.entity';
+import { InboxItemRepository } from '../../database/repositories/inbox-item.repository';
 import { TaskRepository } from '../../database/repositories/task.repository';
 import { TasksService } from '../tasks.service';
 import { TaskBoardService } from '../task-board.service';
@@ -21,6 +24,8 @@ describe('Task board read model (integration)', () => {
     let users: Repository<User>;
     let taskRepository: TaskRepository;
     let board: TaskBoardService;
+    /** The board as the app wires it: with the Inbox, so it knows what waits for a person. */
+    let waitingBoard: TaskBoardService;
     let captured: string[];
     let slugSeq = 0;
 
@@ -109,6 +114,8 @@ describe('Task board read model (integration)', () => {
             stub,
         );
         board = new TaskBoardService(tasksService);
+        const inboxItems = new InboxItemRepository(dataSource.getRepository(InboxItem));
+        waitingBoard = new TaskBoardService(tasksService, inboxItems);
         ownerId = await makeUser('board-owner');
         strangerId = await makeUser('board-stranger');
     });
@@ -119,6 +126,8 @@ describe('Task board read model (integration)', () => {
 
     beforeEach(async () => {
         await rows.clear();
+        await dataSource.getRepository(InboxItem).clear();
+        await dataSource.getRepository(AgentRun).clear();
         captured.length = 0;
     });
 
@@ -546,5 +555,138 @@ describe('Task board read model (integration)', () => {
                 /Unknown status board column/,
             );
         });
+    });
+
+    // ── What waits for a person ──────────────────────────────────────────
+
+    describe('open decisions of the caller', () => {
+        async function ask(
+            userId: string,
+            overrides: Partial<InboxItem>,
+            createdAt = daysAgo(1),
+        ): Promise<string> {
+            const inbox = dataSource.getRepository(InboxItem);
+            const item = await inbox.save(
+                inbox.create({
+                    userId,
+                    kind: 'question',
+                    title: 'Which plan?',
+                    body: 'Pick one.',
+                    sourceType: 'agent-run',
+                    status: 'open',
+                    createdAt,
+                    ...overrides,
+                } as Partial<InboxItem>),
+            );
+            return item.id;
+        }
+
+        async function runOf(userId: string, taskId: string): Promise<string> {
+            const runs = dataSource.getRepository(AgentRun);
+            const run = await runs.save(
+                runs.create({
+                    userId,
+                    taskId,
+                    agentId: '33333333-3333-4333-8333-333333333333',
+                    triggerKind: 'task',
+                    status: 'completed',
+                } as Partial<AgentRun>),
+            );
+            return run.id;
+        }
+
+        const cardsOf = (result: Awaited<ReturnType<TaskBoardService['getBoard']>>) =>
+            result.columns.flatMap((column) => column.cards);
+
+        it('gives each card its open decisions, oldest first, with one Inbox read', async () => {
+            const asked = await seed(ownerId, { title: 'Asked twice' });
+            const viaRun = await seed(ownerId, { title: 'Asked by its run' });
+            await seed(ownerId, { title: 'Nothing asked' });
+            await ask(ownerId, { taskId: asked.id }, daysAgo(1));
+            const oldest = await ask(ownerId, { taskId: asked.id, kind: 'approval' }, daysAgo(3));
+            const runId = await runOf(ownerId, viaRun.id);
+            const fromRun = await ask(ownerId, { agentRunId: runId, kind: 'escalation' });
+            captured.length = 0;
+
+            const result = await waitingBoard.getBoard(ownerId, { now: NOW });
+
+            const byTitle = new Map(cardsOf(result).map((card) => [card.title, card]));
+            expect(byTitle.get('Asked twice')!.openDecisions).toEqual({
+                count: 2,
+                firstId: oldest,
+            });
+            expect(byTitle.get('Asked by its run')!.openDecisions).toEqual({
+                count: 1,
+                firstId: fromRun,
+            });
+            expect(byTitle.get('Nothing asked')!.openDecisions).toBeNull();
+            expect(result.counters.waitingOnYou).toBe(2);
+            const cardReads = captured.filter((q) => q.includes('AS "decisionId"'));
+            expect(cardReads).toHaveLength(1);
+        });
+
+        it('leaves out answered items, plain messages and decisions of somebody else', async () => {
+            const task = await seed(ownerId);
+            await ask(ownerId, { taskId: task.id, status: 'answered' });
+            await ask(ownerId, { taskId: task.id, kind: 'notice' });
+            await ask(strangerId, { taskId: task.id });
+
+            const result = await waitingBoard.getBoard(ownerId, { now: NOW });
+
+            expect(cardsOf(result)[0].openDecisions).toBeNull();
+            expect(result.counters.waitingOnYou).toBe(0);
+        });
+
+        it('narrows the board to the waiting Tasks and keeps the same count', async () => {
+            const waiting = await seed(ownerId, { title: 'Waiting' });
+            await seed(ownerId, { title: 'Moving', status: TaskStatus.IN_PROGRESS });
+            await ask(ownerId, { taskId: waiting.id });
+
+            const result = await waitingBoard.getBoard(ownerId, { now: NOW, waitingOnYou: true });
+
+            expect(cardsOf(result).map((card) => card.title)).toEqual(['Waiting']);
+            expect(result.columns.reduce((sum, column) => sum + column.total, 0)).toBe(1);
+            expect(result.counters.waitingOnYou).toBe(1);
+        });
+
+        it('counts under the active filters only', async () => {
+            const urgent = await seed(ownerId, { priority: TaskPriority.P0 });
+            const low = await seed(ownerId, { priority: TaskPriority.P4 });
+            await ask(ownerId, { taskId: urgent.id });
+            await ask(ownerId, { taskId: low.id });
+
+            const result = await waitingBoard.getBoard(ownerId, {
+                now: NOW,
+                priority: TaskPriority.P0,
+            });
+
+            expect(result.counters.waitingOnYou).toBe(1);
+        });
+    });
+
+    // ── The stall sweep's read ───────────────────────────────────────────
+
+    it('finds the Tasks that just stopped moving, and none that run, moved or stopped long ago', async () => {
+        const inProgress = { status: TaskStatus.IN_PROGRESS };
+        const stopped = await seed(ownerId, { ...inProgress, updatedAt: daysAgo(3) });
+        const finishedRun = await seed(strangerId, {
+            ...inProgress,
+            latestRunStatus: 'completed',
+            updatedAt: daysAgo(4),
+        });
+        await seed(ownerId, {
+            ...inProgress,
+            latestRunStatus: 'running',
+            updatedAt: daysAgo(3),
+        });
+        await seed(ownerId, { ...inProgress, updatedAt: daysAgo(1) });
+        await seed(ownerId, { ...inProgress, updatedAt: daysAgo(30) });
+        await seed(ownerId, { ...inProgress, isRecurring: true, updatedAt: daysAgo(3) });
+        await seed(ownerId, { ...inProgress, hiddenFromBoard: true, updatedAt: daysAgo(3) });
+        await seed(ownerId, { status: TaskStatus.TODO, updatedAt: daysAgo(3) });
+
+        const found = await taskRepository.findStalledTasks(10, daysAgo(9), daysAgo(2));
+
+        expect(found.map((task) => task.id)).toEqual([stopped.id, finishedRun.id]);
     });
 });

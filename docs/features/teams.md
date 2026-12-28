@@ -128,6 +128,8 @@ Drag to pan; scroll to zoom, or use the **Zoom in** / **Zoom out** / **Fit** but
 
 If the organization has no teams and no Agents, you get **"Nothing to chart yet"** instead.
 
+When the server cannot be reached, the Teams page, the Org Chart and the Agents Chart say that they could not load and offer **Try again**. They never ask you to create an organization or a team that you already have.
+
 ## Settings and deleting
 
 **Settings** on a team page lets you change the **Name**, **Manager agent**, **Description**, and **Parent team**. The slug is shown but not editable.

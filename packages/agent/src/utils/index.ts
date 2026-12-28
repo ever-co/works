@@ -33,6 +33,7 @@ export * from './attached-files';
 // domains (`config.everWorks.platformRootDomains()` supplies the roots).
 export * from './platform-host';
 export { attachmentName } from './attachment-name';
+export type { UploadedFile } from './uploaded-file';
 // Re-exported for the internal CLI, which derives a new Work's slug from its
 // name and depends on this package, not on `@ever-works/contracts`.
 export { truncateWorkSlug } from '@ever-works/contracts';

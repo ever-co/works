@@ -163,5 +163,31 @@ describe('ConversationAttachmentResolver', () => {
             { id: 'm1', authorType: 'user', authorId: 'u1', attachments: [{ uploadId: PDF }] },
         ];
         await expect(resolver.describe(rows, SCOPE)).resolves.toEqual(rows);
+        await expect(resolver.uploadsOf(rows as any, SCOPE)).rejects.toThrow('db down');
+    });
+
+    it('finds the files to open: under the name they were sent, without the ones that are gone', async () => {
+        const sentAt = new Date('2026-12-28T09:00:00Z');
+        const message = {
+            id: 'm1',
+            authorType: 'user',
+            authorId: 'u1',
+            createdAt: sentAt,
+            attachments: [{ uploadId: GONE }, { uploadId: PDF, filename: 'offer for Anna.pdf' }],
+        };
+        const byAgent = { ...message, id: 'm2', authorType: 'agent' };
+
+        const files = await resolver.uploadsOf([message, byAgent] as any, SCOPE);
+
+        expect(files).toEqual([
+            {
+                id: 'm1/2',
+                sentAt,
+                filename: 'offer for Anna.pdf',
+                mimeType: 'application/pdf',
+                sizeBytes: 2048,
+                storagePath: `u1/${PDF}.pdf`,
+            },
+        ]);
     });
 });

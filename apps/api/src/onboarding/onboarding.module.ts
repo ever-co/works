@@ -21,6 +21,7 @@ import { ActivityLogModule } from '@ever-works/agent/activity-log';
 // the whole app) is what gives this module the provider without
 // duplicating the template catalog wiring here.
 import { AgentsModule as AgentDomainAgentsModule } from '@ever-works/agent/agents';
+import { SchedulesModule as AgentSchedulesModule } from '@ever-works/agent/schedules';
 import { OrganizationsModule } from '../organizations/organizations.module';
 import { OrgInviteController } from './org-invite.controller';
 import { OnboardingController } from './onboarding.controller';
@@ -40,6 +41,9 @@ import { OnboardingCatalogService } from './onboarding-catalog.service';
 import { OnboardingTelemetryController } from './onboarding-telemetry.controller';
 import { OnboardingSuggestionsController } from './onboarding-suggestions.controller';
 import { OnboardingRosterController } from './onboarding-roster.controller';
+import { OnboardingChecklistController } from './onboarding-checklist.controller';
+import { OnboardingChecklistService } from './onboarding-checklist.service';
+import { OnboardingProviderCheckService } from './onboarding-provider-check.service';
 import { ClaimController } from './claim.controller';
 import { AuthModule } from '../auth';
 import { UsersModule } from '../users/users.module';
@@ -57,6 +61,8 @@ import { UsersModule } from '../users/users.module';
         AuthModule,
         UsersModule,
         AgentDomainAgentsModule,
+        // The checklist asks it whether anything runs on a schedule.
+        AgentSchedulesModule,
         // The org-invite accept route reuses OrganizationInvitationFlowService,
         // which OrganizationsModule owns and exports.
         OrganizationsModule,
@@ -77,6 +83,8 @@ import { UsersModule } from '../users/users.module';
         // through; `DatabaseModule` supplies the checklist repository the
         // provisioning record lives on.
         OnboardingRosterController,
+        // AW-20 P2: how far this person got in their first hour.
+        OnboardingChecklistController,
         // Public preview + authenticated accept for organization invitations.
         // Lives here rather than on the api/organizations/:orgId family, whose
         // guard requires the membership the invitee does not have yet.
@@ -97,6 +105,8 @@ import { UsersModule } from '../users/users.module';
         WebhookSubscriptionRepository,
         OnboardingStateService,
         OnboardingCatalogService,
+        OnboardingChecklistService,
+        OnboardingProviderCheckService,
         {
             provide: WEBHOOK_HTTP_CLIENT,
             useExisting: FetchWebhookHttpClient,

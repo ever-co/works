@@ -59,6 +59,8 @@ import { IdeaSelect } from './IdeaSelect';
 // where a leading `/<invocation-slug>` is resolved server-side; the
 // popup is the discovery affordance for it.
 import { SlashCommandPopup, useSlashCommands } from '@/components/skills/SlashCommandAutocomplete';
+import { MentionPicker } from '@/components/ai/conversations/MentionPicker';
+import { useTaskMentionPicker } from './use-task-mention-picker';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 
 // Status tones + dots mirror /tasks (TasksList) so colours stay
@@ -112,9 +114,9 @@ const NEXT_STATUS: Record<TaskStatus, TaskStatus[]> = {
  * right rail is a sticky "Details" panel (status, priority, labels,
  * dates, scope) plus the recurring-schedule controls.
  *
- * The chat panel is a plain textarea for v1; mention picker +
- * Tiptap-lite editor + KB wikilink autocomplete land in a follow-up
- * sub-tick once the shared chat-input primitive is extracted from
+ * The chat panel is a plain textarea for v1; `@` opens the mention picker of
+ * the AI chat. A Tiptap-lite editor + KB wikilink autocomplete land in a
+ * follow-up sub-tick once the shared chat-input primitive is extracted from
  * the AI chat surface.
  */
 export function TaskDetailClient({
@@ -136,6 +138,9 @@ export function TaskDetailClient({
     fleetAction = null,
     fleetSection = null,
     upstreamAction = null,
+    watchAction = null,
+    linksSection = null,
+    peopleSection = null,
 }: {
     task: Task;
     /**
@@ -151,6 +156,12 @@ export function TaskDetailClient({
      * page from the eligibility read (`ProposeUpstreamSlot`); null renders nothing.
      */
     upstreamAction?: ReactNode;
+    /** Watch / Unwatch (spec §5.3), with its first answer read by the page (`TaskWatchSlot`). */
+    watchAction?: ReactNode;
+    /** Blocked by, Blocks and Related (spec FR-21), read by the page (`TaskLinksSlot`). */
+    linksSection?: ReactNode;
+    /** Assignees, reviewers and approvers (spec FR-21), read by the page (`TaskPeopleSlot`). */
+    peopleSection?: ReactNode;
     initialChat: TaskChatMessage[];
     initialAttachments?: TaskAttachmentRow[];
     initialChatError?: string | null;
@@ -246,6 +257,12 @@ export function TaskDetailClient({
         disabled: pendingPost,
         inputRef: draftRef,
     });
+    const mentions = useTaskMentionPicker({
+        taskId: task.id,
+        textareaRef: draftRef,
+        onInsert: setDraft,
+        disabled: pendingPost,
+    });
 
     const handlePost = (e: React.FormEvent) => {
         e.preventDefault();
@@ -257,6 +274,7 @@ export function TaskDetailClient({
                     const message = await postTaskChatAction(task.id, draft.trim());
                     setMessages((prev) => [...prev, message]);
                     setDraft('');
+                    mentions.update('', 0);
                 } catch (err) {
                     setPostError(readableErrorMessage(err, t('postFailed')));
                 }
@@ -448,6 +466,7 @@ export function TaskDetailClient({
                                 <RunWithAgentMenu key={agentId ?? 'no-agent'} taskId={task.id} />
                                 {fleetAction}
                                 {upstreamAction}
+                                {watchAction}
                                 <TaskDeleteButton taskId={task.id} taskSlug={task.slug} />
                             </div>
                         </div>
@@ -591,6 +610,8 @@ export function TaskDetailClient({
                         initialError={initialSubtasksError}
                     />
 
+                    {linksSection}
+
                     {/* Run steering (Wave 4 M5) + attach action (M8) — steer /
                         interrupt / resume the Task's latest run. Renders
                         nothing when there is no actionable run. Slice Q: a
@@ -703,11 +724,24 @@ export function TaskDetailClient({
                             className="relative mt-5 pt-4 border-t border-border/40 dark:border-border-dark/40 space-y-2"
                         >
                             <SlashCommandPopup state={slash} />
+                            <MentionPicker state={mentions} />
                             <textarea
                                 ref={draftRef}
                                 value={draft}
-                                onChange={(e) => setDraft(e.target.value)}
-                                onKeyDown={(e) => slash.handleKeyDown(e)}
+                                onChange={(e) => {
+                                    setDraft(e.target.value);
+                                    mentions.update(e.target.value, e.target.selectionStart);
+                                }}
+                                onSelect={(e) =>
+                                    mentions.update(
+                                        e.currentTarget.value,
+                                        e.currentTarget.selectionStart,
+                                    )
+                                }
+                                onKeyDown={(e) => {
+                                    if (mentions.handleKeyDown(e)) return;
+                                    slash.handleKeyDown(e);
+                                }}
                                 // The API's chat body cap (16384 characters).
                                 maxLength={16384}
                                 rows={3}
@@ -745,6 +779,7 @@ export function TaskDetailClient({
                     >
                         <RecordVisibilityPanel aggregate="task" id={task.id} />
                     </div>
+                    {peopleSection}
                     <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-5">
                         <h2 className="text-xs font-semibold uppercase tracking-wide text-text-muted mb-4">
                             {t('details')}

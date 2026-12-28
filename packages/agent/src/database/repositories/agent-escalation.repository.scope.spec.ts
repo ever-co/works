@@ -136,4 +136,29 @@ describe('AgentEscalationRepository Task resolution ownership', () => {
             ),
         ).resolves.toBe(false);
     });
+
+    it('counts the open escalations of a page of agents for their owner only', async () => {
+        const qb = {
+            select: jest.fn(),
+            addSelect: jest.fn(),
+            where: jest.fn(),
+            andWhere: jest.fn(),
+            groupBy: jest.fn(),
+            getRawMany: jest.fn().mockResolvedValue([{ agentId: 'agent-1', total: '2' }]),
+        };
+        for (const method of ['select', 'addSelect', 'where', 'andWhere', 'groupBy'] as const) {
+            qb[method].mockReturnValue(qb);
+        }
+        const repository = new AgentEscalationRepository({
+            createQueryBuilder: jest.fn().mockReturnValue(qb),
+        } as never);
+
+        const counts = await repository.countOpenForAgents(['agent-1', 'agent-2'], 'owner-1');
+
+        expect(counts).toEqual(new Map([['agent-1', 2]]));
+        expect(qb.where).toHaveBeenCalledWith('esc.userId = :userId', { userId: 'owner-1' });
+        expect(qb.andWhere).toHaveBeenCalledWith('esc.agentId IN (:...agentIds)', {
+            agentIds: ['agent-1', 'agent-2'],
+        });
+    });
 });

@@ -8,6 +8,7 @@ import type { Task } from '@/lib/api/tasks';
 import type { WorkProposal } from '@/lib/api/work-proposals';
 import type { AccountWideUsage } from '@/lib/api/usage';
 import type { AttentionItem, SoonRunItem } from '@/components/dashboard/dashboard-signals.types';
+import { HOME_BLOCK_BUDGET_MS } from '@ever-works/contracts';
 
 /**
  * Dashboard blocks (spec §3) — server-side data helpers for the three
@@ -179,6 +180,97 @@ export async function getSoonRuns(): Promise<{ items: SoonRunItem[]; total: numb
 }
 
 /**
+ * One read of schedules for the Attention block. It gets the same time as one
+ * block of the morning read. A slow or failed one costs its own cards, never
+ * the page or the other cards.
+ */
+async function readForAttention(
+    endpoint: string,
+    read: () => Promise<ScheduleEntry[]>,
+): Promise<ScheduleEntry[]> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const outOfTime = new Promise<never>((_, reject) => {
+        timer = setTimeout(
+            () => reject(new Error(`no answer in ${HOME_BLOCK_BUDGET_MS} ms`)),
+            HOME_BLOCK_BUDGET_MS,
+        );
+    });
+    try {
+        const rows = await Promise.race([read(), outOfTime]);
+        return Array.isArray(rows) ? rows : [];
+    } catch (error) {
+        console.error(`[dashboard] Attention block: GET /api/${endpoint} failed`, error);
+        return [];
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+/**
+ * Every schedule of the person for the Attention block, paused ones included:
+ * `enabledOnly` would leave out exactly the ones that stopped.
+ *
+ * The flat list does not say that failures paused a recurring Task, only the
+ * page read does. So the paused Tasks come from there and replace their rows.
+ */
+export async function getAttentionSchedules(): Promise<ScheduleEntry[]> {
+    const [rows, pausedTasks] = await Promise.all([
+        readForAttention('schedules', () => schedulesAPI.getAll()),
+        readForAttention('schedules/page', async () => {
+            const page = await schedulesAPI.getPage({
+                sourceType: 'recurring_task',
+                status: 'paused',
+            });
+            return page.items;
+        }),
+    ]);
+    const byId = new Map(rows.map((row) => [row.id, row]));
+    for (const task of pausedTasks) byId.set(task.id, task);
+    return [...byId.values()];
+}
+
+/**
+ * How a scheduled run that did not work out is recorded: a Work's update says
+ * `error`, a computer's Command `failed` or `timeout`, and an Agent's heartbeat
+ * `failed`, `dispatch-failed` (never started) or `recovered-stuck` (gave up).
+ * A skipped, cancelled or budget-refused run is not a failure.
+ */
+const FAILED_RUN_STATUSES: ReadonlySet<string> = new Set([
+    'error',
+    'failed',
+    'timeout',
+    'dispatch-failed',
+    'recovered-stuck',
+]);
+
+/** The schedules the platform itself pauses after several failed runs, without saying so. */
+const PAUSED_BY_FAILURES: ReadonlySet<ScheduleEntry['sourceType']> = new Set([
+    'work_schedule',
+    'node_schedule',
+]);
+
+type ScheduleSignal = Pick<AttentionItem, 'kind' | 'severity'>;
+
+/**
+ * What a schedule needs a person for, or `null`. A schedule somebody paused on
+ * purpose needs nothing. A recurring Task says when its failures paused it. The
+ * others do not say who paused them, but a failed last run tells them apart: a
+ * pause that follows a failure is worth a look.
+ */
+function scheduleSignal(schedule: ScheduleEntry): ScheduleSignal | null {
+    const lastRunFailed = FAILED_RUN_STATUSES.has(schedule.lastRunStatus ?? '');
+    if (schedule.status === 'paused') {
+        const isPausedAfterFailure = lastRunFailed && PAUSED_BY_FAILURES.has(schedule.sourceType);
+        const isAutoPaused = Boolean(schedule.failures?.autoPausedAt);
+        const isStoppedByFailures = isPausedAfterFailure || isAutoPaused;
+        return isStoppedByFailures ? { kind: 'schedule-paused', severity: 'warning' } : null;
+    }
+    if (schedule.status === 'error') return { kind: 'schedule-failed', severity: 'danger' };
+    if (schedule.enabled && lastRunFailed) return { kind: 'schedule-failed', severity: 'danger' };
+    return null;
+}
+
+/**
  * Compose the Attention block server-side from data the home page
  * already has (spec §3.2, change 3). Pure + synchronous: all fetches
  * happen up-front in the page's `Promise.all`, so this just shapes and
@@ -187,16 +279,16 @@ export async function getSoonRuns(): Promise<{ items: SoonRunItem[]; total: numb
  *
  * `task-overdue` is intentionally absent: the Task entity has no
  * `dueDate` on this branch (spec §9 Q3), so only `task-blocked` is
- * surfaced. Schedule-derived signals arrive once the Schedules front
- * feeds them in.
+ * surfaced.
  */
 export function composeAttentionItems(input: {
     erroredAgents: Agent[];
     blockedTasks: Task[];
     allIdeas: WorkProposal[];
     accountWide: AccountWideUsage | null;
+    schedules?: ScheduleEntry[];
 }): AttentionItem[] {
-    const { erroredAgents, blockedTasks, allIdeas, accountWide } = input;
+    const { erroredAgents, blockedTasks, allIdeas, accountWide, schedules = [] } = input;
     let items: AttentionItem[] = [];
 
     // Errored agents — auto-paused after `pauseAfterFailures` (danger).
@@ -210,6 +302,24 @@ export function composeAttentionItems(input: {
             count: agent.errorCount > 0 ? agent.errorCount : undefined,
             href: ROUTES.DASHBOARD_AGENT(agent.id),
             occurredAt: agent.updatedAt,
+        });
+    }
+
+    // Schedules that failed or stopped. An errored Agent already has its card
+    // above, so its heartbeat does not get a second one.
+    const agentsWithCard = new Set(items.map((item) => item.id));
+    for (const schedule of schedules) {
+        const signal = scheduleSignal(schedule);
+        if (!signal) continue;
+        const isAgentWithCard =
+            schedule.ownerType === 'agent' && agentsWithCard.has(`agent:${schedule.ownerId}`);
+        if (isAgentWithCard) continue;
+        items.push({
+            ...signal,
+            id: `schedule:${schedule.id}`,
+            label: schedule.ownerName,
+            href: schedule.ownerLink,
+            occurredAt: schedule.failures?.autoPausedAt ?? schedule.lastRunAt ?? undefined,
         });
     }
 

@@ -5,6 +5,7 @@ import { getWorkCapabilities } from '@ever-works/contracts';
 import { workAPI } from '@/lib/api';
 import { appBuildsWebAPI as appBuildsAPI } from '@/lib/api/app-builds';
 import { ApiResponseError } from '@/lib/api/server-api';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { canEdit } from '@/lib/permissions';
 import type { AppBuildsListState } from '@/lib/works/app-builds.shared';
 import { AppBuildsList } from '@/components/works/app/builds/AppBuildsList';
@@ -36,8 +37,8 @@ export default async function WorkBuildsPage({ params }: Params) {
     let work;
     try {
         work = (await workAPI.get(id)).work;
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     if (!getWorkCapabilities(work.kind).builds) {

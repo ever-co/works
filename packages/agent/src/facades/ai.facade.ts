@@ -47,6 +47,7 @@ import { PluginSettingsService } from '../plugins/services/plugin-settings.servi
 import { WorkPluginRepository } from '../plugins/repositories/work-plugin.repository';
 import { PluginUsageService } from '../usage/plugin-usage.service';
 import { BudgetGuardService } from '../budgets/budget-guard.service';
+import { AccountBudgetGuardService } from '../budgets/account-budget-guard.service';
 import { PluginUsageCapability } from '@src/entities/plugin-usage-event.entity';
 import { UsageOutcome } from '@src/entities/_types';
 import { BaseFacadeService, FacadeError } from './base.facade';
@@ -196,6 +197,8 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
         private readonly modelRoutePlanner?: ModelRoutePlanner,
         // Platform demo mode — counts each AI call on a demo instance.
         @Optional() @Inject(DEMO_AI_QUOTA) private readonly demoQuota?: DemoAiQuotaPort,
+        // The account-wide monthly cap: it holds for calls without a Work too (chat, Ideas).
+        @Optional() private readonly accountBudgetGuard?: AccountBudgetGuardService,
     ) {
         super(registry, settingsService, workPluginRepository);
     }
@@ -396,9 +399,9 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
         settings: Record<string, unknown>,
         requestedMaxTokens?: number,
     ): Promise<void> {
-        if (!this.budgetGuard || !facadeOptions.workId || !facadeOptions.userId) {
-            return;
-        }
+        if (!facadeOptions.userId) return;
+        await this.accountBudgetGuard?.assertCanSpend(facadeOptions.userId);
+        if (!this.budgetGuard || !facadeOptions.workId) return;
         const estimatedCostCents = await this.estimateMaxCostCents(
             plugin,
             modelId,

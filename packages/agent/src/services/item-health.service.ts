@@ -22,6 +22,7 @@ import { GitFacadeService } from '../facades/git.facade';
 import { AiFacadeService } from '../facades/ai.facade';
 import { ContentExtractorFacadeService } from '../facades/content-extractor.facade';
 import { DataRepository } from '../generators/data-generator/data-repository';
+import { sitePathOf } from '../generators/site-content/site-path';
 import { commitAndPushChange } from '../utils/git-push.utils';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
 import type { CheckItemHealthResponseDto } from '../items-generator/dto';
@@ -203,6 +204,13 @@ export class ItemHealthService {
             .filter((item): item is ItemData => Boolean(item))
             .filter((item) => {
                 if (!item.slug || !item.source_url) {
+                    return false;
+                }
+
+                // A post, page or article without a link of its own points at its page on the
+                // Work's site: there is no outside source to check.
+                const isOwnPage = item.source_url === sitePathOf(work.kind, item);
+                if (isOwnPage) {
                     return false;
                 }
 

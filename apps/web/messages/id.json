@@ -1348,7 +1348,7 @@
                     "openAgent": "Buka Agen",
                     "pendingOne": "Jawab ini dan {agent} akan melanjutkan dari titik berhentinya.",
                     "pendingOneUnnamed": "Jawab ini dan agen akan melanjutkan dari titik berhentinya.",
-                    "archivedNote": "Keputusan ini telah diarsipkan. Pindahkan kembali ke Aktif dari tab Diarsipkan untuk menjawabnya.",
+                    "archivedNote": "Keputusan ini telah diarsipkan. Pulihkan untuk menjawabnya.",
                     "keyboardHint": "Tekan j atau k untuk berpindah antar keputusan."
                 },
                 "resolution": {
@@ -1381,7 +1381,32 @@
                     "lastKnown": "Terakhir diketahui: {count} terbuka."
                 },
                 "loadMore": "Muat {count} lagi",
-                "loadMoreError": "Tidak dapat memuat keputusan lainnya."
+                "loadMoreError": "Tidak dapat memuat keputusan lainnya.",
+                "archive": {
+                    "archive": "Arsipkan",
+                    "restore": "Pulihkan",
+                    "hint": "Menyisihkan keputusan ini tanpa jawaban. Tidak ada yang dimulai ulang dan tidak ada yang disetujui.",
+                    "archived": "Keputusan diarsipkan tanpa jawaban. Anda dapat memulihkannya dari tab Diarsipkan.",
+                    "restored": "Keputusan dipulihkan.",
+                    "archiveFailed": "Keputusan tidak diarsipkan. Coba lagi.",
+                    "restoreFailed": "Keputusan tidak dipulihkan. Coba lagi.",
+                    "sourceGone": "Diarsipkan otomatis, pekerjaan yang terkait dengannya sudah tidak ada.",
+                    "cancel": "Batal",
+                    "all": "Arsipkan semua",
+                    "allTitle": "Arsipkan semua keputusan?",
+                    "allTitleCount": "{count, plural, other {Arsipkan # keputusan?}}",
+                    "allTitleCapped": "Arsipkan {count} dari {total} keputusan?",
+                    "allBody": "Keputusan ditutup tanpa jawaban. Tidak ada yang dimulai ulang dan tidak ada yang disetujui. Anda dapat memulihkan masing-masing dari tab Diarsipkan.",
+                    "allCounting": "Menghitung keputusan yang terbuka…",
+                    "allCountFailed": "Keputusan yang terbuka tidak dapat dihitung, jadi tidak ada yang diarsipkan.",
+                    "allNothing": "Tidak ada lagi keputusan terbuka untuk diarsipkan.",
+                    "allCapped": "Ini mengarsipkan {count} keputusan terlama. Ulangi untuk sisanya.",
+                    "allFiltered": "Hanya keputusan yang cocok dengan filter Anda yang diarsipkan.",
+                    "allConfirm": "Arsipkan {count}",
+                    "allArchived": "{count, plural, other {# keputusan diarsipkan.}}",
+                    "allSkipped": "{count, plural, other {# sudah tidak terbuka dan tetap seperti semula.}}",
+                    "allFailed": "Keputusan tidak diarsipkan. Coba lagi."
+                }
             },
             "sessionSource": {
                 "badge": "Dari sesi",
@@ -1708,6 +1733,8 @@
                 "unavailableHint": "Untuk memakainya, aktifkan plugin memori agen di halaman {plugins}."
             },
             "review": {
+                "loadFailed": "Dokumen yang menunggu peninjauan tidak dapat dimuat.",
+                "loadFailedHint": "Mungkin ada yang menunggu jawaban Anda. Coba lagi sebentar lagi.",
                 "accept": "Terima",
                 "acceptFailed": "Gagal menerima — coba lagi",
                 "reject": "Tolak",
@@ -1922,6 +1949,44 @@
             },
             "meetings": {
                 "hint": "Rapat adalah salah satu sumber belajar terkaya bagi platform: setiap transkrip dan ringkasan langsung masuk ke Memory."
+            },
+            "companyDocument": {
+                "heading": "Dokumen perusahaan",
+                "back": "Kembali ke Memory",
+                "new": "Dokumen perusahaan baru",
+                "newIntro": "Satu teks untuk seluruh perusahaan. Dimulai sebagai draf, dan tidak ada Work yang membacanya sampai Anda menerbitkannya.",
+                "create": "Buat draf",
+                "cancel": "Batal",
+                "typeLabel": "Tipe",
+                "titleLabel": "Judul",
+                "descriptionLabel": "Deskripsi (opsional)",
+                "textLabel": "Teks",
+                "textPlaceholder": "Tulis teksnya di sini",
+                "save": "Simpan",
+                "publish": "Terbitkan",
+                "archive": "Arsipkan",
+                "restore": "Pulihkan",
+                "delete": "Hapus",
+                "saved": "Tersimpan",
+                "stateActive": "Setiap Work perusahaan mewarisi dokumen ini. Work yang punya versi sendiri tetap memakai versinya.",
+                "stateDraft": "Draf. Tidak ada Work yang membacanya sampai diterbitkan.",
+                "stateArchived": "Diarsipkan. Tidak ada Work yang membacanya sampai dipulihkan.",
+                "stateProposed": "Dokumen ini menunggu peninjauan. Tidak ada Work yang membacanya sampai seseorang menerimanya di Memory.",
+                "stateMemoryOnly": "Work tidak mewarisi dokumen ini. Dokumen ini tetap di Memory.",
+                "archiveTitle": "Arsipkan dokumen ini?",
+                "archiveBody": "Tidak ada lagi Work yang membaca {title}. Anda bisa memulihkannya nanti.",
+                "deleteTitle": "Hapus dokumen ini?",
+                "deleteBody": "{title} dihapus selamanya, di setiap Work yang mewarisinya. Work yang punya versi sendiri tetap memakai versinya.",
+                "conflict": "Seseorang mengubah teks saat Anda menulis. Teks Anda belum tersimpan.",
+                "useTheirs": "Tampilkan teks mereka",
+                "saveMine": "Simpan teks saya",
+                "kept": "Ini teks Anda sebelumnya yang belum tersimpan.",
+                "discardKept": "Buang",
+                "errorForbidden": "Anda tidak bisa mengubah dokumen ini. Dokumen terkunci, atau hanya administrator perusahaan yang bisa mengubahnya.",
+                "errorMissing": "Dokumen ini sudah tidak ada. Salin teks Anda dan buat dokumen baru.",
+                "errorInvalid": "Itu tidak tersimpan. Periksa judul dan teksnya, lalu coba lagi.",
+                "errorFailed": "Itu tidak berhasil. Coba lagi sebentar lagi.",
+                "typeInherited": "Setiap Work perusahaan mewarisi dokumen tipe ini begitu diterbitkan."
             }
         },
         "agentsPage": {
@@ -1971,7 +2036,8 @@
                 "mcpServers": "Server MCP",
                 "capabilities": "Kemampuan",
                 "computer": "Komputer",
-                "inbox": "Kotak masuk"
+                "inbox": "Kotak masuk",
+                "safety": "Keamanan"
             },
             "email": {
                 "policy": {
@@ -2553,6 +2619,95 @@
                 "capabilities": "Kemampuan",
                 "capabilitiesEmpty": "Belum ada kemampuan yang ditetapkan."
             },
+            "identity": {
+                "workingOn": "Sedang mengerjakan",
+                "notes": "Catatan",
+                "personality": "Kepribadian",
+                "level": "Tingkat",
+                "noPersonality": "Kepribadian belum diatur",
+                "noLevel": "Tingkat belum diatur",
+                "nothing": "Tidak ada saat ini",
+                "nothingHeld": "{count, plural, other {Tidak ada. # proses menunggu agen dilanjutkan.}}",
+                "stillFinishing": "{count, plural, other {# proses masih diselesaikan.}}",
+                "stopItNow": "Hentikan sekarang",
+                "stopRequested": "Penghentian diminta. Proses berakhir pada langkah berikutnya.",
+                "stopFailed": "Permintaan penghentian tidak sampai. Coba lagi.",
+                "resumed": "{count, plural, other {Dilanjutkan. # proses yang menunggu telah dimulai.}}",
+                "changeFailed": "Tidak berhasil. Muat ulang halaman dan coba lagi."
+            },
+            "status": {
+                "working": "Bekerja",
+                "idle": "Menganggur",
+                "waitingOnYou": "Menunggu Anda",
+                "pausedByYou": "Dijeda oleh Anda",
+                "blockedOnCredential": "Terhalang kredensial",
+                "stoppedByFailures": "Mengalami kesalahan",
+                "stoppedAtACap": "Berhenti di batas pengeluaran",
+                "stoppedByThePlatform": "Dihentikan oleh platform",
+                "blockedOnSchedule": "Berhenti karena jadwalnya",
+                "notStarted": "Belum dimulai",
+                "archived": "Diarsipkan",
+                "workingSince": "Dimulai {time}.",
+                "workingNow": "Ada proses yang sedang berjalan.",
+                "idleNext": "Proses berikutnya {time}.",
+                "idleDue": "Proses berikutnya dijadwalkan sekarang.",
+                "idleNoSchedule": "Agen berjalan saat Anda memberinya pekerjaan.",
+                "waitingOnYouHint": "{count, plural, other {# keputusan menunggu jawaban Anda.}}",
+                "pausedSince": "Dijeda {time}. Agen tidak mengambil hal baru sampai Anda melanjutkannya.",
+                "pausedHint": "Agen tidak mengambil hal baru sampai Anda melanjutkannya.",
+                "blockedOnCredentialBy": "{subject} menolak akun agen ini.",
+                "blockedOnCredentialHint": "Sebuah layanan menolak akun agen ini.",
+                "stoppedByFailuresHint": "{count, plural, =1 {# proses gagal.} other {# proses gagal berturut-turut.}}",
+                "stoppedAtACapHint": "Anggarannya sudah habis.",
+                "stoppedByThePlatformHint": "Operator platform ini menghentikan semua agen.",
+                "blockedOnScheduleHint": "Jadwalnya tidak memiliki waktu mendatang.",
+                "notStartedHint": "Agen ini belum pernah berjalan.",
+                "archivedHint": "Pulihkan untuk menggunakannya lagi.",
+                "repeated": "Berhenti karena alasan ini {count} kali berturut-turut.",
+                "lastChecked": "Status terakhir diperiksa {time}.",
+                "openTheRun": "Buka proses",
+                "seeTheRun": "Lihat proses",
+                "seeTheFailingRun": "Lihat proses yang gagal",
+                "openTheDecisions": "Buka keputusan Anda",
+                "fixTheConnection": "Perbaiki koneksi",
+                "openTheBudget": "Buka anggaran",
+                "changeTheSchedule": "Ubah jadwal",
+                "paused": "Dijeda"
+            },
+            "pause": {
+                "title": "Jeda {name}",
+                "explainer": "Agen tidak memulai hal baru: tidak ada proses terjadwal, tugas, balasan obrolan, atau pekerjaan yang didelegasikan. Tugas dan balasan yang datang sementara itu menunggu dan dimulai saat Anda melanjutkannya.",
+                "noteLabel": "Mengapa? (opsional)",
+                "notePlaceholder": "Misalnya: menunggu daftar harga baru",
+                "inFlight": "{count, plural, other {# proses sedang berjalan dan akan diselesaikan.}}",
+                "stopInFlight": "Hentikan juga yang sedang berjalan",
+                "alreadyPaused": "Agen sudah dijeda sebelumnya. Jeda itu tetap seperti semula.",
+                "noteLooksSecret": "Itu tampak seperti rahasia. Hapus dari catatan dan coba lagi.",
+                "failed": "Agen tidak dapat dijeda. Muat ulang halaman dan coba lagi.",
+                "confirm": "Jeda agen",
+                "cancel": "Batal",
+                "noteCounter": "{used}/{max}"
+            },
+            "held": {
+                "title": "Menunggu selama {name} berhenti",
+                "count": "{count, plural, other {# item}}",
+                "explainer": "Saat Anda melanjutkan, semuanya dimulai dalam urutan ini. Tidak ada yang hilang.",
+                "limit": "Satu kali melanjutkan memulai {count} yang terlama. Sisanya menunggu yang berikutnya.",
+                "leftTitle": "Masih menunggu setelah terakhir dilanjutkan",
+                "leftExplainer": "Melanjutkan hanya memulai sebanyak yang boleh berjalan bersamaan. Jeda {name} lalu lanjutkan untuk memulai yang berikutnya.",
+                "kindTask": "Tugas",
+                "kindChat": "Balasan obrolan",
+                "kindEmail": "Email",
+                "kindOther": "Proses",
+                "untitled": "Tanpa judul",
+                "heldSince": "tiba {time}",
+                "more": "dan {count} lagi",
+                "empty": "Tidak ada yang menunggu.",
+                "loading": "Memuat yang menunggu…",
+                "loadFailed": "Yang menunggu tidak dapat dimuat.",
+                "retry": "Coba lagi",
+                "resume": "Lanjutkan"
+            },
             "permissions": {
                 "canCreateAgents": "Membuat agen",
                 "canAssignTasks": "Menetapkan tugas",
@@ -2699,6 +2854,70 @@
                 "title": "Template agen",
                 "back": "Agen",
                 "description": "Agen siap pakai yang dapat Anda buat dengan sekali klik. Klik “Gunakan template” untuk membuka alur pembuatan agen baru dengan isi yang sudah terisi."
+            },
+            "readyMade": {
+                "title": "Agen siap pakai",
+                "description": "Satu klik membuat salinan milik Anda sendiri. Salinan itu dimulai sebagai draf, meminta persetujuan Anda sebelum bertindak, dan semuanya bisa Anda ubah.",
+                "moreTemplates": "Templat lainnya",
+                "create": "Buat",
+                "createNamed": "Buat {name}",
+                "created": "{name} dibuat sebagai draf. Aktifkan saat Anda siap.",
+                "nameTaken": "Anda sudah memiliki agen bernama {name}. Ganti dulu namanya untuk membuat satu lagi. Jika tidak ada di daftar Anda, agen itu diarsipkan atau berada di ruang kerja lain.",
+                "seeYourAgents": "Lihat agen Anda",
+                "createFailed": "{name} tidak dapat dibuat. Coba lagi.",
+                "loadFailed": "Agen siap pakai tidak dapat dimuat.",
+                "retry": "Coba lagi",
+                "empty": "Belum ada agen siap pakai di sini.",
+                "loading": "Memuat agen siap pakai…",
+                "agents": {
+                    "content-marketer": {
+                        "title": "Buletin dan konten",
+                        "description": "Mengubah ide, catatan, dan ringkasan kampanye menjadi edisi buletin dan artikel panjang untuk Works konten Anda. Selalu berupa draf untuk Anda tinjau."
+                    },
+                    "seo-auditor": {
+                        "title": "Visibilitas situs Anda di pencarian",
+                        "description": "Memeriksa struktur, metadata, tautan internal, dan konten yang kurang di Works situs dan blog Anda, lalu mengusulkan perbaikan menurut urutan kepentingan."
+                    },
+                    "lead-researcher": {
+                        "title": "Daftar calon pelanggan",
+                        "description": "Menyusun dan memelihara daftar calon pelanggan yang sesuai dari masukan Anda dan sumber publik. Tidak pernah mengarang data kontak."
+                    },
+                    "outreach-drafter": {
+                        "title": "Pesan perkenalan pribadi",
+                        "description": "Menulis pesan pribadi 80 sampai 120 kata untuk setiap calon pelanggan dan saluran. Tidak ada yang dikirim tanpa persetujuan Anda."
+                    },
+                    "social-scheduler": {
+                        "title": "Perencanaan media sosial",
+                        "description": "Merencanakan kalender media sosial Anda, menulis postingan yang cocok untuk setiap saluran, dan menyiapkannya untuk ditinjau. Baru diterbitkan setelah Anda menyetujuinya."
+                    },
+                    "competitive-analyst": {
+                        "title": "Rangkuman pasar dan pesaing",
+                        "description": "Memantau perusahaan dan pasar pilihan Anda di sumber publik dan merangkum tren serta temuan secara berkala, lengkap dengan tautan."
+                    },
+                    "workspace-coordinator": {
+                        "title": "Meneruskan pekerjaan ke tempat yang tepat",
+                        "description": "Menerima apa pun yang Anda serahkan, mencari bagian tim mana yang menanganinya, lalu meneruskannya. Jika tidak jelas, ia bertanya dulu kepada Anda."
+                    }
+                }
+            },
+            "safetyTab": {
+                "title": "Yang boleh dilakukan {agent} sendiri",
+                "subtitle": "Di sini Anda hanya dapat membatasi. Agar agen dapat berbuat lebih, ubah tangga ruang kerja.",
+                "openLadder": "Buka tangga ruang kerja",
+                "startingNote": "Jika pengaturan awal belum diterapkan, {agent} tetap melakukan jenis pekerjaan itu seperti sekarang. Pilih tingkat di sini agar berlaku hanya untuk {agent}.",
+                "heldNote": "Tindakan yang dihentikan di salah satu komputer Anda menunggu di Keputusan Saya dan berjalan setelah Anda setujui. Tindakan lain yang dihentikan dicatat di Pengaturan → Keamanan agen dan tidak berjalan sendiri nanti.",
+                "guardrails": "Usulan agen ini juga mengikuti pagar pengamannya. Jika keduanya berbeda, yang lebih ketat yang berlaku.",
+                "openGuardrails": "Buka pagar pengaman",
+                "count": "Ditetapkan untuk agen ini: {count} dari {total} jenis pekerjaan",
+                "narrowed": "Dibatasi di sini. Ruang kerja mengizinkan {rung}.",
+                "setHere": "Ditetapkan hanya untuk agen ini",
+                "hold": "Batasi ke {rung}",
+                "goBack": "Kembali ke pengaturan ruang kerja",
+                "narrowOnly": "Di sini Anda hanya dapat membatasi. Untuk menaikkannya, ubah tangga ruang kerja. Itu berlaku untuk setiap agen yang tidak punya tingkat sendiri.",
+                "goBackFirst": "{agent} punya tingkat sendiri di sini. Untuk menaikkannya, kembali dulu ke pengaturan ruang kerja.",
+                "revertTitle": "Cabut tingkat “{category}” untuk {agent}?",
+                "revertBack": "Pengaturan ruang kerja, {rung}, langsung berlaku lagi untuk {agent}.",
+                "revertFree": "{agent} akan melakukan jenis pekerjaan ini tanpa bertanya kepada Anda."
             }
         },
         "runsPage": {
@@ -2861,11 +3080,17 @@
                 "help": "Daftar ini"
             }
         },
+        "shownRows": {
+            "tasks": "{shown, number} dari {total, number} Tugas",
+            "agents": "{shown, number} dari {total, number} agen yang diarsipkan",
+            "showMore": "Tampilkan lebih banyak"
+        },
         "tasksPage": {
             "title": "Tugas",
             "subtitle": "Item pekerjaan yang dapat dilacak yang ditugaskan kepada orang atau Agen.",
             "empty": {
                 "title": "Belum ada Tugas.",
+                "noneLoaded": "{status}: tidak ada di antara {count, number} Tugas yang sudah dimuat.",
                 "subtitle": "Tugas akan tersedia di fase berikutnya dari peluncuran Agen/Keterampilan/Tugas. Halaman ini telah disiapkan agar rute navigasi sidebar dapat teratasi."
             },
             "scopedSection": {
@@ -3000,7 +3225,7 @@
                 "conversation": "Percakapan",
                 "noMessages": "Belum ada pesan.",
                 "post": "Kirim",
-                "draftPlaceholder": "Tulis pesan. Gunakan @agent-slug untuk memanggil seorang Agen.",
+                "draftPlaceholder": "Tulis pesan. Ketik @ untuk menyebut seseorang atau Agen.",
                 "attachments": "Lampiran",
                 "fileCount": "{count, plural, one {1 berkas} other {# berkas}}",
                 "dropFiles": "Seret & letakkan berkas di sini atau",
@@ -3184,7 +3409,16 @@
                 "errorOpenTable": "Buka tampilan Tabel saja",
                 "columnErrorTitle": "Tidak dapat memuat kolom ini.",
                 "transitionFailed": "Tidak dapat memindahkan Tugas ini.",
-                "dropRefusedCancelled": "Tugas yang dibatalkan hanya dapat dibuka kembali ke “Daftar tunggu” atau “Perlu dikerjakan”."
+                "dropRefusedCancelled": "Tugas yang dibatalkan hanya dapat dibuka kembali ke “Daftar tunggu” atau “Perlu dikerjakan”.",
+                "waitingForYou": "{count, plural, =1 {Menunggu Anda} other {Menunggu Anda (#)}}",
+                "waitingForYouTitle": "Buka keputusan yang paling lama menunggu di kotak masuk",
+                "stalled": "Tidak ada pergerakan selama {days, plural, other {# hari}}",
+                "stalledTitle": "Dalam proses, tetapi tidak ada yang berjalan. Perubahan terakhir: {date}.",
+                "waitingOnYou": "{count} menunggu Anda",
+                "waitingOnYouUnknown": "Menunggu Anda: tidak terhitung",
+                "waitingShowOnly": "Tampilkan hanya tugas yang menunggu keputusan Anda",
+                "waitingShowAll": "Tampilkan semua tugas lagi",
+                "waitingNone": "Tidak ada tugas yang menunggu keputusan Anda."
             },
             "runChip": {
                 "queued": "Dalam antrean",
@@ -3192,7 +3426,9 @@
                 "completed": "Selesai",
                 "failed": "Gagal",
                 "cancelled": "Dibatalkan",
-                "tokens": "Token: {count}"
+                "tokens": "Token: {count}",
+                "awaitingInput": "Menunggu",
+                "awaitingInputTitle": "Eksekusi ini berhenti pada sebuah pertanyaan. Eksekusi berlanjut setelah pertanyaan dijawab."
             },
             "branch": {
                 "section": "Cabang",
@@ -3300,6 +3536,21 @@
                 "due": "Tenggat {date}",
                 "overdue": "Terlambat · {date}"
             },
+            "watch": {
+                "watch": "Pantau",
+                "unwatch": "Berhenti memantau",
+                "watchHint": "Dapatkan pemberitahuan saat Tugas ini berpindah, terblokir, atau segera jatuh tempo.",
+                "unwatchHint": "Berhenti menerima pemberitahuan tentang Tugas ini.",
+                "count": "{count, plural, =0 {Tidak ada yang memantau Tugas ini} other {# orang memantau Tugas ini}}",
+                "saveFailed": "Itu tidak berhasil dan tidak ada yang berubah. Coba lagi.",
+                "unavailable": "Tidak dapat memeriksa apakah Anda memantau Tugas ini. Coba lagi",
+                "leave": {
+                    "title": "Berhenti memantau dan kehilangan akses?",
+                    "body": "Anda dapat membuka {slug} hanya karena seseorang menambahkan Anda sebagai pemantau. Setelah berhenti, Tugas ini tertutup bagi Anda sampai pemiliknya menambahkan Anda lagi.",
+                    "confirm": "Berhenti memantau",
+                    "cancel": "Tetap memantau"
+                }
+            },
             "schedule": {
                 "section": "Jadwal",
                 "modeOnce": "Jalankan sekali",
@@ -3329,6 +3580,90 @@
                 "approvalPending": "Menunggu persetujuan",
                 "approvalCleared": "Disetujui",
                 "approvalCount": "{approved} dari {total} pemberi persetujuan sudah menyetujui"
+            },
+            "links": {
+                "section": "Tugas tertaut",
+                "loading": "Memuat Tugas tertaut…",
+                "unavailable": "Tugas tertaut tidak dapat dimuat.",
+                "retry": "Coba lagi",
+                "add": "Tautkan Tugas",
+                "empty": "Belum ada Tugas tertaut.",
+                "hiddenBlockers": "{count, plural, other {Tugas ini juga menunggu # Tugas yang tidak dapat Anda buka.}}",
+                "remove": "Hapus tautan ke {slug}",
+                "kinds": {
+                    "blockedBy": "Diblokir oleh",
+                    "blocks": "Memblokir",
+                    "related": "Terkait",
+                    "duplicates": "Duplikat dari",
+                    "duplicatedBy": "Diduplikasi oleh",
+                    "followUpOf": "Tindak lanjut dari",
+                    "followedUpBy": "Ditindaklanjuti oleh"
+                },
+                "refusal": {
+                    "circle": "Kedua Tugas ini akan saling menunggu dan tidak ada yang dapat dimulai. Hapus dahulu tautan ke arah sebaliknya.",
+                    "exists": "Kedua Tugas ini sudah tertaut. Hapus dahulu tautan itu untuk mengubahnya.",
+                    "failed": "Itu tidak berhasil dan tidak ada yang berubah. Coba lagi."
+                },
+                "dialog": {
+                    "title": "Tautkan {slug} ke Tugas lain",
+                    "kind": "Jenis tautan",
+                    "search": "Cari Tugas Anda…",
+                    "loading": "Mencari…",
+                    "loadFailed": "Tugas Anda tidak dapat dimuat. Tutup jendela ini dan coba lagi.",
+                    "noMatch": "Tidak ada Tugas yang cocok dengan pencarian itu.",
+                    "none": "Belum ada Tugas lain untuk ditautkan.",
+                    "more": "Masih ada lagi. Cari berdasarkan judul atau kode untuk menemukannya.",
+                    "cancel": "Batal"
+                }
+            },
+            "people": {
+                "section": "Orang",
+                "loading": "Memuat orang…",
+                "unavailable": "Orang di Tugas ini tidak dapat dimuat.",
+                "retry": "Coba lagi",
+                "nobody": "Belum ada.",
+                "nameless": "Nama tidak diketahui",
+                "you": "{name} (Anda)",
+                "remove": "Hapus {name}",
+                "failed": "Itu tidak berhasil dan tidak ada yang berubah. Coba lagi.",
+                "addFailed": "Orang atau Agen itu tidak dapat ditambahkan. Coba lagi, atau pilih yang lain.",
+                "roles": {
+                    "assignees": "Penerima tugas",
+                    "reviewers": "Peninjau",
+                    "approvers": "Pemberi persetujuan"
+                },
+                "add": {
+                    "assignees": "Tambah penerima tugas",
+                    "reviewers": "Tambah peninjau",
+                    "approvers": "Tambah pemberi persetujuan"
+                },
+                "hints": {
+                    "assignees": "Orang yang Anda tambahkan mendapat pemberitahuan serta dapat membuka dan memindahkan Tugas ini, meskipun bersifat pribadi.",
+                    "reviewers": "Orang yang Anda tambahkan dapat membuka dan memindahkan Tugas ini, meskipun bersifat pribadi.",
+                    "approvers": "Tugas ini menunggu persetujuan mereka sebelum dapat dipindahkan ke Selesai. Orang yang Anda tambahkan dapat membukanya, meskipun bersifat pribadi.",
+                    "agentApprovers": "Agen hanya dapat menyetujui Tugas yang memiliki pull request, dan tidak pernah pekerjaannya sendiri."
+                },
+                "states": {
+                    "waiting": "Menunggu",
+                    "approved": "Disetujui",
+                    "rejected": "Ditolak",
+                    "changesRequested": "Perubahan diminta"
+                },
+                "approval": {
+                    "waiting": "Tugas ini menunggu persetujuan Anda.",
+                    "approved": "Anda menyetujui Tugas ini.",
+                    "rejected": "Anda menolak Tugas ini.",
+                    "approve": "Setujui",
+                    "reject": "Tolak"
+                },
+                "dialog": {
+                    "search": "Cari orang dan Agen…",
+                    "loading": "Memuat…",
+                    "loadFailed": "Daftar orang tidak dapat dimuat.",
+                    "none": "Tidak ada orang lain untuk ditambahkan.",
+                    "noMatch": "Tidak ada yang cocok dengan pencarian itu.",
+                    "cancel": "Batal"
+                }
             },
             "activity": {
                 "section": "Aktivitas",
@@ -3361,6 +3696,10 @@
                     "assigneeRemoved": "Penerima tugas dihapus",
                     "blockerAdded": "Diblokir oleh tugas lain",
                     "blockerRemoved": "Tidak lagi diblokir oleh tugas lain",
+                    "reviewerRemoved": "Peninjau dihapus",
+                    "approverRemoved": "Pemberi persetujuan dihapus",
+                    "approved": "Tugas disetujui",
+                    "rejected": "Tugas ditolak",
                     "instanceCreated": "Pengulangan dimulai sekarang",
                     "commented": "Komentar ditambahkan",
                     "line": "<task>{name}</task>: {what}",
@@ -3566,6 +3905,9 @@
                 "answerSent": "Dikirim ke @{slug} sebagai jawaban atas pertanyaannya.",
                 "answerSentUnnamed": "Dikirim ke agen sebagai jawaban atas pertanyaannya.",
                 "answerRecorded": "Dicatat sebagai jawaban Anda atas pertanyaan itu, tetapi tidak sampai ke eksekusi mana pun. Lanjutkan eksekusi untuk meneruskan.",
+                "runBudgetReachedSaved": "Berhenti pada batas {cap} untuk satu eksekusi. Perubahan sejauh ini tersimpan di branch Tugas ini. Lanjutkan eksekusi untuk meneruskan dengan batas yang sama.",
+                "runBudgetReached": "Berhenti pada batas {cap} untuk satu eksekusi. Lanjutkan eksekusi untuk meneruskan dengan batas yang sama.",
+                "runBudgetReachedNotSaved": "Berhenti pada batas {cap} untuk satu eksekusi. Perubahan dari eksekusi ini tidak dapat disimpan di branch Tugas ini. Lanjutkan eksekusi untuk meneruskan dengan batas yang sama.",
                 "answerRoutingFailed": "Disimpan, tetapi tidak dapat dikirim ke eksekusi sebagai jawaban atas pertanyaan itu. Periksa pertanyaannya di kotak masuk dan jawab di sana jika masih terbuka.",
                 "answerTooLong": "Disimpan, tetapi tidak dikirim sebagai jawaban atas pertanyaan itu: panjangnya lebih dari {limit} karakter. Persingkat lalu kirim lagi, atau jawab di kotak masuk."
             },
@@ -3618,7 +3960,9 @@
             "refusal": {
                 "blockersOpen": "Tugas ini masih memiliki pemblokir yang terbuka. Selesaikan atau hapus pemblokir itu, lalu pindahkan lagi.",
                 "moveNotAllowed": "Tugas ini sudah berubah sejak halaman dimuat. Muat ulang halaman, lalu pindahkan lagi.",
-                "notPermitted": "Hanya pemilik, penerima tugas, pemberi persetujuan, dan peninjau Tugas ini yang dapat memindahkannya. Mintalah kepada salah satu dari mereka."
+                "notPermitted": "Hanya pemilik, penerima tugas, pemberi persetujuan, dan peninjau Tugas ini yang dapat memindahkannya. Mintalah kepada salah satu dari mereka.",
+                "approvalNotAsked": "Hanya orang yang dimintai persetujuan yang dapat menyetujui atau menolak Tugas ini. Mintalah pemiliknya menambahkan Anda sebagai pemberi persetujuan.",
+                "notInReview": "Tugas ini tidak sedang diperiksa. Pindahkan ke Diperiksa, lalu setujui atau tolak."
             }
         },
         "skillsPage": {
@@ -4184,7 +4528,6 @@
             },
             "sections": {
                 "settings": "Pengaturan Misi",
-                "guardrails": "Penggantian pagar pengaman",
                 "liveRuns": "Eksekusi langsung",
                 "ideas": "Ide",
                 "relatedWorks": "Works terkait",
@@ -4222,11 +4565,33 @@
                 "saved": "Misi diperbarui"
             },
             "guardrails": {
-                "activeOverride": "Penggantian pagar pengaman khusus aktif pada Misi ini.",
-                "inheriting": "Tidak ada penggantian: menggunakan pagar pengaman agen Work global Anda."
+                "title": "Pagar pengaman",
+                "approvalOn": "Tugas baru menunggu persetujuan Anda di Daftar tunggu.",
+                "budgetLabel": "Maks. anggaran per eksekusi",
+                "amountNeeded": "{field}: masukkan nilai dari {min} hingga {max}",
+                "save": "Simpan",
+                "cancel": "Batal",
+                "remove": "Hapus",
+                "edit": "Ubah pagar pengaman",
+                "saved": "Pagar pengaman disimpan",
+                "saveError": "Pagar pengaman tidak dapat disimpan. Coba lagi.",
+                "none": "Tidak ada pagar pengaman: tugas baru langsung dimulai, dan Misi ini tidak membatasi pengeluaran sebuah eksekusi.",
+                "othersKept": "Misi ini juga menyimpan pagar pengaman lain. Semuanya tetap tersimpan, tetapi tidak memengaruhi eksekusinya.",
+                "approvalLabel": "Minta persetujuan sebelum tugas baru dimulai",
+                "approvalNeedsTasks": "Ini hanya berlaku saat Misi ini mencatat tugas, yang Anda pilih di “{section}”.",
+                "budgetOn": "Satu eksekusi dapat menghabiskan paling banyak {amount}.",
+                "budgetHint": "Setiap eksekusi Tugas dari Misi ini yang dimulai mulai sekarang berhenti pada jumlah ini. Kosongkan kolom ini jika tidak ingin ada batas."
             },
             "liveRuns": {
-                "empty": "Tidak ada eksekusi aktif."
+                "empty": "Tidak ada eksekusi aktif.",
+                "loading": "Memuat…",
+                "tryAgain": "Coba lagi",
+                "idea": "Ide",
+                "needsAnswer": "Menunggu masukan",
+                "unavailable": "Eksekusi Misi ini tidak dapat dimuat.",
+                "ownOnly": "Di sini hanya tercantum eksekusi Anda sendiri.",
+                "more": "{count, plural, other {# eksekusi lainnya}}",
+                "moreIdeas": "Ada Ide lain yang antre atau sedang dibangun. Semuanya ada di “{section}” pada halaman ini."
             },
             "ideas": {
                 "empty": "Belum ada Ide yang dihasilkan oleh Misi ini."
@@ -4239,10 +4604,23 @@
                 "empty": "Misi sumber tidak memiliki Works untuk diwarisi."
             },
             "activity": {
-                "empty": "Lini masa aktivitas akan muncul di sini setelah tick Misi mulai berjalan."
-            },
-            "spend": {
-                "empty": "Grafik pengeluaran akan muncul di sini setelah anggaran diatur."
+                "empty": "Lini masa aktivitas akan muncul di sini setelah tick Misi mulai berjalan.",
+                "loading": "Memuat…",
+                "tryAgain": "Coba lagi",
+                "showMore": "Tampilkan lebih banyak",
+                "created": "Misi dibuat",
+                "unavailable": "Aktivitas Misi ini tidak dapat dimuat.",
+                "ownerOnly": "Hanya pemilik Misi ini yang dapat melihat aktivitasnya.",
+                "completedAs": "Misi selesai: {outcome}",
+                "failed": "Proses gagal dan Misi berhenti",
+                "ran": "Berjalan sesuai jadwal",
+                "ranNoIdeas": "Berjalan sesuai jadwal, tidak ada Ide baru",
+                "ranNoTasks": "Berjalan sesuai jadwal, tidak ada tugas baru",
+                "ideasQueued": "{count, plural, other {# Ide dikirim untuk dibangun}}",
+                "tasksFiled": "{count, plural, other {# tugas dicatat}}",
+                "ideasAdded": "{count, plural, other {# Ide baru}}",
+                "capped": "Tidak ada Ide baru: batas Ide terbuka tercapai ({outstanding} dari {cap})",
+                "nothingToFile": "Tidak ada tugas yang dicatat"
             },
             "clone": {
                 "title": "Kloning Misi ini",
@@ -4371,6 +4749,19 @@
                 "pageTitle": "Agen: Misi",
                 "subtitle": "Agen yang termasuk dalam Misi ini.",
                 "empty": "Belum ada Agen dalam Misi ini."
+            },
+            "spendHistory": {
+                "loading": "Memuat…",
+                "tryAgain": "Coba lagi",
+                "month": "Bulan",
+                "spend": "Pengeluaran",
+                "title": "Enam bulan terakhir",
+                "empty": "Misi ini tidak mengeluarkan biaya apa pun dalam enam bulan terakhir.",
+                "unavailable": "Pengeluaran enam bulan terakhir tidak dapat dimuat.",
+                "monthUnavailable": "Pengeluaran bulan ini tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi.",
+                "ownerOnly": "Hanya pemilik Misi ini yang dapat melihat pengeluarannya.",
+                "capToday": "Batas bulanan hari ini: {amount}",
+                "stillRunning": "Bulan ini belum berakhir."
             }
         },
         "ideasPage": {
@@ -4684,6 +5075,11 @@
                     "title": "Sistem",
                     "operational": "Semua sistem beroperasi",
                     "environment": "Lingkungan"
+                },
+                "setUp": {
+                    "action": "Siapkan Ever Works",
+                    "description": "Menampilkan lagi langkah awal di Beranda, juga setelah Anda menyembunyikannya.",
+                    "failed": "Langkah awal tidak dapat ditampilkan lagi. Coba lagi."
                 }
             }
         },
@@ -4837,6 +5233,10 @@
                     "agentArchived": "Agen Diarsipkan",
                     "agentDeleted": "Agen Dihapus",
                     "taskBlockerRemoved": "Penghambat Tugas Dihapus",
+                    "taskReviewerRemoved": "Peninjau Tugas Dihapus",
+                    "taskApproverRemoved": "Pemberi Persetujuan Tugas Dihapus",
+                    "taskApproved": "Tugas Disetujui",
+                    "taskRejected": "Tugas Ditolak",
                     "taskRecurrenceFired": "Pengulangan Berikutnya Dibuat",
                     "itemAdded": "Item Ditambahkan",
                     "itemUpdated": "Item Diperbarui",
@@ -4852,6 +5252,9 @@
                     "scheduleUpdated": "Jadwal Diperbarui",
                     "scheduleDeleted": "Jadwal Dihapus",
                     "schedulePaused": "Jadwal Dijeda",
+                    "scheduleAutoPaused": "Jadwal Dijeda Setelah Kegagalan",
+                    "scheduleDuplicated": "Jadwal Diduplikasi",
+                    "scheduleReassigned": "Jadwal Dialihkan",
                     "scheduleResumed": "Jadwal Dilanjutkan",
                     "export": "Ekspor",
                     "settingsUpdated": "Pengaturan Diperbarui",
@@ -5238,6 +5641,8 @@
                 "taskAssigned": "<b>{actor}</b> menetapkan sebuah tugas",
                 "taskBlockerAdded": "<b>{actor}</b> menambahkan penghambat ke sebuah tugas",
                 "taskBlockerRemoved": "<b>{actor}</b> menghapus penghambat dari sebuah tugas",
+                "taskApproved": "<b>{actor}</b> menyetujui sebuah tugas",
+                "taskRejected": "<b>{actor}</b> menolak sebuah tugas",
                 "taskTransitioned": "<b>{actor}</b> memindahkan sebuah tugas ke {to, select, backlog {Daftar tunggu} todo {Perlu dikerjakan} in_progress {Dalam proses} in_review {Diperiksa} blocked {Diblokir} done {Selesai} cancelled {Dibatalkan} other {status baru}}",
                 "taskCommented": "<b>{actor}</b> mengomentari sebuah tugas",
                 "taskCompleted": "<b>{actor}</b> menyelesaikan sebuah tugas",
@@ -5334,6 +5739,7 @@
                 "profile": "Profil",
                 "preferences": "Preferensi",
                 "organization": "Organisasi",
+                "sharing": "Berbagi",
                 "security": "Keamanan",
                 "apiKeys": "Kunci API",
                 "data": "Data",
@@ -5356,7 +5762,9 @@
                 "connections": "Koneksi",
                 "repositories": "Repositori",
                 "agentPlugins": "Plugin agen",
-                "everPlatform": "Ever Platform"
+                "everPlatform": "Ever Platform",
+                "models": "Model",
+                "safety": "Keamanan agen"
             },
             "appLauncher": {
                 "intro": "Pilih apa yang ditampilkan Peluncur Aplikasi kepada Anda. Hanya Anda yang melihat pilihan ini.",
@@ -5448,7 +5856,7 @@
                     },
                     "accountBudgets": {
                         "title": "Anggaran seluruh akun",
-                        "description": "Batas atas opsional untuk total pengeluaran di setiap Work, Ide, dan Misi di akun Anda setiap bulan kalender. Jika diaktifkan dan tercapai, platform menjeda pembuatan Ide dan build otomatis hingga siklus berikutnya (atau lanjut dengan kelebihan pemakaian jika diizinkan)."
+                        "description": "Batas atas opsional untuk total pengeluaran di setiap Work, Ide, dan Misi di akun Anda setiap bulan kalender. Anda mendapat notifikasi pada 80% dan pada 100%. Jika kelebihan pemakaian tidak diizinkan, panggilan AI, pembuatan Ide, build otomatis, dan run agen di cloud berhenti di batas hingga bulan berikutnya atau hingga Anda menaikkannya."
                     }
                 },
                 "fields": {
@@ -5599,7 +6007,19 @@
                     "tasksImported": "Tugas diimpor",
                     "tasksSkipped": "Tugas dilewati",
                     "warnings": "Peringatan",
-                    "errors": "Kesalahan"
+                    "errors": "Kesalahan",
+                    "rename": {
+                        "label": "Slug baru",
+                        "empty": "Masukkan slug untuk Work baru.",
+                        "checking": "Memeriksa ketersediaan…",
+                        "available": "{slug} tersedia",
+                        "taken": "{slug} sudah ada di Works Anda",
+                        "useSuggestion": "Gunakan {suggestion}",
+                        "repeated": "{slug} sudah dipakai Work lain dalam impor ini. Pilih yang lain.",
+                        "tooLong": "Slug paling banyak {max} karakter. Persingkat slug ini.",
+                        "unknown": "Slug tidak dapat diperiksa. Anda tetap dapat mengimpor: jika sudah dipakai, Work ini tidak disertakan.",
+                        "blocked": "Beri slug yang masih tersedia untuk setiap Work yang mendapat slug baru, lalu terapkan impor."
+                    }
                 },
                 "sync": {
                     "loading": "Memuat status sinkronisasi...",
@@ -5626,6 +6046,137 @@
                     "disconnectError": "Gagal memutuskan hubungan",
                     "includeSecrets": "Sertakan kunci API dan rahasia (tersembunyi)",
                     "secretsWarning": "Nilai rahasia akan disimpan sebagai placeholder tersembunyi di repositori GitHub Anda. Kredensial asli tidak pernah di-push ke GitHub."
+                },
+                "backup": {
+                    "title": "Cadangan ruang kerja",
+                    "subtitle": "Salinan cadangan bertanggal dari ruang kerja ini.",
+                    "loading": "Memuat cadangan Anda",
+                    "loadError": "Cadangan Anda tidak dapat dimuat.",
+                    "tryAgainButton": "Coba lagi",
+                    "createButton": "Buat cadangan",
+                    "creating": "Menyiapkan…",
+                    "optionsToggle": "Opsi",
+                    "includeFullHistory": "Sertakan seluruh riwayat",
+                    "includeFullHistoryHelp": "Menyimpan hingga tiga tahun eksekusi, log, aktivitas, dan notifikasi, bukan hanya periode terbaru yang biasa. File lebih besar dan lebih lama dibuat.",
+                    "emptyState": "Anda belum membuat cadangan.",
+                    "nearlyEmpty": "Ruang kerja Anda hampir kosong, jadi cadangan ini terutama berisi pengaturan Anda.",
+                    "queuedHeadline": "Menunggu untuk mulai…",
+                    "runningHeadline": "Menyiapkan cadangan Anda…",
+                    "runningDetail": "{section} · bagian {done} dari {total} · dimulai {relativeTime}",
+                    "runningReassurance": "Anda dapat meninggalkan halaman ini. Kami akan memberi tahu Anda saat cadangan siap.",
+                    "progressAnnouncement": "Cadangan selesai {percent}, bagian saat ini: {section}",
+                    "readyAnnouncement": "Cadangan ruang kerja Anda sudah siap.",
+                    "failedAnnouncement": "Cadangan ruang kerja Anda tidak selesai.",
+                    "cancelButton": "Batal",
+                    "cancelled": "Cadangan tanggal {date} dibatalkan. Tidak ada yang disimpan.",
+                    "allSections": "Semua {total} bagian",
+                    "someSections": "{done} dari {total} bagian",
+                    "partialHeadline": "Siap, tetapi beberapa hal tidak disertakan",
+                    "sectionFailed": "{section}: bagian tidak dapat ditulis (kesalahan {code}).",
+                    "sectionPartial": "{section}: bagian tidak lengkap (kesalahan {code}).",
+                    "filesLeftOut": "File yang tidak disertakan karena terlalu besar atau tidak dapat dibaca: {count, number}",
+                    "partialRest": "Selebihnya lengkap. Daftar lengkapnya ada di “Lihat isinya”.",
+                    "availableUntil": "Tersedia hingga {date}",
+                    "encryptionNotice": "File ini tidak dienkripsi. Isinya adalah konten ruang kerja Anda, tetapi tidak pernah memuat kata sandi, kunci API, atau kredensial koneksi Anda.",
+                    "retentionNotice": "Cadangan mencakup semua {total} bagian ruang kerja Anda. Kami menyimpan setiap file selama {days, plural, other {# hari}}.",
+                    "downloadButton": "Unduh",
+                    "coverageLink": "Lihat isinya",
+                    "deleteButton": "Hapus sekarang",
+                    "deleteConfirmTitle": "Hapus cadangan ini?",
+                    "deleteConfirmBody": "File akan segera dihapus dari server kami dan tidak dapat dipulihkan. Catatan cadangan ini tetap ada di riwayat Anda.",
+                    "deleteConfirmAction": "Hapus cadangan",
+                    "deleted": "File telah dihapus. Catatan cadangan ini tetap ada di riwayat Anda.",
+                    "rateLimited": "Cadangan per hari: {limit}. Anda dapat membuat yang berikutnya mulai {time}.",
+                    "rateLimitedSoon": "Cadangan per hari: {limit}. Anda dapat membuat yang berikutnya mulai {time} ({relativeTime}).",
+                    "alreadyRunning": "Sebuah cadangan sedang dibuat, jadi kami menampilkan yang itu.",
+                    "unavailable": "Cadangan tidak tersedia di instalasi ini karena penyimpanan file belum dikonfigurasi. Anda masih dapat memakai “Ekspor Data” di bawah.",
+                    "notOwner": "Hanya pemilik ruang kerja yang dapat membuat atau mengunduh cadangan.",
+                    "earlierBackupsHeading": "Cadangan sebelumnya",
+                    "showAllHistory": "Tampilkan semua ({count, number})",
+                    "onlyNewestShown": "Hanya cadangan terbaru yang ditampilkan di sini: {count, number}.",
+                    "expiredRow": "Kedaluwarsa {date}",
+                    "deletedRow": "Dihapus {date}",
+                    "cancelledRow": "Dibatalkan",
+                    "failedRow": "Gagal: {reason}",
+                    "failureShort": {
+                        "stalled": "berhenti merespons",
+                        "timeout": "terlalu lama",
+                        "tooLarge": "terlalu besar",
+                        "storage": "tidak dapat disimpan",
+                        "internal": "kesalahan tak terduga"
+                    },
+                    "failure": {
+                        "stalled": "Cadangan itu berhenti merespons, jadi kami mengakhirinya. Tidak ada yang disimpan. Coba lagi.",
+                        "timeout": "Cadangan itu terlalu lama dan dihentikan. Coba lagi, atau nonaktifkan “Sertakan seluruh riwayat”.",
+                        "tooLarge": "Ruang kerja ini lebih besar daripada yang dapat ditampung satu file cadangan. Hubungi dukungan dan kami akan membuatnya dalam beberapa bagian.",
+                        "storage": "Kami tidak dapat menyimpan cadangan Anda. Masalahnya ada di pihak kami; coba lagi sebentar lagi.",
+                        "internal": "Cadangan itu tidak selesai karena kesalahan di pihak kami. Tidak ada yang disimpan. Coba lagi."
+                    },
+                    "errors": {
+                        "createFailed": "Cadangan tidak dapat dimulai. Coba lagi dalam satu menit.",
+                        "cancelFailed": "Cadangan tidak dapat dibatalkan. Coba lagi.",
+                        "deleteFailed": "File tidak dapat dihapus. Coba lagi.",
+                        "downloadFailed": "Unduhan tidak dapat dimulai. Coba lagi.",
+                        "fileGone": "File ini tidak ada lagi di server kami. Buat cadangan baru."
+                    },
+                    "domain": {
+                        "account": "Akun dan profil",
+                        "organizations": "Organisasi dan tim",
+                        "agents": "Agen dan keterampilan",
+                        "missions": "Misi, sasaran, dan ide",
+                        "tasks": "Tugas dan alur kerja",
+                        "works": "Works dan kontennya",
+                        "knowledge": "Pengetahuan dan Memory",
+                        "schedules": "Jadwal dan pemicu",
+                        "runs": "Eksekusi dan tanda terima",
+                        "decisions": "Keputusan",
+                        "communication": "Komunikasi",
+                        "connections": "Koneksi dan lingkungan",
+                        "fleet": "Fleet",
+                        "billing": "Penagihan dan penggunaan",
+                        "activity": "Aktivitas"
+                    },
+                    "coverage": {
+                        "title": "Isi cadangan ini",
+                        "file": "{name}, format {version}, {size}",
+                        "columnSection": "Bagian",
+                        "columnRecords": "Catatan",
+                        "columnStatus": "Status",
+                        "columnRestorable": "Dapat dipulihkan",
+                        "status": {
+                            "complete": "Lengkap",
+                            "trimmed": "Dipangkas",
+                            "partial": "Tidak lengkap",
+                            "failed": "Gagal",
+                            "empty": "Kosong"
+                        },
+                        "restorable": {
+                            "restorable": "Ya",
+                            "record-only": "Hanya catatan",
+                            "partly-restorable": "Sebagian"
+                        },
+                        "restoreLater": "Cadangan belum dapat dipulihkan di aplikasi. Kolom terakhir menunjukkan apa yang nanti dapat dikembalikan oleh pemulihan.",
+                        "trimNote": "Lebih lama dari {date}, tidak disertakan: {count, number}",
+                        "filesIncluded": "File yang disertakan: {count, number} ({size})",
+                        "filesOmitted": "File yang tidak disertakan karena terlalu besar atau tidak dapat dibaca: {count, number}",
+                        "neverIncluded": "Tidak pernah ada dalam cadangan",
+                        "formatReference": "Tentang format cadangan",
+                        "exclusion": {
+                            "auth_tokens": "Kata sandi serta tautan masuk, reset, dan verifikasi",
+                            "sessions": "Sesi dan token masuk",
+                            "api_key_material": "Kunci API (hanya nama, awalan, dan tanggalnya)",
+                            "stored_credentials": "Kredensial koneksi dan rahasia tersimpan lainnya (hanya nama kolomnya)",
+                            "node_enrolment_secrets": "Rahasia yang menghubungkan komputer ke Fleet",
+                            "payment_identifiers": "Nomor pelanggan, langganan, dan metode pembayaran di penyedia pembayaran",
+                            "platform_admin_flag": "Penanda administrator platform",
+                            "vector_embeddings": "Indeks pencarian, yang dibuat ulang bila diperlukan",
+                            "internal_caches": "Cache internal dan pesan yang menunggu dikirim",
+                            "protected_conversations": "Judul percakapan yang dilindungi",
+                            "chat_messages": "Pesan obrolan AI (hanya judul, pemilik, model, dan tanggal)",
+                            "working_records": "Fakta yang diingat, sesi Fleet, tinjauan otomatis, kemajuan membaca dan penyiapan awal, serta riwayat cadangan",
+                            "workspace_settings": "Akun model, otonomi dan batas biaya, aturan penggabungan, tampilan bersama, template Anda sendiri, plugin agen, serta pengaturan Job Runtime dan GitHub Sync"
+                        }
+                    }
                 }
             },
             "pluginCategories": {
@@ -5729,7 +6280,7 @@
                     "local": "Waktu setempat saya",
                     "utc": "UTC",
                     "current": "Waktu ditampilkan dalam {zone}.",
-                    "unset": "Belum ada zona waktu yang dipilih: waktu ditampilkan dalam UTC.",
+                    "unset": "Belum ada zona waktu yang dipilih: waktu ditampilkan dalam zona waktu browser ini.",
                     "saveFailed": "Tidak dapat menyimpan zona waktu Anda."
                 }
             },
@@ -6265,7 +6816,8 @@
                 "tabs": {
                     "label": "Tampilan penggunaan",
                     "overview": "Ringkasan",
-                    "costs": "Biaya"
+                    "costs": "Biaya",
+                    "breakdown": "Rincian"
                 }
             },
             "fleet": {
@@ -6921,6 +7473,114 @@
                     "httpsRequiredHint": "Kredensial ini hanya dikirim ke alamat https:// (selalu untuk referensi kredensial, dan untuk kredensial apa pun saat organisasi Anda mewajibkan https). Ubah URL server ke https://."
                 }
             },
+            "models": {
+                "title": "Model",
+                "subtitle": "Akun Anda di penyedia AI dan urutan agen Anda memakainya.",
+                "readOnly": "Hanya admin ruang kerja yang dapat mengubah akun ini.",
+                "orderHint": "Untuk setiap penyedia, agen memakai akun pertama yang berfungsi. Jika akun itu dijeda, kedaluwarsa, atau kuncinya ditolak, panggilan berikutnya memakai akun di bawahnya.",
+                "providersError": "Daftar penyedia AI tidak dapat dibaca, jadi saat ini tidak ada akun yang dapat ditambahkan atau diperiksa.",
+                "providerMissing": "Penyedia ini tidak lagi terpasang. Akunnya tetap disimpan, tetapi tidak dipakai oleh panggilan mana pun.",
+                "secretHelp": "Disimpan terenkripsi. Tidak seorang pun dapat membacanya lagi, termasuk Anda.",
+                "actions": {
+                    "add": "Tambah akun",
+                    "check": "Periksa sekarang",
+                    "rename": "Ganti nama",
+                    "replaceKey": "Ganti kunci",
+                    "moveUp": "Pindah ke atas",
+                    "moveDown": "Pindah ke bawah",
+                    "pause": "Jeda",
+                    "resume": "Lanjutkan",
+                    "remove": "Hapus",
+                    "cancel": "Batal"
+                },
+                "empty": {
+                    "title": "Belum ada akun penyedia",
+                    "body": "Tambahkan satu dan semua agen Anda dapat memakainya. Penyedia menagih Anda secara langsung.",
+                    "action": "Tambahkan akun pertama Anda",
+                    "noProviders": "Tidak ada penyedia AI terpasang yang menerima akun."
+                },
+                "loadError": {
+                    "title": "Akun penyedia Anda tidak dapat dimuat",
+                    "body": "Agen Anda tidak terpengaruh: mereka tetap memakai akun yang ada.",
+                    "retry": "Coba lagi"
+                },
+                "limit": {
+                    "provider": "{provider} sudah memiliki jumlah akun terbanyak di sini: {limit, number}. Hapus satu sebelum menambahkan yang lain.",
+                    "workspace": "Ruang kerja ini sudah memiliki jumlah akun penyedia terbanyak: {limit, number}. Hapus satu sebelum menambahkan yang lain."
+                },
+                "row": {
+                    "inUse": "Dipakai lebih dulu",
+                    "checked": "Diperiksa {when}",
+                    "used": "Terakhir dipakai {when}",
+                    "neverUsed": "Belum pernah dipakai",
+                    "menu": "Tindakan untuk {name}"
+                },
+                "health": {
+                    "working": "Berfungsi",
+                    "expiring": "Kedaluwarsa {date}",
+                    "expiringSoon": "Segera kedaluwarsa",
+                    "expired": "Kedaluwarsa",
+                    "invalid": "Kunci ditolak",
+                    "paused": "Dijeda",
+                    "unknown": "Tidak dapat diperiksa",
+                    "notChecked": "Belum diperiksa"
+                },
+                "fields": {
+                    "name": "Nama akun",
+                    "nameHelp": "Agar Anda dapat membedakan akun, misalnya “Kunci perusahaan”."
+                },
+                "add": {
+                    "title": "Tambah akun",
+                    "titleFor": "Tambah akun untuk {provider}",
+                    "provider": "Penyedia AI",
+                    "position": "Posisi",
+                    "first": "Pertama: dipakai sebelum yang lain",
+                    "last": "Terakhir: dipakai jika tidak ada akun lain yang berfungsi",
+                    "billing": "Pemakaian agen dengan akun ini ditagihkan kepada Anda oleh {provider}.",
+                    "submit": "Periksa dan tambahkan",
+                    "checking": "Memeriksa dengan {provider}…"
+                },
+                "rename": {
+                    "title": "Ganti nama akun",
+                    "submit": "Simpan nama"
+                },
+                "replace": {
+                    "title": "Ganti kunci {name}",
+                    "help": "Akun mempertahankan nama, posisi, dan riwayatnya. Jika {provider} menolak kunci baru, kunci lama tetap dipakai.",
+                    "submit": "Periksa dan ganti"
+                },
+                "remove": {
+                    "title": "Hapus {name}?",
+                    "next": "Panggilan ke {provider} akan memakai {next}.",
+                    "none": "Tidak ada akun {provider} lain yang berfungsi. Panggilan akan memakai kunci di pengaturan penyedia pada bagian Plugin, jika ada.",
+                    "unchanged": "Agen sedang tidak memakai akun ini, jadi panggilannya tidak berubah.",
+                    "key": "Kunci yang disimpan akan dihapus dan tidak dapat dikembalikan.",
+                    "submit": "Hapus akun"
+                },
+                "messages": {
+                    "added": "{name} ditambahkan. {provider} menerima kuncinya.",
+                    "renamed": "Nama disimpan.",
+                    "replaced": "Kunci diganti. {provider} menerimanya.",
+                    "moved": "Urutan disimpan.",
+                    "paused": "{name} dijeda. Agen melewatinya sampai Anda melanjutkannya.",
+                    "resumed": "{name} dipakai lagi.",
+                    "removed": "{name} dihapus.",
+                    "checkWorking": "{name} berfungsi.",
+                    "checkRefused": "{provider} menolak kunci {name}. Ganti kuncinya untuk memakai akun ini lagi.",
+                    "checkExpired": "Kunci {name} sudah kedaluwarsa. Ganti kuncinya untuk memakai akun ini lagi.",
+                    "checkUnknown": "{provider} tidak dapat diperiksa saat ini. Coba lagi dalam beberapa menit."
+                },
+                "errors": {
+                    "keyRefused": "{provider} tidak menerima kunci ini atau tidak merespons. Tidak ada yang disimpan. Periksa kuncinya lalu coba lagi.",
+                    "duplicateName": "Anda sudah memiliki akun bernama {name}. Pilih nama lain.",
+                    "staleOrder": "Seseorang mengubah urutannya sementara itu. Daftarnya sudah terbaru lagi, jadi ulangi perubahan Anda.",
+                    "accountGone": "Akun ini sudah dihapus sementara itu.",
+                    "missingKey": "Masukkan kuncinya.",
+                    "missingName": "Beri akun ini nama.",
+                    "providerGone": "Penyedia ini tidak lagi terpasang.",
+                    "generic": "Tidak berhasil. Coba lagi."
+                }
+            },
             "repositories": {
                 "title": "Repositori",
                 "subtitle": "Registri global berisi repositori yang aksesnya dapat diberikan kepada agen Anda, terpisah dari Work.",
@@ -7051,6 +7711,72 @@
                 "byModel": {
                     "units": "{units} unit",
                     "total": "{total} di semua model dalam periode ini"
+                }
+            },
+            "breakdown": {
+                "title": "Rincian",
+                "subtitle": "Untuk apa pengeluaran dalam periode ini: alat mana, Misi mana, dan akun mana yang membayar.",
+                "loading": "Memuat…",
+                "empty": "Tidak ada yang tercatat dalam periode ini.",
+                "total": "Total",
+                "everythingElse": "Semua lainnya",
+                "otherCalls": "Panggilan lain",
+                "noMission": "Tidak dalam Misi",
+                "deletedMission": "Misi yang dihapus",
+                "missionRuns": "Buka eksekusi Misi ini",
+                "seeAllTools": "Lihat semua alat",
+                "seeAllMissions": "Lihat semua Misi",
+                "shareOfCredits": "Porsi dihitung dari kredit.",
+                "shareOfCost": "Porsi dihitung dari biaya.",
+                "listPrice": "Kredit di sini mengikuti daftar harga. Saldo Anda dipotong menurut biaya penyedia, jadi kedua angka bisa berbeda.",
+                "beforeMeters": "{amount} tercatat sebelum pengeluaran dipisah seperti ini. Jumlah itu tidak ada dalam daftar mana pun di atas.",
+                "columns": {
+                    "tool": "Alat",
+                    "mission": "Misi",
+                    "meter": "Jenis biaya",
+                    "credits": "Kredit",
+                    "cost": "Biaya",
+                    "share": "Porsi",
+                    "calls": "Panggilan"
+                },
+                "panels": {
+                    "tool": "Menurut alat",
+                    "mission": "Menurut Misi",
+                    "meter": "Menurut jenis biaya"
+                },
+                "error": {
+                    "tool": "Pengeluaran menurut alat tidak dapat dimuat.",
+                    "mission": "Pengeluaran menurut Misi tidak dapat dimuat.",
+                    "meter": "Pengeluaran menurut jenis biaya tidak dapat dimuat.",
+                    "fullList": "Daftar lengkap tidak dapat dimuat. Baris teratas masih ada di sini.",
+                    "retry": "Coba lagi"
+                },
+                "tools": {
+                    "search": "Pencarian web",
+                    "page": "Pembacaan halaman",
+                    "screenshot": "Tangkapan layar",
+                    "ai": "Model AI",
+                    "metrics": "Metrik",
+                    "connected": "Alat terhubung",
+                    "email": "Email",
+                    "notification": "Pemberitahuan"
+                },
+                "meters": {
+                    "model": {
+                        "name": "Akun penyedia Anda sendiri",
+                        "help": "Penyedia menagih Anda. Tidak ada yang ditambahkan."
+                    },
+                    "credits": {
+                        "name": "Kredit",
+                        "help": "Panggilan lewat akun platform, dibayar dengan kredit Anda."
+                    },
+                    "addon": {
+                        "name": "Layanan tambahan",
+                        "help": "Email dan pemberitahuan yang dikirim. Tidak pernah memakai kredit."
+                    },
+                    "notMeasured": "Tidak diukur: tidak ada panggilan dalam periode ini.",
+                    "free": "Dari cache: {cached, number}. Gagal: {failed, number}. Keduanya tidak memakai kredit.",
+                    "unconfirmed": "Panggilan yang tidak jelas siapa pembayarnya: {count, number}."
                 }
             },
             "agentPlugins": {
@@ -7595,6 +8321,172 @@
                 "product": "Ever Works",
                 "integrations": "Integrasi",
                 "plugins": "Plugin"
+            },
+            "safety": {
+                "title": "Keamanan agen",
+                "subtitle": "Apa yang boleh dilakukan agen Anda sendiri, dan apa yang selalu berhenti menunggu Anda.",
+                "ownerOnly": "Hanya pemilik ruang kerja yang dapat mengubah ini.",
+                "retry": "Coba lagi",
+                "safeMode": "Mode aman: kami tidak dapat membaca pengaturan keamanan Anda, jadi semua yang mengubah sesuatu berhenti menunggu Anda sampai kami bisa. Membaca tidak terpengaruh.",
+                "guarantees": {
+                    "title": "Yang ditegakkan platform",
+                    "showMe": "Tunjukkan",
+                    "caps": "Saat batas pengeluaran tercapai, platform menolak pengeluaran itu.",
+                    "rungs": "Tidak ada tindakan agen yang melebihi tingkat yang Anda tetapkan.",
+                    "decisions": "Saat agen membutuhkan keputusan Anda, agen berhenti dan bertanya.",
+                    "pause": "Agen yang dijeda tidak memulai eksekusi baru, apa pun isi instruksinya.",
+                    "secrets": "Nilai rahasia koneksi Anda disimpan terenkripsi dan tidak pernah ditampilkan lagi."
+                },
+                "ladder": {
+                    "title": "Tangga kepercayaan",
+                    "subtitle": "Satu tingkat setiap kali. Tidak ada yang naik sendiri.",
+                    "notEnforcedNote": "Pengaturan awal belum diterapkan. Sampai Anda memilih tingkat sendiri, agen Anda tetap melakukan jenis pekerjaan ini seperti sekarang.",
+                    "heldNote": "Tindakan yang dihentikan di salah satu komputer Anda menunggu di Keputusan Saya dan berjalan setelah Anda setujui. Tindakan lain yang dihentikan dicatat di bawah dan tidak berjalan sendiri nanti.",
+                    "loadError": "Kami tidak dapat memuat tangga kepercayaan.",
+                    "columnWork": "Yang ingin dilakukan agen",
+                    "columnStatus": "Status",
+                    "states": {
+                        "current": "tingkat saat ini",
+                        "starting": "pengaturan awal, belum diterapkan",
+                        "available": "tersedia",
+                        "notOffered": "tidak ditawarkan untuk jenis pekerjaan ini",
+                        "aboveLimit": "di atas batas untuk jenis pekerjaan ini",
+                        "narrowOnly": "tidak tersedia di sini, agen hanya dapat dibatasi"
+                    },
+                    "statusNever": "Tidak pernah tersedia",
+                    "statusStarting": "Belum diterapkan",
+                    "statusWorkspace": "Ditetapkan untuk ruang kerja ini",
+                    "statusDefault": "Pengaturan awal",
+                    "enforce": "Terapkan {rung}",
+                    "goBack": "Kembali ke pengaturan awal",
+                    "ready": "Siap naik",
+                    "cellLabel": "{category}: {rung}, {state}"
+                },
+                "category": {
+                    "readInternal": "Membaca di dalam ruang kerja",
+                    "readExternal": "Menjelajahi web",
+                    "writeInternal": "Menulis di dalam ruang kerja",
+                    "writeDestructive": "Menghapus tanpa salinan",
+                    "messageInternal": "Mengirim pesan ke tim saya",
+                    "messageExternal": "Mengirim email ke orang luar",
+                    "publishExternal": "Menerbitkan atau menggabungkan",
+                    "spendMetered": "Memakai kredit",
+                    "spendCommitment": "Membeli, mengembalikan dana, memindahkan uang",
+                    "accessGrant": "Memperluas aksesnya sendiri",
+                    "machineRun": "Menjalankan perintah di komputer",
+                    "machineAdmin": "Mengubah komputer",
+                    "agentFanout": "Merekrut agen, mengatur jadwal"
+                },
+                "categoryHelp": {
+                    "readExternal": "Mencari, membuka halaman, mengambil tangkapan layar.",
+                    "writeInternal": "Membuat dan mengubah tugas, file, dan catatan.",
+                    "writeDestructive": "Menghapus sesuatu yang tidak dapat dikembalikan.",
+                    "messageInternal": "Menulis kepada orang dan agen di ruang kerja ini.",
+                    "messageExternal": "Mengirim email dan pesan kanal.",
+                    "publishExternal": "Membuat commit, membuka pull request, menerapkan, menggabungkan.",
+                    "spendMetered": "Memakai kredit dan layanan berbayar, dalam batas Anda.",
+                    "spendCommitment": "Uang sungguhan keluar dari akun Anda.",
+                    "accessGrant": "Memberi dirinya lebih banyak alat, koneksi, atau hak.",
+                    "machineRun": "Sesi dan perintah di komputer Anda.",
+                    "machineAdmin": "Memasang, memulai, menghentikan, atau mengatur sesuatu di komputer Anda.",
+                    "agentFanout": "Membuat agen dan merencanakan pekerjaan berulang."
+                },
+                "rung": {
+                    "off": "Nonaktif",
+                    "draft": "Draf",
+                    "ask": "Tanya",
+                    "auto": "Otomatis"
+                },
+                "rungHelp": {
+                    "off": "Agen ditolak. Tidak pernah terjadi.",
+                    "draft": "Berhenti, dan Anda melihat apa yang akan terjadi.",
+                    "ask": "Berhenti sampai Anda menyetujuinya.",
+                    "auto": "Terjadi tanpa bertanya kepada Anda."
+                },
+                "promote": {
+                    "title": "Naikkan “{category}” satu tingkat",
+                    "now": "Sekarang",
+                    "next": "Berikutnya",
+                    "record": "{days} hari terakhir",
+                    "recordCounts": "Keputusan dijawab: {answered}. Disetujui: {approved}. Ditolak: {rejected}. Ditarik: {withdrawn}.",
+                    "recordOther": "Dihentikan aturan lain: {count}.",
+                    "recordMissing": "Kami tidak dapat memuat catatan untuk jenis pekerjaan ini.",
+                    "looksReady": "Ini tampak siap. Menaikkannya adalah keputusan Anda.",
+                    "notReady": "Catatan belum menunjukkan kesiapan. Anda tetap dapat menaikkannya.",
+                    "nothingGraduates": "Tidak ada yang naik sendiri. Anda dapat menurunkannya kembali kapan saja, seketika.",
+                    "typeName": "Ketik {name} untuk mengonfirmasi:",
+                    "cancel": "Batal",
+                    "confirm": "Pindah ke {rung}"
+                },
+                "goBack": {
+                    "title": "Cabut tingkat “{category}”?",
+                    "body": "Pengaturan awalnya {rung}, dan belum diterapkan. Agen Anda akan melakukan jenis pekerjaan ini tanpa bertanya kepada Anda.",
+                    "confirm": "Cabut"
+                },
+                "refuse": {
+                    "skip": "Satu tingkat setiap kali. Pindahkan ke {rung} dulu, lalu ke {next} setelah Anda mengamatinya di sana.",
+                    "ceiling": "Jenis pekerjaan ini selalu berhenti menunggu manusia. Tidak ada pengaturan yang mengubahnya.",
+                    "money": "Agen tidak pernah membeli, mengembalikan dana, atau memindahkan uang. Saat agen membutuhkan pembelian, agen bertanya dan Anda sendiri yang melakukannya."
+                },
+                "toast": {
+                    "saved": "“{category}” sekarang di {rung}.",
+                    "failed": "Tingkat tidak diubah. Coba lagi."
+                },
+                "refusals": {
+                    "title": "Yang dihentikan",
+                    "count": "Dihentikan dalam periode ini: {count}",
+                    "loading": "Memuat yang dihentikan…",
+                    "loadError": "Kami tidak dapat memuat yang dihentikan. Tingkat Anda tetap berlaku.",
+                    "older": "Tampilkan yang lebih lama",
+                    "filterPeriod": "Periode",
+                    "lastDays": "{days} hari terakhir",
+                    "filterRail": "Dihentikan oleh",
+                    "allRails": "Semua aturan",
+                    "filterCategory": "Jenis pekerjaan",
+                    "allCategories": "Semua jenis pekerjaan",
+                    "filterAgent": "Agen",
+                    "allAgents": "Semua agen",
+                    "held": "Menunggu Anda",
+                    "refused": "Ditolak",
+                    "openRun": "Buka eksekusi",
+                    "openAgent": "Buka agen",
+                    "many": "Dihentikan {count} kali pada {day}",
+                    "manyHint": "Ini tampak seperti pengaturan atau instruksi yang salah.",
+                    "showStops": "Tampilkan",
+                    "hideStops": "Sembunyikan",
+                    "newestStops": "Hanya {shown} terbaru dari {count} yang ditampilkan di sini.",
+                    "noMatch": "Tidak ada yang dihentikan sesuai filter ini.",
+                    "clearFilters": "Hapus filter",
+                    "empty": "Tidak ada yang dihentikan dalam {days} hari terakhir.",
+                    "emptyHint": "Biasanya ini berarti tingkat Anda sesuai dengan cara kerja Anda. Bisa juga berarti agen Anda sedang menganggur.",
+                    "openRuns": "Buka daftar eksekusi"
+                },
+                "rail": {
+                    "platformStop": "Penghentian platform",
+                    "workspacePause": "Jeda ruang kerja",
+                    "scopePause": "Jeda agen atau misi",
+                    "grants": "Akses alat",
+                    "ladder": "Tangga kepercayaan",
+                    "caps": "Batas pengeluaran",
+                    "rules": "Aturan Anda",
+                    "taxonomy": "Jenis pekerjaan tidak dikenal"
+                },
+                "reason": {
+                    "platformStopped": "Operator platform telah menghentikan semua agen.",
+                    "workspacePaused": "Ruang kerja sedang dijeda.",
+                    "scopePaused": "Agen ini atau misinya sedang dijeda.",
+                    "rungOff": "Jenis pekerjaan ini dinonaktifkan.",
+                    "rungHeld": "Jenis pekerjaan ini berhenti menunggu Anda dulu.",
+                    "ceilingRefused": "Jenis pekerjaan ini selalu membutuhkan manusia.",
+                    "capReached": "Batas pengeluaran tercapai.",
+                    "grantDenied": "Agen tidak memiliki akses ke alat ini.",
+                    "ruleBlocked": "Salah satu aturan Anda memblokirnya.",
+                    "policyRefused": "Kebijakan ruang kerja menolaknya.",
+                    "unclassifiedAction": "Kami tidak dapat menentukan jenis pekerjaan ini.",
+                    "instructionWideningAttempt": "Sebuah instruksi mengaku memiliki izin tetap. Itu tidak mengubah apa pun.",
+                    "nonHumanActor": "Kunci API atau otomatisasi mencoba mengubah pengaturan ini. Hanya orang yang sudah masuk yang bisa.",
+                    "safeMode": "Mode aman aktif, jadi tindakan berhenti menunggu Anda."
+                }
             }
         },
         "stats": {
@@ -7625,7 +8517,7 @@
                 },
                 "schedulePaused": {
                     "title": "Jadwal dijeda",
-                    "subtitle": "“{name}” dijeda setelah kegagalan berulang"
+                    "subtitle": "“{name}” dijeda, dan proses terakhirnya gagal"
                 },
                 "generationFailed": {
                     "title": "Pembuatan gagal",
@@ -7934,7 +8826,8 @@
                     "deploy": "Sebarkan Work",
                     "tasks": "Tugas untuk Work ini",
                     "pullRequests": "Pull Request terbuka di repositori Work ini, dengan tinjauan agen",
-                    "builds": "Image kontainer yang di-build dari repositori Anda"
+                    "builds": "Image kontainer yang di-build dari repositori Anda",
+                    "homePage": "Edit teks beranda"
                 },
                 "tasks": "Tugas",
                 "posts": "Postingan",
@@ -7942,7 +8835,8 @@
                 "articles": "Artikel",
                 "products": "Produk",
                 "pullRequests": "Pull Request",
-                "builds": "Build"
+                "builds": "Build",
+                "homePage": "Beranda"
             },
             "members": {
                 "title": "Anggota Tim",
@@ -8021,6 +8915,20 @@
                 "errors": {
                     "updateFailed": "Gagal memperbarui peran anggota.",
                     "removeFailed": "Gagal menghapus anggota."
+                }
+            },
+            "leave": {
+                "menu": "Tindakan lain untuk Work ini",
+                "action": "Keluar dari Work ini",
+                "title": "Keluar dari {name}?",
+                "description": "Anda kehilangan akses ke Work ini dan Work ini hilang dari daftar Anda. Tidak ada isinya yang dihapus. Anda hanya bisa kembali dengan undangan baru dari Pemilik atau seorang Manajer.",
+                "confirm": "Keluar dari Work",
+                "cancel": "Batal",
+                "success": "Anda telah keluar dari {name}.",
+                "errors": {
+                    "owner": "Anda adalah Pemilik Work ini, jadi Anda tidak dapat keluar. Alihkan dahulu kepada orang lain.",
+                    "notMember": "Anda bukan lagi anggota Work ini. Buka daftar Works Anda untuk melihat mana yang masih dapat Anda akses.",
+                    "failed": "Anda tidak dapat keluar dari Work ini. Silakan coba lagi."
                 }
             },
             "schedule": {
@@ -8533,6 +9441,36 @@
                 "updateFailed": "Gagal memperbarui item",
                 "updateError": "Terjadi kesalahan saat memperbarui item",
                 "updateItem": "Perbarui item",
+                "selectSeveral": {
+                    "start": "Pilih beberapa",
+                    "stop": "Selesai memilih",
+                    "selected": "Dipilih: {count}",
+                    "selectShown": "Pilih semua yang ditampilkan ({count})",
+                    "clear": "Hapus pilihan",
+                    "selectItem": "Pilih {name}",
+                    "feature": "Jadikan unggulan",
+                    "unfeature": "Keluarkan dari unggulan",
+                    "running": "{done} dari {total} selesai. Tetap di halaman ini sampai semuanya selesai.",
+                    "deleteTitle": "Hapus item yang dipilih ({count})",
+                    "deleteDescription": "Item ini dikeluarkan dari repositori data, masing-masing dalam commit tersendiri.",
+                    "deleteConfirm": "Hapus item ({count})",
+                    "deleted": "Item dihapus: {count}",
+                    "featured": "Item dijadikan unggulan: {count}",
+                    "unfeatured": "Item yang tidak lagi unggulan: {count}",
+                    "failed": "Tidak dapat diubah: {count}. Item itu masih dipilih, jadi Anda bisa mencoba lagi.",
+                    "notChanged": "Item yang tidak dapat diubah: {count}"
+                },
+                "editDetails": {
+                    "title": "Edit detail",
+                    "description": "Perbaiki nama, teks, kategori, tautan, merek, atau gambar. Alamat halaman tetap sama, sehingga tautan ke halaman itu tetap berfungsi.",
+                    "required": "Isi kolom ini.",
+                    "addImage": "Tambahkan gambar",
+                    "removeImage": "Hapus gambar {url}"
+                },
+                "collectionField": {
+                    "label": "Koleksi",
+                    "none": "Tanpa koleksi"
+                },
                 "loadingMore": "Memuat lebih banyak... ({current} dari {total})",
                 "addModal": {
                     "title": "Tambah Item Baru",
@@ -8595,6 +9533,36 @@
                         "invalidImageUrl": "Masukkan URL gambar yang valid",
                         "requiredFields": "Isi semua kolom yang diperlukan"
                     }
+                },
+                "addEntry": {
+                    "titleLabel": "Judul",
+                    "shortDescription": "Deskripsi singkat",
+                    "shortDescriptionPlaceholder": "Satu atau dua kalimat untuk daftar dan hasil pencarian",
+                    "link": "Tautan sumber (Opsional)",
+                    "linkHelp": "Kosongkan untuk memakai alamat halaman di situs Anda sendiri. Dengan tautan, Anda juga dapat mengambil detail dan menangkap layar.",
+                    "bodyHelp": "Jika kosong, halaman menampilkan judul dan deskripsi singkat. Mendukung GitHub-Flavoured Markdown.",
+                    "posts": {
+                        "title": "Tambah Postingan Baru",
+                        "submit": "Tambah Postingan",
+                        "titlePlaceholder": "Masukkan judul postingan"
+                    },
+                    "pages": {
+                        "title": "Tambah Halaman Baru",
+                        "submit": "Tambah Halaman",
+                        "titlePlaceholder": "Masukkan judul halaman"
+                    },
+                    "articles": {
+                        "title": "Tambah Artikel Baru",
+                        "submit": "Tambah Artikel",
+                        "titlePlaceholder": "Masukkan judul artikel"
+                    }
+                },
+                "price": {
+                    "label": "Harga (Opsional)",
+                    "placeholder": "{amount}",
+                    "help": "Ditampilkan seperti yang Anda tulis, misalnya {amount}. “Price on request” juga bisa. Maksimal 40 karakter.",
+                    "edit": "Edit harga",
+                    "editDescription": "Toko menampilkan harga ini pada produk. Kosongkan untuk menghapus harga."
                 },
                 "editDisplay": "Edit Tampilan",
                 "editDisplayDescription": "Toggle status unggulan dan atur urutan tampilan.",
@@ -8870,6 +9838,7 @@
                         "update": "Perbarui item yang sudah ada",
                         "skipHint": "Baris duplikat yang dilewati: {count}",
                         "updateHint": "Item yang akan ditimpa: {count}",
+                        "updateKeeps": "Yang tidak punya kolom di file tetap seperti semula. Sel kosong menghapus nilainya.",
                         "status": "Status bawaan untuk item baru",
                         "pending": "Menunggu",
                         "published": "Diterbitkan",
@@ -10390,11 +11359,14 @@
                 "inherited": {
                     "bannerLabel": "Pemberitahuan dokumen warisan",
                     "bannerTitle": "Diwarisi dari organisasi",
-                    "bannerDescription": "Dokumen ini dimiliki oleh organisasi Anda dan hanya-baca di sini. Ganti secara lokal untuk membuat salinan yang dapat diedit di Work ini.",
-                    "overrideCta": "Ganti secara lokal",
-                    "overrideCtaBusy": "Mem-fork…",
+                    "bannerDescription": "Dokumen ini milik organisasi Anda dan hanya dapat dibaca di sini. Timpa dokumen ini untuk menulis versi Anda sendiri bagi Work ini.",
+                    "overrideCta": "Timpa di Work ini",
+                    "overrideCtaBusy": "Menyalin…",
                     "overrideCtaPendingTooltip": "Tersedia setelah aksi pengganti dikirim di baris 38d",
-                    "overrideErrorFallback": "Tidak dapat mem-fork dokumen warisan. Coba lagi atau muat ulang halaman."
+                    "overrideErrorFallback": "Dokumen tidak dapat disalin ke Work ini. Coba lagi atau muat ulang halaman.",
+                    "viewerDescription": "Dokumen ini milik organisasi Anda dan hanya dapat dibaca di sini.",
+                    "badge": "Diwarisi",
+                    "loadFailed": "Dokumen organisasi Anda tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi."
                 },
                 "status": {
                     "draft": "Draf",
@@ -10567,7 +11539,7 @@
                     "historyComingSoon": "Tampilan riwayat Git hadir di rilis Basis Pengetahuan berikutnya."
                 },
                 "addDoc": {
-                    "button": "+ Tambah",
+                    "button": "Dokumen baru",
                     "title": "Buat dokumen baru",
                     "subtitle": "Pilih kelas, beri nama dokumen, tambahkan deskripsi dan tag opsional. Editor akan terbuka setelah dibuat.",
                     "classLabel": "Kelas",
@@ -10862,6 +11834,40 @@
                     "citations": "Dikutip {count} kali",
                     "total": "{count} pengambilan dalam {days} hari terakhir",
                     "close": "Tutup"
+                },
+                "starters": {
+                    "heading": "Tuliskan apa yang harus diketahui Work ini",
+                    "lead": "Pilih topik. Dokumen terbuka dengan kerangka singkat untuk diisi.",
+                    "brand": {
+                        "title": "Tentukan suara merek Anda",
+                        "text": "Bagaimana Anda ingin terdengar: beberapa aturan dan contoh.",
+                        "documentTitle": "Suara merek",
+                        "outline": "## Gaya bicara kami\n\n## Kata yang kami gunakan\n\n## Kata yang kami hindari\n"
+                    },
+                    "legal": {
+                        "title": "Tambahkan teks hukum Anda",
+                        "text": "Kalimat yang harus tampil persis seperti yang ditulis, misalnya penafian.",
+                        "documentTitle": "Teks hukum",
+                        "outline": "## Penafian\n\n## Rincian perusahaan\n"
+                    },
+                    "personas": {
+                        "title": "Jelaskan pembeli Anda",
+                        "text": "Untuk siapa Anda menulis dan apa yang ingin mereka ketahui.",
+                        "documentTitle": "Pembeli kami",
+                        "outline": "## Siapa mereka\n\n## Apa yang mereka butuhkan\n\n## Apa yang menghalangi mereka membeli\n"
+                    },
+                    "glossary": {
+                        "title": "Daftarkan istilah Anda",
+                        "text": "Nama dan istilah yang harus selalu ditulis dengan cara yang sama.",
+                        "documentTitle": "Glosarium",
+                        "outline": "## Istilah yang kami gunakan\n\n## Istilah yang kami hindari\n"
+                    },
+                    "style": {
+                        "title": "Tetapkan gaya penulisan Anda",
+                        "text": "Aturan tata bahasa, kala, dan format untuk setiap teks.",
+                        "documentTitle": "Gaya penulisan",
+                        "outline": "## Tata bahasa dan kala\n\n## Format\n"
+                    }
                 }
             },
             "runsSummary": {
@@ -11972,6 +12978,139 @@
                 "bodyNoAgent": "Seorang agen akan mengerjakannya. Sebuah eksekusi agen akan dimulai; eksekusi ditagihkan ke ruang kerja Anda.",
                 "start": "Mulai",
                 "cancel": "Batal"
+            },
+            "homePage": {
+                "title": "Beranda",
+                "subtitle": "Teks di beranda dan halaman Tentang situs ini.",
+                "loading": "Memuat teks beranda…",
+                "readOnly": "Anda dapat membaca teks ini, tetapi tidak dapat mengubahnya. Minta peran Editor kepada manajer Work ini.",
+                "createPullRequest": "Buat Pull Request",
+                "createPullRequestHelp": "Perubahan Anda menunggu dalam pull request. Situs tetap seperti semula sampai Anda menggabungkannya.",
+                "save": "Simpan",
+                "propose": "Simpan sebagai pull request",
+                "saved": "Tersimpan. Situs yang sudah terbit menampilkan teks baru setelah build berikutnya.",
+                "pullRequest": {
+                    "opened": "Perubahan Anda ada di pull request #{number}. Halaman ini menampilkan teks yang terbit sampai Anda menggabungkannya.",
+                    "view": "Buka pull request"
+                },
+                "sections": {
+                    "site": "Situs",
+                    "hero": "Bagian atas halaman",
+                    "features": "Fitur",
+                    "steps": "Langkah",
+                    "testimonials": "Testimoni",
+                    "pricing": "Paket",
+                    "faq": "Pertanyaan dan jawaban",
+                    "finalCta": "Ajakan bertindak penutup",
+                    "about": "Halaman Tentang"
+                },
+                "entries": {
+                    "feature": "Fitur {number}",
+                    "step": "Langkah {number}",
+                    "testimonial": "Testimoni {number}",
+                    "plan": "Paket {number}",
+                    "question": "Pertanyaan {number}",
+                    "value": "Nilai {number}"
+                },
+                "actions": {
+                    "moveUp": "Pindahkan {name} ke atas",
+                    "moveDown": "Pindahkan {name} ke bawah",
+                    "remove": "Hapus {name}",
+                    "add": {
+                        "feature": "Tambah fitur",
+                        "step": "Tambah langkah",
+                        "testimonial": "Tambah testimoni",
+                        "plan": "Tambah paket",
+                        "question": "Tambah pertanyaan",
+                        "value": "Tambah nilai"
+                    }
+                },
+                "fields": {
+                    "siteName": "Nama situs",
+                    "tagline": "Slogan",
+                    "siteDescription": "Deskripsi",
+                    "siteAuthor": "Penulis",
+                    "badge": "Lencana",
+                    "headline": "Judul utama",
+                    "highlight": "Bagian yang disorot",
+                    "subtitle": "Subjudul",
+                    "primaryButton": "Tombol utama",
+                    "secondaryButton": "Tombol kedua",
+                    "buttonLabel": "Teks tombol",
+                    "buttonLink": "Tautan",
+                    "eyebrow": "Judul kecil",
+                    "title": "Judul",
+                    "description": "Deskripsi",
+                    "icon": "Ikon",
+                    "quote": "Kutipan",
+                    "quoteAuthor": "Nama",
+                    "role": "Jabatan",
+                    "planName": "Nama paket",
+                    "price": "Harga",
+                    "period": "Periode penagihan",
+                    "planFeatures": "Yang termasuk",
+                    "planButton": "Tombol",
+                    "highlighted": "Sorot paket ini",
+                    "question": "Pertanyaan",
+                    "answer": "Jawaban",
+                    "aboutText": "Teks"
+                },
+                "help": {
+                    "siteDescription": "Satu atau dua kalimat tentang situs, untuk mesin pencari dan tautan yang dibagikan.",
+                    "badge": "Baris pendek di atas judul utama. Kosongkan untuk menyembunyikannya.",
+                    "highlight": "Bagian judul utama yang menonjol.",
+                    "secondaryButton": "Kosongkan kedua kolom untuk menampilkan satu tombol saja.",
+                    "eyebrow": "Baris pendek di atas judul.",
+                    "period": "Contoh: per bulan.",
+                    "planFeatures": "Satu per baris.",
+                    "planButton": "Kosongkan kedua kolom untuk memakai tombol situs yang biasa.",
+                    "aboutText": "Beri satu baris kosong di antara paragraf."
+                },
+                "icons": {
+                    "none": "Tanpa ikon",
+                    "Zap": "Kilat",
+                    "ShieldCheck": "Perisai",
+                    "Sparkles": "Kilauan",
+                    "BarChart3": "Grafik",
+                    "Puzzle": "Keping puzzle",
+                    "Headphones": "Headphone"
+                },
+                "problems": {
+                    "required": "Isi kolom ini.",
+                    "buttonIncomplete": "Isi teks tombol dan tautannya.",
+                    "unsafeLink": "Isi halaman situs, seperti /contact, atau alamat yang diawali https://."
+                },
+                "empty": {
+                    "title": "Belum ada teks beranda",
+                    "body": "Buat dulu situsnya. Setelah itu teksnya muncul di sini dan siap diedit.",
+                    "generate": "Buka tab Worker"
+                },
+                "failed": {
+                    "title": "Teks beranda tidak dapat dimuat",
+                    "retry": "Coba lagi"
+                },
+                "leave": {
+                    "title": "Keluar tanpa menyimpan?",
+                    "body": "Perubahan Anda pada teks beranda belum disimpan.",
+                    "stay": "Tetap di halaman ini",
+                    "leave": "Keluar tanpa menyimpan"
+                },
+                "conflict": {
+                    "title": "Teks berubah sejak Anda membukanya",
+                    "body": "Orang lain menyimpannya, atau sebuah proses menulisnya ulang. Teks Anda tidak ada yang tersimpan. Salin teks Anda agar tidak hilang, lalu muat versi yang lain dan tambahkan perubahan Anda di sana.",
+                    "keepEditing": "Lanjutkan mengedit",
+                    "copyMine": "Salin teks saya",
+                    "copied": "Teks Anda tersalin.",
+                    "copyFailed": "Teks Anda tidak dapat disalin. Pilih teksnya di formulir dan salin dari sana.",
+                    "loadTheirs": "Muat versi yang lain"
+                },
+                "errors": {
+                    "unreadable": "Berkas site.yml di repositori data bukan YAML yang valid. Perbaiki berkasnya, lalu coba lagi.",
+                    "notGenerated": "Belum ada teks beranda. Buat dulu situsnya.",
+                    "invalid": "Salah satu teks terlalu panjang, atau ada tautan yang tidak diizinkan. Perbaiki, lalu simpan lagi.",
+                    "withheld": "Tidak ada pull request yang dibuka karena pemeriksaan Work ini tidak lolos. Perubahan Anda ada di cabang {branch} pada repositori data.",
+                    "noAnswer": "Tidak ada jawaban, jadi teks Anda mungkin belum tersimpan. Simpan lagi."
+                }
             }
         },
         "newPage": {
@@ -13324,8 +14463,8 @@
             "subtitle": "Tindakan tidak dapat dibalik dan destruktif",
             "export": {
                 "title": "Ekspor Data Anda",
-                "subtitle": "Unduh semua Works, item, dan pengaturan Anda",
-                "action": "Ekspor Data (Segera Hadir)"
+                "subtitle": "Unduh data akun Anda termasuk Works, pengaturan plugin, dan informasi profil sebagai file JSON.",
+                "action": "Ekspor Data"
             },
             "delete": {
                 "title": "Hapus Akun",
@@ -13345,7 +14484,9 @@
                 "deleting": "Menghapus...",
                 "cancel": "Batal",
                 "emailLinkHint": "Lebih suka mengonfirmasi lewat email, atau tidak bisa masuk ke akun?",
-                "emailLinkAction": "Dapatkan tautan penghapusan lewat email"
+                "emailLinkAction": "Dapatkan tautan penghapusan lewat email",
+                "exportHint": "Ingin salinannya dulu?",
+                "exportAction": "Ekspor data Anda"
             },
             "messages": {
                 "confirmEmail": "Harap masukkan email Anda dengan benar untuk konfirmasi",
@@ -13354,6 +14495,15 @@
                 "unexpectedError": "Terjadi kesalahan yang tidak diharapkan",
                 "previewFailed": "Tidak dapat memuat apa saja yang akan dihapus. Anda tetap dapat menghapus akun.",
                 "billingCancelFailed": "Kami tidak dapat membatalkan langganan Anda di penyedia pembayaran, jadi tidak ada yang dihapus. Harap coba lagi dalam beberapa menit."
+            },
+            "backupBanner": {
+                "loading": "Memeriksa cadangan terakhir Anda…",
+                "loadError": "Kami tidak dapat memeriksa kapan cadangan terakhir Anda dibuat.",
+                "lastBackup": "Cadangan terakhir: {relativeTime}",
+                "fileGone": "File cadangan itu tidak ada lagi di server kami.",
+                "takeOneFirst": "Semua di bawah ini bersifat permanen. Buat cadangan terlebih dahulu.",
+                "noBackup": "Anda belum pernah membuat cadangan ruang kerja ini. Semua di bawah ini bersifat permanen.",
+                "action": "Buat cadangan"
             }
         },
         "aiChat": {
@@ -13579,6 +14729,11 @@
                 "budgetRefused": "{agent} tidak membalas: batas pengeluaran agen untuk periode ini tercapai.",
                 "openCaps": "Buka batas"
             },
+            "accountBudget": {
+                "stopped": "Akun Anda mencapai batas pengeluaran bulanan sebesar {cap}, jadi panggilan AI dihentikan hingga bulan depan. Untuk melanjutkan sekarang, naikkan batas atau izinkan kelebihan pemakaian.",
+                "openSetting": "Buka anggaran seluruh akun",
+                "noReply": "{agent} tidak membalas: akun Anda mencapai batas pengeluaran bulanannya."
+            },
             "panel": {
                 "back": "Kembali",
                 "switch": "Ganti",
@@ -13598,6 +14753,7 @@
             "mentions": {
                 "noMatch": "Tidak ada agen atau rekan tim yang cocok dengan \"{query}\".",
                 "noMatchHint": "Terus mengetik, atau tekan Esc untuk membiarkannya sebagai teks.",
+                "loadFailed": "Nama tidak dapat dimuat.",
                 "pickerHint": "↑↓ pindah · ↵ sisipkan · Esc ✕",
                 "pickerLabel": "Agen dan rekan tim untuk disebut",
                 "loading": "Mencari…",
@@ -13789,6 +14945,10 @@
                     "noData": "Belum ada data untuk laporan ini.",
                     "needsWork": "Laporan ini untuk Work yang mana?"
                 }
+            },
+            "olderChats": {
+                "show": "Tampilkan percakapan lama",
+                "failed": "Percakapan lama tidak dapat dimuat."
             }
         },
         "plugins": {
@@ -14460,6 +15620,14 @@
                 "resourceDetachFailed": "Tidak dapat menghapus sumber daya"
             }
         },
+        "listLoadFailed": {
+            "works": "Works Anda tidak dapat dimuat.",
+            "agents": "Agen Anda tidak dapat dimuat.",
+            "teams": "Tim Anda tidak dapat dimuat.",
+            "orgChart": "Bagan organisasi tidak dapat dimuat.",
+            "templates": "Template tidak dapat dimuat.",
+            "hint": "Tidak ada yang hilang. Coba lagi sebentar lagi."
+        },
         "orgChartPage": {
             "title": "Bagan Organisasi",
             "subtitle": "Tim, Agen, dan anggota organisasi ini.",
@@ -14550,6 +15718,12 @@
             "lastNotTracked": "Tidak dicatat untuk sumber ini",
             "lastSkipped": "Dilewati",
             "lastSkippedHint": "Eksekusi terjadwal terakhir dilewati: terlalu banyak eksekusi sebelumnya dari jadwal ini yang masih terbuka.",
+            "failures": {
+                "pausedAfter": "{count, plural, =1 {Dijeda setelah # kegagalan. Perbaiki, lalu lanjutkan.} other {Dijeda setelah # kegagalan berturut-turut. Perbaiki, lalu lanjutkan.}}",
+                "inARow": "{count, plural, =1 {Gagal # kali} other {Gagal # kali berturut-turut}}",
+                "willPause": "{count, plural, =1 {Jadwal ini berhenti sementara setelah # kegagalan.} other {Jadwal ini berhenti sementara setelah # kegagalan berturut-turut.}}",
+                "lastError": "Kesalahan terakhir:"
+            },
             "loadMore": "Muat lebih banyak",
             "loading": "Memuat jadwal…",
             "showingRange": "Menampilkan {shown} dari {total}",
@@ -14562,6 +15736,7 @@
                 "edit": "Ubah",
                 "duplicate": "Duplikat",
                 "reassign": "Alihkan ke agen lain…",
+                "moveToComputer": "Pindahkan ke komputer lain…",
                 "openTask": "Buka tugas",
                 "openAgent": "Buka agen",
                 "openMission": "Buka misi",
@@ -14583,7 +15758,8 @@
                 "noAuthoredForm": "Jadwal ini tidak memiliki definisi sendiri yang dapat disalin atau dipindahkan",
                 "notAvailableYet": "Belum tersedia untuk jadwal ini",
                 "nodeOffline": "Komputer sedang terputus",
-                "consentMissing": "Komputer tidak dijalankan dengan --manage"
+                "consentMissing": "Komputer tidak dijalankan dengan --manage",
+                "runsOnComputer": "Berjalan sebagai sesi di sebuah komputer, jadi tetap bersama agen komputer itu"
             },
             "nextReasons": {
                 "paused": "Dijeda: frekuensinya tetap disimpan",
@@ -14604,6 +15780,7 @@
             "health": {
                 "ok": "OK",
                 "neverRuns": "TIDAK AKAN BERJALAN",
+                "failing": "GAGAL",
                 "badgeLabel": "Kesehatan: {status}",
                 "bannerCount": "{count, plural, other {# jadwal tidak akan pernah berjalan.}}",
                 "reviewAndFix": "Tinjau",
@@ -14654,6 +15831,7 @@
             "resumeToast": "Dilanjutkan. Jadwal terpicu sesuai frekuensi biasanya.",
             "pauseFailed": "Tidak dapat menjeda jadwal ini. Tidak ada yang berubah.",
             "resumeFailed": "Tidak dapat melanjutkan jadwal ini. Tidak ada yang berubah.",
+            "noAnswer": "Tidak ada jawaban. Muat ulang halaman untuk melihat apakah berhasil.",
             "missionPause": {
                 "confirmTitle": "Jeda seluruh misi \"{name}\"?",
                 "confirmBody": "Frekuensi ini milik misi, jadi menjedanya berarti menjeda misi itu sendiri. Misi berhenti menghasilkan ide baru, sehingga tidak lagi menghasilkan pekerjaan baru.",
@@ -14661,6 +15839,23 @@
                 "openMissionInstead": "Buka misi",
                 "confirm": "Jeda misi",
                 "cancel": "Batal"
+            },
+            "duplicateCopy": {
+                "done": "Disalin sebagai \"{name}\". Salinan dijeda sampai Anda melanjutkannya.",
+                "open": "Buka salinan",
+                "failed": "Tidak dapat menyalin jadwal ini. Tidak ada yang berubah."
+            },
+            "reassignDialog": {
+                "title": "Alihkan \"{name}\"",
+                "body": "Agen yang Anda pilih menjalankan jadwal ini mulai sekarang dan menggantikan agen sebelumnya. Instruksi, frekuensi, dan eksekusi berikutnya tetap sama.",
+                "current": "Agen saat ini: {agent}",
+                "label": "Agen baru",
+                "choose": "Pilih agen",
+                "confirm": "Alihkan",
+                "cancel": "Batal",
+                "done": "Dialihkan. Frekuensi dan instruksinya tetap disimpan.",
+                "failed": "Tidak dapat mengalihkan jadwal ini. Tidak ada yang berubah.",
+                "archived": "Agen ini diarsipkan. Pilih yang lain."
             },
             "degraded": {
                 "sourceFailed": "Beberapa jadwal tidak dapat dimuat: {sources}. Yang lainnya tetap ditampilkan.",
@@ -15498,6 +16693,9 @@
                 "waitingDays": "menunggu {count}h",
                 "blocking": "menghambat pekerjaan",
                 "open": "Buka",
+                "answering": "Mengirim jawaban…",
+                "answerGroup": "Jawaban Anda untuk: {title}",
+                "answerFailed": "Jawaban Anda tidak terkirim. Coba lagi, atau buka keputusannya.",
                 "emptyTitle": "Saat ini tidak ada yang perlu tindakan Anda.",
                 "emptyBody": "Agen Anda akan menyampaikan apa pun yang tidak bisa mereka putuskan sendiri."
             },
@@ -15826,6 +17024,189 @@
             "empty": "Daftar masih kosong. Tambahkan paket di atas.",
             "confirmRemove": "Hapus \"{name}\" dari daftar plugin yang diizinkan?",
             "changeFailed": "Daftar plugin yang diizinkan tidak dapat diubah. Silakan coba lagi."
+        },
+        "notificationsPage": {
+            "title": "Pemberitahuan",
+            "subtitle": "Semua pemberitahuan untuk Anda, yang terbaru lebih dulu.",
+            "openAll": "Semua pemberitahuan",
+            "filter": {
+                "label": "Tampilkan",
+                "all": "Semua",
+                "unread": "Belum dibaca"
+            },
+            "category": {
+                "label": "Kategori",
+                "all": "Semua kategori",
+                "generation": "Pembuatan",
+                "agent": "Agen",
+                "task": "Tugas",
+                "ai_credits": "Kredit AI",
+                "subscription": "Langganan",
+                "security": "Keamanan",
+                "digest": "Ringkasan",
+                "system": "Sistem"
+            },
+            "markRead": "Tandai sudah dibaca",
+            "showOlder": "Tampilkan yang lebih lama",
+            "loadFailed": "Pemberitahuan Anda tidak dapat dimuat. Periksa koneksi Anda, lalu coba lagi.",
+            "olderFailed": "Pemberitahuan yang lebih lama tidak dapat dimuat. Coba lagi.",
+            "tryAgain": "Coba lagi",
+            "markReadFailed": "Pemberitahuan tidak dapat ditandai sudah dibaca. Coba lagi.",
+            "markAllReadFailed": "Semua pemberitahuan tidak dapat ditandai sudah dibaca. Coba lagi.",
+            "empty": {
+                "all": "Belum ada pemberitahuan.",
+                "filtered": "Tidak ada pemberitahuan yang cocok dengan filter ini.",
+                "showAll": "Tampilkan semua pemberitahuan"
+            }
+        },
+        "getSetUp": {
+            "title": "Langkah awal",
+            "done": "Selesai",
+            "notForMe": "Bukan untuk saya",
+            "undo": "Urungkan",
+            "couldNotCheck": "Tidak dapat diperiksa",
+            "waitingOnAdmin": "Menunggu admin",
+            "nothingToApprove": "Belum ada yang perlu disetujui",
+            "close": "Tutup",
+            "hide": "Sembunyikan",
+            "hidden": "Disembunyikan. Anda dapat menampilkannya lagi dari Bantuan.",
+            "actionFailed": "Itu tidak berhasil. Coba lagi.",
+            "counter": "{done} dari {total}",
+            "counterSkipped": "{done} dari {total} · {skipped} dilewati",
+            "allDone": "Semua selesai",
+            "completedLine": "Bagus, semuanya sudah siap.",
+            "dismiss": "Tutup",
+            "failedLabel": "progres penyiapan Anda",
+            "milestones": {
+                "connectProvider": {
+                    "title": "Hubungkan penyedia AI Anda",
+                    "sub": "Agar agen Anda dapat berpikir.",
+                    "action": "Hubungkan penyedia"
+                },
+                "meetAgents": {
+                    "title": "Kenali agen Anda",
+                    "sub": "Tim kecil, sesuai dengan pekerjaan Anda.",
+                    "action": "Siapkan agen saya"
+                },
+                "shipTask": {
+                    "title": "Selesaikan tugas pertama Anda",
+                    "sub": "Beri agen sesuatu yang kecil dan lihat hasilnya selesai.",
+                    "action": "Buat tugas"
+                },
+                "resolveDecision": {
+                    "title": "Jawab keputusan pertama Anda",
+                    "sub": "Agen Anda bertanya sebelum melakukan hal yang berisiko.",
+                    "action": "Buka keputusan"
+                },
+                "scheduleJob": {
+                    "title": "Jadwalkan satu pekerjaan",
+                    "sub": "Agar ada yang berjalan tanpa Anda.",
+                    "action": "Buka jadwal"
+                }
+            }
+        },
+        "sharing": {
+            "title": "Berbagi",
+            "subtitle": "Terbitkan tampilan hanya-baca ruang kerja ini. Tidak perlu akun untuk membacanya.",
+            "live": "Langsung",
+            "noOrganization": "Buat Organisasi dari pengalih ruang kerja, lalu Anda bisa membagikan papannya.",
+            "preview": "Pratinjau sebagai pengunjung",
+            "turnOn": "Aktifkan berbagi",
+            "turnOff": "Nonaktifkan berbagi",
+            "regenerate": "Buat ulang tautan",
+            "cancel": "Batal",
+            "retry": "Coba lagi",
+            "off": {
+                "title": "Berbagi nonaktif",
+                "body": "Aktifkan dan Anda mendapat satu tautan. Siapa pun yang membukanya melihat papan tugas Anda diperbarui secara langsung, dan tidak ada yang lain sampai Anda menentukan sebaliknya.",
+                "olderLink": "Tautan Anda disimpan. Tautan itu berfungsi lagi saat Anda mengaktifkan berbagi."
+            },
+            "seen": {
+                "title": "Pengunjung akan melihat",
+                "board": "Papan tugas",
+                "agents": "Agen dan statusnya",
+                "recent": "Aktivitas terbaru"
+            },
+            "neverSeen": {
+                "title": "Pengunjung tidak akan pernah melihat",
+                "chat": "Obrolan dan pesan",
+                "decisions": "Keputusan Saya",
+                "runs": "Eksekusi, tanda terima, dan biaya",
+                "memory": "Email, Memory, dan pengaturan",
+                "names": "Nama siapa pun"
+            },
+            "link": {
+                "label": "Tautan berbagi",
+                "copy": "Salin",
+                "copied": "Tautan disalin",
+                "copyFailed": "Tautan tidak dapat disalin. Pilih dan salin sendiri.",
+                "replaced": "Tautan baru Anda siap. Yang lama tidak berfungsi lagi.",
+                "unreadable": "Tautan Anda tidak dapat dibaca. Buat ulang untuk mendapatkan yang baru.",
+                "created": "Dibuat {date}",
+                "regenerated": "Dibuat ulang {date}",
+                "notOpened": "Belum pernah dibuka",
+                "opened": "{count, plural, other {Dibuka # kali}}",
+                "lastOpened": "Terakhir dibuka {time}"
+            },
+            "published": {
+                "title": "Yang diterbitkan",
+                "board": "Papan tugas",
+                "boardHelp": "Kolom, kartu, agen, aktivitas terbaru",
+                "knowledge": "Perpustakaan pengetahuan",
+                "knowledgeHelp": "Dokumen yang Anda pilih, dalam daftar dan bisa dicari",
+                "nothing": "Saat ini tidak ada yang diterbitkan, jadi tautan Anda menyatakan sudah tidak aktif."
+            },
+            "search": {
+                "title": "Mesin pencari",
+                "blocked": "Diblokir",
+                "blockedHelp": "Kami meminta mesin pencari untuk tidak masuk.",
+                "allowed": "Diizinkan",
+                "allowedHelp": "Halaman ini bisa muncul di hasil pencarian."
+            },
+            "readOnly": {
+                "notice": "Hanya pemilik ruang kerja yang bisa mengubah berbagi.",
+                "on": "Berbagi aktif.",
+                "off": "Berbagi nonaktif.",
+                "boardPublished": "Papan tugas diterbitkan, perpustakaan pengetahuan tidak.",
+                "nothingPublished": "Saat ini tidak ada yang diterbitkan.",
+                "searchAllowed": "Mesin pencari diizinkan.",
+                "searchBlocked": "Mesin pencari diblokir."
+            },
+            "questions": {
+                "turnOn": {
+                    "title": "Aktifkan berbagi?",
+                    "body": "Siapa pun yang memiliki tautan bisa membaca judul dan label tugas Anda, nama agen Anda, serta aktivitas terbaru Anda, tanpa akun.",
+                    "olderLink": "Tautan yang Anda bagikan sebelumnya berfungsi lagi."
+                },
+                "turnOff": {
+                    "title": "Nonaktifkan berbagi?",
+                    "body": "Tautan langsung berhenti berfungsi. Tautan itu disimpan dan berfungsi lagi saat Anda mengaktifkan berbagi."
+                },
+                "regenerate": {
+                    "title": "Buat ulang tautan berbagi?",
+                    "body": "Tautan saat ini langsung berhenti berfungsi. Siapa pun yang menerimanya, dalam pesan, dokumen, atau email, akan melihat bahwa tautan itu tidak aktif lagi. Tindakan ini tidak dapat dibatalkan."
+                },
+                "allowSearch": {
+                    "title": "Izinkan mesin pencari mengindeks halaman ini?",
+                    "body": "Papan tugas Anda bisa mulai muncul di hasil pencarian, bagi siapa pun.",
+                    "action": "Izinkan mesin pencari"
+                },
+                "blockSearch": {
+                    "title": "Blokir mesin pencari?",
+                    "body": "Mesin pencari mungkin menyimpan salinan dari yang sudah mereka lihat. Buat ulang tautan jika Anda ingin memulai dari awal.",
+                    "action": "Blokir mesin pencari"
+                }
+            },
+            "previewBanner": {
+                "on": "Pratinjau: inilah yang dilihat pengunjung.",
+                "off": "Pratinjau: inilah yang akan dilihat pengunjung. Berbagi nonaktif."
+            },
+            "errors": {
+                "load": "Pengaturan berbagi Anda tidak dapat dimuat.",
+                "save": "Perubahan tidak dapat disimpan. Coba lagi.",
+                "preview": "Pratinjau tidak dapat dimuat.",
+                "outOfDate": "Tautan sudah diganti di jendela lain. Ini tautan yang berlaku."
+            }
         }
     },
     "layout": {
@@ -16263,6 +17644,13 @@
             "typeMismatch": "Isi berkas ini tidak sesuai dengan jenisnya.",
             "empty": "Berkas ini kosong."
         },
+        "agentFileHints": {
+            "task": "Agen yang mengerjakan tugas ini dapat membaca file masukan.",
+            "mission": "Agen yang mengerjakan tugas dari Misi ini dapat membaca file ini.",
+            "idea": "Agen yang mengerjakan tugas dari Ide ini dapat membaca file ini.",
+            "agent": "Agen ini dapat membaca file ini saat bekerja.",
+            "ownComputer": "Proses di salah satu komputer Anda sendiri hanya menerima namanya."
+        },
         "recordEdit": {
             "titleLabel": "Judul",
             "descriptionLabel": "Deskripsi",
@@ -16390,6 +17778,15 @@
                 "revoke": "Cabut",
                 "memberRemoved": "Anggota dikeluarkan.",
                 "invitationRevoked": "Undangan dicabut.",
+                "roles": {
+                    "admin": "Admin",
+                    "member": "Anggota"
+                },
+                "roleOf": "Peran {name}",
+                "roleSaved": "Peran {name} sekarang “{role}”.",
+                "rolesNote": "Admin dapat melakukan semua yang dapat dilakukan anggota, dan juga dapat membuat kunci integrasi untuk organisasi ini, menghubungkannya ke Ever Platform, serta mengendalikan komputer yang dibagikan kepada adminnya.",
+                "rolesOwnerNote": "Jika Anda menjadikan admin sebagai anggota lagi, kunci integrasinya untuk organisasi ini berhenti berfungsi.",
+                "rolesReaderNote": "Hanya pemilik ruang kerja yang dapat mengubah peran.",
                 "errors": {
                     "invitation_already_pending": "Alamat tersebut sudah memiliki undangan tertunda. Cabut dulu undangan itu untuk mengirim yang baru.",
                     "user_already_a_member": "Orang tersebut sudah menjadi anggota organisasi ini.",
@@ -16399,7 +17796,10 @@
                     "forbidden": "Hanya admin organisasi ini yang dapat mengundang orang. Minta admin untuk mengirim undangan.",
                     "unknown": "Undangan tidak dapat dikirim. Harap coba lagi.",
                     "removeFailed": "Anggota tersebut tidak dapat dikeluarkan. Harap coba lagi.",
-                    "revokeFailed": "Undangan tersebut tidak dapat dicabut. Harap coba lagi."
+                    "revokeFailed": "Undangan tersebut tidak dapat dicabut. Harap coba lagi.",
+                    "roleForbidden": "Hanya pemilik ruang kerja yang dapat mengubah peran. Minta pemilik untuk melakukannya.",
+                    "roleMemberGone": "Orang tersebut bukan lagi anggota organisasi ini, jadi tidak ada peran yang dapat diubah.",
+                    "roleFailed": "Peran tersebut tidak dapat diubah. Harap coba lagi."
                 }
             }
         },
@@ -16582,11 +17982,18 @@
                 "provider": "Penyedia",
                 "verified": "Terverifikasi"
             },
+            "paused": "Dijeda",
+            "lastFailed": "Pesan terakhir gagal",
             "actions": {
                 "test": "Uji",
                 "testing": "Menguji…",
                 "edit": "Edit",
                 "disable": "Nonaktifkan",
+                "pause": "Jeda",
+                "pausing": "Menjeda…",
+                "resume": "Lanjutkan",
+                "resuming": "Melanjutkan…",
+                "deliveries": "Pengiriman terbaru",
                 "remove": "Hapus",
                 "removing": "Menghapus…"
             },
@@ -16600,7 +18007,11 @@
             "errors": {
                 "fieldRequired": "Isi kolom “{field}”.",
                 "createFailed": "Gagal membuat saluran.",
-                "removeFailed": "Gagal menghapus saluran"
+                "removeFailed": "Gagal menghapus saluran",
+                "updateFailed": "Saluran tidak dapat disimpan. Coba lagi.",
+                "pauseFailed": "Saluran tidak dapat dijeda. Coba lagi.",
+                "resumeFailed": "Saluran tidak dapat dilanjutkan. Coba lagi.",
+                "nameTaken": "Saluran {provider} lain sudah memakai nama ini. Pilih nama lain."
             },
             "dialog": {
                 "label": "Tambah saluran notifikasi",
@@ -16609,6 +18020,29 @@
                 "cancel": "Batal",
                 "create": "Buat saluran",
                 "creating": "Membuat…"
+            },
+            "editDialog": {
+                "title": "Edit saluran",
+                "description": "Ubah nama atau detail pengirimannya. Setelah menyimpan, Anda dapat mengirim uji coba.",
+                "savedSecret": "Tersimpan. Kosongkan untuk mempertahankannya.",
+                "save": "Simpan perubahan",
+                "saving": "Menyimpan…"
+            },
+            "deliveries": {
+                "title": "Pengiriman terbaru: {channel}",
+                "loading": "Memuat…",
+                "loadFailed": "Pengiriman tidak dapat dimuat.",
+                "tryAgain": "Coba lagi",
+                "empty": "Belum ada pesan yang dikirim ke saluran ini.",
+                "failedCount": "Percobaan gagal: {failed, number} dari {total, number}",
+                "advice": "Periksa detail pengiriman dengan “{edit}”, lalu coba salurannya dengan “{test}”.",
+                "pausedNote": "Saluran ini dijeda. Saluran tidak menerima pesan sampai Anda melanjutkannya.",
+                "noReason": "Penyedia tidak memberikan alasan.",
+                "status": {
+                    "delivered": "Terkirim",
+                    "failed": "Gagal",
+                    "waiting": "Menunggu"
+                }
             },
             "fields": {
                 "webhookUrl": "URL webhook",
@@ -20438,5 +21872,42 @@
         "confirming": "Mengonfirmasi…",
         "confirmed": "Alamat dikonfirmasi. Agen kini bisa mengirim email darinya.",
         "invalid": "Tautan ini tidak valid atau sudah kedaluwarsa (tautan berlaku 24 jam). Kirim yang baru dari {settings} → {integrations} → {emails}."
+    },
+    "share": {
+        "readOnly": "Tampilan hanya-baca",
+        "description": "Tampilan hanya-baca sebuah ruang kerja: papan tugasnya, agennya, dan yang terakhir mereka kerjakan.",
+        "justNow": "baru saja",
+        "updated": "Diperbarui {time}",
+        "paused": "Dijeda",
+        "resume": "Lanjutkan",
+        "refresh": "Segarkan sekarang",
+        "throttled": "Terlalu banyak permintaan. Tampilan ini akan disegarkan lagi dalam satu menit.",
+        "loadFailed": "Tampilan ini tidak dapat dimuat. Akan dicoba lagi secara otomatis.",
+        "refreshFailed": "Tampilan ini tidak dapat disegarkan. Anda melihat pembaruan terakhir; akan dicoba lagi secara otomatis.",
+        "empty": "Belum ada apa pun di papan.",
+        "emptyColumn": "Tidak ada apa pun di sini",
+        "more": "+{count} lainnya",
+        "stale": "Tidak ada kemajuan baru-baru ini",
+        "waitingOnPerson": "Menunggu seseorang",
+        "columns": {
+            "backlog": "Daftar tunggu",
+            "inFlight": "Dalam proses",
+            "needsYou": "Perlu tindakan Anda",
+            "done": "Selesai"
+        },
+        "agents": {
+            "title": "Agen",
+            "working": "Bekerja",
+            "idle": "Senggang",
+            "paused": "Dijeda",
+            "inFlight": "{count} dalam proses"
+        },
+        "recently": "Baru-baru ini",
+        "someone": "Seseorang",
+        "moved": "<b>{actor}</b> memindahkan sebuah tugas ke {to, select, backlog {Daftar tunggu} in_flight {Dalam proses} needs_you {Perlu tindakan Anda} done {Selesai} other {kolom lain}}",
+        "notActive": {
+            "title": "Tautan ini tidak aktif lagi",
+            "body": "Jika seseorang membagikannya kepada Anda, mintalah tautan yang baru."
+        }
     }
 }

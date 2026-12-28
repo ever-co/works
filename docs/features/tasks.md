@@ -152,6 +152,8 @@ There are three ways a Task ends up under a scope:
 
 Each per-row overflow menu on a scoped Tasks tab also offers a detach, behind a confirmation dialog. It clears just that one owner and leaves the others alone; the Task itself survives and returns to the global list.
 
+A scoped Tasks tab starts with the 100 most recently updated Tasks. When there are more, the end of the list says so (**100 of 240 Tasks**) and **Show more** adds the next 100. The open count, the done count and the progress at the top always cover every Task of the scope; the status pills filter the Tasks that are on the page.
+
 :::caution A Task with sub-tasks cannot be re-filed
 Changing the owners of a Task that has sub-tasks is refused: _"Task … has N sub-task(s); re-file or detach them before changing its owners so parent and child scopes cannot diverge."_ Move or detach the children first.
 :::
@@ -176,6 +178,18 @@ Two structural rules protect the tree:
 - **Chains deeper than 64 are refused** on create: _"Parent Task chain exceeds depth 64; refusing to add child for safety."_ Re-anchor the chain closer to its root instead.
 
 The checklist reads `GET /api/tasks/:id/subtasks`, which returns `{ data, meta: { total, doneCount } }` — the children together with their agent assignees and approval state in one call, rather than a request per row. To create a child from the API, `POST /api/tasks` with `parentTaskId` plus the parent's owners. A whole tree at once is what [workflow templates](#building-a-task-tree-from-a-workflow-template) instantiate.
+
+## Linked Tasks
+
+The **Linked Tasks** section on Task detail shows how the Task stands to others, grouped as **Blocked by**, **Blocks**, **Related**, **Duplicate of** / **Duplicated by** and **Follow-up of** / **Followed up by**. Each row has the other Task's code, its title (a link to its page) and its status. A link made on one Task is shown on both.
+
+The owner presses **Link a Task**, chooses the kind of link and picks one of their own Tasks. The cross at the end of a row removes the link. Everybody else who can open the Task reads the section without those controls.
+
+- **Blocked by** holds the Task back: it cannot reach **In progress** or **Done** while the other one is open (see [What can refuse a transition](#what-can-refuse-a-transition)). The other kinds are for finding your way and hold nothing back.
+- **Two Tasks cannot wait for each other**, directly or through others. The link is refused, because neither Task could start.
+- **A Task you cannot open is not named.** When one of them blocks this Task, the section says how many there are.
+
+In the API it is `GET /api/tasks/:id/links`; the routes that add and remove are in the [Tasks API](../api/tasks.md#members).
 
 ## The list, its views and its filters
 
@@ -213,6 +227,9 @@ Columns read **Backlog · To do · In progress · In review · Blocked · Done �
 - **A refused move** puts the card back in its column and says why on the card, for example that the Task still has open blockers. The Task detail page says it too.
 - **Run** dispatches the Task to an Agent (see below). With a card focused, pressing **`r`** does the same thing, except while its **Move →** menu is open.
 - **Run all** appears in the Backlog, Todo and In Progress column headers only, and only while that column holds at least one card. It runs at most **20** Tasks from the top of that column. Each one reports its own outcome — one failing never stops the others — and the column prints a `started/total` summary underneath its header.
+- **Waiting for you** on a card means that a question, an approval or an escalation about that Task is open in your Inbox. Click it to answer the one that has waited longest. A run that stopped on a question reads **Waiting** on its chip instead of Completed.
+- **N waiting on you** above the `/tasks` board counts the Tasks with such an open decision, across all columns and under your filters. Click it to see only those, and again to see all of them. Only your own decisions count, on the Shared and Organization tabs too.
+- **No movement for N days** marks a Task that is In progress while nothing is running for it and nothing about it changed for two days. The owner, the people assigned to it and its watchers also get one notification for each standstill.
 - Cards carrying a branch, a pull request or a change count show a **± diff** affordance that opens a preview of the branch's changes.
 
 ## The Triggers tab
@@ -264,6 +281,8 @@ The automatic restore is a normal transition, so it has to be legal from **Block
 | **Open blockers**    | Moving to **In progress** or **Done** while any blocking Task is still open. This is an integrity rule and cannot be overridden.                                                                                      |
 | **Approvers**        | Moving to **Done** when the Task requires all approvers and not all of them have approved. A Task with no approvers configured passes freely.                                                                         |
 | **Red quality gate** | An **Agent** moving a Task from In progress to In review while the latest run's gate is red or skipped and the Work requires passing acceptance checks. A person moving the Task themselves is never blocked by this. |
+
+Each person asked to approve a Task gets a notification when it moves to **In review**, and answers for themselves in the [People panel](#the-people-on-a-task) or with `POST /api/tasks/:id/approval` (`approved` or `rejected`). Nobody can answer for them, the Task's owner included, and the answer can be changed for as long as the Task is in review. After a rejection the Task stays in review, and the approver is notified again the next time it comes back there.
 
 ### Who can move a Task
 
@@ -370,9 +389,27 @@ The findings are data, not instructions: they sit between fence markers carrying
 Resuming a parked run — its Inbox answer, or **Resume** — replays the pending findings as the first message of the resumed run.
 :::
 
-:::warning No screen assigns a person
-The Task detail page has an **Agent** picker and nothing else. Reviewers, approvers, blockers, relations, and assignees of either kind (`user` or `agent`) exist in the data model and in the API, but no screen creates them. Add an assignee with `POST /api/tasks/:id/assignees`, passing `assigneeType` (`user` or `agent`) and `assigneeId`. Watchers exist as a table only — there is no endpoint for them either.
-:::
+## The people on a Task
+
+The **People** panel on the right of the Task page lists the **Assignees**, the **Reviewers** and the **Approvers**, each of them a person or an Agent. Everybody who can open the Task sees it. An approver shows as _Waiting_, _Approved_ or _Rejected_, and a reviewer shows an answer once there is one.
+
+The Task's owner adds somebody with the **+** next to a list and takes them off with the cross. The choice is the people of the Task's Organization and your Agents; a personal Task, outside any Organization, accepts only you and your Agents. What adding does:
+
+- **A person** can open the Task from then on, also when it is private, and can [move it](#who-can-move-a-task). Removing them ends that, unless its visibility still lets them in. An assignee is notified at once, an approver when the Task moves to **In review**.
+- **An Agent assignee** starts when the Task [moves to In progress](#moving-to-in-progress), in place of the Task's own **Agent** in the Details panel.
+- **An approver** holds the Task: it cannot move to **Done** until every approver has approved. An Agent approves only a Task that has a pull request, and never its own work, so choose a person for any other Task.
+
+When you are asked for your approval and the Task is **In review**, the panel opens with **Approve** and **Reject**. You can change your answer for as long as the Task stays in review. Nobody sees these buttons for somebody else.
+
+In the API the panel is `GET /api/tasks/:id/people`. Add with `POST /api/tasks/:id/assignees` (`assigneeType`: `user` or `agent`, and `assigneeId`), `/reviewers` or `/approvers`, and remove with `DELETE` on the same address followed by the id of the entry.
+
+## Watching a Task
+
+Press **Watch** next to the title of any Task you can open. You then get an in-app notification when it changes status, is blocked or is due soon, also when you have no part in the work. The number on the button is how many people watch the Task. Press **Unwatch** to stop.
+
+Watching never lets you see more: when the owner makes the Task private, it is closed to you and its notifications stop. Somebody who was added as a watcher by an [integration](./api-keys.md#integration-keys) is different: they can read the Task at any visibility, and the page asks them to confirm before they stop watching a Task they could not open otherwise.
+
+Nobody becomes a watcher by being assigned, by posting or by creating the Task. In the API it is `GET /api/tasks/:id/watchers`, `POST /api/tasks/:id/watch` and `DELETE /api/tasks/:id/watch`, always for the person who calls.
 
 ## Linking a pull request you opened yourself
 
@@ -415,6 +452,14 @@ No Task action is gated, disabled or refused by this panel; it exists so you lea
 
 The same report is available at `GET /api/tasks/:id/decision-conflicts`, which answers `{ conflicts, scanned, heuristic }`; an empty `conflicts` array is the normal case.
 
+## Mentioning somebody in the chat
+
+Type `@` in the chat of a Task and pick a name: people who can already read this Task and, on your own Tasks, your Agents. Go through the list with the arrow keys, pick with Enter or Tab, close it with Escape. The message then carries the short name, such as `@paul-martin`.
+
+- A **person** you mention gets a notification that links to the Task. You get none for mentioning yourself, and correcting a message only tells the people you add.
+- An **Agent** you mention answers in the chat.
+- A name of somebody who cannot read the Task stays plain text, and that person is not told. Share the Task with them first.
+
 ## Editing a Task afterwards
 
 The detail page can edit the **description** (inline, with Save/Cancel), the **Work**, the **Mission**, the **Idea**, the extra repositories (**Also in**), the **Agent**, the **acceptance checks** and attempt budget, the **Task isolation** override, and the **recurring** schedule.
@@ -425,7 +470,15 @@ No form on the Task detail page changes a Task's title, its priority or its labe
 
 Attachments require a Work: the upload control is disabled on a Task that is not filed under one, and the API refuses the attach.
 
-An Agent that works on the Task is told the name, type and size of each file attached as input, not its content. When it needs what is inside, paste that part into the description or the chat. Files marked as a result are not listed.
+### What the Agent does with the files {#files-for-the-agent}
+
+An Agent that works on the Task is told the name, type and size of each file attached as input, and opens the ones it needs with its `getAttachedFile` tool. Attach a price list, ask for the pricing page, and the Agent reads the prices from the file. Files marked as a result are not listed.
+
+- It reads the text of PDF, Word, Excel, PowerPoint, CSV, HTML, Markdown, JSON, YAML, XML and plain text files, up to 25 MB each. A long file comes in parts of 20,000 characters. Of a document, table or page with more than 1 MB of text it gets the beginning, and the last part says that the rest is missing.
+- A picture or a scan has no text to read. The Agent says so: paste the part that matters into the description or the chat.
+- It opens the files of the Task it works on only while the person the run belongs to can see the Task and view its Work.
+- It is also told of the files of the Task's [Mission](./missions.md#attachments) and Idea, and of the ones on its own page, and opens them in the same way.
+- A run on one of your own computers still gets the names only.
 
 ## Scheduling a Task: Run once, Scheduled, Recurring
 

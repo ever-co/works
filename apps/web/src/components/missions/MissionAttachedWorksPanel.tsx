@@ -66,8 +66,8 @@ const RELATIONS: readonly MissionWorkRelation[] = [
 // bare `toLocaleDateString()` would format with the server's locale and
 // time zone on the SSR pass and the browser's on hydration, which is a
 // mismatch. `ShowDateTime` renders nothing until mounted.
-const formatAttachedAt = (date: string, locale: string) =>
-    new Date(date).toLocaleDateString(locale);
+const formatAttachedAt = (date: string, locale: string, timeZone: string | undefined) =>
+    new Date(date).toLocaleDateString(locale, { timeZone });
 
 export interface AttachableWorkOption {
     readonly id: string;

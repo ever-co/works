@@ -27,6 +27,10 @@ export interface KbDocumentListResponse {
     total: number;
 }
 
+function organizationDocuments(orgId: string): string {
+    return `/organizations/${encodeURIComponent(orgId)}/kb/documents`;
+}
+
 export const kbAPI = {
     /**
      * `GET /api/works/:id/kb/documents` — paginated metadata list.
@@ -110,6 +114,63 @@ export const kbAPI = {
         return serverFetch<KbDocumentBodyDto>(
             `/works/${workId}/kb/inheritable/${encodedPath}?orgId=${encodeURIComponent(orgId)}`,
         );
+    },
+
+    /**
+     * `POST /api/organizations/:orgId/kb/documents`: a company document. A
+     * `legal`, `style` or `seo` one is inherited by every Work.
+     */
+    createOrganizationDocument: async (
+        orgId: string,
+        input: CreateKbDocumentInput,
+    ): Promise<KbDocumentBodyDto> => {
+        return serverMutation<KbDocumentBodyDto>({
+            endpoint: organizationDocuments(orgId),
+            data: input,
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /** `GET /api/organizations/:orgId/kb/documents/:idOrPath`: one company document with its text. */
+    getOrganizationDocument: async (
+        orgId: string,
+        idOrPath: string,
+    ): Promise<KbDocumentBodyDto> => {
+        const encodedPath = idOrPath.split('/').map(encodeAddressPart).join('/');
+        return serverFetch<KbDocumentBodyDto>(`${organizationDocuments(orgId)}/${encodedPath}`);
+    },
+
+    /**
+     * `PATCH /api/organizations/:orgId/kb/documents/:docId`. `status:
+     * 'archived'` takes the document away from every Work, another status
+     * brings it back. `baseContentHash` as in {@link kbAPI.updateDocument}.
+     */
+    updateOrganizationDocument: async (
+        orgId: string,
+        docId: string,
+        input: UpdateKbDocumentInput,
+        options: { baseContentHash?: string } = {},
+    ): Promise<KbDocumentBodyDto> => {
+        return serverMutation<KbDocumentBodyDto>({
+            endpoint: `${organizationDocuments(orgId)}/${encodeURIComponent(docId)}`,
+            data: input,
+            method: 'PATCH',
+            wrapInData: false,
+            ...(options.baseContentHash
+                ? { headers: { [KB_BASE_CONTENT_HASH_HEADER]: options.baseContentHash } }
+                : {}),
+        });
+    },
+
+    /** `DELETE /api/organizations/:orgId/kb/documents/:docId`: for good, in every Work. */
+    deleteOrganizationDocument: async (orgId: string, docId: string): Promise<void> => {
+        await serverMutation<void>({
+            endpoint: `${organizationDocuments(orgId)}/${encodeURIComponent(docId)}`,
+            data: {},
+            method: 'DELETE',
+            wrapInData: false,
+        });
     },
 
     /**

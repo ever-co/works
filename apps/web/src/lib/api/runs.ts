@@ -30,6 +30,15 @@ export interface RunsListQuery extends RunsWindowQuery {
     cursor?: string;
 }
 
+/** The runs going on now need no window: whatever day they began, they are still going. */
+export interface OpenRunsQuery {
+    filters?: Pick<RunLedgerFilters, 'agentIds' | 'triggerKinds' | 'workId' | 'missionId'>;
+    limit?: number;
+}
+
+/** `total` counts the runs beyond the rows returned too. */
+export type OpenRunsPage = Pick<RunLedgerPage, 'rows' | 'total' | 'limit'>;
+
 /** Build the query string for the shared window + filter fields. */
 export function runsWindowParams(query: RunsWindowQuery): URLSearchParams {
     const params = new URLSearchParams();
@@ -57,6 +66,13 @@ export const runsAPI = {
         if (query.limit != null) params.set('limit', String(query.limit));
         if (query.cursor) params.set('cursor', query.cursor);
         return serverFetch<RunLedgerPage>(withQuery('/runs', params), { method: 'GET' });
+    },
+
+    /** Queued and running runs, and runs waiting for an answer from a person. */
+    open: async (query: OpenRunsQuery = {}): Promise<OpenRunsPage> => {
+        const params = runsWindowParams({ filters: query.filters });
+        if (query.limit != null) params.set('limit', String(query.limit));
+        return serverFetch<OpenRunsPage>(withQuery('/runs/open', params), { method: 'GET' });
     },
 
     stats: async (query: RunsWindowQuery = {}): Promise<RunWindowStats> => {

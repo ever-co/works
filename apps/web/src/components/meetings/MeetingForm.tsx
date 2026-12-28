@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { ChevronLeft, Folder, Video } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Input } from '@/components/ui/input';
@@ -65,6 +66,7 @@ const dateInput = cn(
  */
 export function MeetingForm({ works = [] }: { works?: MeetingWorkOption[] }) {
     const t = useTranslations('dashboard.meetingNew');
+    const timeZone = usePageTimeZone();
     const router = useRouter();
     const [pending, startSubmit] = useTransition();
 
@@ -88,7 +90,9 @@ export function MeetingForm({ works = [] }: { works?: MeetingWorkOption[] }) {
         // `startedAt` is REQUIRED by the API. An empty field means "now",
         // which is the honest default for a meeting you are capturing as
         // it happens — the field is pre-fillable for anything historical.
-        const startedIso = startedAt ? localInputToIso(startedAt) : new Date().toISOString();
+        const startedIso = startedAt
+            ? localInputToIso(startedAt, timeZone)
+            : new Date().toISOString();
         if (!startedIso) {
             toast.error(t('errors.startedAtInvalid'));
             return;
@@ -96,7 +100,7 @@ export function MeetingForm({ works = [] }: { works?: MeetingWorkOption[] }) {
 
         let endedIso: string | undefined;
         if (endedAt) {
-            const parsed = localInputToIso(endedAt);
+            const parsed = localInputToIso(endedAt, timeZone);
             if (!parsed) {
                 toast.error(t('errors.endedAtInvalid'));
                 return;

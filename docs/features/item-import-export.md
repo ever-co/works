@@ -99,6 +99,7 @@ One list of columns drives export, the import template, and the import validator
 | `brand`          | No       | string        | Brand or vendor name.                                                         |
 | `brand_logo_url` | No       | URL           | `http(s)` only.                                                               |
 | `images`         | No       | array of URLs | `https://one.example.com/a.png;https://two.example.com/b.png`.                |
+| `price`          | No       | string        | Store Works only. `$24.00` or `Price on request`, see below.                  |
 
 Two conventions are worth committing to memory:
 
@@ -107,11 +108,27 @@ Two conventions are worth committing to memory:
 
 Unparseable booleans degrade to warnings rather than errors; a negative or non-integer `order` is an error.
 
+### The price column of a store
+
+In a `store` Work the export, the sample file and the import have one more column, `price`. No other kind has it: there the export stays as it is and a `price` header is left unmapped.
+
+A price is the text the store shows, up to 40 characters: a number or a currency sign has to be in it (`$24.00`, `24 EUR`, `from €9 a month`), or it is `Price on request`. Anything else is an error on that row. Type the currency into the cell: a plain `24` is imported with a warning, because the store then shows `24` without a currency. That also happens when your spreadsheet only displays the currency sign as cell formatting.
+
+With `Update existing items`, an empty price cell keeps the price the product has. To take a price away, use **Edit price** in the row menu of the product.
+
 On export, an item with exactly one category fills `category` and leaves `categories` empty; an item with several fills `categories` and leaves `category` empty. Both round-trip.
 
 ### Which row is which item
 
 A row is an item you already have when it has that item's `slug`, its `source_url` or, with `slug` left empty, its `name`. The preview marks it **Duplicate**, and **Duplicate handling** decides whether it is skipped or written over the item.
+
+**Update existing items** lays the columns of your file over the item, cell by cell:
+
+- A field **without a column** in the file stays as it is. That is so for tags, images or brand when you leave their column out, and always for what the contract has no column for: the price outside a store, the collection, the badges, the links to other items, the body and every field somebody added by hand.
+- A column that is there with an **empty cell** takes the value away: no tags, no images, not featured, no order, no brand, no logo.
+- The `category` column **alone** changes the first category of an item, and its other categories stay. With a `categories` column whose cell is empty, the item is only in the one that `category` names.
+- A row that says what the item already says changes nothing, so a commit holds only the items you really edited.
+- A new `source_url` sets the item's health to _unchecked_; with the same one the last check stays.
 
 Different names can lead to the same slug: "C", "C++" and "C#" all give `c`. The first one gets `c` and the next ones `c-2` and `c-3`, so none of them takes the place of another. Two rows with one name and two source URLs are two items as well. A name without Latin letters gets a slug such as `item-3f9a1c07be`. Importing the same file again finds the same items by their source URL.
 
@@ -132,6 +149,7 @@ You do not have to rename your spreadsheet's headers before uploading. The auto-
 | `sort order`                                         | `order`          |
 | `brand_logo_url`, `brand logo url`, `brand logo`     | `brand_logo_url` |
 | `image`, `images`, `image_url`, `image_urls`         | `images`         |
+| `price`, `cost` (Store Works only)                   | `price`          |
 | `slug`, `featured`, `order`, `brand`                 | the same field   |
 
 Headers with no match are left unmapped — map them by hand in the wizard, or leave them on `(skip)` and they are ignored.
@@ -261,7 +279,7 @@ Use Work Import to bring an existing directory or awesome-list repository onto t
 | `400 code: RowCountExceeded`                               | The file has more rows than `import_max_rows`. Raise the cap (up to 2000) or split the file.                                              |
 | `400 code: ParseError` on an Excel file                    | Legacy `.xls` binary or a password-protected workbook. Re-save as `.xlsx`.                                                                |
 | `400 code: ParseError` on a CSV                            | Not well-formed UTF-8. Re-export from your spreadsheet as UTF-8 CSV.                                                                      |
-| Rows flagged **Duplicate**                                 | An item or an earlier row already has that `slug`, `source_url` or name. Choose `Update existing items` in Confirm to overwrite it.       |
+| Rows flagged **Duplicate**                                 | An item or an earlier row already has that `slug`, `source_url` or name. Choose `Update existing items` in Confirm to change it.          |
 | Import succeeded but the site is unchanged                 | With `autoapproval` off, the rows are in a pull request. Merge it, then wait for the next build.                                          |
 | Counts came back, but no PR link and no direct-commit note | A quality gate withheld the PR. The rows are committed on the `items-import-<timestamp>` branch; see [Quality Gates](./quality-gates.md). |
 | Everything validated, but nothing was created              | All rows were duplicates under `Skip duplicates`. The executor skips the commit entirely when nothing would change.                       |

@@ -192,13 +192,12 @@ describe('help catalog — invariants (spec FR-3, FR-5, FR-9)', () => {
         }
     });
 
-    it('names only screens that exist in this build, and never the dead notifications route', () => {
+    it('names only screens that exist in this build', () => {
         for (const article of articles) {
             for (const key of article.documents) {
                 expect(routeKeys.has(key), `${article.id} documents unknown screen ${key}`).toBe(
                     true,
                 );
-                expect(key, article.id).not.toBe('DASHBOARD_NOTIFICATIONS');
             }
         }
     });
@@ -235,7 +234,6 @@ describe('help catalog — invariants (spec FR-3, FR-5, FR-9)', () => {
                         routeKeys.has(target.routeKey),
                         `${id} links to screen ${target.routeKey}`,
                     ).toBe(true);
-                    expect(target.routeKey, id).not.toBe('DASHBOARD_NOTIFICATIONS');
                     const value = (ROUTES as Record<string, unknown>)[target.routeKey];
                     expect(typeof value, `${id} links to a parameterised screen`).toBe('string');
                 } else {

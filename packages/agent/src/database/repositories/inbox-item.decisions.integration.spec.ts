@@ -263,6 +263,21 @@ describe('InboxItemRepository — decision view (integration)', () => {
         expect(literalPercent.total).toBe(0);
     });
 
+    it('reads one decision by its id wherever it ranks, and only for its owner', async () => {
+        await seedItem({ kind: 'escalation', title: 'Ranks first', taskId: blockedTaskId });
+        const last = await seedItem({ kind: 'question', title: 'Ranks last' });
+        const answered = await seedItem({ title: 'Answered', status: 'answered' });
+
+        const found = await repository.listDecisionsForUser(userId, { id: last.id, limit: 1 });
+        expect(found.rows.map((row) => row.item.title)).toEqual(['Ranks last']);
+
+        const notOpen = await repository.listDecisionsForUser(userId, { id: answered.id });
+        expect(notOpen.rows).toEqual([]);
+
+        const foreign = await repository.listDecisionsForUser(otherUserId, { id: last.id });
+        expect(foreign.rows).toEqual([]);
+    });
+
     it('reads approval facts from the linked proposal', async () => {
         const proposals = dataSource.getRepository(AgentActionProposal);
         const proposal = await proposals.save(

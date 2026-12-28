@@ -1348,7 +1348,7 @@
                     "openAgent": "Agent openen",
                     "pendingOne": "Beantwoord dit, dan gaat {agent} verder waar het werk stopte.",
                     "pendingOneUnnamed": "Beantwoord dit, dan gaat de agent verder waar het werk stopte.",
-                    "archivedNote": "Deze beslissing is gearchiveerd. Zet haar via het tabblad Gearchiveerd terug naar Actief om haar te beantwoorden.",
+                    "archivedNote": "Deze beslissing is gearchiveerd. Herstel haar om haar te beantwoorden.",
                     "keyboardHint": "Druk op j of k om tussen beslissingen te wisselen."
                 },
                 "resolution": {
@@ -1381,7 +1381,32 @@
                     "lastKnown": "Laatst bekend: {count} openstaand."
                 },
                 "loadMore": "Nog {count} laden",
-                "loadMoreError": "Kon geen extra beslissingen laden."
+                "loadMoreError": "Kon geen extra beslissingen laden.",
+                "archive": {
+                    "archive": "Archiveren",
+                    "restore": "Herstellen",
+                    "hint": "Legt deze beslissing opzij zonder antwoord. Er wordt niets herstart en niets goedgekeurd.",
+                    "archived": "Beslissing zonder antwoord gearchiveerd. Je kunt haar herstellen via het tabblad Gearchiveerd.",
+                    "restored": "Beslissing hersteld.",
+                    "archiveFailed": "De beslissing is niet gearchiveerd. Probeer het opnieuw.",
+                    "restoreFailed": "De beslissing is niet hersteld. Probeer het opnieuw.",
+                    "sourceGone": "Automatisch gearchiveerd, het werk waar deze bij hoorde bestaat niet meer.",
+                    "cancel": "Annuleren",
+                    "all": "Alles archiveren",
+                    "allTitle": "Alle beslissingen archiveren?",
+                    "allTitleCount": "{count, plural, one {# beslissing archiveren?} other {# beslissingen archiveren?}}",
+                    "allTitleCapped": "{count} van de {total} beslissingen archiveren?",
+                    "allBody": "Ze worden zonder antwoord gesloten. Er wordt niets herstart en niets goedgekeurd. Je kunt elke beslissing herstellen via het tabblad Gearchiveerd.",
+                    "allCounting": "Openstaande beslissingen tellen…",
+                    "allCountFailed": "De openstaande beslissingen konden niet worden geteld, dus er is niets gearchiveerd.",
+                    "allNothing": "Er zijn geen openstaande beslissingen meer om te archiveren.",
+                    "allCapped": "Dit archiveert de {count} oudste. Doe het nog een keer voor de rest.",
+                    "allFiltered": "Alleen de beslissingen die bij je filters passen worden gearchiveerd.",
+                    "allConfirm": "{count} archiveren",
+                    "allArchived": "{count, plural, one {# beslissing gearchiveerd.} other {# beslissingen gearchiveerd.}}",
+                    "allSkipped": "{count, plural, one {# stond niet meer open en bleef zoals hij was.} other {# stonden niet meer open en bleven zoals ze waren.}}",
+                    "allFailed": "De beslissingen zijn niet gearchiveerd. Probeer het opnieuw."
+                }
             },
             "sessionSource": {
                 "badge": "Uit een sessie",
@@ -1708,6 +1733,8 @@
                 "unavailableHint": "Schakel op de pagina {plugins} een plug-in voor agentgeheugen in om er een te gebruiken."
             },
             "review": {
+                "loadFailed": "De documenten die op beoordeling wachten, konden niet worden geladen.",
+                "loadFailedHint": "Misschien wachten er enkele op je antwoord. Probeer het over een ogenblik opnieuw.",
                 "accept": "Accepteren",
                 "acceptFailed": "Accepteren mislukt — probeer opnieuw",
                 "reject": "Afwijzen",
@@ -1922,6 +1949,44 @@
             },
             "meetings": {
                 "hint": "Vergaderingen behoren tot de rijkste bronnen waar het platform van leert: elk transcript en elke samenvatting gaat rechtstreeks naar Memory."
+            },
+            "companyDocument": {
+                "heading": "Bedrijfsdocument",
+                "back": "Terug naar Memory",
+                "new": "Nieuw bedrijfsdocument",
+                "newIntro": "Eén tekst voor het hele bedrijf. Die begint als concept, en geen Work leest hem tot je hem publiceert.",
+                "create": "Concept maken",
+                "cancel": "Annuleren",
+                "typeLabel": "Type",
+                "titleLabel": "Titel",
+                "descriptionLabel": "Beschrijving (optioneel)",
+                "textLabel": "Tekst",
+                "textPlaceholder": "Schrijf hier de tekst",
+                "save": "Opslaan",
+                "publish": "Publiceren",
+                "archive": "Archiveren",
+                "restore": "Herstellen",
+                "delete": "Verwijderen",
+                "saved": "Opgeslagen",
+                "stateActive": "Elk Work van het bedrijf neemt dit document over. Een Work met een eigen versie houdt die versie.",
+                "stateDraft": "Concept. Geen Work leest het tot het gepubliceerd is.",
+                "stateArchived": "Gearchiveerd. Geen Work leest het tot het hersteld is.",
+                "stateProposed": "Dit document wacht op een beoordeling. Geen Work leest het tot iemand het in Memory accepteert.",
+                "stateMemoryOnly": "Works nemen dit document niet over. Het blijft in Memory.",
+                "archiveTitle": "Dit document archiveren?",
+                "archiveBody": "Geen Work leest {title} nog. Je kunt het later herstellen.",
+                "deleteTitle": "Dit document verwijderen?",
+                "deleteBody": "{title} wordt voorgoed verwijderd, in elk Work dat het overneemt. Een Work met een eigen versie houdt die versie.",
+                "conflict": "Iemand heeft de tekst gewijzigd terwijl je schreef. Je tekst is nog niet opgeslagen.",
+                "useTheirs": "De andere tekst tonen",
+                "saveMine": "Mijn tekst opslaan",
+                "kept": "Dit is je niet-opgeslagen tekst van eerder.",
+                "discardKept": "Weggooien",
+                "errorForbidden": "Je kunt dit document niet wijzigen. Het is vergrendeld, of alleen een beheerder van het bedrijf mag het wijzigen.",
+                "errorMissing": "Dit document bestaat niet meer. Kopieer je tekst en maak een nieuw document.",
+                "errorInvalid": "Dat is niet opgeslagen. Controleer de titel en de tekst en probeer het opnieuw.",
+                "errorFailed": "Dat is niet gelukt. Probeer het zo nog eens.",
+                "typeInherited": "Elk Work van het bedrijf neemt documenten van dit type over zodra ze gepubliceerd zijn."
             }
         },
         "agentsPage": {
@@ -1971,7 +2036,8 @@
                 "mcpServers": "MCP-servers",
                 "capabilities": "Mogelijkheden",
                 "computer": "Computer",
-                "inbox": "Inbox"
+                "inbox": "Inbox",
+                "safety": "Veiligheid"
             },
             "email": {
                 "policy": {
@@ -2553,6 +2619,95 @@
                 "capabilities": "Mogelijkheden",
                 "capabilitiesEmpty": "Nog geen mogelijkheden ingesteld."
             },
+            "identity": {
+                "workingOn": "Werkt aan",
+                "notes": "Notities",
+                "personality": "Persoonlijkheid",
+                "level": "Niveau",
+                "noPersonality": "Geen persoonlijkheid ingesteld",
+                "noLevel": "Niveau niet ingesteld",
+                "nothing": "Op dit moment niets",
+                "nothingHeld": "{count, plural, one {Niets. # run wacht tot hij wordt hervat.} other {Niets. # runs wachten tot hij wordt hervat.}}",
+                "stillFinishing": "{count, plural, one {# run wordt nog afgemaakt.} other {# runs worden nog afgemaakt.}}",
+                "stopItNow": "Nu stoppen",
+                "stopRequested": "Stop aangevraagd. De run eindigt bij de volgende stap.",
+                "stopFailed": "Het stopverzoek is niet aangekomen. Probeer het opnieuw.",
+                "resumed": "{count, plural, one {Hervat. # wachtende run is gestart.} other {Hervat. # wachtende runs zijn gestart.}}",
+                "changeFailed": "Dat is niet gelukt. Laad de pagina opnieuw en probeer het nog eens."
+            },
+            "status": {
+                "working": "Aan het werk",
+                "idle": "Inactief",
+                "waitingOnYou": "Wacht op jou",
+                "pausedByYou": "Door jou gepauzeerd",
+                "blockedOnCredential": "Geblokkeerd door inloggegevens",
+                "stoppedByFailures": "Liep tegen een fout aan",
+                "stoppedAtACap": "Gestopt bij een uitgavenlimiet",
+                "stoppedByThePlatform": "Gestopt door het platform",
+                "blockedOnSchedule": "Gestopt door zijn planning",
+                "notStarted": "Niet gestart",
+                "archived": "Gearchiveerd",
+                "workingSince": "Gestart {time}.",
+                "workingNow": "Er loopt een run.",
+                "idleNext": "Volgende run {time}.",
+                "idleDue": "De volgende run staat nu op het programma.",
+                "idleNoSchedule": "Hij draait wanneer je hem werk geeft.",
+                "waitingOnYouHint": "{count, plural, one {# beslissing wacht op je antwoord.} other {# beslissingen wachten op je antwoord.}}",
+                "pausedSince": "Gepauzeerd {time}. Hij pakt niets nieuws op totdat je hem hervat.",
+                "pausedHint": "Hij pakt niets nieuws op totdat je hem hervat.",
+                "blockedOnCredentialBy": "{subject} heeft het account van deze agent geweigerd.",
+                "blockedOnCredentialHint": "Een dienst heeft het account van deze agent geweigerd.",
+                "stoppedByFailuresHint": "{count, plural, one {# run is mislukt.} other {# runs op rij zijn mislukt.}}",
+                "stoppedAtACapHint": "Zijn budget is op.",
+                "stoppedByThePlatformHint": "De beheerder van dit platform heeft alle agents gestopt.",
+                "blockedOnScheduleHint": "Zijn planning heeft geen komend tijdstip.",
+                "notStartedHint": "Deze agent heeft nog nooit gedraaid.",
+                "archivedHint": "Herstel hem om hem weer te gebruiken.",
+                "repeated": "{count} keer op rij om deze reden gestopt.",
+                "lastChecked": "Status voor het laatst gecontroleerd {time}.",
+                "openTheRun": "Run openen",
+                "seeTheRun": "Run bekijken",
+                "seeTheFailingRun": "Mislukte run bekijken",
+                "openTheDecisions": "Je beslissingen openen",
+                "fixTheConnection": "Verbinding herstellen",
+                "openTheBudget": "Budget openen",
+                "changeTheSchedule": "Planning wijzigen",
+                "paused": "Gepauzeerd"
+            },
+            "pause": {
+                "title": "{name} pauzeren",
+                "explainer": "Hij begint niets nieuws: geen geplande runs, taken, chatantwoorden of gedelegeerd werk. Taken en antwoorden die intussen binnenkomen, wachten en starten wanneer je hem hervat.",
+                "noteLabel": "Waarom? (optioneel)",
+                "notePlaceholder": "Bijvoorbeeld: wacht op de nieuwe prijslijst",
+                "inFlight": "{count, plural, one {# run is bezig. Die wordt afgemaakt.} other {# runs zijn bezig. Die worden afgemaakt.}}",
+                "stopInFlight": "Ook stoppen wat nu loopt",
+                "alreadyPaused": "Hij was al gepauzeerd. Die pauze blijft zoals ze was.",
+                "noteLooksSecret": "Dat lijkt op een geheim. Haal het uit de notitie en probeer het opnieuw.",
+                "failed": "De agent kon niet worden gepauzeerd. Laad de pagina opnieuw en probeer het nog eens.",
+                "confirm": "Agent pauzeren",
+                "cancel": "Annuleren",
+                "noteCounter": "{used}/{max}"
+            },
+            "held": {
+                "title": "Wacht zolang {name} is gestopt",
+                "count": "{count, plural, one {# item} other {# items}}",
+                "explainer": "Als je hervat, starten deze in deze volgorde. Er gaat niets verloren.",
+                "limit": "Eén keer hervatten start de {count} oudste. De rest wacht op de volgende keer.",
+                "leftTitle": "Wacht nog na de laatste keer hervatten",
+                "leftExplainer": "Hervatten start er maar zoveel als er tegelijk mogen lopen. Pauzeer {name} en hervat hem om de volgende te starten.",
+                "kindTask": "Taak",
+                "kindChat": "Chatantwoord",
+                "kindEmail": "E-mail",
+                "kindOther": "Run",
+                "untitled": "Geen titel",
+                "heldSince": "binnengekomen {time}",
+                "more": "en nog {count}",
+                "empty": "Er wacht niets.",
+                "loading": "Laden wat er wacht…",
+                "loadFailed": "Wat er wacht, kon niet worden geladen.",
+                "retry": "Opnieuw proberen",
+                "resume": "Hervatten"
+            },
             "permissions": {
                 "canCreateAgents": "Agenten aanmaken",
                 "canAssignTasks": "Taken toewijzen",
@@ -2699,6 +2854,70 @@
                 "title": "Agentsjablonen",
                 "back": "Agenten",
                 "description": "Kant-en-klare agenten die je met één klik opzet. Klik op ‘Gebruik sjabloon’ om het aanmaken van een nieuwe agent te openen met de inhoud al ingevuld."
+            },
+            "readyMade": {
+                "title": "Kant-en-klare agents",
+                "description": "Met één klik maak je je eigen kopie. Die begint als concept, vraagt je toestemming voordat hij iets doet, en je kunt er alles aan veranderen.",
+                "moreTemplates": "Meer sjablonen",
+                "create": "Maken",
+                "createNamed": "{name} maken",
+                "created": "{name} is gemaakt als concept. Activeer hem wanneer je klaar bent.",
+                "nameTaken": "Je hebt al een agent met de naam {name}. Geef die eerst een andere naam om er nog een te maken. Staat die niet in je lijst, dan is die gearchiveerd of in een andere werkruimte.",
+                "seeYourAgents": "Je agents bekijken",
+                "createFailed": "{name} kon niet worden gemaakt. Probeer het opnieuw.",
+                "loadFailed": "De kant-en-klare agents konden niet worden geladen.",
+                "retry": "Opnieuw proberen",
+                "empty": "Er zijn hier nog geen kant-en-klare agents.",
+                "loading": "Kant-en-klare agents laden…",
+                "agents": {
+                    "content-marketer": {
+                        "title": "Nieuwsbrieven en content",
+                        "description": "Maakt van ideeën, notities en campagnebriefings nieuwsbrieven en lange artikelen voor je content-Works. Altijd als concept dat jij nakijkt."
+                    },
+                    "seo-auditor": {
+                        "title": "Vindbaarheid van je sites",
+                        "description": "Controleert de structuur, metadata, interne links en ontbrekende inhoud van je website- en blog-Works, en stelt verbeteringen voor op volgorde van belang."
+                    },
+                    "lead-researcher": {
+                        "title": "Leadlijsten en verrijking",
+                        "description": "Maakt en onderhoudt lijsten met gekwalificeerde leads op basis van jouw gegevens en openbare bronnen. Hij verzint nooit contactgegevens."
+                    },
+                    "outreach-drafter": {
+                        "title": "Persoonlijke berichten aan leads",
+                        "description": "Schrijft voor elke lead en elk kanaal een persoonlijk bericht van 80 tot 120 woorden. Zonder jouw goedkeuring wordt er niets verstuurd."
+                    },
+                    "social-scheduler": {
+                        "title": "Planning voor sociale media",
+                        "description": "Plant je socialmediakalender, schrijft berichten die bij elk kanaal passen en zet ze klaar om na te kijken. Ze worden pas geplaatst nadat jij ze goedkeurt."
+                    },
+                    "competitive-analyst": {
+                        "title": "Overzichten van markt en concurrenten",
+                        "description": "Volgt de bedrijven en markten die jij kiest in openbare bronnen en vat trends en bevindingen regelmatig samen, met links."
+                    },
+                    "workspace-coordinator": {
+                        "title": "Brengt werk naar de juiste plek",
+                        "description": "Neemt aan wat je overdraagt, zoekt uit welk deel van het team erover gaat en geeft het door. Is dat niet duidelijk, dan vraagt hij het eerst aan jou."
+                    }
+                }
+            },
+            "safetyTab": {
+                "title": "Wat {agent} zelf mag doen",
+                "subtitle": "Hier kun je alleen beperken. Mag een agent meer doen, wijzig dan de ladder van de werkruimte.",
+                "openLadder": "Ladder van de werkruimte openen",
+                "startingNote": "Waar een startinstelling nog niet wordt afgedwongen, doet {agent} dat soort werk zoals nu. Kies hier een trede om die alleen voor {agent} te laten gelden.",
+                "heldNote": "Een gestopte actie op een van je computers wacht in Mijn beslissingen en wordt uitgevoerd zodra je haar goedkeurt. Elke andere gestopte actie staat in Instellingen → Veiligheid en wordt later niet vanzelf uitgevoerd.",
+                "guardrails": "Wat deze agent voorstelt volgt ook zijn vangrails. Spreken ze elkaar tegen, dan geldt de strengste regel.",
+                "openGuardrails": "Vangrails openen",
+                "count": "Ingesteld voor deze agent: {count} van {total} soorten werk",
+                "narrowed": "Hier beperkt. De werkruimte staat {rung} toe.",
+                "setHere": "Alleen voor deze agent ingesteld",
+                "hold": "Beperken tot {rung}",
+                "goBack": "Terug naar de instelling van de werkruimte",
+                "narrowOnly": "Hier kun je alleen beperken. Wijzig de ladder van de werkruimte om dit hoger te zetten. Dat geldt dan voor elke agent zonder eigen trede.",
+                "goBackFirst": "{agent} heeft hier een eigen trede. Ga eerst terug naar de instelling van de werkruimte om die hoger te zetten.",
+                "revertTitle": "De trede van ‘{category}’ voor {agent} intrekken?",
+                "revertBack": "De instelling van de werkruimte, {rung}, geldt meteen weer voor {agent}.",
+                "revertFree": "{agent} doet dit soort werk dan zonder het je te vragen."
             }
         },
         "runsPage": {
@@ -2861,11 +3080,17 @@
                 "help": "Deze lijst"
             }
         },
+        "shownRows": {
+            "tasks": "{shown, number} van {total, number} Taken",
+            "agents": "{shown, number} van {total, number} gearchiveerde Agenten",
+            "showMore": "Meer tonen"
+        },
         "tasksPage": {
             "title": "Taken",
             "subtitle": "Volgbare werkitems toegewezen aan mensen of Agenten.",
             "empty": {
                 "title": "Nog geen Taken.",
+                "noneLoaded": "{status}: geen van de {count, number} Taken die tot nu toe zijn geladen.",
                 "subtitle": "Taken komen in een latere fase van de Agents/Skills/Tasks uitrol. De pagina is gereserveerd zodat de zijbalk navigatie route werkt."
             },
             "scopedSection": {
@@ -3000,7 +3225,7 @@
                 "conversation": "Gesprek",
                 "noMessages": "Nog geen berichten.",
                 "post": "Plaats",
-                "draftPlaceholder": "Schrijf een bericht. Gebruik @agent-slug om een Agent te pinggen.",
+                "draftPlaceholder": "Schrijf een bericht. Typ @ om een persoon of een Agent te vermelden.",
                 "attachments": "Bijlagen",
                 "fileCount": "{count, plural, one {1 bestand} other {# bestanden}}",
                 "dropFiles": "Sleep & drop een bestand hier of",
@@ -3184,7 +3409,16 @@
                 "errorOpenTable": "Open in plaats daarvan de tabelweergave",
                 "columnErrorTitle": "Kon deze kolom niet laden.",
                 "transitionFailed": "Kon deze Taak niet verplaatsen.",
-                "dropRefusedCancelled": "Een geannuleerde Taak kan alleen worden heropend in “Backlog” of “Te doen”."
+                "dropRefusedCancelled": "Een geannuleerde Taak kan alleen worden heropend in “Backlog” of “Te doen”.",
+                "waitingForYou": "{count, plural, =1 {Wacht op jou} other {Wacht op jou (#)}}",
+                "waitingForYouTitle": "Open de beslissing die het langst wacht in je inbox",
+                "stalled": "Al {days, plural, one {# dag} other {# dagen}} geen beweging",
+                "stalledTitle": "In uitvoering, maar er draait niets. Laatste wijziging: {date}.",
+                "waitingOnYou": "{count, plural, one {# wacht op jou} other {# wachten op jou}}",
+                "waitingOnYouUnknown": "Wachten op jou: niet geteld",
+                "waitingShowOnly": "Alleen taken tonen die op je beslissing wachten",
+                "waitingShowAll": "Alle taken weer tonen",
+                "waitingNone": "Er wacht geen taak op je beslissing."
             },
             "runChip": {
                 "queued": "In wachtrij",
@@ -3192,7 +3426,9 @@
                 "completed": "Voltooid",
                 "failed": "Mislukt",
                 "cancelled": "Geannuleerd",
-                "tokens": "Tokens: {count}"
+                "tokens": "Tokens: {count}",
+                "awaitingInput": "Wacht",
+                "awaitingInputTitle": "Deze run is gestopt bij een vraag. Hij gaat verder zodra de vraag is beantwoord."
             },
             "branch": {
                 "section": "Branch",
@@ -3300,6 +3536,21 @@
                 "due": "Deadline: {date}",
                 "overdue": "Te laat · {date}"
             },
+            "watch": {
+                "watch": "Volgen",
+                "unwatch": "Niet meer volgen",
+                "watchHint": "Krijg een melding wanneer deze Taak wordt verplaatst, geblokkeerd is of bijna moet worden afgerond.",
+                "unwatchHint": "Krijg geen meldingen meer over deze Taak.",
+                "count": "{count, plural, =0 {Niemand volgt deze Taak} one {# persoon volgt deze Taak} other {# personen volgen deze Taak}}",
+                "saveFailed": "Dat is niet gelukt en er is niets veranderd. Probeer het opnieuw.",
+                "unavailable": "Kon niet nagaan of u deze Taak volgt. Probeer het opnieuw",
+                "leave": {
+                    "title": "Niet meer volgen en geen toegang meer hebben?",
+                    "body": "U kunt {slug} alleen openen omdat iemand u als volger heeft toegevoegd. Als u stopt, is de Taak voor u gesloten totdat de eigenaar u opnieuw toevoegt.",
+                    "confirm": "Niet meer volgen",
+                    "cancel": "Blijven volgen"
+                }
+            },
             "schedule": {
                 "section": "Schema",
                 "modeOnce": "Eén keer uitvoeren",
@@ -3329,6 +3580,90 @@
                 "approvalPending": "Goedkeuring",
                 "approvalCleared": "Goedgekeurd",
                 "approvalCount": "{approved} van {total} goedkeuringen gegeven"
+            },
+            "links": {
+                "section": "Gekoppelde Taken",
+                "loading": "Gekoppelde Taken laden…",
+                "unavailable": "De gekoppelde Taken zijn niet geladen.",
+                "retry": "Opnieuw proberen",
+                "add": "Taak koppelen",
+                "empty": "Nog geen gekoppelde Taken.",
+                "hiddenBlockers": "{count, plural, one {Deze Taak wacht ook op # Taak die u niet kunt openen.} other {Deze Taak wacht ook op # Taken die u niet kunt openen.}}",
+                "remove": "Koppeling met {slug} verwijderen",
+                "kinds": {
+                    "blockedBy": "Geblokkeerd door",
+                    "blocks": "Blokkeert",
+                    "related": "Gerelateerd",
+                    "duplicates": "Duplicaat van",
+                    "duplicatedBy": "Heeft als duplicaat",
+                    "followUpOf": "Vervolg op",
+                    "followedUpBy": "Vervolgd door"
+                },
+                "refusal": {
+                    "circle": "Deze twee Taken zouden op elkaar wachten en geen van beide zou kunnen beginnen. Verwijder eerst de koppeling in de andere richting.",
+                    "exists": "Deze twee Taken zijn al gekoppeld. Verwijder eerst die koppeling om deze te wijzigen.",
+                    "failed": "Dat is niet gelukt en er is niets veranderd. Probeer het opnieuw."
+                },
+                "dialog": {
+                    "title": "{slug} aan een andere Taak koppelen",
+                    "kind": "Soort koppeling",
+                    "search": "Uw Taken doorzoeken…",
+                    "loading": "Zoeken…",
+                    "loadFailed": "Uw Taken zijn niet geladen. Sluit dit venster en probeer het opnieuw.",
+                    "noMatch": "Geen Taken komen overeen met die zoekopdracht.",
+                    "none": "Er is nog geen andere Taak om te koppelen.",
+                    "more": "Er zijn er meer. Zoek op titel of code om ze te vinden.",
+                    "cancel": "Annuleren"
+                }
+            },
+            "people": {
+                "section": "Personen",
+                "loading": "Personen laden…",
+                "unavailable": "De personen van deze Taak zijn niet geladen.",
+                "retry": "Opnieuw proberen",
+                "nobody": "Nog niemand.",
+                "nameless": "Naam onbekend",
+                "you": "{name} (jij)",
+                "remove": "{name} verwijderen",
+                "failed": "Dat is niet gelukt en er is niets veranderd. Probeer het opnieuw.",
+                "addFailed": "Deze persoon of Agent kon niet worden toegevoegd. Probeer het opnieuw of kies iemand anders.",
+                "roles": {
+                    "assignees": "Toegewezen personen",
+                    "reviewers": "Reviewers",
+                    "approvers": "Goedkeurders"
+                },
+                "add": {
+                    "assignees": "Iemand toewijzen",
+                    "reviewers": "Reviewer toevoegen",
+                    "approvers": "Goedkeurder toevoegen"
+                },
+                "hints": {
+                    "assignees": "Wie je toevoegt, krijgt een melding en kan deze Taak openen en verplaatsen, ook als deze privé is.",
+                    "reviewers": "Wie je toevoegt, kan deze Taak openen en verplaatsen, ook als deze privé is.",
+                    "approvers": "Deze Taak wacht op hun goedkeuring voordat deze naar Klaar kan. Wie je toevoegt, kan de Taak openen, ook als deze privé is.",
+                    "agentApprovers": "Een Agent kan alleen een Taak met een pull request goedkeuren, en nooit het eigen werk."
+                },
+                "states": {
+                    "waiting": "Wacht",
+                    "approved": "Goedgekeurd",
+                    "rejected": "Afgekeurd",
+                    "changesRequested": "Wijzigingen gevraagd"
+                },
+                "approval": {
+                    "waiting": "Deze Taak wacht op jouw goedkeuring.",
+                    "approved": "Je hebt deze Taak goedgekeurd.",
+                    "rejected": "Je hebt deze Taak afgekeurd.",
+                    "approve": "Goedkeuren",
+                    "reject": "Afkeuren"
+                },
+                "dialog": {
+                    "search": "Personen en Agents zoeken…",
+                    "loading": "Laden…",
+                    "loadFailed": "De lijst met personen is niet geladen.",
+                    "none": "Er is niemand anders om toe te voegen.",
+                    "noMatch": "Niemand komt overeen met die zoekopdracht.",
+                    "cancel": "Annuleren"
+                }
             },
             "activity": {
                 "section": "Activiteit",
@@ -3361,6 +3696,10 @@
                     "assigneeRemoved": "Verantwoordelijke verwijderd",
                     "blockerAdded": "Geblokkeerd door een andere taak",
                     "blockerRemoved": "Niet meer geblokkeerd door een andere taak",
+                    "reviewerRemoved": "Reviewer verwijderd",
+                    "approverRemoved": "Goedkeurder verwijderd",
+                    "approved": "Taak goedgekeurd",
+                    "rejected": "Taak afgekeurd",
                     "instanceCreated": "Herhaling nu gestart",
                     "commented": "Reactie toegevoegd",
                     "line": "<task>{name}</task>: {what}",
@@ -3566,6 +3905,9 @@
                 "answerSent": "Naar @{slug} gestuurd als antwoord op de vraag.",
                 "answerSentUnnamed": "Naar de agent gestuurd als antwoord op de vraag.",
                 "answerRecorded": "Vastgelegd als jouw antwoord op de vraag, maar het heeft geen uitvoering bereikt. Hervat de uitvoering om door te gaan.",
+                "runBudgetReachedSaved": "Gestopt bij de limiet van {cap} voor één uitvoering. De wijzigingen tot nu toe zijn opgeslagen in de branch van deze Taak. Hervat de uitvoering om met dezelfde limiet door te gaan.",
+                "runBudgetReached": "Gestopt bij de limiet van {cap} voor één uitvoering. Hervat de uitvoering om met dezelfde limiet door te gaan.",
+                "runBudgetReachedNotSaved": "Gestopt bij de limiet van {cap} voor één uitvoering. De wijzigingen van deze uitvoering konden niet worden opgeslagen in de branch van deze Taak. Hervat de uitvoering om met dezelfde limiet door te gaan.",
                 "answerRoutingFailed": "Opgeslagen, maar het kon niet als antwoord op de vraag naar de uitvoering worden gestuurd. Bekijk de vraag in de Inbox en antwoord daar als die nog openstaat.",
                 "answerTooLong": "Opgeslagen, maar niet verstuurd als antwoord op de vraag: de tekst is langer dan {limit} tekens. Maak hem korter en verstuur hem opnieuw, of antwoord in de Inbox."
             },
@@ -3618,7 +3960,9 @@
             "refusal": {
                 "blockersOpen": "Deze Taak heeft nog open blokkades. Rond ze af of verwijder ze en verplaats de Taak dan opnieuw.",
                 "moveNotAllowed": "Deze Taak is gewijzigd sinds de pagina is geladen. Laad de pagina opnieuw en verplaats de Taak dan nog een keer.",
-                "notPermitted": "Alleen de eigenaar, de toegewezen personen, de goedkeurders en de reviewers van deze Taak kunnen hem verplaatsen. Vraag het een van hen."
+                "notPermitted": "Alleen de eigenaar, de toegewezen personen, de goedkeurders en de reviewers van deze Taak kunnen hem verplaatsen. Vraag het een van hen.",
+                "approvalNotAsked": "Alleen iemand aan wie goedkeuring is gevraagd, kan deze Taak goedkeuren of afkeuren. Vraag de eigenaar je als goedkeurder toe te voegen.",
+                "notInReview": "Deze Taak is niet in review. Verplaats hem naar In review en keur hem daarna goed of af."
             }
         },
         "skillsPage": {
@@ -4184,7 +4528,6 @@
             },
             "sections": {
                 "settings": "Missie-instellingen",
-                "guardrails": "Overschrijving van vangrails",
                 "liveRuns": "Actieve runs",
                 "ideas": "Ideeën",
                 "relatedWorks": "Gerelateerde Works",
@@ -4222,11 +4565,33 @@
                 "saved": "Missie bijgewerkt"
             },
             "guardrails": {
-                "activeOverride": "Er zijn aangepaste vangrails actief voor deze Missie.",
-                "inheriting": "Geen overschrijvingen ingesteld: je globale vangrails voor Work-agenten worden gebruikt."
+                "title": "Vangrails",
+                "approvalOn": "Nieuwe taken wachten in de Backlog op je goedkeuring.",
+                "budgetLabel": "Max. budget per run",
+                "amountNeeded": "{field}: voer een waarde in van {min} tot en met {max}",
+                "save": "Opslaan",
+                "cancel": "Annuleren",
+                "remove": "Verwijderen",
+                "edit": "Vangrails bewerken",
+                "saved": "Vangrails opgeslagen",
+                "saveError": "De vangrails konden niet worden opgeslagen. Probeer het opnieuw.",
+                "none": "Er zijn geen vangrails ingesteld: nieuwe taken starten meteen en deze Missie begrenst niet wat een run uitgeeft.",
+                "othersKept": "Deze Missie bewaart ook andere vangrails. Ze blijven bewaard, maar hebben geen effect op de runs.",
+                "approvalLabel": "Goedkeuring vragen voordat nieuwe taken starten",
+                "approvalNeedsTasks": "Dit telt alleen als deze Missie taken aanmaakt. Dat kies je onder “{section}”.",
+                "budgetOn": "Een run kan hoogstens {amount} uitgeven.",
+                "budgetHint": "Elke run van de Taken van deze Missie die vanaf nu start, stopt bij dit bedrag. Laat het veld leeg voor geen limiet."
             },
             "liveRuns": {
-                "empty": "Geen actieve runs."
+                "empty": "Geen actieve runs.",
+                "loading": "Laden…",
+                "tryAgain": "Opnieuw proberen",
+                "idea": "Idee",
+                "needsAnswer": "Wacht op invoer",
+                "unavailable": "De runs van deze Missie konden niet worden geladen.",
+                "ownOnly": "Hier staan alleen je eigen runs.",
+                "more": "{count, plural, one {Nog # run} other {Nog # runs}}",
+                "moreIdeas": "Er staan meer Ideeën in de wachtrij of ze worden gebouwd. Je vindt ze allemaal onder “{section}” op deze pagina."
             },
             "ideas": {
                 "empty": "Deze Missie heeft nog geen Ideeën gegenereerd."
@@ -4239,10 +4604,23 @@
                 "empty": "De oorspronkelijke Missie heeft geen Works om over te nemen."
             },
             "activity": {
-                "empty": "De activiteitentijdlijn verschijnt hier zodra de ticks van de Missie beginnen te draaien."
-            },
-            "spend": {
-                "empty": "De uitgavengrafiek verschijnt hier zodra er budgetten zijn ingesteld."
+                "empty": "De activiteitentijdlijn verschijnt hier zodra de ticks van de Missie beginnen te draaien.",
+                "loading": "Laden…",
+                "tryAgain": "Opnieuw proberen",
+                "showMore": "Meer tonen",
+                "created": "Missie aangemaakt",
+                "unavailable": "De activiteit van deze Missie kon niet worden geladen.",
+                "ownerOnly": "Alleen de eigenaar van deze Missie kan de activiteit zien.",
+                "completedAs": "Missie voltooid: {outcome}",
+                "failed": "De uitvoering is mislukt en de Missie is gestopt",
+                "ran": "Volgens schema uitgevoerd",
+                "ranNoIdeas": "Volgens schema uitgevoerd, geen nieuwe Ideeën",
+                "ranNoTasks": "Volgens schema uitgevoerd, geen nieuwe taken",
+                "ideasQueued": "{count, plural, one {# Idee doorgestuurd om te bouwen} other {# Ideeën doorgestuurd om te bouwen}}",
+                "tasksFiled": "{count, plural, one {# taak aangemaakt} other {# taken aangemaakt}}",
+                "ideasAdded": "{count, plural, one {# nieuw Idee} other {# nieuwe Ideeën}}",
+                "capped": "Geen nieuwe Ideeën: de limiet voor openstaande Ideeën is bereikt ({outstanding} van {cap})",
+                "nothingToFile": "Geen taken aangemaakt"
             },
             "clone": {
                 "title": "Deze Missie klonen",
@@ -4371,6 +4749,19 @@
                 "pageTitle": "Agenten: Missie",
                 "subtitle": "Agenten die bij deze Missie horen.",
                 "empty": "Bij deze Missie horen nog geen Agenten."
+            },
+            "spendHistory": {
+                "loading": "Laden…",
+                "tryAgain": "Opnieuw proberen",
+                "month": "Maand",
+                "spend": "Uitgaven",
+                "title": "Afgelopen zes maanden",
+                "empty": "Deze Missie heeft de afgelopen zes maanden niets uitgegeven.",
+                "unavailable": "De uitgaven van de afgelopen zes maanden konden niet worden geladen.",
+                "monthUnavailable": "De uitgaven van deze maand konden niet worden geladen. Laad de pagina opnieuw om het nog eens te proberen.",
+                "ownerOnly": "Alleen de eigenaar van deze Missie kan zien wat die heeft uitgegeven.",
+                "capToday": "Maandlimiet vandaag: {amount}",
+                "stillRunning": "De huidige maand is nog niet voorbij."
             }
         },
         "ideasPage": {
@@ -4684,6 +5075,11 @@
                     "title": "Systeem",
                     "operational": "Alle systemen operationeel",
                     "environment": "Omgeving"
+                },
+                "setUp": {
+                    "action": "Ever Works instellen",
+                    "description": "Toont de eerste stappen weer op Home, ook nadat je ze hebt verborgen.",
+                    "failed": "De eerste stappen konden niet worden teruggehaald. Probeer het opnieuw."
                 }
             }
         },
@@ -4837,6 +5233,10 @@
                     "agentArchived": "Agent gearchiveerd",
                     "agentDeleted": "Agent verwijderd",
                     "taskBlockerRemoved": "Taakblokkade verwijderd",
+                    "taskReviewerRemoved": "Taakreviewer verwijderd",
+                    "taskApproverRemoved": "Taakgoedkeurder verwijderd",
+                    "taskApproved": "Taak goedgekeurd",
+                    "taskRejected": "Taak afgekeurd",
                     "taskRecurrenceFired": "Volgende herhaling gemaakt",
                     "itemAdded": "Item toegevoegd",
                     "itemUpdated": "Item bijgewerkt",
@@ -4852,6 +5252,9 @@
                     "scheduleUpdated": "Schema bijgewerkt",
                     "scheduleDeleted": "Schema verwijderd",
                     "schedulePaused": "Schema gepauzeerd",
+                    "scheduleAutoPaused": "Schema gepauzeerd na fouten",
+                    "scheduleDuplicated": "Schema gedupliceerd",
+                    "scheduleReassigned": "Schema opnieuw toegewezen",
                     "scheduleResumed": "Schema hervat",
                     "export": "Exporteren",
                     "settingsUpdated": "Instellingen bijgewerkt",
@@ -5238,6 +5641,8 @@
                 "taskAssigned": "<b>{actor}</b>: taak toegewezen",
                 "taskBlockerAdded": "<b>{actor}</b>: blokkade toegevoegd aan een taak",
                 "taskBlockerRemoved": "<b>{actor}</b>: blokkade verwijderd van een taak",
+                "taskApproved": "<b>{actor}</b>: taak goedgekeurd",
+                "taskRejected": "<b>{actor}</b>: taak afgekeurd",
                 "taskTransitioned": "<b>{actor}</b>: taak verplaatst naar {to, select, backlog {“Backlog”} todo {“Te doen”} in_progress {“In uitvoering”} in_review {“In review”} blocked {“Geblokkeerd”} done {“Klaar”} cancelled {“Geannuleerd”} other {een nieuwe status}}",
                 "taskCommented": "<b>{actor}</b>: opmerking toegevoegd aan een taak",
                 "taskCompleted": "<b>{actor}</b>: taak voltooid",
@@ -5334,6 +5739,7 @@
                 "profile": "Profiel",
                 "preferences": "Voorkeuren",
                 "organization": "Organisatie",
+                "sharing": "Delen",
                 "security": "Beveiliging",
                 "apiKeys": "API-sleutels",
                 "data": "Gegevens",
@@ -5356,7 +5762,9 @@
                 "connections": "Verbindingen",
                 "repositories": "Repositories",
                 "agentPlugins": "Agent-plug-ins",
-                "everPlatform": "Ever Platform"
+                "everPlatform": "Ever Platform",
+                "models": "Modellen",
+                "safety": "Veiligheid"
             },
             "appLauncher": {
                 "intro": "Kies wat de App-launcher je toont. Alleen jij ziet deze keuzes.",
@@ -5448,7 +5856,7 @@
                     },
                     "accountBudgets": {
                         "title": "Budgetten voor het hele account",
-                        "description": "Optioneel plafond voor de totale uitgaven aan alle Works, Ideeën en Missies in je account per kalendermaand. Als dit is ingeschakeld en bereikt, pauzeert het platform het genereren van Ideeën en het automatisch bouwen tot de volgende cyclus (of gaat het in overschrijding als dat is toegestaan)."
+                        "description": "Optioneel plafond voor de totale uitgaven aan alle Works, Ideeën en Missies in je account per kalendermaand. Je krijgt een melding bij 80% en bij 100%. Als overschrijding niet is toegestaan, stoppen AI-aanroepen, het genereren van Ideeën, het automatisch bouwen en agentruns in de cloud bij de limiet, tot de volgende maand of tot je de limiet verhoogt."
                     }
                 },
                 "fields": {
@@ -5599,7 +6007,19 @@
                     "tasksImported": "Taken geïmporteerd",
                     "tasksSkipped": "Taken overgeslagen",
                     "warnings": "Waarschuwingen",
-                    "errors": "Fouten"
+                    "errors": "Fouten",
+                    "rename": {
+                        "label": "Nieuwe slug",
+                        "empty": "Vul een slug in voor de nieuwe Work.",
+                        "checking": "Beschikbaarheid controleren…",
+                        "available": "{slug} is beschikbaar",
+                        "taken": "{slug} bestaat al in je Works",
+                        "useSuggestion": "{suggestion} gebruiken",
+                        "repeated": "{slug} wordt al gebruikt door een andere Work in deze import. Kies een andere.",
+                        "tooLong": "De slug mag maximaal {max} tekens lang zijn. Maak hem korter.",
+                        "unknown": "De slug kon niet worden gecontroleerd. Je kunt toch importeren: als hij bezet is, wordt deze Work overgeslagen.",
+                        "blocked": "Geef elke Work die een nieuwe slug krijgt een vrije slug en pas daarna de import toe."
+                    }
                 },
                 "sync": {
                     "loading": "Bezig met laden synchronisatiestatus...",
@@ -5626,6 +6046,137 @@
                     "disconnectError": "Kon niet ontkoppelen",
                     "includeSecrets": "API-sleutels en geheimen opnemen (gemaskeerd)",
                     "secretsWarning": "Geheime waarden worden opgeslagen als gemaskeerde tijdelijke aanduidingen in je GitHub-repository. Echte credentials worden nooit gepusht naar GitHub."
+                },
+                "backup": {
+                    "title": "Back-up van de werkruimte",
+                    "subtitle": "Een back-up van deze werkruimte met een datum.",
+                    "loading": "Je back-ups worden geladen",
+                    "loadError": "Je back-ups konden niet worden geladen.",
+                    "tryAgainButton": "Opnieuw proberen",
+                    "createButton": "Back-up maken",
+                    "creating": "Voorbereiden…",
+                    "optionsToggle": "Opties",
+                    "includeFullHistory": "Volledige geschiedenis opnemen",
+                    "includeFullHistoryHelp": "Bewaart tot drie jaar aan runs, logboeken, activiteit en meldingen in plaats van de gebruikelijke recente periode. Groter bestand, duurt langer.",
+                    "emptyState": "Je hebt nog geen back-up gemaakt.",
+                    "nearlyEmpty": "Je werkruimte is bijna leeg, dus deze back-up bevat vooral je instellingen.",
+                    "queuedHeadline": "Wacht op de start…",
+                    "runningHeadline": "Je back-up wordt voorbereid…",
+                    "runningDetail": "{section} · onderdeel {done} van {total} · gestart {relativeTime}",
+                    "runningReassurance": "Je kunt deze pagina verlaten. We laten het je weten als hij klaar is.",
+                    "progressAnnouncement": "Back-up voor {percent} klaar, huidig onderdeel: {section}",
+                    "readyAnnouncement": "De back-up van je werkruimte is klaar.",
+                    "failedAnnouncement": "De back-up van je werkruimte is niet afgerond.",
+                    "cancelButton": "Annuleren",
+                    "cancelled": "De back-up van {date} is geannuleerd. Er is niets opgeslagen.",
+                    "allSections": "Alle {total} onderdelen",
+                    "someSections": "{done} van {total} onderdelen",
+                    "partialHeadline": "Klaar, maar sommige dingen ontbreken",
+                    "sectionFailed": "{section} kon niet worden geschreven (fout {code}).",
+                    "sectionPartial": "{section} is onvolledig (fout {code}).",
+                    "filesLeftOut": "Overgeslagen bestanden die te groot zijn of niet gelezen konden worden: {count, number}",
+                    "partialRest": "De rest is volledig. De hele lijst staat onder “Inhoud bekijken”.",
+                    "availableUntil": "Beschikbaar tot {date}",
+                    "encryptionNotice": "Dit bestand is niet versleuteld. Het bevat de inhoud van je werkruimte, maar nooit je wachtwoorden, API-sleutels of inloggegevens van verbindingen.",
+                    "retentionNotice": "Back-ups omvatten alle {total} onderdelen van je werkruimte. We bewaren elk bestand {days, plural, one {# dag} other {# dagen}}.",
+                    "downloadButton": "Downloaden",
+                    "coverageLink": "Inhoud bekijken",
+                    "deleteButton": "Nu verwijderen",
+                    "deleteConfirmTitle": "Deze back-up verwijderen?",
+                    "deleteConfirmBody": "Het bestand wordt meteen van onze servers verwijderd en kan niet worden teruggehaald. De vermelding van deze back-up blijft in je geschiedenis staan.",
+                    "deleteConfirmAction": "Back-up verwijderen",
+                    "deleted": "Het bestand is verwijderd. De vermelding van deze back-up blijft in je geschiedenis staan.",
+                    "rateLimited": "Back-ups per dag: {limit}. Je kunt de volgende maken vanaf {time}.",
+                    "rateLimitedSoon": "Back-ups per dag: {limit}. Je kunt de volgende maken vanaf {time} ({relativeTime}).",
+                    "alreadyRunning": "Er loopt al een back-up, dus die laten we zien.",
+                    "unavailable": "Back-ups zijn niet beschikbaar in deze installatie omdat er geen bestandsopslag is ingesteld. Je kunt hieronder nog steeds “Gegevens exporteren” gebruiken.",
+                    "notOwner": "Alleen de eigenaar van de werkruimte kan een back-up maken of downloaden.",
+                    "earlierBackupsHeading": "Eerdere back-ups",
+                    "showAllHistory": "Alles tonen ({count, number})",
+                    "onlyNewestShown": "Alleen de nieuwste back-ups staan hier: {count, number}.",
+                    "expiredRow": "Verlopen op {date}",
+                    "deletedRow": "Verwijderd op {date}",
+                    "cancelledRow": "Geannuleerd",
+                    "failedRow": "Mislukt: {reason}",
+                    "failureShort": {
+                        "stalled": "reageerde niet meer",
+                        "timeout": "duurde te lang",
+                        "tooLarge": "te groot",
+                        "storage": "kon niet worden opgeslagen",
+                        "internal": "onverwachte fout"
+                    },
+                    "failure": {
+                        "stalled": "Die back-up reageerde niet meer, dus hebben we hem beëindigd. Er is niets opgeslagen. Probeer het opnieuw.",
+                        "timeout": "Die back-up duurde te lang en is gestopt. Probeer het opnieuw of zet “Volledige geschiedenis opnemen” uit.",
+                        "tooLarge": "Deze werkruimte is groter dan één back-upbestand kan bevatten. Neem contact op met support, dan maken we hem in delen.",
+                        "storage": "We konden je back-up niet opslaan. Dit ligt aan ons; probeer het zo opnieuw.",
+                        "internal": "Die back-up is niet afgerond door een fout aan onze kant. Er is niets opgeslagen. Probeer het opnieuw."
+                    },
+                    "errors": {
+                        "createFailed": "De back-up kon niet worden gestart. Probeer het over een minuut opnieuw.",
+                        "cancelFailed": "De back-up kon niet worden geannuleerd. Probeer het opnieuw.",
+                        "deleteFailed": "Het bestand kon niet worden verwijderd. Probeer het opnieuw.",
+                        "downloadFailed": "De download kon niet starten. Probeer het opnieuw.",
+                        "fileGone": "Dit bestand staat niet meer op onze servers. Maak een nieuwe back-up."
+                    },
+                    "domain": {
+                        "account": "Account en profiel",
+                        "organizations": "Organisaties en teams",
+                        "agents": "Agenten en vaardigheden",
+                        "missions": "Missies, doelen en ideeën",
+                        "tasks": "Taken en workflows",
+                        "works": "Works en hun inhoud",
+                        "knowledge": "Kennis en Memory",
+                        "schedules": "Planningen en triggers",
+                        "runs": "Runs en bewijzen",
+                        "decisions": "Beslissingen",
+                        "communication": "Communicatie",
+                        "connections": "Verbindingen en omgevingen",
+                        "fleet": "Fleet",
+                        "billing": "Facturering en gebruik",
+                        "activity": "Activiteit"
+                    },
+                    "coverage": {
+                        "title": "Inhoud van deze back-up",
+                        "file": "{name}, indeling {version}, {size}",
+                        "columnSection": "Onderdeel",
+                        "columnRecords": "Records",
+                        "columnStatus": "Status",
+                        "columnRestorable": "Te herstellen",
+                        "status": {
+                            "complete": "Volledig",
+                            "trimmed": "Ingekort",
+                            "partial": "Onvolledig",
+                            "failed": "Mislukt",
+                            "empty": "Leeg"
+                        },
+                        "restorable": {
+                            "restorable": "Ja",
+                            "record-only": "Alleen ter inzage",
+                            "partly-restorable": "Deels"
+                        },
+                        "restoreLater": "Je kunt een back-up nog niet herstellen in de app. De laatste kolom laat zien wat een herstel straks kan terugzetten.",
+                        "trimNote": "Ouder dan {date}, weggelaten: {count, number}",
+                        "filesIncluded": "Opgenomen bestanden: {count, number} ({size})",
+                        "filesOmitted": "Overgeslagen bestanden die te groot zijn of niet gelezen konden worden: {count, number}",
+                        "neverIncluded": "Nooit in een back-up",
+                        "formatReference": "Over de indeling van de back-up",
+                        "exclusion": {
+                            "auth_tokens": "Wachtwoorden en links voor inloggen, herstellen en verifiëren",
+                            "sessions": "Sessies en inlogtokens",
+                            "api_key_material": "API-sleutels (alleen naam, voorvoegsel en datum)",
+                            "stored_credentials": "Inloggegevens van verbindingen en andere opgeslagen geheimen (alleen de namen van de velden)",
+                            "node_enrolment_secrets": "Geheimen die een computer met Fleet verbinden",
+                            "payment_identifiers": "Klant-, abonnements- en betaalmethodenummers van de betaalprovider",
+                            "platform_admin_flag": "De markering voor platformbeheerders",
+                            "vector_embeddings": "Zoekindexen, die opnieuw worden opgebouwd als dat nodig is",
+                            "internal_caches": "Interne caches en berichten die nog verzonden moeten worden",
+                            "protected_conversations": "Titels van beveiligde gesprekken",
+                            "chat_messages": "Berichten uit AI-chats (alleen titel, eigenaar, model en datums)",
+                            "working_records": "Onthouden feiten, Fleet-sessies, automatische beoordelingen, lees- en startvoortgang, en de back-upgeschiedenis",
+                            "workspace_settings": "Modelaccounts, autonomie en kostenlimieten, mergeregels, gedeelde weergaven, je eigen sjablonen, agentplugins en instellingen van Job Runtime en GitHub Sync"
+                        }
+                    }
                 }
             },
             "pluginCategories": {
@@ -5729,7 +6280,7 @@
                     "local": "Mijn lokale tijd",
                     "utc": "UTC",
                     "current": "Tijden worden getoond in {zone}.",
-                    "unset": "Nog geen tijdzone gekozen: tijden worden getoond in UTC.",
+                    "unset": "Nog geen tijdzone gekozen: tijden worden getoond in de tijdzone van deze browser.",
                     "saveFailed": "Je tijdzone kon niet worden opgeslagen."
                 }
             },
@@ -6265,7 +6816,8 @@
                 "tabs": {
                     "label": "Gebruiksweergaven",
                     "overview": "Overzicht",
-                    "costs": "Kosten"
+                    "costs": "Kosten",
+                    "breakdown": "Uitsplitsing"
                 }
             },
             "fleet": {
@@ -6921,6 +7473,114 @@
                     "httpsRequiredHint": "Deze referenties worden alleen naar een https://-adres verzonden (altijd bij verwijzingen naar referenties, en bij elke referentie als je organisatie https vereist). Wijzig de server-URL in https://."
                 }
             },
+            "models": {
+                "title": "Modellen",
+                "subtitle": "Je accounts bij AI-providers en de volgorde waarin je agenten ze gebruiken.",
+                "readOnly": "Alleen beheerders van de werkruimte kunnen deze accounts wijzigen.",
+                "orderHint": "Per provider gebruiken agenten het eerste account dat werkt. Is het gepauzeerd, verlopen of wordt de sleutel geweigerd, dan gebruiken de volgende aanroepen het account eronder.",
+                "providersError": "De lijst met AI-providers kon niet worden gelezen, dus je kunt nu geen account toevoegen of controleren.",
+                "providerMissing": "Deze provider is niet meer geïnstalleerd. De accounts blijven bewaard, maar geen aanroep gebruikt ze.",
+                "secretHelp": "Wordt versleuteld opgeslagen. Niemand kan de waarde teruglezen, jij ook niet.",
+                "actions": {
+                    "add": "Account toevoegen",
+                    "check": "Nu controleren",
+                    "rename": "Naam wijzigen",
+                    "replaceKey": "Sleutel vervangen",
+                    "moveUp": "Omhoog",
+                    "moveDown": "Omlaag",
+                    "pause": "Pauzeren",
+                    "resume": "Hervatten",
+                    "remove": "Verwijderen",
+                    "cancel": "Annuleren"
+                },
+                "empty": {
+                    "title": "Nog geen accounts bij providers",
+                    "body": "Voeg er een toe en al je agenten kunnen het gebruiken. De provider factureert rechtstreeks aan jou.",
+                    "action": "Je eerste account toevoegen",
+                    "noProviders": "Geen enkele geïnstalleerde AI-provider werkt met accounts."
+                },
+                "loadError": {
+                    "title": "Je accounts bij providers konden niet worden geladen",
+                    "body": "Je agenten merken er niets van: ze blijven de accounts gebruiken die ze hebben.",
+                    "retry": "Opnieuw proberen"
+                },
+                "limit": {
+                    "provider": "{provider} heeft hier het maximale aantal accounts: {limit, number}. Verwijder er een voordat je een nieuw account toevoegt.",
+                    "workspace": "Deze werkruimte heeft het maximale aantal accounts bij providers: {limit, number}. Verwijder er een voordat je een nieuw account toevoegt."
+                },
+                "row": {
+                    "inUse": "Wordt eerst gebruikt",
+                    "checked": "Gecontroleerd {when}",
+                    "used": "Laatst gebruikt {when}",
+                    "neverUsed": "Nooit gebruikt",
+                    "menu": "Acties voor {name}"
+                },
+                "health": {
+                    "working": "Werkt",
+                    "expiring": "Verloopt op {date}",
+                    "expiringSoon": "Verloopt binnenkort",
+                    "expired": "Verlopen",
+                    "invalid": "Sleutel geweigerd",
+                    "paused": "Gepauzeerd",
+                    "unknown": "Controle niet gelukt",
+                    "notChecked": "Nog niet gecontroleerd"
+                },
+                "fields": {
+                    "name": "Accountnaam",
+                    "nameHelp": "Zo houd je je accounts uit elkaar, bijvoorbeeld ‘Bedrijfssleutel’."
+                },
+                "add": {
+                    "title": "Een account toevoegen",
+                    "titleFor": "Een account toevoegen voor {provider}",
+                    "provider": "AI-provider",
+                    "position": "Positie",
+                    "first": "Eerste: gebruikt vóór de andere",
+                    "last": "Laatste: gebruikt als geen van de andere werkt",
+                    "billing": "Wat agenten via dit account verbruiken, brengt {provider} bij jou in rekening.",
+                    "submit": "Controleren en toevoegen",
+                    "checking": "Controleren bij {provider}…"
+                },
+                "rename": {
+                    "title": "Naam van account wijzigen",
+                    "submit": "Naam opslaan"
+                },
+                "replace": {
+                    "title": "Sleutel van {name} vervangen",
+                    "help": "Het account houdt zijn naam, plaats en geschiedenis. Weigert {provider} de nieuwe sleutel, dan blijft de oude staan.",
+                    "submit": "Controleren en vervangen"
+                },
+                "remove": {
+                    "title": "{name} verwijderen?",
+                    "next": "Aanroepen naar {provider} gebruiken dan {next}.",
+                    "none": "Geen ander account voor {provider} werkt. Aanroepen gebruiken dan de sleutel in de instellingen van de provider onder Plug-ins, als die er is.",
+                    "unchanged": "Agenten gebruiken dit account nu niet, dus hun aanroepen veranderen niet.",
+                    "key": "De opgeslagen sleutel wordt verwijderd en komt niet terug.",
+                    "submit": "Account verwijderen"
+                },
+                "messages": {
+                    "added": "{name} is toegevoegd. {provider} heeft de sleutel geaccepteerd.",
+                    "renamed": "Naam opgeslagen.",
+                    "replaced": "Sleutel vervangen. {provider} heeft hem geaccepteerd.",
+                    "moved": "Volgorde opgeslagen.",
+                    "paused": "{name} is gepauzeerd. Agenten slaan dit account over tot je het hervat.",
+                    "resumed": "{name} wordt weer gebruikt.",
+                    "removed": "{name} is verwijderd.",
+                    "checkWorking": "{name} werkt.",
+                    "checkRefused": "{provider} heeft de sleutel van {name} geweigerd. Vervang de sleutel om dit account weer te gebruiken.",
+                    "checkExpired": "De sleutel van {name} is verlopen. Vervang de sleutel om dit account weer te gebruiken.",
+                    "checkUnknown": "{provider} kon nu niet worden gecontroleerd. Probeer het over een paar minuten opnieuw."
+                },
+                "errors": {
+                    "keyRefused": "{provider} heeft deze sleutel niet geaccepteerd of was niet bereikbaar. Er is niets opgeslagen. Controleer de sleutel en probeer het opnieuw.",
+                    "duplicateName": "Je hebt al een account met de naam {name}. Kies een andere naam.",
+                    "staleOrder": "Iemand heeft de volgorde intussen gewijzigd. De lijst is weer actueel, dus herhaal je wijziging.",
+                    "accountGone": "Dit account is intussen verwijderd.",
+                    "missingKey": "Voer de sleutel in.",
+                    "missingName": "Geef het account een naam.",
+                    "providerGone": "Deze provider is niet meer geïnstalleerd.",
+                    "generic": "Dat is niet gelukt. Probeer het opnieuw."
+                }
+            },
             "repositories": {
                 "title": "Repositories",
                 "subtitle": "Een globaal register van repositories waartoe je agenten toegang kunnen krijgen, los van Works.",
@@ -7051,6 +7711,72 @@
                 "byModel": {
                     "units": "{units} eenheden",
                     "total": "{total} over alle modellen in deze periode"
+                }
+            },
+            "breakdown": {
+                "title": "Uitsplitsing",
+                "subtitle": "Waar de uitgaven in deze periode voor waren: welke tool, welke Missie en welk account betaalde.",
+                "loading": "Laden…",
+                "empty": "Niets vastgelegd in deze periode.",
+                "total": "Totaal",
+                "everythingElse": "Al het andere",
+                "otherCalls": "Andere aanroepen",
+                "noMission": "Niet in een Missie",
+                "deletedMission": "Verwijderde Missie",
+                "missionRuns": "Runs van deze Missie openen",
+                "seeAllTools": "Alle tools bekijken",
+                "seeAllMissions": "Alle Missies bekijken",
+                "shareOfCredits": "De aandelen zijn van de credits.",
+                "shareOfCost": "De aandelen zijn van de kosten.",
+                "listPrice": "De credits hier volgen de prijslijst. Je saldo wordt belast op basis van de kosten van de provider, dus de twee kunnen verschillen.",
+                "beforeMeters": "{amount} is vastgelegd voordat de uitgaven zo werden gesplitst. Dat bedrag staat in geen van de lijsten hierboven.",
+                "columns": {
+                    "tool": "Tool",
+                    "mission": "Missie",
+                    "meter": "Soort kosten",
+                    "credits": "Credits",
+                    "cost": "Kosten",
+                    "share": "Aandeel",
+                    "calls": "Aanroepen"
+                },
+                "panels": {
+                    "tool": "Per tool",
+                    "mission": "Per Missie",
+                    "meter": "Per soort kosten"
+                },
+                "error": {
+                    "tool": "De uitgaven per tool konden niet worden geladen.",
+                    "mission": "De uitgaven per Missie konden niet worden geladen.",
+                    "meter": "De uitgaven per soort kosten konden niet worden geladen.",
+                    "fullList": "De volledige lijst kon niet worden geladen. De bovenste rijen staan er nog.",
+                    "retry": "Opnieuw proberen"
+                },
+                "tools": {
+                    "search": "Zoeken op het web",
+                    "page": "Pagina’s lezen",
+                    "screenshot": "Screenshots",
+                    "ai": "AI-modellen",
+                    "metrics": "Statistieken",
+                    "connected": "Gekoppelde tools",
+                    "email": "E-mails",
+                    "notification": "Meldingen"
+                },
+                "meters": {
+                    "model": {
+                        "name": "Je eigen accounts bij providers",
+                        "help": "De provider factureert aan jou. Er komt niets bij."
+                    },
+                    "credits": {
+                        "name": "Credits",
+                        "help": "Aanroepen via de accounts van het platform, betaald met je credits."
+                    },
+                    "addon": {
+                        "name": "Extra’s",
+                        "help": "Verzonden e-mails en meldingen. Ze gebruiken nooit credits."
+                    },
+                    "notMeasured": "Niet gemeten: geen aanroepen in deze periode.",
+                    "free": "Uit de cache: {cached, number}. Mislukt: {failed, number}. Geen van beide gebruikt credits.",
+                    "unconfirmed": "Aanroepen waarbij niet duidelijk is wie betaalde: {count, number}."
                 }
             },
             "agentPlugins": {
@@ -7595,6 +8321,172 @@
                 "product": "Ever Works",
                 "integrations": "Integraties",
                 "plugins": "Plug-ins"
+            },
+            "safety": {
+                "title": "Veiligheid",
+                "subtitle": "Wat je agenten zelf mogen doen en wat altijd op jou wacht.",
+                "ownerOnly": "Alleen de eigenaar van de werkruimte kan dit wijzigen.",
+                "retry": "Opnieuw proberen",
+                "safeMode": "Veilige modus: we konden je veiligheidsinstellingen niet lezen, dus alles wat iets verandert stopt voor jou tot het weer lukt. Lezen gaat gewoon door.",
+                "guarantees": {
+                    "title": "Wat het platform afdwingt",
+                    "showMe": "Laat zien",
+                    "caps": "Is een uitgavenlimiet bereikt, dan weigert het platform de uitgave.",
+                    "rungs": "Niets wat een agent doet gaat boven een trede die jij hebt ingesteld.",
+                    "decisions": "Heeft een agent jouw beslissing nodig, dan stopt hij en vraagt hij het je.",
+                    "pause": "Een gepauzeerde agent start geen nieuwe uitvoering, wat zijn instructies ook zeggen.",
+                    "secrets": "De geheime waarden van je verbindingen worden versleuteld opgeslagen en nooit meer getoond."
+                },
+                "ladder": {
+                    "title": "De vertrouwensladder",
+                    "subtitle": "Eén trede tegelijk. Niets klimt vanzelf.",
+                    "notEnforcedNote": "Een startinstelling wordt nog niet afgedwongen. Tot je zelf een trede kiest, doen je agenten dit soort werk zoals nu.",
+                    "heldNote": "Een gestopte actie op een van je computers wacht in Mijn beslissingen en wordt uitgevoerd zodra je haar goedkeurt. Elke andere gestopte actie staat hieronder en wordt later niet vanzelf uitgevoerd.",
+                    "loadError": "We konden de vertrouwensladder niet laden.",
+                    "columnWork": "Wat de agent wil doen",
+                    "columnStatus": "Status",
+                    "states": {
+                        "current": "huidige trede",
+                        "starting": "startinstelling, nog niet afgedwongen",
+                        "available": "beschikbaar",
+                        "notOffered": "niet aangeboden voor dit soort werk",
+                        "aboveLimit": "boven de grens voor dit soort werk",
+                        "narrowOnly": "hier niet beschikbaar, een agent kun je alleen beperken"
+                    },
+                    "statusNever": "Nooit beschikbaar",
+                    "statusStarting": "Nog niet afgedwongen",
+                    "statusWorkspace": "Ingesteld voor deze werkruimte",
+                    "statusDefault": "Startinstelling",
+                    "enforce": "{rung} afdwingen",
+                    "goBack": "Terug naar de startinstelling",
+                    "ready": "Klaar voor een hogere trede",
+                    "cellLabel": "{category}: {rung}, {state}"
+                },
+                "category": {
+                    "readInternal": "Lezen in de werkruimte",
+                    "readExternal": "Op het web surfen",
+                    "writeInternal": "Schrijven in de werkruimte",
+                    "writeDestructive": "Verwijderen zonder kopie",
+                    "messageInternal": "Mijn team een bericht sturen",
+                    "messageExternal": "Mensen buiten de werkruimte mailen",
+                    "publishExternal": "Publiceren of samenvoegen",
+                    "spendMetered": "Credits uitgeven",
+                    "spendCommitment": "Kopen, terugbetalen, geld verplaatsen",
+                    "accessGrant": "De eigen toegang uitbreiden",
+                    "machineRun": "Opdrachten uitvoeren op een computer",
+                    "machineAdmin": "Een computer wijzigen",
+                    "agentFanout": "Agenten inhuren, schema’s instellen"
+                },
+                "categoryHelp": {
+                    "readExternal": "Zoeken, pagina’s openen, schermafbeeldingen maken.",
+                    "writeInternal": "Taken, bestanden en notities maken en wijzigen.",
+                    "writeDestructive": "Iets verwijderen wat niet terug te halen is.",
+                    "messageInternal": "Mensen en agenten in deze werkruimte schrijven.",
+                    "messageExternal": "E-mails en kanaalberichten versturen.",
+                    "publishExternal": "Committen, pull requests openen, uitrollen, samenvoegen.",
+                    "spendMetered": "Credits en betaalde diensten gebruiken, binnen je limieten.",
+                    "spendCommitment": "Er gaat echt geld van je rekening.",
+                    "accessGrant": "Zichzelf meer tools, verbindingen of rechten geven.",
+                    "machineRun": "Sessies en opdrachten op je computers.",
+                    "machineAdmin": "Dingen op je computers installeren, starten, stoppen of instellen.",
+                    "agentFanout": "Agenten maken en terugkerend werk plannen."
+                },
+                "rung": {
+                    "off": "Uit",
+                    "draft": "Concept",
+                    "ask": "Vragen",
+                    "auto": "Automatisch"
+                },
+                "rungHelp": {
+                    "off": "De agent wordt geweigerd. Het gebeurt nooit.",
+                    "draft": "Het stopt, en je ziet wat er zou zijn gebeurd.",
+                    "ask": "Het stopt tot je het goedkeurt.",
+                    "auto": "Het gebeurt zonder het je te vragen."
+                },
+                "promote": {
+                    "title": "‘{category}’ één trede hoger zetten",
+                    "now": "Nu",
+                    "next": "Daarna",
+                    "record": "De afgelopen {days} dagen",
+                    "recordCounts": "Beantwoorde beslissingen: {answered}. Goedgekeurd: {approved}. Afgewezen: {rejected}. Ingetrokken: {withdrawn}.",
+                    "recordOther": "Gestopt door andere regels: {count}.",
+                    "recordMissing": "We konden de resultaten voor dit soort werk niet laden.",
+                    "looksReady": "Dit lijkt klaar. Of het hoger gaat, beslis jij.",
+                    "notReady": "De resultaten laten nog niet zien dat het klaar is. Je kunt het toch hoger zetten.",
+                    "nothingGraduates": "Niets klimt vanzelf. Je kunt het altijd meteen weer lager zetten.",
+                    "typeName": "Typ {name} om te bevestigen:",
+                    "cancel": "Annuleren",
+                    "confirm": "Naar {rung}"
+                },
+                "goBack": {
+                    "title": "De trede van ‘{category}’ intrekken?",
+                    "body": "De startinstelling is {rung} en wordt nog niet afgedwongen. Je agenten doen dit soort werk dan zonder het je te vragen.",
+                    "confirm": "Intrekken"
+                },
+                "refuse": {
+                    "skip": "Eén trede tegelijk. Zet het eerst op {rung} en daarna op {next}, als je het daar hebt gevolgd.",
+                    "ceiling": "Dit soort werk stopt altijd voor een mens. Geen instelling verandert dat.",
+                    "money": "Agenten kopen nooit iets, betalen niets terug en verplaatsen geen geld. Heeft een agent een aankoop nodig, dan vraagt hij het je en doe je die zelf."
+                },
+                "toast": {
+                    "saved": "‘{category}’ staat nu op {rung}.",
+                    "failed": "De trede is niet gewijzigd. Probeer het opnieuw."
+                },
+                "refusals": {
+                    "title": "Wat er is gestopt",
+                    "count": "Gestopt in deze periode: {count}",
+                    "loading": "Laden wat er is gestopt…",
+                    "loadError": "We konden niet laden wat er is gestopt. Je tredes gelden nog steeds.",
+                    "older": "Oudere tonen",
+                    "filterPeriod": "Periode",
+                    "lastDays": "Afgelopen {days} dagen",
+                    "filterRail": "Gestopt door",
+                    "allRails": "Elke regel",
+                    "filterCategory": "Soort werk",
+                    "allCategories": "Elk soort werk",
+                    "filterAgent": "Agent",
+                    "allAgents": "Alle agenten",
+                    "held": "Wacht op jou",
+                    "refused": "Geweigerd",
+                    "openRun": "Uitvoering openen",
+                    "openAgent": "Agent openen",
+                    "many": "{count} keer gestopt op {day}",
+                    "manyHint": "Dit lijkt op een verkeerde instelling of instructie.",
+                    "showStops": "Tonen",
+                    "hideStops": "Verbergen",
+                    "newestStops": "Hier staan alleen de nieuwste {shown} van {count}.",
+                    "noMatch": "Er is niets gestopt dat bij deze filters past.",
+                    "clearFilters": "Filters wissen",
+                    "empty": "Er is de afgelopen {days} dagen niets gestopt.",
+                    "emptyHint": "Meestal betekent dat dat je tredes passen bij hoe je werkt. Het kan ook betekenen dat je agenten niets te doen hebben.",
+                    "openRuns": "Uitvoeringen openen"
+                },
+                "rail": {
+                    "platformStop": "Platformstop",
+                    "workspacePause": "Pauze van de werkruimte",
+                    "scopePause": "Pauze van de agent of missie",
+                    "grants": "Toegang tot tools",
+                    "ladder": "Vertrouwensladder",
+                    "caps": "Uitgavenlimiet",
+                    "rules": "Je regels",
+                    "taxonomy": "Onbekend soort werk"
+                },
+                "reason": {
+                    "platformStopped": "De beheerder van het platform heeft alle agenten gestopt.",
+                    "workspacePaused": "De werkruimte is gepauzeerd.",
+                    "scopePaused": "Deze agent of zijn missie is gepauzeerd.",
+                    "rungOff": "Dit soort werk is uitgeschakeld.",
+                    "rungHeld": "Dit soort werk stopt eerst voor jou.",
+                    "ceilingRefused": "Dit soort werk vraagt altijd een mens.",
+                    "capReached": "Er is een uitgavenlimiet bereikt.",
+                    "grantDenied": "De agent heeft geen toegang tot deze tool.",
+                    "ruleBlocked": "Een van je regels heeft het geblokkeerd.",
+                    "policyRefused": "Een beleid van de werkruimte heeft het geweigerd.",
+                    "unclassifiedAction": "We konden niet bepalen wat voor soort werk dit is.",
+                    "instructionWideningAttempt": "Een instructie beweerde blijvende toestemming te hebben. Dat veranderde niets.",
+                    "nonHumanActor": "Een API-sleutel of automatisering probeerde deze instellingen te wijzigen. Dat kan alleen iemand die is ingelogd.",
+                    "safeMode": "De veilige modus stond aan, dus het stopte voor jou."
+                }
             }
         },
         "stats": {
@@ -7625,7 +8517,7 @@
                 },
                 "schedulePaused": {
                     "title": "Planning gepauzeerd",
-                    "subtitle": "“{name}” gepauzeerd na herhaalde fouten"
+                    "subtitle": "“{name}” is gepauzeerd en de laatste uitvoering is mislukt"
                 },
                 "generationFailed": {
                     "title": "Generatie mislukt",
@@ -7934,7 +8826,8 @@
                     "deploy": "Work deployen",
                     "tasks": "Taken voor dit Work",
                     "pullRequests": "Openstaande pull requests in de repositories van dit Work, met de review van de agent",
-                    "builds": "Container-images gebouwd vanuit je repository"
+                    "builds": "Container-images gebouwd vanuit je repository",
+                    "homePage": "De tekst van de startpagina bewerken"
                 },
                 "tasks": "Taken",
                 "posts": "Berichten",
@@ -7942,7 +8835,8 @@
                 "articles": "Artikelen",
                 "products": "Producten",
                 "pullRequests": "Pull requests",
-                "builds": "Builds"
+                "builds": "Builds",
+                "homePage": "Startpagina"
             },
             "members": {
                 "title": "Teamleden",
@@ -8021,6 +8915,20 @@
                 "errors": {
                     "updateFailed": "Kon rol van lid niet bijwerken.",
                     "removeFailed": "Kon lid niet verwijderen."
+                }
+            },
+            "leave": {
+                "menu": "Meer acties voor dit Work",
+                "action": "Dit Work verlaten",
+                "title": "{name} verlaten?",
+                "description": "Je verliest de toegang tot dit Work en het verdwijnt uit je lijst. Er wordt niets in verwijderd. Alleen met een nieuwe uitnodiging van de eigenaar of een beheerder kom je terug.",
+                "confirm": "Work verlaten",
+                "cancel": "Annuleren",
+                "success": "Je hebt {name} verlaten.",
+                "errors": {
+                    "owner": "Je bent de eigenaar van dit Work en kunt het daarom niet verlaten. Draag het eerst over aan iemand anders.",
+                    "notMember": "Je bent geen lid meer van dit Work. Open je lijst met Works om te zien waar je nog toegang toe hebt.",
+                    "failed": "Je kon dit Work niet verlaten. Probeer het opnieuw."
                 }
             },
             "schedule": {
@@ -8533,6 +9441,36 @@
                 "updateFailed": "Kon item niet bijwerken",
                 "updateError": "Er is een fout opgetreden bij het bijwerken van het item",
                 "updateItem": "Item bijwerken",
+                "selectSeveral": {
+                    "start": "Meerdere selecteren",
+                    "stop": "Stoppen met selecteren",
+                    "selected": "Geselecteerd: {count}",
+                    "selectShown": "Alles wat getoond wordt selecteren ({count})",
+                    "clear": "Selectie wissen",
+                    "selectItem": "{name} selecteren",
+                    "feature": "Uitlichten",
+                    "unfeature": "Niet meer uitlichten",
+                    "running": "{done} van {total} klaar. Blijf op deze pagina tot alles klaar is.",
+                    "deleteTitle": "De geselecteerde items verwijderen ({count})",
+                    "deleteDescription": "Deze items worden uit de datarepository gehaald, elk in een eigen commit.",
+                    "deleteConfirm": "Items verwijderen ({count})",
+                    "deleted": "Verwijderde items: {count}",
+                    "featured": "Uitgelichte items: {count}",
+                    "unfeatured": "Niet langer uitgelichte items: {count}",
+                    "failed": "Konden niet worden gewijzigd: {count}. Ze zijn nog geselecteerd, dus u kunt het opnieuw proberen.",
+                    "notChanged": "Items die niet konden worden gewijzigd: {count}"
+                },
+                "editDetails": {
+                    "title": "Gegevens bewerken",
+                    "description": "Verbeter de naam, de tekst, de categorieën, de link, het merk of de afbeeldingen. Het adres van de pagina blijft hetzelfde, dus links ernaartoe blijven werken.",
+                    "required": "Vul dit veld in.",
+                    "addImage": "Afbeelding toevoegen",
+                    "removeImage": "Afbeelding {url} verwijderen"
+                },
+                "collectionField": {
+                    "label": "Verzameling",
+                    "none": "Geen verzameling"
+                },
                 "loadingMore": "Meer laden… ({current} van {total})",
                 "addModal": {
                     "title": "Nieuw item toevoegen",
@@ -8595,6 +9533,36 @@
                         "invalidImageUrl": "Voer een geldige afbeeldings-URL in",
                         "requiredFields": "Vul alle vereiste velden in"
                     }
+                },
+                "addEntry": {
+                    "titleLabel": "Titel",
+                    "shortDescription": "Korte beschrijving",
+                    "shortDescriptionPlaceholder": "Een of twee zinnen voor lijsten en zoekresultaten",
+                    "link": "Bronlink (optioneel)",
+                    "linkHelp": "Laat dit leeg om het adres van de pagina op je eigen site te gebruiken. Met een link kun je ook gegevens ophalen en een schermafbeelding maken.",
+                    "bodyHelp": "Als dit leeg is, toont de pagina de titel en de korte beschrijving. Ondersteunt GitHub-Flavoured Markdown.",
+                    "posts": {
+                        "title": "Nieuw bericht toevoegen",
+                        "submit": "Bericht toevoegen",
+                        "titlePlaceholder": "Voer de titel van het bericht in"
+                    },
+                    "pages": {
+                        "title": "Nieuwe pagina toevoegen",
+                        "submit": "Pagina toevoegen",
+                        "titlePlaceholder": "Voer de titel van de pagina in"
+                    },
+                    "articles": {
+                        "title": "Nieuw artikel toevoegen",
+                        "submit": "Artikel toevoegen",
+                        "titlePlaceholder": "Voer de titel van het artikel in"
+                    }
+                },
+                "price": {
+                    "label": "Prijs (optioneel)",
+                    "placeholder": "{amount}",
+                    "help": "Wordt getoond zoals je hem schrijft, bijvoorbeeld {amount}. ‘Price on request’ kan ook. Maximaal 40 tekens.",
+                    "edit": "Prijs bewerken",
+                    "editDescription": "De winkel toont deze prijs bij het product. Laat het veld leeg om de prijs te verwijderen."
                 },
                 "editDisplay": "Weergave bewerken",
                 "editDisplayDescription": "Schakel uitgelichte status in/uit en stel weergavevolgorde in.",
@@ -8870,6 +9838,7 @@
                         "update": "Bestaande items bijwerken",
                         "skipHint": "Dubbele rijen die worden overgeslagen: {count}",
                         "updateHint": "Bestaande items die worden overschreven: {count}",
+                        "updateKeeps": "Wat geen kolom in het bestand heeft, blijft zoals het is. Een lege cel haalt de waarde weg.",
                         "status": "Standaardstatus voor nieuwe items",
                         "pending": "In afwachting",
                         "published": "Gepubliceerd",
@@ -10390,11 +11359,14 @@
                 "inherited": {
                     "bannerLabel": "Melding voor overgenomen document",
                     "bannerTitle": "Overgenomen van organisatie",
-                    "bannerDescription": "Dit document is eigendom van je organisatie en is hier alleen-lezen. Overschrijf lokaal om een bewerkbare kopie in dit Work te forken.",
-                    "overrideCta": "Lokaal overschrijven",
-                    "overrideCtaBusy": "Forken…",
+                    "bannerDescription": "Dit document is van je organisatie en kan hier alleen worden gelezen. Overschrijf het om je eigen versie voor dit Work te schrijven.",
+                    "overrideCta": "Overschrijven in dit Work",
+                    "overrideCtaBusy": "Kopiëren…",
                     "overrideCtaPendingTooltip": "Beschikbaar zodra de overschrijfactie wordt geleverd in rij 38d",
-                    "overrideErrorFallback": "Het overgenomen document kon niet worden geforkt. Probeer opnieuw of vernieuw de pagina."
+                    "overrideErrorFallback": "Het document kon niet naar dit Work worden gekopieerd. Probeer het opnieuw of laad de pagina opnieuw.",
+                    "viewerDescription": "Dit document is van je organisatie en kan hier alleen worden gelezen.",
+                    "badge": "Overgenomen",
+                    "loadFailed": "De documenten van je organisatie konden niet worden geladen. Laad de pagina opnieuw om het nog eens te proberen."
                 },
                 "status": {
                     "draft": "Concept",
@@ -10567,7 +11539,7 @@
                     "historyComingSoon": "De weergave van de Git-geschiedenis komt in de volgende kennisbankrelease."
                 },
                 "addDoc": {
-                    "button": "+ Toevoegen",
+                    "button": "Nieuw document",
                     "title": "Nieuw document maken",
                     "subtitle": "Kies een klasse, geef het document een naam, voeg een optionele beschrijving en tags toe. De editor opent na maken.",
                     "classLabel": "Klasse",
@@ -10862,6 +11834,40 @@
                     "citations": "{count}x geciteerd",
                     "total": "Keren opgehaald in de afgelopen {days} dagen: {count}",
                     "close": "Sluiten"
+                },
+                "starters": {
+                    "heading": "Schrijf op wat dit Work moet weten",
+                    "lead": "Kies een onderwerp. Het document opent met een korte opzet om in te vullen.",
+                    "brand": {
+                        "title": "Leg je merkstem vast",
+                        "text": "Hoe je wilt klinken: een paar regels en voorbeelden.",
+                        "documentTitle": "Merkstem",
+                        "outline": "## Zo klinken wij\n\n## Woorden die we gebruiken\n\n## Woorden die we vermijden\n"
+                    },
+                    "legal": {
+                        "title": "Voeg je juridische tekst toe",
+                        "text": "Teksten die precies zo moeten verschijnen, zoals een disclaimer.",
+                        "documentTitle": "Juridische tekst",
+                        "outline": "## Uitsluiting van aansprakelijkheid\n\n## Bedrijfsgegevens\n"
+                    },
+                    "personas": {
+                        "title": "Beschrijf je kopers",
+                        "text": "Voor wie je schrijft en wat zij willen weten.",
+                        "documentTitle": "Onze kopers",
+                        "outline": "## Wie ze zijn\n\n## Wat ze nodig hebben\n\n## Wat hen tegenhoudt om te kopen\n"
+                    },
+                    "glossary": {
+                        "title": "Maak een lijst van je termen",
+                        "text": "Namen en termen die altijd op dezelfde manier geschreven moeten worden.",
+                        "documentTitle": "Woordenlijst",
+                        "outline": "## Termen die we gebruiken\n\n## Termen die we vermijden\n"
+                    },
+                    "style": {
+                        "title": "Bepaal je schrijfstijl",
+                        "text": "Regels voor grammatica, werkwoordstijd en opmaak voor elke tekst.",
+                        "documentTitle": "Schrijfstijl",
+                        "outline": "## Grammatica en werkwoordstijd\n\n## Opmaak\n"
+                    }
                 }
             },
             "runsSummary": {
@@ -11972,6 +12978,139 @@
                 "bodyNoAgent": "Een agent gaat ermee aan de slag. Er start een agentrun; runs worden aan je workspace gefactureerd.",
                 "start": "Starten",
                 "cancel": "Annuleren"
+            },
+            "homePage": {
+                "title": "Startpagina",
+                "subtitle": "De tekst op de startpagina en de pagina Over ons van deze site.",
+                "loading": "Tekst van de startpagina laden…",
+                "readOnly": "U kunt deze tekst lezen, maar niet wijzigen. Vraag een beheerder van dit Work om de rol Redacteur.",
+                "createPullRequest": "Pull request maken",
+                "createPullRequestHelp": "Uw wijziging wacht in een pull request. De site blijft zoals hij is tot u die samenvoegt.",
+                "save": "Opslaan",
+                "propose": "Opslaan als pull request",
+                "saved": "Opgeslagen. Een gepubliceerde site toont de nieuwe tekst na de volgende build.",
+                "pullRequest": {
+                    "opened": "Uw wijziging staat in pull request #{number}. Deze pagina toont de gepubliceerde tekst tot u die samenvoegt.",
+                    "view": "Pull request openen"
+                },
+                "sections": {
+                    "site": "Site",
+                    "hero": "Bovenkant van de pagina",
+                    "features": "Functies",
+                    "steps": "Stappen",
+                    "testimonials": "Klantervaringen",
+                    "pricing": "Abonnementen",
+                    "faq": "Vragen en antwoorden",
+                    "finalCta": "Afsluitende oproep tot actie",
+                    "about": "Pagina Over ons"
+                },
+                "entries": {
+                    "feature": "Functie {number}",
+                    "step": "Stap {number}",
+                    "testimonial": "Klantervaring {number}",
+                    "plan": "Abonnement {number}",
+                    "question": "Vraag {number}",
+                    "value": "Waarde {number}"
+                },
+                "actions": {
+                    "moveUp": "{name} omhoog verplaatsen",
+                    "moveDown": "{name} omlaag verplaatsen",
+                    "remove": "{name} verwijderen",
+                    "add": {
+                        "feature": "Functie toevoegen",
+                        "step": "Stap toevoegen",
+                        "testimonial": "Klantervaring toevoegen",
+                        "plan": "Abonnement toevoegen",
+                        "question": "Vraag toevoegen",
+                        "value": "Waarde toevoegen"
+                    }
+                },
+                "fields": {
+                    "siteName": "Naam van de site",
+                    "tagline": "Slogan",
+                    "siteDescription": "Beschrijving",
+                    "siteAuthor": "Auteur",
+                    "badge": "Badge",
+                    "headline": "Kop",
+                    "highlight": "Gemarkeerd deel",
+                    "subtitle": "Ondertitel",
+                    "primaryButton": "Hoofdknop",
+                    "secondaryButton": "Tweede knop",
+                    "buttonLabel": "Tekst van de knop",
+                    "buttonLink": "Link",
+                    "eyebrow": "Kleine kop",
+                    "title": "Titel",
+                    "description": "Beschrijving",
+                    "icon": "Pictogram",
+                    "quote": "Citaat",
+                    "quoteAuthor": "Naam",
+                    "role": "Functietitel",
+                    "planName": "Naam van het abonnement",
+                    "price": "Prijs",
+                    "period": "Factureringsperiode",
+                    "planFeatures": "Wat is inbegrepen",
+                    "planButton": "Knop",
+                    "highlighted": "Dit abonnement uitlichten",
+                    "question": "Vraag",
+                    "answer": "Antwoord",
+                    "aboutText": "Tekst"
+                },
+                "help": {
+                    "siteDescription": "Een of twee zinnen over de site, voor zoekmachines en gedeelde links.",
+                    "badge": "Een korte regel boven de kop. Laat leeg om deze te verbergen.",
+                    "highlight": "Het deel van de kop dat opvalt.",
+                    "secondaryButton": "Laat beide velden leeg om maar één knop te tonen.",
+                    "eyebrow": "Een korte regel boven de titel.",
+                    "period": "Bijvoorbeeld: per maand.",
+                    "planFeatures": "Eén per regel.",
+                    "planButton": "Laat beide velden leeg om de gebruikelijke knop van de site te gebruiken.",
+                    "aboutText": "Laat een lege regel tussen alinea’s."
+                },
+                "icons": {
+                    "none": "Geen pictogram",
+                    "Zap": "Bliksem",
+                    "ShieldCheck": "Schild",
+                    "Sparkles": "Fonkeling",
+                    "BarChart3": "Grafiek",
+                    "Puzzle": "Puzzelstuk",
+                    "Headphones": "Koptelefoon"
+                },
+                "problems": {
+                    "required": "Vul dit in.",
+                    "buttonIncomplete": "Vul zowel de tekst van de knop als de link in.",
+                    "unsafeLink": "Vul een pagina van de site in, zoals /contact, of een adres dat begint met https://."
+                },
+                "empty": {
+                    "title": "Nog geen tekst voor de startpagina",
+                    "body": "Genereer eerst de site. Daarna verschijnt de tekst hier, klaar om te bewerken.",
+                    "generate": "Naar het tabblad Worker"
+                },
+                "failed": {
+                    "title": "De tekst van de startpagina kon niet worden geladen",
+                    "retry": "Opnieuw proberen"
+                },
+                "leave": {
+                    "title": "Verlaten zonder op te slaan?",
+                    "body": "Uw wijzigingen in de tekst van de startpagina zijn niet opgeslagen.",
+                    "stay": "Op deze pagina blijven",
+                    "leave": "Verlaten zonder op te slaan"
+                },
+                "conflict": {
+                    "title": "De tekst is gewijzigd sinds u hem opende",
+                    "body": "Iemand anders heeft hem opgeslagen of een run heeft hem opnieuw geschreven. Van u is niets opgeslagen. Kopieer uw tekst om hem te bewaren, laad daarna de andere versie en voeg uw wijzigingen daaraan toe.",
+                    "keepEditing": "Verder bewerken",
+                    "copyMine": "Mijn tekst kopiëren",
+                    "copied": "Uw tekst is gekopieerd.",
+                    "copyFailed": "Uw tekst kon niet worden gekopieerd. Selecteer hem in het formulier en kopieer hem daar.",
+                    "loadTheirs": "Andere versie laden"
+                },
+                "errors": {
+                    "unreadable": "Het bestand site.yml in de datarepository is geen geldige YAML. Corrigeer het bestand en probeer het opnieuw.",
+                    "notGenerated": "Er is nog geen tekst voor de startpagina. Genereer eerst de site.",
+                    "invalid": "Een van de teksten is te lang of een link is niet toegestaan. Corrigeer dit en sla opnieuw op.",
+                    "withheld": "Er is geen pull request geopend omdat de controles van dit Work niet zijn geslaagd. Uw wijziging staat op de branch {branch} van de datarepository.",
+                    "noAnswer": "Er kwam geen antwoord, dus uw tekst is misschien niet opgeslagen. Sla hem opnieuw op."
+                }
             }
         },
         "newPage": {
@@ -13324,8 +14463,8 @@
             "subtitle": "Onomkeerbare en destructieve acties",
             "export": {
                 "title": "Je gegevens exporteren",
-                "subtitle": "Download al je Works, items en instellingen",
-                "action": "Gegevens exporteren (Binnenkort beschikbaar)"
+                "subtitle": "Download je accountgegevens inclusief Works, plug-in-instellingen en profielinformatie als een JSON-bestand.",
+                "action": "Gegevens exporteren"
             },
             "delete": {
                 "title": "Account verwijderen",
@@ -13345,7 +14484,9 @@
                 "deleting": "Verwijderen...",
                 "cancel": "Annuleren",
                 "emailLinkHint": "Liever bevestigen via e-mail, of kun je niet meer inloggen?",
-                "emailLinkAction": "Ontvang een verwijderlink via e-mail"
+                "emailLinkAction": "Ontvang een verwijderlink via e-mail",
+                "exportHint": "Wil je eerst een kopie?",
+                "exportAction": "Exporteer je gegevens"
             },
             "messages": {
                 "confirmEmail": "Voer je e-mail correct in om te bevestigen",
@@ -13354,6 +14495,15 @@
                 "unexpectedError": "Er is een onverwachte fout opgetreden",
                 "previewFailed": "Er kon niet worden geladen wat er wordt verwijderd. Je kunt het account nog steeds verwijderen.",
                 "billingCancelFailed": "We konden je abonnement niet opzeggen bij de betaalprovider, dus er is niets verwijderd. Probeer het over een paar minuten opnieuw."
+            },
+            "backupBanner": {
+                "loading": "Je laatste back-up wordt opgezocht…",
+                "loadError": "We konden niet nagaan wanneer je laatste back-up is gemaakt.",
+                "lastBackup": "Laatste back-up: {relativeTime}",
+                "fileGone": "Het bestand van die back-up staat niet meer op onze servers.",
+                "takeOneFirst": "Alles hieronder is definitief. Maak eerst een back-up.",
+                "noBackup": "Je hebt nog nooit een back-up van deze werkruimte gemaakt. Alles hieronder is definitief.",
+                "action": "Back-up maken"
             }
         },
         "aiChat": {
@@ -13579,6 +14729,11 @@
                 "budgetRefused": "{agent} heeft niet geantwoord: de uitgavenlimiet van de agent voor deze periode is bereikt.",
                 "openCaps": "Limieten openen"
             },
+            "accountBudget": {
+                "stopped": "Je account heeft de maandelijkse uitgavenlimiet van {cap} bereikt, dus AI-aanroepen staan stil tot volgende maand. Verhoog de limiet of sta overschrijding toe om nu door te gaan.",
+                "openSetting": "Accountbudgetten openen",
+                "noReply": "{agent} heeft niet geantwoord: je account heeft de maandelijkse uitgavenlimiet bereikt."
+            },
             "panel": {
                 "back": "Terug",
                 "switch": "Wisselen",
@@ -13598,6 +14753,7 @@
             "mentions": {
                 "noMatch": "Geen agent of teamgenoot komt overeen met \"{query}\".",
                 "noMatchHint": "Typ verder, of druk op Esc om het als tekst te laten staan.",
+                "loadFailed": "De namen konden niet worden geladen.",
                 "pickerHint": "↑↓ verplaatsen · ↵ invoegen · Esc ✕",
                 "pickerLabel": "Agenten en teamgenoten om te vermelden",
                 "loading": "Zoeken…",
@@ -13789,6 +14945,10 @@
                     "noData": "Er zijn nog geen gegevens voor dit rapport.",
                     "needsWork": "Voor welk Work moet dit rapport zijn?"
                 }
+            },
+            "olderChats": {
+                "show": "Oudere gesprekken tonen",
+                "failed": "Oudere gesprekken konden niet worden geladen."
             }
         },
         "plugins": {
@@ -14460,6 +15620,14 @@
                 "resourceDetachFailed": "De bron kon niet worden verwijderd"
             }
         },
+        "listLoadFailed": {
+            "works": "Je Works konden niet worden geladen.",
+            "agents": "Je Agenten konden niet worden geladen.",
+            "teams": "Je teams konden niet worden geladen.",
+            "orgChart": "Het organogram kon niet worden geladen.",
+            "templates": "De sjablonen konden niet worden geladen.",
+            "hint": "Er is niets verloren gegaan. Probeer het over een ogenblik opnieuw."
+        },
         "orgChartPage": {
             "title": "Organogram",
             "subtitle": "Teams, Agenten en leden van deze organisatie.",
@@ -14550,6 +15718,12 @@
             "lastNotTracked": "Niet vastgelegd voor deze bron",
             "lastSkipped": "Overgeslagen",
             "lastSkippedHint": "De laatste geplande run is overgeslagen: er staan nog te veel eerdere runs van deze planning open.",
+            "failures": {
+                "pausedAfter": "{count, plural, one {Gepauzeerd na # mislukte uitvoering. Los het op en hervat het schema daarna.} other {Gepauzeerd na # mislukte uitvoeringen op rij. Los het op en hervat het schema daarna.}}",
+                "inARow": "{count, plural, one {# keer mislukt} other {# keer op rij mislukt}}",
+                "willPause": "{count, plural, one {Het pauzeert zichzelf na # mislukte uitvoering.} other {Het pauzeert zichzelf na # mislukte uitvoeringen op rij.}}",
+                "lastError": "Laatste fout:"
+            },
             "loadMore": "Meer laden",
             "loading": "Planningen laden…",
             "showingRange": "{shown} van {total} weergegeven",
@@ -14562,6 +15736,7 @@
                 "edit": "Bewerken",
                 "duplicate": "Dupliceren",
                 "reassign": "Toewijzen aan een andere agent…",
+                "moveToComputer": "Verplaatsen naar een andere computer…",
                 "openTask": "Taak openen",
                 "openAgent": "Agent openen",
                 "openMission": "Missie openen",
@@ -14583,7 +15758,8 @@
                 "noAuthoredForm": "Deze planning heeft geen zelfgemaakte versie om te kopiëren of te verplaatsen",
                 "notAvailableYet": "Nog niet beschikbaar voor deze planning",
                 "nodeOffline": "De computer is offline",
-                "consentMissing": "De computer is niet gestart met --manage"
+                "consentMissing": "De computer is niet gestart met --manage",
+                "runsOnComputer": "Hij draait als sessie op een computer en blijft daarom bij de agent van die computer"
             },
             "nextReasons": {
                 "paused": "Gepauzeerd: de frequentie blijft bewaard",
@@ -14604,6 +15780,7 @@
             "health": {
                 "ok": "OK",
                 "neverRuns": "DRAAIT NOOIT",
+                "failing": "MISLUKT",
                 "badgeLabel": "Gezondheid: {status}",
                 "bannerCount": "{count, plural, one {# planning zal nooit draaien.} other {# planningen zullen nooit draaien.}}",
                 "reviewAndFix": "Bekijken",
@@ -14654,6 +15831,7 @@
             "resumeToast": "Hervat. De planning start weer op de gebruikelijke momenten.",
             "pauseFailed": "Deze planning kon niet worden gepauzeerd. Er is niets gewijzigd.",
             "resumeFailed": "Deze planning kon niet worden hervat. Er is niets gewijzigd.",
+            "noAnswer": "Er kwam geen antwoord. Laad de pagina opnieuw om te zien of het gelukt is.",
             "missionPause": {
                 "confirmTitle": "De hele missie “{name}” pauzeren?",
                 "confirmBody": "Deze frequentie hoort bij de missie. Als je die pauzeert, pauzeer je dus de missie zelf. De missie draagt dan geen nieuwe ideeën meer aan en levert daardoor ook geen nieuw werk meer op.",
@@ -14661,6 +15839,23 @@
                 "openMissionInstead": "Missie openen",
                 "confirm": "Missie pauzeren",
                 "cancel": "Annuleren"
+            },
+            "duplicateCopy": {
+                "done": "Gekopieerd als \"{name}\". De kopie blijft gepauzeerd tot je hem hervat.",
+                "open": "Kopie openen",
+                "failed": "Deze planning kon niet worden gekopieerd. Er is niets gewijzigd."
+            },
+            "reassignDialog": {
+                "title": "\"{name}\" opnieuw toewijzen",
+                "body": "De agent die je kiest voert deze planning vanaf nu uit en vervangt de vorige agent. De instructies, de frequentie en de volgende uitvoering blijven gelijk.",
+                "current": "Huidige agent: {agent}",
+                "label": "Nieuwe agent",
+                "choose": "Kies een agent",
+                "confirm": "Opnieuw toewijzen",
+                "cancel": "Annuleren",
+                "done": "Opnieuw toegewezen. De frequentie en instructies blijven bewaard.",
+                "failed": "Deze planning kon niet opnieuw worden toegewezen. Er is niets gewijzigd.",
+                "archived": "Deze agent is gearchiveerd. Kies een andere."
             },
             "degraded": {
                 "sourceFailed": "Sommige planningen konden niet worden geladen: {sources}. Al het andere wordt weergegeven.",
@@ -15498,6 +16693,9 @@
                 "waitingDays": "wacht al {count} d",
                 "blocking": "houdt werk tegen",
                 "open": "Openen",
+                "answering": "Antwoord wordt verzonden…",
+                "answerGroup": "Je antwoord op: {title}",
+                "answerFailed": "Je antwoord is niet verzonden. Probeer het opnieuw of open de beslissing.",
                 "emptyTitle": "Er wacht nu niets op je.",
                 "emptyBody": "Je agenten leggen je alles voor wat ze niet zelf kunnen beslissen."
             },
@@ -15826,6 +17024,189 @@
             "empty": "De lijst is nog leeg. Voeg hierboven een pakket toe.",
             "confirmRemove": "\"{name}\" uit de lijst met toegestane plug-ins verwijderen?",
             "changeFailed": "De lijst met toegestane plug-ins kon niet worden gewijzigd. Probeer het opnieuw."
+        },
+        "notificationsPage": {
+            "title": "Meldingen",
+            "subtitle": "Alles waarover je een melding kreeg, nieuwste eerst.",
+            "openAll": "Alle meldingen",
+            "filter": {
+                "label": "Tonen",
+                "all": "Alle",
+                "unread": "Ongelezen"
+            },
+            "category": {
+                "label": "Categorie",
+                "all": "Alle categorieën",
+                "generation": "Generatie",
+                "agent": "Agenten",
+                "task": "Taken",
+                "ai_credits": "AI-credits",
+                "subscription": "Abonnement",
+                "security": "Beveiliging",
+                "digest": "Activiteitenoverzichten",
+                "system": "Systeem"
+            },
+            "markRead": "Markeren als gelezen",
+            "showOlder": "Oudere tonen",
+            "loadFailed": "Je meldingen konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
+            "olderFailed": "Oudere meldingen konden niet worden geladen. Probeer het opnieuw.",
+            "tryAgain": "Opnieuw proberen",
+            "markReadFailed": "De melding kon niet als gelezen worden gemarkeerd. Probeer het opnieuw.",
+            "markAllReadFailed": "De meldingen konden niet als gelezen worden gemarkeerd. Probeer het opnieuw.",
+            "empty": {
+                "all": "Nog geen meldingen.",
+                "filtered": "Geen meldingen voor dit filter.",
+                "showAll": "Alle meldingen tonen"
+            }
+        },
+        "getSetUp": {
+            "title": "Aan de slag",
+            "done": "Klaar",
+            "notForMe": "Niets voor mij",
+            "undo": "Ongedaan maken",
+            "couldNotCheck": "Controleren lukte niet",
+            "waitingOnAdmin": "Wacht op een beheerder",
+            "nothingToApprove": "Nog niets om goed te keuren",
+            "close": "Sluiten",
+            "hide": "Verbergen",
+            "hidden": "Verborgen. Via Hulp haal je het terug.",
+            "actionFailed": "Dat lukte niet. Probeer het opnieuw.",
+            "counter": "{done} van {total}",
+            "counterSkipped": "{done} van {total} · {skipped} overgeslagen",
+            "allDone": "Alles klaar",
+            "completedLine": "Mooi, je bent er klaar voor.",
+            "dismiss": "Sluiten",
+            "failedLabel": "de voortgang van je installatie",
+            "milestones": {
+                "connectProvider": {
+                    "title": "Koppel je AI-provider",
+                    "sub": "Zodat je agenten kunnen nadenken.",
+                    "action": "Provider koppelen"
+                },
+                "meetAgents": {
+                    "title": "Maak kennis met je agenten",
+                    "sub": "Een klein team, op basis van wat je doet.",
+                    "action": "Mijn agenten instellen"
+                },
+                "shipTask": {
+                    "title": "Rond je eerste taak af",
+                    "sub": "Geef een agent iets kleins en zie het af komen.",
+                    "action": "Taak aanmaken"
+                },
+                "resolveDecision": {
+                    "title": "Beantwoord je eerste beslissing",
+                    "sub": "Je agenten vragen het voordat ze iets riskants doen.",
+                    "action": "Beslissingen openen"
+                },
+                "scheduleJob": {
+                    "title": "Zet één klus op de planning",
+                    "sub": "Zodat er iets loopt zonder jou.",
+                    "action": "Planningen openen"
+                }
+            }
+        },
+        "sharing": {
+            "title": "Delen",
+            "subtitle": "Publiceer een alleen-lezen weergave van deze workspace. Je hebt geen account nodig om die te lezen.",
+            "live": "Live",
+            "noOrganization": "Maak via de werkruimtekiezer een organisatie, dan kun je het bord ervan delen.",
+            "preview": "Bekijken als bezoeker",
+            "turnOn": "Delen inschakelen",
+            "turnOff": "Delen uitschakelen",
+            "regenerate": "Link opnieuw genereren",
+            "cancel": "Annuleren",
+            "retry": "Opnieuw proberen",
+            "off": {
+                "title": "Delen staat uit",
+                "body": "Zet het aan en je krijgt één link. Iedereen die hem opent, ziet je takenbord live bijwerken, en verder niets tot jij anders beslist.",
+                "olderLink": "Je link blijft bewaard. Hij werkt weer zodra je delen inschakelt."
+            },
+            "seen": {
+                "title": "Bezoekers zien",
+                "board": "Takenbord",
+                "agents": "Agenten en hun status",
+                "recent": "Recente activiteit"
+            },
+            "neverSeen": {
+                "title": "Bezoekers zien nooit",
+                "chat": "Chat en berichten",
+                "decisions": "Mijn beslissingen",
+                "runs": "Runs, bonnen en kosten",
+                "memory": "E-mail, Memory en instellingen",
+                "names": "Namen van mensen"
+            },
+            "link": {
+                "label": "Deellink",
+                "copy": "Kopiëren",
+                "copied": "Link gekopieerd",
+                "copyFailed": "De link kon niet worden gekopieerd. Selecteer en kopieer hem zelf.",
+                "replaced": "Je nieuwe link is klaar. De oude werkt niet meer.",
+                "unreadable": "Je link kon niet worden gelezen. Genereer hem opnieuw om een nieuwe te krijgen.",
+                "created": "Gemaakt op {date}",
+                "regenerated": "Opnieuw gegenereerd op {date}",
+                "notOpened": "Nog niet geopend",
+                "opened": "{count, plural, one {# keer geopend} other {# keer geopend}}",
+                "lastOpened": "Laatst geopend: {time}"
+            },
+            "published": {
+                "title": "Wat er gepubliceerd is",
+                "board": "Takenbord",
+                "boardHelp": "Kolommen, kaarten, agenten, recente activiteit",
+                "knowledge": "Kennisbibliotheek",
+                "knowledgeHelp": "Documenten die je kiest, in een lijst en doorzoekbaar",
+                "nothing": "Er is nu niets gepubliceerd, dus je link meldt dat hij niet meer actief is."
+            },
+            "search": {
+                "title": "Zoekmachines",
+                "blocked": "Geblokkeerd",
+                "blockedHelp": "We vragen zoekmachines om weg te blijven.",
+                "allowed": "Toegestaan",
+                "allowedHelp": "Deze pagina kan in zoekresultaten verschijnen."
+            },
+            "readOnly": {
+                "notice": "Alleen de eigenaar van de workspace kan delen wijzigen.",
+                "on": "Delen staat aan.",
+                "off": "Delen staat uit.",
+                "boardPublished": "Het takenbord is gepubliceerd, de kennisbibliotheek niet.",
+                "nothingPublished": "Er is nu niets gepubliceerd.",
+                "searchAllowed": "Zoekmachines zijn toegestaan.",
+                "searchBlocked": "Zoekmachines zijn geblokkeerd."
+            },
+            "questions": {
+                "turnOn": {
+                    "title": "Delen inschakelen?",
+                    "body": "Iedereen met de link kan zonder account de titels en labels van je taken, de namen van je agenten en je recente activiteit lezen.",
+                    "olderLink": "De link die je eerder deelde, werkt dan weer."
+                },
+                "turnOff": {
+                    "title": "Delen uitschakelen?",
+                    "body": "De link werkt meteen niet meer. Hij blijft bewaard en werkt weer zodra je delen inschakelt."
+                },
+                "regenerate": {
+                    "title": "De deellink opnieuw genereren?",
+                    "body": "De huidige link werkt meteen niet meer. Iedereen die hem kreeg, in een bericht, een document of een e-mail, ziet dat hij niet meer actief is. Dit kan niet ongedaan worden gemaakt."
+                },
+                "allowSearch": {
+                    "title": "Zoekmachines deze pagina laten indexeren?",
+                    "body": "Je takenbord kan voor iedereen in zoekresultaten gaan verschijnen.",
+                    "action": "Zoekmachines toestaan"
+                },
+                "blockSearch": {
+                    "title": "Zoekmachines blokkeren?",
+                    "body": "Ze bewaren misschien een kopie van wat ze al hebben gezien. Genereer de link opnieuw als je met een schone lei wilt beginnen.",
+                    "action": "Zoekmachines blokkeren"
+                }
+            },
+            "previewBanner": {
+                "on": "Voorbeeld: dit ziet een bezoeker.",
+                "off": "Voorbeeld: dit gaat een bezoeker zien. Delen staat uit."
+            },
+            "errors": {
+                "load": "Je deelinstellingen konden niet worden geladen.",
+                "save": "De wijziging kon niet worden opgeslagen. Probeer het opnieuw.",
+                "preview": "Het voorbeeld kon niet worden geladen.",
+                "outOfDate": "De link was al vervangen in een ander venster. Dit is de huidige."
+            }
         }
     },
     "layout": {
@@ -16263,6 +17644,13 @@
             "typeMismatch": "De inhoud van dit bestand past niet bij het type.",
             "empty": "Dit bestand is leeg."
         },
+        "agentFileHints": {
+            "task": "Agenten die aan deze taak werken, kunnen de invoerbestanden lezen.",
+            "mission": "Agenten die aan taken van deze Missie werken, kunnen deze bestanden lezen.",
+            "idea": "Agenten die aan taken van dit Idee werken, kunnen deze bestanden lezen.",
+            "agent": "Deze Agent kan deze bestanden lezen tijdens het werk.",
+            "ownComputer": "Een run op een van je eigen computers krijgt alleen de namen."
+        },
         "recordEdit": {
             "titleLabel": "Titel",
             "descriptionLabel": "Beschrijving",
@@ -16390,6 +17778,15 @@
                 "revoke": "Intrekken",
                 "memberRemoved": "Lid verwijderd.",
                 "invitationRevoked": "Uitnodiging ingetrokken.",
+                "roles": {
+                    "admin": "Beheerder",
+                    "member": "Lid"
+                },
+                "roleOf": "Rol van {name}",
+                "roleSaved": "De rol van {name} is nu ‘{role}’.",
+                "rolesNote": "Een beheerder kan alles wat een lid kan, en kan ook integratiesleutels voor deze organisatie maken, haar met Ever Platform verbinden en de computers bedienen die met haar beheerders zijn gedeeld.",
+                "rolesOwnerNote": "Als je een beheerder weer lid maakt, werken diens integratiesleutels voor deze organisatie niet meer.",
+                "rolesReaderNote": "Alleen de eigenaar van de werkruimte kan rollen wijzigen.",
                 "errors": {
                     "invitation_already_pending": "Voor dat adres staat al een uitnodiging open. Trek die eerst in om een nieuwe te versturen.",
                     "user_already_a_member": "Die persoon is al lid van deze organisatie.",
@@ -16399,7 +17796,10 @@
                     "forbidden": "Alleen een beheerder van deze organisatie kan mensen uitnodigen. Vraag een beheerder om de uitnodiging te versturen.",
                     "unknown": "De uitnodiging kon niet worden verstuurd. Probeer het opnieuw.",
                     "removeFailed": "Het lid kon niet worden verwijderd. Probeer het opnieuw.",
-                    "revokeFailed": "De uitnodiging kon niet worden ingetrokken. Probeer het opnieuw."
+                    "revokeFailed": "De uitnodiging kon niet worden ingetrokken. Probeer het opnieuw.",
+                    "roleForbidden": "Alleen de eigenaar van de werkruimte kan rollen wijzigen. Vraag de eigenaar om dit te doen.",
+                    "roleMemberGone": "Die persoon is geen lid meer van deze organisatie, dus er is geen rol om te wijzigen.",
+                    "roleFailed": "De rol kon niet worden gewijzigd. Probeer het opnieuw."
                 }
             }
         },
@@ -16582,11 +17982,18 @@
                 "provider": "Provider",
                 "verified": "Geverifieerd"
             },
+            "paused": "Gepauzeerd",
+            "lastFailed": "Laatste bericht mislukt",
             "actions": {
                 "test": "Testen",
                 "testing": "Bezig met testen…",
                 "edit": "Bewerken",
                 "disable": "Uitschakelen",
+                "pause": "Pauzeren",
+                "pausing": "Bezig met pauzeren…",
+                "resume": "Hervatten",
+                "resuming": "Bezig met hervatten…",
+                "deliveries": "Recente leveringen",
                 "remove": "Verwijderen",
                 "removing": "Bezig met verwijderen…"
             },
@@ -16600,7 +18007,11 @@
             "errors": {
                 "fieldRequired": "Vul ‘{field}’ in.",
                 "createFailed": "Het kanaal kon niet worden aangemaakt.",
-                "removeFailed": "Het kanaal kon niet worden verwijderd"
+                "removeFailed": "Het kanaal kon niet worden verwijderd",
+                "updateFailed": "Het kanaal kon niet worden opgeslagen. Probeer het opnieuw.",
+                "pauseFailed": "Het kanaal kon niet worden gepauzeerd. Probeer het opnieuw.",
+                "resumeFailed": "Het kanaal kon niet worden hervat. Probeer het opnieuw.",
+                "nameTaken": "Een ander {provider}-kanaal heeft deze naam al. Kies een andere."
             },
             "dialog": {
                 "label": "Meldingskanaal toevoegen",
@@ -16609,6 +18020,29 @@
                 "cancel": "Annuleren",
                 "create": "Kanaal aanmaken",
                 "creating": "Aanmaken…"
+            },
+            "editDialog": {
+                "title": "Kanaal bewerken",
+                "description": "Wijzig de naam of de bezorggegevens. Na het opslaan kun je een test versturen.",
+                "savedSecret": "Opgeslagen. Laat leeg om dit te behouden.",
+                "save": "Wijzigingen opslaan",
+                "saving": "Opslaan…"
+            },
+            "deliveries": {
+                "title": "Recente leveringen: {channel}",
+                "loading": "Laden…",
+                "loadFailed": "De leveringen konden niet worden geladen.",
+                "tryAgain": "Opnieuw proberen",
+                "empty": "Er zijn nog geen berichten naar dit kanaal gestuurd.",
+                "failedCount": "Mislukte pogingen: {failed, number} van {total, number}",
+                "advice": "Controleer de bezorggegevens met ‘{edit}’ en probeer het kanaal daarna met ‘{test}’.",
+                "pausedNote": "Dit kanaal is gepauzeerd. Het krijgt geen berichten totdat je het hervat.",
+                "noReason": "De provider gaf geen reden.",
+                "status": {
+                    "delivered": "Bezorgd",
+                    "failed": "Mislukt",
+                    "waiting": "In de wacht"
+                }
             },
             "fields": {
                 "webhookUrl": "Webhook-URL",
@@ -20438,5 +21872,42 @@
         "confirming": "Bevestigen…",
         "confirmed": "Adres bevestigd. Agenten kunnen er nu e-mail vanaf sturen.",
         "invalid": "Deze link is ongeldig of verlopen (links werken 24 uur). Stuur een nieuwe via {settings} → {integrations} → {emails}."
+    },
+    "share": {
+        "readOnly": "Alleen-lezen weergave",
+        "description": "Een alleen-lezen weergave van een workspace: het takenbord, de agenten en wat ze het laatst hebben gedaan.",
+        "justNow": "zojuist",
+        "updated": "Bijgewerkt {time}",
+        "paused": "Gepauzeerd",
+        "resume": "Hervatten",
+        "refresh": "Nu vernieuwen",
+        "throttled": "Te veel verzoeken. Deze weergave wordt over een minuut weer vernieuwd.",
+        "loadFailed": "Deze weergave kon niet worden geladen. Er wordt vanzelf een nieuwe poging gedaan.",
+        "refreshFailed": "Deze weergave kon niet worden vernieuwd. Je ziet de laatste update; er wordt vanzelf een nieuwe poging gedaan.",
+        "empty": "Nog niets op het bord.",
+        "emptyColumn": "Niets hier",
+        "more": "+{count} meer",
+        "stale": "Geen recente voortgang",
+        "waitingOnPerson": "Wacht op een persoon",
+        "columns": {
+            "backlog": "Backlog",
+            "inFlight": "In uitvoering",
+            "needsYou": "Jij bent aan zet",
+            "done": "Klaar"
+        },
+        "agents": {
+            "title": "Agenten",
+            "working": "Bezig",
+            "idle": "Inactief",
+            "paused": "Gepauzeerd",
+            "inFlight": "{count} in uitvoering"
+        },
+        "recently": "Recent",
+        "someone": "Iemand",
+        "moved": "<b>{actor}</b>: taak verplaatst naar {to, select, backlog {“Backlog”} in_flight {“In uitvoering”} needs_you {“Jij bent aan zet”} done {“Klaar”} other {een andere kolom}}",
+        "notActive": {
+            "title": "Deze link is niet meer actief",
+            "body": "Als iemand hem met je heeft gedeeld, vraag dan om een nieuwe."
+        }
     }
 }

@@ -32,6 +32,8 @@ const NOT_CONFIGURED = {
     env: [],
 };
 
+const VARIABLE = { key: 'MAIL_URL', set: false, masked: null, secret: false };
+
 function panel(locale = 'de', messages = localeMessages(locale)) {
     return (
         <NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC">
@@ -118,6 +120,41 @@ describe('RuntimeEnvManagement', () => {
                 expect.stringMatching(/^DATABASE_URL gespeichert\./),
             ),
         );
+    });
+
+    it('keeps the connection that was typed when a test and a save get no answer', async () => {
+        const noAnswer = localeMessages('de').api.errors.noAnswer;
+        actions.testWorkDbConnection.mockRejectedValue(new TypeError('Failed to fetch'));
+        actions.setWorkRuntimeEnv.mockRejectedValue(new TypeError('Failed to fetch'));
+        render(panel());
+        await screen.findByText('Eigene DB');
+        typeConnection();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Testen' }));
+        expect(await screen.findByText(noAnswer)).toBeInTheDocument();
+
+        const save = screen.getByRole('button', { name: 'Speichern' });
+        await waitFor(() => expect(save).toBeEnabled());
+        fireEvent.click(save);
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith(noAnswer));
+        expect(screen.getByPlaceholderText(/^postgresql:/)).toHaveValue(
+            'postgresql://db.example.com/site',
+        );
+    });
+
+    it('keeps the value of a variable that was typed when its save gets no answer', async () => {
+        const noAnswer = localeMessages('de').api.errors.noAnswer;
+        actions.getWorkRuntimeEnv.mockResolvedValue({ ...NOT_CONFIGURED, env: [VARIABLE] });
+        actions.setWorkRuntimeEnvVars.mockRejectedValue(new TypeError('Failed to fetch'));
+        const { container } = render(panel());
+        await screen.findByText('Eigene DB');
+        const field = container.querySelector(`#runtime-env-${VARIABLE.key}`)!;
+        fireEvent.change(field, { target: { value: 'https://mail.example.com' } });
+        fireEvent.click(screen.getByRole('button', { name: /MAIL_URL/ }));
+
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith(noAnswer));
+        expect(field).toHaveValue('https://mail.example.com');
+        expect(field).toBeEnabled();
     });
 
     it('says that the environment could not be loaded when the API gives no reason', async () => {

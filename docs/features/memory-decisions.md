@@ -13,7 +13,7 @@ Your [Knowledge Base](./knowledge-base.md) is what every Agent run reads before 
 There are **two** review surfaces, and which one you use depends on where the proposal was written:
 
 - **`/works/:id/kb/review`** — the queue for a single Work. It opens inside the KB workbench (same tree pane on the left, queue in the center) and is reached from the **Review** link in the workbench header, which carries an amber count badge whenever something is waiting.
-- **`/memory`** — the **Awaiting review (N)** panel at the top of the org-wide [Memory](./memory.md) page, holding organization-level proposals, including everything [consolidation](./memory.md#consolidation) synthesizes. The panel hides itself when the queue is empty, so an empty queue costs you no screen space.
+- **`/memory`** — the **Awaiting review (N)** panel at the top of the org-wide [Memory](./memory.md) page, holding organization-level proposals, including everything [consolidation](./memory.md#consolidation) synthesizes. The panel hides itself when the queue is empty, so an empty queue costs you no screen space. When the queue cannot be loaded, a notice with **Try again** takes its place.
 
 :::
 

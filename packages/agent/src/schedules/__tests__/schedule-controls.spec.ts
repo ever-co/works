@@ -50,7 +50,7 @@ describe('buildScheduleControls', () => {
         const active = buildScheduleControls(row({}));
         expect(active).toMatchObject({ runNow: true, pause: true, resume: false });
         expect(active.disabledReasons.resume).toBe('notPaused');
-        expect(active.disabledReasons.duplicate).toBe('notAvailableYet');
+        expect(active).toMatchObject({ duplicate: true, reassign: true });
 
         const paused = buildScheduleControls(
             row({ status: 'paused', pausedAt: '2026-09-14T09:00:00.000Z' }),
@@ -58,6 +58,12 @@ describe('buildScheduleControls', () => {
         // Run now on a paused Schedule is allowed and does not resume it (FR-16).
         expect(paused).toMatchObject({ runNow: true, pause: false, resume: true });
         expect(paused.disabledReasons.pause).toBe('alreadyPaused');
+    });
+
+    it('recurring Task: a session on a computer keeps its Agent, and can still be copied', () => {
+        const session = buildScheduleControls({ ...row({}), agentSession: true });
+        expect(session).toMatchObject({ duplicate: true, reassign: false });
+        expect(session.disabledReasons.reassign).toBe('runsOnComputer');
     });
 
     it('recurring Task: refuses run now for the reason health already states', () => {

@@ -10,11 +10,13 @@ jest.mock('../../auth/auth.module', () => ({
     AuthModule: class AuthModule {},
 }));
 
+import { DistributedTaskLockService } from '@ever-works/agent/cache';
 import { INBOX_PRODUCER, InboxService, type InboxProducer } from '@ever-works/agent/inbox';
 import {
     TASK_QUESTION_ANSWER_PORT,
     type TaskQuestionAnswerPort,
 } from '@ever-works/agent/tasks-domain';
+import { InboxDecisionSweepCronService } from '../inbox-decision-sweep-cron.service';
 import { InboxApiModule } from '../inbox.module';
 
 /**
@@ -213,4 +215,13 @@ describe('InboxApiModule — INBOX_PRODUCER binding', () => {
         expect(approvals.inbox).toBeDefined();
         await expect(approvals.inbox!.ping()).resolves.toBe('pong');
     }, 20_000);
+});
+
+describe('InboxApiModule — the decision clean-up', () => {
+    it('provides the schedule together with the lock it needs', () => {
+        const providers = Reflect.getMetadata(MODULE_METADATA.PROVIDERS, InboxApiModule);
+
+        expect(providers).toContain(InboxDecisionSweepCronService);
+        expect(providers).toContain(DistributedTaskLockService);
+    });
 });

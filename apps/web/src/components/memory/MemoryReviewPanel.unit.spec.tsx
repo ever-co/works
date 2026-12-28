@@ -6,6 +6,7 @@ import { BROWSER_WORKSPACE_SCOPE_HEADER } from '@/lib/workspace-scope';
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
 }));
+vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
 
 import { MemoryReviewPanel } from './MemoryReviewPanel';
 
@@ -94,5 +95,42 @@ describe('MemoryReviewPanel workspace scope', () => {
         // The row leaves the queue, which is the whole point of the verb
         // working — an unscoped write left it in place with an error.
         await waitFor(() => expect(screen.queryByTestId('memory-review-row')).toBeNull());
+    });
+});
+
+describe('MemoryReviewPanel when the queue could not be read', () => {
+    const ONE_ROW = { items: [{ id: 'doc-1', title: 'Merged notes', path: 'memory/a.md' }] };
+    const fetchMock = vi.fn();
+
+    beforeEach(() => {
+        fetchMock.mockReset();
+        vi.stubGlobal('fetch', fetchMock);
+    });
+
+    afterEach(() => {
+        cleanup();
+        vi.unstubAllGlobals();
+    });
+
+    it.each([
+        ['the server fails', () => Promise.resolve(new Response('', { status: 500 }))],
+        ['there is no connection', () => Promise.reject(new TypeError('Failed to fetch'))],
+    ])('says so when %s, and shows the queue once "Try again" works', async (_name, fail) => {
+        fetchMock.mockImplementationOnce(fail);
+        fetchMock.mockImplementationOnce(async () => Response.json(ONE_ROW));
+        render(<MemoryReviewPanel />);
+
+        expect(await screen.findByRole('alert')).toHaveTextContent('loadFailed');
+        fireEvent.click(await screen.findByText('tryAgain'));
+
+        expect(await screen.findByTestId('memory-review-row')).toBeInTheDocument();
+        expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it('stays hidden when nothing waits', async () => {
+        fetchMock.mockImplementation(async () => Response.json({ items: [] }));
+        const { container } = render(<MemoryReviewPanel />);
+
+        await waitFor(() => expect(container).toBeEmptyDOMElement());
     });
 });

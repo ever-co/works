@@ -59,6 +59,7 @@ export const ENTRY_POINT_CATEGORY: Readonly<Record<string, ActionCategory>> = Ob
     // second way to express it would be a second thing to get wrong.
     getActivity: 'read.internal',
     getKbDocument: 'read.internal',
+    getAttachedFile: 'read.internal',
     getSkillBody: 'read.internal',
     getSkillFile: 'read.internal',
     list_escalations: 'read.internal',
@@ -115,6 +116,8 @@ export const ENTRY_POINT_CATEGORY: Readonly<Record<string, ActionCategory>> = Ob
     fleet_sessions_action: 'write.internal',
     // FL-15 P3 — sets name + email only, on the owner's own computer, after `confirm`.
     fleet_nodes_git_identity_set: 'write.internal',
+    // AW-07: a proposal only, a person accepts it on the Memory page.
+    remember_fact: 'write.internal',
     'facade:memory-write': 'write.internal',
     'facade:knowledge-write': 'write.internal',
 

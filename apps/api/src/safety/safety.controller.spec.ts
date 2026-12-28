@@ -177,6 +177,14 @@ describe('SafetyController', () => {
             expect(mocks.refusals.counts).toHaveBeenCalledWith(OWNER, READINESS_WINDOW_DAYS);
         });
 
+        it('names the workspace a rung has to be written for', async () => {
+            const { controller, mocks } = build();
+            expect((await controller.overview(auth())).workspaceScopeId).toBe('org-1');
+
+            mocks.scope.getOrganizationId.mockReturnValue(null);
+            expect((await controller.overview(auth())).workspaceScopeId).toBe('tenant-1');
+        });
+
         it('tells the screen to render read-only for a member who is not the owner', async () => {
             const { controller } = build();
             const overview = await controller.overview(auth('user-teammate'));

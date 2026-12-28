@@ -1,4 +1,4 @@
-import { ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform, Type } from 'class-transformer';
 import {
     IsBoolean,
@@ -101,4 +101,14 @@ export class PauseScheduleDto {
     @IsOptional()
     @IsBoolean()
     acknowledgeMissionPause?: boolean;
+}
+
+export class ReassignScheduleDto {
+    @ApiProperty({
+        format: 'uuid',
+        description:
+            'The Agent that runs the schedule from now on. It must be yours and not archived.',
+    })
+    @IsUUID()
+    agentId!: string;
 }

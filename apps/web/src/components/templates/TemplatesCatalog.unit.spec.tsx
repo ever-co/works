@@ -9,7 +9,7 @@ import { TemplatesCatalog } from './TemplatesCatalog';
  */
 
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
-vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
+vi.mock('@/i18n/navigation', () => ({ Link: 'a', useRouter: () => ({ refresh: vi.fn() }) }));
 vi.mock('@/app/actions/dashboard/templates', () => ({}));
 vi.mock('./CreateCustomTemplateDialog', () => ({ CreateCustomTemplateDialog: () => null }));
 
@@ -31,5 +31,37 @@ describe('TemplatesCatalog on a phone', () => {
         expect(buttons).toHaveClass('flex-wrap', 'max-w-full');
         expect(buttons?.parentElement).toHaveClass('flex-wrap');
         expect(search.closest('.flex-1')).toHaveClass('min-w-60');
+    });
+});
+
+describe('TemplatesCatalog without a template to show', () => {
+    function renderEmptyCatalog(loadFailed: boolean) {
+        render(
+            <TemplatesCatalog
+                kind="website"
+                templates={[]}
+                loadFailed={loadFailed}
+                defaultTemplateId={null}
+                forkTargets={[]}
+                customizationProviders={[]}
+                customizationAiProviders={[]}
+            />,
+        );
+    }
+
+    it('says that the templates could not be read, and claims no number and no default', () => {
+        renderEmptyCatalog(true);
+
+        expect(screen.getByRole('alert')).toHaveTextContent('templates');
+        expect(screen.queryByText('empty.title')).toBeNull();
+        expect(screen.queryByText('stats.none')).toBeNull();
+        expect(screen.queryByText('0')).toBeNull();
+    });
+
+    it('still says that there are none when that is so', () => {
+        renderEmptyCatalog(false);
+
+        expect(screen.getByText('empty.title')).toBeInTheDocument();
+        expect(screen.queryByRole('alert')).toBeNull();
     });
 });
