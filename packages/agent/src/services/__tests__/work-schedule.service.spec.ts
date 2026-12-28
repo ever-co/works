@@ -718,4 +718,86 @@ describe('WorkScheduleService', () => {
         expect(dataGeneratorService.getConfig).not.toHaveBeenCalled();
         expect(eventEmitter.emit).not.toHaveBeenCalled();
     });
+
+    describe('a schedule whose rhythm the plan no longer includes', () => {
+        const storedHourly = {
+            id: 'schedule-1',
+            workId: work.id,
+            userId: user.id,
+            cadence: WorkScheduleCadence.HOURLY,
+            billingMode: WorkScheduleBillingMode.SUBSCRIPTION,
+            status: WorkScheduleStatus.ACTIVE,
+            nextRunAt: new Date('2026-12-28T19:00:00.000Z'),
+            maxFailureBeforePause: 3,
+            alwaysCreatePullRequest: false,
+            providerOverrides: { pipeline: 'removed-pipeline' },
+        };
+        // The form sends every field with each click, also with Stop.
+        const formValues = {
+            cadence: WorkScheduleCadence.HOURLY,
+            billingMode: WorkScheduleBillingMode.SUBSCRIPTION,
+            maxFailureBeforePause: 3,
+            alwaysCreatePullRequest: false,
+            providerOverrides: { pipeline: 'removed-pipeline' },
+        };
+
+        beforeEach(() => {
+            subscriptionService.isEnabled.mockReturnValue(true);
+            subscriptionService.requiresUsageBilling.mockImplementation(
+                (cadence: WorkScheduleCadence, _plan: unknown, mode: WorkScheduleBillingMode) => {
+                    const isIncluded = cadence === WorkScheduleCadence.DAILY;
+                    return !isIncluded && mode !== WorkScheduleBillingMode.USAGE;
+                },
+            );
+            scheduleRepository.findByWorkId.mockResolvedValue(storedHourly);
+            scheduleRepository.upsert.mockImplementation(async (_id: string, values: object) => ({
+                ...storedHourly,
+                ...values,
+            }));
+        });
+
+        it('can be paused, also when its pipeline was removed', async () => {
+            const result = await service.updateSchedule(
+                work.id,
+                { ...formValues, enable: false },
+                user,
+            );
+
+            expect(result.status).toBe(WorkScheduleStatus.PAUSED);
+            expect(scheduleRepository.upsert).toHaveBeenCalledWith(
+                work.id,
+                expect.objectContaining({
+                    status: WorkScheduleStatus.PAUSED,
+                    cadence: WorkScheduleCadence.HOURLY,
+                }),
+            );
+        });
+
+        it('cannot be switched on again', async () => {
+            scheduleRepository.findByWorkId.mockResolvedValue({
+                ...storedHourly,
+                status: WorkScheduleStatus.PAUSED,
+            });
+
+            await expect(
+                service.updateSchedule(work.id, { enable: true }, user),
+            ).rejects.toMatchObject({
+                response: expect.objectContaining({
+                    message: expect.stringContaining('not available on your plan'),
+                }),
+            });
+            expect(scheduleRepository.upsert).not.toHaveBeenCalled();
+        });
+
+        it('cannot be paused with another rhythm the plan does not include', async () => {
+            await expect(
+                service.updateSchedule(
+                    work.id,
+                    { ...formValues, enable: false, cadence: WorkScheduleCadence.EVERY_3_HOURS },
+                    user,
+                ),
+            ).rejects.toBeInstanceOf(BadRequestException);
+            expect(scheduleRepository.upsert).not.toHaveBeenCalled();
+        });
+    });
 });

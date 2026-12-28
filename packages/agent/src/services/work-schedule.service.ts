@@ -127,7 +127,15 @@ export class WorkScheduleService {
         const billingMode =
             dto.billingMode || existing?.billingMode || WorkScheduleBillingMode.SUBSCRIPTION;
 
-        if (this.subscriptionService.requiresUsageBilling(cadence, plan, billingMode)) {
+        // Switching off never depends on the plan: a schedule the plan no longer covers has to be
+        // stoppable without a new cadence or a new billing mode first.
+        const choosesNewTiming = this.choosesNewTiming(existing, { cadence, billingMode });
+        const isPlanAsked = enable || choosesNewTiming;
+
+        if (
+            isPlanAsked &&
+            this.subscriptionService.requiresUsageBilling(cadence, plan, billingMode)
+        ) {
             throw new BadRequestException({
                 status: 'error',
                 message:
@@ -140,7 +148,10 @@ export class WorkScheduleService {
             existing?.maxFailureBeforePause ??
             config.subscriptions.getMaxFailureBeforePause();
 
-        if (maxFailureBeforePause < 1 || maxFailureBeforePause > 10) {
+        const isLimitAsked = enable || dto.maxFailureBeforePause !== undefined;
+        const isLimitOutOfRange = maxFailureBeforePause < 1 || maxFailureBeforePause > 10;
+
+        if (isLimitAsked && isLimitOutOfRange) {
             throw new BadRequestException('maxFailureBeforePause must be between 1 and 10');
         }
 
@@ -155,7 +166,8 @@ export class WorkScheduleService {
                 : (existing?.providerOverrides ?? importedProviderOverrides);
 
         if (providerOverrides) {
-            this.validateProviderOverrides(providerOverrides);
+            const alreadyStored = enable ? null : existing?.providerOverrides;
+            this.validateProviderOverrides(providerOverrides, alreadyStored);
         }
 
         const creatingOrActivating =
@@ -528,6 +540,20 @@ export class WorkScheduleService {
         return existing.status === WorkScheduleStatus.ACTIVE;
     }
 
+    /** The form sends every field, so a value that equals the stored one is not a new choice. */
+    private choosesNewTiming(
+        existing: WorkSchedule | null,
+        requested: { cadence: WorkScheduleCadence; billingMode: WorkScheduleBillingMode },
+    ): boolean {
+        if (!existing) {
+            return true;
+        }
+
+        const isNewCadence = existing.cadence !== requested.cadence;
+        const isNewBillingMode = existing.billingMode !== requested.billingMode;
+        return isNewCadence || isNewBillingMode;
+    }
+
     private resolveNextRunAfterScheduleUpdate(options: {
         status: WorkScheduleStatus;
         cadence: WorkScheduleCadence;
@@ -848,7 +874,11 @@ export class WorkScheduleService {
         });
     }
 
-    private validateProviderOverrides(overrides: ProvidersDto): void {
+    /** `alreadyStored`: choices made earlier, which are not checked again. */
+    private validateProviderOverrides(
+        overrides: ProvidersDto,
+        alreadyStored?: ProvidersDto | null,
+    ): void {
         const dtoFields = (
             Object.values(SELECTABLE_PROVIDER_CATEGORIES) as Array<{
                 uiKey: keyof ProvidersDto;
@@ -856,7 +886,8 @@ export class WorkScheduleService {
         ).map((category) => category.uiKey);
         for (const field of dtoFields) {
             const pluginId = overrides[field];
-            if (pluginId) {
+            const isStoredChoice = alreadyStored?.[field] === pluginId;
+            if (pluginId && !isStoredChoice) {
                 const registered = this.pluginRegistry.get(pluginId);
                 if (!registered) {
                     throw new BadRequestException(
