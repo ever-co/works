@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { deleteKbDocumentAction } from '@/app/actions/works/kb-document';
 import { KbDeleteConfirmDialog } from './KbDeleteConfirmDialog';
 
@@ -31,6 +32,7 @@ interface KbDeleteDocButtonProps {
  */
 export function KbDeleteDocButton({ workId, docId, path, title }: KbDeleteDocButtonProps) {
     const t = useTranslations('dashboard.workDetail.kb.delete');
+    const answerOf = useAnswerOf();
     const router = useRouter();
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -39,11 +41,13 @@ export function KbDeleteDocButton({ workId, docId, path, title }: KbDeleteDocBut
     const onDelete = useCallback(() => {
         setError(null);
         startTransition(async () => {
-            const result = await deleteKbDocumentAction({
-                workId,
-                docId,
-                path,
-            });
+            const result = await answerOf(
+                deleteKbDocumentAction({
+                    workId,
+                    docId,
+                    path,
+                }),
+            );
             if (result.success) {
                 setConfirmOpen(false);
                 router.push(ROUTES.DASHBOARD_WORK_KB(workId));
@@ -51,7 +55,7 @@ export function KbDeleteDocButton({ workId, docId, path, title }: KbDeleteDocBut
                 setError(result.error ?? t('errorFallback'));
             }
         });
-    }, [docId, path, router, t, workId]);
+    }, [answerOf, docId, path, router, t, workId]);
 
     const docTitle = title || path;
 
