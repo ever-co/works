@@ -58,8 +58,14 @@ export class NotificationChannelsService {
      */
     async listWithPaused(userId: string): Promise<ChannelWithLastDelivery[]> {
         const owned = await this.channels.findAllByUser(userId);
+        const attempts = await this.deliveries.findLastOfEachChannel(userId);
+        const lastByChannel = new Map(attempts.map((attempt) => [attempt.channelId, attempt]));
         const oldestFirst = [...owned].reverse();
-        return Promise.all(oldestFirst.map((channel) => this.withLastDelivery(userId, channel)));
+        return oldestFirst.map((channel) => {
+            const last = lastByChannel.get(channel.id);
+            if (!last) return { ...channel, lastDelivery: null };
+            return { ...channel, lastDelivery: toDeliveryView(last, channel) };
+        });
     }
 
     /** The last attempts of one channel, newest first. */
@@ -134,15 +140,6 @@ export class NotificationChannelsService {
             error: result.error,
             providerMessageId: result.providerMessageId,
         };
-    }
-
-    private async withLastDelivery(
-        userId: string,
-        channel: NotificationChannel,
-    ): Promise<ChannelWithLastDelivery> {
-        const [last] = await this.deliveries.findRecentByChannel(channel.id, userId, 1);
-        if (!last) return { ...channel, lastDelivery: null };
-        return { ...channel, lastDelivery: toDeliveryView(last, channel) };
     }
 
     /** The database keeps one name per provider and person, and would answer with a server error. */

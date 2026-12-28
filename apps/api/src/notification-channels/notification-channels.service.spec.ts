@@ -49,7 +49,7 @@ describe('NotificationChannelsService', () => {
         findByIdForUser: jest.fn(),
         update: jest.fn(),
     };
-    const deliveries = { findRecentByChannel: jest.fn() };
+    const deliveries = { findRecentByChannel: jest.fn(), findLastOfEachChannel: jest.fn() };
     const service = new NotificationChannelsService(
         channels as unknown as NotificationChannelRepository,
         {} as NotificationChannelFacadeService,
@@ -107,15 +107,17 @@ describe('NotificationChannelsService', () => {
     it('lists paused channels with the last attempt of each, the oldest channel first', async () => {
         const paused = channel({ id: 'ch-2', disabledAt: new Date('2026-12-21T09:00:00Z') });
         channels.findAllByUser.mockResolvedValue([paused, channel()]);
-        deliveries.findRecentByChannel.mockImplementation(async (id: string) => {
-            if (id === 'ch-1') return [failedAttempt('Webhook failed (404): no_service')];
-            return [];
-        });
+        deliveries.findLastOfEachChannel.mockResolvedValue([
+            failedAttempt(`POST ${WEBHOOK_URL} answered 404`),
+        ]);
 
         const listed = await service.listWithPaused(OWNER);
 
         expect(listed.map((row) => row.id)).toEqual(['ch-1', 'ch-2']);
         expect(listed.map((row) => row.lastDelivery?.status)).toEqual(['failed', undefined]);
+        expect(listed[0].lastDelivery?.error).not.toContain('sample-hook-part');
+        expect(deliveries.findLastOfEachChannel).toHaveBeenCalledWith(OWNER);
+        expect(deliveries.findRecentByChannel).not.toHaveBeenCalled();
     });
 
     it('refuses a name that another channel of the same provider has', async () => {
