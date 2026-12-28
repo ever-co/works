@@ -157,7 +157,10 @@ Today an `admin` can also do what a `member` cannot:
 
 - create [integration keys](./api-keys.md#integration-keys) for the Organization. They stop working when the person becomes a `member` again;
 - link the Organization to Ever Platform, or remove that link;
-- control the computers whose owner shares them with the Organization's admins.
+- control the computers whose owner shares them with the Organization's admins;
+- on a self-hosted installation, see [its licence and how many members it covers](../ever-platform/licence-and-members.md).
+
+If the workspace owner deletes their account while other people are still in the workspace, the admin who joined first becomes the owner. Without an admin, it is the member who joined first.
 
 An Organization linked to Ever Platform can also receive role changes from there, when the operator has switched on [membership changes from Ever Platform](../ever-platform/connection.md#membership-changes-from-ever-platform). Such a change replaces the role set here.
 
