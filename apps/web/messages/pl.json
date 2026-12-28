@@ -3566,6 +3566,9 @@
                 "answerSent": "Wysłano do @{slug} jako odpowiedź na zadane pytanie.",
                 "answerSentUnnamed": "Wysłano do agenta jako odpowiedź na jego pytanie.",
                 "answerRecorded": "Zapisano jako Twoją odpowiedź na pytanie, ale nie dotarła ona do żadnego uruchomienia. Wznów uruchomienie, aby kontynuować.",
+                "runBudgetReachedSaved": "Zatrzymano na limicie {cap} dla jednego uruchomienia. Dotychczasowe zmiany są zapisane w gałęzi tego Zadania. Wznów uruchomienie, aby kontynuować z tym samym limitem.",
+                "runBudgetReached": "Zatrzymano na limicie {cap} dla jednego uruchomienia. Wznów uruchomienie, aby kontynuować z tym samym limitem.",
+                "runBudgetReachedNotSaved": "Zatrzymano na limicie {cap} dla jednego uruchomienia. Nie udało się zapisać zmian z tego uruchomienia w gałęzi tego Zadania. Wznów uruchomienie, aby kontynuować z tym samym limitem.",
                 "answerRoutingFailed": "Zapisano, ale nie udało się wysłać tego do uruchomienia jako odpowiedzi na pytanie. Sprawdź pytanie w Skrzynce odbiorczej i odpowiedz tam, jeśli nadal jest otwarte.",
                 "answerTooLong": "Zapisano, ale nie wysłano jako odpowiedzi na pytanie: tekst ma więcej niż {limit} znaków. Skróć go i wyślij ponownie albo odpowiedz w Skrzynce odbiorczej."
             },
@@ -4224,6 +4227,14 @@
             "guardrails": {
                 "activeOverride": "W tej Misji obowiązują niestandardowe nadpisania barier ochronnych.",
                 "inheriting": "Brak nadpisań: używane są Twoje globalne bariery ochronne dla agentów Work."
+            },
+            "runBudget": {
+                "label": "Limit wydatków na uruchomienie (USD)",
+                "hint": "Każde uruchomienie Zadań tej Misji rozpoczęte od teraz zatrzyma się na tej kwocie. Puste pole lub 0 oznacza brak limitu.",
+                "save": "Zapisz limit",
+                "saved": "Limit zapisany",
+                "saveError": "Nie udało się zapisać limitu",
+                "amountNeeded": "Wpisz kwotę od {min} do {max} albo zostaw pole puste, jeśli nie chcesz limitu."
             },
             "liveRuns": {
                 "empty": "Brak trwających uruchomień."

@@ -3597,6 +3597,9 @@
                 "answerSent": "Als Antwort auf die Frage an @{slug} gesendet.",
                 "answerSentUnnamed": "Als Antwort auf die Frage an den Agenten gesendet.",
                 "answerRecorded": "Als Ihre Antwort auf die Frage gespeichert, aber sie hat keine Ausführung erreicht. Setzen Sie die Ausführung fort, um weiterzumachen.",
+                "runBudgetReachedSaved": "An der Obergrenze von {cap} für eine Ausführung gestoppt. Die bisherigen Änderungen sind im Branch dieser Aufgabe gespeichert. Setzen Sie die Ausführung fort, um mit derselben Obergrenze weiterzumachen.",
+                "runBudgetReached": "An der Obergrenze von {cap} für eine Ausführung gestoppt. Setzen Sie die Ausführung fort, um mit derselben Obergrenze weiterzumachen.",
+                "runBudgetReachedNotSaved": "An der Obergrenze von {cap} für eine Ausführung gestoppt. Die Änderungen dieser Ausführung konnten nicht im Branch dieser Aufgabe gespeichert werden. Setzen Sie die Ausführung fort, um mit derselben Obergrenze weiterzumachen.",
                 "answerRoutingFailed": "Gespeichert, konnte aber nicht als Antwort auf die Frage an die Ausführung gesendet werden. Sehen Sie sich die Frage im Posteingang an und antworten Sie dort, falls sie noch offen ist.",
                 "answerTooLong": "Gespeichert, aber nicht als Antwort auf die Frage gesendet: Der Text ist länger als {limit} Zeichen. Kürzen Sie ihn und senden Sie ihn erneut, oder antworten Sie im Posteingang."
             },
@@ -4255,6 +4258,14 @@
             "guardrails": {
                 "activeOverride": "Für diese Mission sind benutzerdefinierte Guardrail-Überschreibungen aktiv.",
                 "inheriting": "Keine Überschreibungen festgelegt: Es gelten Ihre globalen Guardrails für den Work-Agenten."
+            },
+            "runBudget": {
+                "label": "Ausgabenobergrenze pro Ausführung (USD)",
+                "hint": "Jede Ausführung der Aufgaben dieser Mission, die ab jetzt startet, stoppt bei diesem Betrag. Leer oder 0 bedeutet keine Obergrenze.",
+                "save": "Obergrenze speichern",
+                "saved": "Obergrenze gespeichert",
+                "saveError": "Obergrenze konnte nicht gespeichert werden",
+                "amountNeeded": "Geben Sie einen Betrag von {min} bis {max} ein oder lassen Sie das Feld leer, wenn es keine Obergrenze geben soll."
             },
             "liveRuns": {
                 "empty": "Keine laufenden Ausführungen."

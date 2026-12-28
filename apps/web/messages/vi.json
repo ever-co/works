@@ -3566,6 +3566,9 @@
                 "answerSent": "Đã gửi cho @{slug} làm câu trả lời cho câu hỏi.",
                 "answerSentUnnamed": "Đã gửi cho Agent làm câu trả lời cho câu hỏi.",
                 "answerRecorded": "Đã ghi lại làm câu trả lời của bạn cho câu hỏi, nhưng câu trả lời không đến được lượt chạy nào. Hãy tiếp tục lượt chạy để làm tiếp.",
+                "runBudgetReachedSaved": "Đã dừng ở hạn mức {cap} cho một lượt chạy. Các thay đổi đến lúc này đã được lưu trên nhánh của Task này. Hãy tiếp tục lượt chạy để làm tiếp với cùng hạn mức.",
+                "runBudgetReached": "Đã dừng ở hạn mức {cap} cho một lượt chạy. Hãy tiếp tục lượt chạy để làm tiếp với cùng hạn mức.",
+                "runBudgetReachedNotSaved": "Đã dừng ở hạn mức {cap} cho một lượt chạy. Không thể lưu các thay đổi của lượt chạy này trên nhánh của Task này. Hãy tiếp tục lượt chạy để làm tiếp với cùng hạn mức.",
                 "answerRoutingFailed": "Đã lưu, nhưng không thể gửi đến lượt chạy làm câu trả lời cho câu hỏi. Hãy xem câu hỏi trong Hộp thư đến và trả lời ở đó nếu câu hỏi vẫn còn mở.",
                 "answerTooLong": "Đã lưu, nhưng không gửi làm câu trả lời cho câu hỏi: nội dung dài hơn {limit} ký tự. Hãy rút ngắn rồi gửi lại, hoặc trả lời trong Hộp thư đến."
             },
@@ -4224,6 +4227,14 @@
             "guardrails": {
                 "activeOverride": "Sứ mệnh này đang dùng các thiết lập ghi đè rào chắn tùy chỉnh.",
                 "inheriting": "Chưa đặt ghi đè nào: đang dùng rào chắn Work Agent chung của bạn."
+            },
+            "runBudget": {
+                "label": "Hạn mức chi tiêu mỗi lượt chạy (USD)",
+                "hint": "Mỗi lượt chạy các Task của Sứ mệnh này bắt đầu từ bây giờ sẽ dừng ở số tiền này. Để trống hoặc 0 nghĩa là không có hạn mức.",
+                "save": "Lưu hạn mức",
+                "saved": "Đã lưu hạn mức",
+                "saveError": "Không thể lưu hạn mức",
+                "amountNeeded": "Nhập số tiền từ {min} đến {max}, hoặc để trống nếu không đặt hạn mức."
             },
             "liveRuns": {
                 "empty": "Không có lượt chạy nào đang diễn ra."

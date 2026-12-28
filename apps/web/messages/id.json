@@ -3566,6 +3566,9 @@
                 "answerSent": "Dikirim ke @{slug} sebagai jawaban atas pertanyaannya.",
                 "answerSentUnnamed": "Dikirim ke agen sebagai jawaban atas pertanyaannya.",
                 "answerRecorded": "Dicatat sebagai jawaban Anda atas pertanyaan itu, tetapi tidak sampai ke eksekusi mana pun. Lanjutkan eksekusi untuk meneruskan.",
+                "runBudgetReachedSaved": "Berhenti pada batas {cap} untuk satu eksekusi. Perubahan sejauh ini tersimpan di branch Tugas ini. Lanjutkan eksekusi untuk meneruskan dengan batas yang sama.",
+                "runBudgetReached": "Berhenti pada batas {cap} untuk satu eksekusi. Lanjutkan eksekusi untuk meneruskan dengan batas yang sama.",
+                "runBudgetReachedNotSaved": "Berhenti pada batas {cap} untuk satu eksekusi. Perubahan dari eksekusi ini tidak dapat disimpan di branch Tugas ini. Lanjutkan eksekusi untuk meneruskan dengan batas yang sama.",
                 "answerRoutingFailed": "Disimpan, tetapi tidak dapat dikirim ke eksekusi sebagai jawaban atas pertanyaan itu. Periksa pertanyaannya di kotak masuk dan jawab di sana jika masih terbuka.",
                 "answerTooLong": "Disimpan, tetapi tidak dikirim sebagai jawaban atas pertanyaan itu: panjangnya lebih dari {limit} karakter. Persingkat lalu kirim lagi, atau jawab di kotak masuk."
             },
@@ -4224,6 +4227,14 @@
             "guardrails": {
                 "activeOverride": "Penggantian pagar pengaman khusus aktif pada Misi ini.",
                 "inheriting": "Tidak ada penggantian: menggunakan pagar pengaman agen Work global Anda."
+            },
+            "runBudget": {
+                "label": "Batas pengeluaran per eksekusi (USD)",
+                "hint": "Setiap eksekusi Tugas dari Misi ini yang dimulai mulai sekarang berhenti pada jumlah ini. Kosong atau 0 berarti tanpa batas.",
+                "save": "Simpan batas",
+                "saved": "Batas disimpan",
+                "saveError": "Tidak dapat menyimpan batas",
+                "amountNeeded": "Masukkan jumlah dari {min} hingga {max}, atau biarkan kosong jika tidak ingin ada batas."
             },
             "liveRuns": {
                 "empty": "Tidak ada eksekusi aktif."

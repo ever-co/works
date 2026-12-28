@@ -3811,6 +3811,9 @@
                 "answerSent": "Sent to @{slug} as the answer to its question.",
                 "answerSentUnnamed": "Sent to the agent as the answer to its question.",
                 "answerRecorded": "Recorded as your answer to the question, but it did not reach a run. Resume the run to continue.",
+                "runBudgetReachedSaved": "Stopped at the cap of {cap} for one run. The changes so far are saved on this Task's branch. Resume the run to go on with the same cap.",
+                "runBudgetReached": "Stopped at the cap of {cap} for one run. Resume the run to go on with the same cap.",
+                "runBudgetReachedNotSaved": "Stopped at the cap of {cap} for one run. The changes of this run could not be saved on this Task's branch. Resume the run to go on with the same cap.",
                 "answerRoutingFailed": "Saved, but it could not be sent to the run as the answer to the question. Check the question in the Inbox and answer there if it is still open.",
                 "answerTooLong": "Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox."
             },
@@ -4469,6 +4472,14 @@
             "guardrails": {
                 "activeOverride": "Custom guardrail overrides are active on this Mission.",
                 "inheriting": "No overrides set — using your global Work-agent guardrails."
+            },
+            "runBudget": {
+                "label": "Spend cap per run (USD)",
+                "hint": "Every run of this Mission's Tasks that starts from now on stops at this amount. Empty or 0 means no cap.",
+                "save": "Save cap",
+                "saved": "Cap saved",
+                "saveError": "Couldn't save the cap",
+                "amountNeeded": "Enter an amount from {min} to {max}, or leave the field empty for no cap."
             },
             "liveRuns": {
                 "empty": "No active runs."
