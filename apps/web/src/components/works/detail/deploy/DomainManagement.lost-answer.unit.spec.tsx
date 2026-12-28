@@ -44,4 +44,22 @@ describe('DomainManagement: no answer', () => {
         await waitFor(() => expect(toast.error).toHaveBeenCalledWith('noAnswerToChange'));
         expect(screen.getByPlaceholderText('placeholder')).toHaveValue('shop.example.com');
     });
+
+    it('keeps the list when a check or a removal gets no answer', async () => {
+        const domain = { name: 'shop.example.com', verified: false };
+        actions.getDomains.mockResolvedValue({ success: true, domains: [domain] });
+        actions.verifyDomain.mockRejectedValue(new TypeError('Failed to fetch'));
+        actions.removeDomain.mockRejectedValue(new TypeError('Failed to fetch'));
+        render(<DomainManagement work={WORK} />);
+        await screen.findByText('shop.example.com');
+
+        fireEvent.click(screen.getByTitle('verifyButton'));
+        await waitFor(() => expect(toast.error).toHaveBeenLastCalledWith('noAnswer'));
+
+        const remove = screen.getByTitle('removeButton');
+        await waitFor(() => expect(remove).toBeEnabled());
+        fireEvent.click(remove);
+        await waitFor(() => expect(toast.error).toHaveBeenLastCalledWith('noAnswerToChange'));
+        expect(screen.getByText('shop.example.com')).toBeInTheDocument();
+    });
 });
