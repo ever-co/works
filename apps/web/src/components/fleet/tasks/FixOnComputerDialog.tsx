@@ -25,6 +25,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { sessionsClient } from '../sessions/sessions.client';
+import { useCheckoutAnswerOf } from '../use-fleet-answer-of';
 import { CheckoutChoice } from './CheckoutChoice';
 import { ComputerPicker } from './ComputerPicker';
 import { IdentityLine } from './IdentityLine';
@@ -96,6 +97,7 @@ export function FixOnComputerDialog({
     const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
     const [error, setError] = useState<HandoffError | null>(null);
     const alive = useRef(true);
+    const answerOf = useCheckoutAnswerOf();
 
     useEffect(() => {
         alive.current = open;
@@ -108,7 +110,9 @@ export function FixOnComputerDialog({
         async (forAgent: string | null) => {
             setLoading(true);
             setLoadError(null);
-            const result = await getTaskHandoffOptionsAction(taskId, forAgent);
+            const result = await answerOf(getTaskHandoffOptionsAction(taskId, forAgent), {
+                canRepeat: true,
+            });
             if (!alive.current) return;
             setLoading(false);
             if (!result.success) {
@@ -136,7 +140,7 @@ export function FixOnComputerDialog({
             });
             setMessage((current) => (edited && current ? current : data.firstMessage));
         },
-        [taskId, edited],
+        [taskId, edited, answerOf],
     );
 
     useEffect(() => {
@@ -220,7 +224,7 @@ export function FixOnComputerDialog({
         const create = checkoutCreateRequest(computer.nodeId, choice, options.task);
         if (create) {
             setPhase({ kind: 'checkout' });
-            const created = await createCheckoutAction(create);
+            const created = await answerOf(createCheckoutAction(create));
             if (!alive.current) return;
             if (!created.success) {
                 setPhase({ kind: 'idle' });
@@ -231,7 +235,7 @@ export function FixOnComputerDialog({
             const deadline = Date.now() + HANDOFF_CHECKOUT_WAIT_MS;
             while (view.state === 'creating' && Date.now() < deadline && alive.current) {
                 await sleep(HANDOFF_POLL_MS);
-                const again = await getHandoffCheckoutAction(view.id);
+                const again = await answerOf(getHandoffCheckoutAction(view.id));
                 if (again.success) view = again.data;
             }
             if (!alive.current) return;

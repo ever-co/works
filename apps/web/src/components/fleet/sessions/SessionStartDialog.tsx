@@ -29,6 +29,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { typedTextDirection } from '../typed-text-direction';
+import { useCheckoutAnswerOf } from '../use-fleet-answer-of';
 import { sessionsClient } from './sessions.client';
 import { SessionWhereStep, type SessionWhereChoice } from './SessionWhereStep';
 
@@ -106,6 +107,7 @@ export function SessionStartDialog({
     // FL-06 (spec FR-2): the Where step's checkout choice; `folder` is FL-04's free folder.
     const [where, setWhere] = useState<SessionWhereChoice>({ mode: 'folder' });
     const [creatingCheckout, setCreatingCheckout] = useState(false);
+    const answerOf = useCheckoutAnswerOf();
 
     useEffect(() => {
         if (!open) return;
@@ -174,7 +176,7 @@ export function SessionStartDialog({
         if (where.mode === 'folder') return null;
         if (where.mode === 'existing') return { id: where.checkoutId, path: where.path };
         setCreatingCheckout(true);
-        const created = await createCheckoutAction({
+        const answer = createCheckoutAction({
             nodeId: node.id,
             source:
                 where.mode === 'worktree'
@@ -182,6 +184,7 @@ export function SessionStartDialog({
                     : { kind: 'clone', repoUrl: where.repoUrl },
             branch: where.branch,
         });
+        const created = await answerOf(answer);
         if (!created.success) {
             setCreatingCheckout(false);
             setError({
@@ -196,7 +199,7 @@ export function SessionStartDialog({
         const deadline = Date.now() + CHECKOUT_WAIT_MS;
         while (view.state === 'creating' && Date.now() < deadline) {
             await sleep(CHECKOUT_POLL_MS);
-            const again = await getHandoffCheckoutAction(view.id);
+            const again = await answerOf(getHandoffCheckoutAction(view.id));
             if (again.success) view = again.data;
         }
         setCreatingCheckout(false);

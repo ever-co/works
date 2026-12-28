@@ -9,6 +9,7 @@ import {
     resendSessionActionAction,
 } from '@/app/actions/fleet-session-git';
 import { Button } from '@/components/ui/button';
+import { useCheckoutAnswerOf } from '../use-fleet-answer-of';
 import {
     actionLabelKey,
     ledgerCostText,
@@ -37,6 +38,7 @@ export function SessionActionsLedger({
     const locale = useLocale();
     const [data, setData] = useState<FleetSessionActionLedgerResponse | null>(null);
     const [resending, setResending] = useState<string | null>(null);
+    const answerOf = useCheckoutAnswerOf();
 
     const load = useCallback(async () => {
         const result = await getSessionActionsLedgerAction(sessionId);
@@ -51,7 +53,7 @@ export function SessionActionsLedger({
     const clock = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' });
     const resend = async (ledgerId: string) => {
         setResending(ledgerId);
-        const result = await resendSessionActionAction(sessionId, ledgerId);
+        const result = await answerOf(resendSessionActionAction(sessionId, ledgerId));
         setResending(null);
         if (!result.success) {
             toast.error(
