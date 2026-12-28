@@ -242,6 +242,26 @@ description). This keeps templates forward-compatible with Skills that
 haven't landed in the catalog.
 :::
 
+## Repairing a Skill that is not ready
+
+A Skill that no run can use says why, on its card and on its page. The repair
+is offered right there:
+
+- **Not reaching any agent**: "Fix it here" lets you choose what it is attached
+  to. When everything it is attached to is switched off, you see the list and
+  switch it back on.
+- **Missing requirements** or **Blocked by your access rules**: "Fix it here"
+  lists what is missing, each with a link to the row where it is set. A
+  credential only an operator can set keeps its name and says so.
+- **Switched off**, **Not checked yet** and **Couldn't check** are repaired by
+  the one button in the badge.
+
+"Ask an Agent to fix this" hands the repair over. The Agent you choose gets one
+private Task that lists exactly what is missing, and starts on it. Until that
+Task is done or cancelled the Skill shows "Repair in progress" with a link to
+it, and nobody can open a second one. When the Task is finished, the Skill is
+checked again within two hours, or at once with "Re-check".
+
 ## Saving a finished run as a Skill
 
 A run that went well can become a Skill, so the next run repeats it. The
