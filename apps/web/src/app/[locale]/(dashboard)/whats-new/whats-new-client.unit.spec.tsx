@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
-import { useState, useSyncExternalStore } from 'react';
+import { StrictMode, useState, useSyncExternalStore } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ChangelogEntryDto, ChangelogListResponseDto } from '@ever-works/contracts/api';
 import messages from '../../../../../messages/en.json';
@@ -142,6 +142,24 @@ describe("the What's new page", () => {
         expect(screen.getByTestId('badge')).toHaveTextContent('2');
     });
 
+    it('keeps the list the server read when effects run twice, as in development', () => {
+        window.history.replaceState(null, '', '/whats-new');
+        render(
+            <StrictMode>
+                <Shell>
+                    <WhatsNewClient
+                        initialPage={page([entry('newest')])}
+                        missingEntry={null}
+                        releaseNotesUrl={RELEASES}
+                    />
+                </Shell>
+            </StrictMode>,
+        );
+
+        expect(slugsOnScreen()).toEqual(['newest']);
+        expect(actions.getChangelog).not.toHaveBeenCalled();
+    });
+
     it('filters the list and puts the filter into the address', async () => {
         actions.getChangelog.mockResolvedValue({
             success: true,
@@ -157,6 +175,11 @@ describe("the What's new page", () => {
             category: 'costs',
             cursor: undefined,
         });
+
+        actions.getChangelog.mockResolvedValue({ success: true, data: page([entry('newest')]) });
+        fireEvent.click(screen.getByRole('radio', { name: 'All' }));
+        await waitFor(() => expect(slugsOnScreen()).toEqual(['newest']));
+        expect(window.location.search).toBe('');
     });
 
     it('opens with the filter a link names', () => {

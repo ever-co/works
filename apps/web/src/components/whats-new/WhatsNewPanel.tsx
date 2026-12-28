@@ -16,8 +16,6 @@ import { ChangelogFilterChips } from './ChangelogFilterChips';
 import { ChangelogMarkAll } from './ChangelogMarkAll';
 import { useChangelogFeed } from './use-changelog-feed';
 
-export { MARKED_ALL_CONFIRMATION_MS } from './use-changelog-feed';
-
 interface WhatsNewPanelProps {
     open: boolean;
     onClose: () => void;

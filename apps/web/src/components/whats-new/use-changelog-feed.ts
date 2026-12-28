@@ -88,15 +88,16 @@ export function useChangelogFeed({
     });
 
     // Loads the page for the current filter. A load superseded by a newer
-    // filter or retry is ignored.
-    const givenPageRef = useRef(initialPage);
+    // filter or retry is ignored. The page the server read is used as it is
+    // until the reader asks for another list.
+    const givenRef = useRef(initialPage === undefined ? null : { category, page: initialPage });
     useEffect(() => {
-        const givenPage = givenPageRef.current;
-        givenPageRef.current = undefined;
-        if (givenPage !== undefined) {
-            onUnreadCountChangeRef.current(givenPage?.unreadCount ?? null);
+        const given = givenRef.current;
+        if (given?.category === category && attempt === 0) {
+            onUnreadCountChangeRef.current(given.page?.unreadCount ?? null);
             return undefined;
         }
+        givenRef.current = null;
         let superseded = false;
         void loadPage(category).then((page) => {
             if (superseded) {
