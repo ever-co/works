@@ -361,13 +361,19 @@ export class WorkProposalService {
             return { status: 'error', proposals: [], tokensUsed: 0, error: 'user-not-found' };
         }
 
-        const profile = user.inferredInterests;
-        if (!profile) {
+        // Turning research off stops the suggestions made from it, never a Mission: its own
+        // text is enough to write Ideas from.
+        const isMission = opts.missionContext !== undefined;
+        const goesWithoutProfile = isMission && user.userResearchOptOut === true;
+
+        const profile = user.inferredInterests ?? null;
+        if (!profile && !goesWithoutProfile) {
             return { status: 'skipped-no-profile', proposals: [], tokensUsed: 0 };
         }
 
         const suppress = opts.suppressLowConfidence ?? true;
-        if (suppress && profile.confidence === 'low') {
+        const isTooVague = suppress && profile?.confidence === 'low';
+        if (isTooVague && !goesWithoutProfile) {
             this.logger.log(`Skipping proposal generation for ${userId}: confidence=low`);
             return { status: 'skipped-low-confidence', proposals: [], tokensUsed: 0 };
         }
