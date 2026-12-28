@@ -456,7 +456,6 @@ export class WorksController {
         // Works of the Organization it was minted for (`null` = personal
         // scope). Every other credential lists exactly what it always did.
         const pin = fleetRunOrganizationPin(req);
-        const askedFor = organizationId ? { organizationId } : {};
 
         return this.workQueryService.getWorks(
             {
@@ -464,7 +463,7 @@ export class WorksController {
                 offset: parsedOffset && !isNaN(parsedOffset) ? parsedOffset : undefined,
                 search: search || undefined,
                 kind: kindFilter,
-                ...askedFor,
+                ...(organizationId && { organizationId }),
                 // The pin of a run token wins over what its request asks for.
                 ...(pin ? { organizationId: pin.organizationId } : {}),
             },

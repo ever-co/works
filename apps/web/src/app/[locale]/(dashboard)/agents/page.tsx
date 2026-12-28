@@ -73,7 +73,10 @@ export default async function AgentsPage({
         fetchAgentTemplateCatalog('agent').catch(() => [] as AstTemplateEntry[]),
     ]);
     const t = await getTranslations('dashboard.agentsPage.ofWork');
-    const emptyFilterText = work ? t('empty', { work: work.name }) : undefined;
+    let emptyFilterText: string | undefined;
+    if (work) {
+        emptyFilterText = t('empty', { work: work.name });
+    }
 
     // "Your templates" — the user's existing Agents as reusable
     // starting points. Until an explicit save-as-template flow ships,
