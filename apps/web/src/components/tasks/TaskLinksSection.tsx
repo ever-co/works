@@ -211,7 +211,7 @@ function TaskLinkRow({
             <Link
                 dir="auto"
                 href={ROUTES.DASHBOARD_TASK(link.task.id)}
-                className="min-w-0 flex-1 truncate text-xs text-text dark:text-text-dark hover:underline"
+                className="line-clamp-2 min-w-0 flex-1 break-words text-xs text-text dark:text-text-dark hover:underline sm:line-clamp-1"
             >
                 {title}
             </Link>
