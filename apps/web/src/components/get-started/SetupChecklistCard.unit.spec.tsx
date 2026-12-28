@@ -110,11 +110,10 @@ describe('SetupChecklistCard', () => {
             'href',
             '/tasks/new',
         );
+        // The open decisions are what My Decisions shows by default.
         expect(
-            row('resolveDecision')
-                .getByRole('link', { name: 'Open decisions' })
-                .getAttribute('href'),
-        ).toContain('open');
+            row('resolveDecision').getByRole('link', { name: 'Open decisions' }),
+        ).toHaveAttribute('href', '/inbox?view=decisions');
         expect(row('scheduleJob').getByRole('link', { name: 'Open schedules' })).toHaveAttribute(
             'href',
             '/activity?view=schedules',
