@@ -18,7 +18,7 @@ There is no separate balance column. Your balance is the **sum of your ledger mo
 | ------------- | ---- | ----------------------------------------------------------------------------------------------- |
 | `purchase`    | +    | A top-up or auto-recharge confirmed by the billing provider. Never expires.                     |
 | `grant`       | +    | The monthly plan allowance (3,000 Pro / 25,000 Unlimited), expiring at the allowance-month end. |
-| `daily-free`  | +    | The daily allowance (50 on every plan), topped up to the level — never accumulating.            |
+| `daily-free`  | +    | The daily allowance (50 on every plan), added to the balance once a day. Never expires.         |
 | `consumption` | −    | Metered usage, rolled up per run / Task.                                                        |
 | `adjustment`  | ±    | Platform correction (e.g. a refund reversal).                                                   |
 | `expiry`      | −    | The unconsumed part of an allowance bucket that lapsed.                                         |
@@ -29,7 +29,7 @@ Every positive row is a **bucket** with a remaining amount and an optional expir
 
 ### Allowances
 
-- **Daily** — 50 credits on every plan (the `daily-free-credits` entitlement; platform default `CREDITS_DAILY_FREE`). The sweep tops the balance up **to** 50; a balance already at or above 50 receives nothing. The first run of the day also grants it lazily, so a cron hiccup never parks a user.
+- **Daily** — 50 credits on every plan (the `daily-free-credits` entitlement; platform default `CREDITS_DAILY_FREE`). The sweep adds them to every balance once a day, whatever the balance is, and they do not expire. The first run of the day also grants it lazily, so a cron hiccup never parks a user.
 - **Monthly** — `monthlyCredits` of the plan (3,000 Pro, 25,000 Unlimited), granted the moment a paid checkout completes and at the start of every following _allowance month_ (anchored on the subscription start, not the calendar), expiring at the end of that month. Annual subscriptions receive twelve monthly grants.
 
 ```
