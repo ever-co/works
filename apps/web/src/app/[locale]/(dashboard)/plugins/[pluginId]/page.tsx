@@ -3,6 +3,7 @@ import { pluginsAPI } from '@/lib/api/plugins';
 import { deviceAuthAPI } from '@/lib/api/plugins-capabilities/device-auth';
 import { oauthAPI, OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
 import { PluginSettings } from '@/components/plugins/PluginSettings';
+import { resolvePublicApiBaseUrl } from '@/lib/fleet-flags';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
@@ -49,6 +50,7 @@ export default async function PluginDetailPage({ params }: PluginDetailPageProps
                 plugin={plugin}
                 oauthConnection={oauthConnection}
                 deviceAuthStatus={deviceAuthStatus}
+                apiBaseUrl={resolvePublicApiBaseUrl()}
             />
         </div>
     );

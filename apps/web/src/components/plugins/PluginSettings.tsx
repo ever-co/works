@@ -31,7 +31,7 @@ import { PluginOAuthConnection } from '@/components/settings/PluginOAuthConnecti
 import { GitHubOrganizationsSettings } from '@/components/settings/GitHubOrganizationsSettings';
 import { PluginOnboardingWizard } from '@/components/settings/PluginOnboardingWizard';
 import { ComposioConnectionsPanel } from './composio/ComposioConnectionsPanel';
-import { ComposioTriggersPanel } from './composio/ComposioTriggersPanel';
+import { COMPOSIO_CONNECTIONS_ID, ComposioTriggersPanel } from './composio/ComposioTriggersPanel';
 import { usePluginNames } from './use-plugin-names';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { usePluginToggle } from '@/lib/hooks/use-plugin-toggle';
@@ -42,6 +42,8 @@ interface PluginSettingsProps {
     plugin: UserPlugin;
     oauthConnection?: OAuthConnectionInfo | null;
     deviceAuthStatus?: PluginDeviceAuthStatus | null;
+    /** Where the API can be reached from outside, for the webhook address of a plugin. */
+    apiBaseUrl?: string;
 }
 
 // Security: `plugin.uiHints.setupLink.url` originates from an untrusted
@@ -66,7 +68,12 @@ function isSafeSetupLinkUrl(value: string | undefined | null): boolean {
     }
 }
 
-export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: PluginSettingsProps) {
+export function PluginSettings({
+    plugin,
+    oauthConnection,
+    deviceAuthStatus,
+    apiBaseUrl,
+}: PluginSettingsProps) {
     const t = useTranslations('dashboard.plugins');
     const tOnboarding = useTranslations('onboarding.plugins');
     const { categoryName, capabilityName } = usePluginNames();
@@ -341,8 +348,13 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                 optimisticEnabled &&
                 Boolean(displaySettings.apiKey) && (
                     <>
-                        <ComposioConnectionsPanel />
-                        <ComposioTriggersPanel />
+                        <div id={COMPOSIO_CONNECTIONS_ID} className="scroll-mt-20">
+                            <ComposioConnectionsPanel />
+                        </div>
+                        <ComposioTriggersPanel
+                            apiBaseUrl={apiBaseUrl}
+                            hasWebhookSecret={Boolean(displaySettings.webhookSecret)}
+                        />
                     </>
                 )}
 
