@@ -3220,7 +3220,7 @@
                 "waitingForYouTitle": "פתיחת ההחלטה שממתינה הכי הרבה זמן בתיבת הדואר הנכנס",
                 "stalled": "אין תזוזה כבר {days, plural, one {יום אחד} two {יומיים} other {# ימים}}",
                 "stalledTitle": "בתהליך, אבל שום דבר לא רץ. שינוי אחרון: {date}.",
-                "waitingOnYou": "{count} מחכות לך",
+                "waitingOnYou": "{count, plural, one {# מחכה לך} other {# מחכות לך}}",
                 "waitingOnYouUnknown": "מחכות לך: לא נספר",
                 "waitingShowOnly": "הצגת המשימות שמחכות להחלטה שלך בלבד",
                 "waitingShowAll": "הצגת כל המשימות שוב",

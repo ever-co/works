@@ -3189,7 +3189,7 @@
                 "waitingForYouTitle": "Apri nella Inbox la decisione che aspetta da più tempo",
                 "stalled": "Nessun movimento da {days, plural, one {# giorno} other {# giorni}}",
                 "stalledTitle": "In corso, ma nulla è in esecuzione. Ultima modifica: {date}.",
-                "waitingOnYou": "{count} ti aspettano",
+                "waitingOnYou": "{count, plural, one {# ti aspetta} other {# ti aspettano}}",
                 "waitingOnYouUnknown": "Ti aspettano: non conteggiati",
                 "waitingShowOnly": "Mostra solo i task che aspettano la tua decisione",
                 "waitingShowAll": "Mostra di nuovo tutti i task",

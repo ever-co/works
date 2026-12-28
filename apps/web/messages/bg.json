@@ -3220,7 +3220,7 @@
                 "waitingForYouTitle": "Отворете решението, което чака най-дълго във входящата ви кутия",
                 "stalled": "Без движение от {days, plural, one {# ден} other {# дни}}",
                 "stalledTitle": "В процес, но нищо не се изпълнява. Последна промяна: {date}.",
-                "waitingOnYou": "{count} чакат вас",
+                "waitingOnYou": "{count, plural, one {# чака вас} other {# чакат вас}}",
                 "waitingOnYouUnknown": "Чакат вас: не е преброено",
                 "waitingShowOnly": "Покажи само задачите, които чакат вашето решение",
                 "waitingShowAll": "Покажи отново всички задачи",

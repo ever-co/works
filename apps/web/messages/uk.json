@@ -3189,7 +3189,7 @@
                 "waitingForYouTitle": "Відкрити у вхідних рішення, яке чекає найдовше",
                 "stalled": "Без руху {days, plural, one {# день} few {# дні} many {# днів} other {# дня}}",
                 "stalledTitle": "Завдання в роботі, але нічого не запущено. Остання зміна: {date}.",
-                "waitingOnYou": "Чекають на вас: {count}",
+                "waitingOnYou": "{count, plural, =1 {Чекає на вас: #} other {Чекають на вас: #}}",
                 "waitingOnYouUnknown": "Чекають на вас: не вдалося порахувати",
                 "waitingShowOnly": "Показати лише завдання, які чекають на ваше рішення",
                 "waitingShowAll": "Знову показати всі завдання",

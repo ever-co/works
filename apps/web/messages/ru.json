@@ -3189,7 +3189,7 @@
                 "waitingForYouTitle": "Открыть во входящих решение, которое ждёт дольше всего",
                 "stalled": "Без движения {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
                 "stalledTitle": "В процессе, но ничего не выполняется. Последнее изменение: {date}.",
-                "waitingOnYou": "Ждут вас: {count}",
+                "waitingOnYou": "{count, plural, =1 {Ждёт вас: #} other {Ждут вас: #}}",
                 "waitingOnYouUnknown": "Ждут вас: не удалось посчитать",
                 "waitingShowOnly": "Показать только задачи, которые ждут вашего решения",
                 "waitingShowAll": "Снова показать все задачи",

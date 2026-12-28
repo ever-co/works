@@ -3189,7 +3189,7 @@
                 "waitingForYouTitle": "Otwórz w skrzynce odbiorczej decyzję, która czeka najdłużej",
                 "stalled": "Bez ruchu od {days, plural, one {# dnia} few {# dni} many {# dni} other {# dnia}}",
                 "stalledTitle": "W toku, ale nic nie jest uruchomione. Ostatnia zmiana: {date}.",
-                "waitingOnYou": "{count} czeka na Ciebie",
+                "waitingOnYou": "{count, plural, one {# czeka na Ciebie} few {# czekają na Ciebie} many {# czeka na Ciebie} other {# czeka na Ciebie}}",
                 "waitingOnYouUnknown": "Czeka na Ciebie: nie policzono",
                 "waitingShowOnly": "Pokaż tylko zadania, które czekają na Twoją decyzję",
                 "waitingShowAll": "Pokaż znowu wszystkie zadania",

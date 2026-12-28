@@ -3189,7 +3189,7 @@
                 "waitingForYouTitle": "Open de beslissing die het langst wacht in je inbox",
                 "stalled": "Al {days, plural, one {# dag} other {# dagen}} geen beweging",
                 "stalledTitle": "In uitvoering, maar er draait niets. Laatste wijziging: {date}.",
-                "waitingOnYou": "{count} wachten op jou",
+                "waitingOnYou": "{count, plural, one {# wacht op jou} other {# wachten op jou}}",
                 "waitingOnYouUnknown": "Wachten op jou: niet geteld",
                 "waitingShowOnly": "Alleen taken tonen die op je beslissing wachten",
                 "waitingShowAll": "Alle taken weer tonen",

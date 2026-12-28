@@ -3220,7 +3220,7 @@
                 "waitingForYouTitle": "Ouvrir dans la boîte de réception la décision qui attend depuis le plus longtemps",
                 "stalled": "Aucun mouvement depuis {days, plural, one {# jour} other {# jours}}",
                 "stalledTitle": "En cours, mais rien ne s'exécute. Dernier changement : {date}.",
-                "waitingOnYou": "{count} vous attendent",
+                "waitingOnYou": "{count, plural, one {# vous attend} other {# vous attendent}}",
                 "waitingOnYouUnknown": "Vous attendent : non compté",
                 "waitingShowOnly": "Afficher uniquement les tâches qui attendent votre décision",
                 "waitingShowAll": "Afficher à nouveau toutes les tâches",

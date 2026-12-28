@@ -3220,7 +3220,7 @@
                 "waitingForYouTitle": "Abrir en la bandeja de entrada la decisión que lleva más tiempo esperando",
                 "stalled": "Sin movimiento desde hace {days, plural, one {# día} other {# días}}",
                 "stalledTitle": "En progreso, pero no se está ejecutando nada. Último cambio: {date}.",
-                "waitingOnYou": "{count} te esperan",
+                "waitingOnYou": "{count, plural, one {# te espera} other {# te esperan}}",
                 "waitingOnYouUnknown": "Te esperan: sin contar",
                 "waitingShowOnly": "Mostrar solo las tareas que esperan tu decisión",
                 "waitingShowAll": "Volver a mostrar todas las tareas",

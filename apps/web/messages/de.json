@@ -3220,7 +3220,7 @@
                 "waitingForYouTitle": "Die am längsten wartende Entscheidung im Posteingang öffnen",
                 "stalled": "Seit {days, plural, one {# Tag} other {# Tagen}} keine Bewegung",
                 "stalledTitle": "In Bearbeitung, aber nichts läuft. Letzte Änderung: {date}.",
-                "waitingOnYou": "{count} warten auf Sie",
+                "waitingOnYou": "{count, plural, one {# wartet auf Sie} other {# warten auf Sie}}",
                 "waitingOnYouUnknown": "Warten auf Sie: nicht gezählt",
                 "waitingShowOnly": "Nur Aufgaben anzeigen, die auf Ihre Entscheidung warten",
                 "waitingShowAll": "Wieder alle Aufgaben anzeigen",
