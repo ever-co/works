@@ -92,13 +92,25 @@ export class TaskReviewerRepository {
         id: string,
         reviewState: 'pending' | 'requested-changes' | 'approved',
         taskId?: string,
+        manager?: EntityManager,
     ): Promise<void> {
+        const repo = manager ? manager.getRepository(TaskReviewer) : this.repo;
         // Security (IDOR): optional `taskId` scopes the update so a
         // reviewer row from another task can't be mutated by PK alone.
-        await this.repo.update(taskId ? { id, taskId } : id, {
+        await repo.update(taskId ? { id, taskId } : id, {
             reviewState,
             reviewedAt: new Date(),
         });
+    }
+    /** Take back what people answered, so that they are asked again. An Agent's row stays. */
+    async clearAnswersOfPeople(
+        taskId: string,
+        answers: readonly ('requested-changes' | 'approved')[],
+    ): Promise<void> {
+        await this.repo.update(
+            { taskId, reviewerType: 'user', reviewState: In([...answers]) },
+            { reviewState: 'pending', reviewedAt: null },
+        );
     }
     // Security (IDOR): optional `taskId` scopes the delete (see
     // TaskAssigneeRepository.remove). Behavior unchanged when omitted.

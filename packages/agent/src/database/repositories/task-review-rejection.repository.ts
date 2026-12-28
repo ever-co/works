@@ -141,6 +141,39 @@ export class TaskReviewRejectionRepository {
         return result.affected ?? 0;
     }
 
+    /** The newest feedback each of these people gave as a reviewer of the Task. */
+    async newestByReviewer(
+        taskId: string,
+        reviewerUserIds: readonly string[],
+    ): Promise<Map<string, TaskReviewRejection>> {
+        const newest = new Map<string, TaskReviewRejection>();
+        for (const reviewerUserId of reviewerUserIds) {
+            const row = await this.repository.findOne({
+                where: { taskId, source: 'task-review', reviewerUserId },
+                order: { createdAt: 'DESC' },
+            });
+            if (row) newest.set(reviewerUserId, row);
+        }
+        return newest;
+    }
+
+    /**
+     * A reviewer takes back their feedback. Only what no run was given yet: a run that already
+     * works on it keeps it. The rows end like the ones retired on deploy, consumed by no run.
+     */
+    async withdrawByReviewer(taskId: string, reviewerUserId: string): Promise<void> {
+        await this.repository.update(
+            {
+                taskId,
+                source: 'task-review',
+                reviewerUserId,
+                consumedByRunId: IsNull(),
+                consumedAt: IsNull(),
+            },
+            { consumedAt: new Date() },
+        );
+    }
+
     // ── Review feedback reaches the next run (fix runs) ─────────────────
     //
     // A FRESH run (not a resume) is given the Task's open findings and is
@@ -150,8 +183,9 @@ export class TaskReviewRejectionRepository {
     //   consumedByRunId = R, consumedAt NULL  carried by run R, outcome unknown
     //   consumedByRunId = R, consumedAt set   consumed (unchanged; `markConsumed`
     //                                         writes both at once for a resume)
-    //   consumedByRunId NULL, consumedAt set  retired on deploy, consumed by no run
-    //                                         (`RetireUnscopedReviewFindingsBeforeFixRuns`)
+    //   consumedByRunId NULL, consumedAt set  retired, consumed by no run: on deploy
+    //                                         (`RetireUnscopedReviewFindingsBeforeFixRuns`), or
+    //                                         taken back by its reviewer (`withdrawByReviewer`)
     //
     // No new column: the carried state is the one combination the resume
     // path never writes. `findPendingForTask` reads a carried row as not
