@@ -11,6 +11,7 @@ const MIME = [
 	'From: "Ada Lovelace" <ada@example.com>',
 	'To: "Smith, Agent" <agent.smith@ever.email>, Bob <bob@example.org>',
 	'Cc: carol@example.net',
+	'Reply-To: "Ada at home" <ada@example.org>',
 	'Subject: Quarterly report',
 	'Date: Tue, 27 Oct 2026 10:00:00 +0000',
 	'Message-ID: <msg-1@example.com>',
@@ -258,6 +259,7 @@ describe('EverEmailRouterPlugin', () => {
 			expect(message.from).toBe('ada@example.com');
 			expect(message.to).toEqual(['agent.smith@ever.email', 'bob@example.org']);
 			expect(message.cc).toEqual(['carol@example.net']);
+			expect(message.replyTo).toEqual(['ada@example.org']);
 			expect(message.subject).toBe('Quarterly report');
 			expect(message.bodyText.trim()).toBe('Hello plain');
 			expect(message.bodyHtml?.trim()).toBe('<p>Hello html</p>');
