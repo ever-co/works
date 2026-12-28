@@ -128,8 +128,8 @@ The **Schedules** toggle in the page header swaps the log for everything schedul
 
 Each row shows **Owner** (a link to the thing that owns the schedule), **Cadence**, **Next run**, and **Status** — Active, Paused, Disabled, Error, or Ended. A recurring Task whose latest scheduled fire was skipped by its **At most open at a time** limit shows **Skipped** and when in its last-run column (see [Recurring Tasks](./recurring-tasks.md#at-most-n-open-at-a-time)). One that failed twice or more in a row shows the count and the last error under its row, and after five failures in a row it is paused with a **Resume** button there (see [When it keeps failing](./recurring-tasks.md#when-it-keeps-failing)). Filter chips across the top narrow the list by source and carry a count each; a source with nothing scheduled gets no chip at all. An **Active only** checkbox hides everything currently switched off. The list is fetched once when you open the view — there is no polling here; reopen the view to refresh it.
 
-:::caution Schedules is a read-only list
-You cannot pause, edit, or delete a schedule from this page. Follow the Owner link to the Work, Agent, Mission, or Task that owns it and change it there. The one exception is Inbound triggers, below.
+:::note What you can change from here
+The menu at the end of each row has **Run now**, **Pause**, **Resume**, **Edit**, **Duplicate** and **Reassign**. One that does not apply to a source stays in the menu, greyed out, with the reason under it. **Edit** opens the Work, Agent, Mission, Task or computer that owns the schedule, and deleting is done there too. For a command on a computer, **Duplicate** and **Move to another computer** open the form on that computer's Schedules tab. See [Copying it or giving it to another Agent](./recurring-tasks.md#copying-it-or-giving-it-to-another-agent) for recurring Tasks, and the Inbound triggers panel below.
 :::
 
 ### Inbound triggers
