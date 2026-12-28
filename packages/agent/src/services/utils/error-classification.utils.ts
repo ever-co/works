@@ -33,6 +33,9 @@ export type ErrorClassification = {
     message: string;
 };
 
+/** What a provider is called when the error names none. */
+export const UNNAMED_AI_PROVIDER = 'AI Provider';
+
 export function classifyGenerationError(error: unknown): ErrorClassification {
     const rawMessage = error instanceof Error ? error.message : String(error);
     // Security: sanitize the externally-sourced message before it is stored in
@@ -166,7 +169,7 @@ function detectAiProvider(error: string): string {
         return 'LM Studio';
     if (error.includes('vllm')) return 'vLLM';
     if (error.includes('openrouter')) return 'OpenRouter';
-    return 'AI Provider';
+    return UNNAMED_AI_PROVIDER;
 }
 
 function detectGitProvider(error: string): string {
