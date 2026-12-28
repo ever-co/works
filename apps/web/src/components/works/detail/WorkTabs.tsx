@@ -279,6 +279,29 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
             isActive: openPart === 'builds',
         },
         {
+            name: t('skills'),
+            tooltip: undefined as string | undefined,
+            href: ROUTES.DASHBOARD_WORK_SKILLS(work.id),
+            // The API lets only the owner of a Work attach Skills to it.
+            visible: permissions.isOwner,
+            icon: (
+                <svg
+                    className="w-4 h-4 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M12 3l1.9 5.1a3 3 0 001.8 1.8L21 12l-5.3 2.1a3 3 0 00-1.8 1.8L12 21l-1.9-5.1a3 3 0 00-1.8-1.8L3 12l5.3-2.1a3 3 0 001.8-1.8L12 3z"
+                    />
+                </svg>
+            ),
+            isActive: openPart === 'skills',
+        },
+        {
             name: t('plugins'),
             tooltip: undefined as string | undefined,
             href: ROUTES.DASHBOARD_WORK_PLUGINS(work.id),
