@@ -1,8 +1,15 @@
 export const RUN_TASK_READER = 'RUN_TASK_READER';
 
+export interface RunTask {
+    workId?: string | null;
+    parentTaskId?: string | null;
+    title?: string | null;
+    description?: string | null;
+}
+
 /** How a run reads its own Task. Bound by the API to `TaskRepository`. */
 export interface RunTaskReader {
-    findById(id: string): Promise<{ workId?: string | null; parentTaskId?: string | null } | null>;
+    findById(id: string): Promise<RunTask | null>;
 }
 
 const MAX_TASKS_ABOVE = 25;

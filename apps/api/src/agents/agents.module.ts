@@ -190,6 +190,8 @@ import {
 import { SAFETY_GATE, SafetyGateService, SafetyModule } from '@ever-works/agent/safety';
 import {
     KnowledgeBaseModule,
+    MemoryFactsModule,
+    MemoryFactService,
     KnowledgeBaseService,
     WorkOwnershipService,
 } from '@ever-works/agent/services';
@@ -508,6 +510,8 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
         // Supplies KnowledgeBaseService for the KB_DOCUMENT_READER binding
         // below. It imports nothing of the Agents, so no cycle is introduced.
         KnowledgeBaseModule,
+        // AW-07: MemoryFactService behind the `remember_fact` tool.
+        MemoryFactsModule,
         // Named Conversations — supplies ConversationMessageService for the
         // AGENT_RUN_CONVERSATION_REPLY_POSTER binding below.
         ConversationsModule,
@@ -2502,6 +2506,8 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
                 // `agent-memory` capability facade (Memanto by default). APPENDED LAST
                 // (positional), optional: unbound, the two tools are not offered.
                 { token: AgentMemoryFacadeService, optional: true },
+                // AW-07: backs `remember_fact`. APPENDED LAST (positional), optional.
+                { token: MemoryFactService, optional: true },
             ],
             useFactory: (
                 tasksService: TasksService,
@@ -2548,6 +2554,7 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
                 fleetRunners?: FleetActionsRunnersService | null,
                 fleetDesktop?: FleetDesktopReaderPort | null,
                 agentMemory?: AgentMemoryFacadeService | null,
+                memoryFacts?: MemoryFactService | null,
             ): AgentDomainToolSources => ({
                 // All three membership repositories are bound: the
                 // commentOnTask gate is fail-closed and DENIES every call
@@ -2569,6 +2576,7 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
                 digest: { digestService: digest },
                 meetings: { repository: meetings },
                 ...(agentMemory ? { memory: { facade: agentMemory } } : {}),
+                ...(memoryFacts ? { memoryFacts: { service: memoryFacts } } : {}),
                 fleet: {
                     service: fleet,
                     ...(checkouts ? { checkouts: { service: checkouts } } : {}),

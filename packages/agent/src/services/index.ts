@@ -96,6 +96,8 @@ export * from './memory-fact-search.service';
 export * from './memory-fact-vector-index.service';
 export * from './memory-fact-embed.service';
 export * from './memory-fact-sweep.service';
+export * from './memory-fact-recall.service';
+export * from './agent-memory-fact-tools';
 export * from './memory-facts.module';
 // `encodeCursor` / `decodeCursor` are declared in BOTH `knowledge-library.service`
 // (base64url of a JSON `{ o }` payload) and `memory-fact.service` (base64url of an

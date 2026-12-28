@@ -60,6 +60,7 @@ import { SubAgentDelegationService } from './sub-agent-delegation.service';
 import { VisionContextService } from '../services/vision-context.service';
 import { ActivityLogModule } from '../activity-log/activity-log.module';
 import { SkillsModule } from '../skills/skills.module';
+import { MemoryFactsModule } from '../services/memory-facts.module';
 import { PolicyModule } from '../policy/policy.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { FacadesModule } from '../facades/facades.module';
@@ -132,6 +133,8 @@ import {
         // Phase 10 — AgentRunService resolves active skills via
         // SkillBindingRepository before assembling the prompt.
         SkillsModule,
+        // AW-07 FR-19: a run carries the facts of the Memory page.
+        MemoryFactsModule,
         // Audit items G4 + G12 + G14 — binds TOOL_GRANT_ENFORCER (the
         // tool-grant matrix consumed by AgentToolService and by
         // AgentRunService's skill activation) and CREDENTIAL_RESOLVER

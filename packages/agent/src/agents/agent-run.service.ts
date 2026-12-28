@@ -44,6 +44,10 @@ import {
 } from './agent-ai-dispatch-facade';
 import { AgentMemoryFacadeService } from '../facades/agent-memory.facade';
 import { resolveMemoryRecall } from '../services/memory-recall';
+import {
+    MemoryFactRecallService,
+    type MemoryFactRecall,
+} from '../services/memory-fact-recall.service';
 import { VisionContextService } from '../services/vision-context.service';
 import { createAgentRunAbortSource } from './agent-run-abort';
 // Tool-grant matrix (G4) + grant-aware skill activation (G12). Leaf
@@ -377,6 +381,9 @@ export class AgentRunService {
         @Optional()
         @Inject(RUN_TASK_READER)
         private readonly runTasks?: RunTaskReader,
+        // AW-07 FR-19: the facts of the Memory page. Unbound: no run gets any.
+        @Optional()
+        private readonly memoryFacts?: MemoryFactRecallService,
     ) {}
 
     /** APW-08 T43 — the evolve-loop events over the App Works sanitizer (built on first use). */
@@ -687,6 +694,14 @@ export class AgentRunService {
                     })
                     .catch(() => undefined);
             }
+        }
+
+        // 3b'. AW-07 — the facts a person saved on the Memory page. Appended
+        // after assembly for the same reasons as the blocks above.
+        const factsBlock = await this.recallMemoryFacts(context, agent);
+        if (factsBlock) {
+            prompt.systemMessage = `${prompt.systemMessage}\n\n${factsBlock}`;
+            prompt.totalSystemTokens = estimateTokens(prompt.systemMessage);
         }
 
         // 3c. Invocation slugs (slash commands) — when a chat message
@@ -2453,6 +2468,65 @@ export class AgentRunService {
         }
     }
 
+    /** AW-07 FR-19..24: the block of facts for this run, or `''` when there is none to add. */
+    private async recallMemoryFacts(context: AgentRunContext, agent: Agent): Promise<string> {
+        if (!this.memoryFacts || agent.memoryRecallEnabled === false) return '';
+        const query = await this.textToMatchFactsWith(context, agent);
+        const recall = await this.memoryFacts.recall({ agent, query });
+        if (recall.factIds.length > 0 && !(await this.isRepeatedAttempt(context.runId))) {
+            await this.memoryFacts.countUse(recall.factIds, agent.userId);
+        }
+        await this.recordMemoryFactRecall(context.runId, recall);
+        return recall.block;
+    }
+
+    /** A run whose quality gate was red executes again under the same id: still one run. */
+    private async isRepeatedAttempt(runId: string): Promise<boolean> {
+        const run = await this.runs.findById(runId).catch(() => null);
+        return (run?.gateAttempts ?? 0) > 0;
+    }
+
+    /**
+     * What a run is about, in the words of a person. The message of a Task run starts with fixed
+     * instructions that would pull the search away from the Task, so its own title and text are
+     * read instead.
+     */
+    private async textToMatchFactsWith(
+        context: AgentRunContext,
+        agent: Agent,
+    ): Promise<string | null> {
+        if (context.kind === 'heartbeat') return agent.heartbeatMd ?? null;
+        const message = context.immediateInput ?? null;
+        if (context.kind !== 'task' || !context.taskId || !this.runTasks) return message;
+        const task = await this.runTasks.findById(context.taskId).catch(() => null);
+        if (!task?.title) return message;
+        return [task.title, task.description].filter(Boolean).join('\n');
+    }
+
+    /** Counts and ids only: the run log never repeats what a fact says. */
+    private async recordMemoryFactRecall(runId: string, recall: MemoryFactRecall): Promise<void> {
+        const incomplete = recall.status === 'failed' || recall.matching === 'timeout';
+        await this.runLogs
+            .append({
+                runId,
+                level: incomplete ? 'WARN' : 'INFO',
+                step: 'memory-recall',
+                message: describeMemoryFactRecall(recall),
+                metadata: {
+                    source: 'facts',
+                    status: recall.status,
+                    matching: recall.matching,
+                    pinned: recall.pinnedCount,
+                    matched: recall.matchedCount,
+                    leftOut: recall.leftOutCount,
+                    approxTokens: recall.approxTokens,
+                    factIds: recall.factIds,
+                    ...(recall.reason ? { reason: recall.reason } : {}),
+                },
+            })
+            .catch(() => undefined);
+    }
+
     /** `undefined` for a run without a Task, and when a Task could not be read. */
     private async readWorksOfTask(
         context: AgentRunContext,
@@ -3034,6 +3108,17 @@ export class AgentRunService {
 }
 
 // ── Helpers ────────────────────────────────────────────────────────
+
+function describeMemoryFactRecall(recall: MemoryFactRecall): string {
+    switch (recall.status) {
+        case 'failed':
+            return `Memory facts could not be read (run continues): ${recall.reason}.`;
+        case 'empty':
+            return 'Memory facts: none pinned and none matched, a note says so.';
+        default:
+            return `Memory facts added: ${recall.pinnedCount} pinned, ${recall.matchedCount} matched, ${recall.leftOutCount} left out (~${recall.approxTokens} tokens).`;
+    }
+}
 
 /**
  * PR-6 (review §23.5) — neutralizer for the company-vision segment
