@@ -1997,6 +1997,10 @@
                 "title": "Nessun Agente ancora.",
                 "subtitle": "Crea il tuo primo agente per delegare il lavoro ricorrente. Gli agenti con ambito Spazio di lavoro agiscono su tutto il tuo account; quelli con ambito Missione o Work restano concentrati su un singolo obiettivo."
             },
+            "emptyShared": {
+                "title": "Nessuno ha ancora condiviso un Agente con te.",
+                "subtitle": "Un Agente compare qui quando un collega lo condivide con te. I tuoi Agenti sono in «{tab}»."
+            },
             "card": {
                 "scopeTenant": "Spazio di lavoro",
                 "scopeMission": "Missione",

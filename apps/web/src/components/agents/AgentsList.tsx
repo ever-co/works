@@ -67,15 +67,32 @@ export interface AgentsListProps {
     agents: Agent[];
     /** True when `agents` is empty because it could not be read. */
     loadFailed?: boolean;
+    /** The list holds only what others shared, so an empty one says nothing about the person's own. */
+    isSharedView?: boolean;
     /** Catalog templates for the chips + `View All` panel. */
     templates?: ReadonlyArray<AstTemplateEntry>;
     /** The user's own templates ("Your templates" section). */
     userTemplates?: ReadonlyArray<AstTemplateEntry>;
 }
 
+function NothingSharedNote() {
+    const t = useTranslations('dashboard.agentsPage');
+    const tTabs = useTranslations('recordVisibility.tabs');
+
+    return (
+        <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-6">
+            <p className="text-sm text-text dark:text-text-dark">{t('emptyShared.title')}</p>
+            <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1 max-w-2xl">
+                {t('emptyShared.subtitle', { tab: tTabs('mine') })}
+            </p>
+        </div>
+    );
+}
+
 export function AgentsList({
     agents,
     loadFailed = false,
+    isSharedView = false,
     templates = [],
     userTemplates = [],
 }: AgentsListProps) {
@@ -93,7 +110,9 @@ export function AgentsList({
     const agentIds = useMemo(() => agents.map((agent) => agent.id), [agents]);
     const { statuses, isLoading: isLoadingStatuses } = useAgentStatusPolling(agentIds);
     const statusWhileMissing = isLoadingStatuses ? null : undefined;
-    const hasNoAgents = agents.length === 0 && !loadFailed;
+    const isEmpty = agents.length === 0 && !loadFailed;
+    const hasNoAgents = isEmpty && !isSharedView;
+    const hasNothingShared = isEmpty && isSharedView;
 
     const submit = () => {
         const description = prompt.trim();
@@ -211,6 +230,7 @@ export function AgentsList({
             </div>
 
             {loadFailed && <PageListLoadFailed list="agents" />}
+            {hasNothingShared && <NothingSharedNote />}
             {hasNoAgents && (
                 <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-6">
                     <p className="text-sm text-text dark:text-text-dark">{t('empty.title')}</p>

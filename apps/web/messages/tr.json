@@ -1997,6 +1997,10 @@
                 "title": "Henüz hiç Ajan yok.",
                 "subtitle": "Tekrarlayan işleri devretmek için ilk ajanınızı oluşturun. Çalışma alanı kapsamındaki ajanlar tüm hesabınızda çalışır; misyon veya Work kapsamındakiler tek bir hedefe odaklanır."
             },
+            "emptyShared": {
+                "title": "Henüz kimse sizinle bir Ajan paylaşmadı.",
+                "subtitle": "Bir iş arkadaşınız sizinle Ajan paylaştığında burada görünür. Kendi Ajanlarınız “{tab}” altındadır."
+            },
             "card": {
                 "scopeTenant": "Çalışma alanı",
                 "scopeMission": "Misyon",

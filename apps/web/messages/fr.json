@@ -2028,6 +2028,10 @@
                 "title": "Aucun Agent pour l'instant.",
                 "subtitle": "Créez votre premier agent pour déléguer le travail récurrent. Les agents d'étendue Espace de travail agissent sur l'ensemble de votre compte ; ceux d'étendue Mission ou Work restent concentrés sur une seule cible."
             },
+            "emptyShared": {
+                "title": "Personne n’a encore partagé d’Agent avec vous.",
+                "subtitle": "Un Agent apparaît ici quand un collègue le partage avec vous. Vos propres Agents se trouvent sous « {tab} »."
+            },
             "card": {
                 "scopeTenant": "Espace de travail",
                 "scopeMission": "Mission",

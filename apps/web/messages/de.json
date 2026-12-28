@@ -2028,6 +2028,10 @@
                 "title": "Noch keine Agenten.",
                 "subtitle": "Erstellen Sie Ihren ersten Agenten, um wiederkehrende Arbeit zu delegieren. Agenten mit dem Bereich „Arbeitsbereich“ handeln in Ihrem gesamten Konto; Agenten mit dem Bereich „Mission“ oder „Work“ konzentrieren sich auf ein einziges Ziel."
             },
+            "emptyShared": {
+                "title": "Noch hat niemand einen Agenten mit Ihnen geteilt.",
+                "subtitle": "Teilt jemand aus Ihrer Organisation einen Agenten mit Ihnen, erscheint er hier. Ihre eigenen Agenten finden Sie unter „{tab}“."
+            },
             "card": {
                 "scopeTenant": "Arbeitsbereich",
                 "scopeMission": "Mission",

@@ -73,6 +73,7 @@ export default async function AgentsPage({
                 key={tab}
                 agents={agents}
                 loadFailed={!result}
+                isSharedView={tab === 'shared'}
                 templates={templates}
                 userTemplates={userTemplates}
             />

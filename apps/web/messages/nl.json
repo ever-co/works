@@ -1997,6 +1997,10 @@
                 "title": "Nog geen Agenten.",
                 "subtitle": "Maak je eerste agent aan om terugkerend werk te delegeren. Agenten met de scope Werkruimte handelen in je hele account; agenten met de scope Missie of Work blijven gericht op één doel."
             },
+            "emptyShared": {
+                "title": "Nog niemand heeft een Agent met je gedeeld.",
+                "subtitle": "Een Agent verschijnt hier zodra een collega hem met je deelt. Je eigen Agenten staan onder ‘{tab}’."
+            },
             "card": {
                 "scopeTenant": "Werkruimte",
                 "scopeMission": "Missie",

@@ -1997,6 +1997,10 @@
                 "title": "Brak Agentów.",
                 "subtitle": "Utwórz pierwszego agenta, aby delegować powtarzającą się pracę. Agenci o zasięgu obszaru roboczego działają na całym koncie, a agenci ograniczeni do misji lub Work skupiają się na jednym obiekcie."
             },
+            "emptyShared": {
+                "title": "Nikt jeszcze nie udostępnił Ci Agenta.",
+                "subtitle": "Agent pojawi się tutaj, gdy ktoś z zespołu Ci go udostępni. Twoi Agenci są w zakładce „{tab}”."
+            },
             "card": {
                 "scopeTenant": "Obszar roboczy",
                 "scopeMission": "Misja",
