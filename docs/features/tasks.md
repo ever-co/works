@@ -277,7 +277,7 @@ The automatic restore is a normal transition, so it has to be legal from **Block
 | **Approvers**        | Moving to **Done** when the Task requires all approvers and not all of them have approved. A Task with no approvers configured passes freely.                                                                         |
 | **Red quality gate** | An **Agent** moving a Task from In progress to In review while the latest run's gate is red or skipped and the Work requires passing acceptance checks. A person moving the Task themselves is never blocked by this. |
 
-Each person asked to approve a Task gets a notification when it moves to **In review**, and answers for themselves with `POST /api/tasks/:id/approval` (`approved` or `rejected`). Nobody can answer for them, the Task's owner included, and the answer can be changed for as long as the Task is in review. After a rejection the Task stays in review, and the approver is notified again the next time it comes back there.
+Each person asked to approve a Task gets a notification when it moves to **In review**, and answers for themselves in the [People panel](#the-people-on-a-task) or with `POST /api/tasks/:id/approval` (`approved` or `rejected`). Nobody can answer for them, the Task's owner included, and the answer can be changed for as long as the Task is in review. After a rejection the Task stays in review, and the approver is notified again the next time it comes back there.
 
 ### Who can move a Task
 
@@ -384,9 +384,19 @@ The findings are data, not instructions: they sit between fence markers carrying
 Resuming a parked run — its Inbox answer, or **Resume** — replays the pending findings as the first message of the resumed run.
 :::
 
-:::warning No screen assigns a person
-The Task detail page has an **Agent** picker and nothing else. Reviewers, approvers and assignees of either kind (`user` or `agent`) exist in the data model and in the API, but no screen creates them. Blockers and relations have [their own section](#linked-tasks). Add an assignee with `POST /api/tasks/:id/assignees`, passing `assigneeType` (`user` or `agent`) and `assigneeId`.
-:::
+## The people on a Task
+
+The **People** panel on the right of the Task page lists the **Assignees**, the **Reviewers** and the **Approvers**, each of them a person or an Agent. Everybody who can open the Task sees it. An approver shows as _Waiting_, _Approved_ or _Rejected_, and a reviewer shows an answer once there is one.
+
+The Task's owner adds somebody with the **+** next to a list and takes them off with the cross. The choice is the people of the Task's Organization and your Agents; a personal Task, outside any Organization, accepts only you and your Agents. What adding does:
+
+- **A person** can open the Task from then on, also when it is private, and can [move it](#who-can-move-a-task). Removing them ends that, unless its visibility still lets them in. An assignee is notified at once, an approver when the Task moves to **In review**.
+- **An Agent assignee** starts when the Task [moves to In progress](#moving-to-in-progress), in place of the Task's own **Agent** in the Details panel.
+- **An approver** holds the Task: it cannot move to **Done** until every approver has approved.
+
+When you are asked for your approval and the Task is **In review**, the panel opens with **Approve** and **Reject**. You can change your answer for as long as the Task stays in review. Nobody sees these buttons for somebody else.
+
+In the API the panel is `GET /api/tasks/:id/people`. Add with `POST /api/tasks/:id/assignees` (`assigneeType`: `user` or `agent`, and `assigneeId`), `/reviewers` or `/approvers`, and remove with `DELETE` on the same address followed by the id of the entry.
 
 ## Watching a Task
 
