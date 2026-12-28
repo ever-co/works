@@ -10,6 +10,9 @@ export const MENTION_PICKER_DEBOUNCE_MS = 150;
 
 type Fetcher = (query: string) => Promise<ConversationMentionCandidate[] | null>;
 
+/** Reads a picker's candidates when they are not the AI chat's own list. */
+export type MentionCandidateSource = Fetcher;
+
 /**
  * Module-level caches, like `SlashCommandAutocomplete`'s skill cache: the
  * picker reopens on every `@`, and the same person typing the same prefix in
@@ -68,12 +71,17 @@ export interface MentionCandidatesState {
 /**
  * The mention picker's source: at most eight people and Agents the person
  * can address, for `query` (the text after `@`). `null` means the picker is
- * closed and nothing is fetched.
+ * closed and nothing is fetched. A `source` is asked every time: who is on its
+ * list may change while the page is open, and the AI chat's highlight layer
+ * must not light up names only that list knows.
  */
 export function useMentionCandidates(
     query: string | null,
     fetcher: Fetcher = defaultFetcher,
+    source?: MentionCandidateSource,
 ): MentionCandidatesState {
+    const hasSource = source !== undefined;
+    const read = source ?? fetcher;
     const [state, setState] = useState<MentionCandidatesState>({
         candidates: [],
         loading: false,
@@ -84,7 +92,7 @@ export function useMentionCandidates(
         if (query === null) return;
         const workspace = workspaceKey();
         const key = `${workspace}|${query.toLowerCase()}`;
-        const cached = answers.get(key);
+        const cached = hasSource ? undefined : answers.get(key);
         if (cached) {
             // eslint-disable-next-line react-hooks/set-state-in-effect -- a cache hit answers synchronously; there is no external system to subscribe to.
             setState((prev) => ({ candidates: cached, loading: false, version: prev.version }));
@@ -94,10 +102,10 @@ export function useMentionCandidates(
         let cancelled = false;
         setState((prev) => ({ ...prev, loading: true }));
         const timer = setTimeout(() => {
-            fetcher(query)
+            read(query)
                 .then((candidates) => {
                     if (cancelled) return;
-                    if (candidates) {
+                    if (candidates && !hasSource) {
                         answers.set(key, candidates);
                         remember(workspace, candidates);
                     }
@@ -117,7 +125,7 @@ export function useMentionCandidates(
             cancelled = true;
             clearTimeout(timer);
         };
-    }, [query, fetcher]);
+    }, [query, read, hasSource]);
 
     return state;
 }
