@@ -15561,6 +15561,16 @@
                     "recentActivity": "ostatniej aktywności"
                 }
             },
+            "hideBlocks": {
+                "options": "Opcje bloku „{block}”",
+                "hide": "Ukryj",
+                "hidden": "Blok „{block}” jest ukryty. Możesz go przywrócić na końcu strony.",
+                "showHidden": "Pokaż ukryte bloki ({count})",
+                "show": "Pokaż",
+                "showOne": "Pokaż „{block}”",
+                "showAll": "Pokaż wszystkie",
+                "failed": "Zmiana nie została zapisana. Spróbuj ponownie."
+            },
             "summaryError": {
                 "title": "Nie udało się wczytać Twojego porannego raportu.",
                 "body": "Wszystko nadal działa, tylko ten ekran chwilowo tego nie widzi.",

@@ -15561,6 +15561,16 @@
                     "recentActivity": "l'attività recente"
                 }
             },
+            "hideBlocks": {
+                "options": "Opzioni per «{block}»",
+                "hide": "Nascondi",
+                "hidden": "Hai nascosto «{block}». Puoi ripristinarlo in fondo alla pagina.",
+                "showHidden": "Mostra i blocchi nascosti ({count})",
+                "show": "Mostra",
+                "showOne": "Mostra «{block}»",
+                "showAll": "Mostra tutti",
+                "failed": "La modifica non è stata salvata. Riprova."
+            },
             "summaryError": {
                 "title": "Non siamo riusciti a caricare il tuo report del mattino.",
                 "body": "Tutto continua a funzionare: è solo questa schermata che al momento non riesce a mostrarlo.",

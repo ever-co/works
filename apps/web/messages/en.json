@@ -15734,6 +15734,16 @@
                     "recentActivity": "recent activity"
                 }
             },
+            "hideBlocks": {
+                "options": "Options for “{block}”",
+                "hide": "Hide this",
+                "hidden": "“{block}” is hidden. You can bring it back at the end of the page.",
+                "showHidden": "Show hidden blocks ({count})",
+                "show": "Show",
+                "showOne": "Show “{block}”",
+                "showAll": "Show all",
+                "failed": "That was not saved. Try again."
+            },
             "summaryError": {
                 "title": "We couldn't load your morning report.",
                 "body": "Everything is still running — this screen just can't see it right now.",

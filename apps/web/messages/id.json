@@ -15561,6 +15561,16 @@
                     "recentActivity": "aktivitas terbaru"
                 }
             },
+            "hideBlocks": {
+                "options": "Opsi untuk “{block}”",
+                "hide": "Sembunyikan",
+                "hidden": "“{block}” disembunyikan. Anda dapat memunculkannya kembali di akhir halaman.",
+                "showHidden": "Tampilkan bagian tersembunyi ({count})",
+                "show": "Tampilkan",
+                "showOne": "Tampilkan “{block}”",
+                "showAll": "Tampilkan semua",
+                "failed": "Perubahan tidak tersimpan. Coba lagi."
+            },
             "summaryError": {
                 "title": "Kami tidak dapat memuat laporan pagi Anda.",
                 "body": "Semuanya masih berjalan, hanya saja layar ini tidak bisa melihatnya saat ini.",

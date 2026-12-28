@@ -15561,6 +15561,16 @@
                     "recentActivity": "hoạt động gần đây"
                 }
             },
+            "hideBlocks": {
+                "options": "Tùy chọn cho “{block}”",
+                "hide": "Ẩn mục này",
+                "hidden": "Đã ẩn “{block}”. Bạn có thể hiện lại ở cuối trang.",
+                "showHidden": "Hiện các mục đã ẩn ({count})",
+                "show": "Hiện",
+                "showOne": "Hiện “{block}”",
+                "showAll": "Hiện tất cả",
+                "failed": "Chưa lưu được thay đổi. Hãy thử lại."
+            },
             "summaryError": {
                 "title": "Không thể tải báo cáo buổi sáng của bạn.",
                 "body": "Mọi thứ vẫn đang chạy, chỉ là màn hình này hiện không hiển thị được.",

@@ -15560,6 +15560,16 @@
                     "recentActivity": "Die Liste der letzten Aktivitäten"
                 }
             },
+            "hideBlocks": {
+                "options": "Optionen für „{block}“",
+                "hide": "Ausblenden",
+                "hidden": "„{block}“ ist ausgeblendet. Am Ende der Seite können Sie den Bereich wieder einblenden.",
+                "showHidden": "Ausgeblendete Bereiche anzeigen ({count})",
+                "show": "Anzeigen",
+                "showOne": "„{block}“ anzeigen",
+                "showAll": "Alle anzeigen",
+                "failed": "Das wurde nicht gespeichert. Versuchen Sie es erneut."
+            },
             "summaryError": {
                 "title": "Ihr Morgenbericht konnte nicht geladen werden.",
                 "body": "Alles läuft weiter: Nur dieser Bildschirm kann es gerade nicht anzeigen.",
