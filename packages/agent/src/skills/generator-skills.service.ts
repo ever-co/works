@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { GENERATOR_SKILLS_TOKEN_CAP } from '@ever-works/contracts';
 import { SkillBindingRepository } from '../database/repositories/skill-binding.repository';
 import { defuseFenceLookalikes } from '../utils/untrusted-content';
 import { fitSkillsToTokenBudget, type SkillBudgetCandidate } from './skill-budget';
@@ -7,7 +8,7 @@ import { fitSkillsToTokenBudget, type SkillBudgetCandidate } from './skill-budge
  * The same budget an Agent run gets when its `maxSkillContextTokens` is
  * left at the default. A generation run has no Agent to configure it on.
  */
-export const GENERATOR_SKILLS_TOKEN_CAP = 4000;
+export { GENERATOR_SKILLS_TOKEN_CAP };
 
 const SKILL_FENCE_TOKENS = ['skill'] as const;
 
