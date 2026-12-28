@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import { X } from 'lucide-react';
 import { changeTaskLabelsAction, saveTaskDetailsAction } from '@/app/actions/tasks';
@@ -10,6 +10,7 @@ import type { Task, TaskPriority } from '@/lib/api/tasks';
 import { TASK_PRIORITY_PRESENTATION } from '@/lib/task-priorities/catalog';
 import {
     hasTaskLabel,
+    hasTooLongTaskLabel,
     MAX_TASK_LABEL_LENGTH,
     taskLabelsAfter,
     typedTaskLabels,
@@ -95,12 +96,14 @@ const CHIP =
 /** The labels in the Details panel. Its owner adds and removes them, everybody else reads them. */
 export function TaskLabelsField({ task, canEdit }: TaskFieldProps) {
     const t = useTranslations('dashboard.tasksPage.edit');
-    const tDetail = useTranslations('dashboard.tasksPage.detail');
+    const tNewTask = useTranslations('dashboard.tasksPage.newDialog');
     const { latest, saving, error, setError, save } = useTaskSave(task, t('saveFailed'));
     /** The change on its way to the API. A refusal brings the old labels back. */
     const [pending, setPending] = useState<TaskLabelChange | null>(null);
     const [draft, setDraft] = useState('');
     const inputRef = useRef<HTMLInputElement | null>(null);
+    const tooLongId = useId();
+    const isTooLong = hasTooLongTaskLabel(draft);
 
     const saved = latest.labels ?? [];
     const shown = labelsToShow(saved, pending);
@@ -175,10 +178,10 @@ export function TaskLabelsField({ task, canEdit }: TaskFieldProps) {
                             setError(null);
                         }}
                         onKeyDown={handleKeyDown}
-                        maxLength={MAX_TASK_LABEL_LENGTH}
                         readOnly={saving}
                         placeholder={t('addLabel')}
                         aria-label={t('addLabel')}
+                        aria-describedby={isTooLong ? tooLongId : undefined}
                         className="h-8 w-0 min-w-0 flex-1 rounded-md border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark px-2 text-xs text-text dark:text-text-dark"
                     />
                     <Button
@@ -192,6 +195,11 @@ export function TaskLabelsField({ task, canEdit }: TaskFieldProps) {
                         {t('add')}
                     </Button>
                 </div>
+            )}
+            {isTooLong && (
+                <p id={tooLongId} className="mt-1 text-[11px] text-warning">
+                    {tNewTask('labelsTooLong', { max: MAX_TASK_LABEL_LENGTH })}
+                </p>
             )}
             <FieldError text={error} />
         </div>
