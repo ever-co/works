@@ -264,7 +264,7 @@ export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: It
                 {canEdit && !selection.isSelecting && (
                     <Button variant="ghost" size="sm" onClick={selection.start}>
                         <ListChecks className="w-4 h-4" />
-                        <span className="ms-2">{t('selectSeveral.start')}</span>
+                        {t('selectSeveral.start')}
                     </Button>
                 )}
             </div>

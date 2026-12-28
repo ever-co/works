@@ -153,7 +153,7 @@ export function BulkItemsBar({
                     disabled={isRunning || toFeature.length === 0}
                 >
                     <Star className="w-4 h-4" />
-                    <span className="ms-2">{t('feature')}</span>
+                    {t('feature')}
                 </Button>
                 <Button
                     variant="secondary"
@@ -162,7 +162,7 @@ export function BulkItemsBar({
                     disabled={isRunning || toUnfeature.length === 0}
                 >
                     <StarOff className="w-4 h-4" />
-                    <span className="ms-2">{t('unfeature')}</span>
+                    {t('unfeature')}
                 </Button>
                 <Button
                     variant="danger"
@@ -171,7 +171,7 @@ export function BulkItemsBar({
                     disabled={isRunning || picked.length === 0}
                 >
                     <Trash2 className="w-4 h-4" />
-                    <span className="ms-2">{tItems('delete')}</span>
+                    {tItems('delete')}
                 </Button>
             </div>
 
