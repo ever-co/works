@@ -5393,7 +5393,9 @@
                 "clearFilters": "נקה מסננים",
                 "agentLimit": "אפשר לעקוב אחרי עד 20 סוכנים בו-זמנית. כדי להוסיף סוכן, יש לבטל את הבחירה של אחר.",
                 "agentsGroup": "סינון לפי סוכן",
-                "kindsGroup": "סינון לפי סוג"
+                "kindsGroup": "סינון לפי סוג",
+                "away": "בזמן שלא היית",
+                "clearAway": "הסרת המסנן \"בזמן שלא היית\""
             },
             "agentPicker": {
                 "title": "מעקב אחרי סוכנים",
@@ -5509,6 +5511,34 @@
                 "generationCompleted": "<b>{actor}</b> · {status, select, pending {נכנס לתור ייצור של} in_progress {התחיל ייצור של} failed {נכשל ייצור של} cancelled {הופסק ייצור של} other {הושלם ייצור של}} {hasWork, select, yes {„{work}”} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> · סונכרנה {hasSubject, select, yes {תיקיית ה-Memory „{subject}”} other {תיקיית Memory}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> · אושר {hasVersion, select, yes {קובץ App spec בגרסה {version}} other {קובץ App spec חדש יותר}} כפי שהוא נקרא{hasWork, select, yes { עבור „{work}”} other {}}"
+            },
+            "seen": {
+                "new": "חדש",
+                "newCount": "חדש · {count}",
+                "markAll": "סימון הכול כנצפה",
+                "markAllFailed": "לא ניתן היה לסמן את הפיד כנצפה. נסה שוב.",
+                "stoppedHere": "כאן עצרת",
+                "tabLabel": "{view}, {count} חדשים"
+            },
+            "away": {
+                "title": "בזמן שלא היית",
+                "close": "סגירת הסיכום",
+                "failed": "לא ניתן היה לספור את מה שקרה בזמן שלא היית. הפיד שלמטה מלא.",
+                "retry": "נסה שוב",
+                "duration": "לא היית כאן במשך {duration}.",
+                "countsGroup": "הצגת מה שקרה",
+                "agentsGroup": "הצגה לפי סוכן",
+                "total": "{count, plural, one {רשומה אחת} two {שתי רשומות} other {# רשומות}}",
+                "kinds": {
+                    "work": "{count, plural, one {עדכון עבודה אחד} two {שני עדכוני עבודה} other {# עדכוני עבודה}}",
+                    "decision": "{count, plural, one {החלטה אחת} two {שתי החלטות} other {# החלטות}}",
+                    "delivery": "{count, plural, one {מסירה אחת} two {שתי מסירות} other {# מסירות}}",
+                    "problem": "{count, plural, one {בעיה אחת} two {שתי בעיות} other {# בעיות}}",
+                    "system": "{count, plural, one {שינוי מערכת אחד} two {שני שינויי מערכת} other {# שינויי מערכת}}"
+                },
+                "otherAgents": "{count, plural, one {ועוד סוכן אחד} two {ועוד שני סוכנים} other {ועוד # סוכנים}}",
+                "onlyLastDays": "נספרת רק התקופה של {count, plural, one {היום האחרון} two {היומיים האחרונים} other {# הימים האחרונים}}.",
+                "onlyNewest": "נספרות רק הרשומות החדשות ביותר, עד {count, plural, one {#} two {#} other {#}}."
             }
         },
         "works": {

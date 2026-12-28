@@ -5152,7 +5152,9 @@
                 "clearFilters": "Hapus filter",
                 "agentLimit": "Anda dapat memantau hingga 20 agen sekaligus. Batalkan pilihan salah satunya untuk menambahkan yang lain.",
                 "agentsGroup": "Filter menurut agen",
-                "kindsGroup": "Filter menurut jenis"
+                "kindsGroup": "Filter menurut jenis",
+                "away": "Selama Anda pergi",
+                "clearAway": "Hapus filter “Selama Anda pergi”"
             },
             "agentPicker": {
                 "title": "Pantau agen",
@@ -5268,6 +5270,34 @@
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {mengantrekan pembuatan isi untuk} in_progress {mulai membuat isi untuk} failed {tidak dapat membuat isi untuk} cancelled {menghentikan pembuatan isi untuk} other {selesai membuat isi untuk}} {hasWork, select, yes {“{work}”} other {sebuah Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> menyinkronkan {hasSubject, select, yes {folder Memory “{subject}”} other {sebuah folder Memory}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> menerima {hasVersion, select, yes {berkas App spec versi {version}} other {berkas App spec yang lebih baru}} sebagaimana terbaca{hasWork, select, yes { untuk “{work}”} other {}}"
+            },
+            "seen": {
+                "new": "Baru",
+                "newCount": "Baru · {count}",
+                "markAll": "Tandai semua sudah dilihat",
+                "markAllFailed": "Feed tidak dapat ditandai sudah dilihat. Coba lagi.",
+                "stoppedHere": "Anda berhenti di sini",
+                "tabLabel": "{view}, {count} baru"
+            },
+            "away": {
+                "title": "Selama Anda pergi",
+                "close": "Tutup ringkasan ini",
+                "failed": "Kejadian selama Anda pergi tidak dapat dihitung. Feed di bawah ini lengkap.",
+                "retry": "Coba lagi",
+                "duration": "Anda pergi selama {duration}.",
+                "countsGroup": "Tampilkan yang terjadi",
+                "agentsGroup": "Tampilkan menurut agen",
+                "total": "{count, plural, other {# entri}}",
+                "kinds": {
+                    "work": "{count, plural, other {# perkembangan pekerjaan}}",
+                    "decision": "{count, plural, other {# keputusan}}",
+                    "delivery": "{count, plural, other {# penyerahan}}",
+                    "problem": "{count, plural, other {# masalah}}",
+                    "system": "{count, plural, other {# perubahan sistem}}"
+                },
+                "otherAgents": "{count, plural, other {dan # agen lainnya}}",
+                "onlyLastDays": "Hanya {count, plural, other {# hari}} terakhir yang dihitung.",
+                "onlyNewest": "Hanya {count, plural, other {# entri}} terbaru yang dihitung."
             }
         },
         "works": {

@@ -5152,7 +5152,9 @@
                 "clearFilters": "フィルターをクリア",
                 "agentLimit": "同時にウォッチできるエージェントは最大 20 件です。別のエージェントを追加するには、1 件の選択を解除してください。",
                 "agentsGroup": "エージェントで絞り込み",
-                "kindsGroup": "種類で絞り込み"
+                "kindsGroup": "種類で絞り込み",
+                "away": "不在の間",
+                "clearAway": "「不在の間」の絞り込みを解除"
             },
             "agentPicker": {
                 "title": "エージェントをウォッチ",
@@ -5268,6 +5270,34 @@
                 "generationCompleted": "<b>{actor}</b> が{hasWork, select, yes {「{work}」} other { Work }}{status, select, pending {の生成をキューに追加しました} in_progress {の生成を開始しました} failed {を生成できませんでした} cancelled {の生成を中止しました} other {の生成を完了しました}}",
                 "memoryFolderSynced": "<b>{actor}</b> が{hasSubject, select, yes { Memory フォルダー「{subject}」} other { Memory フォルダー}}を同期しました",
                 "appSpecNewerAccepted": "<b>{actor}</b> が{hasVersion, select, yes {バージョン {version} のアプリスペックファイル} other {より新しいアプリスペックファイル}}を読み取られたとおりに承認しました{hasWork, select, yes {（「{work}」）} other {}}"
+            },
+            "seen": {
+                "new": "新着",
+                "newCount": "新着 · {count}",
+                "markAll": "すべて既読にする",
+                "markAllFailed": "フィードを既読にできませんでした。もう一度お試しください。",
+                "stoppedHere": "前回はここまで",
+                "tabLabel": "{view}、新着 {count} 件"
+            },
+            "away": {
+                "title": "不在の間の出来事",
+                "close": "この概要を閉じる",
+                "failed": "不在の間の出来事を集計できませんでした。下のフィードはすべて表示されています。",
+                "retry": "再試行",
+                "duration": "不在だった時間：{duration}",
+                "countsGroup": "出来事を表示",
+                "agentsGroup": "エージェント別に表示",
+                "total": "{count, plural, other {# 件のエントリ}}",
+                "kinds": {
+                    "work": "{count, plural, other {作業 # 件}}",
+                    "decision": "{count, plural, other {判断 # 件}}",
+                    "delivery": "{count, plural, other {成果物 # 件}}",
+                    "problem": "{count, plural, other {問題 # 件}}",
+                    "system": "{count, plural, other {システム変更 # 件}}"
+                },
+                "otherAgents": "{count, plural, other {ほか # 件のエージェント}}",
+                "onlyLastDays": "集計は直近 {count, plural, other {# 日間}}のみです。",
+                "onlyNewest": "集計は最新の {count, plural, other {# 件}}のみです。"
             }
         },
         "works": {

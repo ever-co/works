@@ -5393,7 +5393,9 @@
                 "clearFilters": "مسح الفلاتر",
                 "agentLimit": "يمكنك متابعة ما يصل إلى 20 وكيلًا في آن واحد. ألغِ تحديد أحدهم لإضافة آخر.",
                 "agentsGroup": "التصفية حسب الوكيل",
-                "kindsGroup": "التصفية حسب النوع"
+                "kindsGroup": "التصفية حسب النوع",
+                "away": "أثناء غيابك",
+                "clearAway": "إزالة عامل التصفية «أثناء غيابك»"
             },
             "agentPicker": {
                 "title": "متابعة الوكلاء",
@@ -5509,6 +5511,34 @@
                 "generationCompleted": "<b>{actor}</b> · {status, select, pending {في قائمة الانتظار: توليد} in_progress {بدأ توليد} failed {تعذّر توليد} cancelled {أُوقف توليد} other {اكتمل توليد}} {hasWork, select, yes {«{work}»} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> · تمت مزامنة {hasSubject, select, yes {مجلد Memory «{subject}»} other {مجلد Memory}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> · تم قبول {hasVersion, select, yes {ملف App spec بالإصدار {version}} other {ملف App spec أحدث}} كما يُقرأ{hasWork, select, yes { لـ «{work}»} other {}}"
+            },
+            "seen": {
+                "new": "جديد",
+                "newCount": "جديد · {count}",
+                "markAll": "تعليم الكل كمُشاهَد",
+                "markAllFailed": "تعذّر تعليم التحديثات كمُشاهَدة. حاول مرة أخرى.",
+                "stoppedHere": "توقفت هنا",
+                "tabLabel": "{view}، الجديد: {count}"
+            },
+            "away": {
+                "title": "أثناء غيابك",
+                "close": "إغلاق هذا الملخص",
+                "failed": "تعذّر حصر ما حدث أثناء غيابك. التحديثات أدناه كاملة.",
+                "retry": "حاول مرة أخرى",
+                "duration": "مدة غيابك: {duration}.",
+                "countsGroup": "عرض ما حدث",
+                "agentsGroup": "العرض حسب الوكيل",
+                "total": "{count, plural, zero {لا إدخالات} one {إدخال واحد} two {إدخالان} few {# إدخالات} many {# إدخالًا} other {# إدخال}}",
+                "kinds": {
+                    "work": "{count, plural, zero {لا تحديثات عمل} one {تحديث عمل واحد} two {تحديثا عمل} few {# تحديثات عمل} many {# تحديث عمل} other {# تحديث عمل}}",
+                    "decision": "{count, plural, zero {لا قرارات} one {قرار واحد} two {قراران} few {# قرارات} many {# قرارًا} other {# قرار}}",
+                    "delivery": "{count, plural, zero {لا عمليات تسليم} one {عملية تسليم واحدة} two {عمليتا تسليم} few {# عمليات تسليم} many {# عملية تسليم} other {# عملية تسليم}}",
+                    "problem": "{count, plural, zero {لا مشكلات} one {مشكلة واحدة} two {مشكلتان} few {# مشكلات} many {# مشكلة} other {# مشكلة}}",
+                    "system": "{count, plural, zero {لا تغييرات في النظام} one {تغيير واحد في النظام} two {تغييران في النظام} few {# تغييرات في النظام} many {# تغييرًا في النظام} other {# تغيير في النظام}}"
+                },
+                "otherAgents": "{count, plural, zero {ولا وكلاء آخرين} one {ووكيل آخر} two {ووكيلان آخران} few {و# وكلاء آخرين} many {و# وكيلًا آخر} other {و# وكيل آخر}}",
+                "onlyLastDays": "يُحسب فقط ما حدث في آخر {count, plural, zero {# يوم} one {يوم} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}.",
+                "onlyNewest": "تُحسب أحدث الإدخالات فقط، بحد أقصى {count, plural, zero {#} one {#} two {#} few {#} many {#} other {#}}."
             }
         },
         "works": {

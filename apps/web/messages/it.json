@@ -5152,7 +5152,9 @@
                 "clearFilters": "Cancella filtri",
                 "agentLimit": "Puoi seguire fino a 20 agenti alla volta. Deselezionane uno per aggiungerne un altro.",
                 "agentsGroup": "Filtra per agente",
-                "kindsGroup": "Filtra per tipo"
+                "kindsGroup": "Filtra per tipo",
+                "away": "Mentre eri via",
+                "clearAway": "Rimuovi il filtro «Mentre eri via»"
             },
             "agentPicker": {
                 "title": "Segui gli agenti",
@@ -5268,6 +5270,34 @@
                 "generationCompleted": "<b>{actor}</b>: generazione di {hasWork, select, yes {«{work}»} other {un Work}} {status, select, pending {messa in coda} in_progress {avviata} failed {non riuscita} cancelled {interrotta} other {completata}}",
                 "memoryFolderSynced": "<b>{actor}</b>: {hasSubject, select, yes {cartella Memory «{subject}»} other {cartella Memory}} sincronizzata",
                 "appSpecNewerAccepted": "<b>{actor}</b>: {hasVersion, select, yes {file App spec della versione {version}} other {file App spec più recente}} accettato così come viene letto{hasWork, select, yes { per «{work}»} other {}}"
+            },
+            "seen": {
+                "new": "Novità",
+                "newCount": "Novità · {count}",
+                "markAll": "Segna tutto come visto",
+                "markAllFailed": "Impossibile segnare il feed come visto. Riprova.",
+                "stoppedHere": "Eri arrivato qui",
+                "tabLabel": "{view}, {count} novità"
+            },
+            "away": {
+                "title": "Mentre eri via",
+                "close": "Chiudi questo riepilogo",
+                "failed": "Impossibile contare ciò che è successo mentre eri via. Il feed qui sotto è completo.",
+                "retry": "Riprova",
+                "duration": "Sei stato via per {duration}.",
+                "countsGroup": "Mostra cosa è successo",
+                "agentsGroup": "Mostra per agente",
+                "total": "{count, plural, one {# voce} other {# voci}}",
+                "kinds": {
+                    "work": "{count, plural, one {# avanzamento del lavoro} other {# avanzamenti del lavoro}}",
+                    "decision": "{count, plural, one {# decisione} other {# decisioni}}",
+                    "delivery": "{count, plural, one {# consegna} other {# consegne}}",
+                    "problem": "{count, plural, one {# problema} other {# problemi}}",
+                    "system": "{count, plural, one {# modifica di sistema} other {# modifiche di sistema}}"
+                },
+                "otherAgents": "{count, plural, one {e # altro agente} other {e altri # agenti}}",
+                "onlyLastDays": "Viene conteggiato solo il periodo degli ultimi {count, plural, one {# giorno} other {# giorni}}.",
+                "onlyNewest": "Vengono conteggiate solo le {count, plural, one {# voce più recente} other {# voci più recenti}}."
             }
         },
         "works": {

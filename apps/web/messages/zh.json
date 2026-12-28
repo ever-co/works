@@ -5152,7 +5152,9 @@
                 "clearFilters": "清除筛选",
                 "agentLimit": "最多可同时关注 20 个智能体。取消选择一个即可添加另一个。",
                 "agentsGroup": "按智能体筛选",
-                "kindsGroup": "按类型筛选"
+                "kindsGroup": "按类型筛选",
+                "away": "您离开期间",
+                "clearAway": "移除“您离开期间”筛选"
             },
             "agentPicker": {
                 "title": "关注智能体",
@@ -5268,6 +5270,34 @@
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {已排队等待生成} in_progress {开始生成} failed {未能生成} cancelled {停止了生成} other {已完成生成}}{hasWork, select, yes {“{work}”} other {一个 Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> 同步了{hasSubject, select, yes { Memory 文件夹“{subject}”} other {一个 Memory 文件夹}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> 按读取到的内容接受了{hasVersion, select, yes {版本 {version} 的应用规范文件} other {较新的应用规范文件}}{hasWork, select, yes {（“{work}”）} other {}}"
+            },
+            "seen": {
+                "new": "新内容",
+                "newCount": "新内容 · {count}",
+                "markAll": "全部标为已看",
+                "markAllFailed": "无法将动态标为已看。请重试。",
+                "stoppedHere": "您上次看到这里",
+                "tabLabel": "{view}，{count} 条新内容"
+            },
+            "away": {
+                "title": "您离开期间",
+                "close": "关闭此摘要",
+                "failed": "无法统计您离开期间发生的事情。下方的动态是完整的。",
+                "retry": "重试",
+                "duration": "您离开了 {duration}。",
+                "countsGroup": "显示发生的事情",
+                "agentsGroup": "按智能体显示",
+                "total": "{count, plural, other {# 条记录}}",
+                "kinds": {
+                    "work": "{count, plural, other {# 条工作进展}}",
+                    "decision": "{count, plural, other {# 项决策}}",
+                    "delivery": "{count, plural, other {# 项交付}}",
+                    "problem": "{count, plural, other {# 个问题}}",
+                    "system": "{count, plural, other {# 项系统变更}}"
+                },
+                "otherAgents": "{count, plural, other {另有 # 个智能体}}",
+                "onlyLastDays": "仅统计最近 {count, plural, other {# 天}}。",
+                "onlyNewest": "仅统计最新的 {count, plural, other {# 条记录}}。"
             }
         },
         "works": {

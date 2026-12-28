@@ -5152,7 +5152,9 @@
                 "clearFilters": "Wyczyść filtry",
                 "agentLimit": "Możesz śledzić do 20 agentów naraz. Odznacz jednego, aby dodać innego.",
                 "agentsGroup": "Filtruj według agenta",
-                "kindsGroup": "Filtruj według rodzaju"
+                "kindsGroup": "Filtruj według rodzaju",
+                "away": "Gdy cię nie było",
+                "clearAway": "Usuń filtr „Gdy cię nie było”"
             },
             "agentPicker": {
                 "title": "Śledź agentów",
@@ -5268,6 +5270,34 @@
                 "generationCompleted": "<b>{actor}</b>: {status, select, pending {dodano do kolejki generowanie} in_progress {rozpoczęto generowanie} failed {nie powiodło się generowanie} cancelled {zatrzymano generowanie} other {zakończono generowanie}} {hasWork, select, yes {„{work}”} other {Work}}",
                 "memoryFolderSynced": "<b>{actor}</b>: zsynchronizowano {hasSubject, select, yes {folder Memory „{subject}”} other {folder Memory}}",
                 "appSpecNewerAccepted": "<b>{actor}</b>: zaakceptowano {hasVersion, select, yes {plik App spec w wersji {version}} other {nowszy plik App spec}} w postaci, w jakiej jest odczytywany{hasWork, select, yes { dla „{work}”} other {}}"
+            },
+            "seen": {
+                "new": "Nowe",
+                "newCount": "Nowe · {count}",
+                "markAll": "Oznacz wszystko jako widziane",
+                "markAllFailed": "Nie udało się oznaczyć strumienia jako widzianego. Spróbuj ponownie.",
+                "stoppedHere": "Tu przerwano czytanie",
+                "tabLabel": "{view}, nowe: {count}"
+            },
+            "away": {
+                "title": "Gdy cię nie było",
+                "close": "Zamknij to podsumowanie",
+                "failed": "Nie udało się policzyć, co się wydarzyło, gdy cię nie było. Strumień poniżej jest kompletny.",
+                "retry": "Spróbuj ponownie",
+                "duration": "Czas nieobecności: {duration}.",
+                "countsGroup": "Pokaż, co się wydarzyło",
+                "agentsGroup": "Pokaż według agenta",
+                "total": "{count, plural, one {# wpis} few {# wpisy} many {# wpisów} other {# wpisu}}",
+                "kinds": {
+                    "work": "{count, plural, one {# postęp prac} few {# postępy prac} many {# postępów prac} other {# postępu prac}}",
+                    "decision": "{count, plural, one {# decyzja} few {# decyzje} many {# decyzji} other {# decyzji}}",
+                    "delivery": "{count, plural, one {# dostarczenie} few {# dostarczenia} many {# dostarczeń} other {# dostarczenia}}",
+                    "problem": "{count, plural, one {# problem} few {# problemy} many {# problemów} other {# problemu}}",
+                    "system": "{count, plural, one {# zmiana systemowa} few {# zmiany systemowe} many {# zmian systemowych} other {# zmiany systemowej}}"
+                },
+                "otherAgents": "{count, plural, one {i jeszcze # agent} few {i jeszcze # agenci} many {i jeszcze # agentów} other {i jeszcze # agenta}}",
+                "onlyLastDays": "Liczony jest tylko okres ostatnich {count, plural, one {# dnia} few {# dni} many {# dni} other {# dnia}}.",
+                "onlyNewest": "Liczone są tylko najnowsze wpisy, najwyżej {count, plural, one {#} few {#} many {#} other {#}}."
             }
         },
         "works": {
