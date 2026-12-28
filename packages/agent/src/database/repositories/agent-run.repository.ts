@@ -22,6 +22,7 @@ import { ownershipSqlPredicate, ownershipWhereWith, type OwnershipScope } from '
 import { databaseClockOffsetMs } from '../database-clock';
 import { addInsertionOrderTieBreak, isSqliteFamilyDriver } from '../insertion-order';
 import { timeSortKeyColumnSql, timeSortKeyParameterSql } from '../time-sort-key';
+import { findLatestEndedRunsByAgent, type LatestEndedAgentRun } from './latest-agent-run.query';
 import type { SubAgentScope } from '@ever-works/contracts';
 // Pure leaf (type-only imports of its own) — no runtime graph, no cycle.
 import { isAgentReviewRunScope } from '../../tasks-domain/task-agent-review';
@@ -1870,6 +1871,28 @@ export class AgentRunRepository {
                 .orderBy('run.createdAt', 'DESC'),
             'DESC',
         ).getOne();
+    }
+
+    /** Every run of this agent that is still going, newest first — what "stop it now" stops. */
+    async listInFlightForAgent(agentId: string): Promise<AgentRun[]> {
+        return addInsertionOrderTieBreak(
+            this.inFlightQb()
+                .andWhere('run.agentId = :agentId', { agentId })
+                .orderBy('run.createdAt', 'DESC'),
+            'DESC',
+        ).getMany();
+    }
+
+    /**
+     * Per agent, its most recent run of ANY kind that has ended.
+     *
+     * `agents.lastRunAt` is the heartbeat's own last run, so an agent that
+     * only ever worked on assigned tasks has none.
+     */
+    async findLatestEndedForAgents(
+        agentIds: readonly string[],
+    ): Promise<Map<string, LatestEndedAgentRun>> {
+        return findLatestEndedRunsByAgent(this.repository.manager, agentIds);
     }
 
     /**

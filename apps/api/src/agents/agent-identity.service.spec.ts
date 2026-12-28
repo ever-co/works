@@ -46,12 +46,13 @@ describe('AgentIdentityService (AW-23)', () => {
     let escalations: any;
     let approvals: any;
 
-    const make = (over: { escalations?: any; approvals?: any; notes?: any } = {}) =>
+    const make = (over: { escalations?: any; approvals?: any; notes?: any; tasks?: any } = {}) =>
         new AgentIdentityService(
             runs,
             'escalations' in over ? over.escalations : escalations,
             'approvals' in over ? over.approvals : approvals,
             over.notes,
+            over.tasks,
         );
 
     beforeEach(() => {
@@ -60,6 +61,7 @@ describe('AgentIdentityService (AW-23)', () => {
             countInFlightForAgent: jest.fn().mockResolvedValue(0),
             listQueuedForAgent: jest.fn().mockResolvedValue({ total: 0, items: [] }),
             findNewestFailedForAgent: jest.fn().mockResolvedValue(null),
+            findLatestEndedForAgents: jest.fn().mockResolvedValue(new Map()),
         };
         escalations = { countOpenForAgent: jest.fn().mockResolvedValue(0) };
         approvals = { countPendingForAgent: jest.fn().mockResolvedValue(0) };
@@ -80,6 +82,17 @@ describe('AgentIdentityService (AW-23)', () => {
         expect(card.status.reason).toBe('idle');
         expect(card.status.heldCount).toBe(0);
         expect(card.workingOn).toBeNull();
+    });
+
+    it('knows an agent that only ran assigned tasks has run before', async () => {
+        const never = await make().build({ ...AGENT, lastRunAt: null });
+        expect(never.status.reason).toBe('notStarted');
+
+        runs.findLatestEndedForAgents.mockResolvedValue(
+            new Map([[agentId, { runId: 'r1', status: 'completed', finishedAt: new Date() }]]),
+        );
+        const worked = await make().build({ ...AGENT, lastRunAt: null });
+        expect(worked.status.reason).toBe('idle');
     });
 
     it('reports WORKING with the live run, and links to it', async () => {
@@ -284,6 +297,32 @@ describe('AgentIdentityService (AW-23)', () => {
                 title: 'Draft the brief',
                 heldAt: '2026-09-02T10:00:00.000Z',
             });
+        });
+
+        it('names a held run after its Task, and links only to a Task of the owner', async () => {
+            const createdAt = new Date('2026-09-02T10:00:00.000Z');
+            const held = (id: string, taskId: string) => ({
+                id,
+                userId: 'u1',
+                taskId,
+                triggerKind: 'task',
+                summary: null,
+                createdAt,
+            });
+            runs.listQueuedForAgent.mockResolvedValue({
+                total: 2,
+                items: [held('r1', 't1'), held('r2', 't2')],
+            });
+            const tasks = {
+                findTitlesByIds: jest.fn().mockResolvedValue(new Map([['t1', 'Check the prices']])),
+            };
+
+            const { items } = await make({ tasks }).listHeld(agentId);
+
+            expect(tasks.findTitlesByIds).toHaveBeenCalledWith('u1', ['t1', 't2']);
+            expect(items[0]).toMatchObject({ title: 'Check the prices', taskId: 't1' });
+            expect(items[1].title).toBeNull();
+            expect(items[1]).not.toHaveProperty('taskId');
         });
 
         it('is empty, not an error, when the query breaks', async () => {

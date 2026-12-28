@@ -4,6 +4,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import {
     Brackets,
     type EntityManager,
+    In,
     LessThanOrEqual,
     Repository,
     type SelectQueryBuilder,
@@ -191,6 +192,17 @@ export class TaskRepository {
         return this.repository.findOne({
             where: ownershipWhereWith<Task>(userId, scope, { id }),
         });
+    }
+
+    /** The titles of a user's own Tasks, by id; an id that is not theirs is absent. */
+    async findTitlesByIds(userId: string, ids: readonly string[]): Promise<Map<string, string>> {
+        const unique = [...new Set(ids)];
+        if (unique.length === 0) return new Map();
+        const tasks = await this.repository.find({
+            select: { id: true, title: true },
+            where: { userId, id: In(unique) },
+        });
+        return new Map(tasks.map((task) => [task.id, task.title]));
     }
 
     async findBySlug(slug: string): Promise<Task | null> {

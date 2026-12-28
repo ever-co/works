@@ -1,6 +1,8 @@
 import 'server-only';
 import type {
     AgentCapabilitiesPayload,
+    AgentHeldWorkDto,
+    AgentIdentityDto,
     MergePolicyOverride,
     RecordListView,
 } from '@ever-works/contracts';
@@ -354,6 +356,20 @@ export interface AgentTemplateSummary {
     suggestedRoles: string[];
 }
 
+/** The optional body of `POST /api/agents/:id/pause`. */
+export interface PauseAgentInput {
+    /** Why it is paused, at most `AGENT_HALT_NOTE_MAX` characters. */
+    note?: string;
+    /** Also ask the runs in progress to stop. Without it they finish. */
+    stopInFlight?: boolean;
+}
+
+/** `alreadyPaused` = it was paused before this request, and that pause keeps its note. */
+export type PausedAgent = Agent & { alreadyPaused?: boolean };
+
+/** `releasedCount` = how many held runs this resume let through. */
+export type ResumedAgent = Agent & { releasedCount?: number };
+
 function buildQuery(q: ListAgentsQuery = {}): string {
     const params = new URLSearchParams();
     if (q.scope) params.set('scope', q.scope);
@@ -507,21 +523,35 @@ export const agentsAPI = {
         });
     },
 
-    async pause(id: string): Promise<Agent> {
-        return serverMutation<Agent>({
+    async pause(id: string, input: PauseAgentInput = {}): Promise<PausedAgent> {
+        return serverMutation<PausedAgent>({
             endpoint: `/agents/${id}/pause`,
+            data: input,
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    async resume(id: string): Promise<ResumedAgent> {
+        return serverMutation<ResumedAgent>({
+            endpoint: `/agents/${id}/resume`,
             data: {},
             method: 'POST',
             wrapInData: false,
         });
     },
 
-    async resume(id: string): Promise<Agent> {
-        return serverMutation<Agent>({
-            endpoint: `/agents/${id}/resume`,
-            data: {},
-            method: 'POST',
-            wrapInData: false,
+    /** Who the Agent is, what it is doing and why it is not, in one read. */
+    async getIdentity(id: string): Promise<AgentIdentityDto> {
+        return serverFetch<AgentIdentityDto>(`/agents/${encodeURIComponent(id)}/identity`, {
+            method: 'GET',
+        });
+    },
+
+    /** The runs waiting for a stopped Agent, in the order a resume releases them. */
+    async listHeld(id: string): Promise<AgentHeldWorkDto> {
+        return serverFetch<AgentHeldWorkDto>(`/agents/${encodeURIComponent(id)}/held`, {
+            method: 'GET',
         });
     },
 
