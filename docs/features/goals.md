@@ -172,6 +172,12 @@ Check which metrics providers are enabled for your account under **Plugins** bef
 and use the plugin's own id.
 :::
 
+One source needs no plugin: `work-metrics` reads the numbers of a Work you can open. Choose the
+Work in the form and use one of these metric ids: `agents`, `open-tasks`, `days-active` or
+`conversions`. The first three are counted by the platform. Conversions come from an analytics
+plugin enabled on that Work, and the Goal's page tells you when one is missing. See
+[Measuring the campaign](./campaigns.md#measuring-the-campaign) for what each number counts.
+
 Activation deliberately does **not** verify that the named provider exists. That keeps you from being
 blocked while a plugin is being set up — but it also means a typo surfaces only at the first
 evaluation, not at creation.

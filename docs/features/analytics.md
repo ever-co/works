@@ -23,16 +23,19 @@ Your generated website ships with its own visitor analytics — Plausible, Umami
 
 A metric is named by a pair — the **provider plugin id** and the **metric id**. These are the real ids:
 
-| Provider plugin ID         | Metric ID           | Unit            | Windows                  | What it reads                                                                              |
-| -------------------------- | ------------------- | --------------- | ------------------------ | ------------------------------------------------------------------------------------------ |
-| `stripe-metrics`           | `balance_available` | your currency   | Point-in-time            | Available Stripe balance.                                                                  |
-| `stripe-metrics`           | `gross_volume`      | your currency   | Daily / Weekly / Monthly | Sum of successful charges **in the configured currency only**.                             |
-| `posthog-metrics`          | `event_count`       | `count`         | Daily / Weekly / Monthly | Occurrences of one event. Requires a parameter naming the event.                           |
-| `posthog-metrics`          | `active_users`      | `count`         | Daily / Weekly / Monthly | Unique persons in the window.                                                              |
-| `google-analytics-metrics` | `active_users`      | `count`         | Daily / Weekly / Monthly | GA4 `activeUsers`.                                                                         |
-| `google-analytics-metrics` | `sessions`          | `count`         | Daily / Weekly / Monthly | GA4 `sessions`.                                                                            |
-| `google-analytics-metrics` | `conversions`       | `count`         | Daily / Weekly / Monthly | GA4 **key events** — the 2024 rename of "conversions", which is what is queried upstream.  |
-| `custom-http-metrics`      | _you choose the id_ | _you choose it_ | Point-in-time            | One JSON endpoint of yours per metric: every endpoint you configure becomes one metric id. |
+| Provider plugin ID         | Metric ID                             | Unit            | Windows                  | What it reads                                                                              |
+| -------------------------- | ------------------------------------- | --------------- | ------------------------ | ------------------------------------------------------------------------------------------ |
+| `stripe-metrics`           | `balance_available`                   | your currency   | Point-in-time            | Available Stripe balance.                                                                  |
+| `stripe-metrics`           | `gross_volume`                        | your currency   | Daily / Weekly / Monthly | Sum of successful charges **in the configured currency only**.                             |
+| `posthog-metrics`          | `event_count`                         | `count`         | Daily / Weekly / Monthly | Occurrences of one event. Requires a parameter naming the event.                           |
+| `posthog-metrics`          | `active_users`                        | `count`         | Daily / Weekly / Monthly | Unique persons in the window.                                                              |
+| `posthog-metrics`          | `conversions`                         | `count`         | Daily / Weekly / Monthly | Occurrences of the event in the **Conversion event** setting. Listed once it is filled in. |
+| `google-analytics-metrics` | `active_users`                        | `count`         | Daily / Weekly / Monthly | GA4 `activeUsers`.                                                                         |
+| `google-analytics-metrics` | `sessions`                            | `count`         | Daily / Weekly / Monthly | GA4 `sessions`.                                                                            |
+| `google-analytics-metrics` | `conversions`                         | `count`         | Daily / Weekly / Monthly | GA4 **key events** — the 2024 rename of "conversions", which is what is queried upstream.  |
+| `custom-http-metrics`      | _you choose the id_                   | _you choose it_ | Point-in-time            | One JSON endpoint of yours per metric: every endpoint you configure becomes one metric id. |
+| `work-metrics` (built in)  | `agents`, `open-tasks`, `days-active` | `count`         | Any                      | Counted by the platform for one Work you can open. No plugin to enable.                    |
+| `work-metrics` (built in)  | `conversions`                         | `count`         | The plugin's             | `conversions` of the analytics plugin enabled on that Work.                                |
 
 ### What each one needs
 
