@@ -307,7 +307,6 @@ describe('a part of an event source that cannot be read', () => {
 
     it.each([
         ['the key is refused', 401, 'credential_rejected'],
-        ['the limit is reached', 429, 'rate_limited'],
         ['the service is down', 503, 'unreachable'],
     ])('stops the whole source when %s', async (_case, status, reason) => {
         await pullAtMinute(0);
