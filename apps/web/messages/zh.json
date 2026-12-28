@@ -15111,6 +15111,7 @@
                 },
                 "nextCheckPrefix": "下次检查：",
                 "windowPrefix": "统计周期：",
+                "lastCheckFailed": "上次检查失败",
                 "window": {
                     "day": "每日",
                     "week": "每周",
@@ -15251,9 +15252,27 @@
                 "checkFrequency": "检查频率",
                 "minutes": "{count} 分钟",
                 "nextCheck": "下次检查",
+                "lastGoodCheck": "上次成功检查",
                 "deadline": "截止日期",
                 "noDeadline": "无截止日期",
                 "lastObserved": "上次观测"
+            },
+            "check": {
+                "failed": "上次检查失败。",
+                "lastGood": "上次成功检查：{date}。该数字可能已过时。",
+                "neverGood": "尚无成功的检查。",
+                "openSource": "打开数据源设置",
+                "openPlugins": "打开插件",
+                "openUsage": "打开用量与限额",
+                "reasons": {
+                    "keyRefused": "数据源拒绝了密钥。请输入新的密钥。",
+                    "notReachable": "无法连接到数据源。",
+                    "numberMissing": "数据源没有这个数字。请检查此目标的指标。",
+                    "capReached": "已达到支出上限，因此没有查询数据源。",
+                    "notConnected": "数据源未安装或已关闭。",
+                    "settingsMissing": "数据源的某项设置缺失或有误。",
+                    "noAnswer": "数据源没有给出可用的回答。"
+                }
             },
             "outcome": {
                 "hint": "此目标的最终结果。由评估自动设置，您也可以随时手动更改。",

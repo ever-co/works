@@ -15493,6 +15493,7 @@
                 },
                 "nextCheckPrefix": "Prochaine vérification :",
                 "windowPrefix": "Période :",
+                "lastCheckFailed": "Dernière vérification en échec",
                 "window": {
                     "day": "Quotidien",
                     "week": "Hebdomadaire",
@@ -15633,9 +15634,27 @@
                 "checkFrequency": "Fréquence de vérification",
                 "minutes": "{count} min",
                 "nextCheck": "Prochaine vérification",
+                "lastGoodCheck": "Dernière vérification réussie",
                 "deadline": "Échéance",
                 "noDeadline": "Sans échéance",
                 "lastObserved": "Dernière mesure"
+            },
+            "check": {
+                "failed": "La dernière vérification a échoué.",
+                "lastGood": "Dernière vérification réussie : {date}. Le chiffre est peut-être ancien.",
+                "neverGood": "Aucune vérification n’a encore réussi.",
+                "openSource": "Ouvrir les paramètres de la source",
+                "openPlugins": "Ouvrir Plugins",
+                "openUsage": "Ouvrir l’utilisation et les limites",
+                "reasons": {
+                    "keyRefused": "La source a refusé la clé. Saisissez-en une nouvelle.",
+                    "notReachable": "La source est injoignable.",
+                    "numberMissing": "La source n’a pas ce chiffre. Vérifiez la mesure de cet objectif.",
+                    "capReached": "Le plafond de dépenses est atteint, la source n’a donc pas été interrogée.",
+                    "notConnected": "La source n’est pas installée ou elle est désactivée.",
+                    "settingsMissing": "Un paramètre de la source manque ou est incorrect.",
+                    "noAnswer": "La source n’a pas donné de réponse exploitable."
+                }
             },
             "outcome": {
                 "hint": "L’issue de cet objectif. Elle est définie automatiquement par l’évaluation et vous pouvez toujours la modifier.",

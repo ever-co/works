@@ -15111,6 +15111,7 @@
                 },
                 "nextCheckPrefix": "Lần kiểm tra tiếp theo:",
                 "windowPrefix": "Khoảng thời gian:",
+                "lastCheckFailed": "Lần kiểm tra gần nhất thất bại",
                 "window": {
                     "day": "Hàng ngày",
                     "week": "Hàng tuần",
@@ -15251,9 +15252,27 @@
                 "checkFrequency": "Tần suất kiểm tra",
                 "minutes": "{count} phút",
                 "nextCheck": "Lần kiểm tra tiếp theo",
+                "lastGoodCheck": "Lần kiểm tra thành công gần nhất",
                 "deadline": "Hạn chót",
                 "noDeadline": "Không thời hạn",
                 "lastObserved": "Lần đo gần nhất"
+            },
+            "check": {
+                "failed": "Lần kiểm tra gần nhất thất bại.",
+                "lastGood": "Lần kiểm tra thành công gần nhất: {date}. Con số có thể đã cũ.",
+                "neverGood": "Chưa có lần kiểm tra nào thành công.",
+                "openSource": "Mở cài đặt của nguồn",
+                "openPlugins": "Mở Plugin",
+                "openUsage": "Mở mức sử dụng và giới hạn",
+                "reasons": {
+                    "keyRefused": "Nguồn từ chối khóa. Hãy nhập khóa mới.",
+                    "notReachable": "Không thể kết nối tới nguồn.",
+                    "numberMissing": "Nguồn không có con số này. Hãy kiểm tra chỉ số của mục tiêu này.",
+                    "capReached": "Đã đạt giới hạn chi tiêu nên nguồn không được hỏi.",
+                    "notConnected": "Nguồn chưa được cài đặt hoặc đang tắt.",
+                    "settingsMissing": "Một cài đặt của nguồn còn thiếu hoặc sai.",
+                    "noAnswer": "Nguồn không đưa ra câu trả lời dùng được."
+                }
             },
             "outcome": {
                 "hint": "Mục tiêu này đã kết thúc như thế nào. Kết quả được tự động đặt khi đánh giá và bạn luôn có thể thay đổi.",

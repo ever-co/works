@@ -15111,6 +15111,7 @@
                 },
                 "nextCheckPrefix": "다음 확인:",
                 "windowPrefix": "집계 기간:",
+                "lastCheckFailed": "마지막 확인 실패",
                 "window": {
                     "day": "일간",
                     "week": "주간",
@@ -15251,9 +15252,27 @@
                 "checkFrequency": "확인 빈도",
                 "minutes": "{count}분",
                 "nextCheck": "다음 확인",
+                "lastGoodCheck": "마지막으로 성공한 확인",
                 "deadline": "기한",
                 "noDeadline": "기한 없음",
                 "lastObserved": "마지막 관측"
+            },
+            "check": {
+                "failed": "마지막 확인에 실패했습니다.",
+                "lastGood": "마지막으로 성공한 확인: {date}. 수치가 오래되었을 수 있습니다.",
+                "neverGood": "아직 성공한 확인이 없습니다.",
+                "openSource": "소스 설정 열기",
+                "openPlugins": "플러그인 열기",
+                "openUsage": "사용량 및 한도 열기",
+                "reasons": {
+                    "keyRefused": "소스가 키를 거부했습니다. 새 키를 입력하세요.",
+                    "notReachable": "소스에 연결할 수 없었습니다.",
+                    "numberMissing": "소스에 해당 수치가 없습니다. 이 목표의 지표를 확인하세요.",
+                    "capReached": "지출 한도에 도달하여 소스에 묻지 않았습니다.",
+                    "notConnected": "소스가 설치되지 않았거나 꺼져 있습니다.",
+                    "settingsMissing": "소스의 설정이 빠졌거나 잘못되었습니다.",
+                    "noAnswer": "소스가 쓸 수 있는 답을 주지 않았습니다."
+                }
             },
             "outcome": {
                 "hint": "이 목표가 어떻게 끝났는지 나타냅니다. 평가를 통해 자동으로 설정되며, 언제든지 직접 변경할 수 있습니다.",

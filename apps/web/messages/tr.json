@@ -15111,6 +15111,7 @@
                 },
                 "nextCheckPrefix": "Sonraki kontrol:",
                 "windowPrefix": "Zaman aralığı:",
+                "lastCheckFailed": "Son kontrol başarısız",
                 "window": {
                     "day": "Günlük",
                     "week": "Haftalık",
@@ -15251,9 +15252,27 @@
                 "checkFrequency": "Kontrol sıklığı",
                 "minutes": "{count} dk",
                 "nextCheck": "Sonraki kontrol",
+                "lastGoodCheck": "Son başarılı kontrol",
                 "deadline": "Son tarih",
                 "noDeadline": "Süresiz",
                 "lastObserved": "Son ölçüm"
+            },
+            "check": {
+                "failed": "Son kontrol başarısız oldu.",
+                "lastGood": "Son başarılı kontrol: {date}. Sayı eski olabilir.",
+                "neverGood": "Henüz hiçbir kontrol başarılı olmadı.",
+                "openSource": "Kaynağın ayarlarını aç",
+                "openPlugins": "Eklentileri aç",
+                "openUsage": "Kullanımı ve sınırları aç",
+                "reasons": {
+                    "keyRefused": "Kaynak anahtarı reddetti. Yeni bir anahtar girin.",
+                    "notReachable": "Kaynağa ulaşılamadı.",
+                    "numberMissing": "Kaynakta böyle bir sayı yok. Bu hedefin metriğini kontrol edin.",
+                    "capReached": "Harcama sınırına ulaşıldı, bu yüzden kaynağa sorulmadı.",
+                    "notConnected": "Kaynak yüklü değil ya da kapalı.",
+                    "settingsMissing": "Kaynağın bir ayarı eksik ya da yanlış.",
+                    "noAnswer": "Kaynak kullanılabilir bir yanıt vermedi."
+                }
             },
             "outcome": {
                 "hint": "Bu Hedefin nasıl sonuçlandığı. Değerlendirme tarafından otomatik belirlenir ve istediğiniz zaman değiştirebilirsiniz.",
