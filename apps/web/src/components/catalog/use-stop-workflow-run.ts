@@ -18,7 +18,7 @@ export interface StopRunFeedback {
     readonly text: string;
 }
 
-/** Stops a workflow run, says how it went and reads the page again. */
+/** Stops a workflow run, says how it went and reads the page again when the run has changed. */
 export function useStopWorkflowRun(
     onFeedback: (request: StopRunRequest, feedback: StopRunFeedback) => void,
 ) {
@@ -46,7 +46,10 @@ export function useStopWorkflowRun(
         try {
             const result = await stopWorkflowRunAction(request.workflowId, request.runId);
             onFeedback(request, describe(request, result));
-            router.refresh();
+            // After a failed Stop nothing has changed. Reading the page again from
+            // an API in trouble would replace the message with the page's own error.
+            const nothingChanged = !result.success && result.problem === 'failed';
+            if (!nothingChanged) router.refresh();
         } catch {
             // The browser got no answer. Reading the page again would replace
             // it with the browser's own error page.

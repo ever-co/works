@@ -107,6 +107,22 @@ describe('stopping a workflow run', () => {
         expect(refresh).toHaveBeenCalledTimes(1);
     });
 
+    it('keeps the page and the reason when the API could not stop the run', async () => {
+        stopWorkflowRunAction.mockResolvedValue({
+            success: false,
+            problem: 'failed',
+            error: 'Service unavailable',
+        });
+        show(<WorkflowList workflows={[card]} />);
+
+        fireEvent.click(stopButton('Weekly digest'));
+
+        const feedback = await screen.findByTestId('workflow-row-feedback');
+        expect(feedback).toHaveTextContent('Reason: Service unavailable');
+        expect(refresh).not.toHaveBeenCalled();
+        expect(stopButton('Weekly digest')).toBeEnabled();
+    });
+
     it('keeps the page when the browser gets no answer', async () => {
         stopWorkflowRunAction.mockRejectedValue(new TypeError('Failed to fetch'));
         show(<WorkflowRunTrace run={runOf({ status: 'queued' })} graph={graph} />);
