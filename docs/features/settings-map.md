@@ -264,8 +264,9 @@ rather than guessed.
 | **By Mission**      | The spend of the Tasks each [Mission](./missions.md) raised. Everything else is **Not in a Mission**.         |
 | **By kind of cost** | Your own provider accounts, credits and add-ons. Every call belongs to exactly one of them.                   |
 
-The first two panels show the ten largest rows and an exact **Everything else** row; **See all** opens the full list. A
-Mission's name opens its runs in the run list. A kind of cost without a single call shows a dash and the reason, because
+The first two panels show the ten largest rows and an exact **Everything else** row; **See all** opens the full list. The
+name of a tool or a Mission opens its runs in the run list, over the same days. A tool without a link was only used
+outside runs, for example in a chat. A kind of cost without a single call shows a dash and the reason, because
 nothing was measured. Spend recorded before it was split this way is named apart under the last panel and is in none of
 the lists. When one panel cannot be read, it says so and is tried again alone.
 

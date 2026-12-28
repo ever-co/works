@@ -122,9 +122,13 @@ Two things about the file are worth knowing before you open it:
 A single download returns at most 10,000 matching entries, and it gives you no warning when it truncates. If your log is larger than that, narrow the filters — by Type or Status — and take several exports rather than one.
 :::
 
+## Runs of the last days
+
+The **Runs** view shows a day, a week or a month, or the **last 7, 30 or 90 days** up to now. The last days begin at midnight UTC, like the days on the spending pages, so a row under **Usage & Credits → Breakdown** opens the runs it was counted from. A run is listed under the day it began. The **Tool** filter keeps the runs that used one kind of call, such as **Web search** or **Page reading**.
+
 ## Taking the runs with you
 
-**Download CSV** at the end of the filter bar in the **Runs** view (and in the **Ledger** view at `/agents/activity`) saves the runs of the day, week or month on screen as one file. It holds every run your filters match, not only the rows loaded so far: pick **Month**, step to November, choose an Agent, and the file is what that Agent did in November.
+**Download CSV** at the end of the filter bar in the **Runs** view (and in the **Ledger** view at `/agents/activity`) saves the runs of the day, week, month or last days on screen as one file. It holds every run your filters match, not only the rows loaded so far: pick **Month**, step to November, choose an Agent, and the file is what that Agent did in November.
 
 One line is one run: when it started, finished and was created (UTC), how long it took in milliseconds, the Agent, the trigger, the outcome, the model, the tokens, the cost in cents, the Mission, the Task, the Work, the first 500 characters of its summary, and the ids. An empty cell means that the number was not measured, never that it was zero. Trigger and outcome are the raw values (`heartbeat` is **Scheduled**, `completed` is **Succeeded**).
 
