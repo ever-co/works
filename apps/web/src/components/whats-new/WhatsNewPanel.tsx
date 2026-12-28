@@ -9,7 +9,8 @@ import { isSafeInAppPath } from '@ever-works/contracts/api';
 import { cn } from '@/lib/utils/cn';
 // Workspace-aware: an in-product call-to-action keeps the reader in the
 // Organization they are viewing.
-import { useRouter } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
+import { ROUTES } from '@/lib/constants';
 import { ChangelogList } from './ChangelogList';
 import { ChangelogFilterChips } from './ChangelogFilterChips';
 import { ChangelogMarkAll } from './ChangelogMarkAll';
@@ -155,6 +156,7 @@ interface WhatsNewPanelBodyProps {
 
 /** The part of the panel that lives only while it is open. */
 function WhatsNewPanelBody({ onClose, unreadCount, onUnreadCountChange }: WhatsNewPanelBodyProps) {
+    const t = useTranslations('dashboard.whatsNew');
     const router = useRouter();
     const [category, setCategory] = useState<ChangelogCategory | null>(null);
     const feed = useChangelogFeed({ category, onUnreadCountChange });
@@ -196,6 +198,16 @@ function WhatsNewPanelBody({ onClose, unreadCount, onUnreadCountChange }: WhatsN
                     onFollowCta={handleFollowCta}
                     trackEntry={feed.trackEntry}
                 />
+            </div>
+            <div className="mt-6 flex justify-center">
+                <Link
+                    href={ROUTES.DASHBOARD_WHATS_NEW}
+                    onClick={onClose}
+                    data-testid="whats-new-see-all"
+                    className="text-sm font-medium text-primary hover:underline dark:text-primary-dark"
+                >
+                    {t('page.seeAll')}
+                </Link>
             </div>
         </div>
     );
