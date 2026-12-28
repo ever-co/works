@@ -134,10 +134,10 @@ describe('MissionDetailClient — Markdown description and Edit', () => {
 
     it('offers the cap per run only to a person who may change the Mission', () => {
         const { unmount } = render(<MissionDetailClient mission={mkMission()} ideas={[]} />);
-        expect(screen.getByTestId('mission-run-budget-save')).toBeTruthy();
+        expect(screen.getByTestId('mission-guardrails-edit')).toBeTruthy();
         unmount();
 
         render(<MissionDetailClient mission={mkMission()} ideas={[]} canEdit={false} />);
-        expect(screen.queryByTestId('mission-run-budget-save')).toBeNull();
+        expect(screen.queryByTestId('mission-guardrails-edit')).toBeNull();
     });
 });
