@@ -10814,22 +10814,22 @@
                     "shortDescription": "Descripción breve",
                     "shortDescriptionPlaceholder": "Una o dos frases para las listas y los resultados de búsqueda",
                     "link": "Enlace de la fuente (opcional)",
-                    "linkHelp": "Déjelo vacío para usar la dirección de la página en su propio sitio. Con un enlace también puede obtener los detalles y hacer una captura de pantalla.",
+                    "linkHelp": "Déjalo vacío para usar la dirección de la página en tu propio sitio. Con un enlace también puedes obtener los detalles y hacer una captura de pantalla.",
                     "bodyHelp": "Si está vacío, la página muestra el título y la descripción breve. Admite GitHub-Flavoured Markdown.",
                     "posts": {
                         "title": "Agregar nueva publicación",
                         "submit": "Agregar publicación",
-                        "titlePlaceholder": "Introduzca el título de la publicación"
+                        "titlePlaceholder": "Introduce el título de la publicación"
                     },
                     "pages": {
                         "title": "Agregar nueva página",
                         "submit": "Agregar página",
-                        "titlePlaceholder": "Introduzca el título de la página"
+                        "titlePlaceholder": "Introduce el título de la página"
                     },
                     "articles": {
                         "title": "Agregar nuevo artículo",
                         "submit": "Agregar artículo",
-                        "titlePlaceholder": "Introduzca el título del artículo"
+                        "titlePlaceholder": "Introduce el título del artículo"
                     }
                 },
                 "price": {
