@@ -5325,7 +5325,13 @@
                     "cancelled": "취소됨"
                 }
             },
-            "add": "추가"
+            "add": "추가",
+            "kindFilter": {
+                "all": "모든 유형",
+                "empty": "여기에는 “{kind}” 유형의 Work가 없습니다.",
+                "emptySearch": "검색과 일치하는 “{kind}” 유형의 Work가 없습니다.",
+                "showAll": "모든 유형 보기"
+            }
         },
         "settings": {
             "title": "설정",
@@ -12728,6 +12734,21 @@
                     "notSelectable": "아직 사용할 수 없음",
                     "fallbackNote": "GitHub에서 찾은 App Blueprint를 표시합니다. 큐레이션된 카탈로그는 지금 사용할 수 없습니다."
                 }
+            },
+            "project": {
+                "open": "프로젝트 만들기",
+                "hint": "작업과 사람만 필요하신가요? 프로젝트에는 리포지토리도 웹사이트도 필요 없습니다.",
+                "title": "프로젝트 만들기",
+                "subtitle": "프로젝트에는 작업, 목표, 팀이 있습니다. 리포지토리와 웹사이트는 없습니다.",
+                "nameLabel": "프로젝트 이름",
+                "namePlaceholder": "사무실 이전",
+                "descriptionLabel": "설명(선택 사항)",
+                "descriptionPlaceholder": "무엇을 언제까지 해야 하는지",
+                "submit": "프로젝트 만들기",
+                "submitting": "프로젝트를 만드는 중…",
+                "success": "프로젝트 “{name}”을(를) 만들었습니다",
+                "failed": "프로젝트를 만들지 못했습니다. 입력한 내용은 그대로 있습니다. 다시 시도하세요.",
+                "unavailable": "이 설치에서는 프로젝트가 꺼져 있습니다. 관리자에게 켜 달라고 요청하세요."
             }
         },
         "gitProvider": {

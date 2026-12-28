@@ -5325,7 +5325,13 @@
                     "cancelled": "Anulowane"
                 }
             },
-            "add": "Dodaj"
+            "add": "Dodaj",
+            "kindFilter": {
+                "all": "Wszystkie typy",
+                "empty": "Nie masz tu Works typu „{kind}”.",
+                "emptySearch": "Żaden Work typu „{kind}” nie pasuje do wyszukiwania.",
+                "showAll": "Pokaż wszystkie typy"
+            }
         },
         "settings": {
             "title": "Ustawienia",
@@ -12728,6 +12734,21 @@
                     "notSelectable": "Jeszcze niedostępne",
                     "fallbackNote": "Wyświetlane są Blueprinty aplikacji znalezione na GitHubie — wyselekcjonowany katalog jest teraz niedostępny."
                 }
+            },
+            "project": {
+                "open": "Utwórz projekt",
+                "hint": "Tylko zadania i ludzie? Projekt nie potrzebuje repozytorium ani strony internetowej.",
+                "title": "Utwórz projekt",
+                "subtitle": "Projekt zawiera zadania, cele i zespół. Nie ma repozytorium ani strony internetowej.",
+                "nameLabel": "Nazwa projektu",
+                "namePlaceholder": "Przeprowadzka biura",
+                "descriptionLabel": "Opis (opcjonalnie)",
+                "descriptionPlaceholder": "Co trzeba zrobić i na kiedy",
+                "submit": "Utwórz projekt",
+                "submitting": "Tworzenie projektu…",
+                "success": "Utworzono projekt „{name}”",
+                "failed": "Nie udało się utworzyć projektu. Twój tekst nadal tu jest: spróbuj ponownie.",
+                "unavailable": "Projekty są wyłączone w tej instalacji. Poproś administratora o ich włączenie."
             }
         },
         "gitProvider": {

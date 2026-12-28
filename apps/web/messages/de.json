@@ -5566,6 +5566,12 @@
                     "failed": "Fehlgeschlagen",
                     "cancelled": "Abgebrochen"
                 }
+            },
+            "kindFilter": {
+                "all": "Alle Typen",
+                "empty": "Du hast hier keine Works vom Typ „{kind}“.",
+                "emptySearch": "Kein Work vom Typ „{kind}“ passt zu deiner Suche.",
+                "showAll": "Alle Typen anzeigen"
             }
         },
         "settings": {
@@ -12968,6 +12974,21 @@
                     "notSelectable": "Noch nicht verfügbar",
                     "fallbackNote": "Angezeigt werden die auf GitHub gefundenen App-Blueprints — der kuratierte Katalog ist gerade nicht verfügbar."
                 }
+            },
+            "project": {
+                "open": "Projekt anlegen",
+                "hint": "Nur Aufgaben und Leute? Ein Projekt braucht kein Repository und keine Website.",
+                "title": "Projekt anlegen",
+                "subtitle": "Ein Projekt enthält Aufgaben, Ziele und ein Team. Es hat kein Repository und keine Website.",
+                "nameLabel": "Name des Projekts",
+                "namePlaceholder": "Büroumzug",
+                "descriptionLabel": "Beschreibung (optional)",
+                "descriptionPlaceholder": "Was zu tun ist und bis wann",
+                "submit": "Projekt anlegen",
+                "submitting": "Projekt wird angelegt …",
+                "success": "Projekt „{name}“ angelegt",
+                "failed": "Das Projekt konnte nicht angelegt werden. Dein Text ist noch da: Versuche es erneut.",
+                "unavailable": "Projekte sind auf dieser Installation ausgeschaltet. Bitte einen Administrator, sie einzuschalten."
             }
         },
         "gitProvider": {

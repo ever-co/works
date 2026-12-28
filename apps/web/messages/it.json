@@ -5325,7 +5325,13 @@
                     "cancelled": "Annullato"
                 }
             },
-            "add": "Aggiungi"
+            "add": "Aggiungi",
+            "kindFilter": {
+                "all": "Tutti i tipi",
+                "empty": "Qui non hai Works del tipo “{kind}”.",
+                "emptySearch": "Nessun Work del tipo “{kind}” corrisponde alla ricerca.",
+                "showAll": "Mostra tutti i tipi"
+            }
         },
         "settings": {
             "title": "Impostazioni",
@@ -12728,6 +12734,21 @@
                     "notSelectable": "Non ancora disponibile",
                     "fallbackNote": "Vengono mostrati i Blueprint di App trovati su GitHub: il catalogo curato non è disponibile al momento."
                 }
+            },
+            "project": {
+                "open": "Crea un progetto",
+                "hint": "Solo attività e persone? Un progetto non ha bisogno di repository né di sito web.",
+                "title": "Crea un progetto",
+                "subtitle": "Un progetto contiene Task, obiettivi e un team. Non ha repository né sito web.",
+                "nameLabel": "Nome del progetto",
+                "namePlaceholder": "Trasloco dell’ufficio",
+                "descriptionLabel": "Descrizione (facoltativa)",
+                "descriptionPlaceholder": "Che cosa c’è da fare, ed entro quando",
+                "submit": "Crea progetto",
+                "submitting": "Creazione del progetto…",
+                "success": "Progetto “{name}” creato",
+                "failed": "Non è stato possibile creare il progetto. Il testo è ancora qui: riprova.",
+                "unavailable": "I progetti sono disattivati in questa installazione. Chiedi a un amministratore di attivarli."
             }
         },
         "gitProvider": {

@@ -5325,7 +5325,13 @@
                     "cancelled": "Dibatalkan"
                 }
             },
-            "add": "Tambah"
+            "add": "Tambah",
+            "kindFilter": {
+                "all": "Semua jenis",
+                "empty": "Anda tidak punya Works berjenis “{kind}” di sini.",
+                "emptySearch": "Tidak ada Work berjenis “{kind}” yang cocok dengan pencarian Anda.",
+                "showAll": "Tampilkan semua jenis"
+            }
         },
         "settings": {
             "title": "Pengaturan",
@@ -12728,6 +12734,21 @@
                     "notSelectable": "Belum tersedia",
                     "fallbackNote": "Menampilkan Blueprint aplikasi yang ditemukan di GitHub — katalog kurasi tidak tersedia saat ini."
                 }
+            },
+            "project": {
+                "open": "Buat proyek",
+                "hint": "Hanya tugas dan orang? Proyek tidak memerlukan repositori maupun situs web.",
+                "title": "Buat proyek",
+                "subtitle": "Proyek berisi tugas, sasaran, dan tim. Proyek tidak punya repositori maupun situs web.",
+                "nameLabel": "Nama proyek",
+                "namePlaceholder": "Pindah kantor",
+                "descriptionLabel": "Deskripsi (opsional)",
+                "descriptionPlaceholder": "Apa yang harus dikerjakan, dan kapan selesainya",
+                "submit": "Buat proyek",
+                "submitting": "Membuat proyek…",
+                "success": "Proyek “{name}” dibuat",
+                "failed": "Proyek tidak dapat dibuat. Teks Anda masih ada di sini: coba lagi.",
+                "unavailable": "Proyek dinonaktifkan di instalasi ini. Minta administrator untuk mengaktifkannya."
             }
         },
         "gitProvider": {
