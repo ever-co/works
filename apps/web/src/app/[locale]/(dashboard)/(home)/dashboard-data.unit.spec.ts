@@ -84,6 +84,26 @@ const entry = (over: Partial<ScheduleEntry> = {}): ScheduleEntry => ({
     ...over,
 });
 
+const pausedRecurringTask = (over: Partial<ScheduleEntry> = {}): ScheduleEntry =>
+    entry({
+        id: 'recurring_task:t1',
+        sourceType: 'recurring_task',
+        ownerType: 'task',
+        ownerId: 't1',
+        ownerName: 'Weekly numbers',
+        ownerLink: '/tasks/t1',
+        status: 'paused',
+        enabled: false,
+        ...over,
+    });
+
+const failures = (autoPausedAt: string | null): ScheduleEntry['failures'] => ({
+    streak: 5,
+    lastError: 'The provider did not answer',
+    autoPausedAt,
+    pausesAfter: 5,
+});
+
 let errorSpy: ReturnType<typeof vi.spyOn>;
 
 beforeEach(() => {
@@ -261,20 +281,53 @@ describe('getSoonRuns — failure is absorbed but not silent', () => {
 });
 
 describe('getAttentionSchedules', () => {
+    /** `GET /schedules` never carries `failures`; `GET /schedules/page` does. */
+    function bothReads(flat: ScheduleEntry[], pausedTasks: ScheduleEntry[]) {
+        return vi.fn(async (endpoint: string) => {
+            const url = new URL(endpoint, 'https://api.test');
+            if (url.pathname === '/schedules') return flat;
+            expect(url.pathname).toBe('/schedules/page');
+            expect(Object.fromEntries(url.searchParams)).toEqual({
+                sourceType: 'recurring_task',
+                status: 'paused',
+            });
+            return { items: pausedTasks };
+        });
+    }
+
+    const pausedTask = pausedRecurringTask();
+    const autoPausedTask = pausedRecurringTask({ failures: failures('2026-08-11T03:00:00.000Z') });
+
     it('asks for paused schedules too', async () => {
         const paused = entry({ status: 'paused', enabled: false });
-        serverFetch.mockImplementation(apiSimulator([paused]));
+        serverFetch.mockImplementation(bothReads([paused], []));
 
         await expect(getAttentionSchedules()).resolves.toEqual([paused]);
         expect(serverFetch.mock.calls[0][0]).toBe('/schedules');
     });
 
+    it('reads which recurring Tasks were paused after failures, each once', async () => {
+        serverFetch.mockImplementation(bothReads([entry(), pausedTask], [autoPausedTask]));
+
+        await expect(getAttentionSchedules()).resolves.toEqual([entry(), autoPausedTask]);
+    });
+
+    it('keeps the other schedules when the paused Tasks cannot be read', async () => {
+        const flat = bothReads([entry(), pausedTask], []);
+        serverFetch.mockImplementation(async (endpoint: string) => {
+            if (endpoint.startsWith('/schedules/page')) throw new Error('503');
+            return flat(endpoint);
+        });
+
+        await expect(getAttentionSchedules()).resolves.toEqual([entry(), pausedTask]);
+    });
+
     it('answers with no schedules when the read fails or takes too long', async () => {
-        serverFetch.mockRejectedValueOnce(new Error('503'));
+        serverFetch.mockRejectedValue(new Error('503'));
         await expect(getAttentionSchedules()).resolves.toEqual([]);
 
         vi.useFakeTimers();
-        serverFetch.mockReturnValueOnce(new Promise(() => undefined));
+        serverFetch.mockReturnValue(new Promise(() => undefined));
         const slow = getAttentionSchedules();
         await vi.advanceTimersByTimeAsync(HOME_BLOCK_BUDGET_MS);
         await expect(slow).resolves.toEqual([]);
@@ -338,9 +391,27 @@ describe('composeAttentionItems: schedules', () => {
         expect(item).toMatchObject({ kind: 'schedule-paused', severity: 'warning' });
     });
 
+    it('shows a recurring Task that five failures in a row paused', () => {
+        const items = compose([
+            pausedRecurringTask({ failures: failures('2026-08-11T03:00:00.000Z') }),
+        ]);
+
+        expect(items).toEqual([
+            {
+                id: 'schedule:recurring_task:t1',
+                kind: 'schedule-paused',
+                severity: 'warning',
+                label: 'Weekly numbers',
+                href: '/tasks/t1',
+                occurredAt: '2026-08-11T03:00:00.000Z',
+            },
+        ]);
+    });
+
     it.each([
         ['a healthy one', entry({ lastRunStatus: 'generated' })],
         ['one paused by hand', entry({ status: 'paused', enabled: false })],
+        ['a recurring Task paused by hand', pausedRecurringTask({ failures: failures(null) })],
         ['a skipped run', entry({ lastRunStatus: 'skipped' })],
         ['an ended one', entry({ status: 'ended', enabled: false, lastRunStatus: 'failed' })],
         [

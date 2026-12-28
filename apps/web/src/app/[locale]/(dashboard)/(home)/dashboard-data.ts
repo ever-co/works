@@ -180,13 +180,14 @@ export async function getSoonRuns(): Promise<{ items: SoonRunItem[]; total: numb
 }
 
 /**
- * Every schedule of the person for the Attention block, paused ones included:
- * `enabledOnly` would leave out exactly the ones that stopped.
- *
- * The read gets the same time as one block of the morning read. A slow or
- * failed one costs the schedule cards, never the page or the other cards.
+ * One read of schedules for the Attention block. It gets the same time as one
+ * block of the morning read. A slow or failed one costs its own cards, never
+ * the page or the other cards.
  */
-export async function getAttentionSchedules(): Promise<ScheduleEntry[]> {
+async function readForAttention(
+    endpoint: string,
+    read: () => Promise<ScheduleEntry[]>,
+): Promise<ScheduleEntry[]> {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const outOfTime = new Promise<never>((_, reject) => {
         timer = setTimeout(
@@ -195,14 +196,37 @@ export async function getAttentionSchedules(): Promise<ScheduleEntry[]> {
         );
     });
     try {
-        const rows = await Promise.race([schedulesAPI.getAll(), outOfTime]);
+        const rows = await Promise.race([read(), outOfTime]);
         return Array.isArray(rows) ? rows : [];
     } catch (error) {
-        console.error('[dashboard] Attention block: GET /api/schedules failed', error);
+        console.error(`[dashboard] Attention block: GET /api/${endpoint} failed`, error);
         return [];
     } finally {
         clearTimeout(timer);
     }
+}
+
+/**
+ * Every schedule of the person for the Attention block, paused ones included:
+ * `enabledOnly` would leave out exactly the ones that stopped.
+ *
+ * The flat list does not say that failures paused a recurring Task, only the
+ * page read does. So the paused Tasks come from there and replace their rows.
+ */
+export async function getAttentionSchedules(): Promise<ScheduleEntry[]> {
+    const [rows, pausedTasks] = await Promise.all([
+        readForAttention('schedules', () => schedulesAPI.getAll()),
+        readForAttention('schedules/page', async () => {
+            const page = await schedulesAPI.getPage({
+                sourceType: 'recurring_task',
+                status: 'paused',
+            });
+            return page.items;
+        }),
+    ]);
+    const byId = new Map(rows.map((row) => [row.id, row]));
+    for (const task of pausedTasks) byId.set(task.id, task);
+    return [...byId.values()];
 }
 
 /**
@@ -219,7 +243,7 @@ const FAILED_RUN_STATUSES: ReadonlySet<string> = new Set([
     'recovered-stuck',
 ]);
 
-/** The schedules the platform itself pauses after several failed runs. */
+/** The schedules the platform itself pauses after several failed runs, without saying so. */
 const PAUSED_BY_FAILURES: ReadonlySet<ScheduleEntry['sourceType']> = new Set([
     'work_schedule',
     'node_schedule',
@@ -229,13 +253,16 @@ type ScheduleSignal = Pick<AttentionItem, 'kind' | 'severity'>;
 
 /**
  * What a schedule needs a person for, or `null`. A schedule somebody paused on
- * purpose needs nothing, and the API does not say who paused one. A failed last
- * run does tell them apart: a pause that follows a failure is worth a look.
+ * purpose needs nothing. A recurring Task says when its failures paused it. The
+ * others do not say who paused them, but a failed last run tells them apart: a
+ * pause that follows a failure is worth a look.
  */
 function scheduleSignal(schedule: ScheduleEntry): ScheduleSignal | null {
     const lastRunFailed = FAILED_RUN_STATUSES.has(schedule.lastRunStatus ?? '');
     if (schedule.status === 'paused') {
-        const isStoppedByFailures = lastRunFailed && PAUSED_BY_FAILURES.has(schedule.sourceType);
+        const isPausedAfterFailure = lastRunFailed && PAUSED_BY_FAILURES.has(schedule.sourceType);
+        const isAutoPaused = Boolean(schedule.failures?.autoPausedAt);
+        const isStoppedByFailures = isPausedAfterFailure || isAutoPaused;
         return isStoppedByFailures ? { kind: 'schedule-paused', severity: 'warning' } : null;
     }
     if (schedule.status === 'error') return { kind: 'schedule-failed', severity: 'danger' };
@@ -292,7 +319,7 @@ export function composeAttentionItems(input: {
             id: `schedule:${schedule.id}`,
             label: schedule.ownerName,
             href: schedule.ownerLink,
-            occurredAt: schedule.lastRunAt ?? undefined,
+            occurredAt: schedule.failures?.autoPausedAt ?? schedule.lastRunAt ?? undefined,
         });
     }
 
