@@ -130,6 +130,24 @@ describe('selecting several items', () => {
         expect(mocks.success).toHaveBeenCalledWith(filled(texts.featured, { count: 1 }));
     });
 
+    it('offers only the mark that would change something', () => {
+        renderList();
+        click(texts.start);
+        const feature = screen.getByRole('button', { name: texts.feature });
+        const unfeature = screen.getByRole('button', { name: texts.unfeature });
+        expect(feature).toBeDisabled();
+        expect(unfeature).toBeDisabled();
+
+        fireEvent.click(box('Clay Pot'));
+        expect(feature).toBeDisabled();
+        expect(unfeature).toBeEnabled();
+
+        fireEvent.click(box('Clay Pot'));
+        fireEvent.click(box('Herb Box'));
+        expect(feature).toBeEnabled();
+        expect(unfeature).toBeDisabled();
+    });
+
     it('selects only what the search shows and forgets it when the search changes', () => {
         renderList();
         click(texts.start);
