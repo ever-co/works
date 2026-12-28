@@ -231,7 +231,7 @@ The Goal reads only the Work your campaign was created with, and only while you 
 To measure conversions, open the Work's **Plugins** page, enable one of these and fill in its settings:
 
 - `google-analytics-metrics`: key events of your property, daily, weekly or monthly.
-- `posthog-metrics`: the event you name in the **Conversion event** setting, daily, weekly or monthly.
+- `posthog-metrics`: the event you name in the **Conversion event** setting, daily, weekly or monthly. On EU Cloud or a self-hosted PostHog, fill in **PostHog API host** in your own plugin settings, next to the key. A host set on the Work is used only when the Work has its own key.
 - `custom-http-metrics`: an endpoint of your own whose metric id is `conversions`. It answers with a point-in-time number, so it fits a Goal that uses the _Point in time_ window.
 
 Until one of them is enabled on the Work, the Goal's page says **Connect analytics to measure conversions**, **Evaluate now** says the same, and no sample is recorded. The page also says when the plugin can't count the Goal's window, and when the Work was deleted or is closed to you.

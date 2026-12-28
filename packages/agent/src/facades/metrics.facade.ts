@@ -1,4 +1,5 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
+import pick from 'lodash/pick';
 import type {
     FacadeOptions,
     IMetricsProviderPlugin,
@@ -23,6 +24,7 @@ import { PluginUsageService } from '../usage/plugin-usage.service';
 import { BudgetGuardService } from '../budgets/budget-guard.service';
 import { PluginUsageCapability } from '@src/entities/plugin-usage-event.entity';
 import type { Work } from '../entities/work.entity';
+import { addressSettingKeys, usesInheritedSecret } from '../work-metrics/analytics-address';
 import {
     WorkMetricsReaderService,
     type PlatformWorkMetricId,
@@ -313,6 +315,27 @@ export class MetricsFacadeService extends BaseFacadeService {
             );
             return null;
         }
+    }
+
+    /**
+     * A secret goes only to the address saved with it. When the key of a metrics plugin doesn't
+     * come from the Work, the address set on the Work is not used either.
+     */
+    protected override async getResolvedSettings(
+        pluginId: string,
+        options: FacadeOptions,
+    ): Promise<Record<string, unknown>> {
+        const settings = await super.getResolvedSettings(pluginId, options);
+        const schema = this.registry.get(pluginId)?.plugin.settingsSchema;
+        const addressKeys = addressSettingKeys(schema);
+        if (!options.workId || addressKeys.length === 0) return settings;
+
+        const inherited = await super.getResolvedSettings(pluginId, {
+            ...options,
+            workId: undefined,
+        });
+        if (!usesInheritedSecret(schema, settings, inherited)) return settings;
+        return { ...settings, ...pick(inherited, addressKeys) };
     }
 
     private async resolveProvider(

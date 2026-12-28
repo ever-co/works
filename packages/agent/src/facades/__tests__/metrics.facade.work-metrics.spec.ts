@@ -199,4 +199,51 @@ describe('MetricsFacadeService: the built-in source work-metrics', () => {
             expect(registry.getByCapability).not.toHaveBeenCalled();
         },
     );
+
+    describe('a plugin with an address of its own', () => {
+        const ACCOUNT = { apiHost: 'https://eu.example.com', apiKey: 'account-key' };
+        const ON_WORK = { apiHost: 'https://work.example.com', conversionEvent: 'demo_booked' };
+
+        async function settingsSent(workSettings: Record<string, unknown>) {
+            const analytics = metricsPlugin('product-analytics', ['conversions'], {
+                settingsSchema: {
+                    type: 'object',
+                    properties: {
+                        apiHost: { type: 'string', format: 'uri' },
+                        apiKey: { type: 'string', 'x-secret': true },
+                        conversionEvent: { type: 'string' },
+                    },
+                },
+            });
+            const { facade, settings } = setup([analytics]);
+            settings.getSettings.mockImplementation((async (
+                _pluginId: string,
+                scope: { workId?: string },
+            ) => (scope.workId ? { ...ACCOUNT, ...workSettings } : ACCOUNT)) as never);
+
+            await facade.getMetricValue('work-metrics', CONVERSIONS, OWNER);
+
+            const { getMetricValue } = analytics.plugin as IMetricsProviderPlugin;
+            return (getMetricValue as jest.Mock).mock.calls[0][1];
+        }
+
+        it('uses the address of the account when the key is the one of the account', async () => {
+            expect(await settingsSent(ON_WORK)).toEqual({
+                apiHost: 'https://eu.example.com',
+                apiKey: 'account-key',
+                conversionEvent: 'demo_booked',
+            });
+        });
+
+        it('uses the address of the account when the Work leaves the key empty', async () => {
+            expect(await settingsSent({ ...ON_WORK, apiKey: '' })).toMatchObject({
+                apiHost: 'https://eu.example.com',
+            });
+        });
+
+        it('uses the address of the Work when the Work has its own key', async () => {
+            const own = { ...ON_WORK, apiKey: 'work-key' };
+            expect(await settingsSent(own)).toEqual(own);
+        });
+    });
 });
