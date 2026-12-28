@@ -31,6 +31,7 @@ const CONTROLLER_FILES: readonly string[] = [
     'agents/agent-prompt-preview.controller.ts',
     'works/members.controller.ts',
     'works/works.controller.ts',
+    'works/work-site-content.controller.ts',
     'work-proposals/work-proposals.controller.ts',
     'goals/goals.controller.ts',
     'missions/missions.controller.ts',

@@ -33,7 +33,7 @@ describeAreaStrings({
         webhooks: ['de', 'es', 'fr', 'he', 'nl', 'pt'],
         workAgent: ['nl', 'pl', 'ru', 'th', 'uk', 'vi'],
     },
-    leafCount: 27,
+    leafCount: 29,
 });
 
 /**

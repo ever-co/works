@@ -10116,8 +10116,8 @@
                 },
                 "price": {
                     "label": "Prijs (optioneel)",
-                    "placeholder": "$24.00",
-                    "help": "Wordt getoond zoals je hem schrijft, bijvoorbeeld $24.00. ‘Price on request’ kan ook. Maximaal 40 tekens.",
+                    "placeholder": "{amount}",
+                    "help": "Wordt getoond zoals je hem schrijft, bijvoorbeeld {amount}. ‘Price on request’ kan ook. Maximaal 40 tekens.",
                     "edit": "Prijs bewerken",
                     "editDescription": "De winkel toont deze prijs bij het product. Laat het veld leeg om de prijs te verwijderen."
                 },
