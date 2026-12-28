@@ -59,13 +59,24 @@ export class AccountBudgetGuardService {
 
     /**
      * The same stop for a provider billed per call. One that charges nothing adds
-     * nothing to the spend, so it keeps answering for a stopped account.
+     * nothing to the spend, so it keeps answering for a stopped account. One whose
+     * price cannot be read counts as charging, and only a stopped account notices.
      */
     async assertCanPayFor(userId: string, provider: PricedProvider): Promise<void> {
-        const pricing = await provider.getPricing?.();
-        const costCents = pricing?.costPerCallCents ?? 0;
-        if (costCents <= 0) return;
+        const charges = await this.chargesPerCall(provider);
+        if (!charges) return;
         await this.assertCanSpend(userId);
+    }
+
+    private async chargesPerCall(provider: PricedProvider): Promise<boolean> {
+        try {
+            const pricing = await provider.getPricing?.();
+            const costCents = pricing?.costPerCallCents ?? 0;
+            return costCents > 0;
+        } catch (error) {
+            this.logger.warn(`Could not read the price of a provider: ${describe(error)}`);
+            return true;
+        }
     }
 
     /** This month's spend against the account's cap, or `null` when it has no cap. */
