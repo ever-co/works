@@ -2,7 +2,12 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import type { AgentHeldWorkDto, AgentIdentityDto, AgentStatusDto } from '@ever-works/contracts';
+import type {
+    AgentHeldWorkDto,
+    AgentIdentityDto,
+    AgentStatusDto,
+    RecordListView,
+} from '@ever-works/contracts';
 import {
     agentsAPI,
     type Agent,
@@ -21,6 +26,12 @@ import {
     type ResumedAgent,
 } from '@/lib/api/agents';
 import { ApiResponseError } from '@/lib/api/server-api';
+import {
+    AGENTS_LIST_PAGE_SIZE,
+    agentsListQuery,
+    parseAgentsListFilters,
+    type AgentsListFilters,
+} from '@/lib/agents-list-filters';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
 
@@ -250,6 +261,28 @@ export async function listAgentOptionsAction(limit = 100): Promise<AgentPickerOp
             slug: agent.slug,
             status: agent.status,
         }));
+}
+
+/** Returned as data: `null` = the read failed, and the list keeps the Agents it shows. */
+export interface MoreAgents {
+    agents: Agent[];
+    total: number;
+}
+
+/** The next part of the Agents tab, with the same tab and filters as the part before it. */
+export async function listMoreAgentsAction(
+    view: RecordListView,
+    filters: AgentsListFilters,
+    offset: number,
+): Promise<MoreAgents | null> {
+    await ensureAuth();
+    const query = agentsListQuery(parseAgentsListFilters(filters));
+    try {
+        const page = await agentsAPI.list({ ...query, view, limit: AGENTS_LIST_PAGE_SIZE, offset });
+        return { agents: page.data, total: page.meta.total };
+    } catch {
+        return null;
+    }
 }
 
 /** Bulk read matching the other Agent picker surfaces. */

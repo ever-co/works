@@ -185,6 +185,8 @@ export interface ListAgentsQuery {
     view?: RecordListView;
     scope?: AgentScope;
     status?: AgentStatus;
+    /** Agents in ANY of these statuses. The API reads `status` first when both are sent. */
+    statuses?: AgentStatus[];
     missionId?: string;
     ideaId?: string;
     workId?: string;
@@ -376,6 +378,7 @@ function buildQuery(q: ListAgentsQuery = {}): string {
     const params = new URLSearchParams();
     if (q.scope) params.set('scope', q.scope);
     if (q.status) params.set('status', q.status);
+    if (q.statuses?.length) params.set('statuses', q.statuses.join(','));
     if (q.missionId) params.set('missionId', q.missionId);
     if (q.ideaId) params.set('ideaId', q.ideaId);
     if (q.workId) params.set('workId', q.workId);
