@@ -13,6 +13,9 @@ import { templateTakesAppWork } from '@/components/missions/BuildOnAppTemplateFi
 import { createMissionAction } from '@/app/actions/dashboard/missions';
 import { ALL_NEW_CHIP_VALUES, type ChipType } from './new-prompt.shared';
 import { useNewPrompt } from './use-new-prompt';
+import { useWorkTemplateChoices } from './use-work-template-choices';
+import { WorkTemplateLine } from './WorkTemplateLine';
+import type { PickerOption } from '@/components/works/shared/work-template-picker-options';
 
 // Public surface kept where it has always been exported from — `/new`'s page
 // and the sidebar read `ALL_NEW_CHIP_VALUES` / `ChipType` off this module.
@@ -117,6 +120,9 @@ export function NewPageClient({
         selectedChip,
         pickChip,
         setAttachments,
+        workKind,
+        workTemplate,
+        setWorkTemplate,
         submitting,
         submit,
         placeholderExamples,
@@ -137,6 +143,15 @@ export function NewPageClient({
             router.push(ROUTES.DASHBOARD_MISSION(mission.id));
         },
     });
+
+    const templateChoices = useWorkTemplateChoices(workKind);
+    const pickTemplate = (option: PickerOption | null) => {
+        if (!option) {
+            setWorkTemplate(null);
+            return;
+        }
+        setWorkTemplate({ id: option.value, slug: option.slug, name: option.name });
+    };
 
     // APW-08 T40 — "Use this Template" on a template about an App Work: the shared Mission form.
     if (
@@ -189,6 +204,12 @@ export function NewPageClient({
                         <p className="px-1 text-xs text-text-muted dark:text-text-muted-dark">
                             {chipDescription}
                         </p>
+                        <WorkTemplateLine
+                            key={workKind}
+                            choices={templateChoices}
+                            selectedSlug={workTemplate?.slug ?? null}
+                            onSelect={pickTemplate}
+                        />
                     </div>
                 }
             />

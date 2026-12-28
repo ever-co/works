@@ -38,7 +38,7 @@ flowchart LR
 | `/works/new?prompt=…`          | Implies `mode=ai`. The text is trimmed and capped at 4000 characters. |
 | `/works/new?proposal=<id>`     | Builds from an [Idea](#from-an-idea).                                 |
 
-An unrecognized `mode` is ignored — the page falls back to `ai` when a `prompt` is present, and otherwise redirects to `/new`. An unrecognized `kind` is dropped, and so is a kind that a feature flag has switched off for your environment.
+An unrecognized `mode` is ignored — the page falls back to `ai` when a `prompt` is present, and otherwise redirects to `/new`. An unrecognized `kind` is dropped, and so is a kind that a feature flag has switched off for your environment. `/new` adds `&template=<slug>` when you chose a template there, and the form's **Template** picker opens on it; an unknown template is ignored.
 
 ### The entry view
 

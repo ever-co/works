@@ -13157,6 +13157,14 @@
             "promptLabel": "무엇을 만들고 싶으신가요?",
             "promptPlaceholder": "원하는 것을 설명하세요. 예: \"새로운 AI 코딩 에이전트를 매주 엄선한 목록\" 또는 \"내 SaaS 출시용 랜딩 페이지\".",
             "chipLabel": "종류 선택",
+            "templates": {
+                "label": "템플릿으로 시작하기(선택 사항)",
+                "loading": "템플릿을 불러오는 중…",
+                "loadFailed": "템플릿을 불러오지 못했습니다. 다음 페이지에서도 선택할 수 있습니다.",
+                "retry": "다시 시도",
+                "showAll": "모든 템플릿({count})",
+                "showFewer": "템플릿 적게 보기"
+            },
             "chips": {
                 "mission": "미션",
                 "idea": "아이디어",

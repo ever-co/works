@@ -51,6 +51,12 @@ export interface StartFromPromptAttachmentRef {
     readonly kind?: 'upload' | 'github-repo';
 }
 
+/** The website template the person picked for the Work the chat may create. */
+export interface StartFromPromptTemplateRef {
+    readonly id: string;
+    readonly name: string;
+}
+
 export interface StartFromPromptOptions {
     /** Short noun describing what the user is creating — used as a
      *  context prefix on the chat message. Examples: 'mission',
@@ -65,6 +71,15 @@ export interface StartFromPromptOptions {
      * caller.
      */
     attachments?: ReadonlyArray<StartFromPromptAttachmentRef>;
+    /** Named in the message, so a Work the chat creates is built from it too. */
+    websiteTemplate?: StartFromPromptTemplateRef;
+}
+
+function templateSentence(template: StartFromPromptTemplateRef | undefined): string {
+    if (!template) {
+        return '';
+    }
+    return `\n\nUse the website template "${template.name}" (websiteTemplateId: ${template.id}).`;
 }
 
 export type StartFromPromptFn = (prompt: string, opts?: StartFromPromptOptions) => boolean;
@@ -91,7 +106,8 @@ export function useStartFromPrompt(): StartFromPromptFn {
             }
             const base = opts?.intent ? `I want to create a ${opts.intent}. ${trimmed}` : trimmed;
             const tail = opts?.attachments ? formatAttachmentsBlock(opts.attachments) : '';
-            chat.sendMessage(`${base}${tail}`);
+            const template = templateSentence(opts?.websiteTemplate);
+            chat.sendMessage(`${base}${template}${tail}`);
             return true;
         },
         [chat, chatPanel],

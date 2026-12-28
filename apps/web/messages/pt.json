@@ -13157,6 +13157,14 @@
             "promptLabel": "O que você quer criar?",
             "promptPlaceholder": "Descreva o que você quer, por exemplo “Uma lista semanal com curadoria de novos agentes de IA para programação” ou “Página de destino para o lançamento do meu SaaS”.",
             "chipLabel": "Escolha um tipo",
+            "templates": {
+                "label": "Começar com um modelo (opcional)",
+                "loading": "Carregando modelos…",
+                "loadFailed": "Não foi possível carregar os modelos. Você ainda pode escolher um na próxima página.",
+                "retry": "Tentar novamente",
+                "showAll": "Todos os modelos ({count})",
+                "showFewer": "Menos modelos"
+            },
             "chips": {
                 "mission": "Missão",
                 "idea": "Ideia",

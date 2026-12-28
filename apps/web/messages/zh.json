@@ -13157,6 +13157,14 @@
             "promptLabel": "您想构建什么？",
             "promptPlaceholder": "描述您想要的内容，例如“每周精选的新 AI 编程智能体列表”或“我的 SaaS 发布落地页”。",
             "chipLabel": "选择类型",
+            "templates": {
+                "label": "从模板开始（可选）",
+                "loading": "正在加载模板…",
+                "loadFailed": "无法加载模板。您仍可在下一页选择模板。",
+                "retry": "重试",
+                "showAll": "全部模板（{count}）",
+                "showFewer": "收起模板"
+            },
             "chips": {
                 "mission": "使命",
                 "idea": "想法",

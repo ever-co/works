@@ -105,6 +105,8 @@ interface NewWorkClientProps {
     initialMode?: CreationMode | null;
     initialPrompt?: string;
     initialKind?: InitialWorkKind | null;
+    /** The template picked on `/new` for the kind the page opens with. */
+    initialTemplateId?: string;
     /**
      * A Blueprint hand-off from Ever Platform's marketplace, resolved by the
      * page against this installation's Apps catalog: the App form opens with
@@ -172,6 +174,7 @@ export default function NewWorkClient({
     initialMode = null,
     initialPrompt,
     initialKind = null,
+    initialTemplateId,
     appBlueprintHandoff = null,
     disabledKinds = [],
     managedGitStorage = false,
@@ -197,7 +200,8 @@ export default function NewWorkClient({
 
     // Composer state used by the entry view (creationMode === null).
     const [prompt, setPrompt] = useState(initialPrompt ?? '');
-    const [selectedKind, setSelectedKind] = useState<InitialWorkKind>(initialKind ?? 'website');
+    const openingKind: InitialWorkKind = initialKind ?? 'website';
+    const [selectedKind, setSelectedKind] = useState<InitialWorkKind>(openingKind);
     // Repository kind — the composer text (typically the repo URL) is
     // handed to the Repository form instead of the chat AI. Seeded from
     // `?prompt=` when `/new` routed here with `kind=repo`.
@@ -571,6 +575,9 @@ export default function NewWorkClient({
                             proposal={proposal ?? undefined}
                             initialPrompt={initialPrompt}
                             initialKind={effectiveKind || initialKind || undefined}
+                            initialTemplateId={
+                                effectiveKind === openingKind ? initialTemplateId : undefined
+                            }
                             draft={draftFieldsFor(returnedDraft, 'ai-creator')}
                             onDraftChange={keepCreatorDraft}
                         />

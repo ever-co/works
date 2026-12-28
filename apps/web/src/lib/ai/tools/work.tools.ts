@@ -572,6 +572,12 @@ export const createWorkWithAITool = tool({
                 'User-chosen providers from listAvailablePipelines (e.g., { pipeline: "sim-ai", ai: "openrouter" })',
             ),
         workKind: aiWorkKindSchema.optional(),
+        websiteTemplateId: z
+            .string()
+            .optional()
+            .describe(
+                'Website template the user picked, exactly as their message names it. Omit it to use their default template.',
+            ),
     }),
     execute: async ({
         name,
@@ -580,6 +586,7 @@ export const createWorkWithAITool = tool({
         deployProvider,
         providers: userProviders,
         workKind,
+        websiteTemplateId,
     }) => {
         // Resolve defaults, then override with user choices
         const config = await resolveGenerationConfig();
@@ -593,6 +600,7 @@ export const createWorkWithAITool = tool({
             providers: mergedProviders,
             pluginConfig: config.pluginConfig,
             workKind,
+            websiteTemplateId,
         });
         const url = result.work ? ROUTES.DASHBOARD_WORK(result.work.id) : undefined;
         if (result.generationNotStarted && result.work) {

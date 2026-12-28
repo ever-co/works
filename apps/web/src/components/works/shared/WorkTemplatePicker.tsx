@@ -18,7 +18,13 @@ import {
 import { cn } from '@/lib/utils/cn';
 import type { WebsiteTemplateOption } from '@/lib/api/work';
 import type { WorkBlueprintEntry } from '@/lib/api/work-templates';
-import { buildTemplatePickerOptions, type PickerOption } from './work-template-picker-options';
+import {
+    CHIP_TYPE_ORDER,
+    buildTemplatePickerOptions,
+    chipTypeForKind,
+    type ChipTypeName,
+    type PickerOption,
+} from './work-template-picker-options';
 
 /**
  * Create-Work template picker (Works Templates spec, ADR-014 §4.2–4.5).
@@ -42,43 +48,6 @@ import { buildTemplatePickerOptions, type PickerOption } from './work-template-p
  * custom row) — an empty value keeps the existing "use my default template"
  * semantics on submit.
  */
-
-/** Stable display order + the known `chipType` facet values. */
-const CHIP_TYPE_ORDER = [
-    'website',
-    'landing',
-    'blog',
-    'directory',
-    'store',
-    'company',
-    'awesome',
-] as const;
-type ChipTypeName = (typeof CHIP_TYPE_ORDER)[number];
-
-/**
- * Maps a Work-kind chip value to the manifest `chipType` facet.
- *
- * A kind with no facet of its own (`knowledge-base`, `app`, `repo`) is
- * absent on purpose: the picker then offers no chips and no blueprints, and
- * says none exist for the kind yet, rather than another kind's blueprints.
- */
-const KIND_TO_CHIP_TYPE: Record<string, ChipTypeName> = {
-    website: 'website',
-    'landing-page': 'landing',
-    blog: 'blog',
-    directory: 'directory',
-    'awesome-repo': 'awesome',
-    store: 'store',
-    company: 'company',
-};
-
-/** The kind's own chip. No kind yet is the create form's default kind, Website. */
-function chipTypeForKind(workKind?: string): ChipTypeName | null {
-    if (!workKind) {
-        return 'website';
-    }
-    return KIND_TO_CHIP_TYPE[workKind] ?? null;
-}
 
 /** Curated lucide icons for chip types + blueprint `iconName` fields.
  *  Imported explicitly (not a dynamic barrel) to keep the bundle lean. */

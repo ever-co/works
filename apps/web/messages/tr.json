@@ -13157,6 +13157,14 @@
             "promptLabel": "Ne oluşturmak istiyorsunuz?",
             "promptPlaceholder": "Ne istediğinizi anlatın, örneğin “Yeni AI kodlama ajanlarının haftalık seçki listesi” veya “SaaS lansmanım için açılış sayfası”.",
             "chipLabel": "Bir tür seçin",
+            "templates": {
+                "label": "Bir şablonla başlayın (isteğe bağlı)",
+                "loading": "Şablonlar yükleniyor…",
+                "loadFailed": "Şablonlar yüklenemedi. Sonraki sayfada yine de bir şablon seçebilirsiniz.",
+                "retry": "Tekrar dene",
+                "showAll": "Tüm şablonlar ({count})",
+                "showFewer": "Daha az şablon"
+            },
             "chips": {
                 "mission": "Misyon",
                 "idea": "Fikir",

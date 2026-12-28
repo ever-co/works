@@ -13157,6 +13157,14 @@
             "promptLabel": "Co chcesz zbudować?",
             "promptPlaceholder": "Opisz, czego potrzebujesz, np. „Cotygodniowa wyselekcjonowana lista nowych agentów AI do kodowania” albo „Strona docelowa na premierę mojego SaaS”.",
             "chipLabel": "Wybierz rodzaj",
+            "templates": {
+                "label": "Zacznij od szablonu (opcjonalnie)",
+                "loading": "Wczytywanie szablonów…",
+                "loadFailed": "Nie udało się wczytać szablonów. Nadal możesz wybrać szablon na następnej stronie.",
+                "retry": "Spróbuj ponownie",
+                "showAll": "Wszystkie szablony ({count})",
+                "showFewer": "Mniej szablonów"
+            },
             "chips": {
                 "mission": "Misja",
                 "idea": "Pomysł",
