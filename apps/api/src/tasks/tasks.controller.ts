@@ -332,10 +332,8 @@ export class TasksController {
         // authenticated user. Kept immediately before the optional tail so
         // Nest treats this as a required production dependency.
         private readonly scopeContext: ScopeContextService,
-        // Tasks upgrades — per-Task activity feed. Appended LAST +
-        // @Optional() so every existing positional construction in the
-        // specs keeps compiling; the endpoint degrades to an empty feed
-        // when the module graph lacks it.
+        // No longer read: the per-Task activity comes from `TasksService.listHistory`. It stays
+        // so the parameters after it keep their places in every positional construction.
         @Optional() private readonly activityLog?: ActivityLogService,
         // Task board read model (AW-02). Appended LAST + @Optional() so every
         // existing positional construction in the specs keeps compiling; the
@@ -1092,7 +1090,7 @@ export class TasksController {
     @Get(':id/activity')
     @ApiOperation({
         summary:
-            'Activity rows for this Task (created / updated / transitioned / run dispatches), newest first. Owner-scoped: a Task the caller does not own 404s.',
+            'What everybody did to this Task (created / updated / transitioned / people asked / run dispatches), newest first, each row with its `actor`. For everyone who may read the Task; any other Task 404s. The rows of other people come without the values of `details` that hold a text.',
     })
     @ApiQuery({ name: 'limit', required: false, description: 'Page size (default 25, max 100)' })
     @ApiQuery({ name: 'offset', required: false, description: 'Pagination offset (default 0)' })
@@ -1103,19 +1101,11 @@ export class TasksController {
         @Query('limit') limit?: string,
         @Query('offset') offset?: string,
     ) {
-        // 404-no-leak gate before any activity row is read.
-        await this.service.getOne(auth.userId, id, this.scopeContext.getScope());
-        if (!this.activityLog) {
-            return { data: [], meta: { total: 0 } };
-        }
-        const { activities, total } = await this.activityLog.findResourceEvents({
-            userId: auth.userId,
-            resourceType: 'task',
-            resourceId: id,
+        const page = {
             limit: limit ? Math.min(100, Math.max(1, parseInt(limit, 10) || 25)) : 25,
             offset: offset ? Math.max(0, parseInt(offset, 10) || 0) : 0,
-        });
-        return { data: activities, meta: { total } };
+        };
+        return this.service.listHistory(auth.userId, id, page, this.scopeContext.getScope());
     }
 
     @Delete(':id/recurring')
