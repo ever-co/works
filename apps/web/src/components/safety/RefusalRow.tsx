@@ -9,7 +9,7 @@ import { Link } from '@/i18n/navigation';
 import { buildDecisionsHref } from '@/lib/api/inbox.shared';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
-import { messageKey, reasonDetail, requestedTool, waitsInDecisions } from './refusals.shared';
+import { reasonDetail, requestedTool, waitsInDecisions } from './refusals.shared';
 import { useSafetyNames } from './use-safety-names';
 
 const LINK_STYLE = 'underline underline-offset-2 hover:text-text dark:hover:text-text-dark';
@@ -25,6 +25,7 @@ export function RefusalRow({
 }) {
     const t = useTranslations('dashboard.settings.safety');
     const tDecisions = useTranslations('dashboard.inbox.tabs');
+    const names = useSafetyNames();
     const relativeTime = useRelativeTimeText();
     const dateTime = useDateTimeText();
     const tool = requestedTool(stop);
@@ -35,9 +36,7 @@ export function RefusalRow({
             <RefusalHeading category={stop.category} railId={stop.railId}>
                 <VerdictBadge verdict={stop.verdict} />
             </RefusalHeading>
-            <p className="text-sm text-text dark:text-text-dark">
-                {t(`reason.${messageKey(stop.reasonCode)}`)}
-            </p>
+            <p className="text-sm text-text dark:text-text-dark">{names.reason(stop.reasonCode)}</p>
             {detail && (
                 <p className={cn(QUIET_TEXT, 'break-words')}>
                     <bdi>{detail}</bdi>
@@ -47,7 +46,7 @@ export function RefusalRow({
                 <time dateTime={stop.createdAt} title={dateTime(stop.createdAt)}>
                     {relativeTime(stop.createdAt)}
                 </time>
-                <span>{t(`rail.${messageKey(stop.railId)}`)}</span>
+                <span>{names.rail(stop.railId)}</span>
                 {agentName && <bdi>{agentName}</bdi>}
                 {tool && (
                     <span className="break-all">
@@ -81,6 +80,7 @@ export function RefusalGroupRow({
     agentName: string | null;
 }) {
     const t = useTranslations('dashboard.settings.safety');
+    const names = useSafetyNames();
     const format = useFormatter();
     const [stops, setStops] = useState<RailRefusalDto[] | null>(null);
     const [isOpen, setIsOpen] = useState(false);
@@ -125,7 +125,7 @@ export function RefusalGroupRow({
             </p>
             <p className={QUIET_TEXT}>{t('refusals.manyHint')}</p>
             <p className={cn(QUIET_TEXT, 'mt-1 flex flex-wrap gap-x-3 gap-y-1')}>
-                <span>{t(`rail.${messageKey(group.railId)}`)}</span>
+                <span>{names.rail(group.railId)}</span>
                 {agentName && <bdi>{agentName}</bdi>}
                 <button
                     type="button"
@@ -163,9 +163,8 @@ function RefusalHeading({
     railId,
     children,
 }: Pick<RailRefusalGroupDto, 'category' | 'railId'> & { children?: ReactNode }) {
-    const t = useTranslations('dashboard.settings.safety.rail');
     const names = useSafetyNames();
-    const title = category ? names.category(category) : t(messageKey(railId));
+    const title = category ? names.category(category) : names.rail(railId);
 
     return (
         <div className="flex flex-wrap items-center gap-2">

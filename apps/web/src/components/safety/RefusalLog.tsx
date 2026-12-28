@@ -20,7 +20,7 @@ import {
 } from '@/lib/api/safety.shared';
 import { ROUTES } from '@/lib/constants';
 import { RefusalGroupRow, RefusalRow } from './RefusalRow';
-import { appendRefusals, messageKey, refusalLines } from './refusals.shared';
+import { appendRefusals, refusalLines } from './refusals.shared';
 import { SafetyPanelError } from './SafetyPanelError';
 import { useSafetyNames } from './use-safety-names';
 
@@ -199,7 +199,7 @@ function RefusalFilterBar({
                 <option value={ALL}>{t('refusals.allRails')}</option>
                 {RAILS.map((rail) => (
                     <option key={rail} value={rail}>
-                        {t(`rail.${messageKey(rail)}`)}
+                        {names.rail(rail)}
                     </option>
                 ))}
             </Select>
