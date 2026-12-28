@@ -19,6 +19,8 @@ import {
 } from 'class-validator';
 import type { SkillBindingTargetType, SkillOwnerType } from '@ever-works/agent/skills';
 import {
+    SKILL_CAPTURE_EMPHASIS_MAX_CHARS,
+    SKILL_CAPTURE_TITLE_MAX_CHARS,
     SKILL_PROVENANCES,
     SKILL_READINESS_FILTERS,
     SKILL_SHELF_SORTS,
@@ -223,6 +225,56 @@ export class CreateSkillDto {
     @IsString()
     @Matches(INVOCATION_SLUG_DTO_PATTERN)
     invocationSlug?: string | null;
+}
+
+/** A Skill drafted from a finished run. Only the run is required. */
+export class CaptureSkillFromRunDto {
+    @ApiProperty({ format: 'uuid', description: 'A run of yours that finished cleanly.' })
+    @IsUUID()
+    runId: string;
+
+    @ApiPropertyOptional({
+        enum: SKILL_OWNER_TYPES,
+        description:
+            'What the Skill is attached to once a person accepts it. Default: the Agent of the run.',
+    })
+    @IsOptional()
+    @IsEnum(SKILL_OWNER_TYPES)
+    ownerType?: SkillOwnerType;
+
+    @ApiPropertyOptional({
+        format: 'uuid',
+        description: 'Required for a Mission, an Idea or a Work. Default for an Agent: the run’s.',
+    })
+    @ValidateIf(
+        (dto: CaptureSkillFromRunDto) => dto.ownerId !== undefined || needsAnOwnerId(dto.ownerType),
+    )
+    @IsUUID()
+    ownerId?: string;
+
+    @ApiPropertyOptional({
+        maxLength: SKILL_CAPTURE_TITLE_MAX_CHARS,
+        description: 'Kept as typed. Without it the draft gets a title of its own.',
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(SKILL_CAPTURE_TITLE_MAX_CHARS)
+    title?: string;
+
+    @ApiPropertyOptional({
+        maxLength: SKILL_CAPTURE_EMPHASIS_MAX_CHARS,
+        description: 'One thing the draft should stress.',
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(SKILL_CAPTURE_EMPHASIS_MAX_CHARS)
+    emphasis?: string;
+}
+
+/** The person and the Agent of the run are known; any other owner has to be named. */
+function needsAnOwnerId(ownerType: SkillOwnerType | undefined): boolean {
+    const isKnown = ownerType === undefined || ownerType === 'tenant' || ownerType === 'agent';
+    return !isKnown;
 }
 
 export class UpdateSkillDto {
