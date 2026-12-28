@@ -203,6 +203,25 @@ describe('work import', () => {
         expect(printed).toContain('Website repository: none');
     });
 
+    it('links a repository of the own account, however its address is written', async () => {
+        const sourceUrl = 'https://github.com/PAUL/tools-data';
+        api.analyzeRepository.mockResolvedValue({ ...dataRepository, sourceUrl, owner: 'PAUL' });
+        api.analyzeForLinking.mockResolvedValue({
+            canLink: true,
+            relatedRepos: {
+                data: { exists: true, name: 'tools-data' },
+                markdown: { exists: false, name: null },
+                website: { exists: false, name: null },
+            },
+        });
+
+        expect(await run('--link', '--yes')).toBe(0);
+
+        expect(api.importWork).toHaveBeenCalledWith(
+            expect.objectContaining({ sourceUrl, owner: 'paul', organization: false }),
+        );
+    });
+
     it('says why a repository cannot be linked', async () => {
         api.analyzeForLinking.mockResolvedValue({
             canLink: false,

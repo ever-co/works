@@ -24,8 +24,10 @@ export function checkOrganization(
     }
 
     const owner = data.owner?.trim();
+    // An address can hold the login in other letters than the account does.
+    const isOwnAccount = owner?.toLowerCase() === username?.toLowerCase();
 
-    if (owner && username && owner !== username) {
+    if (owner && username && !isOwnAccount) {
         return { organization: true, owner: owner || undefined };
     }
 
