@@ -65,8 +65,8 @@ A Skill no run can use says why in `readiness`. One route repairs it:
 
 The answer is `{action, bindingId?, unmutedCount?, taskId?, runId?, runState?, readiness}`.
 `readiness` is the Skill after the repair, with `stale: true` when the check did
-not finish in time. `runState` is `started`, `queued` (no free slot yet, or the
-Agent is paused), `starting` (the answer did not wait for it) or `failed`: the
+not finish in time. `runState` is `started`, `queued` (no free slot yet),
+`starting` (the answer did not wait for it) or `failed`: the
 Task is there, and it can be run from its own page.
 
 A Skill has at most one unfinished repair Task. While there is one, the Skill

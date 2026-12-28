@@ -46,9 +46,9 @@ export interface SkillOpenRepair {
 }
 
 /**
- * How the run of a repair Task began. `queued` waits for a free slot or for a
- * paused Agent, `starting` was still being handed over when the answer left,
- * `failed` leaves the Task open without a run.
+ * How the run of a repair Task began. `queued` waits for a free slot, `starting`
+ * was still being handed over when the answer left, `failed` leaves the Task open
+ * without a run.
  */
 export const SKILL_REPAIR_RUN_STATES = ['started', 'queued', 'starting', 'failed'] as const;
 
