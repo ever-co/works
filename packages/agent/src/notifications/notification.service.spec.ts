@@ -846,6 +846,183 @@ describe('NotificationService', () => {
         });
     });
 
+    describe('what an Agent, a Mission and a site tell their owner', () => {
+        const build = () => makeService({ create: jest.fn(async (dto) => ({ id: 'n1', ...dto })) });
+
+        it('names the site with its address, once per deployment', async () => {
+            const { service, repository } = build();
+
+            await service.notifyWorkPublished({
+                userId: 'u',
+                workId: 'w-1',
+                workName: 'Tea <b>guide</b>',
+                deploymentId: 'dep-1',
+                url: 'https://tea.example.com',
+            });
+
+            expect(repository.create).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    eventKey: 'work_published',
+                    message: '"Tea bguide/b" is live: https://tea.example.com',
+                    actionUrl: '/works/w-1/deploy',
+                    deduplicationKey: 'work_published_dep-1',
+                }),
+            );
+        });
+
+        it('says who completed the Mission', async () => {
+            const { service, repository } = build();
+
+            await service.notifyMissionCompleted({
+                userId: 'u',
+                missionId: 'm-1',
+                missionTitle: 'Grow Tea',
+                completedBy: 'Office sync',
+            });
+
+            expect(repository.create).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    eventKey: 'mission_completed',
+                    message: 'Office sync completed the Mission "Grow Tea".',
+                    actionUrl: '/missions/m-1',
+                }),
+            );
+        });
+
+        it('keeps a Task that waits for review apart from one that is done', async () => {
+            const { service, repository } = build();
+            const task = { userId: 'u', taskId: 't-1', taskTitle: 'Fix login', runId: 'run-1' };
+
+            await service.notifyAgentTaskCompleted({ ...task, waitsForReview: true });
+            await service.notifyAgentTaskCompleted({ ...task, waitsForReview: false });
+
+            expect(repository.create.mock.calls.map(([row]) => row)).toEqual([
+                expect.objectContaining({
+                    eventKey: 'agent_task_completed',
+                    message:
+                        'An Agent finished its work on the Task "Fix login". It is ready for your review.',
+                    actionUrl: '/tasks/t-1',
+                    deduplicationKey: 'agent_task_completed_run-1',
+                }),
+                expect.objectContaining({
+                    message: 'An Agent finished the Task "Fix login".',
+                }),
+            ]);
+        });
+
+        it('answers whether the person sees a new notification about the Task', async () => {
+            const { service, repository } = build();
+            const isInAppSelected = jest.fn().mockResolvedValue(true);
+            Object.assign(service, { subscriptionResolver: { isInAppSelected } });
+            const task = {
+                userId: 'u',
+                taskId: 't-1',
+                taskTitle: 'Fix login',
+                waitsForReview: true,
+                runId: 'run-1',
+            };
+
+            await expect(service.notifyAgentTaskCompleted(task)).resolves.toBe(true);
+
+            isInAppSelected.mockResolvedValue(false);
+            await expect(service.notifyAgentTaskCompleted(task)).resolves.toBe(false);
+
+            repository.findByDeduplicationKey.mockResolvedValue({ id: 'n0', isDismissed: false });
+            await expect(service.notifyAgentTaskCompleted(task)).resolves.toBe(false);
+        });
+
+        it('gives the reason a Task failed', async () => {
+            const { service, repository } = build();
+
+            await service.notifyAgentTaskFailed({
+                userId: 'u',
+                taskId: 't-1',
+                taskTitle: 'Fix login',
+                runId: 'run-1',
+                agentName: 'Nova',
+                reason: 'its budget is used up',
+            });
+
+            expect(repository.create).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    eventKey: 'agent_task_failed',
+                    message: 'Nova could not finish the Task "Fix login": its budget is used up.',
+                    actionUrl: '/tasks/t-1',
+                    deduplicationKey: 'agent_task_failed_run-1',
+                }),
+            );
+        });
+
+        it.each([
+            ['ada@example.com', 'An email from ada@example.com arrived for Nova.'],
+            [
+                'ada.lovelace+news@mail.example.com',
+                'An email from ada.lovelace+news@mail.example.com arrived for Nova.',
+            ],
+            ['Click https://bad.example', 'An email from an unknown sender arrived for Nova.'],
+            [
+                'https://bad.example/a@b.example',
+                'An email from an unknown sender arrived for Nova.',
+            ],
+        ])('repeats %s only when it is an address', async (from, message) => {
+            const { service, repository } = build();
+
+            await service.notifyAgentInboundEmail({
+                userId: 'u',
+                agentId: 'a-1',
+                agentName: 'Nova',
+                emailMessageId: 'msg-1',
+                from,
+            });
+
+            expect(repository.create).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    eventKey: 'agent_inbound_email_received',
+                    message,
+                    actionUrl: '/agents/a-1/inbox/msg-1',
+                    deduplicationKey: 'agent_inbound_email_msg-1',
+                }),
+            );
+        });
+
+        it('does not tell a run a second time when its Task was told', async () => {
+            const { service, repository } = build();
+            Object.assign(service, { isSwitchedOn: jest.fn().mockResolvedValue(true) });
+            const run = { userId: 'u', runId: 'run-1', agentName: 'Nova' };
+
+            repository.findByDeduplicationKey.mockResolvedValue({ id: 'n0' });
+            await service.notifyAgentRunFinished(run);
+            expect(repository.findByDeduplicationKey).toHaveBeenCalledWith(
+                'u',
+                'agent_task_completed_run-1',
+            );
+            expect(repository.create).not.toHaveBeenCalled();
+
+            repository.findByDeduplicationKey.mockResolvedValue(null);
+            await service.notifyAgentRunFinished(run);
+            expect(repository.create).toHaveBeenCalledTimes(1);
+        });
+
+        it('tells a run when the notification about its Task is hidden', async () => {
+            const { service, repository } = build();
+            Object.assign(service, { isSwitchedOn: jest.fn().mockResolvedValue(true) });
+            repository.findByDeduplicationKey.mockImplementation(async (_userId, key) => {
+                const isAboutTheTask = key === 'agent_task_completed_run-1';
+                return isAboutTheTask ? { id: 'n0', isSilent: true } : null;
+            });
+
+            await service.notifyAgentRunFinished({
+                userId: 'u',
+                runId: 'run-1',
+                agentName: 'Nova',
+            });
+
+            expect(repository.create).toHaveBeenCalledWith(
+                expect.objectContaining({ eventKey: 'agent_run_finished' }),
+            );
+        });
+    });
+
     describe('notifySchedulePaused', () => {
         it('emits a WARNING notification routed to the per-work schedule page', async () => {
             const { service, repository } = makeService({

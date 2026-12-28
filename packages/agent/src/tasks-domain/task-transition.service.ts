@@ -39,6 +39,7 @@ import {
     type AgentTaskExecuteDispatcher,
     type TerminalSessionStarter,
 } from './task-dispatcher';
+import { AgentTaskNoticeService, isAgentHandover } from './agent-task-notice.service';
 import { TaskNotificationService } from './task-notification.service';
 import { waitingApproverUserIds } from './task-people';
 import { DomainEventPublisher } from '../domain-events/domain-event-publisher.service';
@@ -337,6 +338,18 @@ export { runBudgetCapCents } from './run-budget-cap';
 export const TASK_SESSION_BUDGET_CAP_UNSUPPORTED =
     'session-budget-cap-unsupported: an Agent session cannot be held to a per-run budget, so this capped run was not started';
 
+/**
+ * Did an Agent move the Task? The platform moves one as an Agent too: to give
+ * it its status back after a block, and when its pull request was merged,
+ * which can be the work of a person from start to end.
+ */
+function isMovedByAgent(opts: TransitionOptions): boolean {
+    const isRestored = opts.automaticRestore === true;
+    const isMerged = opts.livePullRequestHeadSha !== undefined;
+    const isByPlatform = isRestored || isMerged;
+    return opts.actorType === 'agent' && !isByPlatform;
+}
+
 @Injectable()
 export class TaskTransitionService {
     private readonly logger = new Logger(TaskTransitionService.name);
@@ -424,6 +437,9 @@ export class TaskTransitionService {
         // from `PolicyModule`, which TasksDomainModule imports. Appended LAST + @Optional
         // (positional-spec arity rule); absent, only the Work's own `mergePolicy` is read.
         @Optional() private readonly mergePolicy?: MergePolicyService,
+        // Tells the owner that an Agent handed its work over. Appended LAST + @Optional
+        // (positional-spec arity rule); absent, the owner is told what they were told before.
+        @Optional() private readonly agentTaskNotices?: AgentTaskNoticeService,
     ) {}
 
     /**
@@ -774,6 +790,7 @@ export class TaskTransitionService {
         // `movedAt` keeps repeats apart (blocked → unblocked → blocked by the
         // same Task, or review → in progress → review): without it they share
         // a dedup key and NotificationService silently swallows the later ones.
+        const toldUserId = await this.tellOwnerOfHandover(refreshed, from, opts);
         if (this.notifications) {
             const movedAt = Date.now();
             void this.notifications
@@ -784,6 +801,7 @@ export class TaskTransitionService {
                     fromStatus: from,
                     toStatus: to,
                     movedAt,
+                    alreadyToldUserId: toldUserId,
                 })
                 .catch(() => undefined);
             if (to === TaskStatus.IN_REVIEW) {
@@ -825,6 +843,23 @@ export class TaskTransitionService {
             { taskId: task.id, taskSlug: task.slug, taskTitle: task.title },
             waitingFor,
         );
+    }
+
+    /**
+     * The owner of a Task an Agent handed over, once told. Awaited by the move:
+     * the end of the run asks right after it whether the owner knows already.
+     */
+    private async tellOwnerOfHandover(
+        task: Task,
+        from: TaskStatus,
+        opts: TransitionOptions,
+    ): Promise<string | undefined> {
+        const isHandover = isMovedByAgent(opts) && isAgentHandover(from, task.status);
+        if (!this.agentTaskNotices || !isHandover) {
+            return undefined;
+        }
+        const isTold = await this.agentTaskNotices.tellHandover(task);
+        return isTold ? task.userId : undefined;
     }
 
     /**

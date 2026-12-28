@@ -428,9 +428,9 @@ These are the core event types seeded into the registry. `Urgent` events bypass 
 | `git_auth_expired`             | `integrations` | Git authentication expired   | Yes    | `in-app`, `email` |
 | `work_generation_finished`     | `generation`   | Work generation finished     | No     | off               |
 | `work_published`               | `generation`   | Work published               | No     | `in-app`          |
-| `agent_task_completed`         | `system`       | Agent task completed         | No     | `in-app`          |
-| `agent_task_failed`            | `system`       | Agent task failed            | No     | `in-app`          |
-| `agent_inbound_email_received` | `system`       | Agent received inbound email | No     | `in-app`          |
+| `agent_task_completed`         | `agent`        | Agent task completed         | No     | `in-app`          |
+| `agent_task_failed`            | `agent`        | Agent task failed            | No     | `in-app`          |
+| `agent_inbound_email_received` | `agent`        | Agent received inbound email | No     | `in-app`          |
 | `mission_completed`            | `system`       | Mission completed            | No     | `in-app`          |
 | `mission_blocked`              | `system`       | Mission blocked              | Yes    | `in-app`          |
 
@@ -445,6 +445,27 @@ problem names its cause, and comes through even while a notification without a c
 of your channels for them in **Settings → Notifications**. Until then they write nothing, not even in
 the bell: the same runs are already in the Live Feed and on the Work or Agent. The Agent event covers
 runs an Agent works on by itself; its answers in a chat stay in that chat.
+
+`work_published` comes once for each deployment, when the site of a Work is live, and names its address.
+The owner of the Work gets it, and the person who started the deployment. A preview says nothing, and
+neither does an automatic redeploy (new data, a schedule, a template update) of a site that was live
+before.
+
+`agent_task_completed` comes when an Agent moves a Task to In review or Done. It goes to the owner of the
+Task, once per run. A Task you accept yourself says nothing, and neither does one that is done because
+its pull request was merged. A run that made this notification does not make `agent_run_finished` as well.
+
+`agent_task_failed` comes when the last attempt of an Agent on a Task ended in an error. It gives the
+reason in a few words, such as a used-up budget or a run that could not be started; the full error is on
+the run. A run on one of your own computers files an [Inbox](./inbox.md) notice instead. Answers in the
+chat of a Task, reviews by an Agent and runs one Agent hands to another are not part of this event.
+
+`agent_inbound_email_received` comes when an email for one of your Agents is stored. It names the Agent and
+the address of the sender, never the subject or the text. An email from a sender who is not trusted
+already files an Inbox notice, so you are not told twice.
+
+`mission_completed` comes when an integration completes one of your Missions. Completing it yourself says
+nothing.
 
 `mission_blocked` comes when a failed run sets a Mission to Failed. Its schedule does nothing more until
 you resume it, so it is an urgent event. Email is off for it until you switch it on.
