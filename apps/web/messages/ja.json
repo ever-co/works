@@ -3268,6 +3268,11 @@
                 "revertTitle": "{agent} の「{category}」の段階を取り消しますか？",
                 "revertBack": "ワークスペースの設定「{rung}」が、すぐに再び {agent} に適用されます。",
                 "revertFree": "{agent} はこの種類の作業をあなたに尋ねずに行います。"
+            },
+            "ofWork": {
+                "notice": "{work} のエージェント",
+                "empty": "ここには {work} のエージェントがありません。別のタブをお試しください。",
+                "showAll": "すべてのエージェントを表示"
             }
         },
         "runsPage": {
@@ -6329,6 +6334,11 @@
                 "empty": "タイプが「{kind}」の Work はここにありません。",
                 "emptySearch": "タイプが「{kind}」で検索に一致する Work はありません。",
                 "showAll": "すべてのタイプを表示"
+            },
+            "ofOrganization": {
+                "notice": "{organization} の Works",
+                "noticeUnnamed": "1 つの組織の Works",
+                "showAll": "すべての Works を表示"
             }
         },
         "settings": {
@@ -9845,6 +9855,9 @@
                     "notConfigured": "アナリティクスを接続すると表示されます",
                     "notDeployed": "デプロイすると表示されます",
                     "notGenerated": "生成すると表示されます",
+                    "readFailed": "読み込めませんでした。ページを再読み込みしてください",
+                    "organizationMissing": "この会社にはまだ組織がありません",
+                    "keptBySite": "ユーザーはサイト側で管理されています。アクティビティを見る",
                     "unavailable": "利用不可"
                 }
             },

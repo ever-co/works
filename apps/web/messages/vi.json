@@ -3268,6 +3268,11 @@
                 "revertTitle": "Bỏ bậc của “{category}” cho {agent}?",
                 "revertBack": "Cài đặt của không gian làm việc, {rung}, lại áp dụng cho {agent} ngay lập tức.",
                 "revertFree": "{agent} sẽ làm loại việc này mà không hỏi bạn."
+            },
+            "ofWork": {
+                "notice": "Agent của {work}",
+                "empty": "Không có Agent nào của {work} ở đây. Hãy thử tab khác.",
+                "showAll": "Hiển thị tất cả Agent"
             }
         },
         "runsPage": {
@@ -6329,6 +6334,11 @@
                 "empty": "Bạn không có Work nào thuộc loại “{kind}” ở đây.",
                 "emptySearch": "Không có Work nào thuộc loại “{kind}” khớp với tìm kiếm của bạn.",
                 "showAll": "Hiện mọi loại"
+            },
+            "ofOrganization": {
+                "notice": "Works của {organization}",
+                "noticeUnnamed": "Works của một Tổ chức",
+                "showAll": "Hiển thị tất cả Works"
             }
         },
         "settings": {
@@ -9845,6 +9855,9 @@
                     "notConfigured": "Kết nối phân tích để xem mục này",
                     "notDeployed": "Triển khai để xem mục này",
                     "notGenerated": "Tạo nội dung để xem mục này",
+                    "readFailed": "Không đọc được. Hãy tải lại trang",
+                    "organizationMissing": "Công ty này chưa có Tổ chức",
+                    "keptBySite": "Trang web của bạn tự lưu người dùng. Xem hoạt động",
                     "unavailable": "Không khả dụng"
                 }
             },

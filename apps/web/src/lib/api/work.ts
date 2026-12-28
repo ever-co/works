@@ -39,6 +39,7 @@ import type {
     TaskAcceptanceCheck,
     WorkChecksPolicy,
     WorkExternalRefs,
+    WorkMetricsResponse,
     WorkRepoDeclaredCommandPolicy,
     AppDeployTargetChoice,
     AppRepositoryMode,
@@ -877,12 +878,15 @@ export const workAPI = {
         search?: string;
         /** APW-08 T40 — only Works of this kind (EW-P2-4's `?kind=`). */
         kind?: string;
+        /** Only the Works of this Organization, among the ones the person may open. */
+        organizationId?: string;
     }) => {
         const params = new URLSearchParams();
         if (options?.limit !== undefined) params.append('limit', options.limit.toString());
         if (options?.offset !== undefined) params.append('offset', options.offset.toString());
         if (options?.search) params.append('search', options.search);
         if (options?.kind) params.append('kind', options.kind);
+        if (options?.organizationId) params.append('organizationId', options.organizationId);
         const query = params.toString() ? `?${params.toString()}` : '';
 
         return serverFetch<WorksResponse>(`/works${query}`);
@@ -896,6 +900,11 @@ export const workAPI = {
     // Wave 4 M3 — per-Work AgentRun summary counts for the fleet chips.
     getRunsSummary: async (id: string) => {
         return serverFetch<WorkRunsSummary>(`/works/${id}/runs-summary`);
+    },
+
+    // The numbers on the Overview tiles that the server counts.
+    getMetrics: async (id: string) => {
+        return serverFetch<WorkMetricsResponse>(`/works/${id}/metrics`);
     },
 
     // Live slug-availability check for the create-Work form.

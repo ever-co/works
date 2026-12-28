@@ -3268,6 +3268,11 @@
                 "revertTitle": "{agent} için “{category}” basamağı geri alınsın mı?",
                 "revertBack": "Çalışma alanı ayarı ({rung}) {agent} için hemen yeniden geçerli olur.",
                 "revertFree": "{agent} bu tür işleri size sormadan yapacak."
+            },
+            "ofWork": {
+                "notice": "{work} Ajanları",
+                "empty": "Burada {work} için Ajan yok. Başka bir sekme deneyin.",
+                "showAll": "Tüm Ajanları göster"
             }
         },
         "runsPage": {
@@ -6329,6 +6334,11 @@
                 "empty": "Burada “{kind}” türünde Work’ünüz yok.",
                 "emptySearch": "Aramanızla eşleşen “{kind}” türünde Work yok.",
                 "showAll": "Tüm türleri göster"
+            },
+            "ofOrganization": {
+                "notice": "{organization} Works",
+                "noticeUnnamed": "Tek bir Kuruluşun Works listesi",
+                "showAll": "Tüm Works öğelerini göster"
             }
         },
         "settings": {
@@ -9845,6 +9855,9 @@
                     "notConfigured": "Görmek için analitiği bağlayın",
                     "notDeployed": "Görmek için dağıtın",
                     "notGenerated": "Görmek için oluşturun",
+                    "readFailed": "Okunamadı. Sayfayı yenileyin",
+                    "organizationMissing": "Bu şirketin henüz bir Kuruluşu yok",
+                    "keptBySite": "Siteniz kullanıcılarını kendisi tutar. Etkinliğini görün",
                     "unavailable": "Kullanılamıyor"
                 }
             },

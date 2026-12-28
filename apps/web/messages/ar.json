@@ -3299,6 +3299,11 @@
                 "revertTitle": "سحب درجة «{category}» من {agent}؟",
                 "revertBack": "يسري إعداد مساحة العمل «{rung}» على {agent} مجددًا وعلى الفور.",
                 "revertFree": "سيؤدي {agent} هذا النوع من العمل دون أن يسألك."
+            },
+            "ofWork": {
+                "notice": "وكلاء {work}",
+                "empty": "لا يوجد هنا وكلاء لـ {work}. جرّب علامة تبويب أخرى.",
+                "showAll": "عرض كل الوكلاء"
             }
         },
         "runsPage": {
@@ -6712,6 +6717,11 @@
                 "empty": "ليس لديك هنا أي Works من النوع «{kind}».",
                 "emptySearch": "لا يوجد Work من النوع «{kind}» يطابق بحثك.",
                 "showAll": "عرض كل الأنواع"
+            },
+            "ofOrganization": {
+                "notice": "Works الخاصة بـ {organization}",
+                "noticeUnnamed": "Works الخاصة بمؤسسة واحدة",
+                "showAll": "عرض كل Works"
             }
         },
         "settings": {
@@ -10228,6 +10238,9 @@
                     "notConfigured": "اربط التحليلات لعرض هذا",
                     "notDeployed": "انشر لعرض هذا",
                     "notGenerated": "أنشئ المحتوى لعرض هذا",
+                    "readFailed": "تعذّرت القراءة. أعد تحميل الصفحة",
+                    "organizationMissing": "لا توجد مؤسسة لهذه الشركة بعد",
+                    "keptBySite": "يحتفظ موقعك بمستخدميه. اعرض نشاطه",
                     "unavailable": "غير متاح"
                 }
             },

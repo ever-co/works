@@ -3268,6 +3268,11 @@
                 "revertTitle": "Cabut tingkat “{category}” untuk {agent}?",
                 "revertBack": "Pengaturan ruang kerja, {rung}, langsung berlaku lagi untuk {agent}.",
                 "revertFree": "{agent} akan melakukan jenis pekerjaan ini tanpa bertanya kepada Anda."
+            },
+            "ofWork": {
+                "notice": "Agen dari {work}",
+                "empty": "Tidak ada Agen dari {work} di sini. Coba tab lain.",
+                "showAll": "Tampilkan semua Agen"
             }
         },
         "runsPage": {
@@ -6329,6 +6334,11 @@
                 "empty": "Anda tidak punya Works berjenis “{kind}” di sini.",
                 "emptySearch": "Tidak ada Work berjenis “{kind}” yang cocok dengan pencarian Anda.",
                 "showAll": "Tampilkan semua jenis"
+            },
+            "ofOrganization": {
+                "notice": "Works milik {organization}",
+                "noticeUnnamed": "Works milik satu Organisasi",
+                "showAll": "Tampilkan semua Works"
             }
         },
         "settings": {
@@ -9845,6 +9855,9 @@
                     "notConfigured": "Hubungkan analitik untuk melihatnya",
                     "notDeployed": "Sebarkan untuk melihatnya",
                     "notGenerated": "Hasilkan untuk melihatnya",
+                    "readFailed": "Tidak dapat dibaca. Muat ulang halaman",
+                    "organizationMissing": "Perusahaan ini belum memiliki Organisasi",
+                    "keptBySite": "Situs Anda menyimpan penggunanya sendiri. Lihat aktivitasnya",
                     "unavailable": "Tidak tersedia"
                 }
             },

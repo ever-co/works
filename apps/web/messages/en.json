@@ -3512,6 +3512,11 @@
                 "revertTitle": "Take back the rung of “{category}” for {agent}?",
                 "revertBack": "The workspace setting {rung} applies to {agent} again, at once.",
                 "revertFree": "{agent} will do this kind of work without asking you."
+            },
+            "ofWork": {
+                "notice": "Agents of {work}",
+                "empty": "No Agents of {work} here. Try another tab.",
+                "showAll": "Show all Agents"
             }
         },
         "runsPage": {
@@ -7115,6 +7120,11 @@
                 "empty": "You have no Works of the type “{kind}” here.",
                 "emptySearch": "No Work of the type “{kind}” matches your search.",
                 "showAll": "Show all types"
+            },
+            "ofOrganization": {
+                "notice": "Works of {organization}",
+                "noticeUnnamed": "Works of one Organization",
+                "showAll": "Show all Works"
             }
         },
         "settings": {
@@ -10557,6 +10567,9 @@
                     "notConfigured": "Connect analytics to see this",
                     "notDeployed": "Deploy to see this",
                     "notGenerated": "Generate to see this",
+                    "readFailed": "Could not be read. Reload the page",
+                    "organizationMissing": "This company has no Organization yet",
+                    "keptBySite": "Your site keeps its users. See its activity",
                     "unavailable": "Unavailable"
                 }
             },

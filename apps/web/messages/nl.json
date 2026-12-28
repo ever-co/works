@@ -3268,6 +3268,11 @@
                 "revertTitle": "De trede van ‘{category}’ voor {agent} intrekken?",
                 "revertBack": "De instelling van de werkruimte, {rung}, geldt meteen weer voor {agent}.",
                 "revertFree": "{agent} doet dit soort werk dan zonder het je te vragen."
+            },
+            "ofWork": {
+                "notice": "Agenten van {work}",
+                "empty": "Hier zijn geen Agenten van {work}. Probeer een ander tabblad.",
+                "showAll": "Alle Agenten tonen"
             }
         },
         "runsPage": {
@@ -6329,6 +6334,11 @@
                 "empty": "Je hebt hier geen Works van het type “{kind}”.",
                 "emptySearch": "Geen Work van het type “{kind}” past bij je zoekopdracht.",
                 "showAll": "Alle types tonen"
+            },
+            "ofOrganization": {
+                "notice": "Works van {organization}",
+                "noticeUnnamed": "Works van één Organisatie",
+                "showAll": "Alle Works tonen"
             }
         },
         "settings": {
@@ -9845,6 +9855,9 @@
                     "notConfigured": "Koppel analytics om dit te zien",
                     "notDeployed": "Deploy om dit te zien",
                     "notGenerated": "Genereer om dit te zien",
+                    "readFailed": "Kon niet worden gelezen. Laad de pagina opnieuw",
+                    "organizationMissing": "Dit bedrijf heeft nog geen Organisatie",
+                    "keptBySite": "Je site bewaart zijn eigen gebruikers. Bekijk de activiteit",
                     "unavailable": "Niet beschikbaar"
                 }
             },

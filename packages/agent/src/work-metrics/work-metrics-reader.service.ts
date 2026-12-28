@@ -4,6 +4,7 @@ import { isUUID } from 'class-validator';
 import { In, Not, Repository } from 'typeorm';
 import type { WorkMetricsSourceMetricId } from '@ever-works/contracts';
 import type { MetricDescriptor, MetricSample } from '@ever-works/plugin';
+import { AgentMembership } from '../entities/agent-membership.entity';
 import { Agent, AgentStatus } from '../entities/agent.entity';
 import { Task, TaskStatus } from '../entities/task.entity';
 import type { Work } from '../entities/work.entity';
@@ -103,8 +104,22 @@ export class WorkMetricsReaderService {
         }
     }
 
+    /** The Agents the Work's header lists: the ones made for the Work and the ones lent to it. */
     private countAgents(workId: string): Promise<number> {
-        return this.agents.count({ where: { workId, status: Not(AgentStatus.ARCHIVED) } });
+        const query = this.agents.createQueryBuilder('agent');
+        const lentToWork = query
+            .subQuery()
+            .select('1')
+            .from(AgentMembership, 'membership')
+            .where('membership.agentId = agent.id')
+            .andWhere('membership.targetType = :targetType')
+            .andWhere('membership.targetId = :workId')
+            .getQuery();
+        return query
+            .where('agent.status != :archived')
+            .andWhere(`(agent.workId = :workId OR EXISTS ${lentToWork})`)
+            .setParameters({ archived: AgentStatus.ARCHIVED, targetType: 'work', workId })
+            .getCount();
     }
 
     /** The Tasks the Work's board shows and nobody has closed yet. */

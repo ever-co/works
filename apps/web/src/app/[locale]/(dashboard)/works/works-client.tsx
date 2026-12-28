@@ -50,6 +50,8 @@ interface WorksClientProps {
     initialKind?: WorkKind | null;
     /** Whether this installation creates Projects; only then the filter offers them. */
     projectWorksEnabled?: boolean;
+    /** Set while the list shows the Works of one Organization only. */
+    organizationId?: string;
 }
 
 const NO_KINDS: readonly string[] = [];
@@ -62,6 +64,7 @@ export default function WorksClient({
     disabledKinds,
     initialKind = null,
     projectWorksEnabled = false,
+    organizationId,
 }: WorksClientProps) {
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -130,6 +133,7 @@ export default function WorksClient({
                     kind: kind ?? undefined,
                     limit: itemsPerPage,
                     offset: (currentPage - 1) * itemsPerPage,
+                    organizationId,
                 });
 
                 // Only update state if this is still the latest request
@@ -154,7 +158,7 @@ export default function WorksClient({
                 }
             }
         },
-        [itemsPerPage, kind, t],
+        [itemsPerPage, kind, organizationId, t],
     );
 
     const refreshStats = useCallback(async () => {
@@ -182,6 +186,7 @@ export default function WorksClient({
                     kind: kind ?? undefined,
                     limit: KANBAN_LIMIT,
                     offset: 0,
+                    organizationId,
                 });
                 if (currentRequestId !== kanbanRequestIdRef.current) return;
 
@@ -201,7 +206,7 @@ export default function WorksClient({
                 }
             }
         },
-        [kind, t],
+        [kind, organizationId, t],
     );
 
     // Debounce search query

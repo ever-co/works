@@ -13,13 +13,14 @@ All endpoints require [authentication](./authentication.md).
 
 ## Work CRUD
 
-| Method | Endpoint                | Description                                     |
-| ------ | ----------------------- | ----------------------------------------------- |
-| `GET`  | `/api/works`            | List works (supports `?search=` and pagination) |
-| `POST` | `/api/works`            | Create a new work                               |
-| `GET`  | `/api/works/:id`        | Get a work by ID                                |
-| `PUT`  | `/api/works/:id`        | Update a work                                   |
-| `POST` | `/api/works/:id/delete` | Delete a work, and its repositories on request  |
+| Method | Endpoint                 | Description                                                           |
+| ------ | ------------------------ | --------------------------------------------------------------------- |
+| `GET`  | `/api/works`             | List works (supports `?search=`, `?organizationId=` and pagination)   |
+| `POST` | `/api/works`             | Create a new work                                                     |
+| `GET`  | `/api/works/:id`         | Get a work by ID                                                      |
+| `GET`  | `/api/works/:id/metrics` | The numbers on the tiles of the Overview tab that the platform counts |
+| `PUT`  | `/api/works/:id`         | Update a work                                                         |
+| `POST` | `/api/works/:id/delete`  | Delete a work, and its repositories on request                        |
 
 ### Repository Names
 

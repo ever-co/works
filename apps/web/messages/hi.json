@@ -3268,6 +3268,11 @@
                 "revertTitle": "{agent} के लिए “{category}” की पायदान वापस लें?",
                 "revertBack": "वर्कस्पेस की सेटिंग “{rung}” तुरंत फिर से {agent} पर लागू होगी।",
                 "revertFree": "{agent} इस तरह का काम आपसे पूछे बिना करेगा।"
+            },
+            "ofWork": {
+                "notice": "{work} के एजेंट",
+                "empty": "यहाँ {work} का कोई एजेंट नहीं है। कोई दूसरा टैब आज़माएँ।",
+                "showAll": "सभी एजेंट दिखाएँ"
             }
         },
         "runsPage": {
@@ -6329,6 +6334,11 @@
                 "empty": "यहाँ आपके पास “{kind}” प्रकार का कोई Work नहीं है।",
                 "emptySearch": "“{kind}” प्रकार का कोई Work आपकी खोज से मेल नहीं खाता।",
                 "showAll": "सभी प्रकार दिखाएँ"
+            },
+            "ofOrganization": {
+                "notice": "{organization} के Works",
+                "noticeUnnamed": "एक संगठन के Works",
+                "showAll": "सभी Works दिखाएँ"
             }
         },
         "settings": {
@@ -9845,6 +9855,9 @@
                     "notConfigured": "देखने के लिए एनालिटिक्स जोड़ें",
                     "notDeployed": "देखने के लिए डिप्लॉय करें",
                     "notGenerated": "देखने के लिए जनरेट करें",
+                    "readFailed": "पढ़ा नहीं जा सका। पेज फिर से लोड करें",
+                    "organizationMissing": "इस कंपनी का अभी कोई संगठन नहीं है",
+                    "keptBySite": "आपकी साइट अपने उपयोगकर्ता खुद रखती है। उसकी गतिविधि देखें",
                     "unavailable": "अनुपलब्ध"
                 }
             },

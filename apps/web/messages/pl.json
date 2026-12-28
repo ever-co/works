@@ -3268,6 +3268,11 @@
                 "revertTitle": "Cofnąć szczebel dla „{category}” (agent: {agent})?",
                 "revertBack": "Ustawienie obszaru roboczego ({rung}) od razu znów obowiązuje agenta {agent}.",
                 "revertFree": "{agent} będzie wykonywać tę pracę bez pytania Cię o zgodę."
+            },
+            "ofWork": {
+                "notice": "Agenci: {work}",
+                "empty": "Nie ma tu Agentów: {work}. Sprawdź inną kartę.",
+                "showAll": "Pokaż wszystkich Agentów"
             }
         },
         "runsPage": {
@@ -6329,6 +6334,11 @@
                 "empty": "Nie masz tu Works typu „{kind}”.",
                 "emptySearch": "Żaden Work typu „{kind}” nie pasuje do wyszukiwania.",
                 "showAll": "Pokaż wszystkie typy"
+            },
+            "ofOrganization": {
+                "notice": "Works: {organization}",
+                "noticeUnnamed": "Works jednej Organizacji",
+                "showAll": "Pokaż wszystkie Works"
             }
         },
         "settings": {
@@ -9845,6 +9855,9 @@
                     "notConfigured": "Podłącz analitykę, aby to zobaczyć",
                     "notDeployed": "Wdróż, aby to zobaczyć",
                     "notGenerated": "Wygeneruj, aby to zobaczyć",
+                    "readFailed": "Nie udało się odczytać. Odśwież stronę",
+                    "organizationMissing": "Ta firma nie ma jeszcze Organizacji",
+                    "keptBySite": "Twoja witryna sama przechowuje użytkowników. Zobacz jej aktywność",
                     "unavailable": "Niedostępne"
                 }
             },

@@ -3268,6 +3268,11 @@
                 "revertTitle": "{agent}의 “{category}” 단계를 취소할까요?",
                 "revertBack": "워크스페이스 설정인 {rung}이(가) {agent}에게 바로 다시 적용됩니다.",
                 "revertFree": "{agent}이(가) 이 종류의 작업을 묻지 않고 수행합니다."
+            },
+            "ofWork": {
+                "notice": "{work}의 에이전트",
+                "empty": "여기에는 {work}의 에이전트가 없습니다. 다른 탭을 확인하세요.",
+                "showAll": "모든 에이전트 보기"
             }
         },
         "runsPage": {
@@ -6329,6 +6334,11 @@
                 "empty": "여기에는 “{kind}” 유형의 Work가 없습니다.",
                 "emptySearch": "검색과 일치하는 “{kind}” 유형의 Work가 없습니다.",
                 "showAll": "모든 유형 보기"
+            },
+            "ofOrganization": {
+                "notice": "{organization}의 Works",
+                "noticeUnnamed": "한 조직의 Works",
+                "showAll": "모든 Works 보기"
             }
         },
         "settings": {
@@ -9845,6 +9855,9 @@
                     "notConfigured": "분석을 연결하면 표시됩니다",
                     "notDeployed": "배포하면 표시됩니다",
                     "notGenerated": "생성하면 표시됩니다",
+                    "readFailed": "읽지 못했습니다. 페이지를 새로고침하세요",
+                    "organizationMissing": "이 회사에는 아직 조직이 없습니다",
+                    "keptBySite": "사용자는 사이트에서 직접 관리합니다. 활동 보기",
                     "unavailable": "사용 불가"
                 }
             },

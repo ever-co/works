@@ -3268,6 +3268,11 @@
                 "revertTitle": "Togliere il livello di «{category}» per {agent}?",
                 "revertBack": "L’impostazione del workspace, {rung}, torna subito a valere per {agent}.",
                 "revertFree": "{agent} farà questo tipo di lavoro senza chiedertelo."
+            },
+            "ofWork": {
+                "notice": "Agenti di {work}",
+                "empty": "Qui non ci sono Agenti di {work}. Prova un'altra scheda.",
+                "showAll": "Mostra tutti gli Agenti"
             }
         },
         "runsPage": {
@@ -6329,6 +6334,11 @@
                 "empty": "Qui non hai Works del tipo “{kind}”.",
                 "emptySearch": "Nessun Work del tipo “{kind}” corrisponde alla ricerca.",
                 "showAll": "Mostra tutti i tipi"
+            },
+            "ofOrganization": {
+                "notice": "Works di {organization}",
+                "noticeUnnamed": "Works di un'Organizzazione",
+                "showAll": "Mostra tutti i Works"
             }
         },
         "settings": {
@@ -9845,6 +9855,9 @@
                     "notConfigured": "Collega le analisi per vederlo",
                     "notDeployed": "Distribuisci per vederlo",
                     "notGenerated": "Genera per vederlo",
+                    "readFailed": "Lettura non riuscita. Ricarica la pagina",
+                    "organizationMissing": "Questa azienda non ha ancora un'Organizzazione",
+                    "keptBySite": "Il tuo sito conserva i propri utenti. Vedi la sua attività",
                     "unavailable": "Non disponibile"
                 }
             },

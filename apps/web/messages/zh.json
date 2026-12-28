@@ -3268,6 +3268,11 @@
                 "revertTitle": "撤销 {agent} 的“{category}”级别？",
                 "revertBack": "工作区设置“{rung}”会立即重新适用于 {agent}。",
                 "revertFree": "{agent} 将直接处理这类工作，不会询问您。"
+            },
+            "ofWork": {
+                "notice": "{work} 的智能体",
+                "empty": "此处没有 {work} 的智能体。请查看其他标签页。",
+                "showAll": "显示所有智能体"
             }
         },
         "runsPage": {
@@ -6329,6 +6334,11 @@
                 "empty": "这里没有类型为“{kind}”的 Work。",
                 "emptySearch": "没有类型为“{kind}”且符合搜索条件的 Work。",
                 "showAll": "显示所有类型"
+            },
+            "ofOrganization": {
+                "notice": "{organization} 的 Works",
+                "noticeUnnamed": "某个组织的 Works",
+                "showAll": "显示所有 Works"
             }
         },
         "settings": {
@@ -9845,6 +9855,9 @@
                     "notConfigured": "连接分析服务后可查看",
                     "notDeployed": "部署后可查看",
                     "notGenerated": "生成后可查看",
+                    "readFailed": "无法读取。请重新加载页面",
+                    "organizationMissing": "该公司还没有组织",
+                    "keptBySite": "您的网站自行保存其用户。查看网站活动",
                     "unavailable": "不可用"
                 }
             },

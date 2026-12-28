@@ -3,6 +3,7 @@ import type { DataSource } from 'typeorm';
 import { createDomainEventsDataSource } from '../../domain-events/__tests__/domain-events.test-helpers';
 import { WorkMemberRepository } from '../../database/repositories/work-member.repository';
 import type { WorkRepository } from '../../database/repositories/work.repository';
+import { AgentMembership } from '../../entities/agent-membership.entity';
 import {
     AGENT_PERMISSIONS_DEFAULT,
     Agent,
@@ -92,6 +93,25 @@ describe('WorkMetricsReaderService (SQLite)', () => {
 
     it('counts the agents of the Work that are not archived', async () => {
         expect(await reader.read('agents', work)).toMatchObject({ value: 2, unit: 'count' });
+    });
+
+    it('counts an agent lent to the Work once, even one that was made for it', async () => {
+        const agents = dataSource.getRepository(Agent);
+        const lend = (agentId: string) =>
+            dataSource
+                .getRepository(AgentMembership)
+                .insert({ agentId, targetType: 'work', targetId: WORK_ID });
+        const ofOtherWork = await agents.findOneByOrFail({ workId: OTHER_WORK_ID });
+        const ofThisWork = await agents.findOneByOrFail({
+            workId: WORK_ID,
+            status: AgentStatus.ACTIVE,
+        });
+        await lend(ofOtherWork.id);
+        await lend(ofThisWork.id);
+
+        expect(await reader.read('agents', work)).toMatchObject({ value: 3 });
+
+        await dataSource.getRepository(AgentMembership).clear();
     });
 
     it('counts the open Tasks its board shows', async () => {
