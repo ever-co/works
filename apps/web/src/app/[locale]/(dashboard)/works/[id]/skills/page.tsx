@@ -5,6 +5,7 @@ import { isAppWorkKind, isRepositoryWorkKind } from '@ever-works/contracts';
 import { WorkSkillsClient } from '@/components/works/detail/skills/WorkSkillsClient';
 import { workAPI } from '@/lib/api';
 import { loadErrorText } from '@/lib/api/load-error-text';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { loadWorkSkills, type WorkSkills } from '@/lib/api/work-skills';
 import { isOwner } from '@/lib/permissions';
 
@@ -22,8 +23,8 @@ export default async function WorkSkillsPage({ params }: Params) {
     try {
         const answer = await workAPI.get(id);
         work = answer.work;
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     // The API lets only the owner of a Work attach Skills to it.
