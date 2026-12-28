@@ -48,7 +48,7 @@ export function CompanyDocumentTypeField({
                 ))}
             </Select>
             <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                {isInherited ? t('stateActive') : t('stateMemoryOnly')}
+                {isInherited ? t('typeInherited') : t('stateMemoryOnly')}
             </p>
         </div>
     );

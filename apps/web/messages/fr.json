@@ -1989,7 +1989,8 @@
                 "errorForbidden": "Vous ne pouvez pas modifier ce document. Il est verrouillé, ou seul un administrateur de l'entreprise peut le modifier.",
                 "errorMissing": "Ce document n'existe plus. Copiez votre texte et créez un nouveau document.",
                 "errorInvalid": "Ce n'est pas enregistré. Vérifiez le titre et le texte, puis réessayez.",
-                "errorFailed": "Cela n'a pas fonctionné. Réessayez dans un instant."
+                "errorFailed": "Cela n'a pas fonctionné. Réessayez dans un instant.",
+                "typeInherited": "Chaque Work de l'entreprise hérite des documents de ce type dès leur publication."
             }
         },
         "agentsPage": {

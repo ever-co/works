@@ -1989,7 +1989,8 @@
                 "errorForbidden": "No puedes cambiar este documento. Está bloqueado, o solo un administrador de la empresa puede cambiarlo.",
                 "errorMissing": "Este documento ya no existe. Copia tu texto y crea un documento nuevo.",
                 "errorInvalid": "No se ha guardado. Revisa el título y el texto, y vuelve a intentarlo.",
-                "errorFailed": "No ha funcionado. Vuelve a intentarlo en un momento."
+                "errorFailed": "No ha funcionado. Vuelve a intentarlo en un momento.",
+                "typeInherited": "Todos los Works de la empresa heredan los documentos de este tipo en cuanto se publican."
             }
         },
         "agentsPage": {

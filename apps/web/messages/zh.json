@@ -1958,7 +1958,8 @@
                 "errorForbidden": "您无法更改此文档。它已被锁定，或者只有公司的管理员可以更改它。",
                 "errorMissing": "此文档已不存在。请复制您的正文并新建一份文档。",
                 "errorInvalid": "未能保存。请检查标题和正文，然后重试。",
-                "errorFailed": "未能完成。请稍后重试。"
+                "errorFailed": "未能完成。请稍后重试。",
+                "typeInherited": "此类型的文档一经发布，公司的每个 Work 都会继承。"
             }
         },
         "agentsPage": {

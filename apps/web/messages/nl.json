@@ -1958,7 +1958,8 @@
                 "errorForbidden": "Je kunt dit document niet wijzigen. Het is vergrendeld, of alleen een beheerder van het bedrijf mag het wijzigen.",
                 "errorMissing": "Dit document bestaat niet meer. Kopieer je tekst en maak een nieuw document.",
                 "errorInvalid": "Dat is niet opgeslagen. Controleer de titel en de tekst en probeer het opnieuw.",
-                "errorFailed": "Dat is niet gelukt. Probeer het zo nog eens."
+                "errorFailed": "Dat is niet gelukt. Probeer het zo nog eens.",
+                "typeInherited": "Elk Work van het bedrijf neemt documenten van dit type over zodra ze gepubliceerd zijn."
             }
         },
         "agentsPage": {

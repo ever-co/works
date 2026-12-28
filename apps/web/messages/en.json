@@ -2202,7 +2202,8 @@
                 "errorForbidden": "You cannot change this document. It is locked, or only an administrator of the company can change it.",
                 "errorMissing": "This document no longer exists. Copy your text and create a new document.",
                 "errorInvalid": "That was not saved. Check the title and the text, then try again.",
-                "errorFailed": "That did not work. Try again in a moment."
+                "errorFailed": "That did not work. Try again in a moment.",
+                "typeInherited": "Every Work of the company inherits documents of this type once they are published."
             }
         },
         "agentsPage": {

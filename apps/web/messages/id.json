@@ -1958,7 +1958,8 @@
                 "errorForbidden": "Anda tidak bisa mengubah dokumen ini. Dokumen terkunci, atau hanya administrator perusahaan yang bisa mengubahnya.",
                 "errorMissing": "Dokumen ini sudah tidak ada. Salin teks Anda dan buat dokumen baru.",
                 "errorInvalid": "Itu tidak tersimpan. Periksa judul dan teksnya, lalu coba lagi.",
-                "errorFailed": "Itu tidak berhasil. Coba lagi sebentar lagi."
+                "errorFailed": "Itu tidak berhasil. Coba lagi sebentar lagi.",
+                "typeInherited": "Setiap Work perusahaan mewarisi dokumen tipe ini begitu diterbitkan."
             }
         },
         "agentsPage": {

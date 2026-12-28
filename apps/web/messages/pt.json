@@ -1958,7 +1958,8 @@
                 "errorForbidden": "Você não pode alterar este documento. Ele está bloqueado, ou só um administrador da empresa pode alterá-lo.",
                 "errorMissing": "Este documento não existe mais. Copie seu texto e crie um novo documento.",
                 "errorInvalid": "Isso não foi salvo. Confira o título e o texto e tente de novo.",
-                "errorFailed": "Isso não funcionou. Tente de novo em instantes."
+                "errorFailed": "Isso não funcionou. Tente de novo em instantes.",
+                "typeInherited": "Todos os Works da empresa herdam os documentos deste tipo assim que são publicados."
             }
         },
         "agentsPage": {
