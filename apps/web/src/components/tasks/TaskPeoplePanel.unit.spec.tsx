@@ -118,7 +118,13 @@ describe('TaskPeoplePanel', () => {
             ok: true,
             people: [
                 { type: 'user', id: 'marie', name: 'Marie', detail: 'marie@example.com' },
-                { type: 'user', id: 'lena', name: 'Lena', detail: 'lena@example.com' },
+                {
+                    type: 'user',
+                    id: 'lena',
+                    name: 'Lena Hart',
+                    detail: 'lena@example.com',
+                    username: 'l-hart',
+                },
                 { type: 'agent', id: 'agent-1', name: 'Writer', detail: null },
             ],
         });
@@ -128,8 +134,11 @@ describe('TaskPeoplePanel', () => {
         const dialog = within(screen.getByRole('dialog'));
         expect(listPeopleToAddAction).toHaveBeenCalledWith('org-1');
         expect(dialog.queryByText('Marie')).not.toBeInTheDocument();
-        fireEvent.change(dialog.getByRole('searchbox'), { target: { value: 'LENA@' } });
-        expect(dialog.queryByText('Writer')).not.toBeInTheDocument();
+        for (const typed of ['LENA@', 'lena hart', 'l-hart']) {
+            fireEvent.change(dialog.getByRole('searchbox'), { target: { value: typed } });
+            expect(dialog.getByText('Lena Hart')).toBeInTheDocument();
+            expect(dialog.queryByText('Writer')).not.toBeInTheDocument();
+        }
         await click(dialog.getByRole('button', { name: /Lena/ }));
 
         expect(addTaskPersonAction).toHaveBeenCalledWith('t-1', 'approvers', 'user', 'lena');

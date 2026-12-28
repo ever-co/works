@@ -66,12 +66,18 @@ export async function decideTaskApprovalAction(
     return resultOf(taskPeopleAPI.decide(taskId, decision));
 }
 
-type NamedUser = Pick<OrgUser, 'id' | 'username' | 'email'>;
+type NamedUser = Pick<OrgUser, 'id' | 'username' | 'displayName' | 'email'>;
 
 /** A Task outside an Organization is personal: its owner is the only person the API accepts. */
 async function peopleFor(organizationId: string | null, me: NamedUser): Promise<NamedUser[]> {
     if (!organizationId) return [me];
     return taskPeopleAPI.listOrganizationPeople(organizationId);
+}
+
+/** Named as in the list of the Task's people. */
+function personToAdd({ id, username, displayName, email }: NamedUser): TaskPersonToAdd {
+    const name = displayName?.trim() || username;
+    return { type: 'user', id, name, detail: email, username };
 }
 
 /** Every Agent of the caller, so that a search never misses one that is further down the list. */
@@ -98,12 +104,7 @@ export async function listPeopleToAddAction(
         return {
             ok: true,
             people: [
-                ...people.map(({ id, username, email }) => ({
-                    type: 'user' as const,
-                    id,
-                    name: username,
-                    detail: email,
-                })),
+                ...people.map(personToAdd),
                 ...usable.map(({ id, name, title }) => ({
                     type: 'agent' as const,
                     id,
