@@ -36,6 +36,18 @@ const MAX_CHANNELS_PER_USER = 50;
 
 const RECENT_DELIVERIES = 20;
 
+/** The database keeps one name per provider and person, and would answer with a server error. */
+function assertNameIsFree(
+    others: readonly NotificationChannel[],
+    pluginId: string,
+    name: string,
+): void {
+    const isTaken = others.some((other) => other.pluginId === pluginId && other.name === name);
+    if (isTaken) {
+        throw new ConflictException('You already have a channel with this name.');
+    }
+}
+
 /**
  * EW-663 / EW-673 — Notification channel CRUD + test-send wiring.
  * Per-user scoping enforced on every read/write.
@@ -77,15 +89,16 @@ export class NotificationChannelsService {
 
     async create(userId: string, input: CreateChannelInput): Promise<NotificationChannel> {
         // Security: enforce per-user channel count cap before persisting.
-        // findActiveByUser only returns non-deleted rows; counting those
-        // is sufficient to prevent table-bloat DoS by a single authenticated
-        // user creating thousands of channel rows in a tight loop.
-        const existing = await this.channels.findActiveByUser(userId);
-        if (existing.length >= MAX_CHANNELS_PER_USER) {
+        // Counting the active ones is sufficient to prevent table-bloat DoS by a single
+        // authenticated user creating thousands of channel rows in a tight loop.
+        const owned = await this.channels.findAllByUser(userId);
+        const active = owned.filter((channel) => !channel.disabledAt);
+        if (active.length >= MAX_CHANNELS_PER_USER) {
             throw new BadRequestException(
                 `Maximum of ${MAX_CHANNELS_PER_USER} notification channels per user`,
             );
         }
+        assertNameIsFree(owned, input.pluginId, input.name);
         return this.channels.save({
             userId,
             pluginId: input.pluginId,
@@ -102,7 +115,9 @@ export class NotificationChannelsService {
     ): Promise<NotificationChannel> {
         const channel = await this.findOwnedOrThrow(userId, id);
         if (input.name && input.name !== channel.name) {
-            await this.assertNameIsFree(channel, input.name);
+            const owned = await this.channels.findAllByUser(userId);
+            const others = owned.filter((other) => other.id !== id);
+            assertNameIsFree(others, channel.pluginId, input.name);
         }
         const patch: Partial<NotificationChannel> = {};
         if (input.name) patch.name = input.name;
@@ -140,19 +155,6 @@ export class NotificationChannelsService {
             error: result.error,
             providerMessageId: result.providerMessageId,
         };
-    }
-
-    /** The database keeps one name per provider and person, and would answer with a server error. */
-    private async assertNameIsFree(channel: NotificationChannel, name: string): Promise<void> {
-        const owned = await this.channels.findAllByUser(channel.userId);
-        const isTaken = owned.some((other) => {
-            const isAnotherChannel = other.id !== channel.id;
-            const isSameProvider = other.pluginId === channel.pluginId;
-            return isAnotherChannel && isSameProvider && other.name === name;
-        });
-        if (isTaken) {
-            throw new ConflictException('You already have a channel with this name.');
-        }
     }
 
     private async findOwnedOrThrow(userId: string, id: string): Promise<NotificationChannel> {

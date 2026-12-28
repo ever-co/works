@@ -6,7 +6,7 @@ jest.mock('@ever-works/agent/database', () => ({
     NotificationChannelDeliveryLogRepository: class NotificationChannelDeliveryLogRepository {},
 }));
 
-import { ConflictException, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import type {
     NotificationChannelDeliveryLogRepository,
     NotificationChannelRepository,
@@ -47,6 +47,7 @@ describe('NotificationChannelsService', () => {
         findActiveByUser: jest.fn(),
         findAllByUser: jest.fn(),
         findByIdForUser: jest.fn(),
+        save: jest.fn(),
         update: jest.fn(),
     };
     const deliveries = { findRecentByChannel: jest.fn(), findLastOfEachChannel: jest.fn() };
@@ -118,6 +119,35 @@ describe('NotificationChannelsService', () => {
         expect(listed[0].lastDelivery?.error).not.toContain('sample-hook-part');
         expect(deliveries.findLastOfEachChannel).toHaveBeenCalledWith(OWNER);
         expect(deliveries.findRecentByChannel).not.toHaveBeenCalled();
+    });
+
+    it('does not add a second channel with the name of a paused one', async () => {
+        const paused = channel({ disabledAt: new Date('2026-12-21T09:00:00Z') });
+        const input = { pluginId: 'slack-channel', name: 'Team alerts', targetConfig: {} };
+        channels.findAllByUser.mockResolvedValue([paused]);
+
+        await expect(service.create(OWNER, input)).rejects.toBeInstanceOf(ConflictException);
+        expect(channels.save).not.toHaveBeenCalled();
+
+        await service.create(OWNER, { ...input, pluginId: 'discord-channel' });
+        expect(channels.save).toHaveBeenCalledTimes(1);
+    });
+
+    it('counts only the active channels for the limit of 50', async () => {
+        const input = { pluginId: 'slack-channel', name: 'One more', targetConfig: {} };
+        const fifty = Array.from({ length: 50 }, (_, i) =>
+            channel({ id: `ch-${i}`, name: `${i}` }),
+        );
+        channels.findAllByUser.mockResolvedValue(fifty);
+
+        await expect(service.create(OWNER, input)).rejects.toBeInstanceOf(BadRequestException);
+
+        channels.findAllByUser.mockResolvedValue([
+            ...fifty.slice(1),
+            channel({ id: 'ch-0', name: '0', disabledAt: new Date('2026-12-21T09:00:00Z') }),
+        ]);
+        await service.create(OWNER, input);
+        expect(channels.save).toHaveBeenCalledTimes(1);
     });
 
     it('refuses a name that another channel of the same provider has', async () => {
