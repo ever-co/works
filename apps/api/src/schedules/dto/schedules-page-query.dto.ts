@@ -13,13 +13,18 @@ import {
     Min,
     ValidateIf,
 } from 'class-validator';
-import { SCHEDULE_PAUSE_ALL_WORD } from '@ever-works/agent/schedules';
-import type { ScheduleBreakerScopeKind, ScheduleStatus } from '@ever-works/agent/schedules';
+import type {
+    SCHEDULE_PAUSE_ALL_WORD,
+    ScheduleBreakerScopeKind,
+    ScheduleStatus,
+} from '@ever-works/agent/schedules';
 import { ScheduleQueryDto } from './schedules-query.dto';
 
 const STATUSES = ['active', 'paused', 'disabled', 'error', 'ended'] as const;
 const HEALTH = ['ok', 'never-runs'] as const;
 const BREAKER_SCOPES: readonly ScheduleBreakerScopeKind[] = ['workspace', 'agent'];
+/** Written out: importing the value would load the whole agent package with this file. */
+const PAUSE_ALL_WORD: typeof SCHEDULE_PAUSE_ALL_WORD = 'PAUSE';
 
 /**
  * The filters of the Schedules page, the same for its list and its calendar.
@@ -146,7 +151,7 @@ export class ScheduleBreakerScopeDto {
 /** Body of `POST /api/schedules/disable-all`. */
 export class DisableAllSchedulesDto extends ScheduleBreakerScopeDto {
     @ApiPropertyOptional({
-        enum: [SCHEDULE_PAUSE_ALL_WORD],
+        enum: [PAUSE_ALL_WORD],
         description: 'The typed word. Required for the scope `workspace`.',
     })
     @IsOptional()

@@ -6,7 +6,6 @@ jest.mock('@ever-works/agent/schedules', () => ({
     ScheduleBreakerService: class {},
     ScheduleControlService: class {},
     ScheduleOccurrenceService: class {},
-    SCHEDULE_PAUSE_ALL_WORD: 'PAUSE',
 }));
 
 import { ServiceUnavailableException } from '@nestjs/common';
