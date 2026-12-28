@@ -8,6 +8,8 @@ import type { Mission } from '@/lib/api/missions';
 
 /** The Mission page's Guardrails box: the values in words, the form, and what a save sends. */
 
+vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
+
 const updateMissionAction = vi.fn();
 vi.mock('@/app/actions/dashboard/missions', () => ({
     updateMissionAction: (...args: unknown[]) => updateMissionAction(...args),
