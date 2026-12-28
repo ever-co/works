@@ -370,6 +370,39 @@ export function buildDecisionsHref(
     return `/inbox?${params.toString()}`;
 }
 
+/**
+ * The decision an address names with `?id=`, when the list read for the page does not hold it: the
+ * decision itself, or why there is none to show.
+ */
+export type LinkedDecision =
+    | { id: string; state: 'shown'; decision: InboxDecision }
+    | { id: string; state: 'answered'; answeredAt: string }
+    | { id: string; state: 'archived' | 'gone' | 'failed' };
+
+/** The same for a message of the Inbox. One that was answered or archived can still be read. */
+export type LinkedMessage =
+    { id: string; state: 'shown'; item: InboxItem } | { id: string; state: 'gone' | 'failed' };
+
+/** Why a link opened nothing. */
+export type MissedDecisionLink = Exclude<LinkedDecision, { state: 'shown' }>;
+export type MissedMessageLink = Exclude<LinkedMessage, { state: 'shown' }>;
+
+/**
+ * The rows that stay below a first page that was read again: whatever stood under the last row both
+ * still share. A row above it that the new page lacks has left the list.
+ */
+export function rowsBelowFirstPage<Row extends { id: string }>(
+    firstPage: readonly Row[],
+    held: readonly Row[],
+): Row[] {
+    const fresh = new Set(firstPage.map((row) => row.id));
+    const heldIds = held.map((row) => row.id);
+    const lastShared = firstPage.findLast((row) => heldIds.includes(row.id));
+    if (!lastShared) return [];
+    const below = held.slice(heldIds.indexOf(lastShared.id) + 1);
+    return below.filter((row) => !fresh.has(row.id));
+}
+
 /** Whether any narrowing filter (beyond the tab) is active. */
 export function hasDecisionFilters(filters: InboxDecisionFilters): boolean {
     return Boolean(
