@@ -28,6 +28,15 @@ export type ScheduleOwnerType =
 
 export type ScheduleStatus = 'active' | 'paused' | 'disabled' | 'error' | 'ended';
 
+/** The failures in a row of a recurring Task, as the row shows them. */
+export interface ScheduleFailures {
+    streak: number;
+    lastError: string | null;
+    /** Set when the platform paused it for failing. */
+    autoPausedAt: string | null;
+    pausesAfter: number;
+}
+
 /**
  * One unified schedule row returned by `GET /api/schedules`. Mirrors the
  * agent-side `ScheduleView` (kept as a local interface, matching the
@@ -55,6 +64,7 @@ export interface ScheduleEntry {
     controls?: ScheduleControls;
     pausedAt?: string | null;
     nextRunReasonKey?: ScheduleNextRunReasonKey | null;
+    failures?: ScheduleFailures | null;
     // Schedules on computers (FL-13) — workspace reads only.
     nodeId?: string | null;
     nodeName?: string | null;

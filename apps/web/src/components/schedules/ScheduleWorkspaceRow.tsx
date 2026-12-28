@@ -8,6 +8,7 @@ import type { ScheduleEntry, ScheduleSourceType } from '@/lib/api/schedules';
 import { ActivityTimestamp } from '@/components/activity-log/ActivityTimestamp';
 import { SOURCE_META, STATUS_STYLES } from './SchedulesList';
 import { ScheduleCountdown } from './ScheduleCountdown';
+import { ScheduleFailureNote } from './ScheduleFailureNote';
 import { ScheduleHealthBadge } from './ScheduleHealthBadge';
 import { ScheduleRowMenu } from './ScheduleRowMenu';
 import { useCadenceText } from './use-cadence-text';
@@ -173,6 +174,8 @@ export function ScheduleWorkspaceRow({
             <div role="cell" className="justify-self-end">
                 <ScheduleRowMenu schedule={schedule} onChanged={onChanged} />
             </div>
+
+            <ScheduleFailureNote schedule={schedule} onChanged={onChanged} />
         </div>
     );
 }

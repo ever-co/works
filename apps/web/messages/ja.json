@@ -4986,6 +4986,7 @@
                     "scheduleUpdated": "スケジュール更新",
                     "scheduleDeleted": "スケジュール削除",
                     "schedulePaused": "スケジュール一時停止",
+                    "scheduleAutoPaused": "失敗によるスケジュール一時停止",
                     "scheduleResumed": "スケジュール再開",
                     "export": "エクスポート",
                     "settingsUpdated": "設定更新",
@@ -14857,6 +14858,12 @@
             "lastNotTracked": "このソースでは記録されません",
             "lastSkipped": "スキップ",
             "lastSkippedHint": "最後の予定された実行はスキップされました。このスケジュールの以前の実行がまだ多く開いています。",
+            "failures": {
+                "pausedAfter": "{count, plural, =1 {# 回失敗したため一時停止中です。原因を解決してから再開してください。} other {# 回連続で失敗したため一時停止中です。原因を解決してから再開してください。}}",
+                "inARow": "{count, plural, =1 {# 回失敗しました} other {# 回連続で失敗しました}}",
+                "willPause": "{count, plural, =1 {# 回失敗すると自動的に一時停止します。} other {# 回連続で失敗すると自動的に一時停止します。}}",
+                "lastError": "最後のエラー:"
+            },
             "loadMore": "さらに読み込む",
             "loading": "スケジュールを読み込み中…",
             "showingRange": "{total} 件中 {shown} 件を表示",

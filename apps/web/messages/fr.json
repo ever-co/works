@@ -5022,6 +5022,12 @@
             "lastNotTracked": "Non enregistré pour cette source",
             "lastSkipped": "Ignorée",
             "lastSkippedHint": "La dernière exécution planifiée a été ignorée : trop d’exécutions précédentes de cette planification sont encore ouvertes.",
+            "failures": {
+                "pausedAfter": "{count, plural, one {Mise en pause après # échec. Corrigez-le, puis reprenez-la.} other {Mise en pause après # échecs consécutifs. Corrigez-les, puis reprenez-la.}}",
+                "inARow": "{count, plural, one {A échoué # fois} other {A échoué # fois de suite}}",
+                "willPause": "{count, plural, one {Elle se met en pause d’elle-même après # échec.} other {Elle se met en pause d’elle-même après # échecs consécutifs.}}",
+                "lastError": "Dernière erreur :"
+            },
             "loadMore": "Charger plus",
             "loading": "Chargement des planifications…",
             "showingRange": "{shown} sur {total} affichées",
@@ -5227,6 +5233,7 @@
                     "scheduleUpdated": "Planning mis à jour",
                     "scheduleDeleted": "Planning supprimé",
                     "schedulePaused": "Planning mis en pause",
+                    "scheduleAutoPaused": "Planning mis en pause après des échecs",
                     "scheduleResumed": "Planning réactivé",
                     "export": "Export",
                     "settingsUpdated": "Paramètres mis à jour",

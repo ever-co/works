@@ -5022,6 +5022,12 @@
             "lastNotTracked": "Für diese Quelle nicht aufgezeichnet",
             "lastSkipped": "Übersprungen",
             "lastSkippedHint": "Die letzte geplante Ausführung wurde übersprungen: Zu viele frühere Ausführungen dieses Zeitplans sind noch offen.",
+            "failures": {
+                "pausedAfter": "{count, plural, one {Nach # Fehler pausiert. Beheben Sie ihn und setzen Sie den Zeitplan dann fort.} other {Nach # Fehlern in Folge pausiert. Beheben Sie die Ursache und setzen Sie den Zeitplan dann fort.}}",
+                "inARow": "{count, plural, one {# Mal fehlgeschlagen} other {# Mal in Folge fehlgeschlagen}}",
+                "willPause": "{count, plural, one {Nach # Fehler pausiert der Zeitplan von selbst.} other {Nach # Fehlern in Folge pausiert der Zeitplan von selbst.}}",
+                "lastError": "Letzter Fehler:"
+            },
             "loadMore": "Mehr laden",
             "loading": "Zeitpläne werden geladen…",
             "showingRange": "{shown} von {total} angezeigt",
@@ -5227,6 +5233,7 @@
                     "scheduleUpdated": "Zeitplan aktualisiert",
                     "scheduleDeleted": "Zeitplan gelöscht",
                     "schedulePaused": "Zeitplan pausiert",
+                    "scheduleAutoPaused": "Zeitplan nach Fehlern pausiert",
                     "scheduleResumed": "Zeitplan fortgesetzt",
                     "export": "Export",
                     "settingsUpdated": "Einstellungen aktualisiert",

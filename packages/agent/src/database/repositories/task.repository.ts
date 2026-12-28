@@ -1248,6 +1248,84 @@ export class TaskRepository {
     }
 
     /**
+     * Failing schedules — count one failed fire of a recurring template. Only a fire spawned after
+     * the last counted one raises the streak, so a second run of the same fire (another assignee,
+     * a retry) and a repeated event count once. Returns the template as it stands after the write,
+     * or null when nothing was counted. `updatedAt` is kept: this is bookkeeping, not an edit.
+     *
+     * @internal Unscoped — for the run listener, which reads the template id from the instance.
+     */
+    async recordRecurrenceFailure(
+        templateId: string,
+        failure: { firedAt: Date; error: string | null },
+    ): Promise<Task | null> {
+        const escape = (name: string) => this.repository.manager.connection.driver.escape(name);
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Task)
+            .set({
+                recurrenceFailureStreak: () => `${escape('recurrenceFailureStreak')} + 1`,
+                recurrenceLastError: failure.error,
+                recurrenceLastFailedFireAt: failure.firedAt,
+                updatedAt: () => escape('updatedAt'),
+            })
+            .where('id = :id', { id: templateId })
+            .andWhere('isRecurring = :rec', { rec: true })
+            .andWhere(
+                '(recurrenceLastFailedFireAt IS NULL OR recurrenceLastFailedFireAt < :firedAt)',
+                { firedAt: failure.firedAt },
+            )
+            .execute();
+        if ((result.affected ?? 0) === 0) return null;
+        return this.findById(templateId);
+    }
+
+    /** Failing schedules — a fire worked: the failures in a row end. Writes only when there were any. */
+    async clearRecurrenceFailures(templateId: string): Promise<boolean> {
+        const keepUpdatedAt = this.repository.manager.connection.driver.escape('updatedAt');
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Task)
+            .set({
+                recurrenceFailureStreak: 0,
+                recurrenceLastError: null,
+                updatedAt: () => keepUpdatedAt,
+            })
+            .where('id = :id', { id: templateId })
+            .andWhere('recurrenceFailureStreak > 0')
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
+     * Failing schedules — pause a template that reached `minStreak` failures in a row. Leaves a
+     * template alone that is already paused, or that has no fire left to stop. Returns true iff
+     * this caller paused it.
+     */
+    async casAutoPauseRecurrence(
+        templateId: string,
+        minStreak: number,
+        now: Date,
+    ): Promise<boolean> {
+        const keepUpdatedAt = this.repository.manager.connection.driver.escape('updatedAt');
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Task)
+            .set({
+                recurrencePausedAt: now,
+                recurrenceAutoPausedAt: now,
+                updatedAt: () => keepUpdatedAt,
+            })
+            .where('id = :id', { id: templateId })
+            .andWhere('isRecurring = :rec', { rec: true })
+            .andWhere('recurrencePausedAt IS NULL')
+            .andWhere('nextOccurrenceAt IS NOT NULL')
+            .andWhere('recurrenceFailureStreak >= :minStreak', { minStreak })
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
      * Recurring Tasks overlap limit — how many instances of `template` are still OPEN by
      * `recurrenceOpenInstancesWhere` (a run in flight that started in the last week, an open pull
      * request the PR-status sweep still reads on the template's Work or that changed in the last

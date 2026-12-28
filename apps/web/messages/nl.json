@@ -4986,6 +4986,7 @@
                     "scheduleUpdated": "Schema bijgewerkt",
                     "scheduleDeleted": "Schema verwijderd",
                     "schedulePaused": "Schema gepauzeerd",
+                    "scheduleAutoPaused": "Schema gepauzeerd na fouten",
                     "scheduleResumed": "Schema hervat",
                     "export": "Exporteren",
                     "settingsUpdated": "Instellingen bijgewerkt",
@@ -14857,6 +14858,12 @@
             "lastNotTracked": "Niet vastgelegd voor deze bron",
             "lastSkipped": "Overgeslagen",
             "lastSkippedHint": "De laatste geplande run is overgeslagen: er staan nog te veel eerdere runs van deze planning open.",
+            "failures": {
+                "pausedAfter": "{count, plural, one {Gepauzeerd na # mislukte uitvoering. Los het op en hervat het schema daarna.} other {Gepauzeerd na # mislukte uitvoeringen op rij. Los het op en hervat het schema daarna.}}",
+                "inARow": "{count, plural, one {# keer mislukt} other {# keer op rij mislukt}}",
+                "willPause": "{count, plural, one {Het pauzeert zichzelf na # mislukte uitvoering.} other {Het pauzeert zichzelf na # mislukte uitvoeringen op rij.}}",
+                "lastError": "Laatste fout:"
+            },
             "loadMore": "Meer laden",
             "loading": "Planningen laden…",
             "showingRange": "{shown} van {total} weergegeven",

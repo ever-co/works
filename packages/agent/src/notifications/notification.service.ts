@@ -43,6 +43,19 @@ export interface NotificationFanoutEvent {
 
 export const NOTIFICATION_FANOUT_EVENT = 'notifications-v2.fanout-requested';
 
+/** What the two notices about a failing recurring Task say. */
+export interface TaskScheduleFailureNotice {
+    readonly userId: string;
+    /** The recurring Task itself. */
+    readonly templateId: string;
+    readonly scheduleName: string;
+    /** The Task of the latest failed fire. */
+    readonly failedTaskId: string;
+    readonly failures: number;
+    readonly pausesAfter: number;
+    readonly error: string | null;
+}
+
 @Injectable()
 export class NotificationService {
     private readonly logger = new Logger(NotificationService.name);
@@ -775,6 +788,82 @@ export class NotificationService {
             message,
             actionUrl,
             actionLabel: 'View sessions',
+            urgent: false,
+        });
+    }
+
+    /**
+     * Failing schedules (AW-10 FR-69) — a recurring Task failed several fires in a row. Sent once
+     * per series of failures, and it opens the Task of the latest failed fire.
+     */
+    async notifyTaskScheduleFailing(args: TaskScheduleFailureNotice): Promise<void> {
+        const name = this.sanitizeLabel(args.scheduleName);
+        const lastError = this.lastErrorSentence(args.error);
+        await this.sendTaskScheduleNotice(args, {
+            title: 'A schedule keeps failing',
+            message:
+                `"${name}" failed ${args.failures} times in a row.${lastError} ` +
+                `It pauses itself after ${args.pausesAfter} failures in a row.`,
+            actionUrl: `/tasks/${args.failedTaskId}`,
+            actionLabel: 'See the failed run',
+            deduplicationKey: `task_schedule_failing_${args.templateId}_${args.failedTaskId}`,
+        });
+    }
+
+    /** Failing schedules (AW-10 FR-71) — the platform paused a recurring Task that kept failing. */
+    async notifyTaskSchedulePaused(args: TaskScheduleFailureNotice): Promise<void> {
+        const name = this.sanitizeLabel(args.scheduleName);
+        const lastError = this.lastErrorSentence(args.error);
+        await this.sendTaskScheduleNotice(args, {
+            title: 'A schedule was paused',
+            message:
+                `"${name}" failed ${args.failures} times in a row and is paused.${lastError} ` +
+                'Fix the cause, then resume it in Schedules.',
+            actionUrl: '/activity?view=schedules',
+            actionLabel: 'Open Schedules',
+            deduplicationKey: `task_schedule_paused_${args.templateId}_${args.failedTaskId}`,
+        });
+    }
+
+    private lastErrorSentence(error: string | null): string {
+        if (!error) return '';
+        return ` Last error: ${this.sanitizeErrorMessage(error)}`;
+    }
+
+    private async sendTaskScheduleNotice(
+        args: TaskScheduleFailureNotice,
+        notice: {
+            title: string;
+            message: string;
+            actionUrl: string;
+            actionLabel: string;
+            deduplicationKey: string;
+        },
+    ): Promise<void> {
+        const inApp = await this.writeInApp({
+            eventKey: 'task_schedule_failing',
+            userId: args.userId,
+            type: NotificationType.WARNING,
+            category: NotificationCategory.AGENT,
+            title: notice.title,
+            message: notice.message,
+            actionUrl: notice.actionUrl,
+            actionLabel: notice.actionLabel,
+            metadata: {
+                taskId: args.templateId,
+                failedTaskId: args.failedTaskId,
+                failures: args.failures,
+            },
+            deduplicationKey: notice.deduplicationKey,
+        });
+        await this.dispatchFanout({
+            userId: args.userId,
+            eventKey: 'task_schedule_failing',
+            deduplicated: !inApp.created,
+            title: notice.title,
+            message: notice.message,
+            actionUrl: notice.actionUrl,
+            actionLabel: notice.actionLabel,
             urgent: false,
         });
     }

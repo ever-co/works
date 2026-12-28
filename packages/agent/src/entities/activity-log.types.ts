@@ -400,6 +400,10 @@ export enum ActivityActionType {
     // 'task'`), with `{ scheduleId, reason, scheduledFor, nextOccurrenceAt, maxOpenInstances,
     // openInstances, openInstanceIds, openInstanceSlugs }`. Plain varchar storage: no migration.
     SCHEDULE_SKIPPED = 'schedule_skipped',
+    // Failing schedules: the platform paused a recurring template after too many failed fires in a
+    // row. Written on the template (`details.resourceType = 'task'`), with `{ scheduleId, failures,
+    // error, instanceId, runId, before, after }`. Plain varchar storage: no migration.
+    SCHEDULE_AUTO_PAUSED = 'schedule_auto_paused',
     // Live Feed — a run starting and a run reaching a terminal state, for
     // every trigger kind other than `heartbeat` (heartbeat runs keep the
     // three `agent_heartbeat_*` members above, unchanged). Declared here so

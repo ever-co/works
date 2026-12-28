@@ -5349,6 +5349,12 @@
             "lastNotTracked": "Not recorded for this source",
             "lastSkipped": "Skipped",
             "lastSkippedHint": "The last scheduled run was skipped: too many earlier runs of this schedule are still open.",
+            "failures": {
+                "pausedAfter": "{count, plural, one {Paused after # failure. Fix it, then resume it.} other {Paused after # failures in a row. Fix it, then resume it.}}",
+                "inARow": "{count, plural, one {Failed # time} other {Failed # times in a row}}",
+                "willPause": "{count, plural, one {It pauses itself after # failure.} other {It pauses itself after # failures in a row.}}",
+                "lastError": "Last error:"
+            },
             "loadMore": "Load more",
             "loading": "Loading schedules…",
             "showingRange": "Showing {shown} of {total}",
@@ -5557,6 +5563,7 @@
                     "scheduleUpdated": "Schedule Updated",
                     "scheduleDeleted": "Schedule Deleted",
                     "schedulePaused": "Schedule Paused",
+                    "scheduleAutoPaused": "Schedule Paused After Failures",
                     "scheduleResumed": "Schedule Resumed",
                     "export": "Export",
                     "settingsUpdated": "Settings Updated",

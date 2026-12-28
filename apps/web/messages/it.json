@@ -4986,6 +4986,7 @@
                     "scheduleUpdated": "Programma Aggiornato",
                     "scheduleDeleted": "Programma Eliminato",
                     "schedulePaused": "Programma Sospeso",
+                    "scheduleAutoPaused": "Programma Sospeso Dopo Errori",
                     "scheduleResumed": "Programma Ripreso",
                     "export": "Esportazione",
                     "settingsUpdated": "Impostazioni Aggiornate",
@@ -14857,6 +14858,12 @@
             "lastNotTracked": "Non registrato per questa origine",
             "lastSkipped": "Saltata",
             "lastSkippedHint": "L’ultima esecuzione programmata è stata saltata: troppe esecuzioni precedenti di questa pianificazione sono ancora aperte.",
+            "failures": {
+                "pausedAfter": "{count, plural, one {Messa in pausa dopo # errore. Correggilo, poi riprendila.} other {Messa in pausa dopo # errori di fila. Correggili, poi riprendila.}}",
+                "inARow": "{count, plural, one {Non riuscita # volta} other {Non riuscita # volte di fila}}",
+                "willPause": "{count, plural, one {Si mette in pausa da sola dopo # errore.} other {Si mette in pausa da sola dopo # errori di fila.}}",
+                "lastError": "Ultimo errore:"
+            },
             "loadMore": "Carica altro",
             "loading": "Caricamento delle pianificazioni…",
             "showingRange": "{shown} di {total} visualizzate",

@@ -4986,6 +4986,7 @@
                     "scheduleUpdated": "Lịch Đã Cập nhật",
                     "scheduleDeleted": "Lịch Đã Xóa",
                     "schedulePaused": "Lịch Đã Tạm dừng",
+                    "scheduleAutoPaused": "Lịch Đã Tạm dừng Sau Thất bại",
                     "scheduleResumed": "Lịch Đã Tiếp tục",
                     "export": "Xuất",
                     "settingsUpdated": "Cài đặt Đã Cập nhật",
@@ -14857,6 +14858,12 @@
             "lastNotTracked": "Không được ghi lại cho nguồn này",
             "lastSkipped": "Đã bỏ qua",
             "lastSkippedHint": "Lần chạy theo lịch gần nhất đã bị bỏ qua: còn quá nhiều lần chạy trước của lịch này đang mở.",
+            "failures": {
+                "pausedAfter": "{count, plural, =1 {Đã tạm dừng sau # lần thất bại. Hãy khắc phục rồi tiếp tục lịch này.} other {Đã tạm dừng sau # lần thất bại liên tiếp. Hãy khắc phục rồi tiếp tục lịch này.}}",
+                "inARow": "{count, plural, =1 {Đã thất bại # lần} other {Đã thất bại # lần liên tiếp}}",
+                "willPause": "{count, plural, =1 {Lịch này tự tạm dừng sau # lần thất bại.} other {Lịch này tự tạm dừng sau # lần thất bại liên tiếp.}}",
+                "lastError": "Lỗi gần nhất:"
+            },
             "loadMore": "Tải thêm",
             "loading": "Đang tải lịch trình…",
             "showingRange": "Hiển thị {shown} trên {total}",

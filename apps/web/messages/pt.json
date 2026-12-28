@@ -4986,6 +4986,7 @@
                     "scheduleUpdated": "Agendamento Atualizado",
                     "scheduleDeleted": "Agendamento Excluído",
                     "schedulePaused": "Agendamento Pausado",
+                    "scheduleAutoPaused": "Agendamento Pausado Após Falhas",
                     "scheduleResumed": "Agendamento Retomado",
                     "export": "Exportação",
                     "settingsUpdated": "Configurações Atualizadas",
@@ -14857,6 +14858,12 @@
             "lastNotTracked": "Não registrado para esta origem",
             "lastSkipped": "Ignorada",
             "lastSkippedHint": "A última execução agendada foi ignorada: muitas execuções anteriores deste agendamento ainda estão abertas.",
+            "failures": {
+                "pausedAfter": "{count, plural, one {Pausado após # falha. Corrija-a e depois retome o agendamento.} other {Pausado após # falhas seguidas. Corrija-as e depois retome o agendamento.}}",
+                "inARow": "{count, plural, one {Falhou # vez} other {Falhou # vezes seguidas}}",
+                "willPause": "{count, plural, one {Ele se pausa sozinho após # falha.} other {Ele se pausa sozinho após # falhas seguidas.}}",
+                "lastError": "Último erro:"
+            },
             "loadMore": "Carregar mais",
             "loading": "Carregando agendamentos…",
             "showingRange": "Mostrando {shown} de {total}",

@@ -4986,6 +4986,7 @@
                     "scheduleUpdated": "Zamanlama Güncellendi",
                     "scheduleDeleted": "Zamanlama Silindi",
                     "schedulePaused": "Zamanlama Duraklatıldı",
+                    "scheduleAutoPaused": "Zamanlama Hatalardan Sonra Duraklatıldı",
                     "scheduleResumed": "Zamanlama Sürdürüldü",
                     "export": "Dışa Aktar",
                     "settingsUpdated": "Ayarlar Güncellendi",
@@ -14857,6 +14858,12 @@
             "lastNotTracked": "Bu kaynak için kaydedilmiyor",
             "lastSkipped": "Atlandı",
             "lastSkippedHint": "Son zamanlanmış çalıştırma atlandı: bu zamanlamanın çok fazla önceki çalıştırması hâlâ açık.",
+            "failures": {
+                "pausedAfter": "{count, plural, one {# başarısızlıktan sonra duraklatıldı. Sorunu giderin, ardından sürdürün.} other {Art arda # başarısızlıktan sonra duraklatıldı. Sorunu giderin, ardından sürdürün.}}",
+                "inARow": "{count, plural, one {# kez başarısız oldu} other {Art arda # kez başarısız oldu}}",
+                "willPause": "{count, plural, one {# başarısızlıktan sonra kendini duraklatır.} other {Art arda # başarısızlıktan sonra kendini duraklatır.}}",
+                "lastError": "Son hata:"
+            },
             "loadMore": "Daha fazla yükle",
             "loading": "Zamanlamalar yükleniyor…",
             "showingRange": "{total} zamanlamadan {shown} tanesi gösteriliyor",

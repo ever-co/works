@@ -148,6 +148,15 @@ export const CORE_NOTIFICATION_EVENTS: readonly CoreNotificationEvent[] = [
         defaultChannels: IN_APP,
     },
     {
+        key: 'task_schedule_failing',
+        category: 'agent',
+        title: 'Recurring Task keeps failing',
+        description:
+            'A recurring Task failed twice in a row, or was paused after five failures in a row.',
+        urgent: false,
+        defaultChannels: IN_APP,
+    },
+    {
         key: 'agent_run_escalated',
         category: 'agent',
         title: 'Agent needs a decision',

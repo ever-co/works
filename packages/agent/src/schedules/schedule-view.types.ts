@@ -1,4 +1,5 @@
 import type { FleetScheduleView } from '@ever-works/contracts';
+import type { ScheduleFailures } from './recurring-task-failures';
 
 /**
  * Schedules ("Cadence") — unified read-model types.
@@ -121,6 +122,8 @@ export interface ScheduleView {
      * `dashboard.schedules.nextReasons`, never a sentence.
      */
     nextRunReasonKey?: ScheduleNextRunReasonKey | null;
+    /** A recurring Task that failed lately, or was paused for it; null when it did not. */
+    failures?: ScheduleFailures | null;
 
     // ── Schedules on computers (FL-13) — optional, workspace reads only.
 

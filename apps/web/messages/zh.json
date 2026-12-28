@@ -4986,6 +4986,7 @@
                     "scheduleUpdated": "计划已更新",
                     "scheduleDeleted": "计划已删除",
                     "schedulePaused": "计划已暂停",
+                    "scheduleAutoPaused": "计划因失败已暂停",
                     "scheduleResumed": "计划已恢复",
                     "export": "导出",
                     "settingsUpdated": "设置已更新",
@@ -14857,6 +14858,12 @@
             "lastNotTracked": "此来源不记录该信息",
             "lastSkipped": "已跳过",
             "lastSkippedHint": "上一次计划的运行已被跳过：此计划任务之前的运行仍有太多未完成。",
+            "failures": {
+                "pausedAfter": "{count, plural, =1 {失败 # 次后已暂停。请先解决问题，再恢复计划。} other {连续失败 # 次后已暂停。请先解决问题，再恢复计划。}}",
+                "inARow": "{count, plural, =1 {失败 # 次} other {连续失败 # 次}}",
+                "willPause": "{count, plural, =1 {失败 # 次后会自动暂停。} other {连续失败 # 次后会自动暂停。}}",
+                "lastError": "最近一次错误："
+            },
             "loadMore": "加载更多",
             "loading": "正在加载计划任务…",
             "showingRange": "显示 {shown} 个，共 {total} 个",

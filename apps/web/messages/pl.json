@@ -4986,6 +4986,7 @@
                     "scheduleUpdated": "Harmonogram zaktualizowany",
                     "scheduleDeleted": "Harmonogram usunięty",
                     "schedulePaused": "Harmonogram wstrzymany",
+                    "scheduleAutoPaused": "Harmonogram wstrzymany po niepowodzeniach",
                     "scheduleResumed": "Harmonogram wznowiony",
                     "export": "Eksport",
                     "settingsUpdated": "Ustawienia zaktualizowane",
@@ -14857,6 +14858,12 @@
             "lastNotTracked": "Nie jest zapisywane dla tego źródła",
             "lastSkipped": "Pominięte",
             "lastSkippedHint": "Ostatnie zaplanowane uruchomienie zostało pominięte: zbyt wiele wcześniejszych uruchomień tego harmonogramu jest nadal otwartych.",
+            "failures": {
+                "pausedAfter": "{count, plural, one {Wstrzymany po # niepowodzeniu. Usuń przyczynę, a potem go wznów.} few {Wstrzymany po # niepowodzeniach z rzędu. Usuń przyczynę, a potem go wznów.} many {Wstrzymany po # niepowodzeniach z rzędu. Usuń przyczynę, a potem go wznów.} other {Wstrzymany po # niepowodzeniach z rzędu. Usuń przyczynę, a potem go wznów.}}",
+                "inARow": "{count, plural, one {Nie powiódł się # raz} few {Nie powiódł się # razy z rzędu} many {Nie powiódł się # razy z rzędu} other {Nie powiódł się # razy z rzędu}}",
+                "willPause": "{count, plural, one {Wstrzymuje się sam po # niepowodzeniu.} few {Wstrzymuje się sam po # niepowodzeniach z rzędu.} many {Wstrzymuje się sam po # niepowodzeniach z rzędu.} other {Wstrzymuje się sam po # niepowodzeniach z rzędu.}}",
+                "lastError": "Ostatni błąd:"
+            },
             "loadMore": "Załaduj więcej",
             "loading": "Ładowanie harmonogramów…",
             "showingRange": "Wyświetlono {shown} z {total}",

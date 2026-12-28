@@ -4986,6 +4986,7 @@
                     "scheduleUpdated": "Jadwal Diperbarui",
                     "scheduleDeleted": "Jadwal Dihapus",
                     "schedulePaused": "Jadwal Dijeda",
+                    "scheduleAutoPaused": "Jadwal Dijeda Setelah Kegagalan",
                     "scheduleResumed": "Jadwal Dilanjutkan",
                     "export": "Ekspor",
                     "settingsUpdated": "Pengaturan Diperbarui",
@@ -14857,6 +14858,12 @@
             "lastNotTracked": "Tidak dicatat untuk sumber ini",
             "lastSkipped": "Dilewati",
             "lastSkippedHint": "Eksekusi terjadwal terakhir dilewati: terlalu banyak eksekusi sebelumnya dari jadwal ini yang masih terbuka.",
+            "failures": {
+                "pausedAfter": "{count, plural, =1 {Dijeda setelah # kegagalan. Perbaiki, lalu lanjutkan.} other {Dijeda setelah # kegagalan berturut-turut. Perbaiki, lalu lanjutkan.}}",
+                "inARow": "{count, plural, =1 {Gagal # kali} other {Gagal # kali berturut-turut}}",
+                "willPause": "{count, plural, =1 {Jadwal ini berhenti sementara setelah # kegagalan.} other {Jadwal ini berhenti sementara setelah # kegagalan berturut-turut.}}",
+                "lastError": "Kesalahan terakhir:"
+            },
             "loadMore": "Muat lebih banyak",
             "loading": "Memuat jadwal…",
             "showingRange": "Menampilkan {shown} dari {total}",

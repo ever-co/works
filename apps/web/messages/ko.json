@@ -4986,6 +4986,7 @@
                     "scheduleUpdated": "스케줄 업데이트됨",
                     "scheduleDeleted": "스케줄 삭제됨",
                     "schedulePaused": "스케줄 일시중지됨",
+                    "scheduleAutoPaused": "실패 후 스케줄 일시중지됨",
                     "scheduleResumed": "스케줄 재개됨",
                     "export": "내보내기",
                     "settingsUpdated": "설정 업데이트됨",
@@ -14857,6 +14858,12 @@
             "lastNotTracked": "이 소스에서는 기록되지 않습니다",
             "lastSkipped": "건너뜀",
             "lastSkippedHint": "마지막 예약 실행을 건너뛰었습니다: 이 일정의 이전 실행이 아직 너무 많이 열려 있습니다.",
+            "failures": {
+                "pausedAfter": "{count, plural, =1 {#회 실패 후 일시 중지되었습니다. 원인을 해결한 다음 다시 시작하세요.} other {#회 연속 실패 후 일시 중지되었습니다. 원인을 해결한 다음 다시 시작하세요.}}",
+                "inARow": "{count, plural, =1 {#회 실패했습니다} other {#회 연속 실패했습니다}}",
+                "willPause": "{count, plural, =1 {#회 실패하면 자동으로 일시 중지됩니다.} other {#회 연속 실패하면 자동으로 일시 중지됩니다.}}",
+                "lastError": "마지막 오류:"
+            },
             "loadMore": "더 불러오기",
             "loading": "일정을 불러오는 중…",
             "showingRange": "{total}개 중 {shown}개 표시",

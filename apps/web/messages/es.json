@@ -5022,6 +5022,12 @@
             "lastNotTracked": "No se registra para esta fuente",
             "lastSkipped": "Omitida",
             "lastSkippedHint": "Se omitió la última ejecución programada: demasiadas ejecuciones anteriores de esta programación siguen abiertas.",
+            "failures": {
+                "pausedAfter": "{count, plural, one {En pausa después de # fallo. Corrígelo y luego reanúdala.} other {En pausa después de # fallos seguidos. Corrígelos y luego reanúdala.}}",
+                "inARow": "{count, plural, one {Falló # vez} other {Falló # veces seguidas}}",
+                "willPause": "{count, plural, one {Se pone en pausa sola después de # fallo.} other {Se pone en pausa sola después de # fallos seguidos.}}",
+                "lastError": "Último error:"
+            },
             "loadMore": "Cargar más",
             "loading": "Cargando programaciones…",
             "showingRange": "Mostrando {shown} de {total}",
@@ -5227,6 +5233,7 @@
                     "scheduleUpdated": "Programación actualizada",
                     "scheduleDeleted": "Programación eliminada",
                     "schedulePaused": "Programación pausada",
+                    "scheduleAutoPaused": "Programación pausada por fallos",
                     "scheduleResumed": "Programación reanudada",
                     "export": "Exportación",
                     "settingsUpdated": "Configuración actualizada",

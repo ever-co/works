@@ -50,6 +50,16 @@ Two dispatchers can never both slip under the limit: a scheduled fire under a li
 
 API: `POST /api/tasks/:id/recurring` takes `recurrenceMaxOpenInstances` (a whole number 1–100, or `null` for no limit; left out, the template keeps its limit). A body consisting of `recurrenceMaxOpenInstances` alone updates just the limit of a Task that is already recurring; any other recurrence field without a cadence is still a 400. The Task read returns `recurrenceMaxOpenInstances` and `recurrenceSkippedAt`. Stopping the recurrence clears both.
 
+## When it keeps failing
+
+A recurring Task counts the fires that **failed in a row**. A fire counts once, however often its run was tried, and a fire that works sets the count back to zero. A run somebody cancelled counts as neither. A schedule that starts Agent sessions on a computer counts the same way; a session that could not start because the computer was offline is not counted.
+
+- **After 2 failures in a row** you get one notification with the name of the schedule and the last error. It opens the Task of the failed run.
+- **After 5 failures in a row** the schedule **pauses itself**, so it stops starting runs that cost credits and fail. You get a second notification, and the template's activity gets a `schedule_auto_paused` row.
+- **Resuming.** In **Activity → Schedules** the row says _"Paused after 5 failures in a row"_, shows the last error and has a **Resume** button. Fix the cause first: resuming sets the count back to zero, keeps the cadence, and starts at the next time that is due.
+
+You can turn these notifications off, or send them to another channel, under [Notifications](./notifications.md): they are the event **Recurring Task keeps failing**.
+
 ## Related
 
 - [Tasks](./tasks.md) — everything a single Task can do, including a run at one chosen time.
