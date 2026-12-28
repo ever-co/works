@@ -399,6 +399,7 @@ export class RunLedgerService {
                 queuedReason: run.queuedReason ?? null,
                 attentionReason: run.attentionReason ?? null,
                 fleetSessionId: run.fleetSessionId ?? null,
+                failureCode: run.failureCode ?? null,
             };
         });
     }
@@ -444,6 +445,7 @@ function toQueryFilters(filters?: RunLedgerFilters): RunLedgerQueryFilters {
         agentIds: filters.agentIds,
         triggerKinds: filters.triggerKinds,
         statuses: filters.statuses,
+        failureCodes: filters.failureCodes,
         workId: filters.workId,
         missionId: filters.missionId,
         search: filters.search,
@@ -455,6 +457,7 @@ function hasActiveFilters(filters: RunLedgerQueryFilters): boolean {
         (filters.agentIds && filters.agentIds.length > 0) ||
         (filters.triggerKinds && filters.triggerKinds.length > 0) ||
         (filters.statuses && filters.statuses.length > 0) ||
+        (filters.failureCodes && filters.failureCodes.length > 0) ||
         filters.workId ||
         filters.missionId ||
         filters.search?.trim(),

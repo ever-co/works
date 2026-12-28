@@ -96,6 +96,8 @@ export * from './terminal-transcript.module';
 export * from './agent-run-canceller';
 export * from './agent-run-abort';
 export * from './agent-run-sweeper.service';
+export * from './run-failure-code';
+export * from './run-time-limit';
 export * from './agent-run-post-processor';
 export * from './agent-ai-dispatch-facade';
 export * from './agent-git-facade';

@@ -18,6 +18,7 @@ import {
 import { IsIanaTimeZone } from '../../common/is-iana-time-zone';
 import {
     isRunLedgerCalendarDate,
+    RUN_FAILURE_CODES,
     RUN_LEDGER_GRANULARITIES,
     RUN_LEDGER_MAX_AGENT_FILTERS,
     RUN_LEDGER_MAX_LIMIT,
@@ -25,6 +26,7 @@ import {
     RUN_LEDGER_SEARCH_MIN_LENGTH,
     RUN_LEDGER_STATUSES,
     RUN_LEDGER_TRIGGER_KINDS,
+    type RunFailureCode,
     type RunLedgerFilters,
     type RunLedgerGranularity,
     type RunLedgerStatus,
@@ -122,6 +124,17 @@ export class RunLedgerFilterQueryDto {
     @IsIn(RUN_LEDGER_STATUSES as unknown as string[], { each: true })
     status?: RunLedgerStatus[];
 
+    @ApiProperty({
+        required: false,
+        isArray: true,
+        enum: RUN_FAILURE_CODES,
+        description: 'Only runs that failed for one of these reasons.',
+    })
+    @IsOptional()
+    @Transform(toStringArray)
+    @IsIn(RUN_FAILURE_CODES as unknown as string[], { each: true })
+    failureCode?: RunFailureCode[];
+
     @ApiProperty({ required: false, format: 'uuid' })
     @IsOptional()
     @IsUUID('all')
@@ -197,6 +210,7 @@ export function toRunLedgerFilters(query: RunLedgerFilterQueryDto): RunLedgerFil
         agentIds: query.agentId,
         triggerKinds: query.kind,
         statuses: query.status,
+        failureCodes: query.failureCode,
         workId: query.workId,
         missionId: query.missionId,
         search: query.q,

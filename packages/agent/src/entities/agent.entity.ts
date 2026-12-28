@@ -444,6 +444,15 @@ export class Agent {
     @Column({ type: 'int', default: 3 })
     pauseAfterFailures: number;
 
+    /**
+     * How long a run of this Agent may take, in seconds (AW-09 FR-40 to
+     * FR-42), 60 to 14,400. NULL uses the deployment's limit, see
+     * `run-time-limit.ts`. Migration
+     * `1799290000000-AddAgentRunFailureAndTimeLimit`.
+     */
+    @Column({ type: 'int', nullable: true })
+    maxRunDurationSeconds?: number | null;
+
     // ── Halt reason (AW-23) ──
     // Eight columns that turn "this agent is paused" into an answer.
     // Every one is additive and nullable except the counter, so an

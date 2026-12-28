@@ -1212,6 +1212,36 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
                 });
             });
 
+            it('no attempt starts once the run used up its time limit, and the chat says why', async () => {
+                useIterateFixture(3);
+                const startedAt = Date.now();
+                const clock = vi.spyOn(Date, 'now').mockReturnValue(startedAt);
+                gateRunner.runChecks.mockImplementation(async () => {
+                    clock.mockReturnValue(startedAt + 3_600_000);
+                    return RED_RESULT;
+                });
+
+                const result = await registeredConfig
+                    .run(basePayload(OWNED_TASK_ID))
+                    .finally(() => clock.mockRestore());
+
+                expect(runner.execute).toHaveBeenCalledTimes(1);
+                expect(gateRunner.runChecks).toHaveBeenCalledTimes(1);
+                expect(taskWorkspace.finalizeRun).not.toHaveBeenCalled();
+                expect(taskChat.post.mock.calls[0][1].body).toContain('time limit');
+                expect(escalations.record).toHaveBeenCalledWith(
+                    expect.objectContaining({
+                        reasonCode: 'gate-exhausted',
+                        decisionNeeded: expect.stringContaining("raise the Agent's time limit"),
+                    }),
+                );
+                expect(result).toMatchObject({
+                    status: 'completed',
+                    reason: 'gate-red',
+                    gateAttempts: 1,
+                });
+            });
+
             it("a stop at the account's own cap names that cap, in the thread and in the decision", async () => {
                 const accountSentence =
                     'Your account reached its monthly spending cap of $50.00 (spent $51.20). Raise the cap or allow overage in Settings.';

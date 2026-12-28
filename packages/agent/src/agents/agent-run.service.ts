@@ -92,6 +92,7 @@ import {
 } from '../services/memory-fact-recall.service';
 import { VisionContextService } from '../services/vision-context.service';
 import { createAgentRunAbortSource } from './agent-run-abort';
+import { modelCallFailureCode } from './run-failure-code';
 // Tool-grant matrix (G4) + grant-aware skill activation (G12). Leaf
 // modules with type-only / contracts-only imports — no runtime graph is
 // pulled into `agents/`.
@@ -116,7 +117,11 @@ import {
     FILES_TOUCHED_CAP,
     type RunCaptureState,
 } from './run-capture';
-import { filterToolNamesBySubAgentScope, type SubAgentScope } from '@ever-works/contracts';
+import {
+    filterToolNamesBySubAgentScope,
+    type RunFailureCode,
+    type SubAgentScope,
+} from '@ever-works/contracts';
 // Pure leaf (type-only imports of its own) — no runtime graph, no cycle.
 import {
     AGENT_REVIEW_BRIEF_MISSING,
@@ -1060,6 +1065,7 @@ export class AgentRunService {
                 {
                     errored: true,
                     errorMessage: dispatchResult.errorMessage,
+                    failureCode: dispatchResult.failureCode,
                 },
                 memorySessionId,
                 agent,
@@ -1234,6 +1240,7 @@ export class AgentRunService {
         /** The run's own spend cap stopped the loop before its next model call. */
         runBudgetReached?: boolean;
         errorMessage?: string;
+        failureCode?: RunFailureCode;
         outcome: AgentRunOutcome;
         iterations: number;
     }> {
@@ -1320,6 +1327,7 @@ export class AgentRunService {
 
         const runCapCents = runBudgetCapCents(context.budgetCapCents);
         let iterations = 0;
+        let isCallingModel = false;
         let assistantText: string | null = null;
         let lastFinishReason: 'stop' | 'length' | 'tool_calls' | 'content_filter' | null = null;
         // FU-1 review fix (greptile P2): track whether the last round
@@ -1463,6 +1471,7 @@ export class AgentRunService {
                     await this.captureMessage(context.runId, capture, 'user', injected);
                 }
 
+                isCallingModel = true;
                 const round = await this.aiDispatch!.dispatch({
                     abortSignal: abort.signal,
                     messages,
@@ -1482,6 +1491,7 @@ export class AgentRunService {
                         providerOverride: agent.aiProviderId ?? undefined,
                     },
                 });
+                isCallingModel = false;
 
                 lastFinishReason = round.finishReason;
                 lastRoundHadToolCalls = round.toolCalls.length > 0;
@@ -1641,6 +1651,7 @@ export class AgentRunService {
             return {
                 errored: true,
                 errorMessage,
+                failureCode: isCallingModel ? modelCallFailureCode(errorMessage) : undefined,
                 outcome: { errored: true, errorMessage },
                 iterations,
             };
@@ -2264,6 +2275,16 @@ export class AgentRunService {
         return { summary };
     }
 
+    /** Without a code of its own the failure is sorted from its text where it is written. */
+    private async writeFailure(runId: string, outcome: AgentRunOutcome): Promise<void> {
+        const message = outcome.errorMessage ?? 'Agent run errored';
+        if (outcome.failureCode) {
+            await this.runs.markFailed(runId, message, outcome.failureCode);
+            return;
+        }
+        await this.runs.markFailed(runId, message);
+    }
+
     /**
      * Agents/Skills/Tasks PR #1017 — Phase 15.5.
      *
@@ -2318,9 +2339,7 @@ export class AgentRunService {
         }
 
         if (outcome.errored) {
-            await this.runs
-                .markFailed(context.runId, outcome.errorMessage ?? 'Agent run errored')
-                .catch(() => undefined);
+            await this.writeFailure(context.runId, outcome).catch(() => undefined);
             await this.tryCloseMemorySession(memorySessionId, context, agent ?? null);
             await this.logRunEnded(context, agent, outcome.errorMessage ?? 'Agent run errored');
             return { runId: context.runId, status: 'failed' };
@@ -3327,8 +3346,9 @@ export class AgentRunService {
         errorMessage: string | null,
         summary: string | null = null,
     ): Promise<void> {
-        const failed = errorMessage !== null;
         const run = await this.readRunForActivity(context.runId);
+        const reason = errorMessage ?? failureOfStoppedRun(run);
+        const failed = reason !== null;
         if (isScheduledRun(context, run)) {
             await this.logActivity({
                 userId: context.userId,
@@ -3340,7 +3360,7 @@ export class AgentRunService {
                 ownership: agent ? ownershipScopeOf(agent) : undefined,
                 details: {
                     runId: context.runId,
-                    ...(failed ? { errorMessage } : { summary }),
+                    ...(failed ? { errorMessage: reason } : { summary }),
                 },
             });
             return;
@@ -3349,7 +3369,7 @@ export class AgentRunService {
         // Cancelled while the last answer was on its way: the person stopped it, it did not finish.
         if (run?.status === 'cancelled') return;
         if (failed) {
-            await this.logRunEntry(context, agent, run, 'failed', { errorMessage });
+            await this.logRunEntry(context, agent, run, 'failed', { errorMessage: reason });
             return;
         }
         await this.logRunEntry(context, agent, run, 'completed');
@@ -3464,6 +3484,12 @@ const RUN_ENTRY_SLACK_MS = 60_000;
 function isScheduledRun(context: AgentRunContext, run: AgentRun | null): boolean {
     if (context.kind !== 'heartbeat') return false;
     return !run?.triggerKind || run.triggerKind === 'heartbeat';
+}
+
+/** Why a run failed that was stopped, at its time limit for one, while its last answer came in. */
+function failureOfStoppedRun(run: AgentRun | null): string | null {
+    if (run?.status !== 'failed') return null;
+    return run.errorMessage ?? 'Agent run errored';
 }
 
 /** No entry of a run is older than the run. */

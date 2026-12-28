@@ -49,6 +49,41 @@ export const RUN_LEDGER_SEARCH_MAX_LENGTH = 200;
 export const RUN_LEDGER_MAX_AGENT_FILTERS = 20;
 
 /**
+ * Why a failed run failed (FR-37). A closed set. `unknown` is the honest
+ * answer whenever the platform cannot tell; a run from before the reason was
+ * kept has no code at all.
+ */
+export const RUN_FAILURE_CODES = [
+	'timeout',
+	'provider-error',
+	'tool-error',
+	'budget-stop',
+	'credits-exhausted',
+	'guardrail-refusal',
+	'cancelled-by-user',
+	'swept-stale',
+	'unknown'
+] as const;
+export type RunFailureCode = (typeof RUN_FAILURE_CODES)[number];
+
+/** The shortest and the longest time limit an Agent may have of its own, in seconds (FR-40). */
+export const AGENT_RUN_TIME_LIMIT_MIN_SECONDS = 60;
+export const AGENT_RUN_TIME_LIMIT_MAX_SECONDS = 14_400;
+
+/** The steps a time limit is raised by, in seconds: 30 and 60 minutes, 2 and 4 hours (FR-39). */
+export const AGENT_RUN_TIME_LIMIT_STEPS_SECONDS = [1_800, 3_600, 7_200, 14_400] as const;
+
+/**
+ * How long a run of an Agent without its own time limit may take on this
+ * deployment, in seconds. A scheduled run or "Run now" and a Task run are
+ * separate jobs with separate values.
+ */
+export interface AgentRunTimeLimitDefaults {
+	scheduledSeconds: number;
+	taskSeconds: number;
+}
+
+/**
  * How many failures from one schedule inside a window make the schedule,
  * rather than any single run, the likelier culprit.
  */
@@ -83,6 +118,8 @@ export interface RunLedgerFilters {
 	statuses?: RunLedgerStatus[];
 	workId?: string;
 	missionId?: string;
+	/** Runs that failed for one of these reasons. A run without a code never matches. */
+	failureCodes?: RunFailureCode[];
 	/** Free text matched against the run summary and error message. */
 	search?: string;
 }
@@ -129,6 +166,11 @@ export interface RunLedgerRow {
 	 * `session`), else null. Optional so an older API's rows still read.
 	 */
 	fleetSessionId?: string | null;
+	/**
+	 * Why the run failed; null when it did not fail or no reason was kept.
+	 * Optional so an older API's rows still read.
+	 */
+	failureCode?: RunFailureCode | null;
 }
 
 /** One cursor page of the ledger. */
@@ -294,6 +336,19 @@ export interface RunKnowledgeCitation {
 	citedAt: string;
 }
 
+/** Where the time limit a run had came from: the Agent's own, or the deployment's. */
+export type RunTimeLimitSource = 'agent' | 'default';
+
+/** Why a failed run failed, and the time limit it ran under. The error text is `row.errorMessage`. */
+export interface RunReceiptFailure {
+	code: RunFailureCode;
+	/** The limit in force when the run started; null when it had none or it was not kept. */
+	effectiveTimeoutSeconds: number | null;
+	timeoutSource: RunTimeLimitSource | null;
+	/** What this kind of run gets without a limit of the Agent's own; null when the run had no limit. */
+	defaultTimeoutSeconds: number | null;
+}
+
 /** The itemised account of one run. */
 export interface RunReceipt {
 	row: RunLedgerRow;
@@ -309,4 +364,9 @@ export interface RunReceipt {
 	 * Absent from a platform that predates it; null when there is none.
 	 */
 	fleetUsage?: RunReceiptFleetUsage | null;
+	/**
+	 * Null when the run did not fail, or failed before the reason was kept.
+	 * Absent from a platform that predates it.
+	 */
+	failure?: RunReceiptFailure | null;
 }

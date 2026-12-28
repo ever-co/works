@@ -46,6 +46,8 @@ import {
     AGENT_HALT_NOTE_MAX,
     AGENT_HELD_WORK_PAGE_SIZE,
     AGENT_INIT_SCRIPT_MAX_BYTES,
+    AGENT_RUN_TIME_LIMIT_MAX_SECONDS,
+    AGENT_RUN_TIME_LIMIT_MIN_SECONDS,
     AGENT_RUN_TIMELINE_CURSOR_PATTERN,
     AGENT_STATUS_BATCH_MAX,
 } from '@ever-works/contracts';
@@ -517,6 +519,23 @@ export class UpdateAgentDto {
     @IsString()
     @MaxLength(AGENT_INIT_SCRIPT_MAX_BYTES)
     initScript?: string | null;
+
+    @ApiProperty({
+        required: false,
+        nullable: true,
+        type: 'integer',
+        minimum: AGENT_RUN_TIME_LIMIT_MIN_SECONDS,
+        maximum: AGENT_RUN_TIME_LIMIT_MAX_SECONDS,
+        description:
+            'How long a scheduled run or a Task run of this Agent may take, in seconds. ' +
+            'null uses the limit of the deployment (`runTimeLimitDefaults` in the answer). ' +
+            'Applies to runs that start afterwards.',
+    })
+    @IsOptional()
+    @IsInt()
+    @Min(AGENT_RUN_TIME_LIMIT_MIN_SECONDS)
+    @Max(AGENT_RUN_TIME_LIMIT_MAX_SECONDS)
+    maxRunDurationSeconds?: number | null;
 }
 
 /**

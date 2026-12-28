@@ -260,6 +260,8 @@ export enum ActivityActionType {
     // it ended; `details.resourceId` is the Agent so it lands in that
     // Agent's feed. Additive — `activity_log.actionType` is a plain varchar.
     AGENT_COMPUTER_CONTROLLED = 'agent_computer_controlled',
+    /** A setting of an Agent changed; `details.changedFields` names it. */
+    AGENT_UPDATED = 'agent_updated',
     // Environments (Settings → Environments) — named, reusable runtime
     // recipes assigned per-Agent. Emitted by the api-side controller.
     ENVIRONMENT_CREATED = 'environment_created',
