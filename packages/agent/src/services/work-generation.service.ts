@@ -74,6 +74,10 @@ import { WorkImportService } from './work-import.service';
 import { supportsWorkSourceSync } from '@src/import/source-sync-support';
 import { NotificationService } from '@src/notifications/notification.service';
 import {
+    AccountBudgetGuardService,
+    toAccountBudgetExceeded,
+} from '@src/budgets/account-budget-guard.service';
+import {
     ScreenshotFacadeService,
     AiFacadeService,
     ContentExtractorFacadeService,
@@ -185,6 +189,10 @@ export class WorkGenerationService {
         @Optional()
         @Inject(WorkLifecycleService)
         private readonly workLifecycle?: WorkLifecycleService,
+        // The worker that writes the items has no budget layer, so a stopped account is
+        // refused here, before its generation starts. Unbound: nothing is checked.
+        @Optional()
+        private readonly accountBudgetGuard?: AccountBudgetGuardService,
     ) {}
 
     async generateItems(
@@ -197,6 +205,7 @@ export class WorkGenerationService {
         // Require editor role to generate/update items
         const access = await this.ownershipService.ensureCanEdit(workId, user.id);
         this.ensureNotRepositoryWork(access.work);
+        await this.accountBudgetGuard?.assertCanSpend(user.id);
         const triggerContext = this.resolveContext(context);
         const scopeOptions = { userId: user.id, workId };
 
@@ -255,6 +264,7 @@ export class WorkGenerationService {
         // Require editor role to generate/update items
         const { work } = await this.ownershipService.ensureCanEdit(workId, user.id);
         this.ensureNotRepositoryWork(work);
+        await this.accountBudgetGuard?.assertCanSpend(user.id);
 
         const triggerContext = this.resolveContext(context);
         const startedAt = await this.claimStart(work);
@@ -1159,6 +1169,21 @@ Only include image URLs that are absolute URLs (starting with http).`;
             // Handle sync for works imported from a separate source repository.
             if (work?.sourceRepository && supportsWorkSourceSync(work.sourceRepository.type)) {
                 return await this.runScheduledSync(work, user, schedule);
+            }
+
+            // Like a paused Work: the account's own cap is its owner's decision, not a failure.
+            const accountBudget = await this.accountBudgetGuard?.summarize(user.id);
+            if (accountBudget?.blocked) {
+                const reason = toAccountBudgetExceeded(accountBudget).message;
+                await this.workScheduleService.finalizeScheduleRun(schedule.id, {
+                    status: 'skipped',
+                    reason,
+                });
+                return {
+                    slug: work?.slug ?? schedule.workId,
+                    status: 'skipped',
+                    message: reason,
+                };
             }
 
             const updateDto: UpdateItemsGeneratorDto = {

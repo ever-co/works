@@ -5538,7 +5538,7 @@
                     },
                     "accountBudgets": {
                         "title": "Budżety dla całego konta",
-                        "description": "Opcjonalny pułap łącznych wydatków na wszystkie Works, Pomysły i Misje na Twoim koncie w każdym miesiącu kalendarzowym. Gdy jest włączony i zostanie osiągnięty, platforma wstrzymuje generowanie Pomysłów i automatyczne budowanie do następnego cyklu (lub przechodzi w przekroczenie limitu, jeśli jest dozwolone)."
+                        "description": "Opcjonalny pułap łącznych wydatków na wszystkie Works, Pomysły i Misje na Twoim koncie w każdym miesiącu kalendarzowym. Otrzymujesz powiadomienie przy 80% i przy 100%. Jeśli przekroczenie nie jest dozwolone, po osiągnięciu limitu wywołania AI, generowanie Pomysłów, automatyczne budowanie i uruchomienia agentów w chmurze zatrzymują się do następnego miesiąca lub do podniesienia limitu."
                     }
                 },
                 "fields": {
@@ -13833,6 +13833,11 @@
                 "sending": "Wysyłanie…",
                 "budgetRefused": "{agent} nie odpowiedział: osiągnięto limit wydatków agenta na ten okres.",
                 "openCaps": "Otwórz limity"
+            },
+            "accountBudget": {
+                "stopped": "Twoje konto osiągnęło miesięczny limit wydatków {cap}, więc wywołania AI są wstrzymane do następnego miesiąca. Aby kontynuować teraz, podnieś limit lub zezwól na jego przekroczenie.",
+                "openSetting": "Otwórz budżety konta",
+                "noReply": "{agent} nie odpowiedział: Twoje konto osiągnęło miesięczny limit wydatków."
             },
             "panel": {
                 "back": "Wstecz",

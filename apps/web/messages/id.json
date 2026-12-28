@@ -5538,7 +5538,7 @@
                     },
                     "accountBudgets": {
                         "title": "Anggaran seluruh akun",
-                        "description": "Batas atas opsional untuk total pengeluaran di setiap Work, Ide, dan Misi di akun Anda setiap bulan kalender. Jika diaktifkan dan tercapai, platform menjeda pembuatan Ide dan build otomatis hingga siklus berikutnya (atau lanjut dengan kelebihan pemakaian jika diizinkan)."
+                        "description": "Batas atas opsional untuk total pengeluaran di setiap Work, Ide, dan Misi di akun Anda setiap bulan kalender. Anda mendapat notifikasi pada 80% dan pada 100%. Jika kelebihan pemakaian tidak diizinkan, panggilan AI, pembuatan Ide, build otomatis, dan run agen di cloud berhenti di batas hingga bulan berikutnya atau hingga Anda menaikkannya."
                     }
                 },
                 "fields": {
@@ -13833,6 +13833,11 @@
                 "sending": "Mengirim…",
                 "budgetRefused": "{agent} tidak membalas: batas pengeluaran agen untuk periode ini tercapai.",
                 "openCaps": "Buka batas"
+            },
+            "accountBudget": {
+                "stopped": "Akun Anda mencapai batas pengeluaran bulanan sebesar {cap}, jadi panggilan AI dihentikan hingga bulan depan. Untuk melanjutkan sekarang, naikkan batas atau izinkan kelebihan pemakaian.",
+                "openSetting": "Buka anggaran seluruh akun",
+                "noReply": "{agent} tidak membalas: akun Anda mencapai batas pengeluaran bulanannya."
             },
             "panel": {
                 "back": "Kembali",

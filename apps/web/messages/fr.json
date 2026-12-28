@@ -5779,7 +5779,7 @@
                     },
                     "accountBudgets": {
                         "title": "Budgets à l’échelle du compte",
-                        "description": "Plafond facultatif des dépenses totales de tous les Works, Idées et Missions de votre compte, par mois civil. Lorsqu’il est activé et atteint, la plateforme suspend la génération d’Idées et la construction automatique jusqu’au cycle suivant (ou passe en dépassement, si c’est autorisé)."
+                        "description": "Plafond facultatif des dépenses totales de tous les Works, Idées et Missions de votre compte, par mois civil. Vous recevez une notification à 80 % et à 100 %. Si le dépassement n’est pas autorisé, les appels à l’IA, la génération d’Idées, la construction automatique et les exécutions d’agents dans le cloud s’arrêtent au plafond, jusqu’au mois suivant ou jusqu’à ce que vous le releviez."
                     }
                 },
                 "fields": {
@@ -14073,6 +14073,11 @@
                 "sending": "Envoi…",
                 "budgetRefused": "{agent} n'a pas répondu : le plafond de dépenses de l'agent pour cette période est atteint.",
                 "openCaps": "Ouvrir les plafonds"
+            },
+            "accountBudget": {
+                "stopped": "Votre compte a atteint son plafond de dépenses mensuel de {cap} : les appels à l’IA sont arrêtés jusqu’au mois prochain. Pour continuer maintenant, relevez le plafond ou autorisez le dépassement.",
+                "openSetting": "Ouvrir les budgets du compte",
+                "noReply": "{agent} n’a pas répondu : votre compte a atteint son plafond de dépenses mensuel."
             },
             "panel": {
                 "back": "Retour",

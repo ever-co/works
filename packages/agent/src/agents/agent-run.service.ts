@@ -5,6 +5,11 @@ import { ownershipScopeOf, type OwnershipScope } from '../database/ownership-sco
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { AgentRunRepository } from '../database/repositories/agent-run.repository';
 import { AgentRunLogRepository } from '../database/repositories/agent-run-log.repository';
+import {
+    AccountBudgetGuardService,
+    toAccountBudgetExceeded,
+} from '../budgets/account-budget-guard.service';
+import type { UserBudgetSummary } from '../budgets/budget.service';
 import { AgentBudgetRepository } from '../database/repositories/agent-budget.repository';
 import { PluginUsageRepository } from '../database/repositories/plugin-usage.repository';
 import {
@@ -225,6 +230,10 @@ export interface AgentRunBudgetCheck {
     capCents: number | null;
     periodStart: Date;
     periodEnd: Date;
+    /** Set when the owner's account-wide cap refused the run, never the Agent's own budget. */
+    scope?: 'account';
+    /** Why the account-wide cap refused, and where it is raised, in words for its owner. */
+    message?: string;
 }
 
 export interface AgentRunExecuteResult {
@@ -395,6 +404,8 @@ export class AgentRunService {
         // Unbound: a run gets the ids of its Mission, Idea or Work, not what they are about.
         @Optional()
         private readonly scopeDescriptions?: RunScopeDescriptionService,
+        // Unbound: only the Agent's own budget is checked.
+        @Optional() private readonly accountBudgetGuard?: AccountBudgetGuardService,
     ) {}
 
     /** APW-08 T43 — the evolve-loop events over the App Works sanitizer (built on first use). */
@@ -492,13 +503,16 @@ export class AgentRunService {
         // 1. Pre-flight budget check.
         const budgetCheck = await this.checkBudget(agent);
         if (!budgetCheck.allowed) {
-            await this.runs.markFailed(context.runId, 'Budget exceeded');
+            const isAccountStop = budgetCheck.scope === 'account';
+            await this.runs.markFailed(context.runId, budgetCheck.message ?? 'Budget exceeded');
             await this.runLogs
                 .append({
                     runId: context.runId,
                     level: 'ERROR',
                     step: 'budget',
-                    message: `Budget exceeded — ${budgetCheck.currentSpendCents}/${budgetCheck.capCents ?? '?'} cents in period.`,
+                    message:
+                        budgetCheck.message ??
+                        `Budget exceeded — ${budgetCheck.currentSpendCents}/${budgetCheck.capCents ?? '?'} cents in period.`,
                     metadata: {
                         currentSpendCents: budgetCheck.currentSpendCents,
                         capCents: budgetCheck.capCents,
@@ -507,11 +521,15 @@ export class AgentRunService {
                     },
                 })
                 .catch(() => undefined);
-            await this.logActivity({
-                userId: agent.userId,
-                agentId: agent.id,
-                actionType: ActivityActionType.AGENT_BUDGET_EXCEEDED,
-            });
+            // The feed line says the AGENT reached its limit: untrue for the account's cap,
+            // which its owner is told about once by a notification.
+            if (!isAccountStop) {
+                await this.logActivity({
+                    userId: agent.userId,
+                    agentId: agent.id,
+                    actionType: ActivityActionType.AGENT_BUDGET_EXCEEDED,
+                });
+            }
             return { runId: context.runId, status: 'budget-blocked', budgetCheck };
         }
 
@@ -2325,6 +2343,9 @@ export class AgentRunService {
      * `reason: 'unevaluable'` rather than waved through as "0 spent".
      */
     async checkBudget(agent: Agent): Promise<AgentRunBudgetCheck> {
+        const accountStop = await this.checkAccountBudget(agent);
+        if (accountStop) return accountStop;
+
         const budget = await this.budgets.findByAgentId(agent.id).catch(() => null);
         if (!budget) {
             return {
@@ -2401,6 +2422,45 @@ export class AgentRunService {
             capCents,
             periodStart,
             periodEnd,
+        };
+    }
+
+    /**
+     * The owner's account-wide cap holds for every Agent, also one without a budget
+     * of its own. `null` when it does not stop this run.
+     */
+    private async checkAccountBudget(agent: Agent): Promise<AgentRunBudgetCheck | null> {
+        if (!this.accountBudgetGuard) return null;
+        let summary: UserBudgetSummary | null;
+        try {
+            summary = await this.accountBudgetGuard.summarize(agent.userId);
+        } catch (err) {
+            const reason = err instanceof Error ? err.message : String(err);
+            this.logger.warn(
+                `Agent ${agent.id}: the account-wide spend could not be read (refusing the run): ${reason}`,
+            );
+            return {
+                allowed: false,
+                reason: 'unevaluable',
+                scope: 'account',
+                message:
+                    'The spend of your account could not be read and its monthly cap forbids overage, so no run was started. Try again in a few minutes.',
+                currentSpendCents: 0,
+                capCents: null,
+                periodStart: getCurrentPeriodStart('month', new Date(), 1),
+                periodEnd: getNextPeriodStart('month', new Date(), 1),
+            };
+        }
+        if (!summary?.blocked) return null;
+        return {
+            allowed: false,
+            reason: 'over-cap',
+            scope: 'account',
+            message: toAccountBudgetExceeded(summary).message,
+            currentSpendCents: summary.currentSpendCents,
+            capCents: summary.capCents,
+            periodStart: new Date(summary.periodStart),
+            periodEnd: new Date(summary.periodEnd),
         };
     }
 

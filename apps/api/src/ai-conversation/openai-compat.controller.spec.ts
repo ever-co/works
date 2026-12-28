@@ -16,6 +16,7 @@ import {
     DemoQuotaExceededError,
     DemoRateLimitedError,
 } from '@ever-works/agent/demo';
+import { BudgetExceededException } from '@ever-works/agent/budgets';
 import { OpenAiCompatController } from './openai-compat.controller';
 import { OpenAiCompatService } from './openai-compat.service';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
@@ -127,6 +128,31 @@ describe('OpenAiCompatController', () => {
         expect(res.setHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
         expect(res.json).toHaveBeenCalledWith(result);
         expect(service.handleStreamingCompletion).not.toHaveBeenCalled();
+    });
+
+    it('answers 402 with the cap when the account reached its monthly cap', async () => {
+        const refusal = new BudgetExceededException({
+            workId: null,
+            scope: 'account',
+            currentSpendCents: 5_012,
+            capCents: 5_000,
+            currency: 'usd',
+            resetsAt: '2026-11-01T00:00:00.000Z',
+        });
+        service.handleCompletion.mockRejectedValue(refusal);
+
+        await controller.chatCompletions(
+            auth,
+            undefined,
+            undefined,
+            { messages: [] } as never,
+            res,
+        );
+
+        expect(res.status).toHaveBeenCalledWith(402);
+        expect(res.json).toHaveBeenCalledWith({
+            error: expect.objectContaining({ capCents: 5_000 }),
+        });
     });
 
     it('treats missing stream flag as non-streaming', async () => {

@@ -5538,7 +5538,7 @@
                     },
                     "accountBudgets": {
                         "title": "Hesap geneli bütçeler",
-                        "description": "Her takvim ayında hesabınızdaki tüm Work, Fikir ve Misyonlardaki toplam harcama için isteğe bağlı üst sınır. Etkinleştirildiğinde ve sınıra ulaşıldığında platform, bir sonraki döngüye kadar Fikir oluşturmayı ve otomatik oluşturmayı duraklatır (izin verildiyse limit aşımıyla devam eder)."
+                        "description": "Her takvim ayında hesabınızdaki tüm Work, Fikir ve Misyonlardaki toplam harcama için isteğe bağlı üst sınır. %80 ve %100 seviyelerinde bildirim alırsınız. Limit aşımına izin verilmediyse limite ulaşıldığında AI çağrıları, Fikir oluşturma, otomatik oluşturma ve buluttaki ajan çalıştırmaları bir sonraki aya kadar veya siz limiti yükseltene kadar durur."
                     }
                 },
                 "fields": {
@@ -13833,6 +13833,11 @@
                 "sending": "Gönderiliyor…",
                 "budgetRefused": "{agent} yanıt vermedi: ajanın bu dönemki harcama limitine ulaşıldı.",
                 "openCaps": "Limitleri aç"
+            },
+            "accountBudget": {
+                "stopped": "Hesabınız {cap} tutarındaki aylık harcama limitine ulaştı, bu nedenle AI çağrıları gelecek aya kadar durduruldu. Şimdi devam etmek için limiti yükseltin veya aşılmasına izin verin.",
+                "openSetting": "Hesap geneli bütçeleri aç",
+                "noReply": "{agent} yanıt vermedi: hesabınız aylık harcama limitine ulaştı."
             },
             "panel": {
                 "back": "Geri",

@@ -46,6 +46,9 @@ jest.mock('@src/subscriptions', () => ({
 jest.mock('@src/notifications', () => ({
     NotificationsModule: class NotificationsModule {},
 }));
+jest.mock('@src/budgets/budgets.module', () => ({
+    BudgetsModule: class BudgetsModule {},
+}));
 
 // Provider classes — replace with empty shells so the metadata still records
 // the right class identities without dragging in the full implementations.
@@ -199,7 +202,7 @@ const meta = (key: string): unknown[] => Reflect.getMetadata(key, WorkModule) ??
 
 describe('WorkModule', () => {
     describe('imports', () => {
-        it('imports the documented 15-module set (DatabaseModule + 6 generator/feature modules + Subscriptions/Notifications/CommunityPr/ComparisonGenerator/TemplateCatalog/AppWorksModule + ActivityLogModule + DomainEventsModule)', () => {
+        it('imports the documented 16-module set (DatabaseModule + 6 generator/feature modules + Subscriptions/Notifications/CommunityPr/ComparisonGenerator/TemplateCatalog/AppWorksModule + ActivityLogModule + DomainEventsModule + BudgetsModule)', () => {
             const imports = meta('imports') as Array<{ name?: string }>;
             const names = imports.map((m) => m?.name).filter(Boolean) as string[];
 
@@ -228,10 +231,13 @@ describe('WorkModule', () => {
                     // EW-P1-1 B2: provides the `DomainEventPublisher` the work
                     // services record `work.*` domain events through.
                     'DomainEventsModule',
+                    // Provides `AccountBudgetGuardService`: a generation of an account
+                    // stopped at its own monthly cap is refused before it starts.
+                    'BudgetsModule',
                 ]),
             );
             // Pin the count too — silent additions break this regression guard.
-            expect(imports).toHaveLength(15);
+            expect(imports).toHaveLength(16);
         });
 
         it('does NOT import PluginsModule directly (it is registered globally via forRoot at the app root, per JSDoc)', () => {

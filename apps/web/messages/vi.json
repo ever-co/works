@@ -5538,7 +5538,7 @@
                     },
                     "accountBudgets": {
                         "title": "Ngân sách toàn tài khoản",
-                        "description": "Hạn mức tùy chọn cho tổng chi tiêu của mọi Work, Ý tưởng và Sứ mệnh trong tài khoản của bạn mỗi tháng dương lịch. Khi được bật và chạm hạn mức, nền tảng sẽ tạm dừng việc tạo Ý tưởng và tự động dựng cho đến chu kỳ tiếp theo (hoặc tiếp tục vượt hạn mức nếu được cho phép)."
+                        "description": "Hạn mức tùy chọn cho tổng chi tiêu của mọi Work, Ý tưởng và Sứ mệnh trong tài khoản của bạn mỗi tháng dương lịch. Bạn nhận thông báo ở mức 80% và 100%. Nếu không cho phép vượt hạn mức, khi chạm hạn mức thì các lệnh gọi AI, việc tạo Ý tưởng, tự động dựng và các lượt chạy Agent trên đám mây sẽ dừng đến tháng sau hoặc đến khi bạn tăng hạn mức."
                     }
                 },
                 "fields": {
@@ -13833,6 +13833,11 @@
                 "sending": "Đang gửi…",
                 "budgetRefused": "{agent} không trả lời: đã đạt hạn mức chi tiêu của Agent cho kỳ này.",
                 "openCaps": "Mở hạn mức"
+            },
+            "accountBudget": {
+                "stopped": "Tài khoản của bạn đã chạm hạn mức chi tiêu hằng tháng {cap}, nên các lệnh gọi AI dừng đến tháng sau. Để tiếp tục ngay, hãy tăng hạn mức hoặc cho phép vượt hạn mức.",
+                "openSetting": "Mở ngân sách toàn tài khoản",
+                "noReply": "{agent} không trả lời: tài khoản của bạn đã chạm hạn mức chi tiêu hằng tháng."
             },
             "panel": {
                 "back": "Quay lại",

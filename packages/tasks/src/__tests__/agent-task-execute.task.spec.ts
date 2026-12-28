@@ -1195,6 +1195,30 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
                 });
             });
 
+            it("a stop at the account's own cap names that cap, in the thread and in the decision", async () => {
+                const accountSentence =
+                    'Your account reached its monthly spending cap of $50.00 (spent $51.20). Raise the cap or allow overage in Settings.';
+                useIterateFixture(3);
+                gateRunner.runChecks.mockResolvedValue(RED_RESULT);
+                runner.checkBudget.mockResolvedValue({
+                    allowed: false,
+                    reason: 'over-cap',
+                    scope: 'account',
+                    message: accountSentence,
+                });
+
+                await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                expect(runner.execute).toHaveBeenCalledTimes(1);
+                const chatBody = taskChat.post.mock.calls[0][1].body;
+                expect(chatBody).toContain(accountSentence);
+                expect(chatBody).not.toContain("Agent's budget cap");
+                const escalation = escalations.record.mock.calls[0][0];
+                expect(escalation.reasonCode).toBe('budget-stop');
+                expect(escalation.decisionNeeded).toContain(accountSentence);
+                expect(escalation.decisionNeeded).not.toContain("Agent's budget cap");
+            });
+
             it('an unreachable budget check fails OPEN to the attempt cap (never a phantom over-budget)', async () => {
                 useIterateFixture(2);
                 taskWorkspace.finalizeRun.mockResolvedValue({ outcome: 'pr-opened', prNumber: 5 });
