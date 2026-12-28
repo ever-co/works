@@ -15,6 +15,7 @@ const actions = vi.hoisted(() => ({
 }));
 vi.mock('@/app/actions/workspace-backup', () => actions);
 vi.mock('next/navigation', () => ({ usePathname: () => '/settings/data' }));
+vi.mock('@/i18n/navigation', () => ({ Link: () => null, usePathname: () => '/settings/data' }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() } }));
 
 import { WorkspaceBackupCard } from './WorkspaceBackupCard';
