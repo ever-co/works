@@ -101,8 +101,27 @@ export class ComposioTriggersController {
             connectedAccountId: body.composioConnectedAccountId,
             config: body.config ?? undefined,
         });
-        const row = await this.triggers.create(auth.userId, triggerId, body);
+        const row = await this.saveTrigger(auth.userId, triggerId, body);
         return toDto(row);
+    }
+
+    /**
+     * A trigger without a row would stay enabled on Composio with nobody here who can delete it. Of
+     * two requests at once Composio may give both the same trigger, so one that has a row stays.
+     */
+    private async saveTrigger(
+        userId: string,
+        triggerId: string,
+        body: CreateComposioTriggerDto,
+    ): Promise<ComposioTriggerSubscription> {
+        try {
+            return await this.triggers.create(userId, triggerId, body);
+        } catch (error) {
+            const saved = await this.triggers.findByComposioTriggerId(triggerId);
+            if (!saved) await this.composio.deleteTrigger(userId, triggerId);
+            await this.triggers.assertEventIsFree(userId, body);
+            throw error;
+        }
     }
 
     @Delete('triggers/:id')

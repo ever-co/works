@@ -117,6 +117,45 @@ describe('ComposioTriggersController', () => {
         });
     });
 
+    describe('create, when the row cannot be saved', () => {
+        const body = {
+            toolkitSlug: 'GMAIL',
+            triggerSlug: 'GMAIL_NEW_EMAIL',
+            composioConnectedAccountId: 'ca_1',
+        };
+        const failure = new Error('not saved');
+
+        beforeEach(() => {
+            composio.createTrigger.mockResolvedValue({ triggerId: 'tg_new' });
+            triggers.create.mockRejectedValue(failure);
+            triggers.findByComposioTriggerId.mockResolvedValue(null);
+        });
+
+        it('takes the trigger away from Composio again', async () => {
+            await expect(controller.create(auth, body)).rejects.toBe(failure);
+
+            expect(composio.deleteTrigger).toHaveBeenCalledWith('user-1', 'tg_new');
+        });
+
+        it('answers the second of two requests at once that the event has a trigger', async () => {
+            triggers.assertEventIsFree
+                .mockResolvedValueOnce(undefined)
+                .mockRejectedValueOnce(new ConflictException());
+
+            await expect(controller.create(auth, body)).rejects.toBeInstanceOf(ConflictException);
+
+            expect(composio.deleteTrigger).toHaveBeenCalledWith('user-1', 'tg_new');
+        });
+
+        it('leaves the trigger alone that the other request has saved', async () => {
+            triggers.findByComposioTriggerId.mockResolvedValue({ id: 'sub-1' } as never);
+
+            await expect(controller.create(auth, body)).rejects.toBe(failure);
+
+            expect(composio.deleteTrigger).not.toHaveBeenCalled();
+        });
+    });
+
     describe('trigger types', () => {
         it('lists the events of the toolkit with the fields they need', async () => {
             composio.listTriggerTypes.mockResolvedValue([
