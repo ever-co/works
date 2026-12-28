@@ -137,7 +137,7 @@ export function MemberRow({
                             onClick={() => setLeaveOpen(true)}
                             aria-label={tLeave('action')}
                             title={tLeave('action')}
-                            className="gap-2 text-danger hover:text-danger hover:bg-danger/10"
+                            className="gap-2 px-2 text-danger hover:text-danger hover:bg-danger/10 sm:px-3"
                         >
                             <LogOut className="w-4 h-4 rtl:-scale-x-100" />
                             <span className="hidden sm:inline">{tLeave('action')}</span>
