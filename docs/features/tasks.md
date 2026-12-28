@@ -288,6 +288,8 @@ Each person asked to approve a Task gets a notification when it moves to **In re
 
 A Task belongs to its owner (its **`userId`**), who can read, edit and move it. In an Organization, its visibility also lets its participants, its Team or Work members, or the whole Organization read it (the **Shared with me** and **Organization** tabs). Its user assignees, approvers and reviewers may also move it; other readers get _"Only the owner and the assignees, approvers and reviewers of a Task can move it."_ A Task you cannot read reads as _not found_ rather than _forbidden_.
 
+Whoever can read a Task also reads its parts: the chat, the people, the linked Tasks, the checks, the sub-tasks they can read themselves, and the names of its files. What it cost, its code changes and its delivery belong to the Work, so these are for the owner of the Task and the members of its Work, as is opening a file. Every other reader is told so on the page, and the **Cost** section is left out. A sub-task you cannot read is not in the list and not in its counts. Changing a part, such as adding a sub-task or a file, stays with the owner.
+
 That column is who the Task **belongs to**, which is a different field from who raised it. A Task an Agent creates through its own tool is recorded as agent-created but still belongs to that Agent's owner, and is reachable only by them.
 
 Agents move Tasks too, as part of a run, and that is the one case with an extra gate: the red-gate refusal above only applies when the mover is an Agent.
