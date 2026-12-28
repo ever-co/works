@@ -1759,10 +1759,10 @@ export class TasksService {
 
     /** The first Team of a Task is on its row, which the copy already has; the others are not. */
     private async copyExtraTeams(userId: string, fromId: string, toId: string): Promise<void> {
-        const state = await this.visibility?.getState('task', fromId);
-        const teamIds = state?.teamIds ?? [];
-        if (teamIds.length <= 1) return;
         try {
+            const state = await this.visibility?.getState('task', fromId);
+            const teamIds = state?.teamIds ?? [];
+            if (teamIds.length <= 1) return;
             await this.visibility?.setTeams('task', toId, teamIds, userId);
         } catch (err) {
             this.logger.warn(`Task ${toId}: its remaining Teams could not be attached: ${err}`);

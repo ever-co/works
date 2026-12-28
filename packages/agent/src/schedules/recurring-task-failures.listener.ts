@@ -20,6 +20,7 @@ import {
 } from '../notifications/notification.service';
 import { withTaskTitle } from '../tasks-domain/task-activity-details';
 import { isAgentReviewRunScope } from '../tasks-domain/task-agent-review';
+import { isFleetSessionScheduleTask } from '../tasks-domain/task-session-schedule.port';
 import { sanitizeDescription } from '../utils/sanitize.util';
 import { redactSecrets } from '../utils/secret-scan';
 import {
@@ -31,17 +32,22 @@ const LAST_ERROR_MAX_CHARS = 500;
 
 export type FireOutcome = 'worked' | 'failed' | 'unknown';
 
-type EndedRun = Pick<
-    AgentRun,
-    'status' | 'triggerKind' | 'delegationScope' | 'attentionReason' | 'taskId'
->;
+type EndedRun = Pick<AgentRun, 'status' | 'delegationScope' | 'attentionReason'>;
+
+/**
+ * A schedule's fire works through a `task` run or, for an Agent-session schedule on a computer,
+ * a `session` run. A session somebody opens on any other Task is their own work, not a fire.
+ */
+function isRunOfFire(run: Pick<AgentRun, 'triggerKind'>, fire: Pick<Task, 'labels'>): boolean {
+    if (run.triggerKind === 'session') return isFleetSessionScheduleTask(fire);
+    return run.triggerKind === 'task';
+}
 
 /**
  * What an ended run says about the fire that started it. A cancelled run, a run the sweeper parked
  * because it went silent, and a run that only reviewed the result say nothing about the schedule.
  */
 export function fireOutcomeOf(run: EndedRun): FireOutcome {
-    if (run.triggerKind !== 'task' || !run.taskId) return 'unknown';
     if (isAgentReviewRunScope(run.delegationScope)) return 'unknown';
     if (run.status === 'failed') return 'failed';
     if (run.status !== 'completed') return 'unknown';
@@ -85,6 +91,7 @@ export class RecurringTaskFailuresListener {
         const fire = await this.tasks.findById(run.taskId);
         const templateId = fire?.parentRecurringTaskId;
         if (!fire || !templateId) return;
+        if (!isRunOfFire(run, fire)) return;
 
         if (outcome === 'worked') {
             await this.tasks.clearRecurrenceFailures(templateId);

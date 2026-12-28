@@ -28,11 +28,6 @@ export type ScheduleOwnerType =
 
 export type ScheduleStatus = 'active' | 'paused' | 'disabled' | 'error' | 'ended';
 
-/**
- * One unified schedule row returned by `GET /api/schedules`. Mirrors the
- * agent-side `ScheduleView` (kept as a local interface, matching the
- * `ActivityLogEntry` convention in `lib/api/activity-log.ts`).
- */
 /** The failures in a row of a recurring Task, as the row shows them. */
 export interface ScheduleFailures {
     streak: number;
@@ -42,6 +37,11 @@ export interface ScheduleFailures {
     pausesAfter: number;
 }
 
+/**
+ * One unified schedule row returned by `GET /api/schedules`. Mirrors the
+ * agent-side `ScheduleView` (kept as a local interface, matching the
+ * `ActivityLogEntry` convention in `lib/api/activity-log.ts`).
+ */
 export interface ScheduleEntry {
     id: string;
     sourceType: ScheduleSourceType;
