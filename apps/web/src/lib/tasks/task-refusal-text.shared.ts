@@ -12,6 +12,9 @@ const REFUSAL_TEXT_KEYS = {
     TASK_APPROVAL_NOT_ASKED: 'approvalNotAsked',
     TASK_REVIEW_NOT_ASKED: 'reviewNotAsked',
     TASK_NOT_IN_REVIEW: 'notInReview',
+    TASK_REVIEW_LIMIT_REACHED: 'reviewLimitReached',
+    TASK_REVIEW_NOT_POSSIBLE: 'reviewNotPossible',
+    TASK_REVIEW_TRY_LATER: 'reviewTryLater',
 } as const satisfies Partial<Record<TaskRefusalCode, string>>;
 
 type KnownRefusalCode = keyof typeof REFUSAL_TEXT_KEYS;

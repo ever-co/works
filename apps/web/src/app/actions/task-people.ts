@@ -75,6 +75,14 @@ export async function answerTaskReviewAction(
     return resultOf(taskPeopleAPI.answerReview(taskId, answer));
 }
 
+export async function retryAgentReviewAction(
+    taskId: string,
+    reviewId: string,
+): Promise<TaskPeopleResult> {
+    await requireUser();
+    return resultOf(taskPeopleAPI.retryAgentReview(taskId, reviewId));
+}
+
 type NamedUser = Pick<OrgUser, 'id' | 'username' | 'email'>;
 
 /** A Task outside an Organization is personal: its owner is the only person the API accepts. */
