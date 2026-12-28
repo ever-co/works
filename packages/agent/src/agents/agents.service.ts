@@ -558,7 +558,8 @@ export class AgentsService {
         ownershipScope?: OwnershipScope,
     ): Promise<AgentDto> {
         try {
-            return await this.getOne(userId, id, ownershipScope);
+            const own = await this.getOne(userId, id, ownershipScope);
+            return { ...own, viewerCanManage: true };
         } catch (error) {
             if (
                 !(error instanceof NotFoundException) ||
@@ -578,7 +579,7 @@ export class AgentsService {
                 ownershipScope,
             );
             if (!shared) throw error;
-            return toAgentDto(shared);
+            return { ...toAgentDto(shared), viewerCanManage: false };
         }
     }
 
