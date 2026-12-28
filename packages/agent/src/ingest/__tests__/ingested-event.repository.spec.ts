@@ -48,6 +48,7 @@ describe('IngestedEventRepository', () => {
             andWhere: jest.fn(() => qb),
             groupBy: jest.fn(() => qb),
             orderBy: jest.fn(() => qb),
+            addOrderBy: jest.fn(() => qb),
             take: jest.fn(() => qb),
             limit: jest.fn(() => qb),
             getMany: jest.fn(async () => []),

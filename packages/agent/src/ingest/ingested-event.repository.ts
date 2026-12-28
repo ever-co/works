@@ -180,6 +180,10 @@ export class IngestedEventRepository {
      * starvation-free: draining an owner advances their minimum, so every
      * other owner's minimum becomes comparatively older and they rank in
      * on a later tick.
+     *
+     * Owners with nothing but history left come last. Their rows are the
+     * oldest by far and take days to drain, so a few of them would else
+     * keep everybody with something new out of the batch.
      */
     private async findOwnersWithUnprocessed(limit: number): Promise<string[]> {
         const rows = await this.repository
@@ -187,7 +191,8 @@ export class IngestedEventRepository {
             .select('event.userId', 'userId')
             .where('event.processedAt IS NULL')
             .groupBy('event.userId')
-            .orderBy('MIN(event.occurredAt)', 'ASC')
+            .orderBy('MIN(CASE WHEN event.isHistory THEN 1 ELSE 0 END)', 'ASC')
+            .addOrderBy('MIN(event.occurredAt)', 'ASC')
             .limit(limit)
             .getRawMany<{ userId: string }>();
         return rows.map((row) => row.userId).filter((userId): userId is string => Boolean(userId));
