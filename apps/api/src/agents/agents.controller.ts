@@ -20,6 +20,7 @@ import {
     Put,
     Query,
     Req,
+    ServiceUnavailableException,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
@@ -39,6 +40,8 @@ import {
     AgentStatus,
     AGENT_RUN_CANCELLER,
     type AgentRunCanceller,
+    ContextBudgetService,
+    type ContextLoadReport,
     QUEUED_REASON_AGENT_PAUSED,
     RunDispatchGateService,
     RunSteeringService,
@@ -46,6 +49,8 @@ import {
     type AgentDto,
     type AgentExportEnvelope,
     type AgentFileName,
+    type AgentFileVersionPage,
+    type RestoredAgentFile,
     type AgentHeartbeatTrigger,
     type AgentImportConflictMode,
     type AgentImportResult,
@@ -92,6 +97,7 @@ import {
     AssignTaskToAgentDto,
     CreateAgentDto,
     CreateAgentFromTemplateDto,
+    ListAgentFileVersionsQueryDto,
     ListAgentHeldQueryDto,
     ListAgentRunsQueryDto,
     ListAgentsQueryDto,
@@ -122,8 +128,9 @@ import type { AgentRun, AgentRunLog } from '@ever-works/agent/entities';
  *   POST   /api/agents/:id/targets  assign an Agent to a Mission/Idea/Work
  *   DELETE /api/agents/:id/targets/:targetType/:targetId   unassign it
  *
- * Runtime endpoints (`/run-now`, `/dry-run`, `/export`, `/import`,
- * `/files/:name`, `/runs`, `/skills`, `/budget`) land in later phases.
+ * Runtime endpoints (`/run-now`, `/export`, `/import`, `/files/:name`,
+ * `/runs`, `/skills`, `/budget`) land in later phases. `/dry-run` has its own
+ * controller, `AgentPromptPreviewController`.
  *
  * Rate limits per `agents/plan.md §7.1`:
  *   - POST     /agents         30/min/user
@@ -366,6 +373,8 @@ export class AgentsController {
         private readonly halt?: AgentHaltService,
         @Optional()
         private readonly identity?: AgentIdentityService,
+        @Optional()
+        private readonly contextBudget?: ContextBudgetService,
     ) {}
 
     @Get()
@@ -382,7 +391,7 @@ export class AgentsController {
             {
                 view: normalizeRecordListView(query.view),
                 scope: query.scope,
-                status: query.status,
+                status: query.status ?? query.statuses,
                 missionId: query.missionId,
                 ideaId: query.ideaId,
                 workId: query.workId,
@@ -1326,7 +1335,7 @@ export class AgentsController {
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
         @Param('name') name: string,
-        @Body() body: { body: string; expectedHash?: string },
+        @Body() body: { body: string; expectedHash?: string; keepReplaced?: boolean },
     ): Promise<{ newHash: string }> {
         this.assertValidFileName(name);
         await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
@@ -1339,7 +1348,106 @@ export class AgentsController {
             name: name as AgentFileName,
             body: body.body,
             expectedHash: body.expectedHash,
+            keepReplaced: body.keepReplaced,
         });
+    }
+
+    @Get(':id/files/:name/revisions')
+    @ApiOperation({
+        summary: 'List the earlier versions of one Agent definition file, newest first',
+    })
+    @HttpCode(HttpStatus.OK)
+    async listFileVersions(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('name') name: string,
+        @Query() query: ListAgentFileVersionsQueryDto,
+    ): Promise<AgentFileVersionPage> {
+        this.assertValidFileName(name);
+        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
+        return this.files.listVersions(auth.userId, id, name as AgentFileName, query);
+    }
+
+    @Get(':id/files/:name/revisions/:revisionId')
+    @ApiOperation({ summary: 'Read the text of one version of an Agent definition file' })
+    @HttpCode(HttpStatus.OK)
+    async readFileVersion(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('name') name: string,
+        @Param('revisionId', ParseUUIDPipe) revisionId: string,
+    ): Promise<{ id: string; savedAt: string; body: string }> {
+        this.assertValidFileName(name);
+        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
+        return this.files.readVersion(auth.userId, id, name as AgentFileName, revisionId);
+    }
+
+    @Post(':id/files/:name/revisions')
+    @ApiOperation({
+        summary:
+            'Keep a text among the versions of an Agent definition file without making it the current one',
+    })
+    @HttpCode(HttpStatus.CREATED)
+    @Throttle({ long: { limit: 60, ttl: 60_000 } })
+    async keepFileVersion(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('name') name: string,
+        @Body() body: { body: string },
+    ): Promise<{ kept: true }> {
+        this.assertValidFileName(name);
+        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
+        if (typeof body?.body !== 'string') {
+            throw new BadRequestException('Request body must include a string `body` field.');
+        }
+        return this.files.keepVersionAside({
+            userId: auth.userId,
+            agentId: id,
+            name: name as AgentFileName,
+            body: body.body,
+        });
+    }
+
+    @Post(':id/files/:name/revisions/:revisionId/restore')
+    @ApiOperation({
+        summary:
+            'Make an earlier version the text of an Agent definition file again. The text it replaces stays among the versions.',
+    })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 60, ttl: 60_000 } })
+    async restoreFileVersion(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('name') name: string,
+        @Param('revisionId', ParseUUIDPipe) revisionId: string,
+    ): Promise<RestoredAgentFile> {
+        this.assertValidFileName(name);
+        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
+        return this.files.restoreVersion({
+            userId: auth.userId,
+            agentId: id,
+            name: name as AgentFileName,
+            versionId: revisionId,
+        });
+    }
+
+    @Get(':id/context-load')
+    @ApiOperation({
+        summary:
+            'How much of each section an Agent reads in a scheduled run, measured from the saved texts. Starts no run.',
+    })
+    @HttpCode(HttpStatus.OK)
+    async readContextLoad(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+    ): Promise<ContextLoadReport> {
+        await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
+        if (!this.contextBudget) {
+            throw new ServiceUnavailableException(
+                'The Agent could not be measured right now. Try again in a moment.',
+            );
+        }
+        return this.contextBudget.report(auth.userId, id);
     }
 
     private assertValidFileName(name: string): void {
@@ -1355,15 +1463,19 @@ export class AgentsController {
     @Get(':id/export')
     @ApiOperation({
         summary:
-            'Export one Agent as a JSON envelope (identity, files, runtime, avatar, skill bindings, budget).',
+            'Export one Agent as a JSON envelope (identity, files, runtime, avatar, skill bindings, budget). `portable=true` leaves out every id of this workspace, for a file that goes elsewhere.',
     })
     @HttpCode(HttpStatus.OK)
     @Throttle({ long: { limit: 30, ttl: 60_000 } })
     async exportOne(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
+        @Query('portable') portable?: string,
     ): Promise<AgentExportEnvelope> {
-        return this.exportService.exportOne(auth.userId, id, this.scopeContext?.getScope());
+        const scope = this.scopeContext?.getScope();
+        return this.exportService.exportOne(auth.userId, id, scope, {
+            portable: portable === 'true',
+        });
     }
 
     @Post('import')

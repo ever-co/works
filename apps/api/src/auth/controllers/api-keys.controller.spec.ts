@@ -55,6 +55,34 @@ describe('ApiKeysController', () => {
         });
     });
 
+    describe('mcpServer (GET /api/auth/api-keys/mcp-server)', () => {
+        const original = process.env.PUBLIC_MCP_URL;
+
+        afterEach(() => {
+            if (original === undefined) delete process.env.PUBLIC_MCP_URL;
+            else process.env.PUBLIC_MCP_URL = original;
+        });
+
+        it.each([
+            ['https://mcp.example.com', 'https://mcp.example.com/mcp'],
+            ['https://mcp.example.com/', 'https://mcp.example.com/mcp'],
+            ['https://example.com/tools/mcp', 'https://example.com/tools/mcp'],
+            ['http://localhost:3200', 'http://localhost:3200/mcp'],
+        ])('turns %s into the endpoint %s', (configured, endpoint) => {
+            process.env.PUBLIC_MCP_URL = configured;
+            expect(controller.mcpServer()).toEqual({ url: endpoint });
+        });
+
+        it.each([undefined, '  ', 'mcp.example.com', 'javascript:alert(1)'])(
+            'names no server for %s, and never the hosted one',
+            (configured) => {
+                if (configured === undefined) delete process.env.PUBLIC_MCP_URL;
+                else process.env.PUBLIC_MCP_URL = configured;
+                expect(controller.mcpServer()).toEqual({ url: null });
+            },
+        );
+    });
+
     describe('list (GET /api/auth/api-keys)', () => {
         it('forwards userId and returns the array', async () => {
             const keys = [{ id: 'k1' }, { id: 'k2' }];

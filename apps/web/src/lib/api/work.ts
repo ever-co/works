@@ -3,6 +3,7 @@ import { cache } from 'react';
 import { serverFetch, serverMutation, ApiResponseError } from './server-api';
 import { encodeAddressPart } from '../utils/address-part';
 import { taxonomyEntryPath } from '../works/taxonomy-entry.shared';
+import type { WorkSourceRefreshResponse } from '../works/repository-name-check.shared';
 import {
     GenerateStatusType,
     WorkScheduleCadence,
@@ -937,6 +938,19 @@ export const workAPI = {
     },
 
     /**
+     * `POST /api/works/projects`: a Work without a repository. Answers the Work itself.
+     * Refused with `400 project_works_disabled` while the installation has Projects off.
+     */
+    createProject: async (data: { name: string; slug?: string; description?: string }) => {
+        return serverMutation<Work>({
+            endpoint: '/works/projects',
+            data,
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /**
      * APW-01 T21 — `POST /api/works/app-source/inspect`: the create form's
      * preview of a pasted repository. Writes nothing (FR-5). Provider-side
      * refusals answer `200` with reason codes on the modes; only our own
@@ -959,6 +973,16 @@ export const workAPI = {
             endpoint: `/works/${id}`,
             data,
             method: 'PUT',
+            wrapInData: false,
+        });
+    },
+
+    /** Lets the Work follow its GitHub repository when that was renamed or moved. */
+    refreshSourceRepository: async (id: string) => {
+        return serverMutation<WorkSourceRefreshResponse>({
+            endpoint: `/works/${id}/source/refresh`,
+            data: {},
+            method: 'POST',
             wrapInData: false,
         });
     },
@@ -1472,6 +1496,8 @@ export interface AppDeletionPreviewResponse {
     target: AppDeployTargetChoice;
     deployed: boolean;
     deleting: boolean;
+    /** Only while `deleting`: whether that removal deletes the stored data too. */
+    deleteStoredData?: boolean;
     stateUnreadable: boolean;
     deployInProgress: boolean;
     removes: AppDeletionPreviewEntry[];

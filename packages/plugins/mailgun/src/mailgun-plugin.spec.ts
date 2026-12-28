@@ -12,6 +12,7 @@ vi.mock('mailgun.js', () => ({
 }));
 vi.mock('form-data', () => ({ default: class FormData {} }));
 
+import { EMAIL_INBOUND_WEBHOOK_FILES_KEY } from '@ever-works/plugin';
 import { MailgunPlugin } from './mailgun-plugin.js';
 
 describe('MailgunPlugin', () => {
@@ -305,6 +306,47 @@ describe('MailgunPlugin', () => {
 		expect(msg.subject).toBe('Re: task');
 		expect(msg.bodyText).toBe('please proceed');
 		expect(msg.providerMessageId).toBe('inbound-1@mg');
+	});
+
+	it('reads the files of a mail sent as a multipart form, an inline one with its Content-ID', async () => {
+		const raw = Buffer.from(
+			JSON.stringify({
+				sender: 'human@example.com',
+				recipient: 'agent@mg.example.com',
+				'body-plain': 'the invoice',
+				'content-id-map': '{"<logo@mail>":"attachment-2"}',
+				[EMAIL_INBOUND_WEBHOOK_FILES_KEY]: [
+					{
+						field: 'attachment-1',
+						filename: 'invoice.pdf',
+						mimeType: 'application/pdf',
+						content: 'JVBERi0x'
+					},
+					{ field: 'attachment-2', filename: 'logo.png', mimeType: 'image/png', content: 'iVBORw0K' },
+					{
+						field: 'attachment-3',
+						filename: 'film.mp4',
+						mimeType: 'video/mp4',
+						content: '',
+						leftOut: { size: 40_000_000, reason: 'over the per-message size limit' }
+					}
+				]
+			})
+		);
+
+		const msg = await plugin.parseInboundWebhook(raw, {}, { userId: 'u' });
+
+		expect(msg.bodyText).toBe('the invoice');
+		expect(msg.attachments).toEqual([
+			{ filename: 'invoice.pdf', mimeType: 'application/pdf', content: 'JVBERi0x' },
+			{ filename: 'logo.png', mimeType: 'image/png', content: 'iVBORw0K', cid: 'logo@mail' },
+			{
+				filename: 'film.mp4',
+				mimeType: 'video/mp4',
+				content: '',
+				leftOut: { size: 40_000_000, reason: 'over the per-message size limit' }
+			}
+		]);
 	});
 
 	// The owner lookup (extractInboundRecipients) and the parsed `to` must name

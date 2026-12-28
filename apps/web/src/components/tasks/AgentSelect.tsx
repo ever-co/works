@@ -80,6 +80,8 @@ export interface AgentSelectProps {
     readonly testId?: string;
     /** Lands on the trigger button so a `<label htmlFor>` can address it. */
     readonly id?: string;
+    /** Agents the page has read already: many pickers on one page then don't each read them again. */
+    readonly preloadedAgents?: AgentPickerOption[];
 }
 
 /**
@@ -101,14 +103,18 @@ export function AgentSelect({
     placeholder,
     testId,
     id,
+    preloadedAgents,
 }: AgentSelectProps) {
-    const [agents, setAgents] = useState<AgentPickerOption[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [loadedAgents, setAgents] = useState<AgentPickerOption[]>([]);
+    const isPreloaded = preloadedAgents !== undefined;
+    const [loading, setLoading] = useState(!isPreloaded);
+    const agents = preloadedAgents ?? loadedAgents;
     const tUi = useTranslations('common.ui');
     /** Empty when the failure came without a text of its own. */
     const [loadError, setLoadError] = useState<string | null>(null);
 
     useEffect(() => {
+        if (isPreloaded) return;
         let cancelled = false;
         void (async () => {
             try {
@@ -125,7 +131,7 @@ export function AgentSelect({
         return () => {
             cancelled = true;
         };
-    }, []);
+    }, [isPreloaded]);
 
     const options = useMemo(() => {
         if (!value || agents.some((a) => a.id === value)) return agents;

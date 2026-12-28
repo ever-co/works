@@ -37,6 +37,7 @@ const EXPECTED_RUNTIME_EXPORTS = [
 	'KB_LIBRARY_PINS_MAX_PER_USER',
 	'KB_LIBRARY_QUERY_MAX',
 	'KB_LIBRARY_READ_DWELL_MS',
+	'KB_LIBRARY_READ_UNDO_BATCH_MAX',
 	'KB_LIBRARY_ROLLUP_CACHE_MS',
 	'KB_LIBRARY_SORTS',
 	'KB_LIBRARY_UNFILED',
@@ -62,15 +63,15 @@ const EXPECTED_RUNTIME_EXPORTS = [
 ];
 
 describe('kb barrel', () => {
-	it('re-exports exactly the forty-three runtime names', () => {
+	it('re-exports exactly the forty-four runtime names', () => {
 		expect(Object.keys(kb).sort()).toEqual([...EXPECTED_RUNTIME_EXPORTS].sort());
 	});
 
-	it('exposes forty-three runtime keys — tripwire for a silent addition', () => {
+	it('exposes forty-four runtime keys — tripwire for a silent addition', () => {
 		// Asserted separately from the name list so an accidental new
 		// export shows up as a count change even if someone updates the
 		// list above without thinking about it.
-		expect(Object.keys(kb)).toHaveLength(43);
+		expect(Object.keys(kb)).toHaveLength(44);
 	});
 
 	it('contributes no runtime keys from the seven type-only modules', () => {
@@ -81,9 +82,9 @@ describe('kb barrel', () => {
 		// forced to add a spec for it.
 		const fromDocumentClass = 9;
 		const fromMemoryFacets = 10;
-		// kb-library.types is mixed: 18 numeric limits, four vocabularies and
+		// kb-library.types is mixed: 19 numeric limits, four vocabularies and
 		// the Unfiled folder literal, plus type-only DTOs.
-		const fromLibrary = 23;
+		const fromLibrary = 24;
 		// kb-document.types is mixed too since #3204: its DTOs plus the one
 		// header name a body edit sends its base content hash in.
 		const fromDocumentTypes = 1;

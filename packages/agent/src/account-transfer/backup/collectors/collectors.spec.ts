@@ -160,6 +160,7 @@ const TABLES_WITHOUT_COLLECTOR: Readonly<
     ],
     chat_messages: ['ConversationMessage', 'ConversationParticipant'],
     working_records: [
+        'FeedReadState',
         'FleetActionsRunner',
         'FleetAudit',
         'FleetCheckout',

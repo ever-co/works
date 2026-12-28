@@ -88,9 +88,17 @@ What each step turns into:
 
 Parent and children are all created in **To do** (not Backlog), at **P2** unless the caller sends another priority, carrying the template's labels and the Work / Mission / Idea you chose on the form. The parent's description records `Instantiated from template: <name> (<slug>)`.
 
-Your workflow templates live under **My workflows**, at the top of `/tasks/templates` and above the single-Task catalog. Each card lists the steps in order, flags the ones that require approval, names the agent template a step is bound to, and carries a delete button — deleting a template keeps every Task already created from it. The first time that list is ever read, the platform seeds one for you: **Compound Engineering Workflow** (`compound-engineering-workflow`), nine steps — _Write spec → Plan implementation → Plan review → Revise plan from review → Implement → AI review → Apply review fixes → Update wiki → Review & Deploy_, the last one deliberately a human step with no agent.
+Your workflow templates live under **My workflows**, at the top of `/tasks/templates` and above the single-Task catalog. Each card lists the steps in order, flags the ones that require approval, names the agent template a step is bound to, and carries **Edit** and a delete button — deleting a template keeps every Task already created from it. The first time that list is ever read, the platform seeds one for you: **Compound Engineering Workflow** (`compound-engineering-workflow`), nine steps — _Write spec → Plan implementation → Plan review → Revise plan from review → Implement → AI review → Apply review fixes → Update wiki → Review & Deploy_, the last one deliberately a human step with no agent.
 
-Authoring and editing workflow templates is API-only today:
+#### Writing your own workflow
+
+**New workflow** above the list opens a form, and **Edit** on a card opens the same form with that template in it. A workflow has a name, an optional description, optional labels (separated with commas) and 1 to 30 steps.
+
+Each step has a **Title**, **Instructions** (what the Agent reads), an **Agent**, a switch **Needs my approval**, and **Starts after**: the steps that have to be done first. A new step starts after the one above it, and you can choose any other earlier step, or none so it starts right away. The arrows move a step, and the buttons next to them copy or remove it. When you move a step past the one it waits for, the two also change places in the order of work. When you remove a step, whatever waited for it now waits for what the removed step waited for.
+
+Saving replaces the list of steps. A step can carry settings that this form only shows, not edits: its own Work, additional repositories and a suggested Agent template. They are kept as they are, and the form lets you take away the first two. When something a step uses is gone (an Agent, a Work, a repository), nothing is saved, and the step says what to change.
+
+The same is available through the API:
 
 | Endpoint                                   | What it does                                                                                                          |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
@@ -102,8 +110,12 @@ Authoring and editing workflow templates is API-only today:
 
 A step that depends on a position which does not exist, on itself, or on a cycle is rejected at write time — so a stored template is always one that can actually expand.
 
-:::note Saved workflow _graphs_ are a separate, API-only feature
-`/api/workflows` stores executable graphs — nodes, edges, `llm_decide` branches, `agent.delegate` steps — validated on every write so a saved graph is a runnable one. `POST /api/workflows/:id/run` answers **202** with a run id and does not wait (a large graph walks for far longer than any HTTP timeout); poll `GET /api/workflows/runs/:runId` for the trace, or `GET /api/workflows/:id/runs` for history. No dashboard screen reads or writes them yet, and Agents can run or check an inline graph through their `run_workflow_graph` / `validate_workflow_graph` tools. Graphs are not Task templates and do not create Tasks.
+A refusal of one step also carries a `code` (`task_template_step_agent`, `task_template_step_work`, `task_template_step_repository`) and the 0-based position of the `step`. A slug that is taken answers `409` with the code `task_template_slug_taken`.
+
+:::note Saved workflow _graphs_ are a separate feature
+`/api/workflows` stores executable graphs — nodes, edges, `llm_decide` branches, `agent.delegate` steps — validated on every write so a saved graph is a runnable one. `POST /api/workflows/:id/run` answers **202** with a run id and does not wait (a large graph walks for far longer than any HTTP timeout); poll `GET /api/workflows/runs/:runId` for the trace, or `GET /api/workflows/:id/runs` for history. Graphs are written through the API; the **Workflows** page of the Catalog (`/catalog/workflows`) lists them, runs them and shows the trace of every run. Agents can run or check an inline graph through their `run_workflow_graph` / `validate_workflow_graph` tools. Graphs are not Task templates and do not create Tasks.
+
+**Stop** on that page, or `POST /api/workflows/runs/:runId/cancel`, ends a run that waits or runs. A waiting run never starts. A running one starts no further step and asks no further AI question; the steps it finished stay in its trace, and the page says how far it came (_Stopped after step 3 of 12_). A run that had already ended answers **409** and stays as it was. While a run is going on, every finished step is in the trace at once.
 :::
 
 ### A template step can live in another repository
@@ -136,7 +148,7 @@ The five levels also do not read the same everywhere. What each surface renders:
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | Cards, Table, Kanban cards, and Recent Tasks on the dashboard | `P0`–`P4` — the stored value, upper-cased by CSS                               |
 | The **Priority** dropdown in the `/tasks` filter bar          | `P0`–`P4`                                                                      |
-| The **Details** rail on a Task's detail page                  | **Urgent · High · Medium · Normal · Low**                                      |
+| The **Details** rail on a Task's detail page                  | **Urgent · High · Medium · Normal · Low**, as a picker for the Task's owner    |
 | The **Add existing Task** picker on a scope's Tasks tab       | **URGENT · HIGH · MEDIUM · NORMAL · LOW** — the same words, upper-cased by CSS |
 | The **Priority** picker on `/tasks/new`                       | `P0 — urgent`, `P1`, `P2`, `P3 — default`, `P4 — low`                          |
 
@@ -352,7 +364,9 @@ Other things that happen around a run:
 
 ### When a reviewer rejects the work
 
-When a run's work has problems, record them on the Task. One finding per rejection reads best:
+When a run's work has problems, send the Task back. While it is **In review**, its owner has **Send back** next to **Run**: write what should change and press **Send back**. With **Run again now** ticked, as it is at first, the Agent starts right away; without it, the feedback waits for the next run. The page then says whether the Agent started, waits in the queue or could not start, and why. The feedback is kept in every case. If the Task could not be sent back at all, the window stays open with your text.
+
+The same in the API. One finding per rejection reads best:
 
 ```http
 POST /api/tasks/:id/reject
@@ -444,7 +458,7 @@ The full model — how a Task's checks merge over the Work's defaults, what `off
 
 Task detail carries one panel you never configure: an amber banner, between the status row and the description, listing the **accepted decisions** in the Work's Knowledge Base that this Task appears to re-litigate. It renders only when there is something to say — on the overwhelming majority of Tasks it is silent.
 
-The check is deterministic: a term-overlap heuristic (`term-overlap/v1`, no model call, no embeddings) run over the Task's title and description against the `class: decision`, `status: accepted` documents in that Task's Work KB. Each hit is tagged **Strong match** or **Possible match**, shows the terms it shares with the decision and the decision's rationale, and links straight to the document so you can read the call before spending a run re-arguing it. The banner re-runs whenever you save the description.
+The check is deterministic: a term-overlap heuristic (`term-overlap/v1`, no model call, no embeddings) run over the Task's title and description against the `class: decision`, `status: accepted` documents in that Task's Work KB. Each hit is tagged **Strong match** or **Possible match**, shows the terms it shares with the decision and the decision's rationale, and links straight to the document so you can read the call before spending a run re-arguing it. The banner re-runs whenever you save the title or the description.
 
 :::note Advisory only — nothing is blocked
 No Task action is gated, disabled or refused by this panel; it exists so you learn the question is already settled _before_ the work starts. If the call genuinely has changed, supersede the decision rather than working around it — see [Decisions & the Memory Review Queue](./memory-decisions.md).
@@ -460,13 +474,19 @@ Type `@` in the chat of a Task and pick a name: people who can already read this
 - An **Agent** you mention answers in the chat.
 - A name of somebody who cannot read the Task stays plain text, and that person is not told. Share the Task with them first.
 
+### Correcting your message
+
+For 5 minutes after you sent it, your own message has **Edit** below it. Change the text and press **Save**: the message then says _edited_, and its files stay. When the 5 minutes run out while you type, your text stays in the field, so you can copy it into a new message. A correction starts nothing: an Agent you add while correcting does not answer, mention it in a new message. In the API it is `PATCH /api/task-chat-messages/:id`.
+
 ## Editing a Task afterwards
 
-The detail page can edit the **description** (inline, with Save/Cancel), the **Work**, the **Mission**, the **Idea**, the extra repositories (**Also in**), the **Agent**, the **acceptance checks** and attempt budget, the **Task isolation** override, and the **recurring** schedule.
+The detail page can edit the **title**, the **priority**, the **labels**, the **description** (inline, with Save/Cancel), the **Work**, the **Mission**, the **Idea**, the extra repositories (**Also in**), the **Agent**, the **acceptance checks** and attempt budget, the **Task isolation** override, and the **recurring** schedule.
 
-:::caution The detail page shows title, priority and labels read-only
-No form on the Task detail page changes a Task's title, its priority or its labels once it exists. The API supports changing all three via `PATCH /api/tasks/:id`.
-:::
+- **Title**: click it, type, and press `Enter` or **Save**. `Escape` or **Cancel** brings the old title back. A title is one line of up to 200 characters and cannot be empty.
+- **Priority**: pick another one in the **Details** panel. It is saved at once.
+- **Labels**: type one in the **Details** panel and press `Enter` or **Add**, or several with commas between them. The cross on a label removes it. A label another person or an Agent added in the meantime stays.
+
+When a change is refused, the page says why and shows the old value again; a refused title stays in the field, so you can correct it. Only the Task's owner has these controls, everybody else who can open the Task reads the three as text. In the API it is `PATCH /api/tasks/:id`, where `labels` replaces the whole list.
 
 Attachments require a Work: the upload control is disabled on a Task that is not filed under one, and the API refuses the attach.
 

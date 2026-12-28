@@ -367,6 +367,9 @@ handler sends its own email on a separate boolean column; quiet hours defers som
     | -------------------- | -------- |
     | Your digest is ready | Digest   |
 
+    _As built:_ **A mission is blocked** ships with Email OFF. Its row was in the settings before
+    anything sent it, so nobody gets an e-mail about it before they switch it on.
+
 - **FR-27.** Four events that are "only you can unblock" are not marked urgent today and MUST
   become urgent: an agent needs your decision, an agent is waiting for your approval, an
   escalation is waiting for you, a mission is blocked. Urgency has exactly two consequences:

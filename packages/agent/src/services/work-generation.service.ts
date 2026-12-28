@@ -65,15 +65,20 @@ import { WorkLifecycleService } from './work-lifecycle.service';
 import { demoPipelineId, needsDemoRepositoryAtGeneration } from '../demo';
 import { normalizeGeneratorError } from './utils/error.utils';
 import {
-    classifyGenerationError,
-    notifyForClassifiedError,
-} from './utils/error-classification.utils';
+    settleFailureNotices,
+    tellGenerationFailed,
+    tellGenerationSucceeded,
+    type GenerationNotice,
+} from './utils/generation-notice.utils';
 import { WorkSchedule } from '@src/entities/work-schedule.entity';
 import { WorkScheduleService } from './work-schedule.service';
 import { UserRepository } from '@src/database/repositories/user.repository';
 import { WorkImportService } from './work-import.service';
 import { supportsWorkSourceSync } from '@src/import/source-sync-support';
-import { NotificationService } from '@src/notifications/notification.service';
+import {
+    NotificationService,
+    type GenerationOperation,
+} from '@src/notifications/notification.service';
 import {
     AccountBudgetGuardService,
     toAccountBudgetExceeded,
@@ -145,6 +150,8 @@ export type UpdateItemsGeneratorOptions = {
 export class WorkGenerationService {
     private readonly logger = new Logger(WorkGenerationService.name);
     private readonly generationAbortControllers = new Map<string, AbortController>();
+    /** A run that failed in this process passes its error on to the schedule that started it. */
+    private readonly toldErrors = new WeakSet<Error>();
 
     constructor(
         private readonly dataGenerator: DataGeneratorService,
@@ -1131,6 +1138,7 @@ Only include image URLs that are absolute URLs (starting with http).`;
 
     async runScheduledUpdate(schedule: WorkSchedule): Promise<ItemsGeneratorResponseDto | void> {
         let user: User | null = null;
+        let work: Work | null = null;
         try {
             user =
                 (schedule.user as User) ||
@@ -1140,8 +1148,7 @@ Only include image URLs that are absolute URLs (starting with http).`;
                 throw new NotFoundException('User not found for scheduled update');
             }
 
-            const work =
-                (schedule.work as Work) || (await this.workRepository.findById(schedule.workId));
+            work = (schedule.work as Work) || (await this.workRepository.findById(schedule.workId));
 
             // Work pause — a paused Work starts nothing new. The slot is skipped
             // (not failed): it moves on at its own cadence and counts no failure.
@@ -1220,7 +1227,28 @@ Only include image URLs that are absolute URLs (starting with http).`;
                 status: 'failed',
                 reason: (error as Error)?.message,
             });
+            await this.tellScheduledRunFailed(error, user, work);
             throw error;
+        }
+    }
+
+    /**
+     * Silent when somebody stopped the run before it began, and for a person who may no longer open
+     * the Work: its name is not theirs to read.
+     */
+    private async tellScheduledRunFailed(
+        error: unknown,
+        user: User | null,
+        work: Work | null,
+        operation?: GenerationOperation,
+    ): Promise<void> {
+        const wasStopped = error instanceof ConflictException;
+        if (!user || !work || wasStopped) {
+            return;
+        }
+        const canOpenWork = await this.ownershipService.hasAccess(work.id, user.id);
+        if (canOpenWork) {
+            await this.handleErrorNotification(error, user, work, operation);
         }
     }
 
@@ -1267,13 +1295,35 @@ Only include image URLs that are absolute URLs (starting with http).`;
 
             if (result.success) {
                 await this.handleSyncSuccess(work.id, schedule.id, history.id);
+                await this.tellSyncSucceeded(user, current);
             } else {
                 await this.handleSyncFailure(work.id, schedule.id, history.id, result.error);
+                await this.tellScheduledRunFailed(
+                    new Error(result.error),
+                    user,
+                    current,
+                    'source-sync',
+                );
             }
         } catch (error) {
             const errorMessage = (error as Error)?.message || 'Unknown sync error';
             await this.handleSyncFailure(work.id, schedule.id, history.id, errorMessage);
+            await this.tellScheduledRunFailed(error, user, current, 'source-sync');
             throw error;
+        }
+    }
+
+    /** As for a failure: the name of the Work is only for somebody who may still open it. */
+    private async tellSyncSucceeded(user: User, work: Work): Promise<void> {
+        const notice: GenerationNotice = {
+            ...this.noticeFor(user, work),
+            operation: 'source-sync',
+        };
+        const canOpenWork = await this.ownershipService.hasAccess(work.id, user.id);
+        if (canOpenWork) {
+            await tellGenerationSucceeded(notice);
+        } else {
+            await settleFailureNotices(notice);
         }
     }
 
@@ -1749,7 +1799,10 @@ Only include image URLs that are absolute URLs (starting with http).`;
             if (generationError instanceof HttpException) {
                 throw generationError;
             }
+            return;
         }
+
+        await tellGenerationSucceeded(this.noticeFor(user, work));
     }
 
     /**
@@ -2075,21 +2128,23 @@ Only include image URLs that are absolute URLs (starting with http).`;
         };
     }
 
-    private async handleErrorNotification(error: unknown, user: User, work: Work): Promise<void> {
-        if (!this.notificationService) {
-            return;
+    private async handleErrorNotification(
+        error: unknown,
+        user: User,
+        work: Work,
+        operation?: GenerationOperation,
+    ): Promise<void> {
+        if (error instanceof Error) {
+            if (this.toldErrors.has(error)) {
+                return;
+            }
+            this.toldErrors.add(error);
         }
 
-        const classification = classifyGenerationError(error);
+        await tellGenerationFailed({ ...this.noticeFor(user, work), operation }, error);
+    }
 
-        if (classification.type !== 'unknown') {
-            await notifyForClassifiedError(
-                this.notificationService,
-                user.id,
-                work.id,
-                work.name,
-                classification,
-            );
-        }
+    private noticeFor(user: User, work: Work): GenerationNotice {
+        return { notificationService: this.notificationService, logger: this.logger, user, work };
     }
 }

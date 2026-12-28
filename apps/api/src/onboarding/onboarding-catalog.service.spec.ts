@@ -208,6 +208,14 @@ describe('OnboardingCatalogService', () => {
                 },
                 {
                     manifest: {
+                        id: 'discord-channel',
+                        name: 'Discord',
+                        category: 'notification-channel',
+                        uiHints: { includeInOnboarding: true, onboardingPriority: 2 },
+                    },
+                },
+                {
+                    manifest: {
                         id: 'zapier',
                         name: 'Zapier',
                         category: 'pipeline',
@@ -217,7 +225,11 @@ describe('OnboardingCatalogService', () => {
             ]);
 
             expect((await svc.getCatalog()).plugins.map((p) => p.pluginId)).toEqual(['zapier']);
-            expect(COMMUNICATION_PLUGIN_IDS).toEqual(['slack-connector', 'discord-connector']);
+            expect(COMMUNICATION_PLUGIN_IDS).toEqual([
+                'slack-connector',
+                'discord-connector',
+                'discord-channel',
+            ]);
         });
 
         it('sorts plugins by onboardingPriority ascending', async () => {

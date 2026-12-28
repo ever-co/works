@@ -51,6 +51,23 @@ export const SCHEDULE_NOT_REASSIGNABLE = 'SCHEDULE_NOT_REASSIGNABLE' as const;
 /** The Agent a Schedule would be handed to is archived. */
 export const AGENT_ARCHIVED = 'AGENT_ARCHIVED' as const;
 
+/** More schedules at once than one pause may cover. Nothing was written. */
+export const SCHEDULE_SCOPE_TOO_LARGE = 'SCHEDULE_SCOPE_TOO_LARGE' as const;
+
+/** Nothing in this scope is on and can be paused by this person. */
+export const SCHEDULE_NOTHING_TO_PAUSE = 'SCHEDULE_NOTHING_TO_PAUSE' as const;
+
+/** Pausing a whole workspace asks for the typed word first. */
+export const SCHEDULE_CONFIRMATION_REQUIRED = 'SCHEDULE_CONFIRMATION_REQUIRED' as const;
+
+/** A pause of many schedules can be undone for a short time only. */
+export const UNDO_WINDOW_CLOSED = 'UNDO_WINDOW_CLOSED' as const;
+
+export const ALREADY_UNDONE = 'ALREADY_UNDONE' as const;
+
+/** A kind of schedule could not be read just now, so an undo would miss some. Nothing was written. */
+export const SCHEDULE_SOURCES_UNAVAILABLE = 'SCHEDULE_SOURCES_UNAVAILABLE' as const;
+
 export type ScheduleControlCode =
     | typeof SCHEDULE_ALREADY_RUNNING
     | typeof SCHEDULE_NO_AGENT
@@ -62,4 +79,10 @@ export type ScheduleControlCode =
     | typeof SCHEDULE_TOO_MANY_OPEN
     | typeof SCHEDULE_NOT_DUPLICABLE
     | typeof SCHEDULE_NOT_REASSIGNABLE
-    | typeof AGENT_ARCHIVED;
+    | typeof AGENT_ARCHIVED
+    | typeof SCHEDULE_SCOPE_TOO_LARGE
+    | typeof SCHEDULE_NOTHING_TO_PAUSE
+    | typeof SCHEDULE_CONFIRMATION_REQUIRED
+    | typeof UNDO_WINDOW_CLOSED
+    | typeof ALREADY_UNDONE
+    | typeof SCHEDULE_SOURCES_UNAVAILABLE;

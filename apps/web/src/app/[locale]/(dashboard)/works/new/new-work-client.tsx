@@ -7,6 +7,7 @@ import { WorkAICreator } from '@/components/works/WorkAICreator';
 import { WorkImportForm } from '@/components/works/WorkImportForm';
 import { RepositoryWorkForm } from '@/components/works/RepositoryWorkForm';
 import { AppWorkForm } from '@/components/works/app/AppWorkForm';
+import { RegisterCompanyDialog } from '@/components/organizations/RegisterCompanyDialog';
 import type { AppBlueprintHandoff } from '@/lib/works/blueprint-handoff.shared';
 import { isHiddenWhenDisabled } from '@/lib/work-kinds/flag-gated-kinds';
 import { GitProviderSelector } from './git-provider-selector';
@@ -32,6 +33,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { CreateProjectButton } from '@/components/works/CreateProjectButton';
 import {
     PromptComposer,
     buildAttachmentRefs,
@@ -104,6 +106,8 @@ interface NewWorkClientProps {
     initialMode?: CreationMode | null;
     initialPrompt?: string;
     initialKind?: InitialWorkKind | null;
+    /** The template picked on `/new` for the kind the page opens with. */
+    initialTemplateId?: string;
     /**
      * A Blueprint hand-off from Ever Platform's marketplace, resolved by the
      * page against this installation's Apps catalog: the App form opens with
@@ -126,6 +130,8 @@ interface NewWorkClientProps {
      * shows where repos actually go instead of a "Not connected" prompt.
      */
     managedGitStorage?: boolean;
+    /** Whether this installation creates Projects; only then the button is there. */
+    projectWorksEnabled?: boolean;
     /**
      * True when the page is the return of the sidebar's Connect sign-in (the
      * callback adds `oauth_provider`): only then does the form come back with
@@ -136,8 +142,11 @@ interface NewWorkClientProps {
 
 /** The form on screen that keeps a draft, mirroring the render below. */
 function draftFormShown(kind: InitialWorkKind, mode: CreationMode | null) {
-    if (mode === null || mode === 'import') {
+    if (mode === null) {
         return null;
+    }
+    if (mode === 'import') {
+        return 'import';
     }
     if (kind === 'repo') {
         return 'repository';
@@ -168,9 +177,11 @@ export default function NewWorkClient({
     initialMode = null,
     initialPrompt,
     initialKind = null,
+    initialTemplateId,
     appBlueprintHandoff = null,
     disabledKinds = [],
     managedGitStorage = false,
+    projectWorksEnabled = false,
     returnedFromConnect = false,
 }: NewWorkClientProps) {
     const [creationMode, setCreationMode] = useState<CreationMode | null>(
@@ -187,11 +198,14 @@ export default function NewWorkClient({
             null,
     );
     const t = useTranslations('dashboard.workCreation');
+    const tNew = useTranslations('dashboard.newPage');
     const router = useRouter();
+    const [companyDialogOpen, setCompanyDialogOpen] = useState(false);
 
     // Composer state used by the entry view (creationMode === null).
     const [prompt, setPrompt] = useState(initialPrompt ?? '');
-    const [selectedKind, setSelectedKind] = useState<InitialWorkKind>(initialKind ?? 'website');
+    const openingKind: InitialWorkKind = initialKind ?? 'website';
+    const [selectedKind, setSelectedKind] = useState<InitialWorkKind>(openingKind);
     // Repository kind — the composer text (typically the repo URL) is
     // handed to the Repository form instead of the chat AI. Seeded from
     // `?prompt=` when `/new` routed here with `kind=repo`.
@@ -225,10 +239,8 @@ export default function NewWorkClient({
         return selected?.connectionInfo?.connected ?? false;
     }, [selectedProviderId, providers]);
 
-    // `store` is flag-controlled via `works-store` like every other kind
-    // (it renders inert "Soon" while that flag is off). `company` stays a
-    // hardcoded inert "Soon" baseline on this surface — the live company
-    // chip lives on `/new`, not `/works/new`.
+    // `store` and `company` are flag-controlled via `works-<value>` like every
+    // other kind (they render inert "Soon" while that flag is off).
     // `comingSoon` per live kind is purely driven by whether its
     // `works-<value>` PostHog flag resolved to `false` server-side.
     // Missing/undefined flags stay enabled (fail-open).
@@ -255,6 +267,9 @@ export default function NewWorkClient({
     const keepRepositoryDraft = useCallback((fields: CreateWorkDraftFields) => {
         formDraftRef.current = { form: 'repository', fields };
     }, []);
+    const keepImportDraft = useCallback((fields: CreateWorkDraftFields) => {
+        formDraftRef.current = { form: 'import', fields };
+    }, []);
     const prepareConnect = (): string => {
         const shownForm = draftFormShown(effectiveKind, creationMode);
         const draft = formDraftRef.current;
@@ -272,9 +287,9 @@ export default function NewWorkClient({
     const { placeholderExamples, promptFor } = usePromptExamples(effectiveKind);
 
     // Full work-kind chip catalog, in `WORK_KIND_ORDER`. `store` is the
-    // last kind, flag-controlled via `works-store` like every other kind;
-    // `company` stays a hardcoded inert "Soon" baseline after it (the live
-    // Company chip lives on `/new`).
+    // last kind, flag-controlled via `works-store` like every other kind.
+    // `company` comes after it: it opens the Register-Company dialog, the
+    // same one as the Company chip on `/new`, and is never the selection.
     const workKindChips = useMemo<ReadonlyArray<PromptChip<InitialWorkKind | 'company'>>>(
         () => [
             // APW-01 T23 (FR-47, ACC-01-13) — a fail-closed kind that is
@@ -287,11 +302,14 @@ export default function NewWorkClient({
                     comingSoon: disabledSet.has(k),
                 }),
             ),
-            // `company` stays hardcoded coming-soon here (the live company
-            // chip lives on `/new`, not `/works/new`).
-            { value: 'company' as const, label: 'Company', Icon: Building2, comingSoon: true },
+            {
+                value: 'company' as const,
+                label: tNew('chips.company'),
+                Icon: Building2,
+                comingSoon: disabledSet.has('company'),
+            },
         ],
-        [t, disabledSet],
+        [t, tNew, disabledSet],
     );
 
     const submitPrompt = () => {
@@ -359,11 +377,15 @@ export default function NewWorkClient({
                                 chips={workKindChips}
                                 value={effectiveKind}
                                 onChange={(next) => {
-                                    // "Soon" chips (`company`, and any kind
-                                    // whose flag is off) are never emitted —
-                                    // narrow back to InitialWorkKind before
-                                    // persisting.
-                                    if (next === null || next === 'company') {
+                                    // "Soon" chips (any kind whose flag is
+                                    // off) are never emitted.
+                                    if (next === null) {
+                                        return;
+                                    }
+                                    // Opened in place, so a prompt typed
+                                    // above stays where it is.
+                                    if (next === 'company') {
+                                        setCompanyDialogOpen(true);
                                         return;
                                     }
                                     setSelectedKind(next);
@@ -423,8 +445,14 @@ export default function NewWorkClient({
                             <Megaphone className="w-3.5 h-3.5" />
                             {t('campaign.chip')}
                         </Button>
+                        {projectWorksEnabled && <CreateProjectButton />}
                     </div>
                 </div>
+
+                <RegisterCompanyDialog
+                    open={companyDialogOpen}
+                    onOpenChange={setCompanyDialogOpen}
+                />
             </div>
         );
     }
@@ -552,15 +580,21 @@ export default function NewWorkClient({
                             proposal={proposal ?? undefined}
                             initialPrompt={initialPrompt}
                             initialKind={effectiveKind || initialKind || undefined}
+                            initialTemplateId={
+                                effectiveKind === openingKind ? initialTemplateId : undefined
+                            }
                             draft={draftFieldsFor(returnedDraft, 'ai-creator')}
                             onDraftChange={keepCreatorDraft}
                         />
                     )}
                 {creationMode === 'import' && (
                     <WorkImportForm
+                        key={formKey}
                         user={user}
                         gitProvider={selectedProviderId || undefined}
                         deployProvider={selectedDeployProviderId || undefined}
+                        draft={draftFieldsFor(returnedDraft, 'import')}
+                        onDraftChange={keepImportDraft}
                     />
                 )}
             </div>

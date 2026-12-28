@@ -75,7 +75,7 @@ import {
     AppWorkIsolationBackfillRunner,
     type AppWorkIsolationBackfillOptions,
 } from '@ever-works/agent/tasks-domain';
-import { CredentialVersionService } from '@ever-works/agent/tasks';
+import { CredentialVersionService, type SkillCapturePayload } from '@ever-works/agent/tasks';
 import {
     FleetCheckoutReconcileService,
     FleetJobService,
@@ -111,7 +111,11 @@ import {
     MemoryFactEmbedService,
     MemoryFactSweepService,
 } from '@ever-works/agent/services';
-import { GeneratorSkillsService, SkillReadinessService } from '@ever-works/agent/skills';
+import {
+    GeneratorSkillsService,
+    SkillCaptureService,
+    SkillReadinessService,
+} from '@ever-works/agent/skills';
 import { WorkspaceBackupRunner, WorkspaceBackupService } from '@ever-works/agent/account-transfer';
 import { WorkspaceBackupRepository } from '@ever-works/agent/database';
 import {
@@ -142,6 +146,8 @@ import {
     AppBuildSweepService,
     AppBuildWatchRunner,
 } from '@ever-works/agent/app-builds';
+// APW-09 T18 — the `upstream-pr-status` task's service.
+import { UpstreamStatusService } from '@ever-works/agent/upstream-pull-requests';
 // APW-06 §5.1 — the Build source the isolated App runtime worker's
 // `APP_DEPLOY_BUILD_SOURCE` proxies (it owns no DataSource). The adapter CLASS, as
 // `AppDeployRequestModule` exports it, so the allow-list is its two reads.
@@ -867,6 +873,16 @@ export class TriggerInternalController implements OnModuleInit {
         // per the arity rule above.
         @Optional()
         private readonly knowledgeBaseService?: KnowledgeBaseService,
+        // APW-09 T18 — backs the `upstream-pr-status` cron. Provided and exported by the agent
+        // `UpstreamPullRequestsModule`. Appended LAST + `@Optional()` per the arity rule above.
+        @Optional()
+        private readonly upstreamStatusService?: UpstreamStatusService,
+        // Skills shelf: backs the `skill-capture-from-run` task. The worker proxy
+        // calls `draftFromRun()` over the internal RPC channel, landing here where
+        // the AI provider plugins are loaded. Provided and exported by the agent
+        // `SkillCaptureModule`. Appended LAST + `@Optional()` per the arity rule above.
+        @Optional()
+        private readonly skillCaptureService?: SkillCaptureService,
     ) {}
 
     onModuleInit() {
@@ -1085,6 +1101,16 @@ export class TriggerInternalController implements OnModuleInit {
             // Skills shelf — `skill-readiness-sweep` calls `sweepStale()`
             // here (allow-list auto-derived).
             SkillReadinessService: this.skillReadinessService,
+            // Skills shelf: `skill-capture-from-run` calls `draftFromRun()` here, and only
+            // that: a one-member facade, so accepting a draft (a person's decision) never
+            // reaches the worker. `undefined` (a loud "Unknown remote target") when the
+            // service is not bound.
+            SkillCaptureService: this.skillCaptureService
+                ? {
+                      draftFromRun: (payload: SkillCapturePayload) =>
+                          this.skillCaptureService!.draftFromRun(payload),
+                  }
+                : undefined,
             // Skills feature: a worker-hosted Work generation calls
             // `resolveForGeneration()` here (allow-list auto-derived).
             GeneratorSkillsService: this.generatorSkillsService,
@@ -1148,6 +1174,11 @@ export class TriggerInternalController implements OnModuleInit {
             // remote target") when the service is not bound, same rule as above.
             AppBuildSweepService: this.appBuildSweepService
                 ? { runSweep: () => this.appBuildSweepService!.runSweep() }
+                : undefined,
+            // APW-09 T18 — `upstream-pr-status` calls `runSweep()` here, and only that; the API
+            // reads its own clock. `undefined` (a loud "Unknown remote target") without the service.
+            UpstreamStatusService: this.upstreamStatusService
+                ? { runSweep: () => this.upstreamStatusService!.runSweep() }
                 : undefined,
             // APW-06 §5.1 — the isolated App runtime worker's Build reads (`getBuild`,
             // `listDeployableBuilds`; allow-list auto-derived), same rule: a name that

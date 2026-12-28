@@ -2,15 +2,19 @@ import { useEffect, useState } from 'react';
 import type { ConnectionStatusView, DesktopNodeBridge, LogEntry, NodeIdentityView } from '../shared/ipc-contract';
 import { describeStatus, formatSince, isLive, statusTone } from '../shared/status-label';
 import { ExecutionPolicyPanel } from './ExecutionPolicyPanel';
+import { LoginStartToggle } from './LoginStartToggle';
+import { MachineOfferPanel } from './MachineOfferPanel';
 
 interface StatusScreenProps {
 	bridge: DesktopNodeBridge;
 	identity: NodeIdentityView;
 	onUnenrolled(): void;
+	/** The limits or the capabilities changed, so the identity shown here has to be read again. */
+	onOfferSaved(): void;
 }
 
 /** Node status, capabilities and a live log pane, shown once enrolled. */
-export function StatusScreen({ bridge, identity, onUnenrolled }: StatusScreenProps) {
+export function StatusScreen({ bridge, identity, onUnenrolled, onOfferSaved }: StatusScreenProps) {
 	const [status, setStatus] = useState<ConnectionStatusView | undefined>();
 	const [logs, setLogs] = useState<LogEntry[]>([]);
 	const [now, setNow] = useState(() => Date.now());
@@ -124,10 +128,14 @@ export function StatusScreen({ bridge, identity, onUnenrolled }: StatusScreenPro
 				</button>
 			</div>
 			<p className="muted">
-				Pausing stops this machine leasing NEW work — the node stays online and jobs already running still
-				finish and report. Un-enrolling only forgets the local credential; the node stays in the Fleet page
-				until it is revoked there.
+				Pausing stops this machine leasing NEW work, also after a restart. The node stays connected, Fleet shows
+				it as paused, and jobs already running still finish and report. Un-enrolling only forgets the local
+				credential; the node stays in the Fleet page until it is revoked there.
 			</p>
+
+			<LoginStartToggle bridge={bridge} />
+
+			<MachineOfferPanel bridge={bridge} onSaved={onOfferSaved} />
 
 			<ExecutionPolicyPanel bridge={bridge} />
 

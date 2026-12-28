@@ -6,7 +6,7 @@ import { ROUTES, GET_WORK_LIST_LIMIT } from '@/lib/constants';
 import DashboardClient from './dashboard-client';
 import { getSetupChecklist } from './setup-checklist-data';
 import { getWorks, getWorkStats } from '@/app/actions/dashboard/works';
-import { workProposalsAPI } from '@/lib/api/work-proposals';
+import { workProposalsAPI, type WorkProposalsRefreshStatus } from '@/lib/api/work-proposals';
 import { matchIdeasToWorks } from '@/components/ideas/idea-work-match';
 import { workAPI } from '@/lib/api/work';
 import { missionsAPI } from '@/lib/api/missions';
@@ -126,7 +126,9 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
             totalIdeas: 0,
         })),
         workProposalsAPI.list(['pending']).catch(() => []),
-        workProposalsAPI.status().catch(() => ({ researching: false, canRefresh: true }) as const),
+        workProposalsAPI
+            .status()
+            .catch((): WorkProposalsRefreshStatus => ({ researching: false, canRefresh: true })),
         missionsAPI.list().catch(() => []),
         workProposalsAPI
             .list(['pending', 'queued', 'building', 'failed', 'accepted', 'dismissed'])
@@ -246,6 +248,7 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
             initialProposals={allIdeas}
             initiallyResearching={proposalsStatus.researching}
             initiallyCanRefresh={proposalsStatus.canRefresh}
+            initialRefreshDisabledReason={proposalsStatus.refreshDisabledReason}
             autoStartProposals={newUser === 'true' && proposals.length === 0}
             initialMissions={missions}
             initialAllIdeas={allIdeas}

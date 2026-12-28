@@ -277,8 +277,13 @@ const DEFAULT_PROPOSALS_PER_TICK = 3;
 const MIN_PROPOSALS_PER_TICK = 1;
 const MAX_PROPOSALS_PER_TICK = 20;
 
+/** Stands in for the profile of a person who turned research about themselves off. */
+const NO_PROFILE_NOTE =
+    'None: this person turned off research about themselves. Base every proposal on the Mission context below, also where the rules ask for a fact from the profile.';
+
 export function buildProposalsPrompt(
-    profile: InferredProfile,
+    /** `null` only for a Mission of a person who turned research about themselves off. */
+    profile: InferredProfile | null,
     existingWorkNames: string[],
     availablePluginIds: string[],
     /**
@@ -321,7 +326,11 @@ export function buildProposalsPrompt(
 ): string {
     const lines: string[] = [];
     lines.push('## Inferred user profile');
-    lines.push(JSON.stringify(profile, null, 2));
+    if (profile) {
+        lines.push(JSON.stringify(profile, null, 2));
+    } else {
+        lines.push(NO_PROFILE_NOTE);
+    }
     lines.push('');
 
     if (missionContext) {

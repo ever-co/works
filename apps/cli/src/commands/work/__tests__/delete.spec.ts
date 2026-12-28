@@ -12,6 +12,7 @@ vi.mock('ora', () => ({
     },
 }));
 vi.mock('../../auth', () => ({ requireAuth: vi.fn(async () => undefined) }));
+vi.mock('../../../utils/terminal', () => ({ canAsk: () => true }));
 vi.mock('../../../services/api.service', () => ({ getApiService: () => ({ deleteWork }) }));
 vi.mock('../work-prompt.service', () => ({
     canDelete: () => true,

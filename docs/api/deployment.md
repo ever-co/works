@@ -64,6 +64,26 @@ curl -X POST http://localhost:3100/api/deploy/works/:id/check \
   -H "Authorization: Bearer <token>"
 ```
 
+## List Deployments
+
+List the last 50 deployments of a work, newest first:
+
+```bash
+curl http://localhost:3100/api/deploy/works/:id/deployments \
+  -H "Authorization: Bearer <token>"
+```
+
+The fields that tell what happened to a website:
+
+| Field               | Description                                                                                      |
+| ------------------- | ------------------------------------------------------------------------------------------------ |
+| `state`             | `READY`, `ERROR`, `CANCELED` and `TIMEOUT` are endings; any other value is still running         |
+| `lastError`         | Why it failed, when a reason was reported                                                        |
+| `deployTarget`      | Where it went, for example `vercel` or `k8s:ever-works`; `null` on older deployments             |
+| `triggerSource`     | `manual`, `scheduled`, `data-change` or `template-update`                                        |
+| `requestedByUserId` | The person who asked for it; `null` when the platform started it, and on older deployments       |
+| `triggeredByUserId` | The user whose credentials it used: the owner of the work, also when another member asked for it |
+
 ## Validate Token
 
 Check whether one of the current user's deployment providers is enabled and configured. The token itself is checked at deploy time:

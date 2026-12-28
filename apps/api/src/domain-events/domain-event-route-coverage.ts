@@ -168,11 +168,20 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'PUT /api/agents/:id/files/:name': {
         exempt: "The agent's markdown files (soul, tools, heartbeat) are not part of the agent integration DTO.",
     },
+    'POST /api/agents/:id/files/:name/revisions': {
+        exempt: "The agent's markdown files and their versions are not part of the agent integration DTO.",
+    },
+    'POST /api/agents/:id/files/:name/revisions/:revisionId/restore': {
+        exempt: "The agent's markdown files and their versions are not part of the agent integration DTO.",
+    },
     'POST /api/agents/import': {
         exempt: 'Agent bundle import (AgentExportService) records no event yet: follow-up — imported agents surface through the integration reconcile (updatedSince).',
     },
     'POST /api/agents/:id/run-now': {
         exempt: 'Starts a run (agent_runs); run state is runtime, not the agent DTO.',
+    },
+    'POST /api/agents/:id/dry-run': {
+        exempt: 'Read-only: shows what run-now would send, starts and stores nothing.',
     },
     'POST /api/agents/:id/runs/:runId/cancel': {
         exempt: 'Writes agent_runs (runtime), not the agent aggregate.',
@@ -253,6 +262,24 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'PATCH /api/knowledge/documents/file': { events: ['kb.document.moved'] },
     'POST /api/knowledge/documents/:docId/archive': { events: ['kb.document.archived'] },
     'POST /api/knowledge/documents/:docId/unarchive': { events: ['kb.document.unarchived'] },
+    'POST /api/knowledge/documents/:docId/read': {
+        exempt: "One person's own read mark; the document itself does not change.",
+    },
+    'POST /api/knowledge/documents/:docId/unread': {
+        exempt: "One person's own read mark; the document itself does not change.",
+    },
+    'POST /api/knowledge/documents/:docId/pin': {
+        exempt: "One person's own pin; the document itself does not change.",
+    },
+    'DELETE /api/knowledge/documents/:docId/pin': {
+        exempt: "One person's own pin; the document itself does not change.",
+    },
+    'POST /api/knowledge/read-all': {
+        exempt: "One person's own read marks; no document changes.",
+    },
+    'POST /api/knowledge/read-all/undo': {
+        exempt: "One person's own read marks; no document changes.",
+    },
     // Organization library folders record `kb.folder.*`; a person's own Memory folders nothing.
     'POST /api/memory/files/folders': { events: ['kb.folder.created'] },
     'PATCH /api/memory/files/folders/:id': { events: ['kb.folder.updated'] },
@@ -441,6 +468,7 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/inbox/:id/reply': {
         events: ['inbox.item.answered', 'inbox.item.updated', 'inbox.item.state_changed'],
     },
+    'POST /api/inbox/:id/undo': { events: ['inbox.item.state_changed'] },
     'PATCH /api/inbox/:id/read': { events: ['inbox.item.state_changed'] },
     'POST /api/inbox/:id/archive': { events: ['inbox.item.state_changed'] },
     'POST /api/inbox/:id/unarchive': { events: ['inbox.item.state_changed'] },

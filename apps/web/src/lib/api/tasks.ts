@@ -165,6 +165,15 @@ export type RunBatchItemResult =
     | { taskId: string; ok: true; run: RunTaskResult }
     | { taskId: string; ok: false; error: { code: string; message: string } };
 
+/** A recorded send-back. `run` is there only when a new run was asked for with it. */
+export interface TaskRejection {
+    id: string;
+    taskId: string;
+    source: string;
+    createdAt: string;
+    run?: RunBatchItemResult | null;
+}
+
 /**
  * Hand mirror of `TaskLinkedPullRequest` in `@ever-works/agent`
  * (`entities/task.entity.ts`), which apps/web cannot import: the API returns
@@ -342,6 +351,8 @@ export interface ListTasksQuery {
     includeDecisions?: boolean;
     /** Row order: `updatedAt` (the API default — omitted) or `createdAt` (newest first). */
     orderBy?: 'updatedAt' | 'createdAt';
+    /** Only Tasks this Agent takes part in: as assignee, reviewer, approver or own Agent. */
+    involvedAgentId?: string;
 }
 
 function buildQuery(q: ListTasksQuery = {}): string {
@@ -366,6 +377,7 @@ function buildQuery(q: ListTasksQuery = {}): string {
     if (q.includeDecisions) params.set('includeDecisions', 'true');
     if (q.view && q.view !== 'mine') params.set('view', q.view);
     if (q.orderBy === 'createdAt') params.set('orderBy', 'createdAt');
+    if (q.involvedAgentId) params.set('involvedAgentId', q.involvedAgentId);
     const s = params.toString();
     return s ? `?${s}` : '';
 }
@@ -682,6 +694,16 @@ export const tasksAPI = {
         });
     },
 
+    /** 409 when the Agent is an assignee of the Task already. */
+    async addAgentAssignee(id: string, agentId: string) {
+        return serverMutation<{ id: string }>({
+            endpoint: `/tasks/${id}/assignees`,
+            data: { assigneeType: 'agent', assigneeId: agentId },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
     /** Run several Tasks at once — per-item results, never all-or-nothing. */
     async runBatch(items: { taskId: string; agentId?: string | null }[]) {
         return serverMutation<{ results: RunBatchItemResult[] }>({
@@ -692,6 +714,16 @@ export const tasksAPI = {
                     ...(item.agentId ? { agentId: item.agentId } : {}),
                 })),
             },
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    /** Keep feedback for the next run of the Task; `runNow` starts that run right away. */
+    async reject(id: string, input: { feedback: string; runNow: boolean }) {
+        return serverMutation<TaskRejection>({
+            endpoint: `/tasks/${id}/reject`,
+            data: input,
             method: 'POST',
             wrapInData: false,
         });

@@ -214,6 +214,7 @@ describe('workImportTask', () => {
             expect(normalizeGeneratorErrorMock).toHaveBeenCalledWith(expect.any(Error));
             expect(orchestrator.handleFailure).toHaveBeenCalledWith({
                 work,
+                user,
                 historyId: 'h-1',
                 historyStartedAt: '2026-01-01T00:00:00Z',
                 errorMessage: 'normalized-msg',

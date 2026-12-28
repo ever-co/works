@@ -2,7 +2,7 @@ import { streamText, stepCountIs, ToolSet } from 'ai';
 import type { LanguageModelV3 } from '@ai-sdk/provider';
 import type { PluginLogger, IPromptFacade, FacadeOptions, PipelineExecutionOptions } from '@ever-works/plugin';
 import type { TemplateVariables } from '@ever-works/plugin';
-import { getCurrentDateString, ITEM_SCHEMA_PROMPT_TEXT, substituteVariables } from '@ever-works/plugin';
+import { getCurrentDateString, ITEM_SCHEMA_PROMPT_TEXT, substituteVariables, withBackground } from '@ever-works/plugin';
 
 import { createUpdateFileTool } from '../tools/file-tools.js';
 import { createFindItemsTool } from '../tools/find-items-tool.js';
@@ -22,6 +22,7 @@ export interface ModificationWorkerContext {
 	tokenAccumulator?: TokenUsageAccumulator;
 	signal?: AbortSignal;
 	promptFacade?: IPromptFacade;
+	skillsPrompt?: string;
 	facadeOptions?: FacadeOptions;
 	onLogEntry?: PipelineExecutionOptions['onLogEntry'];
 }
@@ -107,7 +108,8 @@ export async function processModification(
 					)
 				: DEFAULT_MODIFICATION_SYSTEM_PROMPT
 		) as typeof DEFAULT_MODIFICATION_SYSTEM_PROMPT;
-		const systemPrompt = substituteVariables(sysTemplate, buildModificationSystemPromptVariables());
+		const basePrompt = substituteVariables(sysTemplate, buildModificationSystemPromptVariables());
+		const systemPrompt = withBackground(basePrompt, { skillsPrompt: ctx.skillsPrompt });
 
 		const result = await withToolCallingRetry(
 			async () => {

@@ -208,9 +208,9 @@ describe('SkillShelf', () => {
         expect(screen.getByRole('link', { name: /emptyNew/ }).getAttribute('href')).toBe(
             '/skills/new',
         );
-        expect(
-            (screen.getByRole('button', { name: 'emptyFromRun' }) as HTMLButtonElement).disabled,
-        ).toBe(true);
+        expect(screen.getByRole('link', { name: 'emptyFromRun' }).getAttribute('href')).toBe(
+            '/agents/activity?view=ledger&g=month&status=completed',
+        );
     });
 
     it('empty state 2 — nothing matches the filters, chip row stays interactive, Clear filters resets', () => {

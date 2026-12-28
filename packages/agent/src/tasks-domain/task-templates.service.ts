@@ -1,6 +1,5 @@
 import {
     BadRequestException,
-    ConflictException,
     Injectable,
     Logger,
     NotFoundException,
@@ -29,6 +28,7 @@ import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { invalidGitBranchNameReason, protectedTaskBranchReason } from './task-isolation';
 import { withoutNulCharacters } from '../utils/sanitize.util';
+import { taskTemplateSlugTaken, taskTemplateStepRefused } from './task-template-refusals';
 
 export interface TaskTemplateStepInput {
     title: string;
@@ -233,7 +233,7 @@ export class TaskTemplatesService {
         const slug = this.slugify(input.slug || input.name);
         const existing = await this.templates.findBySlugAndUser(slug, userId);
         if (existing) {
-            throw new ConflictException(`A task template with slug '${slug}' already exists.`);
+            throw taskTemplateSlugTaken(slug);
         }
         const created = await this.templates.createWithSteps(
             {
@@ -261,13 +261,17 @@ export class TaskTemplatesService {
         }
         if (input.description !== undefined) patch.description = input.description;
         if (input.labels !== undefined) patch.labels = input.labels;
+        // The steps are checked before the first write: a refused step leaves the template as it was.
+        let steps: Partial<TaskTemplateStep>[] | null = null;
+        if (input.steps !== undefined) {
+            steps = this.normalizeSteps(input.steps);
+            await this.assertStepAgentsReachable(userId, steps);
+            await this.assertStepScopesReachable(userId, steps);
+        }
         if (Object.keys(patch).length > 0) {
             await this.templates.updateById(id, patch);
         }
-        if (input.steps !== undefined) {
-            const steps = this.normalizeSteps(input.steps);
-            await this.assertStepAgentsReachable(userId, steps);
-            await this.assertStepScopesReachable(userId, steps);
+        if (steps) {
             await this.templates.replaceSteps(id, steps);
         }
         return this.getOne(userId, id);
@@ -619,7 +623,9 @@ export class TaskTemplatesService {
             if (!step.agentId) continue;
             const agent = await this.agents.findByIdAndUser(step.agentId, userId).catch(() => null);
             if (!agent) {
-                throw new BadRequestException(
+                throw taskTemplateStepRefused(
+                    'task_template_step_agent',
+                    step.position ?? 0,
                     `Agent ${step.agentId} on step ${step.position} is not reachable for this user.`,
                 );
             }
@@ -645,6 +651,20 @@ export class TaskTemplatesService {
         const work = await this.works.findById(workId);
         if (!work || work.userId !== userId) {
             throw new BadRequestException(notFoundMessage);
+        }
+    }
+
+    private async assertStepWorkReachable(
+        userId: string,
+        workId: string,
+        position: number,
+    ): Promise<void> {
+        const message = `Work ${workId} on step ${position} is not reachable for this user.`;
+        try {
+            await this.assertWorkReachable(userId, workId, message);
+        } catch (err) {
+            if (!(err instanceof BadRequestException)) throw err;
+            throw taskTemplateStepRefused('task_template_step_work', position, err.message);
         }
     }
 
@@ -681,11 +701,7 @@ export class TaskTemplatesService {
         for (const step of steps) {
             const position = step.position ?? 0;
             if (step.workId) {
-                await this.assertWorkReachable(
-                    userId,
-                    step.workId,
-                    `Work ${step.workId} on step ${position} is not reachable for this user.`,
-                );
+                await this.assertStepWorkReachable(userId, step.workId, position);
             }
             let normalized: TaskExtraRepo[] | null = null;
             if (step.extraRepos !== undefined && step.extraRepos !== null) {
@@ -701,7 +717,11 @@ export class TaskTemplatesService {
                     // "Repository connection X is disabled" alone does not
                     // say which one to fix.
                     const message = err instanceof Error ? err.message : String(err);
-                    throw new BadRequestException(`Step ${position}: ${message}`);
+                    throw taskTemplateStepRefused(
+                        'task_template_step_repository',
+                        position,
+                        `Step ${position}: ${message}`,
+                    );
                 }
             }
             step.extraRepos = normalized;

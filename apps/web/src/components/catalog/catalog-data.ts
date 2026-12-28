@@ -6,7 +6,7 @@ import {
     type PlaybookReadinessState,
     type PlaybookSummary,
 } from '@ever-works/contracts';
-import type { WorkflowStatus } from '@/lib/api/workflows.shared';
+import type { WorkflowActiveRun, WorkflowStatus } from '@/lib/api/workflows.shared';
 
 /**
  * Capability catalogue (AW-21) — the serialisable shape the index page hands
@@ -36,6 +36,8 @@ export interface CatalogWorkflowCard {
     readonly nodeCount: number;
     readonly runCount: number;
     readonly lastRunAt: string | null;
+    /** The run that can be stopped, if one waits or runs. */
+    readonly activeRun?: WorkflowActiveRun | null;
 }
 
 export interface CatalogTaskTemplateCard {

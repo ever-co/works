@@ -1,12 +1,18 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
 import {
+    ArrayMaxSize,
+    ArrayMinSize,
+    IsArray,
     IsBoolean,
     IsIn,
     IsOptional,
     IsString,
     IsUrl,
+    IsUUID,
     MaxLength,
     MinLength,
+    ValidateNested,
 } from 'class-validator';
 
 /**
@@ -139,6 +145,44 @@ export class InstallAgentPluginPackageDto {
     @IsString()
     @MaxLength(256)
     version?: string;
+}
+
+/** Matches the ceiling `SkillPackageService` packs in one go. */
+export const EXPORT_SKILLS_MAX = 100;
+
+export class ExportedSkillDto {
+    @ApiProperty({ format: 'uuid' })
+    @IsUUID()
+    id: string;
+
+    @ApiPropertyOptional({
+        description:
+            'Name to use in the package, when the skill cannot keep its own. The skill itself is not renamed.',
+    })
+    @IsOptional()
+    @IsString()
+    @MinLength(1)
+    @MaxLength(80)
+    name?: string;
+}
+
+export class ExportSkillPackageDto {
+    @ApiProperty({
+        description: 'Package name: lowercase letters, digits, "-" and ".".',
+        example: 'acme.writing',
+    })
+    @IsString()
+    @MinLength(1)
+    @MaxLength(200)
+    name: string;
+
+    @ApiProperty({ type: [ExportedSkillDto], minItems: 1, maxItems: EXPORT_SKILLS_MAX })
+    @IsArray()
+    @ArrayMinSize(1)
+    @ArrayMaxSize(EXPORT_SKILLS_MAX)
+    @ValidateNested({ each: true })
+    @Type(() => ExportedSkillDto)
+    skills: ExportedSkillDto[];
 }
 
 export class DescriptorQueryDto {

@@ -55,6 +55,14 @@ curl http://localhost:3100/api/works \
 
 The API guard tries API key authentication first. A value with none of the machine prefixes (`ew_live_`, `ew_run_`, `ew_int_`, `ew_rly_`) is treated as a session token.
 
+## Connect your AI assistant
+
+**Settings → API Keys** shows a **Connect your AI assistant** card when the installation has an MCP server (the operator sets `PUBLIC_MCP_URL` on the API). The card names the server address and a configuration block for clients that connect over HTTP. Copy the block into your assistant's configuration file and replace `YOUR_API_KEY` with one of your keys.
+
+When you create a key, the dialog that shows it once holds the same block with the key already filled in. The page forgets the key as soon as you close the dialog.
+
+The block carries the workspace you are standing in: open the page inside an Organization and it adds the `x-ever-works-scope` header with that Organization's slug. The assistant works with your permissions, and approvals stay with you in the app. The full setup is in [Use Ever Works from an MCP Client](../guides/mcp-server-setup.md).
+
 ## Limits
 
 - Maximum **10 API keys** per user ([integration keys](#integration-keys) have a cap of their own)

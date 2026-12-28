@@ -1,4 +1,8 @@
-import type { NotificationService } from '@src/notifications/notification.service';
+import type {
+    GenerationOperation,
+    NotificationService,
+} from '@src/notifications/notification.service';
+import { redactErrorText } from '../../utils/error-text-redaction';
 import { isMovedRepositoryMessage } from '../../utils/git-repository.utils';
 import { sanitizeDescription } from '../../utils/sanitize.util';
 
@@ -8,8 +12,10 @@ import { sanitizeDescription } from '../../utils/sanitize.util';
 // into NotificationService.notify* methods, which persist it to the in-app
 // notifications table AND emit it on the multi-channel fanout (email/webhook/
 // Slack). Sanitize it ONCE at this chokepoint so every downstream consumer is
-// covered: (1) cap length + strip control chars/newlines (drops noisy internal
-// diagnostics and bounds payload size), and (2) neutralize HTML angle brackets
+// covered: (1) the same redaction as the error text on the Work (before the cap,
+// which could cut a match in half), (2) cap length + strip control chars/newlines
+// (drops noisy internal diagnostics and bounds payload size), and (3) neutralize
+// HTML angle brackets
 // so a `Invalid key<script>…</script>` body can never render as live markup if
 // a notification surface ever interpolates the message without HTML-encoding.
 const ERROR_MESSAGE_MAX_LENGTH = 500;
@@ -18,7 +24,8 @@ function sanitizeErrorMessage(message: string): string {
     // sanitizeDescription caps length, strips control chars, removes newlines
     // and collapses whitespace — but it does NOT touch `<`/`>`, so strip those
     // explicitly to defang stored-XSS payloads in the provider error string.
-    return sanitizeDescription(message, ERROR_MESSAGE_MAX_LENGTH).replace(/[<>]/g, '');
+    const redacted = redactErrorText(message);
+    return sanitizeDescription(redacted, ERROR_MESSAGE_MAX_LENGTH).replace(/[<>]/g, '');
 }
 
 export type ErrorClassificationType =
@@ -29,6 +36,9 @@ export type ErrorClassification = {
     provider: string;
     message: string;
 };
+
+/** What a provider is called when the error names none. */
+export const UNNAMED_AI_PROVIDER = 'AI Provider';
 
 export function classifyGenerationError(error: unknown): ErrorClassification {
     const rawMessage = error instanceof Error ? error.message : String(error);
@@ -70,6 +80,7 @@ export async function notifyForClassifiedError(
     workId: string,
     workName: string,
     classification: ErrorClassification,
+    operation: GenerationOperation = 'generation',
 ): Promise<void> {
     switch (classification.type) {
         case 'ai_credits':
@@ -99,6 +110,15 @@ export async function notifyForClassifiedError(
                 workName,
                 classification.message,
             );
+            break;
+
+        case 'unknown':
+            await notificationService.notifyGenerationFailed({
+                userId,
+                workId,
+                workName,
+                operation,
+            });
             break;
     }
 }
@@ -153,7 +173,7 @@ function detectAiProvider(error: string): string {
         return 'LM Studio';
     if (error.includes('vllm')) return 'vLLM';
     if (error.includes('openrouter')) return 'OpenRouter';
-    return 'AI Provider';
+    return UNNAMED_AI_PROVIDER;
 }
 
 function detectGitProvider(error: string): string {

@@ -464,7 +464,7 @@ const APP_WORKS_API_FILES = [
 ];
 
 /** The App Works Trigger tasks whose `withWorkerContext` roots the worker check walks. */
-const APP_WORKS_TASK_FILE = /^app-.*\.ts$/;
+const APP_WORKS_TASK_FILE = /^(app|upstream-pr)-.*\.ts$/;
 
 const CHILD_FLAG = 'EW_APP_WORKS_DI_REACHABILITY_CHILD';
 
@@ -1553,7 +1553,8 @@ function importedBindings(
 /**
  * The root module of every worker context an App Works task boots: the third argument of
  * `withWorkerContext(name, fn, Module)` (default `TriggerWorkerModule`) and the first of
- * `NestFactory.createApplicationContext(Module)`, in `packages/tasks/src/tasks/trigger/app-*.ts`.
+ * `NestFactory.createApplicationContext(Module)`, in the `app-*.ts` and `upstream-pr-*.ts` files of
+ * `packages/tasks/src/tasks/trigger`.
  *
  * Several of those roots are task-local and NOT exported (`AppDependencyProvisionWorkerModule`,
  * `AppSpecEvaluateWorkerModule`), so the files are loaded with `Reflect.defineMetadata`
@@ -2059,6 +2060,7 @@ if (process.env[CHILD_FLAG] === undefined) {
                     "TriggerAppRuntimeModule :: remote 'AppDeployBuildSourceAdapter'",
                     "TriggerAppRuntimeModule :: remote 'AppLicenseService'",
                     "TriggerAppRuntimeModule :: remote 'AppSpecService'",
+                    "UpstreamPrStatusWorkerModule :: remote 'UpstreamStatusService'",
                 ]),
             );
             const misses = remote.filter((target) => !target.resolved);

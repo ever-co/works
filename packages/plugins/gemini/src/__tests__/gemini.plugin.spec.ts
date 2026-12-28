@@ -549,7 +549,7 @@ describe('GeminiPlugin', () => {
 			await plugin2.onUnload();
 		});
 
-		it('gives the model the Knowledge Base text of the Work', async () => {
+		it('gives the model the Skills and the Knowledge Base text of the Work', async () => {
 			await plugin.onLoad(createMockContext());
 			const { executeGemini } = await import('../utils/process-runner');
 
@@ -562,13 +562,14 @@ describe('GeminiPlugin', () => {
 					logger: { log: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 					work,
 					user: { id: 'user1' },
+					skillsPrompt: '<skill>house style</skill>',
 					kbPrompt: '<kb>brand voice</kb>'
 				}
 			});
 
 			expect(vi.mocked(executeGemini)).toHaveBeenCalledWith(
 				expect.objectContaining({
-					systemPrompt: 'default system prompt\n\n<kb>brand voice</kb>'
+					systemPrompt: 'default system prompt\n\n<skill>house style</skill>\n\n<kb>brand voice</kb>'
 				})
 			);
 		});

@@ -120,6 +120,16 @@ license and source attributed:
   installed versions against the catalog and reports the Skills whose
   version changed.
 
+### Updating an installed Skill
+
+When the catalog has a newer version of a Skill you installed, its card shows
+**Update available** and its page offers the update. Nothing changes until you
+confirm. The new version replaces the title, the description, the header fields
+and the instructions; what the Skill is attached to, its command, its files and
+its switch stay. If you changed the Skill after you installed it, the
+confirmation says that your changes will be replaced. For a Skill installed
+before this was recorded, it says so in case you did.
+
 ### `autoEnable`
 
 The plugin's `package.json` declares it under an `everworks.plugin`
@@ -241,6 +251,52 @@ A `skills.yml` slug that doesn't (yet) resolve against the catalog is
 description). This keeps templates forward-compatible with Skills that
 haven't landed in the catalog.
 :::
+
+## Saving a finished run as a Skill
+
+A run that went well can become a Skill, so the next run repeats it. The
+text is drafted from what the run did, and **no run uses it before a
+person has read and accepted it**.
+
+1. Open the run under **Agents → Activity** and choose **Save this as a
+   Skill**. A form asks what to attach it to, and takes an optional title and
+   one thing to stress.
+2. The draft is written in the background, in about a minute. The run page
+   then shows **View the Skill from this run**.
+3. The Skill's page says **Needs your review**. Read the text, correct it, then
+   choose **Accept** or **Discard**. When nothing uses the Skill yet, the page
+   offers to attach it in the same step.
+
+Good to know:
+
+- Only a run that finished cleanly can be saved, and only by the person it
+  belongs to. One run gives one Skill: asking again answers with the same one.
+- The draft is attached to the Agent of the run unless you name something
+  else.
+- What the run saw is treated as untrusted text. Secrets, e-mail addresses,
+  phone numbers and similar personal data are taken out before the text is
+  drafted, and the draft is checked again before it is stored.
+- When a run holds nothing worth repeating, no Skill is kept.
+- An account export marks a Skill nobody has accepted yet, and an import
+  brings it back as one that still waits.
+
+The routes are on the [Skills API](/api/skills) page.
+
+## Skills of a Work
+
+The **Skills** tab of a Work, between the Worker and the Plugins, shows the
+Skills the Work follows. Its owner attaches a Skill from the library there and
+decides what each one is used for:
+
+- **Generation**: the runs the owner starts or schedules follow the Skill when
+  they write the content of the Work. It is on when you attach a Skill in this
+  tab, and is not offered for a Work whose content is not generated.
+- **Agents of this Work**: the Agents that belong to the Work follow the Skill
+  in their runs.
+
+A Skill that is switched off or waits for your review stays in the list with a
+note, because no run uses it. Skills attached to your whole account reach the
+Work too and are listed below; open one to detach it.
 
 ## Related pages
 

@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { WorkflowGraphExecutorService } from '../agents/workflow-graph-executor.service';
-import { summarizeWorkflowRun } from '../agents/workflow-run-trace';
-import type { WorkflowRunStatus } from '../entities/workflow-run.entity';
+import { summarizeWorkflowRun, type SummarizedWorkflowRun } from '../agents/workflow-run-trace';
+import type { WorkflowRun, WorkflowRunStatus } from '../entities/workflow-run.entity';
 import { WorkflowRepository } from '../database/repositories/workflow.repository';
 import { WorkflowRunRepository } from '../database/repositories/workflow-run.repository';
 
@@ -37,6 +37,14 @@ export interface ExecuteWorkflowRunInput {
  * in `failureCode` — `no-node-runner` and `llm-decide-unavailable` say it
  * precisely. Adding a sixth status would make every consumer learn a
  * distinction that a column already carries.
+ *
+ * ## A person can stop it
+ *
+ * `POST /api/workflows/runs/:runId/cancel` writes `cancelled` on the row.
+ * The walk reads the row before every step and starts nothing new once it no
+ * longer says `running`: stopped by its owner, reaped by the sweep, or gone
+ * together with its workflow. Every finished step is written to the row at
+ * once, so the trace also survives a job that the runtime ends hard.
  *
  * ## Idempotency
  *
@@ -101,9 +109,17 @@ export class WorkflowRunExecutorService {
                 workId: workflow.workId ?? null,
                 organizationId: workflow.organizationId ?? null,
             },
+            isStopped: () => this.isStopped(run),
+            onStepFinished: (progress) =>
+                this.recordProgress(run.id, summarizeWorkflowRun(progress)),
         });
 
         const summary = summarizeWorkflowRun(result);
+        if (result.status === 'cancelled') {
+            await this.recordProgress(run.id, summary);
+            return this.savedStatus(run, 'cancelled');
+        }
+
         const patch = {
             trace: summary.trace,
             output: summary.output,
@@ -114,11 +130,34 @@ export class WorkflowRunExecutorService {
         };
 
         if (result.status === 'completed') {
-            await this.runs.markCompleted(run.id, patch);
-            return 'completed';
+            const saved = await this.runs.markCompleted(run.id, patch);
+            return saved ? 'completed' : this.savedStatus(run, 'completed');
         }
 
-        await this.runs.markFailed(run.id, summary.trace.errors[0] ?? null, patch);
-        return 'failed';
+        const saved = await this.runs.markFailed(run.id, summary.trace.errors[0] ?? null, patch);
+        return saved ? 'failed' : this.savedStatus(run, 'failed');
+    }
+
+    private async isStopped(run: WorkflowRun): Promise<boolean> {
+        const status = await this.runs.findStatus(run.id, run.userId);
+        return status !== 'running';
+    }
+
+    private async recordProgress(runId: string, summary: SummarizedWorkflowRun): Promise<void> {
+        await this.runs.recordProgress(runId, {
+            trace: summary.trace,
+            output: summary.output,
+            outputTruncated: summary.outputTruncated,
+            stepCount: summary.stepCount,
+        });
+    }
+
+    /** What the row says when somebody else ended the run before this walk did. */
+    private async savedStatus(
+        run: WorkflowRun,
+        verdict: WorkflowRunStatus,
+    ): Promise<WorkflowRunStatus> {
+        const saved = await this.runs.findStatus(run.id, run.userId);
+        return saved ?? verdict;
     }
 }

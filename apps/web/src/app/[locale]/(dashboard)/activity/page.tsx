@@ -13,6 +13,7 @@ import {
     filtersFromSearchParams,
     pageParamsFor,
 } from '@/components/schedules/schedules-filters.shared';
+import { layoutFromSearchParams } from '@/components/schedules/schedules-layout.shared';
 import { agentsAPI } from '@/lib/api/agents';
 import { loadLedgerTimeZone } from '@/lib/ledger-time-zone';
 import { runsAPI } from '@/lib/api/runs';
@@ -78,6 +79,9 @@ export default async function ActivityPage({
     const scheduleFilters = schedulesRequested
         ? filtersFromSearchParams(asSearchParams(params))
         : null;
+    const schedulesLayout = layoutFromSearchParams(
+        schedulesRequested ? asSearchParams(params) : null,
+    );
 
     // The Runs view's CONTEXT — the viewer's timezone and the Agent roster its
     // filter offers — is fetched on every load, not only when the view was
@@ -191,6 +195,7 @@ export default async function ActivityPage({
                 }}
                 schedules={{
                     filters: scheduleFilters ?? EMPTY_SCHEDULE_FILTERS,
+                    layout: schedulesLayout,
                     page: schedules?.page ?? null,
                     failed: schedules?.failed ?? false,
                     health: schedules?.health ?? null,

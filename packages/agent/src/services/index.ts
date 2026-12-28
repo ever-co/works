@@ -7,6 +7,7 @@ export * from './work-lifecycle.service';
 export * from './work-source-repository-refresh.service';
 export * from './work.module';
 export * from './work-generation.service';
+export { isGenerating } from '../works/generation-start';
 export * from './work-prompt-topic.service';
 export * from './work-schedule.service';
 export * from './work-schedule-dispatcher.service';
@@ -74,6 +75,7 @@ export * from './kb-tools-facade.adapter';
 export * from './vision-context.service';
 export * from './utils/error-classification.utils';
 export * from './utils/error.utils';
+export * from './utils/generation-notice.utils';
 export * from './types/trigger-context.types';
 export type { SourceValidationSettingsDto } from '@ever-works/contracts/api';
 export * from './workflows.service';
@@ -100,6 +102,9 @@ export * from './memory-fact-sweep.service';
 export * from './memory-fact-recall.service';
 export * from './agent-memory-fact-tools';
 export * from './memory-facts.module';
+// The Missions and Teams the Memory page can be narrowed to.
+export * from './org-memory-groups.service';
+export * from './org-memory-groups.module';
 // `encodeCursor` / `decodeCursor` are declared in BOTH `knowledge-library.service`
 // (base64url of a JSON `{ o }` payload) and `memory-fact.service` (base64url of an
 // `o:<n>` payload). They are different encodings, so neither can be dropped, and a

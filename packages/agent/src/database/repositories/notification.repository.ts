@@ -45,6 +45,7 @@ export class NotificationRepository {
             offset = 0,
             category,
             includeSilent = false,
+            silentOnly = false,
         } = options;
 
         const queryBuilder = this.repository
@@ -67,7 +68,9 @@ export class NotificationRepository {
 
         // Attention controls (AW-13): a row written silently (the user turned
         // in-app off for its event) stays out of the default list.
-        if (!includeSilent) {
+        if (silentOnly) {
+            queryBuilder.andWhere('notification.isSilent = :isSilent', { isSilent: true });
+        } else if (!includeSilent) {
             queryBuilder.andWhere('notification.isSilent = :isSilent', { isSilent: false });
         }
 
@@ -182,5 +185,10 @@ export class NotificationRepository {
 
     async clearDeduplicationKey(userId: string, deduplicationKey: string): Promise<void> {
         await this.repository.update({ userId, deduplicationKey }, { isDismissed: true });
+    }
+
+    /** The notification stays as it is; the next one with this key is written as a new row. */
+    async releaseDeduplicationKey(userId: string, deduplicationKey: string): Promise<void> {
+        await this.repository.update({ userId, deduplicationKey }, { deduplicationKey: null });
     }
 }

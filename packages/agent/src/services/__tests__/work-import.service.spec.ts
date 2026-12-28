@@ -1760,3 +1760,49 @@ describe('WorkImportService sync from a data repository — the source kind and 
         },
     );
 });
+
+describe('WorkImportService: an import that fails', () => {
+    type ServiceArgs = ConstructorParameters<typeof WorkImportService>;
+
+    it('tells the person who started it, without the raw error', async () => {
+        const quiet = jest.fn().mockResolvedValue(undefined);
+        const notifications = { notifyGenerationFailed: jest.fn().mockResolvedValue(undefined) };
+        const args = Array.from({ length: 18 }, () => ({})) as unknown as ServiceArgs;
+        args[0] = {
+            recordGenerationStartTime: quiet,
+            recordGenerationFinishTime: quiet,
+            updateGenerateStatus: quiet,
+        } as unknown as ServiceArgs[0];
+        args[1] = { updateEntry: quiet } as unknown as ServiceArgs[1];
+        args[5] = {
+            getAccessToken: jest.fn().mockRejectedValue(new Error('EACCES: /tmp/works')),
+        } as unknown as ServiceArgs[5];
+        args[12] = { emit: jest.fn() } as unknown as ServiceArgs[12];
+        args[17] = notifications as unknown as ServiceArgs[17];
+        const service = new WorkImportService(...args);
+        const internals = service as unknown as {
+            logger: { error: () => void };
+            processImport: (...input: unknown[]) => Promise<void>;
+        };
+        jest.spyOn(internals.logger, 'error').mockImplementation(() => undefined);
+
+        await internals.processImport(
+            { id: 'work-1', name: 'Best Tools', userId: 'user-1', gitProvider: 'github' },
+            { id: 'user-1' },
+            { sourceUrl: 'https://example.com/acme/tools', sourceType: 'data_repo' },
+            { owner: 'acme', repo: 'tools' },
+            { id: 'history-1' },
+        );
+
+        expect(notifications.notifyGenerationFailed.mock.calls).toEqual([
+            [
+                {
+                    userId: 'user-1',
+                    workId: 'work-1',
+                    workName: 'Best Tools',
+                    operation: 'import',
+                },
+            ],
+        ]);
+    });
+});

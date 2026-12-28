@@ -12,9 +12,12 @@ import { SOURCE_META } from './SchedulesList';
  */
 export function SchedulesDegradedNotice({
     sources,
+    detail,
     onRetry,
 }: {
     sources: ScheduleSourceType[];
+    /** What the missing sources mean here. The list says that its totals exclude them. */
+    detail?: string;
     onRetry: () => void;
 }) {
     const t = useTranslations('dashboard.schedules');
@@ -33,7 +36,7 @@ export function SchedulesDegradedNotice({
             <div className="flex-1 text-sm text-text dark:text-text-dark">
                 <p>{t('degraded.sourceFailed', { sources: names })}</p>
                 <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                    {t('degraded.totalsExclude')}
+                    {detail ?? t('degraded.totalsExclude')}
                 </p>
             </div>
             <button

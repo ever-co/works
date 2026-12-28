@@ -119,15 +119,15 @@ desc)` and `(userId, isPersistent)`; cap at 100 rows per request keeps
 
 ## 5. Key Entities & Domain Concepts
 
-| Entity / concept              | Description                                                                                                                                                                        |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Notification`                | TypeORM entity. Fields: `id, userId, type, category, title, message, actionUrl, actionLabel, metadata, isPersistent, isDismissed, isRead, expiresAt, deduplicationKey, createdAt`. |
-| `NotificationType`            | Enum: `info / warning / error / success`.                                                                                                                                          |
-| `NotificationCategory`        | Enum: `ai_credits / subscription / generation / system / security`.                                                                                                                |
-| `NotificationService`         | `packages/agent/src/notifications/notification.service.ts` — create / dedup / list / read / dismiss / cleanup.                                                                     |
-| `NotificationCleanupService`  | `apps/api/src/notifications/notification-cleanup.service.ts` — distributed-lock-guarded cron worker.                                                                               |
-| Per-cleanup lock key          | `notifications:cleanup` (single-instance, 5-min ttl).                                                                                                                              |
-| Deduplication key conventions | `ai_credits_depleted_<provider>`, `ai_provider_error_<provider>`, `generation_error_<workId>`, `schedule_paused_<workId>`, `git_auth_expired_<provider>`.                          |
+| Entity / concept              | Description                                                                                                                                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Notification`                | TypeORM entity. Fields: `id, userId, type, category, title, message, actionUrl, actionLabel, metadata, isPersistent, isDismissed, isRead, expiresAt, deduplicationKey, createdAt`.                               |
+| `NotificationType`            | Enum: `info / warning / error / success`.                                                                                                                                                                        |
+| `NotificationCategory`        | Enum: `ai_credits / subscription / generation / system / security`.                                                                                                                                              |
+| `NotificationService`         | `packages/agent/src/notifications/notification.service.ts` — create / dedup / list / read / dismiss / cleanup.                                                                                                   |
+| `NotificationCleanupService`  | `apps/api/src/notifications/notification-cleanup.service.ts` — distributed-lock-guarded cron worker.                                                                                                             |
+| Per-cleanup lock key          | `notifications:cleanup` (single-instance, 5-min ttl).                                                                                                                                                            |
+| Deduplication key conventions | `ai_credits_depleted_<provider>`, `ai_provider_error_<provider>`, `generation_error_<workId>` (cause known), `generation_failed_<workId>` (no cause), `schedule_paused_<workId>`, `git_auth_expired_<provider>`. |
 
 ## 6. Out of Scope
 

@@ -232,4 +232,56 @@ describe('EmailMessageRepository — Agent email reads (integration)', () => {
             ).toEqual([older]);
         });
     });
+
+    describe('findPageByUser', () => {
+        const at = (minutesAgo: number) => new Date(NOW.getTime() - minutesAgo * 60_000);
+
+        it('counts all the messages of the Agent and lists one page of them', async () => {
+            await table.save([
+                message({ subject: 'third', createdAt: at(3) }),
+                message({ subject: 'first', createdAt: at(1), direction: 'inbound' }),
+                message({ subject: 'second', createdAt: at(2) }),
+                message({ agentId: OTHER_AGENT, createdAt: at(1) }),
+                message({ userId: OTHER_USER, createdAt: at(1) }),
+            ]);
+
+            const page = await messages.findPageByUser(USER, { agentId: AGENT, limit: 2 });
+
+            expect(page.messages.map((row) => row.subject)).toEqual(['first', 'second']);
+            expect(page.total).toBe(3);
+        });
+
+        it('lists and counts one direction only when it is asked for', async () => {
+            await table.save([
+                message({ subject: 'question', direction: 'inbound' }),
+                message({ subject: 'answer' }),
+            ]);
+
+            const page = await messages.findPageByUser(USER, {
+                agentId: AGENT,
+                direction: 'inbound',
+            });
+
+            expect(page.messages.map((row) => row.subject)).toEqual(['question']);
+            expect(page.total).toBe(1);
+        });
+
+        it('repeats and skips no message of the same moment on the next page', async () => {
+            const rows = Array.from({ length: 7 }, () => message({ createdAt: NOW }));
+            await table.save(rows);
+
+            const pages = await Promise.all(
+                [0, 3, 6].map((offset) =>
+                    messages.findPageByUser(USER, { agentId: AGENT, limit: 3, offset }),
+                ),
+            );
+
+            const ids = pages.flatMap((page) => page.messages.map((row) => row.id));
+            const newestFirst = rows
+                .map((row) => row.id)
+                .sort()
+                .reverse();
+            expect(ids).toEqual(newestFirst);
+        });
+    });
 });

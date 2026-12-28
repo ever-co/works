@@ -52,6 +52,13 @@ describe('Activity summary of account rows', () => {
             'Signed out from all devices',
             'Auf allen Geräten abgemeldet',
         ],
+        [
+            'user_login',
+            'user.logout_others',
+            'Signed out from all other devices',
+            'Auf allen anderen Geräten abgemeldet',
+        ],
+        ['user_login', 'user.logout_device', 'Signed out one device', 'Ein Gerät abgemeldet'],
         ['ever_id_linked', 'auth.ever_id.linked', 'Connected Ever ID', 'Ever ID verbunden'],
         [
             'ever_id_unlinked',

@@ -563,6 +563,12 @@ Now:
   ingress already allows on every environment — overridable with `INBOUND_EMAIL_BODY_LIMIT` up to a 50 MB ceiling
   (invalid or larger values fall back to the default). Base64 adds a third, so roughly 18 MB of attachments fit in one
   message by default; raising the limit means raising the ingress's `proxy-body-size` too.
+- **Mails sent as a form with files** (`multipart/form-data`, Mailgun's way for a mail with attachments): the inbound
+  route reads the form in memory (`apps/api/src/email/inbound-email-multipart.ts`) and hands the plugin the same fields
+  as JSON, with the files under `multipart-files` (`EMAIL_INBOUND_WEBHOOK_FILES_KEY` in `@ever-works/plugin`: field, name,
+  type, base64 content). Text and files together stay within the limit above, at most 20 files. A file over a limit is
+  read past, never kept, and listed with `stored: false`, its size and why; a mail whose text alone is over the limit, or a
+  request over 50 MB, is refused with `413`. The signature is verified on the same fields as before.
 - **Cc and metadata**: `ccAddresses` (at most 100) and `metadata` are kept. Metadata is bounded to 32,000 serialized UTF-8 bytes
   (first the raw header list is dropped, marked `headersOmitted`; then only the keys are kept, marked `truncated`).
 - **Tenant / organization**: the inbound row — and a conversation it creates — is stamped with the **receiving

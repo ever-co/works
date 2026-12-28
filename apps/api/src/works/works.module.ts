@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { WorkSiController, WorkSiVisitorController } from './work-si.controller';
 import { DistributedTaskLockService } from '@ever-works/agent/cache';
-import { KnowledgeBaseModule, WorkModule } from '@ever-works/agent/services';
+import { KnowledgeBaseModule, OrgMemoryGroupsModule, WorkModule } from '@ever-works/agent/services';
 import { DatabaseModule } from '@ever-works/agent/database';
 import { AuthModule } from '@src/auth';
 import { CacheEntryRepository } from '@ever-works/agent/cache';
@@ -10,6 +10,7 @@ import { WebsiteGeneratorModule } from '@ever-works/agent/generators';
 import { FacadesModule } from '@ever-works/agent/facades';
 import { SubscriptionsModule } from '@ever-works/agent/subscriptions';
 import { ActivityLogModule } from '@ever-works/agent/activity-log';
+import { NotificationsModule } from '@ever-works/agent/notifications';
 import { ItemsGeneratorModule } from '@ever-works/agent/items-generator';
 import { ActivityFeedModule } from './activity-feed/activity-feed.module';
 import { OrganizationsModule } from '../organizations/organizations.module';
@@ -65,6 +66,7 @@ import { WorkAppRuntimeController } from './work-app-runtime.controller';
 // APW-09 T10/T19 (lane aw-upstream-prs) — `/api/works/:id/upstream-pull-requests[...]`. Its
 // services come from `UpstreamPullRequestsModule`, already imported below for `WorkEvolveController`.
 import { UpstreamPullRequestsController } from './upstream-pull-requests.controller';
+import { UpstreamPrStatusCronService } from './upstream-pr-status-cron.service';
 // Lane aw-ops — refresh status, logs, run a job, run smoke checks, the Deployment history.
 import { WorkAppOpsController } from './work-app-ops.controller';
 import { WorkEvolveController } from './work-evolve.controller';
@@ -129,9 +131,12 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         FacadesModule,
         SubscriptionsModule,
         ActivityLogModule,
+        NotificationsModule,
         ItemsGeneratorModule,
         ActivityFeedModule,
         KnowledgeBaseModule,
+        // The Missions and Teams the Memory page can be narrowed to.
+        OrgMemoryGroupsModule,
         // Provides OrganizationMembershipService — the reusable
         // tenant-ownership guard OrgKbController uses to authorize its
         // raw `/api/organizations/:orgId/...` routes.
@@ -196,6 +201,8 @@ import { WorkScheduleDispatcherCronService } from './tasks/work-schedule-dispatc
         // APW-03 T30 — `blueprintLatestVersion` + `app.blueprint.upgrade_available`,
         // hourly at `APPS_CATALOG_REFRESH_CRON`, one replica per tick (the lock below).
         AppsCatalogUpgradeNoticeCronService,
+        // APW-09 T18 — merged or closed upstream pull requests, when Trigger.dev is not the runtime.
+        UpstreamPrStatusCronService,
         WorksTemplateCatalogService,
         ExistingWebsiteLinkService,
         WorkCleanupService,

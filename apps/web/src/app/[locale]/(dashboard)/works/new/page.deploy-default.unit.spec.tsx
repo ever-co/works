@@ -52,6 +52,7 @@ vi.mock('@/lib/api/onboarding', () => ({
 vi.mock('@/lib/api/work-templates.server', () => ({ fetchWorkTemplateCatalog: async () => [] }));
 vi.mock('@/lib/api/work-proposals', () => ({ workProposalsAPI: { get: async () => null } }));
 vi.mock('@/lib/feature-flags/work-kinds', () => ({ getDisabledWorkKinds: async () => new Set() }));
+vi.mock('@/lib/feature-flags/project-works', () => ({ isProjectWorksEnabled: async () => false }));
 vi.mock('@/lib/works/managed-storage', () => ({
     resolveManagedStorageStatus: async () => ({ managedGitActive: false }),
 }));

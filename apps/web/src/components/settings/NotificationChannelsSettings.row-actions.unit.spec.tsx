@@ -226,6 +226,22 @@ describe('what can be done with a channel after it was added', () => {
         expect(screen.queryByText('Last message failed')).toBeNull();
     });
 
+    it('gives the actions a line of their own below the name where the table is narrow', async () => {
+        actions.sendNotificationChannelTest.mockResolvedValue({
+            success: false,
+            error: 'no_service',
+        });
+        renderPage([TEAM_CHANNEL]);
+
+        const actionCell = screen.getByRole('button', { name: 'Edit' }).closest('td');
+        expect(actionCell).toHaveClass('@max-2xl:col-span-full');
+        expect(actionCell?.closest('tr')).toHaveClass('@max-2xl:grid-cols-subgrid');
+        expect(actionCell?.closest('table')?.parentElement).toHaveClass('@container');
+
+        press('Test');
+        expect(await screen.findByText(/no_service/)).toHaveClass('basis-full');
+    });
+
     it('offers another try when the deliveries could not be loaded', async () => {
         actions.listNotificationChannelDeliveries.mockResolvedValueOnce({ success: false });
         actions.listNotificationChannelDeliveries.mockResolvedValueOnce({

@@ -12,6 +12,7 @@ import {
     SquareTerminal,
     Wrench,
 } from 'lucide-react';
+import type { SkillCaptureStatus } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { CLOCK_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
@@ -35,6 +36,7 @@ import { useSessionDetailPolling } from '@/lib/hooks/use-session-detail-polling'
 import { readableErrorMessage } from '@/lib/readable-error-message';
 import { formatCompactTokens } from '@/components/tasks/TaskRunChip';
 import { GateChip } from '@/components/tasks/GateChip';
+import { SaveRunAsSkill } from '@/components/skills/SaveRunAsSkill';
 import { countFailedRequired } from '@/components/tasks/TaskChecksSection';
 import { useRunDurationText } from './use-run-duration-text';
 
@@ -194,11 +196,14 @@ export function SessionDetailClient({
     initialDetail,
     agentName,
     taskTitle,
+    skillCapture = null,
 }: {
     initialDetail: AgentRunSessionDetail;
     agentName: string;
     /** Resolved server-side when the run is task-attached; null otherwise. */
     taskTitle: string | null;
+    /** Where the Skill drafted from this run stands, if one was asked for. */
+    skillCapture?: SkillCaptureStatus | null;
 }) {
     const t = useTranslations('dashboard.agentsPage.sessions');
     const dateTimeText = useDateTimeText();
@@ -485,6 +490,13 @@ export function SessionDetailClient({
                     </span>
                 )}
             </div>
+
+            <SaveRunAsSkill
+                runId={run.id}
+                runStatus={run.status}
+                agent={{ id: run.agentId, name: agentName }}
+                initialStatus={skillCapture}
+            />
 
             {/* ── Files touched ──────────────────────────────────────── */}
             {(filesTouched.length > 0 || showFallbackFileCount) && (

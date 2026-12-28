@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { deployAPI, Work, workAPI, type WebsiteTemplateOption } from '@/lib/api';
@@ -12,6 +13,8 @@ import { DomainManagement } from '@/components/works/detail/deploy/DomainManagem
 import { RuntimeEnvManagement } from '@/components/works/detail/deploy/RuntimeEnvManagement';
 import { SubdomainManagement } from '@/components/works/detail/deploy/SubdomainManagement';
 import { DeployProgressPanel } from '@/components/works/detail/deploy/DeployProgressPanel';
+import { DeploymentHistory } from '@/components/works/detail/deploy/DeploymentHistory';
+import { DeploymentHistoryLoading } from '@/components/works/detail/deploy/DeploymentHistoryCard';
 import { canDeploy, isOwner } from '@/lib/permissions';
 import { isAppWorkKind } from '@ever-works/contracts';
 import { appRuntimeAPI } from '@/lib/api/app-runtime';
@@ -147,11 +150,26 @@ export default async function DeployPage({ params }: DeployPageParams) {
         );
     }
 
+    const deploymentHistory = (
+        <Suspense fallback={<DeploymentHistoryLoading />}>
+            <DeploymentHistory
+                workId={work.id}
+                providers={providers}
+                isDeploying={isDeploying(work)}
+            />
+        </Suspense>
+    );
+
     // Check deployment capability based on shared/owned status
     if (!deploymentCapability.canDeploy) {
         // For shared works, show message about owner needing to configure token
         if (deploymentCapability.isShared) {
-            return <SharedWorkNoTokenAlert />;
+            return (
+                <div className="space-y-4">
+                    <SharedWorkNoTokenAlert />
+                    {deploymentHistory}
+                </div>
+            );
         }
         // For owned works, show the provider selector + token configuration alert
         return (
@@ -167,6 +185,7 @@ export default async function DeployPage({ params }: DeployPageParams) {
                     providerName={providerName}
                     providerHomepage={providerHomepage}
                 />
+                {deploymentHistory}
             </div>
         );
     }
@@ -219,6 +238,7 @@ export default async function DeployPage({ params }: DeployPageParams) {
                     work.deployProvider === 'cloudflare') && <SubdomainManagement work={work} />}
             {work.website && <DomainManagement work={work} />}
             {work.website && <RuntimeEnvManagement work={work} />}
+            {deploymentHistory}
         </div>
     );
 }

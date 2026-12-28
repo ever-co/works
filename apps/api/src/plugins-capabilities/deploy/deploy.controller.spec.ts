@@ -673,6 +673,33 @@ describe('DeployController', () => {
             expect(activityLogService.log).not.toHaveBeenCalled();
         });
 
+        it('says why GitHub refused the start, with a code a screen can translate', async () => {
+            const work = buildWork({ user: { id: 'caller-1' }, deployProvider: 'vercel' });
+            ownershipService.ensureCanEdit.mockResolvedValue({ work, isCreator: true });
+            deployFacade.getAvailableProviders.mockReturnValue([
+                { id: 'vercel', name: 'Vercel', enabled: true },
+            ]);
+            deployFacade.isConfigured.mockResolvedValue(true);
+            deployFacade.validateToken.mockResolvedValue(true);
+            deployService.deploy.mockResolvedValue({
+                dispatched: false,
+                deploymentId: 'dep-1',
+                refusal: { reason: 'rate-limit', detail: 'API rate limit exceeded' },
+            });
+
+            await expect(controller.deploy(auth, dto, 'work-1')).rejects.toMatchObject({
+                status: 400,
+                response: {
+                    code: 'DEPLOY_START_REFUSED',
+                    reason: 'rate-limit',
+                    message: expect.stringMatching(
+                        /^Failed to initiate Vercel deployment\. .*Your pages were not changed\.$/,
+                    ),
+                },
+            });
+            expect(deploymentVerifier.startVerification).not.toHaveBeenCalled();
+        });
+
         it('rejects with failed-to-initiate message when deployService returns falsy', async () => {
             const work = buildWork({ user: { id: 'caller-1' }, deployProvider: 'vercel' });
             ownershipService.ensureCanEdit.mockResolvedValue({ work, isCreator: true });
@@ -741,6 +768,7 @@ describe('DeployController', () => {
 
             expect(deployService.deploy).toHaveBeenCalledWith('work-1', 'caller-1', {
                 teamScope: 'team-x',
+                requestedByUserId: 'caller-1',
             });
             expect(deploymentVerifier.startVerification).toHaveBeenCalledWith(
                 work,
@@ -781,6 +809,7 @@ describe('DeployController', () => {
 
             expect(deployService.deploy).toHaveBeenCalledWith('work-1', 'owner-1', {
                 teamScope: 'team-x',
+                requestedByUserId: 'caller-1',
             });
             expect(deploymentVerifier.startVerification).toHaveBeenCalledWith(
                 work,
@@ -2010,6 +2039,7 @@ describe('DeployController', () => {
                 branch: 'main',
                 commitSha: 'b'.repeat(40),
                 triggerSource: 'manual',
+                requestedByUserId: 'caller-1',
             });
             expect(deploymentVerifier.startVerification).toHaveBeenCalledWith(
                 work,
@@ -2041,7 +2071,7 @@ describe('DeployController', () => {
             expect(deployService.deploy).toHaveBeenCalledWith(
                 'work-1',
                 'owner-1',
-                expect.any(Object),
+                expect.objectContaining({ requestedByUserId: 'caller-1' }),
             );
             expect(activityLogService.log).toHaveBeenCalledWith(
                 expect.objectContaining({

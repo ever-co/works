@@ -184,6 +184,16 @@ async function listLinks(
     return body.links;
 }
 
+/** A check that could not reach the repository handles no pull request and says what stopped it. */
+function expectFailedCheckNoted(work: { communityPrState: unknown }): void {
+    expect(work.communityPrState).toMatchObject({
+        processedPrNumbers: [],
+        totalItemsAdded: 0,
+        lastCheckedAt: expect.any(String),
+        lastError: expect.any(String),
+    });
+}
+
 /**
  * Enable community-PR then drive `process-community-prs` past the sqlite
  * findById-lags-PUT window. Returns the FINAL response once the gate has
@@ -273,12 +283,12 @@ test.describe('Idea accept ⟷ community-PR on the resulting Work (cross-feature
         const { status, body } = await enableAndProcess(request, token, work.id);
         assertNoGitDegrade(status, body);
 
-        // 4. The failed community-PR run left the accept provenance intact and did
-        //    NOT materialize a processor cursor (stays null on a no-git degrade).
+        // 4. The failed community-PR run left the accept provenance intact, handled no
+        //    pull request, and noted what stopped it.
         const survived = await getWork(request, token, work.id);
         expect(survived.acceptedFromIdeaId).toBe(idea.id);
         expect(survived.communityPrEnabled).toBe(true);
-        expect(survived.communityPrState ?? null).toBeNull();
+        expectFailedCheckNoted(survived);
         expect((await listLinks(request, token, idea.id))[0].workId).toBe(work.id);
 
         // 5. The community_pr history filter is well-shaped and empty (a no-git
@@ -421,7 +431,7 @@ test.describe('Idea accept ⟷ community-PR on the resulting Work (cross-feature
             assertNoGitDegrade(res.status(), await res.json().catch(() => null));
         }
         expect((await getWork(request, token, work.id)).acceptedFromIdeaId).toBe(idea.id);
-        expect((await getWork(request, token, work.id)).communityPrState ?? null).toBeNull();
+        expectFailedCheckNoted(await getWork(request, token, work.id));
     });
 
     test('two Ideas → one community-PR-enabled Work: first-writer-wins back-pointer, each Idea keeps its own acceptedWorkId + link, community-PR state untouched', async ({
@@ -455,7 +465,7 @@ test.describe('Idea accept ⟷ community-PR on the resulting Work (cross-feature
         expect(w.acceptedFromIdeaId).toBe(ideaA.id);
         expect(w.acceptedFromIdeaId).not.toBe(ideaB.id);
         expect(w.communityPrEnabled).toBe(true);
-        expect(w.communityPrState ?? null).toBeNull();
+        expectFailedCheckNoted(w);
     });
 
     test('0..N: an accepted Idea re-accepted against a SECOND Work re-points acceptedWorkId, and the FIRST Work’s community-PR enablement is unaffected', async ({

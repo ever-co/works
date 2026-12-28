@@ -17,13 +17,14 @@ import { Agent, AgentStatus } from '../entities/agent.entity';
 import { Mission, MissionType, MissionStatus } from '../entities/mission.entity';
 import { WorkSchedule } from '../entities/work-schedule.entity';
 import { Work, isWorkPaused } from '../entities/work.entity';
+import { WorkMember } from '../entities/work-member.entity';
 import { WorkUpstreamState } from '../entities/work-upstream-state.entity';
 import { InboundTrigger } from '../entities/inbound-trigger.entity';
 import { TaskAssignee } from '../entities/task-assignee.entity';
 import { FleetAgentNodeAffinity } from '../entities/fleet-agent-node-affinity.entity';
 import { FleetNode } from '../entities/fleet-node.entity';
 import { isFleetSessionScheduleTask } from '../tasks-domain/task-session-schedule.port';
-import { WorkScheduleStatus } from '../entities/types';
+import { WorkMemberRole, WorkScheduleStatus } from '../entities/types';
 import {
     describeCron,
     describeEventDriven,
@@ -42,6 +43,9 @@ import { buildScheduleControls } from './schedule-controls';
 import { scheduleFailuresOf } from './recurring-task-failures';
 import { stopOfNodeSchedule, stopOfRecurringTask, stopOfWorkSchedule } from './schedule-stop';
 import { NODE_SCHEDULE_PORT, type NodeScheduleSource } from './node-schedule.port';
+import { fireOfCommandRun, fireOfSourceCheck, fireOfUpstreamSync } from './schedule-last-fire';
+import type { ScheduleTiming, TimedSchedule } from './schedule-timing';
+import { nextWorkCadenceRun } from '../services/work-schedule-cadence';
 import type {
     ScheduleHealthReason,
     ScheduleHealthSummary,
@@ -119,9 +123,22 @@ type AgentSummary = Pick<Agent, 'id' | 'name' | 'status'>;
 interface ProjectedRow {
     view: ScheduleView;
     facts: Omit<ScheduleHealthInput, 'now'>;
+    /** What the calendar needs besides the cadence. */
+    timing?: ScheduleTiming;
     /** The owner's own status when the row's status is not it (a paused heartbeat). */
     ownerStatus?: ScheduleStatus;
+    /** The row reads paused because its whole Work is. */
+    workPaused?: boolean;
+    /** The caller may look at the row's Work, but not change it. */
+    workReadOnly?: boolean;
 }
+
+/** The roles of a Work member who may change its schedule (`WorkMember.canEdit`). */
+const EDITING_ROLES: readonly WorkMemberRole[] = [
+    WorkMemberRole.EDITOR,
+    WorkMemberRole.MANAGER,
+    WorkMemberRole.OWNER,
+];
 
 /**
  * Work pause — a Work-keyed row reads paused while its Work is paused: nothing
@@ -145,7 +162,10 @@ function withWorkPause(
             stopped: null,
         },
         facts: { ...row.facts, paused: true },
+        timing: row.timing,
         ownerStatus: row.ownerStatus ?? row.view.status,
+        workPaused: true,
+        workReadOnly: row.workReadOnly,
     };
 }
 
@@ -264,6 +284,12 @@ export class SchedulesService {
         @Optional()
         @InjectRepository(WorkUpstreamState)
         private readonly upstreamStateRepo?: Repository<WorkUpstreamState>,
+        // Who may change the Work of an update schedule. Appended LAST +
+        // @Optional(): unbound, no row is marked read-only and the control
+        // itself still refuses.
+        @Optional()
+        @InjectRepository(WorkMember)
+        private readonly workMemberRepo?: Repository<WorkMember>,
     ) {}
 
     async getSchedules(
@@ -426,6 +452,28 @@ export class SchedulesService {
         return rows.find((row) => row.view.id === id)?.view ?? null;
     }
 
+    /**
+     * The rows of the page read, unpaged, with what the calendar works their
+     * times out from. Same scope and same filters as {@link getPage}.
+     */
+    async getTimedSchedules(
+        scope: ScheduleScope,
+        filters: SchedulePageFilters,
+        now: Date,
+    ): Promise<{ schedules: TimedSchedule[]; degraded: ScheduleSourceType[] }> {
+        const { rows, degraded } = await this.collect(scope, now, 'all');
+        const byId = new Map(rows.map((row) => [row.view.id, row]));
+        const views = this.applyPageFilters(
+            rows.map((row) => row.view),
+            filters,
+        ).sort(compareRows);
+        const schedules = views.map((view) => {
+            const row = byId.get(view.id);
+            return { view, facts: row.facts, timing: row.timing ?? {} };
+        });
+        return { schedules, degraded };
+    }
+
     private applyPageFilters(views: ScheduleView[], filters: SchedulePageFilters): ScheduleView[] {
         const q = filters.q?.trim().toLowerCase() ?? '';
         return views.filter((view) => {
@@ -513,6 +561,8 @@ export class SchedulesService {
                 ownerStatus: row.ownerStatus,
                 nodeLinkUp: row.view.nodeSchedule?.linkUp,
                 agentSession: row.view.agentSession,
+                workPaused: row.workPaused,
+                workReadOnly: row.workReadOnly,
             });
         }
         return { rows, degraded };
@@ -742,6 +792,12 @@ export class SchedulesService {
                         requiresAgent: true,
                         agentResolved,
                     },
+                    timing: {
+                        nextAt: task.nextOccurrenceAt ?? null,
+                        timeZone: task.recurrenceTimezone ?? null,
+                        createdAt: task.createdAt ?? null,
+                        skippedAt: task.recurrenceSkippedAt ?? null,
+                    },
                 };
             });
             await this.attachComputerChips(scope, projected, rows);
@@ -818,6 +874,10 @@ export class SchedulesService {
                         paused: heartbeatPaused || agent.status === AgentStatus.PAUSED,
                         ownerArchived: agent.status === AgentStatus.ARCHIVED,
                     },
+                    timing: {
+                        nextAt: agent.nextHeartbeatAt ?? null,
+                        createdAt: agent.createdAt ?? null,
+                    },
                 };
             });
         } catch (error) {
@@ -854,9 +914,12 @@ export class SchedulesService {
                 }
                 return qb.getMany();
             });
+            const readOnlyWorks = await this.worksReadOnlyFor(scope, rows);
             return rows.map((ws) => {
                 const work = ws.work as { id?: string; name?: string; status?: string } | undefined;
                 const status = this.mapWorkScheduleStatus(ws.status);
+                // A pause keeps the time of the next run in the row; nothing runs at it.
+                const nextRunAt = status === 'paused' ? null : toIso(ws.nextRunAt);
                 const view: ScheduleView = {
                     id: `work_schedule:${ws.workId}`,
                     sourceType: 'work_schedule',
@@ -866,7 +929,7 @@ export class SchedulesService {
                     ownerLink: `/works/${ws.workId}/generator/schedule`,
                     cadenceRaw: ws.cadence ?? null,
                     cadenceHuman: describeWorkCadence(ws.cadence),
-                    nextRunAt: toIso(ws.nextRunAt),
+                    nextRunAt,
                     lastRunAt: toIso(ws.lastRunAt),
                     lastRunStatus: ws.lastRunStatus ?? null,
                     status,
@@ -875,11 +938,12 @@ export class SchedulesService {
                     agentId: null,
                     agentName: null,
                     pausedAt: null,
-                    nextRunReasonKey: ws.nextRunAt ? null : status === 'paused' ? 'paused' : null,
+                    nextRunReasonKey: status === 'paused' ? 'paused' : null,
                 };
                 return withWorkPause(
                     {
                         view,
+                        workReadOnly: readOnlyWorks.has(ws.workId),
                         facts: {
                             sourceType: 'work_schedule',
                             cadenceKind: 'work-cadence',
@@ -887,6 +951,7 @@ export class SchedulesService {
                             paused: ws.status === WorkScheduleStatus.PAUSED,
                             ownerArchived: work?.status === 'archived',
                         },
+                        timing: { nextAt: nextWorkUpdateAt(ws), recordId: ws.id },
                     },
                     ws.work,
                 );
@@ -895,6 +960,42 @@ export class SchedulesService {
             this.warn('work_schedule', error, degraded);
             return [];
         }
+    }
+
+    /**
+     * The Works among `rows` the caller may look at, but not change. A
+     * schedule belongs to whoever set it last, and that person's role in the
+     * Work can have been lowered since. The creator of a Work may always
+     * change it, so usually nothing has to be asked. Best-effort: when the
+     * roles cannot be read nothing is marked, and the control itself refuses.
+     */
+    private async worksReadOnlyFor(
+        scope: ScheduleScope,
+        rows: WorkSchedule[],
+    ): Promise<Set<string>> {
+        const readOnly = new Set<string>();
+        if (!this.workMemberRepo) return readOnly;
+        const sharedWorkIds = rows
+            .filter((row) => row.work?.userId && row.work.userId !== scope.userId)
+            .map((row) => row.workId);
+        try {
+            for (const ids of chunked(sharedWorkIds, MAX_PER_SOURCE)) {
+                const members = await this.workMemberRepo.find({
+                    where: { userId: scope.userId, workId: In(ids) },
+                });
+                const mayEdit = new Set(
+                    members
+                        .filter((member) => EDITING_ROLES.includes(member.role))
+                        .map((member) => member.workId),
+                );
+                for (const id of ids) {
+                    if (!mayEdit.has(id)) readOnly.add(id);
+                }
+            }
+        } catch (error) {
+            this.logger.warn(`Schedules could not read the Work roles: ${String(error)}`);
+        }
+        return readOnly;
     }
 
     private async missionTicks(
@@ -955,6 +1056,7 @@ export class SchedulesService {
                         // Mission's tick is Ended, never NEVER RUNS.
                         ownerCompleted: mission.status === MissionStatus.COMPLETED,
                     },
+                    timing: { createdAt: mission.createdAt ?? null },
                 };
             });
         } catch (error) {
@@ -1004,6 +1106,10 @@ export class SchedulesService {
                             cadence: work.sourceValidationCadence ?? null,
                             paused: false,
                             ownerArchived: work.status === 'archived',
+                        },
+                        timing: {
+                            nextAt: work.sourceValidationNextRunAt ?? null,
+                            lastFire: fireOfSourceCheck(work),
                         },
                     },
                     work,
@@ -1065,6 +1171,7 @@ export class SchedulesService {
                             paused: false,
                             ownerArchived: work.status === 'archived',
                         },
+                        timing: { nextAt: nextRunAt },
                     },
                     work,
                 );
@@ -1253,6 +1360,12 @@ export class SchedulesService {
                         paused,
                         nodeNeverRuns: schedule.neverRuns?.reason ?? null,
                     },
+                    timing: {
+                        nextAt: schedule.nextRunAt ? new Date(schedule.nextRunAt) : null,
+                        timeZone: schedule.nodeTimeZone,
+                        createdAt: new Date(schedule.createdAt),
+                        lastFire: fireOfCommandRun(schedule.lastRun, view.ownerLink),
+                    },
                 };
             });
         } catch (error) {
@@ -1334,6 +1447,11 @@ export class SchedulesService {
                                 paused,
                                 ownerArchived: work.status === 'archived',
                             },
+                            timing: {
+                                nextAt: state.nextSyncAt ?? null,
+                                createdAt: work.createdAt ?? null,
+                                lastFire: fireOfUpstreamSync(state, view.ownerLink),
+                            },
                         },
                         work,
                     ),
@@ -1401,6 +1519,13 @@ export class SchedulesService {
         const message = error instanceof Error ? error.message : String(error);
         this.logger.warn(`Schedules aggregation failed for source "${source}": ${message}`);
     }
+}
+
+/** While an update of a Work runs, its next time is not stored yet: it is counted from this one. */
+function nextWorkUpdateAt(schedule: WorkSchedule): Date | null {
+    if (schedule.nextRunAt) return schedule.nextRunAt;
+    if (!schedule.scheduledFor) return null;
+    return nextWorkCadenceRun(schedule.cadence, schedule.scheduledFor);
 }
 
 /**

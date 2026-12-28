@@ -2,6 +2,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createFormatter } from 'next-intl';
+import {
+    FLEET_PUSH_CREDENTIAL_UNRESOLVED_REASON,
+    describeFleetPushCredentialRefusal,
+} from '@ever-works/contracts';
 import { durationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { TaskRunsHistory, formatDuration, formatTokens, latestRunId } from './TaskRunsHistory';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
@@ -34,7 +38,10 @@ vi.mock('@/app/actions/agents', () => ({
 
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, ...props }: { children: React.ReactNode }) => <a {...props}>{children}</a>,
+    useRouter: () => ({ refresh: vi.fn() }),
 }));
+
+vi.mock('@/app/actions/work-source-repository', () => ({ checkRepositoryName: vi.fn() }));
 
 const run = (overrides: Partial<AgentRunSession> = {}): AgentRunSession =>
     ({
@@ -112,6 +119,30 @@ describe('TaskRunsHistory', () => {
     it('offers the logs link even when the failure carried no message', () => {
         render(<TaskRunsHistory runs={[run({ status: 'failed', errorMessage: null })]} />);
         expect(screen.getByTestId('task-run-history-logs-link')).toBeTruthy();
+    });
+
+    it('offers to look for a moved repository on the latest run that no installation covers', () => {
+        const errorMessage = `dispatch-failed: Task T-1 would push to acme/recipes, but ${describeFleetPushCredentialRefusal(
+            FLEET_PUSH_CREDENTIAL_UNRESOLVED_REASON,
+        )}.`;
+        const refused = { status: 'failed', errorMessage } as const;
+        render(
+            <TaskRunsHistory
+                runs={[
+                    run({ ...refused, id: 'run-2', createdAt: '2026-07-26T09:59:00.000Z' }),
+                    run(refused),
+                ]}
+            />,
+        );
+        const [latest] = screen.getAllByTestId('task-run-history-row');
+        const checks = screen.getAllByTestId('repository-name-check');
+        expect(checks).toHaveLength(1);
+        expect(latest).toContainElement(checks[0]);
+    });
+
+    it('does not offer it for any other failure', () => {
+        render(<TaskRunsHistory runs={[run({ status: 'failed', errorMessage: 'boom' })]} />);
+        expect(screen.queryByTestId('repository-name-check')).toBeNull();
     });
 
     it('does not offer a logs link on a run that did not fail', () => {

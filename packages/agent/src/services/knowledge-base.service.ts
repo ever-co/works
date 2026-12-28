@@ -14,6 +14,7 @@ import { isUUID } from 'class-validator';
 import type { IStoragePlugin } from '@ever-works/plugin';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
+import type { OrgMemoryGroup, OrgMemoryGroups } from './org-memory-groups.service';
 import { WorkOwnershipService } from './work-ownership.service';
 import { KnowledgeBaseGitMirrorService } from './knowledge-base-git-mirror.service';
 import { KnowledgeBaseBufferExtractorService } from './knowledge-base-buffer-extractor.service';
@@ -306,6 +307,12 @@ export interface OrgMemoryAggregateQuery {
      * documents.
      */
     workIds?: string[];
+    /** Missions and Teams this person may narrow the feed to, with their Works. */
+    groups?: OrgMemoryGroups;
+    /** Narrows to the Works of these Missions. An id that is not in `groups` matches nothing. */
+    missionIds?: string[];
+    /** Narrows to the Works of these Teams. An id that is not in `groups` matches nothing. */
+    teamIds?: string[];
     q?: string;
     limit?: number;
     offset?: number;
@@ -361,6 +368,8 @@ export interface OrgMemoryAggregateResult {
     facets: {
         types: OrgMemoryFacet[];
         works: OrgMemoryFacet[];
+        missions: OrgMemoryFacet[];
+        teams: OrgMemoryFacet[];
         statuses: OrgMemoryFacet[];
         sources: OrgMemoryFacet[];
     };
@@ -3787,16 +3796,23 @@ export class KnowledgeBaseService {
         const allWorkIds = workRows.map((w) => w.id);
         const workNameById = new Map(workRows.map((w) => [w.id, w.name]));
 
-        // Work facet selection: intersect with the org's own Work ids so a
-        // caller-supplied id outside the org can never widen the scope.
-        const hasWorkFilter = !!query.workIds && query.workIds.length > 0;
-        const selectedWorkIds = hasWorkFilter ? new Set(query.workIds) : null;
-        const scopedWorkIds = selectedWorkIds
-            ? allWorkIds.filter((id) => selectedWorkIds.has(id))
-            : allWorkIds;
-        // A specific-Work selection is about Work documents — drop the
+        // Work, Mission and Team selections each name a set of Works, and a
+        // document has to be in every set that was chosen. Starting from the
+        // org's own Work ids means a caller-supplied id outside the org can
+        // never widen the scope.
+        const missionGroups = query.groups?.missions ?? [];
+        const teamGroups = query.groups?.teams ?? [];
+        const chosenWorkSets = [
+            this.chosenWorks(query.workIds),
+            this.worksOfChosenGroups(missionGroups, query.missionIds),
+            this.worksOfChosenGroups(teamGroups, query.teamIds),
+        ].filter((works) => works !== null);
+        const scopedWorkIds = allWorkIds.filter((id) =>
+            chosenWorkSets.every((works) => works.has(id)),
+        );
+        // A selection of Works is about Work documents — drop the
         // org-level rows in that case.
-        const includeOrgScoped = !hasWorkFilter;
+        const includeOrgScoped = chosenWorkSets.length === 0;
 
         // Facets are computed over the FULL org scope (+ q) so chip counts
         // stay stable as the user toggles selections. The org is always in
@@ -3867,10 +3883,46 @@ export class KnowledgeBaseService {
                     label: workNameById.get(f.value) ?? f.value,
                     count: f.count,
                 })),
+                missions: this.groupFacets(missionGroups, facets.works, query.missionIds),
+                teams: this.groupFacets(teamGroups, facets.works, query.teamIds),
                 statuses: this.labelFacets(facets.statuses),
                 sources: this.labelFacets(facets.sources),
             },
         };
+    }
+
+    /** The chosen Works, or `null` when nothing was chosen and every Work counts. */
+    private chosenWorks(workIds?: string[]): Set<string> | null {
+        if (!workIds || workIds.length === 0) return null;
+        return new Set(workIds);
+    }
+
+    private worksOfChosenGroups(
+        groups: OrgMemoryGroup[],
+        chosenIds?: string[],
+    ): Set<string> | null {
+        if (!chosenIds || chosenIds.length === 0) return null;
+        const chosen = groups.filter((group) => chosenIds.includes(group.id));
+        return new Set(chosen.flatMap((group) => group.workIds));
+    }
+
+    /**
+     * One bucket per Mission or Team, counted over the documents of its Works. A
+     * chosen one stays listed at zero, so the person can always take it off again.
+     */
+    private groupFacets(
+        groups: OrgMemoryGroup[],
+        workBuckets: OrgMemoryFacetCount[],
+        chosenIds: string[] = [],
+    ): OrgMemoryFacet[] {
+        const countByWork = new Map(workBuckets.map((bucket) => [bucket.value, bucket.count]));
+        return groups
+            .map((group) => ({
+                value: group.id,
+                label: group.label,
+                count: group.workIds.reduce((sum, id) => sum + (countByWork.get(id) ?? 0), 0),
+            }))
+            .filter((facet) => facet.count > 0 || chosenIds.includes(facet.value));
     }
 
     /** Map `{ value, count }` buckets to `{ value, label, count }` (label = value). */

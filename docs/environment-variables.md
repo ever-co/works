@@ -34,6 +34,8 @@ Variables prefixed with `NEXT_PUBLIC_` are exposed to the browser. All other var
 | `WEB_URL`         | Full URL of the web application        | `string`  | `http://localhost:3000`                       | Yes      |
 | `ALLOWED_ORIGINS` | CORS allowed origins (comma-separated) | `string`  | `http://localhost:3000,http://localhost:3001` | Yes      |
 
+When you run the [MCP server](./features/mcp-server.md) over HTTP, give the API its address too: `PUBLIC_MCP_URL`, for example `https://mcp.example.com` (`/mcp` is added when the value has no such path). **Settings → API Keys** then shows people how to connect their assistant to it. Without the setting the page says nothing about assistants, and it never names somebody else's server.
+
 The API and MCP HTTP servers also read two optional keep-alive settings (see [Keep-alive behind the ingress](./devops/kubernetes.md#keep-alive-behind-the-ingress)):
 
 | Variable                     | Description                                                                            | Type     | Default | Required |

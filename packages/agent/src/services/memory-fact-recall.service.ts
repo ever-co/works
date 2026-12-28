@@ -27,14 +27,18 @@ const CHARS_PER_TOKEN = 4;
 /**
  * How the facts that aren't pinned were looked for. `none`: the run brought no
  * text to compare. `nothing-saved`: there is no such fact to look for. `timeout`:
- * the search was too slow, so only pinned facts go in.
+ * the search was too slow, so only pinned facts go in. `later`: a preview, which
+ * does not search.
  */
-export type MemoryFactMatching = 'meaning' | 'exact-words' | 'none' | 'nothing-saved' | 'timeout';
+export type MemoryFactMatching =
+    'meaning' | 'exact-words' | 'none' | 'nothing-saved' | 'timeout' | 'later';
 
 export interface MemoryFactRecallInput {
     agent: Pick<Agent, 'id' | 'userId' | 'tenantId' | 'organizationId'>;
     /** What the run is about. */
     query?: string | null;
+    /** Only the pinned facts: comparing meanings calls a model, which a preview must not do. */
+    pinnedOnly?: boolean;
     /** Override of {@link MEMORY_FACT_RECALL_TIMEOUT_MS}, for tests. */
     timeoutMs?: number;
 }
@@ -134,6 +138,7 @@ export class MemoryFactRecallService {
         if (!query) return { pinned, matched: [], matching: 'none' };
         // Comparing meanings is a paid call to the person's AI provider: none for an empty list.
         if (others.length === 0) return { pinned, matched: [], matching: 'nothing-saved' };
+        if (input.pinnedOnly) return { pinned, matched: [], matching: 'later' };
         try {
             const found = await Promise.race([
                 this.matchFacts(input.agent, ownership, query),
@@ -265,11 +270,18 @@ function renderBlock(
     ];
     if (pinned.length > 0) lines.push('Pinned, for every run:', ...pinned.map(factLine));
     if (matched.length > 0) lines.push('Matching this run:', ...matched.map(factLine));
-    if (pinned.length + matched.length === 0) lines.push(emptyNote(matching));
+    const isEmpty = pinned.length + matched.length === 0;
+    if (matching === 'later') {
+        lines.push(PREVIEW_NOTE);
+    } else if (isEmpty) {
+        lines.push(emptyNote(matching));
+    }
     if (leftOutCount > 0) lines.push(`[${leftOutCount} more facts did not fit and were left out.]`);
     lines.push(`</${MEMORY_FACTS_FENCE_TAG}>`);
     return lines.join('\n');
 }
+
+const PREVIEW_NOTE = '[Preview: the facts that match the run are found when it starts.]';
 
 /** One line per fact, so a fact can't print a line that looks like another one. */
 function factLine(fact: MemoryFact): string {

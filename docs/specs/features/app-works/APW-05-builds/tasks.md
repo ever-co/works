@@ -503,9 +503,10 @@ APP_BUILD_SWEEP_CRON })` from `@ever-works/contracts`, same shape as
       and a queue age in [90 s, 450 s) gets `requestPrepare(workId, 'sweep')` once per Work) and the never-adopted
       half of §7.4's lost rule (`providerRunId IS NULL`, open, past
       `max(queuedAt, dispatchedAt) + 5 min + timeoutMinutes + 30` → `markLost`, then `finalize` only for rows the pass moved). The Trigger task and the API
-      cron fallback both call `runSweep()`. Still open in T21: the silent-Build watch dispatch, the adopted half of the
-      lost rule (`startedAt + timeoutMinutes + 30`), the `digestUnconfirmed` recheck, deleting orphaned verification
-      secrets and T21a's discovery — all in the same service. Dormant in production until a Work can be prepared (the
+      cron fallback both call `runSweep()`. **Status (2026-12-28):** the silent-Build watch dispatch, T21a's discovery, the
+      orphaned verification secrets and the started half of the lost rule (`startedAt + timeoutMinutes + 30`, one last
+      question through `AppBuildWatchRunner`, then `markLost` and `finalize`) are in the same service. Still open in T21:
+      the `digestUnconfirmed` recheck. Dormant in production until a Work can be prepared (the
       facade answers `pluginUnavailable`).
       **Test**: `packages/agent/src/app-builds/__tests__/app-build-sweep.service.spec.ts` — 250 silent Builds → 200
       dispatched, oldest first; a Build silent for 91 s is dispatched so a terminal status lands within the next 2-minute
@@ -614,6 +615,11 @@ APP_BUILD_SWEEP_CRON })` from `@ever-works/contracts`, same shape as
       **Done when**: `pnpm --filter ever-works-web test -- BuildsPageClient` is green.
 
 - [ ] **T27. Detail drawer and failure panel.**
+      **Status (2026-12-28):** **Ask an agent to fix this** is in the panel (`AppBuildFixRequest` in
+      `apps/web/src/components/works/app/builds/AppBuildDrawer.tsx`). It opens `RequestChangeDialog` filled in with the
+      class's title and suggestion, the redacted excerpt marked as data, the commit and the logs link, so the person can
+      edit the text first. `POST /api/works/:id/evolve` has no `buildId` yet: the Task carries the text, not a link to the
+      Build row.
       **Create** `apps/web/src/components/works/detail/builds/BuildDetailDrawer.tsx` (`?build=<number>`, copy digest,
       receipt with the checks-minutes line, verification results, and the verification approval notice of plan §4.7b when
       prompted values were withheld) and `BuildFailurePanel.tsx` (title + suggestion per class
@@ -627,6 +633,9 @@ APP_BUILD_SWEEP_CRON })` from `@ever-works/contracts`, same shape as
       **Done when**: `pnpm --filter ever-works-web test -- BuildFailurePanel BuildDetailDrawer` is green.
 
 - [ ] **T28 (parallel with T27). Overview card, pull token and settings dialogs.**
+      **Status (2026-12-28):** the FR-51 warning is on the Builds tab, at the top and beside the token field
+      (`AppBuildPullTokenNotice` in `apps/web/src/components/works/app/builds/`). The Deploy tab can render the same
+      component with the `pullAccess` of `GET /api/works/:id/builds`.
       **Create** `apps/web/src/components/works/detail/overview/LatestBuildCard.tsx`,
       `apps/web/src/components/works/detail/builds/PullTokenDialog.tsx`, `BuildSettingsDialog.tsx` (plugin id taken from
       the list response's `provider.pluginId`).

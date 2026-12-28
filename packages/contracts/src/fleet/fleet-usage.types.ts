@@ -33,6 +33,8 @@
  * re-sends exactly what the platform has not stored yet.
  */
 
+import { csvCell } from '../csv-cell.js';
+
 // ─── Providers, capability, cadence ─────────────────────────────────────────
 
 /** The two CLIs whose records the scan reads (spec §8: no other CLI in this epic). */
@@ -635,14 +637,6 @@ const CSV_HEADER = [
 	'cache_write_tokens',
 	'list_price_usd'
 ] as const;
-
-/** One CSV cell: quoted when needed, and never read as a formula by a spreadsheet. */
-function csvCell(value: string | number | null): string {
-	if (value === null) return '';
-	let text = String(value);
-	if (typeof value === 'string' && /^[=+\-@\t\r]/.test(text)) text = `'${text}`;
-	return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-}
 
 function csvDollars(cents: number | null): string | null {
 	return cents === null || !Number.isFinite(cents) ? null : (cents / 100).toFixed(2);

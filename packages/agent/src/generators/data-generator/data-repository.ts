@@ -17,6 +17,7 @@ import type {
 import type { ReferenceEntry } from '@ever-works/plugin';
 import { CreateItemsGeneratorDto } from '../../items-generator/dto';
 import { parseWorksYaml, WorksYamlRefusedError } from '../../works-config/works-yaml';
+import type { SiteCopyMarks } from '../site-content/site-copy-marks';
 
 // Security (path-traversal hardening): item/comparison slugs are used verbatim
 // as directory names under the cloned data repo, and the value reaching the
@@ -30,6 +31,28 @@ const SAFE_SLUG_PATTERN = /^[a-zA-Z0-9_-]+$/;
 
 /** Where a content-kind Work keeps its site copy (see `generators/site-content`). */
 export const SITE_CONTENT_FILE = 'site.yml';
+
+/** A run writes here what it remembers of the copy it wrote ({@link SiteCopyMarks}). */
+export const SITE_CONTENT_MARKS_FILE = '.works/site-content.json';
+
+const SITE_CONTENT_MARKS_NOTE =
+    `Written by a run. The next run compares ${SITE_CONTENT_FILE} with it, to leave alone what ` +
+    'you changed there.';
+
+function parseSiteContentMarks(raw: string): SiteCopyMarks {
+    let parsed: unknown;
+    try {
+        parsed = JSON.parse(raw);
+    } catch {
+        return {};
+    }
+    const parts = (parsed as { parts?: unknown } | null)?.parts;
+    if (!parts || typeof parts !== 'object') {
+        return {};
+    }
+    const marks = Object.entries(parts).filter(([, mark]) => typeof mark === 'string');
+    return Object.fromEntries(marks);
+}
 
 function hasArticle(text: string | undefined): text is string {
     if (typeof text !== 'string') {
@@ -1488,6 +1511,31 @@ export class DataRepository {
     async writeSiteContent(content: object): Promise<void> {
         const filepath = path.join(this.dir, SITE_CONTENT_FILE);
         await fs.writeFile(await this.inRepo(filepath), yaml.stringify(content), 'utf-8');
+    }
+
+    /**
+     * The marks of the run that wrote the site copy, or null when it left none. A damaged file
+     * answers no marks at all, so that every part of the copy counts as changed by a person.
+     */
+    async getSiteContentMarks(): Promise<SiteCopyMarks | null> {
+        const filepath = await this.inRepo(path.join(this.dir, SITE_CONTENT_MARKS_FILE));
+        let raw: string;
+        try {
+            raw = await fs.readFile(filepath, 'utf-8');
+        } catch (err) {
+            if ((err as NodeJS.ErrnoException | undefined)?.code === 'ENOENT') {
+                return null;
+            }
+            throw err;
+        }
+        return parseSiteContentMarks(raw);
+    }
+
+    async writeSiteContentMarks(parts: SiteCopyMarks): Promise<void> {
+        const filepath = path.join(this.dir, SITE_CONTENT_MARKS_FILE);
+        const text = JSON.stringify({ about: SITE_CONTENT_MARKS_NOTE, parts }, null, 4);
+        await fs.mkdir(await this.inRepo(path.dirname(filepath)), { recursive: true });
+        await fs.writeFile(await this.inRepo(filepath), `${text}\n`, 'utf-8');
     }
 
     async writeReadme(content: string) {

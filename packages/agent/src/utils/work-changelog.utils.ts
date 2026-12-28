@@ -25,6 +25,21 @@ export function buildWorkChangelog(
     };
 }
 
+/** The changelog with a note at the end of its summary, also for a run that changed no entry. */
+export function withChangelogNote(
+    changelog: WorkChangelog | null,
+    note: string | null,
+): WorkChangelog | null {
+    if (!note) {
+        return changelog;
+    }
+    if (!changelog) {
+        return { summary: note, addedCount: 0, updatedCount: 0, removedCount: 0, entries: [] };
+    }
+    const summary = [changelog.summary, note].filter(Boolean).join('. ');
+    return { ...changelog, summary };
+}
+
 /**
  * Build a human-readable summary line like "3 items added, 1 item updated".
  *

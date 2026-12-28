@@ -2,7 +2,11 @@ import 'reflect-metadata';
 import { BadRequestException, ValidationPipe, type ArgumentMetadata } from '@nestjs/common';
 import { getMetadataStorage } from 'class-validator';
 import { ScheduleQueryDto } from './schedules-query.dto';
-import { PauseScheduleDto, SchedulePageQueryDto } from './schedules-page-query.dto';
+import {
+    PauseScheduleDto,
+    ScheduleCalendarQueryDto,
+    SchedulePageQueryDto,
+} from './schedules-page-query.dto';
 
 /**
  * Contract pin for `GET /api/schedules`' query surface.
@@ -236,6 +240,32 @@ describe('SchedulePageQueryDto — GET /api/schedules/page query contract', () =
                 'property cursor should not exist',
             ]),
         );
+    });
+});
+
+describe('ScheduleCalendarQueryDto: GET /api/schedules/calendar query contract', () => {
+    const calendarMetadata: ArgumentMetadata = {
+        type: 'query',
+        metatype: ScheduleCalendarQueryDto,
+        data: undefined,
+    };
+    const transformCalendar = (query: Record<string, unknown>) =>
+        pipe.transform(query, calendarMetadata);
+    const WINDOW = { from: '2026-09-14T00:00:00.000Z', to: '2026-09-21T00:00:00.000Z' };
+
+    it('accepts the window and the filters of the list', async () => {
+        const query = { ...WINDOW, sourceType: 'recurring_task', status: 'paused', q: 'inbox' };
+        await expect(transformCalendar(query)).resolves.toEqual(query);
+    });
+
+    it.each([
+        ['no window', {}],
+        ['no end', { from: WINDOW.from }],
+        ['a date in words', { ...WINDOW, to: 'next week' }],
+        ['a page of the list', { ...WINDOW, cursor: 'abc' }],
+        ['a parameter naming another user', { ...WINDOW, userId: 'someone-else' }],
+    ])('rejects %s', async (_label, query) => {
+        await expect(transformCalendar(query)).rejects.toBeInstanceOf(BadRequestException);
     });
 });
 

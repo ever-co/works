@@ -25,7 +25,7 @@ keeps what you typed and a message says what to do: try again, or first check wh
 | **Preferences**     | Theme (light, dark or system), the App Launcher position where the launcher is on, and the language Ever Works uses in this browser and in the emails it sends you.                                                                                                                                      |
 | **Organization**    | The organizations you belong to and, for the one you pick, its Vision, its merge policy and its members and invitations. See [Teams & Organizations](../advanced/teams-and-organizations.md).                                                                                                            |
 | **Sharing**         | One link to a read-only view of an Organization's Task board, for people without an account: turn it on or off, preview it, regenerate the link. See [Settings → Sharing](./organizations.md#settings--sharing).                                                                                         |
-| **Security**        | Changing your password, and connecting or disconnecting Ever ID under **Connected identities** when your installation offers it. See [Ever ID](./ever-id.md).                                                                                                                                            |
+| **Security**        | Changing your password, seeing where you are signed in and signing out a lost device, and connecting or disconnecting Ever ID under **Connected identities** when your installation offers it. See [Ever ID](./ever-id.md).                                                                              |
 | **API Keys**        | Programmatic keys for the REST API and the CLI. See [API Keys](./api-keys.md).                                                                                                                                                                                                                           |
 | **Data**            | Take a dated [backup of the workspace](./workspace-backup.md), export your account data as JSON, import it back, and sync your configuration to a private GitHub repository. See [Data Management](./data-management.md).                                                                                |
 | **GitHub App**      | The Ever Works GitHub App installations linked to this workspace — inspect them, re-sync the repository snapshot, and onboard a repository.                                                                                                                                                              |
@@ -36,7 +36,7 @@ keeps what you typed and a message says what to do: try again, or first check wh
 | **Environments**    | Named, publishable runtime recipes — pip and npm packages plus a networking posture — that you assign to an Agent. See [Environments](./environments.md).                                                                                                                                                |
 | **Connections**     | External MCP servers your Agents may call as tools. Auth header values are stored encrypted and never shown again. See [MCP Connections](./mcp-connections.md).                                                                                                                                          |
 | **Agent Plugins**   | Packages in the open Agent Plugins format that add skills and MCP servers to this workspace. See [Agent Plugins](./agent-plugins.md).                                                                                                                                                                    |
-| **Models**          | This workspace's accounts with AI providers: which key is used first, which one takes its place, and which one is broken. See [below](#several-accounts-for-one-ai-provider).                                                                                                                            |
+| **Models**          | This workspace's accounts with AI providers: which key is used first, which one takes its place, and which one is broken. Also the default model of your Agents. See [below](#several-accounts-for-one-ai-provider).                                                                                     |
 | **Digest**          | Scheduled activity briefings and their cadence. The personal digest and the organization digest are separate settings — turning one on never changes the other.                                                                                                                                          |
 | **Ever Platform**   | This installation's connection to Ever Platform and its anonymous usage statistics. Listed while the API has that module; only a platform administrator can change anything there. See [Anonymous usage statistics](../ever-platform/anonymous-statistics.md).                                           |
 | **Notifications**   | The event × channel preference grid, plus the optional Novu inbox embed. Each switch saves as soon as you change it, with quiet hours and **Reset to recommended** on the same page. See [Notifications](./notifications.md).                                                                            |
@@ -125,8 +125,22 @@ key was refused, the next calls use the one below it; the row marked **Used firs
 - In an organization everybody can see the accounts; where the installation enforces the admin role, only admins can
   change them.
 
+People who may change the accounts also see one line under the header of every page when a provider refuses a key, when
+a key has expired, or in its last three days. The line says which account takes over. Closing it lasts until the problem
+changes.
+
 A key set for a Work itself still wins for that Work. Without a working account, calls use the key in the provider's
 own settings under **Plugins**, as before.
+
+### One default model for all your Agents
+
+**Default model**, at the end of the same page, is the AI provider and model for every Agent that has none of its own.
+Choose both and click **Save default**; Agents use it from their next run. A model you type yourself is saved too, with
+a note when the provider doesn't list it. **Use the providers' own settings** removes the default, and each provider
+uses the model in its own settings under **Plugins** again.
+
+An Agent with its own provider or model keeps it, and in a Work with its own AI provider that provider answers. Changing
+the default takes the same right as changing the accounts; everybody else in the workspace sees the value.
 
 ## The Plugins section
 

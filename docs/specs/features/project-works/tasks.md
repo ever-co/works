@@ -8,8 +8,8 @@
 - [x] **T5** Tasks run without a repository (`resolveTaskRepository` → none; every caller; agent git tools refuse).
 - [x] **T6** `GET /api/works?kind=` filter.
 - [x] **T7** Web: kind presentation + `dashboard.workKind.project` in 21 locales.
-- [ ] **T8** Web: a "Project" create entry (behind the same switch, published on `/api/config`) and a kind filter on
-      `/works`.
+- [x] **T8** Web: a "Project" create entry (behind the same switch, published on `/api/config`), a kind filter on
+      `/works`, and no tab or setting on a Project's pages that needs a repository.
 - [ ] **T9** Knowledge base on Project Works: a repo-less KB mirror rule (DB only), then `kb: true`.
 - [ ] **T10** Integration API (EW-P1-4): create / link Project Works for Gauzy projects through `createProjectWork`.
 - [ ] **T11** Anonymous statistics: a `project` key in `ever.stats.v1` `counts.works_by_kind` (a contract release of

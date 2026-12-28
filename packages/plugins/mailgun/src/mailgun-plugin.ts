@@ -6,13 +6,20 @@ import type {
 	IEmailInboundPlugin,
 	EmailSendInput,
 	EmailSendResult,
+	EmailInboundAttachment,
 	EmailInboundMessage,
+	EmailInboundWebhookFile,
 	EmailOptions,
 	EmailVerification,
 	PluginCategory,
 	JsonSchema
 } from '@ever-works/plugin';
-import { PLUGIN_CAPABILITIES, normalizeMessageId, parseMessageIdList } from '@ever-works/plugin';
+import {
+	EMAIL_INBOUND_WEBHOOK_FILES_KEY,
+	PLUGIN_CAPABILITIES,
+	normalizeMessageId,
+	parseMessageIdList
+} from '@ever-works/plugin';
 
 function resolveApiKey(options: EmailOptions): string {
 	const fromSettings = options.settings?.apiKey;
@@ -68,7 +75,10 @@ function unsignedInboundAllowed(): boolean {
 	return process.env[EMAIL_INBOUND_ALLOW_UNSIGNED_ENV] === 'true';
 }
 
-/** Mailgun delivers webhooks as JSON OR form-urlencoded; decode both. */
+/**
+ * Mailgun delivers webhooks as JSON OR form-urlencoded; decode both. A mail with
+ * files comes as a multipart form, which the platform hands over as JSON.
+ */
 function decodeBody(rawBody: Buffer): Record<string, unknown> {
 	const text = rawBody.toString('utf8');
 	try {
@@ -146,6 +156,36 @@ function splitAddressList(raw: string): string[] {
 	}
 	parts.push(current);
 	return parts;
+}
+
+/** `content-id-map` is a JSON object from the Content-ID of an inline file to its form field. */
+function contentIdsByField(raw: unknown): Map<string, string> {
+	const byField = new Map<string, string>();
+	if (typeof raw !== 'string') return byField;
+	let map: unknown;
+	try {
+		map = JSON.parse(raw);
+	} catch {
+		return byField;
+	}
+	for (const [contentId, field] of Object.entries(map ?? {})) {
+		if (typeof field === 'string') byField.set(field, angleAddress(contentId) ?? contentId);
+	}
+	return byField;
+}
+
+/** The files of a mail Mailgun sent as a multipart form, in the order they arrived. */
+function parseAttachments(body: Record<string, unknown>): EmailInboundAttachment[] {
+	const files = body[EMAIL_INBOUND_WEBHOOK_FILES_KEY];
+	if (!Array.isArray(files)) return [];
+	const contentIds = contentIdsByField(body['content-id-map']);
+	return (files as EmailInboundWebhookFile[]).map((file) => ({
+		filename: file.filename,
+		mimeType: file.mimeType,
+		content: file.content,
+		cid: contentIds.get(file.field),
+		leftOut: file.leftOut
+	}));
 }
 
 interface MailgunSignature {
@@ -413,7 +453,7 @@ export class MailgunPlugin implements IEmailOutboundPlugin, IEmailInboundPlugin 
 			subject: str('subject') ?? '',
 			bodyText: str('body-plain') ?? str('stripped-text') ?? '',
 			bodyHtml: str('body-html') ?? str('stripped-html'),
-			attachments: [],
+			attachments: parseAttachments(body),
 			receivedAt: Number.isFinite(tsSeconds) && tsSeconds > 0 ? new Date(tsSeconds * 1000) : new Date(),
 			metadata: {
 				recipient,

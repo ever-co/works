@@ -119,15 +119,16 @@ every schema change ships its migration in the same PR (NN #16).
 - [ ] `GET /api/memory/graph` — nodes + edges (citations, wiki-links, `memory_concept_link`), filter-aware, **server-side subgraph windowing** (node cap, top-N by weight).
 - [ ] Web graph client component; wire List|Graph toggle live.
 
-### Mission facet — **blocked on Prerequisite A**
+### Mission facet
 
-- [ ] (Prereq, other feature) First-class Work→Mission linkage — recommended nullable `works.missionId` + one-time backfill from `acceptedFromIdeaId → WorkProposal.missionId`. **Owned by Missions/Ideas/Works, not this feature.**
-- [ ] Add `[Mission ▾]` chip + `mission[]` filter + `missionId`/`missionTitle` on `MemoryItem`; feature-detect (hide if column absent).
+- [x] (Prereq, other feature) First-class Work→Mission linkage, shipped as `mission_works` (the plan was a nullable `works.missionId` + one-time backfill from `acceptedFromIdeaId → WorkProposal.missionId`). **Owned by Missions/Ideas/Works, not this feature.**
+- [x] Mission chips + `mission[]` filter over the Missions the person may read; the row is hidden when there are none.
+- [ ] `missionId`/`missionTitle` on `MemoryItem`.
 
-### Team facet — **blocked on Prerequisite B (Teams feature)**
+### Team facet
 
-- [ ] (Prereq, Teams feature) `team_resources(teamId, resourceType, resourceId)` polymorphic join + Tier C scope cols + `(resourceType,resourceId)` reverse index + `(organizationId,teamId)` index. **New additive table owned by the Teams feature, NOT built here.**
-- [ ] Add `[Team ▾]` chip via reverse lookup (`team_resources WHERE resourceType='work' AND resourceId IN (org work ids)`); feature-detect on presence of `team_resources` (hide if Teams unshipped).
+- [x] (Prereq, Teams feature) `team_resources(teamId, resourceType, resourceId)` polymorphic join + Tier C scope cols + `(resourceType,resourceId)` reverse index + `(organizationId,teamId)` index. **New additive table owned by the Teams feature, NOT built here.**
+- [x] Team chips + `team[]` filter through `team_resources`; the row is hidden when there are none.
 
 ### Tests
 
@@ -135,7 +136,7 @@ every schema change ships its migration in the same PR (NN #16).
 - [ ] Promotion threshold + dedupe/merge correctness.
 - [ ] Synthesis idempotency + concept-count counter.
 - [ ] Graph node-cap / windowing.
-- [ ] Mission chip appears only when `works.missionId` exists; Team chip only when `team_resources` exists.
+- [x] Mission and Team chips appear only when there is something to choose.
 
 ---
 

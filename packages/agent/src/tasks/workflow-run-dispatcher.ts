@@ -34,6 +34,15 @@ import type { WorkflowRunPayload } from './workflow-run.types';
  */
 export interface WorkflowRunDispatcher {
     dispatchWorkflowRun(payload: WorkflowRunPayload): Promise<string | null>;
+    /**
+     * Ask the job runtime to end the job behind a stopped run. Takes the
+     * runtime's own run id, not the `workflow_runs` id. `false` means the
+     * runtime did not accept it, typically because the job had just ended.
+     *
+     * Best effort: the row already says `cancelled` and the walk reads it
+     * before every step, so losing this call costs at most the step in hand.
+     */
+    cancelWorkflowRun?(triggerRunId: string): Promise<boolean>;
 }
 
 export const WORKFLOW_RUN_DISPATCHER = Symbol('WORKFLOW_RUN_DISPATCHER');

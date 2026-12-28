@@ -14,6 +14,7 @@ import { serverFetch, serverMutation } from './server-api';
  *   POST   /api/inbox/decisions/archive-all archive the confirmed decisions
  *   GET    /api/inbox/:id             one message
  *   POST   /api/inbox/:id/reply       answer it (routed per kind)
+ *   POST   /api/inbox/:id/undo        take my answer back
  *   PATCH  /api/inbox/:id/read        read / unread
  *   POST   /api/inbox/:id/archive     archive
  *   POST   /api/inbox/:id/unarchive   restore
@@ -54,6 +55,7 @@ import type {
     InboxItemSourceType,
     InboxItemStatus,
     InboxReplyOutcome,
+    InboxUndoOutcome,
 } from './inbox.shared';
 
 export interface InboxListResult {
@@ -217,6 +219,15 @@ export const inboxAPI = {
         return serverMutation<InboxReplyOutcome>({
             endpoint: `/inbox/${id}/reply`,
             data: input,
+            method: 'POST',
+            wrapInData: false,
+        });
+    },
+
+    async undo(id: string): Promise<InboxUndoOutcome> {
+        return serverMutation<InboxUndoOutcome>({
+            endpoint: `/inbox/${id}/undo`,
+            data: {},
             method: 'POST',
             wrapInData: false,
         });
