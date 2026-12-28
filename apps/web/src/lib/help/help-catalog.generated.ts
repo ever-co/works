@@ -1316,6 +1316,11 @@ export const HELP_ARTICLES = [
                 text: 'Per-Idea + per-Work budgets',
                 level: 2,
             },
+            {
+                id: 'when-a-work-reaches-its-cap',
+                text: 'When a Work reaches its cap',
+                level: 3,
+            },
             { id: 'billing-modes', text: 'Billing modes', level: 2 },
             {
                 id: 'what-happens-when-a-cap-is-hit',
