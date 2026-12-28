@@ -11,7 +11,7 @@ import { useTranslations } from 'next-intl';
 import { FolderKanban, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import type { Work } from '@/lib/api';
-import type { WorkProposal } from '@/lib/api/work-proposals';
+import type { WorkProposal, WorkProposalsRefreshStatus } from '@/lib/api/work-proposals';
 import type { Mission } from '@/lib/api/missions';
 import { RecentTasks } from '@/components/dashboard/RecentTasks';
 import { AgentsPreviewSection } from '@/components/dashboard/AgentsPreviewSection';
@@ -40,6 +40,7 @@ interface DashboardClientProps {
     initialProposals: WorkProposal[];
     initiallyResearching: boolean;
     initiallyCanRefresh: boolean;
+    initialRefreshDisabledReason?: WorkProposalsRefreshStatus['refreshDisabledReason'];
     autoStartProposals: boolean;
     /** Phase 6 PR S - Missions preview block. */
     initialMissions: Mission[];
@@ -124,6 +125,7 @@ export default function DashboardClient({
     initialProposals,
     initiallyResearching,
     initiallyCanRefresh,
+    initialRefreshDisabledReason,
     autoStartProposals,
     initialMissions,
     initialAllIdeas,
@@ -222,6 +224,7 @@ export default function DashboardClient({
                             initialProposals={initialProposals}
                             initiallyResearching={initiallyResearching}
                             initiallyCanRefresh={initiallyCanRefresh}
+                            initialRefreshDisabledReason={initialRefreshDisabledReason}
                             username={user.username}
                             autoStart={autoStartProposals}
                             totalIdeas={totalIdeas}

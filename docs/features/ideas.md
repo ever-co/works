@@ -87,6 +87,14 @@ The refresh is **rate-limited per account**: 3 research runs a day by default (`
 
 Refreshes pull from your account's research context, **not** from any individual Mission. To generate Mission-specific Ideas, run a Mission tick (auto on the Mission's cron, or via **Run now**).
 
+### Turn off the research about you
+
+To suggest Ideas, the platform searches the web for your name, your email address and the accounts you sign in with. If you don't want that, turn off **Suggest Ideas from public information about me** in Settings → **Work Agent** → **Auto-generate Ideas** (`/settings/work-agent#idea-research`). The switch saves at once.
+
+While it is off, nothing is looked up and no new Ideas are suggested, on the schedule or with **Suggest more**, which then explains why and links to the switch. Ideas you write yourself and Ideas from your Missions keep coming: a Mission works from its own text when there is no profile of you. Ideas you already have stay, and so does what was found about you before.
+
+Over the API the switch is `PUT /api/me/work-proposals/preferences` with `{ "optOut": true }`. `POST /api/me/work-proposals/refresh` then answers `{ "status": "research-off" }`, and `GET /api/me/work-proposals/status` gives `research-off` as the reason why no refresh is possible.
+
 ## Failed Ideas
 
 When a build fails, the Idea moves to `FAILED` and carries diagnostic info:
