@@ -171,7 +171,7 @@ In-platform Agents reach the KB through their own tool names — `kb_search`, `k
 - **One file per document** — a document created at a path that is taken gets the next free name (`terms-2.md`), in a Work and in an organization, so no document replaces another one in a repository. Two names that differ only in their extension (`voice.md` and `voice.txt`) count as taken too: both would keep their details in `voice.yml`.
 - **Full audit** — every KB mutation flows through the activity log and Git history.
 
-Organization-level documents are created by uploading into org-wide Memory, or by calling `POST /api/organizations/:orgId/kb/documents` directly; writes go through an organization-admin gate and only the three inheritable classes are accepted. `GET /api/works/:id/kb/inheritable` reports which organization documents a given Work actually inherits — the Work's own organization decides that, never an `orgId` supplied by the caller.
+Organization-level documents are created by uploading into org-wide Memory, or by calling `POST /api/organizations/:orgId/kb/documents` directly; writes go through an organization-admin gate, and only the three inheritable classes reach the Works. The same address with the document's id reads (`GET`), changes (`PATCH`) or deletes (`DELETE`) one of them; `GET` takes its path too. Every Work that inherits the document reads the change. `PATCH` with `status: archived` takes it away from all of them until another status brings it back, and a Work's own version is never touched. `GET /api/works/:id/kb/inheritable` reports which organization documents a given Work actually inherits — the Work's own organization decides that, never an `orgId` supplied by the caller.
 
 ### Beyond one Work: org-wide Memory
 

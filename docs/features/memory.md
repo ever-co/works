@@ -324,48 +324,51 @@ Everything else on this page is shipped and reachable today.
 
 ## API reference
 
-| Method  | Endpoint                                       | What it does                                                                     |
-| ------- | ---------------------------------------------- | -------------------------------------------------------------------------------- |
-| `GET`   | `/api/memory`                                  | Faceted aggregation — `q`, `type`, `work`, `status`, `source`, `limit`, `offset` |
-| `GET`   | `/api/memory/health`                           | Health metrics — `windowDays`, `staleAfterDays`                                  |
-| `POST`  | `/api/memory/consolidate`                      | Dry-run report, or `{"apply": true}` to persist markers                          |
-| `GET`   | `/api/memory/consolidation/settings`           | Scheduled-pass settings plus `lastRunAt`                                         |
-| `PUT`   | `/api/memory/consolidation/settings`           | Enable, set cadence and mode                                                     |
-| `GET`   | `/api/memory/review`                           | The proposed-document queue                                                      |
-| `POST`  | `/api/memory/review/:docId/accept`             | Accept a proposal                                                                |
-| `POST`  | `/api/memory/review/:docId/reject`             | Archive a proposal                                                               |
-| `GET`   | `/api/memory/uploads`                          | Organization-scoped originals with extraction status                             |
-| `POST`  | `/api/memory/uploads`                          | Multipart upload into Memory                                                     |
-| `POST`  | `/api/memory/uploads/from-attachments`         | Ingest chat attachments you already uploaded                                     |
-| `GET`   | `/api/memory/files` · `/api/memory/files/tree` | Unified file list, and the folder tree with counts                               |
-| `POST`  | `/api/memory/files/upload`                     | Upload into a folder                                                             |
-| `POST`  | `/api/memory/files/folders`                    | Create a folder (Global or agent-private)                                        |
-| `PATCH` | `/api/memory/files/folders/:id`                | Rename, move, or set the git-sync target                                         |
-| `POST`  | `/api/memory/files/folders/:id/sync`           | "Sync now" — commit the folder to its repository                                 |
-| `PATCH` | `/api/memory/files/move`                       | File or unfile documents                                                         |
-| `GET`   | `/api/memory/files/:id/download`               | Download a file's bytes                                                          |
-| `GET`   | `/api/memory/files/tree?scope=organization`    | The Organization's shared library folders                                        |
-| `POST`  | `/api/memory/files/folders` (`scope`)          | `"scope": "organization"` creates a shared library folder                        |
-| `GET`   | `/api/knowledge/library`                       | The shelf — `folderId`, `archived`, `q`, `class`, `workId`, `sort`, `cursor`     |
-| `GET`   | `/api/knowledge/tree`                          | Shared folder tree with document counts, Unfiled and Archived totals             |
-| `PATCH` | `/api/knowledge/documents/file`                | File up to 100 documents into a shared folder, or `folderId: null` to unfile     |
-| `POST`  | `/api/knowledge/documents/:docId/archive`      | Archive a document from the shelf                                                |
-| `POST`  | `/api/knowledge/documents/:docId/unarchive`    | Restore an archived document to its folder                                       |
-| `GET`   | `/api/knowledge/documents/:docId`              | One document as a shelf row — its folder, Work and whether you can edit it       |
-| `GET`   | `/api/knowledge/documents/:docId/export`       | Download one document as Markdown with YAML front matter                         |
-| `POST`  | `/api/works/:id/kb/documents/:docId/unarchive` | Restore an archived Work document (the inverse of `/archive`)                    |
-| `GET`   | `/api/organizations/:orgId/kb/documents`       | List organization-level documents                                                |
-| `POST`  | `/api/organizations/:orgId/kb/documents`       | Create an organization-level document                                            |
-| `GET`   | `/api/memory/facts`                            | List or search your facts: `q`, `status`, `scope`, `agentId`, `pinnedOnly`       |
-| `GET`   | `/api/memory/facts/stats`                      | Counts per status, the caps, and whether search by meaning is available          |
-| `POST`  | `/api/memory/facts`                            | Remember a fact (`body`, 1 to 500 characters); it is active at once              |
-| `POST`  | `/api/memory/facts/forget-all`                 | Forget every active and proposed fact; needs `{"confirm": "FORGET ALL"}`         |
-| `GET`   | `/api/memory/facts/:id`                        | Read one fact                                                                    |
-| `PATCH` | `/api/memory/facts/:id`                        | Edit the text, pin or unpin it, or limit it to one agent (`scope`, `agentId`)    |
-| `POST`  | `/api/memory/facts/:id/forget`                 | Forget one fact; it can be restored for 30 days                                  |
-| `POST`  | `/api/memory/facts/:id/restore`                | Restore a forgotten fact                                                         |
-| `POST`  | `/api/memory/facts/:id/accept`                 | Accept a proposed fact so agents use it                                          |
-| `POST`  | `/api/memory/facts/:id/discard`                | Discard a proposed fact                                                          |
+| Method   | Endpoint                                           | What it does                                                                     |
+| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `GET`    | `/api/memory`                                      | Faceted aggregation — `q`, `type`, `work`, `status`, `source`, `limit`, `offset` |
+| `GET`    | `/api/memory/health`                               | Health metrics — `windowDays`, `staleAfterDays`                                  |
+| `POST`   | `/api/memory/consolidate`                          | Dry-run report, or `{"apply": true}` to persist markers                          |
+| `GET`    | `/api/memory/consolidation/settings`               | Scheduled-pass settings plus `lastRunAt`                                         |
+| `PUT`    | `/api/memory/consolidation/settings`               | Enable, set cadence and mode                                                     |
+| `GET`    | `/api/memory/review`                               | The proposed-document queue                                                      |
+| `POST`   | `/api/memory/review/:docId/accept`                 | Accept a proposal                                                                |
+| `POST`   | `/api/memory/review/:docId/reject`                 | Archive a proposal                                                               |
+| `GET`    | `/api/memory/uploads`                              | Organization-scoped originals with extraction status                             |
+| `POST`   | `/api/memory/uploads`                              | Multipart upload into Memory                                                     |
+| `POST`   | `/api/memory/uploads/from-attachments`             | Ingest chat attachments you already uploaded                                     |
+| `GET`    | `/api/memory/files` · `/api/memory/files/tree`     | Unified file list, and the folder tree with counts                               |
+| `POST`   | `/api/memory/files/upload`                         | Upload into a folder                                                             |
+| `POST`   | `/api/memory/files/folders`                        | Create a folder (Global or agent-private)                                        |
+| `PATCH`  | `/api/memory/files/folders/:id`                    | Rename, move, or set the git-sync target                                         |
+| `POST`   | `/api/memory/files/folders/:id/sync`               | "Sync now" — commit the folder to its repository                                 |
+| `PATCH`  | `/api/memory/files/move`                           | File or unfile documents                                                         |
+| `GET`    | `/api/memory/files/:id/download`                   | Download a file's bytes                                                          |
+| `GET`    | `/api/memory/files/tree?scope=organization`        | The Organization's shared library folders                                        |
+| `POST`   | `/api/memory/files/folders` (`scope`)              | `"scope": "organization"` creates a shared library folder                        |
+| `GET`    | `/api/knowledge/library`                           | The shelf — `folderId`, `archived`, `q`, `class`, `workId`, `sort`, `cursor`     |
+| `GET`    | `/api/knowledge/tree`                              | Shared folder tree with document counts, Unfiled and Archived totals             |
+| `PATCH`  | `/api/knowledge/documents/file`                    | File up to 100 documents into a shared folder, or `folderId: null` to unfile     |
+| `POST`   | `/api/knowledge/documents/:docId/archive`          | Archive a document from the shelf                                                |
+| `POST`   | `/api/knowledge/documents/:docId/unarchive`        | Restore an archived document to its folder                                       |
+| `GET`    | `/api/knowledge/documents/:docId`                  | One document as a shelf row — its folder, Work and whether you can edit it       |
+| `GET`    | `/api/knowledge/documents/:docId/export`           | Download one document as Markdown with YAML front matter                         |
+| `POST`   | `/api/works/:id/kb/documents/:docId/unarchive`     | Restore an archived Work document (the inverse of `/archive`)                    |
+| `GET`    | `/api/organizations/:orgId/kb/documents`           | List organization-level documents                                                |
+| `POST`   | `/api/organizations/:orgId/kb/documents`           | Create an organization-level document                                            |
+| `GET`    | `/api/organizations/:orgId/kb/documents/:idOrPath` | One organization-level document with its text                                    |
+| `PATCH`  | `/api/organizations/:orgId/kb/documents/:docId`    | Change one; `status` archives it or brings it back                               |
+| `DELETE` | `/api/organizations/:orgId/kb/documents/:docId`    | Delete one for good, in every Work that inherits it                              |
+| `GET`    | `/api/memory/facts`                                | List or search your facts: `q`, `status`, `scope`, `agentId`, `pinnedOnly`       |
+| `GET`    | `/api/memory/facts/stats`                          | Counts per status, the caps, and whether search by meaning is available          |
+| `POST`   | `/api/memory/facts`                                | Remember a fact (`body`, 1 to 500 characters); it is active at once              |
+| `POST`   | `/api/memory/facts/forget-all`                     | Forget every active and proposed fact; needs `{"confirm": "FORGET ALL"}`         |
+| `GET`    | `/api/memory/facts/:id`                            | Read one fact                                                                    |
+| `PATCH`  | `/api/memory/facts/:id`                            | Edit the text, pin or unpin it, or limit it to one agent (`scope`, `agentId`)    |
+| `POST`   | `/api/memory/facts/:id/forget`                     | Forget one fact; it can be restored for 30 days                                  |
+| `POST`   | `/api/memory/facts/:id/restore`                    | Restore a forgotten fact                                                         |
+| `POST`   | `/api/memory/facts/:id/accept`                     | Accept a proposed fact so agents use it                                          |
+| `POST`   | `/api/memory/facts/:id/discard`                    | Discard a proposed fact                                                          |
 
 The `/api/memory/facts` routes work on your own facts in the active workspace. The list is newest first, up to 50 a page (`limit`, `cursor`). A fact from another workspace answers `404`. You can keep at most 2,000 active facts in a workspace, 200 proposed and 20 pinned: past a cap, or for a fact you already have, the answer is `409`. A fact forgotten more than 30 days ago answers `410` to a restore. Forget all leaves documents, uploads, meetings, context files and agent files alone.
 
