@@ -50,17 +50,88 @@ export function useInheritedDocuments(workId: string, reloadKey: string): Inheri
     return inherited;
 }
 
+/** Below this, a search stays with the names in the browser: one letter is in almost every text. */
+const MIN_TEXT_SEARCH_LENGTH = 2;
+
+const NO_IDS: ReadonlySet<string> = new Set();
+
+interface FoundInText {
+    readonly search: string;
+    readonly ids: ReadonlySet<string>;
+    readonly failed: boolean;
+}
+
+const NOTHING_SEARCHED: FoundInText = { search: '', ids: NO_IDS, failed: false };
+
+export interface InheritedTextSearch extends FoundInText {
+    readonly searching: boolean;
+}
+
+/**
+ * Looks for the words in the text of the Organization's documents, which only
+ * the server has. `search` is what the answer belongs to: it stays the one
+ * before until the new answer is there, so the rows change once.
+ */
+export function useInheritedTextSearch(
+    workId: string,
+    search: string,
+    inherited: InheritedDocuments,
+): InheritedTextSearch {
+    const [found, setFound] = useState<FoundInText>(NOTHING_SEARCHED);
+    const { documents } = inherited;
+    const hasWords = search.length >= MIN_TEXT_SEARCH_LENGTH;
+    const asksServer = hasWords && documents.length > 0;
+
+    useEffect(() => {
+        if (!asksServer) {
+            setFound({ search, ids: NO_IDS, failed: false });
+            return undefined;
+        }
+        let cancelled = false;
+        findInText(workId, search)
+            .then((ids) => {
+                if (cancelled) return;
+                setFound({ search, ids, failed: false });
+            })
+            .catch((err: unknown) => {
+                if (cancelled) return;
+                console.error("Failed to search the organization's documents:", err);
+                setFound({ search, ids: NO_IDS, failed: true });
+            });
+        return () => {
+            cancelled = true;
+        };
+    }, [workId, search, asksServer, documents]);
+
+    if (!asksServer) return { search, ids: NO_IDS, failed: false, searching: false };
+    return { ...found, searching: found.search !== search };
+}
+
+async function findInText(workId: string, search: string): Promise<ReadonlySet<string>> {
+    const query = new URLSearchParams({ q: search, searchBody: 'true' });
+    // eslint-disable-next-line no-restricted-syntax -- same-origin proxy, like the document list
+    const res = await fetch(`/api/works/${encodeURIComponent(workId)}/kb/inheritable?${query}`, {
+        cache: 'no-store',
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const rows = (await res.json()) as KbDocumentDto[];
+    return new Set(rows.map((doc) => doc.id));
+}
+
 export interface InheritedFilter {
     readonly classes: readonly KbDocumentClass[];
     readonly sources: readonly KbDocumentSource[];
     readonly search: string;
+    /** Documents the server found by their text: they match whatever their name says. */
+    readonly foundInText: ReadonlySet<string>;
     /** Paths the Work has a document of its own at: that one opens there. */
     readonly ownPaths: ReadonlySet<string>;
 }
 
 /**
  * The answer is the complete list, so the filters of the tree are applied here.
- * Its rows carry no text of the document: the search looks at name and address.
+ * Its rows carry no text of the document: the search looks at name and address,
+ * and `foundInText` brings what the server found in the text.
  */
 export function filterInherited(
     documents: readonly KbDocumentDto[],
@@ -71,6 +142,7 @@ export function filterInherited(
         if (filter.ownPaths.has(doc.path)) return false;
         if (filter.classes.length > 0 && !filter.classes.includes(doc.class)) return false;
         if (filter.sources.length > 0 && !filter.sources.includes(doc.source)) return false;
+        if (filter.foundInText.has(doc.id)) return true;
         const searched = [doc.title, doc.path, doc.description ?? ''];
         return searched.some((text) => text.toLowerCase().includes(needle));
     };
@@ -87,6 +159,10 @@ interface KbInheritedGroupProps {
     readonly workId: string;
     readonly documents: readonly KbDocumentDto[];
     readonly failed: boolean;
+    /** The server is still looking for the words: the rows are those of the search before. */
+    readonly searching?: boolean;
+    /** The text could not be searched: the rows match by name and address only. */
+    readonly textSearchFailed?: boolean;
     readonly currentDocPath: string | null;
 }
 
@@ -95,6 +171,8 @@ export function KbInheritedGroup({
     workId,
     documents,
     failed,
+    searching = false,
+    textSearchFailed = false,
     currentDocPath,
 }: KbInheritedGroupProps) {
     const t = useTranslations('dashboard.workDetail.kb');
@@ -111,14 +189,28 @@ export function KbInheritedGroup({
             </p>
         );
     }
-    if (documents.length === 0) return null;
+    const titlesOnlyNotice = textSearchFailed ? (
+        <p
+            data-testid="kb-tree-inherited-titles-only"
+            role="status"
+            className="px-2 py-1 text-xs text-text-muted dark:text-text-muted-dark/70"
+        >
+            {t('inherited.titlesOnly')}
+        </p>
+    ) : null;
+    if (documents.length === 0) return titlesOnlyNotice;
 
     const Chevron = open ? ChevronDown : ChevronRight;
     return (
         <section
             data-testid="kb-tree-inherited"
-            className="mt-2 flex flex-col border-t border-border/60 pt-2 dark:border-border-dark/60"
+            aria-busy={searching}
+            className={cn(
+                'mt-2 flex flex-col border-t border-border/60 pt-2 transition-opacity dark:border-border-dark/60',
+                searching && 'opacity-60',
+            )}
         >
+            {titlesOnlyNotice}
             <button
                 type="button"
                 onClick={() => setOpen((prev) => !prev)}

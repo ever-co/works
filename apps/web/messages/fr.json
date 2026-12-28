@@ -11634,7 +11634,8 @@
                     "overrideErrorFallback": "Le document n'a pas pu être copié dans ce Work. Réessayez ou rechargez la page.",
                     "viewerDescription": "Ce document appartient à votre organisation et est en lecture seule ici.",
                     "badge": "Hérité",
-                    "loadFailed": "Les documents de votre organisation n'ont pas pu être chargés. Rechargez la page pour réessayer."
+                    "loadFailed": "Les documents de votre organisation n'ont pas pu être chargés. Rechargez la page pour réessayer.",
+                    "titlesOnly": "Documents de l'entreprise : seuls les titres ont été parcourus."
                 },
                 "status": {
                     "draft": "Brouillon",

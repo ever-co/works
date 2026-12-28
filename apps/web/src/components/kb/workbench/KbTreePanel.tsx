@@ -38,7 +38,12 @@ import type {
     KbDocumentStatus,
 } from '@ever-works/contracts';
 import { KbDocumentContextMenu } from './KbDocumentContextMenu';
-import { filterInherited, KbInheritedGroup, useInheritedDocuments } from './KbInheritedGroup';
+import {
+    filterInherited,
+    KbInheritedGroup,
+    useInheritedDocuments,
+    useInheritedTextSearch,
+} from './KbInheritedGroup';
 import { KbSourceBadge } from './KbSourceBadge';
 
 /**
@@ -198,18 +203,29 @@ export function KbTreePanel({
 
     const grouped = useMemo(() => groupByClass(documents), [documents]);
     const inherited = useInheritedDocuments(workId, `${refreshKey ?? 0}-${createdCount}`);
+    const inheritedSearch = useInheritedTextSearch(workId, debouncedSearch, inherited);
     const inheritedRows = useMemo(
         () =>
             filterInherited(inherited.documents, {
                 classes: classFilter,
                 sources: sourceFilter,
-                search: debouncedSearch,
+                search: inheritedSearch.search,
+                foundInText: inheritedSearch.ids,
                 ownPaths: new Set(documents.map((doc) => doc.path)),
             }),
-        [inherited.documents, classFilter, sourceFilter, debouncedSearch, documents],
+        [
+            inherited.documents,
+            classFilter,
+            sourceFilter,
+            inheritedSearch.search,
+            inheritedSearch.ids,
+            documents,
+        ],
     );
-    // "No documents match" beside a matching document of the Organization would be wrong.
-    const onlyInheritedMatches = filtersActive && inheritedRows.length > 0;
+    // "No documents match" beside a matching document of the Organization would be
+    // wrong, and before its documents are searched nobody knows.
+    const inheritedMayMatch = inheritedRows.length > 0 || inheritedSearch.searching;
+    const onlyInheritedMatches = filtersActive && inheritedMayMatch;
     // Memory upgrades M8 — how many documents are waiting for review.
     // Derived from the list this panel already fetched (the KB list is
     // unfiltered, so `proposed` docs are in it) — zero extra requests.
@@ -366,6 +382,8 @@ export function KbTreePanel({
                             workId={workId}
                             documents={inheritedRows}
                             failed={inherited.failed}
+                            searching={inheritedSearch.searching}
+                            textSearchFailed={inheritedSearch.failed}
                             currentDocPath={currentDocPath ?? null}
                         />
                     </>
