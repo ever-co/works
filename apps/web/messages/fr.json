@@ -12767,7 +12767,7 @@
                 },
                 "upload": {
                     "title": "Téléverser dans la base de connaissances",
-                    "hint": "Glissez-déposez des fichiers ici ou cliquez sur Parcourir. Les fichiers Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV et PPTX sont extraits automatiquement.",
+                    "hint": "Glissez-déposez des fichiers ici ou cliquez sur Parcourir. Les fichiers Markdown, HTML, PDF, DOCX, XLSX, ODT, ODS, ODP, EPUB, RTF, CSV/TSV et PPTX sont extraits automatiquement.",
                     "browse": "Parcourir les fichiers",
                     "dismiss": "Masquer",
                     "status": {

@@ -78,13 +78,13 @@ runs the same pipeline regardless of where the file came from:
    `github-storage` — see
    [Storage plugins](../architecture/plugins.md#storage-plugins-in-detail)).
 2. **Resolve the MIME type** for the upload — the multipart
-   `Content-Type`, normalized (parameters stripped, lower-cased).
-   That resolved type is stored on the upload row next to the
+   `Content-Type`, or the one the file ending stands for when the
+   browser sent none. That resolved type is stored on the upload row next to the
    original filename, and it is what the extractor routes on.
 3. **Read the file** when it isn't text:
     - Audio and video → text, through a speech-to-text provider. See
       [Transcription pipeline](#transcription-pipeline-audio--video).
-    - PDF / DOCX / XLSX / XLSM / PPTX / CSV / TSV / HTML → Markdown,
+    - PDF, office files, books, CSV, HTML and data files → Markdown,
       extracted in process from the uploaded bytes. See
       [What the extractor understands](#what-the-extractor-understands).
 4. **Transcribe recordings** via the AI provider that advertises the
@@ -112,19 +112,25 @@ parse already holds — the platform never re-fetches its own upload
 over HTTP, so extraction still works when the storage backend isn't
 publicly reachable. The route is picked from the resolved MIME type:
 
-| You upload              | Extracted by              | What lands in the KB                                               |
-| ----------------------- | ------------------------- | ------------------------------------------------------------------ |
-| Markdown / plain text   | UTF-8 passthrough         | The body verbatim                                                  |
-| HTML / XHTML            | Turndown                  | Markdown with ATX headings and fenced code blocks                  |
-| PDF                     | `pdf-parse` text layer    | The page text as a Markdown body                                   |
-| Word `.docx`            | `mammoth` → Turndown      | Markdown                                                           |
-| Excel `.xlsx` / `.xlsm` | `exceljs`                 | One `##` heading + Markdown table per sheet, capped at 10,000 rows |
-| PowerPoint `.pptx`      | `jszip` + slide XML       | One `## Slide N` section per slide, capped at 1,000 slides         |
-| CSV / TSV               | `papaparse`               | A single Markdown table                                            |
-| Audio / video           | the `transcribe` provider | A transcript with the player above it (see below)                  |
-| Anything else           | —                         | Nothing: the original is stored and the upload is marked `skipped` |
+| You upload                      | Extracted by              | What lands in the KB                                               |
+| ------------------------------- | ------------------------- | ------------------------------------------------------------------ |
+| Markdown / plain text           | UTF-8 passthrough         | The body verbatim                                                  |
+| HTML / XHTML                    | Turndown                  | Markdown with ATX headings and fenced code blocks                  |
+| PDF                             | `pdf-parse` text layer    | The page text as a Markdown body                                   |
+| Word `.docx`                    | `mammoth` → Turndown      | Markdown                                                           |
+| Excel `.xlsx` / `.xlsm`         | `exceljs`                 | One `##` heading + Markdown table per sheet, capped at 10,000 rows |
+| PowerPoint `.pptx`              | `jszip` + slide XML       | One `## Slide N` section per slide, capped at 1,000 slides         |
+| OpenDocument text `.odt`        | `jszip` + `content.xml`   | Headings, paragraphs, lists and tables as Markdown                 |
+| OpenDocument spreadsheet `.ods` | `jszip` + `content.xml`   | One `##` heading + Markdown table per sheet, capped at 10,000 rows |
+| OpenDocument slides `.odp`      | `jszip` + `content.xml`   | One `## Slide N` section per slide, without the speaker notes      |
+| Book `.epub`                    | `jszip` → Turndown        | The chapters as Markdown, in reading order                         |
+| Rich text `.rtf`                | a reader of our own       | The text, without its formatting                                   |
+| JSON / YAML / XML               | UTF-8 passthrough         | The file in a fenced code block                                    |
+| CSV / TSV                       | `papaparse`               | A single Markdown table                                            |
+| Audio / video                   | the `transcribe` provider | A transcript with the player above it (see below)                  |
+| Anything else                   | —                         | Nothing: the original is stored and the upload is marked `skipped` |
 
-Three things worth knowing:
+Four things worth knowing:
 
 - **Bodies are capped at 1 MiB.** A longer body is truncated with an
   HTML comment marker (`<!-- truncated: ... exceeded 1 MiB -->`). The
@@ -133,6 +139,10 @@ Three things worth knowing:
   (PDF, DOCX, XLSX, PPTX, CSV / TSV, HTML) emits
   `<!-- truncated: extracted body exceeded 1 MiB -->`. Either way the
   original stays whole in storage and stays downloadable.
+- **The file ending helps out.** A browser that doesn't know a file
+  sends it without a type, or as `application/octet-stream`. The
+  platform then goes by the ending, so `prices.ods` or `notes.md` is
+  read either way. A type the browser does know always wins.
 - **Legacy binary Office formats are not routed.** `.doc`, `.xls` and
   `.ppt` are deliberately excluded — the OOXML libraries either error
   out or silently produce garbage on them. Convert to `.docx` /
@@ -140,7 +150,9 @@ Three things worth knowing:
 - **Failed extractions can be retried.** A row whose status is
   `failed` grows a **Retry extraction** link in the Originals pane
   (`POST /api/works/:id/kb/uploads/:uploadId/retry-extraction`). A
-  `skipped` row has no route to retry with, so convert the file first.
+  `skipped` row has the link as well when its type can be read by now,
+  for example an `.ods` file uploaded before that format was supported.
+  Without the link, convert the file first.
 
 #### Office documents and scanned PDFs behind a URL
 

@@ -12384,7 +12384,7 @@
                 },
                 "upload": {
                     "title": "Prześlij do bazy wiedzy",
-                    "hint": "Przeciągnij i upuść pliki tutaj lub kliknij Przeglądaj pliki. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV i PPTX są wyodrębniane automatycznie.",
+                    "hint": "Przeciągnij i upuść pliki tutaj lub kliknij Przeglądaj pliki. Markdown, HTML, PDF, DOCX, XLSX, ODT, ODS, ODP, EPUB, RTF, CSV/TSV i PPTX są wyodrębniane automatycznie.",
                     "browse": "Przeglądaj pliki",
                     "dismiss": "Zamknij",
                     "status": {

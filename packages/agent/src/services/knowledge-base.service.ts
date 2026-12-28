@@ -104,6 +104,7 @@ import {
 import { z } from 'zod';
 import { KB_DOCUMENT_CLASSES } from '@ever-works/contracts';
 import { sanitizeDescription } from '../utils/sanitize.util';
+import { withFileType } from './kb-file-type';
 import { bareType, needsConversion, recordingKindOf, recordingSourceOf } from './kb-recording';
 import { trimEdgeChars } from '../utils/text.utils';
 import type {
@@ -4217,7 +4218,20 @@ export class KnowledgeBaseService {
         opts: { status?: KbUploadExtractionStatus; limit?: number; offset?: number } = {},
     ): Promise<{ items: WorkKnowledgeUpload[]; total: number }> {
         await this.ownershipService.ensureCanView(workId, userId);
-        return this.uploadRepository.listPaged({ workId, ...opts });
+        const { items, total } = await this.uploadRepository.listPaged({ workId, ...opts });
+        return { items: items.map((upload) => this.withReadability(upload)), total };
+    }
+
+    /** Whether a retry can make a document out of the file. The browser offers it only then. */
+    private withReadability(
+        upload: WorkKnowledgeUpload,
+    ): WorkKnowledgeUpload & { canBeRead: boolean } {
+        const { mimeType } = withFileType(upload);
+        const isDocument = this.bufferExtractor?.supports(mimeType) ?? false;
+        const isRecording = recordingKindOf(mimeType) !== null;
+        const canTranscribe = this.transcribeDispatcher?.isEnabled?.() ?? false;
+        const canBeRead = isDocument || (isRecording && canTranscribe);
+        return Object.assign(upload, { canBeRead });
     }
 
     async getUpload(
@@ -4230,7 +4244,7 @@ export class KnowledgeBaseService {
         if (!upload) {
             throw new NotFoundException(`KB upload not found: ${uploadId}`);
         }
-        return upload;
+        return this.withReadability(upload);
     }
 
     /**
@@ -4363,6 +4377,7 @@ export class KnowledgeBaseService {
             );
         }
 
+        input = { ...input, file: withFileType(input.file) };
         const sha256 = createHash('sha256').update(input.file.buffer).digest('hex');
 
         const existing = await this.uploadRepository.findBySha256ForOrg(
@@ -4527,6 +4542,7 @@ export class KnowledgeBaseService {
             );
         }
 
+        input = { ...input, file: withFileType(input.file) };
         const sha256 = createHash('sha256').update(input.file.buffer).digest('hex');
 
         const existing = await this.uploadRepository.findBySha256(input.workId, sha256);
@@ -4627,8 +4643,16 @@ export class KnowledgeBaseService {
         // Some storages only guess the type from the bytes and answer this when they can't.
         const isUnknown = fetched.mimeType === 'application/octet-stream';
         const storedType = isUnknown ? null : fetched.mimeType;
+        const file = withFileType({
+            buffer: fetched.buffer,
+            originalFilename: upload.originalFilename,
+            mimeType: storedType ?? upload.mimeType,
+        });
+        // The page of the document picks its viewer by the type on the row.
+        const isTypeFound = withFileType(upload).mimeType !== upload.mimeType;
 
         const refreshed = await this.uploadRepository.update(upload.id, {
+            ...(isTypeFound ? { mimeType: file.mimeType } : {}),
             extractionStatus: KbUploadExtractionStatus.RUNNING,
             extractionStartedAt: new Date(),
             extractionError: null,
@@ -4638,11 +4662,7 @@ export class KnowledgeBaseService {
         const document = await this.extractAndMaterialize(current, {
             workId,
             userId,
-            file: {
-                buffer: fetched.buffer,
-                originalFilename: upload.originalFilename,
-                mimeType: storedType ?? upload.mimeType,
-            },
+            file,
             targetClass: undefined,
             tags: upload.tags ?? undefined,
             description: null,
@@ -4657,7 +4677,7 @@ export class KnowledgeBaseService {
         // (Named `terminalUpload` to avoid shadowing the `refreshed` const
         // from the earlier RUNNING-write at line 1342.)
         const terminalUpload = await this.uploadRepository.findById(workId, upload.id);
-        return { upload: terminalUpload ?? current, document };
+        return { upload: this.withReadability(terminalUpload ?? current), document };
     }
 
     /**

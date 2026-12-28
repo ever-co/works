@@ -32,11 +32,8 @@ interface KbUploadResponse {
 }
 
 /**
- * Minimal MIME sniffing — only covers extensions whose server-side
- * extractor route is text passthrough today (Phase 1B/b). Everything
- * else falls back to `application/octet-stream`; the server records
- * the MIME on the upload row and the operator can retry extraction
- * via the API once a matching extractor plugin is configured.
+ * The types of the most common files. Everything else falls back to
+ * `application/octet-stream`, and the server then goes by the ending.
  */
 function guessMimeType(filename: string): string {
     const ext = path.extname(filename).toLowerCase();
@@ -57,6 +54,7 @@ function guessMimeType(filename: string): string {
             return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
         case '.xlsx':
             return 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+        // The server reads every other file by its ending.
         default:
             return 'application/octet-stream';
     }

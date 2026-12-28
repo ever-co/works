@@ -11,6 +11,8 @@ import type { KbTranscribePayload } from './kb-transcribe.types';
  */
 export interface KbTranscribeDispatcher {
     dispatchKbTranscribe(payload: KbTranscribePayload): Promise<string | null>;
+    /** Whether this installation has a job runtime at all. Unknown when it is missing. */
+    isEnabled?(): boolean;
 }
 
 export const KB_TRANSCRIBE_DISPATCHER = Symbol('KB_TRANSCRIBE_DISPATCHER');

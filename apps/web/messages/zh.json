@@ -12384,7 +12384,7 @@
                 },
                 "upload": {
                     "title": "上传到知识库",
-                    "hint": "将文件拖放到此处，或点击“浏览文件”。Markdown、HTML、PDF、DOCX、XLSX、CSV/TSV 和 PPTX 会自动提取。",
+                    "hint": "将文件拖放到此处，或点击“浏览文件”。Markdown、HTML、PDF、DOCX、XLSX、ODT、ODS、ODP、EPUB、RTF、CSV/TSV 和 PPTX 会自动提取。",
                     "browse": "浏览文件",
                     "dismiss": "关闭",
                     "status": {

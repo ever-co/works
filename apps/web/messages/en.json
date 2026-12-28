@@ -13168,7 +13168,7 @@
                 },
                 "upload": {
                     "title": "Upload to Knowledge Base",
-                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, and PPTX are extracted automatically.",
+                    "hint": "Drag & drop files here, or click Browse. Markdown, HTML, PDF, DOCX, XLSX, ODT, ODS, ODP, EPUB, RTF, CSV/TSV, and PPTX are extracted automatically.",
                     "browse": "Browse files",
                     "dismiss": "Dismiss",
                     "status": {

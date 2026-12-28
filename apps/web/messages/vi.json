@@ -12384,7 +12384,7 @@
                 },
                 "upload": {
                     "title": "Tải lên Cơ sở tri thức",
-                    "hint": "Kéo và thả tệp vào đây, hoặc nhấp vào Duyệt tệp. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV và PPTX được trích xuất tự động.",
+                    "hint": "Kéo và thả tệp vào đây, hoặc nhấp vào Duyệt tệp. Markdown, HTML, PDF, DOCX, XLSX, ODT, ODS, ODP, EPUB, RTF, CSV/TSV và PPTX được trích xuất tự động.",
                     "browse": "Duyệt tệp",
                     "dismiss": "Đóng",
                     "status": {

@@ -12384,7 +12384,7 @@
                 },
                 "upload": {
                     "title": "지식 베이스에 업로드",
-                    "hint": "파일을 여기로 드래그 앤 드롭하거나 \"파일 찾아보기\"를 클릭하세요. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV, PPTX는 자동으로 추출됩니다.",
+                    "hint": "파일을 여기로 드래그 앤 드롭하거나 \"파일 찾아보기\"를 클릭하세요. Markdown, HTML, PDF, DOCX, XLSX, ODT, ODS, ODP, EPUB, RTF, CSV/TSV, PPTX는 자동으로 추출됩니다.",
                     "browse": "파일 찾아보기",
                     "dismiss": "닫기",
                     "status": {

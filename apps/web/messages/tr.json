@@ -12384,7 +12384,7 @@
                 },
                 "upload": {
                     "title": "Bilgi Tabanına yükle",
-                    "hint": "Dosyaları buraya sürükleyip bırakın veya Dosya seç’e tıklayın. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV ve PPTX dosyalarının içeriği otomatik olarak çıkarılır.",
+                    "hint": "Dosyaları buraya sürükleyip bırakın veya Dosya seç’e tıklayın. Markdown, HTML, PDF, DOCX, XLSX, ODT, ODS, ODP, EPUB, RTF, CSV/TSV ve PPTX dosyalarının içeriği otomatik olarak çıkarılır.",
                     "browse": "Dosya seç",
                     "dismiss": "Kapat",
                     "status": {

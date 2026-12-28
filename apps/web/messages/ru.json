@@ -12384,7 +12384,7 @@
                 },
                 "upload": {
                     "title": "Загрузка в базу знаний",
-                    "hint": "Перетащите файлы сюда или нажмите «Выбрать файлы». Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV и PPTX извлекаются автоматически.",
+                    "hint": "Перетащите файлы сюда или нажмите «Выбрать файлы». Markdown, HTML, PDF, DOCX, XLSX, ODT, ODS, ODP, EPUB, RTF, CSV/TSV и PPTX извлекаются автоматически.",
                     "browse": "Выбрать файлы",
                     "dismiss": "Закрыть",
                     "status": {

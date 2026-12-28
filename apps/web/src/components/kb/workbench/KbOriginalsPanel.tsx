@@ -53,6 +53,12 @@ function isRunning(upload: KbUploadDto): boolean {
     return upload.extractionStatus === 'running';
 }
 
+/** A file is skipped when its type has no reader, and a later version may have one. */
+function canRetry(upload: KbUploadDto): boolean {
+    if (upload.extractionStatus === 'failed') return true;
+    return upload.extractionStatus === 'skipped' && upload.canBeRead === true;
+}
+
 export function KbOriginalsPanel({ workId, refreshToken = 0, onSettled }: KbOriginalsPanelProps) {
     const t = useTranslations('dashboard.workDetail.kb.workbench.originals');
     const failedAnswerText = useFailedAnswerText();
@@ -131,13 +137,14 @@ export function KbOriginalsPanel({ workId, refreshToken = 0, onSettled }: KbOrig
                 // Swap the single row rather than refetching the list: the
                 // response already carries the authoritative post-retry row.
                 setItems((prev) => prev.map((u) => (u.id === uploadId ? res.upload : u)));
+                if (res.upload.extractionStatus === 'succeeded') onSettled?.();
             } catch (err: unknown) {
                 setError(errorText(err, false));
             } finally {
                 setRetryingId(null);
             }
         },
-        [workId, errorText],
+        [workId, errorText, onSettled],
     );
 
     if (loading) {
@@ -194,7 +201,7 @@ export function KbOriginalsPanel({ workId, refreshToken = 0, onSettled }: KbOrig
                             <Download className="h-3 w-3" aria-hidden="true" />
                             {t('download')}
                         </a>
-                        {upload.extractionStatus === 'failed' ? (
+                        {canRetry(upload) ? (
                             <button
                                 type="button"
                                 data-testid="kb-workbench-originals-retry"

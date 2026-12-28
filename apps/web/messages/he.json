@@ -12767,7 +12767,7 @@
                 },
                 "upload": {
                     "title": "העלאה למאגר הידע",
-                    "hint": "גרור ושחרר קבצים כאן, או לחץ על עיון בקבצים. הטקסט מקובצי Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV ו-PPTX מופק אוטומטית.",
+                    "hint": "גרור ושחרר קבצים כאן, או לחץ על עיון בקבצים. הטקסט מקובצי Markdown, HTML, PDF, DOCX, XLSX, ODT, ODS, ODP, EPUB, RTF, CSV/TSV ו-PPTX מופק אוטומטית.",
                     "browse": "עיון בקבצים",
                     "dismiss": "סגור",
                     "status": {

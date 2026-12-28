@@ -108,6 +108,8 @@ describe('the document of an uploaded file', () => {
         ['video/mp4', 'We agreed on Monday', '<figure></figure><article>We agreed on Monday'],
         ['audio/mpeg', '', '<figure></figure></div>'],
         ['application/pdf', 'Price list', '<figure></figure></div>'],
+        ['application/vnd.oasis.opendocument.text', 'Handbook', '<article>Handbook'],
+        ['text/html', 'About us', '<article>About us'],
         ['text/plain', 'A note', '<article>A note'],
     ])('shows a %s with the text "%s"', async (mimeType, body, shown) => {
         await expect(pageOf(mimeType, body)).resolves.toContain(shown);

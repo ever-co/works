@@ -12384,7 +12384,7 @@
                 },
                 "upload": {
                     "title": "Enviar para a base de conhecimento",
-                    "hint": "Arraste e solte arquivos aqui ou clique em Procurar. Markdown, HTML, PDF, DOCX, XLSX, CSV/TSV e PPTX são extraídos automaticamente.",
+                    "hint": "Arraste e solte arquivos aqui ou clique em Procurar. Markdown, HTML, PDF, DOCX, XLSX, ODT, ODS, ODP, EPUB, RTF, CSV/TSV e PPTX são extraídos automaticamente.",
                     "browse": "Procurar arquivos",
                     "dismiss": "Dispensar",
                     "status": {
