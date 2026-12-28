@@ -22,18 +22,20 @@ vi.mock('@/components/ui/dialog', () => ({
 }));
 
 const createInboundTriggerAction = vi.fn();
+const pauseInboundTriggerAction = vi.fn();
 vi.mock('@/app/actions/dashboard/inbound-triggers', () => ({
     createGithubForMeTriggerAction: vi.fn(),
     createInboundTriggerAction: (...args: unknown[]) => createInboundTriggerAction(...args),
     fireNowInboundTriggerAction: vi.fn(),
     updateInboundTriggerAction: vi.fn(),
-    pauseInboundTriggerAction: vi.fn(),
+    pauseInboundTriggerAction: (...args: unknown[]) => pauseInboundTriggerAction(...args),
     resumeInboundTriggerAction: vi.fn(),
     deleteInboundTriggerAction: vi.fn(),
     rotateInboundTriggerSecretAction: vi.fn(),
     testFireInboundTriggerAction: vi.fn(),
 }));
 
+import { toast } from 'sonner';
 import { TaskTriggersClient } from './TaskTriggersClient';
 
 function openCreateForm() {
@@ -121,6 +123,24 @@ describe('TaskTriggersClient — the form checks what the API refuses', () => {
                 expect.objectContaining({ replayWindowSec: 1200 }),
             ),
         );
+    });
+});
+
+describe('TaskTriggersClient: a trigger created switched off', () => {
+    it('says so when the trigger could not be switched off', async () => {
+        const trigger = { id: 't1', name: 'Deploys', sourceType: 'schedule', status: 'active' };
+        createInboundTriggerAction.mockResolvedValue({ success: true, data: { trigger } });
+        pauseInboundTriggerAction.mockRejectedValue(new TypeError('Failed to fetch'));
+        openCreateForm();
+        fireEvent.click(screen.getByTestId('task-trigger-form-enabled'));
+        fireEvent.click(submit());
+
+        await waitFor(() =>
+            expect(toast.error).toHaveBeenCalledWith('toast.toggleFailed', {
+                description: 'noAnswer',
+            }),
+        );
+        expect(toast.success).toHaveBeenCalledWith('toast.created');
     });
 });
 

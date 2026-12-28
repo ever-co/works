@@ -25,6 +25,7 @@ import {
 import type { InboundTriggerView, InboundTriggerWithSecret } from '@/lib/api/inbound-triggers';
 import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { ActivityTimestamp } from '@/components/activity-log/ActivityTimestamp';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 
 /** What a person writes in the title of the Task. The help text names it, so it stays as it is. */
@@ -46,6 +47,7 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
     const answerOf = useAnswerOf();
     const [triggers, setTriggers] = useState<InboundTriggerView[]>([]);
     const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState<string | null>(null);
     const [createOpen, setCreateOpen] = useState(false);
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
@@ -76,11 +78,12 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
         const res = await answerOf(listInboundTriggersAction(), { canRepeat: true });
         if (res.success) {
             setTriggers(res.data);
+            setLoadError(null);
         } else {
-            toast.error(res.error || t('toast.loadFailed'));
+            setLoadError(res.error || '');
         }
         setLoading(false);
-    }, [answerOf, t]);
+    }, [answerOf]);
 
     useEffect(() => {
         void load();
@@ -159,6 +162,8 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
         }
     };
 
+    const isListUnknown = loadError !== null && triggers.length === 0;
+
     return (
         <div className="mt-8">
             <div className="mb-4 flex items-center justify-between">
@@ -183,6 +188,12 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
                 <div className="flex items-center justify-center py-8 text-text-muted dark:text-text-muted-dark">
                     <Loader2 className="h-5 w-5 animate-spin" />
                 </div>
+            ) : isListUnknown ? (
+                <LoadFailedNotice
+                    text={t('toast.loadFailed')}
+                    hint={loadError || undefined}
+                    onRetry={() => void load()}
+                />
             ) : triggers.length === 0 ? (
                 <p className="rounded-lg border border-dashed border-border px-4 py-8 text-center text-sm text-text-muted dark:border-border-dark dark:text-text-muted-dark">
                     {t('empty')}
