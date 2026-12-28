@@ -16390,6 +16390,15 @@
                 "revoke": "Cabut",
                 "memberRemoved": "Anggota dikeluarkan.",
                 "invitationRevoked": "Undangan dicabut.",
+                "roles": {
+                    "admin": "Admin",
+                    "member": "Anggota"
+                },
+                "roleOf": "Peran {name}",
+                "roleSaved": "Peran {name} sekarang “{role}”.",
+                "rolesNote": "Admin dapat melakukan semua yang dapat dilakukan anggota, dan juga dapat membuat kunci integrasi untuk organisasi ini, menghubungkannya ke Ever Platform, serta mengendalikan komputer yang dibagikan kepada adminnya.",
+                "rolesOwnerNote": "Jika Anda menjadikan admin sebagai anggota lagi, kunci integrasinya untuk organisasi ini berhenti berfungsi.",
+                "rolesReaderNote": "Hanya pemilik ruang kerja yang dapat mengubah peran.",
                 "errors": {
                     "invitation_already_pending": "Alamat tersebut sudah memiliki undangan tertunda. Cabut dulu undangan itu untuk mengirim yang baru.",
                     "user_already_a_member": "Orang tersebut sudah menjadi anggota organisasi ini.",
@@ -16399,7 +16408,10 @@
                     "forbidden": "Hanya admin organisasi ini yang dapat mengundang orang. Minta admin untuk mengirim undangan.",
                     "unknown": "Undangan tidak dapat dikirim. Harap coba lagi.",
                     "removeFailed": "Anggota tersebut tidak dapat dikeluarkan. Harap coba lagi.",
-                    "revokeFailed": "Undangan tersebut tidak dapat dicabut. Harap coba lagi."
+                    "revokeFailed": "Undangan tersebut tidak dapat dicabut. Harap coba lagi.",
+                    "roleForbidden": "Hanya pemilik ruang kerja yang dapat mengubah peran. Minta pemilik untuk melakukannya.",
+                    "roleMemberGone": "Orang tersebut bukan lagi anggota organisasi ini, jadi tidak ada peran yang dapat diubah.",
+                    "roleFailed": "Peran tersebut tidak dapat diubah. Harap coba lagi."
                 }
             }
         },

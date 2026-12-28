@@ -16390,6 +16390,15 @@
                 "revoke": "Thu hồi",
                 "memberRemoved": "Đã gỡ thành viên.",
                 "invitationRevoked": "Đã thu hồi lời mời.",
+                "roles": {
+                    "admin": "Quản trị viên",
+                    "member": "Thành viên"
+                },
+                "roleOf": "Vai trò của {name}",
+                "roleSaved": "Vai trò của {name} hiện là “{role}”.",
+                "rolesNote": "Quản trị viên làm được mọi việc thành viên làm được, đồng thời có thể tạo khóa tích hợp cho tổ chức này, kết nối tổ chức với Ever Platform và điều khiển các máy tính được chia sẻ với quản trị viên của tổ chức.",
+                "rolesOwnerNote": "Nếu bạn chuyển một quản trị viên về lại thành viên, các khóa tích hợp của họ cho tổ chức này sẽ ngừng hoạt động.",
+                "rolesReaderNote": "Chỉ chủ sở hữu không gian làm việc mới có thể thay đổi vai trò.",
                 "errors": {
                     "invitation_already_pending": "Địa chỉ đó đã có một lời mời đang chờ. Hãy thu hồi lời mời đó trước khi gửi lời mời mới.",
                     "user_already_a_member": "Người đó đã là thành viên của tổ chức này.",
@@ -16399,7 +16408,10 @@
                     "forbidden": "Chỉ quản trị viên của tổ chức này mới có thể mời người khác. Hãy nhờ một quản trị viên gửi lời mời.",
                     "unknown": "Không thể gửi lời mời. Vui lòng thử lại.",
                     "removeFailed": "Không thể gỡ thành viên đó. Vui lòng thử lại.",
-                    "revokeFailed": "Không thể thu hồi lời mời đó. Vui lòng thử lại."
+                    "revokeFailed": "Không thể thu hồi lời mời đó. Vui lòng thử lại.",
+                    "roleForbidden": "Chỉ chủ sở hữu không gian làm việc mới có thể thay đổi vai trò. Hãy nhờ họ thực hiện.",
+                    "roleMemberGone": "Người đó không còn là thành viên của tổ chức này nên không có vai trò nào để thay đổi.",
+                    "roleFailed": "Không thể thay đổi vai trò đó. Vui lòng thử lại."
                 }
             }
         },

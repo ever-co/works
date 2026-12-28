@@ -16389,6 +16389,15 @@
                 "revoke": "Widerrufen",
                 "memberRemoved": "Mitglied entfernt.",
                 "invitationRevoked": "Einladung widerrufen.",
+                "roles": {
+                    "admin": "Admin",
+                    "member": "Mitglied"
+                },
+                "roleOf": "Rolle von {name}",
+                "roleSaved": "Die Rolle von {name} ist jetzt „{role}“.",
+                "rolesNote": "Ein Admin kann alles, was ein Mitglied kann, und kann außerdem Integrationsschlüssel für diese Organisation erstellen, sie mit Ever Platform verbinden und die Computer steuern, die für ihre Admins freigegeben sind.",
+                "rolesOwnerNote": "Wenn Sie einen Admin wieder zum Mitglied machen, funktionieren dessen Integrationsschlüssel für diese Organisation nicht mehr.",
+                "rolesReaderNote": "Nur der Inhaber des Arbeitsbereichs kann Rollen ändern.",
                 "errors": {
                     "invitation_already_pending": "Für diese Adresse gibt es bereits eine ausstehende Einladung. Widerrufen Sie diese zuerst, um eine neue zu senden.",
                     "user_already_a_member": "Diese Person ist bereits Mitglied dieser Organisation.",
@@ -16398,7 +16407,10 @@
                     "forbidden": "Nur ein Admin dieser Organisation kann Personen einladen. Bitten Sie einen Admin, die Einladung zu senden.",
                     "unknown": "Die Einladung konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
                     "removeFailed": "Das Mitglied konnte nicht entfernt werden. Bitte versuchen Sie es erneut.",
-                    "revokeFailed": "Die Einladung konnte nicht widerrufen werden. Bitte versuchen Sie es erneut."
+                    "revokeFailed": "Die Einladung konnte nicht widerrufen werden. Bitte versuchen Sie es erneut.",
+                    "roleForbidden": "Nur der Inhaber des Arbeitsbereichs kann Rollen ändern. Bitten Sie ihn darum.",
+                    "roleMemberGone": "Diese Person ist kein Mitglied dieser Organisation mehr, daher gibt es keine Rolle zu ändern.",
+                    "roleFailed": "Die Rolle konnte nicht geändert werden. Bitte versuchen Sie es erneut."
                 }
             }
         },
