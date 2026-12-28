@@ -96,6 +96,22 @@ describe('works idea', () => {
         expect(http.post.mock.calls[0][0]).toBe(`/me/work-proposals/${ID}/improve`);
     });
 
+    it('makes no new Work when the Work the Idea was written for is gone', async () => {
+        offer = { ...OFFER, targetWorkId: ID };
+        const answers = http.get.getMockImplementation();
+        http.get.mockImplementation(async (url: string) => {
+            if (url === `/works/${ID}`) throw refusal(404, { message: 'Work not found' });
+            return answers?.(url);
+        });
+
+        const { code, text } = await run(buildCommand, ID, '--yes');
+
+        expect(code).toBe(1);
+        expect(text).toContain('Work not found');
+        expect(text).toContain('Choose another one with --into');
+        expect(http.post).not.toHaveBeenCalled();
+    });
+
     it('starts nothing where nobody would run the build', async () => {
         offer = { ...OFFER, automaticBuilds: false };
 

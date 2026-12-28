@@ -1,6 +1,6 @@
 import { webAddress } from '../../services/web-address';
 import { plainText } from '../../utils/plain-text';
-import { toRefusal } from '../../utils/platform-command';
+import { refusedStatus, toRefusal } from '../../utils/platform-command';
 import { CommandRefusal } from '../../utils/script-command';
 import { fleetRequest } from '../fleet/fleet-client';
 import { findWork } from '../work/works';
@@ -52,15 +52,44 @@ export interface BuildChoices {
 
 const DEFAULT_KIND = 'website';
 
+/**
+ * The Work the Idea was written for. The offer holds only the last changed Works, so one that is
+ * missing there is looked up. A new Work is never made in its place without a word.
+ */
+async function findIntendedWork({ works, targetWorkId }: BuildOffer): Promise<TargetWork | null> {
+    if (!targetWorkId) {
+        return null;
+    }
+    const offered = works.find(({ id }) => id === targetWorkId);
+    if (offered) {
+        return offered;
+    }
+    try {
+        return await findWork(targetWorkId);
+    } catch (error) {
+        if (refusedStatus(error) === null) throw error;
+        throw toRefusal(
+            error,
+            'You cannot open the Work this Idea was written for. Choose another one with --into, or a new one with --kind.',
+        );
+    }
+}
+
 async function chooseTarget(
     offer: BuildOffer,
     into: string | undefined,
 ): Promise<TargetWork | null> {
-    if (into !== undefined) {
-        const { id, name, slug } = await findWork(into);
-        return { id, name, slug };
+    let work: TargetWork | null;
+    if (into === undefined) {
+        work = await findIntendedWork(offer);
+    } else {
+        work = await findWork(into);
     }
-    return offer.works.find(({ id }) => id === offer.targetWorkId) ?? null;
+    if (!work) {
+        return null;
+    }
+    const { id, name, slug } = work;
+    return { id, name, slug };
 }
 
 function chooseKind(offer: BuildOffer, kind: string | undefined): string {
