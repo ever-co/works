@@ -594,8 +594,8 @@ Task and no Mission.
 
 ### 4.7 The first decision
 
-- **FR-51** _Answer your first decision_ shows a live count of open approvals
-  plus open escalations for this person. When the count is zero it shows an
+- **FR-51** _Answer your first decision_ shows a live count of open approvals,
+  open escalations and open questions of an agent for this person. When the count is zero it shows an
   explanation, not a dead action button.
 - **FR-52** Its action opens the existing decision surface; it never renders a
   second, private copy of a decision.

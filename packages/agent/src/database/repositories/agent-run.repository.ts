@@ -27,6 +27,7 @@ import { ownershipSqlPredicate, ownershipWhereWith, type OwnershipScope } from '
 import { databaseClockOffsetMs } from '../database-clock';
 import { addInsertionOrderTieBreak, isSqliteFamilyDriver } from '../insertion-order';
 import { timeSortKeyColumnSql, timeSortKeyParameterSql } from '../time-sort-key';
+import { findLatestEndedRunsByAgent, type LatestEndedAgentRun } from './latest-agent-run.query';
 import type { SubAgentScope } from '@ever-works/contracts';
 // Pure leaves (type-only imports of their own) — no runtime graph, no cycle.
 import { runFailureCodeOf, timeLimitReachedMessage } from '../../agents/run-failure-code';
@@ -1936,6 +1937,47 @@ export class AgentRunRepository {
         ).getOne();
     }
 
+    /** Every run of this agent that is still going, newest first — what "stop it now" stops. */
+    async listInFlightForAgent(agentId: string): Promise<AgentRun[]> {
+        return addInsertionOrderTieBreak(
+            this.inFlightQb()
+                .andWhere('run.agentId = :agentId', { agentId })
+                .orderBy('run.createdAt', 'DESC'),
+            'DESC',
+        ).getMany();
+    }
+
+    /** The same list for a whole page of agents in one query, keyed by agent. */
+    async listInFlightForAgents(agentIds: readonly string[]): Promise<Map<string, AgentRun[]>> {
+        const byAgent = new Map<string, AgentRun[]>();
+        if (agentIds.length === 0) return byAgent;
+        const runs = await addInsertionOrderTieBreak(
+            this.inFlightQb()
+                .andWhere('run.agentId IN (:...agentIds)', { agentIds: [...agentIds] })
+                .orderBy('run.createdAt', 'DESC'),
+            'DESC',
+        ).getMany();
+        for (const run of runs) {
+            if (!run.agentId) continue;
+            const ofAgent = byAgent.get(run.agentId) ?? [];
+            ofAgent.push(run);
+            byAgent.set(run.agentId, ofAgent);
+        }
+        return byAgent;
+    }
+
+    /**
+     * Per agent, its most recent run of ANY kind that has ended.
+     *
+     * `agents.lastRunAt` is the heartbeat's own last run, so an agent that
+     * only ever worked on assigned tasks has none.
+     */
+    async findLatestEndedForAgents(
+        agentIds: readonly string[],
+    ): Promise<Map<string, LatestEndedAgentRun>> {
+        return findLatestEndedRunsByAgent(this.repository.manager, agentIds);
+    }
+
     /**
      * AW-23 — the newest FAILED run of this agent, so "Hit an error" can
      * link to the run that caused it in one click.
@@ -2746,9 +2788,7 @@ export class AgentRunRepository {
         const key = this.ledgerInstantKeySql();
         const fromKey = this.ledgerInstantParameterKeySql('ledgerFrom');
         const toKey = this.ledgerInstantParameterKeySql('ledgerTo');
-        const qb = this.repository
-            .createQueryBuilder('run')
-            .where('run.userId = :userId', { userId })
+        return this.ledgerFilterQuery(userId, filters, ownershipScope)
             .andWhere(
                 key && fromKey ? `${key} >= ${fromKey}` : `${LEDGER_INSTANT} >= :ledgerFrom`,
                 {
@@ -2758,6 +2798,17 @@ export class AgentRunRepository {
             .andWhere(key && toKey ? `${key} < ${toKey}` : `${LEDGER_INSTANT} < :ledgerTo`, {
                 ledgerTo: window.to,
             });
+    }
+
+    /** One user's runs narrowed by the ledger filters, whatever day they began. */
+    private ledgerFilterQuery(
+        userId: string,
+        filters: RunLedgerQueryFilters,
+        ownershipScope?: OwnershipScope,
+    ) {
+        const qb = this.repository
+            .createQueryBuilder('run')
+            .where('run.userId = :userId', { userId });
         const ownership = ownershipSqlPredicate('run', ownershipScope, 'ledger');
         if (ownership) {
             qb.andWhere(ownership.clause, ownership.parameters);
@@ -2851,6 +2902,29 @@ export class AgentRunRepository {
                 .limit(take)
                 .getMany()
         );
+    }
+
+    /**
+     * The runs that are going on now, newest first, and how many there are.
+     * No window: a run that began before midnight is still going today. A run
+     * that asked a person a question is stored as `completed` with
+     * `awaitingInput`, so it counts as going on until it is answered.
+     */
+    async listOpenLedgerRuns(
+        userId: string,
+        filters: RunLedgerQueryFilters,
+        limit: number,
+        ownershipScope?: OwnershipScope,
+    ): Promise<[AgentRun[], number]> {
+        return this.ledgerFilterQuery(userId, filters, ownershipScope)
+            .andWhere('(run.status IN (:...openStatuses) OR run.awaitingInput = :openAwaiting)', {
+                openStatuses: ['queued', 'running'],
+                openAwaiting: true,
+            })
+            .orderBy(this.ledgerInstantKeySql() ?? LEDGER_INSTANT, 'DESC')
+            .addOrderBy('run.id', 'DESC')
+            .limit(limit)
+            .getManyAndCount();
     }
 
     /**

@@ -36,6 +36,14 @@ export class TaskWatcher {
     @JoinColumn({ name: 'userId' })
     user?: User;
 
+    /**
+     * `true` when the person started watching by themselves. Such a row brings notices and no
+     * right to read: a Task its owner makes private stays closed to somebody who only watched it.
+     * `false` = somebody else added them, which lets them read the Task at any visibility.
+     */
+    @Column({ type: 'boolean', default: false })
+    selfAdded: boolean;
+
     // Tenant + Organization scope FKs (EW-657 Tier C denormalization).
     // No @ManyToOne — cycle-avoidance, see user.entity.ts EW-654 comment.
     @Column({ type: 'uuid', nullable: true })

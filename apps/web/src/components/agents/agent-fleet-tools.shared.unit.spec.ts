@@ -55,7 +55,7 @@ describe('agentFleetToolsRows', () => {
             ]),
         );
         expect(row.act).toEqual({ kind: 'refused', gate: 'ladder' });
-        expect(row.fixHref).toBe('/agents/a1/settings');
+        expect(row.fixHref).toBe('/agents/a1/safety');
     });
 
     it('lists the computers that refuse, each linking to its settings', () => {

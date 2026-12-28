@@ -428,9 +428,69 @@ export function cloneRecurringTaskAsInstance(template: Task): Partial<Task> {
         // Overlap limit — a template setting, never an instance's.
         recurrenceMaxOpenInstances: null,
         recurrenceSkippedAt: null,
+        // Failing schedules: the count belongs to the template.
+        recurrenceFailureStreak: 0,
+        recurrenceLastError: null,
+        recurrenceLastFailedFireAt: null,
+        recurrenceAutoPausedAt: null,
         parentRecurringTaskId: template.id,
         // One-shot columns — never inherited.
         scheduledAt: null,
         scheduleClaimedAt: null,
+    };
+}
+
+/** The longest title a Task may have (`TasksService.create` refuses more). */
+const TASK_TITLE_MAX_CHARS = 200;
+const COPY_SUFFIX = ' (copy)';
+
+/** `<name> (copy)`, shortened so it still fits the longest title a Task may have. */
+export function recurringCopyTitle(title: string): string {
+    const room = TASK_TITLE_MAX_CHARS - COPY_SUFFIX.length;
+    const kept = title.slice(0, room).trimEnd();
+    return `${kept}${COPY_SUFFIX}`;
+}
+
+/**
+ * AW-10 FR-20: a second recurring template with the instructions, the run settings, the cadence and
+ * the options of `template`, and none of its history. It starts paused, so nothing runs before its
+ * owner has looked at it. An end date that has passed is left out: the copy could never run with it.
+ */
+export function cloneRecurringTaskAsCopy(
+    template: Task,
+    copy: { createdById: string; now: Date },
+): Partial<Task> {
+    const endsAt = template.recurrenceEndsAt ?? null;
+    const endIsAhead = endsAt !== null && endsAt.getTime() > copy.now.getTime();
+    const recurrenceEndsAt = endIsAhead ? endsAt : null;
+    const cadence = {
+        recurrenceTimezone: template.recurrenceTimezone ?? null,
+        recurrenceEndsAt,
+        recurrenceMaxOccurrences: template.recurrenceMaxOccurrences ?? null,
+    };
+    const nextOccurrenceAt = computeNextTemplateOccurrence({
+        rule: template.recurrenceRule ?? null,
+        cron: template.recurrenceCron ?? null,
+        from: copy.now,
+        timezone: cadence.recurrenceTimezone,
+        recurrenceEndsAt,
+        recurrenceMaxOccurrences: cadence.recurrenceMaxOccurrences,
+        recurrenceOccurredCount: 0,
+    });
+    return {
+        ...cloneRecurringTaskAsInstance(template),
+        ...cadence,
+        title: recurringCopyTitle(template.title),
+        status: TaskStatus.BACKLOG,
+        createdByType: 'user',
+        createdById: copy.createdById,
+        isRecurring: true,
+        recurrenceRule: template.recurrenceRule ?? null,
+        recurrenceCron: template.recurrenceCron ?? null,
+        nextOccurrenceAt,
+        recurrenceMaxOpenInstances: template.recurrenceMaxOpenInstances ?? null,
+        recurrencePausedAt: copy.now,
+        parentRecurringTaskId: null,
+        hiddenFromBoard: template.hiddenFromBoard ?? false,
     };
 }

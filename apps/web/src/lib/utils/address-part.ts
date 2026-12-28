@@ -1,3 +1,6 @@
+/** A name that no address can carry, so there is nothing to find under it. */
+export class UnusableAddressPartError extends Error {}
+
 /**
  * One part of an address, such as an id or a slug. A slash, `?`, `#` or `%` in it stays a letter of
  * the name. `.` and `..` cannot be written as a name in an address, so they are refused.
@@ -5,7 +8,7 @@
 export function encodeAddressPart(value: string | number): string {
     const part = String(value);
     if (part === '.' || part === '..') {
-        throw new Error(`"${part}" cannot be part of an address`);
+        throw new UnusableAddressPartError(`"${part}" cannot be part of an address`);
     }
     return encodeURIComponent(part);
 }

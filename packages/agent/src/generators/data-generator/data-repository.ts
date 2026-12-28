@@ -189,6 +189,9 @@ export class RuntimeYamlCompatibilityError extends Error {
     }
 }
 
+/** `site.yml` holds something else than a site copy. The message names the file and what to do. */
+export class UnreadableSiteContentError extends Error {}
+
 export interface SettingsHeaderConfig {
     submit_enabled?: boolean;
     pricing_enabled?: boolean;
@@ -761,7 +764,8 @@ export class DataRepository {
         }
     }
 
-    async getItems() {
+    /** The items of the Work. With `articles` off, each one only holds what its own file says. */
+    async getItems({ articles = true }: { articles?: boolean } = {}) {
         const items = await fs.readdir(this.dataDir, { withFileTypes: true });
         const promises = items
             .filter((item) => item.isDirectory())
@@ -773,6 +777,9 @@ export class DataRepository {
                     return null;
                 }
 
+                if (!articles) {
+                    return this.readItemFile(slug);
+                }
                 return this.getItem(slug);
             });
 
@@ -1409,10 +1416,18 @@ export class DataRepository {
                 | 'featured'
                 | 'order'
                 | 'tags'
+                | 'price'
                 | 'source_url'
                 | 'health'
                 | 'source_validation'
                 | 'markdown'
+                | 'name'
+                | 'description'
+                | 'category'
+                | 'brand'
+                | 'brand_logo_url'
+                | 'images'
+                | 'collection'
             >
         >,
     ): Promise<ItemData | null> {
@@ -1429,6 +1444,15 @@ export class DataRepository {
      * repository root. `null` when the Work has none (every directory Work).
      */
     async getSiteContent<T = Record<string, unknown>>(): Promise<T | null> {
+        const stored = await this.readSiteContentFile<T>();
+        return stored?.content ?? null;
+    }
+
+    /** The site copy as {@link getSiteContent} answers it, next to the text of its file. */
+    async readSiteContentFile<T = Record<string, unknown>>(): Promise<{
+        source: string;
+        content: T;
+    } | null> {
         let raw: string;
         try {
             raw = await fs.readFile(
@@ -1448,15 +1472,17 @@ export class DataRepository {
         try {
             parsed = parseWorksYaml(raw, SITE_CONTENT_FILE);
         } catch (err) {
-            throw new Error(
+            throw new UnreadableSiteContentError(
                 `${SITE_CONTENT_FILE} in the data repository ${
                     err instanceof WorksYamlRefusedError ? 'cannot be read' : 'is not valid YAML'
                 }, so the site copy cannot be rendered. Fix or regenerate it: ${(err as Error).message}`,
             );
         }
-        return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
-            ? (parsed as T)
-            : null;
+        const isCopy = Boolean(parsed) && typeof parsed === 'object' && !Array.isArray(parsed);
+        if (!isCopy) {
+            return null;
+        }
+        return { source: raw, content: parsed as T };
     }
 
     async writeSiteContent(content: object): Promise<void> {

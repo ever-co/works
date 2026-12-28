@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import {
     FLEET_SESSION_BOARD_COLUMNS,
     type FleetSessionBoardColumn,
@@ -74,6 +75,7 @@ export function SessionsBoardClient({
 }) {
     const t = useTranslations('fleet.sessions');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     const nowMs = useNow(15_000);
     const now = useMemo(() => new Date(nowMs), [nowMs]);
     const [view, setView] = useState<SessionsViewState>(initialView);
@@ -379,7 +381,7 @@ export function SessionsBoardClient({
                             {t('board.empty')}
                         </p>
                     )}
-                    {groupSessionsList(shownList, view.grouping).map((group) => {
+                    {groupSessionsList(shownList, view.grouping, timeZone).map((group) => {
                         const who =
                             group.whoKey === 'you'
                                 ? t('list.you')

@@ -1,6 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { Laptop, Server, Star, Users } from 'lucide-react';
 import type { FleetNodeView } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
@@ -133,6 +134,7 @@ function ComputerCard({
 }) {
     const t = useTranslations('fleet');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
     // The absolute tooltips are the reader's time zone, so they wait for the
     // browser; the relative words re-render after hydration.
     const mounted = useMounted();
@@ -142,7 +144,7 @@ function ComputerCard({
     const health = readHealthCells(node as FleetNodeView & { health?: unknown });
     const checked = relativeTime(node.lastHeartbeatAt, now, locale);
     const checkedAbsolute = mounted
-        ? (absoluteTime(node.lastHeartbeatAt, locale) ?? undefined)
+        ? (absoluteTime(node.lastHeartbeatAt, locale, timeZone) ?? undefined)
         : undefined;
     const os = osKeyOf(node.platform);
     const shared = node.viewerRole !== undefined && node.viewerRole !== 'owner';
@@ -231,8 +233,9 @@ function ComputerCard({
                             ? health.stale
                                 ? t('overview.computers.staleHealth', {
                                       time:
-                                          (mounted ? absoluteTime(health.at, locale) : null) ??
-                                          t('overview.computers.noValue'),
+                                          (mounted
+                                              ? absoluteTime(health.at, locale, timeZone)
+                                              : null) ?? t('overview.computers.noValue'),
                                   })
                                 : undefined
                             : t('overview.computers.healthUnavailable')

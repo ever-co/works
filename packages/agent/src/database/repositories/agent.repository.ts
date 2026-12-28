@@ -1066,6 +1066,7 @@ export class AgentRepository {
                 'agent.errorCount',
                 'agent.lastRunAt',
                 'agent.nextHeartbeatAt',
+                'agent.heartbeatPausedAt',
             ])
             .where('agent.userId = :userId', { userId })
             .andWhere('agent.id IN (:...ids)', { ids: unique });

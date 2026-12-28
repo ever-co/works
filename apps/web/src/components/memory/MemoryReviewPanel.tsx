@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Check, Loader2, ShieldQuestion, X } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
+import { LoadFailedNotice } from '@/components/common/LoadFailedNotice';
 import { browserApiFetch } from '@/lib/api/browser-api';
 
 /**
@@ -44,6 +45,7 @@ export function MemoryReviewPanel() {
     const t = useTranslations('dashboard.memoryPage.review');
     const [items, setItems] = useState<ReviewDocument[]>([]);
     const [loading, setLoading] = useState(true);
+    const [loadFailed, setLoadFailed] = useState(false);
     // Which row is mid-flight, and doing what. Tracking the action too
     // (not just the id) is what lets only the clicked button spin while
     // both stay disabled — a single `pendingId` would spin both.
@@ -63,13 +65,14 @@ export function MemoryReviewPanel() {
                 cache: 'no-store',
             });
             if (!res.ok) {
-                setItems([]);
+                setLoadFailed(true);
                 return;
             }
             const body = (await res.json()) as { items?: ReviewDocument[] };
             setItems(body.items ?? []);
+            setLoadFailed(false);
         } catch {
-            setItems([]);
+            setLoadFailed(true);
         } finally {
             setLoading(false);
         }
@@ -113,6 +116,18 @@ export function MemoryReviewPanel() {
             setPending(null);
         }
     }, []);
+
+    // Hiding here would tell somebody that nothing waits for an answer, which nobody knows.
+    if (loadFailed && items.length === 0) {
+        return (
+            <LoadFailedNotice
+                text={t('loadFailed')}
+                hint={t('loadFailedHint')}
+                onRetry={() => void load()}
+                isRetrying={loading}
+            />
+        );
+    }
 
     // An empty review queue is the normal, healthy state — showing a
     // permanent empty panel would be noise on every visit.

@@ -807,9 +807,7 @@ export class AgentsController {
             ids,
             this.scopeContext?.getScope(),
         );
-        return {
-            statuses: rows.map((row) => this.identity!.buildStatus(row, { openDecisionCount: 0 })),
-        };
+        return { statuses: await this.identity.buildStatuses(auth.userId, rows) };
     }
 
     @Get(':id')
@@ -1299,20 +1297,31 @@ export class AgentsController {
     private async requestStopInFlight(userId: string, agentId: string): Promise<void> {
         if (!this.steering) return;
         try {
-            const run = await this.agentRuns.findNewestInFlightForAgent(agentId);
-            if (!run) return;
+            const runs = await this.agentRuns.listInFlightForAgent(agentId);
+            for (const run of runs) {
+                await this.requestStop(userId, agentId, run.id);
+            }
+        } catch (err) {
+            this.logger.warn(`Agent ${agentId}: stop-in-flight request failed: ${err}`);
+        }
+    }
+
+    /** One run that ended in the meantime must not keep the others going. */
+    private async requestStop(userId: string, agentId: string, runId: string): Promise<void> {
+        if (!this.steering) return;
+        try {
             const scope = this.scopeContext?.getScope();
             await (scope
-                ? this.steering.interrupt(run.id, userId, scope)
-                : this.steering.interrupt(run.id, userId));
+                ? this.steering.interrupt(runId, userId, scope)
+                : this.steering.interrupt(runId, userId));
             void this.tryLog({
                 userId,
                 agentId,
                 actionType: ActivityActionType.AGENT_RUN_CANCELLED,
-                details: { runId: run.id, control: 'interrupt', source: 'pause' },
+                details: { runId, control: 'interrupt', source: 'pause' },
             });
         } catch (err) {
-            this.logger.warn(`Agent ${agentId}: stop-in-flight request failed: ${err}`);
+            this.logger.warn(`Agent ${agentId}: stop request for run ${runId} failed: ${err}`);
         }
     }
 

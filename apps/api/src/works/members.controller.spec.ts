@@ -261,13 +261,31 @@ describe('MembersController', () => {
                 status: 'success',
                 message: 'Successfully left the work',
             });
+            expect(activityLogService.log).toHaveBeenCalledWith({
+                userId: 'auth-1',
+                workId: 'w-1',
+                actionType: ActivityActionType.MEMBER_REMOVED,
+                action: 'member.left',
+                status: ActivityStatus.COMPLETED,
+                summary: 'Left the work',
+            });
         });
 
-        it('propagates errors from leaveWork', async () => {
+        it('still lets the member leave when the activity log is down', async () => {
+            memberService.leaveWork.mockResolvedValue(undefined);
+            activityLogService.log.mockRejectedValue(new Error('activity-log down'));
+
+            const result = await controller.leaveWork(auth, 'w-1');
+
+            expect(result.status).toBe('success');
+        });
+
+        it('propagates errors from leaveWork and does not log activity', async () => {
             memberService.leaveWork.mockRejectedValue(new Error('cannot leave as owner'));
             await expect(controller.leaveWork(auth, 'w-1')).rejects.toThrow(
                 'cannot leave as owner',
             );
+            expect(activityLogService.log).not.toHaveBeenCalled();
         });
     });
 });

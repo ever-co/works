@@ -21,7 +21,7 @@ import { isHomeTimezone } from '@ever-works/contracts';
 
 export const BROWSER_TIMEZONE_COOKIE = 'ew-browser-tz';
 
-const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
+export const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
 
 /** A cookie value as a timezone the runtime can compute a day in, or `null`. */
 export function parseBrowserTimezone(value: unknown): string | null {
@@ -44,18 +44,35 @@ export function detectBrowserTimezone(): string | null {
     }
 }
 
-/** Read the cookie out of a `document.cookie` string. */
-export function readBrowserTimezoneCookie(cookieHeader: string | null | undefined): string | null {
+/** Read a cookie that holds a zone out of a `document.cookie` string. */
+export function readTimezoneCookie(
+    cookieName: string,
+    cookieHeader: string | null | undefined,
+): string | null {
     if (!cookieHeader) return null;
     for (const part of cookieHeader.split(';')) {
         const [name, ...rest] = part.trim().split('=');
-        if (name === BROWSER_TIMEZONE_COOKIE) return parseBrowserTimezone(rest.join('='));
+        if (name === cookieName) return parseBrowserTimezone(rest.join('='));
     }
     return null;
 }
 
-/** The `document.cookie` assignment that remembers the zone for a year. */
-export function browserTimezoneCookie(timezone: string, opts: { secure: boolean }): string {
+/** Read the browser's zone out of a `document.cookie` string. */
+export function readBrowserTimezoneCookie(cookieHeader: string | null | undefined): string | null {
+    return readTimezoneCookie(BROWSER_TIMEZONE_COOKIE, cookieHeader);
+}
+
+/** The `document.cookie` assignment that remembers a zone for a year. */
+export function timezoneCookie(
+    cookieName: string,
+    timezone: string,
+    opts: { secure: boolean },
+): string {
     const secure = opts.secure ? '; Secure' : '';
-    return `${BROWSER_TIMEZONE_COOKIE}=${encodeURIComponent(timezone)}; path=/; max-age=${ONE_YEAR_SECONDS}; SameSite=Lax${secure}`;
+    return `${cookieName}=${encodeURIComponent(timezone)}; path=/; max-age=${ONE_YEAR_SECONDS}; SameSite=Lax${secure}`;
+}
+
+/** The `document.cookie` assignment that remembers the browser's zone for a year. */
+export function browserTimezoneCookie(timezone: string, opts: { secure: boolean }): string {
+    return timezoneCookie(BROWSER_TIMEZONE_COOKIE, timezone, opts);
 }

@@ -70,6 +70,7 @@ describe('KnowledgeBaseService — knowledge library revisions and archive', () 
         update: jest.Mock;
         pathExists: jest.Mock;
         findPathNestingClash: jest.Mock;
+        findPathsWithStem: jest.Mock;
         findExistingPath: jest.Mock;
         list: jest.Mock;
         setLock: jest.Mock;
@@ -91,6 +92,7 @@ describe('KnowledgeBaseService — knowledge library revisions and archive', () 
             update: jest.fn(async (_id, patch) => buildDocument(patch)),
             pathExists: jest.fn(async () => false),
             findPathNestingClash: jest.fn(async () => null),
+            findPathsWithStem: jest.fn(async () => []),
             findExistingPath: jest.fn(async () => null),
             list: jest.fn(async () => ({ items: [], total: 0 })),
             setLock: jest.fn(async () => buildDocument({ locked: true })),

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { workAPI } from '@/lib/api';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { SettingsForm } from '@/components/works/detail/settings/SettingsForm';
 import { getAuthFromCookie } from '@/lib/auth';
 import { canAccessSettings } from '@/lib/permissions';
@@ -24,8 +25,8 @@ export default async function WorkSettingsPage({ params }: Params) {
     try {
         const res = await workAPI.get(id);
         work = res.work;
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     // Server-side permission check: only managers and owners can access settings

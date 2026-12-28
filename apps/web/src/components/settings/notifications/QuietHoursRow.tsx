@@ -120,7 +120,13 @@ export function QuietHoursRow({
                     <button
                         type="button"
                         disabled={pending}
-                        onClick={() => save({ start: null, end: null, timezone: null })}
+                        onClick={() =>
+                            save({
+                                start: null,
+                                end: null,
+                                timezone: quietHours.timezone,
+                            })
+                        }
                         className="underline"
                     >
                         {t('quietHours.clear')}
@@ -161,7 +167,7 @@ export function QuietHoursRow({
                             save({
                                 start: PRESET_START,
                                 end: PRESET_END,
-                                timezone: browserTimeZone(),
+                                timezone: quietHours.timezone ?? browserTimeZone(),
                             })
                         }
                         className="font-medium text-primary disabled:opacity-50"

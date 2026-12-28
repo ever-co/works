@@ -113,6 +113,10 @@ Use the Mission detail page when you want context — you can see the Mission's 
 
 If that Mission has [auto-build Works](./missions.md#auto-build-works) on, its Ideas do not wait for you at `PENDING` — each one is queued for build as soon as it is spawned, so you will meet most of them already `QUEUED`, `BUILDING` or `ACCEPTED`.
 
+## Files on an Idea
+
+Files in the **Attachments** section of an Idea reach the Agents that work on a Task of that Idea. They are told the name, type and size of each file and open the ones they need, just as with the [files of a Mission](./missions.md#attachments).
+
 ## Cost & budget
 
 Every build costs AI credits. Per-Idea spend rolls up against the Mission (if Mission-spawned) and your account-wide cap. See [Budgets & Usage](./budgets-and-usage.md) for how to set caps and what happens when one is hit.

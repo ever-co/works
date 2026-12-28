@@ -624,4 +624,71 @@ describe('TasksKanbanView', () => {
         const chip = within(cardsIn('todo')[0]).getByText('p0');
         expect(chip.getAttribute('title')).toBe('Priority: Urgent');
     });
+
+    describe('what needs a person', () => {
+        const run = {
+            id: 'run-1',
+            status: 'completed' as const,
+            currentActivity: null,
+            totalTokens: null,
+            changedFilesCount: null,
+            startedAt: null,
+        };
+        const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+
+        it('links a card to the decision that waits longest, and never calls its run completed', () => {
+            renderBoard({
+                tasks: [
+                    task({
+                        id: 'asked',
+                        openDecisions: { count: 2, firstId: 'item-7' },
+                        run: { ...run, awaitingInput: true },
+                    }),
+                ],
+            });
+
+            const chip = screen.getByTestId('task-waiting-chip');
+            expect(chip).toHaveTextContent('Waiting for you (2)');
+            expect(chip).toHaveAttribute('href', '/inbox?view=decisions&taskId=asked&id=item-7');
+            expect(screen.getByTestId('task-run-chip')).toHaveTextContent('Waiting');
+            expect(screen.queryByText('Completed')).toBeNull();
+        });
+
+        it('keeps the run chip as it was when nothing waits', () => {
+            renderBoard({ tasks: [task({ openDecisions: null, run })] });
+            expect(screen.queryByTestId('task-waiting-chip')).toBeNull();
+            expect(screen.getByTestId('task-run-chip')).toHaveTextContent('Completed');
+        });
+
+        it('flags a Task in progress that nothing has moved for two days', () => {
+            renderBoard({
+                tasks: [
+                    task({ title: 'Stopped', status: 'in_progress', updatedAt: daysAgo(3.5) }),
+                    task({ title: 'Fresh', status: 'in_progress', updatedAt: daysAgo(1) }),
+                    task({
+                        title: 'Working',
+                        status: 'in_progress',
+                        updatedAt: daysAgo(4),
+                        run: { ...run, status: 'running' },
+                    }),
+                ],
+            });
+            const flags = screen.getAllByTestId('task-stall-flag');
+            expect(flags).toHaveLength(1);
+            expect(flags[0]).toHaveTextContent('No movement for 3 days');
+            expect(flags[0].closest('[data-testid="task-kanban-card"]')).toHaveTextContent(
+                'Stopped',
+            );
+        });
+
+        it('does not flag an old Task the moment it is moved into In progress', async () => {
+            transitionTaskBoardAction.mockReturnValue(new Promise(() => undefined));
+            renderBoard({ tasks: [task({ updatedAt: daysAgo(9) })] });
+            openMoveMenu(cardsIn('todo')[0]);
+            fireEvent.click(screen.getByRole('menuitem', { name: 'In progress' }));
+
+            await waitFor(() => expect(cardsIn('in_progress')).toHaveLength(1));
+            expect(screen.queryByTestId('task-stall-flag')).toBeNull();
+        });
+    });
 });

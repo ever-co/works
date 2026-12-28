@@ -9,6 +9,8 @@ interface MembersListProps {
     work: Work;
     members: WorkMember[];
     owner: WorkOwner;
+    /** The signed-in person: on their own row they can leave the Work. */
+    currentUserId?: string;
     onMemberRemoved: (memberId: string) => void;
     onMemberUpdated: (member: WorkMember) => void;
 }
@@ -17,10 +19,17 @@ export function MembersList({
     work,
     members,
     owner,
+    currentUserId,
     onMemberRemoved,
     onMemberUpdated,
 }: MembersListProps) {
     const t = useTranslations('dashboard.workDetail.members');
+
+    const ownWorkNameFor = (member: WorkMember): string | undefined => {
+        const isOwnRow = member.userId === currentUserId;
+        if (!isOwnRow) return undefined;
+        return work.name;
+    };
 
     return (
         <div className="bg-surface dark:bg-surface-dark border border-border dark:border-border-dark rounded-lg overflow-hidden">
@@ -61,6 +70,7 @@ export function MembersList({
                             workId={work.id}
                             member={member}
                             canManage={canManageMembers(work.userRole)}
+                            ownWorkName={ownWorkNameFor(member)}
                             onRemoved={() => onMemberRemoved(member.id)}
                             onUpdated={onMemberUpdated}
                         />

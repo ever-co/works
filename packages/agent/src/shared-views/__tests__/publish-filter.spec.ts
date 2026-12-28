@@ -1,5 +1,7 @@
 import type { FeedEntryDto } from '@ever-works/contracts';
+import type { PublishedActivityLineDto } from '@ever-works/contracts/api';
 import {
+    keepLineToBoard,
     publishActivityLine,
     publishAgent,
     publishDocument,
@@ -281,5 +283,48 @@ describe('publishDocumentSummary / publishDocument', () => {
             ['body', 'documentClass', 'ref', 'title', 'updatedAt', 'wordCount'].sort(),
         );
         expect(published.body).toBe('Customers may request a refund within 30 days.');
+    });
+});
+
+describe('keepLineToBoard', () => {
+    const onTheBoard = new Set(['Site copy refresh']);
+
+    function line(key: string, params: Record<string, string>): PublishedActivityLineDto {
+        return {
+            actorKind: 'agent',
+            actorName: 'Nova',
+            narration: { key, params: { actor: 'Nova', ...params } },
+            at: '2026-09-14T09:00:00.000Z',
+        };
+    }
+
+    it.each([
+        ['todo', 'backlog'],
+        ['in_progress', 'in_flight'],
+        ['in_review', 'needs_you'],
+        ['blocked', 'needs_you'],
+        ['done', 'done'],
+    ])('names the column of a move to %s', (status, column) => {
+        const kept = keepLineToBoard(line('taskTransitioned', { to: status }), onTheBoard);
+        expect(kept!.narration.params).toEqual({ actor: 'Nova', to: column });
+    });
+
+    it.each(['cancelled', '', 'a_status_added_tomorrow'])(
+        'drops a move to "%s", which no published column holds',
+        (status) => {
+            const moved = line('taskTransitioned', { to: status });
+            expect(keepLineToBoard(moved, onTheBoard)).toBeNull();
+        },
+    );
+
+    it('names a task only while its card is on the board', () => {
+        const shown = line('taskCreated', { subject: 'Site copy refresh', hasSubject: 'yes' });
+        const hidden = line('taskCreated', { subject: 'Hidden task', hasSubject: 'yes' });
+
+        expect(keepLineToBoard(shown, onTheBoard)).toEqual(shown);
+        expect(keepLineToBoard(hidden, onTheBoard)!.narration.params).toEqual({
+            actor: 'Nova',
+            hasSubject: 'no',
+        });
     });
 });

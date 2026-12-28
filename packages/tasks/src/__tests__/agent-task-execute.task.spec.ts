@@ -141,6 +141,10 @@ vi.mock('@ever-works/agent/agents', async () => ({
             '../../../agent/src/agents/review-feedback-brief',
         )
     ).buildFencedReviewFeedback,
+    // The REAL sentences of a run stopped at its own cap (a leaf).
+    ...(await vi.importActual<typeof import('../../../agent/src/agents/run-budget-stop')>(
+        '../../../agent/src/agents/run-budget-stop',
+    )),
     AgentRunService: AgentRunServiceToken,
     RunDispatchGateService: RunDispatchGateServiceToken,
     AgentEscalationService: AgentEscalationServiceToken,
@@ -186,7 +190,11 @@ vi.mock('@ever-works/agent/config', () => ({
     },
 }));
 
-vi.mock('@ever-works/agent/tasks-domain', () => ({
+vi.mock('@ever-works/agent/tasks-domain', async () => ({
+    // The REAL keyed Task-thread posts (a leaf).
+    ...(await vi.importActual<typeof import('../../../agent/src/tasks-domain/task-thread-posts')>(
+        '../../../agent/src/tasks-domain/task-thread-posts',
+    )),
     TasksService: TasksServiceToken,
     TaskChatService: TaskChatServiceToken,
     TaskGateRunnerService: TaskGateRunnerServiceToken,
@@ -280,7 +288,12 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
         updateTelemetry: ReturnType<typeof vi.fn>;
         updateGateResults: ReturnType<typeof vi.fn>;
     };
-    let runner: { execute: ReturnType<typeof vi.fn>; checkBudget: ReturnType<typeof vi.fn> };
+    let runner: {
+        execute: ReturnType<typeof vi.fn>;
+        checkBudget: ReturnType<typeof vi.fn>;
+        isRunBudgetReached: ReturnType<typeof vi.fn>;
+        markAwaitingInput: ReturnType<typeof vi.fn>;
+    };
     let tasks: {
         getOne: ReturnType<typeof vi.fn>;
         describeInputFiles: ReturnType<typeof vi.fn>;
@@ -297,6 +310,7 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
     let taskWorkspace: {
         provisionForRun: ReturnType<typeof vi.fn>;
         finalizeRun: ReturnType<typeof vi.fn>;
+        keepUnfinishedRun: ReturnType<typeof vi.fn>;
     };
     let works: { findById: ReturnType<typeof vi.fn> };
     let escalations: { record: ReturnType<typeof vi.fn> };
@@ -351,6 +365,8 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
             // Wave 3 M5 — budget consult between iterate attempts. Allowed by
             // default so non-budget tests never trip on it.
             checkBudget: vi.fn().mockResolvedValue({ allowed: true, reason: 'no-budget' }),
+            isRunBudgetReached: vi.fn().mockResolvedValue(false),
+            markAwaitingInput: vi.fn().mockResolvedValue(undefined),
         };
         tasks = { getOne: vi.fn(), describeInputFiles: vi.fn().mockResolvedValue([]) };
         taskChat = { post: vi.fn().mockResolvedValue(undefined) };
@@ -368,6 +384,7 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
         taskWorkspace = {
             provisionForRun: vi.fn().mockResolvedValue(null),
             finalizeRun: vi.fn().mockResolvedValue({ outcome: 'no-changes' }),
+            keepUnfinishedRun: vi.fn().mockResolvedValue('saved'),
         };
         works = { findById: vi.fn().mockResolvedValue(null) };
         // Judgment layer G3 / orchestration M9 - both best-effort writes on
@@ -615,7 +632,7 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
             expect(tasks.describeInputFiles).toHaveBeenCalledWith(OWNER, OWNED_TASK_ID);
             const [brief, files] = input().split('</task_brief');
             expect(brief).not.toContain('offer.pdf');
-            expect(files).toContain('belong to this Task. You cannot open them');
+            expect(files).toContain('Open the ones you need with the getAttachedFile tool');
             expect(files).toContain('- offer.pdf (application/pdf, 2048 bytes)');
         });
 
@@ -1225,6 +1242,30 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
                 });
             });
 
+            it("a stop at the account's own cap names that cap, in the thread and in the decision", async () => {
+                const accountSentence =
+                    'Your account reached its monthly spending cap of $50.00 (spent $51.20). Raise the cap or allow overage in Settings.';
+                useIterateFixture(3);
+                gateRunner.runChecks.mockResolvedValue(RED_RESULT);
+                runner.checkBudget.mockResolvedValue({
+                    allowed: false,
+                    reason: 'over-cap',
+                    scope: 'account',
+                    message: accountSentence,
+                });
+
+                await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                expect(runner.execute).toHaveBeenCalledTimes(1);
+                const chatBody = taskChat.post.mock.calls[0][1].body;
+                expect(chatBody).toContain(accountSentence);
+                expect(chatBody).not.toContain("Agent's budget cap");
+                const escalation = escalations.record.mock.calls[0][0];
+                expect(escalation.reasonCode).toBe('budget-stop');
+                expect(escalation.decisionNeeded).toContain(accountSentence);
+                expect(escalation.decisionNeeded).not.toContain("Agent's budget cap");
+            });
+
             it('an unreachable budget check fails OPEN to the attempt cap (never a phantom over-budget)', async () => {
                 useIterateFixture(2);
                 taskWorkspace.finalizeRun.mockResolvedValue({ outcome: 'pr-opened', prNumber: 5 });
@@ -1403,6 +1444,65 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
 
                 expect(runner.execute).toHaveBeenCalled();
                 expect(result).toMatchObject({ status: 'completed' });
+            });
+        });
+
+        describe('the spend cap of one run', () => {
+            beforeEach(() => {
+                useWorkTask();
+                taskWorkspace.provisionForRun.mockResolvedValue(WORKSPACE);
+                runs.createQueued.mockResolvedValue({ id: 'run-1', budgetCapCents: 500 });
+            });
+
+            it('a run stopped at its cap keeps its work and waits for a person, without a pull request', async () => {
+                runner.execute.mockResolvedValue({ status: 'run-budget-reached' });
+
+                await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                expect(runner.execute).toHaveBeenCalledWith(
+                    expect.objectContaining({ budgetCapCents: 500 }),
+                );
+                expect(taskWorkspace.keepUnfinishedRun).toHaveBeenCalledWith(
+                    expect.objectContaining({ workspace: WORKSPACE, runId: 'run-1' }),
+                );
+                expect(taskWorkspace.finalizeRun).not.toHaveBeenCalled();
+                expect(taskChat.post).toHaveBeenCalledWith(
+                    OWNER,
+                    expect.objectContaining({
+                        messageKey: 'deliveryPosts.runBudgetReachedSaved',
+                        messageParams: { cap: '$5.00' },
+                    }),
+                );
+                expect(escalations.record).toHaveBeenCalledWith(
+                    expect.objectContaining({
+                        reasonCode: 'budget-stop',
+                        runId: 'run-1',
+                        summary: 'Stopped at the cap of $5.00 for one run.',
+                    }),
+                );
+            });
+
+            it('a red gate starts no further attempt once the cap is spent', async () => {
+                resolveAcceptanceChecksMock.mockReturnValue([BUILD_CHECK]);
+                resolveChecksPolicyMock.mockReturnValue('required');
+                resolveMaxGateAttemptsMock.mockReturnValue(3);
+                gateRunner.runChecks.mockResolvedValue({
+                    gateStatus: 'red',
+                    results: [{ id: 'build', status: 'red', exitCode: 1, durationMs: 12 }],
+                });
+                runner.isRunBudgetReached.mockResolvedValue(true);
+
+                await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+                expect(runner.execute).toHaveBeenCalledTimes(1);
+                expect(taskWorkspace.keepUnfinishedRun).toHaveBeenCalledTimes(1);
+                expect(runner.markAwaitingInput).toHaveBeenCalledWith('run-1', true);
+                expect(taskChat.post.mock.calls[0][1].body).toContain(
+                    'Stopped at the cap of $5.00 for one run.',
+                );
+                expect(escalations.record).toHaveBeenCalledWith(
+                    expect.objectContaining({ reasonCode: 'budget-stop' }),
+                );
             });
         });
 

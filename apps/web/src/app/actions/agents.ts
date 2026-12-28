@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import type { AgentHeldWorkDto, AgentIdentityDto, AgentStatusDto } from '@ever-works/contracts';
 import {
     agentsAPI,
     type Agent,
@@ -16,7 +17,10 @@ import {
     type UpdateAgentInput,
     type AgentFileName,
     type ListRunSessionsQuery,
+    type PauseAgentInput,
+    type ResumedAgent,
 } from '@/lib/api/agents';
+import { ApiResponseError } from '@/lib/api/server-api';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
 import { requestBrowserTimezone } from '@/lib/request-browser-timezone';
@@ -88,12 +92,69 @@ export async function pauseAgentAction(id: string): Promise<Agent> {
     return agent;
 }
 
-export async function resumeAgentAction(id: string): Promise<Agent> {
+/** Returned as data, not thrown: Next.js redacts Server Action error messages in production. */
+export type PauseAgentWithNoteResult =
+    { ok: true; alreadyPaused: boolean } | { ok: false; reason: 'noteLooksSecret' | 'failed' };
+
+function isSecretRefusal(error: unknown): boolean {
+    if (!(error instanceof ApiResponseError)) return false;
+    return error.statusCode === 400 && /secret/i.test(error.message);
+}
+
+export async function pauseAgentWithNoteAction(
+    id: string,
+    input: PauseAgentInput,
+): Promise<PauseAgentWithNoteResult> {
+    await ensureAuth();
+    try {
+        const agent = await agentsAPI.pause(id, input);
+        revalidatePath(`/agents/${id}`);
+        revalidatePath('/agents');
+        return { ok: true, alreadyPaused: agent.alreadyPaused === true };
+    } catch (error) {
+        const reason = isSecretRefusal(error) ? 'noteLooksSecret' : 'failed';
+        return { ok: false, reason };
+    }
+}
+
+export async function resumeAgentAction(id: string): Promise<ResumedAgent> {
     await ensureAuth();
     const agent = await agentsAPI.resume(id);
     revalidatePath(`/agents/${id}`);
     revalidatePath('/agents');
     return agent;
+}
+
+/** A poll, so nothing is revalidated; `null` = the read failed and the caller keeps what it has. */
+export async function getAgentIdentityAction(id: string): Promise<AgentIdentityDto | null> {
+    await ensureAuth();
+    try {
+        return await agentsAPI.getIdentity(id);
+    } catch {
+        return null;
+    }
+}
+
+/** One read for a whole list of Agents. A poll like the one above, with the same `null`. */
+export async function getAgentStatusesAction(
+    ids: readonly string[],
+): Promise<AgentStatusDto[] | null> {
+    await ensureAuth();
+    try {
+        return await agentsAPI.getStatuses(ids);
+    } catch {
+        return null;
+    }
+}
+
+/** `null` = the read failed, which is not the same as nothing being held. */
+export async function listAgentHeldAction(id: string): Promise<AgentHeldWorkDto | null> {
+    await ensureAuth();
+    try {
+        return await agentsAPI.listHeld(id);
+    } catch {
+        return null;
+    }
 }
 
 export async function archiveAgentAction(id: string): Promise<{ archived?: true; deleted?: true }> {

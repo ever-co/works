@@ -1,4 +1,5 @@
 import { BadRequestException, HttpException, Injectable, Logger, Optional } from '@nestjs/common';
+import { isUUID } from 'class-validator';
 import { WorkRepository } from '@src/database/repositories/work.repository';
 import { WorkMemberRepository } from '@src/database/repositories/work-member.repository';
 import { WorkGenerationHistoryRepository } from '@src/database/repositories/work-generation-history.repository';
@@ -8,7 +9,11 @@ import { User } from '@src/entities/user.entity';
 import { Work } from '@src/entities/work.entity';
 import { WorkMemberRole, GenerateStatusType, WorkScheduleStatus } from '@src/entities/types';
 import { WorkOwnershipService } from './work-ownership.service';
-import { normalizeGeneratorError, rethrowAsNormalized } from './utils/error.utils';
+import {
+    normalizeGeneratorError,
+    rethrowAsNormalized,
+    rethrowAsServerFailure,
+} from './utils/error.utils';
 import {
     assertNotRepositoryWork,
     hasRepositoryRole,
@@ -403,6 +408,11 @@ export class WorkQueryService {
                 work: workWithRole,
             };
         } catch (error) {
+            // Only a malformed id is a bad request. The web app reads that as "no such Work", which
+            // nobody may say about a Work that could not be read.
+            if (isUUID(id)) {
+                rethrowAsServerFailure(error, this.logger, 'getting work');
+            }
             rethrowAsNormalized(error, this.logger, 'getting work');
         }
     }

@@ -6,6 +6,7 @@ import { Plug, Sparkles, UserRound } from 'lucide-react';
 import type { FeedActorDto, FeedEntryDto } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { FeedKindPill } from './FeedKindPill';
 import { describeFeedTime } from './feed-time';
 
@@ -84,6 +85,7 @@ export function FeedRow({
 }: FeedRowProps) {
     const t = useTranslations('dashboard.feed');
     const locale = useLocale();
+    const timeZone = usePageTimeZone();
 
     const actorName =
         entry.actor.kind === 'user'
@@ -119,7 +121,7 @@ export function FeedRow({
                   b: emphasis,
               });
 
-    const time = describeFeedTime(entry.createdAt, now, locale);
+    const time = describeFeedTime(entry.createdAt, now, locale, timeZone);
     const relative =
         time.kind === 'justNow'
             ? t('time.justNow')
@@ -145,7 +147,7 @@ export function FeedRow({
             <FeedKindPill kind={entry.kind} />
             <time
                 dateTime={entry.createdAt}
-                title={new Date(entry.createdAt).toLocaleString(locale)}
+                title={new Date(entry.createdAt).toLocaleString(locale, { timeZone })}
                 suppressHydrationWarning
                 className="w-24 shrink-0 text-end text-xs tabular-nums text-text-muted dark:text-text-muted-dark"
             >

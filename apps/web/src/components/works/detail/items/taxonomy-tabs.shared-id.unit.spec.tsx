@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
@@ -102,6 +102,20 @@ describe.each(TABS)('two entries with one id: $answerKey', ({ answerKey, tab, up
         await waitFor(() => expect(screen.queryByText(OLD_NOTES.name)).toBeNull());
         expect(screen.getByText(NEW_NOTES.name)).toBeTruthy();
         expect(remove).toHaveBeenCalledWith('work-1', '-', OLD_NOTES.name);
+    });
+
+    it('leaves both rows out when they are deleted one right after the other', async () => {
+        const answers: Array<() => void> = [];
+        remove.mockImplementation(
+            () => new Promise((resolve) => answers.push(() => resolve({ success: true }))),
+        );
+        fireEvent.click(buttonsOf(OLD_NOTES.name).trash);
+        fireEvent.click(buttonsOf(NEW_NOTES.name).trash);
+
+        await act(async () => answers.forEach((answer) => answer()));
+
+        expect(screen.queryByText(NEW_NOTES.name)).toBeNull();
+        expect(screen.queryByText(OLD_NOTES.name)).toBeNull();
     });
 
     it('renames the row that was clicked and keeps the other one', async () => {
