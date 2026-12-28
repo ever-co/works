@@ -20,6 +20,7 @@ import { AuthenticatedUser } from '../../auth/types/auth.types';
 import {
     BuildContextDto,
     ListSessionsQueryDto,
+    MemoryAvailabilityQueryDto,
     MemoryScopeQueryDto,
     OpenSessionDto,
     SaveMemoryDto,
@@ -90,10 +91,14 @@ export class AgentMemoryController {
     @ApiOperation({
         summary: 'Check agent-memory availability',
         description:
-            'Returns whether an agent-memory provider is currently registered + loaded. The provider may still be unconfigured per-user (e.g. no API key), which would surface as a 4xx on the actual call.',
+            'Returns whether an agent-memory provider is currently registered + loaded. `activeProvider` is the one that serves the caller, or the Work given: null means that none is set up for them, and every other agent-memory call then answers 400.',
     })
     @ApiResponse({ status: 200, description: 'Availability status' })
-    async checkAvailability(@CurrentUser() auth: AuthenticatedUser) {
+    async checkAvailability(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Query() query: MemoryAvailabilityQueryDto = {},
+    ) {
+        await this.assertWorkAccess(auth, query.workId);
         const configured = this.agentMemory.isConfigured();
         if (!configured) {
             return {
@@ -105,7 +110,7 @@ export class AgentMemoryController {
             };
         }
         const provider = await this.agentMemory
-            .getDefaultProvider(undefined, auth.userId)
+            .getDefaultProvider(query.workId, auth.userId)
             .catch(() => null);
         return {
             status: 'success',

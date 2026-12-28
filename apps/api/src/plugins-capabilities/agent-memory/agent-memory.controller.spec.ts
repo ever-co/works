@@ -79,6 +79,20 @@ describe('AgentMemoryController', () => {
             expect(result.available).toBe(true);
             expect(result.activeProvider).toEqual({ id: 'agentmemory', name: 'Agent Memory' });
         });
+
+        it('asks for the provider of the Work given, for a person who may view it', async () => {
+            await controller.checkAvailability(auth, { workId: 'work-1' });
+            expect(ownership.ensureCanView).toHaveBeenCalledWith('work-1', 'user-1');
+            expect(agentMemory.getDefaultProvider).toHaveBeenCalledWith('work-1', 'user-1');
+        });
+
+        it('says nothing about a Work the caller may not view', async () => {
+            ownership.ensureCanView.mockRejectedValueOnce(new NotFoundException());
+            await expect(
+                controller.checkAvailability(auth, { workId: 'work-9' }),
+            ).rejects.toBeInstanceOf(NotFoundException);
+            expect(agentMemory.getDefaultProvider).not.toHaveBeenCalled();
+        });
     });
 
     describe('ownership enforcement', () => {
