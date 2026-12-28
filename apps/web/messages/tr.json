@@ -17998,6 +17998,22 @@
                 "preview": "Önizleme yüklenemedi.",
                 "outOfDate": "Bağlantı başka bir pencerede zaten değiştirilmişti. Geçerli bağlantı bu."
             }
+        },
+        "queuedReason": {
+            "concurrency": "Boş yer bekliyor: diğer çalıştırmalar hâlâ sürüyor.",
+            "credits": "Bekliyor: hiç kredi kalmadı.",
+            "allStopped": "Bekliyor: şu anda tüm ajanlar durdurulmuş.",
+            "agentPaused": "Bekliyor: bu ajan duraklatılmış.",
+            "workPaused": "Bekliyor: bu Work duraklatılmış.",
+            "workBudget": "Bekliyor: bu Work harcama sınırına ulaştı.",
+            "appChangesPaused": "Bekliyor: bu uygulamadaki değişiklikler duraklatılmış.",
+            "other": "Mümkün olur olmaz başlar.",
+            "links": {
+                "buyCredits": "Kredi satın al",
+                "openTheAgent": "Ajanı aç",
+                "openTheWork": "Work’ü aç",
+                "changeTheCap": "Limiti değiştir"
+            }
         }
     },
     "layout": {

@@ -17998,6 +17998,22 @@
                 "preview": "Não foi possível carregar a prévia.",
                 "outOfDate": "O link já tinha sido substituído em outra janela. Este é o atual."
             }
+        },
+        "queuedReason": {
+            "concurrency": "Aguarda uma vaga livre: outras execuções ainda estão em andamento.",
+            "credits": "Em espera: não há mais créditos.",
+            "allStopped": "Em espera: todos os agentes estão parados no momento.",
+            "agentPaused": "Em espera: este agente está em pausa.",
+            "workPaused": "Em espera: este Work está em pausa.",
+            "workBudget": "Em espera: este Work atingiu seu limite de gastos.",
+            "appChangesPaused": "Em espera: as alterações neste app estão em pausa.",
+            "other": "Começa assim que for possível.",
+            "links": {
+                "buyCredits": "Comprar créditos",
+                "openTheAgent": "Abrir o agente",
+                "openTheWork": "Abrir o Work",
+                "changeTheCap": "Alterar o limite"
+            }
         }
     },
     "layout": {

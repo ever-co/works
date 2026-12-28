@@ -17998,6 +17998,22 @@
                 "preview": "プレビューを読み込めませんでした。",
                 "outOfDate": "リンクは別のウィンドウですでに置き換えられていました。こちらが現在のリンクです。"
             }
+        },
+        "queuedReason": {
+            "concurrency": "空きを待っています。ほかの実行がまだ続いています。",
+            "credits": "待機中: クレジットが残っていません。",
+            "allStopped": "待機中: 現在、すべてのエージェントが停止しています。",
+            "agentPaused": "待機中: このエージェントは一時停止中です。",
+            "workPaused": "待機中: この Work は一時停止中です。",
+            "workBudget": "待機中: この Work は支出上限に達しました。",
+            "appChangesPaused": "待機中: このアプリの変更は一時停止されています。",
+            "other": "開始できるようになり次第、開始します。",
+            "links": {
+                "buyCredits": "クレジットを購入",
+                "openTheAgent": "エージェントを開く",
+                "openTheWork": "Work を開く",
+                "changeTheCap": "上限を変更"
+            }
         }
     },
     "layout": {

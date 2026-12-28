@@ -17997,6 +17997,22 @@
                 "preview": "Die Vorschau konnte nicht geladen werden.",
                 "outOfDate": "Der Link wurde schon in einem anderen Fenster ersetzt. Das ist der aktuelle."
             }
+        },
+        "queuedReason": {
+            "concurrency": "Wartet auf einen freien Platz: Andere Ausführungen laufen noch.",
+            "credits": "Wartet: Es sind keine Credits mehr übrig.",
+            "allStopped": "Wartet: Zurzeit sind alle Agenten gestoppt.",
+            "agentPaused": "Wartet: Dieser Agent ist pausiert.",
+            "workPaused": "Wartet: Dieses Work ist pausiert.",
+            "workBudget": "Wartet: Dieses Work hat seine Ausgabengrenze erreicht.",
+            "appChangesPaused": "Wartet: Änderungen an dieser App sind pausiert.",
+            "other": "Sie startet, sobald es möglich ist.",
+            "links": {
+                "buyCredits": "Credits kaufen",
+                "openTheAgent": "Agenten öffnen",
+                "openTheWork": "Work öffnen",
+                "changeTheCap": "Obergrenze ändern"
+            }
         }
     },
     "layout": {

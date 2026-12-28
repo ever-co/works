@@ -17998,6 +17998,22 @@
                 "preview": "Het voorbeeld kon niet worden geladen.",
                 "outOfDate": "De link was al vervangen in een ander venster. Dit is de huidige."
             }
+        },
+        "queuedReason": {
+            "concurrency": "Wacht op een vrije plek: andere runs zijn nog bezig.",
+            "credits": "Wacht: er zijn geen credits meer over.",
+            "allStopped": "Wacht: alle agents staan op dit moment stil.",
+            "agentPaused": "Wacht: deze agent is gepauzeerd.",
+            "workPaused": "Wacht: dit Work is gepauzeerd.",
+            "workBudget": "Wacht: dit Work heeft zijn uitgavenlimiet bereikt.",
+            "appChangesPaused": "Wacht: wijzigingen aan deze app zijn gepauzeerd.",
+            "other": "Hij start zodra het kan.",
+            "links": {
+                "buyCredits": "Credits kopen",
+                "openTheAgent": "Agent openen",
+                "openTheWork": "Work openen",
+                "changeTheCap": "Limiet wijzigen"
+            }
         }
     },
     "layout": {

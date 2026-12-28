@@ -17998,6 +17998,22 @@
                 "preview": "无法加载预览。",
                 "outOfDate": "链接已在另一个窗口中被替换。这是当前的链接。"
             }
+        },
+        "queuedReason": {
+            "concurrency": "正在等待空位：其他运行仍在进行。",
+            "credits": "等待中：积分已用完。",
+            "allStopped": "等待中：目前所有智能体都已停止。",
+            "agentPaused": "等待中：此智能体已暂停。",
+            "workPaused": "等待中：此 Work 已暂停。",
+            "workBudget": "等待中：此 Work 已达到支出上限。",
+            "appChangesPaused": "等待中：对此应用的更改已暂停。",
+            "other": "一旦条件允许就会开始。",
+            "links": {
+                "buyCredits": "购买积分",
+                "openTheAgent": "打开智能体",
+                "openTheWork": "打开 Work",
+                "changeTheCap": "更改上限"
+            }
         }
     },
     "layout": {

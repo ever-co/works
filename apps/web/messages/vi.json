@@ -17998,6 +17998,22 @@
                 "preview": "Không thể tải bản xem trước.",
                 "outOfDate": "Liên kết đã được thay ở một cửa sổ khác. Đây là liên kết hiện tại."
             }
+        },
+        "queuedReason": {
+            "concurrency": "Đang chờ chỗ trống: các lượt chạy khác vẫn đang diễn ra.",
+            "credits": "Đang chờ: không còn tín dụng.",
+            "allStopped": "Đang chờ: hiện tại tất cả Agent đều đang dừng.",
+            "agentPaused": "Đang chờ: Agent này đang tạm dừng.",
+            "workPaused": "Đang chờ: Work này đang tạm dừng.",
+            "workBudget": "Đang chờ: Work này đã chạm giới hạn chi tiêu.",
+            "appChangesPaused": "Đang chờ: các thay đổi đối với ứng dụng này đang tạm dừng.",
+            "other": "Bắt đầu ngay khi có thể.",
+            "links": {
+                "buyCredits": "Mua tín dụng",
+                "openTheAgent": "Mở Agent",
+                "openTheWork": "Mở Work",
+                "changeTheCap": "Đổi hạn mức"
+            }
         }
     },
     "layout": {

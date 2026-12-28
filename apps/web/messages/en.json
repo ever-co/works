@@ -18046,6 +18046,22 @@
                 "preview": "The preview could not be loaded.",
                 "outOfDate": "The link was already replaced in another window. This is the current one."
             }
+        },
+        "queuedReason": {
+            "concurrency": "Waits for a free place: other runs are still going.",
+            "credits": "Waits: there are no credits left.",
+            "allStopped": "Waits: all Agents are stopped at the moment.",
+            "agentPaused": "Waits: this Agent is paused.",
+            "workPaused": "Waits: this Work is paused.",
+            "workBudget": "Waits: this Work has reached its spending cap.",
+            "appChangesPaused": "Waits: changes to this App are paused.",
+            "other": "It starts as soon as it can.",
+            "links": {
+                "buyCredits": "Buy credits",
+                "openTheAgent": "Open the agent",
+                "openTheWork": "Open the Work",
+                "changeTheCap": "Change the cap"
+            }
         }
     },
     "anonymousAccount": {
