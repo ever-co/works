@@ -347,7 +347,7 @@ describe('a fleet run never starts autonomous work', () => {
         expect(chat.post).toHaveBeenCalledWith(
             USER_ID,
             expect.objectContaining({ authorType: 'user', authorId: USER_ID }),
-            { ownedAgentSlugs: new Map([['other', OTHER_AGENT]]) },
+            { ownedAgentSlugs: new Map([['other', OTHER_AGENT]]), mentionPeople: true },
             scope,
         );
         await controller.transition(session, TASK_ID, { to: 'in_progress' } as never, {});

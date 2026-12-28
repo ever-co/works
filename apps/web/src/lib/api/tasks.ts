@@ -1,5 +1,6 @@
 import 'server-only';
 import type {
+    ConversationMentionCandidate,
     AgentEscalationDto,
     DecisionConflictReportDto,
     GateStatus,
@@ -720,6 +721,12 @@ export const tasksAPI = {
             method: 'POST',
             wrapInData: false,
         });
+    },
+
+    async mentionCandidates(id: string, query: string) {
+        return serverFetch<{ candidates: ConversationMentionCandidate[] }>(
+            `/tasks/${id}/mention-candidates?q=${encodeURIComponent(query)}`,
+        );
     },
 
     async editChat(messageId: string, body: string) {

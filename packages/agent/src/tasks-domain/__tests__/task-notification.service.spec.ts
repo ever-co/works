@@ -1,5 +1,9 @@
 import { TaskNotificationService } from '../task-notification.service';
-import { NotificationCategory, NotificationType } from '../../entities/notification.types';
+import {
+    NotificationCategory,
+    NotificationType,
+    type CreateNotificationDto,
+} from '../../entities/notification.types';
 
 describe('TaskNotificationService', () => {
     let watchers: any;
@@ -87,6 +91,33 @@ describe('TaskNotificationService', () => {
             ).toBe('Agent @writer assigned you to "Price page".');
             expect(findById).not.toHaveBeenCalled();
         });
+    });
+
+    it('tells only the person mentioned, once for each message', async () => {
+        watchers.findByTaskId.mockResolvedValue([{ userId: 'u-watcher' }]);
+        const mention = (messageId: string) =>
+            svc.emit(
+                'task_mentioned',
+                {
+                    taskId: 't1',
+                    taskSlug: 'T-1',
+                    taskTitle: 'Price table',
+                    actorUserId: 'u-marie',
+                    extra: { messageId },
+                },
+                ['u-paul'],
+            );
+
+        await mention('m1');
+        await mention('m2');
+
+        const calls: Array<[CreateNotificationDto]> = notifications.create.mock.calls;
+        const sent = calls.map(([notice]) => notice);
+        expect(sent.map((notice) => [notice.userId, notice.deduplicationKey])).toEqual([
+            ['u-paul', 'task:t1:task_mentioned:message:m1'],
+            ['u-paul', 'task:t1:task_mentioned:message:m2'],
+        ]);
+        expect(sent[0].metadata).toMatchObject({ messageId: 'm1', actorUserId: 'u-marie' });
     });
 
     it('asks only the approvers for their approval, never the watchers', async () => {

@@ -3210,7 +3210,7 @@
                 "conversation": "שיחה",
                 "noMessages": "אין מסרים עדיין.",
                 "post": "פרסם",
-                "draftPlaceholder": "כתוב מסר. השתמש ב‎@agent-slug‎ כדי להזכיר סוכן.",
+                "draftPlaceholder": "כתבו הודעה. הקלידו @ כדי להזכיר אדם או סוכן.",
                 "attachments": "קבצים מצורפים",
                 "fileCount": "{count, plural, one {קובץ #} two {שני קבצים} other {# קבצים}}",
                 "dropFiles": "גרור ושחרר קובץ כאן או",
@@ -14877,6 +14877,7 @@
             "mentions": {
                 "noMatch": "אין סוכן או חבר צוות שמתאים ל-\"{query}\".",
                 "noMatchHint": "המשך להקליד, או הקש Esc כדי להשאיר את זה כטקסט.",
+                "loadFailed": "לא ניתן היה לטעון את השמות.",
                 "pickerHint": "↑↓ מעבר · ↵ הוספה · Esc ✕",
                 "pickerLabel": "סוכנים וחברי צוות לאזכור",
                 "loading": "מחפש…",

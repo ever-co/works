@@ -149,8 +149,13 @@ export class TaskNotificationService {
                     return moment ?? context.blockerTaskId ?? context.toStatus ?? '';
                 case 'task_recurrence_fired':
                     return String(context.occurrenceCount ?? '');
-                case 'task_assigned':
                 case 'task_mentioned':
+                    // Once per person and message: the same author may mention them again.
+                    if (typeof context.extra?.messageId === 'string') {
+                        return `message:${context.extra.messageId}`;
+                    }
+                    return context.actorAgentSlug ?? context.actorUserId ?? '';
+                case 'task_assigned':
                     return context.actorAgentSlug ?? context.actorUserId ?? '';
                 case 'task_due_soon': {
                     // EW-P2-3 — one notice per DEADLINE: the same due date is

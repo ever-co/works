@@ -3179,7 +3179,7 @@
                 "conversation": "对话",
                 "noMessages": "还没有消息。",
                 "post": "发布",
-                "draftPlaceholder": "写一条消息。使用@agent-slug来提醒智能体。",
+                "draftPlaceholder": "写一条消息。输入 @ 可提及某个人或智能体。",
                 "attachments": "附件",
                 "fileCount": "{count, plural, one {1 个文件} other {# 个文件}}",
                 "dropFiles": "拖放文件到这里或",
@@ -14612,6 +14612,7 @@
             "mentions": {
                 "noMatch": "没有与“{query}”匹配的智能体或队友。",
                 "noMatchHint": "继续输入，或按 Esc 保留为文本。",
+                "loadFailed": "无法加载名称。",
                 "pickerHint": "↑↓ 移动 · ↵ 插入 · Esc ✕",
                 "pickerLabel": "可提及的智能体和队友",
                 "loading": "正在查找…",

@@ -3179,7 +3179,7 @@
                 "conversation": "Konuşma",
                 "noMessages": "Henüz mesaj yok.",
                 "post": "Gönder",
-                "draftPlaceholder": "Bir mesaj yazın. Bir Ajani aramak için @agent-slug kullanın.",
+                "draftPlaceholder": "Bir mesaj yazın. Bir kişiden veya Ajandan bahsetmek için @ yazın.",
                 "attachments": "Ekler",
                 "fileCount": "{count, plural, one {1 dosya} other {# dosya}}",
                 "dropFiles": "Bir dosyayı buraya sürükleyip bırakın veya",
@@ -14612,6 +14612,7 @@
             "mentions": {
                 "noMatch": "\"{query}\" ile eşleşen ajan veya ekip arkadaşı yok.",
                 "noMatchHint": "Yazmaya devam edin ya da metin olarak bırakmak için Esc tuşuna basın.",
+                "loadFailed": "Adlar yüklenemedi.",
                 "pickerHint": "↑↓ gezin · ↵ ekle · Esc ✕",
                 "pickerLabel": "Bahsedilecek ajanlar ve ekip arkadaşları",
                 "loading": "Aranıyor…",

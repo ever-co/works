@@ -3210,7 +3210,7 @@
                 "conversation": "Gespräch",
                 "noMessages": "Noch keine Nachrichten.",
                 "post": "Posten",
-                "draftPlaceholder": "Schreiben Sie eine Nachricht. Verwenden Sie @agent-slug, um einen Agenten zu benachrichtigen.",
+                "draftPlaceholder": "Schreiben Sie eine Nachricht. Mit @ erwähnen Sie eine Person oder einen Agenten.",
                 "attachments": "Anhänge",
                 "fileCount": "{count, plural, one {1 Datei} other {# Dateien}}",
                 "dropFiles": "Datei hierher ziehen und ablegen oder",
@@ -14877,6 +14877,7 @@
             "mentions": {
                 "noMatch": "Kein Agent und kein Teammitglied passt zu „{query}“.",
                 "noMatchHint": "Tippen Sie weiter oder drücken Sie Esc, um es als Text zu lassen.",
+                "loadFailed": "Die Namen konnten nicht geladen werden.",
                 "pickerHint": "↑↓ bewegen · ↵ einfügen · Esc ✕",
                 "pickerLabel": "Agenten und Teammitglieder zum Erwähnen",
                 "loading": "Suche…",

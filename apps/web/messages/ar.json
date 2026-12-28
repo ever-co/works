@@ -3210,7 +3210,7 @@
                 "conversation": "المحادثة",
                 "noMessages": "لا توجد رسائل بعد.",
                 "post": "نشر",
-                "draftPlaceholder": "اكتب رسالة. استخدم ‎@agent-slug‎ لإخطار وكيل.",
+                "draftPlaceholder": "اكتب رسالة. اكتب @ للإشارة إلى شخص أو وكيل.",
                 "attachments": "المرفقات",
                 "fileCount": "{count, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
                 "dropFiles": "اسحب وأفلت ملفًا هنا أو",
@@ -14877,6 +14877,7 @@
             "mentions": {
                 "noMatch": "لا يوجد وكيل أو زميل في الفريق يطابق «{query}».",
                 "noMatchHint": "تابع الكتابة، أو اضغط Esc لتركه نصًا.",
+                "loadFailed": "تعذّر تحميل الأسماء.",
                 "pickerHint": "↑↓ تنقّل · ↵ إدراج · Esc ✕",
                 "pickerLabel": "الوكلاء وزملاء الفريق للإشارة إليهم",
                 "loading": "جارٍ البحث…",

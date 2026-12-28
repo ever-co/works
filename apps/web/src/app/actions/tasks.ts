@@ -1,6 +1,7 @@
 'use server';
 
 import type {
+    ConversationMentionCandidate,
     TaskCostView,
     TaskDeliveryState,
     TaskDeliveryView,
@@ -656,6 +657,22 @@ export async function editTaskChatAction(
     if (!user) redirect(ROUTES.AUTH_LOGIN);
 
     return tasksAPI.editChat(messageId, body);
+}
+
+/** People and Agents to mention in a Task's chat; `null` when they could not be read. */
+export async function listTaskMentionCandidatesAction(
+    taskId: string,
+    query: string,
+): Promise<ConversationMentionCandidate[] | null> {
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+
+    try {
+        const { candidates } = await tasksAPI.mentionCandidates(taskId, query.slice(0, 80));
+        return candidates;
+    } catch {
+        return null;
+    }
 }
 
 /**

@@ -440,6 +440,14 @@ No Task action is gated, disabled or refused by this panel; it exists so you lea
 
 The same report is available at `GET /api/tasks/:id/decision-conflicts`, which answers `{ conflicts, scanned, heuristic }`; an empty `conflicts` array is the normal case.
 
+## Mentioning somebody in the chat
+
+Type `@` in the chat of a Task and pick a name: people who can already read this Task and, on your own Tasks, your Agents. Go through the list with the arrow keys, pick with Enter or Tab, close it with Escape. The message then carries the short name, such as `@paul-martin`.
+
+- A **person** you mention gets a notification that links to the Task. You get none for mentioning yourself, and correcting a message only tells the people you add.
+- An **Agent** you mention answers in the chat.
+- A name of somebody who cannot read the Task stays plain text, and that person is not told. Share the Task with them first.
+
 ## Editing a Task afterwards
 
 The detail page can edit the **description** (inline, with Save/Cancel), the **Work**, the **Mission**, the **Idea**, the extra repositories (**Also in**), the **Agent**, the **acceptance checks** and attempt budget, the **Task isolation** override, and the **recurring** schedule.

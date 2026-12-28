@@ -3179,7 +3179,7 @@
                 "conversation": "Percakapan",
                 "noMessages": "Belum ada pesan.",
                 "post": "Kirim",
-                "draftPlaceholder": "Tulis pesan. Gunakan @agent-slug untuk memanggil seorang Agen.",
+                "draftPlaceholder": "Tulis pesan. Ketik @ untuk menyebut seseorang atau Agen.",
                 "attachments": "Lampiran",
                 "fileCount": "{count, plural, one {1 berkas} other {# berkas}}",
                 "dropFiles": "Seret & letakkan berkas di sini atau",
@@ -14612,6 +14612,7 @@
             "mentions": {
                 "noMatch": "Tidak ada agen atau rekan tim yang cocok dengan \"{query}\".",
                 "noMatchHint": "Terus mengetik, atau tekan Esc untuk membiarkannya sebagai teks.",
+                "loadFailed": "Nama tidak dapat dimuat.",
                 "pickerHint": "↑↓ pindah · ↵ sisipkan · Esc ✕",
                 "pickerLabel": "Agen dan rekan tim untuk disebut",
                 "loading": "Mencari…",

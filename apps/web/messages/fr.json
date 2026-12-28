@@ -3210,7 +3210,7 @@
                 "conversation": "Conversation",
                 "noMessages": "Aucun message pour l'instant.",
                 "post": "Poster",
-                "draftPlaceholder": "Écrivez un message. Utilisez @agent-slug pour signaler un Agent.",
+                "draftPlaceholder": "Écrivez un message. Tapez @ pour mentionner une personne ou un Agent.",
                 "attachments": "Pièces jointes",
                 "fileCount": "{count, plural, one {# fichier} other {# fichiers}}",
                 "dropFiles": "Glissez-déposez un fichier ici ou",
@@ -14877,6 +14877,7 @@
             "mentions": {
                 "noMatch": "Aucun agent ni coéquipier ne correspond à « {query} ».",
                 "noMatchHint": "Continuez à taper, ou appuyez sur Échap pour le laisser en texte.",
+                "loadFailed": "Impossible de charger les noms.",
                 "pickerHint": "↑↓ déplacer · ↵ insérer · Échap ✕",
                 "pickerLabel": "Agents et coéquipiers à mentionner",
                 "loading": "Recherche…",
