@@ -130,6 +130,8 @@ Each row shows **Owner** (a link to the thing that owns the schedule), **Cadence
 
 :::note What you can change from here
 The menu at the end of each row has **Run now**, **Pause**, **Resume**, **Edit**, **Duplicate** and **Reassign**. One that does not apply to a source stays in the menu, greyed out, with the reason under it. **Edit** opens the Work, Agent, Mission, Task or computer that owns the schedule, and deleting is done there too. For a command on a computer, **Duplicate** and **Move to another computer** open the form on that computer's Schedules tab. See [Copying it or giving it to another Agent](./recurring-tasks.md#copying-it-or-giving-it-to-another-agent) for recurring Tasks, and the Inbound triggers panel below.
+
+A **Work schedule** runs, pauses and resumes here just as on the Work's own schedule page, for everyone who may change that Work. A **Data sync** has **Run now** only: how often it runs is set on the Work. While the whole Work is paused, both wait until you resume the Work.
 :::
 
 ### Inbound triggers
