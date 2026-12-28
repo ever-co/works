@@ -125,6 +125,16 @@
             "reviewedAt": "2026-09-14"
         },
         {
+            "source": "docs/features/task-templates.md",
+            "section": "running-the-loop",
+            "order": 42,
+            "summary": "Start one Task from a template, or a whole tree of sub-tasks from a workflow you write yourself.",
+            "keywords": ["template", "workflow", "steps", "sub-task", "approval"],
+            "documents": ["DASHBOARD_TASK_TEMPLATES", "DASHBOARD_TASK_NEW"],
+            "related": ["tasks", "recurring-tasks", "agents"],
+            "reviewedAt": "2026-12-28"
+        },
+        {
             "source": "docs/features/recurring-tasks.md",
             "section": "running-the-loop",
             "order": 45,
