@@ -87,6 +87,7 @@ export function KbMetadataPanel({
     const handlePatched = useCallback(
         (next: KbDocumentDto) => {
             setCurrent(next);
+            if (!next.locked) setPanelLocked(false);
             onPatched?.(next);
         },
         [onPatched],

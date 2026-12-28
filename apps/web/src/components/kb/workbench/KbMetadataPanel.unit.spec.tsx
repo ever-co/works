@@ -311,6 +311,28 @@ describe('KbMetadataPanel', () => {
         expect(await screen.findByTestId('kb-workbench-metadata-locked-banner')).toBeTruthy();
     });
 
+    it('takes the locked banner away once the document is unlocked in the panel', async () => {
+        updateActionMock.mockResolvedValueOnce({
+            success: false,
+            error: 'This document is locked.',
+            problem: 'locked',
+        });
+        unlockActionMock.mockResolvedValueOnce({ success: true, data: doc({ locked: false }) });
+
+        render(
+            <KbMetadataPanel workId="work-1" document={doc({ locked: true, lockMode: 'full' })} />,
+        );
+        fireEvent.change(screen.getByTestId('kb-workbench-metadata-status-select'), {
+            target: { value: 'archived' },
+        });
+        await screen.findByTestId('kb-workbench-metadata-locked-banner');
+        fireEvent.click(screen.getByTestId('kb-workbench-metadata-lock-toggle'));
+
+        await waitFor(() =>
+            expect(screen.queryByTestId('kb-workbench-metadata-locked-banner')).toBeNull(),
+        );
+    });
+
     it('clicking a different class chip PATCHes { class }', async () => {
         updateActionMock.mockResolvedValueOnce({
             success: true,
