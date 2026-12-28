@@ -16870,11 +16870,18 @@
                 "provider": "제공자",
                 "verified": "확인됨"
             },
+            "paused": "일시중지됨",
+            "lastFailed": "마지막 메시지 전송 실패",
             "actions": {
                 "test": "테스트",
                 "testing": "테스트 중…",
                 "edit": "편집",
                 "disable": "사용 안 함",
+                "pause": "일시중지",
+                "pausing": "일시중지하는 중…",
+                "resume": "재개",
+                "resuming": "재개하는 중…",
+                "deliveries": "최근 전송 내역",
                 "remove": "제거",
                 "removing": "제거 중…"
             },
@@ -16888,7 +16895,11 @@
             "errors": {
                 "fieldRequired": "“{field}”을(를) 입력하세요.",
                 "createFailed": "채널을 만들지 못했습니다.",
-                "removeFailed": "채널을 제거하지 못했습니다"
+                "removeFailed": "채널을 제거하지 못했습니다",
+                "updateFailed": "채널을 저장하지 못했습니다. 다시 시도하세요.",
+                "pauseFailed": "채널을 일시중지하지 못했습니다. 다시 시도하세요.",
+                "resumeFailed": "채널을 재개하지 못했습니다. 다시 시도하세요.",
+                "nameTaken": "다른 {provider} 채널이 이미 이 이름을 사용하고 있습니다. 다른 이름을 선택하세요."
             },
             "dialog": {
                 "label": "알림 채널 추가",
@@ -16897,6 +16908,29 @@
                 "cancel": "취소",
                 "create": "채널 만들기",
                 "creating": "만드는 중…"
+            },
+            "editDialog": {
+                "title": "채널 편집",
+                "description": "이름이나 전달에 필요한 정보를 변경하세요. 저장한 뒤 테스트를 보낼 수 있습니다.",
+                "savedSecret": "저장되어 있습니다. 그대로 두려면 비워 두세요.",
+                "save": "변경 사항 저장",
+                "saving": "저장 중…"
+            },
+            "deliveries": {
+                "title": "최근 전송 내역: {channel}",
+                "loading": "불러오는 중…",
+                "loadFailed": "전송 내역을 불러오지 못했습니다.",
+                "tryAgain": "다시 시도",
+                "empty": "아직 이 채널로 보낸 메시지가 없습니다.",
+                "failedCount": "실패한 시도: {total, number}건 중 {failed, number}건",
+                "advice": "“{edit}”에서 전달 정보를 확인한 다음 “{test}”로 채널을 시험해 보세요.",
+                "pausedNote": "이 채널은 일시중지되었습니다. 재개할 때까지 메시지를 받지 않습니다.",
+                "noReason": "제공자가 이유를 알려 주지 않았습니다.",
+                "status": {
+                    "delivered": "전송됨",
+                    "failed": "실패",
+                    "waiting": "대기 중"
+                }
             },
             "fields": {
                 "webhookUrl": "웹훅 URL",

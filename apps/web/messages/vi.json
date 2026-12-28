@@ -16870,11 +16870,18 @@
                 "provider": "Nhà cung cấp",
                 "verified": "Đã xác minh"
             },
+            "paused": "Đã tạm dừng",
+            "lastFailed": "Tin nhắn gần nhất gửi thất bại",
             "actions": {
                 "test": "Gửi thử",
                 "testing": "Đang gửi thử…",
                 "edit": "Sửa",
                 "disable": "Tắt",
+                "pause": "Tạm dừng",
+                "pausing": "Đang tạm dừng…",
+                "resume": "Tiếp tục",
+                "resuming": "Đang tiếp tục…",
+                "deliveries": "Lượt gửi gần đây",
                 "remove": "Gỡ",
                 "removing": "Đang gỡ…"
             },
@@ -16888,7 +16895,11 @@
             "errors": {
                 "fieldRequired": "Hãy điền “{field}”.",
                 "createFailed": "Không thể tạo kênh.",
-                "removeFailed": "Không thể gỡ kênh"
+                "removeFailed": "Không thể gỡ kênh",
+                "updateFailed": "Không thể lưu kênh. Hãy thử lại.",
+                "pauseFailed": "Không thể tạm dừng kênh. Hãy thử lại.",
+                "resumeFailed": "Không thể tiếp tục kênh. Hãy thử lại.",
+                "nameTaken": "Một kênh {provider} khác đã có tên này. Hãy chọn tên khác."
             },
             "dialog": {
                 "label": "Thêm kênh thông báo",
@@ -16897,6 +16908,29 @@
                 "cancel": "Hủy",
                 "create": "Tạo kênh",
                 "creating": "Đang tạo…"
+            },
+            "editDialog": {
+                "title": "Sửa kênh",
+                "description": "Thay đổi tên hoặc thông tin gửi. Sau khi lưu, bạn có thể gửi thử.",
+                "savedSecret": "Đã lưu. Để trống để giữ nguyên.",
+                "save": "Lưu thay đổi",
+                "saving": "Đang lưu…"
+            },
+            "deliveries": {
+                "title": "Lượt gửi gần đây: {channel}",
+                "loading": "Đang tải…",
+                "loadFailed": "Không thể tải các lượt gửi.",
+                "tryAgain": "Thử lại",
+                "empty": "Chưa có tin nhắn nào được gửi đến kênh này.",
+                "failedCount": "Lần thử thất bại: {failed, number} trên {total, number}",
+                "advice": "Kiểm tra thông tin gửi bằng “{edit}”, rồi thử kênh bằng “{test}”.",
+                "pausedNote": "Kênh này đang tạm dừng. Kênh không nhận tin nhắn cho đến khi bạn tiếp tục.",
+                "noReason": "Nhà cung cấp không nêu lý do.",
+                "status": {
+                    "delivered": "Đã gửi",
+                    "failed": "Thất bại",
+                    "waiting": "Đang chờ"
+                }
             },
             "fields": {
                 "webhookUrl": "URL webhook",

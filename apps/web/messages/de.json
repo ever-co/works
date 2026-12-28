@@ -16869,11 +16869,18 @@
                 "provider": "Anbieter",
                 "verified": "Verifiziert"
             },
+            "paused": "Pausiert",
+            "lastFailed": "Letzte Nachricht fehlgeschlagen",
             "actions": {
                 "test": "Testen",
                 "testing": "Wird getestet…",
                 "edit": "Bearbeiten",
                 "disable": "Deaktivieren",
+                "pause": "Pausieren",
+                "pausing": "Wird pausiert…",
+                "resume": "Fortsetzen",
+                "resuming": "Wird fortgesetzt…",
+                "deliveries": "Letzte Zustellungen",
                 "remove": "Entfernen",
                 "removing": "Wird entfernt…"
             },
@@ -16887,7 +16894,11 @@
             "errors": {
                 "fieldRequired": "Füllen Sie „{field}“ aus.",
                 "createFailed": "Der Kanal konnte nicht erstellt werden.",
-                "removeFailed": "Der Kanal konnte nicht entfernt werden"
+                "removeFailed": "Der Kanal konnte nicht entfernt werden",
+                "updateFailed": "Der Kanal konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+                "pauseFailed": "Der Kanal konnte nicht pausiert werden. Versuchen Sie es erneut.",
+                "resumeFailed": "Der Kanal konnte nicht fortgesetzt werden. Versuchen Sie es erneut.",
+                "nameTaken": "Ein anderer {provider}-Kanal hat bereits diesen Namen. Wählen Sie einen anderen."
             },
             "dialog": {
                 "label": "Benachrichtigungskanal hinzufügen",
@@ -16896,6 +16907,29 @@
                 "cancel": "Abbrechen",
                 "create": "Kanal erstellen",
                 "creating": "Wird erstellt…"
+            },
+            "editDialog": {
+                "title": "Kanal bearbeiten",
+                "description": "Ändern Sie den Namen oder die Zustelldaten. Nach dem Speichern können Sie einen Test senden.",
+                "savedSecret": "Gespeichert. Leer lassen, um den Wert zu behalten.",
+                "save": "Änderungen speichern",
+                "saving": "Wird gespeichert…"
+            },
+            "deliveries": {
+                "title": "Letzte Zustellungen: {channel}",
+                "loading": "Wird geladen…",
+                "loadFailed": "Die Zustellungen konnten nicht geladen werden.",
+                "tryAgain": "Erneut versuchen",
+                "empty": "An diesen Kanal wurden noch keine Nachrichten gesendet.",
+                "failedCount": "Fehlgeschlagene Versuche: {failed, number} von {total, number}",
+                "advice": "Prüfen Sie die Zustelldaten mit „{edit}“ und probieren Sie den Kanal dann mit „{test}“ aus.",
+                "pausedNote": "Dieser Kanal ist pausiert. Er erhält keine Nachrichten, bis Sie ihn fortsetzen.",
+                "noReason": "Der Anbieter hat keinen Grund genannt.",
+                "status": {
+                    "delivered": "Zugestellt",
+                    "failed": "Fehlgeschlagen",
+                    "waiting": "Ausstehend"
+                }
             },
             "fields": {
                 "webhookUrl": "Webhook-URL",

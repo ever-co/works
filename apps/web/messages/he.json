@@ -16869,11 +16869,18 @@
                 "provider": "ספק",
                 "verified": "מאומת"
             },
+            "paused": "מושהה",
+            "lastFailed": "ההודעה האחרונה נכשלה",
             "actions": {
                 "test": "בדיקה",
                 "testing": "בודק…",
                 "edit": "ערוך",
                 "disable": "השבת",
+                "pause": "השהה",
+                "pausing": "משהה…",
+                "resume": "המשך",
+                "resuming": "ממשיך…",
+                "deliveries": "מסירות אחרונות",
                 "remove": "הסר",
                 "removing": "מסיר…"
             },
@@ -16887,7 +16894,11 @@
             "errors": {
                 "fieldRequired": "יש למלא את השדה „{field}”.",
                 "createFailed": "לא ניתן היה ליצור את הערוץ.",
-                "removeFailed": "לא ניתן היה להסיר את הערוץ"
+                "removeFailed": "לא ניתן היה להסיר את הערוץ",
+                "updateFailed": "לא ניתן היה לשמור את הערוץ. יש לנסות שוב.",
+                "pauseFailed": "לא ניתן היה להשהות את הערוץ. יש לנסות שוב.",
+                "resumeFailed": "לא ניתן היה להמשיך את הערוץ. יש לנסות שוב.",
+                "nameTaken": "לערוץ {provider} אחר כבר יש את השם הזה. יש לבחור שם אחר."
             },
             "dialog": {
                 "label": "הוספת ערוץ התראות",
@@ -16896,6 +16907,29 @@
                 "cancel": "ביטול",
                 "create": "יצירת ערוץ",
                 "creating": "יוצר…"
+            },
+            "editDialog": {
+                "title": "עריכת הערוץ",
+                "description": "אפשר לשנות את השם או את פרטי המסירה. אחרי השמירה אפשר לשלוח בדיקה.",
+                "savedSecret": "נשמר. יש להשאיר ריק כדי לא לשנות.",
+                "save": "שמור שינויים",
+                "saving": "שומר…"
+            },
+            "deliveries": {
+                "title": "מסירות אחרונות: {channel}",
+                "loading": "טוען…",
+                "loadFailed": "טעינת המסירות נכשלה.",
+                "tryAgain": "נסה שוב",
+                "empty": "עדיין לא נשלחו הודעות לערוץ הזה.",
+                "failedCount": "ניסיונות שנכשלו: {failed, number} מתוך {total, number}",
+                "advice": "יש לבדוק את פרטי המסירה דרך „{edit}”, ואז לנסות את הערוץ דרך „{test}”.",
+                "pausedNote": "הערוץ הזה מושהה. הוא לא יקבל הודעות עד שתמשיך אותו.",
+                "noReason": "הספק לא ציין סיבה.",
+                "status": {
+                    "delivered": "נמסר",
+                    "failed": "נכשל",
+                    "waiting": "ממתין"
+                }
             },
             "fields": {
                 "webhookUrl": "כתובת Webhook",

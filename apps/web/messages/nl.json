@@ -16870,11 +16870,18 @@
                 "provider": "Provider",
                 "verified": "Geverifieerd"
             },
+            "paused": "Gepauzeerd",
+            "lastFailed": "Laatste bericht mislukt",
             "actions": {
                 "test": "Testen",
                 "testing": "Bezig met testen…",
                 "edit": "Bewerken",
                 "disable": "Uitschakelen",
+                "pause": "Pauzeren",
+                "pausing": "Bezig met pauzeren…",
+                "resume": "Hervatten",
+                "resuming": "Bezig met hervatten…",
+                "deliveries": "Recente leveringen",
                 "remove": "Verwijderen",
                 "removing": "Bezig met verwijderen…"
             },
@@ -16888,7 +16895,11 @@
             "errors": {
                 "fieldRequired": "Vul ‘{field}’ in.",
                 "createFailed": "Het kanaal kon niet worden aangemaakt.",
-                "removeFailed": "Het kanaal kon niet worden verwijderd"
+                "removeFailed": "Het kanaal kon niet worden verwijderd",
+                "updateFailed": "Het kanaal kon niet worden opgeslagen. Probeer het opnieuw.",
+                "pauseFailed": "Het kanaal kon niet worden gepauzeerd. Probeer het opnieuw.",
+                "resumeFailed": "Het kanaal kon niet worden hervat. Probeer het opnieuw.",
+                "nameTaken": "Een ander {provider}-kanaal heeft deze naam al. Kies een andere."
             },
             "dialog": {
                 "label": "Meldingskanaal toevoegen",
@@ -16897,6 +16908,29 @@
                 "cancel": "Annuleren",
                 "create": "Kanaal aanmaken",
                 "creating": "Aanmaken…"
+            },
+            "editDialog": {
+                "title": "Kanaal bewerken",
+                "description": "Wijzig de naam of de bezorggegevens. Na het opslaan kun je een test versturen.",
+                "savedSecret": "Opgeslagen. Laat leeg om dit te behouden.",
+                "save": "Wijzigingen opslaan",
+                "saving": "Opslaan…"
+            },
+            "deliveries": {
+                "title": "Recente leveringen: {channel}",
+                "loading": "Laden…",
+                "loadFailed": "De leveringen konden niet worden geladen.",
+                "tryAgain": "Opnieuw proberen",
+                "empty": "Er zijn nog geen berichten naar dit kanaal gestuurd.",
+                "failedCount": "Mislukte pogingen: {failed, number} van {total, number}",
+                "advice": "Controleer de bezorggegevens met ‘{edit}’ en probeer het kanaal daarna met ‘{test}’.",
+                "pausedNote": "Dit kanaal is gepauzeerd. Het krijgt geen berichten totdat je het hervat.",
+                "noReason": "De provider gaf geen reden.",
+                "status": {
+                    "delivered": "Bezorgd",
+                    "failed": "Mislukt",
+                    "waiting": "In de wacht"
+                }
             },
             "fields": {
                 "webhookUrl": "Webhook-URL",

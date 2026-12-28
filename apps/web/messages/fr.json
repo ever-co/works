@@ -16869,11 +16869,18 @@
                 "provider": "Fournisseur",
                 "verified": "Vérifié"
             },
+            "paused": "En pause",
+            "lastFailed": "Échec du dernier message",
             "actions": {
                 "test": "Tester",
                 "testing": "Test en cours…",
                 "edit": "Modifier",
                 "disable": "Désactiver",
+                "pause": "Mettre en pause",
+                "pausing": "Mise en pause…",
+                "resume": "Reprendre",
+                "resuming": "Reprise…",
+                "deliveries": "Envois récents",
                 "remove": "Retirer",
                 "removing": "Retrait…"
             },
@@ -16887,7 +16894,11 @@
             "errors": {
                 "fieldRequired": "Remplissez le champ « {field} ».",
                 "createFailed": "Impossible de créer le canal.",
-                "removeFailed": "Impossible de retirer le canal"
+                "removeFailed": "Impossible de retirer le canal",
+                "updateFailed": "Impossible d’enregistrer le canal. Réessayez.",
+                "pauseFailed": "Impossible de mettre le canal en pause. Réessayez.",
+                "resumeFailed": "Impossible de reprendre le canal. Réessayez.",
+                "nameTaken": "Un autre canal {provider} porte déjà ce nom. Choisissez-en un autre."
             },
             "dialog": {
                 "label": "Ajouter un canal de notification",
@@ -16896,6 +16907,29 @@
                 "cancel": "Annuler",
                 "create": "Créer le canal",
                 "creating": "Création…"
+            },
+            "editDialog": {
+                "title": "Modifier le canal",
+                "description": "Modifiez le nom ou les informations d’envoi. Vous pourrez envoyer un test après l’enregistrement.",
+                "savedSecret": "Enregistré. Laissez vide pour le conserver.",
+                "save": "Enregistrer les modifications",
+                "saving": "Enregistrement…"
+            },
+            "deliveries": {
+                "title": "Envois récents : {channel}",
+                "loading": "Chargement…",
+                "loadFailed": "Impossible de charger les envois.",
+                "tryAgain": "Réessayer",
+                "empty": "Aucun message n’a encore été envoyé à ce canal.",
+                "failedCount": "Tentatives échouées : {failed, number} sur {total, number}",
+                "advice": "Vérifiez les informations d’envoi avec « {edit} », puis essayez le canal avec « {test} ».",
+                "pausedNote": "Ce canal est en pause. Il ne reçoit aucun message tant que vous ne le reprenez pas.",
+                "noReason": "Le fournisseur n’a donné aucune raison.",
+                "status": {
+                    "delivered": "Distribué",
+                    "failed": "Échec",
+                    "waiting": "En attente"
+                }
             },
             "fields": {
                 "webhookUrl": "URL du webhook",

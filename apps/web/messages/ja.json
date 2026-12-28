@@ -16870,11 +16870,18 @@
                 "provider": "プロバイダー",
                 "verified": "検証済み"
             },
+            "paused": "一時停止中",
+            "lastFailed": "最後のメッセージは配信できませんでした",
             "actions": {
                 "test": "テスト",
                 "testing": "テスト中…",
                 "edit": "編集",
                 "disable": "無効にする",
+                "pause": "一時停止",
+                "pausing": "一時停止しています…",
+                "resume": "再開",
+                "resuming": "再開しています…",
+                "deliveries": "最近の配信",
                 "remove": "削除",
                 "removing": "削除中…"
             },
@@ -16888,7 +16895,11 @@
             "errors": {
                 "fieldRequired": "「{field}」を入力してください。",
                 "createFailed": "チャンネルを作成できませんでした。",
-                "removeFailed": "チャンネルを削除できませんでした"
+                "removeFailed": "チャンネルを削除できませんでした",
+                "updateFailed": "チャンネルを保存できませんでした。もう一度お試しください。",
+                "pauseFailed": "チャンネルを一時停止できませんでした。もう一度お試しください。",
+                "resumeFailed": "チャンネルを再開できませんでした。もう一度お試しください。",
+                "nameTaken": "この名前は別の {provider} チャンネルで使われています。別の名前を選んでください。"
             },
             "dialog": {
                 "label": "通知チャンネルを追加",
@@ -16897,6 +16908,29 @@
                 "cancel": "キャンセル",
                 "create": "チャンネルを作成",
                 "creating": "作成中…"
+            },
+            "editDialog": {
+                "title": "チャンネルを編集",
+                "description": "名前または配信に必要な情報を変更します。保存後にテストを送信できます。",
+                "savedSecret": "保存済みです。変更しない場合は空のままにしてください。",
+                "save": "変更を保存",
+                "saving": "保存中…"
+            },
+            "deliveries": {
+                "title": "最近の配信: {channel}",
+                "loading": "読み込み中…",
+                "loadFailed": "配信履歴を読み込めませんでした。",
+                "tryAgain": "再試行",
+                "empty": "このチャンネルにはまだメッセージが送信されていません。",
+                "failedCount": "失敗した試行: {total, number} 件中 {failed, number} 件",
+                "advice": "「{edit}」で配信に必要な情報を確認し、「{test}」でチャンネルを試してください。",
+                "pausedNote": "このチャンネルは一時停止中です。再開するまでメッセージは届きません。",
+                "noReason": "プロバイダーから理由の説明はありませんでした。",
+                "status": {
+                    "delivered": "配信済み",
+                    "failed": "失敗",
+                    "waiting": "待機中"
+                }
             },
             "fields": {
                 "webhookUrl": "Webhook URL",
