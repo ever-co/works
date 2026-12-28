@@ -146,6 +146,7 @@ export {
     // EW-P4-3 — RFC threading helpers.
     buildOutboundHeaders,
     replyHeadersFor,
+    replyRecipientsOf,
     threadingFieldsOf,
     type EmailFacadeSendInput,
     type EmailFacadeSendOptions,
