@@ -1708,6 +1708,8 @@
                 "unavailableHint": "Để sử dụng, hãy bật một plugin bộ nhớ Agent trên trang {plugins}."
             },
             "review": {
+                "loadFailed": "Không thể tải các tài liệu đang chờ duyệt.",
+                "loadFailedHint": "Có thể có tài liệu đang chờ câu trả lời của bạn. Hãy thử lại sau giây lát.",
                 "accept": "Chấp nhận",
                 "acceptFailed": "Không thể chấp nhận — thử lại",
                 "reject": "Từ chối",

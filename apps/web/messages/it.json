@@ -1708,6 +1708,8 @@
                 "unavailableHint": "Per usarne uno, abilita un plugin di memoria agenti nella pagina {plugins}."
             },
             "review": {
+                "loadFailed": "Impossibile caricare i documenti in attesa di revisione.",
+                "loadFailedHint": "Alcuni potrebbero aspettare la tua risposta. Riprova tra un momento.",
                 "accept": "Accetta",
                 "acceptFailed": "Accettazione non riuscita — riprova",
                 "reject": "Rifiuta",

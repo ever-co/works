@@ -1708,6 +1708,8 @@
                 "unavailableHint": "Kullanmak için {plugins} sayfasında bir ajan belleği eklentisini etkinleştirin."
             },
             "review": {
+                "loadFailed": "İnceleme bekleyen belgeler yüklenemedi.",
+                "loadFailedHint": "Bazıları yanıtınızı bekliyor olabilir. Biraz sonra tekrar deneyin.",
                 "accept": "Kabul et",
                 "acceptFailed": "Kabul edilemedi — tekrar deneyin",
                 "reject": "Reddet",

@@ -15,6 +15,8 @@ const FALLBACK_TEXTS = [
     'dashboard.listLoadFailed.orgChart',
     'dashboard.listLoadFailed.templates',
     'dashboard.listLoadFailed.hint',
+    'dashboard.memoryPage.review.loadFailed',
+    'dashboard.memoryPage.review.loadFailedHint',
     'dashboard.tasksPage.board.transitionFailed',
     'dashboard.tasksPage.detail.postFailed',
     'dashboard.workCreation.import.repositorySelector.noDescription',

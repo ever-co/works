@@ -1708,6 +1708,8 @@
                 "unavailableHint": "Aby go użyć, włącz wtyczkę pamięci agentów na stronie {plugins}."
             },
             "review": {
+                "loadFailed": "Nie udało się wczytać dokumentów oczekujących na przegląd.",
+                "loadFailedHint": "Niektóre mogą czekać na Twoją odpowiedź. Spróbuj ponownie za chwilę.",
                 "accept": "Akceptuj",
                 "acceptFailed": "Nie udało się zaakceptować — spróbuj ponownie",
                 "reject": "Odrzuć",
