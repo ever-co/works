@@ -603,7 +603,7 @@ export class SkillRepository {
             { id, userId, contentHash: mark, reviewState: SKILL_REVIEW_STATE_PROPOSED },
             data,
         );
-        return result.affected === undefined ? true : result.affected > 0;
+        return (result.affected ?? 0) > 0;
     }
 
     /** Delete a draft that has no text yet, under the same condition. */
@@ -614,7 +614,7 @@ export class SkillRepository {
             contentHash: mark,
             reviewState: SKILL_REVIEW_STATE_PROPOSED,
         });
-        return typeof result.affected === 'number' ? result.affected > 0 : true;
+        return (result.affected ?? 0) > 0;
     }
 
     /** Delete the drafts nobody ever wrote a text for, asked for before `before`. */
