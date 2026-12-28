@@ -47,7 +47,8 @@ export function TaskChatMessageEditor({
 
     const text = draft.trim();
     const timeOver = isInTime ? null : t('timeOver');
-    const problem = error ?? timeOver;
+    // Once the time is over it is the reason of every refusal, and this sentence says what to do.
+    const problem = timeOver ?? error;
 
     const save = async () => {
         if (!text || isSending.current) return;

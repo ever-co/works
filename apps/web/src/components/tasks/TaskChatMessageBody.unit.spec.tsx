@@ -91,6 +91,18 @@ describe('TaskChatMessageBody', () => {
         expect(screen.getByRole('alert')).toHaveTextContent('timeOver');
     });
 
+    it('still says what to do when a text is saved after the time', async () => {
+        const message = 'Edit window has expired (5 minutes).';
+        editTaskChatAction.mockResolvedValue({ ok: false, message });
+        show(own);
+        startEditing('See the new page');
+        act(() => void vi.advanceTimersByTime(4 * MINUTE + 100));
+        await save();
+
+        expect(screen.getByRole('alert')).toHaveTextContent('timeOver');
+        expect(field()).toHaveValue('See the new page');
+    });
+
     it("shows the API's reason and keeps the typed text when it refuses", async () => {
         const message = 'Edit window has expired (5 minutes).';
         editTaskChatAction.mockResolvedValue({ ok: false, message });
