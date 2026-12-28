@@ -5972,6 +5972,8 @@
                     "accountCreatedWith": "Акаунт, създаден с {provider}",
                     "passwordChanged": "Паролата е сменена",
                     "signedOutEverywhere": "Излизане от всички устройства",
+                    "signedOutOtherDevices": "Излизане от всички други устройства",
+                    "signedOutOneDevice": "Излизане от едно устройство",
                     "connected": "{provider} е свързан",
                     "disconnected": "{provider} е изключен",
                     "signedOutElsewhere": "Излизане от {provider} на друго място",
@@ -6805,11 +6807,6 @@
                     "subtitle": "Добавете допълнителен слой сигурност към профила си",
                     "action": "Скоро на разположение"
                 },
-                "sessions": {
-                    "title": "Активни сесии",
-                    "subtitle": "Управлявайте активните си сесии на различни устройства",
-                    "action": "Виж сесии (скоро на разположение)"
-                },
                 "connectedIdentities": {
                     "title": "Свързани самоличности",
                     "subtitle": "Влизайте в Ever Works със самоличност, която вече използвате.",
@@ -6839,6 +6836,29 @@
                     "signInAgain": "Влезте отново",
                     "connectedToast": "Ever ID е свързан.",
                     "disconnectedToast": "Ever ID е прекъснат."
+                },
+                "signedInPlaces": {
+                    "title": "Къде сте влезли",
+                    "subtitle": "Тези браузъри и приложения са влезли в профила ви. Излезте от тези, които вече не използвате.",
+                    "browserOnSystem": "{browser} на {system}",
+                    "unknownPlace": "Непознат браузър или приложение",
+                    "thisDevice": "Това устройство",
+                    "signedInOn": "Влизане на {date}",
+                    "lastUsed": "Последно използване {ago}",
+                    "signOut": "Изход",
+                    "signOutOthers": "Изход навсякъде другаде",
+                    "onlyHere": "Не сте влезли никъде другаде.",
+                    "notAllListed": "Показани са последно използваните {shown}. Общо отворени: {total}.",
+                    "confirmOneTitle": "Изход от {place}?",
+                    "confirmOneBody": "{place}: излизането става веднага. Вече запазената работа остава. Ако сте загубили устройството, сменете и паролата си.",
+                    "confirmOthersTitle": "Изход навсякъде другаде?",
+                    "confirmOthersBody": "Всички други браузъри и приложения излизат веднага. Тук оставате влезли.",
+                    "cancel": "Отказ",
+                    "signedOutOne": "Излизането е извършено",
+                    "signedOutOthers": "Излизането навсякъде другаде е извършено",
+                    "failed": "Излизането не успя. Опитайте отново.",
+                    "loadFailed": "Списъкът не можа да се зареди.",
+                    "tryAgain": "Опитайте отново"
                 }
             },
             "oauth": {

@@ -79,6 +79,16 @@ curl -X POST http://localhost:3100/api/auth/logout-all \
   -H "Authorization: Bearer <session-token>"
 ```
 
+See where the account is signed in, sign out one place, or sign out everywhere except here. These calls need a session token: an API key is refused with `403`.
+
+| Method   | Endpoint                             | Description                                                            |
+| -------- | ------------------------------------ | ---------------------------------------------------------------------- |
+| `GET`    | `/api/auth/sessions`                 | The open sessions of the account, this one first, at most 100          |
+| `DELETE` | `/api/auth/sessions/:id`             | End one of them. `404` when it is not open or belongs to somebody else |
+| `POST`   | `/api/auth/sessions/sign-out-others` | End all but the current one. Returns how many were ended (`ended`)     |
+
+Each session has an `id`, the `browser` and `system` it was opened with (`null` when unknown), `signedInAt`, `lastUsedAt` (exact to about ten minutes) and `current`. The answer never contains a token or an address. API keys are not sessions: revoke them on their own.
+
 ## API Keys
 
 A personal API key starts with `ew_live_` and works in place of a session token, in `Authorization: Bearer` or in an `x-api-key` header. An account holds at most 10 keys that have not expired.

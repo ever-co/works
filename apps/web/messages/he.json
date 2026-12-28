@@ -5972,6 +5972,8 @@
                     "accountCreatedWith": "נוצר חשבון עם {provider}",
                     "passwordChanged": "הסיסמה שונתה",
                     "signedOutEverywhere": "התנתקות מכל המכשירים",
+                    "signedOutOtherDevices": "התנתקות מכל המכשירים האחרים",
+                    "signedOutOneDevice": "מכשיר אחד נותק",
                     "connected": "{provider} חובר",
                     "disconnected": "{provider} נותק",
                     "signedOutElsewhere": "התנתקות מ-{provider} במקום אחר",
@@ -6805,11 +6807,6 @@
                     "subtitle": "הוסף שכבת אבטחה נוספת לחשבון שלך",
                     "action": "בקרוב"
                 },
-                "sessions": {
-                    "title": "הפעלות פעילות",
-                    "subtitle": "נהל הפעלות פעילות על פני מכשירים",
-                    "action": "צפה בהפעלות (בקרוב)"
-                },
                 "connectedIdentities": {
                     "title": "זהויות מחוברות",
                     "subtitle": "התחבר ל-Ever Works עם זהות שאתה כבר משתמש בה.",
@@ -6839,6 +6836,29 @@
                     "signInAgain": "התחבר שוב",
                     "connectedToast": "Ever ID חובר.",
                     "disconnectedToast": "Ever ID נותק."
+                },
+                "signedInPlaces": {
+                    "title": "היכן אתה מחובר",
+                    "subtitle": "הדפדפנים והאפליקציות האלה מחוברים לחשבון שלך. נתק את אלה שאינך משתמש בהם יותר.",
+                    "browserOnSystem": "{browser} ב-{system}",
+                    "unknownPlace": "דפדפן או אפליקציה לא מוכרים",
+                    "thisDevice": "המכשיר הזה",
+                    "signedInOn": "חובר בתאריך {date}",
+                    "lastUsed": "שימוש אחרון {ago}",
+                    "signOut": "נתק",
+                    "signOutOthers": "נתק בכל מקום אחר",
+                    "onlyHere": "אינך מחובר בשום מקום אחר.",
+                    "notAllListed": "מוצגים {shown} האחרונים שהיו בשימוש. בסך הכול מחוברים {total}.",
+                    "confirmOneTitle": "לנתק את {place}?",
+                    "confirmOneBody": "{place} ינותק מיד. עבודה שכבר נשמרה תישאר. אם איבדת את המכשיר, שנה גם את הסיסמה.",
+                    "confirmOthersTitle": "לנתק בכל מקום אחר?",
+                    "confirmOthersBody": "כל שאר הדפדפנים והאפליקציות ינותקו מיד. כאן תישאר מחובר.",
+                    "cancel": "ביטול",
+                    "signedOutOne": "נותק",
+                    "signedOutOthers": "נותק בכל מקום אחר",
+                    "failed": "הניתוק לא הצליח. נסה שוב.",
+                    "loadFailed": "לא ניתן היה לטעון את הרשימה.",
+                    "tryAgain": "נסה שוב"
                 }
             },
             "oauth": {

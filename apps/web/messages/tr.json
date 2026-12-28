@@ -5687,6 +5687,8 @@
                     "accountCreatedWith": "{provider} ile hesap oluşturuldu",
                     "passwordChanged": "Şifre değiştirildi",
                     "signedOutEverywhere": "Tüm cihazlarda oturum kapatıldı",
+                    "signedOutOtherDevices": "Diğer tüm cihazlarda oturum kapatıldı",
+                    "signedOutOneDevice": "Bir cihazda oturum kapatıldı",
                     "connected": "{provider} bağlandı",
                     "disconnected": "{provider} bağlantısı kesildi",
                     "signedOutElsewhere": "Başka bir yerde {provider} oturumu kapatıldı",
@@ -6520,11 +6522,6 @@
                     "subtitle": "Hesabınıza ekstra güvenlik katmanı ekleyin",
                     "action": "Yakında"
                 },
-                "sessions": {
-                    "title": "Aktif Oturumlar",
-                    "subtitle": "Cihazlar arası aktif oturumlarınızı yönetin",
-                    "action": "Oturumları Görüntüle (Yakında)"
-                },
                 "connectedIdentities": {
                     "title": "Bağlı kimlikler",
                     "subtitle": "Ever Works'te zaten kullandığınız bir kimlikle oturum açın.",
@@ -6554,6 +6551,29 @@
                     "signInAgain": "Tekrar oturum aç",
                     "connectedToast": "Ever ID bağlandı.",
                     "disconnectedToast": "Ever ID'nin bağlantısı kaldırıldı."
+                },
+                "signedInPlaces": {
+                    "title": "Oturum açtığınız yerler",
+                    "subtitle": "Bu tarayıcılarda ve uygulamalarda hesabınızın oturumu açık. Artık kullanmadıklarınızın oturumunu kapatın.",
+                    "browserOnSystem": "{browser}, {system}",
+                    "unknownPlace": "Bilinmeyen tarayıcı veya uygulama",
+                    "thisDevice": "Bu cihaz",
+                    "signedInOn": "Oturum açılma tarihi: {date}",
+                    "lastUsed": "Son kullanım: {ago}",
+                    "signOut": "Oturumu kapat",
+                    "signOutOthers": "Diğer tüm yerlerde oturumu kapat",
+                    "onlyHere": "Başka hiçbir yerde oturumunuz açık değil.",
+                    "notAllListed": "Son kullanılan {shown} oturum listeleniyor. Toplam {total} oturum açık.",
+                    "confirmOneTitle": "{place} oturumu kapatılsın mı?",
+                    "confirmOneBody": "{place} oturumu hemen kapatılır. Kaydedilmiş çalışmalar korunur. Cihazı kaybettiyseniz şifrenizi de değiştirin.",
+                    "confirmOthersTitle": "Diğer tüm yerlerde oturum kapatılsın mı?",
+                    "confirmOthersBody": "Diğer tüm tarayıcı ve uygulamalarda oturum hemen kapatılır. Burada oturumunuz açık kalır.",
+                    "cancel": "İptal",
+                    "signedOutOne": "Oturum kapatıldı",
+                    "signedOutOthers": "Diğer tüm yerlerde oturum kapatıldı",
+                    "failed": "Oturum kapatılamadı. Yeniden deneyin.",
+                    "loadFailed": "Liste yüklenemedi.",
+                    "tryAgain": "Yeniden dene"
                 }
             },
             "oauth": {

@@ -5687,6 +5687,8 @@
                     "accountCreatedWith": "Đã tạo tài khoản bằng {provider}",
                     "passwordChanged": "Đã đổi mật khẩu",
                     "signedOutEverywhere": "Đã đăng xuất khỏi mọi thiết bị",
+                    "signedOutOtherDevices": "Đã đăng xuất khỏi mọi thiết bị khác",
+                    "signedOutOneDevice": "Đã đăng xuất một thiết bị",
                     "connected": "Đã kết nối {provider}",
                     "disconnected": "Đã ngắt kết nối {provider}",
                     "signedOutElsewhere": "Đã đăng xuất khỏi {provider} ở nơi khác",
@@ -6520,11 +6522,6 @@
                     "subtitle": "Thêm lớp bảo mật bổ sung cho tài khoản của bạn",
                     "action": "Sắp ra mắt"
                 },
-                "sessions": {
-                    "title": "Phiên hoạt động",
-                    "subtitle": "Quản lý phiên hoạt động của bạn trên các thiết bị",
-                    "action": "Xem phiên (Sắp ra mắt)"
-                },
                 "connectedIdentities": {
                     "title": "Danh tính đã kết nối",
                     "subtitle": "Đăng nhập Ever Works bằng một danh tính bạn đang dùng.",
@@ -6554,6 +6551,29 @@
                     "signInAgain": "Đăng nhập lại",
                     "connectedToast": "Đã kết nối Ever ID.",
                     "disconnectedToast": "Đã ngắt kết nối Ever ID."
+                },
+                "signedInPlaces": {
+                    "title": "Nơi bạn đang đăng nhập",
+                    "subtitle": "Các trình duyệt và ứng dụng này đang đăng nhập vào tài khoản của bạn. Hãy đăng xuất khỏi những nơi bạn không còn dùng.",
+                    "browserOnSystem": "{browser} trên {system}",
+                    "unknownPlace": "Trình duyệt hoặc ứng dụng không xác định",
+                    "thisDevice": "Thiết bị này",
+                    "signedInOn": "Đăng nhập ngày {date}",
+                    "lastUsed": "Dùng lần cuối {ago}",
+                    "signOut": "Đăng xuất",
+                    "signOutOthers": "Đăng xuất khỏi mọi nơi khác",
+                    "onlyHere": "Bạn không đăng nhập ở nơi nào khác.",
+                    "notAllListed": "Danh sách gồm {shown} nơi dùng gần đây nhất. Tổng cộng có {total} nơi đang đăng nhập.",
+                    "confirmOneTitle": "Đăng xuất khỏi {place}?",
+                    "confirmOneBody": "{place} sẽ bị đăng xuất ngay. Công việc đã lưu vẫn còn. Nếu bạn làm mất thiết bị, hãy đổi cả mật khẩu.",
+                    "confirmOthersTitle": "Đăng xuất khỏi mọi nơi khác?",
+                    "confirmOthersBody": "Mọi trình duyệt và ứng dụng khác sẽ bị đăng xuất ngay. Tại đây bạn vẫn đăng nhập.",
+                    "cancel": "Hủy",
+                    "signedOutOne": "Đã đăng xuất",
+                    "signedOutOthers": "Đã đăng xuất khỏi mọi nơi khác",
+                    "failed": "Không đăng xuất được. Hãy thử lại.",
+                    "loadFailed": "Không tải được danh sách.",
+                    "tryAgain": "Thử lại"
                 }
             },
             "oauth": {

@@ -5687,6 +5687,8 @@
                     "accountCreatedWith": "{provider} से खाता बनाया गया",
                     "passwordChanged": "पासवर्ड बदला गया",
                     "signedOutEverywhere": "सभी डिवाइस से साइन आउट किया",
+                    "signedOutOtherDevices": "बाकी सभी डिवाइस से साइन आउट किया",
+                    "signedOutOneDevice": "एक डिवाइस साइन आउट किया",
                     "connected": "{provider} कनेक्ट किया गया",
                     "disconnected": "{provider} डिस्कनेक्ट किया गया",
                     "signedOutElsewhere": "किसी दूसरी जगह {provider} से साइन आउट किया",
@@ -6520,11 +6522,6 @@
                     "subtitle": "अपने खाते में सुरक्षा की अतिरिक्त परत जोड़ें",
                     "action": "जल्द आ रहा है"
                 },
-                "sessions": {
-                    "title": "सक्रिय सत्र",
-                    "subtitle": "डिवाइसों पर अपने सक्रिय सत्र प्रबंधित करें",
-                    "action": "सत्र देखें (जल्द आ रहा है)"
-                },
                 "connectedIdentities": {
                     "title": "कनेक्ट की गई पहचानें",
                     "subtitle": "Ever Works में उस पहचान से साइन इन करें जिसका आप पहले से इस्तेमाल करते हैं।",
@@ -6554,6 +6551,29 @@
                     "signInAgain": "फिर से साइन इन करें",
                     "connectedToast": "Ever ID कनेक्ट हो गया।",
                     "disconnectedToast": "Ever ID डिस्कनेक्ट हो गया।"
+                },
+                "signedInPlaces": {
+                    "title": "आप कहाँ साइन इन हैं",
+                    "subtitle": "ये ब्राउज़र और ऐप आपके खाते में साइन इन हैं। जिनका आप अब इस्तेमाल नहीं करते, उन्हें साइन आउट करें।",
+                    "browserOnSystem": "{system} पर {browser}",
+                    "unknownPlace": "अनजान ब्राउज़र या ऐप",
+                    "thisDevice": "यह डिवाइस",
+                    "signedInOn": "{date} को साइन इन किया गया",
+                    "lastUsed": "पिछली बार इस्तेमाल: {ago}",
+                    "signOut": "साइन आउट करें",
+                    "signOutOthers": "बाकी सभी जगह साइन आउट करें",
+                    "onlyHere": "आप किसी और जगह साइन इन नहीं हैं।",
+                    "notAllListed": "सूची में हाल में इस्तेमाल किए गए {shown} हैं। कुल {total} खुले हैं।",
+                    "confirmOneTitle": "{place} को साइन आउट करें?",
+                    "confirmOneBody": "{place} तुरंत साइन आउट हो जाएगा। पहले से सहेजा गया काम बना रहेगा। अगर डिवाइस खो गया है, तो अपना पासवर्ड भी बदलें।",
+                    "confirmOthersTitle": "बाकी सभी जगह साइन आउट करें?",
+                    "confirmOthersBody": "बाकी सभी ब्राउज़र और ऐप तुरंत साइन आउट हो जाएँगे। यहाँ आप साइन इन रहेंगे।",
+                    "cancel": "रद्द करें",
+                    "signedOutOne": "साइन आउट हो गया",
+                    "signedOutOthers": "बाकी सभी जगह साइन आउट हो गया",
+                    "failed": "साइन आउट नहीं हो सका। फिर से कोशिश करें।",
+                    "loadFailed": "सूची लोड नहीं हो सकी।",
+                    "tryAgain": "फिर से कोशिश करें"
                 }
             },
             "oauth": {

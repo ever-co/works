@@ -179,6 +179,13 @@ ew_live_…` (or `x-api-key: ew_live_…`), **then** `AuthSessionGuard`
 - **Given** I want to terminate every device, **when** I `POST
 /api/auth/logout-all`, **then** `auth_session` rows for `userId`
   are bulk-deleted via TypeORM `repository.delete({userId})`.
+- **Given** I lost my phone, **when** I open Settings → Security,
+  **then** I see every place I am signed in (`GET /api/auth/sessions`:
+  browser, system, when it was opened and last used, never a token, a
+  hash or an address) and I can end one of them
+  (`DELETE /api/auth/sessions/:id`) or all but the current one
+  (`POST /api/auth/sessions/sign-out-others`). Every query names the
+  caller, so another person's session answers 404. An API key gets 403.
 - **Given** I update my profile with `committerName: null`, **when**
   `updateUserProfile` runs, **then** the field is cleared in the
   database (the explicit-`null` semantics are preserved — `undefined`

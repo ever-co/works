@@ -5972,6 +5972,8 @@
                     "accountCreatedWith": "Cuenta creada con {provider}",
                     "passwordChanged": "Contraseña cambiada",
                     "signedOutEverywhere": "Sesión cerrada en todos los dispositivos",
+                    "signedOutOtherDevices": "Sesión cerrada en todos los demás dispositivos",
+                    "signedOutOneDevice": "Sesión cerrada en un dispositivo",
                     "connected": "{provider} conectado",
                     "disconnected": "{provider} desconectado",
                     "signedOutElsewhere": "Sesión de {provider} cerrada en otro lugar",
@@ -6805,11 +6807,6 @@
                     "subtitle": "Añade una capa extra de seguridad a tu cuenta",
                     "action": "Próximamente"
                 },
-                "sessions": {
-                    "title": "Sesiones activas",
-                    "subtitle": "Administra tus sesiones activas en diferentes dispositivos",
-                    "action": "Ver sesiones (Próximamente)"
-                },
                 "connectedIdentities": {
                     "title": "Identidades conectadas",
                     "subtitle": "Inicia sesión en Ever Works con una identidad que ya usas.",
@@ -6839,6 +6836,29 @@
                     "signInAgain": "Volver a iniciar sesión",
                     "connectedToast": "Ever ID conectado.",
                     "disconnectedToast": "Ever ID desconectado."
+                },
+                "signedInPlaces": {
+                    "title": "Dónde has iniciado sesión",
+                    "subtitle": "Estos navegadores y aplicaciones tienen la sesión iniciada en tu cuenta. Cierra la sesión en los que ya no uses.",
+                    "browserOnSystem": "{browser} en {system}",
+                    "unknownPlace": "Navegador o aplicación desconocidos",
+                    "thisDevice": "Este dispositivo",
+                    "signedInOn": "Sesión iniciada el {date}",
+                    "lastUsed": "Último uso {ago}",
+                    "signOut": "Cerrar sesión",
+                    "signOutOthers": "Cerrar sesión en todos los demás",
+                    "onlyHere": "No has iniciado sesión en ningún otro lugar.",
+                    "notAllListed": "Se muestran los {shown} usados más recientemente. En total hay {total} abiertos.",
+                    "confirmOneTitle": "¿Cerrar la sesión en {place}?",
+                    "confirmOneBody": "La sesión en {place} se cierra de inmediato. El trabajo ya guardado se conserva. Si has perdido el dispositivo, cambia también tu contraseña.",
+                    "confirmOthersTitle": "¿Cerrar sesión en todos los demás?",
+                    "confirmOthersBody": "La sesión se cierra de inmediato en todos los demás navegadores y aplicaciones. Aquí la sesión sigue iniciada.",
+                    "cancel": "Cancelar",
+                    "signedOutOne": "Sesión cerrada",
+                    "signedOutOthers": "Sesión cerrada en todos los demás",
+                    "failed": "No se pudo cerrar la sesión. Inténtalo de nuevo.",
+                    "loadFailed": "No se pudo cargar la lista.",
+                    "tryAgain": "Intentar de nuevo"
                 }
             },
             "oauth": {

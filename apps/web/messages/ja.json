@@ -5687,6 +5687,8 @@
                     "accountCreatedWith": "{provider} でアカウントを作成しました",
                     "passwordChanged": "パスワードを変更しました",
                     "signedOutEverywhere": "すべてのデバイスからサインアウトしました",
+                    "signedOutOtherDevices": "ほかのすべてのデバイスからサインアウトしました",
+                    "signedOutOneDevice": "1 台のデバイスをサインアウトしました",
                     "connected": "{provider} を接続しました",
                     "disconnected": "{provider} の接続を解除しました",
                     "signedOutElsewhere": "別の場所で {provider} からサインアウトしました",
@@ -6520,11 +6522,6 @@
                     "subtitle": "アカウントに追加のセキュリティ層を追加",
                     "action": "近日公開"
                 },
-                "sessions": {
-                    "title": "アクティブなセッション",
-                    "subtitle": "デバイス間のアクティブなセッションを管理",
-                    "action": "セッションを表示（近日公開）"
-                },
                 "connectedIdentities": {
                     "title": "接続済みの ID",
                     "subtitle": "すでに使っている ID で Ever Works にサインインできます。",
@@ -6554,6 +6551,29 @@
                     "signInAgain": "もう一度サインイン",
                     "connectedToast": "Ever ID を接続しました。",
                     "disconnectedToast": "Ever ID の接続を解除しました。"
+                },
+                "signedInPlaces": {
+                    "title": "サインイン中の場所",
+                    "subtitle": "次のブラウザーとアプリがあなたのアカウントにサインインしています。使わなくなったものはサインアウトしてください。",
+                    "browserOnSystem": "{system} の {browser}",
+                    "unknownPlace": "不明なブラウザーまたはアプリ",
+                    "thisDevice": "このデバイス",
+                    "signedInOn": "{date} にサインイン",
+                    "lastUsed": "最終使用: {ago}",
+                    "signOut": "サインアウト",
+                    "signOutOthers": "ほかのすべての場所でサインアウト",
+                    "onlyHere": "ほかの場所ではサインインしていません。",
+                    "notAllListed": "最近使われた {shown} 件を表示しています。サインイン中は全部で {total} 件です。",
+                    "confirmOneTitle": "{place} をサインアウトしますか？",
+                    "confirmOneBody": "{place} はすぐにサインアウトされます。保存済みの作業は残ります。デバイスを紛失した場合は、パスワードも変更してください。",
+                    "confirmOthersTitle": "ほかのすべての場所でサインアウトしますか？",
+                    "confirmOthersBody": "ほかのブラウザーとアプリはすべて、すぐにサインアウトされます。ここではサインインしたままです。",
+                    "cancel": "キャンセル",
+                    "signedOutOne": "サインアウトしました",
+                    "signedOutOthers": "ほかのすべての場所でサインアウトしました",
+                    "failed": "サインアウトできませんでした。もう一度お試しください。",
+                    "loadFailed": "一覧を読み込めませんでした。",
+                    "tryAgain": "もう一度試す"
                 }
             },
             "oauth": {

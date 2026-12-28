@@ -9,6 +9,8 @@ type AccountSummaryKey =
     | 'account.accountCreatedWith'
     | 'account.passwordChanged'
     | 'account.signedOutEverywhere'
+    | 'account.signedOutOtherDevices'
+    | 'account.signedOutOneDevice'
     | 'account.connected'
     | 'account.disconnected'
     | 'account.signedOutElsewhere'
@@ -60,6 +62,8 @@ const ACCOUNT_SENTENCES: Record<string, AccountSentence> = {
     'user.signup.ever-id': { key: 'account.accountCreatedWith', provider: EVER_ID },
     'user.password_changed': { key: 'account.passwordChanged' },
     'user.logout_all': { key: 'account.signedOutEverywhere' },
+    'user.logout_others': { key: 'account.signedOutOtherDevices' },
+    'user.logout_device': { key: 'account.signedOutOneDevice' },
     'auth.ever_id.linked': { key: 'account.connected', provider: EVER_ID },
     'auth.ever_id.unlinked': { key: 'account.disconnected', provider: EVER_ID },
     'auth.ever_id.backchannel_logout': { key: 'account.signedOutElsewhere', provider: EVER_ID },

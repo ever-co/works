@@ -6302,6 +6302,8 @@
                     "accountCreatedWith": "Created an account with {provider}",
                     "passwordChanged": "Password changed",
                     "signedOutEverywhere": "Signed out from all devices",
+                    "signedOutOtherDevices": "Signed out from all other devices",
+                    "signedOutOneDevice": "Signed out one device",
                     "connected": "Connected {provider}",
                     "disconnected": "Disconnected {provider}",
                     "signedOutElsewhere": "Signed out of {provider} elsewhere",
@@ -7135,11 +7137,6 @@
                     "subtitle": "Add an extra layer of security to your account",
                     "action": "Coming Soon"
                 },
-                "sessions": {
-                    "title": "Active Sessions",
-                    "subtitle": "Manage your active sessions across devices",
-                    "action": "View Sessions (Coming Soon)"
-                },
                 "connectedIdentities": {
                     "title": "Connected identities",
                     "subtitle": "Sign in to Ever Works with an identity you already use.",
@@ -7169,6 +7166,29 @@
                     "signInAgain": "Sign in again",
                     "connectedToast": "Ever ID connected.",
                     "disconnectedToast": "Ever ID disconnected."
+                },
+                "signedInPlaces": {
+                    "title": "Where you are signed in",
+                    "subtitle": "These browsers and apps are signed in to your account. Sign out of the ones you no longer use.",
+                    "browserOnSystem": "{browser} on {system}",
+                    "unknownPlace": "Unknown browser or app",
+                    "thisDevice": "This device",
+                    "signedInOn": "Signed in on {date}",
+                    "lastUsed": "Last used {ago}",
+                    "signOut": "Sign out",
+                    "signOutOthers": "Sign out everywhere else",
+                    "onlyHere": "You are not signed in anywhere else.",
+                    "notAllListed": "The {shown} used last are listed. {total} are open in all.",
+                    "confirmOneTitle": "Sign out {place}?",
+                    "confirmOneBody": "{place} is signed out right away. Work that is already saved stays. If you lost the device, change your password as well.",
+                    "confirmOthersTitle": "Sign out everywhere else?",
+                    "confirmOthersBody": "All other browsers and apps are signed out right away. You stay signed in here.",
+                    "cancel": "Cancel",
+                    "signedOutOne": "Signed out",
+                    "signedOutOthers": "Signed out everywhere else",
+                    "failed": "Signing out did not work. Try again.",
+                    "loadFailed": "The list could not be loaded.",
+                    "tryAgain": "Try again"
                 }
             },
             "oauth": {
