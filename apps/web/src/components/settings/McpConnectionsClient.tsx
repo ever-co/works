@@ -17,6 +17,7 @@ import {
 } from '@/app/actions/mcp-connections';
 import type { McpConnection, McpManualTransport } from '@/lib/api/mcp-connections';
 import { readableErrorMessage } from '@/lib/readable-error-message';
+import { connectionRowId } from '@/lib/skill-readiness';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
@@ -340,7 +341,11 @@ export function McpConnectionsClient({ initial }: Props) {
                         const health = rowHealth(row);
                         const hintKey = healthHintKey(row);
                         return (
-                            <article key={row.id} className="p-4 flex items-start gap-3">
+                            <article
+                                key={row.id}
+                                id={connectionRowId(row.name)}
+                                className="p-4 flex items-start gap-3 scroll-mt-6"
+                            >
                                 <Plug className="w-4 h-4 mt-0.5 text-primary shrink-0" />
                                 <div className="min-w-0 flex-1">
                                     <div
