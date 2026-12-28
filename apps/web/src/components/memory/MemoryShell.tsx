@@ -60,6 +60,8 @@ interface MemoryShellProps {
      * then shows its load error with Retry instead of an empty workspace.
      */
     factsLoadFailed?: boolean;
+    /** The fact a `?fact=` link names; the page lists it first in `facts`. */
+    linkedFactId?: string;
     /**
      * The view the page was requested with (`?view=library`). Omitted = the
      * overview, which is the page exactly as it has always rendered.
@@ -103,6 +105,7 @@ export function MemoryShell({
     meetings,
     facts,
     factsLoadFailed,
+    linkedFactId,
     initialView,
     library,
 }: MemoryShellProps) {
@@ -127,6 +130,11 @@ export function MemoryShell({
             // Storage blocked — the page stays on the overview.
         }
     }, [initialView]);
+
+    // Global search can open a fact while the Library is showing.
+    useEffect(() => {
+        if (linkedFactId) setView('overview');
+    }, [linkedFactId]);
 
     const changeView = useCallback((next: MemoryView) => {
         setView(next);
@@ -395,8 +403,10 @@ export function MemoryShell({
                         consolidation pass. */}
                     {facts && (
                         <FactsPanel
+                            key={linkedFactId ?? 'facts'}
                             initial={facts}
                             initialLoadFailed={factsLoadFailed}
+                            linkedFactId={linkedFactId}
                             onTidyUp={() => void runConsolidation(false)}
                         />
                     )}
