@@ -74,6 +74,7 @@ The bell sits in the dashboard header on every page.
 - **Mark all as read** appears in the dropdown header while anything is unread.
 - **Muted**, in the dropdown header, shows the 20 most recent notifications of events whose
   **In-app** switch is off. Each one carries a **Muted** mark. Press it again for the normal list.
+  While it is on, **All notifications** opens the page with the same filter.
 - **Dismiss** is the `×` on each row, which hides it from the list. **Persistent** notifications —
   the critical ones, such as an exhausted credit balance — deliberately have no dismiss button and
   stay until the underlying condition is fixed.
