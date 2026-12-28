@@ -129,6 +129,14 @@ describe('TasksService: duplicate and reassign a recurring Task', () => {
         );
     });
 
+    it('answers with the copy when its other Teams cannot be read', async () => {
+        const getState = jest.fn().mockRejectedValue(new Error('connection lost'));
+        Object.assign(service, { visibility: { getState } });
+        const { id } = await service.duplicateRecurrence(USER, template.id);
+        expect(getState).toHaveBeenCalledWith('task', template.id);
+        expect(await taskRows.countBy({ id })).toBe(1);
+    });
+
     it('keeps the name of a copy inside the 200 characters a Task may have', () => {
         expect(recurringCopyTitle('a'.repeat(200))).toHaveLength(200);
         expect(recurringCopyTitle('a'.repeat(200))).toMatch(/a \(copy\)$/);

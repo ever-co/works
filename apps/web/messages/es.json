@@ -4906,7 +4906,7 @@
                 "edit": "Editar",
                 "duplicate": "Duplicar",
                 "reassign": "Reasignar a otro agente…",
-                "moveToComputer": "Mover a otro ordenador…",
+                "moveToComputer": "Mover a otra computadora…",
                 "openTask": "Abrir la tarea",
                 "openAgent": "Abrir el agente",
                 "openMission": "Abrir la misión",
@@ -4929,7 +4929,7 @@
                 "notAvailableYet": "Aún no disponible para esta programación",
                 "nodeOffline": "La computadora está sin conexión",
                 "consentMissing": "La computadora no se inició con --manage",
-                "runsOnComputer": "Se ejecuta como una sesión en un ordenador, así que se queda con el agente de ese ordenador",
+                "runsOnComputer": "Se ejecuta como una sesión en una computadora, así que se queda con el agente de esa computadora",
                 "resumeFirst": "En pausa. Reanúdala primero",
                 "workPaused": "El Work está en pausa. Reanuda primero el Work",
                 "workReadOnly": "Puedes ver este Work, pero no cambiarlo"
