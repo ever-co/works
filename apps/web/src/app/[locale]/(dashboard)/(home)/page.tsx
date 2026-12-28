@@ -4,6 +4,7 @@ import { getAuthFromCookie } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { ROUTES, GET_WORK_LIST_LIMIT } from '@/lib/constants';
 import DashboardClient from './dashboard-client';
+import { getSetupChecklist } from './setup-checklist-data';
 import { getWorks, getWorkStats } from '@/app/actions/dashboard/works';
 import { workProposalsAPI } from '@/lib/api/work-proposals';
 import { matchIdeasToWorks } from '@/components/ideas/idea-work-match';
@@ -101,6 +102,7 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
         homeSummary,
         jobRuntimeConfigured,
         disabledWorkKinds,
+        setupChecklist,
     ] = await Promise.all([
         searchParams,
         getAuthFromCookie(),
@@ -189,6 +191,8 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
         // a kind disabled platform-wide is disabled in the Dashboard composer
         // too. Never throws; a slow PostHog costs nothing (1500 ms cap).
         getDisabledWorkKinds(ALL_NEW_CHIP_VALUES),
+        // The "Get set up" card (AW-20). Never rejects, and never holds the page back.
+        getSetupChecklist(),
     ]);
 
     // Security: defense-in-depth guard — if middleware matcher is misconfigured and
@@ -253,6 +257,7 @@ export default async function Dashboard({ searchParams }: DashboardPageProps) {
             homeSummary={homeSummary}
             jobRuntimeConfigured={jobRuntimeConfigured}
             disabledKinds={Array.from(disabledWorkKinds)}
+            setupChecklist={setupChecklist}
         />
     );
 }
