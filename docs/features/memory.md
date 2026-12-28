@@ -43,7 +43,7 @@ The page is a single column of blocks, in this order:
 
 ## Facts in the runs of your Agents
 
-A fact you save, for example "Our invoices are always in euros", goes with every run of your Agents: a scheduled run, **Run now**, a Task and a chat reply. A run gets your pinned facts first, then up to 8 more whose meaning is close to what the run is about, 1,200 tokens in all. When they don't all fit, whole facts are left out, the weakest match first, and the run is told how many. Without an AI provider or a vector store there is no matching by meaning: a run then gets the pinned facts and the ones that hold its exact words.
+A fact you save, for example "Our invoices are always in euros", goes with every run of your Agents: a scheduled run, **Run now**, a Task and a chat reply. Only a Task that an Agent does on one of your own computers doesn't get them yet. A run gets your pinned facts first, then up to 8 more whose meaning is close to what the run is about, 1,200 tokens in all. When they don't all fit, whole facts are left out, the weakest match first, and the run is told how many. Without an AI provider or a vector store there is no matching by meaning: a run then gets the pinned facts and the ones that hold its exact words.
 
 An Agent only gets your own facts of its workspace, never those of another person or Organization. A fact limited to one Agent goes to that Agent alone. Proposed and forgotten facts stay out. The row of a fact says in how many runs it was used, and the log of each run says how many facts it got, in its `memory-recall` step. If the facts can't be read within 2 seconds, the run goes on without them.
 
