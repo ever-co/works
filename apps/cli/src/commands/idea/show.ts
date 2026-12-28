@@ -1,6 +1,7 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
 import { webAddress } from '../../services/web-address';
+import { printMissingParts } from '../../utils/missing-parts';
 import { plainText } from '../../utils/plain-text';
 import { orNull, runPlatformCommand } from '../../utils/platform-command';
 import { addJsonOption, type ScriptOptions } from '../../utils/script-command';
@@ -18,18 +19,18 @@ interface IdeaWork {
 interface IdeaDetail {
     idea: Idea;
     url: string;
-    /** The Works that came of it. */
-    works: IdeaWork[];
+    /** The Works that came of it, or null when only the owner may read them. */
+    works: IdeaWork[] | null;
 }
 
-async function loadWorks(id: string): Promise<IdeaWork[]> {
+async function loadWorks(id: string): Promise<IdeaWork[] | null> {
     const answer = await orNull(
         fleetRequest<{ links: IdeaWork[] }>({
             method: 'GET',
             path: `/me/work-proposals/${id}/works`,
         }),
     );
-    return answer?.links ?? [];
+    return answer?.links ?? null;
 }
 
 async function loadDetail(id: string): Promise<IdeaDetail> {
@@ -54,7 +55,7 @@ function printDetail({ idea, url, works }: IdeaDetail): void {
     console.log(chalk.bold(plainText(idea.title)));
     console.log(fleetTable(facts.map(([name, value]) => [chalk.gray(`${name}:`), value])));
     console.log(`\n${plainText(idea.description)}`);
-    if (works.length > 0) {
+    if (works && works.length > 0) {
         console.log(chalk.bold('\nWorks'));
         const rows = works.map((work) => [
             work.workSlug ?? work.workId,
@@ -63,6 +64,7 @@ function printDetail({ idea, url, works }: IdeaDetail): void {
         ]);
         console.log(fleetTable(rows));
     }
+    printMissingParts([['Works', works]]);
 }
 
 const command = new Command('show')

@@ -7,11 +7,12 @@ vi.mock('../../auth', () => ({
     getCredentials: vi.fn(async () => ({ token: 'token', organization: 'acme' })),
 }));
 
-import { useCommandRunner } from '../../../test-support/command-runner';
+import { refusal, useCommandRunner } from '../../../test-support/command-runner';
 import { completeCommand } from '../complete';
 import { createCommand } from '../create';
 import { listCommand } from '../list';
 import { runCommand } from '../run';
+import { showCommand } from '../show';
 
 const ID = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 const MISSION = { id: ID, title: 'Quiet cafes', description: 'In Lyon', status: 'active' };
@@ -46,6 +47,19 @@ describe('works mission', () => {
         expect(code).toBe(2);
         expect(json.error.hint).toContain('use one of mine, shared, organization');
         expect(http.get).not.toHaveBeenCalled();
+    });
+
+    it('tells Works it may not read from a Mission without any', async () => {
+        http.get.mockImplementation(async (url: string) => {
+            if (url === `/me/missions/${ID}`) return { data: MISSION };
+            throw refusal(404, { message: 'Mission not found' });
+        });
+
+        const { json } = await run(showCommand, ID, '--json');
+        const { text } = await run(showCommand, ID);
+
+        expect(json.data.works).toBeNull();
+        expect(text).toContain('did not show you: budget, Works');
     });
 
     it('fails when a run brought nothing, with the reason of the platform', async () => {

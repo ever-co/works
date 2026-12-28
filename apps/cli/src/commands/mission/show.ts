@@ -1,6 +1,7 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
 import { webAddress } from '../../services/web-address';
+import { printMissingParts } from '../../utils/missing-parts';
 import { plainText } from '../../utils/plain-text';
 import { orNull, runPlatformCommand } from '../../utils/platform-command';
 import { addJsonOption, type ScriptOptions } from '../../utils/script-command';
@@ -22,17 +23,18 @@ interface MissionDetail {
     url: string;
     /** Null when only the owner may read it. */
     budget: Budget | null;
-    works: MissionWork[];
+    /** Null for the same reason. */
+    works: MissionWork[] | null;
 }
 
-async function loadWorks(id: string): Promise<MissionWork[]> {
+async function loadWorks(id: string): Promise<MissionWork[] | null> {
     const answer = await orNull(
         fleetRequest<{ relations: MissionWork[] }>({
             method: 'GET',
             path: `/me/missions/${id}/works`,
         }),
     );
-    return answer?.relations ?? [];
+    return answer?.relations ?? null;
 }
 
 async function loadDetail(id: string): Promise<MissionDetail> {
@@ -71,7 +73,7 @@ function printDetail({ mission, url, budget, works }: MissionDetail): void {
     console.log(chalk.bold(plainText(mission.title)));
     console.log(fleetTable(facts.map(([name, value]) => [chalk.gray(`${name}:`), value])));
     console.log(`\n${plainText(mission.description)}`);
-    if (works.length > 0) {
+    if (works && works.length > 0) {
         console.log(chalk.bold('\nWorks'));
         const rows = works.map((work) => [
             work.workSlug ?? work.workId,
@@ -80,6 +82,10 @@ function printDetail({ mission, url, budget, works }: MissionDetail): void {
         ]);
         console.log(fleetTable(rows));
     }
+    printMissingParts([
+        ['budget', budget],
+        ['Works', works],
+    ]);
 }
 
 const command = new Command('show')
