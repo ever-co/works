@@ -303,6 +303,19 @@ export function TasksList({
                 : [],
         [boardResult],
     );
+    const waitingAtLoad = boardResult?.counters?.waitingOnYou ?? null;
+    const [waitingMoved, setWaitingMoved] = useState({ on: boardResult, by: 0 });
+    const waitingMovedBy = waitingMoved.on === boardResult ? waitingMoved.by : 0;
+    const waitingCount =
+        waitingAtLoad === null ? null : Math.max(0, waitingAtLoad + waitingMovedBy);
+    const onWaitingMoved = useCallback(
+        (by: number) =>
+            setWaitingMoved((known) => {
+                const before = known.on === boardResult ? known.by : 0;
+                return { on: boardResult, by: before + by };
+            }),
+        [boardResult],
+    );
     const boardGrandTotal = boardResult
         ? boardResult.columns.reduce((sum, column) => sum + column.total, 0)
         : 0;
@@ -457,7 +470,7 @@ export function TasksList({
                     )}
                     {boardResult?.counters && (
                         <TaskBoardWaitingCounter
-                            count={boardResult.counters.waitingOnYou}
+                            count={waitingCount}
                             active={waitingOnly}
                             onToggle={() => selectBoardOptions({ waiting: !waitingOnly })}
                         />
@@ -498,6 +511,7 @@ export function TasksList({
                             pageSize={boardResult.columnLimit}
                             loadColumn={loadBoardColumn}
                             view={board.query.view}
+                            onWaitingMoved={onWaitingMoved}
                         />
                     </div>
                 ) : (

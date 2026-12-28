@@ -1,6 +1,7 @@
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { listTasksWithRunsAction } from '@/app/actions/tasks';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../messages/en.json';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
@@ -377,6 +378,25 @@ describe('TasksList — what waits for the person looking at the board', () => {
         const partial = { ...data.result!, columns: [{ ...first, failed: true }, ...others] };
         render(wrap(<TasksList tasks={[]} view="board" board={{ ...data, result: partial }} />));
         expect(screen.queryByText('No Task is waiting for your decision.')).toBeNull();
+    });
+
+    it('counts down when the cards say that both questions are answered', async () => {
+        vi.useFakeTimers();
+        const asked = { openDecisions: { count: 1, firstId: 'item-1' } };
+        const run = { id: 'run-1', status: 'running' };
+        const cards = [task({ ...asked, run } as Partial<Task>), task(asked)];
+        render(wrap(board({}, 3, cards)));
+
+        const answered = cards.map((card) => ({ ...card, openDecisions: null }));
+        vi.mocked(listTasksWithRunsAction).mockResolvedValueOnce(answered);
+        await act(() => vi.advanceTimersByTimeAsync(10_000));
+        expect(counter()).toHaveTextContent('1 waiting on you');
+
+        const asksAgain = [{ ...answered[1], ...asked }];
+        vi.mocked(listTasksWithRunsAction).mockResolvedValueOnce(asksAgain);
+        await act(() => vi.advanceTimersByTimeAsync(10_000));
+        expect(counter()).toHaveTextContent('2 waiting on you');
+        vi.useRealTimers();
     });
 
     it('shows no counter for an API that does not count yet', () => {
