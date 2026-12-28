@@ -15,6 +15,7 @@ import {
 import { useStartFromPrompt } from '@/lib/hooks/use-start-from-prompt';
 import { AgentTemplateChips } from './AgentTemplateChips';
 import { AgentsCatalog } from './AgentsCatalog';
+import { ImportAgentButton } from './ImportAgentButton';
 import { PageHeader } from '@/components/common/PageHeader';
 import type { Agent } from '@/lib/api/agents';
 import type { AstTemplateEntry } from '@/lib/api/agent-templates';
@@ -201,7 +202,7 @@ export function AgentsList({
                 </span>
                 <span className="h-px flex-1 bg-border/60 dark:bg-border-dark/60" />
             </div>
-            <div className="mb-8 flex justify-center">
+            <div className="mb-8 flex flex-wrap justify-center gap-2">
                 <Button
                     href={ROUTES.DASHBOARD_AGENT_NEW}
                     variant="secondary"
@@ -211,6 +212,7 @@ export function AgentsList({
                     <Plus className="w-3.5 h-3.5" />
                     {t('createManually')}
                 </Button>
+                <ImportAgentButton />
             </div>
 
             <AgentsCatalog
