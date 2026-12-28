@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { act } from '@testing-library/react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
@@ -6,10 +6,18 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('./globals.css', () => ({}));
 vi.mock('next/navigation', () => ({ notFound: vi.fn() }));
-vi.mock('next-intl', async (importOriginal) => ({
-    ...(await importOriginal<typeof import('next-intl')>()),
-    NextIntlClientProvider: ({ children }: { children: ReactNode }) => children,
-}));
+vi.mock('next-intl', async (importOriginal) => {
+    const original = await importOriginal<typeof import('next-intl')>();
+    const Provider = original.NextIntlClientProvider;
+    type ProviderProps = ComponentProps<typeof Provider>;
+    return {
+        ...original,
+        // On a page the server hands the language and the time zone to the provider
+        NextIntlClientProvider: (props: ProviderProps) => (
+            <Provider locale="en" timeZone="UTC" {...props} />
+        ),
+    };
+});
 vi.mock('sonner', () => ({ Toaster: () => null }));
 vi.mock('@/components/ui/top-loader', () => ({ TopLoader: () => null }));
 vi.mock('@/components/posthog/PostHogProvider', () => ({

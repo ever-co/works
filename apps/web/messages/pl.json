@@ -10116,8 +10116,8 @@
                 },
                 "price": {
                     "label": "Cena (opcjonalnie)",
-                    "placeholder": "$24.00",
-                    "help": "Wyświetlana tak, jak ją wpiszesz, na przykład $24.00. Można też wpisać „Price on request”. Do 40 znaków.",
+                    "placeholder": "{amount}",
+                    "help": "Wyświetlana tak, jak ją wpiszesz, na przykład {amount}. Można też wpisać „Price on request”. Do 40 znaków.",
                     "edit": "Edytuj cenę",
                     "editDescription": "Sklep pokazuje tę cenę przy produkcie. Zostaw puste, aby usunąć cenę."
                 },
