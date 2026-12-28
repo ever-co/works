@@ -156,9 +156,10 @@ How this differs from file storage — and why one never implies the other — i
 
 ## How Agents use it
 
-- **Pull request review** puts documents into its prompt: the `brand`, `legal`, `glossary`, `style`, `personas` and page-matched `seo` documents, plus the `research`, `freeform` and `output` documents most similar to the change, capped by a token budget with class-precedence truncation. It is the only run that does so today.
+- **Pull request review** puts documents into its prompt: the `brand`, `legal`, `glossary`, `style`, `personas` and page-matched `seo` documents, plus the `research`, `freeform` and `output` documents most similar to the change, capped by a token budget with class-precedence truncation.
 - **On demand**: Agents search and read documents with their KB tools (below), and the AI chat reads the documents you name with `@kb`.
-- **Not yet**: generation pipelines fetch the same documents and log them as used, but no pipeline step reads them. A blog post is written from the prompt, the Work's name and its description only. An agent run gets no documents in its prompt; a Task run can recall from an outside agent-memory provider when one is configured.
+- **Generation of items** reads the `brand`, `legal`, `style` and `glossary` documents, the ones most similar to the prompt and the files attached to the start of the Work, up to 16,000 characters together. The standard pipeline reads them when it works out the subject, writes the search queries and lets the AI name items first. The items a document lists become items of the Work.
+- **Not yet**: a blog post is written from the prompt, the Work's name and its description only. An agent run gets no documents in its prompt; a Task run can recall from an outside agent-memory provider when one is configured.
 - **Agents write back** — research notes and generated artifacts land in the KB as `output`-class documents, under the same governance (locks, audit trail, Git history) as your own documents.
 
 In-platform Agents reach the KB through their own tool names — `kb_search`, `kb_read`, `kb_write`, `kb_lock`, `kb_unlock` — which are separate from the MCP `kb.*` tools below. `kb_unlock` always refuses: unlocking is a person's decision. A `kb_write` that edits an existing document puts it back to `proposed`, out of agent context until a person accepts it. `kb_write` upserts by path, so an Agent creating and then updating the same document is one idempotent call.

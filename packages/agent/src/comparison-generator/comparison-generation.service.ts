@@ -3,7 +3,11 @@ import { z } from 'zod';
 import { AiFacadeService } from '../facades/ai.facade';
 import { SearchFacadeService } from '../facades/search.facade';
 import { ContentExtractorFacadeService } from '../facades/content-extractor.facade';
-import { GitFacadeService, type GitFacadeOptions } from '../facades/git.facade';
+import {
+    GitFacadeService,
+    type GitFacadeOptions,
+    type GitFacadeUserAuth,
+} from '../facades/git.facade';
 import { PromptFacadeService } from '../facades/prompt.facade';
 import { WorkRepository } from '../database/repositories/work.repository';
 import { assertNotRepositoryWork } from '../works/repository-work-guard';
@@ -38,6 +42,7 @@ import { WorkHistoryActivityType, type WorkHistoryChangeEntry } from '@ever-work
 import { buildWorkChangelog } from '../utils/work-changelog.utils';
 import { commitAndPushChange } from '../utils/git-push.utils';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
+import { readForPage, readInTurn, type ReadCopy } from '../utils/shared-checkout-reader.utils';
 import { normalizeGeneratorError } from '../services/utils/error.utils';
 import { isSafeWebhookUrl } from '../utils/ssrf-guard';
 
@@ -85,6 +90,12 @@ const ALREADY_RUNNING_RESULT: Readonly<ComparisonResult> = {
     message: 'Comparison generation is already in progress for this work',
     reason: 'already_running',
 };
+
+async function readItems(dataRepo: DataRepository) {
+    const config = await dataRepo.getConfig();
+    const items = await dataRepo.getItems();
+    return { config, items };
+}
 
 @Injectable()
 export class ComparisonGenerationService {
@@ -291,7 +302,7 @@ export class ComparisonGenerationService {
         return result;
     }
 
-    private getWorkGitOptions(work: Work): GitFacadeOptions {
+    private getWorkGitOptions(work: Work): GitFacadeUserAuth {
         return {
             userId: work.userId,
             providerId: work.gitProvider,
@@ -395,13 +406,7 @@ export class ComparisonGenerationService {
         return this.runExclusive(workId, async () => {
             const gitOptions = this.getWorkGitOptions(work);
 
-            const dest = await this.gitFacade.cloneOrPull(
-                { owner: work.getRepoOwner(), repo: work.getDataRepo() },
-                gitOptions,
-            );
-            const dataRepo = await DataRepository.create(dest);
-            const config = await dataRepo.getConfig();
-            const items = await dataRepo.getItems();
+            const { config, items } = await this.readData(readInTurn, work, readItems);
 
             const comparisonState = config.metadata?.comparison_state ?? {
                 generated_pairs: [],
@@ -450,15 +455,7 @@ export class ComparisonGenerationService {
         await this.workOwnershipService.ensureCanView(workId, userId);
         const work = await this.findWorkOrFail(workId);
 
-        const gitOptions = this.getWorkGitOptions(work);
-
-        const dest = await this.gitFacade.cloneOrPull(
-            { owner: work.getRepoOwner(), repo: work.getDataRepo() },
-            gitOptions,
-        );
-        const dataRepo = await DataRepository.create(dest);
-        const config = await dataRepo.getConfig();
-        const items = await dataRepo.getItems();
+        const { config, items } = await this.readData(readForPage, work, readItems);
 
         const comparisonState = config.metadata?.comparison_state ?? {
             generated_pairs: [],
@@ -500,18 +497,14 @@ export class ComparisonGenerationService {
         return this.runExclusive(workId, async () => {
             const gitOptions = this.getWorkGitOptions(work);
 
-            const dest = await this.gitFacade.cloneOrPull(
-                { owner: work.getRepoOwner(), repo: work.getDataRepo() },
-                gitOptions,
-            );
-            const dataRepo = await DataRepository.create(dest);
-            const config = await dataRepo.getConfig();
-            const items = await dataRepo.getItems();
-
-            const comparisonState = config.metadata?.comparison_state ?? {
-                generated_pairs: [],
-                total_generated: 0,
-            };
+            const pairKey = buildPairKey(itemASlug, itemBSlug);
+            const { items, isWritten } = await this.readData(readInTurn, work, async (dataRepo) => {
+                const { config, items } = await readItems(dataRepo);
+                const generatedPairs = config.metadata?.comparison_state?.generated_pairs ?? [];
+                const isGenerated = generatedPairs.includes(pairKey);
+                const isWritten = isGenerated && (await dataRepo.comparisonExists(pairKey));
+                return { items, isWritten };
+            });
 
             const pair = findManualPair(items, itemASlug, itemBSlug);
             if (!pair) {
@@ -521,16 +514,12 @@ export class ComparisonGenerationService {
                 };
             }
 
-            const pairKey = buildPairKey(itemASlug, itemBSlug);
-            if (comparisonState.generated_pairs.includes(pairKey)) {
-                const exists = await dataRepo.comparisonExists(pairKey);
-                if (exists) {
-                    return {
-                        status: 'skipped',
-                        slug: pairKey,
-                        message: 'Comparison already exists for this pair',
-                    };
-                }
+            if (isWritten) {
+                return {
+                    status: 'skipped',
+                    slug: pairKey,
+                    message: 'Comparison already exists for this pair',
+                };
             }
 
             return this.generateComparisonForPair(pair, work, gitOptions);
@@ -546,15 +535,8 @@ export class ComparisonGenerationService {
         await this.workOwnershipService.ensureCanView(workId, userId);
         const work = await this.findWorkOrFail(workId);
 
-        const gitOptions = this.getWorkGitOptions(work);
-
         try {
-            const dest = await this.gitFacade.cloneOrPull(
-                { owner: work.getRepoOwner(), repo: work.getDataRepo() },
-                gitOptions,
-            );
-            const dataRepo = await DataRepository.create(dest);
-            return dataRepo.getComparisons();
+            return await this.readData(readForPage, work, (dataRepo) => dataRepo.getComparisons());
         } catch (error) {
             const errMessage = normalizeGeneratorError(error);
             if (errMessage.includes('Repository not found')) {
@@ -582,21 +564,18 @@ export class ComparisonGenerationService {
         await this.workOwnershipService.ensureCanView(workId, userId);
         const work = await this.findWorkOrFail(workId);
 
-        const gitOptions = this.getWorkGitOptions(work);
-
         try {
-            const dest = await this.gitFacade.cloneOrPull(
-                { owner: work.getRepoOwner(), repo: work.getDataRepo() },
-                gitOptions,
-            );
-            const dataRepo = await DataRepository.create(dest);
-            const comparison = await dataRepo.getComparison(slug);
-            const markdown = comparison ? await dataRepo.getComparisonMarkdown(slug) : undefined;
-            const extendedAnalysisMarkdown = comparison
-                ? await dataRepo.getComparisonExtendedMarkdown(slug)
-                : undefined;
+            return await this.readData(readForPage, work, async (dataRepo) => {
+                const comparison = await dataRepo.getComparison(slug);
+                const markdown = comparison
+                    ? await dataRepo.getComparisonMarkdown(slug)
+                    : undefined;
+                const extendedAnalysisMarkdown = comparison
+                    ? await dataRepo.getComparisonExtendedMarkdown(slug)
+                    : undefined;
 
-            return { comparison, markdown, extendedAnalysisMarkdown };
+                return { comparison, markdown, extendedAnalysisMarkdown };
+            });
         } catch (error) {
             const errMessage = normalizeGeneratorError(error);
             if (errMessage.includes('Repository not found')) {
@@ -659,6 +638,19 @@ export class ComparisonGenerationService {
         });
 
         return { status: 'success', slug, message: 'Comparison deleted' };
+    }
+
+    private readData<T>(
+        readCopy: ReadCopy,
+        work: Work,
+        read: (dataRepo: DataRepository) => Promise<T>,
+    ): Promise<T> {
+        return readCopy({
+            git: this.gitFacade,
+            copy: { owner: work.getRepoOwner(), repo: work.getDataRepo() },
+            options: this.getWorkGitOptions(work),
+            read: async (dir) => read(await DataRepository.create(dir)),
+        });
     }
 
     /** Run `use` on the shared copy of the Work's data repository, pulled, in the Work's turn on it. */

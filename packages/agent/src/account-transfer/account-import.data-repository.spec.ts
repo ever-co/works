@@ -64,9 +64,14 @@ describe("AccountImportService, a moved Work's data repository", () => {
                 fullName: 'nadia/atlases-data',
             }),
             addAll: jest.fn().mockResolvedValue(undefined),
-            getStatus: jest.fn().mockResolvedValue([{ file: 'data/atlas/atlas.yml' }]),
+            getStatus: jest
+                .fn()
+                .mockResolvedValue([{ path: 'data/atlas/atlas.yml', status: 'added' }]),
             commit: jest.fn().mockResolvedValue('sha-1'),
             push: jest.fn().mockResolvedValue(undefined),
+            getCurrentBranch: jest.fn().mockResolvedValue('main'),
+            resolveRef: jest.fn().mockResolvedValue('tip-of-main'),
+            resetBranchTo: jest.fn().mockResolvedValue(undefined),
         };
         workRepository = {
             update: jest.fn().mockResolvedValue(undefined),

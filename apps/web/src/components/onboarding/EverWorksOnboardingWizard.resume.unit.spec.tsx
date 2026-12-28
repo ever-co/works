@@ -253,6 +253,26 @@ describe('EverWorksOnboardingWizard on /onboarding after a reload or Back', () =
             expect(quickCreateWorkAction).toHaveBeenCalledTimes(1);
         });
 
+        it('says no longer that all attached files come along, and still names the one left out', async () => {
+            const notes = () =>
+                screen.getAllByTestId('onboarding-prompt-note').map((note) => note.textContent);
+            const FILM_LEFT =
+                'These files could not be added: film.mov. Add them in the Knowledge Base of your Work.';
+            findStartedWorkAction.mockResolvedValue(WORK);
+            window.history.replaceState({}, '', `${HANDOFF}&files=body.signature&left=film.mov`);
+            openPage();
+            await settle();
+            expect(notes()).toEqual([
+                expect.stringContaining('go into the Knowledge Base'),
+                FILM_LEFT,
+            ]);
+
+            await act(() => vi.advanceTimersByTimeAsync(3_500));
+
+            expect(await screen.findByTestId('onboarding-console-open-work')).toBeInTheDocument();
+            expect(notes()).toEqual([FILM_LEFT]);
+        });
+
         it('waits for the Work when the server is still making it for an earlier request', async () => {
             quickCreateWorkAction.mockReset().mockResolvedValue({
                 success: false,

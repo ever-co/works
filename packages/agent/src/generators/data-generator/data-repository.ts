@@ -612,10 +612,10 @@ export class DataRepository {
     }
 
     /**
-     * Remove all files except allowlisted ones
+     * Remove all files except allowlisted ones and the items `keptItems`, by their slugs,
      * and ensure all needed works exist
      */
-    async resetFiles() {
+    async resetFiles(keptItems: readonly string[] = []) {
         const files = await fs.readdir(this.dir);
         const allowlist = ['.git', '.gitignore', '.github', '.vscode', '.env', '.nvmrc'];
 
@@ -624,10 +624,26 @@ export class DataRepository {
                 continue;
             }
 
+            const holdsKeptItems = file === path.basename(this.dataDir) && keptItems.length > 0;
+            if (holdsKeptItems) {
+                await this.removeItemsExcept(keptItems);
+                continue;
+            }
+
             await fs.rm(path.join(this.dir, file), { recursive: true, force: true });
         }
 
         await this.ensureWorksExist();
+    }
+
+    private async removeItemsExcept(keptItems: readonly string[]) {
+        const dataDir = await this.inRepo(this.dataDir);
+        const folders = await fs.readdir(dataDir);
+        for (const folder of folders) {
+            if (!keptItems.includes(folder)) {
+                await fs.rm(path.join(dataDir, folder), { recursive: true, force: true });
+            }
+        }
     }
 
     async ensureWorksExist() {

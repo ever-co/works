@@ -413,7 +413,7 @@ export default function RegisterForm({
                             </div>
 
                             <div className="relative flex justify-center text-sm">
-                                <span className="bg-background dark:bg-background-dark px-2 text-text-muted dark:text-text-muted-dark">
+                                <span className="bg-background dark:bg-surface-dark px-2 text-text-muted dark:text-text-muted-dark">
                                     {t('socialSignUp.divider')}
                                 </span>
                             </div>

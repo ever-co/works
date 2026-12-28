@@ -32,10 +32,23 @@ function collectApiKeyEnvVars(dir: string, out: Set<string>): void {
         const isSource = entry.name.endsWith('.ts') && !/\.(spec|test)\.ts$/.test(entry.name);
         if (!isSource) continue;
         const source = fs.readFileSync(fullPath, 'utf8');
-        for (const match of source.matchAll(/'x-envVar':\s*'([A-Z0-9_]+_API_KEY)'/g)) {
-            out.add(match[1]);
+        for (const name of declaredEnvVars(source, fullPath)) {
+            if (name.endsWith('_API_KEY')) out.add(name);
         }
     }
+}
+
+/** Every `x-envVar` of one source file, written as a string or as a constant of the same file. */
+function declaredEnvVars(source: string, file: string): string[] {
+    const declarations = source.matchAll(/'x-envVar':\s*(?:'([^']+)'|(\w+))/g);
+    return [...declarations].map(([, text, constant]) => text ?? valueOf(constant, source, file));
+}
+
+function valueOf(constant: string, source: string, file: string): string {
+    const declaration = new RegExp(`\\bconst ${constant}\\b[^=]*=\\s*'([^']+)'`);
+    const value = declaration.exec(source)?.[1];
+    if (!value) throw new Error(`${file} has no text constant ${constant} for its x-envVar`);
+    return value;
 }
 
 const aiProvider = () => detectInformationalServices().find((s) => s.key === 'ai_provider');

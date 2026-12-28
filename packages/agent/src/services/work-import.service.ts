@@ -69,6 +69,7 @@ import { GeneratorFormSchemaService } from './generator-form-schema.service';
 import { TemplateCatalogService } from '../template-catalog/template-catalog.service';
 
 import { OperationTriggerContext, DEFAULT_TRIGGER_CONTEXT } from './types/trigger-context.types';
+import { readInTurn } from '../utils/shared-checkout-reader.utils';
 
 function shouldReuseAwesomeReadmeRepository(
     dto: Pick<ImportWorkDto, 'sourceType' | 'awesomeReadmeImportMode'>,
@@ -1000,25 +1001,28 @@ export class WorkImportService {
                 type: ImportSourceTypeEnum.DATA_REPO as ImportSourceType,
                 role: 'data',
             });
-            const sourceDir = await this.gitFacade.cloneOrPull(
-                {
+            const { items, siteContent, categories, tags, config } = await readInTurn({
+                git: this.gitFacade,
+                copy: {
                     owner: source.owner,
                     repo: source.repo,
                     committer: work.resolveCommitter(user),
                 },
-                { userId: user.id, providerId: work.gitProvider, workId: work.id },
-            );
-
-            const sourceData = await DataRepository.create(sourceDir);
-            // As the import: a content kind also syncs its `site.yml`.
-            const { items, siteContent } = await readImportedDataRepositoryContent(
-                sourceData,
-                work,
-                this.logger,
-            );
-            const categories = await sourceData.getCategories().catch(() => []);
-            const tags = await sourceData.getTags().catch(() => []);
-            const config = await sourceData.getConfig().catch(() => ({}));
+                options: { userId: user.id, providerId: work.gitProvider, workId: work.id },
+                read: async (dir) => {
+                    const sourceData = await DataRepository.create(dir);
+                    // As the import: a content kind also syncs its `site.yml`.
+                    const content = await readImportedDataRepositoryContent(
+                        sourceData,
+                        work,
+                        this.logger,
+                    );
+                    const categories = await sourceData.getCategories().catch(() => []);
+                    const tags = await sourceData.getTags().catch(() => []);
+                    const config = await sourceData.getConfig().catch(() => ({}));
+                    return { ...content, categories, tags, config };
+                },
+            });
 
             // Like the import, the sync merges the source's config without its
             // `kind` and `spec`: the writer keeps the Work's kind, and carries

@@ -156,6 +156,27 @@ describe('assignItemSlugs', () => {
         ]);
     });
 
+    it('finds an item stored without a name of its own again when the run brings the new slug', () => {
+        const name = '新しい メモ';
+        const existing = [itemOf(name, 'memo', { slug: '-' })];
+        const run = [itemOf(name, 'memo', { slug: slugifyOrHash(name, 'item') })];
+
+        expect(assignItemSlugs(run, { existing })).toEqual(['-']);
+        expect(assignItemSlugs(run, { existing, isRecreate: true })).toEqual(['-']);
+    });
+
+    it('does not take the slug that a name gives for one the item was sent with', () => {
+        const name = 'Новая заметка';
+        const slug = slugifyOrHash(name, 'item');
+        const description = 'A note';
+        const existing = [itemOf('Синий чайник', 'kettle', { slug, description })];
+
+        for (const sent of [slug, '-']) {
+            const run = [itemOf(name, 'note', { slug: sent, description })];
+            expect(assignItemSlugs(run, { existing })).toEqual([`${slug}-2`]);
+        }
+    });
+
     it('keeps the slugs of a Work that is created again, and gives away the ones left over', () => {
         const existing = [C, { ...C_SHARP, slug: 'c-2' }];
 
@@ -164,6 +185,16 @@ describe('assignItemSlugs', () => {
 
         expect(again).toEqual(['c-2', 'c']);
         expect(others).toEqual(['c']);
+    });
+
+    it('does not give away the slug of an item that a recreate leaves in place', () => {
+        const slugs = assignItemSlugs([itemOf('C++', 'cpp')], {
+            existing: [C],
+            isRecreate: true,
+            saved: new Set(['c']),
+        });
+
+        expect(slugs).toEqual(['c-2']);
     });
 
     it('copes with items that miss a name, an address or a slug', () => {

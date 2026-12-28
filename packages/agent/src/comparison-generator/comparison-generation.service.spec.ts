@@ -7,6 +7,7 @@ import { DataSource, Repository } from 'typeorm';
 import { DistributedTaskLockService } from '../cache';
 import { CacheEntry } from '../entities/cache.entity';
 import { DataRepository } from '../generators/data-generator/data-repository';
+import { expectPullAfterTheSave } from '../utils/__tests__/hold-turn.fixture';
 import { ComparisonGenerationService } from './comparison-generation.service';
 
 const ITEMS = [
@@ -20,6 +21,7 @@ describe('ComparisonGenerationService: one comparison per Work at a time', () =>
     let locks: Repository<CacheEntry>;
     let service: ComparisonGenerationService;
     let search: jest.Mock;
+    let cloneOrPull: jest.Mock;
     let stopSearching: () => void;
 
     beforeEach(async () => {
@@ -46,17 +48,19 @@ describe('ComparisonGenerationService: one comparison per Work at a time', () =>
             throw new Error('stopped by the test');
         });
 
+        cloneOrPull = jest.fn().mockResolvedValue('/tmp/work-1');
         service = new ComparisonGenerationService(
             { askJson: jest.fn().mockRejectedValue(new Error('stopped by the test')) } as any,
             { search } as any,
             { extractContent: jest.fn().mockResolvedValue(null) } as any,
-            { cloneOrPull: jest.fn().mockResolvedValue('/tmp/work-1') } as any,
+            { cloneOrPull } as any,
             { getPrompt: jest.fn(async (_key: string, fallback: string) => fallback) } as any,
             {
                 findById: jest.fn().mockResolvedValue({
                     id: 'work-1',
                     userId: 'user-1',
                     name: 'Balcony Gardens',
+                    gitProvider: 'github',
                     getRepoOwner: () => 'marie',
                     getDataRepo: () => 'balcony-gardens-data',
                 }),
@@ -67,7 +71,10 @@ describe('ComparisonGenerationService: one comparison per Work at a time', () =>
                     .fn()
                     .mockResolvedValue({ settings: { min_items_for_comparison: 2 } }),
             } as any,
-            { ensureCanEdit: jest.fn().mockResolvedValue({}) } as any,
+            {
+                ensureCanEdit: jest.fn().mockResolvedValue({}),
+                ensureCanView: jest.fn().mockResolvedValue({}),
+            } as any,
             new DistributedTaskLockService(locks),
         );
     });
@@ -88,6 +95,29 @@ describe('ComparisonGenerationService: one comparison per Work at a time', () =>
         stopSearching();
         await expect(run).rejects.toThrow('stopped by the test');
     };
+
+    type Read = [string, () => Promise<unknown>];
+    const reads: Read[] = [
+        ['the list', () => service.listComparisons('work-1', 'user-1')],
+        ['one comparison', () => service.getComparison('work-1', 'user-1', 'can-vs-hose')],
+        ['the number left', () => service.getRemainingCount('work-1', 'user-1')],
+        ['the next pair', () => service.generateNextComparison('work-1', 'user-1')],
+        [
+            'a pair somebody chose',
+            () =>
+                service.generateManualComparison('work-1', 'user-1', 'watering-can', 'garden-hose'),
+        ],
+    ];
+
+    it.each(reads)('reads %s only once the save in the same copy is done', async (_name, read) => {
+        stopSearching();
+
+        await expectPullAfterTheSave(
+            { providerId: 'github', owner: 'marie', repo: 'balcony-gardens-data' },
+            cloneOrPull,
+            read,
+        );
+    });
 
     it('refuses a second one while the first is being written, and names the reason', async () => {
         const first = service.generateNextComparison('work-1', 'user-1');

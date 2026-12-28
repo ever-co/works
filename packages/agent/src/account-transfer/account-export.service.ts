@@ -32,6 +32,7 @@ import { AgentsSkillsTasksExportService } from './agents-skills-tasks-export.ser
 import { ExportUnreadParts } from './export-unread-parts';
 import type { UnreadPlace, WorkContentPart } from './export-unread-parts';
 import { hasRepositoryRole } from '../works/repository-work-guard';
+import { readForPage } from '../utils/shared-checkout-reader.utils';
 
 /**
  * What one Work's data repo holds, as {@link AccountExportService.readWorkRepoContent}
@@ -570,89 +571,13 @@ export class AccountExportService {
             const dataRepo = dir.getDataRepo();
             const userId = dir.user?.id || dir.userId;
 
-            const dest = await this.gitFacade.cloneOrPull(
-                { owner: repoOwner, repo: dataRepo },
-                { userId, providerId: dir.gitProvider },
-            );
-
-            const data = await DataRepository.create(dest);
-            if (await data.holdsNoWorkData()) {
-                if (hasRepositoryRole(dir, 'data')) {
-                    unread.foundEmptyRepository(dir.slug);
-                }
-                return empty;
-            }
-            const owner = `Work ${dir.slug}`;
-            const readPart = <T>(
-                reading: Promise<T>,
-                fallback: T,
-                part: string,
-                place?: UnreadPlace,
-            ) => unread.readOr(missingFileIsEmpty(reading, fallback), fallback, owner, part, place);
-
-            const [items, categories, tags, collections, siteConfig, comparisons, mdTemplate] =
-                await Promise.all([
-                    readPart(data.getItems(), [], 'its items', workPart(dir.slug, 'items')),
-                    readPart(
-                        data.getCategories(),
-                        [],
-                        'its categories',
-                        workPart(dir.slug, 'categories'),
-                    ),
-                    readPart(data.getTags(), [], 'its tags', workPart(dir.slug, 'tags')),
-                    readPart(
-                        data.getCollections(),
-                        [],
-                        'its collections',
-                        workPart(dir.slug, 'collections'),
-                    ),
-                    readPart(
-                        data.getConfig(),
-                        null,
-                        'its settings',
-                        workPart(dir.slug, 'siteConfig'),
-                    ),
-                    readPart(
-                        data.getComparisons(),
-                        [],
-                        'its comparisons',
-                        workPart(dir.slug, 'comparisons'),
-                    ),
-                    readPart(
-                        data.readMarkdownTemplate(),
-                        null,
-                        'its Markdown template',
-                        workPart(dir.slug, 'markdownTemplate'),
-                    ),
-                ]);
-
-            // Build comparisons with markdown
-            const exportedComparisons: ExportedComparison[] = [];
-            for (const comp of comparisons) {
-                const md = await readPart(
-                    data.getComparisonMarkdown(comp.slug),
-                    undefined,
-                    `the text of its comparison ${comp.slug}`,
-                    { section: 'comparisons', workSlug: dir.slug, slug: comp.slug },
-                );
-                exportedComparisons.push({ ...comp, markdown: md } as ExportedComparison);
-            }
-            if (await data.holdsNoWorkData()) {
-                throw new Error(
-                    `the checkout of ${repoOwner}/${dataRepo} was removed while it was read`,
-                );
-            }
-
-            return {
-                items: items as ExportedWorkItem[],
-                categories: categories as ExportedWorkCategory[],
-                tags: tags as ExportedWorkTag[],
-                collections: collections as ExportedWorkCollection[],
-                siteConfig: siteConfig || undefined,
-                comparisons: exportedComparisons,
-                markdownTemplate:
-                    mdTemplate && (mdTemplate.header || mdTemplate.footer) ? mdTemplate : undefined,
-            };
+            const content = await readForPage({
+                git: this.gitFacade,
+                copy: { owner: repoOwner, repo: dataRepo },
+                options: { userId, providerId: dir.gitProvider },
+                read: (dest) => this.readCheckout(dir, dest, unread),
+            });
+            return content ?? empty;
         } catch (error) {
             this.logger.warn(
                 `Failed to fetch repo data for work "${dir.slug}": ${error instanceof Error ? error.message : String(error)}`,
@@ -666,6 +591,83 @@ export class AccountExportService {
             }
             return empty;
         }
+    }
+
+    /** The content in the checkout `dest`, or null when it holds none of the Work's data. */
+    private async readCheckout(
+        dir: any,
+        dest: string,
+        unread: ExportUnreadParts,
+    ): Promise<WorkRepoContent | null> {
+        const data = await DataRepository.create(dest);
+        if (await data.holdsNoWorkData()) {
+            if (hasRepositoryRole(dir, 'data')) {
+                unread.foundEmptyRepository(dir.slug);
+            }
+            return null;
+        }
+        const owner = `Work ${dir.slug}`;
+        const readPart = <T>(reading: Promise<T>, fallback: T, part: string, place?: UnreadPlace) =>
+            unread.readOr(missingFileIsEmpty(reading, fallback), fallback, owner, part, place);
+
+        const [items, categories, tags, collections, siteConfig, comparisons, mdTemplate] =
+            await Promise.all([
+                readPart(data.getItems(), [], 'its items', workPart(dir.slug, 'items')),
+                readPart(
+                    data.getCategories(),
+                    [],
+                    'its categories',
+                    workPart(dir.slug, 'categories'),
+                ),
+                readPart(data.getTags(), [], 'its tags', workPart(dir.slug, 'tags')),
+                readPart(
+                    data.getCollections(),
+                    [],
+                    'its collections',
+                    workPart(dir.slug, 'collections'),
+                ),
+                readPart(data.getConfig(), null, 'its settings', workPart(dir.slug, 'siteConfig')),
+                readPart(
+                    data.getComparisons(),
+                    [],
+                    'its comparisons',
+                    workPart(dir.slug, 'comparisons'),
+                ),
+                readPart(
+                    data.readMarkdownTemplate(),
+                    null,
+                    'its Markdown template',
+                    workPart(dir.slug, 'markdownTemplate'),
+                ),
+            ]);
+
+        // Build comparisons with markdown
+        const exportedComparisons: ExportedComparison[] = [];
+        for (const comp of comparisons) {
+            const md = await readPart(
+                data.getComparisonMarkdown(comp.slug),
+                undefined,
+                `the text of its comparison ${comp.slug}`,
+                { section: 'comparisons', workSlug: dir.slug, slug: comp.slug },
+            );
+            exportedComparisons.push({ ...comp, markdown: md } as ExportedComparison);
+        }
+        if (await data.holdsNoWorkData()) {
+            throw new Error(
+                `the checkout of ${dir.getRepoOwner()}/${dir.getDataRepo()} was removed while it was read`,
+            );
+        }
+
+        return {
+            items: items as ExportedWorkItem[],
+            categories: categories as ExportedWorkCategory[],
+            tags: tags as ExportedWorkTag[],
+            collections: collections as ExportedWorkCollection[],
+            siteConfig: siteConfig || undefined,
+            comparisons: exportedComparisons,
+            markdownTemplate:
+                mdTemplate && (mdTemplate.header || mdTemplate.footer) ? mdTemplate : undefined,
+        };
     }
 }
 

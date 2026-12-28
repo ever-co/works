@@ -6,4 +6,4 @@ export {
     graphemesFallback,
     markdownExcerpt,
     markdownToPlainText,
-} from '@ever-works/contracts';
+} from '@ever-works/contracts/domain';

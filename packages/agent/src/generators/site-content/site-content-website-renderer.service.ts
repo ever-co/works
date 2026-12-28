@@ -29,6 +29,7 @@ import {
     renderSiteConfigSource,
     type RenderablePost,
 } from './web-template.render';
+import { readInTurn } from '../../utils/shared-checkout-reader.utils';
 
 export type SiteContentRenderResult =
     | {
@@ -170,16 +171,26 @@ export class SiteContentWebsiteRendererService {
         }
 
         const workOwner = getWorkOwner(work);
-        const dataDir = await this.gitFacade.cloneOrPull(
-            {
+        const { site, posts } = await readInTurn({
+            git: this.gitFacade,
+            copy: {
                 owner: work.getRepoOwner(),
                 repo: work.getDataRepo(),
                 committer: work.resolveCommitter(user),
             },
-            { userId: workOwner.id, providerId: work.gitProvider, workId: work.id },
-        );
-        throwIfGenerationCancelled(options.signal);
-        const data = await DataRepository.create(dataDir);
+            options: { userId: workOwner.id, providerId: work.gitProvider, workId: work.id },
+            read: async (dir) => {
+                throwIfGenerationCancelled(options.signal);
+                return this.readSiteAndPosts(await DataRepository.create(dir), profile);
+            },
+        });
+        if (!site && posts.length === 0) {
+            return { skipped: 'no-content' };
+        }
+        return { profile, template: { id: template.id, branch: template.branch }, site, posts };
+    }
+
+    private async readSiteAndPosts(data: DataRepository, profile: SiteContentProfile) {
         const site = await this.readSiteContent(data);
         // A blog's posts or a website's pages. A landing page's leftover items
         // (from before it had its own generation) are not read, so they can
@@ -188,10 +199,7 @@ export class SiteContentWebsiteRendererService {
             profile === 'landing-page'
                 ? []
                 : await this.readPosts(data, site, profile === 'knowledge-base');
-        if (!site && posts.length === 0) {
-            return { skipped: 'no-content' };
-        }
-        return { profile, template: { id: template.id, branch: template.branch }, site, posts };
+        return { site, posts };
     }
 
     /** Write a prepared plan into the website repository's template branch, commit and push. */

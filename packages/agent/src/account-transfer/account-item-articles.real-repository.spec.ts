@@ -37,8 +37,14 @@ describe('An item article across an account import and the next export, in a rea
             const matrix = await git.statusMatrix({ fs, dir: repoDir });
             return matrix
                 .filter(([, head, workdir, stage]) => head !== workdir || head !== stage)
-                .map(([file]) => ({ file }));
+                .map(([file]) => ({ path: file }));
         },
+        getCurrentBranch: async (_provider: string, repoDir: string) => {
+            const branch = await git.currentBranch({ fs, dir: repoDir });
+            return branch ?? null;
+        },
+        resolveRef: (_provider: string, repoDir: string, ref: string) =>
+            git.resolveRef({ fs, dir: repoDir, ref }).catch(() => null),
         commit: (_provider: string, repoDir: string, message: string) =>
             git.commit({ fs, dir: repoDir, message, author: AUTHOR }),
         push: async () => undefined,

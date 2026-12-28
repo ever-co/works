@@ -205,10 +205,11 @@ describe('ComparisonGenerationService, a comparison saved or removed while someb
         const itemCallMayEnd = new Promise<void>((resolve) => {
             endItemCall = resolve;
         });
-        const itemCall = inTurnOnSharedCheckout(
-            dataCheckoutOf(work as never),
-            () => itemCallMayEnd,
-        );
+        let itemCall: Promise<void> = Promise.resolve();
+        jest.mocked(generateComparison).mockImplementationOnce(async () => {
+            itemCall = inTurnOnSharedCheckout(dataCheckoutOf(work as never), () => itemCallMayEnd);
+            return { comparison: comparisonOf(ATLAS_VS_GLOBE), markdown: '# Atlas vs Globe' };
+        });
 
         const comparison = service.generateManualComparison('work-1', 'owner-1', 'atlas', 'globe');
         await waitFor(() => jest.mocked(generateComparison).mock.calls.length === 1);

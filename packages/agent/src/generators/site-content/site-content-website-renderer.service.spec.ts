@@ -8,6 +8,7 @@ import type { Work } from '../../entities/work.entity';
 import type { User } from '../../entities/user.entity';
 import type { WebsiteTemplateResolverService } from '../website-generator/website-template-resolver.service';
 import { getWebsiteTemplateConfig } from '../website-generator/config/website-template.config';
+import { expectPullAfterTheSave } from '../../utils/__tests__/hold-turn.fixture';
 import { blogSiteCopy } from './__tests__/fixtures';
 import { buildBlogSiteContent, buildSiteContent } from './site-content.normalize';
 import {
@@ -160,6 +161,14 @@ describe('SiteContentWebsiteRendererService', () => {
             { name: 'Bot', email: 'bot@example.com' },
         );
         expect(gitFacade.push).toHaveBeenCalledWith({ dir: websiteDir }, expect.any(Object));
+    });
+
+    it('reads the content only once the save that writes in the same copy is done', async () => {
+        await expectPullAfterTheSave(
+            { providerId: 'github', owner: 'acme-org', repo: 'rooted-data' },
+            gitFacade.cloneOrPull,
+            () => renderer().prepare(workOf('blog'), user),
+        );
     });
 
     it('does not publish, or even parse, items a landing page kept from before', async () => {

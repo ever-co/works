@@ -246,9 +246,9 @@ describe('EverWorksOnboardingWizard — a visitor arriving with a prompt from ev
         const COMING =
             'The files you attached go into the Knowledge Base of your Work, and the first generation reads them.';
         const notes = () =>
-            screen.getAllByTestId('onboarding-prompt-note').map((note) => note.textContent);
+            screen.queryAllByTestId('onboarding-prompt-note').map((note) => note.textContent);
 
-        const startWith = async (files: { added: number; left: string[] }, left = '') => {
+        const startWith = async (files?: { added: number; left: string[] }, left = '') => {
             const hash = `prompt=Seed%20swaps&attachments=upload-1&files=body.signature${left}`;
             window.history.replaceState({}, '', `/onboarding#${hash}`);
             quickCreateWorkAction.mockResolvedValue({
@@ -302,6 +302,12 @@ describe('EverWorksOnboardingWizard — a visitor arriving with a prompt from ev
             expect(notes()).toEqual([
                 'The files you attached did not come along. Add them in the Knowledge Base of your Work once it is created.',
             ]);
+        });
+
+        it('says nothing about them when the answer to a second start does not', async () => {
+            await startWith(undefined);
+
+            expect(notes()).toEqual([]);
         });
     });
 

@@ -54,6 +54,13 @@ describe('AccountImportService', () => {
             writeItemMarkdown: jest.fn().mockResolvedValue(undefined),
             writeComparison: jest.fn().mockResolvedValue(undefined),
             writeComparisonMarkdown: jest.fn().mockResolvedValue(undefined),
+            getConfigFile: jest.fn().mockReturnValue('.works/works.yml'),
+            getMarkdownTemplateFiles: jest
+                .fn()
+                .mockReturnValue(['markdown/header.md', 'markdown/footer.md']),
+            getListFile: jest.fn((list: string) => `${list}.yml`),
+            getItemFolder: jest.fn((slug: string) => `data/${slug}`),
+            getComparisonFolder: jest.fn((slug: string) => `comparisons/${slug}`),
             ...overrides,
         };
     }
@@ -129,6 +136,7 @@ describe('AccountImportService', () => {
             // The checkout holds no commit its remote lacks unless a case says otherwise.
             getCurrentBranch: jest.fn().mockResolvedValue('main'),
             resolveRef: jest.fn().mockResolvedValue('tip-of-main'),
+            resetBranchTo: jest.fn().mockResolvedValue(undefined),
         };
         // Every plugin is registered, loaded and NOT supplementary unless a case says
         // otherwise (C-1), so the cases below keep restoring their capabilities.
@@ -2033,7 +2041,7 @@ describe('AccountImportService', () => {
                 userId: 'user-1',
                 getRepoOwner: () => 'octocat',
             });
-            mocks.gitFacade.getStatus.mockResolvedValue([{ file: 'config.json' }]);
+            mocks.gitFacade.getStatus.mockResolvedValue([{ path: '.works/works.yml' }]);
 
             const work = makeWork({
                 slug: 'a',
@@ -2153,7 +2161,7 @@ describe('AccountImportService', () => {
                 userId: 'user-1',
                 getRepoOwner: () => 'octocat',
             });
-            mocks.gitFacade.getStatus.mockResolvedValue([{ file: 'x' }]);
+            mocks.gitFacade.getStatus.mockResolvedValue([{ path: '.works/works.yml' }]);
 
             const work = makeWork({
                 slug: 'a',

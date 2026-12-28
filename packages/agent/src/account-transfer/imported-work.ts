@@ -8,15 +8,21 @@ export function fileOwnerOf(dir: Pick<ExportedWork, 'owner'>, username: string):
     return dir.owner || username;
 }
 
+/** Whether the file carries website settings for the Work. */
+export function hasSiteConfig(dir: ExportedWork): boolean {
+    return Boolean(dir.siteConfig) && Object.keys(dir.siteConfig ?? {}).length > 0;
+}
+
+/** Whether the file carries a header or a footer for the Work's README. */
+export function hasMarkdownTemplate(dir: ExportedWork): boolean {
+    return Boolean(dir.markdownTemplate?.header || dir.markdownTemplate?.footer);
+}
+
 /** Whether the file carries anything for the Work's data repository. */
 export function hasRepositoryContent(dir: ExportedWork): boolean {
     const hasItems = Boolean(dir.items?.length);
     const hasComparisons = Boolean(dir.comparisons?.length);
-    const hasSiteConfig = Boolean(dir.siteConfig) && Object.keys(dir.siteConfig ?? {}).length > 0;
-    const hasMarkdownTemplate = Boolean(
-        dir.markdownTemplate?.header || dir.markdownTemplate?.footer,
-    );
-    return hasItems || hasComparisons || hasSiteConfig || hasMarkdownTemplate;
+    return hasItems || hasComparisons || hasSiteConfig(dir) || hasMarkdownTemplate(dir);
 }
 
 /** The Work fields that tell whether anything but the import gave a Work a data repository. */

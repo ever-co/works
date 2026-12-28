@@ -1,9 +1,10 @@
 import type { StepExecutionContext, MutableItemData, FacadeOptions } from '@ever-works/plugin';
 import type { MutableGenerationContext, StandardPipelineMetrics } from '../context/index.js';
 import { BasePipelineStep } from '../base-pipeline-step.js';
-import { slugifyText } from '../utils/text.utils.js';
+import { itemSlug } from '../utils/text.utils.js';
 import { getErrorStack, sanitizeErrorForUser } from '../utils/error.utils.js';
 import { appendCustomPrompt } from '../utils/prompt.utils.js';
+import { aiFacadeWithDocuments } from '../utils/documents.utils.js';
 import { PROMPT_KEYS } from '../prompt-keys.js';
 import { z } from 'zod';
 import {
@@ -63,6 +64,11 @@ For each item, provide the following details:
 
 Generate the list of items according to the specified schema.` as const;
 
+/** What both calls do with the documents of the Work, asked only when there are some. */
+const DOCUMENTS_TASK = `## Documents of this Work
+
+The person also stored the documents in the kb-tagged block at the end of this message. They describe this Work together with the topic above, so a topic that only points to them (like "make a directory from my file") is clear when the documents say what the Work is about. Which items belong here is what the topic and the documents say together: name the items the documents list, keep to their scope, leave out what they exclude, and take the facts about an item from them.`;
+
 /**
  * Security (prompt-injection hardening): the topic name/description and featured
  * hints embedded into the understanding/generation prompts originate from
@@ -100,7 +106,8 @@ export class AiItemGenerationStep extends BasePipelineStep {
 		execContext: StepExecutionContext
 	): Promise<MutableGenerationContext> {
 		const { request, work, featuredItemHints, metrics, advancedPrompts } = context;
-		const { logger, aiFacade, promptFacade } = execContext;
+		const { logger, promptFacade } = execContext;
+		const aiFacade = aiFacadeWithDocuments(execContext, DOCUMENTS_TASK);
 		const config = request.config || {};
 
 		const facadeOptions: FacadeOptions = {
@@ -274,7 +281,7 @@ export class AiItemGenerationStep extends BasePipelineStep {
 				for (const generatedItem of result.items) {
 					try {
 						const validatedItem = parseGeneratedItem(itemDataSchema, generatedItem) as MutableItemData;
-						validatedItem.slug = slugifyText(validatedItem.name);
+						validatedItem.slug = itemSlug(validatedItem.name);
 
 						allGeneratedItems.push(validatedItem);
 					} catch {

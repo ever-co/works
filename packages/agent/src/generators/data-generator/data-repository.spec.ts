@@ -205,6 +205,40 @@ describe('DataRepository', () => {
         await fs.rm(repoDir, { recursive: true, force: true });
     });
 
+    describe('a recreate', () => {
+        let repoDir: string;
+        const fileOf = (slug: string) => path.join(repoDir, 'data', slug, `${slug}.yml`);
+
+        beforeEach(async () => {
+            repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-recreate-'));
+            for (const slug of ['atlas', 'globe']) {
+                await fs.mkdir(path.dirname(fileOf(slug)), { recursive: true });
+                await fs.writeFile(fileOf(slug), `name: ${slug}\n`);
+            }
+            await fs.writeFile(path.join(repoDir, 'tags.yml'), '[]\n');
+        });
+
+        afterEach(() => fs.rm(repoDir, { recursive: true, force: true }));
+
+        it('clears the items and the lists', async () => {
+            const repository = await DataRepository.create(repoDir);
+
+            await repository.resetFiles();
+
+            await expect(repository.getItems()).resolves.toEqual([]);
+            await expect(fs.readdir(repoDir)).resolves.not.toContain('tags.yml');
+        });
+
+        it('leaves the items it is told to keep', async () => {
+            const repository = await DataRepository.create(repoDir);
+
+            await repository.resetFiles(['atlas']);
+
+            await expect(repository.getItems()).resolves.toMatchObject([{ slug: 'atlas' }]);
+            await expect(fs.readdir(repoDir)).resolves.not.toContain('tags.yml');
+        });
+    });
+
     describe('a checkout that holds no Work data', () => {
         let repoDir: string;
 

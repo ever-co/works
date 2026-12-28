@@ -14,6 +14,8 @@ export interface ItemSlugOptions {
     readonly existing: readonly SluggedItem[];
     /** The existing items are gone, so a slug that none of the new ones takes over is free. */
     readonly isRecreate?: boolean;
+    /** The slugs of items a recreate leaves in place: these are not free. */
+    readonly saved?: ReadonlySet<string>;
 }
 
 type ItemMatch = (existing: SluggedItem, item: SluggedItem) => boolean;
@@ -35,7 +37,8 @@ const isSameSource: ItemMatch = (one, other) => {
 
 /** The item was sent with its slug, and only its name and source are new. */
 const isRenamed: ItemMatch = (existing, item) => {
-    const hasOwnSlug = slugOfItem(item) !== slugifyText(item.name ?? '');
+    const slugsOfName = [slugifyText(item.name ?? ''), baseSlugOf({ name: item.name })];
+    const hasOwnSlug = !slugsOfName.includes(slugOfItem(item));
     const description = comparableText(item.description);
     const isSameDescription = description === comparableText(existing.description);
     return hasOwnSlug && description !== '' && isSameDescription;
@@ -69,6 +72,15 @@ function baseSlugOf(item: SluggedItem): string {
     return slugifyOrHash(item.name ?? '', 'item');
 }
 
+/** `-` or nothing for a name without a Latin letter or digit: such items were stored under it once. */
+function formerSlugsOf(item: SluggedItem): string[] {
+    const slug = slugifyText(item.name ?? '');
+    if (hasLatinLetterOrDigit(slug)) {
+        return [];
+    }
+    return [slug];
+}
+
 /** The existing items by slug, and by the slug that a number was added to (`c-2` under `c`). */
 class ExistingItems {
     private readonly bySlug = new Map<string, SluggedItem>();
@@ -99,7 +111,7 @@ class ExistingItems {
         const copies = (this.variants.get(base) ?? []).filter((slug) =>
             this.isCopyFor(item, base, slug),
         );
-        const places = [base, slugOfItem(item), ...copies];
+        const places = [base, slugOfItem(item), ...formerSlugsOf(item), ...copies];
         return places.filter((slug) => slug !== '' && this.bySlug.has(slug));
     }
 
@@ -125,7 +137,7 @@ class ExistingItems {
  */
 export function assignItemSlugs(
     items: readonly SluggedItem[],
-    { existing, isRecreate = false }: ItemSlugOptions,
+    { existing, isRecreate = false, saved = new Set<string>() }: ItemSlugOptions,
 ): string[] {
     const existingItems = new ExistingItems(existing);
     const slugs = new Map<number, string>();
@@ -166,7 +178,8 @@ export function assignItemSlugs(
             if (takenBy.has(slug)) {
                 return isOpenTo(slug, item);
             }
-            return isRecreate || !existingItems.has(slug);
+            const isReplaced = isRecreate && !saved.has(slug);
+            return isReplaced || !existingItems.has(slug);
         };
         let slug = base;
         for (let number = 2; !isFree(slug); number += 1) {

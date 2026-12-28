@@ -12,6 +12,7 @@ import { CategoryIconService } from '../../services/category-icon';
 import { WorksConfigWriterService } from '../../works-config/services/works-config-writer.service';
 import { DataGeneratorService, isRepositoryNotFoundError } from './data-generator.service';
 import { DataRepository, RuntimeYamlCompatibilityError } from './data-repository';
+import type { ReadCopy } from '../../utils/shared-checkout-reader.utils';
 
 describe('DataGeneratorService runtime YAML certification', () => {
     let service: DataGeneratorService;
@@ -569,6 +570,15 @@ describe('DataGeneratorService runtime YAML certification', () => {
     });
 
     describe('refreshDataCache — kinds with no directory corpus (live e2e 2026-10-18)', () => {
+        const directoryData = () =>
+            ({
+                getConfig: jest.fn().mockResolvedValue({ company_name: 'Acme' }),
+                getCategories: jest.fn().mockResolvedValue([{}, {}]),
+                getTags: jest.fn().mockResolvedValue([]),
+                countItems: jest.fn().mockResolvedValue(3),
+                countComparisons: jest.fn().mockResolvedValue(0),
+            }) as unknown as DataRepository;
+
         it.each(['app', 'repo', 'project'])(
             'answers null for a %s Work without cloning and without a WARN',
             async (kind) => {
@@ -588,18 +598,28 @@ describe('DataGeneratorService runtime YAML certification', () => {
         it('still refreshes a directory Work (control)', async () => {
             const updateWork = jest.fn();
             (service as any).workOperations.updateWork = updateWork;
-            jest.spyOn(DataRepository, 'create').mockResolvedValue({
-                getConfig: jest.fn().mockResolvedValue({ company_name: 'Acme' }),
-                getCategories: jest.fn().mockResolvedValue([{}, {}]),
-                getTags: jest.fn().mockResolvedValue([]),
-                countItems: jest.fn().mockResolvedValue(3),
-                countComparisons: jest.fn().mockResolvedValue(0),
-            } as unknown as DataRepository);
+            jest.spyOn(DataRepository, 'create').mockResolvedValue(directoryData());
 
             await expect(
                 service.refreshDataCache({ ...work, kind: 'directory' } as unknown as Work, user),
             ).resolves.toMatchObject({ categoriesCount: 2, itemsCount: 3 });
             expect(updateWork).toHaveBeenCalledTimes(1);
+        });
+
+        it('stores nothing from a copy a run may still write in', async () => {
+            const updateWork = jest.fn();
+            (service as any).workOperations.updateWork = updateWork;
+            jest.spyOn(DataRepository, 'create').mockResolvedValue(directoryData());
+            const readAsItIs: ReadCopy = ({ read }) => read('/tmp/field-notes-data', false);
+
+            await expect(
+                service.refreshDataCache(
+                    { ...work, kind: 'directory' } as unknown as Work,
+                    user,
+                    readAsItIs,
+                ),
+            ).resolves.toBeNull();
+            expect(updateWork).not.toHaveBeenCalled();
         });
     });
 });

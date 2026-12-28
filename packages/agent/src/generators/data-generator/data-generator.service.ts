@@ -64,6 +64,12 @@ import type { ResolvedWorksConfig } from '@src/works-config/services/works-confi
 import { redactSecrets } from '../../utils/secret-scan';
 import { commitAndPushChange } from '../../utils/git-push.utils';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../../utils/shared-checkout.utils';
+import {
+    pullAndRead,
+    readForPage,
+    readInTurn,
+    type ReadCopy,
+} from '../../utils/shared-checkout-reader.utils';
 import { PullRequestGateService } from '../../policy/pull-request-gate.service';
 import { SiteContentGeneratorService } from '../site-content/site-content-generator.service';
 import { isSiteContentProfile, resolveGenerationProfile } from '../site-content/generation-profile';
@@ -71,6 +77,7 @@ import { readEntriesPerRun, type EntriesPerRunSource } from '../site-content/ent
 import { SITE_CONTENT_OUTPUT_KEY, type SiteContent } from '../site-content/site-content.types';
 import { STORE_DATA_CONFIG, withStoreCatalogBrief, withStorePrices } from './store-catalog';
 import { assignItemSlugs, slugOfItem } from './item-slugs';
+import { keepSavedEntries, keepSavedSettings, savedItemSlugs } from './saved-meanwhile';
 import { indexRelationTargets, mergeItemRelations, withItemRelations } from './item-relations';
 
 const PARALLEL_WRITE_CONCURRENCY = 10;
@@ -216,6 +223,23 @@ type WebsiteSettingsChange = {
     aiChat?: DirectoryChatConfig;
 };
 
+/** What a sync brings from its source into the data repository a Work has. */
+type ImportedDataUpdate = {
+    items: ItemData[];
+    categories: Identifiable[];
+    tags: Identifiable[];
+    collections?: Identifiable[];
+    config?: Record<string, any>;
+    worksConfig?: ResolvedWorksConfig | null;
+    /** The source's `site.yml` rebuilt for the Work (a content kind only; `readImportedDataRepositoryContent`). */
+    siteContent?: SiteContent | null;
+};
+
+type ImportedDataUpdateOptions = {
+    updateWithPullRequest: boolean;
+    commitMessage?: string;
+};
+
 /** The change was already in the data repository: there is nothing to commit. */
 class NothingToCommitError extends Error {}
 
@@ -286,6 +310,59 @@ export type InitializeResult =
           hasExistingItems?: boolean;
           warnings?: string[];
       };
+
+/** What a Work's data repository holds. */
+type StoredData = {
+    existingItems: ItemData[];
+    existingCategories: Category[];
+    existingTags: Tag[];
+    existingCollections: Collection[];
+    existingReferences: ReferenceEntry[];
+    existingConfig: (IDataConfig & EntriesPerRunSource) | null;
+    hasSiteContent?: boolean;
+    /** The repository could not be read, so this is not what it holds. */
+    isUnread?: boolean;
+};
+
+const nothingStored = (): StoredData => ({
+    existingItems: [],
+    existingCategories: [],
+    existingTags: [],
+    existingCollections: [],
+    existingReferences: [],
+    existingConfig: null,
+});
+
+/** A run whose pipeline has answered, on its way into the data repository. */
+type GenerationRun = {
+    work: Work;
+    user: User;
+    dto: CreateItemsGeneratorDto;
+    pipelineResult: PipelineResult;
+    siteContent: object | null;
+    /** What the run builds on: nothing for a recreate. */
+    existingData: StoredData;
+    /** What the repository held when the run started, whatever the run builds on. */
+    before: StoredData;
+    existed: boolean;
+    categories: Category[];
+    collections: Collection[];
+    createdRepository: GitRepository;
+    warnings?: string[];
+    worksConfig?: ResolvedWorksConfig | null;
+    throwIfCancelled: () => void;
+};
+
+/** What a run wrote, committed and pushed. */
+type WrittenGeneration = {
+    success: true;
+    newBranchName: string | null;
+    defaultBranch: string | null;
+    prTitle: string;
+    prBody: string;
+    mayOpenPullRequest: boolean;
+    stats: GenerationStats;
+};
 
 type UpdateMarkdownTemplateResult = {
     updated: boolean;
@@ -404,15 +481,8 @@ export class DataGeneratorService {
 
         const throwIfCancelled = () => throwIfGenerationCancelled(options?.signal);
 
-        let existingData = {
-            existingItems: [],
-            existingCategories: [],
-            existingTags: [],
-            existingCollections: [],
-            existingReferences: [],
-            existingConfig: null,
-        };
-        let existingItemsBeforeGeneration: ItemData[] = [];
+        let existingData = nothingStored();
+        let before = existingData;
         // The data repository's `.works/works.yml` as it stood before this run
         // (a recreate reads it too, though it then generates from nothing).
         let storedWorksConfig: EntriesPerRunSource | null = null;
@@ -425,14 +495,16 @@ export class DataGeneratorService {
                 existingData = await this.getExistingData(work, user, {
                     requireRuntimeCompatibility: true,
                 });
-                existingItemsBeforeGeneration = existingData.existingItems;
+                before = existingData;
                 storedWorksConfig = existingData.existingConfig;
             } else if (createItemsGeneratorDto.generation_method === GenerationMethod.RECREATE) {
                 // Recreate intentionally replaces the old corpus, so retain
                 // tolerant reads here to keep it available as a repair path.
-                const previous = await this.getExistingData(work, user);
-                existingItemsBeforeGeneration = previous.existingItems;
-                storedWorksConfig = previous.existingConfig;
+                before = await this.getExistingData(work, user);
+                storedWorksConfig = before.existingConfig;
+            } else {
+                // A works_config import or re-sync has no generation method and builds on nothing.
+                before = await this.getExistingData(work, user);
             }
         } catch (error) {
             this.logger.error('Data repository failed runtime YAML certification', error);
@@ -449,8 +521,7 @@ export class DataGeneratorService {
         // a content kind) is what makes a run an update — so update-with-PR and the
         // README/LICENSE/template preservation apply to it as to an items run.
         const existed =
-            existingData.existingItems.length > 0 ||
-            (existingData as { hasSiteContent?: boolean }).hasSiteContent === true;
+            existingData.existingItems.length > 0 || existingData.hasSiteContent === true;
 
         const logCollector = options?.logCollector;
 
@@ -461,10 +532,10 @@ export class DataGeneratorService {
         const profile = resolveGenerationProfile(work.kind);
         let entriesPerRun: number | undefined;
         if (isSiteContentProfile(profile)) {
-            // A works_config import or re-sync runs without a generation method,
-            // so nothing above read the stored file; the rule still needs it.
+            // A works_config import or re-sync runs without a generation method;
+            // the rule still needs the stored file.
             if (options?.worksConfig && !createItemsGeneratorDto.generation_method) {
-                storedWorksConfig = (await this.getExistingData(work, user)).existingConfig;
+                storedWorksConfig = before.existingConfig;
             }
             entriesPerRun = readEntriesPerRun(
                 profile,
@@ -573,8 +644,6 @@ export class DataGeneratorService {
             tags: newTags,
             collections: newCollections,
         } = pipelineResult.outputs;
-        const { existingCategories, existingTags, existingCollections } = existingData;
-        const existingReferences = existingData.existingReferences;
 
         this.logger.debug(
             `Generated ${newCategories.length} categories, ${newItems.length} items, ${newTags.length} tags, ${newCollections.length} collections.`,
@@ -582,10 +651,7 @@ export class DataGeneratorService {
 
         const description = `machine-readable data for ${work.slug}`;
 
-        // Use work owner's credentials (they set up the repos)
-        // but use current user as committer for attribution
         const workOwner = this.getWorkOwner(work);
-        const committer = work.resolveCommitter(user);
         const owner = work.getRepoOwner();
         const repo = work.getDataRepo();
 
@@ -614,6 +680,151 @@ export class DataGeneratorService {
         this.logger.log(`Successfully created repository: ${createdRepository.fullName}`);
         await this.recordDataRepository(work, createdRepository);
         throwIfCancelled();
+
+        const mergedCategories = this.merge(existingData.existingCategories, [
+            ...newCategories,
+        ]) as Category[];
+        const mergedCollections = this.merge(existingData.existingCollections, [
+            ...newCollections,
+        ]) as Collection[];
+
+        // Auto-generate SVG icons for any category/collection that
+        // doesn't already have one. Opt-out via pluginConfig flag.
+        const facadeOptions: FacadeOptions = { userId: user.id, workId: work.id };
+        const enrichedCategories = await this.maybeEnrichCategoryIcons(
+            mergedCategories,
+            createItemsGeneratorDto,
+            facadeOptions,
+        );
+        const enrichedCollections = await this.maybeEnrichCollectionIcons(
+            mergedCollections,
+            createItemsGeneratorDto,
+            facadeOptions,
+        );
+
+        // Everything the AI answers is there: from the pull to the push the run has the Work's turn
+        // on the shared copy, so no save of the Work comes in between.
+        const written = await inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
+            this.writeGeneration({
+                work,
+                user,
+                dto: createItemsGeneratorDto,
+                pipelineResult,
+                siteContent,
+                existingData,
+                before,
+                existed,
+                categories: enrichedCategories,
+                collections: enrichedCollections,
+                createdRepository,
+                warnings,
+                worksConfig: options?.worksConfig,
+                throwIfCancelled,
+            }),
+        );
+        if (written.success === false) {
+            return written;
+        }
+        const { newBranchName, defaultBranch, prTitle, prBody, stats } = written;
+
+        try {
+            // Refresh the denormalised cache columns (counts + parsed
+            // config) so the Overview / Generator dashboard tabs can
+            // render straight from Postgres on the next page load,
+            // without re-cloning the data repo we just pushed to.
+            await this.refreshDataCache(work, user);
+
+            // Persist domain type if detected and not manually set
+            if (pipelineResult.outputs.domainAnalysis && !work.domainTypeManuallySet) {
+                await this.workOperations.updateWork(work.id, {
+                    domainType: pipelineResult.outputs.domainAnalysis.domain_type,
+                    domainTypeConfidence: pipelineResult.outputs.domainAnalysis.confidence,
+                });
+            }
+
+            let prUpdate: PRUpdate | null = null;
+
+            // create PR if we are in update mode and branch was created
+            if (newBranchName && defaultBranch && written.mayOpenPullRequest) {
+                const pr = await this.gitFacade.createPullRequest(
+                    {
+                        owner: work.getRepoOwner(),
+                        repo: repo,
+                        head: newBranchName,
+                        base: defaultBranch,
+                        title: prTitle,
+                        body: prBody,
+                    },
+                    {
+                        userId: workOwner.id,
+                        providerId: work.gitProvider,
+                        workId: work.id,
+                    },
+                );
+
+                prUpdate = {
+                    branch: newBranchName,
+                    title: prTitle,
+                    body: prBody,
+                    number: pr.number,
+                    url: pr.url,
+                };
+
+                // Save PR details to the work
+                await this.workOperations.updateLastPullRequest(work.id, {
+                    data: {
+                        branch: newBranchName,
+                        title: prTitle,
+                        body: prBody,
+                        number: pr.number,
+                        url: pr.url,
+                    },
+                });
+
+                this.logger.log(
+                    `Successfully created and pushed data repository - created PR ${newBranchName} to ${defaultBranch}`,
+                );
+            } else {
+                this.logger.log(
+                    `Successfully created and pushed data repository - initialized with ${newItems.length} items.`,
+                );
+            }
+
+            const result: InitializeResult = {
+                success: true,
+                prUpdate,
+                stats,
+                hasExistingItems: existed,
+                warnings,
+            };
+            if (siteContent) {
+                result.siteContentWritten = true;
+            }
+            return result;
+        } catch (err) {
+            this.logger.error('Failed to initialize data repository', err);
+            return this.generationFailure(err, warnings);
+        }
+    }
+
+    /**
+     * Writes what a run made into the shared copy of the Work's data repository, commits and pushes
+     * it, in the Work's turn. The repository is read again first: what somebody saved while the AI
+     * was at work stays as they left it.
+     */
+    private async writeGeneration(
+        run: GenerationRun,
+    ): Promise<WrittenGeneration | Extract<InitializeResult, { success: false }>> {
+        const { work, user, pipelineResult, siteContent, existingData, before, existed } = run;
+        const { createdRepository, warnings, throwIfCancelled } = run;
+        const createItemsGeneratorDto = run.dto;
+        const { items: newItems, tags: newTags } = pipelineResult.outputs;
+
+        // Use work owner's credentials (they set up the repos)
+        // but use current user as committer for attribution
+        const workOwner = this.getWorkOwner(work);
+        const committer = work.resolveCommitter(user);
+        const repo = work.getDataRepo();
 
         // Cloning repository
         let dest: string;
@@ -667,6 +878,10 @@ export class DataGeneratorService {
             await data.ensureWorksExist();
             await data.ensureDefaultConfig();
 
+            // Without a reading of the run's start to compare with, nothing counts as saved since.
+            const now = before.isUnread ? before : await this.readStored(data, before);
+            const savedItems = savedItemSlugs(before.existingItems, now.existingItems);
+
             // Name of the new branch if we are in update mode
             let newBranchName: string | null = null;
 
@@ -714,38 +929,39 @@ export class DataGeneratorService {
             // Clear files if we are recreating
             if (isRecreate) {
                 this.logger.log('Recreating repository, clearing existing files');
-                await data.resetFiles();
+                const keptItems = now.existingItems.filter((item) =>
+                    savedItems.has(slugOfItem(item)),
+                );
+                await data.resetFiles(keptItems.map((item) => item.slug!));
             }
 
-            const mergedCategories = this.merge(existingCategories, [
-                ...newCategories,
-            ]) as Category[];
-            const mergedCollections = this.merge(existingCollections, [
-                ...newCollections,
-            ]) as Collection[];
-
-            // Auto-generate SVG icons for any category/collection that
-            // doesn't already have one. Opt-out via pluginConfig flag.
-            const facadeOptions: FacadeOptions = { userId: user.id, workId: work.id };
-            const enrichedCategories = await this.maybeEnrichCategoryIcons(
-                mergedCategories,
-                createItemsGeneratorDto,
-                facadeOptions,
-            );
-            const enrichedCollections = await this.maybeEnrichCollectionIcons(
-                mergedCollections,
-                createItemsGeneratorDto,
-                facadeOptions,
-            );
-
             const promises = [
-                data.writeCategories(enrichedCategories),
-                data.writeTags(this.merge(existingTags, [...newTags])),
-                data.writeCollections(enrichedCollections),
+                data.writeCategories(
+                    keepSavedEntries(
+                        run.categories,
+                        before.existingCategories,
+                        now.existingCategories,
+                    ),
+                ),
+                data.writeTags(
+                    keepSavedEntries(
+                        this.merge(existingData.existingTags, [...newTags]),
+                        before.existingTags,
+                        now.existingTags,
+                    ),
+                ),
+                data.writeCollections(
+                    keepSavedEntries(
+                        run.collections,
+                        before.existingCollections,
+                        now.existingCollections,
+                    ),
+                ),
             ];
 
             const generatedReferences = this.extractPipelineReferences(pipelineResult);
             if (generatedReferences.length > 0) {
+                const { existingReferences } = isUpdate ? now : existingData;
                 promises.push(
                     data.writeReferences(mergeReferences(existingReferences, generatedReferences)),
                 );
@@ -811,11 +1027,17 @@ export class DataGeneratorService {
                 work,
                 dataRepository: data,
                 request: createItemsGeneratorDto,
-                importedWorksConfig: options?.worksConfig,
+                importedWorksConfig: run.worksConfig,
                 initialPrompt:
                     existingData.existingConfig?.metadata?.initial_prompt ??
                     createItemsGeneratorDto.prompt,
             });
+            await this.keepSettingsSavedMeanwhile(
+                work,
+                data.dir,
+                before.existingConfig,
+                now.existingConfig,
+            );
             throwIfCancelled();
 
             // Commit changes
@@ -833,12 +1055,14 @@ export class DataGeneratorService {
             // Items already have markdown from pipeline - write to disk
             this.logger.debug(`Writing ${newItems.length} items to disk...`);
 
+            const existingItems = isUpdate ? now.existingItems : existingData.existingItems;
             const existingItemsBySlug = new Map(
-                (existingData.existingItems || []).map((item) => [slugOfItem(item), item] as const),
+                existingItems.map((item) => [slugOfItem(item), item] as const),
             );
             const itemSlugs = assignItemSlugs(newItems, {
-                existing: existingItemsBeforeGeneration ?? [],
+                existing: [...before.existingItems, ...now.existingItems],
                 isRecreate,
+                saved: savedItems,
             });
 
             // A `price` is written for a store's products only (`withStorePrices`
@@ -849,13 +1073,13 @@ export class DataGeneratorService {
             // An `item` relation may point at any item the Work has after this
             // run: the existing ones (none on a recreate) and the generated ones.
             const relationTargets = indexRelationTargets([
-                ...(existingData.existingItems || []),
+                ...existingItems,
                 ...newItems.map((item, index) => ({ name: item.name, slug: itemSlugs[index] })),
             ]);
 
             // Prepare items with slugs and count new vs updated
             // Create mutable copies since pipeline returns readonly items
-            const itemsWithSlugs: ItemData[] = newItems.map((item, index) => {
+            const generatedItems: ItemData[] = newItems.map((item, index) => {
                 const slug = itemSlugs[index];
                 const existingItem = existingItemsBySlug.get(slug);
                 // Create mutable copies of arrays from readonly source
@@ -897,6 +1121,7 @@ export class DataGeneratorService {
                 });
                 return withItemRelations(mutableItem, relations);
             });
+            const itemsWithSlugs = generatedItems.filter((item) => !savedItems.has(item.slug!));
 
             const newItemsCount = itemsWithSlugs.filter(
                 (item) => !existingItemsBySlug.has(item.slug!),
@@ -910,10 +1135,11 @@ export class DataGeneratorService {
                 slug: item.slug,
             }));
 
-            if (isRecreate && existingItemsBeforeGeneration.length > 0) {
+            if (isRecreate && before.existingItems.length > 0) {
                 const generatedSlugSet = new Set(itemsWithSlugs.map((item) => item.slug!));
-                const removedEntries = existingItemsBeforeGeneration
+                const removedEntries = before.existingItems
                     .filter((item) => !generatedSlugSet.has(slugOfItem(item)))
+                    .filter((item) => !savedItems.has(slugOfItem(item)))
                     .map((item): WorkHistoryChangeEntry => ({
                         entityType: 'item',
                         action: 'removed',
@@ -936,7 +1162,7 @@ export class DataGeneratorService {
             throwIfCancelled();
 
             // Batch commit all items at once
-            if (newItems.length > 0) {
+            if (itemsWithSlugs.length > 0) {
                 await this.gitFacade.addAll(provider, data.dir);
                 const commitMessage =
                     newItemsCount > 0
@@ -950,7 +1176,7 @@ export class DataGeneratorService {
                     work.resolveCommitter(user),
                 );
 
-                this.logger.debug(`Batch committed ${newItems.length} items`);
+                this.logger.debug(`Batch committed ${itemsWithSlugs.length} items`);
             }
 
             // Push changes
@@ -975,20 +1201,6 @@ export class DataGeneratorService {
                 await this.workOperations.updateWork(work.id, { itemsCount });
             }
 
-            // Refresh the denormalised cache columns (counts + parsed
-            // config) so the Overview / Generator dashboard tabs can
-            // render straight from Postgres on the next page load,
-            // without re-cloning the data repo we just pushed to.
-            await this.refreshDataCache(work, user);
-
-            // Persist domain type if detected and not manually set
-            if (pipelineResult.outputs.domainAnalysis && !work.domainTypeManuallySet) {
-                await this.workOperations.updateWork(work.id, {
-                    domainType: pipelineResult.outputs.domainAnalysis.domain_type,
-                    domainTypeConfidence: pipelineResult.outputs.domainAnalysis.confidence,
-                });
-            }
-
             const stats: GenerationStats = {
                 newItemsCount,
                 updatedItemsCount,
@@ -997,76 +1209,80 @@ export class DataGeneratorService {
                 changelog: buildWorkChangelog(changelogEntries),
             };
 
-            let prUpdate: PRUpdate | null = null;
+            // The gate runs in the copy, so it needs the run's branch to be the one checked out.
+            const needsPullRequest = newBranchName !== null && defaultBranch !== null;
+            const mayOpenPullRequest = needsPullRequest && (await this.prAllowed(work, dest));
 
-            // create PR if we are in update mode and branch was created
-            if (newBranchName && defaultBranch && (await this.prAllowed(work, dest))) {
-                const pr = await this.gitFacade.createPullRequest(
-                    {
-                        owner: work.getRepoOwner(),
-                        repo: repo,
-                        head: newBranchName,
-                        base: defaultBranch,
-                        title: prTitle,
-                        body: prBody,
-                    },
-                    {
-                        userId: workOwner.id,
-                        providerId: work.gitProvider,
-                        workId: work.id,
-                    },
-                );
-
-                prUpdate = {
-                    branch: newBranchName,
-                    title: prTitle,
-                    body: prBody,
-                    number: pr.number,
-                    url: pr.url,
-                };
-
-                // Save PR details to the work
-                await this.workOperations.updateLastPullRequest(work.id, {
-                    data: {
-                        branch: newBranchName,
-                        title: prTitle,
-                        body: prBody,
-                        number: pr.number,
-                        url: pr.url,
-                    },
-                });
-
-                this.logger.log(
-                    `Successfully created and pushed data repository - created PR ${newBranchName} to ${defaultBranch}`,
-                );
-            } else {
-                this.logger.log(
-                    `Successfully created and pushed data repository - initialized with ${newItems.length} items.`,
-                );
-            }
-
-            const result: InitializeResult = {
+            return {
                 success: true,
-                prUpdate,
+                newBranchName,
+                defaultBranch,
+                prTitle,
+                prBody,
+                mayOpenPullRequest,
                 stats,
-                hasExistingItems: existed,
-                warnings,
             };
-            if (siteContent) {
-                result.siteContentWritten = true;
-            }
-            return result;
         } catch (err) {
             this.logger.error('Failed to initialize data repository', err);
-            return {
-                success: false,
-                error: {
-                    code: 'GENERATION_FAILED' as const,
-                    message: 'Failed to complete data repository initialization',
-                    cause: err instanceof Error ? err : new Error(String(err)),
-                },
-                warnings,
-            };
+            return this.generationFailure(err, warnings);
+        }
+    }
+
+    private generationFailure(
+        error: unknown,
+        warnings?: string[],
+    ): Extract<InitializeResult, { success: false }> {
+        return {
+            success: false,
+            error: {
+                code: 'GENERATION_FAILED',
+                message: 'Failed to complete data repository initialization',
+                cause: error instanceof Error ? error : new Error(String(error)),
+            },
+            warnings,
+        };
+    }
+
+    /** What the copy holds as it stands; `otherwise` has the answer for a file that can't be read. */
+    private async readStored(data: DataRepository, otherwise: StoredData): Promise<StoredData> {
+        const [categories, tags, collections, references, items, config] = await Promise.all([
+            data.getCategories().catch(() => otherwise.existingCategories),
+            data.getTags().catch(() => otherwise.existingTags),
+            data.getCollections().catch(() => otherwise.existingCollections),
+            data.getReferences().catch(() => otherwise.existingReferences),
+            data.getItems().catch(() => otherwise.existingItems),
+            data.getConfig().catch(() => otherwise.existingConfig),
+        ]);
+        return {
+            existingItems: items,
+            existingCategories: categories,
+            existingTags: tags,
+            existingCollections: collections,
+            existingReferences: references,
+            existingConfig: config,
+        };
+    }
+
+    /**
+     * Puts back the settings somebody saved while a run was at work: the run writes `works.yml` from
+     * the Work as it was when the run started.
+     */
+    private async keepSettingsSavedMeanwhile(
+        work: Work,
+        dir: string,
+        before: IDataConfig | null,
+        now: IDataConfig | null,
+    ): Promise<void> {
+        if (!before || !now) {
+            return;
+        }
+        // The writer of `works.yml` goes past the copy's `DataRepository`, which has the settings
+        // from before in memory.
+        const data = await DataRepository.create(dir, getWorkDefaultDataConfig(work));
+        const written = await data.getConfig();
+        const kept = keepSavedSettings(written, before, now);
+        if (!isDeepStrictEqual(kept, written)) {
+            await data.writeConfig(kept);
         }
     }
 
@@ -1197,17 +1413,20 @@ export class DataGeneratorService {
      */
 
     async getItems(work: Work, user: User, options: { failWhenUnreadable?: boolean } = {}) {
-        return (await this.getExistingData(work, user, options)).existingItems;
+        const stored = await this.getExistingData(work, user, {
+            ...options,
+            readCopy: readForPage,
+        });
+        return stored.existingItems;
     }
 
     async getCategoriesTags(work: Work, user: User) {
-        const data = await this.repositoryData(work, user);
-
-        const [categories, tags, collections] = await Promise.all([
-            data.getCategories(),
-            data.getTags(),
-            data.getCollections(),
-        ]);
+        const [categories, tags, collections] = await this.readRepository(
+            readForPage,
+            work,
+            user,
+            (data) => Promise.all([data.getCategories(), data.getTags(), data.getCollections()]),
+        );
 
         return {
             categories,
@@ -1331,14 +1550,18 @@ export class DataGeneratorService {
     }
 
     async count(work: Work, user: User) {
-        const data = await this.repositoryData(work, user);
-
-        const [categories, tags, items, comparisons] = await Promise.allSettled([
-            data.getCategories(),
-            data.getTags(),
-            data.countItems(),
-            data.countComparisons(),
-        ]);
+        const [categories, tags, items, comparisons] = await this.readRepository(
+            readForPage,
+            work,
+            user,
+            (data) =>
+                Promise.allSettled([
+                    data.getCategories(),
+                    data.getTags(),
+                    data.countItems(),
+                    data.countComparisons(),
+                ]),
+        );
 
         const getArrayCount = <T>(
             result: PromiseSettledResult<T[]>,
@@ -1379,8 +1602,7 @@ export class DataGeneratorService {
     }
 
     async getConfig(work: Work, user: User) {
-        const data = await this.repositoryData(work, user);
-        return data.getConfig();
+        return this.readRepository(readForPage, work, user, (data) => data.getConfig());
     }
 
     /**
@@ -1400,8 +1622,15 @@ export class DataGeneratorService {
      * read paths must still tolerate NULL columns (e.g. a brand-new
      * Work whose data repo doesn't exist yet, or a transient git
      * outage). Returns `null` in that case.
+     *
+     * A page (`readForPage`) that would wait too long for its turn gets
+     * `null` too: what a copy holds in the middle of a write is not stored.
      */
-    async refreshDataCache(work: Work, user: User): Promise<RefreshedDataCache | null> {
+    async refreshDataCache(
+        work: Work,
+        user: User,
+        readCopy: ReadCopy = readInTurn,
+    ): Promise<RefreshedDataCache | null> {
         // An App, Repository or Project Work has no directory data repository: its
         // Work Repository is a code repository (or none at all), so cloning it as a
         // directory corpus can only 404 or misread a human's source tree. Answer the
@@ -1411,16 +1640,28 @@ export class DataGeneratorService {
             return null;
         }
         try {
-            const data = await this.repositoryData(work, user);
-
+            const stored = await this.readRepository(
+                readCopy,
+                work,
+                user,
+                async (data, isUpToDate) => {
+                    if (!isUpToDate) {
+                        return null;
+                    }
+                    return Promise.allSettled([
+                        data.getConfig(),
+                        data.getCategories(),
+                        data.getTags(),
+                        data.countItems(),
+                        data.countComparisons(),
+                    ]);
+                },
+            );
+            if (!stored) {
+                return null;
+            }
             const [configResult, categoriesResult, tagsResult, itemsResult, comparisonsResult] =
-                await Promise.allSettled([
-                    data.getConfig(),
-                    data.getCategories(),
-                    data.getTags(),
-                    data.countItems(),
-                    data.countComparisons(),
-                ]);
+                stored;
 
             const configCache = configResult.status === 'fulfilled' ? configResult.value : null;
             const categoriesCount =
@@ -1466,7 +1707,7 @@ export class DataGeneratorService {
 
     /**
      * Returns a lightweight snapshot of the data repository for sync purposes.
-     * Uses the shared repositoryData() helper to respect cloning/pulling patterns.
+     * Uses the shared readRepository() helper to respect cloning/pulling patterns.
      *
      * `itemsCount` is the repository's item directories, counted without
      * parsing a single item, so the sync stores the real count of a Work whose
@@ -1476,13 +1717,17 @@ export class DataGeneratorService {
      * sync then leaves the stored count alone.
      */
     async getDataSyncSnapshot(work: Work, user: User) {
-        const data = await this.repositoryData(work, user);
-
-        const [itemsCount, config, markdownTemplate] = await Promise.all([
-            this.countDataRepositoryItems(data, work),
-            data.getConfig().catch(() => null),
-            data.readMarkdownTemplate().catch(() => null),
-        ]);
+        const [itemsCount, config, markdownTemplate] = await this.readRepository(
+            readForPage,
+            work,
+            user,
+            (data) =>
+                Promise.all([
+                    this.countDataRepositoryItems(data, work),
+                    data.getConfig().catch(() => null),
+                    data.readMarkdownTemplate().catch(() => null),
+                ]),
+        );
 
         return {
             itemsCount,
@@ -1555,7 +1800,12 @@ export class DataGeneratorService {
         await this.refreshDataCache(work, user);
     }
 
-    private async repositoryData(work: Work, user: User) {
+    private async readRepository<T>(
+        readCopy: ReadCopy,
+        work: Work,
+        user: User,
+        read: (data: DataRepository, isUpToDate: boolean) => Promise<T>,
+    ): Promise<T> {
         assertWorkHasRepository(work);
         // Use work owner's credentials (they set up the repos)
         const workOwner = this.getWorkOwner(work);
@@ -1563,22 +1813,19 @@ export class DataGeneratorService {
 
         const repo = work.getDataRepo();
 
-        const dest = await this.gitFacade.cloneOrPull(
-            {
-                owner: work.getRepoOwner(),
-                repo,
-                committer,
-            },
-            {
+        return readCopy({
+            git: this.gitFacade,
+            copy: { owner: work.getRepoOwner(), repo, committer },
+            options: {
                 userId: workOwner.id,
                 providerId: work.gitProvider,
                 workId: work.id,
             },
-        );
-
-        const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
-
-        return data;
+            read: async (dir, isUpToDate) => {
+                const data = await DataRepository.create(dir, getWorkDefaultDataConfig(work));
+                return read(data, isUpToDate);
+            },
+        });
     }
 
     /**
@@ -1800,8 +2047,12 @@ export class DataGeneratorService {
     private async getExistingData(
         work: Work,
         user: User,
-        options: { requireRuntimeCompatibility?: boolean; failWhenUnreadable?: boolean } = {},
-    ) {
+        options: {
+            requireRuntimeCompatibility?: boolean;
+            failWhenUnreadable?: boolean;
+            readCopy?: ReadCopy;
+        } = {},
+    ): Promise<StoredData> {
         const workOwner = this.getWorkOwner(work);
         const committer = work.resolveCommitter(user);
         const repo = work.getDataRepo();
@@ -1820,12 +2071,14 @@ export class DataGeneratorService {
                     `Work "${work.slug}" has no repository (kind "${work.kind}") — there is no data repository to read.`,
                 );
             }
-            let dest: string;
+            const readCopy = options.readCopy ?? readInTurn;
             try {
-                dest = await this.gitFacade.cloneOrPull(
-                    { owner: work.getRepoOwner(), repo, committer },
-                    gitOptions,
-                );
+                return await readCopy({
+                    git: this.gitFacade,
+                    copy: { owner: work.getRepoOwner(), repo, committer },
+                    options: gitOptions,
+                    read: (dir) => this.readExistingData(work, dir, options),
+                });
             } catch (cloneError) {
                 if (
                     await this.isAbsentRepository(cloneError, work.getRepoOwner(), repo, gitOptions)
@@ -1833,71 +2086,48 @@ export class DataGeneratorService {
                     this.logger.log(
                         `Data repository ${work.getRepoOwner()}/${repo} does not exist yet; generating without existing data`,
                     );
-                    return {
-                        existingItems: [],
-                        existingCategories: [],
-                        existingTags: [],
-                        existingCollections: [],
-                        existingReferences: [],
-                        existingConfig: null,
-                    };
+                    return nothingStored();
                 }
                 throw cloneError;
             }
-            const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
-
-            if (options.requireRuntimeCompatibility) {
-                await data.assertRuntimeCompatible();
-            }
-
-            const [categories, tags, collections, references, existingItems, config] =
-                await Promise.all([
-                    data.getCategories().catch(() => []),
-                    data.getTags().catch(() => []),
-                    data.getCollections().catch(() => []),
-                    data.getReferences().catch(() => []),
-                    data.getItems().catch(() => []),
-                    data.getConfig().catch(() => null),
-                ]);
-
-            // A content kind writes its copy on an update run when `site.yml`
-            // is missing (or no longer parses). Never read for a directory.
-            const hasSiteContent = isSiteContentProfile(resolveGenerationProfile(work.kind))
-                ? await data.getSiteContent().then(
-                      (site) => site !== null,
-                      (error: unknown) => {
-                          // Treated as missing so this run writes a fresh copy over it.
-                          this.logger.warn(
-                              `${SITE_CONTENT_FILE} of "${work.slug}" cannot be read, so this run ` +
-                                  `rewrites it: ${error instanceof Error ? error.message : String(error)}`,
-                          );
-                          return false;
-                      },
-                  )
-                : undefined;
-
-            return {
-                existingItems,
-                existingCategories: categories,
-                existingTags: tags,
-                existingCollections: collections,
-                existingReferences: references,
-                existingConfig: config,
-                hasSiteContent,
-            };
         } catch (error) {
             if (options.requireRuntimeCompatibility || options.failWhenUnreadable) {
                 throw error;
             }
-            return {
-                existingItems: [],
-                existingCategories: [],
-                existingTags: [],
-                existingCollections: [],
-                existingReferences: [],
-                existingConfig: null,
-            };
+            return { ...nothingStored(), isUnread: true };
         }
+    }
+
+    private async readExistingData(
+        work: Work,
+        dir: string,
+        options: { requireRuntimeCompatibility?: boolean },
+    ): Promise<StoredData> {
+        const data = await DataRepository.create(dir, getWorkDefaultDataConfig(work));
+
+        if (options.requireRuntimeCompatibility) {
+            await data.assertRuntimeCompatible();
+        }
+
+        const stored = await this.readStored(data, nothingStored());
+
+        // A content kind writes its copy on an update run when `site.yml`
+        // is missing (or no longer parses). Never read for a directory.
+        const hasSiteContent = isSiteContentProfile(resolveGenerationProfile(work.kind))
+            ? await data.getSiteContent().then(
+                  (site) => site !== null,
+                  (error: unknown) => {
+                      // Treated as missing so this run writes a fresh copy over it.
+                      this.logger.warn(
+                          `${SITE_CONTENT_FILE} of "${work.slug}" cannot be read, so this run ` +
+                              `rewrites it: ${error instanceof Error ? error.message : String(error)}`,
+                      );
+                      return false;
+                  },
+              )
+            : undefined;
+
+        return { ...stored, hasSiteContent };
     }
 
     /**
@@ -2450,20 +2680,21 @@ export class DataGeneratorService {
     async updateWithImportedData(
         work: Work,
         user: User,
-        importedData: {
-            items: ItemData[];
-            categories: Identifiable[];
-            tags: Identifiable[];
-            collections?: Identifiable[];
-            config?: Record<string, any>;
-            worksConfig?: ResolvedWorksConfig | null;
-            /** The source's `site.yml` rebuilt for the Work (a content kind only; `readImportedDataRepositoryContent`). */
-            siteContent?: SiteContent | null;
-        },
-        options: {
-            updateWithPullRequest: boolean;
-            commitMessage?: string;
-        } = { updateWithPullRequest: true },
+        importedData: ImportedDataUpdate,
+        options: ImportedDataUpdateOptions = { updateWithPullRequest: true },
+    ): Promise<InitializeResult> {
+        // The sync switches the branch of the shared copy and writes in it: it waits for the Work's
+        // other calls on that copy, and they wait for it.
+        return inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
+            this.updateInSharedCheckout(work, user, importedData, options),
+        );
+    }
+
+    private async updateInSharedCheckout(
+        work: Work,
+        user: User,
+        importedData: ImportedDataUpdate,
+        options: ImportedDataUpdateOptions,
     ): Promise<InitializeResult> {
         const committer = work.resolveCommitter(user);
         const repoName = work.getDataRepo();
@@ -2632,7 +2863,8 @@ export class DataGeneratorService {
 
             // Refresh the denormalised cache so the Overview / Generator
             // tabs see the synced counts without re-cloning the repo.
-            await this.refreshDataCache(work, user);
+            // This runs in the Work's turn, so the refresh takes none of its own.
+            await this.refreshDataCache(work, user, pullAndRead);
 
             const stats: GenerationStats = {
                 newItemsCount,
