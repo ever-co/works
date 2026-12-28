@@ -578,6 +578,13 @@ describe('KnowledgeBaseGitMirrorService', () => {
             expect(gitFacade.commit).not.toHaveBeenCalled();
         });
 
+        it('writes nothing for a document that waits for a review', async () => {
+            const proposed = buildOrgDoc({ reviewState: KbReviewState.PROPOSED });
+            documentRepository.findOrgById = jest.fn().mockResolvedValue(proposed);
+            await service.materializeOrgDocument(WORK_ID, ORG_ID, ORG_DOC_ID);
+            expect(gitFacade.commit).not.toHaveBeenCalled();
+        });
+
         it('throws NotFoundException when the org doc no longer exists', async () => {
             documentRepository.findOrgById = jest.fn().mockResolvedValue(null);
 
