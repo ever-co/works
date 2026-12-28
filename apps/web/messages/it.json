@@ -2884,6 +2884,19 @@
                     "question": "Scartare ciò che hai scritto?",
                     "keep": "Conservalo"
                 },
+                "list": {
+                    "filter": "Mostra",
+                    "all": "Tutte",
+                    "received": "Ricevute",
+                    "sent": "Inviate",
+                    "shown": "{shown, number} di {total, number} mostrate",
+                    "older": "Carica email meno recenti",
+                    "loading": "Caricamento delle email…",
+                    "failed": "Non è stato possibile caricare le email. Controlla la connessione e riprova.",
+                    "retry": "Riprova",
+                    "noneReceived": "Nessuna email ricevuta.",
+                    "noneSent": "Nessuna email inviata."
+                },
                 "errors": {
                     "recipientRequired": "È necessario almeno un destinatario.",
                     "invalidTo": "Indirizzo del destinatario non valido: {address}",

@@ -2884,6 +2884,19 @@
                     "question": "Buang yang sudah Anda tulis?",
                     "keep": "Simpan"
                 },
+                "list": {
+                    "filter": "Tampilkan",
+                    "all": "Semua",
+                    "received": "Diterima",
+                    "sent": "Terkirim",
+                    "shown": "{shown, number} dari {total, number} ditampilkan",
+                    "older": "Muat email yang lebih lama",
+                    "loading": "Memuat email…",
+                    "failed": "Email tidak dapat dimuat. Periksa koneksi Anda lalu coba lagi.",
+                    "retry": "Coba lagi",
+                    "noneReceived": "Tidak ada email yang diterima.",
+                    "noneSent": "Tidak ada email yang terkirim."
+                },
                 "errors": {
                     "recipientRequired": "Minimal satu penerima wajib diisi.",
                     "invalidTo": "Alamat penerima tidak valid: {address}",

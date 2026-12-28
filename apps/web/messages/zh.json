@@ -2884,6 +2884,19 @@
                     "question": "要舍弃您写的内容吗？",
                     "keep": "保留"
                 },
+                "list": {
+                    "filter": "显示",
+                    "all": "全部",
+                    "received": "已接收",
+                    "sent": "已发送",
+                    "shown": "已显示 {shown, number} 封，共 {total, number} 封",
+                    "older": "加载更早的邮件",
+                    "loading": "正在加载邮件…",
+                    "failed": "无法加载邮件。请检查网络连接后重试。",
+                    "retry": "重试",
+                    "noneReceived": "没有已接收的邮件。",
+                    "noneSent": "没有已发送的邮件。"
+                },
                 "errors": {
                     "recipientRequired": "请至少填写一位收件人。",
                     "invalidTo": "收件人地址无效：{address}",

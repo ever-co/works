@@ -2915,6 +2915,19 @@
                     "question": "Geschriebenen Text verwerfen?",
                     "keep": "Behalten"
                 },
+                "list": {
+                    "filter": "Anzeigen",
+                    "all": "Alle",
+                    "received": "Empfangen",
+                    "sent": "Gesendet",
+                    "shown": "{shown, number} von {total, number} angezeigt",
+                    "older": "Ältere E-Mails laden",
+                    "loading": "E-Mails werden geladen…",
+                    "failed": "Die E-Mails konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+                    "retry": "Erneut versuchen",
+                    "noneReceived": "Keine empfangenen E-Mails.",
+                    "noneSent": "Keine gesendeten E-Mails."
+                },
                 "errors": {
                     "recipientRequired": "Mindestens ein Empfänger ist erforderlich.",
                     "invalidTo": "Ungültige Empfängeradresse: {address}",

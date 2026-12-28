@@ -2884,6 +2884,19 @@
                     "question": "Odrzucić to, co napisałeś?",
                     "keep": "Zachowaj"
                 },
+                "list": {
+                    "filter": "Pokaż",
+                    "all": "Wszystkie",
+                    "received": "Odebrane",
+                    "sent": "Wysłane",
+                    "shown": "Pokazano {shown, number} z {total, number}",
+                    "older": "Wczytaj starsze wiadomości",
+                    "loading": "Wczytywanie wiadomości…",
+                    "failed": "Nie udało się wczytać wiadomości. Sprawdź połączenie i spróbuj ponownie.",
+                    "retry": "Spróbuj ponownie",
+                    "noneReceived": "Brak odebranych wiadomości.",
+                    "noneSent": "Brak wysłanych wiadomości."
+                },
                 "errors": {
                     "recipientRequired": "Podaj co najmniej jednego odbiorcę.",
                     "invalidTo": "Nieprawidłowy adres odbiorcy: {address}",

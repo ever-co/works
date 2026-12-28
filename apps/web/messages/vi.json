@@ -2884,6 +2884,19 @@
                     "question": "Bỏ những gì bạn đã viết?",
                     "keep": "Giữ lại"
                 },
+                "list": {
+                    "filter": "Hiển thị",
+                    "all": "Tất cả",
+                    "received": "Đã nhận",
+                    "sent": "Đã gửi",
+                    "shown": "Đang hiển thị {shown, number} trên {total, number}",
+                    "older": "Tải thư cũ hơn",
+                    "loading": "Đang tải thư…",
+                    "failed": "Không tải được thư. Hãy kiểm tra kết nối rồi thử lại.",
+                    "retry": "Thử lại",
+                    "noneReceived": "Không có thư đã nhận.",
+                    "noneSent": "Không có thư đã gửi."
+                },
                 "errors": {
                     "recipientRequired": "Cần có ít nhất một người nhận.",
                     "invalidTo": "Địa chỉ người nhận không hợp lệ: {address}",

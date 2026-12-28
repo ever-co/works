@@ -2884,6 +2884,19 @@
                     "question": "Descartar o que você escreveu?",
                     "keep": "Manter"
                 },
+                "list": {
+                    "filter": "Mostrar",
+                    "all": "Todos",
+                    "received": "Recebidos",
+                    "sent": "Enviados",
+                    "shown": "Mostrando {shown, number} de {total, number}",
+                    "older": "Carregar e-mails mais antigos",
+                    "loading": "Carregando e-mails…",
+                    "failed": "Não foi possível carregar os e-mails. Verifique sua conexão e tente novamente.",
+                    "retry": "Tentar novamente",
+                    "noneReceived": "Nenhum e-mail recebido.",
+                    "noneSent": "Nenhum e-mail enviado."
+                },
                 "errors": {
                     "recipientRequired": "É necessário pelo menos um destinatário.",
                     "invalidTo": "Endereço de destinatário inválido: {address}",

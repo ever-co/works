@@ -2915,6 +2915,19 @@
                     "question": "להשליך את מה שכתבת?",
                     "keep": "השאר אותו"
                 },
+                "list": {
+                    "filter": "הצג",
+                    "all": "הכול",
+                    "received": "התקבלו",
+                    "sent": "נשלחו",
+                    "shown": "מוצגות {shown, number} מתוך {total, number}",
+                    "older": "טען הודעות ישנות יותר",
+                    "loading": "טוען הודעות…",
+                    "failed": "לא ניתן היה לטעון את ההודעות. בדוק את החיבור ונסה שוב.",
+                    "retry": "נסה שוב",
+                    "noneReceived": "אין הודעות שהתקבלו.",
+                    "noneSent": "אין הודעות שנשלחו."
+                },
                 "errors": {
                     "recipientRequired": "נדרש נמען אחד לפחות.",
                     "invalidTo": "כתובת נמען לא תקינה: {address}",
