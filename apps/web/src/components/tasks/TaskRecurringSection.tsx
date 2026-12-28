@@ -15,6 +15,7 @@ import { parseMaxOpenInstances } from './recurring-overlap';
 import { recurrenceEndsAtFor, validZone } from '@/lib/tasks/recurrence-ends-at.shared';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 import { UnreadableNumber } from '@/lib/utils/unreadable-number';
@@ -259,11 +260,14 @@ function InactivePanel({ task }: { task: Task }) {
     const [maxOpenInstances, setMaxOpenInstances] = useState('');
     // FU-7 — friendly RRULE controls. Defaults match the original
     // single-frequency picker behaviour: 9:00, Monday-only for Weekly,
-    // 1st-of-month for Monthly, browser timezone if available.
+    // 1st-of-month for Monthly.
     const [timeOfDay, setTimeOfDay] = useState('09:00');
     const [daysOfWeek, setDaysOfWeek] = useState<DayOfWeek[]>(['MO']);
     const [dayOfMonth, setDayOfMonth] = useState<FieldNumber>(1);
-    const [timezone, setTimezone] = useState<string>(() => detectBrowserTimezone());
+    // The zone of the page: the one saved in Settings, or the browser's. `null` until typed over.
+    const pageTimeZone = usePageTimeZone();
+    const [typedTimeZone, setTypedTimeZone] = useState<string | null>(null);
+    const timezone = typedTimeZone ?? pageTimeZone ?? detectBrowserTimezone();
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
 
@@ -551,7 +555,7 @@ function InactivePanel({ task }: { task: Task }) {
                             id="task-recurring-timezone"
                             type="text"
                             value={timezone}
-                            onChange={(e) => setTimezone(e.target.value)}
+                            onChange={(e) => setTypedTimeZone(e.target.value)}
                             placeholder="UTC"
                             disabled={pending}
                             variant="form"
