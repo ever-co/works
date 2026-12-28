@@ -10205,6 +10205,39 @@
                     "failed": "Không thể thay đổi: {count}. Các mục này vẫn đang được chọn nên bạn có thể thử lại.",
                     "notChanged": "Các mục không thể thay đổi: {count}"
                 },
+                "runs": {
+                    "more": "Xem thêm",
+                    "close": "Đóng",
+                    "busy": "Chưa bắt đầu: việc này đang chạy cho Work này rồi, hoặc Work đang được tạo. Hãy thử lại khi việc đó kết thúc.",
+                    "openActivity": "Mở Hoạt động",
+                    "noScreenshotPlugin": "Work này chưa bật plugin chụp ảnh màn hình nào nên không thể lấy hình ảnh. Hãy bật một plugin trong mục Plugin rồi thử lại.",
+                    "openPlugins": "Mở Plugin",
+                    "notStarted": "Việc này chưa bắt đầu.",
+                    "started": "Đã bắt đầu. Hoạt động sẽ hiển thị kết quả khi kết thúc."
+                },
+                "pictures": {
+                    "title": "Lấy hình ảnh còn thiếu",
+                    "description": "Chụp ảnh màn hình trang web của từng mục chưa có hình ảnh và lưu vào mục đó. Hình ảnh đã có được giữ nguyên.",
+                    "noneMissing": "Mọi mục có URL nguồn đều đã có hình ảnh.",
+                    "start": "Lấy hình ảnh còn thiếu ({count})",
+                    "running": "Đang lấy hình ảnh. Nếu có nhiều mục thì sẽ mất một lúc. Bạn có thể đóng cửa sổ này và tiếp tục làm việc.",
+                    "menuRunning": "Đang lấy hình ảnh...",
+                    "saved": "Mục có hình ảnh mới: {count}",
+                    "noneSaved": "Không có hình ảnh nào được thêm.",
+                    "failed": "Mục không lấy được hình ảnh: {count}",
+                    "stoppedEarly": "Đã dừng trước khi xong vì thất bại ở nhiều mục liên tiếp. Hãy kiểm tra plugin chụp ảnh màn hình trong mục Plugin hoặc thử lại sau.",
+                    "broken": "Việc lấy hình ảnh bị gián đoạn. Hình ảnh đã lưu trước đó vẫn nằm trong các mục.",
+                    "show": "Hiển thị hình ảnh"
+                },
+                "links": {
+                    "title": "Tìm liên kết giữa các mục",
+                    "description": "Đọc trang web của từng mục và thêm liên kết đến các sản phẩm khác được nhắc đến, như sản phẩm thay thế và tích hợp. Liên kết đã có được giữ nguyên.",
+                    "which": "Những mục nào",
+                    "onlyMissing": "Chỉ các mục chưa có liên kết ({count})",
+                    "all": "Tất cả các mục ({count})",
+                    "credits": "AI đọc từng trang. Việc này dùng tín dụng AI.",
+                    "start": "Tìm liên kết ({count})"
+                },
                 "editDetails": {
                     "title": "Sửa chi tiết",
                     "description": "Sửa tên, nội dung, danh mục, liên kết, thương hiệu hoặc hình ảnh. Địa chỉ của trang giữ nguyên nên các liên kết đến trang vẫn hoạt động.",

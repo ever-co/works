@@ -123,7 +123,7 @@ describe('ItemPicturesCaptureService', () => {
             mode: 'missing',
             background: true,
         });
-        expect(answer.status).toBe('started');
+        expect(answer).toMatchObject({ status: 'started', activityId: 'activity-1' });
 
         await backgroundRun();
 
@@ -170,9 +170,12 @@ describe('ItemPicturesCaptureService', () => {
     it('says that no screenshot plugin is on instead of starting', async () => {
         screenshotFacade.hasProviderFor.mockResolvedValue(false);
 
-        await expect(buildService().start('work-1', user, { mode: 'missing' })).rejects.toThrow(
-            'No screenshot plugin is on for this Work',
-        );
+        await expect(
+            buildService().start('work-1', user, { mode: 'missing' }),
+        ).rejects.toMatchObject({
+            message: expect.stringContaining('No screenshot plugin is on for this Work'),
+            response: { statusCode: 400, code: 'NO_SCREENSHOT_PLUGIN' },
+        });
         expect(workGeneration.bulkCaptureImages).not.toHaveBeenCalled();
         expect(activityLog.log).not.toHaveBeenCalled();
     });
@@ -206,6 +209,16 @@ describe('ItemPicturesCaptureService', () => {
             user,
             expect.anything(),
         );
+    });
+
+    it('starts without the id of an entry the activity log could not take', async () => {
+        activityLog.log.mockRejectedValueOnce(new Error('database is locked'));
+
+        const answer = await buildService().start('work-1', user, { mode: 'missing' });
+        await backgroundRun();
+
+        expect(answer).toEqual({ status: 'started', message: expect.any(String) });
+        expect(workGeneration.bulkCaptureImages).toHaveBeenCalledTimes(1);
     });
 
     it('says what most pages failed with, without the keys in it', async () => {

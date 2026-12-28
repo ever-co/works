@@ -10917,6 +10917,39 @@
                     "failed": "Could not be changed: {count}. They are still selected, so you can try again.",
                     "notChanged": "Items that could not be changed: {count}"
                 },
+                "runs": {
+                    "more": "More",
+                    "close": "Close",
+                    "busy": "Not started: this already runs for this Work, or the Work is being generated. Try again when that has ended.",
+                    "openActivity": "Open Activity",
+                    "noScreenshotPlugin": "No screenshot plugin is on for this Work, so nothing can take the pictures. Turn one on under Plugins, then try again.",
+                    "openPlugins": "Open Plugins",
+                    "notStarted": "This did not start.",
+                    "started": "Started. Activity shows the result when it ends."
+                },
+                "pictures": {
+                    "title": "Get missing pictures",
+                    "description": "Takes a screenshot of the web page of each item that has no picture and saves it on the item. Pictures that are there stay.",
+                    "noneMissing": "Every item with a source URL has a picture.",
+                    "start": "Get missing pictures ({count})",
+                    "running": "Getting the pictures. This takes a while when there are many items. You can close this window and go on working.",
+                    "menuRunning": "Getting pictures...",
+                    "saved": "Items with a new picture: {count}",
+                    "noneSaved": "No picture was added.",
+                    "failed": "Items that could not get a picture: {count}",
+                    "stoppedEarly": "It stopped before the end, because nothing worked for many items in a row. Check your screenshot plugin under Plugins, or try again later.",
+                    "broken": "Getting the pictures broke off. Pictures saved before that are on their items.",
+                    "show": "Show the pictures"
+                },
+                "links": {
+                    "title": "Find links between items",
+                    "description": "Reads the web page of each item and adds the links to other products it names, such as alternatives and integrations. Links that are there stay.",
+                    "which": "Which items",
+                    "onlyMissing": "Only items without links ({count})",
+                    "all": "All items ({count})",
+                    "credits": "An AI reads each page. This uses AI credits.",
+                    "start": "Find links ({count})"
+                },
                 "editDetails": {
                     "title": "Edit details",
                     "description": "Correct the name, the text, the categories, the link, the brand or the images. The address of the page stays the same, so links to it keep working.",

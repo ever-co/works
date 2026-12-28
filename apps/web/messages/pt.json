@@ -10205,6 +10205,39 @@
                     "failed": "Não foi possível alterar: {count}. Continuam selecionados, por isso pode tentar de novo.",
                     "notChanged": "Itens que não foi possível alterar: {count}"
                 },
+                "runs": {
+                    "more": "Mais",
+                    "close": "Fechar",
+                    "busy": "Não iniciado: isto já está em execução para este Work, ou o Work está sendo gerado. Tente novamente quando terminar.",
+                    "openActivity": "Abrir Atividade",
+                    "noScreenshotPlugin": "Nenhum plugin de screenshot está ativado para este Work, por isso não é possível obter as imagens. Ative um em Plugins e tente novamente.",
+                    "openPlugins": "Abrir Plugins",
+                    "notStarted": "Isto não foi iniciado.",
+                    "started": "Iniciado. A Atividade mostra o resultado quando terminar."
+                },
+                "pictures": {
+                    "title": "Obter imagens em falta",
+                    "description": "Tira um screenshot da página web de cada item sem imagem e salva-o no item. As imagens que já existem permanecem.",
+                    "noneMissing": "Todos os itens com URL de origem têm uma imagem.",
+                    "start": "Obter imagens em falta ({count})",
+                    "running": "Obtendo as imagens. Isto demora um pouco quando há muitos itens. Você pode fechar esta janela e continuar trabalhando.",
+                    "menuRunning": "Obtendo imagens...",
+                    "saved": "Itens com uma nova imagem: {count}",
+                    "noneSaved": "Nenhuma imagem foi adicionada.",
+                    "failed": "Itens para os quais não foi possível obter uma imagem: {count}",
+                    "stoppedEarly": "Parou antes do fim, porque falhou em muitos itens seguidos. Verifique o plugin de screenshot em Plugins ou tente mais tarde.",
+                    "broken": "A obtenção das imagens foi interrompida. As imagens salvas até então estão nos seus itens.",
+                    "show": "Mostrar as imagens"
+                },
+                "links": {
+                    "title": "Encontrar ligações entre itens",
+                    "description": "Lê a página web de cada item e adiciona as ligações a outros produtos que ela cita, como alternativas e integrações. As ligações que já existem permanecem.",
+                    "which": "Quais itens",
+                    "onlyMissing": "Apenas itens sem ligações ({count})",
+                    "all": "Todos os itens ({count})",
+                    "credits": "Uma IA lê cada página. Isto usa créditos de IA.",
+                    "start": "Encontrar ligações ({count})"
+                },
                 "editDetails": {
                     "title": "Editar detalhes",
                     "description": "Corrija o nome, o texto, as categorias, o link, a marca ou as imagens. O endereço da página continua o mesmo, por isso os links para ela continuam a funcionar.",

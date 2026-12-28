@@ -10205,6 +10205,39 @@
                     "failed": "Nie udało się zmienić: {count}. Nadal są zaznaczone, więc możesz spróbować ponownie.",
                     "notChanged": "Elementy, których nie udało się zmienić: {count}"
                 },
+                "runs": {
+                    "more": "Więcej",
+                    "close": "Zamknij",
+                    "busy": "Nie rozpoczęto: ta czynność już trwa dla tego Work albo Work jest właśnie generowany. Spróbuj ponownie, gdy to się skończy.",
+                    "openActivity": "Otwórz Aktywność",
+                    "noScreenshotPlugin": "Dla tego Work nie włączono żadnej wtyczki do zrzutów ekranu, więc nie można zrobić obrazów. Włącz jedną w sekcji Wtyczki i spróbuj ponownie.",
+                    "openPlugins": "Otwórz Wtyczki",
+                    "notStarted": "Nie udało się rozpocząć.",
+                    "started": "Rozpoczęto. Wynik pojawi się w Aktywności po zakończeniu."
+                },
+                "pictures": {
+                    "title": "Pobierz brakujące obrazy",
+                    "description": "Robi zrzut ekranu strony internetowej każdego elementu bez obrazu i zapisuje go w elemencie. Istniejące obrazy zostają.",
+                    "noneMissing": "Każdy element z adresem URL źródła ma obraz.",
+                    "start": "Pobierz brakujące obrazy ({count})",
+                    "running": "Trwa pobieranie obrazów. Przy wielu elementach to trochę potrwa. Możesz zamknąć to okno i pracować dalej.",
+                    "menuRunning": "Pobieranie obrazów...",
+                    "saved": "Elementy z nowym obrazem: {count}",
+                    "noneSaved": "Nie dodano żadnego obrazu.",
+                    "failed": "Elementy, dla których nie udało się pobrać obrazu: {count}",
+                    "stoppedEarly": "Zatrzymano przed końcem, bo nie udało się to dla wielu elementów z rzędu. Sprawdź wtyczkę do zrzutów ekranu w sekcji Wtyczki albo spróbuj później.",
+                    "broken": "Pobieranie obrazów zostało przerwane. Obrazy zapisane wcześniej są w swoich elementach.",
+                    "show": "Pokaż obrazy"
+                },
+                "links": {
+                    "title": "Znajdź powiązania między elementami",
+                    "description": "Czyta stronę internetową każdego elementu i dodaje powiązania z innymi produktami, które ona wymienia, na przykład alternatywy i integracje. Istniejące powiązania zostają.",
+                    "which": "Które elementy",
+                    "onlyMissing": "Tylko elementy bez powiązań ({count})",
+                    "all": "Wszystkie elementy ({count})",
+                    "credits": "AI czyta każdą stronę. Zużywa to kredyty AI.",
+                    "start": "Znajdź powiązania ({count})"
+                },
                 "editDetails": {
                     "title": "Edytuj szczegóły",
                     "description": "Popraw nazwę, tekst, kategorie, link, markę lub obrazy. Adres strony się nie zmienia, więc linki do niej nadal działają.",

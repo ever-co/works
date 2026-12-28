@@ -10588,6 +10588,39 @@
                     "failed": "No se pudieron cambiar: {count}. Siguen seleccionados, así que puedes volver a intentarlo.",
                     "notChanged": "Elementos que no se pudieron cambiar: {count}"
                 },
+                "runs": {
+                    "more": "Más",
+                    "close": "Cerrar",
+                    "busy": "No se inició: esto ya se está ejecutando para este Work, o el Work se está generando. Inténtalo de nuevo cuando haya terminado.",
+                    "openActivity": "Abrir Actividad",
+                    "noScreenshotPlugin": "Este Work no tiene activado ningún complemento de capturas de pantalla, así que no se pueden obtener las imágenes. Activa uno en Complementos e inténtalo de nuevo.",
+                    "openPlugins": "Abrir Complementos",
+                    "notStarted": "Esto no se inició.",
+                    "started": "Iniciado. Actividad muestra el resultado cuando termina."
+                },
+                "pictures": {
+                    "title": "Obtener las imágenes que faltan",
+                    "description": "Hace una captura de la página web de cada elemento sin imagen y la guarda en el elemento. Las imágenes que ya están se conservan.",
+                    "noneMissing": "Todos los elementos con URL de origen tienen una imagen.",
+                    "start": "Obtener las imágenes que faltan ({count})",
+                    "running": "Obteniendo las imágenes. Con muchos elementos tarda un rato. Puedes cerrar esta ventana y seguir trabajando.",
+                    "menuRunning": "Obteniendo imágenes...",
+                    "saved": "Elementos con una imagen nueva: {count}",
+                    "noneSaved": "No se añadió ninguna imagen.",
+                    "failed": "Elementos para los que no se pudo obtener una imagen: {count}",
+                    "stoppedEarly": "Se detuvo antes del final porque falló con muchos elementos seguidos. Revisa tu complemento de capturas en Complementos o inténtalo más tarde.",
+                    "broken": "La obtención de imágenes se interrumpió. Las imágenes guardadas hasta entonces están en sus elementos.",
+                    "show": "Mostrar las imágenes"
+                },
+                "links": {
+                    "title": "Buscar enlaces entre elementos",
+                    "description": "Lee la página web de cada elemento y añade los enlaces a otros productos que menciona, como alternativas e integraciones. Los enlaces que ya están se conservan.",
+                    "which": "Qué elementos",
+                    "onlyMissing": "Solo elementos sin enlaces ({count})",
+                    "all": "Todos los elementos ({count})",
+                    "credits": "Una IA lee cada página. Esto consume créditos de IA.",
+                    "start": "Buscar enlaces ({count})"
+                },
                 "editDetails": {
                     "title": "Editar detalles",
                     "description": "Corrige el nombre, el texto, las categorías, el enlace, la marca o las imágenes. La dirección de la página no cambia, así que los enlaces a ella siguen funcionando.",

@@ -10205,6 +10205,39 @@
                     "failed": "Konden niet worden gewijzigd: {count}. Ze zijn nog geselecteerd, dus u kunt het opnieuw proberen.",
                     "notChanged": "Items die niet konden worden gewijzigd: {count}"
                 },
+                "runs": {
+                    "more": "Meer",
+                    "close": "Sluiten",
+                    "busy": "Niet gestart: dit loopt al voor dit Work, of het Work wordt nu gegenereerd. Probeer het opnieuw als dat klaar is.",
+                    "openActivity": "Activiteit openen",
+                    "noScreenshotPlugin": "Voor dit Work staat geen screenshot-plug-in aan, dus er kunnen geen afbeeldingen worden gemaakt. Zet er een aan onder Plug-ins en probeer het opnieuw.",
+                    "openPlugins": "Plug-ins openen",
+                    "notStarted": "Dit is niet gestart.",
+                    "started": "Gestart. Activiteit toont het resultaat als het klaar is."
+                },
+                "pictures": {
+                    "title": "Ontbrekende afbeeldingen ophalen",
+                    "description": "Maakt een screenshot van de webpagina van elk item zonder afbeelding en slaat die op bij het item. Afbeeldingen die er al zijn, blijven staan.",
+                    "noneMissing": "Elk item met een bron-URL heeft een afbeelding.",
+                    "start": "Ontbrekende afbeeldingen ophalen ({count})",
+                    "running": "De afbeeldingen worden opgehaald. Bij veel items duurt dat even. Je kunt dit venster sluiten en verder werken.",
+                    "menuRunning": "Afbeeldingen ophalen...",
+                    "saved": "Items met een nieuwe afbeelding: {count}",
+                    "noneSaved": "Er is geen afbeelding toegevoegd.",
+                    "failed": "Items waarvoor geen afbeelding kon worden opgehaald: {count}",
+                    "stoppedEarly": "Het stopte voor het einde, omdat het bij veel items achter elkaar niet lukte. Controleer je screenshot-plug-in onder Plug-ins of probeer het later opnieuw.",
+                    "broken": "Het ophalen van de afbeeldingen is afgebroken. Afbeeldingen die daarvoor zijn opgeslagen, staan bij hun items.",
+                    "show": "Afbeeldingen tonen"
+                },
+                "links": {
+                    "title": "Links tussen items zoeken",
+                    "description": "Leest de webpagina van elk item en voegt de links toe naar andere producten die daar worden genoemd, zoals alternatieven en integraties. Links die er al zijn, blijven staan.",
+                    "which": "Welke items",
+                    "onlyMissing": "Alleen items zonder links ({count})",
+                    "all": "Alle items ({count})",
+                    "credits": "Een AI leest elke pagina. Dit kost AI-credits.",
+                    "start": "Links zoeken ({count})"
+                },
                 "editDetails": {
                     "title": "Gegevens bewerken",
                     "description": "Verbeter de naam, de tekst, de categorieën, de link, het merk of de afbeeldingen. Het adres van de pagina blijft hetzelfde, dus links ernaartoe blijven werken.",

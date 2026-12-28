@@ -10205,6 +10205,39 @@
                     "failed": "Tidak dapat diubah: {count}. Item itu masih dipilih, jadi Anda bisa mencoba lagi.",
                     "notChanged": "Item yang tidak dapat diubah: {count}"
                 },
+                "runs": {
+                    "more": "Lainnya",
+                    "close": "Tutup",
+                    "busy": "Tidak dimulai: ini sudah berjalan untuk Work ini, atau Work sedang dibuat. Coba lagi setelah itu selesai.",
+                    "openActivity": "Buka Aktivitas",
+                    "noScreenshotPlugin": "Tidak ada plugin screenshot yang aktif untuk Work ini, jadi gambar tidak bisa diambil. Aktifkan satu di Plugin, lalu coba lagi.",
+                    "openPlugins": "Buka Plugin",
+                    "notStarted": "Ini tidak dimulai.",
+                    "started": "Dimulai. Aktivitas menampilkan hasilnya setelah selesai."
+                },
+                "pictures": {
+                    "title": "Ambil gambar yang belum ada",
+                    "description": "Mengambil screenshot halaman web setiap item yang belum punya gambar dan menyimpannya di item. Gambar yang sudah ada tetap.",
+                    "noneMissing": "Setiap item dengan URL sumber punya gambar.",
+                    "start": "Ambil gambar yang belum ada ({count})",
+                    "running": "Sedang mengambil gambar. Ini butuh waktu jika itemnya banyak. Anda bisa menutup jendela ini dan terus bekerja.",
+                    "menuRunning": "Mengambil gambar...",
+                    "saved": "Item dengan gambar baru: {count}",
+                    "noneSaved": "Tidak ada gambar yang ditambahkan.",
+                    "failed": "Item yang gambarnya tidak bisa diambil: {count}",
+                    "stoppedEarly": "Berhenti sebelum selesai karena gagal untuk banyak item berturut-turut. Periksa plugin screenshot Anda di Plugin, atau coba lagi nanti.",
+                    "broken": "Pengambilan gambar terputus. Gambar yang tersimpan sebelumnya ada di itemnya.",
+                    "show": "Tampilkan gambar"
+                },
+                "links": {
+                    "title": "Temukan tautan antar item",
+                    "description": "Membaca halaman web setiap item dan menambahkan tautan ke produk lain yang disebutkan, seperti alternatif dan integrasi. Tautan yang sudah ada tetap.",
+                    "which": "Item yang mana",
+                    "onlyMissing": "Hanya item tanpa tautan ({count})",
+                    "all": "Semua item ({count})",
+                    "credits": "AI membaca setiap halaman. Ini memakai kredit AI.",
+                    "start": "Temukan tautan ({count})"
+                },
                 "editDetails": {
                     "title": "Edit detail",
                     "description": "Perbaiki nama, teks, kategori, tautan, merek, atau gambar. Alamat halaman tetap sama, sehingga tautan ke halaman itu tetap berfungsi.",

@@ -10205,6 +10205,39 @@
                     "failed": "Değiştirilemeyenler: {count}. Hâlâ seçililer, yeniden deneyebilirsiniz.",
                     "notChanged": "Değiştirilemeyen öğeler: {count}"
                 },
+                "runs": {
+                    "more": "Daha fazla",
+                    "close": "Kapat",
+                    "busy": "Başlatılmadı: bu işlem bu Work için zaten çalışıyor veya Work şu anda oluşturuluyor. Bittiğinde tekrar deneyin.",
+                    "openActivity": "Etkinliği aç",
+                    "noScreenshotPlugin": "Bu Work için açık bir ekran görüntüsü eklentisi yok, bu yüzden görseller alınamıyor. Eklentiler bölümünde birini açıp tekrar deneyin.",
+                    "openPlugins": "Eklentileri aç",
+                    "notStarted": "Bu işlem başlamadı.",
+                    "started": "Başlatıldı. Bittiğinde sonucu Etkinlik gösterir."
+                },
+                "pictures": {
+                    "title": "Eksik görselleri al",
+                    "description": "Görseli olmayan her öğenin web sayfasının ekran görüntüsünü alır ve öğeye kaydeder. Var olan görseller kalır.",
+                    "noneMissing": "Kaynak URL’si olan her öğenin görseli var.",
+                    "start": "Eksik görselleri al ({count})",
+                    "running": "Görseller alınıyor. Çok öğe varsa bu biraz sürer. Bu pencereyi kapatıp çalışmaya devam edebilirsiniz.",
+                    "menuRunning": "Görseller alınıyor...",
+                    "saved": "Yeni görseli olan öğeler: {count}",
+                    "noneSaved": "Hiç görsel eklenmedi.",
+                    "failed": "Görseli alınamayan öğeler: {count}",
+                    "stoppedEarly": "Art arda birçok öğede başarısız olduğu için bitmeden durdu. Eklentiler bölümünde ekran görüntüsü eklentinizi kontrol edin veya daha sonra tekrar deneyin.",
+                    "broken": "Görsellerin alınması yarıda kesildi. O ana kadar kaydedilen görseller öğelerinde duruyor.",
+                    "show": "Görselleri göster"
+                },
+                "links": {
+                    "title": "Öğeler arasındaki bağlantıları bul",
+                    "description": "Her öğenin web sayfasını okur ve sayfada adı geçen diğer ürünlere, örneğin alternatiflere ve entegrasyonlara bağlantı ekler. Var olan bağlantılar kalır.",
+                    "which": "Hangi öğeler",
+                    "onlyMissing": "Yalnızca bağlantısı olmayan öğeler ({count})",
+                    "all": "Tüm öğeler ({count})",
+                    "credits": "Her sayfayı bir yapay zekâ okur. Bu, yapay zekâ kredisi harcar.",
+                    "start": "Bağlantıları bul ({count})"
+                },
                 "editDetails": {
                     "title": "Ayrıntıları düzenle",
                     "description": "Adı, metni, kategorileri, bağlantıyı, markayı veya görselleri düzeltin. Sayfanın adresi aynı kalır, bu yüzden ona giden bağlantılar çalışmaya devam eder.",

@@ -10588,6 +10588,39 @@
                     "failed": "N’ont pas pu être modifiés : {count}. Ils sont toujours sélectionnés, vous pouvez donc réessayer.",
                     "notChanged": "Éléments qui n’ont pas pu être modifiés : {count}"
                 },
+                "runs": {
+                    "more": "Plus",
+                    "close": "Fermer",
+                    "busy": "Non démarré : cette action est déjà en cours pour ce Work, ou le Work est en cours de génération. Réessayez une fois que c’est terminé.",
+                    "openActivity": "Ouvrir l’activité",
+                    "noScreenshotPlugin": "Aucun plugin de capture d’écran n’est activé pour ce Work, les images ne peuvent donc pas être prises. Activez-en un dans Plugins, puis réessayez.",
+                    "openPlugins": "Ouvrir les plugins",
+                    "notStarted": "L’action n’a pas démarré.",
+                    "started": "Démarré. L’activité affiche le résultat à la fin."
+                },
+                "pictures": {
+                    "title": "Récupérer les images manquantes",
+                    "description": "Prend une capture d’écran de la page web de chaque élément sans image et l’enregistre sur l’élément. Les images déjà présentes restent.",
+                    "noneMissing": "Chaque élément qui a une URL source a une image.",
+                    "start": "Récupérer les images manquantes ({count})",
+                    "running": "Récupération des images en cours. Cela prend un moment quand il y a beaucoup d’éléments. Vous pouvez fermer cette fenêtre et continuer à travailler.",
+                    "menuRunning": "Récupération des images...",
+                    "saved": "Éléments avec une nouvelle image : {count}",
+                    "noneSaved": "Aucune image n’a été ajoutée.",
+                    "failed": "Éléments pour lesquels aucune image n’a pu être récupérée : {count}",
+                    "stoppedEarly": "L’opération s’est arrêtée avant la fin, car elle a échoué pour de nombreux éléments à la suite. Vérifiez votre plugin de capture d’écran dans Plugins, ou réessayez plus tard.",
+                    "broken": "La récupération des images s’est interrompue. Les images enregistrées avant cela sont sur leurs éléments.",
+                    "show": "Afficher les images"
+                },
+                "links": {
+                    "title": "Trouver les liens entre éléments",
+                    "description": "Lit la page web de chaque élément et ajoute les liens vers les autres produits qu’elle cite, comme les alternatives et les intégrations. Les liens déjà présents restent.",
+                    "which": "Quels éléments",
+                    "onlyMissing": "Seulement les éléments sans liens ({count})",
+                    "all": "Tous les éléments ({count})",
+                    "credits": "Une IA lit chaque page. Cela consomme des crédits IA.",
+                    "start": "Trouver les liens ({count})"
+                },
                 "editDetails": {
                     "title": "Modifier les informations",
                     "description": "Corrigez le nom, le texte, les catégories, le lien, la marque ou les images. L’adresse de la page reste la même, les liens vers elle continuent donc de fonctionner.",

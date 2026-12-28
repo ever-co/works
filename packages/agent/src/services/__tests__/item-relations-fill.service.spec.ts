@@ -5,10 +5,12 @@ jest.mock('../../generators/data-generator/data-repository', () => ({
 }));
 
 import { BadRequestException, ConflictException, Logger } from '@nestjs/common';
+import type { EventEmitter2 } from '@nestjs/event-emitter';
 import type { ItemData, ItemRelation } from '@ever-works/contracts';
 import { DataRepository } from '../../generators/data-generator/data-repository';
 import { ActivityStatus } from '../../entities/activity-log.types';
 import { GenerateStatusType } from '../../entities/types';
+import { WorkItemsSavedEvent } from '../../events/work-items-saved.event';
 import type { Work } from '../../entities/work.entity';
 import type { User } from '../../entities/user.entity';
 import type { ActivityLogService } from '../../activity-log/activity-log.service';
@@ -60,6 +62,7 @@ describe('ItemRelationsFillService', () => {
     let contentExtractorFacade: { extractContent: jest.Mock };
     let taskLock: { isLocked: jest.Mock; runExclusive: jest.Mock };
     let activityLog: { log: jest.Mock; updateStatus: jest.Mock };
+    let eventEmitter: { emit: jest.Mock };
     let dataRepo: {
         dir: string;
         getItems: jest.Mock;
@@ -100,6 +103,7 @@ describe('ItemRelationsFillService', () => {
             contentExtractorFacade as unknown as ContentExtractorFacadeService,
             taskLock as unknown as DistributedTaskLockService,
             log as unknown as ActivityLogService,
+            eventEmitter as unknown as EventEmitter2,
         );
     }
 
@@ -137,6 +141,7 @@ describe('ItemRelationsFillService', () => {
             log: jest.fn().mockResolvedValue({ id: 'activity-1' }),
             updateStatus: jest.fn().mockResolvedValue({}),
         };
+        eventEmitter = { emit: jest.fn() };
         dataRepo = {
             dir: CHECKOUT_DIR,
             getItems: jest.fn().mockResolvedValue([]),
@@ -289,6 +294,23 @@ describe('ItemRelationsFillService', () => {
             expect(dataRepo.updateItem).toHaveBeenCalledWith('taskloom', {
                 relations: [{ type: 'fork_of', name: 'Gridnote' }],
             });
+        });
+
+        it('tells after each saved batch that the items changed, and only then', async () => {
+            dataRepo.getItems.mockResolvedValue([item('flowpilot')]);
+            aiFacade.askJson.mockResolvedValueOnce(answer([]));
+            await buildService().run(buildWork(), user, { mode: 'missing' });
+            expect(eventEmitter.emit).not.toHaveBeenCalled();
+
+            aiFacade.askJson.mockResolvedValueOnce(
+                answer([{ type: 'built_on', name: 'Streamkit', url: null }]),
+            );
+            await buildService().run(buildWork(), user, { mode: 'missing' });
+            expect(eventEmitter.emit).toHaveBeenCalledTimes(1);
+            expect(eventEmitter.emit).toHaveBeenCalledWith(
+                WorkItemsSavedEvent.EVENT_NAME,
+                new WorkItemsSavedEvent('work-1'),
+            );
         });
 
         it('leaves the data repository untouched when no page states a relation', async () => {
