@@ -104,7 +104,7 @@ export function EditDetailsDialog({ onClose, item, onUpdate }: EditDetailsDialog
                 toast.success(result.message || t('updateSuccess'));
             } else {
                 toast.success(t('updateSuccess'));
-                onUpdate?.(itemWithDetails(changed));
+                onUpdate?.(itemWithDetails(item, changed));
             }
             onClose();
         } catch (error) {

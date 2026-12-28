@@ -111,8 +111,29 @@ export function itemDetailsProblems(changed: Partial<ItemDetailsForm>): ItemDeta
     return problems;
 }
 
-/** The changed fields as the item in the list holds them. A new link is checked again. */
-export function itemWithDetails(changed: Partial<ItemDetailsForm>): Partial<ItemData> {
+/** A brand that is stored with an id, a logo or a website keeps them, as the API does. */
+function brandAfterChange(
+    brand: ItemData['brand'],
+    changed: Partial<ItemDetailsForm>,
+): ItemData['brand'] {
+    if (changed.brand === '') {
+        return undefined;
+    }
+    if (typeof brand !== 'object' || brand === null) {
+        return changed.brand ?? brand;
+    }
+    const name = changed.brand ?? brand.name;
+    if (changed.brand_logo_url === '') {
+        return { ...brand, name, logo_url: undefined };
+    }
+    return { ...brand, name };
+}
+
+/** The changed fields as `item` holds them in the list. A new link is checked again. */
+export function itemWithDetails(
+    item: ItemData,
+    changed: Partial<ItemDetailsForm>,
+): Partial<ItemData> {
     const { categories, ...details } = changed;
     const update: { -readonly [Field in keyof ItemData]?: ItemData[Field] } = { ...details };
     if (categories) {
@@ -121,6 +142,9 @@ export function itemWithDetails(changed: Partial<ItemDetailsForm>): Partial<Item
     if (changed.source_url !== undefined) {
         update.health = { status: 'unchecked' };
         update.source_validation = undefined;
+    }
+    if (changed.brand !== undefined || changed.brand_logo_url !== undefined) {
+        update.brand = brandAfterChange(item.brand, changed);
     }
     return update;
 }
