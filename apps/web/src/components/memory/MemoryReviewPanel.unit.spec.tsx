@@ -6,6 +6,7 @@ import { BROWSER_WORKSPACE_SCOPE_HEADER } from '@/lib/workspace-scope';
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
 }));
+vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
 
 import { MemoryReviewPanel } from './MemoryReviewPanel';
 
