@@ -27,6 +27,11 @@ export interface TaskNotificationContext {
     actorAgentSlug?: string;
     fromStatus?: string;
     toStatus?: string;
+    /**
+     * When the Task moved, in milliseconds. It tells the same move made twice apart, for example
+     * a Task sent back from review and handed in again.
+     */
+    movedAt?: number;
     /** Review-fix C7 dedup discriminator for `task_blocked` events. */
     blockerTaskId?: string;
     /** Review-fix C7 dedup discriminator for `task_recurrence_fired` events. */
@@ -115,15 +120,17 @@ export class TaskNotificationService {
         // shape, NotificationService.create's existing-row dedup would
         // silently swallow every status-change after the first, every
         // assignment after the first, etc. We now include the most
-        // distinguishing context per event type (from→to for status,
-        // blockerTaskId for blocked, occurrenceCount for recurrence,
+        // distinguishing context per event type (the moment of the move for
+        // status and blocked, or from→to and blockerTaskId when the caller
+        // does not give it, occurrenceCount for recurrence,
         // fallback to a millisecond timestamp so each emit is unique).
+        const moment = context.movedAt?.toString();
         const discriminator = (() => {
             switch (event) {
                 case 'task_status_changed':
-                    return `${context.fromStatus ?? ''}->${context.toStatus ?? ''}`;
+                    return moment ?? `${context.fromStatus ?? ''}->${context.toStatus ?? ''}`;
                 case 'task_blocked':
-                    return context.blockerTaskId ?? context.toStatus ?? '';
+                    return moment ?? context.blockerTaskId ?? context.toStatus ?? '';
                 case 'task_recurrence_fired':
                     return String(context.occurrenceCount ?? '');
                 case 'task_assigned':
