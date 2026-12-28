@@ -349,7 +349,10 @@ export default function WorksClient({
                 the manual/import flows that previously lived behind
                 that single CTA. Same shape as `/missions` and
                 `/ideas`. */}
-            <WorksCreateComposer {...(disabledKinds ? { disabledKinds } : {})} />
+            <WorksCreateComposer
+                {...(disabledKinds ? { disabledKinds } : {})}
+                projectWorksEnabled={projectWorksEnabled}
+            />
 
             {/* Search bar + type filter */}
             <div className="mb-8 flex flex-col gap-2 @lg/main:flex-row @lg/main:items-center">

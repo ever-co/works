@@ -35,6 +35,7 @@ vi.mock('@/lib/api/missions', () => ({
 vi.mock('@/lib/feature-flags/work-kinds', () => ({
     getDisabledWorkKinds: async () => new Set(disabledKinds.current),
 }));
+vi.mock('@/lib/feature-flags/project-works', () => ({ isProjectWorksEnabled: async () => false }));
 
 import NewPage from './page';
 

@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { CreateProjectButton } from '@/components/works/CreateProjectButton';
 import {
     PromptComposer,
     buildAttachmentRefs,
@@ -126,6 +127,8 @@ interface NewWorkClientProps {
      * shows where repos actually go instead of a "Not connected" prompt.
      */
     managedGitStorage?: boolean;
+    /** Whether this installation creates Projects; only then the button is there. */
+    projectWorksEnabled?: boolean;
     /**
      * True when the page is the return of the sidebar's Connect sign-in (the
      * callback adds `oauth_provider`): only then does the form come back with
@@ -171,6 +174,7 @@ export default function NewWorkClient({
     appBlueprintHandoff = null,
     disabledKinds = [],
     managedGitStorage = false,
+    projectWorksEnabled = false,
     returnedFromConnect = false,
 }: NewWorkClientProps) {
     const [creationMode, setCreationMode] = useState<CreationMode | null>(
@@ -423,6 +427,7 @@ export default function NewWorkClient({
                             <Megaphone className="w-3.5 h-3.5" />
                             {t('campaign.chip')}
                         </Button>
+                        {projectWorksEnabled && <CreateProjectButton />}
                     </div>
                 </div>
             </div>
