@@ -39,7 +39,7 @@ export function isDefaultArticle(
 }
 
 /** Whether one of the lines a default article is made of differs between the two. */
-function hasOtherArticleLines(before: ItemData, after: ItemData): boolean {
+export function hasOtherArticleLines(before: ItemData, after: ItemData): boolean {
     const isSameName = before.name === after.name;
     const isSameDescription = before.description === after.description;
     const isSameSource = before.source_url === after.source_url;
@@ -49,6 +49,9 @@ function hasOtherArticleLines(before: ItemData, after: ItemData): boolean {
 /**
  * An item without an article of its own has a file made from its name, description and source.
  * It is made again when one of them changed, or the site would go on showing the old ones.
+ *
+ * `before` has to be the item as `getItem` reads it, with the text of its file when it has one.
+ * The answer is `false` when the file could not be read, so it may still show the old lines.
  */
 export async function renewDefaultArticle(
     data: DataRepository,
@@ -56,15 +59,18 @@ export async function renewDefaultArticle(
     after: ItemData,
     slug: string,
     kind: string | null | undefined,
-): Promise<void> {
+): Promise<boolean> {
     const text = before.markdown?.trim() ?? '';
     const hasOwnText = text !== '' && !isDefaultArticle(text, before);
     if (hasOwnText || !hasOtherArticleLines(before, after)) {
-        return;
+        return true;
     }
-    const article = await data.getMarkdown(slug).catch(() => undefined);
-    if (!article?.trim()) {
-        return;
+    const article = await data.getMarkdown(slug).catch(() => null);
+    if (article === null) {
+        return false;
     }
-    await data.writeItemMarkdown({ ...after, slug }, defaultArticle(after, kind));
+    if (article?.trim()) {
+        await data.writeItemMarkdown({ ...after, slug }, defaultArticle(after, kind));
+    }
+    return true;
 }

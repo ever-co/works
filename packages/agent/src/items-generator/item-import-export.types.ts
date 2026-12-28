@@ -105,6 +105,8 @@ export interface ImportResult {
     updated: number;
     skipped: number;
     errors: ImportResultError[];
+    /** How many updated items may still show their old name or text on their page, when any do. */
+    pages_not_renewed?: number;
 }
 
 /**
