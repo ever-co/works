@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Between, LessThan, Repository, type FindOptionsWhere } from 'typeorm';
+import { Between, In, LessThan, Not, Repository, type FindOptionsWhere } from 'typeorm';
 import {
     RAIL_REFUSAL_PAGE_SIZE,
     type ActionCategory,
@@ -39,6 +39,8 @@ export interface ListRailRefusalsFilter extends RailRefusalMatch {
     userId: string;
     from?: Date | null;
     to?: Date | null;
+    /** Collapsed days to leave out: they are shown as one line, not row by row. */
+    withoutCollapseKeys?: readonly string[];
     limit?: number;
     /** ISO timestamp of the last row on the previous page. */
     cursor?: string | null;
@@ -138,6 +140,9 @@ export class RailRefusalRepository {
         if (filter.railId) where.railId = filter.railId;
         if (filter.category) where.category = filter.category;
         if (filter.agentId) where.agentId = filter.agentId;
+        if (filter.withoutCollapseKeys?.length) {
+            where.collapseKey = Not(In([...filter.withoutCollapseKeys]));
+        }
 
         const cursorAt = filter.cursor ? new Date(filter.cursor) : null;
         const upper =
