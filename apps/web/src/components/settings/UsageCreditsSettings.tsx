@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
 import { UsageByDayChart } from '@/components/settings/usage/UsageByDayChart';
 import { UsageBreakdownChart } from '@/components/settings/usage/UsageBreakdownChart';
+import { PriceListLink } from '@/components/settings/billing/PriceListLink';
 import {
     type CreditsPricing,
     buildUsageExportQuery,
@@ -353,6 +354,9 @@ export function UsageCreditsSettings({
                           })}
                 </p>
             ) : null}
+            <div className="-mt-4">
+                <PriceListLink testId="usage-price-list-link" />
+            </div>
 
             {/* ── §4.3 — usage per day ─────────────────────────────── */}
             <ChartCard title={t('charts.byDay')}>

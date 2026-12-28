@@ -8781,6 +8781,54 @@
                     "mayHaveChanged": "Billing did not answer in time. The change may still have gone through, so check your billing page before you try again."
                 }
             },
+            "creditPriceList": {
+                "title": "Price list",
+                "subtitle": "What a credit buys and what each kind of call costs. Nothing can be bought here.",
+                "link": "See what a credit buys",
+                "loadError": "The price list could not be loaded.",
+                "version": "Version {version}, in effect since {date}",
+                "versionOnly": "Version {version}",
+                "rateTitle": "What a credit is worth",
+                "daily": "Free every day: {credits}",
+                "dailyHint": "These credits are added to your balance every day and do not expire.",
+                "packsTitle": "Credit packs",
+                "pricesTitle": "What each kind of call costs",
+                "reference": "The fixed prices below are a reference, not the charge. Each run is charged what the provider really cost, turned into credits.",
+                "charged": "The fixed prices below are what you are charged. A cached result or a failed call costs nothing.",
+                "conversion": "When a provider charges {amount} for a call, that takes {credits}.",
+                "conversionWithMargin": "When a provider charges {amount} for a call, that takes {credits}, including a service margin of {margin}%.",
+                "providerCost": "What the provider charges",
+                "ownAccounts": "Calls with your own keys or on your own computers never take credits.",
+                "earlierVersions": "Calls made under an earlier version keep the price they had then.",
+                "modelCosts": "See what each model cost you",
+                "searchLabel": "Search the price list",
+                "noMatch": "Nothing on the price list matches “{query}”.",
+                "clearSearch": "Clear search",
+                "retry": "Try again",
+                "credits": "{count, plural, one {# credit} other {# credits}}",
+                "groups": {
+                    "research": "Research",
+                    "data": "Data",
+                    "tools": "Tools",
+                    "models": "Models",
+                    "hosting": "Hosting",
+                    "other": "Other"
+                },
+                "calls": {
+                    "webSearch": "Web search",
+                    "pageContent": "Reading a page",
+                    "screenshot": "Screenshot",
+                    "metrics": "Reading figures from a connected service",
+                    "toolCall": "Using a connected tool",
+                    "managedModels": "Models provided by the platform"
+                },
+                "per": {
+                    "query": "per search",
+                    "page": "per page",
+                    "capture": "per screenshot",
+                    "call": "per call"
+                }
+            },
             "usage": {
                 "title": "Usage & Credits",
                 "subtitle": "Where your credits and spend went — by day, model, agent, and Work.",

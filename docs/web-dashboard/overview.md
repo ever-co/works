@@ -97,6 +97,7 @@ Pages are located under `app/[locale]/` and are organized into two route groups:
 | `/settings/environments`                   | Runtime environments for agents                          |
 | `/settings/billing`                        | Plan, credits, payment method and invoices               |
 | `/settings/billing/payment-method`         | Payment method                                           |
+| `/settings/billing/price-list`             | What a credit buys and what each kind of call costs      |
 | `/settings/usage`                          | Usage & Credits                                          |
 | `/settings/digest`                         | Scheduled activity briefings                             |
 | `/settings/notifications`                  | Notification preferences                                 |

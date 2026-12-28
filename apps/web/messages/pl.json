@@ -7428,6 +7428,54 @@
                     "mayHaveChanged": "Rozliczenia nie odpowiedziały na czas. Zmiana mogła mimo to zostać wprowadzona, więc sprawdź stronę rozliczeń, zanim spróbujesz ponownie."
                 }
             },
+            "creditPriceList": {
+                "title": "Cennik",
+                "subtitle": "Ile wart jest kredyt i ile kosztuje każdy rodzaj wywołania. Tutaj nie można niczego kupić.",
+                "link": "Zobacz, ile wart jest kredyt",
+                "loadError": "Nie udało się wczytać cennika.",
+                "version": "Wersja {version}, obowiązuje od {date}",
+                "versionOnly": "Wersja {version}",
+                "rateTitle": "Ile wart jest kredyt",
+                "daily": "Codziennie za darmo: {credits}",
+                "dailyHint": "Te kredyty są codziennie dodawane do salda i nie wygasają.",
+                "packsTitle": "Pakiety kredytów",
+                "pricesTitle": "Ile kosztuje każdy rodzaj wywołania",
+                "reference": "Stałe ceny poniżej mają charakter orientacyjny i nie są pobierane. Każde uruchomienie kosztuje tyle, ile naprawdę policzył dostawca, w przeliczeniu na kredyty.",
+                "charged": "Stałe ceny poniżej to kwoty, które są pobierane. Wynik z pamięci podręcznej lub nieudane wywołanie nic nie kosztuje.",
+                "conversion": "Gdy dostawca liczy {amount} za wywołanie, pobieramy {credits}.",
+                "conversionWithMargin": "Gdy dostawca liczy {amount} za wywołanie, pobieramy {credits}, w tym marżę serwisową {margin}%.",
+                "providerCost": "Tyle, ile liczy dostawca",
+                "ownAccounts": "Wywołania z własnymi kluczami lub na własnych komputerach nigdy nie zużywają kredytów.",
+                "earlierVersions": "Wywołania wykonane w poprzedniej wersji zachowują ówczesną cenę.",
+                "modelCosts": "Zobacz, ile kosztował Cię każdy model",
+                "searchLabel": "Szukaj w cenniku",
+                "noMatch": "Nic w cenniku nie pasuje do „{query}”.",
+                "clearSearch": "Wyczyść wyszukiwanie",
+                "retry": "Spróbuj ponownie",
+                "credits": "{count, plural, one {# kredyt} few {# kredyty} many {# kredytów} other {# kredytu}}",
+                "groups": {
+                    "research": "Wyszukiwanie informacji",
+                    "data": "Dane",
+                    "tools": "Narzędzia",
+                    "models": "Modele",
+                    "hosting": "Hosting",
+                    "other": "Inne"
+                },
+                "calls": {
+                    "webSearch": "Wyszukiwanie w sieci",
+                    "pageContent": "Odczyt strony",
+                    "screenshot": "Zrzut ekranu",
+                    "metrics": "Odczyt danych liczbowych z połączonej usługi",
+                    "toolCall": "Użycie połączonego narzędzia",
+                    "managedModels": "Modele udostępniane przez platformę"
+                },
+                "per": {
+                    "query": "za wyszukiwanie",
+                    "page": "za stronę",
+                    "capture": "za zrzut ekranu",
+                    "call": "za wywołanie"
+                }
+            },
             "usage": {
                 "title": "Użycie i kredyty",
                 "subtitle": "Na co poszły Twoje kredyty i wydatki: według dnia, modelu, agenta i Work.",

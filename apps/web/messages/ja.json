@@ -7428,6 +7428,54 @@
                     "mayHaveChanged": "請求サービスから時間内に応答がありませんでした。変更が反映されている可能性があるため、もう一度お試しになる前に請求ページをご確認ください。"
                 }
             },
+            "creditPriceList": {
+                "title": "料金表",
+                "subtitle": "1 クレジットで何ができるか、呼び出しの種類ごとの料金を確認できます。このページでは購入できません。",
+                "link": "1 クレジットで何ができるかを見る",
+                "loadError": "料金表を読み込めませんでした。",
+                "version": "バージョン {version}（{date} から適用）",
+                "versionOnly": "バージョン {version}",
+                "rateTitle": "1 クレジットの価値",
+                "daily": "毎日無料：{credits}",
+                "dailyHint": "このクレジットは毎日残高に追加され、有効期限はありません。",
+                "packsTitle": "クレジットパック",
+                "pricesTitle": "呼び出しの種類ごとの料金",
+                "reference": "以下の固定料金は参考であり、請求額ではありません。各実行には、プロバイダーの実際の費用をクレジットに換算した額が請求されます。",
+                "charged": "以下の固定料金がそのまま請求されます。キャッシュの結果や失敗した呼び出しには料金がかかりません。",
+                "conversion": "プロバイダーが 1 回の呼び出しに {amount} を請求すると、{credits}を消費します。",
+                "conversionWithMargin": "プロバイダーが 1 回の呼び出しに {amount} を請求すると、サービス手数料 {margin}% を含めて{credits}を消費します。",
+                "providerCost": "プロバイダーの請求額",
+                "ownAccounts": "自分のキーや自分のコンピューターでの呼び出しは、クレジットを消費しません。",
+                "earlierVersions": "以前のバージョンで行った呼び出しは、当時の料金のままです。",
+                "modelCosts": "モデルごとにかかった費用を見る",
+                "searchLabel": "料金表を検索",
+                "noMatch": "「{query}」に一致する項目は料金表にありません。",
+                "clearSearch": "検索をクリア",
+                "retry": "再試行",
+                "credits": "{count, plural, other {# クレジット}}",
+                "groups": {
+                    "research": "リサーチ",
+                    "data": "データ",
+                    "tools": "ツール",
+                    "models": "モデル",
+                    "hosting": "ホスティング",
+                    "other": "その他"
+                },
+                "calls": {
+                    "webSearch": "ウェブ検索",
+                    "pageContent": "ページの読み取り",
+                    "screenshot": "スクリーンショット",
+                    "metrics": "接続したサービスからの数値の読み取り",
+                    "toolCall": "接続したツールの利用",
+                    "managedModels": "プラットフォームが提供するモデル"
+                },
+                "per": {
+                    "query": "検索 1 回あたり",
+                    "page": "1 ページあたり",
+                    "capture": "スクリーンショット 1 枚あたり",
+                    "call": "呼び出し 1 回あたり"
+                }
+            },
             "usage": {
                 "title": "使用量とクレジット",
                 "subtitle": "クレジットと支出の使い道を、日別、モデル別、エージェント別、Work 別に確認できます。",

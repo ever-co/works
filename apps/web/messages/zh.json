@@ -7428,6 +7428,54 @@
                     "mayHaveChanged": "账单服务未及时响应。更改可能已经生效，因此请先查看您的账单页面，然后再重试。"
                 }
             },
+            "creditPriceList": {
+                "title": "价目表",
+                "subtitle": "一个积分能买到什么，以及每种调用的费用。此页面不能购买任何内容。",
+                "link": "查看一个积分能买到什么",
+                "loadError": "无法加载价目表。",
+                "version": "版本 {version}，自 {date} 起生效",
+                "versionOnly": "版本 {version}",
+                "rateTitle": "一个积分的价值",
+                "daily": "每天免费：{credits}",
+                "dailyHint": "这些积分每天都会加到您的余额中，且不会过期。",
+                "packsTitle": "积分包",
+                "pricesTitle": "每种调用的费用",
+                "reference": "下面的固定价格仅供参考，并非实际扣费。每次运行按提供商的实际费用折算成积分扣除。",
+                "charged": "下面的固定价格就是实际扣费。缓存结果或失败的调用不收费。",
+                "conversion": "当提供商对一次调用收取 {amount} 时，会扣除 {credits}。",
+                "conversionWithMargin": "当提供商对一次调用收取 {amount} 时，会扣除 {credits}，其中包含 {margin}% 的服务加成。",
+                "providerCost": "按提供商的收费",
+                "ownAccounts": "使用您自己的密钥或在您自己的电脑上进行的调用从不消耗积分。",
+                "earlierVersions": "在早期版本下进行的调用保留当时的价格。",
+                "modelCosts": "查看每个模型花了您多少",
+                "searchLabel": "搜索价目表",
+                "noMatch": "价目表中没有与“{query}”匹配的内容。",
+                "clearSearch": "清除搜索",
+                "retry": "重试",
+                "credits": "{count, plural, other {# 积分}}",
+                "groups": {
+                    "research": "研究",
+                    "data": "数据",
+                    "tools": "工具",
+                    "models": "模型",
+                    "hosting": "托管",
+                    "other": "其他"
+                },
+                "calls": {
+                    "webSearch": "网页搜索",
+                    "pageContent": "读取页面",
+                    "screenshot": "屏幕截图",
+                    "metrics": "从已连接的服务读取数据",
+                    "toolCall": "使用已连接的工具",
+                    "managedModels": "平台提供的模型"
+                },
+                "per": {
+                    "query": "每次搜索",
+                    "page": "每页",
+                    "capture": "每张截图",
+                    "call": "每次调用"
+                }
+            },
             "usage": {
                 "title": "用量与积分",
                 "subtitle": "查看您的积分和支出的去向：按天、模型、智能体和 Work 细分。",
