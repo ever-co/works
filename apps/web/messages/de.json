@@ -2943,6 +2943,24 @@
                 "back": "Agenten",
                 "description": "Fertige Agenten, die Sie mit einem Klick einrichten. Klicken Sie auf „Vorlage verwenden“, um die Erstellung eines neuen Agenten mit bereits ausgefülltem Inhalt zu öffnen."
             },
+            "find": {
+                "label": "Agenten finden",
+                "status": "Status",
+                "allStatuses": "Alle",
+                "scope": "Bereich",
+                "allScopes": "Alle Bereiche",
+                "search": "Agenten suchen",
+                "searchPlaceholder": "Nach Name oder Titel suchen",
+                "showing": "{shown} von {total} angezeigt",
+                "loadMore": "Mehr laden",
+                "moreFailed": "Weitere Agenten konnten nicht geladen werden. Versuchen Sie es erneut.",
+                "noMatch": "Kein passender Agent gefunden.",
+                "noMatchHint": "Ändern Sie die Filter oder die Suche, oder setzen Sie sie zurück, um alle Agenten zu sehen.",
+                "reset": "Filter zurücksetzen",
+                "readFailed": "Ihre Agenten konnten nicht geladen werden.",
+                "readFailedHint": "Sie sind weiterhin vorhanden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+                "tryAgain": "Erneut versuchen"
+            },
             "readyMade": {
                 "title": "Fertige Agenten",
                 "description": "Ein Klick erstellt Ihre eigene Kopie. Sie beginnt als Entwurf, fragt vor jeder Handlung nach Ihrer Zustimmung, und Sie können alles daran ändern.",

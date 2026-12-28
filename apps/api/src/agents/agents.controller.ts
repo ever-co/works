@@ -385,7 +385,7 @@ export class AgentsController {
             {
                 view: normalizeRecordListView(query.view),
                 scope: query.scope,
-                status: query.status,
+                status: query.status ?? query.statuses,
                 missionId: query.missionId,
                 ideaId: query.ideaId,
                 workId: query.workId,

@@ -2912,6 +2912,24 @@
                 "back": "Ajanlar",
                 "description": "Tek tıkla oluşturabileceğiniz hazır ajanlar. Yeni ajan oluşturma akışını içeriği önceden doldurulmuş olarak açmak için “Şablonu kullan” düğmesine tıklayın."
             },
+            "find": {
+                "label": "Ajan bul",
+                "status": "Durum",
+                "allStatuses": "Tümü",
+                "scope": "Kapsam",
+                "allScopes": "Tüm kapsamlar",
+                "search": "Ajanlarda ara",
+                "searchPlaceholder": "Ada veya unvana göre ara",
+                "showing": "{total} Ajandan {shown} tanesi gösteriliyor",
+                "loadMore": "Daha fazla yükle",
+                "moreFailed": "Diğer Ajanlar yüklenemedi. Yeniden deneyin.",
+                "noMatch": "Eşleşen Ajan yok.",
+                "noMatchHint": "Filtreleri veya aramayı değiştirin ya da tüm Ajanları görmek için sıfırlayın.",
+                "reset": "Filtreleri sıfırla",
+                "readFailed": "Ajanlarınız yüklenemedi.",
+                "readFailedHint": "Hâlâ yerindeler. Bağlantınızı kontrol edip yeniden deneyin.",
+                "tryAgain": "Yeniden dene"
+            },
             "readyMade": {
                 "title": "Hazır ajanlar",
                 "description": "Tek tıklama kendi kopyanızı oluşturur. Taslak olarak başlar, harekete geçmeden önce onayınızı ister ve her şeyini değiştirebilirsiniz.",

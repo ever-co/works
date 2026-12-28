@@ -72,9 +72,9 @@ describe('AgentsList — header actions', () => {
 
 describe('AgentsList without an Agent to show', () => {
     it('says that the Agents could not be read, not that there are none', () => {
-        render(<AgentsList agents={[]} loadFailed />);
+        render(<AgentsList agents={[]} failed />);
 
-        expect(screen.getByRole('alert')).toHaveTextContent('agents');
+        expect(screen.getByRole('alert')).toHaveTextContent('readFailed');
         expect(screen.queryByText('empty.title')).toBeNull();
     });
 

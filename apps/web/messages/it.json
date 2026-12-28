@@ -2912,6 +2912,24 @@
                 "back": "Agenti",
                 "description": "Agenti già pronti da creare con un clic. Fai clic su «Usa modello» per aprire la creazione di un nuovo agente con il contenuto già compilato."
             },
+            "find": {
+                "label": "Trova un Agente",
+                "status": "Stato",
+                "allStatuses": "Tutti",
+                "scope": "Ambito",
+                "allScopes": "Tutti gli ambiti",
+                "search": "Cerca Agenti",
+                "searchPlaceholder": "Cerca per nome o titolo",
+                "showing": "{shown} di {total} visualizzati",
+                "loadMore": "Carica altri",
+                "moreFailed": "Impossibile caricare altri Agenti. Riprova.",
+                "noMatch": "Nessun Agente corrisponde.",
+                "noMatchHint": "Cambia i filtri o la ricerca, oppure reimpostali per vedere tutti gli Agenti.",
+                "reset": "Reimposta filtri",
+                "readFailed": "Impossibile caricare i tuoi Agenti.",
+                "readFailedHint": "Ci sono ancora. Controlla la connessione e riprova.",
+                "tryAgain": "Riprova"
+            },
             "readyMade": {
                 "title": "Agenti pronti all'uso",
                 "description": "Un clic crea la tua copia. Parte come bozza, chiede la tua approvazione prima di agire e puoi cambiare tutto.",
