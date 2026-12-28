@@ -369,6 +369,22 @@ describe('WorkProposalsApiService', () => {
         expect(limits.assertCanRun).not.toHaveBeenCalled();
     });
 
+    it('starts no second search when research is turned off while one is running', async () => {
+        const { svc, users, research } = makeDeps();
+        research.research.mockReturnValue(new Promise(() => undefined));
+        await svc.refresh('u1');
+        await flushMicrotasks();
+        users.findById.mockResolvedValue({ id: 'u1', userResearchOptOut: true });
+
+        expect((await svc.refresh('u1')).status).toBe('research-off');
+        expect(await svc.getRefreshStatus('u1')).toEqual({
+            researching: true,
+            canRefresh: false,
+            refreshDisabledReason: 'research-off',
+        });
+        expect(research.research).toHaveBeenCalledTimes(1);
+    });
+
     it('updates preferences via repo', async () => {
         const { svc, users } = makeDeps();
         await svc.updatePreferences('u1', true);
