@@ -46,7 +46,7 @@ describe('NotificationEventTypeBootstrap', () => {
         });
         expect(rows.get('agent_run_finished')).toMatchObject({
             category: 'agents',
-            defaultChannels: ['in-app'],
+            defaultChannels: [],
         });
         expect(rows.get('fleet_session_needs_you')).toMatchObject({
             source: 'core',
