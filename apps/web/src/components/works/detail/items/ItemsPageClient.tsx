@@ -23,7 +23,7 @@ import { useWorkDetail, useWorkPermissions } from '../WorkDetailContext';
 import { revealInStrip } from '../shared/reveal-in-strip';
 import { CategoriesTab } from './CategoriesTab';
 import { TagsTab } from './TagsTab';
-import { CollectionsTab } from './CollectionsTab';
+import { CollectionsTab, type CollectionsChange } from './CollectionsTab';
 import { SourceValidationSettingsCard } from './SourceValidationSettingsCard';
 import { ItemsEmptyState } from './ItemsEmptyState';
 import { ItemsLoadFailed } from './ItemsLoadFailed';
@@ -174,12 +174,12 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
         [handleItemsChange],
     );
 
-    const handleCollectionsChange = useCallback((collections: Collection[]) => {
+    const handleCollectionsChange = useCallback((change: CollectionsChange) => {
         setLoaded((previous) => {
             if (!previous) {
                 return previous;
             }
-            return { ...previous, collections };
+            return { ...previous, collections: change(previous.collections) };
         });
     }, []);
 

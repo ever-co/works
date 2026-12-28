@@ -38,11 +38,13 @@ function safeImageUrl(raw: string | undefined | null): string | undefined {
     }
 }
 
+export type CollectionsChange = (collections: Collection[]) => Collection[];
+
 interface CollectionsTabProps {
     workId: string;
     initialCollections: Collection[];
-    /** Called with all collections of the Work after one was added, changed or deleted. */
-    onCollectionsChange?: (collections: Collection[]) => void;
+    /** The same change for the collections the page keeps, after one was added, changed or deleted. */
+    onCollectionsChange?: (change: CollectionsChange) => void;
     items: ItemData[];
     canEdit: boolean;
 }
@@ -63,9 +65,10 @@ export function CollectionsTab({
     const [isDeleting, setIsDeleting] = useState<string | null>(null);
     const editingKey = editingCollection && taxonomyEntryKey(editingCollection);
 
-    const changeCollections = (next: Collection[]) => {
-        setCollections(next);
-        onCollectionsChange?.(next);
+    // A change and not the finished list: two answers of the API can come one after the other
+    const changeCollections = (change: CollectionsChange) => {
+        setCollections(change);
+        onCollectionsChange?.(change);
     };
 
     // Count items per collection
@@ -116,7 +119,7 @@ export function CollectionsTab({
         try {
             const result = await deleteCollection(workId, collection.id, collection.name);
             if (result.success) {
-                changeCollections(collections.filter((c) => taxonomyEntryKey(c) !== key));
+                changeCollections((prev) => prev.filter((c) => taxonomyEntryKey(c) !== key));
                 toast.success(t('collections.deleteSuccess'));
                 router.refresh();
             } else {
@@ -140,8 +143,8 @@ export function CollectionsTab({
                 );
                 if (result.success && result.collection) {
                     const saved = result.collection;
-                    changeCollections(
-                        collections.map((c) => (taxonomyEntryKey(c) === editingKey ? saved : c)),
+                    changeCollections((prev) =>
+                        prev.map((c) => (taxonomyEntryKey(c) === editingKey ? saved : c)),
                     );
                     toast.success(t('collections.updateSuccess'));
                     router.refresh();
@@ -153,7 +156,8 @@ export function CollectionsTab({
             } else {
                 const result = await createCollection(workId, data);
                 if (result.success && result.collection) {
-                    changeCollections([...collections, result.collection]);
+                    const created = result.collection;
+                    changeCollections((prev) => [...prev, created]);
                     toast.success(t('collections.createSuccess'));
                     router.refresh();
                     return true;

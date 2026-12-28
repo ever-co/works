@@ -47,9 +47,13 @@ vi.mock('./CollectionsTab', () => ({
         onCollectionsChange,
     }: {
         items: ItemData[];
-        onCollectionsChange: (collections: Collection[]) => void;
+        onCollectionsChange: (change: (collections: Collection[]) => Collection[]) => void;
     }) => (
-        <button onClick={() => onCollectionsChange([{ id: 'editors-picks', name: 'Best of' }])}>
+        <button
+            onClick={() =>
+                onCollectionsChange((all) => [...all, { id: 'editors-picks', name: 'Best of' }])
+            }
+        >
             {`in collections: ${items.filter((item) => item.collection).length}`}
         </button>
     ),
