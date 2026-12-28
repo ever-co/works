@@ -4,7 +4,10 @@ import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Bot, Plus } from 'lucide-react';
 import { toast } from 'sonner';
-import { createReadyMadeAgentAction } from '@/app/actions/agent-templates';
+import {
+    createReadyMadeAgentAction,
+    type CreateReadyMadeAgentResult,
+} from '@/app/actions/agent-templates';
 import { Button } from '@/components/ui/button';
 import { Link, useRouter } from '@/i18n/navigation';
 import type { AgentTemplateSummary } from '@/lib/api/agents';
@@ -15,8 +18,19 @@ import { isLostAnswer } from '@/lib/lost-answer';
 interface Refusal {
     slug: string;
     text: string;
-    /** An Agent of that name exists: the person needs their own list to go on. */
-    isNameTaken: boolean;
+    /** Where the person goes on, when trying again is not enough. */
+    wayOut?: { href: string; label: 'seeYourAgents' | 'openLeft' };
+}
+
+function wayOutOf(answer: CreateReadyMadeAgentResult): Refusal['wayOut'] {
+    if (answer.success) return undefined;
+    if (answer.reason === 'nameTaken') {
+        return { href: ROUTES.DASHBOARD_AGENTS, label: 'seeYourAgents' };
+    }
+    if (answer.reason === 'setupLeft') {
+        return { href: ROUTES.DASHBOARD_AGENT_SETTINGS(answer.agentId), label: 'openLeft' };
+    }
+    return undefined;
 }
 
 const CARD_CLASS =
@@ -60,12 +74,12 @@ export function ReadyMadeAgents({
             const { slug, name } = template;
             const answer = await answerOf(createReadyMadeAgentAction(slug));
             if (isLostAnswer(answer)) {
-                setRefusal({ slug, text: answer.error, isNameTaken: false });
+                setRefusal({ slug, text: answer.error });
                 return;
             }
             if (!answer.success) {
                 const text = t(answer.reason, { name });
-                setRefusal({ slug, text, isNameTaken: answer.reason === 'nameTaken' });
+                setRefusal({ slug, text, wayOut: wayOutOf(answer) });
                 return;
             }
             toast.success(t('created', { name }));
@@ -167,9 +181,9 @@ function ReadyMadeAgentCard({
             {refusal ? (
                 <p className="mt-3 text-xs text-danger" role="alert">
                     {refusal.text}{' '}
-                    {refusal.isNameTaken ? (
-                        <Link href={ROUTES.DASHBOARD_AGENTS} className="font-medium underline">
-                            {t('seeYourAgents')}
+                    {refusal.wayOut ? (
+                        <Link href={refusal.wayOut.href} className="font-medium underline">
+                            {t(refusal.wayOut.label, { name: template.name })}
                         </Link>
                     ) : null}
                 </p>

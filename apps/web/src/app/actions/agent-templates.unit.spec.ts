@@ -15,6 +15,8 @@ vi.mock('@/lib/api/server-api', () => ({
         constructor(
             message: string,
             public readonly statusCode: number,
+            public readonly code?: string,
+            public readonly details?: Record<string, unknown>,
         ) {
             super(message);
         }
@@ -53,6 +55,24 @@ describe('createReadyMadeAgentAction', () => {
         await expect(createReadyMadeAgentAction('content-marketer')).resolves.toEqual({
             success: false,
             reason: 'createFailed',
+        });
+    });
+
+    it('tells a set-up that left nothing from one that left an Agent', async () => {
+        const failedSetup = (agentLeft: { id: string } | null) =>
+            new ApiResponseError('Failed', 503, 'agent_template_setup_failed', { agentLeft });
+
+        createFromTemplate.mockRejectedValueOnce(failedSetup(null));
+        await expect(createReadyMadeAgentAction('content-marketer')).resolves.toEqual({
+            success: false,
+            reason: 'setupFailed',
+        });
+
+        createFromTemplate.mockRejectedValueOnce(failedSetup({ id: 'half-1' }));
+        await expect(createReadyMadeAgentAction('content-marketer')).resolves.toEqual({
+            success: false,
+            reason: 'setupLeft',
+            agentId: 'half-1',
         });
     });
 });
