@@ -136,7 +136,7 @@ The five levels also do not read the same everywhere. What each surface renders:
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | Cards, Table, Kanban cards, and Recent Tasks on the dashboard | `P0`–`P4` — the stored value, upper-cased by CSS                               |
 | The **Priority** dropdown in the `/tasks` filter bar          | `P0`–`P4`                                                                      |
-| The **Details** rail on a Task's detail page                  | **Urgent · High · Medium · Normal · Low**                                      |
+| The **Details** rail on a Task's detail page                  | **Urgent · High · Medium · Normal · Low**, as a picker for the Task's owner    |
 | The **Add existing Task** picker on a scope's Tasks tab       | **URGENT · HIGH · MEDIUM · NORMAL · LOW** — the same words, upper-cased by CSS |
 | The **Priority** picker on `/tasks/new`                       | `P0 — urgent`, `P1`, `P2`, `P3 — default`, `P4 — low`                          |
 
@@ -439,7 +439,7 @@ The full model — how a Task's checks merge over the Work's defaults, what `off
 
 Task detail carries one panel you never configure: an amber banner, between the status row and the description, listing the **accepted decisions** in the Work's Knowledge Base that this Task appears to re-litigate. It renders only when there is something to say — on the overwhelming majority of Tasks it is silent.
 
-The check is deterministic: a term-overlap heuristic (`term-overlap/v1`, no model call, no embeddings) run over the Task's title and description against the `class: decision`, `status: accepted` documents in that Task's Work KB. Each hit is tagged **Strong match** or **Possible match**, shows the terms it shares with the decision and the decision's rationale, and links straight to the document so you can read the call before spending a run re-arguing it. The banner re-runs whenever you save the description.
+The check is deterministic: a term-overlap heuristic (`term-overlap/v1`, no model call, no embeddings) run over the Task's title and description against the `class: decision`, `status: accepted` documents in that Task's Work KB. Each hit is tagged **Strong match** or **Possible match**, shows the terms it shares with the decision and the decision's rationale, and links straight to the document so you can read the call before spending a run re-arguing it. The banner re-runs whenever you save the title or the description.
 
 :::note Advisory only — nothing is blocked
 No Task action is gated, disabled or refused by this panel; it exists so you learn the question is already settled _before_ the work starts. If the call genuinely has changed, supersede the decision rather than working around it — see [Decisions & the Memory Review Queue](./memory-decisions.md).
@@ -449,11 +449,13 @@ The same report is available at `GET /api/tasks/:id/decision-conflicts`, which a
 
 ## Editing a Task afterwards
 
-The detail page can edit the **description** (inline, with Save/Cancel), the **Work**, the **Mission**, the **Idea**, the extra repositories (**Also in**), the **Agent**, the **acceptance checks** and attempt budget, the **Task isolation** override, and the **recurring** schedule.
+The detail page can edit the **title**, the **priority**, the **labels**, the **description** (inline, with Save/Cancel), the **Work**, the **Mission**, the **Idea**, the extra repositories (**Also in**), the **Agent**, the **acceptance checks** and attempt budget, the **Task isolation** override, and the **recurring** schedule.
 
-:::caution The detail page shows title, priority and labels read-only
-No form on the Task detail page changes a Task's title, its priority or its labels once it exists. The API supports changing all three via `PATCH /api/tasks/:id`.
-:::
+- **Title**: click it, type, and press `Enter` or **Save**. `Escape` or **Cancel** brings the old title back. A title is one line of up to 200 characters and cannot be empty.
+- **Priority**: pick another one in the **Details** panel. It is saved at once.
+- **Labels**: type one in the **Details** panel and press `Enter` or **Add**, or several with commas between them. The cross on a label removes it. A label another person or an Agent added in the meantime stays.
+
+When a change is refused, the page says why and shows the old value again; a refused title stays in the field, so you can correct it. Only the Task's owner has these controls, everybody else who can open the Task reads the three as text. In the API it is `PATCH /api/tasks/:id`, where `labels` replaces the whole list.
 
 Attachments require a Work: the upload control is disabled on a Task that is not filed under one, and the API refuses the attach.
 
