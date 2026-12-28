@@ -4,7 +4,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import type { ScopeToolAccessPayload, ToolGrantSource } from '@ever-works/contracts';
 import type { AgentAccessLevelRow } from '@/components/agents/agent-access-levels.shared';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
-import type { ToolAccessView } from '@/lib/tool-access';
+import type { ToolAccessResult, ToolAccessView } from '@/lib/tool-access';
 
 const getToolAccess = vi.fn();
 const changeToolAccess = vi.fn();
@@ -59,6 +59,21 @@ function viewWith(deny: string[]): ToolAccessView {
     };
     return { access, levels: [] };
 }
+
+const READ_ONLY_GITHUB: AgentAccessLevelRow = {
+    providerId: 'github',
+    providerName: 'GitHub',
+    presets: ['read', 'write'],
+    state: {
+        providerId: 'github',
+        ...WORK,
+        presets: ['read', 'write'],
+        requested: 'read',
+        effective: 'read',
+        clampedBy: null,
+        blockedByExistingDeny: ['commitToRepo'],
+    },
+};
 
 async function showCard(deny: string[], levels: AgentAccessLevelRow[] = []) {
     const view = { ...viewWith(deny), levels };
@@ -145,23 +160,7 @@ describe('ToolAccessCard', () => {
     });
 
     it('chooses an access level for the whole Work and says when a rule holds it back', async () => {
-        const levels: AgentAccessLevelRow[] = [
-            {
-                providerId: 'github',
-                providerName: 'GitHub',
-                presets: ['read', 'write'],
-                state: {
-                    providerId: 'github',
-                    ...WORK,
-                    presets: ['read', 'write'],
-                    requested: 'read',
-                    effective: 'read',
-                    clampedBy: null,
-                    blockedByExistingDeny: ['commitToRepo'],
-                },
-            },
-        ];
-        await showCard([], levels);
+        await showCard([], [READ_ONLY_GITHUB]);
         setToolAccessLevel.mockResolvedValue({ success: false, reason: 'reapproval' });
 
         expect(screen.getByText(/a rule you added here/)).toHaveTextContent('commitToRepo');
@@ -170,6 +169,19 @@ describe('ToolAccessCard', () => {
         expect(await screen.findByText('Reconnect it in Plugins')).toBeInTheDocument();
         expect(setToolAccessLevel).toHaveBeenCalledWith(WORK, 'github', 'write');
         expect(screen.getByRole('radio', { name: 'Read only' })).toBeChecked();
+    });
+
+    it('locks the access levels while another change is being saved', async () => {
+        await showCard([], [READ_ONLY_GITHUB]);
+        const saving = Promise.withResolvers<ToolAccessResult>();
+        changeToolAccess.mockReturnValue(saving.promise);
+        const readAndWrite = screen.getByRole('radio', { name: 'Read and write' });
+
+        fireEvent.click(screen.getByTestId('tools-tool-searchWeb'));
+        expect(readAndWrite).toBeDisabled();
+
+        saving.resolve({ success: true, view: viewWith(['searchWeb']) });
+        await screen.findByText('Blocked here');
     });
 
     it('offers another try when the tools could not be loaded', async () => {

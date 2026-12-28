@@ -15,6 +15,8 @@ interface Props {
     rows: AgentAccessLevelRow[];
     busyProvider: string | null;
     reapprovalProvider: string | null;
+    /** Something else on the page is being saved, so a choice has to wait. */
+    isLocked?: boolean;
     onChoose: (row: AgentAccessLevelRow, preset: ConnectionScopePresetId) => void;
     /** Says which level owns the rule that stands in the way: an Agent, a Work or an Organization. */
     blockedText: (rules: string) => string;
@@ -29,10 +31,12 @@ export function AccessLevelRows({
     rows,
     busyProvider,
     reapprovalProvider,
+    isLocked = false,
     onChoose,
     blockedText,
 }: Props) {
     const t = useTranslations('dashboard.agentsPage.capabilities.accessLevels');
+    const isWaiting = isLocked || busyProvider !== null;
 
     return (
         <div className="divide-y divide-border/40 dark:divide-border-dark/40">
@@ -104,7 +108,7 @@ export function AccessLevelRows({
                                         type="button"
                                         role="radio"
                                         aria-checked={checked}
-                                        disabled={busyProvider !== null || row.state === null}
+                                        disabled={isWaiting || row.state === null}
                                         onClick={() => onChoose(row, preset)}
                                         className={
                                             checked

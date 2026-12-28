@@ -47,6 +47,7 @@ export function ToolAccessLevels({ rows, isBusy, onChoose }: Props) {
                     rows={rows}
                     busyProvider={busyProvider}
                     reapprovalProvider={reapprovalProvider}
+                    isLocked={isBusy}
                     onChoose={(row, preset) => void choose(row, preset)}
                     blockedText={(rules) => t('blockedByRule', { rules })}
                 />
