@@ -52,7 +52,7 @@ function printEnd({ work, outcome }: GenerationEnd, spinner: Ora, print: Print):
 }
 
 /** With `--wait` the exit code tells a script how the generation ended. */
-function requireSuccess({ work, outcome }: GenerationEnd): void {
+export function requireSuccess({ work, outcome }: GenerationEnd): void {
     const details = { work: describeWork(work) };
     if (outcome === 'timeout') {
         const message = 'The generation was still running after 30 minutes.';
