@@ -136,8 +136,11 @@ interface NewWorkClientProps {
 
 /** The form on screen that keeps a draft, mirroring the render below. */
 function draftFormShown(kind: InitialWorkKind, mode: CreationMode | null) {
-    if (mode === null || mode === 'import') {
+    if (mode === null) {
         return null;
+    }
+    if (mode === 'import') {
+        return 'import';
     }
     if (kind === 'repo') {
         return 'repository';
@@ -254,6 +257,9 @@ export default function NewWorkClient({
     }, []);
     const keepRepositoryDraft = useCallback((fields: CreateWorkDraftFields) => {
         formDraftRef.current = { form: 'repository', fields };
+    }, []);
+    const keepImportDraft = useCallback((fields: CreateWorkDraftFields) => {
+        formDraftRef.current = { form: 'import', fields };
     }, []);
     const prepareConnect = (): string => {
         const shownForm = draftFormShown(effectiveKind, creationMode);
@@ -558,9 +564,12 @@ export default function NewWorkClient({
                     )}
                 {creationMode === 'import' && (
                     <WorkImportForm
+                        key={formKey}
                         user={user}
                         gitProvider={selectedProviderId || undefined}
                         deployProvider={selectedDeployProviderId || undefined}
+                        draft={draftFieldsFor(returnedDraft, 'import')}
+                        onDraftChange={keepImportDraft}
                     />
                 )}
             </div>
