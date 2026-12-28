@@ -18825,6 +18825,13 @@
             "setValue": "Aplicar",
             "whichNumber": "Qual número você quer dizer?"
         },
+        "searchPicker": {
+            "searchByName": "Pesquisar por nome…",
+            "searching": "Pesquisando…",
+            "failed": "A pesquisa não chegou ao servidor. Verifique sua conexão e tente novamente.",
+            "tryAgain": "Tentar novamente",
+            "onlyFirst": "Só os primeiros {count, number} aparecem aqui. Digite um nome para encontrar os outros."
+        },
         "theme": {
             "toggle": "Alternar tema",
             "switchToLight": "Mudar para modo claro",

@@ -18825,6 +18825,13 @@
             "setValue": "设置",
             "whichNumber": "您指的是哪个数字？"
         },
+        "searchPicker": {
+            "searchByName": "按名称搜索…",
+            "searching": "搜索中…",
+            "failed": "搜索未能到达服务器。请检查网络连接后重试。",
+            "tryAgain": "重试",
+            "onlyFirst": "仅显示前 {count, number} 项。输入名称可查找其他项。"
+        },
         "theme": {
             "toggle": "切换主题",
             "switchToLight": "切换到浅色模式",

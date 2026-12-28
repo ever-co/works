@@ -18825,6 +18825,13 @@
             "setValue": "Toepassen",
             "whichNumber": "Welk getal bedoel je?"
         },
+        "searchPicker": {
+            "searchByName": "Zoeken op naam…",
+            "searching": "Zoeken…",
+            "failed": "De zoekopdracht kwam niet aan. Controleer je verbinding en probeer het opnieuw.",
+            "tryAgain": "Probeer opnieuw",
+            "onlyFirst": "Alleen de eerste {count, number} worden getoond. Typ een naam om de rest te vinden."
+        },
         "theme": {
             "toggle": "Thema wisselen",
             "switchToLight": "Omschakelen naar lichte modus",

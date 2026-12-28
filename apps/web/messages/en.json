@@ -19002,6 +19002,13 @@
             "setValue": "Set",
             "whichNumber": "Which number do you mean?"
         },
+        "searchPicker": {
+            "searchByName": "Search by name…",
+            "searching": "Searching…",
+            "failed": "The search did not get through. Check your connection and try again.",
+            "tryAgain": "Try again",
+            "onlyFirst": "Only the first {count, number} are shown. Type a name to find the others."
+        },
         "theme": {
             "toggle": "Toggle theme",
             "switchToLight": "Switch to light mode",

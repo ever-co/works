@@ -18824,6 +18824,13 @@
             "setValue": "Übernehmen",
             "whichNumber": "Welche Zahl meinen Sie?"
         },
+        "searchPicker": {
+            "searchByName": "Nach Namen suchen…",
+            "searching": "Suche läuft…",
+            "failed": "Die Suche kam nicht durch. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+            "tryAgain": "Erneut versuchen",
+            "onlyFirst": "Nur die ersten {count, number} werden angezeigt. Geben Sie einen Namen ein, um die übrigen zu finden."
+        },
         "theme": {
             "toggle": "Theme umschalten",
             "switchToLight": "Zum hellen Modus wechseln",
