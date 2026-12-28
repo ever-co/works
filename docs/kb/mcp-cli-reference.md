@@ -234,6 +234,10 @@ ever-works kb create recipes brand/voice.md --title "Voice" --file ./voice.md
 The path starts with the folder of a [class](./user-guide.md#what-lives-in-the-kb--document-classes)
 and ends in `.md`. When the Work has a document there already, nothing
 is saved and the exit code is `1`: change that one with `kb update`.
+A document with the same name and another ending, such as
+`brand/voice.txt`, takes the path too. The text is then saved under the
+next free name, `brand/voice-2.md`: the command says so and ends with
+`1`.
 
 ### `ever-works kb update <work> <idOrPath>`
 

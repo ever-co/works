@@ -81,6 +81,22 @@ async function refuseTakenPath(workId: string, path: string): Promise<void> {
     );
 }
 
+/**
+ * A document with the same name and another ending, such as brand/voice.txt, takes the path as
+ * well. Only the API sees that, and it saves the text beside it under the next free name.
+ */
+function refuseOtherPath(saved: KbDocumentBodyDto, path: string): void {
+    if (saved.path === path) {
+        return;
+    }
+    throw new CommandRefusal(
+        'operation_failed',
+        `Another document takes ${path}, so the text was saved at ${saved.path} instead. ` +
+            'Rename or delete one of the two in the app, or use that path from now on.',
+        { id: saved.id, path: saved.path },
+    );
+}
+
 async function createDocument(
     workId: string,
     { file, ...document }: NewDocument,
@@ -88,9 +104,11 @@ async function createDocument(
     const body = await readText(file);
     await refuseTakenPath(workId, document.path);
     const input: CreateKbDocumentInput = { ...document, body };
-    return saveDocument(() =>
+    const saved = await saveDocument(() =>
         getHttpClient().post<KbDocumentBodyDto>(`/works/${workId}/kb/documents`, input),
     );
+    refuseOtherPath(saved, document.path);
+    return saved;
 }
 
 const command = new Command('create')

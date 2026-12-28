@@ -132,6 +132,21 @@ describe('kb create and kb update', () => {
         expect(http.post).not.toHaveBeenCalled();
     });
 
+    it('does not call it done when the API had to save at another path', async () => {
+        stored = null;
+        http.post.mockResolvedValue({ data: { ...voice, path: 'brand/voice-2.md' } });
+
+        const code = await run(
+            createCommand,
+            ...['brand/voice.md', '--title', 'Voice', '--file', file, '--json'],
+        );
+
+        expect(code).toBe(1);
+        const { error } = JSON.parse(printed);
+        expect(error.details).toEqual({ id: voice.id, path: 'brand/voice-2.md' });
+        expect(error.hint).toContain('saved at brand/voice-2.md');
+    });
+
     it('names everything that is missing or wrong before it asks the API', async () => {
         expect(await run(createCommand, 'voice.md')).toBe(2);
 
