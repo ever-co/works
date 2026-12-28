@@ -25,7 +25,7 @@ export interface AgentFileDraft {
 
 export type RestoreOutcome = 'restored' | 'conflict' | 'failed';
 
-type Drafts = Partial<Record<AgentFileName, AgentFileDraft>>;
+export type AgentFileDrafts = Partial<Record<AgentFileName, AgentFileDraft>>;
 
 const NO_DRAFT: AgentFileDraft = {
     text: '',
@@ -35,8 +35,8 @@ const NO_DRAFT: AgentFileDraft = {
     otherText: null,
 };
 
-function draftsOf(files: AgentFileBody[]): Drafts {
-    const drafts: Drafts = {};
+function draftsOf(files: AgentFileBody[]): AgentFileDrafts {
+    const drafts: AgentFileDrafts = {};
     for (const file of files) {
         drafts[file.name] = {
             ...NO_DRAFT,
@@ -59,8 +59,8 @@ function isUnsaved(draft: AgentFileDraft): boolean {
  * is never overwritten and the person's text never thrown away: both stay until they choose.
  */
 export function useAgentFileDrafts(agentId: string, files: AgentFileBody[]) {
-    const [drafts, setDrafts] = useState<Drafts>(() => draftsOf(files));
-    const latest = useRef<Drafts>(drafts);
+    const [drafts, setDrafts] = useState<AgentFileDrafts>(() => draftsOf(files));
+    const latest = useRef<AgentFileDrafts>(drafts);
     const timers = useRef(new Map<AgentFileName, ReturnType<typeof setTimeout>>());
     const queue = useRef<Promise<unknown>>(Promise.resolve());
 

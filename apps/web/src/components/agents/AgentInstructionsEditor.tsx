@@ -4,11 +4,14 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { History } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { AgentContextReport } from '@/components/memory/AgentContextReport';
 import type { AgentFileBody, AgentFileName } from '@/lib/api/agents';
 import { AgentFileConflict } from './AgentFileConflict';
+import { AgentFileLoad } from './AgentFileLoad';
 import { AgentFileVersionsDialog } from './AgentFileVersionsDialog';
 import { AgentFleetActionsSection } from './AgentFleetActionsSection';
-import { useAgentFileDrafts } from './use-agent-file-drafts';
+import { useAgentContextLoad, type AgentFileTexts } from './use-agent-context-load';
+import { useAgentFileDrafts, type AgentFileDrafts } from './use-agent-file-drafts';
 
 const FILE_TABS: AgentFileName[] = [
     'SOUL.md',
@@ -18,13 +21,24 @@ const FILE_TABS: AgentFileName[] = [
     'agent.yml',
 ];
 
+/** What the server holds of each file, as far as the page knows. */
+function savedTextsOf(drafts: AgentFileDrafts): AgentFileTexts {
+    const texts: AgentFileTexts = {};
+    for (const name of FILE_TABS) {
+        const draft = drafts[name];
+        texts[name] = draft?.otherText ?? draft?.savedText ?? '';
+    }
+    return texts;
+}
+
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 5.6. 5-pill instructions
  * editor. Tabs across the 5 canonical files. `useAgentFileDrafts`
  * holds the texts and saves them: 800 ms after the last key, and at
  * once when the person opens another file or leaves the page. A file
  * that changed elsewhere shows both texts to choose from, and
- * "Earlier versions" brings back an older one (AW-07).
+ * "Earlier versions" brings back an older one (AW-07). Below the
+ * text a meter says how much of it a run reads.
  *
  * v1 uses textarea — Tiptap reuse of `KbEditor.tsx` lands in a
  * later sub-tick once the shared editor toolbar is extracted.
@@ -48,6 +62,9 @@ export function AgentInstructionsEditor({
     const [active, setActive] = useState<AgentFileName>('SOUL.md');
     const [versionsOpen, setVersionsOpen] = useState(false);
     const [choosing, setChoosing] = useState(false);
+
+    const savedVersion = FILE_TABS.map((name) => drafts[name]?.hash ?? '').join(' ');
+    const measured = useAgentContextLoad(agentId, savedTextsOf(drafts), savedVersion);
 
     const activeDraft = drafts[active];
     const activeBody = activeDraft?.text ?? '';
@@ -133,6 +150,13 @@ export function AgentInstructionsEditor({
                 spellCheck={false}
                 aria-label={active}
             />
+            {measured.load ? (
+                <AgentFileLoad
+                    name={active}
+                    load={measured.load}
+                    text={measured.texts[active] ?? ''}
+                />
+            ) : null}
             {/* FL-06 P3 (spec FR-27): the Fleet actions section over agent.yml's `fleet` block. */}
             {active === 'agent.yml' && fleetActions ? (
                 <AgentFleetActionsSection
@@ -141,6 +165,12 @@ export function AgentInstructionsEditor({
                     onSaved={(body, hash) => savedElsewhere('agent.yml', body, hash)}
                 />
             ) : null}
+
+            <AgentContextReport
+                load={measured.load}
+                failed={measured.failed}
+                onRetry={measured.retry}
+            />
 
             <AgentFileVersionsDialog
                 key={`versions-${active}`}
