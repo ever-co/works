@@ -10,6 +10,7 @@ import type {
 } from '@/lib/api/knowledge-library-types';
 import { knowledgeLibraryClient, pinErrorKey } from './library-client';
 import { markUndone, markedRead, withPin, withReaderState } from './library-read-state';
+import { noteReaderStateChange } from './reader-state-signal';
 
 /** How long the Undo of a folder mark stays on screen. */
 const UNDO_VISIBLE_MS = 10_000;
@@ -64,6 +65,7 @@ export function useLibraryReaderActions({
                     ? knowledgeLibraryClient.markRead(row.id)
                     : knowledgeLibraryClient.markUnread(row.id);
                 const state = await request;
+                noteReaderStateChange();
                 changeRows((other) => withReaderState(other, state));
             } catch {
                 show(row.readState);
@@ -93,6 +95,7 @@ export function useLibraryReaderActions({
                     ? knowledgeLibraryClient.unpin(row.id)
                     : knowledgeLibraryClient.pin(row.id);
                 const state = await request;
+                noteReaderStateChange();
                 show(state.pinnedAt);
             } catch (error) {
                 show(row.pinnedAt);
@@ -107,6 +110,7 @@ export function useLibraryReaderActions({
             const undo = async (entries: KbReadMarkUndoEntryDto[]) => {
                 try {
                     await knowledgeLibraryClient.undoFolderRead(entries);
+                    noteReaderStateChange();
                     changeRows(markUndone(entries));
                 } catch {
                     toast.error(t('undoFailed'), {
@@ -119,6 +123,7 @@ export function useLibraryReaderActions({
             setIsMarkingFolder(true);
             try {
                 const result = await knowledgeLibraryClient.markFolderRead(folderId);
+                noteReaderStateChange();
                 changeRows(markedRead(result.undo));
                 if (result.marked === 0) {
                     toast.success(t('nothingUnread'));

@@ -42,7 +42,7 @@ vi.mock('./library-client', async (importOriginal) => ({
 
 import { LibraryPanel } from './LibraryPanel';
 import { LibraryRequestError } from './library-client';
-import { noteReaderStateChange } from './reader-state-signal';
+import { noteReaderStateChange, takeReaderStateChange } from './reader-state-signal';
 
 const refunds = libraryDoc({ id: 'refunds', title: 'Refunds', readState: 'new' });
 const voice = libraryDoc({ id: 'voice', title: 'Voice', readState: 'updated' });
@@ -95,6 +95,7 @@ beforeEach(() => {
     toastMock.success.mockReset();
     toastMock.error.mockReset();
     window.localStorage.clear();
+    takeReaderStateChange();
 });
 
 afterEach(cleanup);
@@ -279,5 +280,70 @@ describe('LibraryPanel — read state and pins', () => {
 
         await waitFor(() => expect(badge('refunds')).toBeNull());
         expect(client.tree).toHaveBeenCalled();
+    });
+
+    it('keeps a mark made here when the person switches to the Overview and back', async () => {
+        renderPanel();
+        client.markFolderRead.mockResolvedValue({
+            marked: 1,
+            undo: [{ documentId: 'refunds', markedRevision: 2, previousRevision: null }],
+        });
+        fireEvent.click(screen.getByTestId('library-mark-shelf-read'));
+        await waitFor(() => expect(badge('refunds')).toBeNull());
+        cleanup();
+        client.list.mockResolvedValue(page([{ ...refunds, readState: 'read' }]));
+
+        renderPanel(page([refunds]));
+
+        await waitFor(() => expect(badge('refunds')).toBeNull());
+        await waitFor(() => expect(dotOf('library-rail-all')).toBe('false'));
+    });
+
+    it('stays up to date however often the person switches, while nothing else changes', async () => {
+        const initial = { list: page([refunds]), tree: unreadTree(), loadFailed: false };
+        render(<LibraryPanel initial={initial} />);
+        cleanup();
+        noteReaderStateChange();
+        client.list.mockResolvedValue(page([{ ...refunds, readState: 'read' }]));
+
+        for (let visit = 1; visit <= 2; visit += 1) {
+            render(<LibraryPanel initial={initial} />);
+            await waitFor(() => expect(badge('refunds')).toBeNull());
+            expect(client.list).toHaveBeenCalledTimes(visit);
+            cleanup();
+        }
+    });
+
+    it('uses what the server sent without asking again when nothing changed', () => {
+        const initial = { list: page(), tree: unreadTree(), loadFailed: false };
+        for (let visit = 1; visit <= 2; visit += 1) {
+            render(<LibraryPanel initial={initial} />);
+            expect(badge('refunds')).toBe('badgeNew');
+            cleanup();
+        }
+
+        expect(client.list).not.toHaveBeenCalled();
+        expect(client.tree).not.toHaveBeenCalled();
+    });
+
+    it('keeps a pin set here when the person switches to the Overview and back', async () => {
+        renderPanel();
+        const pinnedAt = '2026-09-04T00:00:00Z';
+        client.pin.mockResolvedValue({
+            documentId: 'voice',
+            readState: 'updated',
+            revision: 2,
+            pinnedAt,
+        });
+        fireEvent.click(screen.getByTestId('library-doc-pin-voice'));
+        await waitFor(() => expect(client.pin).toHaveBeenCalled());
+        await waitFor(() => expect(shelf()[0]).toBe('# pinnedHeading'));
+        cleanup();
+        const pinnedVoice = { ...voice, pinnedAt };
+        client.list.mockResolvedValue(page([refunds, pinnedVoice, weekly], [pinnedVoice]));
+
+        renderPanel();
+
+        await waitFor(() => expect(shelf().slice(0, 2)).toEqual(['# pinnedHeading', 'Voice']));
     });
 });

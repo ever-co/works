@@ -127,6 +127,7 @@ export function LibraryPanel({ initial, works = [], onUnreadChange }: LibraryPan
     // Folders created from the picker, so the confirmation can name one the
     // rail has not re-read yet.
     const createdFolders = useRef(new Map<string, string>());
+    const serverData = useRef(initial);
     const hasServerData = Boolean(initial) && !initial?.loadFailed;
     const skipFirstFetch = useRef(hasServerData);
     const latestTreeRequest = useRef(0);
@@ -205,7 +206,7 @@ export function LibraryPanel({ initial, works = [], onUnreadChange }: LibraryPan
     );
 
     useEffect(() => {
-        const isStale = takeReaderStateChange();
+        const isStale = takeReaderStateChange(serverData.current);
         if (isStale) skipFirstFetch.current = false;
         if (isStale || !hasServerData) void loadTree();
     }, [hasServerData, loadTree]);
