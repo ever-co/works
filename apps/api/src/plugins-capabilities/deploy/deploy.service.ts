@@ -167,6 +167,8 @@ export interface DeployOptions {
     commitSha?: string;
     codeUpdateId?: string;
     triggerSource?: DeploymentTriggerSource;
+    /** The person who asked, when it is not the platform itself: a shared Work deploys as its owner. */
+    requestedByUserId?: string;
 }
 
 export interface DeployResult {
@@ -568,6 +570,7 @@ export class DeployService {
             codeUpdateId: env.codeUpdateId,
             triggerSource: env.triggerSource,
             triggeredByUserId: userId,
+            requestedByUserId: options.requestedByUserId ?? null,
             state: 'INITIALIZING',
             // Where it goes (`provider` is `k8s` for every cluster), so a
             // later check (`SiteRebuildService`) can tell a moved site.
@@ -834,7 +837,7 @@ export class DeployService {
             const { dispatched, deploymentId, queued } = await this.deploy(
                 workId,
                 batchDeployUserId(work, userId),
-                { teamScope },
+                { teamScope, requestedByUserId: userId },
             );
 
             // APW-06 T34: for an App Work a RESOLVED result is always a success —

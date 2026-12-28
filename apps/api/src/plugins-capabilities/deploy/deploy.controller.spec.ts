@@ -741,6 +741,7 @@ describe('DeployController', () => {
 
             expect(deployService.deploy).toHaveBeenCalledWith('work-1', 'caller-1', {
                 teamScope: 'team-x',
+                requestedByUserId: 'caller-1',
             });
             expect(deploymentVerifier.startVerification).toHaveBeenCalledWith(
                 work,
@@ -781,6 +782,7 @@ describe('DeployController', () => {
 
             expect(deployService.deploy).toHaveBeenCalledWith('work-1', 'owner-1', {
                 teamScope: 'team-x',
+                requestedByUserId: 'caller-1',
             });
             expect(deploymentVerifier.startVerification).toHaveBeenCalledWith(
                 work,
@@ -2010,6 +2012,7 @@ describe('DeployController', () => {
                 branch: 'main',
                 commitSha: 'b'.repeat(40),
                 triggerSource: 'manual',
+                requestedByUserId: 'caller-1',
             });
             expect(deploymentVerifier.startVerification).toHaveBeenCalledWith(
                 work,
@@ -2041,7 +2044,7 @@ describe('DeployController', () => {
             expect(deployService.deploy).toHaveBeenCalledWith(
                 'work-1',
                 'owner-1',
-                expect.any(Object),
+                expect.objectContaining({ requestedByUserId: 'caller-1' }),
             );
             expect(activityLogService.log).toHaveBeenCalledWith(
                 expect.objectContaining({

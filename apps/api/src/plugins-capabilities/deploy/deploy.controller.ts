@@ -305,7 +305,7 @@ export class DeployController {
         const { dispatched, deploymentId } = await this.deployService.deploy(
             id,
             isCreator ? auth.userId : work.user.id,
-            { teamScope: deployDto.teamScope },
+            { teamScope: deployDto.teamScope, requestedByUserId: auth.userId },
         );
 
         if (!dispatched) {
@@ -1214,6 +1214,7 @@ export class DeployController {
                 branch: target.branch,
                 commitSha: target.commitSha,
                 triggerSource: DeploymentTriggerSource.MANUAL,
+                requestedByUserId: auth.userId,
             },
         );
 
