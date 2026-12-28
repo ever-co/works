@@ -9,6 +9,10 @@ import {
     AccountBudgetGuardService,
     toAccountBudgetExceeded,
 } from '../budgets/account-budget-guard.service';
+import {
+    BudgetExceededException,
+    type BudgetExceededDetails,
+} from '../budgets/budget-exceeded.exception';
 import type { UserBudgetSummary } from '../budgets/budget.service';
 import { AgentBudgetRepository } from '../database/repositories/agent-budget.repository';
 import { PluginUsageRepository } from '../database/repositories/plugin-usage.repository';
@@ -288,6 +292,8 @@ export interface AgentRunExecuteResult {
     };
     /** Number of model round-trips the tool loop performed (1 = no tool calls). */
     toolLoopIterations?: number;
+    /** The spending cap that refused a model call after the run had started. */
+    budgetStop?: BudgetExceededDetails;
 }
 
 /**
@@ -991,6 +997,7 @@ export class AgentRunService {
                 },
                 finalizeResult,
                 toolLoopIterations: dispatchResult.iterations,
+                budgetStop: dispatchResult.budgetStop,
             };
         }
 
@@ -1109,6 +1116,8 @@ export class AgentRunService {
         /** The run's own spend cap stopped the loop before its next model call. */
         runBudgetReached?: boolean;
         errorMessage?: string;
+        /** Set when a spending cap refused the call that failed. */
+        budgetStop?: BudgetExceededDetails;
         outcome: AgentRunOutcome;
         iterations: number;
     }> {
@@ -1556,6 +1565,7 @@ export class AgentRunService {
             return {
                 errored: true,
                 errorMessage,
+                budgetStop: err instanceof BudgetExceededException ? err.details : undefined,
                 outcome: { errored: true, errorMessage },
                 iterations,
             };
