@@ -92,7 +92,7 @@ In a Blog, Website or Knowledge base Work the button reads **Add Post**, **Add P
 
 | Field                            | Payload key               | Required | Limits and notes                                                                                             |
 | -------------------------------- | ------------------------- | -------- | ------------------------------------------------------------------------------------------------------------ |
-| **Source URL**                   | `source_url`              | Yes      | `http`/`https`, no private or internal host. Optional for [posts and pages](#posts-pages-and-articles).      |
+| **Source URL**                   | `source_url`              | By kind  | `http`/`https`, no private or internal host. Optional for [posts and pages](#posts-pages-and-articles).      |
 | **Name**                         | `name`                    | Yes      | Max 200 characters.                                                                                          |
 | **Description**                  | `description`             | Yes      | Max 5,000 characters.                                                                                        |
 | **Categories**                   | `categories` / `category` | Yes      | At least one; each name max 200 characters.                                                                  |

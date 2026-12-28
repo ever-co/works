@@ -44,7 +44,7 @@ Three Git repositories are created for this kind. In the persisted vocabulary th
 
 - An **AI provider** connected — `/settings/plugins/ai-provider`. Generation and every Agent call route through it.
 - A **git provider** connected, so the Work's three repositories can be created.
-- The **editor** role or higher on the Work. Viewers see the Pages list without the **Add Item** button or the row-menu write actions.
+- The **editor** role or higher on the Work. Viewers see the Pages list without the **Add Page** button or the row-menu write actions.
 - For step 8, a **deploy provider** (`ever-works`, `vercel`, `k8s` or `cloudflare`). You can add it later — the Deploy tab opens on a provider selector when none is set.
 
 ## 1. Create the Work with the Website chip
