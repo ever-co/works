@@ -393,7 +393,7 @@ _Migration A. Makes the token split, the Skills a run loaded, and per-model cost
 _Migration B. Adds failure classification, the per-Agent time limit, the Upcoming panel and the
 repeat-failure banner._
 
-- [ ] **T34.** Entity columns + Migration B (same PR).
+- [x] **T34.** Entity columns + Migration B (same PR). Built as `1799290000000-AddAgentRunFailureAndTimeLimit.ts`.
     - MODIFY `packages/agent/src/entities/agent-run.entity.ts` — add `failureCode` and
       `effectiveTimeoutSeconds`.
     - MODIFY `packages/agent/src/entities/agent.entity.ts` — add `maxRunDurationSeconds`
@@ -402,12 +402,14 @@ repeat-failure banner._
     - **Done when**: additive-only SQL, `down()` drops only the three new columns, and boot applies
       it cleanly twice.
 
-- [ ] **T35.** Failure classifier. - CREATE `packages/agent/src/agents/run-failure-classifier.ts` — pure
+- [x] **T35.** Failure classifier. Built as `run-failure-code.ts`, sorting from the error text. - CREATE `packages/agent/src/agents/run-failure-classifier.ts` — pure
       `classifyFailure({ errorMessage, errorName, elapsedMs, effectiveTimeoutSeconds, cancelledBy,
 guardrailRefused, budgetStopped, creditsExhausted })` → `RunFailureCode`. - CREATE `packages/agent/src/agents/__tests__/run-failure-classifier.spec.ts` — every branch;
       `timeout` **only** when elapsed ≥ the effective limit; `unknown` as the honest fallback. - **Done when**: the classifier has no repository or Nest dependency.
 
-- [ ] **T36.** Resolve and stamp the effective time limit.
+- [x] **T36.** Resolve and stamp the effective time limit. The job runtime ends a job at its
+      `maxDuration` without calling `onFailure`, so the worker stops the run itself
+      (`run-time-limit.utils.ts`) and `maxDuration` only leaves room for the longest limit.
     - MODIFY `packages/agent/src/config/index.ts` — add
       `agents.resolveRunDurationSeconds(agentOverride?: number | null)` returning
       `agentOverride ?? getMaxRunDurationSeconds()`, clamped to 60 … 14400.
@@ -418,14 +420,15 @@ guardrailRefused, budgetStopped, creditsExhausted })` → `RunFailureCode`. - CR
     - **Done when**: neither task imports a vendor SDK at a new call site and both keep their
       existing `schedules.task()` / `task()` registration untouched (Constitution IV).
 
-- [ ] **T37.** Classify swept runs.
+- [x] **T37.** Classify swept runs.
     - MODIFY `packages/agent/src/agents/agent-run-sweeper.service.ts` — when reaping a stale run,
       stamp `failureCode` as `'timeout'` when elapsed exceeded `effectiveTimeoutSeconds`, else
       `'swept-stale'`, in the same CAS update it already performs.
     - MODIFY `packages/agent/src/agents/__tests__/agent-run-sweeper.service.spec.ts`.
     - **Done when**: the sweeper writes one extra column and issues no extra query.
 
-- [ ] **T38.** The write path for raising a limit.
+- [x] **T38.** The write path for raising a limit. There was no `agent_updated` activity type; it was
+      added here and covers this one field.
     - MODIFY `apps/api/src/agents/dto/agent.dto.ts` — `UpdateAgentDto.maxRunDurationSeconds?`
       with `@IsOptional() @Type(() => Number) @IsInt() @Min(60) @Max(14400)`; `null` clears the
       override.

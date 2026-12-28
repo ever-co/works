@@ -79,8 +79,24 @@ is created without a schedule, and an overwritten Agent keeps the one it had.
   `AGENT_COLLABORATOR_DISABLED`, `AGENT_COLLABORATOR_REMOVED` and
   `AGENT_COMPUTER_CONTROLLED`. `AGENT_FILE_REVERTED` is a save refused
   because the file changed elsewhere (status `failed`).
-- `PATCH /api/agents/:id` writes no activity row: there is no
-  `AGENT_UPDATED` type. File edits are `AGENT_FILE_EDITED`.
+- `PATCH /api/agents/:id` writes one activity row, `AGENT_UPDATED`, when it
+  changes `maxRunDurationSeconds`: its `details` carry `changedFields`,
+  `from` and `to`. No other field writes one. File edits are
+  `AGENT_FILE_EDITED`.
+- `maxRunDurationSeconds` on `PATCH /api/agents/:id` is how long a
+  heartbeat or a Task run of this Agent may take: 60 to 14400 seconds,
+  `null` for the deployment's limit. It applies to runs that start
+  afterwards. Every Agent answers it with `runTimeLimitDefaults`
+  (`scheduledSeconds` from `AGENT_MAX_RUN_DURATION_SECONDS`, `taskSeconds`
+  3600). A run on one of your own computers keeps the limit of that
+  computer.
+- `GET /api/runs/:runId/receipt` of a failed run carries `failure`: a
+  `code` (`timeout`, `provider-error`, `tool-error`, `budget-stop`,
+  `credits-exhausted`, `guardrail-refusal`, `swept-stale` or `unknown`), the
+  time limit the run had and whether it was the Agent's own. A run that
+  failed before this was recorded has none.
+  `GET /api/runs?failureCode=timeout` lists only the runs that failed for
+  that reason; repeat the parameter for several.
 - `AGENT_HEARTBEAT_STARTED` and `AGENT_FILE_EDIT_FAILED` are defined but
   not written. Every heartbeat run already writes one row when it ends
   (`AGENT_HEARTBEAT_COMPLETED` or `AGENT_HEARTBEAT_FAILED`), and a cadence can fire
