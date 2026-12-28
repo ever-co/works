@@ -848,8 +848,10 @@ describe('WorkScheduleService', () => {
                 ...existing,
                 ...values,
             }));
-            await service.updateSchedule(work.id, dto as any, user);
-            return scheduleRepository.upsert.mock.calls[0][1];
+            const answer = await service.updateSchedule(work.id, dto as any, user);
+            const saved = scheduleRepository.upsert.mock.calls[0][1];
+            expect(answer.pausedReason).toBe(saved.pausedReason);
+            return saved;
         };
 
         it('is the person who switches it off, and nothing once it runs again', async () => {

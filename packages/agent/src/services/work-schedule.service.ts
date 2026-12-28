@@ -819,6 +819,7 @@ export class WorkScheduleService {
     ): WorkScheduleDto {
         return {
             status: schedule?.status ?? WorkScheduleStatus.DISABLED,
+            pausedReason: schedule?.pausedReason ?? null,
             featureEnabled: readiness.featureEnabled,
             canEnable: readiness.canEnable,
             blockingCode: readiness.blockingCode,
