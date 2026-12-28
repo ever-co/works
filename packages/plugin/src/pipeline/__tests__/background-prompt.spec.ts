@@ -11,6 +11,15 @@ describe('withBackground', () => {
 		expect(prompt).toBe('Do the work.\n\n<kb>voice</kb>\n\n<memory>past</memory>');
 	});
 
+	it('puts the Skills right after the instructions they shape', () => {
+		const prompt = withBackground('Do the work.', {
+			skillsPrompt: '<skill>style</skill>',
+			kbPrompt: '<kb>voice</kb>'
+		});
+
+		expect(prompt).toBe('Do the work.\n\n<skill>style</skill>\n\n<kb>voice</kb>');
+	});
+
 	it('adds only what is there', () => {
 		expect(withBackground('Do the work.', { kbPrompt: '<kb>voice</kb>' })).toBe('Do the work.\n\n<kb>voice</kb>');
 		expect(withBackground('Do the work.', {})).toBe('Do the work.');
