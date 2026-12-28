@@ -18,7 +18,7 @@ describe('NotificationEventTypeBootstrap', () => {
         return service;
     }
 
-    it('upserts all 28 core events as core rows, idempotently', async () => {
+    it('upserts all 33 core events as core rows, idempotently', async () => {
         const rows = new Map<string, Record<string, unknown>>();
         const eventTypes = {
             upsert: jest.fn(async (row: Record<string, unknown>) => {
@@ -31,8 +31,9 @@ describe('NotificationEventTypeBootstrap', () => {
         await service.onApplicationBootstrap();
 
         // 24 → 27 in 5f9c3a5d5 (FL-05 P2): the three session events, asserted by name below;
-        // 28 with Ever Connect's `ever_platform_install_request`.
-        expect(rows.size).toBe(28);
+        // 28 with Ever Connect's `ever_platform_install_request`; 33 with what an Agent, a Mission
+        // and a site tell their owner.
+        expect(rows.size).toBe(33);
         expect(rows.get('digest_ready')).toMatchObject({
             source: 'core',
             pluginId: null,
@@ -76,8 +77,8 @@ describe('NotificationEventTypeBootstrap', () => {
         };
         const service = quiet(new NotificationEventTypeBootstrap(undefined, eventTypes as never));
         await service.onApplicationBootstrap();
-        // 28 core events (5f9c3a5d5 added FL-05's three, Ever Connect one): one refused, every one still attempted.
-        expect(eventTypes.upsert).toHaveBeenCalledTimes(28);
+        // One refused, every one still attempted.
+        expect(eventTypes.upsert).toHaveBeenCalledTimes(33);
     });
 
     it('namespaces plugin-contributed events and leaves their defaults to the manifest', async () => {
