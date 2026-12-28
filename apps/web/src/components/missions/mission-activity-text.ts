@@ -53,12 +53,22 @@ function runTitle(outcome: string | undefined, t: MissionTranslator): string {
     return t('activity.ran');
 }
 
-/** The new Ideas are not repeated here: they have an event of their own just before the run's. */
-function runText(entry: MissionActivityEntry, t: MissionTranslator): MissionActivityText {
+/**
+ * The new Ideas are not repeated here: they have an event of their own just before the run's. A
+ * one-time Mission has no schedule it could have run on, so its row starts with what the run made.
+ */
+function runText(
+    entry: MissionActivityEntry,
+    isScheduled: boolean,
+    t: MissionTranslator,
+): MissionActivityText {
     const { outcome, ideasQueued = 0, tasksFiled = 0 } = entry.details;
     const notes: string[] = [];
     if (ideasQueued > 0) notes.push(t('activity.ideasQueued', { count: ideasQueued }));
     if (tasksFiled > 0) notes.push(t('activity.tasksFiled', { count: tasksFiled }));
+    const [firstNote, ...otherNotes] = notes;
+    const startsWithResult = !isScheduled && firstNote !== undefined;
+    if (startsWithResult) return { title: firstNote, notes: otherNotes };
     return { title: runTitle(outcome, t), notes };
 }
 
@@ -85,6 +95,7 @@ function failedText(entry: MissionActivityEntry, t: MissionTranslator): MissionA
 /** What the Activity box says about one event of a Mission. */
 export function missionActivityText(
     entry: MissionActivityEntry,
+    isScheduled: boolean,
     t: MissionTranslator,
 ): MissionActivityText {
     switch (entry.actionType) {
@@ -108,6 +119,6 @@ export function missionActivityText(
                 notes: [],
             };
         default:
-            return runText(entry, t);
+            return runText(entry, isScheduled, t);
     }
 }

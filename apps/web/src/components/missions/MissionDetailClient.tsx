@@ -791,6 +791,7 @@ export function MissionDetailClient({
                     <MissionActivityPanel
                         missionId={mission.id}
                         isOwner={canEdit}
+                        isScheduled={isScheduled}
                         version={activityVersion}
                     />
 
