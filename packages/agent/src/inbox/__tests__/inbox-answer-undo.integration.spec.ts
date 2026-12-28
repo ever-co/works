@@ -219,7 +219,7 @@ describe('InboxAnswerUndoService (better-sqlite3)', () => {
         const { asking, item } = await askedQuestion();
         await inbox.reply(OWNER, item.id, { text: 'The free plan' });
         const restarted = await restartedRun(asking);
-        await runs.markStarted(restarted.id);
+        await runs.markStarted(restarted.id, null);
 
         await expect(undoAnswers.undo(OWNER, item.id)).rejects.toEqual(refusedFor('acted'));
 
