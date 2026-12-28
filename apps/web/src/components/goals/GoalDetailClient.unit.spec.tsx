@@ -219,3 +219,29 @@ describe('GoalDetailClient — a Goal that measures its Work', () => {
         expect(toast.success).not.toHaveBeenCalled();
     });
 });
+
+describe('GoalDetailClient — a check that failed', () => {
+    const measured = goal({
+        goalKind: 'metric',
+        metricSource: { pluginId: 'shop-metrics', metricId: 'orders' },
+        lastCheckError: null,
+    } as Partial<Goal>);
+    const pageOf = (shown: Goal) => (
+        <GoalDetailClient goal={shown} samples={[]} events={[]} sessions={[]} />
+    );
+
+    it('is shown as soon as the page is loaded again, and gone after a good one', async () => {
+        const failed = { ...measured, lastCheckError: 'keyRefused' as const, failedChecks: 1 };
+        const page = render(pageOf(measured));
+        expect(screen.queryByTestId('goal-check-notice')).toBeNull();
+
+        page.rerender(pageOf(failed));
+        expect(screen.getByTestId('goal-check-notice').textContent).toContain(
+            'check.reasons.keyRefused',
+        );
+
+        vi.mocked(evaluateGoalNowAction).mockResolvedValue({ goal: measured });
+        fireEvent.click(screen.getByText('actions.evaluateNow'));
+        await waitFor(() => expect(screen.queryByTestId('goal-check-notice')).toBeNull());
+    });
+});
