@@ -486,6 +486,7 @@
                 "nextStep": "Nothing else is posted until you choose which notifications go there.",
                 "chooseNotifications": "Choose notifications",
                 "notInstalled": "Discord is not part of this installation. An administrator can add it.",
+                "notChecked": "It could not be checked whether Discord is available here. Reload the page to try again.",
                 "allPlugins": "See all plugins",
                 "allChannels": "All notification channels"
             },

@@ -762,6 +762,7 @@
                 "nextStep": "Oraya hangi bildirimlerin gideceğini seçene kadar başka bir şey yayınlanmaz.",
                 "chooseNotifications": "Bildirimleri seç",
                 "notInstalled": "Discord bu kurulumun parçası değil. Bir yönetici ekleyebilir.",
+                "notChecked": "Discord'un burada kullanılabilir olup olmadığı denetlenemedi. Tekrar denemek için sayfayı yeniden yükleyin.",
                 "allPlugins": "Tüm eklentileri gör",
                 "allChannels": "Tüm bildirim kanalları"
             },

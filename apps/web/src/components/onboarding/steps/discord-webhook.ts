@@ -1,5 +1,22 @@
+import type { UserPlugin } from '@/lib/api/plugins';
+
 /** The notification channel plugin behind the Discord card of the Communication step. */
 export const DISCORD_CHANNEL_PLUGIN_ID = 'discord-channel';
+
+/**
+ * The Discord plugin among the plugins of the setup: `null` when this installation ships
+ * without it, `undefined` when the list could not be read. Every installation has plugins
+ * for the setup, so an empty list is a failed read.
+ */
+export function discordPluginOf(
+    pluginsById: Readonly<Record<string, UserPlugin | undefined>>,
+): UserPlugin | null | undefined {
+    const isListRead = Object.keys(pluginsById).length > 0;
+    if (!isListRead) {
+        return undefined;
+    }
+    return pluginsById[DISCORD_CHANNEL_PLUGIN_ID] ?? null;
+}
 
 const DISCORD_HOSTS: readonly string[] = ['discord.com', 'discordapp.com'];
 

@@ -762,6 +762,7 @@
                 "nextStep": "Sonst wird nichts gesendet, bis Sie auswählen, welche Benachrichtigungen dorthin gehen.",
                 "chooseNotifications": "Benachrichtigungen auswählen",
                 "notInstalled": "Discord ist nicht Teil dieser Installation. Ein Administrator kann es hinzufügen.",
+                "notChecked": "Es konnte nicht geprüft werden, ob Discord hier verfügbar ist. Laden Sie die Seite neu, um es erneut zu versuchen.",
                 "allPlugins": "Alle Plugins ansehen",
                 "allChannels": "Alle Benachrichtigungskanäle"
             },

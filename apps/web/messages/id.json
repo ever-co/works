@@ -762,6 +762,7 @@
                 "nextStep": "Tidak ada lagi yang dikirim sampai Anda memilih notifikasi yang masuk ke sana.",
                 "chooseNotifications": "Pilih notifikasi",
                 "notInstalled": "Discord bukan bagian dari instalasi ini. Administrator dapat menambahkannya.",
+                "notChecked": "Tidak dapat memeriksa apakah Discord tersedia di sini. Muat ulang halaman untuk mencoba lagi.",
                 "allPlugins": "Lihat semua plugin",
                 "allChannels": "Semua saluran notifikasi"
             },

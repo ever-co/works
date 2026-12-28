@@ -762,6 +762,7 @@
                 "nextStep": "어떤 알림을 보낼지 선택하기 전에는 다른 메시지가 게시되지 않습니다.",
                 "chooseNotifications": "알림 선택",
                 "notInstalled": "이 설치에는 Discord가 포함되어 있지 않습니다. 관리자가 추가할 수 있습니다.",
+                "notChecked": "여기에서 Discord를 사용할 수 있는지 확인하지 못했습니다. 페이지를 새로고침하고 다시 시도하세요.",
                 "allPlugins": "모든 플러그인 보기",
                 "allChannels": "모든 알림 채널"
             },

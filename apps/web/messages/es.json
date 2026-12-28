@@ -762,6 +762,7 @@
                 "nextStep": "No se publica nada más hasta que elijas qué notificaciones van allí.",
                 "chooseNotifications": "Elegir notificaciones",
                 "notInstalled": "Discord no forma parte de esta instalación. Un administrador puede añadirlo.",
+                "notChecked": "No se pudo comprobar si Discord está disponible aquí. Recarga la página para volver a intentarlo.",
                 "allPlugins": "Ver todos los complementos",
                 "allChannels": "Todos los canales de notificación"
             },

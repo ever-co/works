@@ -19,7 +19,7 @@ import { PluginsCatalogStep } from './steps/PluginsCatalogStep';
 import { ProfileStep } from './steps/ProfileStep';
 import { RosterStep } from './steps/RosterStep';
 import { CommunicationStep, SLACK_CONNECTOR_PLUGIN_ID } from './steps/CommunicationStep';
-import { DISCORD_CHANNEL_PLUGIN_ID } from './steps/discord-webhook';
+import { discordPluginOf } from './steps/discord-webhook';
 import { CreateWorkStep, type QuickCreateStarted } from './steps/CreateWorkStep';
 import { CaptchaBox } from './CaptchaBox';
 import { useTurnstile } from './use-turnstile';
@@ -1041,7 +1041,7 @@ function StepBody({
                     slackConnection={connections[SLACK_CONNECTOR_PLUGIN_ID] ?? null}
                     isStatusLoading={isStatusLoading}
                     onConnected={onPluginConnected}
-                    discordPlugin={pluginsById[DISCORD_CHANNEL_PLUGIN_ID] ?? null}
+                    discordPlugin={discordPluginOf(pluginsById)}
                 />
             );
         case 'plugins-catalog':

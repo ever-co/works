@@ -762,6 +762,7 @@
                 "nextStep": "Nic więcej nie zostanie opublikowane, dopóki nie wybierzesz, które powiadomienia tam trafiają.",
                 "chooseNotifications": "Wybierz powiadomienia",
                 "notInstalled": "Discord nie jest częścią tej instalacji. Administrator może go dodać.",
+                "notChecked": "Nie udało się sprawdzić, czy Discord jest tu dostępny. Odśwież stronę, aby spróbować ponownie.",
                 "allPlugins": "Zobacz wszystkie wtyczki",
                 "allChannels": "Wszystkie kanały powiadomień"
             },

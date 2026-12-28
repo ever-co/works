@@ -762,6 +762,7 @@
                 "nextStep": "どの通知を送るかを選ぶまで、ほかには何も投稿されません。",
                 "chooseNotifications": "通知を選ぶ",
                 "notInstalled": "このインストールには Discord が含まれていません。管理者が追加できます。",
+                "notChecked": "ここで Discord を利用できるかどうかを確認できませんでした。ページを再読み込みしてもう一度お試しください。",
                 "allPlugins": "すべてのプラグインを見る",
                 "allChannels": "すべての通知チャンネル"
             },

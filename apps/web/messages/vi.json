@@ -762,6 +762,7 @@
                 "nextStep": "Không có gì khác được đăng cho đến khi bạn chọn thông báo nào sẽ gửi tới đó.",
                 "chooseNotifications": "Chọn thông báo",
                 "notInstalled": "Discord không có trong bản cài đặt này. Quản trị viên có thể thêm vào.",
+                "notChecked": "Không thể kiểm tra xem Discord có khả dụng ở đây không. Hãy tải lại trang để thử lại.",
                 "allPlugins": "Xem tất cả plugin",
                 "allChannels": "Tất cả kênh thông báo"
             },

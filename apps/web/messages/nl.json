@@ -762,6 +762,7 @@
                 "nextStep": "Er wordt verder niets geplaatst totdat je kiest welke meldingen daarheen gaan.",
                 "chooseNotifications": "Meldingen kiezen",
                 "notInstalled": "Discord maakt geen deel uit van deze installatie. Een beheerder kan het toevoegen.",
+                "notChecked": "Er kon niet worden nagegaan of Discord hier beschikbaar is. Laad de pagina opnieuw om het nog eens te proberen.",
                 "allPlugins": "Alle plug-ins bekijken",
                 "allChannels": "Alle meldingskanalen"
             },

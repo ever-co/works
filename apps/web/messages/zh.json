@@ -762,6 +762,7 @@
                 "nextStep": "在您选择要发送哪些通知之前，不会发布其他内容。",
                 "chooseNotifications": "选择通知",
                 "notInstalled": "此安装不包含 Discord。管理员可以添加它。",
+                "notChecked": "无法确认此处是否可以使用 Discord。请刷新页面后重试。",
                 "allPlugins": "查看所有插件",
                 "allChannels": "所有通知频道"
             },

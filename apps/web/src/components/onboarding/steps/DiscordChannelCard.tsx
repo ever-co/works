@@ -90,7 +90,7 @@ function SettingsLink({ href, label }: { readonly href: string; readonly label: 
 }
 
 interface DiscordChannelCardProps {
-    /** The `discord-channel` plugin, or nothing when this installation ships without it. */
+    /** The `discord-channel` plugin: see `discordPluginOf` for `null` and `undefined`. */
     readonly plugin?: UserPlugin | null;
 }
 
@@ -105,9 +105,10 @@ export function DiscordChannelCard({ plugin }: DiscordChannelCardProps) {
     const t = useTranslations('onboarding.communicationStep.discord');
     const [expanded, setExpanded] = useState(false);
     const [webhookUrl, setWebhookUrl] = useState('');
-    const isMissing = !plugin;
+    const isUnknown = plugin === undefined;
+    const isMissing = plugin === null;
     const hasFailedToLoad = plugin?.state === 'error';
-    const isUsable = !isMissing && !hasFailedToLoad;
+    const isUsable = Boolean(plugin) && !hasFailedToLoad;
     const toggleKey = expanded ? 'close' : 'action';
 
     return (
@@ -153,6 +154,15 @@ export function DiscordChannelCard({ plugin }: DiscordChannelCardProps) {
                         <div className="mt-2">
                             <PluginLoadFailure />
                         </div>
+                    )}
+                    {isUnknown && (
+                        <p
+                            role="status"
+                            className="mt-2 text-xs text-text-muted dark:text-text-muted-dark"
+                            data-testid="onboarding-communication-discord-not-checked"
+                        >
+                            {t('notChecked')}
+                        </p>
                     )}
                     {isMissing && (
                         <p

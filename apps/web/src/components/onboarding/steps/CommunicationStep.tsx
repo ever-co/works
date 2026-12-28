@@ -48,7 +48,7 @@ export interface CommunicationStepProps {
     readonly isStatusLoading?: boolean;
     /** Fired after a successful enable so the wizard can refresh statuses. */
     readonly onConnected?: (pluginId: string) => void;
-    /** The `discord-channel` plugin, or nothing when this installation ships without it. */
+    /** The `discord-channel` plugin: see `discordPluginOf` for `null` and `undefined`. */
     readonly discordPlugin?: UserPlugin | null;
 }
 

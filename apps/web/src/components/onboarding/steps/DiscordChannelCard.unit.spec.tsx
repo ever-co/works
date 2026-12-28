@@ -21,7 +21,7 @@ vi.mock('@/app/actions/notification-channels', () => actions);
 
 import type { UserPlugin } from '@/lib/api/plugins';
 import { DiscordChannelCard } from './DiscordChannelCard';
-import { isDiscordWebhookUrl } from './discord-webhook';
+import { discordPluginOf, isDiscordWebhookUrl } from './discord-webhook';
 
 const WEBHOOK_URL = 'https://discord.com/api/webhooks/123/example';
 const plugin = { pluginId: 'discord-channel', state: 'loaded' } as unknown as UserPlugin;
@@ -131,8 +131,16 @@ describe('DiscordChannelCard', () => {
         expect(screen.queryByTestId('onboarding-communication-connect-discord')).toBeNull();
     });
 
+    it('does not call the plugin missing when the list of plugins could not be read', () => {
+        render(<DiscordChannelCard plugin={discordPluginOf({})} />);
+
+        expect(screen.getByRole('status')).toHaveTextContent('notChecked');
+        expect(screen.queryByTestId('onboarding-communication-discord-missing')).toBeNull();
+        expect(screen.queryByTestId('onboarding-communication-connect-discord')).toBeNull();
+    });
+
     it('offers no button when the installation ships without the plugin', () => {
-        render(<DiscordChannelCard plugin={null} />);
+        render(<DiscordChannelCard plugin={discordPluginOf({ 'other-plugin': plugin })} />);
 
         expect(screen.queryByTestId('onboarding-communication-connect-discord')).toBeNull();
         expect(screen.getByTestId('onboarding-communication-discord-missing')).toHaveTextContent(
