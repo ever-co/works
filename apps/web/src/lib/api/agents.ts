@@ -976,13 +976,14 @@ export const agentsAPI = {
     },
 
     /**
-     * Starts a run of this Agent on a Task. `queued` when the run waits: the
-     * Agent is paused, or too many runs are going on.
+     * Puts this Agent on a Task and starts its run (`assigned` is missing from an older API, which
+     * only starts the run). `queued` when the run waits: the Agent is paused, or too many runs are
+     * going on.
      */
     async assignTask(
         id: string,
         taskId: string,
-    ): Promise<{ runId: string; queued?: boolean; queuedReason?: string }> {
+    ): Promise<{ runId: string; assigned?: boolean; queued?: boolean; queuedReason?: string }> {
         return serverMutation({
             endpoint: `/agents/${id}/assign-task`,
             data: { taskId },

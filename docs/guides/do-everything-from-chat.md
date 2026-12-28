@@ -119,7 +119,7 @@ Spend questions scale up and down from there:
 
 > Assign the "Refresh the pricing table" task to the Researcher agent and start it.
 
-`assign_task_to_agent` (`POST /api/agents/{id}/assign-task`, body `taskId`) is the tool that actually dispatches work. It starts a run, so it shows a confirmation card first. It returns a `runId`, and it de-duplicates: if that Agent already has an in-flight run for that Task, you get the existing run back instead of a second one. The run goes through the same per-Work concurrency valve as every other dispatch, so a busy Work may return the run as queued with a reason rather than starting it immediately.
+`assign_task_to_agent` (`POST /api/agents/{id}/assign-task`, body `taskId`) is the tool that actually dispatches work. It puts the Agent on the Task as an assignee and starts a run, so it shows a confirmation card first. It returns a `runId`, and it de-duplicates: if that Agent already has an in-flight run for that Task, you get the existing run back instead of a second one. The run goes through the same per-Work concurrency valve as every other dispatch, so a busy Work may return the run as queued with a reason rather than starting it immediately.
 
 Related tools in the same breath: `transition_task` moves a Task's status (`backlog`, `todo`, `in_progress`, `in_review`, `blocked`, `done`, `cancelled`), `add_task_assignee` / `add_task_reviewer` / `add_task_approver` set people on it, and `post_task_chat` writes into the Task's own thread. Each of them asks first when the call can set an Agent working: a move to `in_progress`, `in_review`, `done` or `cancelled`, an Agent added as assignee, reviewer or approver, or a chat post that mentions someone.
 

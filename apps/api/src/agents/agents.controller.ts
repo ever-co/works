@@ -116,6 +116,7 @@ import { AgentIdentityService } from './agent-identity.service';
 // Type-only (erased at compile time) so the spec-side jest.mock factories
 // for '@ever-works/agent/agents' never have to know about entity shapes.
 import type { AgentRun, AgentRunLog } from '@ever-works/agent/entities';
+import type { OwnershipScope } from '@ever-works/agent/database';
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 3 API surface.
@@ -2086,7 +2087,7 @@ export class AgentsController {
     @Post(':id/assign-task')
     @ApiOperation({
         summary:
-            'Assign a Task to this Agent — pre-creates an AgentRun for the (taskId, agentId) pair and enqueues `agent-task-execute`. Over the concurrency valve the run is created parked (`queued: true`) and promoted by the drain when a slot frees.',
+            'Assign a Task to this Agent: the Agent becomes an assignee of the Task (`assigned: true`, also when it was one already), then an AgentRun is pre-created for the (taskId, agentId) pair and `agent-task-execute` is enqueued. Over the concurrency valve the run is created parked (`queued: true`) and promoted by the drain when a slot frees.',
     })
     @HttpCode(HttpStatus.ACCEPTED)
     @Throttle({ long: { limit: 30, ttl: 60_000 } })
@@ -2094,7 +2095,7 @@ export class AgentsController {
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
         @Body() body: AssignTaskToAgentDto,
-    ): Promise<{ runId: string; queued?: boolean; queuedReason?: string }> {
+    ): Promise<{ runId: string; assigned: true; queued?: boolean; queuedReason?: string }> {
         await this.service.getOne(auth.userId, id, this.scopeContext?.getScope());
         // Cross-user 404 on the Task too — surfaces via TasksService.
         const scope = this.scopeContext?.getScope();
@@ -2109,13 +2110,16 @@ export class AgentsController {
                 'AGENT_TASK_EXECUTE_DISPATCHER not bound — assign-task is unavailable until the Trigger.dev adapter wires up.',
             );
         }
+        // Before the run, so the Task names the Agent that works on it even
+        // when the run has to wait or cannot be started.
+        await this.assignAgentToTask(auth.userId, body.taskId, id, scope);
         // Dedup: re-use an in-flight run for the same (taskId, agentId) pair
         // rather than spawning a parallel one.
         const inflight = scope
             ? await this.agentRuns.findInFlightForTaskAgent(body.taskId, id, auth.userId, scope)
             : await this.agentRuns.findInFlightForTaskAgent(body.taskId, id);
         if (inflight) {
-            return { runId: inflight.id };
+            return { runId: inflight.id, assigned: true };
         }
         // Run orchestration — this endpoint used to enqueue straight past
         // the concurrency valve, so an assign-task loop could put
@@ -2194,7 +2198,12 @@ export class AgentsController {
                     queuedReason: admission.queuedReason,
                 },
             });
-            return { runId: run.id, queued: true, queuedReason: admission.queuedReason };
+            return {
+                runId: run.id,
+                assigned: true,
+                queued: true,
+                queuedReason: admission.queuedReason,
+            };
         }
         let handle: { runId: string } | undefined;
         try {
@@ -2219,7 +2228,9 @@ export class AgentsController {
             await this.agentRuns
                 .markDispatchFailed(run.id, `enqueue-failed: ${message}`)
                 .catch(() => undefined);
-            throw new InternalServerErrorException(`assign-task enqueue failed: ${message}`);
+            throw new InternalServerErrorException(
+                `The Agent is assigned to the Task, but its run did not start (assign-task enqueue failed: ${message}).`,
+            );
         }
         // Stamp OUTSIDE the try above: the enqueue has already succeeded, so a
         // stamp failure must not take the rollback path and 500 a request that
@@ -2233,7 +2244,22 @@ export class AgentsController {
             actionType: ActivityActionType.AGENT_TASK_ASSIGNED,
             details: { runId: run.id, taskId: body.taskId },
         });
-        return { runId: run.id };
+        return { runId: run.id, assigned: true };
+    }
+
+    /** The rules of the Task page apply; an Agent that is on the Task already stays on it. */
+    private async assignAgentToTask(
+        userId: string,
+        taskId: string,
+        agentId: string,
+        scope?: OwnershipScope,
+    ): Promise<void> {
+        try {
+            await this.tasks.addAssignee(userId, taskId, 'agent', agentId, scope);
+        } catch (error) {
+            const isAssignedAlready = error instanceof ConflictException;
+            if (!isAssignedAlready) throw error;
+        }
     }
 
     /**
