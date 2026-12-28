@@ -16073,7 +16073,8 @@
                 "permissionMissing": "Anahtar çalışıyor ama bu olayları okuma izni yok. Eksik izni hizmette verin veya aşağıya başka bir anahtar girin.",
                 "rateLimited": "Hizmet, ne sıklıkla sorgulanabileceğini sınırlıyor. Okuma kendiliğinden devam eder, bir şey yapmanız gerekmez.",
                 "unreachable": "Hizmete ulaşılamıyor. Yanıt verdiği anda okuma kendiliğinden devam eder. Bu durum sürerse aşağıdaki ayarları kontrol edin.",
-                "failed": "Okuma sırasında bir sorun oluştu. Aşağıdaki ayarları kontrol edip kaydedin. İşe yaramazsa bu kurulumun operatörüne haber verin."
+                "failed": "Okuma sırasında bir sorun oluştu. Aşağıdaki ayarları kontrol edip kaydedin. İşe yaramazsa bu kurulumun operatörüne haber verin.",
+                "notAMember": "Uygulama artık kanalda değil ya da kanal artık yok. Uygulamayı yeniden davet edin, kaçırdıklarını okur; ya da kanalı aşağıdaki ayarlardan çıkarın."
             },
             "olderItems": {
                 "title": "Daha eski öğeler",
@@ -16101,7 +16102,8 @@
                     "rateLimited": "Hizmet, ne sıklıkla sorgulanabileceğini sınırlıyor. Birkaç dakika bekleyip tekrar deneyin.",
                     "unreachable": "Hizmete ulaşılamıyor. Birkaç dakika sonra tekrar deneyin.",
                     "failed": "Okuma sırasında bir sorun oluştu. Bu ayarları kontrol edip tekrar deneyin. İşe yaramazsa bu kurulumun operatörüne haber verin.",
-                    "notConfigured": "Bir ayar eksik. {name} ayarlarını doldurup kaydedin, ardından tekrar deneyin."
+                    "notConfigured": "Bir ayar eksik. {name} ayarlarını doldurup kaydedin, ardından tekrar deneyin.",
+                    "notAMember": "Uygulama artık kanalda değil ya da kanal artık yok. Uygulamayı yeniden davet edin, sonra tekrar deneyin."
                 }
             },
             "builtIn": "Dahili",

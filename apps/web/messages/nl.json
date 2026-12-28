@@ -16073,7 +16073,8 @@
                 "permissionMissing": "De sleutel werkt, maar mag deze gebeurtenissen niet lezen. Geef de sleutel bij de dienst de ontbrekende machtiging of voer hieronder een andere sleutel in.",
                 "rateLimited": "De dienst beperkt hoe vaak die mag worden bevraagd. Het lezen gaat vanzelf verder, je hoeft niets te doen.",
                 "unreachable": "De dienst is niet bereikbaar. Het lezen gaat vanzelf verder zodra de dienst antwoordt. Controleer de instellingen hieronder als dit aanhoudt.",
-                "failed": "Er ging iets mis bij het lezen. Controleer de instellingen hieronder en sla ze op. Helpt dat niet, meld het dan aan de operator van deze installatie."
+                "failed": "Er ging iets mis bij het lezen. Controleer de instellingen hieronder en sla ze op. Helpt dat niet, meld het dan aan de operator van deze installatie.",
+                "notAMember": "De app zit niet meer in het kanaal, of het kanaal bestaat niet meer. Nodig de app opnieuw uit en hij leest wat hij gemist heeft, of haal het kanaal hieronder uit de instellingen."
             },
             "olderItems": {
                 "title": "Oudere items",
@@ -16101,7 +16102,8 @@
                     "rateLimited": "De dienst beperkt hoe vaak die mag worden bevraagd. Wacht een paar minuten en probeer het dan opnieuw.",
                     "unreachable": "De dienst is niet bereikbaar. Probeer het over een paar minuten opnieuw.",
                     "failed": "Er ging iets mis bij het lezen. Controleer deze instellingen en probeer het dan opnieuw. Helpt dat niet, meld het dan aan de operator van deze installatie.",
-                    "notConfigured": "Er ontbreekt een instelling. Vul de instellingen van {name} in, sla ze op en probeer het dan opnieuw."
+                    "notConfigured": "Er ontbreekt een instelling. Vul de instellingen van {name} in, sla ze op en probeer het dan opnieuw.",
+                    "notAMember": "De app zit niet meer in het kanaal, of het kanaal bestaat niet meer. Nodig de app opnieuw uit en probeer het dan nog eens."
                 }
             },
             "builtIn": "Ingebouwd",

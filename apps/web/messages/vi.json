@@ -16073,7 +16073,8 @@
                 "permissionMissing": "Khóa hoạt động nhưng không được phép đọc các sự kiện này. Hãy cấp quyền còn thiếu tại dịch vụ hoặc nhập khóa khác bên dưới.",
                 "rateLimited": "Dịch vụ giới hạn tần suất truy vấn. Việc đọc sẽ tự tiếp tục, bạn không cần làm gì.",
                 "unreachable": "Không thể kết nối tới dịch vụ. Việc đọc sẽ tự tiếp tục ngay khi dịch vụ phản hồi. Nếu tình trạng này kéo dài, hãy kiểm tra cài đặt bên dưới.",
-                "failed": "Đã xảy ra lỗi khi đọc. Hãy kiểm tra cài đặt bên dưới rồi lưu. Nếu vẫn không được, hãy báo cho người vận hành bản cài đặt này."
+                "failed": "Đã xảy ra lỗi khi đọc. Hãy kiểm tra cài đặt bên dưới rồi lưu. Nếu vẫn không được, hãy báo cho người vận hành bản cài đặt này.",
+                "notAMember": "Ứng dụng không còn trong kênh, hoặc kênh không còn tồn tại. Hãy mời lại ứng dụng để nó đọc những gì đã bỏ lỡ, hoặc bỏ kênh khỏi phần cài đặt bên dưới."
             },
             "olderItems": {
                 "title": "Mục cũ hơn",
@@ -16101,7 +16102,8 @@
                     "rateLimited": "Dịch vụ giới hạn tần suất truy vấn. Hãy đợi vài phút rồi thử lại.",
                     "unreachable": "Không kết nối được với dịch vụ. Hãy thử lại sau vài phút.",
                     "failed": "Đã xảy ra lỗi khi đọc. Hãy kiểm tra phần cài đặt này rồi thử lại. Nếu vẫn không được, hãy báo cho người vận hành bản cài đặt này.",
-                    "notConfigured": "Còn thiếu một cài đặt. Hãy điền phần cài đặt của {name}, lưu lại rồi thử lại."
+                    "notConfigured": "Còn thiếu một cài đặt. Hãy điền phần cài đặt của {name}, lưu lại rồi thử lại.",
+                    "notAMember": "Ứng dụng không còn trong kênh, hoặc kênh không còn tồn tại. Hãy mời lại ứng dụng rồi thử lại."
                 }
             },
             "builtIn": "Tích hợp sẵn",

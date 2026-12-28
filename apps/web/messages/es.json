@@ -16455,7 +16455,8 @@
                 "permissionMissing": "La clave funciona, pero no puede leer estos eventos. Dale en el servicio el permiso que falta o introduce otra clave abajo.",
                 "rateLimited": "El servicio limita la frecuencia de las consultas. La lectura continúa sola, no tienes que hacer nada.",
                 "unreachable": "No se puede acceder al servicio. La lectura continúa sola en cuanto responda. Si esto persiste, revisa la configuración de abajo.",
-                "failed": "Algo salió mal al leer. Revisa la configuración de abajo y guárdala. Si eso no ayuda, avisa al operador de esta instalación."
+                "failed": "Algo salió mal al leer. Revisa la configuración de abajo y guárdala. Si eso no ayuda, avisa al operador de esta instalación.",
+                "notAMember": "La aplicación ya no está en el canal, o el canal ya no existe. Invítala de nuevo y leerá lo que se perdió, o quita el canal de los ajustes de abajo."
             },
             "olderItems": {
                 "title": "Elementos anteriores",
@@ -16483,7 +16484,8 @@
                     "rateLimited": "El servicio limita la frecuencia de las consultas. Espera unos minutos y vuelve a intentarlo.",
                     "unreachable": "No se puede acceder al servicio. Vuelve a intentarlo en unos minutos.",
                     "failed": "Algo salió mal al leer. Revisa esta configuración y vuelve a intentarlo. Si eso no ayuda, avisa al operador de esta instalación.",
-                    "notConfigured": "Falta un ajuste. Completa la configuración de {name}, guárdala y vuelve a intentarlo."
+                    "notConfigured": "Falta un ajuste. Completa la configuración de {name}, guárdala y vuelve a intentarlo.",
+                    "notAMember": "La aplicación ya no está en el canal, o el canal ya no existe. Invítala de nuevo y vuelve a intentarlo."
                 }
             },
             "builtIn": "Integrado",
