@@ -5,7 +5,7 @@
  * A leaf file with no runtime imports, like `inbox-producer.port.ts`: the tasks
  * module imports the agents graph the Inbox stands on, so the Inbox cannot
  * import it back. The API binds the token to `TaskChatService`, and
- * `InboxService` injects it `@Optional()`: unbound, nothing is posted.
+ * `InboxAnswerUndoService` injects it `@Optional()`: unbound, nothing is posted.
  */
 export const INBOX_TASK_THREAD = 'INBOX_TASK_THREAD' as const;
 

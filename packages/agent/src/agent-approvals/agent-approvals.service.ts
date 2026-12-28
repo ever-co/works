@@ -322,8 +322,8 @@ export class AgentApprovalsService {
 
     /**
      * Approve or reject a PENDING proposal. Idempotent guard:
-     * re-deciding an already-decided proposal throws 409 (the decision
-     * is final for this increment; re-opening is not modelled).
+     * re-deciding an already-decided proposal throws 409 (only
+     * {@link reopenDecision} makes one wait again).
      *
      * The decision is a compare-and-set (`UPDATE … WHERE status =
      * 'pending'`), not a read-then-save: two people deciding the same
