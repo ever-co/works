@@ -125,6 +125,12 @@ Once it succeeds you are sent back to sign-in with a "Password reset successful"
 `/reset-password` without a valid token, the page says the link is invalid and offers **Request New
 Reset Link** instead of an unusable form.
 
+## If you lost a device
+
+Open **Settings → Security** on another device and look under **Where you are signed in**. It names every browser and app that is signed in to your account, with the date you signed in there and when it was last used. **Sign out** ends one of them at once, and **Sign out everywhere else** ends all but the one you are using. If somebody else may know your password, change it on the same page: changing it alone signs nobody out.
+
+A place is called "Unknown browser or app" when it did not say what it is, as scripts and older sign-ins do. API keys are not in this list. Revoke them under **Settings → API Keys**.
+
 ## Saving a temporary account
 
 If you started from the [onboarding page](./onboarding.md) without signing up, you are on a temporary account. A strip on every dashboard page says so, with **Save my account**. That opens **Save your account** (`/save-account`), where you add an email address and a password, or use GitHub or Google when your installation offers them. Your Works, their repositories and your settings stay where they are. Going to `/register` while on a temporary account brings you to the same page, so you never end up with a second account.
