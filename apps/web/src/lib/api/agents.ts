@@ -277,6 +277,53 @@ export interface AgentFileVersionPage {
     meta: { total: number; limit: number; offset: number };
 }
 
+export type AgentContextLoadState = 'under' | 'near' | 'over';
+
+export type AgentContextSectionName =
+    | 'identity'
+    | 'role'
+    | 'capabilities'
+    | 'operating-loop'
+    | 'tools'
+    | 'skills'
+    | 'scope-advanced-prompts'
+    | 'scope-context'
+    | 'recent-activity'
+    | 'recent-runs'
+    | 'output-contract';
+
+export interface AgentContextUse {
+    usedTokens: number;
+    /** `null` when only the limit of everything together applies. */
+    budgetTokens: number | null;
+    /** What no run reads. */
+    skippedTokens: number;
+    state: AgentContextLoadState;
+}
+
+export interface AgentContextSection extends AgentContextUse {
+    name: AgentContextSectionName;
+}
+
+export interface AgentContextFile {
+    name: AgentFileName;
+    /** `null` for a file whose text no run reads. */
+    section: AgentContextSectionName | null;
+    tokens: number;
+    characters: number;
+    /** How many characters at the start of the file no run reads. */
+    skippedCharacters: number;
+    skippedTokens: number;
+}
+
+/** How much of each section an Agent reads in a scheduled run, measured from the saved texts. */
+export interface AgentContextLoad {
+    total: AgentContextUse & { budgetTokens: number };
+    sections: AgentContextSection[];
+    files: AgentContextFile[];
+    skills: { bound: number; skipped: string[] };
+}
+
 export interface AgentFileVersionText {
     id: string;
     savedAt: string;
@@ -563,6 +610,10 @@ export const agentsAPI = {
             method: 'PUT',
             wrapInData: false,
         });
+    },
+
+    async readContextLoad(id: string): Promise<AgentContextLoad> {
+        return serverFetch<AgentContextLoad>(`/agents/${id}/context-load`);
     },
 
     async listFileVersions(
