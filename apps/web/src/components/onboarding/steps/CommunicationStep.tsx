@@ -13,6 +13,7 @@ import { OnboardingPluginStep } from '../OnboardingPluginStep';
 import type { UserPlugin } from '@/lib/api/plugins';
 import type { OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
 import type { GitProviderConnectionInfo } from '@/lib/api/plugins-capabilities/git-providers';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 
 const ICON_CLASS = 'h-5 w-5';
 
@@ -222,13 +223,14 @@ function SlackEnableRow({
     readonly onConnected?: (pluginId: string) => void;
 }) {
     const t = useTranslations('onboarding.communicationStep');
+    const answerOf = useAnswerOf();
     const [enabled, setEnabled] = useState(Boolean(plugin.enabled));
     const [isEnabling, setIsEnabling] = useState(false);
 
     const handleEnable = useCallback(async () => {
         setIsEnabling(true);
         try {
-            const result = await enablePlugin(plugin.pluginId);
+            const result = await answerOf(enablePlugin(plugin.pluginId), { canRepeat: true });
             if (result.success) {
                 setEnabled(true);
                 toast.success(t('slack.enabledToast'));
@@ -239,7 +241,7 @@ function SlackEnableRow({
         } finally {
             setIsEnabling(false);
         }
-    }, [onConnected, plugin.pluginId, t]);
+    }, [answerOf, onConnected, plugin.pluginId, t]);
 
     return (
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border dark:border-border-dark pt-3">
