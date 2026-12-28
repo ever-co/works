@@ -183,6 +183,7 @@ describe('WorkGenerationService', () => {
         };
         ownershipService = {
             ensureCanEdit: jest.fn(),
+            hasAccess: jest.fn().mockResolvedValue(true),
         };
         workScheduleService = {
             validateRunEntitlement: jest.fn().mockResolvedValue(true),
@@ -3152,9 +3153,34 @@ describe('WorkGenerationService', () => {
             expect(notificationService.notifyGenerationFailed).toHaveBeenCalledTimes(1);
 
             ownershipService.ensureCanEdit.mockRejectedValueOnce(new NotFoundException());
+            ownershipService.hasAccess.mockResolvedValueOnce(false);
             await expect(buildService().runScheduledUpdate(schedule)).rejects.toThrow();
             expect(notificationService.notifyGenerationFailed).toHaveBeenCalledTimes(1);
         });
+
+        it.each([
+            ['stopped', () => workImportService.syncWork.mockRejectedValue(new Error('disk full'))],
+            [
+                'reported an error',
+                () => workImportService.syncWork.mockResolvedValue({ success: false, error: 'no' }),
+            ],
+        ])(
+            'but not somebody who left the Work about its source update that %s',
+            async (_name, fail) => {
+                fail();
+                ownershipService.hasAccess.mockResolvedValue(false);
+
+                await buildService()
+                    .runScheduledUpdate(dueSchedule())
+                    .catch(() => undefined);
+
+                expect(workScheduleService.finalizeScheduleRun).toHaveBeenCalledWith(
+                    'schedule-1',
+                    expect.objectContaining({ status: 'failed' }),
+                );
+                expect(notificationService.notifyGenerationFailed).not.toHaveBeenCalled();
+            },
+        );
 
         it('about the next failure again after a run that worked', async () => {
             workImportService.syncWork.mockResolvedValue({ success: true });

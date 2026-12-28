@@ -43,6 +43,15 @@ describe('classifyGenerationError', () => {
             expect(result.type).toBe('ai_credits');
         });
 
+        it('cleans the message like the error text on the Work', () => {
+            const result = classifyGenerationError(
+                'billing check failed for https://bot:example-pass@git.example.com/acme/tools',
+            );
+            expect(result.message).toBe(
+                'billing check failed for https://***:***@git.example.com/acme/tools',
+            );
+        });
+
         it('coerces a number to a string via `String(...)`', () => {
             const result = classifyGenerationError(404);
             expect(result.message).toBe('404');

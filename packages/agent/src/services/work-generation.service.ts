@@ -1,7 +1,6 @@
 import {
     BadRequestException,
     ConflictException,
-    ForbiddenException,
     HttpException,
     Inject,
     Injectable,
@@ -1208,14 +1207,16 @@ Only include image URLs that are absolute URLs (starting with http).`;
         error: unknown,
         user: User | null,
         work: Work | null,
+        operation?: GenerationOperation,
     ): Promise<void> {
-        const isClosedToThem =
-            error instanceof ForbiddenException || error instanceof NotFoundException;
         const wasStopped = error instanceof ConflictException;
-        if (!user || !work || isClosedToThem || wasStopped) {
+        if (!user || !work || wasStopped) {
             return;
         }
-        await this.handleErrorNotification(error, user, work);
+        const canOpenWork = await this.ownershipService.hasAccess(work.id, user.id);
+        if (canOpenWork) {
+            await this.handleErrorNotification(error, user, work, operation);
+        }
     }
 
     /**
@@ -1267,7 +1268,7 @@ Only include image URLs that are absolute URLs (starting with http).`;
                 });
             } else {
                 await this.handleSyncFailure(work.id, schedule.id, history.id, result.error);
-                await this.handleErrorNotification(
+                await this.tellScheduledRunFailed(
                     new Error(result.error),
                     user,
                     current,
@@ -1277,7 +1278,7 @@ Only include image URLs that are absolute URLs (starting with http).`;
         } catch (error) {
             const errorMessage = (error as Error)?.message || 'Unknown sync error';
             await this.handleSyncFailure(work.id, schedule.id, history.id, errorMessage);
-            await this.handleErrorNotification(error, user, current, 'source-sync');
+            await this.tellScheduledRunFailed(error, user, current, 'source-sync');
             throw error;
         }
     }

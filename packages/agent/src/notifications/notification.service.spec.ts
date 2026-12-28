@@ -621,7 +621,7 @@ describe('NotificationService', () => {
                 message:
                     'The generation for "Best bTools/b" stopped with an error. Open the Work to see what happened and to try again.',
                 actionUrl: '/works/work-123',
-                deduplicationKey: 'generation_error_work-123',
+                deduplicationKey: 'generation_failed_work-123',
             });
             expect(emitter.emit).toHaveBeenCalledWith(
                 NOTIFICATION_FANOUT_EVENT,
@@ -637,6 +637,25 @@ describe('NotificationService', () => {
 
             expect(rows).toHaveLength(1);
             expect(emitter.emit).toHaveBeenCalledTimes(1);
+        });
+
+        it('still names the cause when a notification without one is open, but not the other way round', async () => {
+            const { rows, service } = makeTable();
+            await service.notifyGenerationFailed(failure);
+
+            await service.notifyGenerationAccountError(
+                'u',
+                'work-123',
+                'Tools',
+                'Repository moved',
+            );
+            rows[0].isDismissed = true;
+            await service.notifyGenerationFailed(failure);
+
+            expect(rows.map((row) => row.message)).toEqual([
+                expect.stringContaining('stopped with an error'),
+                'Generation for "Tools" failed: Repository moved',
+            ]);
         });
 
         it('says it again after the notification was dismissed', async () => {
