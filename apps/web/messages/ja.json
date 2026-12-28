@@ -15316,6 +15316,15 @@
             "docsLink": "セットアップガイド",
             "dismiss": "閉じる"
         },
+        "modelAccountBanner": {
+            "expires": "{name} は{days, plural, =0 { 1 日以内に} other {あと # 日で}}期限が切れます。",
+            "several": "{count, plural, other {# 件}}のプロバイダーアカウントで対応が必要です。",
+            "stopped": "{name} が使えなくなりました。",
+            "other": "{provider} への呼び出しには、代わりに {next} が使われます。",
+            "noOther": "{provider} で使えるアカウントはほかにありません。「プラグイン」にあるプロバイダーの設定にキーがあれば、呼び出しにはそのキーが使われます。",
+            "review": "設定で確認",
+            "dismiss": "閉じる"
+        },
         "runner": {
             "label": "ランナー",
             "ariaLabel": "ローカルランナー: {total} 台中 {online} 台がオンライン",

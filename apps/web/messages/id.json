@@ -15316,6 +15316,15 @@
             "docsLink": "Panduan penyiapan",
             "dismiss": "Tutup"
         },
+        "modelAccountBanner": {
+            "expires": "{name} kedaluwarsa dalam {days, plural, =0 {kurang dari sehari} other {# hari}}.",
+            "several": "{count, plural, other {# akun penyedia}} perlu diperhatikan.",
+            "stopped": "{name} berhenti berfungsi.",
+            "other": "Panggilan ke {provider} akan memakai {next}.",
+            "noOther": "Tidak ada akun {provider} lain yang berfungsi. Panggilan akan memakai kunci di pengaturan penyedia pada bagian Plugin, jika ada.",
+            "review": "Periksa di Pengaturan",
+            "dismiss": "Tutup"
+        },
         "runner": {
             "label": "Runner",
             "ariaLabel": "Runner lokal: {online} dari {total} terhubung",

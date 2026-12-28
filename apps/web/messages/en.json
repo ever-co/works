@@ -15457,6 +15457,15 @@
             "docsLink": "Setup guide",
             "dismiss": "Dismiss"
         },
+        "modelAccountBanner": {
+            "expires": "{name} expires in {days, plural, =0 {less than a day} one {# day} other {# days}}.",
+            "several": "{count, plural, one {# provider account needs} other {# provider accounts need}} attention.",
+            "stopped": "{name} stopped working.",
+            "other": "Calls to {provider} will use {next} instead.",
+            "noOther": "No other account for {provider} works. Calls will use the key in the provider's own settings under Plugins, if there is one.",
+            "review": "Review in Settings",
+            "dismiss": "Dismiss"
+        },
         "runner": {
             "label": "Runner",
             "ariaLabel": "Local runners: {online} of {total} online",

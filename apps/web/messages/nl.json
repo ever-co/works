@@ -15316,6 +15316,15 @@
             "docsLink": "Configuratiehandleiding",
             "dismiss": "Sluiten"
         },
+        "modelAccountBanner": {
+            "expires": "{name} verloopt {days, plural, =0 {binnen een dag} one {over # dag} other {over # dagen}}.",
+            "several": "{count, plural, one {# account bij een provider heeft} other {# accounts bij providers hebben}} aandacht nodig.",
+            "stopped": "{name} werkt niet meer.",
+            "other": "Aanroepen naar {provider} gebruiken dan {next}.",
+            "noOther": "Geen ander account voor {provider} werkt. Aanroepen gebruiken dan de sleutel in de instellingen van de provider onder Plug-ins, als die er is.",
+            "review": "Bekijken in Instellingen",
+            "dismiss": "Sluiten"
+        },
         "runner": {
             "label": "Runner",
             "ariaLabel": "Lokale runners: {online} van {total} online",

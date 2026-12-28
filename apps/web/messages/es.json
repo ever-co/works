@@ -15315,6 +15315,15 @@
             "docsLink": "Guía de configuración",
             "dismiss": "Descartar"
         },
+        "modelAccountBanner": {
+            "expires": "{name} caduca en {days, plural, =0 {menos de un día} one {# día} many {# de días} other {# días}}.",
+            "several": "{count, plural, one {# cuenta de proveedor requiere} many {# de cuentas de proveedor requieren} other {# cuentas de proveedor requieren}} tu atención.",
+            "stopped": "{name} ha dejado de funcionar.",
+            "other": "Las llamadas a {provider} usarán {next} en su lugar.",
+            "noOther": "Ninguna otra cuenta de {provider} funciona. Las llamadas usarán la clave de los ajustes del proveedor, en Complementos, si hay una.",
+            "review": "Revisar en Ajustes",
+            "dismiss": "Descartar"
+        },
         "runner": {
             "label": "Runner",
             "ariaLabel": "Runners locales: {online} de {total} en línea",

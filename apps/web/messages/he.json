@@ -15315,6 +15315,15 @@
             "docsLink": "מדריך הגדרה",
             "dismiss": "סגור"
         },
+        "modelAccountBanner": {
+            "expires": "{name} יפוג בעוד {days, plural, =0 {פחות מיום} one {יום אחד} two {יומיים} other {# ימים}}.",
+            "several": "{count, plural, one {חשבון ספק אחד דורש} two {שני חשבונות ספקים דורשים} other {# חשבונות ספקים דורשים}} טיפול.",
+            "stopped": "{name} הפסיק לעבוד.",
+            "other": "הקריאות אל {provider} ישתמשו במקומו ב-{next}.",
+            "noOther": "אף חשבון אחר של {provider} לא עובד. הקריאות ישתמשו במפתח שבהגדרות הספק תחת ״תוספים״, אם יש כזה.",
+            "review": "בדוק בהגדרות",
+            "dismiss": "סגור"
+        },
         "runner": {
             "label": "Runner",
             "ariaLabel": "runners מקומיים: {online} מתוך {total} מחוברים",

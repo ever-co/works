@@ -15316,6 +15316,15 @@
             "docsLink": "Guia de configuração",
             "dismiss": "Dispensar"
         },
+        "modelAccountBanner": {
+            "expires": "{name} expira em {days, plural, =0 {menos de um dia} one {# dia} many {# de dias} other {# dias}}.",
+            "several": "{count, plural, one {# conta de provedor precisa} many {# de contas de provedor precisam} other {# contas de provedor precisam}} de atenção.",
+            "stopped": "{name} parou de funcionar.",
+            "other": "As chamadas para {provider} usarão {next} no lugar.",
+            "noOther": "Nenhuma outra conta de {provider} funciona. As chamadas usarão a chave nas configurações do provedor, em Plugins, se houver uma.",
+            "review": "Revisar nas configurações",
+            "dismiss": "Dispensar"
+        },
         "runner": {
             "label": "Runner",
             "ariaLabel": "Runners locais: {online} de {total} conectados",

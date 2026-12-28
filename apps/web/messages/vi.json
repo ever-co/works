@@ -15316,6 +15316,15 @@
             "docsLink": "Hướng dẫn thiết lập",
             "dismiss": "Đóng"
         },
+        "modelAccountBanner": {
+            "expires": "{name} sẽ hết hạn {days, plural, =0 {trong chưa đầy một ngày} other {sau # ngày}}.",
+            "several": "{count, plural, other {# tài khoản nhà cung cấp}} cần bạn kiểm tra.",
+            "stopped": "{name} đã ngừng hoạt động.",
+            "other": "Các lệnh gọi tới {provider} sẽ dùng {next}.",
+            "noOther": "Không còn tài khoản nào khác của {provider} hoạt động. Các lệnh gọi sẽ dùng khóa trong phần cài đặt của nhà cung cấp ở mục Plugin, nếu có.",
+            "review": "Xem trong Cài đặt",
+            "dismiss": "Đóng"
+        },
         "runner": {
             "label": "Runner",
             "ariaLabel": "Runner cục bộ: {online} trên {total} đang trực tuyến",
