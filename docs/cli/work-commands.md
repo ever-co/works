@@ -275,13 +275,13 @@ works work items list products --search lamp --category Lighting
 works work items list products --all --json | jq -r '.data.items[].source_url'
 ```
 
-| Option              | Default | Description                                                            |
-| ------------------- | ------- | ---------------------------------------------------------------------- |
-| `--search <text>`   | none    | Only the items with this text in name, short name or description       |
-| `--category <name>` | none    | Only the items of this category; `Web Tools` finds `web-tools` too     |
-| `--limit <limit>`   | `20`    | Maximum results; a positive integer                                    |
-| `--all`             | off     | Every item, whatever the limit                                         |
-| `--json`            | off     | `{ "id", "slug", "total", "items": [...] }`, each item with its fields |
+| Option              | Default | Description                                                                            |
+| ------------------- | ------- | -------------------------------------------------------------------------------------- |
+| `--search <text>`   | none    | Only the items with this text in name, short name or description                       |
+| `--category <name>` | none    | Only the items of this category, by its name or its id: `Food & Drink` or `food-drink` |
+| `--limit <limit>`   | `20`    | Maximum results; a positive integer                                                    |
+| `--all`             | off     | Every item, whatever the limit                                                         |
+| `--json`            | off     | `{ "id", "slug", "total", "items": [...] }`, each item with its fields                 |
 
 `total` counts every item that matches, also when fewer are shown.
 

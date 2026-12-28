@@ -1,6 +1,7 @@
 import chalk from 'chalk';
 import { Command } from 'commander';
 import type { ItemData } from '@ever-works/contracts';
+import { slugifyText } from '@ever-works/plugin/names';
 import { getApiService } from '../../../services/api.service';
 import {
     addJsonOption,
@@ -29,12 +30,28 @@ function categoriesOf({ category }: ItemData): string[] {
     return [...category];
 }
 
-/** "Web Tools" and "web-tools" are one category: an item can hold the name or the id. */
 function comparable(category: string): string {
     return category
         .trim()
         .toLowerCase()
         .replace(/[\s_-]+/g, '-');
+}
+
+/** The id that is made from the name of a category, or null when no letter of it fits into one. */
+function idOf(category: string): string | null {
+    return comparable(slugifyText(category)) || null;
+}
+
+/**
+ * An item can hold the name of its category or the id: "Food & Drink" and "food-drink" are one.
+ * Two names are not compared by their ids, because "C#" and "C++" have the same.
+ */
+function isSameCategory(own: string, wanted: string): boolean {
+    const ownName = comparable(own);
+    const wantedName = comparable(wanted);
+    const isSameName = ownName === wantedName;
+    const isOneTheIdOfTheOther = ownName === idOf(wanted) || wantedName === idOf(own);
+    return isSameName || isOneTheIdOfTheOther;
 }
 
 function hasText(item: ItemData, text: string): boolean {
@@ -49,9 +66,8 @@ function findItems(items: ItemData[], { search, category }: ListOptions): ItemDa
         found = found.filter((item) => hasText(item, text));
     }
     if (category !== undefined) {
-        const wanted = comparable(category);
         found = found.filter((item) =>
-            categoriesOf(item).some((own) => comparable(own) === wanted),
+            categoriesOf(item).some((own) => isSameCategory(own, category)),
         );
     }
     return found;

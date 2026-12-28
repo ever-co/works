@@ -152,6 +152,21 @@ describe('work items', () => {
             expect(data.items.map((item: { slug: string }) => item.slug)).toEqual(['desk-lamp']);
         });
 
+        it.each([
+            ['food-drink', 'Food & Drink', 1],
+            ['Food & Drink', 'food-drink', 1],
+            ['C#', 'C++', 0],
+        ])('an item in "%s" is found with --category "%s": %i', async (category, wanted, total) => {
+            const [item] = items;
+            api.getWorkItems.mockResolvedValue({
+                status: 'success',
+                items: [{ ...item, category }],
+            });
+
+            expect(await run(listItemsCommand, '--category', wanted, '--json')).toBe(0);
+            expect(JSON.parse(printed).data.total).toBe(total);
+        });
+
         it('does not call a Work empty whose repository cannot be read', async () => {
             api.getWorkItems.mockResolvedValue({ status: 'success', items: [], unavailable: true });
 
