@@ -22,7 +22,7 @@ const IPV4_RE = /\b(?:\d{1,3}\.){3}\d{1,3}\b/g;
 const IBAN_RE = /\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){2,7}(?: ?[A-Z0-9]{1,3})?\b/g;
 const LONG_WORD_RE = /[A-Za-z0-9_-]{24,}/g;
 const NUMBER_RUN_RE = /\+?\(?\d[\d ().\/-]{6,24}\d/g;
-const ISO_DATE_RE = /\d{4}-\d{2}-\d{2}/;
+const ISO_DATE_RE = /\b(?:19|20)\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])\b/g;
 
 /** A phone, card, account or order number has at least this many digits. */
 const PERSONAL_NUMBER_MIN_DIGITS = 8;
@@ -59,8 +59,9 @@ function scrubLongWord(word: string): string {
 }
 
 function scrubNumberRun(run: string): string {
-    const digits = run.replace(/\D/g, '').length;
+    // A date may stay, but not the number that happens to stand next to it.
+    const besidesDates = run.replace(ISO_DATE_RE, '');
+    const digits = besidesDates.replace(/\D/g, '').length;
     if (digits < PERSONAL_NUMBER_MIN_DIGITS) return run;
-    if (ISO_DATE_RE.test(run)) return run;
     return NUMBER_MARK;
 }
