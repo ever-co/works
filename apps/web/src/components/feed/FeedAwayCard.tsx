@@ -114,13 +114,20 @@ function AwayCounts({
 
     const filterButton = (key: string, label: string, target: FeedFilterState) => {
         const isOn = sameFeedFilters(target, filters);
+        const toggle = () => {
+            if (isOn) {
+                onLeaveFilter();
+                return;
+            }
+            onFilter(target);
+        };
         return (
             <button
                 key={key}
                 type="button"
                 data-testid="feed-away-filter"
                 aria-pressed={isOn}
-                onClick={isOn ? onLeaveFilter : () => onFilter(target)}
+                onClick={toggle}
                 className={cn(buttonBase, isOn ? buttonOn : buttonOff)}
             >
                 {label}

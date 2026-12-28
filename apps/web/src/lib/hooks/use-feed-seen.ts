@@ -163,7 +163,8 @@ export function useFeedSeen({ head, newestId, isNewestOnScreen }: UseFeedSeenOpt
     useEffect(() => {
         if (!head || head === staleHeadRef.current) return;
         const left = begunRef.current ? null : interrupted;
-        const resumed = left && mayContinue(left, head) ? left : null;
+        let resumed: InterruptedVisit | null = null;
+        if (left && mayContinue(left, head)) resumed = left;
         if (left && !resumed && isKeptPage(head, left)) {
             // The next answer of the server says what is new.
             staleHeadRef.current = head;
