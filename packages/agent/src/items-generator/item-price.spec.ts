@@ -1,6 +1,12 @@
 import { WORK_KINDS } from '@ever-works/contracts';
 import { resolveGenerationProfile } from '../generators/site-content/generation-profile';
-import { hasPrices, isPriceWithoutCurrency, priceOf, priceProblem } from './item-price';
+import {
+    hasPrices,
+    isPriceWithoutCurrency,
+    priceOf,
+    priceProblem,
+    priceRefusal,
+} from './item-price';
 
 describe('the price of a product', () => {
     it.each([
@@ -31,6 +37,18 @@ describe('the price of a product', () => {
         expect(priceProblem('store', '$24.00')).toBeUndefined();
         expect(priceProblem('store', 'cheap')).toContain('needs a number or a currency sign');
         expect(priceProblem('directory', '$24.00')).toContain('product of a store');
+    });
+
+    it('names the refusal with a code beside its English text', () => {
+        expect(priceRefusal('store', '$24.00')).toBeUndefined();
+        expect(priceRefusal('store', 'cheap')).toEqual({
+            message: priceProblem('store', 'cheap'),
+            refusal_code: 'price_not_valid',
+        });
+        expect(priceRefusal('directory', '$24.00')).toEqual({
+            message: priceProblem('directory', '$24.00'),
+            refusal_code: 'price_only_in_store',
+        });
     });
 
     it('can always be left out, and be taken away in a store', () => {

@@ -222,6 +222,33 @@ describe('ItemSubmissionService, the details of an item', () => {
         });
     });
 
+    it('answers a refused price with a code, for a new item and for one that is there', async () => {
+        const store = { ...work, kind: 'store' };
+        const user = { id: 'user-1' };
+        await storedItem(CORNER_CAFE);
+
+        const changed = await service.updateItem(store as never, user as never, {
+            item_slug: 'cornre-cafe',
+            price: 'cheap',
+        });
+        const added = await service.submitItem(store as never, user as never, {
+            name: 'Mug',
+            description: 'A mug',
+            source_url: 'https://example.com/mug',
+            category: 'cafes',
+            price: 'cheap',
+        });
+
+        const refusal = {
+            status: 'error',
+            message: expect.stringContaining('needs a number or a currency sign'),
+            refusal_code: 'price_not_valid',
+        };
+        expect(changed).toMatchObject(refusal);
+        expect(added).toMatchObject(refusal);
+        expect(commits).toEqual([]);
+    });
+
     it('never touches a page text somebody wrote', async () => {
         const article = '# Cornre Cafe\n\nWe went there twice.\n\nIt was good both times.\n';
         await storedItem(CORNER_CAFE, article);
