@@ -57,6 +57,23 @@ it('asks to look first when a second try to read a file fails on the server', as
     await expectError('serverFailedToChange');
 });
 
+it('offers a second try for a file whose type can be read by now', async () => {
+    const skipped = { ...FAILED_UPLOAD, extractionStatus: 'skipped' };
+    const prices = { ...skipped, id: 'prices', canBeRead: true };
+    const photo = { ...skipped, id: 'photo', canBeRead: false };
+    answer(200, { items: [skipped, prices, photo], total: 3 });
+    answer(200, { upload: { ...prices, extractionStatus: 'succeeded' }, document: null });
+    const onSettled = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    render(<KbOriginalsPanel workId="work-1" onSettled={onSettled} />);
+
+    fireEvent.click(await screen.findByTestId('kb-workbench-originals-retry'));
+
+    expect(await screen.findByText('status.succeeded')).toBeTruthy();
+    expect(String(fetchMock.mock.calls[1][0])).toContain('prices');
+    expect(onSettled).toHaveBeenCalledTimes(1);
+});
+
 describe('a recording', () => {
     const running = { ...FAILED_UPLOAD, id: 'call', extractionStatus: 'running' };
     const settled = { ...running, extractionStatus: 'succeeded' };
