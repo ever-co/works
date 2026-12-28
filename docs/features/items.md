@@ -196,6 +196,15 @@ An editor changes many items in one go from the list:
 
 The bar counts how far the work is. Each item is still a commit of its own, so stay on the page until all of them are done: what was already changed stays changed when you leave, the rest is not touched. An item that could not be changed is listed with the reason and stays selected, so one click tries it again. **Feature** leaves alone what is featured already, and changes made here go straight to the data repository: for a pull request, use the menu of a single item.
 
+### Missing pictures and links between items
+
+The **More** menu above the list does two things for all the items at once. Only people who may edit the Work see it.
+
+- **Get missing pictures** takes a screenshot of the web page of each item that has a source URL and no picture, and saves it on the item. The menu shows how many items that is. You can close the window and go on working: a note over the page tells you when the pictures are there, and **Show the pictures** loads the list with them.
+- **Find links between items** reads the web page of each item and adds the links to other products the page names, such as alternatives and integrations. Choose **Only items without links** or **All items**; links an item has stay as they are. An AI reads every page, which uses AI credits. The result shows in the [activity feed](./activity.md).
+
+Each of the two runs once per Work at a time, and neither starts while the Work is being generated. When no screenshot plugin is on for the Work, the window says so and leads to **Plugins**.
+
 ### Endpoints
 
 All of them require the editor role.
@@ -219,7 +228,7 @@ Bulk image capture is also deliberately excluded from the platform chat tool reg
 
 Each captured picture is saved on its item, in one commit per 20 items. An item that already has a picture is left alone in `missing` mode. In `all` mode the new picture goes in front, and the ones the item had stay behind it. An item that was deleted, or that got another source URL while the pages were captured, stays as it is.
 
-A Work with many items takes minutes, so send `background: true` to get the answer at once: `202` with `{ "status": "started" }`. The [activity feed](./activity.md) then shows the result, for example _"41 pictures added, 6 pages could not be captured"_. One such run per Work goes at a time: a second start answers `409`, and so does a start while the Work is generating. When no screenshot plugin is on, the start answers `400` and says so. A run stops early when nothing of 20 items in a row could be saved, because the screenshot provider or the repository is not reachable then.
+A Work with many items takes minutes, so send `background: true` to get the answer at once: `202` with `{ "status": "started" }` and, in `activityId`, the entry of the activity log to follow. The [activity feed](./activity.md) then shows the result, for example _"41 pictures added, 6 pages could not be captured"_. One such run per Work goes at a time: a second start answers `409`, and so does a start while the Work is generating. When no screenshot plugin is on, the start answers `400` and says so. A run stops early when nothing of 20 items in a row could be saved, because the screenshot provider or the repository is not reachable then.
 
 ## Export and Import
 
@@ -314,6 +323,7 @@ Both refuse to continue unless your role on the selected Work is editor or highe
 | `GET`  | `/api/works/:id/source-validation`   | Read the scheduled-check settings.                                                                                                                                        |
 | `PUT`  | `/api/works/:id/source-validation`   | Enable or disable scheduled checks and set the cadence.                                                                                                                   |
 | `POST` | `/api/works/:id/bulk-capture-images` | Bulk image capture.                                                                                                                                                       |
+| `POST` | `/api/works/:id/fill-relations`      | Find the links between the items, in the background.                                                                                                                      |
 | `POST` | `/api/works/:id/categories`          | Create a category (`PUT` / `DELETE` on `/:categoryId`).                                                                                                                   |
 | `POST` | `/api/works/:id/tags`                | Create a tag (`PUT` / `DELETE` on `/:tagId`).                                                                                                                             |
 | `POST` | `/api/works/:id/collections`         | Create a collection (`PUT` / `DELETE` on `/:collectionId`).                                                                                                               |

@@ -124,7 +124,7 @@ curl -X POST http://localhost:3100/api/works/:id/bulk-capture-images \
   -d '{ "mode": "missing", "background": true }'
 ```
 
-`mode` is `missing` (items without an image) or `all` (every item; the new image goes in front of the ones it has), and `itemSlugs` narrows it to some items. Without `background` the request waits and answers a result per item, with `savedCount` for the images that are on their items now. With `background: true` it answers `202` with `{ "status": "started", "message": "..." }` and the work's activity log shows the result. That form returns `400` when no screenshot plugin is on, and `409` while the work is generating or another capture of it runs.
+`mode` is `missing` (items without an image) or `all` (every item; the new image goes in front of the ones it has), and `itemSlugs` narrows it to some items. Without `background` the request waits and answers a result per item, with `savedCount` for the images that are on their items now. With `background: true` it answers `202` with `{ "status": "started", "message": "...", "activityId": "..." }`: that entry of the activity log shows the result when the run ends (`GET /api/activity-log/:id`). That form returns `400` with the code `NO_SCREENSHOT_PLUGIN` when no screenshot plugin is on, and `409` while the work is generating or another capture of it runs.
 
 ## Repository Operations
 
