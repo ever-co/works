@@ -211,6 +211,8 @@ export interface UserProfile {
     anonymousExpiresAt?: string | null;
     /** How the account was made: `local`, `github`, `google`, `anonymous`, `demo`, … */
     registrationProvider?: string;
+    /** False when the account has no password to change, as after signing up with GitHub. */
+    hasPassword?: boolean;
     /**
      * Platform demo mode: set on a demo sandbox account of a demo instance (the strip's data);
      * null for everyone else and whenever the demo is off.
