@@ -436,6 +436,7 @@ export const HELP_ARTICLES = [
                 level: 2,
             },
             { id: 'sub-tasks', text: 'Sub-tasks', level: 2 },
+            { id: 'linked-tasks', text: 'Linked Tasks', level: 2 },
             {
                 id: 'the-list-its-views-and-its-filters',
                 text: 'The list, its views and its filters',
@@ -463,6 +464,8 @@ export const HELP_ARTICLES = [
                 text: 'When a reviewer rejects the work',
                 level: 3,
             },
+            { id: 'the-people-on-a-task', text: 'The people on a Task', level: 2 },
+            { id: 'watching-a-task', text: 'Watching a Task', level: 2 },
             {
                 id: 'linking-a-pull-request-you-opened-yourself',
                 text: 'Linking a pull request you opened yourself',
@@ -478,6 +481,12 @@ export const HELP_ARTICLES = [
                 text: 'Settled decisions this Task may re-open',
                 level: 2,
             },
+            {
+                id: 'mentioning-somebody-in-the-chat',
+                text: 'Mentioning somebody in the chat',
+                level: 2,
+            },
+            { id: 'correcting-your-message', text: 'Correcting your message', level: 3 },
             {
                 id: 'editing-a-task-afterwards',
                 text: 'Editing a Task afterwards',
