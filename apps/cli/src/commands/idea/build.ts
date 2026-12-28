@@ -14,8 +14,7 @@ import {
 } from '../../utils/script-command';
 import { readTimeout } from '../agent/run-output';
 import { fleetRequest } from '../fleet/fleet-client';
-import { followGeneration } from '../work/generation';
-import { requireSuccess } from '../work/generation';
+import { followGeneration, requireSuccess } from '../work/generation';
 import { describePlan, planBuild, type BuildPlan } from './build-plan';
 import { loadIdea, type Idea } from './ideas';
 
