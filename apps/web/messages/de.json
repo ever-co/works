@@ -2867,6 +2867,26 @@
                 "send": "Senden",
                 "sending": "Wird gesendet…",
                 "recipientsExample": "recipient@example.com, another@example.com",
+                "reply": {
+                    "button": "Antworten",
+                    "title": "Antwort",
+                    "back": "Zurück zur E-Mail",
+                    "introduction": "Am {date} schrieb {sender}:",
+                    "missing": "Die E-Mail, auf die Sie antworten möchten, konnte nicht geöffnet werden. Öffnen Sie sie im Posteingang und klicken Sie erneut auf „Antworten“.",
+                    "writeNew": "Neue E-Mail verfassen"
+                },
+                "sender": {
+                    "none": "Dieser Agent hat noch keine Adresse, von der er senden kann.",
+                    "assign": "Adresse zuweisen",
+                    "unconfirmed": "{address} ist noch nicht bestätigt. Von dieser Adresse kann noch keine E-Mail gesendet werden.",
+                    "confirm": "Adresse bestätigen"
+                },
+                "unsent": {
+                    "kept": "Bleibt in diesem Browser gespeichert, bis Sie die E-Mail senden.",
+                    "discard": "Diesen Text verwerfen",
+                    "question": "Geschriebenen Text verwerfen?",
+                    "keep": "Behalten"
+                },
                 "errors": {
                     "recipientRequired": "Mindestens ein Empfänger ist erforderlich.",
                     "invalidTo": "Ungültige Empfängeradresse: {address}",

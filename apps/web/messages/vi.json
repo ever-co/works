@@ -2836,6 +2836,26 @@
                 "send": "Gửi",
                 "sending": "Đang gửi…",
                 "recipientsExample": "recipient@example.com, another@example.com",
+                "reply": {
+                    "button": "Trả lời",
+                    "title": "Trả lời",
+                    "back": "Quay lại thư",
+                    "introduction": "Vào {date}, {sender} đã viết:",
+                    "missing": "Không mở được thư bạn muốn trả lời. Hãy mở thư từ Hộp thư đến rồi nhấn Trả lời lần nữa.",
+                    "writeNew": "Soạn thư mới"
+                },
+                "sender": {
+                    "none": "Agent này chưa có địa chỉ nào để gửi thư.",
+                    "assign": "Gán địa chỉ",
+                    "unconfirmed": "{address} chưa được xác nhận nên chưa thể gửi thư từ địa chỉ này.",
+                    "confirm": "Xác nhận địa chỉ"
+                },
+                "unsent": {
+                    "kept": "Được giữ trong trình duyệt này cho đến khi bạn gửi.",
+                    "discard": "Bỏ nội dung này",
+                    "question": "Bỏ những gì bạn đã viết?",
+                    "keep": "Giữ lại"
+                },
                 "errors": {
                     "recipientRequired": "Cần có ít nhất một người nhận.",
                     "invalidTo": "Địa chỉ người nhận không hợp lệ: {address}",

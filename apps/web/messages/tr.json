@@ -2836,6 +2836,26 @@
                 "send": "Gönder",
                 "sending": "Gönderiliyor…",
                 "recipientsExample": "recipient@example.com, another@example.com",
+                "reply": {
+                    "button": "Yanıtla",
+                    "title": "Yanıt",
+                    "back": "E-postaya dön",
+                    "introduction": "{date} tarihinde {sender} şunu yazdı:",
+                    "missing": "Yanıtlamak istediğiniz e-posta açılamadı. E-postayı gelen kutusundan açın ve yeniden Yanıtla'ya basın.",
+                    "writeNew": "Yeni e-posta yaz"
+                },
+                "sender": {
+                    "none": "Bu ajanın henüz gönderim yapabileceği bir adresi yok.",
+                    "assign": "Adres ata",
+                    "unconfirmed": "{address} henüz onaylanmadı, bu yüzden bu adresten e-posta gönderilemez.",
+                    "confirm": "Adresi onayla"
+                },
+                "unsent": {
+                    "kept": "Gönderene kadar bu tarayıcıda saklanır.",
+                    "discard": "Bu metni sil",
+                    "question": "Yazdıklarınız silinsin mi?",
+                    "keep": "Sakla"
+                },
                 "errors": {
                     "recipientRequired": "En az bir alıcı gerekli.",
                     "invalidTo": "Geçersiz alıcı adresi: {address}",

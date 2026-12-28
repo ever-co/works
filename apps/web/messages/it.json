@@ -2836,6 +2836,26 @@
                 "send": "Invia",
                 "sending": "Invio in corso…",
                 "recipientsExample": "recipient@example.com, another@example.com",
+                "reply": {
+                    "button": "Rispondi",
+                    "title": "Risposta",
+                    "back": "Torna all'email",
+                    "introduction": "Il {date}, {sender} ha scritto:",
+                    "missing": "Non è stato possibile aprire l'email a cui vuoi rispondere. Aprila dalla posta in arrivo e premi di nuovo Rispondi.",
+                    "writeNew": "Scrivi una nuova email"
+                },
+                "sender": {
+                    "none": "Questo agente non ha ancora un indirizzo da cui inviare.",
+                    "assign": "Assegna un indirizzo",
+                    "unconfirmed": "{address} non è ancora confermato, quindi non è possibile inviare email da questo indirizzo.",
+                    "confirm": "Conferma l'indirizzo"
+                },
+                "unsent": {
+                    "kept": "Resta in questo browser finché non lo invii.",
+                    "discard": "Scarta questo testo",
+                    "question": "Scartare ciò che hai scritto?",
+                    "keep": "Conservalo"
+                },
                 "errors": {
                     "recipientRequired": "È necessario almeno un destinatario.",
                     "invalidTo": "Indirizzo del destinatario non valido: {address}",

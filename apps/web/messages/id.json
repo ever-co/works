@@ -2836,6 +2836,26 @@
                 "send": "Kirim",
                 "sending": "Mengirim…",
                 "recipientsExample": "recipient@example.com, another@example.com",
+                "reply": {
+                    "button": "Balas",
+                    "title": "Balasan",
+                    "back": "Kembali ke email",
+                    "introduction": "Pada {date}, {sender} menulis:",
+                    "missing": "Email yang ingin Anda balas tidak dapat dibuka. Buka dari kotak masuk lalu tekan Balas lagi.",
+                    "writeNew": "Tulis email baru"
+                },
+                "sender": {
+                    "none": "Agen ini belum memiliki alamat untuk mengirim.",
+                    "assign": "Tetapkan alamat",
+                    "unconfirmed": "{address} belum dikonfirmasi, jadi belum ada email yang dapat dikirim dari alamat ini.",
+                    "confirm": "Konfirmasi alamat"
+                },
+                "unsent": {
+                    "kept": "Disimpan di browser ini sampai Anda mengirimnya.",
+                    "discard": "Buang teks ini",
+                    "question": "Buang yang sudah Anda tulis?",
+                    "keep": "Simpan"
+                },
                 "errors": {
                     "recipientRequired": "Minimal satu penerima wajib diisi.",
                     "invalidTo": "Alamat penerima tidak valid: {address}",

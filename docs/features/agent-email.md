@@ -200,7 +200,7 @@ One **trusted-sender rule** decides whether an email may wake the receiving Agen
 
 Every message the platform sends carries a `Message-ID`, and replies are matched on the standard `In-Reply-To` / `References` headers — only ever against the same Agent's own mail, and only when the **sender is a participant** of the referenced thread (it was one of the `From` / `To` / `Cc` / `Bcc` addresses of those messages). In `conversation` mode a reply joins the conversation of the message it answers, whatever its subject; with no match, the normalized subject decides — but a subject only ever joins a conversation its sender already takes part in, so two senders using the same subject never share a thread. In `task-spawn` mode a reply to a message that belongs to a Task is posted on that Task's chat, clearly marked as external mail, instead of creating a new Task; with no match, or if posting fails, a new Task is created as before. A Task slug in the subject (`[ACME-123]`) is not used for threading.
 
-To answer in the same thread, pass `inReplyToMessageId` (an email message id — a spawned Task's description names it) to `POST /api/email/messages` or to the Agent's `sendEmail` tool.
+To answer in the same thread, use **Reply** on the message in the Agent's inbox, or pass `inReplyToMessageId` (an email message id — a spawned Task's description names it) to `POST /api/email/messages` or to the Agent's `sendEmail` tool.
 
 :::
 
@@ -213,7 +213,7 @@ Every Agent has a mail surface at `/agents/:id/inbox`, reached from its **Inbox*
 | Route                          | What it is                                                                                                                                                                                                                     |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `/agents/:id/inbox`            | The message list (**Direction** ↓ in / ↑ out, **From**, **Subject**, **When**, **Status**) with a **Compose** button, **Approve & send** and **Discard** on held drafts, then the **Sending policy** and **Addresses** panels. |
-| `/agents/:id/inbox/:messageId` | One message: subject, direction, timestamp, the plugin it came through, delivery status, From / To / Cc, and the body.                                                                                                         |
+| `/agents/:id/inbox/:messageId` | One message: subject, direction, timestamp, the plugin it came through, delivery status, From / To / Cc, the body, and a **Reply** button.                                                                                     |
 | `/agents/:id/inbox/compose`    | The composer.                                                                                                                                                                                                                  |
 
 The list loads the 50 most recent messages server-side. With none, it says: _"No messages yet. Assign an inbound email address to this agent under Settings → Integrations → Emails to start receiving mail."_ The assignment itself is made in the **Addresses** panel on this tab, below the list.
@@ -227,6 +227,18 @@ A message detail view renders an HTML body inside a **sandboxed iframe** and oth
 3. Fill **To** — one or more addresses separated by commas, semicolons or newlines. Each is format-checked, so bare hostnames like `user@localhost` are rejected before anything reaches the mail stack.
 4. Optionally fill **Cc**, then **Subject** and **Message**. All three of recipient, subject and body are required.
 5. Press **Send**. On success the form clears and shows _"Sent ✓ (provider id: …)"_; on failure it shows a short, non-leaking error. If the connection is lost while it sends, your message stays in the form: check whether it was sent before you press **Send** again.
+
+Above **To** the composer names the address the message leaves from. When the Agent has no address yet, or the address still waits for its confirmation, it says so there and leads to the place where you change it.
+
+What you typed stays in your browser until it is sent, for up to 30 days, so you can leave the page and come back. **Discard this text** under the form drops it.
+
+### How to answer an email
+
+1. Open the message in the Agent's inbox and press **Reply**.
+2. The composer opens with the sender in **To**, the subject with one `Re:` in front, and the original quoted below. Change what you like: the message goes only to the addresses you see in **To** and **Cc**. A reply to a message the Agent sent goes to the same recipients again.
+3. Press **Send**. Your answer arrives in the same conversation in the other person's mailbox, and belongs to the same Task or conversation as the message it answers.
+
+The quote is plain text, also when the original was HTML: nothing of the original runs or loads its pictures in the composer. A very long original is quoted up to its first 20,000 characters. The text of an unsent reply is kept for each message on its own.
 
 The composer is plain text: **To / Cc / Subject / Message**. The rich editor, live preview and React-Email template picker are a follow-up — the templates themselves exist and are reachable from the API and the `sendEmail` tool, just not from this form.
 
@@ -332,6 +344,7 @@ Setting an `EMAIL_SEND_CAP_*` variable turns that limit on for every account. `0
 | `DELETE` | `/api/email/assignments/:id`                  | Bearer    | Remove an assignment (`204`).                                    |
 | `GET`    | `/api/email/inboxes`                          | Bearer    | List your Agents' inbox settings.                                |
 | `GET`    | `/api/email/agents/:agentId/send-policy`      | Bearer    | An Agent's approval mode and send limits, with live usage.       |
+| `GET`    | `/api/email/agents/:agentId/sender`           | Bearer    | The address an Agent sends from by default.                      |
 | `PUT`    | `/api/email/agents/:agentId/inbox`            | Bearer    | Create or change an Agent's inbox settings.                      |
 | `GET`    | `/api/email/organization/send-policy`         | Bearer    | Your active organization's sending policy.                       |
 | `PATCH`  | `/api/email/organization/send-policy`         | Bearer    | Change it (organization admin).                                  |

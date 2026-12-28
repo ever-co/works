@@ -3080,6 +3080,26 @@
                 "send": "Send",
                 "sending": "Sending…",
                 "recipientsExample": "recipient@example.com, another@example.com",
+                "reply": {
+                    "button": "Reply",
+                    "title": "Reply",
+                    "back": "Back to the email",
+                    "introduction": "On {date}, {sender} wrote:",
+                    "missing": "The email you want to answer could not be opened. Open it from the inbox and press Reply again.",
+                    "writeNew": "Write a new email"
+                },
+                "sender": {
+                    "none": "This Agent has no address to send from yet.",
+                    "assign": "Assign an address",
+                    "unconfirmed": "{address} is not confirmed yet, so no email can be sent from it.",
+                    "confirm": "Confirm the address"
+                },
+                "unsent": {
+                    "kept": "Kept in this browser until you send it.",
+                    "discard": "Discard this text",
+                    "question": "Discard what you wrote?",
+                    "keep": "Keep it"
+                },
                 "errors": {
                     "recipientRequired": "At least one recipient is required.",
                     "invalidTo": "Invalid recipient address: {address}",

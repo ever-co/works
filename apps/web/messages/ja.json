@@ -2836,6 +2836,26 @@
                 "send": "送信",
                 "sending": "送信中…",
                 "recipientsExample": "recipient@example.com, another@example.com",
+                "reply": {
+                    "button": "返信",
+                    "title": "返信",
+                    "back": "メールに戻る",
+                    "introduction": "{date}、{sender} さんのメール:",
+                    "missing": "返信するメールを開けませんでした。受信トレイからメールを開き、もう一度「返信」を押してください。",
+                    "writeNew": "新しいメールを作成"
+                },
+                "sender": {
+                    "none": "このエージェントには、まだ送信元のアドレスがありません。",
+                    "assign": "アドレスを割り当てる",
+                    "unconfirmed": "{address} はまだ確認されていないため、このアドレスからメールを送信できません。",
+                    "confirm": "アドレスを確認"
+                },
+                "unsent": {
+                    "kept": "送信するまで、このブラウザに保存されます。",
+                    "discard": "この文章を破棄",
+                    "question": "書いた内容を破棄しますか？",
+                    "keep": "残す"
+                },
                 "errors": {
                     "recipientRequired": "宛先を 1 件以上入力してください。",
                     "invalidTo": "宛先のアドレスが無効です: {address}",
