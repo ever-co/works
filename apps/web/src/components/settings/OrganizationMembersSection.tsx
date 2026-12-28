@@ -222,7 +222,10 @@ export function OrganizationMembersSection({ organizationId }: Props) {
                                     UUID — unusable for the one decision this list
                                     exists to support. The id remains the fallback
                                     only if the User row has genuinely vanished. */}
-                                <span dir="auto" className="min-w-0 truncate text-sm">
+                                <span
+                                    dir="auto"
+                                    className="min-w-0 text-sm [overflow-wrap:anywhere]"
+                                >
                                     {m.username ?? m.email ?? m.userId}
                                 </span>
                                 <div className="flex shrink-0 items-center gap-3">
