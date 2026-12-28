@@ -191,6 +191,14 @@ Every Agent row shows its status and **Last run `<time ago>` · `<status>`** (or
 
 `GET /api/me/missions/:id/team` serves it: `{ teams: [{ id, name, slug, agents }], agents: [{ …, via: 'mission' | 'work' | 'standing-tasks', workId, workName }] }`, each Agent with `latestRun: { status, finishedAt } | null`. It is gated like `GET /api/me/missions/:id`: the owner, or anyone the Mission's visibility lets open it (anyone else gets a `404`). Teams are read only in the Mission's own Organization; the attached Works are the owner's, and a viewer who is not the owner only sees those they own or are a member of; and every Agent goes through the same visibility rule as the Agents list's _Organization_ tab — so another member's **private** Agent on a shared Team is never listed.
 
+## Spend over time
+
+The **Spend over time** box in the right-hand rail of `/missions/:id` shows what the Mission spent this month and its cap. Below, **Last six months** draws one bar per calendar month (UTC), the running month included, with a dashed line at the monthly cap when there is one. Hover over a bar for its exact amount; a screen reader gets the same numbers as a table. A Mission that spent nothing in these months shows one sentence instead.
+
+The line is the cap of today: earlier caps are not kept, so an older bar above the line didn't have to be over its cap then. The box is for the Mission's owner: somebody else who may open the Mission sees a note instead.
+
+`GET /api/me/missions/:id/spend-history` serves the months, oldest first: `{ months: [{ month: '2026-07', spendCents }], capCents, currency }`. It counts the same calls as `GET /api/me/missions/:id/budget`, and a Mission that is not yours answers `404`.
+
 ## Guardrails
 
 The **Guardrails** box in the right-hand rail of `/missions/:id` says in words which guardrails the Mission's runs follow. **Edit guardrails** opens a small form with the two that have an effect:
