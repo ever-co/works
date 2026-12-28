@@ -13,7 +13,7 @@ const actions = vi.hoisted(() => ({
     reorderModelAccountsAction: vi.fn(),
     removeModelAccountAction: vi.fn(),
 }));
-const router = vi.hoisted(() => ({ refresh: vi.fn() }));
+const router = vi.hoisted(() => ({ refresh: vi.fn(), replace: vi.fn() }));
 
 vi.mock('@/app/actions/settings/model-accounts', () => actions);
 vi.mock('@/i18n/navigation', () => ({ Link: () => null, useRouter: () => router }));
@@ -29,6 +29,7 @@ const PROVIDER: ModelProviderView = {
     credentialFields: [{ key: 'apiKey', title: 'API key', description: null }],
     acceptsAccounts: true,
     accountCount: 2,
+    isUsable: true,
 };
 
 function account(overrides: Partial<ModelAccountView>): ModelAccountView {
@@ -55,12 +56,20 @@ const COMPANY = account({ id: 'company', label: 'Company key', position: 2 });
 
 function show(
     accounts: ModelAccountView[],
-    options: { canManage?: boolean; providers?: ModelProviderView[] | null } = {},
+    options: {
+        canManage?: boolean;
+        providers?: ModelProviderView[] | null;
+        addForProvider?: string;
+    } = {},
 ) {
-    const { canManage = true, providers = [PROVIDER] } = options;
+    const { canManage = true, providers = [PROVIDER], addForProvider } = options;
     return render(
         <NextIntlClientProvider locale="en" messages={en}>
-            <ModelSettings list={{ accounts, canManage }} providers={providers} />
+            <ModelSettings
+                list={{ accounts, canManage }}
+                providers={providers}
+                addForProvider={addForProvider}
+            />
         </NextIntlClientProvider>,
     );
 }
@@ -132,6 +141,18 @@ describe('ModelSettings', () => {
             credentials: { apiKey: 'sk-example' },
             position: 'last',
         });
+    });
+
+    it('opens the dialog for the AI provider a link asked for, and clears the address', async () => {
+        const other = { ...PROVIDER, providerPluginId: 'provider-b', providerName: 'Provider B' };
+        show([PERSONAL], { providers: [PROVIDER, other], addForProvider: 'provider-b' });
+
+        const title = 'Add an account for Provider B';
+        expect(await screen.findByText(title)).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+        expect(screen.queryByText(title)).toBeNull();
+        expect(router.replace).toHaveBeenCalledWith('/settings/models', { scroll: false });
     });
 
     it('offers to save a key the provider could not check', async () => {

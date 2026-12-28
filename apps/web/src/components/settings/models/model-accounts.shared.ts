@@ -5,8 +5,18 @@ import {
     type ModelProviderView,
 } from '@ever-works/contracts';
 import type { ModelAccountRefusal } from '@/app/actions/settings/model-accounts';
+import { ROUTES } from '@/lib/constants';
 
 /** Settings → Models: the rules of the screen, without the screen. */
+
+/** The part of the page with the accounts, for links from elsewhere. */
+export const MODEL_ACCOUNTS_ANCHOR = 'model-accounts';
+
+/** Opens the page with the dialog that adds a key for one AI provider. */
+export function addModelAccountHref(providerPluginId: string): string {
+    const provider = encodeURIComponent(providerPluginId);
+    return `${ROUTES.DASHBOARD_SETTINGS_MODELS}?add=${provider}`;
+}
 
 export interface ProviderAccounts {
     providerPluginId: string;
