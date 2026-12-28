@@ -351,6 +351,24 @@ describe('WorkProposalsApiService', () => {
         expect(status.researching).toBe(true);
     });
 
+    it('starts nothing for a person who turned research off, and says so', async () => {
+        const { svc, users, research, limits } = makeDeps();
+        users.findById.mockResolvedValue({ id: 'u1', userResearchOptOut: true });
+
+        expect(await svc.refresh('u1')).toEqual(
+            expect.objectContaining({ status: 'research-off' }),
+        );
+        expect(await svc.getRefreshStatus('u1')).toEqual({
+            researching: false,
+            canRefresh: false,
+            refreshDisabledReason: 'research-off',
+        });
+
+        await flushMicrotasks();
+        expect(research.research).not.toHaveBeenCalled();
+        expect(limits.assertCanRun).not.toHaveBeenCalled();
+    });
+
     it('updates preferences via repo', async () => {
         const { svc, users } = makeDeps();
         await svc.updatePreferences('u1', true);
