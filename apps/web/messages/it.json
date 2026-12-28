@@ -13324,8 +13324,8 @@
             "subtitle": "Azioni irreversibili e distruttive",
             "export": {
                 "title": "Esporta i Tuoi Dati",
-                "subtitle": "Scarica tutti i tuoi Works, elementi e impostazioni",
-                "action": "Esporta Dati (Prossimamente)"
+                "subtitle": "Scarica i dati del tuo account inclusi Works, impostazioni dei plugin e informazioni del profilo come file JSON.",
+                "action": "Esporta dati"
             },
             "delete": {
                 "title": "Elimina Account",
@@ -13345,7 +13345,9 @@
                 "deleting": "Eliminazione in corso...",
                 "cancel": "Annulla",
                 "emailLinkHint": "Preferisci confermare via email o non riesci più ad accedere?",
-                "emailLinkAction": "Ricevi un link di eliminazione via email"
+                "emailLinkAction": "Ricevi un link di eliminazione via email",
+                "exportHint": "Vuoi prima una copia?",
+                "exportAction": "Esporta i tuoi dati"
             },
             "messages": {
                 "confirmEmail": "Inserisci correttamente la tua email per confermare",

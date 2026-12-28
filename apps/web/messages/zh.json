@@ -13324,8 +13324,8 @@
             "subtitle": "不可逆的破坏性操作",
             "export": {
                 "title": "导出您的数据",
-                "subtitle": "下载您的所有 Works、项目和设置",
-                "action": "导出数据（即将推出）"
+                "subtitle": "以 JSON 文件形式下载您的帐户数据，包括 Works、插件设置和个人资料信息。",
+                "action": "导出数据"
             },
             "delete": {
                 "title": "删除帐户",
@@ -13345,7 +13345,9 @@
                 "deleting": "删除中...",
                 "cancel": "取消",
                 "emailLinkHint": "想通过电子邮件确认，或者无法登录？",
-                "emailLinkAction": "通过电子邮件获取删除链接"
+                "emailLinkAction": "通过电子邮件获取删除链接",
+                "exportHint": "想先保留一份副本？",
+                "exportAction": "导出你的数据"
             },
             "messages": {
                 "confirmEmail": "请输入正确的电子邮件以确认",

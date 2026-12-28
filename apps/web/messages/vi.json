@@ -13324,8 +13324,8 @@
             "subtitle": "Các hành động không thể đảo ngược và phá hủy",
             "export": {
                 "title": "Xuất Dữ liệu Của Bạn",
-                "subtitle": "Tải xuống tất cả Works, mục và cài đặt của bạn",
-                "action": "Xuất Dữ liệu (Sắp ra mắt)"
+                "subtitle": "Tải xuống dữ liệu tài khoản của bạn bao gồm các Works, cài đặt plugin và thông tin hồ sơ dưới dạng tệp JSON.",
+                "action": "Xuất dữ liệu"
             },
             "delete": {
                 "title": "Xóa Tài khoản",
@@ -13345,7 +13345,9 @@
                 "deleting": "Đang xóa...",
                 "cancel": "Hủy",
                 "emailLinkHint": "Bạn muốn xác nhận qua email, hoặc không đăng nhập được?",
-                "emailLinkAction": "Nhận liên kết xóa qua email"
+                "emailLinkAction": "Nhận liên kết xóa qua email",
+                "exportHint": "Bạn muốn có bản sao trước?",
+                "exportAction": "Xuất dữ liệu của bạn"
             },
             "messages": {
                 "confirmEmail": "Vui lòng nhập email chính xác để xác nhận",

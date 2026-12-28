@@ -13324,8 +13324,8 @@
             "subtitle": "Nieodwracalne i destrukcyjne działania",
             "export": {
                 "title": "Eksportuj swoje dane",
-                "subtitle": "Pobierz wszystkie swoje Works, elementy i ustawienia",
-                "action": "Eksportuj dane (Wkrótce)"
+                "subtitle": "Pobierz dane konta, w tym Works, ustawienia wtyczek i informacje profilu, jako plik JSON.",
+                "action": "Eksportuj dane"
             },
             "delete": {
                 "title": "Usuń konto",
@@ -13345,7 +13345,9 @@
                 "deleting": "Usuwanie...",
                 "cancel": "Anuluj",
                 "emailLinkHint": "Wolisz potwierdzić e-mailem albo nie masz dostępu do konta?",
-                "emailLinkAction": "Uzyskaj link do usunięcia konta e-mailem"
+                "emailLinkAction": "Uzyskaj link do usunięcia konta e-mailem",
+                "exportHint": "Chcesz najpierw mieć kopię?",
+                "exportAction": "Wyeksportuj swoje dane"
             },
             "messages": {
                 "confirmEmail": "Wpisz poprawnie swój e-mail, aby potwierdzić",

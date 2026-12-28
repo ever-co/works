@@ -13324,8 +13324,8 @@
             "subtitle": "元に戻せない破壊的なアクション",
             "export": {
                 "title": "データをエクスポート",
-                "subtitle": "すべての Works、アイテム、設定をダウンロード",
-                "action": "データエクスポート (近日公開)"
+                "subtitle": "Works、プラグイン設定、プロフィール情報を含むアカウントデータを JSON ファイルとしてダウンロードします。",
+                "action": "データをエクスポート"
             },
             "delete": {
                 "title": "アカウント削除",
@@ -13345,7 +13345,9 @@
                 "deleting": "削除中...",
                 "cancel": "キャンセル",
                 "emailLinkHint": "メールで確認したい場合や、サインインできない場合",
-                "emailLinkAction": "削除リンクをメールで受け取る"
+                "emailLinkAction": "削除リンクをメールで受け取る",
+                "exportHint": "先にコピーを残しますか？",
+                "exportAction": "データをエクスポート"
             },
             "messages": {
                 "confirmEmail": "確認のため正しいメールアドレスを入力してください",

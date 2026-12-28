@@ -13564,8 +13564,8 @@
             "subtitle": "Acciones irreversibles y destructivas",
             "export": {
                 "title": "Exportar Tus Datos",
-                "subtitle": "Descarga todos tus Works, elementos y configuraciones",
-                "action": "Exportar Datos (Próximamente)"
+                "subtitle": "Descarga los datos de tu cuenta, incluyendo Works, configuraciones de complementos e información de perfil, en un archivo JSON.",
+                "action": "Exportar datos"
             },
             "delete": {
                 "title": "Eliminar Cuenta",
@@ -13585,7 +13585,9 @@
                 "deleting": "Eliminando...",
                 "cancel": "Cancelar",
                 "emailLinkHint": "¿Prefieres confirmar por email o no puedes entrar en tu cuenta?",
-                "emailLinkAction": "Recibir un enlace de eliminación por email"
+                "emailLinkAction": "Recibir un enlace de eliminación por email",
+                "exportHint": "¿Quieres antes una copia?",
+                "exportAction": "Exporta tus datos"
             },
             "messages": {
                 "confirmEmail": "Por favor, introduce tu email correctamente para confirmar",
