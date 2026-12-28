@@ -2902,6 +2902,7 @@
             "subtitle": "Nachverfolgbare Arbeitsaufgaben, die Personen oder Agenten zugewiesen sind.",
             "empty": {
                 "title": "Noch keine Aufgaben.",
+                "noneLoaded": "{status}: keine unter den {count, number} bisher geladenen Aufgaben.",
                 "subtitle": "Aufgaben erscheinen in einer späteren Phase der Agenten/Fähigkeiten/Aufgaben-Einführung. Die Seite ist reserviert, damit der Navigationsweg der Seitenleiste aufgelöst wird."
             },
             "scopedSection": {

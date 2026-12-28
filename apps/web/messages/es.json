@@ -2902,6 +2902,7 @@
             "subtitle": "Elementos de trabajo asignables a personas o Agentes.",
             "empty": {
                 "title": "Aún no hay Tareas.",
+                "noneLoaded": "{status}: ninguna entre las {count, number} Tareas cargadas hasta ahora.",
                 "subtitle": "Las Tareas se lanzarán en una fase posterior de la implementación de Agentes/Habilidades/Tareas. La página está reservada para que la ruta de navegación lateral se resuelva."
             },
             "scopedSection": {

@@ -369,6 +369,23 @@ describe('TasksList — filtered count', () => {
         );
         expect(count.tagName).toBe('SPAN');
     });
+
+    it('does not say that no Task is done while older Tasks are not loaded', () => {
+        render(wrap(<TasksList tasks={[task(), task(), task()]} total={240} />));
+
+        fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+
+        expect(screen.getByText('Done: none among the 3 Tasks loaded so far.')).toBeInTheDocument();
+        expect(screen.queryByText(/No Tasks yet/)).toBeNull();
+    });
+
+    it('says that no Task is done once every Task is loaded', () => {
+        render(wrap(<TasksList tasks={[task(), task(), task()]} total={3} />));
+
+        fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+
+        expect(screen.getByText('No Tasks yet. (Done)')).toBeInTheDocument();
+    });
 });
 
 describe('TasksList in German', () => {

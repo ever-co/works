@@ -2871,6 +2871,7 @@
             "subtitle": "Các mục công việc có thể theo dõi được giao cho người hoặc Agent.",
             "empty": {
                 "title": "Chưa có Task nào.",
+                "noneLoaded": "{status}: không có trong {count, number} Task đã tải.",
                 "subtitle": "Task sẽ được phát hành trong giai đoạn sau của việc triển khai Agents/Skills/Tasks. Trang này được giữ lại để định tuyến điều hướng thanh bên được giải quyết."
             },
             "scopedSection": {

@@ -2871,6 +2871,7 @@
             "subtitle": "Item pekerjaan yang dapat dilacak yang ditugaskan kepada orang atau Agen.",
             "empty": {
                 "title": "Belum ada Tugas.",
+                "noneLoaded": "{status}: tidak ada di antara {count, number} Tugas yang sudah dimuat.",
                 "subtitle": "Tugas akan tersedia di fase berikutnya dari peluncuran Agen/Keterampilan/Tugas. Halaman ini telah disiapkan agar rute navigasi sidebar dapat teratasi."
             },
             "scopedSection": {

@@ -2871,6 +2871,7 @@
             "subtitle": "Volgbare werkitems toegewezen aan mensen of Agenten.",
             "empty": {
                 "title": "Nog geen Taken.",
+                "noneLoaded": "{status}: geen van de {count, number} Taken die tot nu toe zijn geladen.",
                 "subtitle": "Taken komen in een latere fase van de Agents/Skills/Tasks uitrol. De pagina is gereserveerd zodat de zijbalk navigatie route werkt."
             },
             "scopedSection": {

@@ -302,8 +302,19 @@ export function TasksList({
     if (hasStatusFilter) {
         countText = isolateLeftToRight(`${filtered.length} / ${tasks.length}`);
     }
-    if (total > tasks.length && !isFiltered) {
+    const hasMoreTasks = total > tasks.length;
+    if (hasMoreTasks && !isFiltered) {
         countText = isolateLeftToRight(`${tasks.length} / ${total}`);
+    }
+
+    let emptyText = t('empty.title');
+    if (statusFilter !== 'all') {
+        const status = t(`status.${statusFilter}`);
+        emptyText = `${t('empty.title')} (${status})`;
+        // The Tasks that are not loaded can have this status.
+        if (hasMoreTasks) {
+            emptyText = t('empty.noneLoaded', { status, count: tasks.length });
+        }
     }
 
     return (
@@ -453,11 +464,7 @@ export function TasksList({
                 <TasksKanbanView tasks={tasks} sort={sort} />
             ) : filtered.length === 0 ? (
                 <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-8 text-center">
-                    <p className="text-sm text-text-muted dark:text-text-muted-dark">
-                        {statusFilter === 'all'
-                            ? t('empty.title')
-                            : `${t('empty.title')} (${t(`status.${statusFilter}`)})`}
-                    </p>
+                    <p className="text-sm text-text-muted dark:text-text-muted-dark">{emptyText}</p>
                     <HelpLink
                         target="tasks#creating-a-task"
                         variant="emptyState"
