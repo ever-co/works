@@ -2846,6 +2846,51 @@
                 "back": "Agenten",
                 "description": "Fertige Agenten, die Sie mit einem Klick einrichten. Klicken Sie auf „Vorlage verwenden“, um die Erstellung eines neuen Agenten mit bereits ausgefülltem Inhalt zu öffnen."
             },
+            "readyMade": {
+                "title": "Fertige Agenten",
+                "description": "Ein Klick erstellt Ihre eigene Kopie. Sie beginnt als Entwurf, fragt vor jeder Handlung nach Ihrer Zustimmung, und Sie können alles daran ändern.",
+                "moreTemplates": "Weitere Vorlagen",
+                "create": "Erstellen",
+                "createNamed": "{name} erstellen",
+                "created": "{name} wurde als Entwurf erstellt. Aktivieren Sie ihn, wenn Sie so weit sind.",
+                "nameTaken": "Sie haben bereits einen Agenten namens {name}. Benennen Sie ihn zuerst um, um einen weiteren zu erstellen. Wenn er nicht in Ihrer Liste steht, ist er archiviert oder in einem anderen Arbeitsbereich.",
+                "seeYourAgents": "Ihre Agenten ansehen",
+                "createFailed": "{name} konnte nicht erstellt werden. Versuchen Sie es erneut.",
+                "loadFailed": "Die fertigen Agenten konnten nicht geladen werden.",
+                "retry": "Erneut versuchen",
+                "empty": "Hier gibt es noch keine fertigen Agenten.",
+                "loading": "Fertige Agenten werden geladen…",
+                "agents": {
+                    "content-marketer": {
+                        "title": "Newsletter und Inhalte",
+                        "description": "Macht aus Ideen, Notizen und Kampagnen-Briefings Newsletter-Ausgaben und lange Artikel für Ihre Inhalts-Works. Immer als Entwurf zu Ihrer Prüfung."
+                    },
+                    "seo-auditor": {
+                        "title": "Sichtbarkeit Ihrer Seiten in der Suche",
+                        "description": "Prüft Ihre Website- und Blog-Works auf Struktur, Metadaten, interne Links und fehlende Inhalte und schlägt Korrekturen nach Wichtigkeit geordnet vor."
+                    },
+                    "lead-researcher": {
+                        "title": "Lead-Listen und Anreicherung",
+                        "description": "Erstellt und pflegt Listen qualifizierter Leads aus Ihren Angaben und öffentlichen Quellen. Kontaktdaten erfindet er nie."
+                    },
+                    "outreach-drafter": {
+                        "title": "Persönliche Erstansprache",
+                        "description": "Schreibt für jeden Lead und Kanal eine persönliche Nachricht mit 80 bis 120 Wörtern. Ohne Ihre Zustimmung wird nichts verschickt."
+                    },
+                    "social-scheduler": {
+                        "title": "Planung für soziale Medien",
+                        "description": "Plant Ihren Social-Media-Kalender, schreibt passende Beiträge für jeden Kanal und legt sie zur Prüfung vor. Veröffentlicht wird erst nach Ihrer Zustimmung."
+                    },
+                    "competitive-analyst": {
+                        "title": "Markt- und Wettbewerbsübersichten",
+                        "description": "Beobachtet die von Ihnen gewählten Unternehmen und Märkte in öffentlichen Quellen und fasst Trends und Erkenntnisse regelmäßig mit Links zusammen."
+                    },
+                    "workspace-coordinator": {
+                        "title": "Leitet Arbeit an die richtige Stelle",
+                        "description": "Nimmt an, was Sie übergeben, findet heraus, welcher Teil des Teams zuständig ist, und gibt es weiter. Ist das nicht eindeutig, fragt er zuerst Sie."
+                    }
+                }
+            },
             "safetyTab": {
                 "title": "Was {agent} selbstständig tun darf",
                 "subtitle": "Hier können Sie nur einschränken. Soll ein Agent mehr dürfen, ändern Sie die Leiter des Arbeitsbereichs.",

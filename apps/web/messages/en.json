@@ -3059,6 +3059,51 @@
                 "back": "Agents",
                 "description": "Pre-built Agent shapes you can spin up in a click. Click “Use template” to open the New flow with the body pre-filled."
             },
+            "readyMade": {
+                "title": "Ready-made Agents",
+                "description": "One click creates your own copy. It starts as a draft, asks for your approval before it acts, and you can change everything about it.",
+                "moreTemplates": "More templates",
+                "create": "Create",
+                "createNamed": "Create {name}",
+                "created": "{name} is created as a draft. Activate it when you are ready.",
+                "nameTaken": "You already have an Agent called {name}. Rename it first to create another one. If it is not in your list, it is archived or in another workspace.",
+                "seeYourAgents": "See your Agents",
+                "createFailed": "{name} could not be created. Try again.",
+                "loadFailed": "The ready-made Agents could not be loaded.",
+                "retry": "Try again",
+                "empty": "There are no ready-made Agents here yet.",
+                "loading": "Loading the ready-made Agents…",
+                "agents": {
+                    "content-marketer": {
+                        "title": "Newsletters and content",
+                        "description": "Turns ideas, notes and campaign briefs into newsletter issues and long articles for your content Works. Always as drafts for your review."
+                    },
+                    "seo-auditor": {
+                        "title": "Search visibility of your sites",
+                        "description": "Checks your website and blog Works for structure, metadata, internal links and missing content, and proposes fixes in order of importance."
+                    },
+                    "lead-researcher": {
+                        "title": "Lead lists and enrichment",
+                        "description": "Builds and maintains lists of qualified leads from your input and public sources. It never invents contact details."
+                    },
+                    "outreach-drafter": {
+                        "title": "Personal outreach messages",
+                        "description": "Writes a personal message of 80 to 120 words for each lead and channel. Nothing is sent without your approval."
+                    },
+                    "social-scheduler": {
+                        "title": "Social media planning",
+                        "description": "Plans your social media calendar, writes posts that fit each channel and puts them up for review. They are published only after you approve them."
+                    },
+                    "competitive-analyst": {
+                        "title": "Market and competitor digests",
+                        "description": "Watches the companies and markets you choose in public sources and sums up trends and findings in a regular digest, with links."
+                    },
+                    "workspace-coordinator": {
+                        "title": "Hands work to the right place",
+                        "description": "Takes whatever you hand over, finds out which part of the team owns it and passes it on. It asks you first when that is not obvious."
+                    }
+                }
+            },
             "safetyTab": {
                 "title": "What {agent} can do on its own",
                 "subtitle": "You can only narrow here. To let an agent do more, change the workspace ladder.",

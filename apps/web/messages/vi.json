@@ -2815,6 +2815,51 @@
                 "back": "Agent",
                 "description": "Các Agent dựng sẵn mà bạn có thể tạo chỉ với một cú nhấp. Nhấp vào “Sử dụng mẫu” để mở quy trình tạo mới với nội dung đã được điền sẵn."
             },
+            "readyMade": {
+                "title": "Agent dựng sẵn",
+                "description": "Một cú nhấp tạo bản sao của riêng bạn. Bản sao bắt đầu ở dạng bản nháp, xin bạn phê duyệt trước khi hành động, và bạn có thể thay đổi mọi thứ.",
+                "moreTemplates": "Mẫu khác",
+                "create": "Tạo",
+                "createNamed": "Tạo {name}",
+                "created": "Đã tạo {name} ở dạng bản nháp. Hãy kích hoạt khi bạn sẵn sàng.",
+                "nameTaken": "Bạn đã có một Agent tên {name}. Hãy đổi tên Agent đó trước để tạo thêm một Agent nữa. Nếu không có trong danh sách, Agent đó đã được lưu trữ hoặc ở một không gian làm việc khác.",
+                "seeYourAgents": "Xem các Agent của bạn",
+                "createFailed": "Không thể tạo {name}. Hãy thử lại.",
+                "loadFailed": "Không tải được các Agent dựng sẵn.",
+                "retry": "Thử lại",
+                "empty": "Ở đây chưa có Agent dựng sẵn nào.",
+                "loading": "Đang tải các Agent dựng sẵn…",
+                "agents": {
+                    "content-marketer": {
+                        "title": "Bản tin và nội dung",
+                        "description": "Biến ý tưởng, ghi chú và tóm tắt chiến dịch thành các số bản tin và bài viết dài cho những Works nội dung của bạn. Luôn ở dạng bản nháp để bạn duyệt."
+                    },
+                    "seo-auditor": {
+                        "title": "Khả năng hiển thị của trang trên tìm kiếm",
+                        "description": "Kiểm tra cấu trúc, siêu dữ liệu, liên kết nội bộ và nội dung còn thiếu trong các Works trang web và blog của bạn, rồi đề xuất cách sửa theo thứ tự quan trọng."
+                    },
+                    "lead-researcher": {
+                        "title": "Danh sách khách hàng tiềm năng",
+                        "description": "Lập và duy trì danh sách khách hàng tiềm năng phù hợp từ thông tin của bạn và nguồn công khai. Không bao giờ bịa thông tin liên hệ."
+                    },
+                    "outreach-drafter": {
+                        "title": "Tin nhắn tiếp cận riêng cho từng người",
+                        "description": "Viết một tin nhắn riêng dài 80 đến 120 từ cho mỗi khách hàng tiềm năng và mỗi kênh. Không gửi gì khi chưa có sự phê duyệt của bạn."
+                    },
+                    "social-scheduler": {
+                        "title": "Lên kế hoạch mạng xã hội",
+                        "description": "Lên lịch mạng xã hội, viết bài phù hợp với từng kênh và đưa ra để duyệt. Bài chỉ được đăng sau khi bạn phê duyệt."
+                    },
+                    "competitive-analyst": {
+                        "title": "Tổng hợp thị trường và đối thủ",
+                        "description": "Theo dõi các công ty và thị trường bạn chọn từ nguồn công khai và tổng hợp xu hướng, phát hiện đều đặn, kèm liên kết."
+                    },
+                    "workspace-coordinator": {
+                        "title": "Chuyển việc đến đúng nơi",
+                        "description": "Nhận bất cứ việc gì bạn giao, tìm xem phần nào của nhóm phụ trách và chuyển tiếp. Khi không rõ, Agent hỏi bạn trước."
+                    }
+                }
+            },
             "safetyTab": {
                 "title": "Những gì {agent} được tự làm",
                 "subtitle": "Ở đây bạn chỉ có thể thu hẹp. Để Agent làm được nhiều hơn, hãy thay đổi thang của không gian làm việc.",

@@ -225,6 +225,14 @@ A few Agent routes have **no chat tool** and are reachable only from the dashboa
 The [Ever Works MCP server](./mcp-server.md) has nine Agent tools: `list_agents`, `get_agent`, `list_agent_runs`, `get_agent_run`, `run_agent_now`, `cancel_agent_run`, `pause_agent`, `resume_agent` and `get_agent_budget`. An external MCP client can read Agents and their runs, start or cancel a run, and pause or resume an Agent. It cannot create, edit or delete one. Use the [platform chat](./platform-chat.md), the dashboard, or the REST API for that.
 :::
 
+### Ready-made Agents {#ready-made-agents}
+
+**Agents → Templates** (`/agents/templates`) opens with seven Agents that need no setup: Content Marketer, SEO Auditor, Lead Researcher, Outreach Drafter, Social Scheduler, Competitive Analyst and Ada, who hands work to the right part of the team. Each card says what the Agent does. **Create** makes your own copy and opens it: a draft for your whole Workspace, with its instructions written and set to ask for your approval before it acts. Change what you like, then activate it.
+
+You can have one Agent of a name. If you already have a Content Marketer, rename it before you create another one. An archived Agent and one in another workspace count too.
+
+The templates of the repository are listed below them, under **More templates**.
+
 ## See also
 
 - [Missions](./missions.md) · [Ideas](./ideas.md) · [Creating a Work](./creating-a-work.md)

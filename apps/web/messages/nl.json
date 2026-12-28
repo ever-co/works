@@ -2815,6 +2815,51 @@
                 "back": "Agenten",
                 "description": "Kant-en-klare agenten die je met één klik opzet. Klik op ‘Gebruik sjabloon’ om het aanmaken van een nieuwe agent te openen met de inhoud al ingevuld."
             },
+            "readyMade": {
+                "title": "Kant-en-klare agents",
+                "description": "Met één klik maak je je eigen kopie. Die begint als concept, vraagt je toestemming voordat hij iets doet, en je kunt er alles aan veranderen.",
+                "moreTemplates": "Meer sjablonen",
+                "create": "Maken",
+                "createNamed": "{name} maken",
+                "created": "{name} is gemaakt als concept. Activeer hem wanneer je klaar bent.",
+                "nameTaken": "Je hebt al een agent met de naam {name}. Geef die eerst een andere naam om er nog een te maken. Staat die niet in je lijst, dan is die gearchiveerd of in een andere werkruimte.",
+                "seeYourAgents": "Je agents bekijken",
+                "createFailed": "{name} kon niet worden gemaakt. Probeer het opnieuw.",
+                "loadFailed": "De kant-en-klare agents konden niet worden geladen.",
+                "retry": "Opnieuw proberen",
+                "empty": "Er zijn hier nog geen kant-en-klare agents.",
+                "loading": "Kant-en-klare agents laden…",
+                "agents": {
+                    "content-marketer": {
+                        "title": "Nieuwsbrieven en content",
+                        "description": "Maakt van ideeën, notities en campagnebriefings nieuwsbrieven en lange artikelen voor je content-Works. Altijd als concept dat jij nakijkt."
+                    },
+                    "seo-auditor": {
+                        "title": "Vindbaarheid van je sites",
+                        "description": "Controleert de structuur, metadata, interne links en ontbrekende inhoud van je website- en blog-Works, en stelt verbeteringen voor op volgorde van belang."
+                    },
+                    "lead-researcher": {
+                        "title": "Leadlijsten en verrijking",
+                        "description": "Maakt en onderhoudt lijsten met gekwalificeerde leads op basis van jouw gegevens en openbare bronnen. Hij verzint nooit contactgegevens."
+                    },
+                    "outreach-drafter": {
+                        "title": "Persoonlijke berichten aan leads",
+                        "description": "Schrijft voor elke lead en elk kanaal een persoonlijk bericht van 80 tot 120 woorden. Zonder jouw goedkeuring wordt er niets verstuurd."
+                    },
+                    "social-scheduler": {
+                        "title": "Planning voor sociale media",
+                        "description": "Plant je socialmediakalender, schrijft berichten die bij elk kanaal passen en zet ze klaar om na te kijken. Ze worden pas geplaatst nadat jij ze goedkeurt."
+                    },
+                    "competitive-analyst": {
+                        "title": "Overzichten van markt en concurrenten",
+                        "description": "Volgt de bedrijven en markten die jij kiest in openbare bronnen en vat trends en bevindingen regelmatig samen, met links."
+                    },
+                    "workspace-coordinator": {
+                        "title": "Brengt werk naar de juiste plek",
+                        "description": "Neemt aan wat je overdraagt, zoekt uit welk deel van het team erover gaat en geeft het door. Is dat niet duidelijk, dan vraagt hij het eerst aan jou."
+                    }
+                }
+            },
             "safetyTab": {
                 "title": "Wat {agent} zelf mag doen",
                 "subtitle": "Hier kun je alleen beperken. Mag een agent meer doen, wijzig dan de ladder van de werkruimte.",

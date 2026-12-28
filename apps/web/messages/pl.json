@@ -2815,6 +2815,51 @@
                 "back": "Agenci",
                 "description": "Gotowe wzorce agentów, które utworzysz jednym kliknięciem. Kliknij „Użyj szablonu”, aby otworzyć tworzenie nowego agenta z już wypełnioną treścią."
             },
+            "readyMade": {
+                "title": "Gotowi agenci",
+                "description": "Jedno kliknięcie tworzy Twoją własną kopię. Zaczyna jako szkic, pyta o zgodę, zanim coś zrobi, i możesz w niej wszystko zmienić.",
+                "moreTemplates": "Więcej szablonów",
+                "create": "Utwórz",
+                "createNamed": "Utwórz: {name}",
+                "created": "Utworzono szkic agenta {name}. Aktywuj go, gdy zechcesz.",
+                "nameTaken": "Masz już agenta o nazwie {name}. Najpierw zmień jego nazwę, aby utworzyć kolejnego. Jeśli nie ma go na liście, jest zarchiwizowany lub w innym obszarze roboczym.",
+                "seeYourAgents": "Zobacz swoich agentów",
+                "createFailed": "Nie udało się utworzyć agenta {name}. Spróbuj ponownie.",
+                "loadFailed": "Nie udało się wczytać gotowych agentów.",
+                "retry": "Spróbuj ponownie",
+                "empty": "Nie ma tu jeszcze gotowych agentów.",
+                "loading": "Wczytywanie gotowych agentów…",
+                "agents": {
+                    "content-marketer": {
+                        "title": "Newslettery i treści",
+                        "description": "Zamienia pomysły, notatki i opisy kampanii w wydania newslettera i długie artykuły dla Twoich Works z treściami. Zawsze jako szkice do Twojej oceny."
+                    },
+                    "seo-auditor": {
+                        "title": "Widoczność Twoich stron w wyszukiwarkach",
+                        "description": "Sprawdza strukturę, metadane, linki wewnętrzne i brakujące treści w Works ze stronami i blogami, a potem proponuje poprawki w kolejności ważności."
+                    },
+                    "lead-researcher": {
+                        "title": "Listy potencjalnych klientów",
+                        "description": "Tworzy i aktualizuje listy sprawdzonych potencjalnych klientów na podstawie Twoich danych i źródeł publicznych. Nigdy nie wymyśla danych kontaktowych."
+                    },
+                    "outreach-drafter": {
+                        "title": "Osobiste wiadomości do klientów",
+                        "description": "Pisze osobistą wiadomość na 80 do 120 słów dla każdego potencjalnego klienta i kanału. Bez Twojej zgody nic nie zostaje wysłane."
+                    },
+                    "social-scheduler": {
+                        "title": "Planowanie mediów społecznościowych",
+                        "description": "Planuje kalendarz mediów społecznościowych, pisze posty pasujące do każdego kanału i przekazuje je do sprawdzenia. Są publikowane dopiero po Twojej akceptacji."
+                    },
+                    "competitive-analyst": {
+                        "title": "Przeglądy rynku i konkurencji",
+                        "description": "Obserwuje wybrane przez Ciebie firmy i rynki w źródłach publicznych i regularnie podsumowuje trendy oraz ustalenia, z linkami."
+                    },
+                    "workspace-coordinator": {
+                        "title": "Kieruje pracę we właściwe miejsce",
+                        "description": "Przyjmuje to, co mu przekażesz, ustala, która część zespołu się tym zajmuje, i przekazuje dalej. Gdy nie jest to jasne, najpierw pyta Ciebie."
+                    }
+                }
+            },
             "safetyTab": {
                 "title": "Co {agent} może robić bez pytania",
                 "subtitle": "Tutaj można tylko ograniczać. Aby agent mógł więcej, zmień drabinę obszaru roboczego.",
