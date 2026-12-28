@@ -46,9 +46,13 @@ of the user it runs as (the one who started it, or the schedule's
 owner): their bindings on that Work plus their tenant bindings. They
 are kept in priority order within 4000 tokens (the default an Agent
 run gets) and appended to each structured AI instruction of the step
-pipeline (`standard-pipeline`, `gtm-pipeline`). The Work's prompt and
-stored request are not changed. Self-managed pipelines
-(`agent-pipeline`, the CLI pipelines) do not receive them yet.
+pipeline (`standard-pipeline`, `gtm-pipeline`). Pipelines that run
+themselves (`agent-pipeline`, `claude-code`, `claude-managed-agent`,
+`codex`, `gemini`, `hermes-agent`, `opencode`) get them in their system
+prompt; the workers of `agent-pipeline`, which write the texts, get them
+too. The Work's prompt and stored request are not changed. Pipelines that
+hand the run to an outside automation service (`activepieces`,
+`composio`, `make`, `sim-ai`, `zapier`) do not receive them.
 
 | Method | Path                       | Description                                                                                                   |
 | ------ | -------------------------- | ------------------------------------------------------------------------------------------------------------- |
