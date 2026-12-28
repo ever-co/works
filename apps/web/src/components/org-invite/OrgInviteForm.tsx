@@ -9,6 +9,8 @@ import {
     rememberOrgInviteAndGetAuthHref,
     type AcceptOrgInviteState,
 } from '@/app/actions/org-invite';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import type { OrgInviteError } from '@/lib/api/org-invite';
 
 interface OrgInviteFormProps {
@@ -33,18 +35,33 @@ interface OrgInviteFormProps {
 export function OrgInviteForm({ token, organizationName, invitedEmailMasked }: OrgInviteFormProps) {
     const t = useTranslations('orgInvite');
     const router = useRouter();
+    const answerOf = useAnswerOf();
     const [pending, startTransition] = useTransition();
     const [state, setState] = useState<AcceptOrgInviteState | null>(null);
+    const [noAnswerText, setNoAnswerText] = useState<string | null>(null);
 
     const handleAccept = () => {
         startTransition(async () => {
-            setState(await acceptOrgInviteAction(token));
+            const answer = await answerOf(acceptOrgInviteAction(token), { canRepeat: true });
+            if (isLostAnswer(answer)) {
+                setNoAnswerText(answer.error);
+                return;
+            }
+            setNoAnswerText(null);
+            setState(answer);
         });
     };
 
     const goToAuth = (destination: 'login' | 'register') => {
         startTransition(async () => {
-            router.push(await rememberOrgInviteAndGetAuthHref(token, destination));
+            const href = await answerOf(rememberOrgInviteAndGetAuthHref(token, destination), {
+                canRepeat: true,
+            });
+            if (isLostAnswer(href)) {
+                setNoAnswerText(href.error);
+                return;
+            }
+            router.push(href);
         });
     };
 
@@ -67,15 +84,17 @@ export function OrgInviteForm({ token, organizationName, invitedEmailMasked }: O
     }
 
     const failure = state?.status === 'error' ? failureKey(state.error) : null;
+    let problem = noAnswerText;
+    if (!problem && failure) problem = t(`failures.${failure}`, { email: invitedEmailMasked });
 
     return (
         <div className="space-y-3">
-            {failure ? (
+            {problem ? (
                 <div
                     className="rounded-md border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950 p-3 text-sm"
                     data-testid="org-invite-accept-error"
                 >
-                    {t(`failures.${failure}`, { email: invitedEmailMasked })}
+                    {problem}
                 </div>
             ) : null}
 
