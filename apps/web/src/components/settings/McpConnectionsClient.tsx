@@ -7,6 +7,7 @@ import {
     type ResearchProviderId,
 } from '@ever-works/contracts';
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import { AlertTriangle, CheckCircle2, Plug, Plus, Trash2, XCircle } from 'lucide-react';
 import {
     createMcpConnectionAction,
@@ -16,6 +17,8 @@ import {
     updateMcpConnectionAction,
 } from '@/app/actions/mcp-connections';
 import type { McpConnection, McpManualTransport } from '@/lib/api/mcp-connections';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
+import { isLostAnswer } from '@/lib/lost-answer';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -65,6 +68,7 @@ interface TestState {
  */
 export function McpConnectionsClient({ initial }: Props) {
     const t = useTranslations('dashboard.settings.connections');
+    const answerOf = useAnswerOf();
     const dateTimeText = useDateTimeText();
     const [rows, setRows] = useState(initial);
     const [showForm, setShowForm] = useState(false);
@@ -87,12 +91,12 @@ export function McpConnectionsClient({ initial }: Props) {
         setRows(next.data);
     };
 
-    /** The connection exists by now, so a list that can't be read again must not look like a failed add. */
-    const showAdded = async (added: McpConnection) => {
+    /** The change is saved by now, so a list that can't be read again must not look like a failed one. */
+    const showChange = async (change: (current: McpConnection[]) => McpConnection[]) => {
         try {
             await refresh();
         } catch {
-            setRows((current) => [...current, added]);
+            setRows(change);
         }
     };
 
@@ -126,7 +130,7 @@ export function McpConnectionsClient({ initial }: Props) {
                     researchProvider: provider,
                 });
                 clearForm();
-                await showAdded(added);
+                await showChange((current) => [...current, added]);
             } catch (err) {
                 setFormError(readableErrorMessage(err, t('addFailed')));
             }
@@ -138,8 +142,17 @@ export function McpConnectionsClient({ initial }: Props) {
         startTransition(() => {
             void (async () => {
                 try {
-                    await updateMcpConnectionAction(row.id, { enabled: !row.enabled });
-                    await refresh();
+                    const enabled = !row.enabled;
+                    const result = await answerOf(updateMcpConnectionAction(row.id, { enabled }), {
+                        canRepeat: true,
+                    });
+                    if (isLostAnswer(result)) {
+                        toast.error(result.error);
+                        return;
+                    }
+                    await showChange((current) =>
+                        current.map((one) => (one.id === row.id ? { ...one, enabled } : one)),
+                    );
                 } finally {
                     setBusyId(null);
                 }
@@ -152,7 +165,13 @@ export function McpConnectionsClient({ initial }: Props) {
         startTransition(() => {
             void (async () => {
                 try {
-                    const result = await testMcpConnectionAction(row.id);
+                    const result = await answerOf(testMcpConnectionAction(row.id), {
+                        canRepeat: true,
+                    });
+                    if (isLostAnswer(result)) {
+                        toast.error(result.error);
+                        return;
+                    }
                     setTestResults((prev) => ({
                         ...prev,
                         [row.id]: result.ok
@@ -165,7 +184,7 @@ export function McpConnectionsClient({ initial }: Props) {
                               }
                             : { ok: false, message: result.error ?? t('testFailed') },
                     }));
-                    await refresh();
+                    await showChange((current) => current);
                 } finally {
                     setBusyId(null);
                 }
@@ -178,8 +197,12 @@ export function McpConnectionsClient({ initial }: Props) {
         startTransition(() => {
             void (async () => {
                 try {
-                    await deleteMcpConnectionAction(row.id);
-                    await refresh();
+                    const result = await answerOf(deleteMcpConnectionAction(row.id));
+                    if (isLostAnswer(result)) {
+                        toast.error(result.error);
+                        return;
+                    }
+                    await showChange((current) => current.filter((one) => one.id !== row.id));
                 } finally {
                     setBusyId(null);
                 }

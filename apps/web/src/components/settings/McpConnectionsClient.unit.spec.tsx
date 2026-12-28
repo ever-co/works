@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { createMcpConnectionAction, listMcpConnectionsAction } from '@/app/actions/mcp-connections';
+import { toast } from 'sonner';
+import {
+    createMcpConnectionAction,
+    deleteMcpConnectionAction,
+    listMcpConnectionsAction,
+} from '@/app/actions/mcp-connections';
 import type { McpConnection } from '@/lib/api/mcp-connections';
 import { McpConnectionsClient } from './McpConnectionsClient';
 
@@ -119,6 +124,29 @@ describe('a connection that could not be added', () => {
         expect(await screen.findByText('docs')).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: 'addConnection' }));
         expect(screen.queryByText('addFailed')).not.toBeInTheDocument();
+    });
+});
+
+describe('a connection whose change got no answer', () => {
+    it('stays in the list, with the reason', async () => {
+        const failed = vi.spyOn(toast, 'error');
+        vi.mocked(deleteMcpConnectionAction).mockRejectedValueOnce(new Error('Failed to fetch'));
+        render(<McpConnectionsClient initial={[connection()]} />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'delete' }));
+
+        await waitFor(() => expect(failed).toHaveBeenCalledWith('noAnswerToChange'));
+        expect(screen.getByText('docs')).toBeInTheDocument();
+    });
+
+    it('leaves the list once it is deleted, even when the list could not be read again', async () => {
+        vi.mocked(deleteMcpConnectionAction).mockResolvedValueOnce({ deleted: true });
+        vi.mocked(listMcpConnectionsAction).mockRejectedValueOnce(new Error('Failed to fetch'));
+        render(<McpConnectionsClient initial={[connection()]} />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'delete' }));
+
+        await waitFor(() => expect(screen.queryByText('docs')).not.toBeInTheDocument());
     });
 });
 
