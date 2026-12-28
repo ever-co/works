@@ -9,6 +9,8 @@ export * from './generator-skills.service';
 export * from './skill-capture.module';
 export * from './skill-capture.service';
 export { isUnwrittenDraft } from './skill-capture-mark';
+export * from './skill-repair.module';
+export * from './skill-repair.service';
 export {
     carryRunSuppressions,
     decideSkillReadiness,
