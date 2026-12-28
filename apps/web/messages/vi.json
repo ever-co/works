@@ -6277,7 +6277,13 @@
                     "cancelled": "Đã hủy"
                 }
             },
-            "add": "Thêm"
+            "add": "Thêm",
+            "kindFilter": {
+                "all": "Mọi loại",
+                "empty": "Bạn không có Work nào thuộc loại “{kind}” ở đây.",
+                "emptySearch": "Không có Work nào thuộc loại “{kind}” khớp với tìm kiếm của bạn.",
+                "showAll": "Hiện mọi loại"
+            }
         },
         "settings": {
             "title": "Cài đặt",
@@ -14624,6 +14630,21 @@
                     "notSelectable": "Chưa khả dụng",
                     "fallbackNote": "Đang hiển thị các Blueprint App tìm thấy trên GitHub — danh mục tuyển chọn hiện không khả dụng."
                 }
+            },
+            "project": {
+                "open": "Tạo dự án",
+                "hint": "Chỉ có công việc và con người? Dự án không cần kho mã hay trang web.",
+                "title": "Tạo dự án",
+                "subtitle": "Một dự án gồm các Task, mục tiêu và một nhóm. Dự án không có kho mã và không có trang web.",
+                "nameLabel": "Tên dự án",
+                "namePlaceholder": "Chuyển văn phòng",
+                "descriptionLabel": "Mô tả (không bắt buộc)",
+                "descriptionPlaceholder": "Cần làm gì, và khi nào phải xong",
+                "submit": "Tạo dự án",
+                "submitting": "Đang tạo dự án…",
+                "success": "Đã tạo dự án “{name}”",
+                "failed": "Không thể tạo dự án. Nội dung bạn nhập vẫn còn đây: hãy thử lại.",
+                "unavailable": "Dự án đang bị tắt trên bản cài đặt này. Hãy nhờ quản trị viên bật lên."
             }
         },
         "gitProvider": {

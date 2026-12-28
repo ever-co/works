@@ -3,7 +3,9 @@ import { getTranslations } from 'next-intl/server';
 import { getWorks, getWorkStats } from '@/app/actions/dashboard/works';
 import WorksClient from './works-client';
 import { ALL_WORK_KIND_CHIP_VALUES } from '@/lib/work-kinds/chip-values';
+import { WORK_KIND_FILTER_PARAM, readWorkKindFilter } from '@/lib/work-kinds/kind-filter';
 import { getDisabledWorkKinds } from '@/lib/feature-flags/work-kinds';
+import { isProjectWorksEnabled } from '@/lib/feature-flags/project-works';
 import { getAuthFromRequest } from '@/lib/auth';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -11,10 +13,15 @@ export async function generateMetadata(): Promise<Metadata> {
     return { title: t('works') };
 }
 
-export default async function WorksPage() {
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+export default async function WorksPage({ searchParams }: { searchParams: SearchParams }) {
+    const params = await searchParams;
+    const kind = readWorkKindFilter(params[WORK_KIND_FILTER_PARAM]);
+
     // Fetch all works with pagination
-    const [response, statsResponse] = await Promise.all([
-        getWorks({ limit: 20, offset: 0 }).catch(() => ({
+    const [response, statsResponse, projectWorksEnabled] = await Promise.all([
+        getWorks({ limit: 20, offset: 0, kind: kind ?? undefined }).catch(() => ({
             success: false,
             works: [],
             total: 0,
@@ -26,6 +33,7 @@ export default async function WorksPage() {
             activeWebsites: 0,
             generatingCount: 0,
         })),
+        isProjectWorksEnabled(),
     ]);
 
     const initialStats = statsResponse.success
@@ -51,6 +59,8 @@ export default async function WorksPage() {
             totalWorks={response.total}
             initialLoadFailed={!response.success}
             initialStats={initialStats}
+            initialKind={kind}
+            projectWorksEnabled={projectWorksEnabled}
         />
     );
 }

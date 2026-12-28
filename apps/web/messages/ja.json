@@ -6277,7 +6277,13 @@
                     "cancelled": "キャンセル"
                 }
             },
-            "add": "追加"
+            "add": "追加",
+            "kindFilter": {
+                "all": "すべてのタイプ",
+                "empty": "タイプが「{kind}」の Work はここにありません。",
+                "emptySearch": "タイプが「{kind}」で検索に一致する Work はありません。",
+                "showAll": "すべてのタイプを表示"
+            }
         },
         "settings": {
             "title": "設定",
@@ -14624,6 +14630,21 @@
                     "notSelectable": "まだ利用できません",
                     "fallbackNote": "GitHub で見つかった App Blueprint を表示しています。キュレーション済みカタログは現在利用できません。"
                 }
+            },
+            "project": {
+                "open": "プロジェクトを作成",
+                "hint": "タスクとメンバーだけですか？プロジェクトにはリポジトリもウェブサイトも必要ありません。",
+                "title": "プロジェクトを作成",
+                "subtitle": "プロジェクトにはタスク、ゴール、チームがあります。リポジトリとウェブサイトはありません。",
+                "nameLabel": "プロジェクト名",
+                "namePlaceholder": "オフィスの移転",
+                "descriptionLabel": "説明（任意）",
+                "descriptionPlaceholder": "何をいつまでに終わらせるか",
+                "submit": "プロジェクトを作成",
+                "submitting": "プロジェクトを作成しています…",
+                "success": "プロジェクト「{name}」を作成しました",
+                "failed": "プロジェクトを作成できませんでした。入力した内容は残っています。もう一度お試しください。",
+                "unavailable": "このインストールではプロジェクトがオフになっています。オンにするよう管理者に依頼してください。"
             }
         },
         "gitProvider": {

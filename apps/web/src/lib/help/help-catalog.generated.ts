@@ -419,6 +419,7 @@ export const HELP_ARTICLES = [
             },
             { id: 'from-an-idea', text: 'From an Idea', level: 2 },
             { id: 'start-a-campaign', text: 'Start a campaign', level: 2 },
+            { id: 'create-a-project', text: 'Create a project', level: 2 },
             { id: 'repository-works', text: 'Repository Works', level: 2 },
             { id: 'app-works', text: 'App Works', level: 2 },
             { id: 'common-concepts', text: 'Common Concepts', level: 2 },

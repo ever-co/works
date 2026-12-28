@@ -7014,6 +7014,12 @@
                     "failed": "Failed",
                     "cancelled": "Cancelled"
                 }
+            },
+            "kindFilter": {
+                "all": "All types",
+                "empty": "You have no Works of the type “{kind}” here.",
+                "emptySearch": "No Work of the type “{kind}” matches your search.",
+                "showAll": "Show all types"
             }
         },
         "settings": {
@@ -15382,6 +15388,21 @@
                     "notSelectable": "Not available yet",
                     "fallbackNote": "Showing the App Blueprints found on GitHub — the curated catalog isn't available right now."
                 }
+            },
+            "project": {
+                "open": "Create a project",
+                "hint": "Only tasks and people? A project needs no repository and no website.",
+                "title": "Create a project",
+                "subtitle": "A project holds Tasks, Goals and a team. It has no repository and no website.",
+                "nameLabel": "Project name",
+                "namePlaceholder": "Office move",
+                "descriptionLabel": "Description (optional)",
+                "descriptionPlaceholder": "What has to be done, and by when",
+                "submit": "Create project",
+                "submitting": "Creating the project…",
+                "success": "Project “{name}” created",
+                "failed": "The project could not be created. Your text is still here: try again.",
+                "unavailable": "Projects are switched off on this installation. Ask an administrator to switch them on."
             }
         },
         "gitProvider": {

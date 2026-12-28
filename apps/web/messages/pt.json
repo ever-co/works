@@ -6277,7 +6277,13 @@
                     "cancelled": "Cancelado"
                 }
             },
-            "add": "Adicionar"
+            "add": "Adicionar",
+            "kindFilter": {
+                "all": "Todos os tipos",
+                "empty": "Você não tem Works do tipo “{kind}” aqui.",
+                "emptySearch": "Nenhum Work do tipo “{kind}” corresponde à sua busca.",
+                "showAll": "Mostrar todos os tipos"
+            }
         },
         "settings": {
             "title": "Configurações",
@@ -14624,6 +14630,21 @@
                     "notSelectable": "Ainda não disponível",
                     "fallbackNote": "Mostrando os Blueprints de aplicativos encontrados no GitHub — o catálogo selecionado não está disponível no momento."
                 }
+            },
+            "project": {
+                "open": "Criar um projeto",
+                "hint": "Só tarefas e pessoas? Um projeto não precisa de repositório nem de site.",
+                "title": "Criar um projeto",
+                "subtitle": "Um projeto reúne tarefas, metas e uma equipe. Ele não tem repositório nem site.",
+                "nameLabel": "Nome do projeto",
+                "namePlaceholder": "Mudança do escritório",
+                "descriptionLabel": "Descrição (opcional)",
+                "descriptionPlaceholder": "O que precisa ser feito e até quando",
+                "submit": "Criar projeto",
+                "submitting": "Criando o projeto…",
+                "success": "Projeto “{name}” criado",
+                "failed": "Não foi possível criar o projeto. Seu texto continua aqui: tente novamente.",
+                "unavailable": "Os projetos estão desativados nesta instalação. Peça a um administrador para ativá-los."
             }
         },
         "gitProvider": {

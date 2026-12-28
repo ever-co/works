@@ -102,3 +102,18 @@ describe('WorkHeader: the organization of the Work', () => {
         expect(screen.queryByText('acme')).not.toBeInTheDocument();
     });
 });
+
+describe('WorkHeader: how far the generation is', () => {
+    afterEach(cleanup);
+
+    it.each([
+        ['website', 1],
+        ['project', 0],
+    ])('says "not started" for kind %s: %i', (kind, shown) => {
+        render(<WorkHeader work={{ ...work, kind } as Work} />);
+
+        expect(screen.getByText('Herbs')).toBeInTheDocument();
+        expect(screen.queryAllByText('status.notStarted')).toHaveLength(shown);
+        expect(screen.queryAllByText('github')).toHaveLength(shown);
+    });
+});

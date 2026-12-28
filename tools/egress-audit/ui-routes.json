@@ -856,6 +856,11 @@
 			"path": "/:locale/works/new/campaign",
 			"file": "apps/web/src/app/[locale]/(dashboard)/works/new/campaign/page.tsx",
 			"source": "router"
+		},
+		{
+			"path": "/:locale/works/new/project",
+			"file": "apps/web/src/app/[locale]/(dashboard)/works/new/project/page.tsx",
+			"source": "router"
 		}
 	],
 	"notes": []

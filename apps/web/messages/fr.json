@@ -6611,6 +6611,12 @@
                     "failed": "Échoué",
                     "cancelled": "Annulé"
                 }
+            },
+            "kindFilter": {
+                "all": "Tous les types",
+                "empty": "Vous n’avez ici aucun Work du type « {kind} ».",
+                "emptySearch": "Aucun Work du type « {kind} » ne correspond à votre recherche.",
+                "showAll": "Afficher tous les types"
             }
         },
         "settings": {
@@ -14957,6 +14963,21 @@
                     "notSelectable": "Pas encore disponible",
                     "fallbackNote": "Affichage des Blueprints d'App trouvés sur GitHub — le catalogue organisé n'est pas disponible pour le moment."
                 }
+            },
+            "project": {
+                "open": "Créer un projet",
+                "hint": "Seulement des tâches et des personnes ? Un projet n’a besoin ni de dépôt ni de site web.",
+                "title": "Créer un projet",
+                "subtitle": "Un projet réunit des tâches, des objectifs et une équipe. Il n’a ni dépôt ni site web.",
+                "nameLabel": "Nom du projet",
+                "namePlaceholder": "Déménagement du bureau",
+                "descriptionLabel": "Description (facultative)",
+                "descriptionPlaceholder": "Ce qu’il faut faire, et pour quand",
+                "submit": "Créer le projet",
+                "submitting": "Création du projet…",
+                "success": "Projet « {name} » créé",
+                "failed": "Le projet n’a pas pu être créé. Votre texte est toujours là : réessayez.",
+                "unavailable": "Les projets sont désactivés sur cette installation. Demandez à un administrateur de les activer."
             }
         },
         "gitProvider": {

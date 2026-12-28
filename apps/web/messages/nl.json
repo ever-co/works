@@ -6277,7 +6277,13 @@
                     "cancelled": "Geannuleerd"
                 }
             },
-            "add": "Toevoegen"
+            "add": "Toevoegen",
+            "kindFilter": {
+                "all": "Alle types",
+                "empty": "Je hebt hier geen Works van het type “{kind}”.",
+                "emptySearch": "Geen Work van het type “{kind}” past bij je zoekopdracht.",
+                "showAll": "Alle types tonen"
+            }
         },
         "settings": {
             "title": "Instellingen",
@@ -14624,6 +14630,21 @@
                     "notSelectable": "Nog niet beschikbaar",
                     "fallbackNote": "De App-Blueprints die op GitHub zijn gevonden worden getoond — de samengestelde catalogus is momenteel niet beschikbaar."
                 }
+            },
+            "project": {
+                "open": "Een project aanmaken",
+                "hint": "Alleen taken en mensen? Een project heeft geen repository en geen website nodig.",
+                "title": "Een project aanmaken",
+                "subtitle": "Een project bevat taken, doelen en een team. Het heeft geen repository en geen website.",
+                "nameLabel": "Naam van het project",
+                "namePlaceholder": "Verhuizing van het kantoor",
+                "descriptionLabel": "Beschrijving (optioneel)",
+                "descriptionPlaceholder": "Wat er moet gebeuren, en wanneer het af moet zijn",
+                "submit": "Project aanmaken",
+                "submitting": "Project wordt aangemaakt…",
+                "success": "Project “{name}” aangemaakt",
+                "failed": "Het project kon niet worden aangemaakt. Je tekst staat er nog: probeer het opnieuw.",
+                "unavailable": "Projecten staan uit op deze installatie. Vraag een beheerder om ze aan te zetten."
             }
         },
         "gitProvider": {

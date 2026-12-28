@@ -6277,7 +6277,13 @@
                     "cancelled": "İptal edildi"
                 }
             },
-            "add": "Ekle"
+            "add": "Ekle",
+            "kindFilter": {
+                "all": "Tüm türler",
+                "empty": "Burada “{kind}” türünde Work’ünüz yok.",
+                "emptySearch": "Aramanızla eşleşen “{kind}” türünde Work yok.",
+                "showAll": "Tüm türleri göster"
+            }
         },
         "settings": {
             "title": "Ayarlar",
@@ -14624,6 +14630,21 @@
                     "notSelectable": "Henüz kullanılamıyor",
                     "fallbackNote": "GitHub'da bulunan App Blueprint'leri gösteriliyor — seçilmiş katalog şu anda kullanılamıyor."
                 }
+            },
+            "project": {
+                "open": "Proje oluştur",
+                "hint": "Yalnızca görevler ve kişiler mi? Bir projenin depoya da web sitesine de ihtiyacı yoktur.",
+                "title": "Proje oluştur",
+                "subtitle": "Bir projede görevler, hedefler ve bir ekip bulunur. Deposu ve web sitesi yoktur.",
+                "nameLabel": "Proje adı",
+                "namePlaceholder": "Ofis taşınması",
+                "descriptionLabel": "Açıklama (isteğe bağlı)",
+                "descriptionPlaceholder": "Ne yapılacak ve ne zamana kadar",
+                "submit": "Projeyi oluştur",
+                "submitting": "Proje oluşturuluyor…",
+                "success": "“{name}” projesi oluşturuldu",
+                "failed": "Proje oluşturulamadı. Metniniz hâlâ burada: yeniden deneyin.",
+                "unavailable": "Bu kurulumda projeler kapalı. Bir yöneticiden açmasını isteyin."
             }
         },
         "gitProvider": {

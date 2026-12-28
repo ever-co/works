@@ -6277,7 +6277,13 @@
                     "cancelled": "已取消"
                 }
             },
-            "add": "添加"
+            "add": "添加",
+            "kindFilter": {
+                "all": "所有类型",
+                "empty": "这里没有类型为“{kind}”的 Work。",
+                "emptySearch": "没有类型为“{kind}”且符合搜索条件的 Work。",
+                "showAll": "显示所有类型"
+            }
         },
         "settings": {
             "title": "设置",
@@ -14624,6 +14630,21 @@
                     "notSelectable": "暂不可用",
                     "fallbackNote": "正在显示在 GitHub 上找到的 App Blueprint——精选目录当前不可用。"
                 }
+            },
+            "project": {
+                "open": "创建项目",
+                "hint": "只有任务和成员？项目不需要代码仓库，也不需要网站。",
+                "title": "创建项目",
+                "subtitle": "项目包含任务、目标和团队，没有代码仓库，也没有网站。",
+                "nameLabel": "项目名称",
+                "namePlaceholder": "办公室搬迁",
+                "descriptionLabel": "描述（可选）",
+                "descriptionPlaceholder": "要做什么，什么时候完成",
+                "submit": "创建项目",
+                "submitting": "正在创建项目…",
+                "success": "项目“{name}”已创建",
+                "failed": "无法创建项目。你输入的内容还在这里，请重试。",
+                "unavailable": "此安装已关闭项目功能。请联系管理员开启。"
             }
         },
         "gitProvider": {

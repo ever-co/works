@@ -52,6 +52,23 @@ describe('WorkTabs — Generator tab per Work kind', () => {
         expect(screen.getByText(`${T}.settings`)).toBeInTheDocument();
         expect(screen.queryByText(`${T}.generator`)).not.toBeInTheDocument();
     });
+
+    it('offers a Project its Tasks, and nothing that needs a repository', () => {
+        render(<WorkTabs work={makeWork('project')} />);
+
+        expect(screen.getByText(`${T}.tasks`)).toBeInTheDocument();
+        expect(screen.getByText(`${T}.settings`)).toBeInTheDocument();
+        for (const tab of ['items', 'pullRequests', 'kb', 'generator', 'deploy']) {
+            expect(screen.queryByText(`${T}.${tab}`)).not.toBeInTheDocument();
+        }
+    });
+
+    it.each(['default', 'repo'])('keeps pull requests and knowledge base for kind %s', (kind) => {
+        render(<WorkTabs work={makeWork(kind)} />);
+
+        expect(screen.getByText(`${T}.pullRequests`)).toBeInTheDocument();
+        expect(screen.getByText(`${T}.kb`)).toBeInTheDocument();
+    });
 });
 
 describe('WorkTabs — the Skills tab', () => {
