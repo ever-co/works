@@ -63,7 +63,9 @@ export function ToolAccessRules({ access, isBusy, onChange, testIdPrefix }: Prop
                             key={`${level}-${rule}`}
                             className="inline-flex max-w-full flex-wrap items-center gap-x-1.5 rounded-xl bg-danger/10 px-2.5 py-1 text-[11px] text-danger"
                         >
-                            <span className="break-all font-mono">{rule}</span>
+                            <span dir="ltr" className="break-all font-mono">
+                                {rule}
+                            </span>
                             <span>{tAbove(level)}</span>
                         </li>
                     ))}
@@ -77,7 +79,9 @@ export function ToolAccessRules({ access, isBusy, onChange, testIdPrefix }: Prop
                             key={rule}
                             className="inline-flex max-w-full items-center gap-1 rounded-full bg-danger/10 py-0.5 ps-2.5 pe-1 text-[11px] text-danger"
                         >
-                            <span className="break-all font-mono">{rule}</span>
+                            <span dir="ltr" className="break-all font-mono">
+                                {rule}
+                            </span>
                             <button
                                 type="button"
                                 disabled={isBusy}

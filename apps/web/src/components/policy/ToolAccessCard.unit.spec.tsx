@@ -148,6 +148,8 @@ describe('ToolAccessCard', () => {
 
         await screen.findByTestId('tools-remove-rule-mcp__crm__*');
         expect(field).toHaveValue('');
+        // On an Arabic page the star would otherwise move to the front of the name.
+        expect(screen.getByText('mcp__crm__*')).toHaveAttribute('dir', 'ltr');
     });
 
     it('never says that no tool is blocked while a rule of the Organization blocks some', async () => {
