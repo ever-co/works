@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import type { NotificationChannel } from '@/lib/api/notification-channels';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import {
     createNotificationChannel,
     sendNotificationChannelTest,
@@ -38,6 +39,7 @@ type TestState = { status: 'ok' | 'error'; message: string };
  */
 export function NotificationChannelsSettings({ initialChannels }: Props) {
     const t = useTranslations('notifications-v2.channels');
+    const answerOf = useAnswerOf();
     const [channels, setChannels] = useState<NotificationChannel[]>(initialChannels);
     const [wizardOpen, setWizardOpen] = useState(false);
     const [testResults, setTestResults] = useState<Record<string, TestState>>({});
@@ -103,7 +105,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
     function handleTest(id: string) {
         setPendingTestIds((prev) => withId(prev, id, true));
         startTransition(async () => {
-            const result = await sendNotificationChannelTest(id);
+            const result = await answerOf(sendNotificationChannelTest(id), { canRepeat: true });
             setTestResults((prev) => ({ ...prev, [id]: toTestState(result) }));
             // The failure that came with the page is no longer the last message.
             if (result.success) changeChannel(id, { lastDelivery: null });
@@ -150,7 +152,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
         setPendingRemoveIds((prev) => withId(prev, id, true));
         clearRowError(id);
         startTransition(async () => {
-            const result = await deleteNotificationChannel(id);
+            const result = await answerOf(deleteNotificationChannel(id));
             if (result.success) {
                 setChannels((prev) => prev.filter((c) => c.id !== id));
                 clearTestResult(id);
@@ -350,6 +352,7 @@ function AddChannelWizard({
     onCreated: (channel: NotificationChannel) => void;
 }) {
     const t = useTranslations('notifications-v2.channels');
+    const answerOf = useAnswerOf();
     const [provider, setProvider] = useState<ProviderDef>(PROVIDERS[0]);
     const [name, setName] = useState('');
     const [values, setValues] = useState<Record<string, string>>({});
@@ -390,11 +393,13 @@ function AddChannelWizard({
             targetConfig[field.key] = v;
         }
         startSubmit(async () => {
-            const result = await createNotificationChannel({
-                pluginId: provider.id,
-                name: trimmedName,
-                targetConfig,
-            });
+            const result = await answerOf(
+                createNotificationChannel({
+                    pluginId: provider.id,
+                    name: trimmedName,
+                    targetConfig,
+                }),
+            );
             if (result.success && result.channel) {
                 onCreated(result.channel);
             } else {
