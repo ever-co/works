@@ -104,3 +104,21 @@ it('waits for a draft that is still being written, then reads the page again', a
     expect(router.refresh).toHaveBeenCalled();
     expect(screen.getByTestId('skill-accept')).toBeTruthy();
 });
+
+it('says what became of a draft that came to nothing, and not that it is being written', async () => {
+    vi.useFakeTimers();
+    vi.mocked(skillCaptureStatusAction).mockResolvedValue({
+        ...WRITTEN,
+        state: 'none',
+        skillId: null,
+        lastOutcome: 'nothing_usable',
+    });
+    show(true, { ...WRITTEN, state: 'drafting' });
+    expect(screen.getByRole('heading').textContent).toBe('writingTitle');
+
+    await act(() => vi.advanceTimersByTimeAsync(5_000));
+
+    expect(screen.getByRole('heading').textContent).toBe('outcomeNothingUsable');
+    expect(screen.queryByText('writingBody')).toBeNull();
+    expect(screen.queryByTestId('skill-accept')).toBeNull();
+});

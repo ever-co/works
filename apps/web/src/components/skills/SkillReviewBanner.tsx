@@ -60,9 +60,14 @@ export function SkillReviewBanner({
     }, [isWritten, wasWritten, router]);
 
     if (!isWritten) {
+        const isDrafting = status?.state === 'drafting';
+        const outcomeKey = captureOutcomeKey(status?.lastOutcome) ?? 'outcomeFailed';
+        const titleKey = isDrafting ? 'writingTitle' : outcomeKey;
         return (
-            <BannerFrame title={t('writingTitle')}>
-                <WritingLine status={status} isWatching={isWatching} onLookAgain={lookAgain} />
+            <BannerFrame title={t(titleKey)}>
+                {isDrafting ? (
+                    <WritingLine isWatching={isWatching} onLookAgain={lookAgain} />
+                ) : null}
                 {runId ? (
                     <Link
                         href={ROUTES.DASHBOARD_AGENT_SESSION(runId)}
@@ -106,8 +111,9 @@ function BannerFrame({ title, children }: { title: string; children: React.React
             <h2
                 id="skill-review-title"
                 className="flex items-center gap-2 text-sm font-medium text-text dark:text-text-dark"
+                aria-live="polite"
             >
-                <ClipboardCheck className="h-4 w-4 text-warning" aria-hidden="true" />
+                <ClipboardCheck className="h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
                 {title}
             </h2>
             {children}
@@ -116,11 +122,9 @@ function BannerFrame({ title, children }: { title: string; children: React.React
 }
 
 function WritingLine({
-    status,
     isWatching,
     onLookAgain,
 }: {
-    status: SkillCaptureStatus | null;
     isWatching: boolean;
     onLookAgain: () => void;
 }) {
@@ -133,21 +137,13 @@ function WritingLine({
             </p>
         );
     }
-    if (status?.state === 'drafting') {
-        return (
-            <div className="flex flex-wrap items-center gap-2">
-                <p className={LINE_CLASS}>{t('draftingSlow')}</p>
-                <Button size="sm" variant="ghost" onClick={onLookAgain}>
-                    {t('lookAgain')}
-                </Button>
-            </div>
-        );
-    }
-    const outcomeKey = captureOutcomeKey(status?.lastOutcome) ?? 'outcomeFailed';
     return (
-        <p className={LINE_CLASS} aria-live="polite">
-            {t(outcomeKey)}
-        </p>
+        <div className="flex flex-wrap items-center gap-2">
+            <p className={LINE_CLASS}>{t('draftingSlow')}</p>
+            <Button size="sm" variant="ghost" onClick={onLookAgain}>
+                {t('lookAgain')}
+            </Button>
+        </div>
     );
 }
 
