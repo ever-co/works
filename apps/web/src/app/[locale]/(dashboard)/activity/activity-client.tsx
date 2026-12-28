@@ -61,6 +61,7 @@ import {
 import { PageHeader } from '@/components/common/PageHeader';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { useFeedUnseenCount } from '@/lib/hooks/use-feed-unseen-count';
 import {
     ACTIVITY_VIEW_KEYS,
     ACTIVITY_VIEW_PARAM,
@@ -272,6 +273,7 @@ export function ActivityClient({
     const isSchedulesTab = activeView === 'schedules';
     const isFeedTab = activeView === 'feed';
     const isSessionsTab = activeView === 'sessions' && sessionsEnabled;
+    const [feedUnseen, setFeedUnseen] = useFeedUnseenCount(!isFeedTab);
     const hasActiveFilters = actionType !== '' || status !== '' || debouncedSearch !== '';
 
     // Sync the ACTIVE view's state → URL query params. The parameters are
@@ -676,6 +678,7 @@ export function ActivityClient({
         { keys: ['x'], label: tFeed('filters.onlyFailed') },
         { keys: ['1', '…', '5'], label: tFeed('filters.kindsGroup') },
         { keys: ['Shift', 'L'], label: tFeed('loadOlder') },
+        { keys: ['m'], label: tFeed('seen.markAll') },
     ];
 
     const viewTabs = [
@@ -705,12 +708,18 @@ export function ActivityClient({
                             {viewTabs.map((tab) => {
                                 const Icon = tab.icon;
                                 const active = activeView === tab.key;
+                                const unseen = tab.key === 'feed' ? (feedUnseen ?? 0) : 0;
+                                const badge = unseen > 99 ? '99+' : String(unseen);
+                                const label =
+                                    unseen > 0
+                                        ? tFeed('seen.tabLabel', { view: tab.label, count: badge })
+                                        : tab.label;
                                 return (
                                     <button
                                         key={tab.key}
                                         onClick={() => handleViewChange(tab.key)}
                                         aria-pressed={active}
-                                        aria-label={tab.label}
+                                        aria-label={label}
                                         data-testid={`activity-view-${tab.key}`}
                                         className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-150 ${
                                             active
@@ -720,6 +729,14 @@ export function ActivityClient({
                                     >
                                         <Icon className="w-3.5 h-3.5" />
                                         <span className="hidden @xs/main:inline">{tab.label}</span>
+                                        {unseen > 0 && (
+                                            <span
+                                                data-testid="activity-feed-unseen"
+                                                className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-blue-600 px-1 text-[10px] font-medium leading-none text-white dark:bg-blue-500"
+                                            >
+                                                {badge}
+                                            </span>
+                                        )}
                                     </button>
                                 );
                             })}
@@ -799,6 +816,7 @@ export function ActivityClient({
                     initialActors={initialFeedActors}
                     onFiltersChange={setFeedQuery}
                     onOpenActivityLog={() => handleViewChange('log')}
+                    onUnseenCountChange={setFeedUnseen}
                 />
             )}
 
