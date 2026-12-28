@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { connectOAuthProvider, getGitProviderOrganizations } from '@/app/actions/dashboard/oauth';
 import type { UserPlugin } from '@/lib/api/plugins';
 import { ROUTES } from '@/lib/constants';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { usePathname } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 
@@ -18,6 +19,7 @@ interface GitHubOrganizationsSettingsProps {
 export function GitHubOrganizationsSettings(props: GitHubOrganizationsSettingsProps) {
     const t = useTranslations('dashboard.plugins.githubOrganizations');
     const tOAuth = useTranslations('dashboard.plugins.oauth');
+    const answerOf = useAnswerOf();
     const [isPending, startTransition] = useTransition();
     const [organizations, setOrganizations] = useState<string[]>([]);
     const pathname = usePathname();
@@ -30,7 +32,9 @@ export function GitHubOrganizationsSettings(props: GitHubOrganizationsSettingsPr
         let cancelled = false;
 
         startTransition(async () => {
-            const result = await getGitProviderOrganizations(props.plugin.pluginId);
+            const result = await answerOf(getGitProviderOrganizations(props.plugin.pluginId), {
+                canRepeat: true,
+            });
             if (cancelled || !result.success) {
                 return;
             }
@@ -41,7 +45,7 @@ export function GitHubOrganizationsSettings(props: GitHubOrganizationsSettingsPr
         return () => {
             cancelled = true;
         };
-    }, [props.connected, props.plugin.pluginId]);
+    }, [answerOf, props.connected, props.plugin.pluginId]);
 
     const visibleOrganizations = useMemo(() => {
         if (!props.connected) {
@@ -54,10 +58,13 @@ export function GitHubOrganizationsSettings(props: GitHubOrganizationsSettingsPr
     const handleReconnect = () => {
         startTransition(() => {
             void (async () => {
-                const result = await connectOAuthProvider(
-                    props.plugin.pluginId,
-                    pathname || ROUTES.DASHBOARD_SETTINGS,
-                    true,
+                const result = await answerOf(
+                    connectOAuthProvider(
+                        props.plugin.pluginId,
+                        pathname || ROUTES.DASHBOARD_SETTINGS,
+                        true,
+                    ),
+                    { canRepeat: true },
                 );
 
                 if (result.success && result.url) {
