@@ -35,6 +35,10 @@ vi.mock('./SchedulesEmptyState', () => ({
         <div data-testid={`empty-${variant}`} />
     ),
 }));
+vi.mock('./SchedulesBreaker', () => ({
+    SchedulesBreaker: ({ asking }: { asking: { agent: { name: string } | null } | null }) =>
+        asking && <div data-testid="asking">{asking.agent?.name ?? 'everything'}</div>,
+}));
 vi.mock('./SchedulesCalendarView', () => ({
     SchedulesCalendarView: ({ filters }: { filters: { q: string } }) => (
         <div data-testid="calendar">{filters.q}</div>
@@ -333,5 +337,39 @@ describe('SchedulesWorkspace: list or calendar', () => {
         render(<SchedulesWorkspace initialPage={null} initialFailed initialHealth={null} />);
         expect(screen.getByTestId('calendar')).toBeTruthy();
         expect(screen.queryByTestId('schedules-workspace-failed')).toBeNull();
+    });
+});
+
+describe('SchedulesWorkspace: pause everything', () => {
+    const NORA = '55555555-5555-4555-8555-555555555555';
+    const ofNora = (): SchedulePage => {
+        const page = pageOf(['REPORT']);
+        const items = page.items.map((item) => ({ ...item, agentId: NORA, agentName: 'Nora' }));
+        return { ...page, items };
+    };
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        searchParams = new URLSearchParams();
+        vi.mocked(getSchedulePage).mockResolvedValue(ok(ofNora()));
+        vi.mocked(getScheduleHealth).mockResolvedValue({ ok: false } as never);
+    });
+
+    it('asks about the whole workspace, and about one agent once the list shows only that one', () => {
+        const view = render(<SchedulesWorkspace initialPage={ofNora()} initialHealth={null} />);
+        expect(screen.queryByTestId('schedules-pause-agent')).toBeNull();
+        fireEvent.click(screen.getByTestId('schedules-pause-everything'));
+        expect(screen.getByTestId('asking')).toHaveTextContent('everything');
+        view.unmount();
+
+        searchParams = new URLSearchParams({ agent: NORA });
+        render(<SchedulesWorkspace initialPage={ofNora()} initialHealth={null} />);
+        fireEvent.click(screen.getByTestId('schedules-pause-agent'));
+        expect(screen.getByTestId('asking')).toHaveTextContent('Nora');
+    });
+
+    it('offers no pause while nothing is scheduled', () => {
+        render(<SchedulesWorkspace initialPage={pageOf([])} initialHealth={null} />);
+        expect(screen.queryByTestId('schedules-pause-everything')).toBeNull();
     });
 });

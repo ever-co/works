@@ -2,15 +2,18 @@
 
 import { useRouter } from '@/i18n/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { Loader2 } from 'lucide-react';
+import { Loader2, PauseCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { getSchedulePage, getScheduleHealth } from '@/app/actions/dashboard/schedules';
 import type { ScheduleEntry, ScheduleHealthSummary, SchedulePage } from '@/lib/api/schedules';
 import { ActivityViewHeader } from '@/components/activity-log/ActivityViewHeader';
+import { Button } from '@/components/ui/button';
 import { useLatestRef } from '@/lib/hooks/use-latest-ref';
+import type { PausableAgent } from './pause-everything.shared';
 import { ScheduleHealthBanner } from './ScheduleHealthBanner';
 import { ScheduleWorkspaceRow } from './ScheduleWorkspaceRow';
+import { SchedulesBreaker } from './SchedulesBreaker';
 import { SchedulesCalendarView } from './SchedulesCalendarView';
 import { SchedulesCreateMenu } from './SchedulesCreateMenu';
 import { SchedulesDegradedNotice } from './SchedulesDegradedNotice';
@@ -155,6 +158,9 @@ export function SchedulesWorkspace({
      * that lands after a newer one is dropped instead of replacing its rows.
      */
     const generation = useRef(0);
+    const [asking, setAsking] = useState<{ agent: PausableAgent | null } | null>(null);
+    /** A new number reads the calendar again: many of its times changed at once. */
+    const [calendarVersion, setCalendarVersion] = useState(0);
 
     const agents = useMemo(
         () =>
@@ -312,6 +318,16 @@ export function SchedulesWorkspace({
         void loadHealth();
     };
 
+    const onManyChanged = () => {
+        onRowChanged();
+        setCalendarVersion((version) => version + 1);
+    };
+
+    const nothingScheduled =
+        page !== null && page.unfilteredTotal === 0 && !hasActiveFilters(filters);
+
+    const filteredAgent = agents.find((agent) => agent.id === filters.agent) ?? null;
+
     // The SECTION header every Activity view carries — the Live Feed's own,
     // small enough to sit under the page's `h1` instead of competing with it.
     // The button on its right is "Create"; the one that used to link back to
@@ -324,9 +340,30 @@ export function SchedulesWorkspace({
             aside={
                 <div className="flex flex-wrap items-center gap-2">
                     <SchedulesLayoutSwitch value={layout} onChange={setLayout} />
+                    {!nothingScheduled && (
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            className="gap-1.5 border border-border dark:border-border-dark"
+                            data-testid="schedules-pause-everything"
+                            onClick={() => setAsking({ agent: null })}
+                        >
+                            <PauseCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                            {t('pauseAll.button')}
+                        </Button>
+                    )}
                     <SchedulesCreateMenu onNewTrigger={() => createTriggerRef?.current?.()} />
                 </div>
             }
+        />
+    );
+
+    const breaker = (
+        <SchedulesBreaker
+            asking={asking}
+            onCloseQuestion={() => setAsking(null)}
+            onChanged={onManyChanged}
+            onShowPaused={() => setFilters({ ...EMPTY_SCHEDULE_FILTERS, status: 'paused' })}
         />
     );
 
@@ -334,6 +371,7 @@ export function SchedulesWorkspace({
         return (
             <div className="space-y-6" data-testid="schedules-workspace">
                 {header}
+                {breaker}
                 <div
                     data-testid="schedules-workspace-failed"
                     className="flex flex-col items-center justify-center py-16 text-center"
@@ -356,12 +394,10 @@ export function SchedulesWorkspace({
         );
     }
 
-    const nothingScheduled =
-        page !== null && page.unfilteredTotal === 0 && !hasActiveFilters(filters);
-
     return (
         <div className="space-y-4" data-testid="schedules-workspace">
             {header}
+            {breaker}
 
             <ScheduleHealthBanner summary={health} failed={healthFailed} />
 
@@ -379,8 +415,23 @@ export function SchedulesWorkspace({
 
                     <SchedulesFilters value={filters} agents={agents} onChange={setFilters} />
 
+                    {filteredAgent && (
+                        <button
+                            type="button"
+                            data-testid="schedules-pause-agent"
+                            onClick={() => setAsking({ agent: filteredAgent })}
+                            className="inline-flex max-w-full items-center gap-1.5 text-start text-xs font-medium text-primary hover:underline"
+                        >
+                            <PauseCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            <span className="break-words">
+                                {t('pauseAll.buttonOfAgent', { agent: filteredAgent.name })}
+                            </span>
+                        </button>
+                    )}
+
                     {isCalendar && (
                         <SchedulesCalendarView
+                            key={calendarVersion}
                             filters={filters}
                             layout={layout}
                             onLayoutChange={setLayout}
