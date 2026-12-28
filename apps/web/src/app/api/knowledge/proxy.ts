@@ -27,6 +27,11 @@ import type { ScopedBffRequest } from '@/lib/api/bff-proxy';
  * | `POST  /knowledge/documents/:docId/archive`   | `archive`                      |
  * | `POST  /knowledge/documents/:docId/unarchive` | `unarchive`                    |
  * | `GET   /knowledge/documents/:docId/export`    | `export` (Markdown attachment) |
+ * | `POST  /knowledge/documents/:docId/read`      | `markRead`                     |
+ * | `POST  /knowledge/documents/:docId/unread`    | `markUnread`                   |
+ * | `POST` / `DELETE /knowledge/documents/:docId/pin` | `pin` / `unpin`            |
+ * | `POST  /knowledge/read-all`           | `markFolderRead`                       |
+ * | `POST  /knowledge/read-all/undo`      | `undoFolderRead`                       |
  *
  * Shared-folder writes are not in this family: they stay on the existing
  * folder routes under `/api/memory/files` with the organization scope.
@@ -34,7 +39,7 @@ import type { ScopedBffRequest } from '@/lib/api/bff-proxy';
 export async function relayKnowledge(
     { request, headers }: ScopedBffRequest,
     upstreamPath: string,
-    init: { method: 'GET' | 'POST' | 'PATCH'; withBody?: boolean },
+    init: { method: 'GET' | 'POST' | 'PATCH' | 'DELETE'; withBody?: boolean },
 ): Promise<Response> {
     headers.set('Accept', request.headers.get('accept') ?? 'application/json');
 
