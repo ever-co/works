@@ -615,6 +615,11 @@ APP_BUILD_SWEEP_CRON })` from `@ever-works/contracts`, same shape as
       **Done when**: `pnpm --filter ever-works-web test -- BuildsPageClient` is green.
 
 - [ ] **T27. Detail drawer and failure panel.**
+      **Status (2026-12-28):** **Ask an agent to fix this** is in the panel (`AppBuildFixRequest` in
+      `apps/web/src/components/works/app/builds/AppBuildDrawer.tsx`). It opens `RequestChangeDialog` filled in with the
+      class's title and suggestion, the redacted excerpt marked as data, the commit and the logs link, so the person can
+      edit the text first. `POST /api/works/:id/evolve` has no `buildId` yet: the Task carries the text, not a link to the
+      Build row.
       **Create** `apps/web/src/components/works/detail/builds/BuildDetailDrawer.tsx` (`?build=<number>`, copy digest,
       receipt with the checks-minutes line, verification results, and the verification approval notice of plan §4.7b when
       prompted values were withheld) and `BuildFailurePanel.tsx` (title + suggestion per class

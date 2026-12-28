@@ -55,6 +55,10 @@ On a fork or a private copy, the workflows inherited from the original project a
 
 **Today:** a Build starts from **Start build** on the App Work's **Builds** tab, or with `POST /api/works/:id/builds` (edit access, at most 10 an hour). A second request for the same commit within 10 seconds answers the same Build. An App spec with `strategy: image` does not need a Build.
 
+### When a Build fails
+
+Open the Build on the **Builds** tab. It says what went wrong, what to do about it, and shows the last lines of the log. **Ask an agent to fix this** opens **Request a change** already filled in with all of that, the commit and the link to the logs. Edit the text as you like and send it: the agent works on a branch and opens a pull request, as described in [Evolving the app](./app-works.md#evolving-the-app-with-agents). The button is there for members with edit access, and not while the operator has paused changes.
+
 ## Deploy targets
 
 Every App Work has one deploy target, chosen when it is created (the `deployProvider` field of the create request). You can change it later under **Where should it run?** on the App Work's **Deploy** tab (**Use this target**), or with `PUT /api/works/:id/app-target`.
