@@ -10,6 +10,8 @@ export type ItemDetailsForm = {
     brand: string;
     brand_logo_url: string;
     images: string[];
+    /** Id of the collection, empty for none. */
+    collection: string;
 };
 
 export type ItemDetailsProblem = 'required' | 'invalidUrl' | 'categoriesRequired';
@@ -61,6 +63,7 @@ export function itemDetailsForm(item: ItemData): ItemDetailsForm {
         brand: brandNameOf(item.brand),
         brand_logo_url: brandLogoOf(item),
         images: listOf(item.images),
+        collection: textOf(item.collection),
     };
 }
 
@@ -84,6 +87,7 @@ export function changedItemDetails(
         brand: after.brand.trim(),
         brand_logo_url: after.brand_logo_url.trim(),
         images: listOf(after.images),
+        collection: after.collection.trim(),
     };
     const fields = Object.keys(trimmed) as Array<keyof ItemDetailsForm>;
     const changed = fields.filter((field) => !isSameValue(before[field], trimmed[field]));
@@ -117,6 +121,9 @@ export function itemWithDetails(changed: Partial<ItemDetailsForm>): Partial<Item
     const update: { -readonly [Field in keyof ItemData]?: ItemData[Field] } = { ...details };
     if (categories) {
         update.category = categories;
+    }
+    if (changed.collection === '') {
+        update.collection = undefined;
     }
     if (changed.source_url !== undefined) {
         update.health = { status: 'unchecked' };

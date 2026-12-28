@@ -8781,6 +8781,10 @@
                     "addImage": "إضافة صورة",
                     "removeImage": "إزالة الصورة {url}"
                 },
+                "collectionField": {
+                    "label": "المجموعة",
+                    "none": "بلا مجموعة"
+                },
                 "loadingMore": "جارٍ تحميل المزيد... ({current} من {total})",
                 "addModal": {
                     "title": "إضافة عنصر جديد",

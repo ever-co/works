@@ -8781,6 +8781,10 @@
                     "addImage": "הוספת תמונה",
                     "removeImage": "הסרת התמונה {url}"
                 },
+                "collectionField": {
+                    "label": "אוסף",
+                    "none": "ללא אוסף"
+                },
                 "loadingMore": "טוען עוד... ({current} מתוך {total})",
                 "addModal": {
                     "title": "הוסף פריט חדש",

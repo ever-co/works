@@ -8540,6 +8540,10 @@
                     "addImage": "เพิ่มรูปภาพ",
                     "removeImage": "ลบรูปภาพ {url}"
                 },
+                "collectionField": {
+                    "label": "คอลเลกชัน",
+                    "none": "ไม่มีคอลเลกชัน"
+                },
                 "loadingMore": "กำลังโหลดเพิ่มเติม... ({current} จาก {total})",
                 "addModal": {
                     "title": "เพิ่มรายการใหม่",

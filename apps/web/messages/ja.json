@@ -8540,6 +8540,10 @@
                     "addImage": "画像を追加",
                     "removeImage": "画像 {url} を削除"
                 },
+                "collectionField": {
+                    "label": "コレクション",
+                    "none": "コレクションなし"
+                },
                 "loadingMore": "さらに読み込み中... ({current} / {total})",
                 "addModal": {
                     "title": "新しい項目を追加",

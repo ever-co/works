@@ -8540,6 +8540,10 @@
                     "addImage": "Dodaj obraz",
                     "removeImage": "Usuń obraz {url}"
                 },
+                "collectionField": {
+                    "label": "Kolekcja",
+                    "none": "Bez kolekcji"
+                },
                 "loadingMore": "Ładowanie więcej... ({current} z {total})",
                 "addModal": {
                     "title": "Dodaj nowy element",

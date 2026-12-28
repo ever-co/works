@@ -17,6 +17,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import type { ItemData } from '@/lib/api/types-only';
 import { CategoriesField } from './CategoriesField';
+import { CollectionField } from './CollectionField';
 import { ImagesField } from './ImagesField';
 import {
     changedItemDetails,
@@ -184,6 +185,12 @@ export function EditDetailsDialog({ onClose, item, onUpdate }: EditDetailsDialog
                             <p className="mt-1.5 text-sm text-danger">{categoriesProblem}</p>
                         )}
                     </div>
+
+                    <CollectionField
+                        value={form.collection}
+                        onChange={(collection) => changeForm({ collection })}
+                        isPending={isSubmitting}
+                    />
 
                     <Input
                         label={t('addModal.sourceUrl')}

@@ -8540,6 +8540,10 @@
                     "addImage": "Thêm hình ảnh",
                     "removeImage": "Xóa hình ảnh {url}"
                 },
+                "collectionField": {
+                    "label": "Bộ sưu tập",
+                    "none": "Không có bộ sưu tập"
+                },
                 "loadingMore": "Đang tải thêm... ({current} trong {total})",
                 "addModal": {
                     "title": "Thêm Mục Mới",

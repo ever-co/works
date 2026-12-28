@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { NextIntlClientProvider } from 'next-intl';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
-import type { ItemData } from '@/lib/api/types-only';
+import type { Collection, ItemData } from '@/lib/api/types-only';
 
 const mocks = vi.hoisted(() => ({ updateItem: vi.fn(), error: vi.fn(), success: vi.fn() }));
 
@@ -46,11 +46,12 @@ const post = {
 } as unknown as ItemData;
 const onUpdate = vi.fn();
 
-function openDetails(item: ItemData = post) {
+function openDetails(item: ItemData = post, collections: Collection[] = []) {
     const context = {
         workId: 'work-1',
         canEdit: true,
         categoryChoices: ['restaurants', 'cafes'],
+        collections,
         screenshotAvailable: false,
         screenshotProviders: [],
     };
@@ -120,6 +121,43 @@ describe('the details of an item that is there already', () => {
             'https://example.com/b.png',
             'https://example.com/c.png',
         ]);
+    });
+
+    describe('its collection', () => {
+        const picks = { id: 'editors-picks', name: "Editor's picks" };
+        const field = texts.collectionField;
+
+        async function choose(from: string, to: string) {
+            fireEvent.click(screen.getByRole('button', { name: `${field.label}: ${from}` }));
+            fireEvent.click(await screen.findByRole('option', { name: to }));
+        }
+
+        it('is not asked for in a Work without collections', () => {
+            const dialog = openDetails();
+            expect(dialog.queryByText(field.label)).toBeNull();
+        });
+
+        it('is set to one of the Work', async () => {
+            const dialog = openDetails(post, [picks]);
+            await choose(field.none, picks.name);
+            save(dialog);
+
+            await waitFor(() => expect(onUpdate).toHaveBeenCalledWith({ collection: picks.id }));
+            expect(mocks.updateItem).toHaveBeenCalledWith('work-1', {
+                item_slug: 'cornre-cafe',
+                collection: picks.id,
+                create_pull_request: false,
+            });
+        });
+
+        it('is taken away with an empty choice', async () => {
+            const dialog = openDetails({ ...post, collection: picks.id }, [picks]);
+            await choose(picks.name, field.none);
+            save(dialog);
+
+            await waitFor(() => expect(onUpdate).toHaveBeenCalledWith({ collection: undefined }));
+            expect(mocks.updateItem.mock.calls[0][1].collection).toBe('');
+        });
     });
 
     it('leaves the list as it is while the change is only a pull request', async () => {

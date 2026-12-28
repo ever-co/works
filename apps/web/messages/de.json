@@ -8781,6 +8781,10 @@
                     "addImage": "Bild hinzufügen",
                     "removeImage": "Bild {url} entfernen"
                 },
+                "collectionField": {
+                    "label": "Sammlung",
+                    "none": "Keine Sammlung"
+                },
                 "loadingMore": "Lade mehr… ({current} von {total})",
                 "addModal": {
                     "title": "Neuen Eintrag hinzufügen",

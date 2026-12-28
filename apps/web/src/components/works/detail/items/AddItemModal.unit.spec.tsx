@@ -5,7 +5,12 @@ import { localeMessages } from '@/lib/__tests__/locale-messages';
 import type { SubmitItemDto } from '@/lib/api/types-only';
 import type { ItemFormData } from './AddItemForm';
 
-const mocks = vi.hoisted(() => ({ addItem: vi.fn(), toastError: vi.fn(), toastSuccess: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+    addItem: vi.fn(),
+    onItemAdded: vi.fn(),
+    toastError: vi.fn(),
+    toastSuccess: vi.fn(),
+}));
 
 vi.mock('@/app/actions/dashboard/items', () => ({ addItem: mocks.addItem }));
 vi.mock('sonner', () => ({ toast: { error: mocks.toastError, success: mocks.toastSuccess } }));
@@ -46,6 +51,12 @@ vi.mock('./AddItemForm', () => ({
             >
                 add a tag and the mark
             </button>
+            <button
+                type="button"
+                onClick={() => setFormData({ ...formData, collection: 'editors-picks' })}
+            >
+                pick a collection
+            </button>
             <input
                 aria-label="name"
                 value={formData.name}
@@ -60,7 +71,13 @@ import { AddItemModal } from './AddItemModal';
 function renderModal(locale: string) {
     render(
         <NextIntlClientProvider locale={locale} messages={localeMessages(locale)} timeZone="UTC">
-            <AddItemModal workId="work-1" categories={[]} isOpen onClose={vi.fn()} />
+            <AddItemModal
+                workId="work-1"
+                categories={[]}
+                isOpen
+                onClose={vi.fn()}
+                onItemAdded={mocks.onItemAdded}
+            />
         </NextIntlClientProvider>,
     );
 }
@@ -95,8 +112,12 @@ describe('AddItemModal', () => {
         expect(mocks.addItem).not.toHaveBeenCalled();
     });
 
-    async function itemSentFor(name: string, extraClick?: string): Promise<SubmitItemDto> {
-        mocks.addItem.mockResolvedValue({ status: 'success' });
+    async function itemSentFor(
+        name: string,
+        extraClick?: string,
+        answer: object = {},
+    ): Promise<SubmitItemDto> {
+        mocks.addItem.mockResolvedValue({ status: 'success', ...answer });
         renderModal('de');
         fireEvent.click(screen.getByRole('button', { name: 'fill text fields' }));
         fireEvent.click(screen.getByRole('button', { name: 'pick a category' }));
@@ -128,6 +149,24 @@ describe('AddItemModal', () => {
 
         expect(item.tags).toEqual(['maps']);
         expect(item.featured).toBe(true);
+    });
+
+    it('sends a collection only when somebody chose one', async () => {
+        const without = await itemSentFor('Example tool');
+        const inCollection = await itemSentFor('Example tool', 'pick a collection');
+
+        expect(without.collection).toBeUndefined();
+        expect(inCollection.collection).toBe('editors-picks');
+    });
+
+    it('hands a saved item to the list, and not one that waits in a pull request', async () => {
+        const item = { slug: 'example-tool', name: 'Example tool' };
+
+        await itemSentFor('Example tool', undefined, { item, pr_number: 7 });
+        expect(mocks.onItemAdded).not.toHaveBeenCalled();
+
+        await itemSentFor('Example tool', undefined, { item });
+        await waitFor(() => expect(mocks.onItemAdded).toHaveBeenCalledWith(item));
     });
 
     it('makes the slug from the name', async () => {

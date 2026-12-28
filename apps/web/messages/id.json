@@ -8540,6 +8540,10 @@
                     "addImage": "Tambahkan gambar",
                     "removeImage": "Hapus gambar {url}"
                 },
+                "collectionField": {
+                    "label": "Koleksi",
+                    "none": "Tanpa koleksi"
+                },
                 "loadingMore": "Memuat lebih banyak... ({current} dari {total})",
                 "addModal": {
                     "title": "Tambah Item Baru",

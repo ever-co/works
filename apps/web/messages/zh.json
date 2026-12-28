@@ -8540,6 +8540,10 @@
                     "addImage": "添加图片",
                     "removeImage": "移除图片 {url}"
                 },
+                "collectionField": {
+                    "label": "合集",
+                    "none": "无合集"
+                },
                 "loadingMore": "加载更多... ({current} / {total})",
                 "addModal": {
                     "title": "添加新项目",

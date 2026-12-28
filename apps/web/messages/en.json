@@ -9037,6 +9037,10 @@
                     "addImage": "Add image",
                     "removeImage": "Remove image {url}"
                 },
+                "collectionField": {
+                    "label": "Collection",
+                    "none": "No collection"
+                },
                 "loadingMore": "Loading more... ({current} of {total})",
                 "addModal": {
                     "title": "Add New Item",
