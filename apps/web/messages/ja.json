@@ -14725,6 +14725,55 @@
                 "resumeRefused": "「{name}」を再開できませんでした。不足しているものはスケジュールのページに表示されます。",
                 "planLimit": "現在のプランでは、これ以上 Work をスケジュールできません。別の Work を一時停止するか、プランを変更してください。",
                 "openSchedule": "スケジュールを開く"
+            },
+            "calendar": {
+                "layout": {
+                    "label": "スケジュールの表示方法",
+                    "list": "リスト",
+                    "calendar": "カレンダー"
+                },
+                "loading": "カレンダーを読み込んでいます…",
+                "failedTitle": "カレンダーを読み込めませんでした",
+                "failedBody": "変更されたものはなく、リストは引き続き使えます。少し待ってからもう一度お試しください。",
+                "emptyWeek": "この週に実行されるものはありません",
+                "emptyMonth": "この月に実行されるものはありません",
+                "nextAt": "次の予定は {when} です。",
+                "nothingNext": "今後の予定があるスケジュールはありません。",
+                "jump": "その日へ移動",
+                "times": "{count, plural, other {# 回}}",
+                "more": "ほか {count} 件",
+                "fewer": "表示を減らす",
+                "wholeDay": "終日",
+                "hour": "時刻",
+                "week": "週",
+                "weekOf": "{day} の週",
+                "chipName": "{schedule}、{when}、{outcome}",
+                "outcomes": {
+                    "upcoming": "予定",
+                    "paused": "一時停止",
+                    "running": "実行中",
+                    "ran": "実行済み",
+                    "failed": "失敗",
+                    "didNotRun": "未実行",
+                    "unknown": "不明"
+                },
+                "reasons": {
+                    "pausedAtTheTime": "このスケジュールは一時停止中です。",
+                    "noAgent": "タスクは作成されましたが、実行するエージェントがいませんでした。",
+                    "tooManyOpen": "スキップしました。このスケジュールの未完了タスクが多すぎました。",
+                    "cancelled": "実行はキャンセルされました。",
+                    "computerOffline": "コンピューターがオフラインでした。",
+                    "stillRunning": "前回の実行がまだ続いていました。",
+                    "syncSkipped": "同期はスキップされました。理由はアクティビティで確認できます。"
+                },
+                "unknownBody": "実行されたかどうかを示す記録がありません。",
+                "plannedFor": "予定: {when}",
+                "openSchedule": "スケジュールを開く",
+                "openRun": "実行を開く",
+                "openRecord": "結果を見る",
+                "cut": "回数が多く収まりきらないため、最初の分だけを表示しています: {names}",
+                "eventDriven": "イベントで起動し、ここに時刻がないスケジュール: {count} 件",
+                "degraded": "これらの時刻はここに表示されないか、不明と表示されます。"
             }
         },
         "triggers": {

@@ -14725,6 +14725,55 @@
                 "resumeRefused": "Nie udało się wznowić „{name}”. Strona harmonogramu pokazuje, czego brakuje.",
                 "planLimit": "Twój plan nie pozwala na więcej Works z harmonogramem. Wstrzymaj inny lub zmień plan.",
                 "openSchedule": "Otwórz harmonogram"
+            },
+            "calendar": {
+                "layout": {
+                    "label": "Sposób wyświetlania harmonogramów",
+                    "list": "Lista",
+                    "calendar": "Kalendarz"
+                },
+                "loading": "Wczytywanie kalendarza…",
+                "failedTitle": "Nie udało się wczytać kalendarza",
+                "failedBody": "Nic się nie zmieniło, a lista nadal działa. Spróbuj ponownie za chwilę.",
+                "emptyWeek": "W tym tygodniu nic się nie uruchamia",
+                "emptyMonth": "W tym miesiącu nic się nie uruchamia",
+                "nextAt": "Następny planowany termin to {when}.",
+                "nothingNext": "Żaden harmonogram nie ma nadchodzącego terminu.",
+                "jump": "Przejdź tam",
+                "times": "{count, plural, one {# raz} few {# razy} many {# razy} other {# raza}}",
+                "more": "+{count} więcej",
+                "fewer": "Pokaż mniej",
+                "wholeDay": "Cały dzień",
+                "hour": "Godzina",
+                "week": "Tydzień",
+                "weekOf": "Tydzień od {day}",
+                "chipName": "{schedule}, {when}, {outcome}",
+                "outcomes": {
+                    "upcoming": "Zaplanowano",
+                    "paused": "Wstrzymano",
+                    "running": "W toku",
+                    "ran": "Uruchomiono",
+                    "failed": "Niepowodzenie",
+                    "didNotRun": "Nie uruchomiono",
+                    "unknown": "Nieznany"
+                },
+                "reasons": {
+                    "pausedAtTheTime": "Harmonogram jest wstrzymany.",
+                    "noAgent": "Zadanie powstało, ale nie było agenta, który by je wykonał.",
+                    "tooManyOpen": "Pominięto: zbyt wiele zadań tego harmonogramu było jeszcze otwartych.",
+                    "cancelled": "Uruchomienie zostało anulowane.",
+                    "computerOffline": "Komputer był rozłączony.",
+                    "stillRunning": "Poprzednie uruchomienie jeszcze trwało.",
+                    "syncSkipped": "Synchronizacja została pominięta. Powód widać w aktywności."
+                },
+                "unknownBody": "Żaden zapis nie mówi, czy się uruchomiło.",
+                "plannedFor": "Zaplanowano na {when}",
+                "openSchedule": "Otwórz harmonogram",
+                "openRun": "Otwórz uruchomienie",
+                "openRecord": "Zobacz, co zrobiono",
+                "cut": "Te mają więcej terminów, niż się tu mieści, więc widać tylko pierwsze: {names}",
+                "eventDriven": "Harmonogramy uruchamiane zdarzeniem, bez terminu tutaj: {count}",
+                "degraded": "Ich terminów tu brakuje albo są oznaczone jako nieznane."
             }
         },
         "triggers": {

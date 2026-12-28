@@ -14725,6 +14725,55 @@
                 "resumeRefused": "“{name}” kon niet worden hervat. De pagina met de planning laat zien wat er ontbreekt.",
                 "planLimit": "Je abonnement staat niet meer geplande Works toe. Pauzeer een ander Work of wijzig je abonnement.",
                 "openSchedule": "Planning openen"
+            },
+            "calendar": {
+                "layout": {
+                    "label": "Weergave van de planningen",
+                    "list": "Lijst",
+                    "calendar": "Agenda"
+                },
+                "loading": "Agenda laden…",
+                "failedTitle": "De agenda kon niet worden geladen",
+                "failedBody": "Er is niets gewijzigd en de lijst werkt nog. Probeer het zo opnieuw.",
+                "emptyWeek": "In deze week draait er niets",
+                "emptyMonth": "In deze maand draait er niets",
+                "nextAt": "Het volgende geplande tijdstip is {when}.",
+                "nothingNext": "Geen enkele planning heeft een komend tijdstip.",
+                "jump": "Ga erheen",
+                "times": "{count, plural, one {# keer} other {# keer}}",
+                "more": "+{count} meer",
+                "fewer": "Minder tonen",
+                "wholeDay": "Hele dag",
+                "hour": "Uur",
+                "week": "Week",
+                "weekOf": "Week van {day}",
+                "chipName": "{schedule}, {when}, {outcome}",
+                "outcomes": {
+                    "upcoming": "Gepland",
+                    "paused": "Gepauzeerd",
+                    "running": "Bezig",
+                    "ran": "Gedraaid",
+                    "failed": "Mislukt",
+                    "didNotRun": "Niet gedraaid",
+                    "unknown": "Onbekend"
+                },
+                "reasons": {
+                    "pausedAtTheTime": "De planning is gepauzeerd.",
+                    "noAgent": "De taak is aangemaakt, maar er was geen agent om die uit te voeren.",
+                    "tooManyOpen": "Overgeslagen: er stonden nog te veel taken van deze planning open.",
+                    "cancelled": "De run is geannuleerd.",
+                    "computerOffline": "De computer was offline.",
+                    "stillRunning": "De vorige run was nog bezig.",
+                    "syncSkipped": "De synchronisatie is overgeslagen. De activiteit toont de reden."
+                },
+                "unknownBody": "Niets in de gegevens zegt of het gedraaid heeft.",
+                "plannedFor": "Gepland voor {when}",
+                "openSchedule": "Planning openen",
+                "openRun": "Run openen",
+                "openRecord": "Bekijk wat er gebeurde",
+                "cut": "Deze hebben meer tijdstippen dan hier passen, dus alleen de eerste staan er: {names}",
+                "eventDriven": "Planningen die bij een gebeurtenis starten en hier geen tijdstip hebben: {count}",
+                "degraded": "Hun tijdstippen ontbreken hier of staan als onbekend gemarkeerd."
             }
         },
         "triggers": {

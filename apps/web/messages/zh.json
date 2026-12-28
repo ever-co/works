@@ -14725,6 +14725,55 @@
                 "resumeRefused": "无法恢复“{name}”。其计划页面会显示缺少什么。",
                 "planLimit": "你的套餐不允许更多已计划的 Work。请暂停另一个，或更改套餐。",
                 "openSchedule": "打开其计划"
+            },
+            "calendar": {
+                "layout": {
+                    "label": "计划任务的显示方式",
+                    "list": "列表",
+                    "calendar": "日历"
+                },
+                "loading": "正在加载日历…",
+                "failedTitle": "无法加载日历",
+                "failedBody": "没有任何更改，列表仍可使用。请稍后重试。",
+                "emptyWeek": "本周没有任务运行",
+                "emptyMonth": "本月没有任务运行",
+                "nextAt": "下一个计划时间是 {when}。",
+                "nothingNext": "没有任何计划任务有后续时间。",
+                "jump": "跳转到该日期",
+                "times": "{count, plural, other {# 次}}",
+                "more": "还有 {count} 项",
+                "fewer": "收起",
+                "wholeDay": "全天",
+                "hour": "小时",
+                "week": "周",
+                "weekOf": "{day} 所在周",
+                "chipName": "{schedule}，{when}，{outcome}",
+                "outcomes": {
+                    "upcoming": "已计划",
+                    "paused": "已暂停",
+                    "running": "运行中",
+                    "ran": "已运行",
+                    "failed": "失败",
+                    "didNotRun": "未运行",
+                    "unknown": "未知"
+                },
+                "reasons": {
+                    "pausedAtTheTime": "该计划任务已暂停。",
+                    "noAgent": "任务已创建，但没有智能体来运行它。",
+                    "tooManyOpen": "已跳过：该计划任务仍有太多未完成的任务。",
+                    "cancelled": "运行已取消。",
+                    "computerOffline": "计算机当时处于离线状态。",
+                    "stillRunning": "上一次运行尚未结束。",
+                    "syncSkipped": "同步已跳过。可在活动中查看原因。"
+                },
+                "unknownBody": "没有记录说明它是否运行过。",
+                "plannedFor": "计划时间：{when}",
+                "openSchedule": "打开计划任务",
+                "openRun": "打开运行记录",
+                "openRecord": "查看结果",
+                "cut": "以下计划任务的次数超出显示范围，因此只显示最前面的：{names}",
+                "eventDriven": "由事件触发、在此没有时间的计划任务：{count}",
+                "degraded": "它们的时间在此缺失，或标记为未知。"
             }
         },
         "triggers": {

@@ -5060,6 +5060,55 @@
                 "resumeRefused": "No se pudo reanudar «{name}». La página de su programación muestra qué falta.",
                 "planLimit": "Tu plan no permite más Works programados. Pausa otro o cambia de plan.",
                 "openSchedule": "Abrir su programación"
+            },
+            "calendar": {
+                "layout": {
+                    "label": "Cómo se muestran las programaciones",
+                    "list": "Lista",
+                    "calendar": "Calendario"
+                },
+                "loading": "Cargando el calendario…",
+                "failedTitle": "No se pudo cargar el calendario",
+                "failedBody": "No se cambió nada y la lista sigue funcionando. Inténtalo de nuevo en un momento.",
+                "emptyWeek": "No se ejecuta nada esta semana",
+                "emptyMonth": "No se ejecuta nada este mes",
+                "nextAt": "La próxima hora prevista es {when}.",
+                "nothingNext": "Ninguna programación tiene una hora próxima.",
+                "jump": "Ir a esa fecha",
+                "times": "{count, plural, one {# vez} other {# veces}}",
+                "more": "+{count} más",
+                "fewer": "Mostrar menos",
+                "wholeDay": "Todo el día",
+                "hour": "Hora",
+                "week": "Semana",
+                "weekOf": "Semana del {day}",
+                "chipName": "{schedule}, {when}, {outcome}",
+                "outcomes": {
+                    "upcoming": "Prevista",
+                    "paused": "En pausa",
+                    "running": "En ejecución",
+                    "ran": "Ejecutada",
+                    "failed": "Fallida",
+                    "didNotRun": "No se ejecutó",
+                    "unknown": "Desconocido"
+                },
+                "reasons": {
+                    "pausedAtTheTime": "La programación está en pausa.",
+                    "noAgent": "Se creó la tarea, pero no había ningún agente para ejecutarla.",
+                    "tooManyOpen": "Omitida: demasiadas tareas de esta programación seguían abiertas.",
+                    "cancelled": "La ejecución se canceló.",
+                    "computerOffline": "La computadora estaba sin conexión.",
+                    "stillRunning": "La ejecución anterior seguía en curso.",
+                    "syncSkipped": "Se omitió la sincronización. La actividad muestra el motivo."
+                },
+                "unknownBody": "Ningún registro indica si se ejecutó.",
+                "plannedFor": "Prevista para {when}",
+                "openSchedule": "Abrir la programación",
+                "openRun": "Abrir la ejecución",
+                "openRecord": "Ver qué hizo",
+                "cut": "Estas tienen más horas de las que caben aquí, así que solo se muestran las primeras: {names}",
+                "eventDriven": "Programaciones que se activan con un evento y no tienen hora aquí: {count}",
+                "degraded": "Sus horas faltan aquí o aparecen como desconocidas."
             }
         },
         "activity": {

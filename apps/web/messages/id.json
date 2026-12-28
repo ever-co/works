@@ -14725,6 +14725,55 @@
                 "resumeRefused": "“{name}” tidak dapat dilanjutkan. Halaman jadwalnya menunjukkan apa yang kurang.",
                 "planLimit": "Paket Anda tidak mengizinkan Work terjadwal lagi. Jeda yang lain atau ubah paket Anda.",
                 "openSchedule": "Buka jadwalnya"
+            },
+            "calendar": {
+                "layout": {
+                    "label": "Tampilan jadwal",
+                    "list": "Daftar",
+                    "calendar": "Kalender"
+                },
+                "loading": "Memuat kalender…",
+                "failedTitle": "Kalender tidak dapat dimuat",
+                "failedBody": "Tidak ada yang diubah, dan daftar tetap berfungsi. Coba lagi sebentar lagi.",
+                "emptyWeek": "Tidak ada yang berjalan minggu ini",
+                "emptyMonth": "Tidak ada yang berjalan bulan ini",
+                "nextAt": "Waktu terencana berikutnya adalah {when}.",
+                "nothingNext": "Tidak ada jadwal yang memiliki waktu mendatang.",
+                "jump": "Buka tanggal itu",
+                "times": "{count, plural, other {# kali}}",
+                "more": "+{count} lagi",
+                "fewer": "Tampilkan lebih sedikit",
+                "wholeDay": "Sepanjang hari",
+                "hour": "Jam",
+                "week": "Minggu",
+                "weekOf": "Minggu mulai {day}",
+                "chipName": "{schedule}, {when}, {outcome}",
+                "outcomes": {
+                    "upcoming": "Direncanakan",
+                    "paused": "Dijeda",
+                    "running": "Berjalan",
+                    "ran": "Sudah berjalan",
+                    "failed": "Gagal",
+                    "didNotRun": "Tidak berjalan",
+                    "unknown": "Tidak diketahui"
+                },
+                "reasons": {
+                    "pausedAtTheTime": "Jadwal ini dijeda.",
+                    "noAgent": "Tugas dibuat, tetapi tidak ada agen untuk menjalankannya.",
+                    "tooManyOpen": "Dilewati: terlalu banyak tugas dari jadwal ini yang masih terbuka.",
+                    "cancelled": "Eksekusi dibatalkan.",
+                    "computerOffline": "Komputer sedang terputus.",
+                    "stillRunning": "Eksekusi sebelumnya masih berjalan.",
+                    "syncSkipped": "Sinkronisasi dilewati. Alasannya terlihat di aktivitas."
+                },
+                "unknownBody": "Tidak ada catatan yang menunjukkan apakah ini berjalan.",
+                "plannedFor": "Direncanakan untuk {when}",
+                "openSchedule": "Buka jadwal",
+                "openRun": "Buka eksekusi",
+                "openRecord": "Lihat apa yang dilakukan",
+                "cut": "Jadwal ini punya lebih banyak waktu daripada yang muat di sini, jadi hanya yang pertama ditampilkan: {names}",
+                "eventDriven": "Jadwal yang terpicu oleh peristiwa dan tidak punya waktu di sini: {count}",
+                "degraded": "Waktunya tidak ada di sini, atau ditandai tidak diketahui."
             }
         },
         "triggers": {

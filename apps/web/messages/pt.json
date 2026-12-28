@@ -14725,6 +14725,55 @@
                 "resumeRefused": "Não foi possível retomar “{name}”. A página do agendamento mostra o que falta.",
                 "planLimit": "Seu plano não permite mais Works agendados. Pause outro ou mude de plano.",
                 "openSchedule": "Abrir o agendamento"
+            },
+            "calendar": {
+                "layout": {
+                    "label": "Como os agendamentos são mostrados",
+                    "list": "Lista",
+                    "calendar": "Calendário"
+                },
+                "loading": "Carregando o calendário…",
+                "failedTitle": "Não foi possível carregar o calendário",
+                "failedBody": "Nada foi alterado e a lista continua funcionando. Tente de novo em instantes.",
+                "emptyWeek": "Nada é executado nesta semana",
+                "emptyMonth": "Nada é executado neste mês",
+                "nextAt": "O próximo horário previsto é {when}.",
+                "nothingNext": "Nenhum agendamento tem um horário futuro.",
+                "jump": "Ir para essa data",
+                "times": "{count, plural, one {# vez} other {# vezes}}",
+                "more": "+{count} a mais",
+                "fewer": "Mostrar menos",
+                "wholeDay": "Dia inteiro",
+                "hour": "Hora",
+                "week": "Semana",
+                "weekOf": "Semana de {day}",
+                "chipName": "{schedule}, {when}, {outcome}",
+                "outcomes": {
+                    "upcoming": "Previsto",
+                    "paused": "Pausado",
+                    "running": "Em execução",
+                    "ran": "Executado",
+                    "failed": "Falhou",
+                    "didNotRun": "Não executado",
+                    "unknown": "Desconhecido"
+                },
+                "reasons": {
+                    "pausedAtTheTime": "O agendamento está pausado.",
+                    "noAgent": "A tarefa foi criada, mas não havia agente para executá-la.",
+                    "tooManyOpen": "Ignorado: muitas tarefas deste agendamento ainda estavam abertas.",
+                    "cancelled": "A execução foi cancelada.",
+                    "computerOffline": "O computador estava desconectado.",
+                    "stillRunning": "A execução anterior ainda estava em andamento.",
+                    "syncSkipped": "A sincronização foi ignorada. A atividade mostra o motivo."
+                },
+                "unknownBody": "Nenhum registro diz se foi executado.",
+                "plannedFor": "Previsto para {when}",
+                "openSchedule": "Abrir o agendamento",
+                "openRun": "Abrir a execução",
+                "openRecord": "Ver o que ele fez",
+                "cut": "Estes têm mais horários do que cabem aqui, por isso só os primeiros aparecem: {names}",
+                "eventDriven": "Agendamentos que disparam com um evento e não têm horário aqui: {count}",
+                "degraded": "Os horários deles faltam aqui ou aparecem como desconhecidos."
             }
         },
         "triggers": {

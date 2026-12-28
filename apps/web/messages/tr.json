@@ -14725,6 +14725,55 @@
                 "resumeRefused": "“{name}” sürdürülemedi. Neyin eksik olduğunu zamanlama sayfası gösterir.",
                 "planLimit": "Planınız daha fazla zamanlanmış Work’e izin vermiyor. Başka birini duraklatın veya planınızı değiştirin.",
                 "openSchedule": "Zamanlamasını aç"
+            },
+            "calendar": {
+                "layout": {
+                    "label": "Zamanlamaların görünümü",
+                    "list": "Liste",
+                    "calendar": "Takvim"
+                },
+                "loading": "Takvim yükleniyor…",
+                "failedTitle": "Takvim yüklenemedi",
+                "failedBody": "Hiçbir şey değişmedi ve liste çalışmaya devam ediyor. Birazdan yeniden deneyin.",
+                "emptyWeek": "Bu hafta hiçbir şey çalışmıyor",
+                "emptyMonth": "Bu ay hiçbir şey çalışmıyor",
+                "nextAt": "Bir sonraki planlanan zaman: {when}.",
+                "nothingNext": "Hiçbir zamanlamanın yaklaşan bir zamanı yok.",
+                "jump": "Oraya git",
+                "times": "{count, plural, one {# kez} other {# kez}}",
+                "more": "+{count} tane daha",
+                "fewer": "Daha az göster",
+                "wholeDay": "Tüm gün",
+                "hour": "Saat",
+                "week": "Hafta",
+                "weekOf": "{day} haftası",
+                "chipName": "{schedule}, {when}, {outcome}",
+                "outcomes": {
+                    "upcoming": "Planlandı",
+                    "paused": "Duraklatıldı",
+                    "running": "Çalışıyor",
+                    "ran": "Çalıştı",
+                    "failed": "Başarısız",
+                    "didNotRun": "Çalışmadı",
+                    "unknown": "Bilinmiyor"
+                },
+                "reasons": {
+                    "pausedAtTheTime": "Zamanlama duraklatıldı.",
+                    "noAgent": "Görev oluşturuldu, ancak onu çalıştıracak bir ajan yoktu.",
+                    "tooManyOpen": "Atlandı: bu zamanlamanın çok fazla görevi hâlâ açıktı.",
+                    "cancelled": "Çalıştırma iptal edildi.",
+                    "computerOffline": "Bilgisayar çevrimdışıydı.",
+                    "stillRunning": "Önceki çalıştırma hâlâ sürüyordu.",
+                    "syncSkipped": "Eşitleme atlandı. Nedeni etkinlikte görünür."
+                },
+                "unknownBody": "Çalışıp çalışmadığını gösteren bir kayıt yok.",
+                "plannedFor": "Planlanan zaman: {when}",
+                "openSchedule": "Zamanlamayı aç",
+                "openRun": "Çalıştırmayı aç",
+                "openRecord": "Ne yaptığını gör",
+                "cut": "Bunların zamanları buraya sığmıyor, bu yüzden yalnızca ilkleri gösteriliyor: {names}",
+                "eventDriven": "Bir olayla tetiklenen ve burada zamanı olmayan zamanlamalar: {count}",
+                "degraded": "Zamanları burada eksik ya da bilinmiyor olarak işaretli."
             }
         },
         "triggers": {
