@@ -7,6 +7,7 @@ import {
     Inject,
     Optional,
     Param,
+    ParseUUIDPipe,
     Patch,
     Post,
     Query,
@@ -192,16 +193,23 @@ export class EmailController {
         return this.emailService.triggerVerification(auth.userId, id);
     }
 
-    /** The address an Agent sends from when nobody names one; the composer shows it. */
+    /** The address an Agent sends from when nobody names one, and its others; for the composer. */
     @UseGuards(AuthSessionGuard)
     @ApiBearerAuth('JWT-auth')
     @Get('agents/:agentId/sender')
-    @ApiOperation({ summary: 'The address an Agent sends from by default' })
+    @ApiOperation({ summary: 'The address an Agent sends from by default, and its other ones' })
+    @ApiQuery({
+        name: 'inReplyToMessageId',
+        required: false,
+        description: 'The message that is answered: by default its answer leaves from its address.',
+    })
     async getAgentSender(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('agentId') agentId: string,
+        @Query('inReplyToMessageId', new ParseUUIDPipe({ optional: true }))
+        inReplyToMessageId?: string,
     ) {
-        return { sender: await this.emailService.getSender(auth.userId, agentId) };
+        return this.emailService.getSenders(auth.userId, agentId, inReplyToMessageId);
     }
 
     @UseGuards(AuthSessionGuard)
@@ -437,6 +445,7 @@ export class EmailController {
                 // EW-P4-3 — Cc, attachments and the provider metadata used to
                 // be dropped here; the dispatcher now keeps them.
                 cc: message.cc ? [...message.cc] : undefined,
+                replyTo: message.replyTo,
                 attachments: message.attachments ? [...message.attachments] : undefined,
                 metadata: message.metadata,
                 subject: message.subject,

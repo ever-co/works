@@ -758,6 +758,7 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
                         subject,
                         bodyText,
                         from,
+                        replyTo,
                         tenantId,
                         organizationId,
                         attachments,
@@ -773,6 +774,7 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
                         const body = formatInboundEmailTaskDescription({
                             emailMessageId,
                             from,
+                            replyTo,
                             subject: subject ?? '',
                             bodyText: bodyText ?? '',
                             attachments,
@@ -841,6 +843,7 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
                         subject,
                         bodyText,
                         from,
+                        replyTo,
                         attachments,
                         senderTrusted,
                     }) {
@@ -868,6 +871,7 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
                                     liveMention,
                                     emailMessageId,
                                     from,
+                                    replyTo,
                                     subject,
                                     bodyText,
                                     attachments,
@@ -2292,7 +2296,7 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
                         userId,
                         {
                             agentId,
-                            to: [...to],
+                            to: to ? [...to] : undefined,
                             cc: cc ? [...cc] : undefined,
                             subject,
                             bodyText,

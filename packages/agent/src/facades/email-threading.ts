@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { normalizeMessageId, parseMessageIdList } from '@ever-works/plugin';
+import { normalizeMessageId, parseMessageIdList, replyToAddresses } from '@ever-works/plugin';
 
 /*
  * EW-P4-3 — RFC threading helpers for outbound email. A LEAF module (only
@@ -93,4 +93,29 @@ export function replyHeadersFor(parent: {
         'In-Reply-To': `<${parentId}>`,
         References: references.map((id) => `<${id}>`).join(' '),
     };
+}
+
+/** `maria@example.com` out of `Maria <maria@example.com>`; the text itself when it has no brackets. */
+function mailboxOf(sender: string): string {
+    const start = sender.lastIndexOf('<');
+    const end = sender.lastIndexOf('>');
+    const isInBrackets = start !== -1 && end > start;
+    if (!isInBrackets) return sender;
+    return sender.slice(start + 1, end);
+}
+
+/**
+ * Who an answer to `parent` goes to: the addresses its sender asked for (`Reply-To`), else the
+ * sender; for a message of ours, its recipients again. Empty when no address can be read.
+ */
+export function replyRecipientsOf(parent: {
+    direction: 'inbound' | 'outbound';
+    from: string;
+    toAddresses: readonly string[];
+    replyToAddresses?: readonly string[] | null;
+}): string[] {
+    if (parent.direction === 'outbound') return [...parent.toAddresses];
+    const askedFor = replyToAddresses(parent.replyToAddresses ?? undefined);
+    if (askedFor.length > 0) return askedFor;
+    return replyToAddresses([mailboxOf(parent.from)]);
 }

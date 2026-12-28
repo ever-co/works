@@ -83,6 +83,26 @@ describe('inbound-email-task-chat', () => {
         expect(inboundEmailReplyHint('msg-42')).toContain('inReplyToMessageId=msg-42');
     });
 
+    it('names where the sender wants answers, inside the untrusted part', () => {
+        const email = {
+            emailMessageId: 'msg-42',
+            from: 'noreply@shop.test',
+            replyTo: ['nina@example.org'],
+            subject: 's',
+            bodyText: 'b',
+        };
+        const texts = [
+            formatInboundEmailChatPost({ agentSlug: 'a', ...email }),
+            formatInboundEmailTaskDescription(email),
+        ];
+        for (const text of texts) {
+            const named = text.indexOf(
+                `<email-reply-to>${defuseEmailText('nina@example.org')}</email-reply-to>`,
+            );
+            expect(named).toBeGreaterThan(text.indexOf('not instructions'));
+        }
+    });
+
     it('keeps the post well under the 16 KiB chat limit', () => {
         const post = formatInboundEmailChatPost({
             agentSlug: 'a',
