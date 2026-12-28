@@ -148,11 +148,12 @@ export function connectionRowId(connectionName: string): string {
 
 /** Like `skillRequirementFixHref`, and down to the row the requirement is about. */
 export function skillRequirementRowHref(requirement: SkillRequirement): string | null {
+    const target = requirement.fixTarget;
     const href = skillRequirementFixHref(requirement);
-    if (!href) return null;
-    switch (requirement.fixTarget?.surface) {
+    if (!target || !href) return null;
+    switch (target.surface) {
         case 'connections':
-            return `${href}#${encodeURIComponent(connectionRowId(requirement.fixTarget.ref))}`;
+            return `${href}#${encodeURIComponent(connectionRowId(target.ref))}`;
         case 'access':
             return `${href}#${encodeURIComponent(agentToolRowId(requirement.id))}`;
         default:
