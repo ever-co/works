@@ -7030,6 +7030,36 @@
                     "generic": "Không thực hiện được. Hãy thử lại."
                 }
             },
+            "modelDefaults": {
+                "title": "Mô hình mặc định",
+                "help": "Các Agent không có mô hình riêng sẽ dùng mô hình này. Trong Work có nhà cung cấp AI riêng, nhà cung cấp đó sẽ trả lời.",
+                "none": "Chưa đặt mô hình mặc định. Mỗi nhà cung cấp AI dùng mô hình trong cài đặt riêng của mình.",
+                "readOnly": "Chỉ quản trị viên không gian làm việc mới có thể thay đổi mô hình mặc định.",
+                "provider": "Nhà cung cấp AI",
+                "providerPlaceholder": "Chọn nhà cung cấp AI",
+                "model": "Mô hình",
+                "modelNeedsProvider": "Hãy chọn nhà cung cấp AI trước.",
+                "modelNeeded": "Chọn nhà cung cấp và mô hình để lưu.",
+                "unverified": "Không tìm thấy {model} trong danh sách của {provider}. Hãy kiểm tra chính tả: Agent không thể dùng một mô hình không tồn tại.",
+                "providerGone": "Nhà cung cấp AI này không còn được cài đặt. Hãy chọn nhà cung cấp khác.",
+                "noProviders": "Chưa có nhà cung cấp AI nào được cài đặt nên chưa có mô hình để chọn.",
+                "providersError": "Không đọc được danh sách nhà cung cấp AI nên hiện chưa thể thay đổi mô hình mặc định.",
+                "save": "Lưu mặc định",
+                "discard": "Bỏ thay đổi",
+                "clear": "Dùng cài đặt của nhà cung cấp",
+                "saved": "Đã lưu mô hình mặc định. Agent dùng mô hình này từ lần chạy tiếp theo.",
+                "cleared": "Đã bỏ mô hình mặc định. Mỗi nhà cung cấp AI lại dùng mô hình trong cài đặt riêng của mình.",
+                "loadError": {
+                    "title": "Không tải được mô hình mặc định",
+                    "body": "Agent của bạn không bị ảnh hưởng: chúng vẫn dùng mô hình hiện có."
+                },
+                "retry": "Thử lại",
+                "errors": {
+                    "notAllowed": "Chưa lưu gì cả: chỉ quản trị viên không gian làm việc mới có thể thay đổi mô hình mặc định.",
+                    "providerGone": "Chưa lưu gì cả: nhà cung cấp AI này không còn được cài đặt. Hãy chọn nhà cung cấp khác.",
+                    "generic": "Không lưu được thay đổi. Lựa chọn của bạn vẫn còn ở đây, hãy thử lại."
+                }
+            },
             "repositories": {
                 "title": "Kho lưu trữ",
                 "subtitle": "Danh mục chung gồm các kho lưu trữ mà Agent của bạn có thể được cấp quyền truy cập, độc lập với Works.",

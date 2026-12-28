@@ -7030,6 +7030,36 @@
                     "generic": "Não funcionou. Tente novamente."
                 }
             },
+            "modelDefaults": {
+                "title": "Modelo padrão",
+                "help": "Os agentes sem um modelo próprio usam este. Em um Work com provedor de IA próprio, quem responde é esse provedor.",
+                "none": "Nenhum padrão foi definido. Cada provedor de IA usa o modelo das próprias configurações.",
+                "readOnly": "Somente administradores do espaço de trabalho podem alterar o modelo padrão.",
+                "provider": "Provedor de IA",
+                "providerPlaceholder": "Escolha um provedor de IA",
+                "model": "Modelo",
+                "modelNeedsProvider": "Primeiro, escolha um provedor de IA.",
+                "modelNeeded": "Escolha um provedor e um modelo para salvar.",
+                "unverified": "Não encontramos {model} na lista de {provider}. Confira a grafia: os agentes não podem usar um modelo que não existe.",
+                "providerGone": "Este provedor de IA não está mais instalado. Escolha outro.",
+                "noProviders": "Nenhum provedor de IA está instalado, então ainda não há modelo para escolher.",
+                "providersError": "Não foi possível ler a lista de provedores de IA, então o modelo padrão não pode ser alterado agora.",
+                "save": "Salvar padrão",
+                "discard": "Descartar",
+                "clear": "Usar as configurações dos provedores",
+                "saved": "Modelo padrão salvo. Os agentes passam a usá-lo na próxima execução.",
+                "cleared": "O padrão foi removido. Cada provedor de IA volta a usar o modelo das próprias configurações.",
+                "loadError": {
+                    "title": "Não foi possível carregar o modelo padrão",
+                    "body": "Seus agentes não são afetados: eles continuam usando o modelo que têm."
+                },
+                "retry": "Tentar novamente",
+                "errors": {
+                    "notAllowed": "Nada foi salvo: somente administradores do espaço de trabalho podem alterar o modelo padrão.",
+                    "providerGone": "Nada foi salvo: este provedor de IA não está mais instalado. Escolha outro.",
+                    "generic": "Não foi possível salvar a alteração. Sua escolha continua aqui, tente novamente."
+                }
+            },
             "repositories": {
                 "title": "Repositórios",
                 "subtitle": "Um registro global de repositórios aos quais seus agentes podem receber acesso, independente dos Works.",

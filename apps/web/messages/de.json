@@ -7271,6 +7271,36 @@
                     "generic": "Das hat nicht geklappt. Versuchen Sie es erneut."
                 }
             },
+            "modelDefaults": {
+                "title": "Standardmodell",
+                "help": "Agenten ohne eigenes Modell nutzen dieses. In einem Work mit eigenem KI-Anbieter antwortet dieser Anbieter.",
+                "none": "Es ist kein Standard festgelegt. Jeder KI-Anbieter nutzt das Modell aus seinen eigenen Einstellungen.",
+                "readOnly": "Nur Admins des Arbeitsbereichs können das Standardmodell ändern.",
+                "provider": "KI-Anbieter",
+                "providerPlaceholder": "KI-Anbieter auswählen",
+                "model": "Modell",
+                "modelNeedsProvider": "Wählen Sie zuerst einen KI-Anbieter aus.",
+                "modelNeeded": "Wählen Sie einen Anbieter und ein Modell, um zu speichern.",
+                "unverified": "{model} steht nicht in der Liste von {provider}. Prüfen Sie die Schreibweise: Agenten können kein Modell nutzen, das es nicht gibt.",
+                "providerGone": "Dieser KI-Anbieter ist nicht mehr installiert. Wählen Sie einen anderen.",
+                "noProviders": "Es ist kein KI-Anbieter installiert. Deshalb gibt es noch kein Modell zur Auswahl.",
+                "providersError": "Die Liste der KI-Anbieter konnte nicht gelesen werden. Deshalb lässt sich das Standardmodell gerade nicht ändern.",
+                "save": "Standard speichern",
+                "discard": "Verwerfen",
+                "clear": "Einstellungen der Anbieter nutzen",
+                "saved": "Standardmodell gespeichert. Agenten nutzen es ab ihrem nächsten Lauf.",
+                "cleared": "Der Standard ist entfernt. Jeder KI-Anbieter nutzt wieder das Modell aus seinen eigenen Einstellungen.",
+                "loadError": {
+                    "title": "Das Standardmodell konnte nicht geladen werden",
+                    "body": "Ihre Agenten sind nicht betroffen: Sie nutzen weiter ihr bisheriges Modell."
+                },
+                "retry": "Erneut versuchen",
+                "errors": {
+                    "notAllowed": "Es wurde nichts gespeichert: Nur Admins des Arbeitsbereichs können das Standardmodell ändern.",
+                    "providerGone": "Es wurde nichts gespeichert: Dieser KI-Anbieter ist nicht mehr installiert. Wählen Sie einen anderen.",
+                    "generic": "Die Änderung konnte nicht gespeichert werden. Ihre Auswahl ist noch da, versuchen Sie es erneut."
+                }
+            },
             "repositories": {
                 "title": "Repositories",
                 "subtitle": "Ein globales Verzeichnis der Repositories, auf die Ihre Agenten Zugriff erhalten können, unabhängig von Works.",

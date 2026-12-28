@@ -7030,6 +7030,36 @@
                     "generic": "Dat is niet gelukt. Probeer het opnieuw."
                 }
             },
+            "modelDefaults": {
+                "title": "Standaardmodel",
+                "help": "Agenten zonder eigen model gebruiken dit. In een Work met een eigen AI-provider antwoordt die provider.",
+                "none": "Er is geen standaard ingesteld. Elke AI-provider gebruikt het model uit de eigen instellingen.",
+                "readOnly": "Alleen beheerders van de werkruimte kunnen het standaardmodel wijzigen.",
+                "provider": "AI-provider",
+                "providerPlaceholder": "Kies een AI-provider",
+                "model": "Model",
+                "modelNeedsProvider": "Kies eerst een AI-provider.",
+                "modelNeeded": "Kies een provider en een model om op te slaan.",
+                "unverified": "We vonden {model} niet in de lijst van {provider}. Controleer de spelling: agenten kunnen geen model gebruiken dat niet bestaat.",
+                "providerGone": "Deze AI-provider is niet meer geïnstalleerd. Kies een andere.",
+                "noProviders": "Er is geen AI-provider geïnstalleerd, dus er is nog geen model om te kiezen.",
+                "providersError": "De lijst met AI-providers kon niet worden gelezen, dus je kunt het standaardmodel nu niet wijzigen.",
+                "save": "Standaard opslaan",
+                "discard": "Verwerpen",
+                "clear": "Instellingen van de providers gebruiken",
+                "saved": "Standaardmodel opgeslagen. Agenten gebruiken het vanaf hun volgende run.",
+                "cleared": "De standaard is verwijderd. Elke AI-provider gebruikt weer het model uit de eigen instellingen.",
+                "loadError": {
+                    "title": "Het standaardmodel kon niet worden geladen",
+                    "body": "Je agenten merken er niets van: ze blijven het model gebruiken dat ze hebben."
+                },
+                "retry": "Opnieuw proberen",
+                "errors": {
+                    "notAllowed": "Er is niets opgeslagen: alleen beheerders van de werkruimte kunnen het standaardmodel wijzigen.",
+                    "providerGone": "Er is niets opgeslagen: deze AI-provider is niet meer geïnstalleerd. Kies een andere.",
+                    "generic": "De wijziging kon niet worden opgeslagen. Je keuze staat er nog, dus probeer het opnieuw."
+                }
+            },
             "repositories": {
                 "title": "Repositories",
                 "subtitle": "Een globaal register van repositories waartoe je agenten toegang kunnen krijgen, los van Works.",

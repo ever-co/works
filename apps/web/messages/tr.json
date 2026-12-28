@@ -7030,6 +7030,36 @@
                     "generic": "Bu işe yaramadı. Tekrar deneyin."
                 }
             },
+            "modelDefaults": {
+                "title": "Varsayılan model",
+                "help": "Kendi modeli olmayan ajanlar bunu kullanır. Kendi yapay zekâ sağlayıcısı olan bir Work’te o sağlayıcı yanıt verir.",
+                "none": "Varsayılan ayarlanmamış. Her yapay zekâ sağlayıcısı kendi ayarlarındaki modeli kullanır.",
+                "readOnly": "Varsayılan modeli yalnızca çalışma alanı yöneticileri değiştirebilir.",
+                "provider": "Yapay zekâ sağlayıcısı",
+                "providerPlaceholder": "Bir yapay zekâ sağlayıcısı seçin",
+                "model": "Model",
+                "modelNeedsProvider": "Önce bir AI sağlayıcısı seçin.",
+                "modelNeeded": "Kaydetmek için bir sağlayıcı ve bir model seçin.",
+                "unverified": "{provider} listesinde {model} bulunamadı. Yazımı kontrol edin: ajanlar var olmayan bir modeli kullanamaz.",
+                "providerGone": "Bu yapay zekâ sağlayıcısı artık yüklü değil. Başka birini seçin.",
+                "noProviders": "Yüklü yapay zekâ sağlayıcısı yok. Bu yüzden henüz seçilecek model yok.",
+                "providersError": "Yapay zekâ sağlayıcılarının listesi okunamadı. Bu yüzden varsayılan model şu anda değiştirilemez.",
+                "save": "Varsayılanı kaydet",
+                "discard": "Değişikliği geri al",
+                "clear": "Sağlayıcıların ayarlarını kullan",
+                "saved": "Varsayılan model kaydedildi. Ajanlar onu bir sonraki çalışmalarından itibaren kullanır.",
+                "cleared": "Varsayılan kaldırıldı. Her yapay zekâ sağlayıcısı yeniden kendi ayarlarındaki modeli kullanır.",
+                "loadError": {
+                    "title": "Varsayılan model yüklenemedi",
+                    "body": "Ajanlarınız etkilenmez: mevcut modeli kullanmaya devam ederler."
+                },
+                "retry": "Tekrar dene",
+                "errors": {
+                    "notAllowed": "Hiçbir şey kaydedilmedi: varsayılan modeli yalnızca çalışma alanı yöneticileri değiştirebilir.",
+                    "providerGone": "Hiçbir şey kaydedilmedi: bu yapay zekâ sağlayıcısı artık yüklü değil. Başka birini seçin.",
+                    "generic": "Değişiklik kaydedilemedi. Seçiminiz hâlâ burada, tekrar deneyin."
+                }
+            },
             "repositories": {
                 "title": "Depolar",
                 "subtitle": "Work’lerden bağımsız olarak, ajanlarınıza erişim verilebilecek depoların genel kayıt defteri.",

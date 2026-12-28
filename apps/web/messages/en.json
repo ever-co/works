@@ -7601,6 +7601,36 @@
                     "generic": "That didn't work. Try again."
                 }
             },
+            "modelDefaults": {
+                "title": "Default model",
+                "help": "Agents without a model of their own use this one. In a Work with its own AI provider, that provider answers.",
+                "none": "No default is set. Each AI provider uses the model in its own settings.",
+                "readOnly": "Only workspace admins can change the default model.",
+                "provider": "AI provider",
+                "providerPlaceholder": "Choose an AI provider",
+                "model": "Model",
+                "modelNeedsProvider": "Pick an AI provider first.",
+                "modelNeeded": "Choose a provider and a model to save.",
+                "unverified": "We couldn’t find {model} in the list of {provider}. Check the spelling: agents can’t use a model that doesn’t exist.",
+                "providerGone": "This AI provider is no longer installed. Choose another one.",
+                "noProviders": "No AI provider is installed, so there is no model to choose yet.",
+                "providersError": "The list of AI providers couldn’t be read, so the default model can’t be changed right now.",
+                "save": "Save default",
+                "discard": "Discard",
+                "clear": "Use the providers’ own settings",
+                "saved": "Default model saved. Agents use it from their next run.",
+                "cleared": "The default is removed. Each AI provider uses the model in its own settings again.",
+                "loadError": {
+                    "title": "The default model couldn’t be loaded",
+                    "body": "Your agents are not affected: they keep using the model they have."
+                },
+                "retry": "Try again",
+                "errors": {
+                    "notAllowed": "Nothing was saved: only workspace admins can change the default model.",
+                    "providerGone": "Nothing was saved: this AI provider is no longer installed. Choose another one.",
+                    "generic": "The change couldn’t be saved. Your choice is still here, so try again."
+                }
+            },
             "repositories": {
                 "title": "Repositories",
                 "subtitle": "A global registry of repositories your agents can be granted access to, independent of Works.",

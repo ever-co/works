@@ -7030,6 +7030,36 @@
                     "generic": "操作未成功，请重试。"
                 }
             },
+            "modelDefaults": {
+                "title": "默认模型",
+                "help": "没有自选模型的智能体会使用它。如果 Work 有自己的 AI 提供商，则由该提供商回答。",
+                "none": "尚未设置默认模型。每个 AI 提供商使用其自身设置中的模型。",
+                "readOnly": "只有工作区管理员可以更改默认模型。",
+                "provider": "AI 提供商",
+                "providerPlaceholder": "选择 AI 提供商",
+                "model": "模型",
+                "modelNeedsProvider": "请先选择 AI 提供商。",
+                "modelNeeded": "请选择提供商和模型后再保存。",
+                "unverified": "在 {provider} 的列表中找不到 {model}。请检查拼写：智能体无法使用不存在的模型。",
+                "providerGone": "此 AI 提供商已不再安装。请选择其他提供商。",
+                "noProviders": "尚未安装任何 AI 提供商，因此还没有可选的模型。",
+                "providersError": "无法读取 AI 提供商列表，因此现在无法更改默认模型。",
+                "save": "保存默认模型",
+                "discard": "放弃更改",
+                "clear": "使用提供商自身的设置",
+                "saved": "默认模型已保存。智能体从下一次运行开始使用它。",
+                "cleared": "已移除默认模型。每个 AI 提供商重新使用其自身设置中的模型。",
+                "loadError": {
+                    "title": "无法加载默认模型",
+                    "body": "您的智能体不受影响，会继续使用现有的模型。"
+                },
+                "retry": "重试",
+                "errors": {
+                    "notAllowed": "未保存任何内容：只有工作区管理员可以更改默认模型。",
+                    "providerGone": "未保存任何内容：此 AI 提供商已不再安装。请选择其他提供商。",
+                    "generic": "无法保存更改。您的选择仍在这里，请重试。"
+                }
+            },
             "repositories": {
                 "title": "仓库",
                 "subtitle": "一个全局仓库注册表，可向您的智能体授予其中仓库的访问权限，独立于 Works。",
