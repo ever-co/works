@@ -1,5 +1,5 @@
 import { DataSource } from 'typeorm';
-import { UsageMeter } from '@ever-works/contracts';
+import { UsageMeter } from '@src/entities/_types';
 import { Agent, AgentStatus } from '@src/entities/agent.entity';
 import { AgentRun } from '@src/entities/agent-run.entity';
 import { Mission } from '@src/entities/mission.entity';
