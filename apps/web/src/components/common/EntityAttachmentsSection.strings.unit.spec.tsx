@@ -16,6 +16,7 @@ vi.mock('@/i18n/navigation', () => ({
 afterEach(cleanup);
 
 const TEST_ID = 'attachments';
+const OWN_COMPUTER = 'Ein Lauf auf einem Ihrer eigenen Computer erhält nur ihre Namen.';
 
 const BRIEF: EntityAttachmentRow = {
     id: 'att-1',
@@ -31,7 +32,7 @@ interface PanelOptions {
     readonly onDetach?: (attachmentId: string) => Promise<{ deleted: true }>;
     readonly uploader?: (file: File) => Promise<{ id: string; url?: string }>;
     readonly title?: string;
-    readonly agentHint?: 'mission';
+    readonly agentHint?: 'task' | 'mission' | 'idea' | 'agent';
 }
 
 function renderPanel(options: PanelOptions = {}) {
@@ -71,16 +72,24 @@ describe('EntityAttachmentsSection labels', () => {
         expect(screen.getByRole('heading', { name: 'Unterlagen' })).toBeInTheDocument();
     });
 
-    it('says which Agents can read the files, where the page asks for it', () => {
-        const hint =
-            'Agenten, die an Aufgaben dieser Mission arbeiten, können diese Dateien lesen.';
+    it.each([
+        ['task', 'Agenten, die an dieser Aufgabe arbeiten, können die Eingabedateien lesen.'],
+        [
+            'mission',
+            'Agenten, die an Aufgaben dieser Mission arbeiten, können diese Dateien lesen.',
+        ],
+        ['idea', 'Agenten, die an Aufgaben dieser Idee arbeiten, können diese Dateien lesen.'],
+        ['agent', 'Dieser Agent kann diese Dateien bei seiner Arbeit lesen.'],
+    ] as const)('says which Agents can read the files on the page of a %s', (agentHint, hint) => {
+        renderPanel({ agentHint });
 
+        expect(screen.getByText(hint, { exact: false })).toHaveTextContent(OWN_COMPUTER);
+    });
+
+    it('says nothing about Agents where the page does not ask for it', () => {
         renderPanel();
-        expect(screen.queryByText(hint, { exact: false })).not.toBeInTheDocument();
-        cleanup();
 
-        renderPanel({ agentHint: 'mission' });
-        expect(screen.getByText(hint, { exact: false })).toBeInTheDocument();
+        expect(screen.queryByText(OWN_COMPUTER, { exact: false })).not.toBeInTheDocument();
     });
 
     it('shows the upload in progress in German', async () => {
