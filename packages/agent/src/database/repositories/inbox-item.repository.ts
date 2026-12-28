@@ -81,6 +81,8 @@ export interface InboxOrganizationPin {
 
 /** Filters of the decision view of the Inbox (My Decisions). */
 export interface ListInboxDecisionsOptions {
+    /** Only this decision, wherever it ranks in the queue. */
+    id?: string;
     /** Defaults to `open` — the queue. `answered` and `archived` are its other two tabs. */
     status?: InboxItemStatus;
     /** One decision kind; omitted = all three. A non-decision kind matches nothing. */
@@ -353,6 +355,9 @@ export class InboxItemRepository {
             .andWhere('item.kind IN (:...decisionKinds)', {
                 decisionKinds: options.kind ? [options.kind] : [...INBOX_DECISION_KINDS],
             });
+        if (options.id) {
+            qb.andWhere('item.id = :decisionId', { decisionId: options.id });
+        }
         if (options.agentId) {
             qb.andWhere('item.agentId = :agentId', { agentId: options.agentId });
         }

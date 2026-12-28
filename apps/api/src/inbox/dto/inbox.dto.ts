@@ -142,6 +142,15 @@ export class ReplyInboxItemDto {
 export class ListInboxDecisionsQueryDto {
     @ApiProperty({
         required: false,
+        format: 'uuid',
+        description: 'Only this decision, wherever it ranks in the queue.',
+    })
+    @IsOptional()
+    @IsUUID()
+    id?: string;
+
+    @ApiProperty({
+        required: false,
         enum: [...INBOX_ITEM_STATUSES],
         description:
             'Tab of the decision view: open (default, the ranked queue), answered, archived.',
