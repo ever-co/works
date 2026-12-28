@@ -9558,8 +9558,8 @@
                 },
                 "price": {
                     "label": "価格（任意）",
-                    "placeholder": "$24.00",
-                    "help": "入力したとおりに表示されます（例：$24.00）。「Price on request」も使えます。40文字まで。",
+                    "placeholder": "{amount}",
+                    "help": "入力したとおりに表示されます（例：{amount}）。「Price on request」も使えます。40文字まで。",
                     "edit": "価格を編集",
                     "editDescription": "ストアは商品にこの価格を表示します。空にすると価格が削除されます。"
                 },
