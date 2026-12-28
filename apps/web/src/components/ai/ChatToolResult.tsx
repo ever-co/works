@@ -95,14 +95,19 @@ interface GenericToolOutput {
     bulkRejected?: boolean;
 }
 
+type ConfirmationKind = 'destructive' | 'privileged' | 'change';
+
 interface ConfirmationOutput {
     __confirmationRequired?: boolean;
     toolName?: string;
     action?: string;
     target?: string;
     args?: Record<string, unknown>;
-    /** `privileged` = reversible, but changes what agents can do / know / are told. */
-    confirmationKind?: 'destructive' | 'privileged';
+    /**
+     * `privileged` = reversible, but changes what agents can do / know / are told.
+     * `change` = an ordinary edit the user can make again the other way.
+     */
+    confirmationKind?: ConfirmationKind;
     /** Plain-text preview of the content a privileged write would store. */
     preview?: string;
 }
@@ -194,6 +199,7 @@ const LABELLED_TOOLS = [
     'addItem',
     'removeItem',
     'updateItem',
+    'putItemInCollection',
     'generateItems',
     'checkItemHealth',
     'regenerateMarkdown',
@@ -429,7 +435,7 @@ function ConfirmCard({
     confirmToolName: string;
     action: string;
     target?: string;
-    kind?: 'destructive' | 'privileged';
+    kind?: ConfirmationKind;
     preview?: string;
 }) {
     const t = useTranslations('dashboard.aiChat.confirmCard');
@@ -466,6 +472,9 @@ function ConfirmCard({
     let consequence = t('destructive');
     if (kind === 'privileged') {
         consequence = t('privileged');
+    }
+    if (kind === 'change') {
+        consequence = t('change');
     }
 
     return (
