@@ -43,9 +43,11 @@ interface Availability {
 type Problem = 'failed' | 'notSetUp' | 'cannotList';
 
 function askApi(path: string, query: URLSearchParams): Promise<Response> {
-    const search = query.size > 0 ? `?${query.toString()}` : '';
+    const search = query.toString();
+    let address = `/api/agent-memory/${path}`;
+    if (search) address += `?${search}`;
     // eslint-disable-next-line no-restricted-syntax -- EW-790 ok
-    return fetch(`/api/agent-memory/${path}${search}`, {
+    return fetch(address, {
         headers: { Accept: 'application/json' },
         cache: 'no-store',
     });
