@@ -84,3 +84,40 @@ export function validateModelName(modelName: string): { isValid: boolean; error?
 	}
 	return { isValid: true };
 }
+
+/** Validates the display name of a Work. */
+export function validateWorkName(name: string): string | true {
+	if (name.length < 2) {
+		return 'Work name must be at least 2 characters long';
+	}
+	if (name.length > 100) {
+		return 'Work name must be less than 100 characters';
+	}
+	return true;
+}
+
+/** Validates the description of a Work. */
+export function validateWorkDescription(description: string): string | true {
+	if (description.length < 10) {
+		return 'Description must be at least 10 characters long';
+	}
+	if (description.length > 500) {
+		return 'Description must be less than 500 characters';
+	}
+	return true;
+}
+
+/** Validates a number as a person writes it, with the bounds a form gives. */
+export function validateNumberText(input: string, min?: number, max?: number): string | true {
+	const value = parseFloat(input);
+	if (isNaN(value)) {
+		return 'Please enter a valid number (decimals allowed, e.g., 0.7)';
+	}
+	if (min !== undefined && value < min) {
+		return `Value must be at least ${min}`;
+	}
+	if (max !== undefined && value > max) {
+		return `Value must be at most ${max}`;
+	}
+	return true;
+}
